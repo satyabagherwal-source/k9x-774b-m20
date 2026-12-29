@@ -22592,3 +22592,5 @@
 | `CYCLE-20261229-IW0Z` | `2026-12-29T15:13:28.739Z` | `RDFLib/pySHACL` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16442` | Yes (`79c12b43...`) |
 | `CYCLE-20261229-J2SQ` | `2026-12-29T15:13:37.514Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16443` | Yes (`16689c2e...`) |
 | `CYCLE-20261229-JF7N` | `2026-12-29T15:13:53.603Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md` | Yes (`d2b33f06...`) |
+| `CYCLE-20261229-4BAW` | `2026-12-29T15:30:08.312Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16444` | Yes (`1bc8ae82...`) |
+| `CYCLE-20261229-4BOM` | `2026-12-29T15:30:08.806Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16445` | Yes (`9e0f5ee9...`) |

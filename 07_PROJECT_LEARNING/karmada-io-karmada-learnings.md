@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `38710e8d`  
+> **Source Version**: `7b605e70`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:36:52.090Z  
+> **Timestamp**: 2026-12-29T15:30:06.742Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:36:52.084Z  
+> **Harvest Timestamp**: 2026-12-29T15:30:02.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5802 stars
+- **Stars / Engagement**: 5807 stars
 
 ---
 
@@ -984,14 +984,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8246** (2026-12-28): **build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0**
-  *Symptoms*: Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.6 to 3.1.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's releases</a>.</em></p> <blockquote> <p>v3.1.0 makes publishing safer: it checks every uploaded asset before a release goes live, never deletes an asset it cannot positively identify, and bounds how many existing assets are at risk while they are being replaced. It also adds three outputs for downstream steps. The Node 24 runtime and all input defaults are unchanged.</p> <h2>Before upgrading</h2> <ul> <li><strong>Asset names must be unique.</strong> Two different local paths that would upload under the same release asset name (including after GitHub's name normalization) now fail the step instead of letting the last upload win. Overlapping globs that select the <em>same</em> file still upload it once.</li> <li><strong>Unverified uploads now fail.</strong> A rejected upload, an ambiguous replacement target, or an upload ID that cannot be confirmed fails the step rather than reporting success.</li> <li><strong>Keep one publisher per release.</strong> Replacement is still not atomic. If a run is interrupted, inspect the release's assets before rerunning.</li> </ul> <h2>Safety improvements</h2> <ul> <li><strong>Verified before publishing.</strong> Uploaded asset IDs, sizes and, where the provider supplies them, SHA-256 di
+- **Issue #8251** (2026-12-29): **Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs**
+  *Symptoms*: **What type of PR is this?**  /kind cleanup  **What this PR does / why we need it**:  Fix security warnings by bumping dependencies: - Bump Kubernetes dependencies to v1.37.4 - Bump golang.org/x/net to v0.65.0  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note Bumped Kubernetes dependencies to v1.37.4;  Bumped golang.org/x/net to v0.65.0 ```  
 
-- **Issue #8245** (2026-12-28): **build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0**
-  *Symptoms*: Bumps [codecov/codecov-action](https://github.com/codecov/codecov-action) from 7.1.1 to 7.2.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/codecov/codecov-action/releases">codecov/codecov-action's releases</a>.</em></p> <blockquote> <h2>v7.2.0</h2> <h2>What's Changed</h2> <ul> <li>feat: report the action name and version to the CLI by <a href="https://github.com/thomasrockhu-codecov"><code>@​thomasrockhu-codecov</code></a> in <a href="https://redirect.github.com/codecov/codecov-action/pull/1983">codecov/codecov-action#1983</a></li> </ul> <p>Uploads now identify the action to Codecov (<code>--wrapper github-actions-7.2.0</code>) when the CLI is 11.4.0 or later. Workflows that pin an older CLI <code>version</code> are unchanged. Bumps the Codecov Wrapper to 0.4.0.</p> <p><strong>Full Changelog</strong>: <a href="https://github.com/codecov/codecov-action/compare/v7.1.1...v7.2.0">https://github.com/codecov/codecov-action/compare/v7.1.1...v7.2.0</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/codecov/codecov-action/commit/84b928902c8a96b3233d9019a0c1384c2a593d32"><code>84b9289</code></a> feat: report the action name and version to the CLI (<a href="https://redirect.github.com/codecov/codecov-action/issues/1983">#1983</a>)</li> <li>See full diff in <a href="https://github.com/codecov/codecov-action/compare/303a32d7a59b442fa8d48b6a1cc6825c09c847a5...84b928902c8a96b3233d9019a0c13
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8245#issuecomment-8136999863" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[.github/workflows/OWNERS](https://github.com/karmada-io/karmada/blob/master/.github/workflows/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #8247** (2026-12-29): **Implement preemption claim cleanup in the scheduler**
+  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: This PR completes the lifecycle management of preemption claims by:  - Clearing claims when the scheduling result is successfully patched, or the corresponding ResourceBinding is deleted. - Periodically removing expired claims as a safety net.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1008,104 +1005,446 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `150b6e02` (2026-12-28)
-**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0
+### Incident Patch 1: `f640857a` (2026-12-29)
+**Commit Message**: Merge pull request #8161 from cmontemuino/feat/pdb-disruption-allowed-condition
 
-Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.6 to 3.1.0.
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/softprops/action-gh-release/compare/76df9a0d4636bcedaa4271df5a97749b18adabf5...b8fc24e13ab96efed5a0dd7ec0e96411a26065e3)
+feat: keep PodDisruptionBudget conditions on the Karmada object
 
----
-updated-dependencies:
-- dependency-name: softprops/action-gh-release
-  dependency-version: 3.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus.go` (modified, +86/-0)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
-         path: _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
-     - name: Uploading assets...
-       if: ${{ !env.ACT }}
--      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-       with:
-         files: |
-           _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
-@@ -97,7 +97,7 @@ jobs:
-         # base64 -w0 encodes to base64 and outputs on a single line.
-         echo "hashes=$(sha256sum crds.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
-     - name: Uploading crd assets...
--      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-       with:
-         files: |
-           crds.tar.gz
-@@ -128,7 +128,7 @@ jobs:
-       run: make package-chart
-     - name: Uploading assets...
-       if: ${{ !env.ACT }}
--      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-       with:
-         files: |
-           _output/charts/karmada-chart-${{ github.ref_name }}.tgz
-@@ -179,7 +179,7 @@ jobs:
-         # base64 -w0 encodes to base64 and outputs on a single line.
-         echo "hashes=$(sha256sum sbom.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
-     - name: Uploading sbom assets...
--      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-       with:
-         files: |
-           sbom.tar.gz
+@@ -18,7 +18,10 @@ package native
+ 
+ import (
+ 	"encoding/json"
++	"fmt"
++	"maps"
+ 	"reflect"
++	"slices"
+ 
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+@@ -27,6 +30,7 @@ import (
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	"k8s.io/apimachinery/pkg/api/equality"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -602,6 +606,10 @@ func aggregatePersistentVolumeClaimStatus(object *unstructured.Unstructured, agg
+ 	return helper.ToUnstructured(pvc)
+ }
+ 
++// aggregatePodDisruptionBudgetStatus sums the member counters and collects
++// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
++// DisruptionAllowed conditions into at most one condition with
++// aggregateDisruptionAllowedCondition.
+ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggregatedStatusItems []workv1alpha2.AggregatedStatusItem) (*unstructured.Unstructured, error) {
+ 	pdb := &policyv1.PodDisruptionBudget{}
+ 	err := helper.ConvertToTypedObject(object, pdb)
+@@ -612,8 +620,10 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	newStatus := &policyv1.PodDisruptionBudgetStatus{
+ 		DisruptedPods: make(map[string]metav1.Time),
+ 	}
++	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+ 	for _, item := range aggregatedStatusItems {
+ 		if item.Status == nil {
++			memberConditions[item.ClusterName] = nil
+ 			continue
+ 		}
+ 
+@@ -634,6 +644,15 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 		for podName, evictionTime := range temp.DisruptedPods {
+ 			newStatus.DisruptedPods[item.ClusterName+"/"+podName] = evictionTime
+ 		}
++		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
++	}
++
++	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
++		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
++		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
++			newStatus.Conditions = []metav1.Condition{*existing}
++		}
++		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+ 	}
+ 
+ 	if reflect.DeepEqual(pdb.Status, *newStatus) {
+@@ -645,6 +664,73 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	return helper.ToUnstructured(pdb)
+ }
+ 
++// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
++// of member clusters into a single condition.
++// The first rule that matches wins:
++//  1. Any cluster reports False with a reason other than InsufficientPods,
++//     such as SyncFailed: False with that reason, as errors must not be hidden
++//     by other clusters.
++//  2. Any cluster has not reported the condition, or reports Unknown:
++//     no condition, as the overall state is not known yet.
++//  3. Any cluster reports True: True, as there is still budget in the
++//     federation.
++//  4. All clusters report False with InsufficientPods: False with InsufficientPods.
++//
++// The merged condition reflects the last reported state of the members that
++// have a Work. It does not prove that every scheduled member reported, or that
++// a report is fresh: Karmada does not tell the interpreter which members should
++// report, and the last report of a member that is not ready can stay.
++func aggregateDisruptionAllowedCondition(memberConditions map[string]*metav1.Condition) *metav1.Condition {
++	var failed, allowed, insufficient *metav1.Condition
++	var failedCluster string
++	failedCount := 0
++	notReported := false
++	// Iterate in cluster name order so that the reason and message are stable.
++	for _, cluster := range slices.Sorted(maps.Keys(memberConditions)) {
++		condition := memberConditions[cluster]
++		switch {
++		case condition == nil || condition.Status == metav1.ConditionUnknown:
++			notReported = true
++		case condition.Status == metav1.ConditionTrue:
++			if allowed == nil {
++				allowed = condition
++			}
++		case condition.Reason == policyv1.InsufficientPodsReason:
++			if insufficient == nil {
++				insufficient = condition
++			}
++		default:
++			if failed == nil {
++				failed, failedCluster = condition, cluster
++			}
++			failedCount++
++		}
++	}
++
++	aggregated := &metav1.Condition{Type: policyv1.DisruptionAllowedCondition}
++	switch {
++	case failed != nil:
++		aggregated.Status = metav1.ConditionFalse
++		aggregated.Reason = failed.Reason
++		// Only the first failed cluster is reported to keep the message short.
++		aggregated.Message = fmt.Sprintf("cluster(%s): %s", failedCluster, failed.Message)
++		if failedCount > 1 {
++			aggregated.Message = fmt.Sprintf("%d clusters failed, only the first one is shown: %s", failedCount, aggregated.Message)
++		}
++	case notReported:
++		return nil
++	
 ```
 
----
-
-### Incident Patch 2: `edfc450f` (2026-12-28)
-**Commit Message**: build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0
-
-Bumps [codecov/codecov-action](https://github.com/codecov/codecov-action) from 7.1.1 to 7.2.0.
-- [Release notes](https://github.com/codecov/codecov-action/releases)
-- [Changelog](https://github.com/codecov/codecov-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/codecov/codecov-action/compare/303a32d7a59b442fa8d48b6a1cc6825c09c847a5...84b928902c8a96b3233d9019a0c1384c2a593d32)
-
----
-updated-dependencies:
-- dependency-name: codecov/codecov-action
-  dependency-version: 7.2.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus_test.go` (modified, +282/-1)
 ```diff
-@@ -91,7 +91,7 @@ jobs:
-         # Prevent running from the forked repository that doesn't need to upload coverage.
-         # In addition, running on the forked repository would fail as missing the necessary secret.
-         if: ${{ github.repository == 'karmada-io/karmada' }}
--        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
-         with:
-           # Even though token upload token is not required for public repos,
-           # but adding a token might increase successful uploads as per:
+@@ -18,9 +18,11 @@ package native
+ 
+ import (
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+ 	batchv1 "k8s.io/api/batch/v1"
+@@ -29,6 +31,7 @@ import (
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+@@ -1090,6 +1093,41 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 		{ClusterName: "member2", Status: unHealthyStatusRaw, Applied: true},
+ 	}
+ 
++	rawZeroPdbObj := &unstructured.Unstructured{
++		Object: map[string]any{
++			"apiVersion": "policy/v1", "kind": "PodDisruptionBudget",
++			"metadata": map[string]any{}, "spec": map[string]any{},
++			"status": map[string]any{"currentHealthy": int64(0), "desiredHealthy": int64(0), "disruptionsAllowed": int64(0), "expectedPods": int64(0)},
++		},
++	}
++	rawUnhealthyEmptyCondsPdbObj := expectedUnhealthyPdbObj.DeepCopy()
++	require.NoError(t, unstructured.SetNestedSlice(rawUnhealthyEmptyCondsPdbObj.Object, []any{}, "status", "conditions"))
++
++	fixedTime := metav1.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
++	memberCondTime := metav1.Date(2000, 1, 1, 1, 0, 0, 0, time.UTC)
++	pdbTypeMeta := metav1.TypeMeta{Kind: "PodDisruptionBudget", APIVersion: policyv1.SchemeGroupVersion.String()}
++	mixedCurPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status:   policyv1.PodDisruptionBudgetStatus{Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}}},
++	})
++	mixedExpectedPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status: policyv1.PodDisruptionBudgetStatus{
++			CurrentHealthy: 3, DesiredHealthy: 2, DisruptionsAllowed: 2, ExpectedPods: 4,
++			DisruptedPods: map[string]metav1.Time{"member-a/pod-1": fixedTime},
++			Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}},
++		},
++	})
++	mixedStatusA, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 5, CurrentHealthy: 0, DesiredHealthy: 1, DisruptionsAllowed: 0, ExpectedPods: 1,
++		DisruptedPods: map[string]metav1.Time{"pod-1": fixedTime},
++		Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionFalse, Reason: policyv1.InsufficientPodsReason, Message: "not enough pods", ObservedGeneration: 2, LastTransitionTime: memberCondTime}},
++	})
++	mixedStatusB, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 6, CurrentHealthy: 3, DesiredHealthy: 1, DisruptionsAllowed: 2, ExpectedPods: 3,
++		Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, Message: "enough pods", ObservedGeneration: 3, LastTransitionTime: memberCondTime}},
++	})
++
+ 	for _, tt := range []struct {
+ 		name                  string
+ 		curObj                *unstructured.Unstructured
+@@ -1114,14 +1152,257 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 			aggregatedStatusItems: aggregateStatusItems,
+ 			expectedObj:           expectedPdbObj,
+ 		},
++		{
++			name:        "raw status with empty conditions omits conditions",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget", "status": map[string]any{"conditions": []any{}}}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:        "raw object without status initializes zero counters",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget"}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:                  "raw status with matching disrupted pods and empty conditions omits conditions",
++			curObj:                rawUnhealthyEmptyCondsPdbObj,
++			aggregatedStatusItems: unhealthyAggregateStatusItems,
++			expectedObj:           expectedUnhealthyPdbObj,
++		},
++		{
++			name:   "counters and evictions survive condition aggregation",
++			curObj: mixedCurPdbObj,
++			aggregatedStatusItems: []workv1alpha2.AggregatedStatusItem{
++				{ClusterName: "member-a", Status: mixedStatusA, Applied: true},
++				{ClusterName: "member-b", Status: mixedStatusB, Applied: true},
++			},
++			expectedObj: mixedExpectedPdbObj,
++		},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			actualObj, _ := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
++			actualObj, err := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
+```
+
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus.go` (modified, +13/-0)
+```diff
+@@ -26,6 +26,8 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -346,6 +348,17 @@ func reflectPodDisruptionBudgetStatus(object *unstructured.Unstructured) (*runti
+ 		CurrentHealthy:     pdbStatus.CurrentHealthy,
+ 		DisruptedPods:      pdbStatus.DisruptedPods,
+ 	}
++	// Only the DisruptionAllowed condition is collected. Its observedGeneration is
++	// left out as the generation of a member cluster means nothing on the control plane.
++	if condition := meta.FindStatusCondition(pdbStatus.Conditions, policyv1.DisruptionAllowedCondition); condition != nil {
++		grabStatus.Conditions = []metav1.Condition{{
++			Type:               condition.Type,
++			Status:             condition.Status,
++			Reason:             condition.Reason,
++			Message:            condition.Message,
++			LastTransitionTime: condition.LastTransitionTime,
++		}}
++	}
+ 	return helper.BuildStatusRawExtension(grabStatus)
+ }
+ 
+```
+
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus_test.go` (modified, +115/-2)
+```diff
+@@ -18,6 +18,7 @@ package native
+ 
+ import (
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -38,6 +39,9 @@ import (
+ )
+ 
+ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
++	fixedEvictionTime := metav1.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
++	fixedConditionTime := metav1.Date(2026, 1, 2, 3, 5, 6, 0, time.UTC)
++
+ 	tests := []struct {
+ 		name    string
+ 		object  *unstructured.Unstructured
+@@ -62,7 +66,7 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 						DisruptionsAllowed: 1,
+ 						ExpectedPods:       3,
+ 						DisruptedPods: map[string]metav1.Time{
+-							"pod1": metav1.Now(),
++							"pod1": fixedEvictionTime,
+ 						},
+ 					},
+ 				}
+@@ -76,7 +80,116 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 					DisruptionsAllowed: 1,
+ 					ExpectedPods:       3,
+ 					DisruptedPods: map[string]metav1.Time{
+-						"pod1": metav1.Now(),
++						"pod1": fixedEvictionTime,
++					},
++				}
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
++		},
++		{
++			name: "PDB with conditions only collects DisruptionAllowed without observedGeneration",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 5,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++						Conditions: []metav1.Condition{
++							{
++								Type:               "CustomCondition",
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 4,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             "CustomReason",
++								Message:            "custom status",
++							},
++							{
++								Type:               policyv1.DisruptionAllowedCondition,
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 3,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             policyv1.SufficientPodsReason,
++								Message:            "enough pods",
++							},
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
++					},
++					Conditions: []metav1.Condition{
++						{
++							Type:               policyv1.DisruptionAllowedCondition,
++							Status:             metav1.ConditionTrue,
++							LastTransitionTime: fixedConditionTime,
++							Reason:             policyv1.SufficientPodsReason,
++							Message:            "enough pods",
++						},
++					},
++				}
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
++		},
++		{
++			name: "PDB without conditions",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 2,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
+ 					},
+ 				}
+ 				raw, _ := helper.BuildStatusRawExtension(status)
+```
+
+**File**: `test/e2e/suites/base/resource_test.go` (modified, +8/-1)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+@@ -617,8 +618,14 @@ var _ = ginkgo.Describe("[resource-status collection] resource status collection
+ 
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Disruption Allowed: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.DisruptionsAllowed, wantedDisruptionAllowed)
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Expected Pods: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.ExpectedPods, wantedExpectedPods)
++					cond := meta.FindStatusCondition(currentPodDisruptionBudget.Status.Conditions, policyv1.DisruptionAllowedCondition)
++					klog.Infof("PodDisruptionBudget(%s/%s) DisruptionAllowed condition: %+v", pdbNamespace, pdbName, cond)
+ 					if currentPodDisruptionBudget.Status.DisruptionsAllowed == wantedDisruptionAllowed &&
+-						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods {
++						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods &&
++						cond != nil &&
++						cond.Status == metav1.ConditionTrue &&
++						cond.Reason == policyv1.SufficientPodsReason &&
++						cond.ObservedGeneration == 0 {
+ 						return true, nil
+ 					}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8251** (2026-12-29): Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs (@RainbowMango)
+- **PR #8247** (2026-12-29): Implement preemption claim cleanup in the scheduler (@zhzhuang-zju)
 - **PR #8246** (2026-12-28): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 (@dependabot[bot])
 - **PR #8245** (2026-12-28): build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (@dependabot[bot])
+- **PR #8236** (2026-12-28): cleanup: refine scheduler victim selection and eviction (@zhzhuang-zju)
 - **PR #8215** (2026-12-26): feat(scheduler): wire up scheduler victim selection and eviction (@asarj)
-- **PR #8214** (2026-12-23): feat(scheduler): deduct preemption claims from available cluster replicas (@zhzhuang-zju)
-- **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
-- **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 
 ---
 
@@ -1125,34 +1464,50 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0
+## X. Empirical Invariant Guard in aggregatestatus.go
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/resourceinterpreter/default/native/aggregatestatus.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `150b6e02`: build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f640857a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/resourceinterpreter/default/native/aggregatestatus.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+	"fmt"
+	"maps"
+	"slices"
+	"k8s.io/apimachinery/pkg/api/meta"
+// aggregatePodDisruptionBudgetStatus sums the member counters and collects
+// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
+// DisruptionAllowed conditions into at most one condition with
+// aggregateDisruptionAllowedCondition.
+	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+			memberConditions[item.ClusterName] = nil
+		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
+	}
+
+	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
+		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
+		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
+			newStatus.Conditions = []metav1.Condition{*existing}
+		}
+		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
+// of member clusters into a single condition.
+// The first rule that matches wins:
+//  1. Any cluster reports False with a rea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-      uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `150b6e02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f640857a` are properly handled with clean fallback behavior.

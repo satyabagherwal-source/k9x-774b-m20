@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-V8AI",
-    "timestamp": "2026-12-26T20:39:59.418Z",
-    "repository": "unsloth/Qwen-Image-2.1-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "5b5d131e577592c0f472e327deab5d90154f739686ecb19bdae866bc8b86a2db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-VB9F",
-    "timestamp": "2026-12-26T20:40:03.267Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-OAF1",
     "timestamp": "2026-12-26T21:02:35.197Z",
     "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -7492,6 +7462,36 @@
     "contentHash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-4BAW",
+    "timestamp": "2026-12-29T15:30:08.312Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "1bc8ae822f3a3796e461f0897064e833fcf33820c9b38da1f7fe4261e4df4319",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-4BOM",
+    "timestamp": "2026-12-29T15:30:08.806Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

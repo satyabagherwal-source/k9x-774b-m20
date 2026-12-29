@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T15:13:53.730Z",
-  "total_cycles_completed": 21183,
-  "total_learnings_persisted": 21183,
-  "total_rules_promoted": 17783,
+  "last_updated": "2026-12-29T15:30:08.819Z",
+  "total_cycles_completed": 21185,
+  "total_learnings_persisted": 21185,
+  "total_rules_promoted": 17785,
   "history": [
-    {
-      "timestamp": "2026-12-28T10:02:22.717Z",
-      "repository": "stencil-hq/tern",
-      "learningId": "learn-github-stencil-hq-tern",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T10:40:42.679Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T10:43:16.583Z",
       "repository": "xingkongliang/skills-manager",
@@ -1403,6 +1389,20 @@
       "repository": "Ataraxy-Labs/sem",
       "learningId": "learn-github-ataraxy-labs-sem",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T15:30:08.325Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T15:30:08.819Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

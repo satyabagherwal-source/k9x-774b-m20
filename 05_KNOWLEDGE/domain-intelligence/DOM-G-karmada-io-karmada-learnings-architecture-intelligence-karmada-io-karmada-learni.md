@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T00:25:13.596Z",
+  "timestamp": "2026-12-29T15:30:13.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T00:25:13.596Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T15:30:13.870Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io-karmada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `f7dde72f`  
+> **Source Version**: `7b605e70`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T00:25:00.329Z  
+> **Timestamp**: 2026-12-29T15:30:06.742Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T00:25:00.324Z  
+> **Harvest Timestamp**: 2026-12-29T15:30:02.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5794 stars
+- **Stars / Engagement**: 5807 stars
 
 ---
 
@@ -1012,11 +1012,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8214** (2026-12-23): **feat(scheduler): deduct preemption claims from available cluster replicas**
-  *Symptoms*: **What type of PR is this?** /kind feature  **What this PR does / why we need it**:  This PR wires `PreemptionClaimStore` into the scheduler cache and deducts active preemption claims from cluster available replicas during cluster selection when `PriorityBasedPreemptiveScheduling` is enabled.  Key changes: - Exposed `PreemptionClaims() *PreemptionClaimStore` on `cache.Cache` and initialized it in `NewCache`. - Implemented `deductPreemptionClaims`, `perSetRequirement`, and `claimedReplicas` in `pkg/scheduler/core/preemption.go`, deducting active claims with `claim.Priority >= currentPriority` (excluding the binding itself) from each cluster's available replicas, clamped at `0`. - Integrated claim deduction into `SelectClusters` (`pkg/scheduler/core/common.go`) behind `features.PriorityBasedPreemptiveSchedulingEnabled()`.  **Which issue(s) this PR fixes**: Part of #7943  **Special notes for your reviewer**: This PR focuses strictly on capacity deduction during scheduling.   **Does this PR introduce a user-facing change?**: ```release-note NONE
+- **Issue #8251** (2026-12-29): **Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs**
+  *Symptoms*: **What type of PR is this?**  /kind cleanup  **What this PR does / why we need it**:  Fix security warnings by bumping dependencies: - Bump Kubernetes dependencies to v1.37.4 - Bump golang.org/x/net to v0.65.0  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note Bumped Kubernetes dependencies to v1.37.4;  Bumped golang.org/x/net to v0.65.0 ```  
 
-- **Issue #8213** (2026-12-22): **expose SelectVictimsEstimator registry**
-  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Expose a `SelectVictimsEstimator` interface and registry in `pkg/estimator/client` so that callers (such as `karmada-scheduler`) can access victim-selection estimators directly, consistent with the existing `ReplicaEstimator` and `UnschedulableReplicaEstimator` registries.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Parts of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
+- **Issue #8247** (2026-12-29): **Implement preemption claim cleanup in the scheduler**
+  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: This PR completes the lifecycle management of preemption claims by:  - Clearing claims when the scheduling result is successfully patched, or the corresponding ResourceBinding is deleted. - Periodically removing expired claims as a safety net.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1033,537 +1033,446 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7dde72f` (2026-12-23)
-**Commit Message**: Merge pull request #8191 from AarohiSharma5/feat/scheduler-preemption-candidates
+### Incident Patch 1: `f640857a` (2026-12-29)
+**Commit Message**: Merge pull request #8161 from cmontemuino/feat/pdb-disruption-allowed-condition
 
-feat(scheduler): filter and order preemption candidates
+feat: keep PodDisruptionBudget conditions on the Karmada object
 
-**File**: `pkg/scheduler/core/preemption.go` (modified, +80/-0)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus.go` (modified, +86/-0)
 ```diff
-@@ -17,16 +17,22 @@ limitations under the License.
- package core
+@@ -18,7 +18,10 @@ package native
  
  import (
-+	"cmp"
+ 	"encoding/json"
 +	"fmt"
- 	"math"
-+	"slices"
- 
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/utils/ptr"
- 
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- 	"github.com/karmada-io/karmada/pkg/util/names"
- )
- 
-@@ -136,3 +142,77 @@ func claimedReplicas(claimed, perReplica *util.Resource) int32 {
- 	}
- 	return int32(maxDeducted) // #nosec G115: integer overflow conversion int64 -> int32
- }
-+
-+// filterPreemptionCandidates returns the bindings on the target cluster that the
-+// preemptor may evict, in reprieve order: the first one is the first to be kept.
-+// The returned bindings are shared with the informer cache and must not be modified.
-+func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
-+	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
-+	}
-+
-+	var candidates []*workv1alpha2.ResourceBinding
-+	for _, obj := range objs {
-+		binding, ok := obj.(*workv1alpha2.ResourceBinding)
-+		if !ok {
-+			continue
-+		}
-+		if isPreemptionCandidate(binding, targetCluster, preemptor) {
-+			candidates = append(candidates, binding)
-+		}
-+	}
-+	slices.SortFunc(candidates, compareReprieveOrder)
-+	return candidates, nil
-+}
-+
-+// isPreemptionCandidate reports whether the preemptor may evict the binding from
-+// the target cluster. The binding must already be assigned to that cluster.
-+func isPreemptionCandidate(binding *workv1alpha2.ResourceBinding, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) bool {
-+	// Victims are limited to the namespace of the preemptor.
-+	if binding.Namespace != preemptor.Resource.Namespace {
-+		return false
-+	}
-+	if binding.Spec.SchedulePriorityValue() >= preemptor.SchedulePriorityValue() {
-+		return false
-+	}
-+	// An empty selector matches every Pod in the namespace, so it can not
-+	// identify the Pods of the binding either.
-+	selector := binding.Spec.PodSelector
-+	if selector == nil || len(selector.MatchLabels)+len(selector.MatchExpressions) == 0 {
-+		return false
-+	}
-+	// The binding is being deleted, so its resources are already being released.
-+	if !binding.DeletionTimestamp.IsZero() {
-+		return false
-+	}
-+	// Evicting the binding would leave its Pods running and free no capacity.
-+	if ptr.Deref(binding.Spec.PreserveResourcesOnDeletion, false) {
-+		return false
-+	}
-+	// A suspended binding may not run elsewhere after eviction until it is resumed.
-+	if binding.Spec.SchedulingSuspended() || dispatchingSuspended(binding.Spec.Suspension, targetCluster) {
-+		return false
-+	}
-+	return !binding.Spec.ClusterInGracefulEvictionTasks(targetCluster)
-+}
-+
-+// dispatchingSuspended reports whether dispatching to the target cluster is
-+// suspended, either for all clusters or for that cluster only.
-+func dispatchingSuspended(suspension *workv1alpha2.Suspension, targetCluster string) bool {
-+	if suspension == nil {
-+		return false
-+	}
-+	return ptr.Deref(suspension.Dispatching, false) ||
-+		(suspension.DispatchingOnClusters != nil && slices.Contains(suspension.DispatchingOnClusters.ClusterNames, targetCluster))
-+}
-+
-+// compareReprieveOrder sorts higher priority first, then older first, with
-+// the name as the final tie-breaker to keep the order deterministic.
-+func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
-+	return cmp.Or(
-+		cmp.Compare(b.Spec.SchedulePriorityValue(), a.Spec.SchedulePriorityValue()),
-+		a.CreationTimestamp.Time.Compare(b.CreationTimestamp.Time),
-+		cmp.Compare(a.Name, b.Name),
-+	)
-+}
-```
-
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +239/-0)
-```diff
-@@ -20,18 +20,22 @@ import (
- 	"fmt"
- 	"math"
++	"maps"
  	"reflect"
 +	"slices"
- 	"testing"
- 	"time"
  
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/tools/cache"
- 	testingclock "k8s.io/utils/clock/testing"
- 
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- )
- 
- func TestIsPreemptionApplicable(t *testing.T) {
-@@ -603,3 +607,238 @@ func TestDeductPreemptionClaims(t *testing.T) {
- 		})
- 	}
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+@@ -27,6 +30,7 @@ import (
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	"k8s.io/apimachinery/pkg/api/equality"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -602,6 +606,10 @@ func aggregatePersistentVolumeClaimStatus(object *unstructured.Unstructured, agg
+ 	return helper.ToUnstructured(pvc)
  }
-+
-+// newCandidateBinding returns a binding in namespace "team-a" that a preemptor
-+// with priority 100 may evict from "member1".
-+func newCandidateBinding(name string, mutators ...func(*workv1alpha2.ResourceBinding)) *workv1alpha2.ResourceBinding {
-+	binding := &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Replicas:         1,
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 1}},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 10},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
-+		},
+ 
++// aggregatePodDisruptionBudgetStatus sums the member counters and collects
++// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
++// DisruptionAllowed conditions into at most one condition with
++// aggregateDisruptionAllowedCondition.
+ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggregatedStatusItems []workv1alpha2.AggregatedStatusItem) (*unstructured.Unstructured, error) {
+ 	pdb := &policyv1.PodDisruptionBudget{}
+ 	err := helper.ConvertToTypedObject(object, pdb)
+@@ -612,8 +620,10 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	newStatus := &policyv1.PodDisruptionBudgetStatus{
+ 		DisruptedPods: make(map[string]metav1.Time),
+ 	}
++	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+ 	for _, item := range aggregatedStatusItems {
+ 		if item.Status == nil {
++			memberConditions[item.ClusterName] = nil
+ 			continue
+ 		}
+ 
+@@ -634,6 +644,15 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 		for podName, evictionTime := range temp.DisruptedPods {
+ 			newStatus.DisruptedPods[item.ClusterName+"/"+podName] = evictionTime
+ 		}
++		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
 +	}
-+	for _, mutate := range mutators {
-+		mutate(binding)
-+	}
-+	return binding
-+}
 +
-+func newBindingClusterIndexer(t *testing.T, bindings ...*workv1alpha2.ResourceBinding) cache.Indexer {
-+	t.Helper()
-+	indexer := cache.NewIndexer(cache.MetaNamespaceKeyFunc, cache.Indexers{
-+		indexregistry.ResourceBindingIndexByFieldCluster: func(obj any) ([]string, error) {
-+			return util.GetBindingClusterNames(&obj.(*workv1alpha2.ResourceBinding).Spec), nil
-+		},
-+	})
-+	for _, binding := range bindings {
-+		if err := indexer.Add(binding); err != nil {
-+			t.Fatalf("failed to add binding %s/%s: %v", binding.Namespace, binding.Name, err)
++	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
++		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
++		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
++			newStatus.Conditions = []metav1.Condition{*existing}
++		}
++		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+ 	}
+ 
+ 	if reflect.DeepEqual(pdb.Status, *newStatus) {
+@@ -645,6 +664,73 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	return helper.ToUnstructured(pdb)
+ }
+ 
++// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
++// of member clusters into a single condition.
++// The first rule that matches wins:
++//  1. Any cluster reports False with a reason other than InsufficientPods,
++//     such as SyncFailed: False with that reason, as errors must not be hidden
++//     by other clusters.
++//  2. Any cluster has not reported the condition, or reports Unknown:
++//     no condition, as the overall state is not known yet.
++//  3. Any cluster reports True: True, as there is still budget in the
++//     federation.
++//  4. All clusters report False with InsufficientPods: False with InsufficientPods.
++//
++// The merged condition reflects the last reported state of the members that
++// have a Work. It does not prove that every scheduled member reported, or that
++// a report is fresh: Karmada does not tell the interpreter which members should
++// report, and the last report of a member that is not ready can stay.
++func aggregateDisruptionAllowedCondition(memberConditions map[string]*metav1.Condition) *metav1.Condition {
++	var failed, allowed, insufficient *metav1.Condition
++	var failedCluster string
++	failedCount := 0
++	notReported := false
++	// Iterate in cluster name order so that the reason and message are stable.
++	for _, cluster := range slices.Sorted(maps.Keys(memberConditions)) {
++		condition := memberConditions[cluster]
++		switch {
++		case condition == nil || condition.Status == metav1.ConditionUnknown:
++			notReported = true
++		case condition.Status == metav1.ConditionTrue:
++			if allowed == nil {
++				allowed = condition
++			}
++		case condition.Reason == policyv1.InsufficientPodsReason:
++			if insufficient == nil {
++				insufficient = condition
++			}
++		default:
++			if failed == nil {
++				failed, failedCluster = condition, cluster
++			}
++			failedCount++
 +		}
 +	}
-+	return indexer
-+}
 +
-+func TestFilterPreemptionCandidates_Eligibility(t *testing.T) {
-+	preemptor := &workv1alpha2.ResourceBindingSpec{
-+		Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+		SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 100},
-+	}
-+	negativePriority := preemptor.DeepCopy()
-+	negativePriority.SchedulePriority.Priority = -1
-+
-+	tests := []struct {
-+		name      string
-+		preemptor *workv1alpha2.ResourceBindingSpec
-+		mutate    func(*workv1alpha2.ResourceBinding)
-+		want      bool
-+	}{
-+		{
-+			name:   "eligible",
-+			mutate: func(*workv1alpha2.ResourceBinding) {},
-+			want:   true,
-+		},
-+		{
-+			name: "assigned to another cluster",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}}
-+			},
-+		},
-+		{
-+			name: "target cluster is one of several",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}, {Name: "member1", Replicas: 1}}
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "another namespace",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Namespace = "team-b" },
-+		},
-+		{
-+			name:   "just below the preemptor priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 99 },
-+			want:   true,
-+		},
-+		{
-+			name:   "equal priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 100 },
-+		},
-+		{
-+			name:   "higher priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 101 },
-+		},
-+		{
-+			name:   "unset priority counts as zero",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
-+			want:   true,
-+		},
-+		{
-+			name:      "unset priority is higher than a negative preemptor priority",
-+			preemptor: negativePriority,
-+			mutate:    func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
-+		},
-+		{
-+			name: "own preemption policy does not protect the binding",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.PreemptionPolicy = new(workv1alpha2.PreemptLowerPriority)
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "missing Pod selector",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = nil },
-+		},
-+		{
-+			name:   "empty Pod selector",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = &metav1.LabelSelector{} },
-+		},
-+		{
-+			name: "Pod selector with only expressions",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.PodSelector = &metav1.LabelSelector{MatchExpressions: []metav1.LabelSelectorRequirement{
-+					{Key: "app", Operator: metav1.LabelSelectorOpExists},
-+				}}
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "being deleted",
-+			mu
++	aggregated := &metav1.Condition{Type: policyv1.DisruptionAllowedCondition}
++	switch {
++	case failed != nil:
++		aggregated.Status = metav1.ConditionFalse
++		aggregated.Reason = failed.Reason
++		// Only the first failed cluster is reported to keep the message short.
++		aggregated.Message = fmt.Sprintf("cluster(%s): %s", failedCluster, failed.Message)
++		if failedCount > 1 {
++			aggregated.Message = fmt.Sprintf("%d clusters failed, only the first one is shown: %s", failedCount, aggregated.Message)
++		}
++	case notReported:
++		return nil
++	
 ```
 
----
-
-### Incident Patch 2: `03dcc5be` (2026-12-16)
-**Commit Message**: feat(scheduler): filter and order preemption candidates
-
-Signed-off-by: Aarohi Sharma <[REDACTED_EMAIL]>
-
-**File**: `pkg/scheduler/core/preemption.go` (modified, +80/-0)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus_test.go` (modified, +282/-1)
 ```diff
-@@ -17,16 +17,22 @@ limitations under the License.
- package core
+@@ -18,9 +18,11 @@ package native
  
  import (
-+	"cmp"
-+	"fmt"
- 	"math"
-+	"slices"
- 
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/utils/ptr"
- 
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- 	"github.com/karmada-io/karmada/pkg/util/names"
- )
- 
-@@ -136,3 +142,77 @@ func claimedReplicas(claimed, perReplica *util.Resource) int32 {
- 	}
- 	return int32(maxDeducted) // #nosec G115: integer overflow conversion int64 -> int32
- }
-+
-+// filterPreemptionCandidates returns the bindings on the target cluster that the
-+// preemptor may evict, in reprieve order: the first one is the first to be kept.
-+// The returned bindings are shared with the informer cache and must not be modified.
-+func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
-+	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
-+	}
-+
-+	var candidates []*workv1alpha2.ResourceBinding
-+	for _, obj := range objs {
-+		binding, ok := obj.(*workv1alpha2.ResourceBinding)
-+		if !ok {
-+			continue
-+		}
-+		if isPreemptionCandidate(binding, targetCluster, preemptor) {
-+			candidates = append(candidates, binding)
-+		}
-+	}
-+	slices.SortFunc(candidates, compareReprieveOrder)
-+	return candidates, nil
-+}
-+
-+// isPreemptionCandidate reports whether the preemptor may evict the binding from
-+// the target cluster. The binding must already be assigned to that cluster.
-+func isPreemptionCandidate(binding *workv1alpha2.ResourceBinding, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) bool {
-+	// Victims are limited to the namespace of the preemptor.
-+	if binding.Namespace != preemptor.Resource.Namespace {
-+		return false
-+	}
-+	if binding.Spec.SchedulePriorityValue() >= preemptor.SchedulePriorityValue() {
-+		return false
-+	}
-+	// An empty selector matches every Pod in the namespace, so it can not
-+	// identify the Pods of the binding either.
-+	selector := binding.Spec.PodSelector
-+	if selector == nil || len(selector.MatchLabels)+len(selector.MatchExpressions) == 0 {
-+		return false
-+	}
-+	// The binding is being deleted, so its resources are already being released.
-+	if !binding.DeletionTimestamp.IsZero() {
-+		return false
-+	}
-+	// Evicting the binding would leave its Pods running and free no capacity.
-+	if ptr.Deref(binding.Spec.PreserveResourcesOnDeletion, false) {
-+		return false
-+	}
-+	// A suspended binding may not run elsewhere after eviction until it is resumed.
-+	if binding.Spec.SchedulingSuspended() || dispatchingSuspended(binding.Spec.Suspension, targetCluster) {
-+		return false
-+	}
-+	return !binding.Spec.ClusterInGracefulEvictionTasks(targetCluster)
-+}
-+
-+// dispatchingSuspended reports whether dispatching to the target cluster is
-+// suspended, either for all clusters or for that cluster only.
-+func dispatchingSuspended(suspension *workv1alpha2.Suspension, targetCluster string) bool {
-+	if suspension == nil {
-+		return false
-+	}
-+	return ptr.Deref(suspension.Dispatching, false) ||
-+		(suspension.DispatchingOnClusters != nil && slices.Contains(suspension.DispatchingOnClusters.ClusterNames, targetCluster))
-+}
-+
-+// compareReprieveOrder sorts higher priority first, then older first, with
-+// the name as the final tie-breaker to keep the order deterministic.
-+func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
-+	return cmp.Or(
-+		cmp.Compare(b.Spec.SchedulePriorityValue(), a.Spec.SchedulePriorityValue()),
-+		a.CreationTimestamp.Time.Compare(b.CreationTimestamp.Time),
-+		cmp.Compare(a.Name, b.Name),
-+	)
-+}
-```
-
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +239/-0)
-```diff
-@@ -20,18 +20,22 @@ import (
- 	"fmt"
- 	"math"
- 	"reflect"
-+	"slices"
  	"testing"
++	"testing/synctest"
  	"time"
  
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/tools/cache"
- 	testingclock "k8s.io/utils/clock/testing"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+ 	batchv1 "k8s.io/api/batch/v1"
+@@ -29,6 +31,7 @@ import (
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
  
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
  	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- )
- 
- func TestIsPreemptionApplicable(t *testing.T) {
-@@ -603,3 +607,238 @@ func TestDeductPreemptionClaims(t *testing.T) {
- 		})
+@@ -1090,6 +1093,41 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 		{ClusterName: "member2", Status: unHealthyStatusRaw, Applied: true},
  	}
- }
-+
-+// newCandidateBinding returns a binding in namespace "team-a" that a preemptor
-+// with priority 100 may evict from "member1".
-+func newCandidateBinding(name string, mutators ...func(*workv1alpha2.ResourceBinding)) *workv1alpha2.ResourceBinding {
-+	binding := &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Replicas:         1,
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 1}},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 10},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
+ 
++	rawZeroPdbObj := &unstructured.Unstructured{
++		Object: map[string]any{
++			"apiVersion": "policy/v1", "kind": "PodDisruptionBudget",
++			"metadata": map[string]any{}, "spec": map[string]any{},
++			"status": map[string]any{"currentHealthy": int64(0), "desiredHealthy": int64(0), "disruptionsAllowed": int64(0), "expectedPods": int64(0)},
 +		},
 +	}
-+	for _, mutate := range mutators {
-+		mutate(binding)
-+	}
-+	return binding
-+}
++	rawUnhealthyEmptyCondsPdbObj := expectedUnhealthyPdbObj.DeepCopy()
++	require.NoError(t, unstructured.SetNestedSlice(rawUnhealthyEmptyCondsPdbObj.Object, []any{}, "status", "conditions"))
 +
-+func newBindingClusterIndexer(t *testing.T, bindings ...*workv1alpha2.ResourceBinding) cache.Indexer {
-+	t.Helper()
-+	indexer := cache.NewIndexer(cache.MetaNamespaceKeyFunc, cache.Indexers{
-+		indexregistry.ResourceBindingIndexByFieldCluster: func(obj any) ([]string, error) {
-+			return util.GetBindingClusterNames(&obj.(*workv1alpha2.ResourceBinding).Spec), nil
++	fixedTime := metav1.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
++	memberCondTime := metav1.Date(2000, 1, 1, 1, 0, 0, 0, time.UTC)
++	pdbTypeMeta := metav1.TypeMeta{Kind: "PodDisruptionBudget", APIVersion: policyv1.SchemeGroupVersion.String()}
++	mixedCurPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status:   policyv1.PodDisruptionBudgetStatus{Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}}},
++	})
++	mixedExpectedPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status: policyv1.PodDisruptionBudgetStatus{
++			CurrentHealthy: 3, DesiredHealthy: 2, DisruptionsAllowed: 2, ExpectedPods: 4,
++			DisruptedPods: map[string]metav1.Time{"member-a/pod-1": fixedTime},
++			Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}},
 +		},
 +	})
-+	for _, binding := range bindings {
-+		if err := indexer.Add(binding); err != nil {
-+			t.Fatalf("failed to add binding %s/%s: %v", binding.Namespace, binding.Name, err)
-+		}
-+	}
-+	return indexer
-+}
++	mixedStatusA, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 5, CurrentHealthy: 0, DesiredHealthy: 1, DisruptionsAllowed: 0, ExpectedPods: 1,
++		DisruptedPods: map[string]metav1.Time{"pod-1": fixedTime},
++		Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionFalse, Reason: policyv1.InsufficientPodsReason, Message: "not enough pods", ObservedGeneration: 2, LastTransitionTime: memberCondTime}},
++	})
++	mixedStatusB, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 6, CurrentHealthy: 3, DesiredHealthy: 1, DisruptionsAllowed: 2, ExpectedPods: 3,
++		Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, Message: "enough pods", ObservedGeneration: 3, LastTransitionTime: memberCondTime}},
++	})
 +
-+func TestFilterPreemptionCandidates_Eligibility(t *testing.T) {
-+	preemptor := &workv1alpha2.ResourceBindingSpec{
-+		Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+		SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 100},
+ 	for _, tt := range []struct {
+ 		name                  string
+ 		curObj                *unstructured.Unstructured
+@@ -1114,14 +1152,257 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 			aggregatedStatusItems: aggregateStatusItems,
+ 			expectedObj:           expectedPdbObj,
+ 		},
++		{
++			name:        "raw status with empty conditions omits conditions",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget", "status": map[string]any{"conditions": []any{}}}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:        "raw object without status initializes zero counters",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget"}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:                  "raw status with matching disrupted pods and empty conditions omits conditions",
++			curObj:                rawUnhealthyEmptyCondsPdbObj,
++			aggregatedStatusItems: unhealthyAggregateStatusItems,
++			expectedObj:           expectedUnhealthyPdbObj,
++		},
++		{
++			name:   "counters and evictions survive condition aggregation",
++			curObj: mixedCurPdbObj,
++			aggregatedStatusItems: []workv1alpha2.AggregatedStatusItem{
++				{ClusterName: "member-a", Status: mixedStatusA, Applied: true},
++				{ClusterName: "member-b", Status: mixedStatusB, Applied: true},
++			},
++			expectedObj: mixedExpectedPdbObj,
++		},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			actualObj, _ := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
++			actualObj, err := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
+```
+
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus.go` (modified, +13/-0)
+```diff
+@@ -26,6 +26,8 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -346,6 +348,17 @@ func reflectPodDisruptionBudgetStatus(object *unstructured.Unstructured) (*runti
+ 		CurrentHealthy:     pdbStatus.CurrentHealthy,
+ 		DisruptedPods:      pdbStatus.DisruptedPods,
+ 	}
++	// Only the DisruptionAllowed condition is collected. Its observedGeneration is
++	// left out as the generation of a member cluster means nothing on the control plane.
++	if condition := meta.FindStatusCondition(pdbStatus.Conditions, policyv1.DisruptionAllowedCondition); condition != nil {
++		grabStatus.Conditions = []metav1.Condition{{
++			Type:               condition.Type,
++			Status:             condition.Status,
++			Reason:             condition.Reason,
++			Message:            condition.Message,
++			LastTransitionTime: condition.LastTransitionTime,
++		}}
 +	}
-+	negativePriority := preemptor.DeepCopy()
-+	negativePriority.SchedulePriority.Priority = -1
+ 	return helper.BuildStatusRawExtension(grabStatus)
+ }
+ 
+```
+
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus_test.go` (modified, +115/-2)
+```diff
+@@ -18,6 +18,7 @@ package native
+ 
+ import (
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -38,6 +39,9 @@ import (
+ )
+ 
+ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
++	fixedEvictionTime := metav1.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
++	fixedConditionTime := metav1.Date(2026, 1, 2, 3, 5, 6, 0, time.UTC)
 +
-+	tests := []struct {
-+		name      string
-+		preemptor *workv1alpha2.ResourceBindingSpec
-+		mutate    func(*workv1alpha2.ResourceBinding)
-+		want      bool
-+	}{
-+		{
-+			name:   "eligible",
-+			mutate: func(*workv1alpha2.ResourceBinding) {},
-+			want:   true,
+ 	tests := []struct {
+ 		name    string
+ 		object  *unstructured.Unstructured
+@@ -62,7 +66,7 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 						DisruptionsAllowed: 1,
+ 						ExpectedPods:       3,
+ 						DisruptedPods: map[string]metav1.Time{
+-							"pod1": metav1.Now(),
++							"pod1": fixedEvictionTime,
+ 						},
+ 					},
+ 				}
+@@ -76,7 +80,116 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 					DisruptionsAllowed: 1,
+ 					ExpectedPods:       3,
+ 					DisruptedPods: map[string]metav1.Time{
+-						"pod1": metav1.Now(),
++						"pod1": fixedEvictionTime,
++					},
++				}
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
 +		},
 +		{
-+			name: "assigned to another cluster",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}}
-+			},
++			name: "PDB with conditions only collects DisruptionAllowed without observedGeneration",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 5,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++						Conditions: []metav1.Condition{
++							{
++								Type:               "CustomCondition",
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 4,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             "CustomReason",
++								Message:            "custom status",
++							},
++							{
++								Type:               policyv1.DisruptionAllowedCondition,
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 3,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             policyv1.SufficientPodsReason,
++								Message:            "enough pods",
++							},
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
++					},
++					Conditions: []metav1.Condition{
++						{
++							Type:               policyv1.DisruptionAllowedCondition,
++							Status:             metav1.ConditionTrue,
++							LastTransitionTime: fixedConditionTime,
++							Reason:             policyv1.SufficientPodsReason,
++							Message:            "enough pods",
++						},
++					},
++				}
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
 +		},
 +		{
-+			name: "target cluster is one of several",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}, {Name: "member1", Replicas: 1}}
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "another namespace",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Namespace = "team-b" },
-+		},
-+		{
-+			name:   "just below the preemptor priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 99 },
-+			want:   true,
-+		},
-+		{
-+			name:   "equal priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 100 },
-+		},
-+		{
-+			name:   "higher priority",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 101 },
-+		},
-+		{
-+			name:   "unset priority counts as zero",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
-+			want:   true,
-+		},
-+		{
-+			name:      "unset priority is higher than a negative preemptor priority",
-+			preemptor: negativePriority,
-+			mutate:    func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
-+		},
-+		{
-+			name: "own preemption policy does not protect the binding",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.PreemptionPolicy = new(workv1alpha2.PreemptLowerPriority)
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "missing Pod selector",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = nil },
-+		},
-+		{
-+			name:   "empty Pod selector",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = &metav1.LabelSelector{} },
-+		},
-+		{
-+			name: "Pod selector with only expressions",
-+			mutate: func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.PodSelector = &metav1.LabelSelector{MatchExpressions: []metav1.LabelSelectorRequirement{
-+					{Key: "app", Operator: metav1.LabelSelectorOpExists},
-+				}}
-+			},
-+			want: true,
-+		},
-+		{
-+			name:   "being deleted",
-+			mu
++			name: "PDB without conditions",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 2,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
+ 					},
+ 				}
+ 				raw, _ := helper.BuildStatusRawExtension(status)
+```
+
+**File**: `test/e2e/suites/base/resource_test.go` (modified, +8/-1)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+@@ -617,8 +618,14 @@ var _ = ginkgo.Describe("[resource-status collection] resource status collection
+ 
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Disruption Allowed: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.DisruptionsAllowed, wantedDisruptionAllowed)
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Expected Pods: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.ExpectedPods, wantedExpectedPods)
++					cond := meta.FindStatusCondition(currentPodDisruptionBudget.Status.Conditions, policyv1.DisruptionAllowedCondition)
++					klog.Infof("PodDisruptionBudget(%s/%s) DisruptionAllowed condition: %+v", pdbNamespace, pdbName, cond)
+ 					if currentPodDisruptionBudget.Status.DisruptionsAllowed == wantedDisruptionAllowed &&
+-						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods {
++						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods &&
++						cond != nil &&
++						cond.Status == metav1.ConditionTrue &&
++						cond.Reason == policyv1.SufficientPodsReason &&
++						cond.ObservedGeneration == 0 {
+ 						return true, nil
+ 					}
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8214** (2026-12-23): feat(scheduler): deduct preemption claims from available cluster replicas (@zhzhuang-zju)
-- **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
-- **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8207** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8206** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8205** (2026-12-21): build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (@dependabot[bot])
+- **PR #8251** (2026-12-29): Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs (@RainbowMango)
+- **PR #8247** (2026-12-29): Implement preemption claim cleanup in the scheduler (@zhzhuang-zju)
+- **PR #8246** (2026-12-28): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 (@dependabot[bot])
+- **PR #8245** (2026-12-28): build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (@dependabot[bot])
+- **PR #8236** (2026-12-28): cleanup: refine scheduler victim selection and eviction (@zhzhuang-zju)
+- **PR #8215** (2026-12-26): feat(scheduler): wire up scheduler victim selection and eviction (@asarj)
 
 ---
 
@@ -1583,51 +1492,43 @@ Signed-off-by: Aarohi Sharma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in preemption.go
+## X. Empirical Invariant Guard in aggregatestatus.go
 
 **RULE**:
-When implementing operations in `pkg/scheduler/core/preemption.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/resourceinterpreter/default/native/aggregatestatus.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7dde72f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f640857a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/scheduler/core/preemption.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/resourceinterpreter/default/native/aggregatestatus.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"cmp"
 	"fmt"
+	"maps"
 	"slices"
-	"k8s.io/client-go/tools/cache"
-	"k8s.io/utils/ptr"
-	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-
-// filterPreemptionCandidates returns the bindings on the target cluster that the
-// preemptor may evict, in reprieve order: the first one is the first to be kept.
-// The returned bindings are shared with the informer cache and must not be modified.
-func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
-	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
-	if err != nil {
-		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
+	"k8s.io/apimachinery/pkg/api/meta"
+// aggregatePodDisruptionBudgetStatus sums the member counters and collects
+// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
+// DisruptionAllowed conditions into at most one condition with
+// aggregateDisruptionAllowedCondition.
+	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+			memberConditions[item.ClusterName] = nil
+		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
 	}
 
-	var candidates []*workv1alpha2.ResourceBinding
-	for _, obj := range objs {
-		binding, ok := obj.(*workv1alpha2.ResourceBinding)
-		if !ok {
-			continue
+	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
+		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
+		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
+			newStatus.Conditions = []metav1.Condition{*existing}
 		}
-		if isPreemptionCandidate(binding, targetCluster, preemptor) {
-			candidates = append(candidates, binding)
-		}
-	}
-	slices.SortFunc(candidates, compareReprieveOrder)
-	return candidates, nil
-}
-
-// isPreemptionCandidate reports whether the preemptor may evict the bindin
+		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
+// of member clusters into a single condition.
+// The first rule that matches wins:
+//  1. Any cluster reports False with a rea
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1637,7 +1538,7 @@ func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster stri
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7dde72f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f640857a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

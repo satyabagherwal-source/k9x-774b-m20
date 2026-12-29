@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T05:31:26.344Z",
+  "timestamp": "2026-12-29T15:30:15.745Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T05:31:26.344Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T15:30:15.745Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `edbde32c`  
+> **Source Version**: `5eab39cf`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T05:31:19.632Z  
+> **Timestamp**: 2026-12-29T15:30:06.299Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:31:19.627Z  
+> **Harvest Timestamp**: 2026-12-29T15:30:06.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17001 stars
+- **Stars / Engagement**: 17023 stars
 
 ---
 
@@ -1737,11 +1737,11 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #14184** (2026-12-18): **ref2vec-centroid: vector isn't updated when references are added in a batch**
+  *Symptoms*: ### How to reproduce this bug?  1. Start Weaviate:  ```bash docker run -d --name weaviate-repro -p 8080:8080 -p 50051:50051 \   -e AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true \   -e PERSISTENCE_DATA_PATH=/var/lib/weaviate \   -e CLUSTER_HOSTNAME=node1 \   -e ENABLE_MODULES=ref2vec-centroid \   cr.weaviate.io/semitechnologies/weaviate:1.41.0 ```  2. Save this as `ref2vec.py`:  ```python import time  import weaviate from weaviate.classes.config import Configure, ReferenceProperty from weaviate.classes.data import DataReference  with weaviate.connect_to_local() as client:     client.collections.delete(["Viewer", "Video"])     videos = client.collections.create("Video", vector_config=Configure.Vectors.self_provided())     viewers = client.collections.create(         "Viewer",         references=[ReferenceProperty(name="watched", target_collection="Video")],         vectorizer_config=Configure.Vectorizer.ref2vec_centroid(reference_properties=["watched"]),     )     a = videos.data.insert({}, vector=[1.0, 0.0])     b = videos.data.insert({}, vector=[0.0, 1.0])      def show(label, viewer):         time.sleep(1)         o = viewers.query.fetch_object_by_id(viewer, include_vector=True, return_references=weaviate.classes.query.QueryReference(link_on="watched"))         print(f"{label}: {len(o.references['watched'].objects)} references, vector {o.vector}")      viewer = viewers.data.insert({}, references={"watched": [a, b]})     show("insert with references", viewer)      viewer = vie
+
 - **Issue #14114** (2026-12-01): **`sum(vector)` accumulates in float32 and silently loses small addends, while `avg(vector)` (float8 state) is correct on the same input**
   *Symptoms*: ### How to reproduce this bug?  ```sql WITH rows AS (     SELECT '[100000000]'::vector AS v     UNION ALL     SELECT '[1]'::vector FROM generate_series(1, 100) ) SELECT sum(v)::text AS sum_result,        (avg(v) * '[101]'::vector)::text AS avg_times_101 FROM rows; ```  Actual (pgvector 0.8.7, sequential scan):  | sum_result | avg_times_101 | |---|---| | `[1e+08]` | `[1.00000096e+08]` |  The true sum is `100000100`. **Every one of the 100 addends of magnitude 1 vanished** from `sum`, while `avg` (×101) is correct to float4 precision. A second shape shows the absorption threshold: with a running total of `16777216 = 2^24`, ten addends of `0.5` are lost entirely:  ```sql WITH rows AS (     SELECT '[16777216]'::vector AS v     UNION ALL     SELECT '[0.5]'::vector FROM generate_series(1, 10) ) SELECT sum(v)::text AS sum_result,        (avg(v) * '[11]'::vector)::text AS avg_times_11 FROM rows; -- sum = [1.6777216e+07], true value 16777221; avg * 11 = [16777220] (correct to float4) ```  The two aggregates disagree because they accumulate at different precisions on the same data — one of them must be wrong, and it is `sum`.  ### What is the expected behavior?  `sum` over vectors should not silently drop input rows. Either accumulate in `float8[]` (like `vector_accum` already does for `avg`, and like `halfvec_accum` does for `avg(halfvec)`), or document the float32 absorption behavior explicitly. At minimum, `sum` and `avg * n` should not contradict each other on data where the differ
-
-- **Issue #14100** (2026-11-30): **GraphQL nearObject: a beacon that names an alias returns "not found"**
-  *Symptoms*: ### How to reproduce this bug?  1. Create a collection `Books` (vectorizer `none`) and add an object with a vector, for example with id `11111111-0000-0000-0000-000000000001`. 2. Create an alias `BooksAlias` that points at `Books`. 3. Run a GraphQL `nearObject` search whose beacon names the alias:  ```graphql {   Get {     Books(       nearObject: { beacon: "weaviate://localhost/BooksAlias/11111111-0000-0000-0000-000000000001" }       limit: 5     ) {       _additional { id }     }   } } ```  The same happens when the searched collection is also addressed through the alias (`Get { BooksAlias(nearObject: {beacon: ".../BooksAlias/<id>"}) }`), with `Aggregate`, and with `Explore`.  ### What is the expected behavior?  The beacon resolves through the alias and the search returns results, the same as with a beacon that names the collection directly (`weaviate://localhost/Books/<id>`). Aliases are accepted in place of the collection name elsewhere in the same request, for example `Get { BooksAlias(nearObject: {id: "<id>"}) }` works.  ### What is the actual behavior?  The request fails with a "not found" error although the object exists, also for an admin user:  ``` explorer: get class: concurrentTargetVectorSearch: explorer: get class: vectorize search vector: nearObject params: nearObject search-object with id 11111111-0000-0000-0000-000000000001 not found ```  With `Explore`:  ``` vectorize params: nearObject params: nearObject search-object with id 22222222-0000-0000-0000-0000000
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1758,1064 +1758,667 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6196944d` (2026-12-17)
-**Commit Message**: Merge pull request #14168 from weaviate/fix/security-anonymous-cors
+### Incident Patch 1: `eb904a14` (2026-12-29)
+**Commit Message**: Merge pull request #14486 from weaviate/fix_broken_tests
 
-fix: Verify request Host and tighten CORS policy for anonymous access
+Run SQ in the restart tests and kill the node in the crash recovery test
 
-**File**: `adapters/handlers/grpc/grpcweb/deadline_test.go` (modified, +6/-1)
+**File**: `test/acceptance/compaction/crash_recovery_test.go` (modified, +3/-2)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"testing"
- 	"time"
+@@ -106,8 +106,9 @@ func TestAsyncDeletion_CrashRecovery(t *testing.T) {
+ 	assert.Greater(t, deletemeCount, 0,
+ 		"expected .deleteme files to accumulate while a consistent view is held")
  
-+	"github.com/sirupsen/logrus/hooks/test"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
-@@ -79,13 +80,17 @@ func TestGrpcWebQueryDeadline(t *testing.T) {
- 		{name: "aggregate without a write timeout", method: pb.Weaviate_Aggregate_FullMethodName},
- 	}
+-	// Simulate a crash: stop the container abruptly (no graceful shutdown).
+-	require.NoError(t, compose.StopAt(ctx, 0, nil))
++	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
++	zero := time.Duration(0)
++	require.NoError(t, compose.StopAt(ctx, 0, &zero))
  
-+	logger, _ := test.NewNullLogger()
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
- 			svc := &deadlineRecorder{}
- 			grpcServer := grpc.NewServer()
- 			pb.RegisterWeaviateServer(grpcServer, svc)
- 			handler, err := NewHandler(grpcServer, &state.State{
--				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
-+				Logger: logger,
-+				ServerConfig: &config.WeaviateConfig{Config: config.Config{
-+					AllowHosts: "*",
-+				}},
- 			}, &Tracker{})
+ 	// Restart: StartAt blocks until /v1/.well-known/ready responds 200.
+ 	require.NoError(t, compose.StartAt(ctx, 0))
+```
+
+**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_test_data.go` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ func pq(trainingLimit int) map[string]interface{} {
+ 
+ func sq(trainingLimit int) map[string]interface{} {
+ 	return map[string]interface{}{
+-		"pq": map[string]interface{}{
++		"sq": map[string]interface{}{
+ 			"enabled":       true,
+ 			"trainingLimit": trainingLimit,
+ 			"cache":         true,
+```
+
+**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_vector_index_restart.go` (modified, +9/-0)
+```diff
+@@ -267,6 +267,15 @@ func testCompresseVectorTypesRestart(compose *docker.DockerCompose) func(t *test
+ 			err = client.Schema().ClassUpdater().WithClass(class).Do(ctx)
  			require.NoError(t, err)
+ 			time.Sleep(1 * time.Second)
++
++			// PQ creates the same vectors_compressed folder, so only the stored config shows that SQ is on.
++			updated, err := client.Schema().ClassGetter().WithClassName(className).Do(ctx)
++			require.NoError(t, err)
++			indexConfig, ok := updated.VectorConfig["hnsw_sq"].VectorIndexConfig.(map[string]any)
++			require.True(t, ok)
++			sqConfig, ok := indexConfig["sq"].(map[string]any)
++			require.True(t, ok)
++			require.Equal(t, true, sqConfig["enabled"])
+ 		})
  
-```
-
-**File**: `adapters/handlers/grpc/grpcweb/server.go` (modified, +39/-36)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"github.com/rs/cors"
- 	"google.golang.org/grpc"
- 
-+	"github.com/weaviate/weaviate/adapters/handlers/internal"
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
- 	pb "github.com/weaviate/weaviate/grpc/generated/protocol/v1"
- 	"github.com/weaviate/weaviate/usecases/config"
-@@ -39,13 +40,17 @@ import (
- // layer, so the 503 it returns while draining carries CORS headers. A query is
- // bounded by the server's write timeout; see withQueryDeadline.
- func NewHandler(grpcServer *grpc.Server, state *state.State, tracker *Tracker) (http.Handler, error) {
--	opts := []vanguard.ServiceOption{}
--	opts = append(opts, vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)))
--	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(opts...))
-+	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(
-+		vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)),
-+	))
- 	if err != nil {
- 		return nil, fmt.Errorf("build grpc-web transcoder: %w", err)
- 	}
--	return cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(tracker.wrap(withQueryDeadline(transcoder))), nil
-+	handler := withQueryDeadline(transcoder)
-+	handler = tracker.handler(handler)
-+	handler = cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(handler)
-+	handler = internal.VerifyHost(handler, state)
-+	return handler, nil
- }
- 
- // withQueryDeadline bounds a Search or Aggregate request by the write timeout
-@@ -71,28 +76,40 @@ func isQueryMethod(urlPath string) bool {
- 	return urlPath == pb.Weaviate_Search_FullMethodName || urlPath == pb.Weaviate_Aggregate_FullMethodName
- }
- 
-+var (
-+	// grpc-web/Connect protocol headers not present in the general REST
-+	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients.
-+	allowedHeaders = []string{
-+		"X-Grpc-Web",
-+		"X-User-Agent",
-+		"Grpc-Timeout",
-+		"Connect-Protocol-Version",
-+		"Connect-Timeout-Ms",
-+		"X-Weaviate-Client",
-+	}
-+	exposedHeaders = []string{
-+		"Grpc-Status",
-+		"Grpc-Message",
-+		"Grpc-Status-Details-Bin",
-+	}
-+)
-+
- // corsOptions builds the CORS config for the grpc-web handler: the
- // operator-configured allowlists plus the grpc-web protocol headers browsers
- // send, with the gRPC trailers exposed so the browser can read the RPC status.
- func corsOptions(cfg config.CORS) cors.Options {
--	// grpc-web/Connect protocol headers not present in the general REST
--	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients
--	headers := append([]string{
--		"X-Grpc-Web", "X-User-Agent", "Grpc-Timeout",
--		"Connect-Protocol-Version", "Connect-Timeout-Ms",
--		"X-Weaviate-Client",
--	}, splitTrim(cfg.AllowHeaders)...)
--	return cors.Options{
--		AllowedOrigins: splitTrim(cfg.AllowOrigin),
--		AllowedMethods: []string{http.MethodPost}, // grpc-web is POST-only
--		AllowedHeaders: headers,
--		ExposedHeaders: []string{"Grpc-Status", "Grpc-Message", "Grpc-Status-Details-Bin"},
--		// No CORS credentials mode: Weaviate auth is a bearer token in the
--		// Authorization header (not cookies), so it buys nothing, and
--		// Allow-Credentials:true with a wildcard Allow-Origin is a combo
--		// browsers reject. Matches the REST handler's posture.
--		AllowCredentials: false,
--	}
-+	opt := cfg.Options()
-+	opt.AllowedMethods = []string{http.MethodPost} // grpc-web has only POST
-+	opt.AllowedHeaders = append(opt.AllowedHeaders, allowedHeaders...)
-+	opt.ExposedHeaders = append([]string(nil), exposedHeaders...)
-+
-+	// No CORS credentials mode: Weaviate auth is a bearer token in the
-+	// Authorization header (not cookies), so it buys nothing, and
-+	// Allow-Credentials:true with a wildcard Allow-Origin is a combo
-+	// browsers reject. Matches the REST handler's posture.
-+	opt.AllowCredentials = false
-+
-+	return opt
- }
- 
- func msgBufferLimit(maxMsgSize int) uint32 {
-@@ -102,20 +119,6 @@ func msgBufferLimit(maxMsgSize int) uint32 {
- 	return uint32(maxMsgSize)
- }
- 
--// splitTrim splits a comma-separated config value and trims each element.
--// The trim is critical: DefaultCORSAllowHeaders is ", "-separated and
--// rs/cors matches header names verbatim, so a leading space on " Authorization"
--// would silently fail the browser's preflight and block authenticated requests.
--func splitTrim(s string) []string {
--	var out []string
--	for _, p := range strings.Split(s, ",") {
--		if p = strings.TrimSpace(p); p != "" {
--			out = append(out, p)
--		}
--	}
--	return out
--}
--
- // Mount routes requests under prefix to grpcWeb (with prefix stripped, so the
- // transcoder sees the canonical /<pkg>.<Service>/<Method> path) and everything
- // else to next. The grpc-web branch deliberately sits outside the REST
-```
-
-**File**: `adapters/handlers/grpc/grpcweb/server_test.go` (modified, +0/-67)
-```diff
-@@ -16,78 +16,11 @@ import (
- 	"net/http/httptest"
- 	"testing"
- 
--	"github.com/rs/cors"
- 	"github.com/stretchr/testify/require"
- 
--	"github.com/weaviate/weaviate/usecases/config"
- 	"github.com/weaviate/weaviate/usecases/config/runtime"
- )
- 
--// TestCORSPreflightAllowsConfiguredHeaders pins the trim bug across several
--// CORS_ALLOW_HEADERS separator styles: an untrimmed split leaves " Authorization"
--// for the default ", "-separated value, which rs/cors rejects, blocking
--// authenticated browser grpc-web requests. Every shape must allow Authorization
--// (and the grpc-web protocol headers) regardless of separator whitespace.
--func TestCORSPreflightAllowsConfiguredHeaders(t *testing.T) {
--	shapes := []struct {
--		name         string
--		allowHeaders string
--	}{
--		{`default ", "-separated`, config.DefaultCORSAllowHeaders},
--		{"comma-only, no spaces", "Content-Type,Authorization"},
--		{"irregular whitespace", "Content-Type ,  Authorization ,Batch"},
--	}
--	// Allowed in every shape: Content-Type/Authorization are present in all the
--	// configured values above, and X-Grpc-Web is always appended by corsOptions.
--	requestHeaderCases := []string{
--		"authorization", // the header the bug silently dropped
--		"content-type",
--		// grpc-web protocol + Weaviate client headers an unmodified browser
--		// client sends; appended by corsOptions, not part of CORS_ALLOW_HEADERS.
--		"x-grpc-web",
--		"x-user-agent",
--		"grpc-timeout",
--		"x-weaviate-client",
--		// Connect protocol headers a connect-es JSON client sends: the version
--		// header is mandatory for the JSON path (vanguard classifies a bare JSON
--		// POST as REST without it), so a preflight rejecting it blocks every
--		// Connect-JSON browser call; the timeout header accompanies it whenever
--		// the client sets a deadline.
--		"connect-protocol-version",
--		"connect-timeout-ms",
--		"authorization,content-type",
--		// the full unmodified-client preflight, all at once.
--		"authorization,content-type,x-user-agent,grpc-timeout,x-weaviate-client",
--		// the full Connect-JSON browser preflight, all at once.
--		"authorization,content-type,connect-protocol-version,connect-timeout-ms",
--	}
--	for _, sh := range shapes {
--		t.Run(sh.name, func(t *testing.T) {
--			handler := cors.New(corsOptions(config.CORS{
--				AllowOrigin:  config.DefaultCORSAllowOrigin,
--				AllowMethods: config.DefaultCORSAllowMethods,
--				AllowHeaders: sh.allowHeaders,
--			})).Handler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
--			for _, reqHeaders := range requestHeaderCases {
--				t.Run(reqHeaders, func(t *testing.T) {
--					req := httptest.NewRequest(http.MethodOptions, "/v1/grpc-web/weaviate.v1.Weaviate/Search", nil)
--					req.Header.Set("Origin", "http://localhost:3000")
--					req.Header.Set("Access-Control-Request-Method", http.MethodPost)
--					req.Header.Set("Access-Control-Request-Headers", reqHeaders)
--					rec := httptest.NewRecorder()
--					handler.ServeHTTP(rec, req)
--
--					// rs/cors signals "allowed" by echoing Access-Control-Allow-Origin;
--					// a rejected preflight omits it entirely.
--					require.NotEmpty(t, rec.Header().Get("Access-Control-Allow-Origin"),
--						"preflight for %q rejected (ACAH=%q)", reqHeaders,
--						rec.Header().Get("Access-Control-Allow-Headers"))
--				})
--			}
--		})
--	}
--}
--
- func TestMount(t *testing.T) {
- 	const prefix = "/v1/grpc-web"
- 	tests := []struct {
-```
-
-**File**: `adapters/handlers/grpc/grpcweb/tracker.go` (modified, +2/-2)
-```diff
-@@ -29,8 +29,8 @@ type Tracker struct {
- 	zero chan struct{}
- }
- 
--// wrap serves h while not draining and refuses with 503 once Drain has started.
--func (t *Tracker) wrap(h http.Handler) http.Handler {
-+// handler returns a tracker refuses requests with HTTP 503 once Drain has started.
-+func (t *Tracker) handler(h http.Handler) http.Handler {
- 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
- 		if !t.enter() {
- 			http.Error(w, "server is shutting down", http.StatusServiceUnavailable)
-```
-
-**File**: `adapters/handlers/grpc/grpcweb/tracker_test.go` (modified, +6/-2)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"testing"
- 	"time"
- 
-+	"github.com/sirupsen/logrus/hooks/test"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
- 
-@@ -26,6 +27,7 @@ import (
- )
- 
- func TestTracker(t *testing.T) {
-+	logger, _ := test.NewNullLogger()
- 	tests := []struct {
- 		name     string
- 		inFlight int  // requests held inside the wrapped handler when Drain starts
-@@ -44,7 +46,7 @@ func TestTracker(t *testing.T) {
- 			var tracker Tracker
- 			entered := make(chan struct{}, tt.inFlight)
- 			release := make(chan struct{})
--			handler := tracker.wrap(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+			handler := tracker.handler(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
- 				entered <- struct{}{}
- 				<-release
- 				w.WriteHeader(http.StatusOK)
-@@ -117,12 +119,14 @@ func TestTracker(t *testing.T) {
- 		var tracker Tracker
- 		require.True(t, tracker.Drain(nil))
- 		handler, err := NewHandler(grpc.NewServer(), &state.State{
-+			Logger: logger,
- 			ServerConfig: &config.WeaviateConfig{Config: config.Config{
- 				CORS: config.CORS{
--					AllowOrigin:  config.DefaultCORSAllowOrigin,
-+					AllowOrigins: config.DefaultCORSAllowOrigin,
- 					AllowMethods: config.DefaultCORSAllowMethods,
- 					AllowHeaders: config.DefaultCORSAllowHeaders,
- 				},
-+				AllowHosts: "*",
- 			}},
- 		}, &tracker)
- 		require.NoError(t, err)
-```
-
-**File**: `adapters/handlers/internal/http_middleware.go` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
-+
-+package internal
-+
-+import (
-+	"encoding/json"
-+	"net"
-+	"net/http"
-+	"strings"
-+
-+	"github.com/sirupsen/logrus"
-+	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-+	"github.com/weaviate/weaviate/entities/models"
-+)
-+
-+// VerityHost returns a handler that checks that the Host header matches
-+// the server's host, or one of the allowed hosts. Requests with invalid
-+// Host are rejected with HTTP 400 Bad Request.
-+func VerifyHost(next http.Handler, appState *state.State) http.Handler {
-+	var allowAll bool
-+	var allowHosts []string
-+	var allowSuffix []string
-+	for _, v := range strings.Split(appState.ServerConfig.Config.AllowHosts, ",") {
-+		h := strings.ToLower(strings.TrimSpace(v))
-+		if h == "*" {
-+			allowAll = true
-+			allowHosts = nil
-+			allowSuffix = nil
-+			break
-+		} else if strings.HasPrefix(h, "*.") && strings.Count(h, "*") == 1 {
-+			allowSuffix = append(allowSuffix, h[1:])
-+		} else if strings.Contains(h, "*") {
-+			appState.Logger.
-+				WithField("pattern", h).
-+				Warn(`ALLOW_HOSTS: pattern ignored, only a leading "*." is supported`)
-+		} else if h != "" {
-+			allowHosts = append(allowHosts, h)
-+		}
-+	}
-+
-+	brackets := strings.NewReplacer("[", "", "]", "")
-+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		reqHost := brackets.Replace(r.Host)
-+		if h, _, err := net.SplitHostPort(r.Host); err == nil {
-+			reqHost = h
-+		}
-+		reqHost = strings.ToLower(reqHost)
-+
-+		// A host whose address is known in advance does not need public DNS resolution
-+		// and, as such, cannot be used in a DNS rebinding attack. An IP address and hosts
-+		// on TLDs reserved for private/internal use are safe to accept.
-+		knownHost := net.ParseIP(reqHost) != nil ||
-+			(reqHost != "" && !strings.Contains(reqHost, ".")) ||
-+			strings.HasSuffix(reqHost, ".localhost") ||
-+			strings.HasSuffix(reqHost, ".local") ||
-+			strings.HasSuffix(reqHost, ".internal")
-+
-+		if !allowAll && !knownHost {
-+			var ok bool
-+			for _, h := range allowHosts {
-+				if h == reqHost {
-+					ok = true
-+				}
-+			}
-+			if !ok {
-+				for _, s := range allowSuffix {
-+					if strings.HasSuffix(reqHost, s) {
-+						ok = true
-+					}
-+				}
-+			}
-+			if !ok {
-+				appState.Logger.WithFields(logrus.Fields{
-+					"Host":       r.Host,
-+					"allowAll":   allowAll,
-+					"allowHosts": allowHosts,
-+				}).Warn("request Host header not allowed, env: ALLOW_HOSTS")
-+				herr, _ := json.Marshal(models.ErrorResponse{
-+					Error: []*models.ErrorResponseErrorItems0{
-+						{Message: "invalid host"},
-+					},
-+				})
-+				http.Error(w, string(herr), http.StatusBadRequest)
-+				return
-+			}
-+		}
-+		next.ServeHTTP(w, r)
-+	})
-+}
-```
-
-**File**: `adapters/handlers/internal/http_middleware_test.go` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
-+
-+package internal_test
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/sirupsen/logrus/hooks/test"
-+	"github.com/stretchr/testify/require"
-+	"github.com/weaviate/weaviate/adapters/handlers/internal"
-+	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-+	"github.com/weaviate/weaviate/usecases/config"
-+)
-+
-+func TestVerifyHost(t *testing.T) {
-+	logger, _ := test.NewNullLogger()
-+	for _, tt := range []struct {
-+		name        string
-+		requestHost string // Value of the Host header.
-+		allowHosts  string // AllowHosts config value.
-+		wantCode    int    // Expected status code.
-+	}{
-+		{
-+			name:        "on the local network",
-+			requestHost: "127.0.0.1",
-+			allowHosts:  "localhost,127.0.0.1,::1",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "localhost with port",
-+			requestHost: "127.0.0.1:80",
-+			allowHosts:  "localhost,127.0.0.1,::1",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "allow all",
-+			requestHost: "example.com",
-+			allowHosts:  "*",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "IPv6 address without a port",
-+			requestHost: "[::1]",
-+			allowHosts:  "localhost,127.0.0.1,::1",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "cAsE sEnsiTivitY",
-+			requestHost: "LOCALHOST:8080",
-+			allowHosts:  "localhost,127.0.0.1,::1",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "glob pattern",
-+			requestHost: "app.example.com:80",
-+			allowHosts:  "locahost,*.example.com",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "single-label hostname",
-+			requestHost: "weaviate:80",
-+			allowHosts:  "locahost,127.0.0.1",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "IP address",
-+			requestHost: "105.46.0.13",
-+			allowHosts:  "localhost",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        ".local host",
-+			requestHost: "app.local",
-+			allowHosts:  "foo.bar",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        ".localhost",
-+			requestHost: "app.localhost",
-+			allowHosts:  "foo.bar",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        ".internal host",
-+			requestHost: "app.internal",
-+			allowHosts:  "foo.bar",
-+			wantCode:    http.StatusOK,
-+		},
-+		{
-+			name:        "unknown host",
-+			requestHost: "example.com",
-+			allowHosts:  "foo.bar",
-+			wantCode:    http.StatusBadRequest,
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			handler := internal.VerifyHost(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				if tt.wantCode != http.StatusOK {
-+					require.Failf(t, "request reached the server",
-+						"expected error code %d", tt.wantCode,
-+					)
-+				}
-+			}), &state.State{
-+				Logger: logger,
-+				ServerConfig: &config.WeaviateConfig{
-+					Config: config.Config{
-+						Authentication: config.Authentication{
-+							AnonymousAccess: config.AnonymousAccess{
-+								Enabled: true,
-+							},
-+						},
-+						AllowHosts: tt.allowHosts,
-+					},
-+				},
-+			})
-+
-+			req := httptest.NewRequest(http.MethodGet, "/v1/schema", nil)
-+			req.Host = tt.requestHost
-+
-+			resp := httptest.NewRecorder()
-+			handler.ServeHTTP(resp, req)
-+
-+			require.Equal(t, tt.wantCode, resp.Code, "unexpected status")
-+		})
-+	}
-+}
-```
-
-**File**: `adapters/handlers/rest/configure_server.go` (modified, +3/-0)
-```diff
-@@ -195,6 +195,9 @@ func configureAuthorizer(appState *state.State) error {
- 	} else if appState.ServerConfig.Config.Authorization.AdminList.Enabled {
- 		appState.Authorizer = adminlist.New(appState.ServerConfig.Config.Authorization.AdminList)
- 	} else {
-+		if appState.ServerConfig.Config.Authentication.AnonymousAccess.Enabled {
-+			appState.Logger.Warn("Anonymous access is enabled and no authorization is configured. Server will grant full admin permissions for unauthenticated requests.")
-+		}
- 		appState.Authorizer = &authorization.DummyAuthorizer{}
- 	}
- 
+ 		t.Run("query all target vectors after quantization enabled", func(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `edbde32c` (2026-12-17)
-**Commit Message**: fix(backups): require explicit permissions to back up and restore users and roles (#13342)
+### Incident Patch 2: `6919d92e` (2026-12-29)
+**Commit Message**: fix(db): hard-link the kept merged segment and leave marked files out of copies
 
-* Allow backups without collections:
-- Accept create requests with no collections when selected users or roles remain.
-- Reject create requests whose resolved selection contains no collections, users, or roles.
-- Restore users or roles from backups without collections while preserving the leader node.
-- Reject collection filters and empty restores for backups without collections.
-- Return immediately when `commitAll` receives no participants.
-- Skip collection authorization for empty inputs and preserve denial when nonempty inputs leave no allowed collection.
-- Document the selection and restore rules for backups without collections.
+An inactive backup byte-copied the merged segment into staging while holding
+the shard's backup and create locks, blocking writes, loads and tenant status
+updates for as long as a large segment takes. It is only ever renamed, so
+hard-link it like any other segment.
 
-* Fix unit test of changed behaviour
+Files marked .deleteme are only deleted by a load, so backups, freezes and
+snapshots now leave them out instead of copying dead data.
 
-* Require explicit permissions to back up and restore users and roles:
-- Add `backups/users/<id>` and `backups/roles/<name>` permission resources in the backups domain.
-- Check named users and roles per ID on backup create, and return 403 when one is denied.
-- Narrow an unnamed selection the caller may not export, and record the skip on the descriptor.
-- Require the matching wildcard for each subsystem a restore applies, be
-
-**File**: `adapters/handlers/rest/authz/handlers_authz.go` (modified, +113/-10)
+**File**: `adapters/repos/db/backup.go` (modified, +9/-5)
 ```diff
-@@ -358,6 +358,69 @@ func (h *authZHandlers) authorizeAssignRolePermissions(ctx context.Context, prin
+@@ -28,11 +28,12 @@ import (
+ 	"github.com/pkg/errors"
+ 	"github.com/sirupsen/logrus"
+ 
++	"github.com/weaviate/weaviate/adapters/repos/db/lsmkv"
+ 	"github.com/weaviate/weaviate/adapters/repos/db/shardmeta"
+ 	"github.com/weaviate/weaviate/entities/backup"
+ 	"github.com/weaviate/weaviate/entities/diskio"
+ 	enterrors "github.com/weaviate/weaviate/entities/errors"
+-	"github.com/weaviate/weaviate/entities/lsmkv"
++	entlsmkv "github.com/weaviate/weaviate/entities/lsmkv"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/schema"
+ 	flatent "github.com/weaviate/weaviate/entities/vectorindex/flat"
+@@ -537,7 +538,8 @@ func (i *Index) backupInactiveShardWithHardlinks(name string, sd *backup.ShardDe
+ 	for _, relPath := range files {
+ 		src := filepath.Join(i.Config.RootPath, relPath)
+ 		dst := backup.StagedFilePath(shardStaging, relPath)
+-		if backup.IsImmutableFile(relPath) {
++		// a listed .tmp is a merged segment, which is only ever renamed
++		if backup.IsImmutableFile(relPath) || filepath.Ext(relPath) == tmpExt {
+ 			hardlinks = append(hardlinks, file.HardlinkPair{Src: src, Dst: dst})
+ 			continue
+ 		}
+@@ -884,7 +886,8 @@ func appendFilesBelow(files []string, dir, rootPath string) ([]string, error) {
+ // stable files. Unlike the ACTIVE path, .wal files are included because an INACTIVE
+ // shard's Bucket.Shutdown may have used flushWAL rather than flush, leaving
+ // data only in the WAL, and so is the merged segment of a compaction a crash
+-// interrupted, which the next load adopts.
++// interrupted, which the next load adopts. Files marked for deletion are left
++// out, a load only deletes them.
+ func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
+ 	entries, err := os.ReadDir(lsmDir)
+ 	if err != nil {
+@@ -941,12 +944,13 @@ func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
+ 		for i, be := range bucketEntries {
+ 			names[i] = be.Name()
+ 		}
+-		held := lsmkv.InterruptedCompactions(names)
++		held := entlsmkv.InterruptedCompactions(names)
+ 		for _, be := range bucketEntries {
+ 			if be.IsDir() {
+ 				continue
+ 			}
+-			if filepath.Ext(be.Name()) == tmpExt && !held[be.Name()] {
++			ext := filepath.Ext(be.Name())
++			if ext == lsmkv.DeleteMarkerSuffix || (ext == tmpExt && !held[be.Name()]) {
+ 				continue
+ 			}
+ 			files = append(files, filepath.Join(basePath, be.Name()))
+```
+
+**File**: `adapters/repos/db/backup_test.go` (modified, +6/-1)
+```diff
+@@ -129,7 +129,6 @@ func TestListInactiveLSMFiles(t *testing.T) {
+ 				}
+ 			},
+ 			expected: []string{
+-				"objects/segment-1.db.7.deleteme",
+ 				"objects/segment-1_2.db.tmp",
+ 				"objects/segment-2.db",
+ 			},
+@@ -543,6 +542,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
+ 	bucketDir := filepath.Join(shardDir, "lsm", "objects")
+ 	require.NoError(t, os.MkdirAll(bucketDir, 0o755))
+ 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0001.db"), []byte("seg-data"), 0o644))
++	// Merged segment of an interrupted compaction (immutable), its left segment marked.
++	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002_0003.db.tmp"), []byte("merged"), 0o644))
++	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002.db.7.deleteme"), []byte("left"), 0o644))
+ 	walContent := []byte("original-wal-data")
+ 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-123.wal"), walContent, 0o644))
+ 
+@@ -615,6 +617,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
+ 	segSrc := filepath.Join(bucketDir, "segment-0001.db")
+ 	assert.Equal(t, getIno(segSrc), getIno(staged(segSrc)), "segment should be hard-linked, not copied")
+ 
++	mergedSrc := filepath.Join(bucketDir, "segment-0002_0003.db.tmp")
++	assert.Equal(t, getIno(mergedSrc), getIno(staged(mergedSrc)), "merged segment should be hard-linked, not copied")
++
+ 	condensedSrc := filepath.Join(clDir, "1709203400.condensed")
+ 	assert.Equal(t, getIno(condensedSrc), getIno(staged(condensedSrc)), "condensed commitlog should be hard-linked, not copied")
+ 
+```
+
+**File**: `adapters/repos/db/lsmkv/bucket_snapshot.go` (modified, +3/-2)
+```diff
+@@ -188,7 +188,8 @@ func (b *Bucket) CreateSnapshot(ctx context.Context, snapshotsRoot, name string)
+ // unloaded bucket's interrupted compaction is hard-linked: the snapshot's load
+ // adopts it, as the bucket's own next load would.
+ //
+-// Other temporary (.tmp) files are always skipped, and so is the edit-ops sidecar
++// Other temporary (.tmp) files and files marked for deletion, which a load only
++// deletes, are always skipped, and so is the edit-ops sidecar
+ // (segment_edit_ops.db.bolt): it is a live, mutating bolt file — hard-linking
+ // it shares the inode with every later mutation, and even a copy could pair a
+ // stale pending set with these segments. With recovery now trusting the
+@@ -224,7 +225,7 @@ func snapshotBucketFiles(srcDir, dstDir string, fromDisk bool) error {
+ 		}
+ 
+ 		ext := filepath.Ext(entry.Name())
+-		if ext == ".tmp" && (!fromDisk || !held[entry.Name()]) {
++		if ext == DeleteMarkerSuffix || (ext == ".tmp" && (!fromDisk || !held[entry.Name()])) {
+ 			continue
+ 		}
+ 		if ext == ".wal" && !fromDisk {
+```
+
+**File**: `adapters/repos/db/lsmkv/bucket_snapshot_test.go` (modified, +3/-0)
+```diff
+@@ -524,6 +524,9 @@ func TestSnapshotFromDisk_KeepsAnInterruptedCompaction(t *testing.T) {
+ 
+ 	snapshotDir, err := SnapshotBucketFromDisk(bucketDir, t.TempDir(), "interrupted-compaction")
+ 	require.NoError(t, err)
++	marked, err := filepath.Glob(filepath.Join(snapshotDir, "*"+DeleteMarkerSuffix))
++	require.NoError(t, err)
++	require.Empty(t, marked)
+ 	snapshot, err := NewSnapshotBucket(ctx, snapshotDir, testLogger(), WithStrategy(StrategyReplace))
+ 	require.NoError(t, err)
+ 	defer snapshot.Shutdown(ctx)
+```
+
+**File**: `modules/offload-s3/module.go` (modified, +3/-1)
+```diff
+@@ -378,7 +378,8 @@ func (m *Module) uploadCommands(localPath, className, shardName, nodeName string
+ // .tmp scratch a shard keeps when it is frozen without ever being loaded.
+ // lsmkv.Bucket.listFiles and listInactiveLSMFiles already skip those; this
+ // path builds an argv instead of walking the tree, so it needs its own rule.
+-// uploadCommands adds the one .tmp a load needs.
++// uploadCommands adds the one .tmp a load needs. .deleteme files stay out, a
++// load only deletes them.
+ // .wal stays in, the shard needs it to recover on the next reactivation.
+ // hashtree_uuid/ stays out like it does for backups: a downloaded .ht would be
+ // trusted verbatim on load and mask a partial download from replication.
+@@ -388,6 +389,7 @@ func (m *Module) uploadArgs(localPath, className, shardName, nodeName string) []
+ 		"cp",
+ 		fmt.Sprintf("--concurrency=%s", fmt.Sprintf("%d", m.Concurrency)),
+ 		"--exclude=*.tmp",
++		"--exclude=*.deleteme",
+ 		"--exclude=hashtree_uuid/*",
+ 		fmt.Sprintf("%s/*", localPath),
+ 		fmt.Sprintf("s3://%s/%s/%s/%s/", m.Bucket, strings.ToLower(className), shardName, nodeName),
+```
+
+**File**: `modules/offload-s3/module_test.go` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ func TestUploadArgs_SkipsScratchFiles(t *testing.T) {
+ 		"cp",
+ 		"--concurrency=4",
+ 		"--exclude=*.tmp",
++		"--exclude=*.deleteme",
+ 		"--exclude=hashtree_uuid/*",
+ 		"/var/lib/weaviate/testclass/tenant-0/*",
+ 		"s3://weaviate-offload-test/testclass/tenant-0/node1/",
+```
+
+---
+
+### Incident Patch 3: `ef53c611` (2026-12-29)
+**Commit Message**: fix(telemetry): abort in-flight push on Stop and keep usage of failed pushes
+
+Stop waited for an init or update push in flight. The push timeout and the
+server's shutdown deadline are both 10s, so an unresponsive consumer could
+stall shutdown and lose the terminate payload. Stop now cancels that push.
+
+Usage counts were reset when a payload was built, so a failed push lost them.
+They are now merged back into the next payload. Client versions are capped at
+256 per SDK, since counts can now outlive an interval.
+
+Also in the usage trackers: count queued events before answering a read, and
+do not start a client tracker that is never stopped.
+
+**File**: `usecases/telemetry/client_tracker.go` (modified, +46/-24)
+```diff
+@@ -40,8 +40,10 @@ const knownClientTypeCount = 7
+ 
+ // maxIntegrationKeys caps the number of distinct integration names tracked per period.
+ // maxIntegrationVersions caps the number of distinct versions per integration name.
+-// Both limits bound memory growth from user-controlled header values.
++// maxClientVersions caps the number of distinct versions per client SDK.
++// The limits bound memory growth from user-controlled header values.
+ const (
++	maxClientVersions      = 256
+ 	maxIntegrationKeys     = 256
+ 	maxIntegrationVersions = 64
+ )
+@@ -74,6 +76,7 @@ type mapTracker[K comparable] struct {
+ 	trackChan   chan trackEvent[K]               // Buffered, for non-blocking sends
+ 	getChan     chan chan map[K]map[string]int64 // Request/response for Get()
+ 	resetChan   chan chan map[K]map[string]int64 // Request/response for GetAndReset()
++	restoreChan chan map[K]map[string]int64      // Counts to merge back, see restore()
+ 	stopChan    chan struct{}                    // Signal to stop goroutine
+ 	stopOnce    sync.Once                        // Ensures stop() is safe to call multiple times
+ 	initCap     int                              // Initial map capacity hint
+@@ -89,6 +92,7 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
+ 		trackChan:   make(chan trackEvent[K], 1024),
+ 		getChan:     make(chan chan map[K]map[string]int64),
+ 		resetChan:   make(chan chan map[K]map[string]int64),
++		restoreChan: make(chan map[K]map[string]int64),
+ 		stopChan:    make(chan struct{}),
+ 		initCap:     initCap,
+ 		maxKeys:     maxKeys,
+@@ -100,58 +104,64 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
+ 
+ // run is the background goroutine that aggregates all tracking events.
+ // It owns the counts map exclusively, eliminating the need for locks.
+-// Uses a priority select pattern to drain all tracking events before
+-// handling Get/GetAndReset requests, ensuring consistent results.
+ func (t *mapTracker[K]) run() {
+ 	counts := make(map[K]map[string]int64, t.initCap)
+ 	for {
+-		// Priority: drain all pending tracking events first.
+-		// This ensures Get/GetAndReset return accurate counts.
+-		select {
+-		case ev := <-t.trackChan:
+-			t.processEvent(counts, ev)
+-			continue
+-		case <-t.stopChan:
+-			return
+-		default:
+-			// No pending track events, proceed to handle other operations.
+-		}
+-
+-		// Handle Get, GetAndReset, or more Track events.
+ 		select {
+ 		case ev := <-t.trackChan:
+ 			t.processEvent(counts, ev)
+ 
+ 		case respChan := <-t.getChan:
++			t.processQueued(counts)
+ 			respChan <- t.deepCopy(counts)
+ 
+ 		case respChan := <-t.resetChan:
++			t.processQueued(counts)
+ 			respChan <- t.deepCopy(counts)
+ 			counts = make(map[K]map[string]int64, t.initCap)
+ 
++		case restored := <-t.restoreChan:
++			for key, versions := range restored {
++				for version, n := range versions {
++					t.add(counts, key, version, n)
++				}
++			}
++
+ 		case <-t.stopChan:
+ 			return
+ 		}
+ 	}
+ }
+ 
++// processQueued counts the events queued before a read, as select may pick the
++// read first. It cannot block: run is the only receiver.
++func (t *mapTracker[K]) processQueued(counts map[K]map[string]int64) {
++	for range len(t.trackChan) {
++		t.processEvent(counts, <-t.trackChan)
++	}
++}
++
+ func (t *mapTracker[K]) processEvent(counts map[K]map[string]int64, ev trackEvent[K]) {
+-	versions, ok := counts[ev.key]
++	version := ev.version
++	if version == "" {
++		version = "unknown"
++	}
++	t.add(counts, ev.key, version, 1)
++}
++
++func (t *mapTracker[K]) add(counts map[K]map[string]int64, key K, version string, n int64) {
++	versions, ok := counts[key]
+ 	if !ok {
+ 		if t.maxKeys > 0 && len(counts) >= t.maxKeys {
+ 			return
+ 		}
+ 		versions = make(map[string]int64)
+-		counts[ev.key] = versions
+-	}
+-	version := ev.version
+-	if version == "" {
+-		version = "unknown"
++		counts[key] = versions
+ 	}
+ 	if _, vok := versions[version]; !vok && t.maxVersions > 0 && len(versions) >= t.maxVersions {
+ 		return
+ 	}
+-	versions[version]++
++	versions[version] += n
+ }
+ 
+ func (t *mapTracker[K]) deepCopy(counts map[K]map[string]int64) map[K]map[string]int64 {
+@@ -205,6 +215,18 @@ func (t *mapTracker[K]) getAndReset() map[K]map[string]int64 {
+ 	}
+ }
+ 
++// restore merges counts taken by getAndReset back in. The key and version
++// limits still apply.
++func (t *mapTracker[K]) restore(counts map[K]map[string]int64) {
++	if len(counts) == 0 {
++		return
++	}
++	select {
++	case t.restoreChan <- counts:
++	case <-t.stopChan:
++	}
++}
++
+ func (t *mapTracker[K]) stop() {
+ 	t.stopOnce.Do(func() {
+ 		close(t.stopChan)
+@@ -219,7 +241,7 @@ type ClientTracker struct {
+ 
+ // NewClientTracker creates a new client tracker and starts its background goroutine.
+ func NewClientTracker(logger logrus.FieldLogger) *ClientTracker {
+-	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, 0)}
++	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, maxClientVersions)}
+ }
+ 
+ // Trac
+```
+
+**File**: `usecases/telemetry/telemetry.go` (modified, +44/-23)
+```diff
+@@ -43,7 +43,7 @@ const (
+ 	DefaultTelemetryPushInterval = 24 * time.Hour
+ 
+ 	// defaultPushTimeout bounds each push, so an unresponsive consumer cannot
+-	// block the update loop or Stop.
++	// block the update loop.
+ 	defaultPushTimeout = 10 * time.Second
+ )
+ 
+@@ -58,7 +58,9 @@ type Telemeter struct {
+ 	schemaReader       local.ClassReader
+ 	nodes              cluster.NodeLister
+ 	logger             logrus.FieldLogger
+-	shutdown           chan struct{}
++	stopCtx            context.Context // cancelled by Stop, aborts an init or update push
++	cancelStopCtx      context.CancelFunc
++	stopped            chan struct{} // closed once Start failed or its update loop ended
+ 	failedToStart      atomic.Bool
+ 	consumer           string
+ 	pushInterval       time.Duration
+@@ -104,18 +106,20 @@ func New(nodesStatusGetter nodesStatusGetter, schemaReader local.ClassReader, no
+ 		pushInterval = DefaultTelemetryPushInterval
+ 	}
+ 
++	stopCtx, cancelStopCtx := context.WithCancel(context.Background())
+ 	tel := &Telemeter{
+ 		// machineID is a fresh UUID per process, distinct from nodeID.
+ 		machineID:            strfmt.UUID(uuid.NewString()),
+ 		nodesStatusGetter:    nodesStatusGetter,
+ 		schemaReader:         schemaReader,
+ 		nodes:                nodes,
+ 		logger:               logger,
+-		shutdown:             make(chan struct{}),
++		stopCtx:              stopCtx,
++		cancelStopCtx:        cancelStopCtx,
++		stopped:              make(chan struct{}),
+ 		consumer:             consumerURL,
+ 		pushInterval:         pushInterval,
+ 		pushTimeout:          defaultPushTimeout,
+-		clientTracker:        NewClientTracker(logger),
+ 		cloudInfoHelper:      newCloudInfoHelper(logger, cfg.Enabled),
+ 		nodeID:               cfg.NodeID,
+ 		asyncIndexingEnabled: cfg.AsyncIndexingEnabled,
+@@ -144,27 +148,28 @@ func (tel *Telemeter) GetIntegrationTracker() *IntegrationTracker {
+ 
+ // Start begins telemetry for the node
+ func (tel *Telemeter) Start(ctx context.Context) error {
++	ctx, cancel := context.WithCancel(ctx)
++	context.AfterFunc(tel.stopCtx, cancel)
++
+ 	payload, err := tel.push(ctx, PayloadType.Init)
+ 	if err != nil {
+ 		tel.failedToStart.Store(true)
++		close(tel.stopped)
+ 		return fmt.Errorf("push: %w", err)
+ 	}
+ 	f := func() {
++		defer close(tel.stopped)
+ 		t := time.NewTicker(tel.pushInterval)
+ 		defer t.Stop()
+ 		for {
+ 			select {
+-			case <-tel.shutdown:
++			case <-ctx.Done():
+ 				return
+ 			case <-t.C:
+-				// After a push longer than the interval a tick is always ready,
+-				// and select could keep choosing it over a waiting Stop.
+-				select {
+-				case <-tel.shutdown:
++				payload, err := tel.push(ctx, PayloadType.Update)
++				if ctx.Err() != nil {
+ 					return
+-				default:
+ 				}
+-				payload, err := tel.push(ctx, PayloadType.Update)
+ 				if err != nil {
+ 					tel.logger.
+ 						WithField("action", "telemetry_push").
+@@ -189,7 +194,8 @@ func (tel *Telemeter) Start(ctx context.Context) error {
  	return nil
  }
  
-+// withBackupPrincipalGrants maintains legacy behaviour with clients on create. In short,
-+// it adds the users and roles backup wildcards for each backups collections policy
-+// in the input on role insert, ensuring that the role is given the derived backup grants
-+// when they don't request them due to their outdated client.
-+//
-+// TODO: remove the legacy view three releases after the
-+// X-Weaviate-Accept-Backup-Principals header was introduced.
-+func withBackupPrincipalGrants(policies []authorization.Policy) []authorization.Policy {
-+	out := slices.Clone(policies)
-+	for _, p := range policies {
-+		for _, grant := range conv.BackupPrincipalGrants(p) {
-+			if !slices.Contains(out, grant) {
-+				out = append(out, grant)
-+			}
+-// Stop shuts down the telemeter
++// Stop aborts an init or update push in flight, so an unresponsive consumer
++// cannot use up ctx, and then pushes the terminate payload.
+ func (tel *Telemeter) Stop(ctx context.Context) error {
+ 	// Always stop the tracker goroutines, even if telemetry failed to start.
+ 	// This prevents goroutine leaks.
+@@ -202,14 +208,15 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
+ 		}
+ 	}()
+ 
+-	if tel.failedToStart.Load() {
+-		return nil
+-	}
++	tel.cancelStopCtx()
+ 
+ 	select {
+ 	case <-ctx.Done():
+ 		return fmt.Errorf("shutdown telemetry: %w", ctx.Err())
+-	case tel.shutdown <- struct{}{}:
++	case <-tel.stopped:
++		if tel.failedToStart.Load() {
++			return nil
 +		}
-+	}
-+	return out
-+}
-+
-+// backupPrincipalRemovals maintains legacy behaviour with clients on remove. In short,
-+// it returns the users and roles backup wildcards that should also be removed when
-+// a backups collections policy is removed, ensuring that the role loses the derived
-+// backup grants even if the client does not explicitly request them. The result
-+// includes wildcards the role does not store, because Store.Execute can run the
-+// migration that adds them just before it applies the removal. Removing an
-+// absent row is a no-op.
-+//
-+// TODO: remove the legacy view three releases after the
-+// X-Weaviate-Accept-Backup-Principals header was introduced.
-+func backupPrincipalRemovals(removed, stored []authorization.Policy) []authorization.Policy {
-+	var extras []authorization.Policy
-+	for _, p := range removed {
-+		grants := conv.BackupPrincipalGrants(p)
-+		if grants == nil || !slices.Contains(stored, p) {
-+			continue
-+		}
-+		if slices.ContainsFunc(stored, func(s authorization.Policy) bool {
-+			return s.Verb == p.Verb && conv.BackupPrincipalGrants(s) != nil && !slices.Contains(removed, s)
-+		}) {
-+			continue
-+		}
-+		for _, grant := range grants {
-+			if !slices.Contains(removed, grant) && !slices.Contains(extras, grant) {
-+				extras = append(extras, grant)
-+			}
-+		}
-+	}
-+	return extras
-+}
-+
-+// loggedPermissions appends extras to requested, so a role-change log line
-+// names every row the write was asked to store or remove. A removal can name
-+// rows the role does not hold.
-+func (h *authZHandlers) loggedPermissions(requested []*models.Permission, extras []authorization.Policy) []*models.Permission {
-+	if len(extras) == 0 {
-+		return requested
-+	}
-+	// PoliciesToPermission always returns a nil error. It skips any policy it
-+	// cannot convert.
-+	perms, _ := conv.PoliciesToPermission(h.logger, true, extras...)
-+	return slices.Concat(requested, perms)
-+}
-+
- // logUnstorableInput names who sent a value the policy file cannot store, since
- // the handlers refuse it before Authorize writes an audit line. It cuts the value
- // to conv.MaxTargetLength bytes, so a long request cannot make a long log line.
-@@ -432,6 +495,13 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
- 		return authz.NewCreateRoleUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
+ 		payload, err := tel.push(ctx, PayloadType.Terminate)
+ 		if err != nil {
+ 			tel.logger.
+@@ -227,40 +234,54 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
  	}
- 
-+	// Derived rows are authorized below like requested rows. They are appended
-+	// after the requested rows.
-+	requestedRows := len(rolePolicies)
-+	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
-+		rolePolicies = withBackupPrincipalGrants(rolePolicies)
-+	}
-+
- 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
- 	// role management exists only as root's wildcard.
- 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
-@@ -462,7 +532,7 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
- 		"component":   authorization.ComponentName,
- 		"user":        principal.Username,
- 		"roleName":    roleName,
--		"permissions": params.Body.Permissions,
-+		"permissions": h.loggedPermissions(params.Body.Permissions, rolePolicies[requestedRows:]),
- 	}).Info("role created")
- 
- 	return authz.NewCreateRoleCreated()
-@@ -501,6 +571,13 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
- 		return authz.NewAddPermissionsUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
- 	}
- 
-+	// Derived rows are authorized below like requested rows. They are appended
-+	// after the requested rows.
-+	requestedRows := len(rolePolicies)
-+	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
-+		rolePolicies = withBackupPrincipalGrants(rolePolicies)
-+	}
-+
- 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
- 	// role management exists only as root's wildcard.
- 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
-@@ -544,7 +621,7 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
- 		"component":   authorization.ComponentName,
- 		"user":        princ
-```
-
-**File**: `adapters/handlers/rest/authz/handlers_authz_backup_principals_test.go` (added, +812/-0)
-```diff
-@@ -0,0 +1,812 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
-+
-+package authz
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
-+	"slices"
-+	"strings"
-+	"testing"
-+
-+	"github.com/go-openapi/runtime/middleware"
-+	"github.com/sirupsen/logrus/hooks/test"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
-+	"github.com/weaviate/weaviate/entities/models"
-+	"github.com/weaviate/weaviate/usecases/auth/authentication"
-+	"github.com/weaviate/weaviate/usecases/auth/authorization"
-+	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
-+	authzerrors "github.com/weaviate/weaviate/usecases/auth/authorization/errors"
-+	"github.com/weaviate/weaviate/usecases/auth/authorization/rbac/rbacconf"
-+	"github.com/weaviate/weaviate/usecases/config"
-+)
-+
-+var fullRoles = true
-+
-+// legacyHeaders are the header values that select the legacy view. An empty
-+// value sends no header.
-+var legacyHeaders = []struct {
-+	name   string
-+	header string
-+}{
-+	{name: "no header", header: ""},
-+	{name: "header false", header: "false"},
-+}
-+
-+func withHeader(value string) *http.Request {
-+	r := httptest.NewRequest(http.MethodGet, "/v1/authz/roles", nil)
-+	if value != "" {
-+		r.Header.Set(conv.AcceptBackupPrincipalsHeader, value)
-+	}
-+	return r
-+}
-+
-+var backupsCaller = &models.Principal{Username: "caller", UserType: models.UserTypeInputDb}
-+
-+// backupsAuthorizer allows every check that deny does not match and records
-+// each Authorize call as "<verb> <resources>".
-+type backupsAuthorizer struct {
-+	deny       func(verb, resource string) bool
-+	authorized []string
-+}
-+
-+func (a *backupsAuthorizer) check(principal *models.Principal, verb string, resources []string) error {
-+	for _, r := range resources {
-+		if a.deny != nil && a.deny(verb, r) {
-+			return authzerrors.NewForbidden(principal, verb, r)
-+		}
-+	}
-+	return nil
-+}
-+
-+func (a *backupsAuthorizer) Authorize(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
-+	a.authorized = append(a.authorized, verb+" "+strings.Join(resources, ","))
-+	return a.check(principal, verb, resources)
-+}
-+
-+func (a *backupsAuthorizer) AuthorizeAndRequireActiveNamespace(_ context.Context, principal *models.Principal, verb string, _ string, resources ...string) error {
-+	return a.check(principal, verb, resources)
-+}
-+
-+func (a *backupsAuthorizer) AuthorizeSilent(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
-+	return a.check(principal, verb, resources)
-+}
-+
-+func (a *backupsAuthorizer) FilterAuthorizedResources(_ context.Context, principal *models.Principal, verb string, resources ...string) ([]string, error) {
-+	var allowed []string
-+	for _, r := range resources {
-+		if a.check(principal, verb, []string{r}) == nil {
-+			allowed = append(allowed, r)
-+		}
-+	}
-+	return allowed, nil
-+}
-+
-+// matchScopeCaller manages roleName only at MATCH scope and lacks every
-+// resource in lacking.
-+func matchScopeCaller(roleName string, lacking ...string) *backupsAuthorizer {
-+	return &backupsAuthorizer{deny: func(verb, resource string) bool {
-+		if resource == authorization.Roles(roleName)[0] && strings.HasSuffix(verb, "_"+authorization.ROLE_SCOPE_ALL) {
-+			return true
-+		}
-+		return slices.Contains(lacking, resource)
-+	}}
-+}
-+
-+func backupsPermission(action string, target *models.PermissionBackups) *models.Permission {
-+	return &models.Permission{Action: &action, Backups: target}
-+}
-+
-+func backupsCollection(action, collection string) *models.Permission {
-+	return backupsPermission(action, &models.PermissionBackups{Collection: &collection})
-+}
-+
-+func toPolicies(t *testing.T, perms ...*models.Permission) []authorization.Policy {
-+	t.Helper()
-+	ptrs, err := conv.PermissionToPolicies(perms...)
-+	require.NoError(t, err)
-+	out := make([]authorization.Policy, len(ptrs))
-+	for i, p := range ptrs {
-+		out[i] = *p
-+	}
-+	return out
-+}
-+
-+// backupsGrants names each backups permission as "<action> <target>=<id>".
-+func backupsGrants(perms []*models.Permission) []string {
-+	var out []string
-+	for _, p := range perms {
-+		if p.Action == nil || !strings.HasSuffix(*p.Action, "_backups") || p.Backups == nil {
-+			continue
-+		}
-+		switch b := p.Backups; {
-+		case b.User != nil:
-+			out = append(out, *p.Action+" user="+*b.User)
-+		case b.Role != nil:
-+			out = append(out, *p.Action+" role="+*b.Role)
-+		case b.Collection != nil:
-+			out = append(out, *p.Action+" collection="+*b.Collection)
-+		}
-+	}
-+	return out
-+}
-+
-+func grantsByRole(roles []*models.Role) map[string][]string {
-+	out := map[string][]stri
-```
-
-**File**: `adapters/handlers/rest/authz/handlers_authz_delete_role_test.go` (modified, +26/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/usecases/auth/authorization"
-+	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
- )
- 
- func TestDeleteRoleSuccess(t *testing.T) {
-@@ -50,6 +51,31 @@ func TestDeleteRoleSuccess(t *testing.T) {
- 	assert.NotNil(t, parsed)
  }
  
-+func TestDeleteRoleMarker(t *testing.T) {
-+	t.Run("deleting the marker name returns 204 and calls no DeleteRoles", func(t *testing.T) {
-+		authorizer := authorization.NewMockAuthorizer(t)
-+		controller := NewMockControllerAndGetUsers(t)
-+		logger, _ := test.NewNullLogger()
-+		// These mocks let a handler without the guard reach DeleteRoles. Such a
-+		// handler finds the hidden marker absent, passes authorization, and
-+		// deletes it.
-+		controller.On("GetRoles", mock.Anything).Return(map[string][]authorization.Policy{}, nil).Maybe()
-+		authorizer.On("Authorize", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
-+		controller.On("DeleteRoles", mock.Anything).Return(nil).Maybe()
-+		h := &authZHandlers{
-+			authorizer: authorizer,
-+			controller: controller,
-+			logger:     logger,
+-// push sends telemetry data to the consumer url
++// push builds a payload and sends it to the consumer url. If sending fails, the
++// next payload reports the usage counts of this one again, so a consumer that
++// read a push but did not answer in time gets them twice.
+ func (tel *Telemeter) push(ctx context.Context, payloadType string) (*Payload, error) {
+ 	payload, err := tel.buildPayload(ctx, payloadType)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("build payload: %w", err)
+ 	}
++	if err := tel.send(ctx, payload); err != nil {
++		if tel.clientTracker != nil {
++			tel.clientTracker.inner.restore(payload.ClientUsage)
 +		}
-+
-+		res := h.deleteRole(authz.DeleteRoleParams{ID: conv.BackupPrincipalsMigratedRole, HTTPRequest: req}, &models.Principal{Username: "user1"})
-+
-+		_, ok := res.(*authz.DeleteRoleNoContent)
-+		assert.True(t, ok, "got %T", res)
-+		controller.AssertNotCalled(t, "DeleteRoles", mock.Anything)
-+	})
++		if tel.integrationTracker != nil {
++			tel.integrationTracker.inner.restore(payload.ClientIntegrationUsage)
++		}
++		return nil, err
++	}
++	return payload, nil
 +}
-+
- func TestDeleteRoleBadRequest(t *testing.T) {
- 	type testCase struct {
- 		name          string
-```
-
-**File**: `adapters/handlers/rest/authz/handlers_authz_get_role_test.go` (modified, +1/-1)
-```diff
-@@ -44,7 +44,7 @@ func TestGetRoleSuccess(t *testing.T) {
- 		},
+ 
++func (tel *Telemeter) send(ctx context.Context, payload *Payload) error {
+ 	b, err := json.Marshal(payload)
+ 	if err != nil {
+-		return nil, fmt.Errorf("marshal payload: %w", err)
++		return fmt.Errorf("marshal payload: %w", err)
  	}
  
--	expectedPermissions, err := conv.PoliciesToPermission(logger, policies...)
-+	expectedPermissions, err := conv.PoliciesToPermission(logger, false, policies...)
- 	assert.Nil(t, err)
- 
- 	returnedPolices := map[string][]authorization.Policy{
+ 	url, err := base64.StdEncoding.DecodeString(tel.consumer)
+ 	if err != nil {
+-		return nil, fmt.Errorf("decode url: %w", err)
++		retur
 ```
 
-**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_group_test.go` (modified, +1/-1)
+**File**: `usecases/telemetry/telemetry_test.go` (modified, +90/-33)
 ```diff
-@@ -111,7 +111,7 @@ func TestGetRolesForGroupSuccess(t *testing.T) {
- 			assert.True(t, ok)
- 			assert.NotNil(t, parsed)
+@@ -21,6 +21,7 @@ import (
+ 	"net/http/httptest"
+ 	"runtime"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  
--			permissions, err := conv.PoliciesToPermission(logger, policies...)
-+			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
- 			assert.Nil(t, err)
+@@ -378,7 +379,7 @@ func TestTelemetry_WithConsumer(t *testing.T) {
+ 	}
+ 	tel, sg, sm := newTestTelemeter(t, opts...)
  
- 			roles := []*models.Role{
-```
-
-**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_user_test.go` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ func TestGetRolesForUserSuccess(t *testing.T) {
- 			assert.True(t, ok)
- 			assert.NotNil(t, parsed)
+-	sg.On("LocalNodeStatus", context.Background(), "", "", verbosity.OutputVerbose).Return(
++	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).Return(
+ 		&models.NodeStatus{
+ 			Stats: &models.NodeStats{
+ 				ObjectCount: 100,
+@@ -504,48 +505,101 @@ func TestTelemetry_StopBoundedByCallerCtx(t *testing.T) {
+ 	require.ErrorIs(t, err, context.DeadlineExceeded)
+ }
  
--			permissions, err := conv.PoliciesToPermission(logger, policies...)
-+			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
- 			assert.Nil(t, err)
+-func TestTelemetry_StopWhileInitHangs(t *testing.T) {
+-	// The push timeout outlasts Stop, so Stop reads failedToStart while Start
+-	// is still pushing and -race sees Start write it afterwards.
+-	tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(500*time.Millisecond))
+-	started := callAsync(func() error { return tel.Start(context.Background()) })
+-	tel.waitForHeldPush(t)
++func TestTelemetry_StopAbortsHangingPush(t *testing.T) {
++	// The push timeout outlasts the test, so only Stop can end the held push.
++	t.Run("init", func(t *testing.T) {
++		tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(time.Hour))
++		started := callAsync(func() error { return tel.Start(context.Background()) })
++		tel.waitForHeldPush(t)
++
++		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
++		require.ErrorIs(t, receiveWithin(t, started), context.Canceled)
++		assert.True(t, tel.failedToStart.Load())
++		assert.Nil(t, tel.consumer.terminated.Load())
++	})
  
- 			roles := []*models.Role{
-```
-
-**File**: `adapters/handlers/rest/backup_principals_header_test.go` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
+-	ctx, cancel := context.WithCancel(context.Background())
+-	cancel()
+-	err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
+-	require.ErrorIs(t, err, context.Canceled)
++	t.Run("update", func(t *testing.T) {
++		tel := newHangingConsumerTelemeter(t, PayloadType.Update,
++			withPushTimeout(time.Hour), withPushInterval(10*time.Millisecond), withClientTracker())
++		trackClientRequest(t, tel.Telemeter, "python", "")
++		require.NoError(t, tel.Start(context.Background()))
++		tel.waitForHeldPush(t)
 +
-+package rest
-+
-+import (
-+	"encoding/json"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// specRefs returns every "$ref" value in node and its descendants.
-+func specRefs(node any) []string {
-+	var refs []string
-+	switch n := node.(type) {
-+	case map[string]any:
-+		for k, v := range n {
-+			if s, ok := v.(string); ok && k == "$ref" {
-+				refs = append(refs, s)
-+				continue
-+			}
-+			refs = append(refs, specRefs(v)...)
-+		}
-+	case []any:
-+		for _, v := range n {
-+			refs = append(refs, specRefs(v)...)
-+		}
-+	}
-+	return refs
++		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
++		terminated := tel.consumer.terminated.Load()
++		require.NotNil(t, terminated)
++		assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 1}}, terminated.ClientUsage)
++	})
 +}
+ 
+-	require.ErrorIs(t, receiveWithin(t, started), context.DeadlineExceeded)
+-	assert.True(t, tel.failedToStart.Load())
++func TestTelemetry_FailedPushKeepsUsage(t *testing.T) {
++	var status atomic.Int32
++	status.Store(http.StatusServiceUnavailable)
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.WriteHeader(int(status.Load()))
++	}))
++	defer server.Close()
++	tel, sg, sm := newTestTelemeter(t, withConsumerURL(server.URL), withClientTracker(), withIntegrationTracker())
++	defer tel.clientTracker.Stop()
++	defer tel.integrationTracker.Stop()
++	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).
++		Return(&models.NodeStatus{Stats: &models.NodeStats{}})
++	sm.EXPECT().ReadOnlySchema().Return(models.Schema{})
 +
-+func TestPermissionReturningOperations(t *testing.T) {
-+	var spec struct {
-+		Definitions map[string]any            `json:"definitions"`
-+		Paths       map[string]map[string]any `json:"paths"`
-+	}
-+	require.NoError(t, json.Unmarshal(SwaggerJSON, &spec))
-+
-+	// reachesPermission reports whether refs lead to Permission, directly or
-+	// through other definitions. visited breaks reference cycles.
-+	var reachesPermission func(refs []string, visited map[string]bool) bool
-+	reachesPermission = func(refs []string, visited map[string]bool) bool {
-+		for _, ref := range refs {
-+			name, ok := strings.CutPrefix(ref, "#/definitions/")
-+			if !ok || visited[name] {
-+				continue
-+			}
-+			if name == "Permission" {
-+				return true
-+			}
-+			visited[name] = true
-+			if reachesPermission(specRefs(spec.Definitions[name]), visited) {
-+				return true
-+			}
-+		}
-+		return false
++	track := func() {
++		trackClientRequest(t, tel, "python", "")
++		trackIntegrationRequest(t, tel, "langchain", "2.0.0")
 +	}
 +
-+	var returningPermissions []string
-+	for _, methods := range spec.Paths {
-+		for _, item := range methods {
-+			op, ok := item.(map[string]any)
-+			if !ok {
-+				continue
-+			}
-+			responses, _ := op["responses"].(map[string]any)
-+			var successRefs []string
-+			for code, response := range responses {
-+				if strings.HasPrefix(code, "2") {
-+					successRefs = append(successRefs, specRefs(response)...)
-+				}
-+			}
-+			if reachesPermission(successRefs, map[string]bool{}) {
-+				id, _ := op["operationId"].(string)
-+				returningPermissions = append(returningPermissions, id)
-+			}
-+		}
-+	}
++	track()
++	_, err := tel.push(context.Background(), PayloadType.Update)
++	require.ErrorContains(t, err, "status code: 503")
 +
-+	assert.ElementsMatch(t, []string{
-+		"getRoles", "getRole", "getRolesForUser", "getRolesForUserDeprecated", "getRolesForGroup", "getOwnInfo",
-+	}, returningPermissions,
-+		"the operations returning permissions changed: a new one must pass its request to "+
-+			"conv.AcceptsBackupPrincipals and the result to conv.PoliciesToPermission")
-+}
-```
-
-**File**: `adapters/handlers/rest/embedded_spec.go` (modified, +44/-14)
-```diff
-@@ -8775,14 +8775,14 @@ func init() {
-           }
-         },
-         "includeRoles": {
--          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments. An empty list or wildcards matching nothing omit the RBAC snapshot; restoring it leaves existing roles untouched. Otherwise, only matching roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. No per-role permission check is applied.",
-+          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments; this requires permission on all roles (` + "`" + `backups/roles/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the RBAC snapshot, though the backed-up users' built-in role assignments are still carried: restoring such a backup with rolesOptions ` + "`" + `all` + "`" + ` applies those assignments as the whole RBAC state, deleting every existing custom role. When no assignments were carried, the restore leaves existing roles untouched. Send an empty list to back up collections without roles. Otherwise, the matching custom roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. Each named role requires permission on ` + "`" + `backups/roles/\u003cname\u003e` + "`" + `. A wildcard selector expands over every existing custom role and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:e*` + "`" + `, but permission on ` + "`" + `ns1:editor` + "`" + ` does not cover ` + "`" + `ns1:ed*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
-           "type": "array",
-           "items": {
-             "type": "string"
-           }
-         },
-         "includeUsers": {
--          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Otherwise, only matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. No per-user permission check is applied.",
-+          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured; this requires permission on all users (` + "`" + `backups/users/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Send an empty list to back up collections without users. Otherwise, the matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. Each named user requires permission on ` + "`" + `backups/users/\u003cid\u003e` + "`" + `. A wildcard selector expands over every existing user and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:a*` + "`" + `, but permission on ` + "`" + `ns1:alice` + "`" + ` does not cover ` + "`" + `ns1:al*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
-           "type": "array",
-           "items": {
-             "type": "string"
-@@ -10769,13 +10769,23 @@ func init() {
-           }
-         }
++	track()
++	status.Store(http.StatusOK)
++	payload, err := tel.push(context.Background(), PayloadType.Update)
++	require.NoError(t, err)
++	assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 2}}, payload.ClientUsage)
++	assert.Equal(t, map[string]map[string]int64{"langchain": {"2.0.0": 2}}, payload.ClientIntegrationUsage)
++
++	payload, err = tel.push(context.Background(), PayloadType.Update)
++	require.NoError(t, err)
++	assert.Nil(t, payload.ClientUsage, "a delivered count is not reported twice")
++	assert.Nil(t, payload.ClientIntegrationUsage)
+ }
+ 
+-func TestTelemetry_HangingUpdateDoesNotBlockStop(t *testing.T) {
+-	// A tick ready alongside a waiting Stop must not start another held update;
+-	// a loop that picks it fails a round half the time. Not parallel: a round's
+-	// server.Close closes http.DefaultTransport's idle connections, which another
+-	// round's push may be reusing.
+-	for i := range 10 {
+-		t.Run(fmt.Sprintf("round %d", i), func(t *testing.T) {
+-			tel := newHangingConsumerTelemeter(t, PayloadType.Update,
+-				withPushTimeout(testPushTimeout), withPushInterval(10*time.Millisecond))
+-			require.NoError(t, tel.Start(context.Background()))
+-			tel.waitForHeldPush(t)
+-
+-			ctx, cancel := context.WithTimeout(context.Background(), testPushTimeout*3/2)
+-			defer cancel()
+-			err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
+-			require.NoError(t, err)
+-		})
++func TestTelemetry_DisabledStartsNoTrackers(t *te
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14343** (closed): Match an OIDC group claim only to the group with that exact name (@dirkkul)
-- **PR #14338** (2026-12-17): Stop callers handing out access to namespaced users they cannot reach (@dirkkul)
-- **PR #14336** (2026-12-17): Allow a desiredCount above 1 on namespaced clusters (@dirkkul)
-- **PR #14333** (2026-12-17): prepare release v1.38.26 (@antas-marcin)
-- **PR #14332** (2026-12-17): chore: remove release template tool (@antas-marcin)
-- **PR #14331** (2026-12-17): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14488** (2026-12-29): Merge 18 short acceptance test jobs into 5 to save CI runner time (@dirkkul)
+- **PR #14487** (2026-12-29): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
+- **PR #14486** (2026-12-29): Run SQ in the restart tests and kill the node in the crash recovery test (@dirkkul)
+- **PR #14485** (2026-12-29): Drop backup tests that repeat the S3 ones and make the PQ ones compress (@dirkkul)
+- **PR #14484** (2026-12-29): Fix level ONE delete test that fails when the second node lags (@dirkkul)
+- **PR #14483** (2026-12-29): Merge stable v1.41 into main (@moogacs)
 
 ---
 
@@ -2835,36 +2438,34 @@ fix: Verify request Host and tighten CORS policy for anonymous access
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in deadline_test.go
+## X. Empirical Invariant Guard in crash_recovery_test.go
 
 **RULE**:
-When implementing operations in `adapters/handlers/grpc/grpcweb/deadline_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/acceptance/compaction/crash_recovery_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6196944d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb904a14`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/grpc/grpcweb/deadline_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/acceptance/compaction/crash_recovery_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/sirupsen/logrus/hooks/test"
-	logger, _ := test.NewNullLogger()
-				Logger: logger,
-				ServerConfig: &config.WeaviateConfig{Config: config.Config{
-					AllowHosts: "*",
-				}},
+	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
+	zero := time.Duration(0)
+	require.NoError(t, compose.StopAt(ctx, 0, &zero))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
+	// Simulate a crash: stop the container abruptly (no graceful shutdown).
+	require.NoError(t, compose.StopAt(ctx, 0, nil))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6196944d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb904a14` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

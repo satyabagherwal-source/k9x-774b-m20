@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T15:14:07.964Z",
+  "last_updated": "2026-12-29T15:30:18.212Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-SBRA",
+      "id": "CD-4IXV",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SBRA-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-4IXV-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202996,6 +202996,55 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C84A01-add-arc-dataset-for-puzzle-ba26e723.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-4H73",
+      "directive_title": "Empirical Invariant Guard in crash_recovery_test.go",
+      "source_repo": "weaviate-weaviate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4H73-empirical-invariant-guard-in-crash_recovery_test-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-4FR6",
+      "directive_title": "Empirical Invariant Guard in aggregatestatus.go",
+      "source_repo": "karmada-io-karmada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4FR6-empirical-invariant-guard-in-aggregatestatus-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-FC672E",
+      "directive_title": "Empirical Invariant Guard in aggregatestatus.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "karmada-io-karmada",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC672E-empirical-invariant-guard-in-aggregatest.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-A85A2A",
+      "directive_title": "Empirical Invariant Guard in crash_recovery_test.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "weaviate-weaviate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A85A2A-empirical-invariant-guard-in-crash-recov.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-3113A3",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3113A3-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-29"
     }
   ]

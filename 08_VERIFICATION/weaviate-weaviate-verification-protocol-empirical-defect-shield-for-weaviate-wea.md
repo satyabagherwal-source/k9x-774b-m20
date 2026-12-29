@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "734db69a",
+  "source_version": "5eab39cf",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-23T11:58:43.223Z",
+  "timestamp": "2026-12-29T15:30:08.744Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `734db69a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-23T11:58:43.223Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `5eab39cf`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T15:30:08.744Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `734db69a`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `5eab39cf`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:58:40.654Z  
+> **Harvest Timestamp**: 2026-12-29T15:30:06.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17012 stars
+- **Stars / Engagement**: 17023 stars
 
 ---
 
@@ -1744,411 +1744,667 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b78c6b63` (2026-12-18)
-**Commit Message**: Deregister and drain async replication on every exit of its stop, panic included
+### Incident Patch 1: `eb904a14` (2026-12-29)
+**Commit Message**: Merge pull request #14486 from weaviate/fix_broken_tests
 
-mayStopAsyncReplication now deregisters the shard and drains its workers
-from a defer, after the lock is released, so a panic in the locked stop
-no longer keeps the shard on the scheduler. On the normal path the order
-and the timeout handling are unchanged: the deferred drain still drops
-the captured tree on a drain timeout, through the named result.
+Run SQ in the restart tests and kill the node in the crash recovery test
 
-Shard.drop and teardownLocked stop async replication from a finalizer
-when a panic comes before their own stop call. Each marks the call
-before making it, so a stop that panicked is not run again.
-
-**File**: `adapters/repos/db/shard_async_replication.go` (modified, +9/-3)
+**File**: `test/acceptance/compaction/crash_recovery_test.go` (modified, +3/-2)
 ```diff
-@@ -918,11 +918,12 @@ func (s *Shard) waitForMinimalHashTreeInitialization(ctx context.Context) error
+@@ -106,8 +106,9 @@ func TestAsyncDeletion_CrashRecovery(t *testing.T) {
+ 	assert.Greater(t, deletemeCount, 0,
+ 		"expected .deleteme files to accumulate while a consistent view is held")
  
- // mayStopAsyncReplication cancels async replication, deregisters the shard, and drains (bounded).
- // With capture it returns the tree for the caller to persist only AFTER the store is durable: a .ht is trusted verbatim, so it must never over-represent the store.
--func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTree {
-+func (s *Shard) mayStopAsyncReplication(capture bool) (capturedHT hashtree.AggregatedHashTree) {
- 	// A nil tree (async off, or a rebuild's disable→enable window) still requires
- 	// the Deregister + drain below: an in-flight cycle from before the disable may
- 	// be unwinding, and skipping the drain would let store teardown race it.
--	var capturedHT hashtree.AggregatedHashTree
-+	// Deferred so a panic in the stop below still deregisters and drains, after the unlock.
-+	defer func() { capturedHT = s.deregisterAndDrainAsyncReplication(capturedHT) }()
- 	// Unlocked in a defer: a panic must not leave the lock held for the drop of the torn shard.
- 	func() {
- 		s.asyncReplicationRWMux.Lock()
-@@ -942,10 +943,15 @@ func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTre
- 		s.clearAsyncCheckpointLocked()
- 	}()
+-	// Simulate a crash: stop the container abruptly (no graceful shutdown).
+-	require.NoError(t, compose.StopAt(ctx, 0, nil))
++	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
++	zero := time.Duration(0)
++	require.NoError(t, compose.StopAt(ctx, 0, &zero))
  
-+	return capturedHT
-+}
-+
-+// deregisterAndDrainAsyncReplication returns capturedHT, or nil when a worker outlives the drain.
-+func (s *Shard) deregisterAndDrainAsyncReplication(capturedHT hashtree.AggregatedHashTree) hashtree.AggregatedHashTree {
- 	// Deregister then drain: the bounded drain is the happens-before that no worker touches shard resources after this returns.
- 	if s.index.asyncReplicationScheduler != nil {
- 		if err := s.index.asyncReplicationScheduler.Deregister(s); err != nil {
--			s.index.logger.WithField("action", "async_replication").Error(err)
-+			s.index.logger.WithField("action", "async_replication").Errorf("deregister from the async replication scheduler: %v", err)
- 		}
- 	}
- 
+ 	// Restart: StartAt blocks until /v1/.well-known/ready responds 200.
+ 	require.NoError(t, compose.StartAt(ctx, 0))
 ```
 
-**File**: `adapters/repos/db/shard_drop.go` (modified, +9/-0)
+**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_test_data.go` (modified, +1/-1)
 ```diff
-@@ -116,6 +116,14 @@ func (s *Shard) drop() (err error) {
- 		}
- 	}()
+@@ -227,7 +227,7 @@ func pq(trainingLimit int) map[string]interface{} {
  
-+	// A panic before the async replication stop must still take the shard off the async replication scheduler.
-+	asyncReplicationStopped := false
-+	defer func() {
-+		if !asyncReplicationStopped {
-+			s.mayStopAsyncReplication(false)
-+		}
-+	}()
-+
- 	// Drain before anything is torn down.
- 	if drainErr := s.drainRefsForDrop(); drainErr != nil {
- 		s.index.logger.WithFields(logrus.Fields{
-@@ -141,6 +149,7 @@ func (s *Shard) drop() (err error) {
- 	s.clearDimensionMetrics() // not deleted in s.metrics.DeleteShardLabels
- 
- 	// persistHashtree=false: shard is being destroyed.
-+	asyncReplicationStopped = true
- 	s.mayStopAsyncReplication(false)
- 
- 	ctx, cancel := context.WithTimeout(context.TODO(), 20*time.Second)
+ func sq(trainingLimit int) map[string]interface{} {
+ 	return map[string]interface{}{
+-		"pq": map[string]interface{}{
++		"sq": map[string]interface{}{
+ 			"enabled":       true,
+ 			"trainingLimit": trainingLimit,
+ 			"cache":         true,
 ```
 
-**File**: `adapters/repos/db/shard_shutdown.go` (modified, +8/-0)
+**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_vector_index_restart.go` (modified, +9/-0)
 ```diff
-@@ -411,6 +411,13 @@ func (s *Shard) teardownLocked(ctx context.Context, marked func()) (err error) {
- 	}
- 	defer s.markShardTornAfterPanic()
- 	defer s.releaseCountedStatus()
-+	// A panic before the async replication stop must still take the shard off the async replication scheduler.
-+	asyncReplicationStopped := false
-+	defer func() {
-+		if !asyncReplicationStopped {
-+			s.mayStopAsyncReplication(false)
-+		}
-+	}()
- 	report := s.report.Load()
- 	report.Shards().TeardownStarted(s.index.ID(), s.name)
- 	s.shutdownRequested.Store(false)
-@@ -454,6 +461,7 @@ func (s *Shard) teardownLocked(ctx context.Context, marked func()) (err error) {
- 	).Unregister(ctx)
- 	ec.Add(err)
+@@ -267,6 +267,15 @@ func testCompresseVectorTypesRestart(compose *docker.DockerCompose) func(t *test
+ 			err = client.Schema().ClassUpdater().WithClass(class).Do(ctx)
+ 			require.NoError(t, err)
+ 			time.Sleep(1 * time.Second)
++
++			// PQ creates the same vectors_compressed folder, so only the stored config shows that SQ is on.
++			updated, err := client.Schema().ClassGetter().WithClassName(className).Do(ctx)
++			require.NoError(t, err)
++			indexConfig, ok := updated.VectorConfig["hnsw_sq"].VectorIndexConfig.(map[string]any)
++			require.True(t, ok)
++			sqConfig, ok := indexConfig["sq"].(map[string]any)
++			require.True(t, ok)
++			require.Equal(t, true, sqConfig["enabled"])
+ 		})
  
-+	asyncReplicationStopped = true
- 	capturedHT := s.mayStopAsyncReplication(true)
- 
- 	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
+ 		t.Run("query all target vectors after quantization enabled", func(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `a82a3183` (2026-12-18)
-**Commit Message**: Pin that a panicking async replication stop leaves the shard on the scheduler
+### Incident Patch 2: `6919d92e` (2026-12-29)
+**Commit Message**: fix(db): hard-link the kept merged segment and leave marked files out of copies
 
-mayStopAsyncReplication deregisters the shard from the async replication
-scheduler and drains its workers only after the locked stop returns. A
-panic in that stop skips both. So does a panic in the drop or teardown
-before the stop is reached. The scheduler then keeps the shard and its
-cycles after the drop has closed the store and renamed the directory,
-or on a torn shard.
+An inactive backup byte-copied the merged segment into staging while holding
+the shard's backup and create locks, blocking writes, loads and tenant status
+updates for as long as a large segment takes. It is only ever renamed, so
+hard-link it like any other segment.
 
-The tests register a shard through enableAsyncReplication on its
-index's real scheduler. They panic in the cancel (after or instead of
-the real cancel) or in the shut context cancel before the stop, through
-shutdown, COLD apply, offload halt and the four drop entry points, lazy
-and eager. They check that the scheduler no longer holds the shard,
-that no cycle is in flight, and that a shard created again registers.
+Files marked .deleteme are only deleted by a load, so backups, freezes and
+snapshots now leave them out instead of copying dead data.
 
-A guard row checks that the stop still drops a captured tree when a
-worker outlives the drain, and keeps it when the drain completes.
-
-**File**: `adapters/repos/db/shard_async_replication_stop_panic_test.go` (added, +197/-0)
+**File**: `adapters/repos/db/backup.go` (modified, +9/-5)
 ```diff
-@@ -0,0 +1,197 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
+@@ -28,11 +28,12 @@ import (
+ 	"github.com/pkg/errors"
+ 	"github.com/sirupsen/logrus"
+ 
++	"github.com/weaviate/weaviate/adapters/repos/db/lsmkv"
+ 	"github.com/weaviate/weaviate/adapters/repos/db/shardmeta"
+ 	"github.com/weaviate/weaviate/entities/backup"
+ 	"github.com/weaviate/weaviate/entities/diskio"
+ 	enterrors "github.com/weaviate/weaviate/entities/errors"
+-	"github.com/weaviate/weaviate/entities/lsmkv"
++	entlsmkv "github.com/weaviate/weaviate/entities/lsmkv"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/schema"
+ 	flatent "github.com/weaviate/weaviate/entities/vectorindex/flat"
+@@ -537,7 +538,8 @@ func (i *Index) backupInactiveShardWithHardlinks(name string, sd *backup.ShardDe
+ 	for _, relPath := range files {
+ 		src := filepath.Join(i.Config.RootPath, relPath)
+ 		dst := backup.StagedFilePath(shardStaging, relPath)
+-		if backup.IsImmutableFile(relPath) {
++		// a listed .tmp is a merged segment, which is only ever renamed
++		if backup.IsImmutableFile(relPath) || filepath.Ext(relPath) == tmpExt {
+ 			hardlinks = append(hardlinks, file.HardlinkPair{Src: src, Dst: dst})
+ 			continue
+ 		}
+@@ -884,7 +886,8 @@ func appendFilesBelow(files []string, dir, rootPath string) ([]string, error) {
+ // stable files. Unlike the ACTIVE path, .wal files are included because an INACTIVE
+ // shard's Bucket.Shutdown may have used flushWAL rather than flush, leaving
+ // data only in the WAL, and so is the merged segment of a compaction a crash
+-// interrupted, which the next load adopts.
++// interrupted, which the next load adopts. Files marked for deletion are left
++// out, a load only deletes them.
+ func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
+ 	entries, err := os.ReadDir(lsmDir)
+ 	if err != nil {
+@@ -941,12 +944,13 @@ func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
+ 		for i, be := range bucketEntries {
+ 			names[i] = be.Name()
+ 		}
+-		held := lsmkv.InterruptedCompactions(names)
++		held := entlsmkv.InterruptedCompactions(names)
+ 		for _, be := range bucketEntries {
+ 			if be.IsDir() {
+ 				continue
+ 			}
+-			if filepath.Ext(be.Name()) == tmpExt && !held[be.Name()] {
++			ext := filepath.Ext(be.Name())
++			if ext == lsmkv.DeleteMarkerSuffix || (ext == tmpExt && !held[be.Name()]) {
+ 				continue
+ 			}
+ 			files = append(files, filepath.Join(basePath, be.Name()))
+```
+
+**File**: `adapters/repos/db/backup_test.go` (modified, +6/-1)
+```diff
+@@ -129,7 +129,6 @@ func TestListInactiveLSMFiles(t *testing.T) {
+ 				}
+ 			},
+ 			expected: []string{
+-				"objects/segment-1.db.7.deleteme",
+ 				"objects/segment-1_2.db.tmp",
+ 				"objects/segment-2.db",
+ 			},
+@@ -543,6 +542,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
+ 	bucketDir := filepath.Join(shardDir, "lsm", "objects")
+ 	require.NoError(t, os.MkdirAll(bucketDir, 0o755))
+ 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0001.db"), []byte("seg-data"), 0o644))
++	// Merged segment of an interrupted compaction (immutable), its left segment marked.
++	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002_0003.db.tmp"), []byte("merged"), 0o644))
++	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002.db.7.deleteme"), []byte("left"), 0o644))
+ 	walContent := []byte("original-wal-data")
+ 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-123.wal"), walContent, 0o644))
+ 
+@@ -615,6 +617,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
+ 	segSrc := filepath.Join(bucketDir, "segment-0001.db")
+ 	assert.Equal(t, getIno(segSrc), getIno(staged(segSrc)), "segment should be hard-linked, not copied")
+ 
++	mergedSrc := filepath.Join(bucketDir, "segment-0002_0003.db.tmp")
++	assert.Equal(t, getIno(mergedSrc), getIno(staged(mergedSrc)), "merged segment should be hard-linked, not copied")
 +
-+package db
-+
-+import (
-+	"context"
-+	"fmt"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/weaviate/weaviate/entities/models"
-+	"github.com/weaviate/weaviate/entities/schema"
-+	"github.com/weaviate/weaviate/entities/storobj"
-+)
-+
-+func asyncReplicationRegistered(s *Shard) bool {
-+	sched := s.index.asyncReplicationScheduler
-+	sched.mu.Lock()
-+	defer sched.mu.Unlock()
-+	_, ok := sched.entries[s]
-+	return ok
-+}
-+
-+func timestampedObject(class string) *storobj.Object {
-+	obj := testObject(class)
-+	obj.Object.CreationTimeUnix = 1
-+	obj.Object.LastUpdateTimeUnix = 1
-+	return obj
-+}
-+
-+// newAsyncReplicationShardFixture is a loaded shard holding one object a hash tree can index.
-+func newAsyncReplicationShardFixture(t *testing.T, lazy bool) shardFixture {
-+	t.Helper()
-+	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, singleShardState(), lazy, -1)
-+	t.Cleanup(func() {
-+		if err := repo.Shutdown(context.Background()); err != nil {
-+			t.Logf("repo shutdown: %v", err)
-+		}
-+	})
-+	f := shardFixture{migrator: migrator, class: newClassWithWarmProp("AsyncStop")}
-+	schemaGetter.schema = schema.Schema{Objects: &models.Schema{Classes: []*models.Class{f.class}}}
-+	f = addDropQueuesClass(t, f)
-+	obj := timestampedObject(f.class.Class)
-+	f.shard = putDropQueuesObject(t, f, obj)
-+	f.id = obj.ID()
-+	return f
-+}
-+
-+// startAsyncReplication enables async replication on s and waits until the shard is registered on its index's scheduler.
-+func startAsyncReplication(t *testing.T, s *Shard) {
-+	t.Helper()
-+	require.NoError(t, s.enableAsyncReplication(testCtx(), minAsyncReplicationConfig()))
-+	require.Eventually(t, func() bool {
-+		s.asyncReplicationRWMux.RLock()
-+		defer s.asyncReplicationRWMux.RUnlock()
-+		return s.hashtreeFullyInitialized
-+	}, 10*time.Second, 10*time.Millisecond)
-+	<-s.asyncRepDrained()
-+	require.True(t, asyncReplicationRegistered(s))
-+}
-+
-+// armAsyncReplicationCancelPanic makes the shard's next async replication stop panic, after or instead of the real cancel.
-+func armAsyncReplicationCancelPanic(cancelFirst bool) func(t *testing.T, s *Shard) {
-+	return func(t *testing.T, s *Shard) {
-+		t.Helper()
-+		fired := new(atomic.Bool)
-+		s.asyncReplicationRWMux.Lock()
-+		defer s.asyncReplicationRWMux.Unlock()
-+		cancel := s.asyncReplicationCancelFunc
-+		s.asyncReplicationCancelFunc = func() {
-+			if !fired.CompareAndSwap(false, true) {
-+				cancel()
-+				return
-+			}
-+			if cancelFirst {
-+				cancel()
-+			}
-+			panic("injected async replication stop panic")
-+		}
-+	}
-+}
-+
-+func requireAsyncReplicationStopped(t *testing.T, s *Shard) {
-+	t.Helper()
-+	require.False(t, asyncReplicationRegistered(s), "the async replication scheduler still holds the shard")
-+	select {
-+	case <-s.asyncRepDrained():
-+	default:
-+		require.Fail(t, "an async replication cycle still runs on the shard")
-+	}
-+}
-+
-+var asyncReplicationStopPanics = []struct {
-+	name       string
-+	inPrologue bool
-+	arm        func(t *testing.T, s *Shard)
-+}{
-+	{name: "cancel then panic", arm: armAsyncReplicationCancelPanic(true)},
-+	{name: "cancel panics", arm: armAsyncReplicationCancelPanic(false)},
-+	{name: "shut context cancel before the stop", inPrologue: true, arm: armShutContextCancelPanic},
-+}
-+
-+func TestShard_AsyncReplicationStopPanicDeregistersTheShard(t *testing.T) {
-+	t.Setenv("DISABLE_RECOVERY_ON_PANIC", "false")
-+	type op struct {
-+		name       string
-+		drop       bool
-+		recreate   bool
-+		noPrologue bool
-+		run        func(t *testing.T, f shardFixture) error
-+	}
-+	ops := []op{
-+		{name: "shutdown", run: func(t *testing.T, f shardFixture) error {
-+			return f.entry.Shutdown(testCtx())
-+		}},
-+		{name: "COLD apply", run: func(t *testing.T, f shardFixture) error {
-+			return f.migrator.UpdateTenants(testCtx(), f.class, tenantUpdate(models.TenantActivityStatusCOLD, f.name), false)
-+		}},
-+		{name: "offload halt", noPrologue: true, run: func(t *testing.T, f shardFixture) error {
-+			return f.shard.HaltForTransfer(testCtx(), true)
-+		}},
-+	}
-+	for _, dr := range shardDrops {
-+		ops = append(ops, op{name: dr.name, drop: true, recreate: !dr.removesIndex, run: func(t *testing.T, f shardFixture) error {
-+			return dr.drop(f)
-+		}})
-+	}
-+	for _, lazy := range []bool{true, false} {
-+		for _, point := range asyncReplicationStopPanics {
-+			for _, o := range ops {
-+				if point.inPrologue && o.noPrologue {
-+					continue
+ 	condensedSrc := filepath.Join(clDir, "1709203400.condensed")
+ 	assert.Equal(t, getIno(condensedSrc), getIno(staged(condensedSrc)), "condensed commitlog should be hard-linked, not copied")
+ 
+```
+
+**File**: `adapters/repos/db/lsmkv/bucket_snapshot.go` (modified, +3/-2)
+```diff
+@@ -188,7 +188,8 @@ func (b *Bucket) CreateSnapshot(ctx context.Context, snapshotsRoot, name string)
+ // unloaded bucket's interrupted compaction is hard-linked: the snapshot's load
+ // adopts it, as the bucket's own next load would.
+ //
+-// Other temporary (.tmp) files are always skipped, and so is the edit-ops sidecar
++// Other temporary (.tmp) files and files marked for deletion, which a load only
++// deletes, are always skipped, and so is the edit-ops sidecar
+ // (segment_edit_ops.db.bolt): it is a live, mutating bolt file — hard-linking
+ // it shares the inode with every later mutation, and even a copy could pair a
+ // stale pending set with these segments. With recovery now trusting the
+@@ -224,7 +225,7 @@ func snapshotBucketFiles(srcDir, dstDir string, fromDisk bool) error {
+ 		}
+ 
+ 		ext := filepath.Ext(entry.Name())
+-		if ext == ".tmp" && (!fromDisk || !held[entry.Name()]) {
++		if ext == DeleteMarkerSuffix || (ext == ".tmp" && (!fromDisk || !held[entry.Name()])) {
+ 			continue
+ 		}
+ 		if ext == ".wal" && !fromDisk {
+```
+
+**File**: `adapters/repos/db/lsmkv/bucket_snapshot_test.go` (modified, +3/-0)
+```diff
+@@ -524,6 +524,9 @@ func TestSnapshotFromDisk_KeepsAnInterruptedCompaction(t *testing.T) {
+ 
+ 	snapshotDir, err := SnapshotBucketFromDisk(bucketDir, t.TempDir(), "interrupted-compaction")
+ 	require.NoError(t, err)
++	marked, err := filepath.Glob(filepath.Join(snapshotDir, "*"+DeleteMarkerSuffix))
++	require.NoError(t, err)
++	require.Empty(t, marked)
+ 	snapshot, err := NewSnapshotBucket(ctx, snapshotDir, testLogger(), WithStrategy(StrategyReplace))
+ 	require.NoError(t, err)
+ 	defer snapshot.Shutdown(ctx)
+```
+
+**File**: `modules/offload-s3/module.go` (modified, +3/-1)
+```diff
+@@ -378,7 +378,8 @@ func (m *Module) uploadCommands(localPath, className, shardName, nodeName string
+ // .tmp scratch a shard keeps when it is frozen without ever being loaded.
+ // lsmkv.Bucket.listFiles and listInactiveLSMFiles already skip those; this
+ // path builds an argv instead of walking the tree, so it needs its own rule.
+-// uploadCommands adds the one .tmp a load needs.
++// uploadCommands adds the one .tmp a load needs. .deleteme files stay out, a
++// load only deletes them.
+ // .wal stays in, the shard needs it to recover on the next reactivation.
+ // hashtree_uuid/ stays out like it does for backups: a downloaded .ht would be
+ // trusted verbatim on load and mask a partial download from replication.
+@@ -388,6 +389,7 @@ func (m *Module) uploadArgs(localPath, className, shardName, nodeName string) []
+ 		"cp",
+ 		fmt.Sprintf("--concurrency=%s", fmt.Sprintf("%d", m.Concurrency)),
+ 		"--exclude=*.tmp",
++		"--exclude=*.deleteme",
+ 		"--exclude=hashtree_uuid/*",
+ 		fmt.Sprintf("%s/*", localPath),
+ 		fmt.Sprintf("s3://%s/%s/%s/%s/", m.Bucket, strings.ToLower(className), shardName, nodeName),
+```
+
+**File**: `modules/offload-s3/module_test.go` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ func TestUploadArgs_SkipsScratchFiles(t *testing.T) {
+ 		"cp",
+ 		"--concurrency=4",
+ 		"--exclude=*.tmp",
++		"--exclude=*.deleteme",
+ 		"--exclude=hashtree_uuid/*",
+ 		"/var/lib/weaviate/testclass/tenant-0/*",
+ 		"s3://weaviate-offload-test/testclass/tenant-0/node1/",
+```
+
+---
+
+### Incident Patch 3: `ef53c611` (2026-12-29)
+**Commit Message**: fix(telemetry): abort in-flight push on Stop and keep usage of failed pushes
+
+Stop waited for an init or update push in flight. The push timeout and the
+server's shutdown deadline are both 10s, so an unresponsive consumer could
+stall shutdown and lose the terminate payload. Stop now cancels that push.
+
+Usage counts were reset when a payload was built, so a failed push lost them.
+They are now merged back into the next payload. Client versions are capped at
+256 per SDK, since counts can now outlive an interval.
+
+Also in the usage trackers: count queued events before answering a read, and
+do not start a client tracker that is never stopped.
+
+**File**: `usecases/telemetry/client_tracker.go` (modified, +46/-24)
+```diff
+@@ -40,8 +40,10 @@ const knownClientTypeCount = 7
+ 
+ // maxIntegrationKeys caps the number of distinct integration names tracked per period.
+ // maxIntegrationVersions caps the number of distinct versions per integration name.
+-// Both limits bound memory growth from user-controlled header values.
++// maxClientVersions caps the number of distinct versions per client SDK.
++// The limits bound memory growth from user-controlled header values.
+ const (
++	maxClientVersions      = 256
+ 	maxIntegrationKeys     = 256
+ 	maxIntegrationVersions = 64
+ )
+@@ -74,6 +76,7 @@ type mapTracker[K comparable] struct {
+ 	trackChan   chan trackEvent[K]               // Buffered, for non-blocking sends
+ 	getChan     chan chan map[K]map[string]int64 // Request/response for Get()
+ 	resetChan   chan chan map[K]map[string]int64 // Request/response for GetAndReset()
++	restoreChan chan map[K]map[string]int64      // Counts to merge back, see restore()
+ 	stopChan    chan struct{}                    // Signal to stop goroutine
+ 	stopOnce    sync.Once                        // Ensures stop() is safe to call multiple times
+ 	initCap     int                              // Initial map capacity hint
+@@ -89,6 +92,7 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
+ 		trackChan:   make(chan trackEvent[K], 1024),
+ 		getChan:     make(chan chan map[K]map[string]int64),
+ 		resetChan:   make(chan chan map[K]map[string]int64),
++		restoreChan: make(chan map[K]map[string]int64),
+ 		stopChan:    make(chan struct{}),
+ 		initCap:     initCap,
+ 		maxKeys:     maxKeys,
+@@ -100,58 +104,64 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
+ 
+ // run is the background goroutine that aggregates all tracking events.
+ // It owns the counts map exclusively, eliminating the need for locks.
+-// Uses a priority select pattern to drain all tracking events before
+-// handling Get/GetAndReset requests, ensuring consistent results.
+ func (t *mapTracker[K]) run() {
+ 	counts := make(map[K]map[string]int64, t.initCap)
+ 	for {
+-		// Priority: drain all pending tracking events first.
+-		// This ensures Get/GetAndReset return accurate counts.
+-		select {
+-		case ev := <-t.trackChan:
+-			t.processEvent(counts, ev)
+-			continue
+-		case <-t.stopChan:
+-			return
+-		default:
+-			// No pending track events, proceed to handle other operations.
+-		}
+-
+-		// Handle Get, GetAndReset, or more Track events.
+ 		select {
+ 		case ev := <-t.trackChan:
+ 			t.processEvent(counts, ev)
+ 
+ 		case respChan := <-t.getChan:
++			t.processQueued(counts)
+ 			respChan <- t.deepCopy(counts)
+ 
+ 		case respChan := <-t.resetChan:
++			t.processQueued(counts)
+ 			respChan <- t.deepCopy(counts)
+ 			counts = make(map[K]map[string]int64, t.initCap)
+ 
++		case restored := <-t.restoreChan:
++			for key, versions := range restored {
++				for version, n := range versions {
++					t.add(counts, key, version, n)
 +				}
-+				t.Run(fmt.Sprintf("lazy=%t/%s/%s", lazy, point.name, o.name), func(t *testing.T) {
-+					f := newAsyncReplicationShardFixture(t, lazy)
-+					startAsyncReplication(t, f.shard)
-+					point.arm(t, f.shard)
-+
-+					panicked, err := ca
-```
-
----
-
-### Incident Patch 3: `c03d1f28` (2026-12-18)
-**Commit Message**: Finish a dropped shard's queue cleanup when a vector index drop panics in it
-
-The drop's queue finalizer drops what the drop did not reach in a round
-that defers a further round of its own, so a vector index drop that
-panics in it no longer leaves the indexes after it, and their HFresh
-task queues, behind. Every item is marked before its drop, so a
-panicking one is not retried. A further round runs only if the last one
-marked something, which bounds the rounds by the number of items.
-Nothing is recovered: the newest panic still reaches the caller.
-
-Drop failures are now reported as they happen. The finalizer logs the
-ones the drop collected before it panicked, and the rounds log their
-own. The error the drop returns on the normal path is unchanged.
-
-**File**: `adapters/repos/db/shard_drop.go` (modified, +26/-14)
-```diff
-@@ -105,9 +105,13 @@ func (s *Shard) drop() (err error) {
- 
- 	// A panic before the queue and index drops finish must still take their queues off the scheduler.
- 	reached := map[string]struct{}{}
-+	var dropErrs []error
- 	queuesDropped := false
- 	defer func() {
- 		if !queuesDropped {
-+			for _, err := range dropErrs {
-+				s.logFailedQueueDrop(err)
 +			}
- 			s.dropQueuesAfterFailedDrop(reached)
++
+ 		case <-t.stopChan:
+ 			return
  		}
- 	}()
-@@ -142,7 +146,7 @@ func (s *Shard) drop() (err error) {
- 	ctx, cancel := context.WithTimeout(context.TODO(), 20*time.Second)
- 	defer cancel()
- 
--	dropErrs := s.dropQueuesAndIndexes(ctx, reached)
-+	s.dropQueuesAndIndexes(ctx, reached, func(err error) { dropErrs = append(dropErrs, err) })
- 	queuesDropped = true
- 	// Every queue and index is dropped before a failure is returned. A queue left
- 	// open stays registered on the scheduler, so a shard created again under
-@@ -257,7 +261,7 @@ func (s *Shard) unregisterCallbacksAfterFailedDrop() {
+ 	}
  }
  
- // dropQueuesAndIndexes drops the queues, then the vector indexes, not in reached; each is marked first so a panicking one is not retried.
--func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]struct{}) []error {
-+func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]struct{}, report func(error)) {
- 	first := func(key string) bool {
- 		if _, ok := reached[key]; ok {
- 			return false
-@@ -269,13 +273,12 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
- 	// queues need to be closed first to make sure they are not writing anymore
- 	// to their associated vector index, as they might still be using the store
- 	// and other resources we are about to drop.
--	var dropErrs []error
- 	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
- 		if !first("queue/" + targetVector) {
- 			return nil
- 		}
- 		if err := queue.Drop(ctx); err != nil {
--			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
-+			report(fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
-@@ -284,7 +287,7 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
- 			return nil
- 		}
- 		if err := queue.Drop(ctx); err != nil {
--			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
-+			report(fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
- 		}
- 		return nil
- 	})
-@@ -293,22 +296,31 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
- 			return nil
- 		}
- 		if err := index.Drop(ctx); err != nil {
--			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
-+			report(fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
--	return dropErrs
- }
- 
- // dropQueuesAfterFailedDrop drops what a panicking drop left, whose queues (HFresh's included) would stay on the scheduler.
- func (s *Shard) dropQueuesAfterFailedDrop(reached map[string]struct{}) {
-+	// A drop panicking here leaves the rest to a further round, run only if this one marked something.
-+	done, before := false, len(reached)
-+	defer func() {
-+		if !done && len(reached) > before {
-+			s.dropQueuesAfterFailedDrop(reached)
-+		}
-+	}()
- 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
- 	defer cancel()
--	for _, err := range s.dropQueuesAndIndexes(ctx, reached) {
--		s.index.logger.WithFields(logrus.Fields{
--			"action": "drop_shard",
--			"class":  s.class.Class,
--			"shard":  s.name,
--		}).Errorf("best-effort queue and vector index drop after a failed shard drop: %v", err)
--	}
-+	s.dropQueuesAndIndexes(ctx, reached, s.logFailedQueueDrop)
-+	done = true
++// processQueued counts the events queued before a read, as select may pick the
++// read first. It cannot block: run is the only receiver.
++func (t *mapTracker[K]) processQueued(counts map[K]map[string]int64) {
++	for range len(t.trackChan) {
++		t.processEvent(counts, <-t.trackChan)
++	}
 +}
 +
-+func (s *Shard) logFailedQueueDrop(err error) {
-+	s.index.logger.WithFields(logrus.Fields{
-+		"action": "drop_shard",
-+		"class":  s.class.Class,
-+		"shard":  s.name,
-+	}).Errorf("best-effort queue and vector index drop after a failed shard drop: %v", err)
+ func (t *mapTracker[K]) processEvent(counts map[K]map[string]int64, ev trackEvent[K]) {
+-	versions, ok := counts[ev.key]
++	version := ev.version
++	if version == "" {
++		version = "unknown"
++	}
++	t.add(counts, ev.key, version, 1)
++}
++
++func (t *mapTracker[K]) add(counts map[K]map[string]int64, key K, version string, n int64) {
++	versions, ok := counts[key]
+ 	if !ok {
+ 		if t.maxKeys > 0 && len(counts) >= t.maxKeys {
+ 			return
+ 		}
+ 		versions = make(map[string]int64)
+-		counts[ev.key] = versions
+-	}
+-	version := ev.version
+-	if version == "" {
+-		version = "unknown"
++		counts[key] = versions
+ 	}
+ 	if _, vok := versions[version]; !vok && t.maxVersions > 0 && len(versions) >= t.maxVersions {
+ 		return
+ 	}
+-	versions[version]++
++	versions[version] += n
  }
+ 
+ func (t *mapTracker[K]) deepCopy(counts map[K]map[string]int64) map[K]map[string]int64 {
+@@ -205,6 +215,18 @@ func (t *mapTracker[K]) getAndReset() map[K]map[string]int64 {
+ 	}
+ }
+ 
++// restore merges counts taken by getAndReset back in. The key and version
++// limits still apply.
++func (t *mapTracker[K]) restore(counts map[K]map[string]int64) {
++	if len(counts) == 0 {
++		return
++	}
++	select {
++	case t.restoreChan <- counts:
++	case <-t.stopChan:
++	}
++}
++
+ func (t *mapTracker[K]) stop() {
+ 	t.stopOnce.Do(func() {
+ 		close(t.stopChan)
+@@ -219,7 +241,7 @@ type ClientTracker struct {
+ 
+ // NewClientTracker creates a new client tracker and starts its background goroutine.
+ func NewClientTracker(logger logrus.FieldLogger) *ClientTracker {
+-	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, 0)}
++	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, maxClientVersions)}
+ }
+ 
+ // Trac
+```
+
+**File**: `usecases/telemetry/telemetry.go` (modified, +44/-23)
+```diff
+@@ -43,7 +43,7 @@ const (
+ 	DefaultTelemetryPushInterval = 24 * time.Hour
+ 
+ 	// defaultPushTimeout bounds each push, so an unresponsive consumer cannot
+-	// block the update loop or Stop.
++	// block the update loop.
+ 	defaultPushTimeout = 10 * time.Second
+ )
+ 
+@@ -58,7 +58,9 @@ type Telemeter struct {
+ 	schemaReader       local.ClassReader
+ 	nodes              cluster.NodeLister
+ 	logger             logrus.FieldLogger
+-	shutdown           chan struct{}
++	stopCtx            context.Context // cancelled by Stop, aborts an init or update push
++	cancelStopCtx      context.CancelFunc
++	stopped            chan struct{} // closed once Start failed or its update loop ended
+ 	failedToStart      atomic.Bool
+ 	consumer           string
+ 	pushInterval       time.Duration
+@@ -104,18 +106,20 @@ func New(nodesStatusGetter nodesStatusGetter, schemaReader local.ClassReader, no
+ 		pushInterval = DefaultTelemetryPushInterval
+ 	}
+ 
++	stopCtx, cancelStopCtx := context.WithCancel(context.Background())
+ 	tel := &Telemeter{
+ 		// machineID is a fresh UUID per process, distinct from nodeID.
+ 		machineID:            strfmt.UUID(uuid.NewString()),
+ 		nodesStatusGetter:    nodesStatusGetter,
+ 		schemaReader:         schemaReader,
+ 		nodes:                nodes,
+ 		logger:               logger,
+-		shutdown:             make(chan struct{}),
++		stopCtx:              stopCtx,
++		cancelStopCtx:        cancelStopCtx,
++		stopped:              make(chan struct{}),
+ 		consumer:             consumerURL,
+ 		pushInterval:         pushInterval,
+ 		pushTimeout:          defaultPushTimeout,
+-		clientTracker:        NewClientTracker(logger),
+ 		cloudInfoHelper:      newCloudInfoHelper(logger, cfg.Enabled),
+ 		nodeID:               cfg.NodeID,
+ 		asyncIndexingEnabled: cfg.AsyncIndexingEnabled,
+@@ -144,27 +148,28 @@ func (tel *Telemeter) GetIntegrationTracker() *IntegrationTracker {
+ 
+ // Start begins telemetry for the node
+ func (tel *Telemeter) Start(ctx context.Context) error {
++	ctx, cancel := context.WithCancel(ctx)
++	context.AfterFunc(tel.stopCtx, cancel)
++
+ 	payload, err := tel.push(ctx, PayloadType.Init)
+ 	if err != nil {
+ 		tel.failedToStart.Store(true)
++		close(tel.stopped)
+ 		return fmt.Errorf("push: %w", err)
+ 	}
+ 	f := func() {
++		defer close(tel.stopped)
+ 		t := time.NewTicker(tel.pushInterval)
+ 		defer t.Stop()
+ 		for {
+ 			select {
+-			case <-tel.shutdown:
++			case <-ctx.Done():
+ 				return
+ 			case <-t.C:
+-				// After a push longer than the interval a tick is always ready,
+-				// and select could keep choosing it over a waiting Stop.
+-				select {
+-				case <-tel.shutdown:
++				payload, err := tel.push(ctx, PayloadType.Update)
++				if ctx.Err() != nil {
+ 					return
+-				default:
+ 				}
+-				payload, err := tel.push(ctx, PayloadType.Update)
+ 				if err != nil {
+ 					tel.logger.
+ 						WithField("action", "telemetry_push").
+@@ -189,7 +194,8 @@ func (tel *Telemeter) Start(ctx context.Context) error {
+ 	return nil
+ }
+ 
+-// Stop shuts down the telemeter
++// Stop aborts an init or update push in flight, so an unresponsive consumer
++// cannot use up ctx, and then pushes the terminate payload.
+ func (tel *Telemeter) Stop(ctx context.Context) error {
+ 	// Always stop the tracker goroutines, even if telemetry failed to start.
+ 	// This prevents goroutine leaks.
+@@ -202,14 +208,15 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
+ 		}
+ 	}()
+ 
+-	if tel.failedToStart.Load() {
+-		return nil
+-	}
++	tel.cancelStopCtx()
+ 
+ 	select {
+ 	case <-ctx.Done():
+ 		return fmt.Errorf("shutdown telemetry: %w", ctx.Err())
+-	case tel.shutdown <- struct{}{}:
++	case <-tel.stopped:
++		if tel.failedToStart.Load() {
++			return nil
++		}
+ 		payload, err := tel.push(ctx, PayloadType.Terminate)
+ 		if err != nil {
+ 			tel.logger.
+@@ -227,40 +234,54 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
+ 	}
+ }
+ 
+-// push sends telemetry data to the consumer url
++// push builds a payload and sends it to the consumer url. If sending fails, the
++// next payload reports the usage counts of this one again, so a consumer that
++// read a push but did not answer in time gets them twice.
+ func (tel *Telemeter) push(ctx context.Context, payloadType string) (*Payload, error) {
+ 	payload, err := tel.buildPayload(ctx, payloadType)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("build payload: %w", err)
+ 	}
++	if err := tel.send(ctx, payload); err != nil {
++		if tel.clientTracker != nil {
++			tel.clientTracker.inner.restore(payload.ClientUsage)
++		}
++		if tel.integrationTracker != nil {
++			tel.integrationTracker.inner.restore(payload.ClientIntegrationUsage)
++		}
++		return nil, err
++	}
++	return payload, nil
++}
+ 
++func (tel *Telemeter) send(ctx context.Context, payload *Payload) error {
+ 	b, err := json.Marshal(payload)
+ 	if err != nil {
+-		return nil, fmt.Errorf("marshal payload: %w", err)
++		return fmt.Errorf("marshal payload: %w", err)
+ 	}
+ 
+ 	url, err := base64.StdEncoding.DecodeString(tel.consumer)
+ 	if err != nil {
+-		return nil, fmt.Errorf("decode url: %w", err)
++		retur
+```
+
+**File**: `usecases/telemetry/telemetry_test.go` (modified, +90/-33)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"net/http/httptest"
+ 	"runtime"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -378,7 +379,7 @@ func TestTelemetry_WithConsumer(t *testing.T) {
+ 	}
+ 	tel, sg, sm := newTestTelemeter(t, opts...)
+ 
+-	sg.On("LocalNodeStatus", context.Background(), "", "", verbosity.OutputVerbose).Return(
++	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).Return(
+ 		&models.NodeStatus{
+ 			Stats: &models.NodeStats{
+ 				ObjectCount: 100,
+@@ -504,48 +505,101 @@ func TestTelemetry_StopBoundedByCallerCtx(t *testing.T) {
+ 	require.ErrorIs(t, err, context.DeadlineExceeded)
+ }
+ 
+-func TestTelemetry_StopWhileInitHangs(t *testing.T) {
+-	// The push timeout outlasts Stop, so Stop reads failedToStart while Start
+-	// is still pushing and -race sees Start write it afterwards.
+-	tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(500*time.Millisecond))
+-	started := callAsync(func() error { return tel.Start(context.Background()) })
+-	tel.waitForHeldPush(t)
++func TestTelemetry_StopAbortsHangingPush(t *testing.T) {
++	// The push timeout outlasts the test, so only Stop can end the held push.
++	t.Run("init", func(t *testing.T) {
++		tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(time.Hour))
++		started := callAsync(func() error { return tel.Start(context.Background()) })
++		tel.waitForHeldPush(t)
++
++		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
++		require.ErrorIs(t, receiveWithin(t, started), context.Canceled)
++		assert.True(t, tel.failedToStart.Load())
++		assert.Nil(t, tel.consumer.terminated.Load())
++	})
+ 
+-	ctx, cancel := context.WithCancel(context.Background())
+-	cancel()
+-	err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
+-	require.ErrorIs(t, err, context.Canceled)
++	t.Run("update", func(t *testing.T) {
++		tel := newHangingConsumerTelemeter(t, PayloadType.Update,
++			withPushTimeout(time.Hour), withPushInterval(10*time.Millisecond), withClientTracker())
++		trackClientRequest(t, tel.Telemeter, "python", "")
++		require.NoError(t, tel.Start(context.Background()))
++		tel.waitForHeldPush(t)
++
++		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
++		terminated := tel.consumer.terminated.Load()
++		require.NotNil(t, terminated)
++		assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 1}}, terminated.ClientUsage)
++	})
++}
+ 
+-	require.ErrorIs(t, receiveWithin(t, started), context.DeadlineExceeded)
+-	assert.True(t, tel.failedToStart.Load())
++func TestTelemetry_FailedPushKeepsUsage(t *testing.T) {
++	var status atomic.Int32
++	status.Store(http.StatusServiceUnavailable)
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.WriteHeader(int(status.Load()))
++	}))
++	defer server.Close()
++	tel, sg, sm := newTestTelemeter(t, withConsumerURL(server.URL), withClientTracker(), withIntegrationTracker())
++	defer tel.clientTracker.Stop()
++	defer tel.integrationTracker.Stop()
++	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).
++		Return(&models.NodeStatus{Stats: &models.NodeStats{}})
++	sm.EXPECT().ReadOnlySchema().Return(models.Schema{})
++
++	track := func() {
++		trackClientRequest(t, tel, "python", "")
++		trackIntegrationRequest(t, tel, "langchain", "2.0.0")
++	}
++
++	track()
++	_, err := tel.push(context.Background(), PayloadType.Update)
++	require.ErrorContains(t, err, "status code: 503")
++
++	track()
++	status.Store(http.StatusOK)
++	payload, err := tel.push(context.Background(), PayloadType.Update)
++	require.NoError(t, err)
++	assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 2}}, payload.ClientUsage)
++	assert.Equal(t, map[string]map[string]int64{"langchain": {"2.0.0": 2}}, payload.ClientIntegrationUsage)
++
++	payload, err = tel.push(context.Background(), PayloadType.Update)
++	require.NoError(t, err)
++	assert.Nil(t, payload.ClientUsage, "a delivered count is not reported twice")
++	assert.Nil(t, payload.ClientIntegrationUsage)
+ }
+ 
+-func TestTelemetry_HangingUpdateDoesNotBlockStop(t *testing.T) {
+-	// A tick ready alongside a waiting Stop must not start another held update;
+-	// a loop that picks it fails a round half the time. Not parallel: a round's
+-	// server.Close closes http.DefaultTransport's idle connections, which another
+-	// round's push may be reusing.
+-	for i := range 10 {
+-		t.Run(fmt.Sprintf("round %d", i), func(t *testing.T) {
+-			tel := newHangingConsumerTelemeter(t, PayloadType.Update,
+-				withPushTimeout(testPushTimeout), withPushInterval(10*time.Millisecond))
+-			require.NoError(t, tel.Start(context.Background()))
+-			tel.waitForHeldPush(t)
+-
+-			ctx, cancel := context.WithTimeout(context.Background(), testPushTimeout*3/2)
+-			defer cancel()
+-			err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
+-			require.NoError(t, err)
+-		})
++func TestTelemetry_DisabledStartsNoTrackers(t *te
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14402** (2026-12-22): fix: refuse a geo deletion bitmap whose containers overlap (@amourao)
-- **PR #14396** (2026-12-21): fix(classification): count an object as succeeded only once it is written back (@amourao)
-- **PR #14374** (2026-12-22): fix(replication): don't hard-link live bolt files into replica snapshots (@moogacs)
-- **PR #14369** (2026-12-18): prepare release v1.38.26 (@antas-marcin)
-- **PR #14368** (2026-12-18): ci(docker): skip registries that already hold the release image in push_docker.sh (@antas-marcin)
-- **PR #14367** (2026-12-18): Revert "prepare release v1.38.26" (@antas-marcin)
+- **PR #14488** (2026-12-29): Merge 18 short acceptance test jobs into 5 to save CI runner time (@dirkkul)
+- **PR #14487** (2026-12-29): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
+- **PR #14486** (2026-12-29): Run SQ in the restart tests and kill the node in the crash recovery test (@dirkkul)
+- **PR #14485** (2026-12-29): Drop backup tests that repeat the S3 ones and make the PQ ones compress (@dirkkul)
+- **PR #14484** (2026-12-29): Fix level ONE delete test that fails when the second node lags (@dirkkul)
+- **PR #14483** (2026-12-29): Merge stable v1.41 into main (@moogacs)
 
 ---
 
@@ -2168,41 +2424,34 @@ own. The error the drop returns on the normal path is unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Deregister and drain async replication on every exit of its stop, panic included
+## X. Empirical Invariant Guard in crash_recovery_test.go
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_async_replication.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/acceptance/compaction/crash_recovery_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b78c6b63`: Deregister and drain async replication on every exit of its stop, panic included. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb904a14`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_async_replication.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/acceptance/compaction/crash_recovery_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (s *Shard) mayStopAsyncReplication(capture bool) (capturedHT hashtree.AggregatedHashTree) {
-	// Deferred so a panic in the stop below still deregisters and drains, after the unlock.
-	defer func() { capturedHT = s.deregisterAndDrainAsyncReplication(capturedHT) }()
-	return capturedHT
-}
-
-// deregisterAndDrainAsyncReplication returns capturedHT, or nil when a worker outlives the drain.
-func (s *Shard) deregisterAndDrainAsyncReplication(capturedHT hashtree.AggregatedHashTree) hashtree.AggregatedHashTree {
-			s.index.logger.WithField("action", "async_replication").Errorf("deregister from the async replication scheduler: %v", err)
+	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
+	zero := time.Duration(0)
+	require.NoError(t, compose.StopAt(ctx, 0, &zero))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTree {
-	var capturedHT hashtree.AggregatedHashTree
-			s.index.logger.WithField("action", "async_replication").Error(err)
+	// Simulate a crash: stop the container abruptly (no graceful shutdown).
+	require.NoError(t, compose.StopAt(ctx, 0, nil))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b78c6b63` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb904a14` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

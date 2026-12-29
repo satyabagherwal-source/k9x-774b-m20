@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "38710e8d",
+    "sourceVersion": "7b605e70",
     "license": "Apache-2.0",
-    "contentHash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
-    "lastHarvestedAt": "2026-12-28T05:36:54.503Z",
+    "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
+    "lastHarvestedAt": "2026-12-29T15:30:08.812Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "734db69a",
+    "sourceVersion": "5eab39cf",
     "license": "NOASSERTION",
-    "contentHash": "30e2afa3098a09b3d9ea3d5224fe3d6ce2b1d0ef20c2bf24f392621bfa6cc53d",
-    "lastHarvestedAt": "2026-12-23T11:58:42.773Z",
+    "contentHash": "1bc8ae822f3a3796e461f0897064e833fcf33820c9b38da1f7fe4261e4df4319",
+    "lastHarvestedAt": "2026-12-29T15:30:08.318Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {

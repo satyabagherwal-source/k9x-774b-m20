@@ -22625,3 +22625,5 @@ Every entry in this ledger must capture:
 | `learn-github-rdflib-pyshacl` | `https://github.com/RDFLib/pySHACL` | `e1967ac1` | Multi-dimensional audit evidence | 2026-12-29T15:13:28.745Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `05e2f715` | Multi-dimensional audit evidence | 2026-12-29T15:13:37.520Z |
 | `learn-github-ataraxy-labs-sem` | `https://github.com/Ataraxy-Labs/sem` | `8df19dc9` | Multi-dimensional audit evidence | 2026-12-29T15:13:53.609Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `5eab39cf` | Multi-dimensional audit evidence | 2026-12-29T15:30:08.318Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `7b605e70` | Multi-dimensional audit evidence | 2026-12-29T15:30:08.812Z |

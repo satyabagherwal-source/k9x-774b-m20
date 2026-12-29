@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T20:09:01.564Z",
+  "timestamp": "2026-12-29T15:30:13.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T20:09:01.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T15:30:13.870Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `d09920d3`  
+> **Source Version**: `7b605e70`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T20:08:53.000Z  
+> **Timestamp**: 2026-12-29T15:30:06.742Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T20:08:52.994Z  
+> **Harvest Timestamp**: 2026-12-29T15:30:02.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5799 stars
+- **Stars / Engagement**: 5807 stars
 
 ---
 
@@ -1010,11 +1010,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8215** (2026-12-26): **feat(scheduler): wire up scheduler victim selection and eviction**
-  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: This connects the victim-selection RPC to the scheduler. When an eligible binding can’t fit because a cluster is short on capacity, the scheduler asks the estimator which lower-priority bindings to evict. It then starts graceful eviction and leaves the incoming binding waiting for capacity.  If there are assignments on other clusters, those remain as is. If a victim changes after selection, its eviction patch fails with a conflict. The scheduler still tries the remaining victims and avoids starting more evictions while there’s an active claim.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. --> This uses the candidate filtering from #8191 and estimator registry from #8213. Those PRs need to be merged so that I can rebase this PR on top of those co
+- **Issue #8251** (2026-12-29): **Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs**
+  *Symptoms*: **What type of PR is this?**  /kind cleanup  **What this PR does / why we need it**:  Fix security warnings by bumping dependencies: - Bump Kubernetes dependencies to v1.37.4 - Bump golang.org/x/net to v0.65.0  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note Bumped Kubernetes dependencies to v1.37.4;  Bumped golang.org/x/net to v0.65.0 ```  
 
-- **Issue #8214** (2026-12-23): **feat(scheduler): deduct preemption claims from available cluster replicas**
-  *Symptoms*: **What type of PR is this?** /kind feature  **What this PR does / why we need it**:  This PR wires `PreemptionClaimStore` into the scheduler cache and deducts active preemption claims from cluster available replicas during cluster selection when `PriorityBasedPreemptiveScheduling` is enabled.  Key changes: - Exposed `PreemptionClaims() *PreemptionClaimStore` on `cache.Cache` and initialized it in `NewCache`. - Implemented `deductPreemptionClaims`, `perSetRequirement`, and `claimedReplicas` in `pkg/scheduler/core/preemption.go`, deducting active claims with `claim.Priority >= currentPriority` (excluding the binding itself) from each cluster's available replicas, clamped at `0`. - Integrated claim deduction into `SelectClusters` (`pkg/scheduler/core/common.go`) behind `features.PriorityBasedPreemptiveSchedulingEnabled()`.  **Which issue(s) this PR fixes**: Part of #7943  **Special notes for your reviewer**: This PR focuses strictly on capacity deduction during scheduling.   **Does this PR introduce a user-facing change?**: ```release-note NONE
+- **Issue #8247** (2026-12-29): **Implement preemption claim cleanup in the scheduler**
+  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: This PR completes the lifecycle management of preemption claims by:  - Clearing claims when the scheduling result is successfully patched, or the corresponding ResourceBinding is deleted. - Periodically removing expired claims as a safety net.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1031,1081 +1031,446 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d09920d3` (2026-12-26)
-**Commit Message**: Merge pull request #8215 from asarj/feat/scheduler-preemption-rpc-eviction
+### Incident Patch 1: `f640857a` (2026-12-29)
+**Commit Message**: Merge pull request #8161 from cmontemuino/feat/pdb-disruption-allowed-condition
 
-feat(scheduler): wire up scheduler victim selection and eviction
+feat: keep PodDisruptionBudget conditions on the Karmada object
 
-**File**: `pkg/scheduler/core/preemption.go` (modified, +122/-0)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus.go` (modified, +86/-0)
 ```diff
-@@ -18,16 +18,23 @@ package core
+@@ -18,7 +18,10 @@ package native
  
  import (
- 	"cmp"
-+	"context"
- 	"fmt"
- 	"math"
- 	"slices"
+ 	"encoding/json"
++	"fmt"
++	"maps"
+ 	"reflect"
++	"slices"
  
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/klog/v2"
- 	"k8s.io/utils/ptr"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-@@ -216,3 +223,118 @@ func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
- 		cmp.Compare(a.Name, b.Name),
- 	)
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+@@ -27,6 +30,7 @@ import (
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	"k8s.io/apimachinery/pkg/api/equality"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -602,6 +606,10 @@ func aggregatePersistentVolumeClaimStatus(object *unstructured.Unstructured, agg
+ 	return helper.ToUnstructured(pvc)
  }
-+
-+// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-+type PreemptionResult struct {
-+	Cluster string
-+	// Victims are selected informer objects; callers must not modify them.
-+	Victims      []*workv1alpha2.ResourceBinding
-+	ResourceNeed corev1.ResourceList
-+}
-+
-+// SelectPreemptionVictims selects victims without creating a claim. The clusters
-+// must come from an InsufficientCapacityError, in its existing preference order.
-+func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-+	spec := &preemptor.Spec
-+	if !preemptionEnabled(spec) {
-+		return nil
+ 
++// aggregatePodDisruptionBudgetStatus sums the member counters and collects
++// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
++// DisruptionAllowed conditions into at most one condition with
++// aggregateDisruptionAllowedCondition.
+ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggregatedStatusItems []workv1alpha2.AggregatedStatusItem) (*unstructured.Unstructured, error) {
+ 	pdb := &policyv1.PodDisruptionBudget{}
+ 	err := helper.ConvertToTypedObject(object, pdb)
+@@ -612,8 +620,10 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	newStatus := &policyv1.PodDisruptionBudgetStatus{
+ 		DisruptedPods: make(map[string]metav1.Time),
+ 	}
++	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+ 	for _, item := range aggregatedStatusItems {
+ 		if item.Status == nil {
++			memberConditions[item.ClusterName] = nil
+ 			continue
+ 		}
+ 
+@@ -634,6 +644,15 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 		for podName, evictionTime := range temp.DisruptedPods {
+ 			newStatus.DisruptedPods[item.ClusterName+"/"+podName] = evictionTime
+ 		}
++		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
 +	}
-+	claims := schedulerCache.PreemptionClaims()
-+	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-+	for _, cluster := range clusters {
-+		// Wait while the claimed cluster is still otherwise feasible. If it
-+		// becomes unfit, a selection below can replace the claim on another cluster.
-+		if claims.HasClaimOnCluster(bindingKey, cluster.Name) {
-+			return nil
++
++	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
++		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
++		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
++			newStatus.Conditions = []metav1.Condition{*existing}
 +		}
-+	}
-+	for _, cluster := range clusters {
-+		demand := preemptionDemand(spec, cluster.Name)
-+		if demand.Replicas <= 0 {
-+			continue
-+		}
-+		victims, feasible := selectVictimsWithEstimator(ctx, spec, cluster.Name, demand, schedulerCache.ResourceBindingIndexer())
-+		if !feasible {
-+			continue
-+		}
-+		if len(victims) == 0 {
-+			return nil
-+		}
-+		need := corev1.ResourceList{corev1.ResourcePods: *resource.NewQuantity(int64(demand.Replicas), resource.DecimalSI)}
-+		if demand.ReplicaRequirements != nil {
-+			for name, quantity := range demand.ReplicaRequirements.ResourceRequest {
-+				quantity = quantity.DeepCopy()
-+				quantity.Mul(int64(demand.Replicas))
-+				need[name] = quantity
++		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+ 	}
+ 
+ 	if reflect.DeepEqual(pdb.Status, *newStatus) {
+@@ -645,6 +664,73 @@ func aggregatePodDisruptionBudgetStatus(object *unstructured.Unstructured, aggre
+ 	return helper.ToUnstructured(pdb)
+ }
+ 
++// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
++// of member clusters into a single condition.
++// The first rule that matches wins:
++//  1. Any cluster reports False with a reason other than InsufficientPods,
++//     such as SyncFailed: False with that reason, as errors must not be hidden
++//     by other clusters.
++//  2. Any cluster has not reported the condition, or reports Unknown:
++//     no condition, as the overall state is not known yet.
++//  3. Any cluster reports True: True, as there is still budget in the
++//     federation.
++//  4. All clusters report False with InsufficientPods: False with InsufficientPods.
++//
++// The merged condition reflects the last reported state of the members that
++// have a Work. It does not prove that every scheduled member reported, or that
++// a report is fresh: Karmada does not tell the interpreter which members should
++// report, and the last report of a member that is not ready can stay.
++func aggregateDisruptionAllowedCondition(memberConditions map[string]*metav1.Condition) *metav1.Condition {
++	var failed, allowed, insufficient *metav1.Condition
++	var failedCluster string
++	failedCount := 0
++	notReported := false
++	// Iterate in cluster name order so that the reason and message are stable.
++	for _, cluster := range slices.Sorted(maps.Keys(memberConditions)) {
++		condition := memberConditions[cluster]
++		switch {
++		case condition == nil || condition.Status == metav1.ConditionUnknown:
++			notReported = true
++		case condition.Status == metav1.ConditionTrue:
++			if allowed == nil {
++				allowed = condition
 +			}
++		case condition.Reason == policyv1.InsufficientPodsReason:
++			if insufficient == nil {
++				insufficient = condition
++			}
++		default:
++			if failed == nil {
++				failed, failedCluster = condition, cluster
++			}
++			failedCount++
 +		}
-+		return &PreemptionResult{Cluster: cluster.Name, Victims: victims, ResourceNeed: need}
 +	}
-+	return nil
-+}
 +
-+func selectVictimsWithEstimator(ctx context.Context, spec *workv1alpha2.ResourceBindingSpec, cluster string, demand workv1alpha2.Component, bindingIndexer cache.Indexer) ([]*workv1alpha2.ResourceBinding, bool) {
-+	candidates, err := filterPreemptionCandidates(bindingIndexer, cluster, spec)
-+	if err != nil {
-+		klog.ErrorS(err, "Failed to find preemption candidates", "cluster", cluster)
-+		return nil, false
-+	}
-+	if len(candidates) == 0 {
-+		return nil, false
-+	}
-+	request := estimatorclient.VictimSelectionRequest{
-+		Cluster: cluster, PreemptorNamespace: spec.Resource.Namespace,
-+		PreemptorComponents: []workv1alpha2.Component{demand},
-+	}
-+	byName := make(map[types.NamespacedName]*workv1alpha2.ResourceBinding, len(candidates))
-+	for _, candidate := range candidates {
-+		key := types.NamespacedName{Namespace: candidate.Namespace, Name: candidate.Name}
-+		byName[key] = candidate
-+		request.Candidates = append(request.Candidates, estimatorclient.VictimCandidate{
-+			Binding: key, PodSelectors: []metav1.LabelSelector{*candidate.Spec.PodSelector},
-+		})
-+	}
-+	for name, estimator := range estimatorclient.GetSelectVictimsEstimators() {
-+		response, err := estimator.SelectVictims(ctx, request)
-+		if err != nil {
-+			klog.ErrorS(err, "Failed to select preemption victims", "cluster", cluster, "estimator", name)
-+			continue
++	aggregated := &metav1.Condition{Type: policyv1.DisruptionAllowedCondition}
++	switch {
++	case failed != nil:
++		aggregated.Status = metav1.ConditionFalse
++		aggregated.Reason = failed.Reason
++		// Only the first failed cluster is reported to keep the message short.
++		aggregated.Message = fmt.Sprintf("cluster(%s): %s", failedCluster, failed.Message)
++		if failedCount > 1 {
++			aggregated.Message = fmt.Sprintf("%d clusters failed, only the first one is shown: %s", failedCount, aggregated.Message)
 +		}
-+		if !response.Feasible {
-+			continue
-+		}
-+		victims := make([]*workv1alpha2.ResourceBinding, len(response.SelectedVictims))
-+		for i, key := range response.SelectedVictims {
-+			victims[i] = byName[key]
-+		}
-+		return victims, true
-+	}
-+	return nil, false
-+}
-+
-+// preemptionDemand includes only additional replicas on the target: the
-+// preemptor's assigned Pods are already present in the estimator's snapshot.
-+func preemptionDemand(spec *workv1alpha2.ResourceBindingSpec, cluster string) workv1alpha2.Component {
-+	if spec.Replicas > 0 || spec.ReplicaRequirements != nil {
-+		component := workv1alpha2.Component{Name: "default", Replicas: spec.Replicas - spec.AssignedReplicasForCluster(cluster)}
-+		if requirements := spec.ReplicaRequirements; requirements != nil {
-+			component.ReplicaRequirements = &wor
++	case notReported:
++		return nil
++	
 ```
 
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +172/-0)
+**File**: `pkg/resourceinterpreter/default/native/aggregatestatus_test.go` (modified, +282/-1)
 ```diff
-@@ -17,23 +17,33 @@ limitations under the License.
- package core
+@@ -18,9 +18,11 @@ package native
  
  import (
-+	"context"
-+	"errors"
- 	"fmt"
-+	"maps"
- 	"math"
- 	"reflect"
- 	"slices"
  	"testing"
++	"testing/synctest"
  	"time"
  
+ 	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv2 "k8s.io/api/autoscaling/v2"
+ 	batchv1 "k8s.io/api/batch/v1"
+@@ -29,6 +31,7 @@ import (
+ 	policyv1 "k8s.io/api/policy/v1"
  	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/component-base/featuregate"
- 	testingclock "k8s.io/utils/clock/testing"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	clusterlister "github.com/karmada-io/karmada/pkg/generated/listers/cluster/v1alpha1"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- )
-@@ -842,3 +852,165 @@ func TestFilterPreemptionCandidates_MissingIndex(t *testing.T) {
- 		t.Error("filterPreemptionCandidates() expected an error when the cluster index is not registered")
- 	}
- }
-+
-+type victimSelectionFunc func(context.Context, estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error)
-+
-+func (f victimSelectionFunc) SelectVictims(ctx context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error) {
-+	return f(ctx, req)
-+}
-+
-+func TestSelectPreemptionVictims(t *testing.T) {
-+	for _, gate := range []featuregate.Feature{features.PriorityBasedScheduling, features.PriorityBasedPreemptiveScheduling} {
-+		original := features.FeatureGate.Enabled(gate)
-+		require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=true", gate)))
-+		t.Cleanup(func() {
-+			require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=%t", gate, original)))
-+		})
-+	}
-+	estimators := estimatorclient.GetSelectVictimsEstimators()
-+	original := maps.Clone(estimators)
-+	clear(estimators)
-+	t.Cleanup(func() { clear(estimators); maps.Copy(estimators, original) })
-+	clusters := []*clusterv1alpha1.Cluster{{ObjectMeta: metav1.ObjectMeta{Name: "member1"}}, {ObjectMeta: metav1.ObjectMeta{Name: "member2"}}}
-+	for _, tt := range []struct {
-+		name                     string
-+		activeClaim, noEstimator bool
-+		response                 estimatorclient.VictimSelectionResponse
-+		rpcErr                   error
-+		wantCalls                int
-+		wantPreemption           bool
-+	}{
-+		{name: "selects on the next feasible cluster", response: estimatorclient.VictimSelectionResponse{Feasible: true, SelectedVictims: []types.NamespacedName{{Namespace: "team-a", Name: "low"}}}, wantCalls: 2, wantPreemption: true},
-+		{name: "active claim prevents repeating the RPC", activeClaim: true},
-+		{name: "estimator unavailable", noEstimator: true},
-+		{name: "estimator error", rpcErr: errors.New("timeout"), wantCalls: 2},
-+		{name: "infeasible", wantCalls: 2},
-+		{name: "feasible without victims", response: estimatorclient.VictimSelectionResponse{Feasible: true}, wantCalls: 1},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			clear(estimators)
-+			preemptor := &workv1alpha2.ResourceBinding{
-+				ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: "preemptor"},
-+				Spec: workv1alpha2.ResourceBindingSpec{
-+					Resource: workv1alpha2.ObjectReference{Namespace: "team-a"}, Replicas: 3,
-+					ReplicaRequirements: &workv1alpha2.ReplicaRequirements{ResourceRequest: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")}},
-+					Placement:           &policyv1alpha1.Placement{SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1}}},
-+					SchedulePriority:    &workv1alpha2.SchedulePriority{Priority: 100, PreemptionPolicy: new(workv1alpha2.PreemptLowerPriority)},
-+				},
-+			}
-+			low := newCandidateBinding("low", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: "member2", Replicas: 1})
-+			})
-+			high := newCandidateBinding("high", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.Priority = 50
-+				rb.Spec.Clusters = low.Spec.Clusters
-+			})
-+			schedulerCache := schedulercache.NewCache(nil, newBindingClusterIndexer(t, low, high), 0)
-+			claims := schedulerCache.PreemptionClaims()
-+			if tt.activeClaim {
-+				claims.Set(schedulercache.PreemptionClaim{BindingKey: "team-a/preemptor", Cluster: "member1"})
-+			}
-+			beforeFirst, beforeSecond := claims.ClaimsOnCluster("member1"), claims.ClaimsOnCluster("member2")
-+			calls := 0
-+			if !tt.noEstimator {
-+				estimators["test"] = victimSelectionFunc(func(_ context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionRespon
-```
-
-**File**: `pkg/scheduler/framework/types.go` (modified, +10/-0)
-```diff
-@@ -103,3 +103,13 @@ type InsufficientCapacityError struct {
- func (i *InsufficientCapacityError) Error() string {
- 	return i.Message
- }
-+
-+// PreemptingError indicates that victim eviction has started and scheduling
-+// must wait for capacity to become available.
-+type PreemptingError struct {
-+	Cluster string
-+}
-+
-+func (p *PreemptingError) Error() string {
-+	return fmt.Sprintf("waiting for preemption on cluster %s", p.Cluster)
-+}
-```
-
-**File**: `pkg/scheduler/helper.go` (modified, +2/-1)
-```diff
-@@ -116,7 +116,8 @@ func getConditionByError(err error) (metav1.Condition, bool) {
- 	}
- 
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		return util.NewCondition(workv1alpha2.Scheduled, workv1alpha2.BindingReasonUnschedulable, err.Error(), metav1.ConditionFalse), false
- 	}
- 
-```
-
-**File**: `pkg/scheduler/preemption.go` (added, +104/-0)
-```diff
-@@ -0,0 +1,104 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	utilerrors "k8s.io/apimachinery/pkg/util/errors"
-+	"k8s.io/klog/v2"
-+
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+// preempt returns nil when no victims are selected so the caller can keep the original capacity error.
-+func (s *Scheduler) preempt(preemptor *workv1alpha2.ResourceBinding, capacityErr *framework.InsufficientCapacityError) error {
-+	result := core.SelectPreemptionVictims(context.TODO(), preemptor, capacityErr.CandidateClusters, s.schedulerCache)
-+	if result == nil {
-+		return nil
-+	}
-+	return s.executePreemption(preemptor, result)
-+}
-+
-+func (s *Scheduler) executePreemption(preemptor *workv1alpha2.ResourceBinding, result *core.PreemptionResult) error {
-+	var errs []error
-+	evictionsStarted := 0
-+	for _, victim := range result.Victims {
-+		if err := s.evictPreemptionVictim(preemptor, result.Cluster, victim); err != nil {
-+			klog.ErrorS(err, "Failed to evict preemption victim", "victim", klog.KObj(victim), "cluster", result.Cluster)
-+			errs = append(errs, err)
-+			continue
-+		}
-+		evictionsStarted++
-+		s.eventRecorder.Eventf(victim, corev1.EventTypeWarning, "Preempted", "Preempted by ResourceBinding %s/%s (priority=%d) from cluster %s", preemptor.Namespace, preemptor.Name, preemptor.Spec.SchedulePriorityValue(), result.Cluster)
-+	}
-+	if evictionsStarted == 0 {
-+		s.schedulerCache.PreemptionClaims().ClearBinding(names.NamespacedKey(preemptor.Namespace, preemptor.Name))
-+		return fmt.Errorf("no preemption victims evicted from cluster %s: %w", result.Cluster, utilerrors.NewAggregate(errs))
-+	}
-+	s.schedulerCache.PreemptionClaims().Set(schedulercache.PreemptionClaim{
-+		BindingKey: names.NamespacedKey(preemptor.Namespace, preemptor.Name), Cluster: result.Cluster,
-+		Priority: preemptor.Spec.SchedulePriorityValue(), ResourceNeed: result.ResourceNeed,
-+	})
-+	s.eventRecorder.Eventf(preemptor, corev1.EventTypeNormal, "PreemptionInitiated", "Initiated preemption of %d binding(s) on cluster %s", evictionsStarted, result.Cluster)
-+	return &framework.PreemptingError{Cluster: result.Cluster}
-+}
-+
-+func (s *Scheduler) evictPreemptionVictim(preemptor *workv1alpha2.ResourceBinding, cluster string, selected *workv1alpha2.ResourceBinding) error {
-+	bindings := s.KarmadaClient.WorkV1alpha2().ResourceBindings(selected.Namespace)
-+	updated := selected.DeepCopy()
-+	updated.Spec.GracefulEvictCluster(cluster, workv1alpha2.NewTaskOptions(
-+		workv1alpha2.WithPurgeMode(policyv1alpha1.PurgeModeGracefully),
-+		workv1alpha2.WithReason("BindingPreempted"),
-+		workv1alpha2.WithProducer("Scheduler"),
-+		workv1alpha2.WithMessage(fmt.Sprintf("Preempted by ResourceBinding %s/%s", preemptor.Namespace, preemptor.Name)),
-+		workv1alpha2.WithGracePeriodSeconds(new(int32(30))),
-+	))
-+	specPatch, err := helper.GenMergePatch(selected.Spec, updated.Spec)
-+	if err != nil {
-+		return err
-+	}
-+	// Carry the selected version explicitly so any change since victim selection
-+	// rejects the patch. Diffing unchanged metadata would omit this precondition.
-+	patch, err := json.Marshal(struct {
-+		Metadata map[string]string `json:"metadata"`
-+		Spec     json.RawMessage   `json:"spec"`
-+	}{Metadata: map[string]string{"resourceVersion": selected.ResourceVersion}, Spec: specPatch})
-+	if err != nil {
-+		return err
-+	}
-+	_, err = bindings.Patch(context.TODO(), selected.Name, types.MergePatchType, patch, metav1.PatchOptions{})
-+	if err != nil {
-+		return err
-+	}
-+	if features.FeatureGate.Enabled(features.SchedulingOvercommitProtection) {
-+		s.schedulerCache.AssigningResourceBindings().ReleaseClusterAssumption(names.NamespacedKey(selected.Namespace, selected.Name), cluster)
-+	}
-+	return nil
-+}
-```
-
-**File**: `pkg/scheduler/preemption_test.go` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"maps"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 +	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+	clienttesting "k8s.io/client-go/testing"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/client-go/tools/record"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+func preemptionTestBinding(name string, priority int32) *workv1alpha2.ResourceBinding {
-+	return &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name, UID: "original", ResourceVersion: "7"},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+			Placement:        &policyv1alpha1.Placement{},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: priority},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 2}, {Name: "member2", Replicas: 1}},
-+		},
-+	}
-+}
-+
-+func TestExecutePreemption(t *testing.T) {
-+	bindingResource := schema.GroupVersionResource{
-+		Group: workv1alpha2.GroupVersion.Group, Version: workv1alpha2.GroupVersion.Version,
-+		Resource: "resourcebindings",
-+	}
-+	for _, tt := range []struct {
-+		name                      string
-+		staleFirst, staleAll      bool
-+		previousClaimCluster      string
-+		wantEvictions, wantEvents int
-+		overcommitProtection      bool
-+		wantReservations          []string
-+	}{
-+		{
-+			name: "evicts all selected victims", wantEvictions: 2, wantEvents: 3,
-+			overcommitProtection: true, wantReservations: []string{"preemptor"},
-+		},
-+		{
-+			name: "changed victim conflicts but remaining victims are attempted", staleFirst: true, wantEvictions: 1, wantEvents: 2,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first"},
-+		},
-+		{
-+			name: "all conflicts leave no claim", staleAll: true,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "failed migration clears the old claim", staleAll: true, previousClaimCluster: "member2",
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "disabled overcommit protection leaves reservations unchanged", wantEvictions: 2, wantEvents: 3,
-+			wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.SchedulingOvercommitProtection, tt.overcommitProtection)()
-+			preemptor := preemptionTestBinding("preemptor", 100)
-+			first, second := preemptionTestBinding("first", 10), preemptionTestBinding("second", 10)
-+			selected := []*workv1alpha2.ResourceBinding{first.DeepCopy(), second.DeepCopy()}
-+			if tt.staleFirst || tt.staleAll {
-+				first.ResourceVersion = "8"
-+			}
-+			if tt.staleAll {
-+				second.ResourceVersion = "8"
-+			}
-+			client := karmadafake.NewClientset(preemptor, first, second)
-+			patches := 0
-+			client.PrependReactor("patch", "resourcebindings", func(action clienttesting.Action) (bool, runtime.Object, error) {
-+				patch := action.(clienttesting.PatchAction)
-+				patches++
-+				var body struct {
-+					Metadata metav1.ObjectMeta `json:"metadata"`
-+				}
-+				require.NoError(t, json.Unmarshal(patch.GetPatch(), &body))
-+				require.Equal(t, "7", body.Metadata.ResourceVersion, "patch must use the version selected before th
-```
-
-**File**: `pkg/scheduler/scheduler.go` (modified, +11/-2)
-```diff
-@@ -597,7 +597,15 @@ func (s *Scheduler) scheduleResourceBindingWithClusterAffinity(rb *workv1alpha2.
- 		return fmt.Errorf("failed to marshal placement of ResourceBinding %s: %w", rb.GetName(), err)
- 	}
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
  
--	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation})
-+	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{
-+		EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation,
-+	})
-+	var capacityErr *framework.InsufficientCapacityError
-+	if errors.As(err, &capacityErr) {
-+		if preemptionErr := s.preempt(rb, capacityErr); preemptionErr != nil {
-+			return preemptionErr
-+		}
-+	}
- 	var fitErr *framework.FitError
- 	// in case of no cluster error, can not return but continue to patch(cleanup) the result.
- 	if err != nil && !errors.As(err, &fitErr) {
-@@ -943,7 +951,8 @@ func (s *Scheduler) handleErr(err error, bindingInfo *internalqueue.QueuedBindin
- 	}
- 
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		s.priorityQueue.PushUnschedulableIfNotPresent(bindingInfo)
- 	} else {
- 		s.priorityQueue.PushBackoffIfNotPresent(bindingInfo)
-```
-
----
-
-### Incident Patch 2: `97beacb3` (2026-12-22)
-**Commit Message**: Wire up scheduler victim selection and eviction
-
-Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
-
-**File**: `pkg/scheduler/core/preemption.go` (modified, +122/-0)
-```diff
-@@ -18,16 +18,23 @@ package core
- 
- import (
- 	"cmp"
-+	"context"
- 	"fmt"
- 	"math"
- 	"slices"
- 
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/klog/v2"
- 	"k8s.io/utils/ptr"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
  	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-@@ -216,3 +223,118 @@ func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
- 		cmp.Compare(a.Name, b.Name),
- 	)
- }
+@@ -1090,6 +1093,41 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 		{ClusterName: "member2", Status: unHealthyStatusRaw, Applied: true},
+ 	}
+ 
++	rawZeroPdbObj := &unstructured.Unstructured{
++		Object: map[string]any{
++			"apiVersion": "policy/v1", "kind": "PodDisruptionBudget",
++			"metadata": map[string]any{}, "spec": map[string]any{},
++			"status": map[string]any{"currentHealthy": int64(0), "desiredHealthy": int64(0), "disruptionsAllowed": int64(0), "expectedPods": int64(0)},
++		},
++	}
++	rawUnhealthyEmptyCondsPdbObj := expectedUnhealthyPdbObj.DeepCopy()
++	require.NoError(t, unstructured.SetNestedSlice(rawUnhealthyEmptyCondsPdbObj.Object, []any{}, "status", "conditions"))
 +
-+// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-+type PreemptionResult struct {
-+	Cluster string
-+	// Victims are selected informer objects; callers must not modify them.
-+	Victims      []*workv1alpha2.ResourceBinding
-+	ResourceNeed corev1.ResourceList
-+}
++	fixedTime := metav1.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
++	memberCondTime := metav1.Date(2000, 1, 1, 1, 0, 0, 0, time.UTC)
++	pdbTypeMeta := metav1.TypeMeta{Kind: "PodDisruptionBudget", APIVersion: policyv1.SchemeGroupVersion.String()}
++	mixedCurPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status:   policyv1.PodDisruptionBudgetStatus{Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}}},
++	})
++	mixedExpectedPdbObj, _ := helper.ToUnstructured(&policyv1.PodDisruptionBudget{
++		TypeMeta: pdbTypeMeta,
++		Status: policyv1.PodDisruptionBudgetStatus{
++			CurrentHealthy: 3, DesiredHealthy: 2, DisruptionsAllowed: 2, ExpectedPods: 4,
++			DisruptedPods: map[string]metav1.Time{"member-a/pod-1": fixedTime},
++			Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, LastTransitionTime: fixedTime}},
++		},
++	})
++	mixedStatusA, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 5, CurrentHealthy: 0, DesiredHealthy: 1, DisruptionsAllowed: 0, ExpectedPods: 1,
++		DisruptedPods: map[string]metav1.Time{"pod-1": fixedTime},
++		Conditions:    []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionFalse, Reason: policyv1.InsufficientPodsReason, Message: "not enough pods", ObservedGeneration: 2, LastTransitionTime: memberCondTime}},
++	})
++	mixedStatusB, _ := helper.BuildStatusRawExtension(policyv1.PodDisruptionBudgetStatus{
++		ObservedGeneration: 6, CurrentHealthy: 3, DesiredHealthy: 1, DisruptionsAllowed: 2, ExpectedPods: 3,
++		Conditions: []metav1.Condition{{Type: policyv1.DisruptionAllowedCondition, Status: metav1.ConditionTrue, Reason: policyv1.SufficientPodsReason, Message: "enough pods", ObservedGeneration: 3, LastTransitionTime: memberCondTime}},
++	})
 +
-+// SelectPreemptionVictims selects victims without creating a claim. The clusters
-+// must come from an InsufficientCapacityError, in its existing preference order.
-+func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-+	spec := &preemptor.Spec
-+	if !preemptionEnabled(spec) {
-+		return nil
-+	}
-+	claims := schedulerCache.PreemptionClaims()
-+	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-+	for _, cluster := range clusters {
-+		// Wait while the claimed cluster is still otherwise feasible. If it
-+		// becomes unfit, a selection below can replace the claim on another cluster.
-+		if claims.HasClaimOnCluster(bindingKey, cluster.Name) {
-+			return nil
-+		}
-+	}
-+	for _, cluster := range clusters {
-+		demand := preemptionDemand(spec, cluster.Name)
-+		if demand.Replicas <= 0 {
-+			continue
-+		}
-+		victims, feasible := selectVictimsWithEstimator(ctx, spec, cluster.Name, demand, schedulerCache.ResourceBindingIndexer())
-+		if !feasible {
-+			continue
-+		}
-+		if len(victims) == 0 {
-+			return nil
-+		}
-+		need := corev1.ResourceList{corev1.ResourcePods: *resource.NewQuantity(int64(demand.Replicas), resource.DecimalSI)}
-+		if demand.ReplicaRequirements != nil {
-+			for name, quantity := range demand.ReplicaRequirements.ResourceRequest {
-+				quantity = quantity.DeepCopy()
-+				quantity.Mul(int64(demand.Replicas))
-+				need[name] = quantity
-+			}
-+		}
-+		return &PreemptionResult{Cluster: cluster.Name, Victims: victims, ResourceNeed: need}
-+	}
-+	return nil
-+}
-+
-+func selectVictimsWithEstimator(ctx context.Context, spec *workv1alpha2.ResourceBindingSpec, cluster string, demand workv1alpha2.Component, bindingIndexer cache.Indexer) ([]*workv1alpha2.ResourceBinding, bool) {
-+	candidates, err := filterPreemptionCandidates(bindingIndexer, cluster, spec)
-+	if err != nil {
-+		klog.ErrorS(err, "Failed to find preemption candidates", "cluster", cluster)
-+		return nil, false
-+	}
-+	if len(candidates) == 0 {
-+		return nil, false
-+	}
-+	request := estimatorclient.VictimSelectionRequest{
-+		Cluster: cluster, PreemptorNamespace: spec.Resource.Namespace,
-+		PreemptorComponents: []workv1alpha2.Component{demand},
-+	}
-+	byName := make(map[types.NamespacedName]*workv1alpha2.ResourceBinding, len(candidates))
-+	for _, candidate := range candidates {
-+		key := types.NamespacedName{Namespace: candidate.Namespace, Name: candidate.Name}
-+		byName[key] = candidate
-+		request.Candidates = append(request.Candidates, estimatorclient.VictimCandidate{
-+			Binding: key, PodSelectors: []metav1.LabelSelector{*candidate.Spec.PodSelector},
-+		})
-+	}
-+	for name, estimator := range estimatorclient.GetSelectVictimsEstimators() {
-+		response, err := estimator.SelectVictims(ctx, request)
-+		if err != nil {
-+			klog.ErrorS(err, "Failed to select preemption victims", "cluster", cluster, "estimator", name)
-+			continue
-+		}
-+		if !response.Feasible {
-+			continue
-+		}
-+		victims := make([]*workv1alpha2.ResourceBinding, len(response.SelectedVictims))
-+		for i, key := range response.SelectedVictims {
-+			victims[i] = byName[key]
-+		}
-+		return victims, true
-+	}
-+	return nil, false
-+}
-+
-+// preemptionDemand includes only additional replicas on the target: the
-+// preemptor's assigned Pods are already present in the estimator's snapshot.
-+func preemptionDemand(spec *workv1alpha2.ResourceBindingSpec, cluster string) workv1alpha2.Component {
-+	if spec.Replicas > 0 || spec.ReplicaRequirements != nil {
-+		component := workv1alpha2.Component{Name: "default", Replicas: spec.Replicas - spec.AssignedReplicasForCluster(cluster)}
-+		if requirements := spec.ReplicaRequirements; requirements != nil {
-+			component.ReplicaRequirements = &wor
+ 	for _, tt := range []struct {
+ 		name                  string
+ 		curObj                *unstructured.Unstructured
+@@ -1114,14 +1152,257 @@ func TestAggregatedPodDisruptionBudgetStatus(t *testing.T) {
+ 			aggregatedStatusItems: aggregateStatusItems,
+ 			expectedObj:           expectedPdbObj,
+ 		},
++		{
++			name:        "raw status with empty conditions omits conditions",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget", "status": map[string]any{"conditions": []any{}}}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:        "raw object without status initializes zero counters",
++			curObj:      &unstructured.Unstructured{Object: map[string]any{"apiVersion": "policy/v1", "kind": "PodDisruptionBudget"}},
++			expectedObj: rawZeroPdbObj,
++		},
++		{
++			name:                  "raw status with matching disrupted pods and empty conditions omits conditions",
++			curObj:                rawUnhealthyEmptyCondsPdbObj,
++			aggregatedStatusItems: unhealthyAggregateStatusItems,
++			expectedObj:           expectedUnhealthyPdbObj,
++		},
++		{
++			name:   "counters and evictions survive condition aggregation",
++			curObj: mixedCurPdbObj,
++			aggregatedStatusItems: []workv1alpha2.AggregatedStatusItem{
++				{ClusterName: "member-a", Status: mixedStatusA, Applied: true},
++				{ClusterName: "member-b", Status: mixedStatusB, Applied: true},
++			},
++			expectedObj: mixedExpectedPdbObj,
++		},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			actualObj, _ := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
++			actualObj, err := aggregatePodDisruptionBudgetStatus(tt.curObj, tt.aggregatedStatusItems)
 ```
 
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +172/-0)
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus.go` (modified, +13/-0)
 ```diff
-@@ -17,23 +17,33 @@ limitations under the License.
- package core
+@@ -26,6 +26,8 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -346,6 +348,17 @@ func reflectPodDisruptionBudgetStatus(object *unstructured.Unstructured) (*runti
+ 		CurrentHealthy:     pdbStatus.CurrentHealthy,
+ 		DisruptedPods:      pdbStatus.DisruptedPods,
+ 	}
++	// Only the DisruptionAllowed condition is collected. Its observedGeneration is
++	// left out as the generation of a member cluster means nothing on the control plane.
++	if condition := meta.FindStatusCondition(pdbStatus.Conditions, policyv1.DisruptionAllowedCondition); condition != nil {
++		grabStatus.Conditions = []metav1.Condition{{
++			Type:               condition.Type,
++			Status:             condition.Status,
++			Reason:             condition.Reason,
++			Message:            condition.Message,
++			LastTransitionTime: condition.LastTransitionTime,
++		}}
++	}
+ 	return helper.BuildStatusRawExtension(grabStatus)
+ }
+ 
+```
+
+**File**: `pkg/resourceinterpreter/default/native/reflectstatus_test.go` (modified, +115/-2)
+```diff
+@@ -18,6 +18,7 @@ package native
  
  import (
-+	"context"
-+	"errors"
- 	"fmt"
-+	"maps"
- 	"math"
- 	"reflect"
- 	"slices"
  	"testing"
- 	"time"
++	"time"
  
-+	"github.com/stretchr/testify/require"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/component-base/featuregate"
- 	testingclock "k8s.io/utils/clock/testing"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	clusterlister "github.com/karmada-io/karmada/pkg/generated/listers/cluster/v1alpha1"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -38,6 +39,9 @@ import (
  )
-@@ -842,3 +852,165 @@ func TestFilterPreemptionCandidates_MissingIndex(t *testing.T) {
- 		t.Error("filterPreemptionCandidates() expected an error when the cluster index is not registered")
- 	}
- }
-+
-+type victimSelectionFunc func(context.Context, estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error)
-+
-+func (f victimSelectionFunc) SelectVictims(ctx context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error) {
-+	return f(ctx, req)
-+}
-+
-+func TestSelectPreemptionVictims(t *testing.T) {
-+	for _, gate := range []featuregate.Feature{features.PriorityBasedScheduling, features.PriorityBasedPreemptiveScheduling} {
-+		original := features.FeatureGate.Enabled(gate)
-+		require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=true", gate)))
-+		t.Cleanup(func() {
-+			require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=%t", gate, original)))
-+		})
-+	}
-+	estimators := estimatorclient.GetSelectVictimsEstimators()
-+	original := maps.Clone(estimators)
-+	clear(estimators)
-+	t.Cleanup(func() { clear(estimators); maps.Copy(estimators, original) })
-+	clusters := []*clusterv1alpha1.Cluster{{ObjectMeta: metav1.ObjectMeta{Name: "member1"}}, {ObjectMeta: metav1.ObjectMeta{Name: "member2"}}}
-+	for _, tt := range []struct {
-+		name                     string
-+		activeClaim, noEstimator bool
-+		response                 estimatorclient.VictimSelectionResponse
-+		rpcErr                   error
-+		wantCalls                int
-+		wantPreemption           bool
-+	}{
-+		{name: "selects on the next feasible cluster", response: estimatorclient.VictimSelectionResponse{Feasible: true, SelectedVictims: []types.NamespacedName{{Namespace: "team-a", Name: "low"}}}, wantCalls: 2, wantPreemption: true},
-+		{name: "active claim prevents repeating the RPC", activeClaim: true},
-+		{name: "estimator unavailable", noEstimator: true},
-+		{name: "estimator error", rpcErr: errors.New("timeout"), wantCalls: 2},
-+		{name: "infeasible", wantCalls: 2},
-+		{name: "feasible without victims", response: estimatorclient.VictimSelectionResponse{Feasible: true}, wantCalls: 1},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			clear(estimators)
-+			preemptor := &workv1alpha2.ResourceBinding{
-+				ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: "preemptor"},
-+				Spec: workv1alpha2.ResourceBindingSpec{
-+					Resource: workv1alpha2.ObjectReference{Namespace: "team-a"}, Replicas: 3,
-+					ReplicaRequirements: &workv1alpha2.ReplicaRequirements{ResourceRequest: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")}},
-+					Placement:           &policyv1alpha1.Placement{SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1}}},
-+					SchedulePriority:    &workv1alpha2.SchedulePriority{Priority: 100, PreemptionPolicy: new(workv1alpha2.PreemptLowerPriority)},
-+				},
-+			}
-+			low := newCandidateBinding("low", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: "member2", Replicas: 1})
-+			})
-+			high := newCandidateBinding("high", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.Priority = 50
-+				rb.Spec.Clusters = low.Spec.Clusters
-+			})
-+			schedulerCache := schedulercache.NewCache(nil, newBindingClusterIndexer(t, low, high), 0)
-+			claims := schedulerCache.PreemptionClaims()
-+			if tt.activeClaim {
-+				claims.Set(schedulercache.PreemptionClaim{BindingKey: "team-a/preemptor", Cluster: "member1"})
-+			}
-+			beforeFirst, beforeSecond := claims.ClaimsOnCluster("member1"), claims.ClaimsOnCluster("member2")
-+			calls := 0
-+			if !tt.noEstimator {
-+				estimators["test"] = victimSelectionFunc(func(_ context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionRespon
-```
-
-**File**: `pkg/scheduler/framework/types.go` (modified, +10/-0)
-```diff
-@@ -103,3 +103,13 @@ type InsufficientCapacityError struct {
- func (i *InsufficientCapacityError) Error() string {
- 	return i.Message
- }
-+
-+// PreemptingError indicates that victim eviction has started and scheduling
-+// must wait for capacity to become available.
-+type PreemptingError struct {
-+	Cluster string
-+}
-+
-+func (p *PreemptingError) Error() string {
-+	return fmt.Sprintf("waiting for preemption on cluster %s", p.Cluster)
-+}
-```
-
-**File**: `pkg/scheduler/helper.go` (modified, +2/-1)
-```diff
-@@ -116,7 +116,8 @@ func getConditionByError(err error) (metav1.Condition, bool) {
- 	}
  
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		return util.NewCondition(workv1alpha2.Scheduled, workv1alpha2.BindingReasonUnschedulable, err.Error(), metav1.ConditionFalse), false
- 	}
- 
-```
-
-**File**: `pkg/scheduler/preemption.go` (added, +104/-0)
-```diff
-@@ -0,0 +1,104 @@
-+/*
-+Copyright 2026 The Karmada Authors.
+ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
++	fixedEvictionTime := metav1.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
++	fixedConditionTime := metav1.Date(2026, 1, 2, 3, 5, 6, 0, time.UTC)
 +
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	utilerrors "k8s.io/apimachinery/pkg/util/errors"
-+	"k8s.io/klog/v2"
-+
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+// preempt returns nil when no victims are selected so the caller can keep the original capacity error.
-+func (s *Scheduler) preempt(preemptor *workv1alpha2.ResourceBinding, capacityErr *framework.InsufficientCapacityError) error {
-+	result := core.SelectPreemptionVictims(context.TODO(), preemptor, capacityErr.CandidateClusters, s.schedulerCache)
-+	if result == nil {
-+		return nil
-+	}
-+	return s.executePreemption(preemptor, result)
-+}
-+
-+func (s *Scheduler) executePreemption(preemptor *workv1alpha2.ResourceBinding, result *core.PreemptionResult) error {
-+	var errs []error
-+	evictionsStarted := 0
-+	for _, victim := range result.Victims {
-+		if err := s.evictPreemptionVictim(preemptor, result.Cluster, victim); err != nil {
-+			klog.ErrorS(err, "Failed to evict preemption victim", "victim", klog.KObj(victim), "cluster", result.Cluster)
-+			errs = append(errs, err)
-+			continue
-+		}
-+		evictionsStarted++
-+		s.eventRecorder.Eventf(victim, corev1.EventTypeWarning, "Preempted", "Preempted by ResourceBinding %s/%s (priority=%d) from cluster %s", preemptor.Namespace, preemptor.Name, preemptor.Spec.SchedulePriorityValue(), result.Cluster)
-+	}
-+	if evictionsStarted == 0 {
-+		s.schedulerCache.PreemptionClaims().ClearBinding(names.NamespacedKey(preemptor.Namespace, preemptor.Name))
-+		return fmt.Errorf("no preemption victims evicted from cluster %s: %w", result.Cluster, utilerrors.NewAggregate(errs))
-+	}
-+	s.schedulerCache.PreemptionClaims().Set(schedulercache.PreemptionClaim{
-+		BindingKey: names.NamespacedKey(preemptor.Namespace, preemptor.Name), Cluster: result.Cluster,
-+		Priority: preemptor.Spec.SchedulePriorityValue(), ResourceNeed: result.ResourceNeed,
-+	})
-+	s.eventRecorder.Eventf(preemptor, corev1.EventTypeNormal, "PreemptionInitiated", "Initiated preemption of %d binding(s) on cluster %s", evictionsStarted, result.Cluster)
-+	return &framework.PreemptingError{Cluster: result.Cluster}
-+}
-+
-+func (s *Scheduler) evictPreemptionVictim(preemptor *workv1alpha2.ResourceBinding, cluster string, selected *workv1alpha2.ResourceBinding) error {
-+	bindings := s.KarmadaClient.WorkV1alpha2().ResourceBindings(selected.Namespace)
-+	updated := selected.DeepCopy()
-+	updated.Spec.GracefulEvictCluster(cluster, workv1alpha2.NewTaskOptions(
-+		workv1alpha2.WithPurgeMode(policyv1alpha1.PurgeModeGracefully),
-+		workv1alpha2.WithReason("BindingPreempted"),
-+		workv1alpha2.WithProducer("Scheduler"),
-+		workv1alpha2.WithMessage(fmt.Sprintf("Preempted by ResourceBinding %s/%s", preemptor.Namespace, preemptor.Name)),
-+		workv1alpha2.WithGracePeriodSeconds(new(int32(30))),
-+	))
-+	specPatch, err := helper.GenMergePatch(selected.Spec, updated.Spec)
-+	if err != nil {
-+		return err
-+	}
-+	// Carry the selected version explicitly so any change since victim selection
-+	// rejects the patch. Diffing unchanged metadata would omit this precondition.
-+	patch, err := json.Marshal(struct {
-+		Metadata map[string]string `json:"metadata"`
-+		Spec     json.RawMessage   `json:"spec"`
-+	}{Metadata: map[string]string{"resourceVersion": selected.ResourceVersion}, Spec: specPatch})
-+	if err != nil {
-+		return err
-+	}
-+	_, err = bindings.Patch(context.TODO(), selected.Name, types.MergePatchType, patch, metav1.PatchOptions{})
-+	if err != nil {
-+		return err
-+	}
-+	if features.FeatureGate.Enabled(features.SchedulingOvercommitProtection) {
-+		s.schedulerCache.AssigningResourceBindings().ReleaseClusterAssumption(names.NamespacedKey(selected.Namespace, selected.Name), cluster)
-+	}
-+	return nil
-+}
-```
-
-**File**: `pkg/scheduler/preemption_test.go` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"maps"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+	clienttesting "k8s.io/client-go/testing"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/client-go/tools/record"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+func preemptionTestBinding(name string, priority int32) *workv1alpha2.ResourceBinding {
-+	return &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name, UID: "original", ResourceVersion: "7"},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+			Placement:        &policyv1alpha1.Placement{},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: priority},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 2}, {Name: "member2", Replicas: 1}},
-+		},
-+	}
-+}
-+
-+func TestExecutePreemption(t *testing.T) {
-+	bindingResource := schema.GroupVersionResource{
-+		Group: workv1alpha2.GroupVersion.Group, Version: workv1alpha2.GroupVersion.Version,
-+		Resource: "resourcebindings",
-+	}
-+	for _, tt := range []struct {
-+		name                      string
-+		staleFirst, staleAll      bool
-+		previousClaimCluster      string
-+		wantEvictions, wantEvents int
-+		overcommitProtection      bool
-+		wantReservations          []string
-+	}{
-+		{
-+			name: "evicts all selected victims", wantEvictions: 2, wantEvents: 3,
-+			overcommitProtection: true, wantReservations: []string{"preemptor"},
-+		},
-+		{
-+			name: "changed victim conflicts but remaining victims are attempted", staleFirst: true, wantEvictions: 1, wantEvents: 2,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first"},
-+		},
-+		{
-+			name: "all conflicts leave no claim", staleAll: true,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "failed migration clears the old claim", staleAll: true, previousClaimCluster: "member2",
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "disabled overcommit protection leaves reservations unchanged", wantEvictions: 2, wantEvents: 3,
-+			wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.SchedulingOvercommitProtection, tt.overcommitProtection)()
-+			preemptor := preemptionTestBinding("preemptor", 100)
-+			first, second := preemptionTestBinding("first", 10), preemptionTestBinding("second", 10)
-+			selected := []*workv1alpha2.ResourceBinding{first.DeepCopy(), second.DeepCopy()}
-+			if tt.staleFirst || tt.staleAll {
-+				first.ResourceVersion = "8"
-+			}
-+			if tt.staleAll {
-+				second.ResourceVersion = "8"
-+			}
-+			client := karmadafake.NewClientset(preemptor, first, second)
-+			patches := 0
-+			client.PrependReactor("patch", "resourcebindings", func(action clienttesting.Action) (bool, runtime.Object, error) {
-+				patch := action.(clienttesting.PatchAction)
-+				patches++
-+				var body struct {
-+					Metadata metav1.ObjectMeta `json:"metadata"`
+ 	tests := []struct {
+ 		name    string
+ 		object  *unstructured.Unstructured
+@@ -62,7 +66,7 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 						DisruptionsAllowed: 1,
+ 						ExpectedPods:       3,
+ 						DisruptedPods: map[string]metav1.Time{
+-							"pod1": metav1.Now(),
++							"pod1": fixedEvictionTime,
+ 						},
+ 					},
+ 				}
+@@ -76,7 +80,116 @@ func Test_reflectPodDisruptionBudgetStatus(t *testing.T) {
+ 					DisruptionsAllowed: 1,
+ 					ExpectedPods:       3,
+ 					DisruptedPods: map[string]metav1.Time{
+-						"pod1": metav1.Now(),
++						"pod1": fixedEvictionTime,
++					},
 +				}
-+				require.NoError(t, json.Unmarshal(patch.GetPatch(), &body))
-+				require.Equal(t, "7", body.Metadata.ResourceVersion, "patch must use the version selected before th
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
++		},
++		{
++			name: "PDB with conditions only collects DisruptionAllowed without observedGeneration",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 5,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++						Conditions: []metav1.Condition{
++							{
++								Type:               "CustomCondition",
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 4,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             "CustomReason",
++								Message:            "custom status",
++							},
++							{
++								Type:               policyv1.DisruptionAllowedCondition,
++								Status:             metav1.ConditionTrue,
++								ObservedGeneration: 3,
++								LastTransitionTime: fixedConditionTime,
++								Reason:             policyv1.SufficientPodsReason,
++								Message:            "enough pods",
++							},
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
++					},
++					Conditions: []metav1.Condition{
++						{
++							Type:               policyv1.DisruptionAllowedCondition,
++							Status:             metav1.ConditionTrue,
++							LastTransitionTime: fixedConditionTime,
++							Reason:             policyv1.SufficientPodsReason,
++							Message:            "enough pods",
++						},
++					},
++				}
++				raw, _ := helper.BuildStatusRawExtension(status)
++				return raw
++			}(),
++			wantErr: false,
++		},
++		{
++			name: "PDB without conditions",
++			object: func() *unstructured.Unstructured {
++				pdb := &policyv1.PodDisruptionBudget{
++					TypeMeta: metav1.TypeMeta{
++						Kind:       "PodDisruptionBudget",
++						APIVersion: policyv1.SchemeGroupVersion.String(),
++					},
++					ObjectMeta: metav1.ObjectMeta{
++						Name:      "test-pdb",
++						Namespace: "test-ns",
++					},
++					Status: policyv1.PodDisruptionBudgetStatus{
++						ObservedGeneration: 2,
++						CurrentHealthy:     2,
++						DesiredHealthy:     1,
++						DisruptionsAllowed: 1,
++						ExpectedPods:       2,
++						DisruptedPods: map[string]metav1.Time{
++							"pod1": fixedEvictionTime,
++						},
++					},
++				}
++				obj, _ := helper.ToUnstructured(pdb)
++				return obj
++			}(),
++			want: func() *runtime.RawExtension {
++				status := &policyv1.PodDisruptionBudgetStatus{
++					CurrentHealthy:     2,
++					DesiredHealthy:     1,
++					DisruptionsAllowed: 1,
++					ExpectedPods:       2,
++					DisruptedPods: map[string]metav1.Time{
++						"pod1": fixedEvictionTime,
+ 					},
+ 				}
+ 				raw, _ := helper.BuildStatusRawExtension(status)
 ```
 
-**File**: `pkg/scheduler/scheduler.go` (modified, +11/-2)
+**File**: `test/e2e/suites/base/resource_test.go` (modified, +8/-1)
 ```diff
-@@ -597,7 +597,15 @@ func (s *Scheduler) scheduleResourceBindingWithClusterAffinity(rb *workv1alpha2.
- 		return fmt.Errorf("failed to marshal placement of ResourceBinding %s: %w", rb.GetName(), err)
- 	}
+@@ -29,6 +29,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
+ 	policyv1 "k8s.io/api/policy/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+@@ -617,8 +618,14 @@ var _ = ginkgo.Describe("[resource-status collection] resource status collection
  
--	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation})
-+	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{
-+		EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation,
-+	})
-+	var capacityErr *framework.InsufficientCapacityError
-+	if errors.As(err, &capacityErr) {
-+		if preemptionErr := s.preempt(rb, capacityErr); preemptionErr != nil {
-+			return preemptionErr
-+		}
-+	}
- 	var fitErr *framework.FitError
- 	// in case of no cluster error, can not return but continue to patch(cleanup) the result.
- 	if err != nil && !errors.As(err, &fitErr) {
-@@ -943,7 +951,8 @@ func (s *Scheduler) handleErr(err error, bindingInfo *internalqueue.QueuedBindin
- 	}
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Disruption Allowed: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.DisruptionsAllowed, wantedDisruptionAllowed)
+ 					klog.Infof("PodDisruptionBudget(%s/%s) Expected Pods: %d, wanted: %d", pdbNamespace, pdbName, currentPodDisruptionBudget.Status.ExpectedPods, wantedExpectedPods)
++					cond := meta.FindStatusCondition(currentPodDisruptionBudget.Status.Conditions, policyv1.DisruptionAllowedCondition)
++					klog.Infof("PodDisruptionBudget(%s/%s) DisruptionAllowed condition: %+v", pdbNamespace, pdbName, cond)
+ 					if currentPodDisruptionBudget.Status.DisruptionsAllowed == wantedDisruptionAllowed &&
+-						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods {
++						currentPodDisruptionBudget.Status.ExpectedPods == wantedExpectedPods &&
++						cond != nil &&
++						cond.Status == metav1.ConditionTrue &&
++						cond.Reason == policyv1.SufficientPodsReason &&
++						cond.ObservedGeneration == 0 {
+ 						return true, nil
+ 					}
  
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		s.priorityQueue.PushUnschedulableIfNotPresent(bindingInfo)
- 	} else {
- 		s.priorityQueue.PushBackoffIfNotPresent(bindingInfo)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8251** (2026-12-29): Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs (@RainbowMango)
+- **PR #8247** (2026-12-29): Implement preemption claim cleanup in the scheduler (@zhzhuang-zju)
+- **PR #8246** (2026-12-28): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 (@dependabot[bot])
+- **PR #8245** (2026-12-28): build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (@dependabot[bot])
+- **PR #8236** (2026-12-28): cleanup: refine scheduler victim selection and eviction (@zhzhuang-zju)
 - **PR #8215** (2026-12-26): feat(scheduler): wire up scheduler victim selection and eviction (@asarj)
-- **PR #8214** (2026-12-23): feat(scheduler): deduct preemption claims from available cluster replicas (@zhzhuang-zju)
-- **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
-- **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8207** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8206** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 
 ---
 
@@ -2125,47 +1490,43 @@ Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in preemption.go
+## X. Empirical Invariant Guard in aggregatestatus.go
 
 **RULE**:
-When implementing operations in `pkg/scheduler/core/preemption.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/resourceinterpreter/default/native/aggregatestatus.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d09920d3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f640857a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/scheduler/core/preemption.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/resourceinterpreter/default/native/aggregatestatus.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"k8s.io/apimachinery/pkg/api/resource"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/types"
-	"k8s.io/klog/v2"
-	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-
-// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-type PreemptionResult struct {
-	Cluster string
-	// Victims are selected informer objects; callers must not modify them.
-	Victims      []*workv1alpha2.ResourceBinding
-	ResourceNeed corev1.ResourceList
-}
-
-// SelectPreemptionVictims selects victims without creating a claim. The clusters
-// must come from an InsufficientCapacityError, in its existing preference order.
-func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-	spec := &preemptor.Spec
-	if !preemptionEnabled(spec) {
-		return nil
+	"fmt"
+	"maps"
+	"slices"
+	"k8s.io/apimachinery/pkg/api/meta"
+// aggregatePodDisruptionBudgetStatus sums the member counters and collects
+// DisruptedPods under "<cluster>/<pod>" keys. It merges the member
+// DisruptionAllowed conditions into at most one condition with
+// aggregateDisruptionAllowedCondition.
+	memberConditions := make(map[string]*metav1.Condition, len(aggregatedStatusItems))
+			memberConditions[item.ClusterName] = nil
+		memberConditions[item.ClusterName] = meta.FindStatusCondition(temp.Conditions, policyv1.DisruptionAllowedCondition)
 	}
-	claims := schedulerCache.PreemptionClaims()
-	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-	for _, cluster := range clusters {
-		// Wait while the claimed 
+
+	if condition := aggregateDisruptionAllowedCondition(memberConditions); condition != nil {
+		// Start from the existing condition so that lastTransitionTime only changes when the status flips.
+		if existing := meta.FindStatusCondition(pdb.Status.Conditions, policyv1.DisruptionAllowedCondition); existing != nil {
+			newStatus.Conditions = []metav1.Condition{*existing}
+		}
+		meta.SetStatusCondition(&newStatus.Conditions, *condition)
+// aggregateDisruptionAllowedCondition merges the DisruptionAllowed conditions
+// of member clusters into a single condition.
+// The first rule that matches wins:
+//  1. Any cluster reports False with a rea
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2175,7 +1536,7 @@ func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.Resour
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d09920d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f640857a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

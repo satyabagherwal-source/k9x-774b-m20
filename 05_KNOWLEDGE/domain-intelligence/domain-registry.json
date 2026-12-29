@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T15:14:08.442Z",
+  "last_updated": "2026-12-29T15:30:18.584Z",
   "total_records": 4988,
   "domains": {
     "A": {
@@ -12522,8 +12522,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "61e90892878a0c24d7136b499381c37fdbd132a311b6537a815dd4cc46b675b4",
-      "created_at": "2026-12-23T11:58:43.659Z"
+      "content_hash": "992dd0526be525b6ee2d2e4d892b7e67692496f9a2c32e24068307594029438e",
+      "created_at": "2026-12-29T15:30:09.162Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -31208,8 +31208,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "979ec75ec3a6ae78e03d233b30eb8ea4dd67bbc1a0433fd06e4fb0adf1eb4157",
-      "created_at": "2026-12-18T05:31:26.830Z"
+      "content_hash": "cb4b1456a8507aec8812ebf5c2d6cf6c621684916b9055368a78968a8c13bdd9",
+      "created_at": "2026-12-29T15:30:16.334Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -34327,8 +34327,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "da3d79c74c58103f3cd68892515607a0993af42cb8d35c66ae126deb5340afba",
-      "created_at": "2026-12-24T00:25:03.118Z"
+      "content_hash": "ab930d508a78026f7b26e2251807001722be16792d4b1d90d1887c720bd4ee00",
+      "created_at": "2026-12-29T15:30:09.622Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -34336,8 +34336,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "21c0658a76768f0054453f3269a3f5b8a1a2cbaca28dfca8920bcabfeba0c311",
-      "created_at": "2026-12-24T00:25:14.166Z"
+      "content_hash": "abf50b09521b66c892bc61f9171bb1adc64e060065751a596b112dec4db1a219",
+      "created_at": "2026-12-29T15:30:14.452Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",
@@ -86084,8 +86084,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "84262ec720c99a4046229628fa52e79594fe63c0dada876a0b1c007efa0afa66",
-      "created_at": "2026-12-29T13:00:51.441Z"
+      "content_hash": "c1b19a7d997ca913379d63a73f226817538ad17b2d71a2fdda09c232ce6f30dc",
+      "created_at": "2026-12-29T15:30:18.584Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
