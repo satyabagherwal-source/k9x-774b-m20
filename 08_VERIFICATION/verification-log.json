@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-ASJZ",
-    "timestamp": "2026-12-26T07:20:16.655Z",
-    "repository": "Zyphra/ZONOS3-Small",
-    "learningId": "learn-huggingface-zyphra-zonos3-small",
-    "contentHash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-AZ7O",
-    "timestamp": "2026-12-26T07:20:25.284Z",
-    "repository": "buriy/python-readability",
-    "learningId": "learn-github-buriy-python-readability",
-    "contentHash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-B14L",
-    "timestamp": "2026-12-26T07:20:27.765Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-VIJ2",
     "timestamp": "2026-12-26T07:36:23.438Z",
     "repository": "convaiinnovations/laya",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "87e3adc5002c355b9f9c1ccbf7ee5551fce46948a9cf6ad98703774d2c1d3456",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-9IKP",
+    "timestamp": "2026-12-29T02:58:21.385Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "1c2b5c915abc151375c118cf0a874f8928c0b85b0f63d75b36858cd387de03c7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-9OEZ",
+    "timestamp": "2026-12-29T02:58:28.955Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-9PT1",
+    "timestamp": "2026-12-29T02:58:30.757Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "0253e2839e0029e14bc0063dde7a302f6546f3d5cc3c3fb95242e7997db09b02",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

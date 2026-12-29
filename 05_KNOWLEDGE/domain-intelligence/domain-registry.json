@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T02:44:01.335Z",
-  "total_records": 4959,
+  "last_updated": "2026-12-29T02:58:42.196Z",
+  "total_records": 4961,
   "domains": {
     "A": {
       "total": 62,
@@ -2002,7 +2002,7 @@
       ]
     },
     "G": {
-      "total": 722,
+      "total": 724,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2725,7 +2725,9 @@
         "domain_intelligence-architecture-intelligence-komi-store-komi-store-core-invariants",
         "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-core-invariants",
-        "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-chrisbanes-skills-core-invariants",
+        "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13270,8 +13272,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "91399d1ef9a9b7eddaf3ed2b4ce9a4198ecf3fd7efd24a918ff4deb3e63d3680",
-      "created_at": "2026-12-23T12:22:54.538Z"
+      "content_hash": "622efc440095015e71dcc1f8186fc8586d72805632a04f131dd6149c03929ba5",
+      "created_at": "2026-12-29T02:58:31.746Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -19946,8 +19948,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "011ff4ab552beb0d86453495106efa563d990732e7b238b2e82a52f64cb9e053",
-      "created_at": "2026-12-27T12:13:18.561Z"
+      "content_hash": "d519c1b13777b9ab262e70a4346e08f6e8b55dfeb8edcd43619f281404e0e3cf",
+      "created_at": "2026-12-29T02:58:29.852Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -20015,8 +20017,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "d8e72b694665f1bc29badb999ea9aa935711ee7537880723022ec5d4613b135f",
-      "created_at": "2026-12-27T12:18:14.139Z"
+      "content_hash": "ecacbace21dc204dc4b55ae9671a954f876ca6da82894ec4872b1cb3e2edebc8",
+      "created_at": "2026-12-29T02:58:42.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -30876,8 +30878,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "2598cc6e5611018a847b4a5799194f2768088fc0f4a00f5b022b70cf6635b50f",
-      "created_at": "2026-12-23T12:23:08.042Z"
+      "content_hash": "6f56447b6a5120a8fd5302acc7c2c01930fb695c12b787e05d166181bad6e8b8",
+      "created_at": "2026-12-29T02:58:39.103Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -90329,6 +90331,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T01:11:15.254Z"
+    },
+    "domain_intelligence-architecture-intelligence-chrisbanes-skills-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chrisbanes-skills-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: chrisbanes/skills Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chrisbanes-skills-architecture-intelligence-chrisbanes-skills-core-invariants.md",
+      "repository": "chrisbanes/skills",
+      "content_hash": "b51706e854b53f94178db8ea2546c2c954270a69dc88c1f41e35d0c9cd57e59f",
+      "created_at": "2026-12-29T02:58:22.358Z"
+    },
+    "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: chrisbanes-skills-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chrisbanes-skills-learnings-architecture-intelligence-chrisbanes-skills-learning.md",
+      "repository": "chrisbanes-skills-learnings",
+      "content_hash": "f796d61d124e77dad0f3076dab998af53a5288220708eaa65094f4e0ae4b92c9",
+      "created_at": "2026-12-29T02:58:36.505Z"
     }
   }
 }

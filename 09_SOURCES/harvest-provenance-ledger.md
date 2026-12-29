@@ -22523,3 +22523,6 @@ Every entry in this ledger must capture:
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `3654f4d3` | Multi-dimensional audit evidence | 2026-12-29T02:43:42.712Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `51b50864` | Multi-dimensional audit evidence | 2026-12-29T02:43:45.337Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `388bf883` | Multi-dimensional audit evidence | 2026-12-29T02:43:46.801Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `9f8742ee` | Multi-dimensional audit evidence | 2026-12-29T02:58:21.391Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `ada76552` | Multi-dimensional audit evidence | 2026-12-29T02:58:28.961Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `bccaba56` | Multi-dimensional audit evidence | 2026-12-29T02:58:30.762Z |

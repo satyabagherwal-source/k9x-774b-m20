@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "3b934e74",
+    "sourceVersion": "ada76552",
     "license": "Apache-2.0",
-    "contentHash": "8439ce198aa316833d1b9ecae33de507191a199aa111d40023e57628ede9dcbb",
-    "lastHarvestedAt": "2026-12-27T12:13:17.615Z",
+    "contentHash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
+    "lastHarvestedAt": "2026-12-29T02:58:28.961Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "4a6a490e",
+    "sourceVersion": "bccaba56",
     "license": "MPL-2.0",
-    "contentHash": "e600edccc269864e261b141801d7eac5df2acfb359cf566d9c4941704f43a19f",
-    "lastHarvestedAt": "2026-12-23T12:22:53.549Z",
+    "contentHash": "0253e2839e0029e14bc0063dde7a302f6546f3d5cc3c3fb95242e7997db09b02",
+    "lastHarvestedAt": "2026-12-29T02:58:30.762Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "1336ee66",
+    "sourceVersion": "9f8742ee",
     "license": "Apache-2.0",
-    "contentHash": "2bc147771bb31fd6a6632b1fbcf115a2c3cdfaa9c317205a37d726173c4fe8ca",
-    "lastHarvestedAt": "2026-12-26T02:12:17.608Z",
+    "contentHash": "1c2b5c915abc151375c118cf0a874f8928c0b85b0f63d75b36858cd387de03c7",
+    "lastHarvestedAt": "2026-12-29T02:58:21.391Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {

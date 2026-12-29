@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T12:18:13.380Z",
+  "timestamp": "2026-12-29T02:58:41.588Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T12:18:13.380Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T02:58:41.588Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from greptimeteam-greptimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `3b934e74`  
+> **Source Version**: `ada76552`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T12:13:15.529Z  
+> **Timestamp**: 2026-12-29T02:58:27.029Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T12:13:15.523Z  
+> **Harvest Timestamp**: 2026-12-29T02:58:27.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6925 stars
+- **Stars / Engagement**: 6929 stars
 
 ---
 
@@ -1817,11 +1817,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11689** (2026-12-27): **fix(query): apply an inner ORDER BY .. LIMIT across all partitions [Backport release/v1.4]**
-  *Symptoms*: Backport of #11683 to release/v1.4.  --- Original PR: #11683 Merged by: @killme2008
+- **Issue #11787** (2026-12-29): **fix(servers): restore beta.3 COPY OUT behavior on v1.4**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  #11635, #11726  ## What's changed and what's your intention?  ### Problem  After #11726, PostgreSQL `COPY TO STDOUT` sends the requested header as a separate `CopyData` message. pgwire 0.42.2 counts it as a row. An empty CSV export with `HEADER true` reports `COPY 1`.  ### Change  Restore the PostgreSQL COPY OUT handler and encoder from `8a0ec226`. Keep the other five protocol fixes from #11726.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | CSV with `HEADER true` and N data rows | Header included, `COPY N+1` | No header, `COPY N` | | CSV or text with a custom `DELIMITER` | Requested delimiter | Default delimiter | | Duplicate or unsupported options | Explicit validation | Only the first modern `FORMAT` is used; legacy syntax can fail on reparse |  ### Storage format or public API changes  **Storage/API impact:** PostgreSQL client output options revert to the published beta.3 behavior.  | Compatibility | Result | Evidence | | --- | --- | --- | | Upgrade: this version reads data written before this PR | Unchanged | Only PostgreSQL output handling changes | | Downgrade: the previous version reads data written after this PR | Unchanged | No storage writes in the diff | | Mixed-version cluster during a rolling upgrade | COPY output varies by frontend | Not verified in a mixed cluster | | Wire protocol between old a
 
-- **Issue #11688** (2026-12-27): **perf(mito2): pick last rows before the merge when no file deletes them [Backport release/v1.4]**
-  *Symptoms*: Backport of #11680 to release/v1.4.  --- Original PR: #11680 Merged by: @killme2008
+- **Issue #11774** (2026-12-28): **perf(query): backport memory pool and PromQL contention fixes to v1.4**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Part of #11635. Backports #11662, #11698, #11676, #11699 and #11705 to `release/v1.4`.  ## What's changed and what's your intention?  ### Problem  Parallel scans contend on shared pool counters, label names and the log-level lock. PromQL range windows repeat boundary searches across adjacent steps.  ### Change  - Shard consumer tracking and stripe unbounded pool accounting. Keep both unbounded pool types eligible for Narthex scan paths. - Give each reader local label names. Check the previous step's sample count against the new window boundaries before falling back to search. - Avoid taking the log-level lock on span entry and exit. - Charge greedy reservations in batches and reclaim unused stocks before refusing a reservation. The fair policy still uses DataFusion's fair pool.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | Starting from the four example configs | Query pool limited to 50% | Unlimited unless configured explicitly. Set `query.memory_pool_size` to retain a limit and allow spilling. | | Pool usage gauge | One shared counter | Sum of striped counters, not an atomic snapshot during concurrent updates |  ### Storage format or public API changes  **Storage/API impact:** The example settings change. Configuration keys and runtime defaults stay the same.  | Compatibility | Result | Evidence | | --- | --
+  **Post-Mortem & Fix Analysis**:
+  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **9** open non-draft pull requests in this repository, over the limit of **8**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 11111: feat\(mito2\)\: use regex branches in fulltext OR pruning](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11111) - [PR 11511: fix\(frontend\)\: respect cancellation in PromQL rollup cache reads](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11511) - [PR 11525: perf\(servers\)\: encode Prometheus matrix JSON with millisecond timestamps](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11525) - [PR 11596: perf\(datatypes\)\: reuse label strings across adjacent evaluated frame rows](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11596) - [PR 11642: perf\(promql\)\: batch evaluated frames across short upstream stalls](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11642) - [PR 11654: perf\(pro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1838,1726 +1840,769 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a13e484` (2026-12-27)
-**Commit Message**: fix(meta): fix COMMENT ON recovery, reconciliation rescans and DDL panics (#11589)
+### Incident Patch 1: `f039589a` (2026-12-28)
+**Commit Message**: fix(log-store): flush by the size of the object store WAL history (#11651)
 
-* fix(meta): reload metadata when COMMENT ON resumes after recovery
+* fix(log-store): flush by the size of the object store WAL history
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+The engine was asked to flush the regions that pin old WAL objects only above
+1,200 retained objects. The store keeps the footer of every retained object in
+memory, one entry per segment, so what a history costs depends on the number
+of regions per object as well.
 
-* fix(meta): reject alter database tasks without a kind
+Regions are now also flush candidates once the newest objects hold more than
+2^20 descriptors, one per object and one per segment. The rule on objects is
+unchanged.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+A flush cannot release every history, for example that of a dropped region
+whose release was lost. Once the objects from the reclaim boundary on hold
+more than 2^20 descriptors and the boundary has not moved for five minutes,
+the store now warns, at most once a minute while it indexes objects, and names
+regions with a live segment in the object at the boundary.
 
-* fix(meta): reject DropLogicalTables tasks instead of panicking
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+* fix(log-store): count the object store WAL history without a scan
 
-* fix(meta): keep the retry hint of PostgreSQL pool errors
+The check for a long history summed the footers of every object from the
+reclaim boundary on. It runs on the actor before the waiters of an index
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(meta): accept replayed flow metadata writes
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(meta): update table info after reconciling regions to the latest columns
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(meta): rescan after scan errors in database and catalog reconciliation
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* test(meta): keep a table pending when the database scan fails
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(meta): keep column comments set by COMMENT ON when reconciling table info
-
-COMMENT ON COLUMN updates only the table info, so a region may still
-carry an older comment. Take the comment from th
-
-**File**: `src/common/meta/src/ddl/alter_database.rs` (modified, +26/-6)
+**File**: `docs/rfcs/2026-09-06-object-store-wal.md` (modified, +1/-1)
 ```diff
-@@ -19,15 +19,15 @@ use common_procedure::{
- };
- use common_telemetry::tracing::info;
- use serde::{Deserialize, Serialize};
--use snafu::{ResultExt, ensure};
-+use snafu::{OptionExt, ResultExt, ensure};
- use store_api::mito_engine_options::{TWCS_ACTIVE_WINDOW_TRIGGER_FILE_NUM, TWCS_TRIGGER_FILE_NUM};
- use strum::AsRefStr;
- 
- use crate::cache_invalidator::Context;
- use crate::ddl::DdlContext;
- use crate::ddl::event::database::{ALTER_DATABASE_EVENT_TYPE, DatabaseDdlEvent};
- use crate::ddl::utils::map_to_procedure_error;
--use crate::error::{Result, SchemaNotFoundSnafu};
-+use crate::error::{InvalidProtoMsgSnafu, Result, SchemaNotFoundSnafu};
- use crate::instruction::CacheIdent;
- use crate::key::DeserializedValueWithBytes;
- use crate::key::schema_name::{
-@@ -243,7 +243,11 @@ impl AlterDatabaseData {
-     pub fn new(task: AlterDatabaseTask) -> Result<Self> {
-         Ok(Self {
-             state: AlterDatabaseState::Prepare,
--            kind: AlterDatabaseKind::try_from(task.alter_expr.kind.unwrap())?,
-+            kind: AlterDatabaseKind::try_from(task.alter_expr.kind.context(
-+                InvalidProtoMsgSnafu {
-+                    err_msg: "missing alter database kind",
-+                },
-+            )?)?,
-             catalog_name: task.alter_expr.catalog_name,
-             schema_name: task.alter_expr.schema_name,
-             schema_value: None,
-@@ -267,13 +271,29 @@ mod tests {
-         TWCS_ACTIVE_WINDOW_TRIGGER_FILE_NUM, TWCS_TRIGGER_FILE_NUM,
-     };
- 
--    use crate::ddl::alter_database::build_new_schema_value;
-+    use api::v1::AlterDatabaseExpr;
-+
-+    use crate::ddl::alter_database::{AlterDatabaseData, build_new_schema_value};
-+    use crate::error::Error;
-     use crate::key::schema_name::SchemaNameValue;
-     use crate::rpc::ddl::{
--        AlterDatabaseKind, SetDatabaseOption, SetDatabaseOptions, UnsetDatabaseOption,
--        UnsetDatabaseOptions,
-+        AlterDatabaseKind, AlterDatabaseTask, SetDatabaseOption, SetDatabaseOptions,
-+        UnsetDatabaseOption, UnsetDatabaseOptions,
-     };
- 
-+    #[test]
-+    fn test_alter_database_task_without_kind_is_rejected() {
-+        let task = AlterDatabaseTask {
-+            alter_expr: AlterDatabaseExpr {
-+                catalog_name: "greptime".to_string(),
-+                schema_name: "public".to_string(),
-+                kind: None,
-+            },
-+        };
-+        let err = AlterDatabaseData::new(task).unwrap_err();
-+        assert!(matches!(err, Error::InvalidProtoMsg { .. }), "{err:?}");
-+    }
-+
-     #[test]
-     fn test_build_new_schema_value() {
-         let set_ttl = AlterDatabaseKind::SetDatabaseOptions(SetDatabaseOptions(vec![
+@@ -388,7 +388,7 @@ Simpler catalog, but every region then produces its own timer-driven object, so
+ - Write latency under the `durable` mode is the time until the batch seals (up to `flush_interval`, 100 ms by default), plus waiting for every earlier object, plus one PUT. A serial writer waits for the next seal, so its extra latency over Raft Engine is the interval minus the base insert cost modulo the interval, and concurrency does not close the gap: measured within one session on a laptop it was about 23% of throughput at concurrency 1 and about 28% at concurrency 8, and on S3 against Raft Engine on a local NVMe store the `durable` mode reached 31% of Raft Engine's throughput at concurrency 1 and 54% at concurrency 8, a serial writer being bound to one batch per interval, while the `enqueued` mode matched it, see *Write path measurements* and *Cloud write path measurements*.
+ - Every object costs a request. Timer-triggered sealing creates at most one object per interval per node, ten per second at the default; the `enqueued` mode can seal earlier when the unpersisted backlog reaches a threshold, and the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next tick. Under sustained load on S3 the timer ceiling was reached, about 600 creates per minute per node, about $0.18 per node-hour at the S3 standard list price.
+ - Garbage collection keeps every object at or above the reclaim boundary, so a region that is written but rarely flushed, or never flushed, holds the boundary at its first object and keeps every later object the prefix shares with other regions; recovery time grows with the number of retained objects. An idle prefix advances its durable boundary when another object is sealed. A permanent release seals immediately; a pending bounded release lets a timer tick seal a release-only object even without appends.
+-- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
++- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. Once the objects from the reclaim boundary on hold more than 2^20 objects and segments together and the boundary has not moved for five minutes, the store also logs a warning, at most once a minute, that names up to ten regions with a live segment in the object at the boundary. It checks on every tick of `flush_interval` and when it indexes an object, so the warning does not need new writes. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
+ - A permanent release costs one object of its own and waits for every object sealed before it, in the `enqueued` mode as well, so dropping a region waits for the uploads ahead of its release record; when they fail, or the store is stopped or poisoned, the drop succeeds all the same and logs the failure; a stopped or poisoned store leaves the region unreleased.
+ - Every open of the store writes one start object without segments, one extra PUT per open, and every object carries a 54-byte header. Orphans, the objects of failed batches that were stored anyway, hold storage together with the rows Mito wrote again after those failures until garbage collection deletes them.
+ - Object-sequence-major entry ids consume 20 bits per object for positions, which caps a region at about a million entries per object; the batch seals when the cap is reached. Sequence numbers are 44 bits wide as a result, enough for one object per second for half a million years.
 ```
 
-**File**: `src/common/meta/src/ddl/comment_on.rs` (modified, +63/-43)
+**File**: `src/log-store/src/object_store_wal/catalog.rs` (modified, +308/-47)
 ```diff
-@@ -32,7 +32,9 @@ use table::table_name::TableName;
- use crate::cache_invalidator::Context;
- use crate::ddl::DdlContext;
- use crate::ddl::utils::map_to_procedure_error;
--use crate::error::{ColumnNotFoundSnafu, FlowNotFoundSnafu, Result, TableNotFoundSnafu};
-+use crate::error::{
-+    ColumnNotFoundSnafu, FlowNotFoundSnafu, InvalidProtoMsgSnafu, Result, TableNotFoundSnafu,
-+};
- use crate::instruction::CacheIdent;
- use crate::key::flow::flow_info::{FlowInfoKey, FlowInfoValue};
- use crate::key::table_info::{TableInfoKey, TableInfoValue};
-@@ -130,23 +132,17 @@ impl CommentOnProcedure {
-                 .table_id()
-         };
+@@ -14,7 +14,7 @@
  
--        let table_info = self
--            .context
--            .table_metadata_manager
--            .table_info_manager()
--            .get(table_id)
--            .await?
--            .with_context(|| TableNotFoundSnafu {
--                table_name: format_full_table_name(
--                    &self.data.catalog_name,
--                    &self.data.schema_name,
--                    &self.data.object_name,
--                ),
--            })?;
-+        let table_info = self.load_table_info(table_id).await?;
+ //! In-memory index over the footers of the objects of one WAL prefix.
  
-         // For column comments, validate the column exists
-         if self.data.object_type == CommentObjectType::Column {
--            let column_name = self.data.column_name.as_ref().unwrap();
-+            let column_name = self
-+                .data
-+                .column_name
-+                .as_ref()
-+                .context(InvalidProtoMsgSnafu {
-+                    err_msg: "missing column name for column comment",
-+                })?;
-             let column_exists = table_info
-                 .table_info
-                 .meta
-@@ -195,11 +191,41 @@ impl CommentOnProcedure {
-             }
-         }
+-use std::collections::{BTreeMap, HashMap, HashSet};
++use std::collections::{BTreeMap, HashMap};
+ use std::ops::Bound::{Excluded, Included, Unbounded};
  
--        self.data.table_info = Some(table_info);
--
-         Ok(())
-     }
+ use snafu::{OptionExt, ensure};
+@@ -27,12 +27,26 @@ use crate::error::{
+ use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, sequence_floor};
+ use crate::object_store_wal::format::{FooterEntry, RELEASE_REGION_ID};
  
-+    async fn load_table_info(
-+        &self,
-+        table_id: TableId,
-+    ) -> Result<DeserializedValueWithBytes<TableInfoValue>> {
-+        self.context
-+            .table_metadata_manager
-+            .table_info_manager()
-+            .get(table_id)
-+            .await?
-+            .with_context(|| TableNotFoundSnafu {
-+                table_name: format_full_table_name(
-+                    &self.data.catalog_name,
-+                    &self.data.schema_name,
-+                    &self.data.object_name,
-+                ),
-+            })
-+    }
-+
-+    async fn load_flow_info(
-+        &self,
-+        flow_id: FlowId,
-+    ) -> Result<DeserializedValueWithBytes<FlowInfoValue>> {
-+        self.context
-+            .flow_metadata_manager
-+            .flow_info_manager()
-+            .get_raw(flow_id)
-+            .await?
-+            .with_context(|| FlowNotFoundSnafu {
-+                flow_name: format_full_flow_name(&self.data.catalog_name, &self.data.object_name),
-+            })
-+    }
-+
-     async fn prepare_flow(&mut self) -> Result<()> {
-         let flow_id = if let Some(flow_id) = self.data.flow_id {
-             flow_id
-@@ -217,15 +243,7 @@ impl CommentOnProcedure {
-                 })?
-                 .flow_id()
-         };
--        let flow_info = self
--            .context
--            .flow_metadata_manager
--            .flow_info_manager()
--            .get_raw(flow_id)
--            .await?
--            .with_context(|| FlowNotFoundSnafu {
--                flow_name: format_full_flow_name(&self.data.catalog_name, &self.data.object_name),
--            })?;
-+        let flow_info = self.load_flow_info(flow_id).await?;
- 
-         self.data.flow_id = Some(flow_id);
- 
-@@ -236,8 +254,6 @@ impl CommentOnProcedure {
-             self.data.is_unchanged = true;
-         }
- 
--        self.data.flow_info = Some(flow_info);
--
-         Ok(())
-     }
- 
-@@ -259,7 +275,7 @@ impl CommentOnProcedure {
-     }
- 
-     async fn update_table_comment(&mut self) -> Result<()> {
--        let table_info_value = self.data.table_info.as_ref().unwrap();
-+        let table_info_value = self.load_table_info(self.data.table_id.unwrap()).await?;
-         let mut new_table_info = table_info_value.table_info.clone();
- 
-         new_table_info.desc = self.data.comment.clone();
-@@ -270,7 +286,7 @@ impl CommentOnProcedure {
-             new_table_info.desc.as_deref(),
-         );
- 
--        self.update_table_info(table_info_value, new_table_info)
-+        self.update_table_info(&table_info_value, new_table_info)
-             .await?;
- 
-         info!(
-@@ -282,23 +298,26 @@ impl CommentOnProcedure {
-     }
- 
-     async fn update_column_comment(&mut self) -> Result<()> {
--        let table_info_value = self.data.table_info.as_ref().unwrap();
-+        let table_info_value = self.load_table_info(self.data.table_id.unwrap()).await?;
-         let mut new_table_info = table_info_value.table_info.clone();
- 
-         let column_name = self.data.column_name.as_ref().unwrap();
-         let mut column_schemas = new_table_info.meta.schema.column_schemas().to_vec();
-         let column_schema = column_schemas
-    
-```
-
-**File**: `src/common/meta/src/ddl/tests.rs` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@
- 
- mod alter_logical_tables;
- mod alter_table;
-+mod comment_on;
- mod create_flow;
- mod create_logical_tables;
- mod create_table;
-```
-
-**File**: `src/common/meta/src/ddl/tests/comment_on.rs` (added, +225/-0)
-```diff
-@@ -0,0 +1,225 @@
-+// Copyright 2023 Greptime Team
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::collections::HashMap;
-+use std::sync::Arc;
-+
-+use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
-+use common_procedure::{Procedure, Status};
-+use common_procedure_test::new_test_procedure_context;
-+use datatypes::schema::COMMENT_KEY;
-+use table::table_name::TableName;
-+
-+use crate::ddl::DdlContext;
-+use crate::ddl::comment_on::CommentOnProcedure;
-+use crate::ddl::test_util::create_table::test_create_table_task;
-+use crate::ddl::test_util::flownode_handler::NaiveFlownodeHandler;
-+use crate::ddl::tests::create_flow::create_test_flow;
-+use crate::key::table_route::TableRouteValue;
-+use crate::rpc::ddl::{CommentObjectType, CommentOnTask};
-+use crate::test_util::{MockFlownodeManager, new_ddl_context};
-+
-+fn comment_task(
-+    object_type: CommentObjectType,
-+    object_name: &str,
-+    column_name: Option<&str>,
-+) -> CommentOnTask {
-+    CommentOnTask {
-+        catalog_name: DEFAULT_CATALOG_NAME.to_string(),
-+        schema_name: DEFAULT_SCHEMA_NAME.to_string(),
-+        object_type,
-+        object_name: object_name.to_string(),
-+        column_name: column_name.map(str::to_string),
-+        object_id: None,
-+        comment: Some("recovered".to_string()),
-+    }
-+}
-+
-+/// Runs the prepare step, then restores the procedure from its persisted
-+/// state, as a metasrv restart between the two steps would.
-+async fn prepare_then_recover(ddl_context: &DdlContext, task: CommentOnTask) -> CommentOnProcedure {
-+    let ctx = new_test_procedure_context();
-+    let mut procedure = CommentOnProcedure::new(task, ddl_context.clone());
-+    let status = procedure.execute(&ctx).await.unwrap();
-+    assert!(matches!(status, Status::Executing { persist: true, .. }));
-+    let json = procedure.dump().unwrap();
-+    CommentOnProcedure::from_json(&json, ddl_context.clone()).unwrap()
-+}
-+
-+async fn create_table(ddl_context: &DdlContext, name: &str, table_id: u32) {
-+    let task = test_create_table_task(name, table_id);
-+    ddl_context
-+        .table_metadata_manager
-+        .create_table_metadata(
-+            task.table_info,
-+            TableRouteValue::physical(vec![]),
-+            HashMap::new(),
-+        )
-+        .await
-+        .unwrap();
-+}
-+
-+#[tokio::test]
-+async fn test_comment_on_table_and_column_survive_recovery() {
-+    let node_manager = Arc::new(MockFlownodeManager::new(NaiveFlownodeHandler));
-+    let ddl_context = new_ddl_context(node_manager);
-+    let table_id = 1024;
-+    create_table(&ddl_context, "foo", table_id).await;
-+    let ctx = new_test_procedure_context();
-+
-+    let mut procedure = prepare_then_recover(
-+        &ddl_context,
-+        comment_task(CommentObjectType::Table, "foo", None),
-+    )
-+    .await;
-+    procedure.execute(&ctx).await.unwrap();
-+
-+    let mut procedure = prepare_then_recover(
-+        &ddl_context,
-+        comment_task(CommentObjectType::Column, "foo", Some("cpu")),
-+    )
-+    .await;
-+    procedure.execute(&ctx).await.unwrap();
-+
-+    let table_info = ddl_context
-+        .table_metadata_manager
-+        .table_info_manager()
-+        .get(table_id)
-+        .await
-+        .unwrap()
-+        .unwrap()
-+        .into_inner()
-+        .table_info;
-+    assert_eq!(table_info.desc.as_deref(), Some("recovered"));
-+    let cpu = table_info.meta.schema.column_schema_by_name("cpu").unwrap();
-+    assert_eq!(
-+        cpu.metadata().get(COMMENT_KEY).map(String::as_str),
-+        Some("recovered")
-+    );
-+}
-+
-+#[tokio::test]
-+async fn test_comment_on_flow_survives_recovery() {
-+    let node_manager = Arc::new(MockFlownodeManager::new(NaiveFlownodeHandler));
-+    let ddl_context = new_ddl_context(node_manager);
-+    create_table(&ddl_context, "source", 1024).await;
-+    let flow_id = create_test_flow(
-+        &ddl_context,
-+        "my_flow",
-+        vec![TableName::new(
-+            DEFAULT_CATALOG_NAME,
-+            DEFAULT_SCHEMA_NAME,
-+            "source",
-+        )],
-+        TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "sink"),
-+    )
-+    .await;
-+
-+    let mut procedure = prepare_then_recover(
-+        &ddl_context,
-+        comment_task(CommentObjectType::Flow, "my_flow", None),
-+    )
-+    .await;
-+    procedure
-+        .execute(&new_test_procedure_context())
-+        .await
-+        .unwrap();
-+
-+    let flow_info = ddl_context
-+        .flow_metadata_manager
-+        .flow_info_manager()
-+        .get(f
-```
-
-**File**: `src/common/meta/src/ddl_manager.rs` (modified, +20/-1)
-```diff
-@@ -1060,7 +1060,10 @@ impl DdlManager {
-                     )
-                     .await
-                 }
--                DropLogicalTables(_) => todo!(),
-+                DropLogicalTables(_) => UnsupportedSnafu {
-+                    operation: "drop logical tables",
-+                }
-+                .fail(),
-                 CreateDatabase(create_database_task) => {
-                     handle_create_database_task(self, create_database_task, procedure_context).await
-                 }
-@@ -2136,6 +2139,22 @@ mod tests {
-         manager.procedure_manager.stop().await.unwrap();
-     }
- 
-+    #[tokio::test]
-+    async fn test_drop_logical_tables_task_is_unsupported() {
-+        let ddl_manager = build_soft_drop_test_ddl_manager();
-+        let err = ddl_manager
-+            .submit_ddl_task(
-+                ExecutorContext {
-+                    query_context: Some(QueryContext::default()),
-+                    ..Default::default()
-+                },
-+                SubmitDdlTaskRequest::new(DdlTask::DropLogicalTables(vec![])),
-+            )
-+            .await
-+            .unwrap_err();
-+        assert_eq!(err.status_code(), StatusCode::Unsupported);
-+    }
-+
-     #[cfg(feature = "enterprise")]
-     #[tokio::test]
-     async fn test_reserved_sequence_range_is_rejected_before_custom_handler() {
-```
-
-**File**: `src/common/meta/src/error.rs` (modified, +0/-9)
-```diff
-@@ -829,14 +829,6 @@ pub enum Error {
-         location: Location,
-     },
- 
--    #[cfg(feature = "pg_kvbackend")]
--    #[snafu(display("Failed to get Postgres connection from pool: {}", reason))]
--    GetPostgresConnection {
--        reason: String,
--        #[snafu(implicit)]
--        location: Location,
--    },
--
-     #[cfg(feature = "pg_kvbackend")]
-     #[snafu(display("Failed to get Postgres client"))]
-     GetPostgresClient {
-@@ -1482,7 +1474,6 @@ impl ErrorExt for Error {
-             #[cfg(feature = "pg_kvbackend")]
-             PostgresExecution { .. }
-             | CreatePostgresPool { .. }
--            | GetPostgresConnection { .. }
-             | GetPostgresClient { .. }
-             | PostgresTransaction { .. }
-             | PostgresTlsConfig { .. } => StatusCode::Internal,
-```
-
-**File**: `src/common/meta/src/key/flow.rs` (modified, +85/-2)
-```diff
-@@ -308,7 +308,8 @@ impl FlowMetadataManager {
-                     ),
-                 })?;
-             let op_name = "creating flow";
--            ensure_values!(*remote_flow, flow_info, op_name);
-+            let expected = with_timestamps_of(flow_info, &remote_flow);
-+            ensure_values!(*remote_flow, expected, op_name);
-         }
- 
-         Ok(())
-@@ -409,7 +410,10 @@ impl FlowMetadataManager {
-                     ),
-                 })?;
-             let op_name = "updating flow";
--            ensure_values!(*remote_flow, new_flow_info.clone(), op_name);
-+            // `CREATE OR REPLACE FLOW` keeps the previous `created_time`.
-+            let mut expected = new_flow_info.clone();
-+            expected.updated_time = remote_flow.updated_time;
-+            ensure_values!(*remote_flow, expected, op_name);
-         }
- 
-         Ok(())
-@@ -464,6 +468,14 @@ impl std::fmt::Debug for FlowMetadataManager {
-     }
- }
- 
-+/// The procedure stamps a flow info when it builds it, so replaying a committed
-+/// metadata step produces new timestamps; they do not tell two writes apart.
-+fn with_timestamps_of(mut expected: FlowInfoValue, remote: &FlowInfoValue) -> FlowInfoValue {
-+    expected.created_time = remote.created_time;
-+    expected.updated_time = remote.updated_time;
-+    expected
-+}
-+
- #[cfg(test)]
- mod tests {
-     use std::assert_matches;
-@@ -930,6 +942,77 @@ mod tests {
-         assert!(mem_kv.is_empty())
-     }
- 
-+    #[tokio::test]
-+    async fn test_flow_metadata_replay_with_new_timestamps() {
-+        let mem_kv = Arc::new(MemoryKvBackend::default());
-+        let flow_metadata_manager = FlowMetadataManager::new(mem_kv);
-+        let flow_id = 10;
-+        let flow_value = test_flow_info_value("flow", [(0, 1u64)].into(), vec![1024]);
-+        let flow_routes = vec![(
-+            0u32,
-+            FlowRouteValue {
-+                peer: Peer::empty(1),
-+            },
-+        )];
-+        let replayed = |value: &FlowInfoValue| {
-+            let mut value = value.clone();
-+            value.created_time += chrono::Duration::seconds(1);
-+            value.updated_time += chrono::Duration::seconds(1);
-+            value
-+        };
-+        let replayed_update = |value: &FlowInfoValue| {
-+            let mut value = value.clone();
-+            value.updated_time += chrono::Duration::seconds(1);
-+            value
-+        };
-+
-+        flow_metadata_manager
-+            .create_flow_metadata(flow_id, flow_value.clone(), flow_routes.clone())
-+            .await
-+            .unwrap();
-+        flow_metadata_manager
-+            .create_flow_metadata(flow_id, replayed(&flow_value), flow_routes.clone())
-+            .await
-+            .unwrap();
-+
-+        let current = DeserializedValueWithBytes::from_inner(flow_value.clone());
-+        let mut new_flow_value = flow_value.clone();
-+        new_flow_value.raw_sql = "new".to_string();
-+        flow_metadata_manager
-+            .update_flow_metadata(flow_id, &current, &new_flow_value, flow_routes.clone())
-+            .await
-+            .unwrap();
-+        flow_metadata_manager
-+            .update_flow_metadata(
-+                flow_id,
-+                &current,
-+                &replayed_update(&new_flow_value),
-+                flow_routes.clone(),
-+            )
-+            .await
-+            .unwrap();
-+
-+        // A replay must not accept a value that differs in anything else.
-+        let mut other_sql = replayed_update(&new_flow_value);
-+        other_sql.raw_sql = "other".to_string();
-+        let other_created_time = replayed(&new_flow_value);
-+        for other in [other_sql, other_created_time] {
-+            let err = flow_metadata_manager
-+                .update_flow_metadata(flow_id, &current, &other, flow_routes.clone())
-+                .await
-+                .unwrap_err();
-+            assert_matches!(err, error::Error::Unexpected { .. });
-+        }
-+
-+        let got = flow_metadata_manager
-+            .flow_info_manager()
-+            .get(flow_id)
-+            .await
-+            .unwrap()
-+            .unwrap();
-+        assert_eq!(got, new_flow_value);
-+    }
-+
-     #[tokio::test]
-     async fn test_update_flow_metadata() {
-         let mem_kv = Arc::new(MemoryKvBackend::default());
-```
-
-**File**: `src/common/meta/src/kv_backend/rds/postgres.rs` (modified, +48/-19)
-```diff
-@@ -32,7 +32,7 @@ use tokio_postgres::{IsolationLevel, NoTls, Row};
- use tokio_postgres_rustls::MakeRustlsConnect;
- 
- use crate::error::{
--    CreatePostgresPoolSnafu, GetPostgresConnectionSnafu, LoadTlsCertificateSnafu,
-+    CreatePostgresPoolSnafu, GetPostgresClientSnafu, LoadTlsCertificateSnafu,
-     PostgresExecutionSnafu, PostgresTlsConfigSnafu, PostgresTransactionSnafu, Result,
- };
- use crate::kv_backend::ClosableKvBackendRef;
-@@ -301,13 +301,8 @@ pub struct PgExecutorFactory {
- 
- impl PgExecutorFactory {
-     async fn client(&self) -> Result<PgClient> {
--        match self.pool.get().await {
--            Ok(client) => Ok(PgClient(client)),
--            Err(e) => GetPostgresConnectionSnafu {
--                reason: e.to_string(),
--            }
--            .fail(),
--        }
-+        let client = self.pool.get().await.context(GetPostgresClientSnafu)?;
-+        Ok(PgClient(client))
-     }
- }
- 
-@@ -782,17 +777,7 @@ impl PgStore {
-         auto_create_schema: bool,
-     ) -> Result<ClosableKvBackendRef> {
-         // Ensure the postgres metadata backend is ready to use.
--        let client = match pool.get().await {
--            Ok(client) => client,
--            Err(e) => {
--                // We need to log the debug for the error to help diagnose the issue.
--                common_telemetry::error!(e; "Failed to get Postgres connection.");
--                return GetPostgresConnectionSnafu {
--                    reason: e.to_string(),
--                }
--                .fail();
--            }
--        };
-+        let client = pool.get().await.context(GetPostgresClientSnafu)?;
- 
-         // Automatically create schema if enabled and schema_name is provided.
-         if auto_create_schema
-@@ -983,6 +968,50 @@ mod tests {
-         assert!(result.is_err());
-     }
- 
-+    #[tokio::test]
-+    async fn test_pool_timeout_is_retryable() {
-+        use common_error::ext::{ErrorExt, RetryHint};
-+        use deadpool_postgres::{PoolConfig, Timeouts};
-+
-+        // The listener completes the TCP handshake but never answers the
-+        // startup message, so creating a connection hits the pool timeout.
-+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-+        let mut config = Config::new();
-+        config.host = Some("127.0.0.1".to_string());
-+        config.port = Some(listener.local_addr().unwrap().port());
-+        config.user = Some("test".to_string());
-+        config.dbname = Some("test".to_string());
-+        config.pool = Some(PoolConfig {
-+            timeouts: Timeouts {
-+                wait: Some(std::time::Duration::from_millis(200)),
-+                create: Some(std::time::Duration::from_millis(200)),
-+                recycle: None,
-+            },
-+            ..PoolConfig::default()
-+        });
-+        let pool = config.create_pool(Some(Runtime::Tokio1), NoTls).unwrap();
-+        let backend = PgStore {
-+            max_txn_ops: 128,
-+            txn_retry_count: RDS_STORE_TXN_RETRY_COUNT,
-+            executor_factory: PgExecutorFactory { pool: pool.clone() },
-+            sql_template_set: PgSqlTemplateFactory::new(None, "timeout_test").build(),
-+            _phantom: PhantomData,
-+        };
-+
-+        let err = backend
-+            .range(RangeRequest::new().with_key(b"key".to_vec()))
-+            .await
-+            .unwrap_err();
-+        assert_eq!(err.retry_hint(), RetryHint::Retryable, "{err:?}");
-+
-+        let err = PgStore::with_pg_pool(pool, None, "timeout_test", 128, false)
-+            .await
-+            .err()
-+            .unwrap();
-+        assert_eq!(err.retry_hint(), RetryHint::Retryable, "{err:?}");
-+        drop(listener);
-+    }
-+
-     #[tokio::test]
-     async fn test_close_backend_with_checked_out_connection() {
-         maybe_skip_postgres_integration_test!();
-```
-
----
-
-### Incident Patch 2: `fb8b92b8` (2026-12-26)
-**Commit Message**: perf(query): reduce contention on the query memory pools (#11662)
-
-* perf(query): shard consumer tracking of the bounded memory pool
-
-With query.memory_pool_size set, every registration, growth and shrink in
-the process takes the single lock of DataFusion's TrackConsumersPool. Spread
-the tracked consumers over 64 locks by consumer ID. Limits, accounting and
-the refusal message are unchanged.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* refactor(query): use crate visibility for the tracked pool
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* docs(query): note that the consumer report is not a snapshot
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* perf(query): count unbounded pool usage per thread
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* docs(query): update the comment on the unlimited pool
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(query): keep Narthex scan paths for the unlimited pool
-
-Tagged pages and streamed last-row reads are chosen by the type of the pool, so replacing UnboundedMemoryPool turned both off. Move the new pool to store-api and check for either type.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by:
-
-**File**: `src/mito2/src/read/series_scan/prepared.rs` (modified, +4/-6)
-```diff
-@@ -27,9 +27,7 @@ use std::time::Instant;
- use api::v1::{OpType, SemanticType};
- use common_error::ext::BoxedError;
- use common_recordbatch::filter::SimpleFilterEvaluator;
--use datafusion::execution::memory_pool::{
--    MemoryConsumer, MemoryPool, MemoryReservation, UnboundedMemoryPool,
--};
-+use datafusion::execution::memory_pool::{MemoryConsumer, MemoryPool, MemoryReservation};
- use datafusion_common::tree_node::TreeNode;
- use datafusion_expr::{Expr, utils::split_conjunction};
- use datatypes::arrow::array::{
-@@ -48,6 +46,7 @@ use futures::{StreamExt, TryStreamExt};
- #[cfg(test)]
- use mito_codec::row_converter::SparsePrimaryKeyCodec;
- use snafu::{IntoError, ResultExt};
-+use store_api::memory_pool::is_unbounded;
- use store_api::metric_engine_consts::{
-     DATA_SCHEMA_TABLE_ID_COLUMN_NAME, DATA_SCHEMA_TSID_COLUMN_NAME,
- };
-@@ -1345,8 +1344,7 @@ impl PreparedData {
-                         .is_none_or(|column| column.semantic_type != SemanticType::Tag)
-                 }) || (explicit_labels
-                     // Tagged pages can reserve more memory than the per-series path.
--                    // A wrapper may report an infinite limit but enforce a parent budget.
--                    && scan_pool.is::<UnboundedMemoryPool>()
-+                    && is_unbounded(scan_pool.as_ref())
-                     && output_keeps_tag_dictionary(&context)
-                     && !has_large_tag));
-             let mut filtered_selection: Option<MemoryReservation> = None;
-@@ -1532,7 +1530,7 @@ impl PreparedData {
-                         (0..samples.len()).map(|_| None).collect();
-                     // Only this pool cannot deny later reads while buffered siblings
-                     // are live. Other pools must be able to retry before any output.
--                    let unbounded = scan_pool.as_ref().is::<UnboundedMemoryPool>();
-+                    let unbounded = is_unbounded(scan_pool.as_ref());
-                     let mut remaining = selection.clone();
-                     let buffer_reservation = Arc::new(
-                         MemoryConsumer::new("ColumnarCrossSourceTail").register(&scan_pool),
-```
-
-**File**: `src/mito2/src/read/series_scan/prepared/tests.rs` (modified, +2/-0)
-```diff
-@@ -655,6 +655,8 @@ async fn last_row_overlapping_ssts_skip_only_strictly_newer_series() {
- 
- #[tokio::test]
- async fn witness_soft_cap_replays_in_order_and_releases_on_drop() {
-+    use datafusion::execution::memory_pool::UnboundedMemoryPool;
-+
-     let pool: Arc<dyn MemoryPool> = Arc::new(UnboundedMemoryPool::default());
-     for early_drop in [false, true] {
-         let inputs = [1, 2, 3].map(|tsid| RawInput::FloatPut {
-```
-
-**File**: `src/query/src/query_engine.rs` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ pub mod options;
- pub mod runtime;
- mod state;
- mod table_function;
-+mod tracked_pool;
- 
- use std::any::Any;
- use std::sync::Arc;
-```
-
-**File**: `src/query/src/query_engine/runtime.rs` (modified, +4/-2)
-```diff
-@@ -19,6 +19,7 @@ use datafusion::execution::context::SessionConfig;
- use datafusion::execution::disk_manager::{DiskManagerBuilder, DiskManagerMode};
- use datafusion::execution::runtime_env::{RuntimeEnv, RuntimeEnvBuilder};
- use datafusion_common::config::SpillCompression;
-+use store_api::memory_pool::StripedUnboundedPool;
- 
- use crate::options::{QueryOptions, QuerySpillCompression, QuerySpillMode};
- use crate::query_engine::state::MetricsMemoryPool;
-@@ -72,13 +73,14 @@ impl DefaultQueryRuntimeProvider {
-         let mut builder = RuntimeEnvBuilder::new();
- 
-         // Attach the bounded metrics memory pool only when a limit is set
--        // (>0). When unbounded (0), keep the DataFusion default
--        // (UnboundedMemoryPool).
-+        // (>0).
-         if ctx.resolved_memory_pool_size > 0 {
-             builder = builder.with_memory_pool(Arc::new(MetricsMemoryPool::new(
-                 ctx.resolved_memory_pool_size,
-                 ctx.query_options.experimental_memory_pool_policy,
-             )));
-+        } else {
-+            builder = builder.with_memory_pool(Arc::new(StripedUnboundedPool::default()));
-         }
- 
-         match ctx.query_options.experimental_spill_mode {
-```
-
-**File**: `src/query/src/query_engine/state.rs` (modified, +10/-11)
-```diff
-@@ -14,7 +14,6 @@
- 
- use std::collections::HashMap;
- use std::fmt;
--use std::num::NonZeroUsize;
- use std::sync::{Arc, RwLock};
- 
- use async_trait::async_trait;
-@@ -38,7 +37,6 @@ use datafusion::execution::SessionStateBuilder;
- use datafusion::execution::context::{QueryPlanner, SessionConfig, SessionContext, SessionState};
- use datafusion::execution::memory_pool::{
-     FairSpillPool, GreedyMemoryPool, MemoryConsumer, MemoryLimit, MemoryPool, MemoryReservation,
--    TrackConsumersPool,
- };
- use datafusion::execution::runtime_env::RuntimeEnv;
- use datafusion::physical_optimizer::PhysicalOptimizerRule;
-@@ -107,6 +105,7 @@ use crate::query_engine::options::QueryOptions;
- use crate::query_engine::runtime::{
-     DefaultQueryRuntimeProvider, QueryRuntimeContext, QueryRuntimeProvider, QueryRuntimeProviderRef,
- };
-+use crate::query_engine::tracked_pool::ShardedTrackConsumersPool;
- use crate::range_select::planner::RangeSelectPlanner;
- use crate::region_query::RegionQueryHandlerRef;
- 
-@@ -966,15 +965,15 @@ pub(crate) fn bounded_memory_pool(
-     limit: usize,
-     policy: QueryMemoryPoolPolicy,
- ) -> Arc<dyn MemoryPool> {
--    // `POOL_TOP_CONSUMERS` is non-zero; `MIN` keeps this panic-free.
--    let top_n = NonZeroUsize::new(POOL_TOP_CONSUMERS).unwrap_or(NonZeroUsize::MIN);
-     match policy {
--        QueryMemoryPoolPolicy::Greedy => {
--            Arc::new(TrackConsumersPool::new(GreedyMemoryPool::new(limit), top_n))
--        }
--        QueryMemoryPoolPolicy::Fair => {
--            Arc::new(TrackConsumersPool::new(FairSpillPool::new(limit), top_n))
--        }
-+        QueryMemoryPoolPolicy::Greedy => Arc::new(ShardedTrackConsumersPool::new(
-+            GreedyMemoryPool::new(limit),
-+            POOL_TOP_CONSUMERS,
-+        )),
-+        QueryMemoryPoolPolicy::Fair => Arc::new(ShardedTrackConsumersPool::new(
-+            FairSpillPool::new(limit),
-+            POOL_TOP_CONSUMERS,
-+        )),
-     }
- }
- 
-@@ -2214,7 +2213,7 @@ mod tests {
- 
-     #[test]
-     fn nested_memory_pool_with_unbounded_node_pool_enforces_only_the_flow_budget() {
--        // `query.memory_pool_size = 0` leaves the engine on DataFusion's
-+        // `query.memory_pool_size = 0` leaves the engine on an
-         // unbounded pool; the wrapper must then enforce nothing at node level
-         // while still accounting every byte there.
-         let node: Arc<dyn MemoryPool> =
-```
-
-**File**: `src/query/src/query_engine/tracked_pool.rs` (added, +230/-0)
-```diff
-@@ -0,0 +1,230 @@
-+// Copyright 2023 Greptime Team
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! Consumer tracking for the bounded query memory pool.
-+
-+use std::collections::HashMap;
-+use std::fmt;
-+use std::sync::{Mutex, MutexGuard};
-+
-+use datafusion::error::{DataFusionError, Result as DfResult};
-+use datafusion::execution::memory_pool::{
-+    MemoryConsumer, MemoryLimit, MemoryPool, MemoryReservation, human_readable_size,
-+};
-+
-+const SHARDS: usize = 64;
-+
-+struct TrackedConsumer {
-+    name: String,
-+    can_spill: bool,
-+    reserved: usize,
-+    peak: usize,
-+}
-+
-+/// Aligned so that neighbouring locks do not share a cache line.
-+#[derive(Default)]
-+#[repr(align(128))]
-+struct Shard(Mutex<HashMap<usize, TrackedConsumer>>);
-+
-+/// Names the largest consumers when `inner` refuses a reservation.
-+///
-+/// Does what DataFusion's `TrackConsumersPool` does, whose single lock is taken by every
-+/// registration, growth and shrink in the process. Scans and PromQL operators make several of
-+/// those per block, so the consumers are spread over [`SHARDS`] locks by ID here.
-+pub(crate) struct ShardedTrackConsumersPool<I> {
-+    inner: I,
-+    top: usize,
-+    shards: [Shard; SHARDS],
-+}
-+
-+impl<I: MemoryPool> ShardedTrackConsumersPool<I> {
-+    pub(crate) fn new(inner: I, top: usize) -> Self {
-+        Self {
-+            inner,
-+            top,
-+            shards: std::array::from_fn(|_| Shard::default()),
-+        }
-+    }
-+
-+    fn shard(&self, consumer: &MemoryConsumer) -> MutexGuard<'_, HashMap<usize, TrackedConsumer>> {
-+        self.shards[consumer.id() % SHARDS].0.lock().unwrap()
-+    }
-+
-+    fn track_grow(&self, reservation: &MemoryReservation, additional: usize) {
-+        let consumer = reservation.consumer();
-+        if let Some(tracked) = self.shard(consumer).get_mut(&consumer.id()) {
-+            tracked.reserved += additional;
-+            tracked.peak = tracked.peak.max(tracked.reserved);
-+        }
-+    }
-+
-+    /// Reads one shard at a time, so the listed sizes are not a snapshot of a single moment: bytes
-+    /// that move between consumers meanwhile can be listed twice or not at all.
-+    fn report_top(&self) -> String {
-+        let mut consumers = Vec::new();
-+        for shard in &self.shards {
-+            let shard = shard.0.lock().unwrap();
-+            consumers.extend(shard.iter().map(|(id, tracked)| {
-+                (
-+                    tracked.reserved,
-+                    *id,
-+                    tracked.name.clone(),
-+                    tracked.can_spill,
-+                    tracked.peak,
-+                )
-+            }));
-+        }
-+        consumers.sort_unstable_by_key(|consumer| std::cmp::Reverse(consumer.0));
-+        let lines = consumers
-+            .iter()
-+            .take(self.top)
-+            .map(|(reserved, id, name, can_spill, peak)| {
-+                format!(
-+                    "  {name}#{id}(can spill: {can_spill}) consumed {}, peak {}",
-+                    human_readable_size(*reserved),
-+                    human_readable_size(*peak)
-+                )
-+            })
-+            .collect::<Vec<_>>();
-+        lines.join(",\n") + "."
-+    }
-+}
-+
-+impl<I: MemoryPool> fmt::Debug for ShardedTrackConsumersPool<I> {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        fmt::Display::fmt(self, f)
-+    }
-+}
-+
-+impl<I: MemoryPool> fmt::Display for ShardedTrackConsumersPool<I> {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        write!(
-+            f,
-+            "{}(inner_pool: {}, num_of_top_consumers: {})",
-+            self.name(),
-+            self.inner,
-+            self.top
-+        )
-+    }
-+}
-+
-+impl<I: MemoryPool> MemoryPool for ShardedTrackConsumersPool<I> {
-+    fn name(&self) -> &str {
-+        "track_consumers"
-+    }
-+
-+    fn register(&self, consumer: &MemoryConsumer) {
-+        self.inner.register(consumer);
-+        let tracked = TrackedConsumer {
-+            name: consumer.name().to_string(),
-+            can_spill: consumer.can_spill(),
-+            reserved: 0,
-+            peak: 0,
-+        };
-+        self.shard(consumer).insert(consumer.id(), tracked);
-+    }
-+
-+    fn unregister(&self, consumer: &MemoryConsumer) {
-+        self.inner.unregister(consumer);
-+        self.shard(consumer).remove(&consumer.id());
-+    }
-+
-+    fn grow(&self, reservation: &MemoryReservation, additional: usize) {
-+        self.inner.grow(reservation, additional);
-+        self.track
-```
-
-**File**: `src/store-api/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ pub mod data_source;
- pub mod index_snapshot;
- mod inspect;
- pub mod logstore;
-+pub mod memory_pool;
- pub mod metadata;
- pub mod metric_engine_consts;
- pub mod metrics;
-```
-
-**File**: `src/store-api/src/memory_pool.rs` (added, +130/-0)
-```diff
-@@ -0,0 +1,130 @@
-+// Copyright 2023 Greptime Team
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! The query memory pool used when no limit is configured.
-+
-+use std::fmt;
-+use std::sync::atomic::{AtomicUsize, Ordering};
-+
-+use datafusion_common::Result as DfResult;
-+use datafusion_execution::memory_pool::{
-+    MemoryLimit, MemoryPool, MemoryReservation, UnboundedMemoryPool, human_readable_size,
-+};
-+
-+const STRIPES: usize = 64;
-+
-+/// Aligned so that neighbouring counters do not share a cache line.
-+#[derive(Debug, Default)]
-+#[repr(align(128))]
-+struct Stripe(AtomicUsize);
-+
-+/// DataFusion's `UnboundedMemoryPool` with the usage spread over one counter per thread.
-+///
-+/// Scans and PromQL operators adjust reservations several times per series, so a single counter
-+/// is written by every worker thread in the process.
++/// The footer of an indexed object and its place among the
++/// [descriptors](ObjectCatalog::descriptors_from) of the index.
 +#[derive(Debug)]
-+pub struct StripedUnboundedPool {
-+    /// Each wraps on its own, as memory can be released on another thread than reserved it. Only
-+    /// their wrapping sum is meaningful.
-+    stripes: [Stripe; STRIPES],
++struct IndexedObject {
++    footer: Vec<FooterEntry>,
++    /// The difference between the positions of two indexed objects is the
++    /// number of descriptors of the objects from the lower one up to the
++    /// higher one, excluding the higher one. It includes the objects removed
++    /// between the two, so that a removal moves no position.
++    descriptor_position: usize,
 +}
 +
-+impl Default for StripedUnboundedPool {
-+    fn default() -> Self {
-+        Self {
-+            stripes: std::array::from_fn(|_| Stripe::default()),
+ /// Indexes objects by sequence and, per region, the objects that hold entries
+ /// of that region, and counts the live segments of every object under the
+ /// obsolete watermarks.
+ #[derive(Debug, Default)]
+ pub(crate) struct ObjectCatalog {
+-    objects: BTreeMap<u64, Vec<FooterEntry>>,
++    objects: BTreeMap<u64, IndexedObject>,
++    /// The descriptor position after the last indexed object.
++    descriptor_end: usize,
+     /// The objects that hold a segment of the region, as the sequence and
+     /// the footer entry of the segment, keyed by the largest entry id of the
+     /// segment. The entry ranges of a region increase strictly with the
+@@ -139,15 +153,30 @@ impl ObjectCatalog {
+                 .and_modify(|max| *max = (*max).max(entry.max_entry_id))
+                 .or_insert(entry.max_entry_id);
+         }
+-        self.objects.insert(object_seq, footer);
++        // Recovery and the writer index objects in sequence order, so no
++        // position moves.
++        let descriptors = 1 + footer.len();
++        let mut descriptor_position = self.descriptor_end;
++        for (_, above) in self.objects.range_mut(object_seq..).rev() {
++            descriptor_position = above.descriptor_position;
++            above.descriptor_position += descriptors;
 +        }
-+    }
-+}
-+
-+impl StripedUnboundedPool {
-+    fn stripe(&self) -> &AtomicUsize {
-+        static NEXT: AtomicUsize = AtomicUsize::new(0);
-+        thread_local! {
-+            static INDEX: usize = NEXT.fetch_add(1, Ordering::Relaxed) % STRIPES;
-+        }
-+        &self.stripes[INDEX.with(|index| *index)].0
-+    }
-+}
-+
-+impl fmt::Display for StripedUnboundedPool {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        write!(
-+            f,
-+            "{}(used: {})",
-+            self.name(),
-+            human_readable_size(self.reserved())
-+        )
-+    }
-+}
-+
-+impl MemoryPool for StripedUnboundedPool {
-+    fn name(&self) -> &str {
-+        "unbounded"
-+    }
-+
-+    fn grow(&self, _reservation: &MemoryReservation, additional: usize) {
-+        self.stripe().fetch_add(additional, Ordering::Relaxed);
-+    }
-+
-+    fn shrink(&self, _reservation: &MemoryReservation, shrink: usize) {
-+        self.stripe().fetch_sub(shrink, Ordering::Relaxed);
-+    }
-+
-+    fn try_grow(&self, reservation: &MemoryReservation, additional: usize) -> DfResult<()> {
-+        self.grow(reservation, additional);
-+        Ok(())
-+    }
-+
-+    /// Not a snapshot of one moment while other threads reserve. A release seen without its
-+    /// reservation would make the sum negative, which reads as nothing reserved.
-+    fn reserved(&self) -> usize {
-+        let sum = self.stripes.iter().fold(0usize, |sum, stripe| {
-+            sum.wrapping_add(stripe.0.load(Ordering::Relaxed))
-+        });
-+        (sum as isize).max(0) as usize
-+    }
-+
-+    fn memory_limit(&self) -> MemoryLimit {
-+        MemoryLimit::Infinite
-+    }
-+}
-+
-+/// Whether `pool` never refuses a reservation.
-+///
-+/// Checks the type, as a wrapper can report an infinite limit and still enforce a parent budget.
-+pub fn is_unbounded(pool: &dyn MemoryPool) -> bool {
-+    pool.is::<UnboundedMemoryPool>() || pool.is::<StripedUnboundedPool>()
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Arc;
-+
-+    use datafusion_execution::memory_pool::MemoryConsumer;
-+
-+    use super::*;
-+
-+    #[test]
-+    fn counts_memory_released_on_another_thread() {
-+        let pool: Arc<dyn MemoryPool> = Arc::new(StripedUnboundedPool::default());
-+        let reservation = MemoryConsumer::new("test").register(&pool);
-+        reservation.try_grow(100).unwrap();
-+        let moved = reservation.split(60);
-+        std::thread::spawn(move || drop(moved)).join().unwrap();
-+        assert_eq!(pool.reserved(), 40);
-+        drop(reservation);
-+        assert_eq!(pool.reserved(), 0);
-+    }
-+}
++        self.descriptor_end += descriptors;
++        self.objects.insert(
++            object_seq,
++            IndexedObject {
++                footer,
++                descriptor_position,
++            },
++        );
+         Ok(())
+     }
+ 
+     /// Removes the object `object_seq` from the index once it was deleted and
+     /// returns the footer it held, or `None` if it was not indexed. The
+     /// largest entry id of every region it held is kept.
+     pub(crate) fn remove_object(&mut self, object_seq: u64) -> Option<Vec<FooterEntry>> {
+-        let footer = self.objects.remove(&object_seq)?;
++        let footer = self.objects.remove(&object_seq)?.footer;
+         self.live_segments.remove(&object_seq);
+         for entry in &footer {
+             if let Some(objects) = self.regions.get_mut(&entry.region_id) {
+@@ -311,37 +340,102 @@ impl ObjectCatalog {
+     }
+ 
+     /// Returns live regions blocking reclamation of objects older than the
+-    /// newest `limit` objects. Already reclaimable objects awaiting deletion
+-    /// do not cause more flushes. Sequence gaps do not count as objects.
+-    /// Regions are deduplicated in order of the oldest object they pin.
+-    pub(crate) fn flush_candidates(&self, limit: usize) -> Vec<RegionId> {
+-        let Some((&last, _)) = self.objects.iter().rev().nth(limit) else {
++    /// newest objects that number at most `max_objects` and hold at most
++    /// `max_descriptors` [descriptors](Self::descriptors_from) together, each
++    /// paired with the oldest object it pins, in no particular order. Already
++    /// reclaimable objects awaiting deletion do not cause more flushes.
++    /// Sequence gaps do not count as objects. The cost is a walk over the
++    /// newest objects and, if an older object holds a live segment, a lookup
++    /// per region, whatever the number of older objects. The store then sorts
++    /// the candidates with [`oldest_pinned_first`], after it releases the
++    /// lock on the catalog.
++    pub(crate) fn flush_candidates(
++        &self,
++        max_objects: usize,
++        max_descriptors: usize,
++    ) -> Vec<(u64, RegionId)> {
++        // Below a removed object the count can be too high, but those objects
++        // are below the reclaim boundary and pin no region.
++        let first_exceeding =
++            self.objects
++                .iter()
++                .rev()
++                .enumerate()
++                .find(|(newer_objects, (_, object))| {
++                    *newer_objects >= max_objects
++                        || self.descriptor_end - object.descriptor_position > max_descriptors
++                });
++        let Some((_, (&last, _))) = first_exceeding else {
+             
+```
+
+**File**: `src/log-store/src/object_store_wal/store.rs` (modified, +400/-9)
+```diff
+@@ -69,7 +69,7 @@ use crate::metrics::{
+     METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES, init_object_store_wal_metrics,
+ };
+ use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, OpenBatch, entry_id, sequence_floor};
+-use crate::object_store_wal::catalog::ObjectCatalog;
++use crate::object_store_wal::catalog::{ObjectCatalog, oldest_pinned_first};
+ use crate::object_store_wal::format::{
+     ChainLink, EncodedObject, FooterEntry, HEADER_LEN, Header, RELEASE_REGION_ID, Record, Release,
+     decode_header, decode_releases, decode_segment, encode_object, encode_releases, object_len,
+@@ -95,8 +95,20 @@ const CREATE_RETRY_DELAY: Duration = Duration::from_millis(100);
+ /// rollback retaining releases. Both double from [`CREATE_RETRY_DELAY`].
+ /// The cap bounds recovery delay after storage becomes available.
+ const MAX_FAILING_RETRY_DELAY: Duration = Duration::from_secs(30);
+-/// Minimum interval between repeated warnings about upload failures or retained releases.
++/// Minimum interval between repeated warnings about upload failures, retained
++/// releases or a long history.
+ const FAILING_LOG_INTERVAL: Duration = Duration::from_secs(60);
++/// Descriptors, see [`ObjectCatalog::descriptors_from`], that the newest
++/// objects may hold before the regions of older objects become flush
++/// candidates. The catalog keeps every descriptor in memory, so objects of
++/// many regions ask for flushes earlier. The unit tests of this crate use a
++/// value that a few objects reach.
++const FLUSH_DESCRIPTOR_THRESHOLD: usize = if cfg!(test) { 8 } else { 1 << 20 };
++/// Time without a move of the reclaim boundary after which the store warns
++/// about a history above [`FLUSH_DESCRIPTOR_THRESHOLD`].
++const LONG_HISTORY_STALL: Duration = Duration::from_secs(300);
++/// Regions that the warning about a long history lists at most.
++const MAX_LOGGED_REGIONS: usize = 10;
+ /// Number of sealed batches that may wait to be created or indexed. One
+ /// admission can seal two batches, the open batch before an append that would
+ /// exhaust its positions and the append's own batch, so the actor admits an
+@@ -472,13 +484,15 @@ impl ObjectStoreLogStore {
+             epoch,
+             last_indexed: start,
+             reclaim_boundary: writer_reclaim_boundary,
++            reclaim_boundary_moved_at: Instant::now(),
+             durable_reclaim_boundary: reclaim_boundary,
+             unindexed: unindexed.into_iter().chain(moved_past).collect(),
+             pending_releases: BTreeMap::new(),
+             handoff_waiters: Vec::new(),
+             deferred_handoffs: HashMap::new(),
+             release_retry: RetryBackoff::default(),
+             release_retry_logged_at: None,
++            long_history_warned_at: None,
+             creating: HashSet::new(),
+             deleting: deleting.clone(),
+             deletes: FuturesUnordered::new(),
+@@ -496,6 +510,8 @@ impl ObjectStoreLogStore {
+             parked_creates: Arc::new(parked_creates_tx),
+             #[cfg(any(test, feature = "testing"))]
+             durability_waits: durability_waits_tx,
++            #[cfg(test)]
++            long_history_clock_offset: Duration::ZERO,
+         };
+         #[cfg(test)]
+         LIVE_ACTORS.fetch_add(1, Ordering::SeqCst);
+@@ -593,10 +609,15 @@ impl ObjectStoreLogStore {
+     /// obsolete only in memory, see [`obsolete`](LogStore::obsolete), is listed
+     /// again by a store opened later.
+     pub fn unreleased_regions(&self) -> UnreleasedRegions {
+-        let catalog = self.catalog.read().unwrap_or_else(PoisonError::into_inner);
++        // Limits of zero select every region with a live segment. The sort
++        // runs without the guard, as in `flush_candidates`.
++        let (candidates, entry_id_bound) = {
++            let catalog = self.catalog.read().unwrap_or_else(PoisonError::into_inner);
++            (catalog.flush_candidates(0, 0), catalog.max_entry_id())
++        };
+         UnreleasedRegions {
+-            region_ids: catalog.live_regions(),
+-            entry_id_bound: catalog.max_entry_id(),
++            region_ids: oldest_pinned_first(candidates),
++            entry_id_bound,
+         }
+     }
+ 
+@@ -1087,16 +1108,20 @@ impl LogStore for ObjectStoreLogStore {
+     }
+ 
+     fn flush_candidates(&self) -> Vec<RegionId> {
+-        // A soft threshold: closed regions and recovery retention can still
++        // Soft thresholds: closed regions and recovery retention can still
+         // pin objects. The engine decides which candidates it can flush.
+         const FLUSH_OBJECT_THRESHOLD: usize = 1_200;
+         if self.stopped.load(Ordering::Acquire) {
+             return Vec::new();
+         }
+-        self.catalog
++        // The sort runs without the guard, which the actor waits for to index
++        // an object.
++        let candidates = self
++            .catalog
+             .read()
+             .unwrap_or_else(PoisonError::into_inner)
+-            .flush_candidates(FLUSH_OBJECT_THRESHOLD)
++            .flush_candidates(FLUSH_OBJECT_T
 ```
 
 ---
 
-### Incident Patch 3: `0cf92c81` (2026-12-26)
-**Commit Message**: fix(mito2): fix five read, write buffer, WAL, index cache and manifest bugs (#11585)
+### Incident Patch 2: `8fa5676e` (2026-12-28)
+**Commit Message**: fix(mito2): answer a write with success only after it is published (#11637)
 
-* fix(mito2): keep pre-merge last-row selection to append regions
+* fix(mito2): answer a write with success only after it is published
 
-The SQL last_value hint asks for LastRow { after_merge: false } on any
-region. The file reader then keeps only the last row of each series in a
-put-only row group, before newer sources are merged. When a newer source
-deletes that row, the older put under it is already gone and the series
-drops out of the result. The memtable side already requires append mode.
+A write notifier answered its waiter when it was dropped, with success
+unless an error was set or the thread was panicking. A write context
+dropped before its rows reached the memtable, for example when the future
+that owns it is cancelled while the WAL submission is suspended, reported
+the write as successful.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+Send success after the memtables are written and the sequence is
+published, and fail any waiter whose notifier is dropped before that.
 
-* fix(mito2): release mutable write buffer usage when freezing a simple bulk memtable
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-freeze() never called done_allocating(), so the frozen memtable's bytes
-stayed in mutable usage until it was dropped and the flush trigger kept
-counting them as unflushed.
+* test(mito2): drop memtable assertions that cannot fail
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+The cancellation tests build their version control with `EmptyMemtable`,
+which reports empty whatever is written to it.
 
-* fix(mito2): skip WAL cleanup for regions on the noop WAL provider
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-Offline cleanup of a region whose WAL provider is noop failed: the
-datanode log store rejects the noop provider in obsolete_all with
-InvalidProvider, although such a region has no WAL to clean.
+* test(mito2): check the error of a failed write and drop the WAL queue sizes
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+A dropped write now always answers with an error, so the tests of failed
+writes passed even if the original error was lost. They now check that the
+waiter gets the error that was set, or the `BuildEntry` error of its region.
 
-* fix(mito2):
+`test_cancelled_object_wal_subm
 
-**File**: `src/mito2/src/cache/file_cache.rs` (modified, +74/-1)
+**File**: `src/mito2/src/region_write_ctx.rs` (modified, +68/-29)
 ```diff
-@@ -226,6 +226,16 @@ impl FileCacheInner {
-                 );
-                 continue;
-             }
-+            // Older binaries cached the bytes of version 0 under the legacy name of a later
-+            // version. This binary never writes that name, so it is stale at any age.
-+            if matches!(key.file_type, FileType::Puffin(version) if version > 0)
-+                && key.to_string() != entry.name()
-+            {
-+                if let Err(error) = self.local_store.delete(entry.path()).await {
-+                    warn!(error; "Failed to delete stale cached index {}", entry.path());
-+                }
-+                continue;
-+            }
+@@ -42,7 +42,8 @@ use crate::region::version::{VersionControlData, VersionControlRef, VersionRef};
+ use crate::request::OptionOutputTx;
+ use crate::wal::{EntryId, WalWriter};
  
-             let index = self.index(key.file_type);
-             if index.cache.contains_key(&key) {
-@@ -1339,7 +1349,9 @@ impl fmt::Display for FileType {
-             FileType::Samples(part) => write!(f, "{part}.samples"),
-             FileType::Series(part) => write!(f, "{part}.series"),
-             FileType::Parquet => write!(f, "parquet"),
--            FileType::Puffin(version) => write!(f, "{}.puffin", version),
-+            FileType::Puffin(0) => write!(f, "0.puffin"),
-+            // Distinct from the legacy `{version}.puffin`, see `FileCacheInner::recover`.
-+            FileType::Puffin(version) => write!(f, "v{version}.puffin"),
+-/// Notifier to notify write result on drop.
++/// Answers the waiter of a write: with its result once the write is published, or with an error
++/// if it is dropped before that.
+ struct WriteNotify {
+     /// Error to send to the waiter.
+     err: Option<Arc<Error>>,
+@@ -77,16 +78,19 @@ impl WriteNotify {
+ 
+ impl Drop for WriteNotify {
+     fn drop(&mut self) {
+-        // A panic may have interrupted the write, so it must not be reported as written.
+-        if self.err.is_none() && std::thread::panicking() {
+-            self.err = Some(Arc::new(
+-                UnexpectedSnafu {
+-                    reason: "the write was interrupted by a panic",
+-                }
+-                .build(),
+-            ));
++        // The sender is still here only if the write was dropped before publication, for example
++        // by a cancelled submission or a panic.
++        if let Some(sender) = self.sender.take_inner() {
++            let err = self.err.take().unwrap_or_else(|| {
++                Arc::new(
++                    UnexpectedSnafu {
++                        reason: "the write was interrupted before publication",
++                    }
++                    .build(),
++                )
++            });
++            sender.send(Err(err).context(WriteGroupSnafu));
          }
+-        self.notify_result();
      }
  }
-@@ -1353,6 +1365,13 @@ impl FileType {
-         if let Some(part) = s.strip_suffix(".samples") {
-             return part.parse().ok().map(Self::Samples);
+ 
+@@ -317,19 +321,18 @@ impl RegionWriteCtx {
+ 
+     /// Sets error for all notifiers. The writes still go to the memtables.
+     pub(crate) fn fail_waiters(&mut self, err: Arc<Error>) {
+-        // Set error for all notifiers.
+-        for notify in self
+-            .wal_notifiers
+-            .iter_mut()
+-            .chain(self.memtable_mutations.iter_mut().map(|(_, notify)| notify))
+-        {
+-            notify.err = Some(err.clone());
+-        }
+-        for notify in &mut self.bulk_notifiers {
++        for notify in self.notifiers_mut() {
+             notify.err = Some(err.clone());
          }
-+        if let Some(version) = s.strip_prefix('v').and_then(|s| s.strip_suffix(".puffin")) {
-+            return version
-+                .parse()
-+                .ok()
-+                .filter(|version| *version > 0)
-+                .map(Self::Puffin);
-+        }
-         crate::sst::location::SstObjectType::parse(s).map(Self::from)
      }
  
-@@ -1617,6 +1636,54 @@ mod tests {
-         assert!(cache.contains_key(&new));
++    fn notifiers_mut(&mut self) -> impl Iterator<Item = &mut WriteNotify> {
++        self.wal_notifiers
++            .iter_mut()
++            .chain(self.memtable_mutations.iter_mut().map(|(_, notify)| notify))
++            .chain(&mut self.bulk_notifiers)
++    }
++
+     /// Returns whether the write operation is already marked as failed.
+     pub(crate) fn is_failed(&self) -> bool {
+         self.failed
+@@ -346,7 +349,8 @@ impl RegionWriteCtx {
+         self.next_entry_id
+     }
+ 
+-    /// Installs ordinary and bulk writes, then publishes their sequence and entry ID.
++    /// Installs ordinary and bulk writes, publishes their sequence and entry ID, and then answers
++    /// the waiters.
+     pub(crate) async fn write_memtables(&mut self) {
+         if self.failed {
+             return;
+@@ -391,6 +395,9 @@ impl RegionWriteCtx {
+             }
+         }
+         self.publish_sequence_and_entry_id();
++        for notify in self.notifiers_mut() {
++            notify.notify_result();
++        }
+     }
+ 
+     fn is_skip_wal_write(&self, request_skip_wal: bool) -> bool {
+@@ -726,8 +733,25 @@ pub(crate) mod test_hooks {
+     use store_api::storage::RegionId;
+     use tokio::sync::watch;
+ 
++    use crate::error::{Error, Result};
+     use crate::region::version::VersionControlRef;
+ 
++    /// Asserts that `result` is the error of a write dropped before publication.
++    pub(crate) fn assert_interrupted<T: std::fmt::Debug>(result: Result<T>) {
++        let error = result.unwrap_err();
++        let Error::WriteGroup { source, .. } = &error else {
++            panic!("unexpected error: {error:?}");
++        };
++        assert!(
++            matches!(
++                source.as_ref(),
++                Error::Unexpected { reason, .. }
++                    if reason == "the write was interrupted before publication"
++            ),
++            "unexpected error: {source:?}"
++        );
++    }
++
+     /// Channels of an armed bulk-install barrier; dropping the senders (by
+     /// disarming) unblocks writes paused on it.
+     struct ActiveBarrier {
+@@ -885,7 +909,7 @@ mod tests {
+             panic!("interrupt the write");
+         }))
+         .unwrap_err();
+-        assert!(rx.blocking_recv().unwrap().is_err());
++        test_hooks::assert_interrupted(rx.blocking_recv().unwrap());
+     }
+ 
+     #[test]
+@@ -1047,14 +1071,30 @@ mod tests {
+         assert_eq!(ctx.memtable_mutations.len(), 1);
+         assert_eq!(ctx.next_entry_id(), 1);
+         assert_eq!(ctx.next_sequence, 3);
+-        ctx.set_error(Arc::new(
++        let error = Arc::new(
+             UnexpectedSnafu {
+                 reason: "wal failed".to_string(),
+             }
+             .build(),
+-        ));
++        );
++        ctx.set_error(error.clone());
+         drop(ctx);
+-        assert!(rx.blocking_recv().unwrap().is_err());
++        check_waiter_error(rx, &e
+```
+
+**File**: `src/mito2/src/worker/handle_write.rs` (modified, +176/-3)
+```diff
+@@ -1334,6 +1334,7 @@ pub(crate) mod tests {
+ 
+     use super::*;
+     use crate::memtable::bulk::part::BulkPart;
++    use crate::region_write_ctx::test_hooks::assert_interrupted;
+     use crate::request::OptionOutputTx;
+     use crate::test_util::ts_ms_value;
+     use crate::test_util::version_util::VersionControlBuilder;
+@@ -1510,10 +1511,24 @@ pub(crate) mod tests {
+         skip_wal: bool,
+     ) -> (RegionWriteCtx, oneshot::Receiver<Result<AffectedRows>>) {
+         let version_control = Arc::new(VersionControlBuilder::new().build());
+-        let mut ctx = RegionWriteCtx::new(
++        new_region_ctx_with_provider(
+             region_id,
+             &version_control,
+             Provider::raft_engine_provider(region_id.as_u64()),
++            skip_wal,
++        )
++    }
++
++    fn new_region_ctx_with_provider(
++        region_id: RegionId,
++        version_control: &crate::region::version::VersionControlRef,
++        provider: Provider,
++        skip_wal: bool,
++    ) -> (RegionWriteCtx, oneshot::Receiver<Result<AffectedRows>>) {
++        let mut ctx = RegionWriteCtx::new(
++            region_id,
++            version_control,
++            provider,
+             None,
+             WriteSource::Request,
+         );
+@@ -1542,6 +1557,147 @@ pub(crate) mod tests {
+         (ctx, rx)
      }
  
 +    #[tokio::test]
-+    async fn test_file_cache_recover_drops_legacy_index_versions() {
-+        let dir = create_temp_dir("");
-+        let store = new_fs_store(dir.path().to_str().unwrap());
-+        let region = RegionId::new(2000, 0);
-+        let file_id = FileId::random();
-+        let v0 = IndexKey::new(region, file_id, FileType::Puffin(0));
-+        let v2 = IndexKey::new(region, file_id, FileType::Puffin(2));
-+        let legacy_v2 = format!("{FILE_DIR}{}.{file_id}.2.puffin", region.as_u64());
-+        let cache = FileCache::new(store.clone(), ReadableSize::mb(10), None, None, false);
-+        let past = SystemTime::now() - Duration::from_secs(60);
-+        for path in [cache.cache_file_path(v0), legacy_v2.clone()] {
-+            store.write(&path, b"data".as_slice()).await.unwrap();
-+            std::fs::File::options()
-+                .write(true)
-+                .open(dir.path().join(path))
-+                .unwrap()
-+                .set_modified(past)
-+                .unwrap();
-+        }
-+        // A legacy entry written right before the restart is still dropped by the
-+        // async recovery, which skips recently modified files.
-+        let fresh_legacy_v3 = format!("{FILE_DIR}{}.{file_id}.3.puffin", region.as_u64());
-+        store
-+            .write(&fresh_legacy_v3, b"data".as_slice())
-+            .await
-+            .unwrap();
-+
-+        cache
-+            .inner
-+            .recover(Some(SystemTime::now() - Duration::from_secs(2)))
-+            .await
-+            .unwrap();
-+        assert!(cache.contains_key(&v0));
-+        assert!(!cache.contains_key(&v2));
-+        assert!(!store.exists(&legacy_v2).await.unwrap());
-+        assert!(!store.exists(&fresh_legacy_v3).await.unwrap());
-+
-+        store
-+            .write(&cache.cache_file_path(v2), b"data".as_slice())
-+            .await
-+            .unwrap();
-+        let cache = FileCache::new(store.clone(), ReadableSize::mb(10), None, None, false);
-+        cache.recover(true, None).await;
-+        assert!(cache.contains_key(&v0));
-+        assert!(cache.contains_key(&v2));
-+    }
-+
-     #[cfg(unix)]
-     #[tokio::test]
-     async fn test_file_cache_recovers_large_parts_with_separate_budgets() {
-@@ -2085,6 +2152,12 @@ mod tests {
-             parse_index_key("5299989643269.3368731b-a556-42b8-a5df-9c31ce155095.42.puffin")
-                 .unwrap()
-         );
-+        let v42 = IndexKey::new(region_id, file_id, FileType::Puffin(42));
-+        assert_eq!(v42, parse_index_key(&v42.to_string()).unwrap());
-+        assert!(
-+            parse_index_key("5299989643269.3368731b-a556-42b8-a5df-9c31ce155095.v0.puffin")
-+                .is_none()
-+        );
-         assert!(parse_index_key("").is_none());
-         assert!(parse_index_key(".").is_none());
-         assert!(parse_index_key("5299989643269").is_none());
-```
-
-**File**: `src/mito2/src/engine/open_test.rs` (modified, +49/-0)
-```diff
-@@ -149,6 +149,55 @@ async fn test_engine_offline_cleanup_closed_region() {
-     assert_eq!(0, log_store.latest_entry_id(&provider).unwrap());
- }
- 
-+#[tokio::test]
-+async fn test_engine_offline_cleanup_noop_wal_region() {
-+    let mut env = TestEnv::with_prefix("offline-cleanup-noop-wal").await;
-+    let engine = env.create_engine(MitoConfig::default()).await;
-+
-+    let region_id = RegionId::new(1, 1);
-+    let mut request = CreateRequestBuilder::new().build();
-+    request.options.insert(
-+        common_wal::options::WAL_OPTIONS_KEY.to_string(),
-+        serde_json::to_string(&common_wal::options::WalOptions::Noop).unwrap(),
-+    );
-+    let region_dir = region_dir_from_table_dir(&request.table_dir, region_id, request.path_type);
-+    let object_store = env.get_object_store().unwrap();
-+    engine
-+        .handle_request(region_id, RegionRequest::Create(request.clone()))
-+        .await
-+        .unwrap();
-+    put_rows(
-+        &engine,
-+        region_id,
-+        Rows {
-+            schema: rows_schema(&request),
-+            rows: build_rows(0, 3),
-+        },
-+    )
-+    .await;
-+    engine
-+        .handle_request(
-+            region_id,
-+            RegionRequest::Close(RegionCloseRequest::default()),
-+        )
-+        .await
-+        .unwrap();
-+
-+    let cleanup_request = RegionCleanUpRequest {
-+        engine: String::new(),
-+        table_dir: request.table_dir,
-+        path_type: request.path_type,
-+        options: request.options,
-+    };
-+    for _ in 0..2 {
-+        engine
-+            .handle_request(region_id, RegionRequest::CleanUp(cleanup_request.clone()))
-+            .await
-+            .unwrap();
-+    }
-+    assert!(!object_store.exists(&region_dir).await.unwrap());
-+}
-+
- #[tokio::test]
- async fn test_engine_offline_cleanup_rejects_opened_region() {
-     let mut env = TestEnv::with_prefix("offline-cleanup-opened").await;
-```
-
-**File**: `src/mito2/src/engine/row_selector_test.rs` (modified, +40/-0)
-```diff
-@@ -461,6 +461,46 @@ async fn test_last_row_returns_older_put_after_newest_delete_across_ssts() {
-     }
- }
- 
-+/// SQL `last_value(.. ORDER BY ts) GROUP BY <tags>` asks for the last row before the merge. A
-+/// newer delete must still expose the older put underneath it.
-+#[tokio::test]
-+async fn test_pre_merge_last_row_returns_older_put_after_newest_delete() {
-+    for (flat_format, flush_delete) in [(false, false), (false, true), (true, false), (true, true)]
-+    {
-+        let (_env, engine, region_id, schema, delete_schema) =
-+            new_merge_last_row_engine(flat_format).await;
-+        put_rows(
-+            &engine,
-+            region_id,
-+            Rows {
-+                schema,
-+                rows: vec![value_row("a", 1.0, 1000), value_row("a", 2.0, 2000)],
-+            },
-+        )
-+        .await;
-+        flush_region(&engine, region_id, None).await;
-+        delete_rows(
-+            &engine,
-+            region_id,
-+            Rows {
-+                schema: delete_schema,
-+                rows: build_delete_rows_for_key("a", 2, 3),
-+            },
-+        )
-+        .await;
-+        if flush_delete {
-+            flush_region(&engine, region_id, None).await;
-+        }
-+
-+        let scanner = last_row_scanner(&engine, region_id).await;
-+        assert_eq!(
-+            vec![("a".to_string(), 1.0, 1000)],
-+            last_row_values(&scan_last_row_batches(&scanner).await),
-+            "flat_format: {flat_format}, flush_delete: {flush_delete}"
-+        );
-+    }
-+}
-+
- #[tokio::test]
- async fn test_last_row_empty_region_returns_empty() {
-     let (_env, engine, region_id, _schema, _delete_schema) = new_merge_last_row_engine(false).await;
-```
-
-**File**: `src/mito2/src/manifest/manager.rs` (modified, +18/-27)
-```diff
-@@ -404,41 +404,32 @@ impl RegionManifestManager {
-         );
- 
-         let version = MIN_VERSION;
-+        let region_id = metadata.region_id;
-+        let change = RegionChange {
-+            metadata,
-+            sst_format,
-+            append_mode: Some(append_mode),
-+        };
-+        let initial_edit = (flushed_entry_id > 0).then(|| RegionEdit {
-+            flushed_entry_id: Some(flushed_entry_id),
++    async fn test_cancelled_submit_cannot_acknowledge_a_write() {
++        let id = RegionId::new(1, 1);
++        let (release, held) = oneshot::channel();
++        let store = Arc::new(MockLogStore {
++            held_submit: std::sync::Mutex::new(Some(held)),
 +            ..Default::default()
 +        });
-+        // The in-memory manifest must match the persisted v0: a checkpoint built from it
-+        // replaces v0 once later deltas are compacted.
-         let mut manifest_builder = RegionManifestBuilder::new(file_metadata_interner.clone());
--        // set the initial metadata.
--        manifest_builder.apply_change(
--            version,
--            RegionChange {
--                metadata: metadata.clone(),
--                sst_format,
--                append_mode: Some(append_mode),
--            },
--        );
-+        manifest_builder.apply_change(version, change.clone());
-+        if let Some(edit) = &initial_edit {
-+            manifest_builder.apply_edit(version, edit.clone());
-+        }
-         let manifest = manifest_builder.try_build()?;
--        let region_id = metadata.region_id;
- 
-         debug!(
-             "Build region manifest in {}, manifest: {:?}",
-             options.manifest_dir, manifest
-         );
- 
--        let mut actions = vec![RegionMetaAction::Change(RegionChange {
--            metadata,
--            sst_format,
--            append_mode: Some(append_mode),
--        })];
--        if flushed_entry_id > 0 {
--            actions.push(RegionMetaAction::Edit(RegionEdit {
--                files_to_add: vec![],
--                files_to_remove: vec![],
--                timestamp_ms: None,
--                compaction_time_window: None,
--                flushed_entry_id: Some(flushed_entry_id),
--                flushed_sequence: None,
--                committed_sequence: None,
--                ..Default::default()
--            }));
--        }
-+        let mut actions = vec![RegionMetaAction::Change(change)];
-+        actions.extend(initial_edit.map(RegionMetaAction::Edit));
- 
-         // Persist region change.
-         let action_list = RegionMetaActionList::new(actions);
-```
-
-**File**: `src/mito2/src/manifest/tests/checkpoint.rs` (modified, +53/-0)
-```diff
-@@ -1321,3 +1321,56 @@ async fn manifest_cache_write_through_survives_reopen(#[case] compression: Compr
-     assert_eq!(version, reopened.manifest().manifest_version);
-     assert_eq!(usage, reopened.manifest_usage());
- }
-+
-+#[tokio::test]
-+async fn initial_flushed_entry_id_survives_the_first_checkpoint() {
-+    use common_test_util::temp_dir::create_temp_dir;
-+    use object_store::ObjectStore;
-+    use object_store::services::Fs;
-+
-+    use crate::manifest::manager::RegionManifestOptions;
-+    use crate::sst::FormatType;
-+
-+    let dir = create_temp_dir("manifest-initial-flushed-entry-id");
-+    let options = RegionManifestOptions {
-+        file_metadata_interner: Default::default(),
-+        manifest_dir: "region/".to_string(),
-+        object_store: ObjectStore::new(Fs::default().root(dir.path().to_str().unwrap())).unwrap(),
-+        compress_type: CompressionType::Uncompressed,
-+        checkpoint_distance: 1,
-+        remove_file_options: Default::default(),
-+        manifest_cache: None,
-+        conditional_publication: false,
-+    };
-+    let mut manager = RegionManifestManager::new(
-+        Arc::new(basic_region_metadata()),
-+        42,
-+        options.clone(),
-+        FormatType::PrimaryKey,
-+        false,
-+        &Default::default(),
-+    )
-+    .await
-+    .unwrap();
-+    assert_eq!(42, manager.manifest().flushed_entry_id);
-+    // The checkpoint replaces version 0, which holds the initial edit.
-+    for _ in 0..3 {
-+        manager.update(nop_action(), false).await.unwrap();
-+        wait_for_manifest_checkpoint(&manager).await;
-+    }
-+    assert!(
-+        manager
-+            .store()
-+            .load_last_checkpoint()
-+            .await
-+            .unwrap()
-+            .is_some()
-+    );
-+    manager.stop().await;
-+
-+    let reopened = RegionManifestManager::open(options, &Default::default())
-+        .await
-+        .unwrap()
-+        .unwrap();
-+    assert_eq!(42, reopened.manifest().flushed_entry_id);
-+}
-```
-
-**File**: `src/mito2/src/memtable/simple_bulk_memtable.rs` (modified, +29/-0)
-```diff
-@@ -339,6 +339,7 @@ impl Memtable for SimpleBulkMemtable {
-     }
- 
-     fn freeze(&self) -> error::Result<()> {
-+        self.alloc_tracker.done_allocating();
-         self.series.write().unwrap().freeze(&self.region_metadata);
-         Ok(())
-     }
-@@ -523,6 +524,34 @@ mod tests {
-         KeyValues::new(metadata, mutation).unwrap()
-     }
- 
-+    #[test]
-+    fn test_freeze_releases_mutable_usage() {
-+        use crate::flush::WriteBufferManager;
-+
-+        let manager = Arc::new(crate::flush::WriteBufferManagerImpl::new(1 << 30));
-+        let memtable = SimpleBulkMemtable::new(
-+            1,
-+            new_test_metadata(),
-+            Some(manager.clone()),
-+            false,
-+            MergeMode::LastRow,
++        let wal = Wal::new(store.clone());
++        let (ctx, row_rx) = new_region_ctx(id, false);
++        let vc = ctx.version_control().clone();
++        let other = RegionId::new(1, 2);
++        let other_vc = Arc::new(VersionControlBuilder::new().build());
++        let mut bulk = RegionWriteCtx::new(
++            other,
++            &other_vc,
++            Provider::object_store_provider(other, "wal".into()),
++            None,
++            WriteSource::Request,
 +        );
-+        let rows = [(1, 1.0, "a".to_string())];
-+        memtable
-+            .write(&build_key_values(memtable.schema(), 0, &rows, OpType::Put))
-+            .unwrap();
-+        let used = manager.memory_usage();
-+        assert!(used > 0);
-+        assert_eq!(used, manager.mutable_usage());
-+
-+        memtable.freeze().unwrap();
-+        assert_eq!(0, manager.mutable_usage());
-+        assert_eq!(used, manager.memory_usage());
-+
-+        drop(memtable);
-+        assert_eq!(0, manager.memory_usage());
++        let (tx, bulk_rx) = oneshot::channel();
++        assert!(bulk.push_bulk(OptionOutputTx::from(tx), new_bulk_part(2), None, false));
++        let submission = async move {
++            let mut contexts = HashMap::from([(id, ctx), (other, bulk)]);
++            submit_wal(&wal, &mut contexts).await
++        };
++        // Poll up to the suspended submit and cancel the owner of both contexts.
++        assert!(submission.now_or_never().is_none());
++        assert!(store.held_submit.lock().unwrap().is_none());
++        assert!(release.send(()).is_err());
++        for v in [&vc, &other_vc] {
++            assert_eq!(0, v.committed_sequence());
++        }
++        for result in [row_rx.await.unwrap(), bulk_rx.await.unwrap()] {
++            assert_interrupted(result);
++        }
 +    }
-+
-     #[test]
-     fn test_min_sequence_covers_single_and_batch_writes_and_fork() {
-         let memtable = new_test_memtable(true, MergeMode::LastNonNull);
-```
-
-**File**: `src/mito2/src/read/scan_util.rs` (modified, +4/-1)
-```diff
-@@ -1982,8 +1982,11 @@ pub fn build_flat_file_range_scan_stream(
-             let Some(mut reader) = range
-                 .flat_reader_with_prefetched(
-                     match stream_ctx.input.series_row_selector {
-+                        // A newer source of a non-append region may delete the file's last
-+                        // row, so only append regions can pick it before the merge.
-                         Some(TimeSeriesRowSelector::LastRow { after_merge: false })
--                            if stream_ctx.input.sequence_range.is_none() =>
-+                            if stream_ctx.input.append_mode
-+                                && stream_ctx.input.sequence_range.is_none() =>
-                         {
-                             stream_ctx.input.series_row_selector
-                         }
-```
-
-**File**: `src/mito2/src/sst/index.rs` (modified, +57/-1)
-```diff
-@@ -162,7 +162,7 @@ pub(crate) fn trigger_index_background_download(
-             file_id.file_id(),
-             FileType::Puffin(file_id.version),
-         );
--        let remote_path = path_factory.build_index_file_path(file_id.file_id);
-+        let remote_path = path_factory.build_index_file_path_with_version(*file_id);
-         file_cache.maybe_download_background(
-             index_key,
-             remote_path,
-@@ -5691,4 +5691,60 @@ mod tests {
-             assert!(!scheduler.region_status.contains_key(&region_id));
-         }
-     }
 +
 +    #[tokio::test]
-+    async fn test_background_download_fetches_the_versioned_index() {
-+        let local = common_test_util::temp_dir::create_temp_dir("");
-+        let file_cache = Arc::new(crate::cache::file_cache::FileCache::new(
-+            crate::cache::test_util::new_fs_store(local.path().to_str().unwrap()),
-+            ReadableSize::mb(16),
++    async fn test_cancelled_install_cannot_acknowledge_a_write() {
++        let id = RegionId::new(1, 1);
++        let vc = Arc::new(VersionControlBuilder::new().build());
++        let mut ctx = RegionWriteCtx::new(
++            id,
++            &vc,
++            Provider::object_store_provider(id, "wal".into()),
 +            None,
-+            None,
-+            true,
-+        ));
-+        let store = ObjectStore::new(Memory::default()).unwrap();
-+        let path_factory = RegionFilePathFactory::new(
-+            "table".to_string(),
-+            store_api::region_request::PathType::Bare,
++            WriteSource::Request,
 +        );
-+        let index_id =
-+            RegionIndexId::new(RegionFileId::new(RegionId::new(1, 1), FileId::random()), 2);
-+        let v0 = vec![0u8; 64];
-+        let v2 = vec![2u8; 32];
-+        store
-+            .write(&path_factory.build_index_file_path(index_id.file_id), v0)
-+            .await
-+            .unwrap();
-+        store
-+            .write(
-+                &path_factory.build_index_file_path_with_version(index_id),
-+                v2.clone(),
-+            )
-+            .await
-+            .unwrap();
-+
-+        trigger_index_background_download(
-+            Some(&file_cache),
-+            &index_id,
-+            Some(v2.len() as u64),
-+            &path_factory,
-+            &store,
-+        );
-+        let key = IndexKey::new(
-+            index_id.region_id(),
-+            index_id.file_id(),
-+            FileType::Puffin(2),
-+        );
-+        let reader = tokio::time::timeout(std::time::Duration::from_secs(10), async {
-+            loop {
-+                if let Some(reader) = file_cache.reader(key).await {
-+                    break reader;
-+                }
-+                tokio::time::sleep(std::time::Duration::from_millis(10)).await;
-+            }
-+        })
-+        .await
-+        .unwrap();
-+        assert_eq!(v2, reader.read(..).await.unwrap().to_vec());
++        let (tx, rx) = oneshot::channel();
++        assert!(ctx.push_bulk(OptionOutputTx::from(tx), new_bulk_part(2), None, false));
++        let wal = Wal::new(Arc::new(MockLogStore::default()));
++        let mut contexts = HashMap::from([(id, ctx)]);
++        let ticket = submit_ticket(&wal, &mut contexts).await;
++        assert!(complete_wal(ticket.await, &mut contexts));
++        let _barrier =
++            crate::region_write_ctx::test_hooks::arm_bulk_install_barrier(id, vc.clone());
++        let mut ctx = contexts.remove(&id).unwrap();
++        assert!(ctx.write_memtables().now_or_never().is_none());
++        drop(ctx);
++        assert_eq!(0, vc.committed_sequence());
++        assert_interrupted(rx.await.unwrap());
 +    }
- }
++
++    #[tokio::test]
++    async fn test_cancelled_object_wal_submit_does_not_reply_success() {
++        use common_base::readable_size::ReadableSize;
++        use common_wal::config::object_store::FIXED_DIRECTORY_GENERATION;
++        use log_store::ObjectStoreLogStore;
++        use object_store::ObjectStore;
++        use object_store::services::Memory;
++
++        use crate::engine::object_store_wal_test::{stored_entry_ids, wal_config};
++
++        let mut config = wal_config();
++        config.max_batch_bytes = ReadableSize(1);
++        let prefix = config.node_prefix(0, FIXED_DIRECTORY_GENERATION);
++        let backend = ObjectStore::new(Memory::default()).unwrap();
++        let store =
++            ObjectStoreLogStore::try_new(backend.clone(), &config, 0, FIXED_DIRECTORY_GENERATION)
++                .await
++                .unwrap();
++        let wal = Wal::new(store.clone());
++        store.hold_creates();
++       
+```
+
+---
+
+### Incident Patch 3: `163f6f3b` (2026-12-28)
+**Commit Message**: fix(log-store): bound the pending bytes of durable object WAL appends (#11656)
+
+* fix(log-store): bound the pending bytes of durable object WAL appends
+
+The `durable` mode of the object store WAL bounded the appends waiting for
+upload by count only, so the memory they held grew with their size.
+
+Each store now has a budget of 128 MiB, in estimated entry bytes, for its
+`durable` appends. An append takes its bytes before it is queued and waits
+while the budget is short. The bytes return once the append is answered and
+no create holds them. An append larger than the whole budget waits for all
+of it and goes alone, so the pending entries of a store hold at most 128
+MiB, or one append when that append alone is larger.
+
+An append that waits fails once the store is stopped or records a terminal
+error, and with the lease error while the store lacks the I/O permission.
+The wait counts in the stall metrics.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* fix(log-store): fail waiting WAL appends on lease expiry and the last sequence
+
+An expired lease rolls back the open batch, which returns its bytes to the
+append budget. An append that waited for them got them and was queued,
+although the sto
+
+**File**: `docs/rfcs/2026-09-06-object-store-wal.md` (modified, +10/-3)
+```diff
+@@ -124,7 +124,7 @@ The store then selects the history it replays from the headers. An object's link
+ 
+ Before it admits any append, the store writes a start object: an object without segments at the next sequence, which is above every listed object, orphans included, linked to the tip, or to nothing on an empty prefix. The instance's epoch is the sequence of its start object plus one, and every object the instance writes carries it. The conditional create assigns each sequence to exactly one object, so no two instances share an epoch; and the start sequence is above every object present at open, including the start objects of every earlier instance, so the epoch of every later instance is greater than that of any object an earlier instance ever writes, including one whose create lands after that instance stopped or crashed, and such an object never becomes the tip. Only once the start object is created does the store accept appends, and the first batch links to it. If the sequence turns out to be taken, the store reads the object there: an object of an earlier epoch is stale, and the start object moves to the next sequence, taking the epoch that sequence gives; an object of the same or a later epoch means another writer, and construction fails with a conflict error that is not retried; an object with identical content, which another open of the same prefix has just written, fails construction with a retryable error, so that the next attempt lists it and starts above it. A create whose outcome is unknown fails construction with a retryable error too: an object it may have left is listed by the next attempt, which therefore starts above it. Two assumptions remain. Listing the prefix is strongly consistent, so an open sees every start object that was durable before it listed; this holds for S3, GCS, Azure Blob Storage and MinIO, and an S3-compatible store without it is not supported. And one process at a time opens a prefix: two processes opening it concurrently either contend for the same start sequence, where the conditional create lets one through and fails the other's construction, or, if one of them listed a late object the other did not, start under different sequences and epochs and both proceed until their sequences meet, where the writer that meets the other's object follows the conflict rules under *Writing* and the *Failure matrix*: in the `durable` mode an object of an earlier epoch fails its batch and one of a later epoch poisons it, and in the `enqueued` mode any conflict poisons it, so which writer is poisoned depends on who observes the collision, not on the epochs alone; the store does not fence concurrent writers beyond that, and in cluster mode the generation in the key prefix does.
+ 
+-**Writing.** One background actor per store admits appended entries into a single open batch and assigns entry ids as described under *Entry ids* above. The batch is sealed when its estimated size reaches `max_batch_bytes` or when `flush_interval` elapses with entries in it; a timer tick on an empty batch creates nothing. Sealing encodes the batch under the next sequence number and hands it to a pipelined uploader: the actor keeps admitting entries into the next batch while uploads are in flight, and up to four conditional creates run at a time, started in sequence order. At most eight sealed batches wait to be indexed: once seven do, which leaves no room for the two one admission can seal, the next append is held back in both acknowledgement modes until a batch is indexed, and later appends wait behind it. Every sealed batch is encoded with the store's epoch and a link to its pipeline predecessor: the last batch sealed before it that is not indexed yet, or, when there is none, the last indexed object, which after opening is the start object. A link to the last indexed object while an earlier batch is still uploading would let a later chain skip that batch once it is acknowledged. Batches are indexed in sequence order in both acknowledgement modes: a created object is not indexed until every earlier batch is. The rest of this paragraph is `durable` mode behaviour; the `enqueued` mode, whose appends have already returned, is described under *Acknowledgement*. In the `durable` mode a batch is acknowledged when it is indexed, so a batch whose object is durable is not acknowledged until every earlier batch is durable too, and the acknowledged prefix of a region's history never has a missing predecessor. When a create fails transiently, every batch that is not indexed fails at once, including batches whose objects were already created and batches whose creates are still in flight. Their sequence numbers are never handed out again, the next batch links to the last indexed object, and the store keeps serving. A create still in flight completes later and finds no batch to acknowledge, so whatever it stored is an orphan. The next object acknowledged links past every failed batch, and from then on recovery replays none
+```
+
+**File**: `src/log-store/src/metrics.rs` (modified, +35/-19)
+```diff
+@@ -195,6 +195,17 @@ object_store_wal_metrics! {
+     )
+     .unwrap();
+ 
++    /// Estimated bytes charged for the pending `durable` appends of the object
++    /// store logstore, from when an append takes them until it is answered and
++    /// no create holds them. The pending entries of a store hold at most 128
++    /// MiB, or one append when that append alone is larger, which is charged,
++    /// and shown, as 128 MiB.
++    pub static ref METRIC_OBJECT_STORE_WAL_PENDING_APPEND_BYTES: IntGauge = register_int_gauge!(
++        "greptime_logstore_object_store_wal_pending_append_bytes",
++        "object store logstore estimated bytes charged for pending durable appends, at most 128 MiB per store, which is also the charge of one larger append",
++    )
++    .unwrap();
++
+     /// Bytes of the object store logstore in the `enqueued` mode that are not
+     /// durable and indexed yet, the open batch included. Appends of a store
+     /// stall once its backlog reaches `max_unpersisted_bytes`.
+@@ -205,13 +216,17 @@ object_store_wal_metrics! {
+     .unwrap();
+ 
+     /// How long the object store logstore takes to acknowledge an append in
+-    /// the `durable` mode: from just before the append is queued until the
+-    /// store answers it, whenever the caller polls its ticket. The store skips
+-    /// the sample if it finds the ticket dropped just before it answers.
++    /// the `durable` mode: from just before the append takes its bytes from
++    /// the budget, which it may wait for, until the store answers it, whenever
++    /// the caller polls its ticket. The store skips the sample if it finds the
++    /// ticket dropped just before it answers.
+     ///
+-    /// The wait is one seal plus every earlier object plus one create, so with
+-    /// the default 100ms flush interval it sits in the tens of milliseconds;
+-    /// the buckets straddle that and leave room for a stalled uploader.
++    /// Without admission pressure the wait is one seal plus every earlier
++    /// object plus one create, so with the default 100ms flush interval it sits
++    /// in the tens of milliseconds; the buckets straddle that and leave room
++    /// for a stalled uploader. An append that waits for the budget adds that
++    /// wait, which can take the seal and the create of the batches that hold
++    /// the bytes, before the wait for its own seal starts.
+     pub static ref METRIC_OBJECT_STORE_WAL_APPEND_ACK_SECONDS: Histogram = register_histogram!(
+         "greptime_logstore_object_store_wal_append_ack_seconds",
+         "object store logstore seconds an append waits for its acknowledgement in the durable mode",
+@@ -339,27 +354,28 @@ object_store_wal_metrics! {
+     )
+     .unwrap();
+ 
+-    /// Counter of appends the object store logstore held back until an upload
+-    /// completed: in either mode because the sealed batches waiting to become
+-    /// durable left no room for another, and in the `enqueued` mode also
+-    /// because the unpersisted backlog reached a threshold. Either says the
+-    /// write rate is above what the uploads sustain.
++    /// Counter of appends the object store logstore held back: in either mode
++    /// because the sealed batches waiting to become durable left no room for
++    /// another, in the `durable` mode also because the pending appends left too
++    /// little of their 128 MiB, and in the `enqueued` mode also because the
++    /// unpersisted backlog reached a threshold. A `durable` append held back for
++    /// both reasons counts twice.
+     pub static ref METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL: IntCounter = register_int_counter!(
+         "greptime_logstore_object_store_wal_stalled_appends_total",
+-        "object store logstore appends stalled by full sealed batches or the backlog thresholds total",
++        "object store logstore appends stalled by full sealed batches, the byte limit of pending durable appends or the backlog thresholds total",
+     )
+     .unwrap();
+ 
+-    /// How long such an append stays held back, until it is admitted or until
+-    /// it is refused, a stop, a terminal error or the teardown of the store
+-    /// releasing it included, which is the latency the `enqueued` mode pays
+-    /// once the backlog is at a threshold.
++    /// How long such an append stays held back, until it is admitted or has
++    /// its bytes, or until it is refused, a stop, a terminal error, a lost I/O
++    /// permission or the teardown of the store releasing it included, which is
++    /// the latency the `enqueued` mode pays once the backlog is at a threshold.
+     ///
+-    /// A stalled append waits for one upload to complete, so the buckets run
+-    /// from 5ms to half a minute of a struggling object store.
++    /// A stalled append mostly waits for one upload to complete, so the buckets
++    /// run from 5ms to half a minute of a struggling object store.
+     pub static ref METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS: Histogram = register_histogram!(
+         "greptime_logstore_o
+```
+
+**File**: `src/log-store/src/object_store_wal/store.rs` (modified, +690/-17)
+```diff
+@@ -18,7 +18,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
+ use std::fmt;
+ #[cfg(any(test, feature = "testing"))]
+ use std::ops::Range;
+-use std::sync::atomic::{AtomicBool, Ordering};
++use std::pin::pin;
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::sync::{Arc, Mutex, OnceLock, PoisonError, RwLock};
+ use std::time::{Duration, Instant};
+ 
+@@ -41,7 +42,7 @@ use store_api::logstore::{
+     SendableEntryStream, SendableRegionEntryStream,
+ };
+ use store_api::storage::RegionId;
+-use tokio::sync::{Semaphore, mpsc, oneshot, watch};
++use tokio::sync::{OwnedSemaphorePermit, Semaphore, TryAcquireError, mpsc, oneshot, watch};
+ use tokio::time::MissedTickBehavior;
+ 
+ use crate::error::{
+@@ -60,13 +61,14 @@ use crate::metrics::{
+     METRIC_OBJECT_STORE_WAL_INDEXED_BYTES, METRIC_OBJECT_STORE_WAL_INDEXED_OBJECTS,
+     METRIC_OBJECT_STORE_WAL_IO_PERMISSION_UNAVAILABLE,
+     METRIC_OBJECT_STORE_WAL_MISSING_HISTORY_ACCEPTED_TOTAL, METRIC_OBJECT_STORE_WAL_OBJECT_BYTES,
+-    METRIC_OBJECT_STORE_WAL_OBJECT_ENTRIES, METRIC_OBJECT_STORE_WAL_POISONED_TOTAL,
+-    METRIC_OBJECT_STORE_WAL_READ_SECONDS, METRIC_OBJECT_STORE_WAL_RECOVERED_OBJECTS_TOTAL,
+-    METRIC_OBJECT_STORE_WAL_RECOVERY_SECONDS, METRIC_OBJECT_STORE_WAL_REJECTED_APPENDS_TOTAL,
+-    METRIC_OBJECT_STORE_WAL_RELEASE_RECORDS_TOTAL, METRIC_OBJECT_STORE_WAL_SEAL_TO_DURABLE_SECONDS,
+-    METRIC_OBJECT_STORE_WAL_SEALED_BATCHES, METRIC_OBJECT_STORE_WAL_SKIPPED_SEGMENTS_TOTAL,
+-    METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS, METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL,
+-    METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES, init_object_store_wal_metrics,
++    METRIC_OBJECT_STORE_WAL_OBJECT_ENTRIES, METRIC_OBJECT_STORE_WAL_PENDING_APPEND_BYTES,
++    METRIC_OBJECT_STORE_WAL_POISONED_TOTAL, METRIC_OBJECT_STORE_WAL_READ_SECONDS,
++    METRIC_OBJECT_STORE_WAL_RECOVERED_OBJECTS_TOTAL, METRIC_OBJECT_STORE_WAL_RECOVERY_SECONDS,
++    METRIC_OBJECT_STORE_WAL_REJECTED_APPENDS_TOTAL, METRIC_OBJECT_STORE_WAL_RELEASE_RECORDS_TOTAL,
++    METRIC_OBJECT_STORE_WAL_SEAL_TO_DURABLE_SECONDS, METRIC_OBJECT_STORE_WAL_SEALED_BATCHES,
++    METRIC_OBJECT_STORE_WAL_SKIPPED_SEGMENTS_TOTAL, METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS,
++    METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL, METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES,
++    init_object_store_wal_metrics,
+ };
+ use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, OpenBatch, entry_id, sequence_floor};
+ use crate::object_store_wal::catalog::{ObjectCatalog, oldest_pinned_first};
+@@ -86,6 +88,12 @@ use crate::object_store_wal::{
+ const COMMAND_BUFFER: usize = 1024;
+ /// Appends queued for the actor; a caller beyond them waits to send.
+ const APPEND_BUFFER: usize = 16;
++/// Bound of the entries the pending `durable` appends of a store hold, in
++/// estimated bytes: at most these, or one append when that append alone is
++/// larger. An append is pending from when its bytes are taken until it is
++/// answered and no create holds them, and one that does not fit waits. A larger
++/// append waits until no other is pending.
++const MAX_PENDING_APPEND_BYTES: usize = 128 * 1024 * 1024;
+ const MAX_IN_FLIGHT_CREATES: usize = 4;
+ const MAX_IN_FLIGHT_DELETES: usize = 4;
+ /// Delay before retrying a transiently failed enqueued create, and the initial
+@@ -136,9 +144,10 @@ const RECOVERY_CONCURRENCY: usize = 64;
+ /// indexed, so an acknowledged entry never has a missing predecessor; in the
+ /// `enqueued` mode it returns on admission and the object is created in the
+ /// background. While [`MAX_SEALED_BATCHES`] batches
+-/// wait to become durable no append is admitted, and in the `enqueued` mode
+-/// appends are rejected while the object store refuses the backlog with an
+-/// error that requires intervention. A segment that a read cannot
++/// wait to become durable no append is admitted, in the `durable` mode an
++/// append waits while the pending ones leave it too little of 128 MiB, and in
++/// the `enqueued` mode appends are rejected while the object store refuses the
++/// backlog with an error that requires intervention. A segment that a read cannot
+ /// decode is handled as `on_corrupted_segment` says. Objects below the reclaim
+ /// boundary of the last indexed object are deleted in the background. A
+ /// permanent release (`release_region` or `obsolete_all`) seals an object at
+@@ -177,6 +186,13 @@ pub struct ObjectStoreLogStore {
+     /// standalone stores and installed by a metasrv-controlled datanode.
+     io_permit: IoPermitSlot,
+     command_tx: mpsc::Sender<Command>,
++    /// Bytes the `durable` appends may hold, see [`MAX_PENDING_APPEND_BYTES`].
++    /// Closed once the store is stopped or records a terminal error.
++    append_budget: Arc<Semaphore>,
++    /// How often the actor failed its unindexed work for lack of the I/O
++    /// permission. A change fails the appends that wait for the budget, as
++    /// the expiry fails the append the actor holds back.
++    lease_expirations: Arc<AtomicU64>,
+     a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11689** (2026-12-27): fix(query): apply an inner ORDER BY .. LIMIT across all partitions [Backport release/v1.4] (@killme2008)
-- **PR #11688** (2026-12-27): perf(mito2): pick last rows before the merge when no file deletes them [Backport release/v1.4] (@killme2008)
-- **PR #11684** (2026-12-27): fix(meta): fix COMMENT ON recovery, reconciliation rescans and DDL panics [Backport release/v1.4] (@killme2008)
-- **PR #11683** (2026-12-27): fix(query): apply an inner ORDER BY .. LIMIT across all partitions (@killme2008)
-- **PR #11680** (2026-12-27): perf(mito2): pick last rows before the merge when no file deletes them (@killme2008)
-- **PR #11679** (2026-12-27): fix(mito2): fix five read, write buffer, WAL, index cache and manifest bugs [Backport release/v1.4] (@killme2008)
+- **PR #11787** (closed): fix(servers): restore beta.3 COPY OUT behavior on v1.4 (@discord9)
+- **PR #11774** (2026-12-28): perf(query): backport memory pool and PromQL contention fixes to v1.4 (@discord9)
+- **PR #11773** (2026-12-28): fix(mito2): backport expression-based Parquet mask keys to v1.4 (@discord9)
+- **PR #11770** (2026-12-28): fix(catalog): expose sketch indexes in information_schema.statistics (@WenyXu)
+- **PR #11768** (2026-12-28): feat(mito2): backport Narthex reads, encoding and routing to v1.4 (@discord9)
+- **PR #11759** (2026-12-28): feat(query): allow region handlers to retry a stream before the first batch (@WenyXu)
 
 ---
 
@@ -3577,61 +2622,31 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): fix COMMENT ON recovery, reconciliation rescans and DDL panics
+## X. log-store): flush by the size of the object store WAL history
 
 **RULE**:
-When implementing operations in `src/common/meta/src/ddl/alter_database.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rfcs/2026-09-06-object-store-wal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a13e484`: meta): fix COMMENT ON recovery, reconciliation rescans and DDL panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f039589a`: log-store): flush by the size of the object store WAL history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/ddl/alter_database.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfcs/2026-09-06-object-store-wal.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use snafu::{OptionExt, ResultExt, ensure};
-use crate::error::{InvalidProtoMsgSnafu, Result, SchemaNotFoundSnafu};
-            kind: AlterDatabaseKind::try_from(task.alter_expr.kind.context(
-                InvalidProtoMsgSnafu {
-                    err_msg: "missing alter database kind",
-                },
-            )?)?,
-    use api::v1::AlterDatabaseExpr;
-
-    use crate::ddl::alter_database::{AlterDatabaseData, build_new_schema_value};
-    use crate::error::Error;
-        AlterDatabaseKind, AlterDatabaseTask, SetDatabaseOption, SetDatabaseOptions,
-        UnsetDatabaseOption, UnsetDatabaseOptions,
-    #[test]
-    fn test_alter_database_task_without_kind_is_rejected() {
-        let task = AlterDatabaseTask {
-            alter_expr: AlterDatabaseExpr {
-                catalog_name: "greptime".to_string(),
-                schema_name: "public".to_string(),
-                kind: None,
-            },
-        };
-        let err = AlterDatabaseData::new(task).unwrap_err();
-        assert!(matches!(err, Error::InvalidProtoMsg { .. }), "{err:?}");
-    }
-
+- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. Once the objects from the reclaim boundary on hold more than 2^20 objects and segments together and the boundary has not moved for five minutes, the store also logs a warning, at most once a minute, that names up to ten regions with a live segment in the object at the boundary. It checks on every tick of `flush_interval` and when it indexes an object, so the warning does not need new writes. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use snafu::{ResultExt, ensure};
-use crate::error::{Result, SchemaNotFoundSnafu};
-            kind: AlterDatabaseKind::try_from(task.alter_expr.kind.unwrap())?,
-    use crate::ddl::alter_database::build_new_schema_value;
-        AlterDatabaseKind, SetDatabaseOption, SetDatabaseOptions, UnsetDatabaseOption,
-        UnsetDatabaseOptions,
+- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a13e484` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f039589a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T02:43:59.777Z",
+  "updated_at": "2026-12-29T02:58:41.235Z",
   "stats": {
-    "total_discovered": 23772,
-    "approved_pending_harvest": 22613,
+    "total_discovered": 23777,
+    "approved_pending_harvest": 22618,
     "harvested_count": 0,
     "rejected_count": 1159,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22580,
+      "COMMUNITY_AND_EXPERT": 22585,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -514903,6 +514903,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
         "fileName": "yugabyte-yugabyte-db-learnings.md"
+      }
+    },
+    "SRC-FE9AA7D9996E": {
+      "id": "SRC-FE9AA7D9996E",
+      "url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-9jm2-7fph-28cr",
+      "title": "https://github.com/opentofu/opentofu/security/advisories/GHSA-9jm2-7fph-28cr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T02:58:38.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-16C1A8D07886": {
+      "id": "SRC-16C1A8D07886",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11511",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11511",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T02:58:40.486Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-23324807780D": {
+      "id": "SRC-23324807780D",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11525",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11525",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T02:58:40.798Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-3858E3C946D3": {
+      "id": "SRC-3858E3C946D3",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11596",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11596",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T02:58:41.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-D482134B0622": {
+      "id": "SRC-D482134B0622",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11642",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11642",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T02:58:41.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
       }
     }
   }
