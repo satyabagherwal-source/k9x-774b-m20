@@ -65,12 +65,12 @@
     "lastVerified": "2026-12-29T12:08:58.676Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T16:48:48.965Z",
-    "lastVerified": "2026-12-29T16:48:48.965Z",
+    "lastChecked": "2026-12-29T17:54:31.906Z",
+    "lastVerified": "2026-12-29T17:54:31.906Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -79,15 +79,16 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "57aec63c"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T17:36:19.277Z",
-    "lastVerified": "2026-12-29T17:36:19.277Z",
+    "lastChecked": "2026-12-29T17:54:41.120Z",
+    "lastVerified": "2026-12-29T17:54:41.120Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1435,14 +1436,14 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T04:34:11.333Z",
-    "lastVerified": "2026-12-28T04:34:11.333Z",
+    "lastChecked": "2026-12-29T17:54:35.349Z",
+    "lastVerified": "2026-12-29T17:54:35.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
+    "contentHash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1665,8 +1666,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T08:02:29.032Z",
-    "lastVerified": "2026-12-29T08:02:29.032Z",
+    "lastChecked": "2026-12-29T17:54:26.878Z",
+    "lastVerified": "2026-12-29T17:54:26.878Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -2989,9 +2990,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-28T07:33:03.252Z",
+    "lastChecked": "2026-12-29T17:54:24.362Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-28T07:33:03.252Z"
+    "lastVerified": "2026-12-29T17:54:24.362Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -6535,9 +6536,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-27T19:11:19.737Z",
+    "lastChecked": "2026-12-29T17:54:16.854Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-27T19:11:19.737Z"
+    "lastVerified": "2026-12-29T17:54:16.854Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -10855,5 +10856,39 @@
     "lastChecked": "2026-12-29T17:35:56.335Z",
     "revisionIdentifier": "0955baef",
     "lastVerified": "2026-12-29T17:35:56.336Z"
+  },
+  "google-closure-compiler": {
+    "name": "google/closure-compiler",
+    "officialUrl": "https://github.com/google/closure-compiler",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T17:54:25.535Z",
+    "lastVerified": "2026-12-29T17:54:25.535Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-google-closure-compiler",
+    "contentHash": "005c233c93085acf57b76ae85dd5a1e4cdcbe4811287be7bc1d06f19f8e61a00",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wzh4869-appports": {
+    "name": "wzh4869/AppPorts",
+    "officialUrl": "https://github.com/wzh4869/AppPorts",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T17:54:26.920Z",
+    "lastVerified": "2026-12-29T17:54:26.920Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 23,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

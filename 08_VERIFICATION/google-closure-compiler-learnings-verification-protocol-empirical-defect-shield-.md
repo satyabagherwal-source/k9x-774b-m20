@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T16:12:01.712Z",
+  "timestamp": "2026-12-29T17:54:43.131Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-closure-compiler-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-closure-compiler-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T16:12:01.712Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T17:54:43.131Z`  
 > **Learning ID**: `LEARN-EVO-google-closure-compiler-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source**: github ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
-> **Source Version**: `efbda664`  
+> **Source Version**: `e1d7ec89`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:11:41.392Z  
+> **Timestamp**: 2026-12-29T17:54:25.781Z  
 > **Learning ID**: `learn-github-google-closure-compiler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:11:41.258Z  
+> **Harvest Timestamp**: 2026-12-29T17:54:25.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A JavaScript checker and optimizer.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7713 stars
+- **Stars / Engagement**: 7715 stars
 
 ---
 
@@ -2489,322 +2489,528 @@ $jscomp.arrayIterator = function(array) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec0a09ad` (2026-12-18)
-**Commit Message**: Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.
+### Incident Patch 1: `6def78e3` (2026-12-28)
+**Commit Message**: Key BuiltinTypeInterner templatized cache on base TemplateTypeMap.
 
-`ReplaceIdGenerators` currently registers a `null` generator key when `@idGenerator` annotates a class method, object-literal property, or non-qualified-name assignment. The pass then rewrites unrelated dynamic calls and serializes their mappings under `[null]`. It also crashes on destructuring `@idGenerator` declarations and on invalid variable arguments when template literals are transpiled. These tests pin the current buggy behavior without changing compiler output so the follow-up fix shows the exact behavior change.
+`BuiltinTypeInterner.tryInternTemplatized` previously keyed cached `TemplatizedType` instances only on `(baseType, templatizedTypes)`. During an `OPEN` definition epoch, a resolved generic base type (such as `Array`) can be specialized before `JSType.mergeSupertypeTemplateTypes` mutates `baseType.templateTypeMap` in place (for example, `ReadonlyArray.prototype.flat` referencing `!Array<?>` before `function Array` merges `IArrayLike`, `Iterable`, and `ReadonlyArray`). Subsequent specializations in the same `OPEN` epoch reused the stale pre-merge `TemplatizedType`, which survived `Closer.close()` and later failed `EqualityChecker.areTypeMapEqual` against `CLOSED`-epoch specializations, causing `UnionType.Builder` Case 7a to collapse `!Array<!Array<?>> | !Array<!Array<?>>` into `!Array<?>`.
 
-PiperOrigin-RevId: 1048251237
+Include `baseType.getTemplateTypeMap()` (an immutable instance replaced on every `mergeSupertypeTemplateTypes` call) by reference identity in `BuiltinTypeInterner.IdentityKey`. Post-merge lookups miss stale pre-merge entries in O(1) without clearing unrelated interned types or unions, and nested templatized types and unions built 
 
-**File**: `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java` (modified, +171/-0)
+**File**: `src/com/google/javascript/rhino/jstype/BuiltinTypeInterner.java` (modified, +43/-14)
 ```diff
-@@ -19,6 +19,7 @@
- import static com.google.common.truth.Truth.assertThat;
- import static com.google.javascript.jscomp.ReplaceIdGenerators.INVALID_GENERATOR_PARAMETER;
- import static com.google.javascript.jscomp.ReplaceIdGenerators.INVALID_TEMPLATE_LITERAL_PARAMETER;
-+import static org.junit.Assert.assertThrows;
- 
- import com.google.common.collect.ImmutableMap;
- import com.google.javascript.jscomp.CompilerOptions.LanguageMode;
-@@ -1062,6 +1063,176 @@ function f() {
-         warning(INVALID_GENERATOR_PARAMETER));
+@@ -156,7 +156,7 @@ private void resetAndSeed(int epoch) {
+         if (allSeededScalars) {
+           @Nullable JSType[] exactAlts = Arrays.copyOf(this.scratchTypes, altCount);
+           Arrays.fill(this.scratchTypes, 0, altCount, null);
+-          this.internedUnions.putIfAbsent(new IdentityKey(/* baseType= */ null, exactAlts), nativeUnion);
++          this.internedUnions.putIfAbsent(new IdentityKey(exactAlts), nativeUnion);
+           this.internedTypes.add(nativeUnion);
+         }
+       }
+@@ -205,7 +205,11 @@ private boolean isUnknownOrCheckedUnknown(JSType type) {
+       Arrays.fill(this.scratchTypes, 0, i, null);
+       return null;
+     }
+-    this.scratchLookupKey.setLookup(baseType, this.scratchTypes, count);
++    // Include baseType's immutable TemplateTypeMap identity in the cache key so in-place
++    // supertype template merges (JSType.mergeSupertypeTemplateTypes during an OPEN epoch) cannot
++    // return stale pre-merge TemplatizedType instances.
++    TemplateTypeMap baseTemplateTypeMap = baseType.getTemplateTypeMap();
++    this.scratchLookupKey.setLookup(baseType, baseTemplateTypeMap, this.scratchTypes, count);
+     TemplatizedType cached = this.internedTemplatized.get(this.scratchLookupKey);
+     this.scratchLookupKey.clearLookup();
+     if (cached != null) {
+@@ -221,7 +225,8 @@ private boolean isUnknownOrCheckedUnknown(JSType type) {
+             : ImmutableList.copyOf(templatizedTypes);
+     TemplatizedType created = new TemplatizedType(this.registry, baseType, argList);
+     if (this.resolver.isOpen() || created.isResolved()) {
+-      this.internedTemplatized.put(new IdentityKey(baseType, exactArgs), created);
++      this.internedTemplatized.put(
++          new IdentityKey(baseType, baseTemplateTypeMap, exactArgs), created);
+       if (allStrictlyInternable && hasOnlyInternedTemplateBindings(baseType, created, count)) {
+         this.internedTypes.add(created);
+       }
+@@ -302,7 +307,7 @@ private JSType lookupOrBuildUnionFromScratch(int count) {
+       Arrays.fill(this.scratchTypes, 0, count, null);
+       return single;
+     }
+-    this.scratchLookupKey.setLookup(/* baseType= */ null, this.scratchTypes, count);
++    this.scratchLookupKey.setLookup(this.scratchTypes, count);
+     JSType cached = this.internedUnions.get(this.scratchLookupKey);
+     this.scratchLookupKey.clearLookup();
+     if (cached != null) {
+@@ -340,7 +345,7 @@ private JSType cacheAndCanonicalizeUnion(JSType built, @Nullable JSType[] ordere
+         this.scratchTypes[i] = alt;
+       }
+       if (allBuiltAltsInterned) {
+-        this.scratchLookupKey.setLookup(/* baseType= */ null, this.scratchTypes, builtCount);
++        this.scratchLookupKey.setLookup(this.scratchTypes, builtCount);
+         JSType existingCanonical = this.internedUnions.get(this.scratchLookupKey);
+         this.scratchLookupKey.clearLookup();
+         if (existingCanonical != null) {
+@@ -349,14 +354,13 @@ private JSType cacheAndCanonicalizeUnion(JSType built, @Nullable JSType[] ordere
+           this.internedTypes.add(builtUnion);
+           if (!sameIdentitySlice(this.scratchTypes, builtCount, orderedInputs)) {
+             this.internedUnions.put(
+-                new IdentityKey(/* baseType= */ null, Arrays.copyOf(this.scratchTypes, builtCount)),
+-                builtUnion);
++                new IdentityKey(Arrays.copyOf(this.scratchTypes, builtCount)), builtUnion);
+           }
+         }
+         Arrays.fill(this.scratchTypes, 0, builtCount, null);
+       }
+     }
+-    this.internedUnions.put(new IdentityKey(/* baseType= */ null, orderedInputs), built);
++    this.internedUnions.put(new IdentityKey(orderedInputs), built);
+     return built;
    }
  
-+  @Test
-+  public void testUnnamedIdGeneratorOnClassMethod() {
-+    // TODO(b/597783757): An @idGenerator on a class method should not register a null-key
-+    // generator or rewrite unrelated non-qualified-name calls.
-+    testMap(
-+        """
-+        class C {
-+          /** @idGenerator */
-+          makeId() {}
-+        }
-+        a[0]('foo');
-+        """,
-+        """
-+        class C {
-+          /** @idGenerator */
-+          makeId() {}
-+        }
-+        'a';
-+        """,
-+        """
-+        [null]
+@@ -375,40 +379,64 @@ private static boolean sameIdentitySlice(
+ 
+   private static final class IdentityKey {
+     @Nullable ObjectType baseType;
++    @Nullable TemplateTypeMap baseTemplateTypeMap;
+     @Nullable JSType[] types;
+     int length;
+     int hash;
+ 
+     IdentityKey() {
+       this.baseType = null;
++      this.baseTemplateTypeMap = null;
+       this.types = EMPTY_JSTYPE_ARRAY;
+       this.length = 0;
+       this.hash = 0;
+     }
+ 
+-    IdentityKey(@Nullable ObjectType baseType, @Nullable JSType[] exactTypes) {
++    IdentityKey(@Nullable JSType[] exactTypes) {
++      this(/* baseType= */ null, /* baseTemplateTypeMap= */ null, exactTypes);
++    }
 +
-+        a:testcode:5:5
-+        """);
-+  }
++    IdentityKey(
++        @Nullable ObjectType baseType,
++        @Nullable TemplateTypeMap baseTemplateTypeMap,
++        @Nullable JSType[] exactTypes) {
+       this.baseType = baseType;
++      this.baseTemplateTypeMap = baseTemplateTypeMap;
+       this.types = exactTypes;
+       this.length = exactTypes.length;
+-      this.hash = computeHash(baseType, exactTypes, exactTypes.length);
++      this.hash = computeHash(baseType, baseTemplateTypeMap, exactTypes, exactTypes.length);
++    }
 +
-+  @Test
-+  public void testUnnamedIdGeneratorOnObjectLitProperty() {
-+    // TODO(b/597783757): An @idGenerator on an object literal property should not register a
-+    // null-key generator or rewrite unrelated non-qualified-name calls.
-+    testMap(
-+        """
-+        const obj = {
-+          /** @idGenerator */
-+          makeId: function() {}
-+        };
-+        a[0]('foo');
-+        """,
-+        """
-+        const obj = {
-+          /** @idGenerator */
-+          makeId: function() {}
-+        };
-+        'a';
-+        """,
-+        """
-+        [null]
++    void setLookup(@Nullable JSType[] types, int len) {
++      setLookup(/* baseType= */ null, /* baseTemplateTypeMap= */ null, types, len);
+     }
+ 
+-    voi
+```
+
+**File**: `test/com/google/javascript/jscomp/TypeCheckTest.java` (modified, +4/-5)
+```diff
+@@ -28712,14 +28712,13 @@ function f(cond, x) {
+               const p = merged;
+             }
+             """)
+-        // BuiltinTypeInterner currently returns the pre-merge Array<?> interned at
+-        // ReadonlyArray.prototype.concat (before `function Array` merges its implemented
+-        // interfaces), so joining the OPEN-epoch Array<Array<?>> with the CLOSED-epoch cast
+-        // Array<Array<?>> collapses to Array<?> instead of Array<Array<?>>.
++        // Post-merge Array<?> in `visible` must carry the full supertype TemplateTypeMap so joining
++        // it with the CLOSED-epoch cast preserves Array<Array<?>> instead of collapsing to
++        // Array<?>.
+         .addDiagnostic(
+             """
+             initializing variable
+-            found   : Array<?>
++            found   : Array<Array<?>>
+             required: string
+             """)
+         .run();
+```
+
+**File**: `test/com/google/javascript/rhino/jstype/JSTypeRegistryTest.java` (modified, +20/-7)
+```diff
+@@ -1615,16 +1615,29 @@ public void testBuiltinTypeInterner_templatizedAfterSupertypeTemplateMerge() {
+       subCtor.setPrototypeBasedOn(superWithSubParam);
+       subInstance.mergeSupertypeTemplateTypes(superWithSubParam);
+ 
+-      // BuiltinTypeInterner currently returns the stale pre-merge TemplatizedType instances from
+-      // the same OPEN epoch, missing the merged superParam key.
++      // After merging supertype templates, BuiltinTypeInterner must not reuse the stale pre-merge
++      // TemplatizedType instances; subsequent post-merge lookups should intern the updated ones.
+       TemplatizedType afterUnknown = closedRegistry.createTemplatizedType(subInstance, unknownType);
+       TemplatizedType afterStr = closedRegistry.createTemplatizedType(subInstance, stringType);
+       JSType afterNullableStr = closedRegistry.createNullableType(afterStr);
+-      assertThat(afterUnknown).isSameInstanceAs(beforeUnknown);
+-      assertThat(afterUnknown.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
+-      assertThat(afterStr).isSameInstanceAs(beforeStr);
+-      assertThat(afterStr.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
+-      assertThat(afterNullableStr).isSameInstanceAs(beforeNullableStr);
++      assertThat(afterUnknown).isNotSameInstanceAs(beforeUnknown);
++      assertThat(afterUnknown.getTemplateTypeMap().getTemplateKeys())
++          .containsExactly(superParam, subParam)
++          .inOrder();
++      assertThat(closedRegistry.createTemplatizedType(subInstance, unknownType))
++          .isSameInstanceAs(afterUnknown);
 +
-+        a:testcode:5:5
-+        """);
-+  }
++      assertThat(afterStr).isNotSameInstanceAs(beforeStr);
++      assertThat(afterStr.getTemplateTypeMap().getTemplateKeys())
++          .containsExactly(superParam, subParam)
++          .inOrder();
++      assertThat(afterStr.getTemplateTypeMap().getResolvedTemplateType(superParam))
++          .isSameInstanceAs(stringType);
++      assertThat(closedRegistry.createTemplatizedType(subInstance, stringType))
++          .isSameInstanceAs(afterStr);
 +
-+  @Test
-+  public void testUnnamedIdGeneratorOnComputedAssign() {
-+    // TODO(b/597783757): An @idGenerator on a non-qualified-name assignment should not register a
-+    // null-key generator or rewrite unrelated non-qualified-name calls.
-+    testMap(
-+        """
-+        /** @idGenerator */
-+        a[0] = function() {};
-+        getFn()('foo');
-+        """,
-+        """
-+        /** @idGenerator */
-+        a[0] = function() {};
-+        'a';
-+        """,
-+        """
-+        [null]
-+
-+        a:testcode:3:8
-+        """);
-+  }
-+
-+  @Test
-+  public void testUnnamedIdGeneratorOnDestructuringDecl() {
-+    // TODO(b/597783757): An @idGenerator on a destructuring declaration should be ignored instead
-+    // of throwing ClassCastException.
-+    RuntimeException ex =
-+        assertThrows(
-+            RuntimeException.class,
-+            () ->
-+                testSame(
-+                    """
-+                    /** @idGenerator */
-+                    const {makeId} = obj;
-+                    a[0]('foo');
-+                    """));
-+    assertThat(ex).hasCauseThat().isInstanceOf(ClassCastException.class);
-+  }
-+
-+  @Test
-+  public void testTTLCall_transpiled_undeclaredVarArg() {
-+    setLanguageOut(LanguageMode.ECMASCRIPT5);
-+    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
-+    RuntimeException ex =
-+        assertThrows(
-+            RuntimeException.class,
-+            () ->
-+                testSame(
-+                    """
-+                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
-+                    tagId(undeclaredVar);
-+                    """,
-+                    INVALID_GENERATOR_PARAMETER));
-+    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
-+  }
-+
-+  @Test
-+  public void testTTLCall_transpiled_argumentsArg() {
-+    setLanguageOut(LanguageMode.ECMASCRIPT5);
-+    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
-+    RuntimeException ex =
-+        assertThrows(
-+            RuntimeException.class,
-+            () ->
-+                testSame(
-+                    """
-+                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
-+                    function f() { tagId(arguments); }
-+                    """,
-+                    INVALID_GENERATOR_PARAMETER));
-+    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
-+  }
-+
-+  @Test
-+  public void testTTLCall_transpiled_uninitializedVarArg() {
-+    setLanguageOut(LanguageMode.ECMASCRIPT5);
-+    // TODO(b/597783757): Should report INVALID_GENERATOR_PARAMETER instead of throwing NPE.
-+    RuntimeException ex =
-+        assertThrows(
-+            RuntimeException.class,
-+            () ->
-+                testSame(
-+                    """
-+                    /** @idGenerator {stable} */ function tagId(strings) { return strings[0]; }
-+                    var x;
-+                    tagId(x);
-+                    """,
-+                    INVALID_GENERATOR_PARAMETER));
-+    assertThat(ex).hasCauseThat().isInstanceOf(NullPointerException.class);
-+  }
-+
-+  @Test
-+  public void testTTLCall_transpiled_reusedDetachedTtlVar() {
-+    setLanguageOut(LanguageMode.ECMASC
++      assertThat(afterNullableStr).isNotSameInstanceAs(beforeNullableStr);
++      assertThat(closedRegistry.createNullableType(afterStr)).isSameInstanceAs(afterNullableStr);
+ 
+       // Unrelated interned types remain cached across the merge.
+       assertThat(closedRegistry.createUnionType(stringType, numberType))
 ```
 
 ---
 
-### Incident Patch 2: `064976e1` (2026-12-18)
-**Commit Message**: Add GraphTest regression tests for missing endpoints in LinkedDirectedGraph.
+### Incident Patch 2: `c47b2110` (2026-12-28)
+**Commit Message**: Add baseline tests for BuiltinTypeInterner after template merges.
 
-Verifies that `LinkedDirectedGraph` query methods throw `IllegalArgumentException` when either the source or destination node is absent from the graph.
+Document current behavior before fixing `BuiltinTypeInterner.tryInternTemplatized` to account for base-type `TemplateTypeMap` mutations during an `OPEN` definition epoch. When a resolved generic base type such as `Array` is specialized before `JSType.mergeSupertypeTemplateTypes` merges its supertype templates, subsequent specializations in the same `OPEN` epoch currently reuse the stale pre-merge `TemplatizedType`, causing `EqualityChecker.areTypeMapEqual` to fail against `CLOSED`-epoch specializations and `UnionType.Builder` to collapse `!Array<!Array<?>> | !Array<!Array<?>>` to `!Array<?>`.
 
-PiperOrigin-RevId: 1048133961
+PiperOrigin-RevId: 1054077058
 
-**File**: `test/com/google/javascript/jscomp/graph/GraphTest.java` (modified, +39/-0)
+**File**: `test/com/google/javascript/jscomp/TypeCheckTest.java` (modified, +36/-0)
 ```diff
-@@ -19,10 +19,12 @@
- import static com.google.common.collect.ImmutableSet.toImmutableSet;
- import static com.google.common.truth.Truth.assertThat;
- import static com.google.common.truth.Truth.assertWithMessage;
-+import static org.junit.Assert.assertThrows;
+@@ -28689,6 +28689,42 @@ class C {
+         .run();
+   }
  
++  @Test
++  public void testTemplatizedArrayUsedBeforeArrayExternImplementsInterfaces() {
++    newTest()
++        .addExterns(new TestExternsBuilder().addArray().build())
++        .addSource(
++            """
++            /**
++             * @param {boolean} cond
++             * @param {?} x
++             */
++            function f(cond, x) {
++              /** @type {!Array<!Array<?>>} */
++              const visible = [];
++              let merged;
++              if (cond) {
++                merged = /** @type {!Array<!Array<?>>} */ (x);
++              } else {
++                merged = visible;
++              }
++              /** @type {string} */
++              const p = merged;
++            }
++            """)
++        // BuiltinTypeInterner currently returns the pre-merge Array<?> interned at
++        // ReadonlyArray.prototype.concat (before `function Array` merges its implemented
++        // interfaces), so joining the OPEN-epoch Array<Array<?>> with the CLOSED-epoch cast
++        // Array<Array<?>> collapses to Array<?> instead of Array<Array<?>>.
++        .addDiagnostic(
++            """
++            initializing variable
++            found   : Array<?>
++            required: string
++            """)
++        .run();
++  }
++
+   @Test
+   public void testSwitchConstructorStaticPropertyAccessNotUnknown() {
+     TypeCheckResult result =
+```
+
+**File**: `test/com/google/javascript/rhino/jstype/JSTypeRegistryTest.java` (modified, +71/-0)
+```diff
+@@ -1565,6 +1565,77 @@ public void testBuiltinTypeInterner_deepOpenEpochDagAndGenericSubclassInterning(
+     reporter.verifyHasEncounteredAllWarningsAndErrors();
+   }
+ 
++  @Test
++  public void testBuiltinTypeInterner_templatizedAfterSupertypeTemplateMerge() {
++    TestErrorReporter reporter = new TestErrorReporter();
++    JSTypeRegistry closedRegistry = new JSTypeRegistry(reporter);
++    ObjectType arrayBase = closedRegistry.getNativeObjectType(JSTypeNative.ARRAY_TYPE);
++    JSType unknownType = closedRegistry.getNativeType(JSTypeNative.UNKNOWN_TYPE);
++    JSType stringType = closedRegistry.getNativeType(JSTypeNative.STRING_TYPE);
++    JSType numberType = closedRegistry.getNativeType(JSTypeNative.NUMBER_TYPE);
++
++    TemplateType superParam = new TemplateType(closedRegistry, "S");
++    TemplateType subParam = new TemplateType(closedRegistry, "T");
++    ObjectType superBase;
++    FunctionType subCtor;
++    ObjectType subInstance;
++    try (JSTypeResolver.Closer closer = closedRegistry.getResolver().openForDefinition()) {
++      FunctionType superCtor =
++          FunctionType.builder(closedRegistry)
++              .forConstructor()
++              .withName("GenericSuper")
++              .withTemplateKeys(superParam)
++              .build();
++      superBase = superCtor.getInstanceType();
++
++      subCtor =
++          FunctionType.builder(closedRegistry)
++              .forConstructor()
++              .withName("GenericSub")
++              .withTemplateKeys(subParam)
++              .build();
++      subInstance = subCtor.getInstanceType();
++    }
++    assertThat(subInstance.isResolved()).isTrue();
++
++    try (JSTypeResolver.Closer closer = closedRegistry.getResolver().openForDefinition()) {
++      JSType unrelatedUnion = closedRegistry.createUnionType(stringType, numberType);
++      TemplatizedType unrelatedArray = closedRegistry.createTemplatizedType(arrayBase, stringType);
++
++      // Intern specializations of GenericSub before its supertype template map is merged.
++      TemplatizedType beforeUnknown =
++          closedRegistry.createTemplatizedType(subInstance, unknownType);
++      TemplatizedType beforeStr = closedRegistry.createTemplatizedType(subInstance, stringType);
++      JSType beforeNullableStr = closedRegistry.createNullableType(beforeStr);
++      assertThat(beforeUnknown.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
++      assertThat(beforeStr.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
++
++      TemplatizedType superWithSubParam =
++          closedRegistry.createTemplatizedType(superBase, ImmutableList.of(subParam));
++      subCtor.setPrototypeBasedOn(superWithSubParam);
++      subInstance.mergeSupertypeTemplateTypes(superWithSubParam);
++
++      // BuiltinTypeInterner currently returns the stale pre-merge TemplatizedType instances from
++      // the same OPEN epoch, missing the merged superParam key.
++      TemplatizedType afterUnknown = closedRegistry.createTemplatizedType(subInstance, unknownType);
++      TemplatizedType afterStr = closedRegistry.createTemplatizedType(subInstance, stringType);
++      JSType afterNullableStr = closedRegistry.createNullableType(afterStr);
++      assertThat(afterUnknown).isSameInstanceAs(beforeUnknown);
++      assertThat(afterUnknown.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
++      assertThat(afterStr).isSameInstanceAs(beforeStr);
++      assertThat(afterStr.getTemplateTypeMap().getTemplateKeys()).containsExactly(subParam);
++      assertThat(afterNullableStr).isSameInstanceAs(beforeNullableStr);
++
++      // Unrelated interned types remain cached across the merge.
++      assertThat(closedRegistry.createUnionType(stringType, numberType))
++          .isSameInstanceAs(unrelatedUnion);
++      assertThat(closedRegistry.createTemplatizedType(arrayBase, stringType))
++          .isSameInstanceAs(unrelatedArray);
++    }
++
++    reporter.verifyHasEncounteredAllWarningsAndErrors();
++  }
++
+   private static JSType evalComment(JSTypeRegistry registry, Node commentNode) {
+     return registry.createTypeFromCommentNode(commentNode, "test.js", /* scope= */ null);
+   }
+```
+
+---
+
+### Incident Patch 3: `70ad4a3c` (2026-12-29)
+**Commit Message**: Fix source-map non-determinism in J2clClinitPrunerPass.
+
+`J2clClinitPrunerPass.cleanEmptyClinitReferences` previously stored clinit call sites in a `HashMultimap<String, Node>` and reassigned its loop-outer `replacement` variable (`replacement = replacement.cloneTree()`) on every iteration. Because `Node.replaceWith` calls `srcrefIfMissing`, replacing any call site that carried an `originalName` mutated `replacement.originalName`, and the mutated name was then cloned onto every subsequent call site visited in non-deterministic `Node` identity-hash order.
+
+Use `LinkedHashMultimap` for deterministic traversal order and clone `replacement` into a fresh local variable on each iteration so one call site's `originalName` cannot bleed into other call sites.
+
+PiperOrigin-RevId: 1054382282
+
+**File**: `src/com/google/javascript/jscomp/J2clClinitPrunerPass.java` (modified, +12/-10)
+```diff
+@@ -20,9 +20,9 @@
+ import static com.google.common.base.Preconditions.checkState;
+ 
+ import com.google.common.base.Strings;
+-import com.google.common.collect.HashMultimap;
  import com.google.common.collect.ImmutableSet;
- import com.google.javascript.jscomp.graph.Graph.GraphEdge;
- import java.util.List;
-+import java.util.function.Supplier;
- import org.junit.Test;
- import org.junit.runner.RunWith;
- import org.junit.runners.JUnit4;
-@@ -367,4 +369,41 @@ private static <T extends GraphNode<String, String>> void assertSetEquals(
-     assertThat(actual.stream().map(GraphNode::getValue).collect(toImmutableSet()))
-         .containsExactlyElementsIn(ImmutableSet.copyOf(expected));
+-import com.google.common.collect.Multimap;
++import com.google.common.collect.LinkedHashMultimap;
++import com.google.common.collect.SetMultimap;
+ import com.google.javascript.jscomp.NodeTraversal.AbstractPostOrderCallback;
+ import com.google.javascript.rhino.Node;
+ import java.util.ArrayDeque;
+@@ -65,7 +65,7 @@ public void process(Node externs, Node root) {
+       return;
+     }
+ 
+-    Multimap<String, Node> clinitReferences = collectClinitReferences(root);
++    SetMultimap<String, Node> clinitReferences = collectClinitReferences(root);
+     do {
+       List<Node> newChangedScopes = cleanEmptyClinitReferences(clinitReferences);
+       pruneEmptyClinits(root, newChangedScopes);
+@@ -118,8 +118,8 @@ private void traverseScopeRootsWithFallback(
+         : node;
    }
-+
-+  private static LinkedDirectedGraph<Integer, Integer> graphWithEdge() {
-+    LinkedDirectedGraph<Integer, Integer> graph = LinkedDirectedGraph.createWithoutAnnotations();
-+    graph.createNode(1);
-+    graph.createNode(2);
-+    graph.connect(1, 10, 2);
-+    return graph;
-+  }
-+
-+  private static void assertMissingNodeThrows(Supplier<?> action) {
-+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, action::get);
-+    assertThat(e).hasMessageThat().contains("does not exist in graph");
-+  }
-+
-+  @Test
-+  public void testDirectedGraphQueriesThrowOnMissingFirstNode() {
-+    LinkedDirectedGraph<Integer, Integer> graph = graphWithEdge();
-+    assertMissingNodeThrows(() -> graph.getEdgesInDirection(99, 2));
-+    assertMissingNodeThrows(() -> graph.getEdges(99, 2));
-+    assertMissingNodeThrows(() -> graph.getFirstEdge(99, 2));
-+    assertMissingNodeThrows(() -> graph.isConnectedInDirection(99, 2));
-+    assertMissingNodeThrows(() -> graph.isConnectedInDirection(99, 10, 2));
-+    assertMissingNodeThrows(() -> graph.isConnected(99, 2));
-+    assertMissingNodeThrows(() -> graph.isConnected(99, 10, 2));
-+  }
-+
-+  @Test
-+  public void testDirectedGraphQueriesThrowOnMissingSecondNode() {
-+    LinkedDirectedGraph<Integer, Integer> graph = graphWithEdge();
-+    assertMissingNodeThrows(() -> graph.getEdgesInDirection(1, 99));
-+    assertMissingNodeThrows(() -> graph.getEdges(1, 99));
-+    assertMissingNodeThrows(() -> graph.getFirstEdge(1, 99));
-+    assertMissingNodeThrows(() -> graph.isConnectedInDirection(1, 99));
-+    assertMissingNodeThrows(() -> graph.isConnectedInDirection(1, 10, 99));
-+    assertMissingNodeThrows(() -> graph.isConnected(1, 99));
-+    assertMissingNodeThrows(() -> graph.isConnected(1, 10, 99));
-+  }
- }
+ 
+-  private Multimap<String, Node> collectClinitReferences(Node root) {
+-    final Multimap<String, Node> clinitReferences = HashMultimap.create();
++  private SetMultimap<String, Node> collectClinitReferences(Node root) {
++    final SetMultimap<String, Node> clinitReferences = LinkedHashMultimap.create();
+     NodeTraversal.traverse(
+         compiler,
+         root,
+@@ -135,24 +135,26 @@ public void visit(NodeTraversal t, Node node, Node parent) {
+     return clinitReferences;
+   }
+ 
+-  private List<Node> cleanEmptyClinitReferences(Multimap<String, Node> clinitReferences) {
++  private List<Node> cleanEmptyClinitReferences(SetMultimap<String, Node> clinitReferences) {
+     final List<Node> newChangedScopes = new ArrayList<>();
+     // resolveReplacement step above should not require any particular iteration order of the
+     // emptiedClinitMethods but we are using LinkedHashMap to be extra safe.
+     for (Entry<String, Node> clinitReplacementEntry : emptiedClinitMethods.entrySet()) {
+       String clinitName = clinitReplacementEntry.getKey();
+-      Node replacement = clinitReplacementEntry.getValue();
++      final Node replacement = clinitReplacementEntry.getValue();
+ 
+       Collection<Node> references = clinitReferences.removeAll(clinitName);
++      String replacementClinitName =
++          (replacement != null && !references.isEmpty()) ? getClinitMethodName(replacement) : null;
+       for (Node reference : references) {
+         Node changedScope = ChangeTracker.getEnclosingChangeScopeRoot(reference.getParent());
+         if (replacement == null) {
+           NodeUtil.deleteFunctionCall(reference, compiler);
+         } else {
+-          replacement = replacement.cloneTree();
+-          reference.replaceWith(replacement);
++          Node clonedReplacement = replacement.cloneTree();
++          reference.replaceWith(clonedReplacement);
+           compiler.reportChangeToChangeScope(changedScope);
+-          clinitReferences.put(getClinitMethodName(replacement), replacement);
++          clinitReferences.put(replacementClinitName, clonedReplacement);
+         }
+         newChangedScopes.add(changedScope);
+       }
 ```
 
----
-
-### Incident Patch 3: `df335f81` (2026-12-18)
-**Commit Message**: Add RewriteNullishCoalesceOperator tests for class member order.
-
-Verifies that class computed keys are visited before method bodies, field initializers, and class static blocks during nullish coalescing transpilation.
-
-PiperOrigin-RevId: 1048220616
-
-**File**: `test/com/google/javascript/jscomp/RewriteNullishCoalesceOperatorTest.java` (modified, +65/-0)
+**File**: `test/com/google/javascript/jscomp/J2clClinitPrunerPassTest.java` (modified, +93/-2)
 ```diff
-@@ -86,4 +86,69 @@ public void chain() {
- ? NULLISH_TMP$1 : c;
- """));
+@@ -15,7 +15,13 @@
+  */
+ package com.google.javascript.jscomp;
+ 
++import static com.google.javascript.rhino.testing.NodeSubject.assertNode;
++
+ import com.google.common.collect.ImmutableList;
++import com.google.common.collect.Iterables;
++import com.google.javascript.jscomp.testing.CodeSubTree;
++import com.google.javascript.rhino.Node;
++import java.util.function.Consumer;
+ import org.junit.Before;
+ import org.junit.Ignore;
+ import org.junit.Test;
+@@ -25,10 +31,17 @@
+ @RunWith(JUnit4.class)
+ public class J2clClinitPrunerPassTest extends CompilerTestCase {
+ 
++  private Consumer<Compiler> prePass = compiler -> {};
++
+   @Override
+   protected CompilerPass getProcessor(Compiler compiler) {
+-    return new J2clClinitPrunerPass(
+-        compiler, compiler.getChangeTracker().getChangedScopeNodesForPass("J2clClinitPrunerPass"));
++    return (externs, root) -> {
++      prePass.accept(compiler);
++      new J2clClinitPrunerPass(
++              compiler,
++              compiler.getChangeTracker().getChangedScopeNodesForPass("J2clClinitPrunerPass"))
++          .process(externs, root);
++    };
+   }
+ 
+   @Override
+@@ -43,6 +56,7 @@ protected Compiler createCompiler() {
+   public void setUp() throws Exception {
+     super.setUp();
+ 
++    prePass = compiler -> {};
+     enableNormalize();
+     // TODO(bradfordcsmith): Stop normalizing the expected output or document why it is necessary.
+     enableNormalizeExpectedOutput();
+@@ -772,4 +786,81 @@ class someClass {
+         }
+         """);
    }
 +
 +  @Test
-+  public void classComputedKeyVisitedBeforeMethodBody() {
++  public void testFoldClinit_doesNotLeakOriginalNameAcrossCallSites() {
++    prePass =
++        compiler ->
++            findClinitCall(compiler, "callerWithOriginalName", "someChildClass.$clinit")
++                .setOriginalName("f_logger");
++
 +    test(
-+        srcs(
-+            """
-+            /** @unrestricted */
-+            class A {
-+              m(a, b) {
-+                return a ?? b;
-+              }
-+              [c ?? d](x, y) {
-+                return x ?? y;
-+              }
-+            }
-+            """),
-+        expected(
-+            """
-+            let NULLISH_TMP$0;
-+            class A {
-+              m(a, b) {
-+                let NULLISH_TMP$1;
-+                return (NULLISH_TMP$1 = a) != null ? NULLISH_TMP$1 : b;
-+              }
-+              [(NULLISH_TMP$0 = c) != null ? NULLISH_TMP$0 : d](x, y) {
-+                let NULLISH_TMP$2;
-+                return (NULLISH_TMP$2 = x) != null ? NULLISH_TMP$2 : y;
-+              }
-+            }
-+            """));
++        """
++        var someClass = {};
++        someClass.$clinit = function() {
++          someClass.$clinit = function() {};
++          somefn();
++        };
++        var someChildClass = {};
++        someChildClass.$clinit = function() {
++          someChildClass.$clinit = function() {};
++          someClass.$clinit();
++        };
++        function callerBefore1() { someChildClass.$clinit(); }
++        function callerBefore2() { someChildClass.$clinit(); }
++        function callerBefore3() { someChildClass.$clinit(); }
++        function callerBefore4() { someChildClass.$clinit(); }
++        function callerWithOriginalName() { someChildClass.$clinit(); }
++        function callerAfter1() { someChildClass.$clinit(); }
++        function callerAfter2() { someChildClass.$clinit(); }
++        function callerAfter3() { someChildClass.$clinit(); }
++        function callerAfter4() { someChildClass.$clinit(); }
++        """,
++        """
++        var someClass = {};
++        someClass.$clinit = function() {
++          someClass.$clinit = function() {};
++          somefn();
++        };
++        var someChildClass = {};
++        someChildClass.$clinit = function() {
++          someClass.$clinit();
++        };
++        function callerBefore1() { someClass.$clinit(); }
++        function callerBefore2() { someClass.$clinit(); }
++        function callerBefore3() { someClass.$clinit(); }
++        function callerBefore4() { someClass.$clinit(); }
++        function callerWithOriginalName() { someClass.$clinit(); }
++        function callerAfter1() { someClass.$clinit(); }
++        function callerAfter2() { someClass.$clinit(); }
++        function callerAfter3() { someClass.$clinit(); }
++        function callerAfter4() { someClass.$clinit(); }
++        """);
++
++    Compiler lastCompiler = getLastCompiler();
++    assertNode(findClinitCall(lastCompiler, "callerWithOriginalName", "someClass.$clinit"))
++        .hasOriginalName("f_logger");
++    for (String caller :
++        ImmutableList.of(
++            "callerBefore1",
++            "callerBefore2",
++            "callerBefore3",
++            "callerBefore4",
++            "callerAfter1",
++            "callerAfter2",
++            "callerAfter3",
++            "callerAfter4")) {
++      assertNode(findClinitCall(lastCompiler, caller, "someClass.$clinit"))
++          .hasOriginalNameThat()
++          .isNull();
++    }
 +  }
 +
-+  @Test
-+  public void classComputedFieldAndStaticBlockOrdering() {
-+    test(
-+        srcs(
-+            """
-+            /** @unrestricted */
-+            class B {
-+              f = a ?? b;
-+              static {
-+                p ?? q;
-+              }
-+              [c ?? d] = e ?? g;
-+              [h ?? i];
-+            }
-+            """),
-+        expected(
-+            """
-+            let NULLISH_TMP$0;
-+            let NULLISH_TMP$1;
-+            let NULLISH_TMP$2;
-+            let NULLISH_TMP$4;
-+            class B {
-+              f = (NULLISH_TMP$2 = a) != null ? NULLISH_TMP$2 : b;
-+              static {
-+                let NULLISH_TMP$3;
-+                (NULLISH_TMP$3 = p) != null ? NULLISH_TMP$3 : q;
-+              }
-+              [(NULLISH_TMP$0 = c) != null ? NULLISH_TMP$0 : d] =
-+                  (NULLISH_TMP$4 = e) != null ? NULLISH_TMP$4 : g;
-+              [(NULLISH_TMP$1 = h) != null ? NULLISH_TMP$1 : i];
-+            }
-+            """));
++  private static Node findClinitCall(Compiler compiler, String functionName, String clinitQName) {
++    Node callee =
++        Iterables.getOnlyElement(
++            CodeSubTree.findFunctionDefinition(compiler, functionName)
++                .findMatchingQNameReferences(clinitQName));
++    return callee.getParent();
 +  }
  }
 ```
@@ -2835,85 +3041,61 @@ PiperOrigin-RevId: 1048220616
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.
+## X. Key BuiltinTypeInterner templatized cache on base TemplateTypeMap.
 
 **RULE**:
-When implementing operations in `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/com/google/javascript/rhino/jstype/BuiltinTypeInterner.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec0a09ad`: Pin ReplaceIdGenerators unnamed-generator and template-literal bugs.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6def78e3`: Key BuiltinTypeInterner templatized cache on base TemplateTypeMap.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/com/google/javascript/jscomp/ReplaceIdGeneratorsTest.java`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/com/google/javascript/rhino/jstype/BuiltinTypeInterner.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-import static org.junit.Assert.assertThrows;
-  @Test
-  public void testUnnamedIdGeneratorOnClassMethod() {
-    // TODO(b/597783757): An @idGenerator on a class method should not register a null-key
-    // generator or rewrite unrelated non-qualified-name calls.
-    testMap(
-        """
-        class C {
-          /** @idGenerator */
-          makeId() {}
-        }
-        a[0]('foo');
-        """,
-        """
-        class C {
-          /** @idGenerator */
-          makeId() {}
-        }
-        'a';
-        """,
-        """
-        [null]
+          this.internedUnions.putIfAbsent(new IdentityKey(exactAlts), nativeUnion);
+    // Include baseType's immutable TemplateTypeMap identity in the cache key so in-place
+    // supertype template merges (JSType.mergeSupertypeTemplateTypes during an OPEN epoch) cannot
+    // return stale pre-merge TemplatizedType instances.
+    TemplateTypeMap baseTemplateTypeMap = baseType.getTemplateTypeMap();
+    this.scratchLookupKey.setLookup(baseType, baseTemplateTypeMap, this.scratchTypes, count);
+      this.internedTemplatized.put(
+          new IdentityKey(baseType, baseTemplateTypeMap, exactArgs), created);
+    this.scratchLookupKey.setLookup(this.scratchTypes, count);
+        this.scratchLookupKey.setLookup(this.scratchTypes, builtCount);
+                new IdentityKey(Arrays.copyOf(this.scratchTypes, builtCount)), builtUnion);
+    this.internedUnions.put(new IdentityKey(orderedInputs), built);
+    @Nullable TemplateTypeMap baseTemplateTypeMap;
+      this.baseTemplateTypeMap = null;
+    IdentityKey(@Nullable JSType[] exactTypes) {
+      this(/* baseType= */ null, /* baseTemplateTypeMap= */ null, exactTypes);
+    }
 
-        a:testcode:5:5
-        """);
-  }
-
-  @Test
-  public void testUnnamedIdGeneratorOnObjectLitProperty() {
-    // TODO(b/597783757): An @idGenerator on an object literal property should not register a
-    // null-key generator or rewrite unrelated non-qualified-name calls.
-    testMap(
-        """
-        const obj = {
-          /** @idGenerator */
-          makeId: function() {}
-        };
-        a[0]('foo');
-        """,
-        """
-        const obj = {
-          /** @idGenerator */
-          makeId: function() {}
-        };
-        'a';
-        """,
-        """
-        [null]
-
-        a:testcode:5:5
-        """);
-  }
-
-  @Test
-  public vo
+    IdentityKey(
+        @Nullable ObjectType baseType,
+        @Null
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          this.internedUnions.putIfAbsent(new IdentityKey(/* baseType= */ null, exactAlts), nativeUnion);
+    this.scratchLookupKey.setLookup(baseType, this.scratchTypes, count);
+      this.internedTemplatized.put(new IdentityKey(baseType, exactArgs), created);
+    this.scratchLookupKey.setLookup(/* baseType= */ null, this.scratchTypes, count);
+        this.scratchLookupKey.setLookup(/* baseType= */ null, this.scratchTypes, builtCount);
+                new IdentityKey(/* baseType= */ null, Arrays.copyOf(this.scratchTypes, builtCount)),
+                builtUnion);
+    this.internedUnions.put(new IdentityKey(/* baseType= */ null, orderedInputs), built);
+    IdentityKey(@Nullable ObjectType baseType, @Nullable JSType[] exactTypes) {
+      this.hash = computeHash(baseType, exactTypes, exactTypes.length);
+    voi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec0a09ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6def78e3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

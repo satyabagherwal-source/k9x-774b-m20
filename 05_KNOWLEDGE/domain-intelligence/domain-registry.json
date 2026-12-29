@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T17:36:29.277Z",
+  "last_updated": "2026-12-29T17:54:48.928Z",
   "total_records": 4995,
   "domains": {
     "A": {
@@ -27316,8 +27316,8 @@
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "repository": "SeaQL/sea-orm",
-      "content_hash": "78399eedb8ceeb63d590f6384b6fd3fbd3c20654f354f3025406b87ddc102a0a",
-      "created_at": "2026-12-28T04:34:14.554Z"
+      "content_hash": "d2bb107f43483c5ffdfb3d2ec51a38532b874e4c465d8d69b1e5d2f5a5f8fb4b",
+      "created_at": "2026-12-29T17:54:37.819Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants",
@@ -27325,8 +27325,8 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-learnings-architecture-intelligence-seaql-sea-orm-learnings-core-i.md",
       "repository": "seaql-sea-orm-learnings",
-      "content_hash": "9ea1aeb3524922a98ca9fa7c5d23b33d5ef5a7f5b5546d83bffd88af5329096d",
-      "created_at": "2026-12-28T04:34:23.358Z"
+      "content_hash": "9f80416fd614d293cedadd7eb60aff5cff98f3e6ffcd26dcd7d71faeeaf2ed97",
+      "created_at": "2026-12-29T17:54:48.928Z"
     },
     "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants",
@@ -27853,8 +27853,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "9ed30bb5b4b954fe9231d8c6fa78bf073822f2528e3da51e5ec8d69b92360768",
-      "created_at": "2026-12-22T18:05:20.662Z"
+      "content_hash": "35f564d92cfe3cd9023d2bd399eb729ffc8ba8000b2fd6c9a912119d2e043c09",
+      "created_at": "2026-12-29T17:54:29.689Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -27880,8 +27880,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "5676e488a4c43fea8497d86aabea6b93f4988ba6e8e3f636594bf87f9a3c666b",
-      "created_at": "2026-12-22T18:05:34.168Z"
+      "content_hash": "5dcfea96921b64eacd34a569ed19b75e1d1972796ff2cf873ddf02491364e95d",
+      "created_at": "2026-12-29T17:54:46.046Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -28488,8 +28488,8 @@
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "repository": "google/closure-compiler",
-      "content_hash": "5a2f44d743cf7b7d31dc97ef90788705bd553f8457af8bbd85199b0e3b4e6747",
-      "created_at": "2026-12-21T16:11:43.943Z"
+      "content_hash": "5a3563a60126fea092da7a32d7b516a30684cef1df3cd9016b4e52bcea730cca",
+      "created_at": "2026-12-29T17:54:28.546Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar",
@@ -28497,8 +28497,8 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-learnings-technical-construction-intelligence-google-clo.md",
       "repository": "google-closure-compiler-learnings",
-      "content_hash": "a9b07c91c6a31e6268835df76dcc59b6d36a32d9a3ee8d6e748887d591b11718",
-      "created_at": "2026-12-21T16:12:02.215Z"
+      "content_hash": "ccf145be2e34f748a0bd29beccf01d7fc053f4910e7548ed5ea91f4690d5e6a3",
+      "created_at": "2026-12-29T17:54:43.767Z"
     },
     "DOM-H-7AD63040": {
       "record_id": "DOM-H-7AD63040",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T17:36:28.653Z",
+  "last_updated": "2026-12-29T17:54:48.526Z",
   "directives": [
     {
       "id": "CD-001",
@@ -203422,6 +203422,68 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-28BD4A-add-arc-dataset-for-puzzle-a87f7484.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-A8YX",
+      "directive_title": "Key BuiltinTypeInterner templatized cache on base TemplateTypeMap.",
+      "source_repo": "google-closure-compiler-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A8YX-key-builtintypeinterner-templatized-cache-on-base-templatetypemap.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9Y4R",
+      "directive_title": "递增构建号至 Build 194",
+      "source_repo": "wzh4869/AppPorts",
+      "source_commit": "0a9497f5",
+      "staged_file": "11_INBOX/candidate-directives/CD-9Y4R-build-194.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ACZX",
+      "directive_title": "Declare table-level indexes on entities with `#[sea_orm(index(..))]`",
+      "source_repo": "seaql-sea-orm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ACZX-declare-table-level-indexes-on-entities-with-sea_orm-index.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6DAFA2",
+      "directive_title": "Key BuiltinTypeInterner templatized cache on base TemplateTypeMap.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-closure-compiler",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6DAFA2-key-builtintypeinterner-templatized-cach.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-AASV",
+      "directive_title": "build): 递增构建号至 Build 194",
+      "source_repo": "wzh4869-appports-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AASV-build-build-194.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-47A32B",
+      "directive_title": "Declare table-level indexes on entities with `#[sea_orm(index(..))]`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seaql-sea-orm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-47A32B-declare-table-level-indexes-on-entities-.md",
       "staged_date": "2026-12-29"
     }
   ]

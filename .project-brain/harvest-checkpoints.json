@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T17:36:14.061Z",
+  "last_updated": "2026-12-29T17:54:37.105Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
-      "verified_at": "2026-12-28T04:34:13.659Z",
+      "content_hash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
+      "verified_at": "2026-12-29T17:54:37.104Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T04:34:13.659Z"
+      "last_updated": "2026-12-29T17:54:37.104Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "6bb4b128d97b9d82d5b9652debbc9b2ac4091ca931ff75fa26aaafc6346cbf3d",
-      "verified_at": "2026-12-22T18:05:19.730Z",
+      "content_hash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
+      "verified_at": "2026-12-29T17:54:28.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:05:19.730Z"
+      "last_updated": "2026-12-29T17:54:28.772Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -14946,14 +14946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-closure-compiler",
-      "content_hash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
-      "verified_at": "2026-12-21T16:11:43.144Z",
+      "content_hash": "005c233c93085acf57b76ae85dd5a1e4cdcbe4811287be7bc1d06f19f8e61a00",
+      "verified_at": "2026-12-29T17:54:27.661Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:11:43.144Z"
+      "last_updated": "2026-12-29T17:54:27.661Z"
     },
     "Shpigford/chops": {
       "repository": "Shpigford/chops",

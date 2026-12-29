@@ -22645,3 +22645,6 @@ Every entry in this ledger must capture:
 | `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `cd349a2e` | Multi-dimensional audit evidence | 2026-12-29T17:36:01.593Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `7f061536` | Multi-dimensional audit evidence | 2026-12-29T17:36:08.984Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5aef551f` | Multi-dimensional audit evidence | 2026-12-29T17:36:14.046Z |
+| `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `e1d7ec89` | Multi-dimensional audit evidence | 2026-12-29T17:54:27.651Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `0a9497f5` | Multi-dimensional audit evidence | 2026-12-29T17:54:28.763Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `4d5bc59a` | Multi-dimensional audit evidence | 2026-12-29T17:54:37.095Z |

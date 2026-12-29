@@ -22612,3 +22612,6 @@
 | `CYCLE-20261229-M7G1` | `2026-12-29T17:36:01.585Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16457` | Yes (`e315094a...`) |
 | `CYCLE-20261229-MD5C` | `2026-12-29T17:36:08.976Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16458` | Yes (`bd354c68...`) |
 | `CYCLE-20261229-MH1Y` | `2026-12-29T17:36:14.038Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16459` | Yes (`d9783b43...`) |
+| `CYCLE-20261229-9WVY` | `2026-12-29T17:54:27.646Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16460` | Yes (`005c233c...`) |
+| `CYCLE-20261229-9XQU` | `2026-12-29T17:54:28.758Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16461` | Yes (`083e85fe...`) |
+| `CYCLE-20261229-A46A` | `2026-12-29T17:54:37.090Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16462` | Yes (`8fe02d3a...`) |

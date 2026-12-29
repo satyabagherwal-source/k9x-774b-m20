@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "677df56f",
+    "sourceVersion": "4d5bc59a",
     "license": "Apache-2.0",
-    "contentHash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
-    "lastHarvestedAt": "2026-12-28T04:34:13.648Z",
+    "contentHash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
+    "lastHarvestedAt": "2026-12-29T17:54:37.095Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "5b953b76",
+    "sourceVersion": "0a9497f5",
     "license": "GPL-3.0",
-    "contentHash": "6bb4b128d97b9d82d5b9652debbc9b2ac4091ca931ff75fa26aaafc6346cbf3d",
-    "lastHarvestedAt": "2026-12-22T18:05:19.720Z",
+    "contentHash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
+    "lastHarvestedAt": "2026-12-29T17:54:28.763Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -9933,10 +9933,10 @@
     "repository": "google/closure-compiler",
     "platform": "github",
     "sourceUrl": "https://github.com/google/closure-compiler",
-    "sourceVersion": "efbda664",
+    "sourceVersion": "e1d7ec89",
     "license": "Apache-2.0",
-    "contentHash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
-    "lastHarvestedAt": "2026-12-21T16:11:43.132Z",
+    "contentHash": "005c233c93085acf57b76ae85dd5a1e4cdcbe4811287be7bc1d06f19f8e61a00",
+    "lastHarvestedAt": "2026-12-29T17:54:27.651Z",
     "learningId": "learn-github-google-closure-compiler"
   },
   "shpigford-chops": {

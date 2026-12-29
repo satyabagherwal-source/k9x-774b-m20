@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source**: github ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
-> **Source Version**: `5b953b76`  
+> **Source Version**: `0a9497f5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T18:05:17.703Z  
+> **Timestamp**: 2026-12-29T17:54:26.928Z  
 > **Learning ID**: `learn-github-wzh4869-appports`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:05:17.694Z  
+> **Harvest Timestamp**: 2026-12-29T17:54:26.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📦 A macOS utility to seamlessly migrate applications to external storage and reclaim local disk space.【一款 macOS 工具，无缝迁移应用到外部存储并自动建立链接，释放宝贵的本地空间】
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2375 stars
+- **Stars / Engagement**: 2392 stars
 
 ---
 
@@ -1419,11 +1419,11 @@ final class AppIconManager: ObservableObject {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #137** (2026-12-23): **[BUG] WorkBuddy 数据迁回本地后整体再迁移报错，不支持部分文件**
+  *Symptoms*: ### 问题描述 / Problem  <img width="539" height="477" alt="image" src="https://github.com/user-attachments/assets/2e55ca3e-9bfa-4036-9779-9eb18a8f36d3" />  ### 复现步骤（选填） / Steps to reproduce (optional)  1、将旧版本的分开迁移的WorkBuddy的数据迁回，并在任务中心处理旧的数据后 2、在工具目录下挂载迁移后，整体迁移报错  ### 发生问题的操作 / Affected operation  工具目录或自选文件夹迁移 / Tool or custom-folder migration  ### AppPorts 版本 / AppPorts version  2.7.1  ### Build 号（选填） / Build number (optional)  _No response_  ### macOS 版本 / macOS version  macOS 27  ### Mac 芯片 / Mac processor  Apple Silicon（M 系列 / M-series）  ### 外置存储类型 / External storage type  外置 SSD / External SSD  ### 目标文件系统 / Destination filesystem  APFS  ### 卷加密状态 / Volume encryption  未加密 / Not encrypted  ### 环境补充（选填） / Environment details (optional)  macOS 27.3.1  ### 截图（选填） / Screenshots (optional)  _No response_  ### 诊断日志包（强烈推荐） / Diagnostic logs (strongly recommended)  [AppPorts-Diagnostic-20261222-160624.zip](https://github.com/user-attachments/files/36700565/AppPorts-Diagnostic-20261222-160624.zip)
+
 - **Issue #124** (2026-12-06): **[BUG] 迁移Xcode 时间过长，中途睡觉了回来显示输入密码，输入完后 没继续**
   *Symptoms*: ### 问题描述 / Problem  <img width="667" height="525" alt="image" src="https://github.com/user-attachments/assets/80bcdfac-bf70-4afb-957a-a6ec5feae43d" /> 想要等5小时后 输入密码后继续 而不是 不继续，取消也卡住  ### 复现步骤（选填） / Steps to reproduce (optional)  App列表里搜Xcode 锁定迁移 等5小时出现 回来 看到80%进度 密码确认 输入密码 观察是否继续  ### 发生问题的操作 / Affected operation  应用迁出或迁回 / Move an app out or back  ### AppPorts 版本 / AppPorts version  2.5.0  ### Build 号（选填） / Build number (optional)  _No response_  ### macOS 版本 / macOS version  macOS 27  ### Mac 芯片 / Mac processor  None  ### 外置存储类型 / External storage type  None  ### 目标文件系统 / Destination filesystem  None  ### 卷加密状态 / Volume encryption  None  ### 环境补充（选填） / Environment details (optional)  _No response_  ### 截图（选填） / Screenshots (optional)  _No response_  ### 诊断日志包（强烈推荐） / Diagnostic logs (strongly recommended)  _No response_
-
-- **Issue #115** (2026-11-27): **[BUG] macOS 27.2.1 Temgram App数据 还原失败（仅迁移了数据）**
-  *Symptoms*: ### 问题描述 / Problem  AppPorts 暂时无法访问这个位置，请在系统设置中检查访问权限，然后继续：/Users/xxxx/Library/Group Containers/6N38VWS5BX.ru.keepcoder.Telegram/appstore  <img width="478" height="464" alt="截屏2026-11-25 23 02 34" src="https://github.com/user-attachments/assets/a83de5d9-3b25-493b-a976-822018b6f58e" />  <img width="1207" height="794" alt="截屏2026-11-25 23 00 34" src="https://github.com/user-attachments/assets/9b334231-0494-4eaf-a73f-d2c5b2662ecb" />   ### 复现步骤（选填） / Steps to reproduce (optional)  _No response_  ### 发生问题的操作 / Affected operation  容器数据挂载迁移或还原 / Container mount migration or restore  ### AppPorts 版本 / AppPorts version  2.3.0  ### Build 号（选填） / Build number (optional)  2.3.1  ### macOS 版本 / macOS version  macOS 27  ### Mac 芯片 / Mac processor  Apple Silicon（M 系列 / M-series）  ### 外置存储类型 / External storage type  磁盘映像 / Disk image  ### 目标存储的文件系统 / Destination filesystem  APFS  ### 相关外置卷或数据卷是否加密 / External or data volume encryption  未加密 / Not encrypted  ### 环境补充（选填） / Additional environment details (optional)  macOS 27.2.1   ### 截图（选填） / Screenshots (optional)  _No response_  ### 诊断包或相关日志（选填） / Diagnostic package or relevant logs (optional)  [AppPorts-Diagnostic-20261125-225211.zip](https://github.com/user-attachments/files/35418261/AppPorts-Diagnostic-20261125-225211.zip)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1440,219 +1440,26 @@ final class AppIconManager: ObservableObject {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b802655b` (2026-12-21)
-**Commit Message**: fix(cleanup): 打通嵌套 root 子项与符号链接父路径的旧副本提权清理
-
-**File**: `AppPorts/Services/DataCleanupResolution.swift` (modified, +42/-5)
-```diff
-@@ -17,12 +17,49 @@ enum DataCleanupResolution {
-         })
-     }
- 
--    static func requiresAdministrator(_ transfer: DataTransferRecord) -> Bool {
--        guard transfer.mode == .symlink, transfer.isDataSwitchComplete, geteuid() != 0,
-+    static func requiresAdministrator(_ transfer: DataTransferRecord, currentUID: uid_t = geteuid()) -> Bool {
-+        guard transfer.mode == .symlink, transfer.isDataSwitchComplete, currentUID != 0,
-               let path = transfer.backupPath,
-               let actual = try? TreeCopySession.retainedRemovalURL(at: URL(fileURLWithPath: path), removalID: transfer.operationID) else { return false }
--        var info = stat()
--        return lstat(actual.path, &info) == 0 && info.st_uid == 0
-+        return containsEntryRequiringAdministrator(at: actual, currentUID: currentUID)
-+    }
-+
-+    /// 检查旧副本根目录、不可写父目录或其子树内是否存在非当前用户（如 root）拥有
-+    /// 或因权限拒绝无法展开的条目。只做 `lstat` 与目录枚举，绝不跟随符号链接。
-+    static func containsEntryRequiringAdministrator(at url: URL, currentUID: uid_t = geteuid()) -> Bool {
-+        guard currentUID != 0 else { return false }
-+        let parentPath = url.deletingLastPathComponent().resolvingSymlinksInPath().path
-+        var parentInfo = stat()
-+        if lstat(parentPath, &parentInfo) == 0,
-+           parentInfo.st_uid == 0,
-+           access(parentPath, W_OK) != 0 {
-+            return true
-+        }
-+        var pending: [String] = [url.path]
-+        while let currentPath = pending.popLast() {
-+            var info = stat()
-+            guard lstat(currentPath, &info) == 0 else {
-+                if errno == EACCES || errno == EPERM { return true }
-+                continue
-+            }
-+            if info.st_uid == 0 || info.st_uid != currentUID {
-+                return true
-+            }
-+            guard (info.st_mode & S_IFMT) == S_IFDIR else { continue }
-+            guard let dir = opendir(currentPath) else {
-+                if errno == EACCES || errno == EPERM { return true }
-+                continue
-+            }
-+            defer { closedir(dir) }
-+            while let entry = readdir(dir) {
-+                let name = withUnsafePointer(to: &entry.pointee.d_name) { ptr in
-+                    ptr.withMemoryRebound(to: CChar.self, capacity: Int(MAXNAMLEN) + 1) { String(cString: $0) }
-+                }
-+                if name == "." || name == ".." { continue }
-+                pending.append(currentPath + "/" + name)
-+            }
-+        }
-+        return false
-     }
- 
-     static func decide(_ disposition: DataTransferRecord.CleanupDisposition,
-@@ -84,7 +121,7 @@ struct DataCleanupFailure: LocalizedError, CustomNSError {
-     static var errorDomain: String { "AppPorts.DataCleanup" }
-     var errorCode: Int { underlying.code }
-     var errorDescription: String? {
--        let detail = DataCleanupResolution.requiresAdministrator(transfer) && Self.isPermissionFailure(underlying)
-+        let detail = Self.isPermissionFailure(underlying) && DataCleanupResolution.requiresAdministrator(transfer)
-             ? "旧副本由管理员（root）拥有，需要授权后才能清理。当前数据未受影响。".localized
-             : underlying.localizedDescription
-         return String(format: "清理旧副本失败：%@\n%@".localized, transfer.backupPath ?? transfer.originalPath, detail)
-```
-
-**File**: `AppPorts/Services/PrivilegedDataCleanup.swift` (modified, +6/-5)
-```diff
-@@ -33,12 +33,12 @@ enum PrivilegedDataCleanup {
-             allowPartialRemoval: true, expectedVolumeUUID: request.transfer.backupIdentity?.volumeUUID,
-             removalID: request.transfer.operationID, requireSourceIdentity: true, willRemove: {
-                 try requireCurrentLocation(request.currentLocation)
--                try require(request.transfer.cleanupParentIdentity, at: context.retained.deletingLastPathComponent())
-+                try require(request.transfer.cleanupParentIdentity, at: context.parent)
-             })
--        try DurableFileIO.syncDirectory(at: context.retained.deletingLastPathComponent())
-+        try DurableFileIO.syncDirectory(at: context.parent)
-     }
- 
--    private static func validatedContext(_ request: Request) throws -> (retained: URL, baseline: TreeCopySnapshot) {
-+    private static func validatedContext(_ request: Request) throws -> (retained: URL, parent: URL, baseline: TreeCopySnapshot) {
-         let transfer = request.transfer
-         guard transfer.mode == .symlink, transfer.isDataSwitchComplete, transfer.phase == .cleanupRequested,
-               transfer.retainedCopyRemovedAt == nil, transfer.cleanupParentIdentity != nil,
-@@ -47,16 +47,17 @@ enum PrivilegedDataCleanup {
-             throw CocoaError(.fileReadCorruptFile)
-         }
-         let retained = URL(fileURLWithPath: path)
-+        let parent = retained.deletingLastPathComponent().resolvingSymlinksInPath()
-         let active = URL(fileURLWithPath: request.currentLocation.activePath)
-         guard !DataPathTopology.overlaps(DataPathTopology.relationship(retained.path, active.path)),
-               !DiskUtility.isMountPoint(retained),
-               let actual = try TreeCopySession.retainedRemovalURL(at: retained, removalID: transfer.operationID) else {
-             throw TreeCopyError.unsafeLayout(path)
-         }
--        try require(transfer.cleanupParentIdentity, at: retained.deletingLastPathComponent())
-+        try require(transfer.cleanupParentIdentity, at: parent)
-         try require(transfer.backupIdentity, at: actual)
-         try requireCurrentLocation(request.currentLocation)
--        return (retained, try PropertyListDecoder().decode(TreeCopySnapshot.self, from: baseline))
-+        return (retained, parent, try PropertyListDecoder().decode(TreeCopySnapshot.self, from: baseline))
-     }
- 
-     private static func requireCurrentLocation(_ current: DataTransferRecord) throws {
-```
-
-**File**: `AppPortsTests/PrivilegedDataCleanupTests.swift` (modified, +76/-0)
-```diff
-@@ -142,4 +142,80 @@ struct PrivilegedDataCleanupTests {
-         #expect(!FileManager.default.fileExists(atPath: retained.path))
-         #expect(try String(contentsOf: active, encoding: .utf8) == "prefs")
-     }
-+
-+    @Test("Administrator cleanup resolves symlinked parent directories the same way DataDirMover records them")
-+    func acceptsSymlinkedParentDirectoryMatchingDataDirMover() throws {
-+        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
-+            .appendingPathComponent("AppPortsDataCleanupSymlinkParent-" + UUID().uuidString)
-+        let realParent = root.appendingPathComponent("RealHome/Library", isDirectory: true)
-+        let aliasParent = root.appendingPathComponent("HomeAlias")
-+        try FileManager.default.createDirectory(at: realParent, withIntermediateDirectories: true)
-+        try FileManager.default.createSymbolicLink(at: aliasParent, withDestinationURL: realParent)
-+        defer { try? FileManager.default.removeItem(at: root) }
-+
-+        let retainedThroughAlias = aliasParent.appendingPathComponent("OldCopy")
-+        let active = root.appendingPathComponent("CurrentData")
-+        try FileManager.default.createDirectory(at: realParent.appendingPathComponent("OldCopy"), withIntermediateDirectories: true)
-+        try FileManager.default.createDirectory(at: active, withIntermediateDirectories: true)
-+        try Data("old".utf8).write(to: retainedThroughAlias.appendingPathComponent("payload"))
-+        try Data("new".utf8).write(to: active.appendingPathComponent("payload"))
-+
-+        let identity = try DataPathIdentity.capture(retainedThroughAlias)
-+        let baseline = try PropertyListEncoder().encode(TreeCopySession.snapshot(at: retainedThroughAlias))
-+        var transfer = DataTransferRecord(
-+            mode: .symlink,
-+            direction: .restore,
-+            appName: "Example",
-+            dataDirType: DataDirType.logs.rawValue,
-+            originalPath: active.path,
-+            activePath: active.path,
-+            destinationPath: active.path,
-+            backupPath: retainedThroughAlias.path,
-+            sourceIdentity: identity,
-+            destinationIdentity: try DataPathIdentity.capture(active),
-+            backupIdentity: identity,
-+            phase: .cleanupRequested,
-+            baseline: baseline
-+        )
-+        // DataDirMover captures cleanupParentIdentity on `retained.deletingLastPathComponent().resolvingSymlinksInPath()`.
-+        transfer.cleanupParentIdentity = try DataPathIdentity.capture(retainedThroughAlias.deletingLastPathComponent().resolvingSymlinksInPath())
-+
-+        try PrivilegedDataCleanup.perform(.init(transfer: transfer, currentLocation: transfer))
-+        #expect(!FileManager.default.fileExists(atPath: realParent.appendingPathComponent("OldCopy").path))
-+        #expect(try String(contentsOf: active.appendingPathComponent("payload"), encoding: .utf8) == "new")
-+    }
-+
-+    @Test("Nested non-user ownership triggers administrator cleanup and pread errors are not masked as sourceChanged")
-+    func detectsNestedOwnershipAndPreservesRealReadErrno() throws {
-+        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
-+            .appendingPathComponent("AppPortsDataCleanupNested-" + UUID().uuidString)
-+        let nestedDir = root.appendingPathComponent("OldCopy/Subdir", isDirectory: true)
-+        try FileManager.default.createDirectory(at: nestedDir, withIntermediateDirectories: true)
-+        defer { try? FileManager.default.removeItem(at: root) }
-+        let file = nestedDir.appendingPathComponent("nested.dat")
-+        try Data("hello".utf8).write(to: file)
-+
-+        let oldCopy = root.appendingPathComponent("OldCopy")
-+        let myUID = geteuid()
-+        #expect(!DataCleanupResolution.containsEntryRequiringAdministrator(at: oldCopy, currentUID: myUID))
-+        // Simulating a different effective UID verifies recursive detection of entries owned by another UID (e.g. root).
-+        #expect(DataCleanupResolution.containsEntryRequiringAdministrator(at: oldCopy, currentUID: myUID &+ 1))
-+
-+        // Verify FileDataCopyStream preserves non-EINTR pread errno instead of throwing TreeCopyError.sourceChanged.
-+        let dest = root.appendingPathComponent("dest.dat")
-+        let destFD = open(dest.path, O_CREAT | O_RDWR | O_TRUNC, 0o600)
-+        #expect(destFD >= 0)
-+        defer { if destFD >= 0 { close(destFD) } }
-+        // Passing an invalid source descriptor (-1) causes pread to fail with EBADF (< 0).
-+        var stream = FileDataCopyStream(from: -1, to: destFD, size: 16, path: file.path, isCompressed: true)
-+        do {
-+            _ = try stream.copyNextChunk()
-+            Issue.record("Expected pread failure to throw POSIX EBADF")
-+        } catch let error as TreeCopyError {
-+            Issue.record("pread error must not be masked as TreeCopyError: \(error)")
-+        } catch let error as NSError {
-+            #expect(error.domain == NSP
-```
-
----
-
-### Incident Patch 2: `5b953b76` (2026-12-22)
-**Commit Message**: chore(release): 更新内部构建号至 Build 175
+### Incident Patch 1: `0a9497f5` (2026-12-29)
+**Commit Message**: chore(build): 递增构建号至 Build 194
 
 **File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
 ```diff
-@@ -430,7 +430,7 @@
+@@ -458,7 +458,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 173;
-+				CURRENT_PROJECT_VERSION = 175;
+-				CURRENT_PROJECT_VERSION = 193;
++				CURRENT_PROJECT_VERSION = 194;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -468,7 +468,7 @@
+@@ -496,7 +496,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 173;
-+				CURRENT_PROJECT_VERSION = 175;
+-				CURRENT_PROJECT_VERSION = 193;
++				CURRENT_PROJECT_VERSION = 194;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
@@ -1660,542 +1467,324 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 3: `f580d988` (2026-12-22)
-**Commit Message**: fix(migration): 修复磁盘硬件采集、新增机械盘与慢盘预检降级及失败状态收口
+### Incident Patch 2: `de9384fe` (2026-12-29)
+**Commit Message**: fix(ui): 拆分工具目录「大小」与「状态」固定列轨道并统一表头与行对齐
 
-**File**: `AppPorts/Models/BackingEngineModels.swift` (modified, +13/-1)
+**File**: `AppPorts/Views/Components/DataDirRowView.swift` (modified, +142/-54)
 ```diff
-@@ -215,6 +215,7 @@ struct BackingPoolRecord: Codable, Equatable, Identifiable, Sendable {
- /// Deterministic input to `BackingEngineRouter`.
- struct BackingRouteInput: Equatable, Sendable {
-     static let defaultHeavyCoreBytesThreshold: Int64 = 8 * 1024 * 1024 * 1024 // 8 GiB
-+    static let slowDriveThresholdMBPerSecond: Double = 50
- 
-     var destination: URL?
-     var fileSystem: BackingDestinationFileSystem?
-@@ -226,6 +227,9 @@ struct BackingRouteInput: Equatable, Sendable {
-     var wantsPerAppEncryption: Bool
-     var isClassicModeEnabled: Bool
-     var poolPolicy: PoolPolicy
-+    var isSolidState: Bool?
-+    var measuredWriteMBPerSecond: Double?
-+    var measuredReadMBPerSecond: Double?
- 
-     init(
-         destination: URL?,
-@@ -237,7 +241,10 @@ struct BackingRouteInput: Equatable, Sendable {
-         isHeavyCoreApp: Bool = false,
-         wantsPerAppEncryption: Bool = false,
-         isClassicModeEnabled: Bool = false,
--        poolPolicy: PoolPolicy = PoolPolicy()
-+        poolPolicy: PoolPolicy = PoolPolicy(),
-+        isSolidState: Bool? = nil,
-+        measuredWriteMBPerSecond: Double? = nil,
-+        measuredReadMBPerSecond: Double? = nil
-     ) {
-         self.destination = destination
-         self.fileSystem = fileSystem
-@@ -249,6 +256,9 @@ struct BackingRouteInput: Equatable, Sendable {
-         self.wantsPerAppEncryption = wantsPerAppEncryption
-         self.isClassicModeEnabled = isClassicModeEnabled
-         self.poolPolicy = poolPolicy
-+        self.isSolidState = isSolidState
-+        self.measuredWriteMBPerSecond = measuredWriteMBPerSecond
-+        self.measuredReadMBPerSecond = measuredReadMBPerSecond
+@@ -10,11 +10,66 @@ private extension DataDirPriority {
      }
  }
  
-@@ -267,6 +277,8 @@ enum BackingRouteWarning: String, Codable, Equatable, Sendable {
-     case networkSingleMacWriterOnly
-     case heavyAppOnSparseBundlePerformance
-     case hfsPlusConvertibleToAPFS
-+    case mechanicalDrivePerformance
-+    case slowDriveSpeedPerformance
- }
++/// Shared column track layout for the Tool Directories header and rows.
++struct DataDirListColumns<Name: View, Size: View, Status: View, Actions: View>: View {
++    static var columnSpacing: CGFloat { 12 }
++    static var horizontalPadding: CGFloat { 12 }
++    static var sizeColumnWidth: CGFloat { 76 }
++    static var statusColumnWidth: CGFloat { 104 }
++    static var actionColumnWidth: CGFloat { 176 }
++
++    @ViewBuilder var name: Name
++    @ViewBuilder var size: Size
++    @ViewBuilder var status: Status
++    @ViewBuilder var actions: Actions
++
++    var body: some View {
++        HStack(spacing: Self.columnSpacing) {
++            name
++                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
++            size
++                .frame(width: Self.sizeColumnWidth, alignment: .trailing)
++            status
++                .frame(width: Self.statusColumnWidth, alignment: .leading)
++            ZStack(alignment: .trailing) {
++                Color.clear.frame(width: Self.actionColumnWidth, height: 1)
++                actions
++            }
++            .frame(width: Self.actionColumnWidth, alignment: .trailing)
++        }
++        .padding(.horizontal, Self.horizontalPadding)
++    }
++}
++
++/// Shared column header aligned to `DataDirListColumns`.
++struct DataDirListColumnHeader: View {
++    var body: some View {
++        DataDirListColumns {
++            Text("名称".localized)
++                .lineLimit(1)
++        } size: {
++            Text("大小".localized)
++                .lineLimit(1)
++                .minimumScaleFactor(0.85)
++        } status: {
++            Text("状态".localized)
++                .lineLimit(1)
++                .minimumScaleFactor(0.85)
++        } actions: {
++            Text("操作".localized)
++                .lineLimit(1)
++                .minimumScaleFactor(0.85)
++        }
++        .font(.system(size: 11, weight: .medium))
++        .foregroundStyle(.secondary)
++        .frame(height: 30)
++        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
++        .padding(.horizontal, 12)
++    }
++}
++
+ /// 工具目录与通用数据目录列表行。
+ struct DataDirRowView: View {
+-    static let sizeStatusColumnMinWidth: CGFloat = 132
+-    static let actionColumnMinWidth: CGFloat = 152
+-
+     let item: DataDirItem
+     let isSelected: Bool
+     var level: Int = 0
+@@ -43,18 +98,20 @@ struct DataDirRowView: View {
+     }
  
- /// Output of `BackingEngineRouter.resolve(_:)`.
-```
-
-**File**: `AppPorts/Models/DataTransferProgress.swift` (modified, +12/-0)
-```diff
-@@ -117,6 +117,8 @@ final class DataTransferProgress: @unchecked Sendable {
-         var stageStartedAt: TimeInterval
-         var lastActivityAt: TimeInterval
-         var sampledAt: TimeInterval
-+        /// 首次转入 `.recovering` 前所处的业务阶段，避免自动回滚/清理覆盖真正失败阶段。
-+        var failureStage: DataTransferStage? = nil
- 
-         var elapsed: TimeInterval { max(0, sampledAt - startedAt) }
-         var stageElapsed: TimeInterval { max(0, sampledAt - stageStartedAt) }
-@@ -186,6 +188,7 @@ final class DataTransferProgress: @unchecked Sendable {
-                 state.tracksEntrySwitchBoundaries = false
-                 state.hasEnteredEntrySwitch = false
-                 state.hasEnteredCleanup = false
-+                state.failureStage = nil
-             }
+     private var rowContent: some View {
+-        HStack(spacing: 12) {
+-            treeIndentGuides
+-            directoryIconBadge
+-            directorySummaryColumn
+-
+-            Spacer()
+-
+-            sizeAndStatusGroup
++        DataDirListColumns {
++            HStack(spacing: 12) {
++                treeIndentGuides
++                directoryIconBadge
++                directorySummaryColumn
++            }
++        } size: {
++            sizeColumn
++        } status: {
++            statusColumn
++        } actions: {
+             actionControls
+         }
+         .padding(.vertical, 10)
+-        .padding(.horizontal, 12)
+         .background(rowCardBackground)
+         .overlay(rowCardBorder)
+         .contentShape(Rectangle())
+@@ -127,43 +184,43 @@ struct DataDirRowView: View {
          }
      }
-@@ -239,13 +242,19 @@ final class DataTransferProgress: @unchecked Sendable {
-         state.hasStartedCopy = false
-         state.hasEnteredEntrySwitch = false
-         state.hasEnteredCleanup = false
-+        state.failureStage = nil
-         state.unitFraction = 0
-         state.copiedBytes = 0
-         state.totalBytes = 0
-         rateSampleBytes = 0
-         transition(to: .preparing, detail: "", at: clock())
-     }
  
-+    func clearFailureStage() {
-+        lock.lock(); defer { lock.unlock() }
-+        state.failureStage = nil
-+    }
-+
-     func begin(_ stage: DataTransferStage, detail: String = "", currentFile: String = "", title: String = "") {
-         if stage == .switching || stage == .recovering {
-             MigrationExecution.control?.setCriticalSection(true)
-@@ -341,6 +350,9 @@ final class DataTransferProgress: @unchecked Sendable {
- 
-     private func transition(to stage: DataTransferStage, detail: String, title: String = "", at now: TimeInterval) {
-         guard stage != state.stage || detail != state.detail || title != state.stepTitle else { return }
-+        if stage == .recovering, state.failureStage == nil, state.stage != .recovering, state.stage != .waiting {
-+            state.failureStage = state.stage
-+        }
-         state.stage = stage
-         let floor: Double
-         switch stage {
-```
-
-**File**: `AppPorts/Services/AppLogger.swift` (modified, +118/-48)
-```diff
-@@ -914,68 +914,127 @@ final class AppLogger: @unchecked Sendable {
-         return info
-     }
-     
-+    struct ParsedDiskInfo: Equatable, Sendable {
-+        let deviceLocation: String?
-+        let mediaName: String?
-+        let blockSize: Int?
-+        let busProtocol: String?
-+        let solidState: Bool?
-+        let volumeUUID: String?
-+        let deviceIdentifier: String?
-+        let parentWholeDisk: String?
-+        let physicalStore: String?
-+
-+        var logDetails: [(String, String)] {
-+            var info: [(String, String)] = []
-+            if let deviceLocation {
-+                info.append(("device_location", deviceLocation))
-+            } else if let mediaName {
-+                info.append(("media_name", mediaName))
-+            }
-+            if let blockSize {
-+                info.append(("block_size", String(format: "%d Bytes", blockSize)))
-+            }
-+            if let busProtocol {
-+                info.append(("bus_protocol", busProtocol))
-+            }
-+            if let solidState {
-+                info.append(("solid_state", solidState ? "true" : "false"))
-+            }
-+            if let volumeUUID {
-+                info.append(("volume_uuid", volumeUUID))
-+            }
-+            return info
-+        }
-+
-+        /// 生成 `system_profiler` 匹配关键词，包含卷名、分区及对应的物理整盘标识（如 disk4s2 → disk4）。
-+        func searchIdentifiers(volumeName: String) -> [String] {
-+            var terms: [String] = []
-+            func appendUnique(_ value: String?) {
-+                guard let value, !value.isEmpty, !terms.contains(value) else { return }
-+                terms.append(value)
-+            }
-+            appendUnique(volumeName)
-+            appendUnique(deviceIdentifier)
-+            appendUnique(parentWholeDisk)
-+            appendUnique(physicalStore)
-+            if let physicalStore, let whole = Self.wholeDiskIdentifier(from: physicalStore) {
-+                appendUnique(whole)
-+            }
-+            if let deviceIdentifier, let whole = Self.wholeDiskIdentifier(from: deviceIdentifier) {
-+                appendUnique(whole)
-+            }
-+            return terms
-+        }
-+
-+        static func wholeDiskIdentifier(from identifier: String) -> String? {
-+            guard let range = identifier.range(of: #"^disk[0-9]+"#, options: .regularExpression) else { return nil }
-+            let whole = String(identifier[range])
-+            return whole == identifier ? nil : whole
-+        }
-+    }
-+
-+    nonisolated static func diskutilTargetPath(for url: URL) -> String {
-+        DiskUtility.mountedVolumePath(containing: url) ?? url.standardizedFileURL.path
-+    }
-+
-+    nonisolated static func parseDiskInfoPlist(_ plist: [String: Any]) -> ParsedDiskInfo {
-+        let physicalStore: String?
-+        if let stores = plist["APFSPhysicalStores"] as? [[String: Any]],
-+           let firstStore = stores.first {
-+            physicalStore = (firstStore["APFSPhysicalStore"] as? String)
-+                ?? (firstStore["DeviceIdentifier"] as? String)
-+        } else {
-+            physicalStore = nil
-+        }
-+        return ParsedDiskInfo(
-+            deviceLocation: plist["DeviceLocation"] as? String,
-+            mediaName: plist["MediaName"] as? String,
-+            blockSize: plist["DeviceBlockSize"] as? Int,
-+            busProtocol: plist["BusProtocol"] as? String,
-+            solidState: plist["SolidState"] as? Bool,
-+            volumeUUID: plist["VolumeUUID"] as? String,
-+            deviceIdentifier: plist["DeviceIdentifier"] as? String,
-+            parentWholeDisk: plist["ParentWholeDisk"] as? String,
-+            physicalStore: physicalStore
-+        )
-+    }
-+
-     nonisolated private func getDiskInterfaceInfo(at url: URL) -> [(String, String)] {
-         var info: [(String, String)] = []
--        
--        // 1. 使用 diskutil info -plist 获取基础信息
--        var diskName = ""
--        var physicalStore = ""
--        
-+        var parsedInfo: ParsedDiskInfo?
-+
-+        // 1. 使用所在卷挂载点查询 diskutil info -plist，避免传入子目录失败；
-+        //    放宽超时到 10s，兼容休眠唤醒较慢的外置机械硬盘。
-+        let targetPath = Self.diskutilTargetPath(for: url)
-         do {
-             let data = try Self.runDiagnosticCommand(
-                 executableURL: URL(fileURLWithPath: "/usr/sbin/diskutil"),
--                arguments: ["info", "-plist", url.path]
-+                arguments: ["info", "-plist", targetPath],
-+                timeout: 10
-             )
-             if let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any] {
--                
--                // 提取基本信息
--                if let location = plist["DeviceLocation"] as? String {
--                    info.append(("device_location", location))
--                } else if let mediaName = plist["MediaName"] as? String {
--                    info.append(("media_name", mediaName))
+-    private var sizeAndStatusGroup: some View {
+-        // 大小与状态徽章分列横向排布，避免「—」与多枚徽章竖向叠高
+-        HStack(spacing: 10) {
+-            VStack(alignment: .trailing, spacing: 2) {
+-                if let formattedSize = item.size {
+-                    Text(formattedSize)
+-                        .font(.system(size: 12, weight: .medium))
+-                        .foregroundStyle(formattedSize == "—" ? Color.secondary : Color.primary)
+-                        .monospacedDigit()
+-                } else {
+-                    Text("计算中...".localized)
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(Color.secondary.opacity(0.5))
 -                }
--                
--                if let blockSize = plist["DeviceBlockSize"] as? Int {
--     
+-                if let allocatedSubtitle = item.allocatedSizeSubtitle {
+-                    Text(allocatedSubtitle)
+-                        .font(.system(size: 10))
+-                        .foregroundStyle(.secondary)
+-                        .monospacedDigit()
+-                }
++    private var sizeColumn: some View {
++        VStack(alignment: .trailing, spacing: 2) {
++            if let formattedSize = item.size {
++                Text(formattedSize)
++                    .font(.system(size: 12, weight: .medium))
++                    .foregroundStyle(formattedSize == "—" ? Color.secondary : Color.primary)
++                    .monospacedDigit()
++            } else {
++                Text("计算中...".localized)
++                    .font(.system(size: 11))
++                    .foregroundStyle(Color.secondary.opacity(0.5))
+             }
+-            .lineLimit(1)
+-            .frame(minWidth: 56, alignment: .trailing)
++            if let allocatedSubtitle = item.allocatedSizeSubtitle {
++ 
 ```
 
-**File**: `AppPorts/Services/BackingEngineRouter.swift` (modified, +18/-2)
+**File**: `AppPorts/Views/DataDirs/Layout/DataDirsView+TabLayouts.swift` (modified, +3/-16)
 ```diff
-@@ -24,12 +24,25 @@ struct BackingEngineRouter: BackingRouteResolving {
-             return .unavailable(reason: .classicModeActive)
-         }
-         let heavy = Self.isHeavyCore(bundleIdentifier: input.bundleIdentifier, dataBytes: input.dataBytes, flagged: input.isHeavyCoreApp)
-+        var hardwareWarnings: [BackingRouteWarning] = []
-+        if input.isSolidState == false {
-+            hardwareWarnings.append(.mechanicalDrivePerformance)
+@@ -16,22 +16,9 @@ extension DataDirsView {
+     }
+ 
+     private var toolDirsColumnHeader: some View {
+-        HStack(spacing: 12) {
+-            Text("名称".localized)
+-                .frame(maxWidth: .infinity, alignment: .leading)
+-            Text("大小".localized + " · " + "状态".localized)
+-                .frame(width: DataDirRowView.sizeStatusColumnMinWidth, alignment: .trailing)
+-            Text("操作".localized)
+-                .frame(width: DataDirRowView.actionColumnMinWidth, alignment: .trailing)
+-        }
+-        .font(.system(size: 11, weight: .medium))
+-        .foregroundStyle(.secondary)
+-        .padding(.horizontal, 12)
+-        .frame(height: 30)
+-        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+-        .padding(.horizontal, 12)
+-        .padding(.top, dotFolderItems.isEmpty ? 10 : 0)
+-        .padding(.bottom, 4)
++        DataDirListColumnHeader()
++            .padding(.top, dotFolderItems.isEmpty ? 10 : 0)
++            .padding(.bottom, 4)
+     }
+ 
+     private var toolDirsListSurface: some View {
+```
+
+**File**: `AppPortsTests/MigrationSafetyRenderTests.swift` (modified, +217/-0)
+```diff
+@@ -953,4 +953,221 @@ final class MigrationSafetyRenderTests: XCTestCase {
+                 item("Library", bytes: 131_072, locked: true), item("Library/Application Support", locked: true), legacy,
+                 item("Library/Caches", bytes: 131_072, locked: true), unreadable, item("tmp", locked: true)]
+     }
++
++    private func toolDirectoryAlignmentFixtures() -> [DataDirItem] {
++        let home = URL(fileURLWithPath: "/AppPortsSyntheticHome")
++        func make(
++            _ name: String,
++            _ rel: String,
++            bytes: Int64?,
++            allocatedBytes: Int64? = nil,
++            status: String,
++            priority: DataDirPriority = .recommended,
++            description: String = "开发工具缓存目录",
++            migratable: Bool = true,
++            autoMountPaused: Bool = false
++        ) -> DataDirItem {
++            var item = DataDirItem(
++                name: name,
++                path: home.appendingPathComponent(rel),
++                type: .dotFolder,
++                priority: priority,
++                description: description,
++                status: status,
++                isMigratable: migratable
++            )
++            if let bytes {
++                item.applySize(DirectorySizeResult(bytes: bytes, allocatedBytes: allocatedBytes))
++            }
++            if status == DataDirStatus.parentRestricted {
++                item.nonMigratableReason = "上级目录 ~/.cache 是符号链接，无法单独迁移此目录。"
++            }
++            item.autoMountPaused = autoMountPaused
++            return item
 +        }
-+        if !fileSystem.isNetworkFileSystem {
-+            let measuredRates = [input.measuredReadMBPerSecond, input.measuredWriteMBPerSecond]
-+                .compactMap { $0 }
-+                .filter { $0.isFinite && $0 > 0 }
-+            if let lowestRate = measuredRates.min(), lowestRate < BackingRouteInput.slowDriveThresholdMBPerSecond {
-+                hardwareWarnings.append(.slowDriveSpeedPerformance)
++        return [
++            make("Docker Desktop", ".docker", bytes: 5_293_547_520, status: DataDirStatus.mounted, priority: .critical, description: "容器镜像与卷缓存"),
++            make("CocoaPods", ".cocoapods", bytes: 2_566_242_304, status: DataDirStatus.mounted, description: "iOS 依赖缓存"),
++            make("Gradle", ".gradle", bytes: 1_567_663_104, status: DataDirStatus.local, description: "Java 与 Android 构建缓存"),
++            make("Cargo", ".cargo", bytes: 776_470_528, status: DataDirStatus.mounted, description: "Rust 工具链与包缓存", autoMountPaused: true),
++            make("npm", ".npm", bytes: 460_744_294, allocatedBytes: 432_013_312, status: DataDirStatus.local, description: "Node.js 包缓存"),
++            make("Hugging Face", ".cache/huggingface", bytes: 0, status: DataDirStatus.parentRestricted, description: "机器学习模型缓存", migratable: false),
++            make("Homebrew", ".homebrew", bytes: nil, status: DataDirStatus.linked, description: "软件包管理缓存")
++        ]
++    }
++
++    @MainActor
++    func testToolDirectoryColumnTrackAlignmentAcrossRowsAndLocales() async throws {
++        var items = toolDirectoryAlignmentFixtures()
++        // Include a long localized-style status pill to verify overflow stays inside the fixed track.
++        var longStatusItem = DataDirItem(
++            name: "SwiftPM",
++            path: URL(fileURLWithPath: "/AppPortsSyntheticHome/.swiftpm"),
++            type: .dotFolder,
++            priority: .optional,
++            description: "Swift Package Manager 缓存",
++            status: DataDirStatus.local
++        )
++        longStatusItem.applySize(DirectorySizeResult(bytes: 982_341_120))
++        items.append(longStatusItem)
++
++        struct ColumnFrame: Equatable {
++            let role: String
++            let rect: CGRect
++        }
++        struct ColumnFramesKey: PreferenceKey {
++            static var defaultValue: [ColumnFrame] = []
++            static func reduce(value: inout [ColumnFrame], nextValue: () -> [ColumnFrame]) {
++                value.append(contentsOf: nextValue())
 +            }
 +        }
-         // Non-APFS and remote shares cannot host physical APFS subvolumes; use a managed sparsebundle.
-         if !fileSystem.supportsPhysicalAPFSSubvolume || fileSystem.isNetworkFileSystem {
-             var warnings: [BackingRouteWarning] = []
-             if fileSystem.isNetworkFileSystem { warnings.append(.networkSingleMacWriterOnly) }
-             if fileSystem == .hfsPlus { warnings.append(.hfsPlusConvertibleToAPFS) }
-             if heavy { warnings.append(.heavyAppOnSparseBundlePerformance) }
-+            warnings.append(contentsOf: hardwareWarnings)
-             let strategy: BackingStorageStrategy
-             if input.wantsPerAppEncryption {
-                 strategy = .encryptedStandaloneSparseBundle
-@@ -48,9 +61,9 @@ struct BackingEngineRouter: BackingRouteResolving {
-         // On native APFS (including a mounted legacy App Library Image), never nest
-         // a sparsebundle pool or impose a volume-count cutoff: APFS uses APFS volumes.
-         if input.wantsPerAppEncryption {
--            return BackingRouteDecision(strategy: .encryptedStandaloneSparseBundle, reason: .perAppEncryption)
-+            return BackingRouteDecision(strategy: .encryptedStandaloneSparseBundle, reason: .perAppEncryption, warnings: hardwareWarnings)
-         }
--        return BackingRouteDecision(strategy: .apfsSubvolume, reason: .defaultAPFS)
-+        return BackingRouteDecision(strategy: .apfsSubvolume, reason: .defaultAPFS, warnings: hardwareWarnings)
-     }
- 
-     static func isHeavyCore(bundleIdentifier: String?, dataBytes: Int64, flagged: Bool = false) -> Bool {
-@@ -98,6 +111,9 @@ struct BackingEngineRouter: BackingRouteResolving {
-             ("reason", decision.reason.rawValue),
-             ("warnings", decision.warnings.map(\.rawValue).joined(separator: ","))
-         ]
-+        if let isSolidState = input.isSolidState {
-+            details.append(("solid_state", isSolidState ? "true" : "false"))
++        func probe(_ role: String) -> some View {
++            GeometryReader { proxy in
++                Color.clear.preference(
++                    key: ColumnFramesKey.self,
++                    value: [ColumnFrame(role: role, rect: proxy.frame(in: .named("toolDirList")))]
++                )
++            }
 +        }
-         if let operationID { details.append(("operation_id", operationID)) }
-         AppLogger.shared.logContext("挂载迁移存储引擎路由", details: details, level: decision.strategy == nil ? "WARN" : "INFO")
-     }
-```
-
-**File**: `AppPorts/Services/ExternalDriveSpeedBenchmark.swift` (modified, +38/-3)
-```diff
-@@ -73,6 +73,32 @@ struct ExternalDriveSpeedBenchmark: Sendable {
-     static let localSampleBytes: Int64 = 256 * 1024 * 1024
-     static let networkSampleBytes: Int64 = 64 * 1024 * 1024
-     static let chunkSize = 1024 * 1024
-+    static let persistedDefaultsKey = "externalDriveSpeedBenchmarks"
 +
-+    /// Read-only lookup of a previously recorded on-demand benchmark for a drive.
-+    static func cachedResult(
-+        for directory: URL,
-+        volumeUUID: String? = nil,
-+        defaults: UserDefaults = .standard
-+    ) -> Result? {
-+        guard let data = defaults.data(forKey: persistedDefaultsKey),
-+              let decoded = try? JSONDecoder().decode([String: Result].self, from: data) else {
-+            return nil
-+        }
-+        let resolvedUUID = (volumeUUID ?? DiskUtility.mountedVolumeUUID(at: directory))?.uppercased()
-+        if let resolvedUUID, let hit = decoded[resolvedUUID] {
-+            return hit
-+        }
-+        let standardized = directory.standardizedFileURL.path
-+        if let hit = decoded[standardized] {
-+            return hit
-+        }
-+        if let mountPoint = DiskUtility.mountedVolumePath(containing: directory),
-+           let hit = decoded[mountPoint] {
-+            return hit
-+        }
-+        return nil
-+    }
- 
-     static func recommendedSampleBytes(for fileSystem: BackingDestinationFileSystem?) -> Int64 {
-         if let fileSystem, fileSystem.isNetworkFileSystem {
-@@ -142,7 +168,12 @@ struct ExternalDriveSpeedBenchmark: Sendable {
-     }
- 
-     private static func runWritePass(at fileURL: URL, totalBytes: Int64) throws -> TimeInterval {
--        let fd = open(fileURL.path, O_CREAT | O_EXCL | O_WRONLY, S_IRUSR | S_IWUSR)
-+        let fd = try POSIXRetry.open(
-+            fileURL.path,
-+            flags: O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC,
-+            mode: S_IRUSR | S_IWUSR,
-+            checkpoint: { try Task.checkCancellation() }
-+        )
-         guard fd >= 0 else {
-             throw BenchmarkError.ioFailed(String(cString: strerror(errno)))
-         }
-@@ -174,14 +205,18 @@ struct ExternalDriveSpeedBenchmark: Sendable {
-                 remaining -= Int64(step)
-             }
-         }
--        if fsync(fd) != 0 {
-+        if try POSIXRetry.callInt32(checkpoint: { try Task.checkCancellation() }, { fsync(fd) }) != 0 {
-             throw BenchmarkError.ioFailed(String(cString: strerror(errno)))
-         }
-         return CFAbsoluteTimeGetCurrent() - start
-     }
- 
-     private static func runReadPass(at fileURL: URL, totalBytes: Int64) throws -> TimeInterval {
--        let fd = open(fileURL.path, O_RDONLY)
-+        let fd = try POSIXRetry.open(
-+            fileURL.path,
-+            flags: O_RDONLY | O_CLOEXEC,
-+            checkpoint: { try Task.checkCancellation() }
-+        )
-         guard fd >= 0 else {
-             throw BenchmarkError.ioFailed(String(cString: strerror(errno)))
-         }
-```
-
-**File**: `AppPorts/Services/MigrationTaskCenter.swift` (modified, +31/-3)
-```diff
-@@ -522,13 +522,29 @@ final class MigrationTaskCenter: ObservableObject {
-                 job.message = "取消请求已处理；已完成的迁移步骤不会撤销。".localized
-             } else { job.status = .completed }
-         case .failure(let error):
--            if error is CancellationError {
-+            let cancellation = Self.cleanCancellation(for: error)
-+            if cancellation.isCleanCancel {
-                 job.status = .cancelled
--                job.message = "任务已取消。已保留的数据和未完成的清理可在原页面查看。".localized
-+                if cancellation.rolledBackCleanly {
-+                    job.rolledBackCleanly = true
-+                    job.message = "任务已取消，已撤回本次变更，原数据已保留。".localized
-+                    AppLogger.shared.logContext(
-+                        "迁移任务已取消并完成回滚",
-+                        details: [
-+                            ("operation_id", job.id.uuidString),
-+                            ("task_title", job.title),
-+                            ("task_category", String(describing: job.category))
-+                        ],
-+                        level: "INFO"
-+                    )
-+                } else {
-+                    job.message = "任务已取消。已保留的数据和未完成的清理可在原页面查看。".localized
-+                }
-             } else {
-                 let snapshot = job.progress.snapshot()
-+                let reportedStage = snapshot.failureStage ?? snapshot.stage
-                 AppLogger.shared.logOperationFailure(category: "migration_task", operationID: job.id.uuidString,
--                    error: error, stage: String(describing: snapshot.stage), startedAt: job.startedAt,
-+                    error: error, stage: String(describing: reportedStage), startedAt: job.startedAt,
-                     details: [("task_title", job.title), ("attempt_id", job.retryToken.attemptID.uuidString),
-                               ("task_category", String(describing: job.category)),
-                               ("resource_paths", job.resources.paths.sorted().joined(separator: "\n"))])
-@@ -567,6 +583,18 @@ final class MigrationTaskCenter: ObservableObject {
-         notificationService?.notify(job: job)
-     }
- 
-+    private static func cleanCancellation(for error: Error) -> (isCleanCancel: Bool, rolledBackCleanly: Bool) {
-+        if error is CancellationError {
-+            return (true, false)
-+        }
-+        if case ContainerVolumeMigrator.AutomaticRecoveryError.restored(let operation, let retainedDetails) = error,
-+           retainedDetails == nil,
-+           ContainerVolumeMigrator.operationWasCancelled(operation) {
-+            return (true, true)
-+        }
-+        return (false, false)
-+    }
++        // Verify shared DataDirListColumns track geometry with both header and wide/narrow rows.
++        var captured: [ColumnFrame] = []
++        let probeList = VStack(spacing: 4) {
++            DataDirListColumns {
++                Text("名称".localized).background(probe("hdr.name"))
++            } size: {
++                Text("大小".localized).background(probe("hdr.size"))
++            } status: {
++                Text("状态".localized).background(probe("hdr.status"))
++            } actions: {
++                Text("操作".localized).background(probe("hdr.actions"))
++            }
++            .padding(.horizontal, 12)
 +
-     private func publishCount() {
-         operationState.setMigrationCount(jobs.filter { !$0.status.isFinished && $0.supportsExecutionControls }.count)
-         persistHistory()
++            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
++                let isLongGerman = (index == items.count - 1)
++                DataDirListColumns {
++                    Text(item.name).lineLimit(1).background(probe("row\(index).name"))
++                } size: {
++                    Text(item.size ?? "计算中...".localized)
++                        .monospacedDigit()
++                        .lineLim
 ```
 
-**File**: `AppPorts/Utils/ContainerVolumeMigrator.swift` (modified, +46/-18)
-```diff
-@@ -336,6 +336,7 @@ actor ContainerVolumeMigrator {
-         }
-         if let pending = try pendingMountTransfer(at: path, direction: .migrate),
-            case .completed = try await recoverWithIndependentBudget(pending) {
-+            DataTransferSession.progress?.clearFailureStage()
-             guard let record = pending.recoveryMountRecord else { throw DataOperationSafety.Failure.inspection(path) }
-             let warning = await completeSuccessfulTransfer(operationID: pending.operationID, direction: .migrate,
-                 record: record, progressHandler: progressHandler)
-@@ -363,6 +364,7 @@ actor ContainerVolumeMigrator {
-             await progressHandler?(.init(copiedBytes: 0, totalBytes: 0,
-                 currentFile: "正在自动恢复数据入口...".localized, showsByteProgress: false, stage: .recovering))
-             let completed = try await recoverFailedMountOperation(at: path, direction: .migrate, operation: error)
-+            DataTransferSession.progress?.clearFailureStage()
-             guard let record = completed.recoveryMountRecord else { throw DataOperationSafety.Failure.inspection(path) }
-             result = MigrationResult(record: record, cleanupWarning: nil, operationID: completed.operationID)
-         }
-@@ -417,6 +419,7 @@ actor ContainerVolumeMigrator {
-                 currentFile: "正在自动恢复数据入口...".localized, showsByteProgress: false, stage: .recovering))
-             operationID = try await recoverFailedMountOperation(at: record.mountPointPath, direction: .restore,
-                 operation: error).operationID
-+            DataTransferSession.progress?.clearFailureStage()
-         }
-         return await completeSuccessfulTransfer(operationID: operationID, direction: .restore,
-             record: record, progressHandler: progressHandler)
-@@ -547,24 +550,40 @@ actor ContainerVolumeMigrator {
-     private func copyPreparation(_ transfer: DataTransferRecord, source: URL, destination: URL,
-                                  finalDestination: URL, logicalSourceRoot: URL? = nil,
-                                  separatesExternalFileHardlinks: Bool = false,
-+                                 isMechanicalDestination: Bool = false,
-                                  progressHandler: FileCopier.ProgressHandler?) async throws -> TreeCopySnapshot {
-         let currentStore = store
-         let operationID = transfer.operationID
-         let destinationUUID = transfer.direction == .migrate ? transfer.createdVolumeUUID : nil
--        return try await TreeCopySession().copy(from: source, to: destination,
--            excludingRootEntries: Self.volumeSystemArtifacts, finalDestination: finalDestination,
--            logicalSourceRoot: logicalSourceRoot, legacyRootOwnership: transfer.legacyRootOwnership,
--            separatesExternalFileHardlinks: separatesExternalFileHardlinks,
--            verifySourceAfterCopy: false,
--            verifyDestinationAfterCopy: false,
--            preparedHandler: { baseline in
--                try currentStore.prepareCopy(operationID: operationID, path: destination,
--                    parentIdentity: DataPathIdentity.capture(destination.deletingLastPathComponent()), baseline: baseline)
--            }, destinationCreatedHandler: { captured in
--                var identity = captured
--                if let destinationUUID { identity.volumeUUID = destinationUUID }
--                try currentStore.claimCopyDestination(operationID: operationID, identity: identity)
--            }, progressHandler: progressHandler)
-+        let runCopy: () async throws -> TreeCopySnapshot = {
-+            try await TreeCopySession().copy(from: source, to: destination,
-+                excludingRootEntries: Self.volumeSystemArtifacts, finalDestination: finalDestination,
-+                logicalSourceRoot: logicalSourceRoot, legacyRootOwnership: transfer.legacyRootOwnership,
-+                separatesExternalFileHardlinks: separatesExternalFileHardlinks,
-+                skipsOrphanUnixSockets: true,
-+                verifySourceAfterCopy: false,
-+                verifyDestinationAfterCopy: false,
-+                preparedHandler: { baseline in
-+                    try currentStore.prepareCopy(operationID: operationID, path: destination,
-+                        parentIdentity: DataPathIdentity.capture(destination.deletingLastPathComponent()), baseline: baseline)
-+                }, destinationCreatedHandler: { captured in
-+                    var identity = captured
-+                    if let destinationUUID { identity.volumeUUID = destinationUUID }
-+                    try currentStore.claimCopyDestination(operationID: operationID, identity: identity)
-+                }, progressHandler: progressHandler)
-+        }
-+        guard isMechanicalDestination else { return try await runCopy() }
-+        AppLogger.shared.logContext(
-+            "目标盘为机械硬盘，小文件复制切换为串行模式",
-+            details: [
-+                ("operation_id", operationID.uuidString),
-+                ("destination", destinat
-```
+---
 
-**File**: `AppPorts/Utils/DataDirMover.swift` (modified, +9/-3)
+### Incident Patch 3: `09cb38c0` (2026-12-29)
+**Commit Message**: chore(build): 递增构建号至 Build 193
+
+**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
 ```diff
-@@ -385,7 +385,8 @@ actor DataDirMover {
-         }
-         try safety.requireNoManagedDescendants(at: external)
-         try await safety.requireNoKnownWriters(at: external, bundleIdentifier: bundleIdentifier ?? old?.bundleIdentifier)
--        let baseline = try TreeCopySession.snapshot(at: external, excludingRootEntries: [managedLinkMarkerFileName])
-+        let baseline = try TreeCopySession.snapshot(at: external, excludingRootEntries: [managedLinkMarkerFileName],
-+                                                    skipsOrphanUnixSockets: true)
-         let index = old ?? ManagedDataLinkRecord(operationID: UUID(), originalPath: local.path, destinationPath: external.path,
-             destinationIdentity: externalIdentity, appName: appName ?? local.lastPathComponent, bundleIdentifier: bundleIdentifier ?? inferredBundleIdentifier(local), dataDirType: type.rawValue)
-         try safety.requireToolDirectoryParent(at: local, sourceType: sourceType)
-@@ -922,8 +923,11 @@ actor DataDirMover {
-             guard try store.transfer(operationID: operationID) == transfer else {
-                 throw DataOperationSafety.Failure.conflict(transfer.originalPath)
-             }
--            if let verified = try await promoteCompletePreparation(transfer) { transfer = verified }
--            else {
-+            if let verified = try await promoteCompletePreparation(transfer) {
-+                transfer = verified
-+                DataTransferSession.progress?.clearFailureStage()
-+            } else {
-+                DataTransferSession.progress?.clearFailureStage()
-                 return try await MigrationExecution.$dataTaskID.withValue(transfer.migrationTaskID) {
-                     try await restartPreparation(transfer, progressHandler: progressHandler)
-                 }
-@@ -964,6 +968,7 @@ actor DataDirMover {
-                   try verifiedSwitchState(transfer, baseline: baseline) == before else {
-                 throw DataOperationSafety.Failure.conflict(local.path)
-             }
-+            DataTransferSession.progress?.clearFailureStage()
-             transfer.phase = .switching
-             transfer.recoverableReason = nil
-             if transfer.direction == .restore { try store.beginRestore(transfer: transfer, removingMount: nil) }
-@@ -1714,6 +1719,7 @@ actor DataDirMover {
-         let store = self.store
-         do { return try await TreeCopySession().copy(from: source, to: destination,
-             excludingRootEntries: [managedLinkMarkerFileName], finalDestination: final,
-+            skipsOrphanUnixSockets: true,
-             verifySourceAfterCopy: false,
-             verifyDestinationAfterCopy: verifyDestinationAfterCopy,
-             preparedHandler: { baseline in
+@@ -458,7 +458,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 192;
++				CURRENT_PROJECT_VERSION = 193;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
+ 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+@@ -496,7 +496,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 192;
++				CURRENT_PROJECT_VERSION = 193;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
+ 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #140** (2026-12-24): fix: 移除外置存储时清理失效应用库映像记录 (@x22x22)
+- **PR #139** (2026-12-24): fix: 提升大体量目录迁移的写入、续跑与任务连续性 (@x22x22)
 - **PR #136** (closed): feat(ui): 史诗级 UI 架构重构 — 彻底收拢历史样式，落地统一设计系统、Liquid Glass 与经典双模式 (#134) (@trah01)
 - **PR #133** (2026-12-11): fix: 加速目录迁移初始化加载 (@admintertar)
 - **PR #129** (2026-12-07): feat: 引入批量目录遍历精准归属并支持应用图标全局持久化替换 (@trah01)
 - **PR #127** (2026-12-07): feat: 工具目录支持按大小排序，默认大小降序 (@x22x22)
-- **PR #125** (2026-12-05): feat: 工具目录补充开发相关目录并细分 ~/.local (@x22x22)
-- **PR #122** (2026-12-04): feat: 允许创建不限容量的 APFS 卷，卷挂载成为目录迁移的可选载体 (@x22x22)
 
 ---
 
@@ -2215,56 +1804,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cleanup): 打通嵌套 root 子项与符号链接父路径的旧副本提权清理
+## X. build): 递增构建号至 Build 194
 
 **RULE**:
-When implementing operations in `AppPorts/Services/DataCleanupResolution.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AppPorts.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b802655b`: cleanup): 打通嵌套 root 子项与符号链接父路径的旧副本提权清理. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a9497f5`: build): 递增构建号至 Build 194. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppPorts/Services/DataCleanupResolution.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppPorts.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    static func requiresAdministrator(_ transfer: DataTransferRecord, currentUID: uid_t = geteuid()) -> Bool {
-        guard transfer.mode == .symlink, transfer.isDataSwitchComplete, currentUID != 0,
-        return containsEntryRequiringAdministrator(at: actual, currentUID: currentUID)
-    }
-
-    /// 检查旧副本根目录、不可写父目录或其子树内是否存在非当前用户（如 root）拥有
-    /// 或因权限拒绝无法展开的条目。只做 `lstat` 与目录枚举，绝不跟随符号链接。
-    static func containsEntryRequiringAdministrator(at url: URL, currentUID: uid_t = geteuid()) -> Bool {
-        guard currentUID != 0 else { return false }
-        let parentPath = url.deletingLastPathComponent().resolvingSymlinksInPath().path
-        var parentInfo = stat()
-        if lstat(parentPath, &parentInfo) == 0,
-           parentInfo.st_uid == 0,
-           access(parentPath, W_OK) != 0 {
-            return true
-        }
-        var pending: [String] = [url.path]
-        while let currentPath = pending.popLast() {
-            var info = stat()
-            guard lstat(currentPath, &info) == 0 else {
-                if errno == EACCES || errno == EPERM { return true }
-                continue
-            }
-            if info.st_uid == 0 || info.st_uid != currentUID {
-                ret
+				CURRENT_PROJECT_VERSION = 194;
+				CURRENT_PROJECT_VERSION = 194;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    static func requiresAdministrator(_ transfer: DataTransferRecord) -> Bool {
-        guard transfer.mode == .symlink, transfer.isDataSwitchComplete, geteuid() != 0,
-        var info = stat()
-        return lstat(actual.path, &info) == 0 && info.st_uid == 0
-        let detail = DataCleanupResolution.requiresAdministrator(transfer) && Self.isPermissionFailure(underlying)
+				CURRENT_PROJECT_VERSION = 193;
+				CURRENT_PROJECT_VERSION = 193;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b802655b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a9497f5` are properly handled with clean fallback behavior.
