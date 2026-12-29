@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T18:10:00.124Z",
-  "total_records": 4996,
+  "last_updated": "2026-12-29T18:28:57.003Z",
+  "total_records": 4999,
   "domains": {
     "A": {
       "total": 62,
@@ -2743,7 +2743,7 @@
       ]
     },
     "H": {
-      "total": 1366,
+      "total": 1368,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4110,7 +4110,9 @@
         "DOM-H-0CE1D163",
         "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants",
-        "DOM-H-D5088733"
+        "DOM-H-D5088733",
+        "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv"
       ]
     },
     "I": {
@@ -4969,7 +4971,7 @@
       ]
     },
     "L": {
-      "total": 86,
+      "total": 87,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5056,7 +5058,8 @@
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants",
         "DOM-L-377231E1",
         "DOM-L-735ECAC1",
-        "DOM-L-410BD70C"
+        "DOM-L-410BD70C",
+        "DOM-L-15FE052C"
       ]
     },
     "M": {
@@ -17919,8 +17922,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "53623f2f3248ee2662cfa278ed8c66330f596e59391ec90e007890df0001cd9d",
-      "created_at": "2026-12-26T23:05:34.431Z"
+      "content_hash": "40dff0d467959b533b60391c7635e5d66459bf8468a1567fab2b698be31a50ec",
+      "created_at": "2026-12-29T18:27:54.433Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -18030,8 +18033,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "12cd45929638d70e011c4180e31b21e794c37b265808cbaa258f57db83586e53",
-      "created_at": "2026-12-26T23:05:45.595Z"
+      "content_hash": "1d9b29043bf895d8883705b21a6d63047109702dce5c527d8cb040e8a84a9c5a",
+      "created_at": "2026-12-29T18:28:57.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -27371,8 +27374,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "b74ad173d68308ff337e3a4bf546873c52f4de305564ad67c56c2609469e3faa",
-      "created_at": "2026-12-26T15:18:33.831Z"
+      "content_hash": "d65efce29467de029909b354e37c6e8da49a8273fa686fbdafae4656652b60f9",
+      "created_at": "2026-12-29T18:27:59.565Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -45838,8 +45841,8 @@
       "title": "Technical Construction Intelligence: solidjs/solid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-technical-construction-intelligence-solidjs-solid-core-invariants.md",
       "repository": "solidjs/solid",
-      "content_hash": "c7034e7b51fc50e60035c3b05b8ef7beebf404808d9e99f515db059baa20931a",
-      "created_at": "2026-12-07T15:24:19.138Z"
+      "content_hash": "870b5cb6e6ac9f7ffd91d1604f99ee761063add6842d43b19fe4cab998b34401",
+      "created_at": "2026-12-29T18:27:49.864Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-core-invariants",
@@ -45856,8 +45859,8 @@
       "title": "Technical Construction Intelligence: solidjs-solid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-learnings-technical-construction-intelligence-solidjs-solid-learni.md",
       "repository": "solidjs-solid-learnings",
-      "content_hash": "75b56dd078796b53886da4833e4add1a31b11c6cc96c13619d7880f124650250",
-      "created_at": "2026-12-07T15:25:04.984Z"
+      "content_hash": "8abcdcfc6b29a54c8c9ea40a4c647440544099101bd3522486cd232ee5c07bf4",
+      "created_at": "2026-12-29T18:28:08.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv",
@@ -91096,6 +91099,58 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T18:09:58.749Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vAPI-Network/vapi-network Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vapi-network-vapi-network-technical-construction-intelligence-vapi-network-vapi-.md",
+      "repository": "vAPI-Network/vapi-network",
+      "content_hash": "a6b139918e84cab86e6ce74193e0ede03ddcb4c7a02a2059fce2ebf5deb8906f",
+      "created_at": "2026-12-29T18:27:41.977Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vapi-network-vapi-network-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vapi-network-vapi-network-learnings-technical-construction-intelligence-vapi-net.md",
+      "repository": "vapi-network-vapi-network-learnings",
+      "content_hash": "af24d1869745a8d8285fe336d8a8d9c33a7069a8eddcb0eb5c2b02ed16498b1a",
+      "created_at": "2026-12-29T18:28:05.583Z"
+    },
+    "DOM-L-15FE052C": {
+      "record_id": "DOM-L-15FE052C",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+      "content": "When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "de1a4107782531985182cb9d9be337463d5a541c90e17c496c62569989dbb00e",
+      "summary": "Prevents defects observed in production commit `27d52954`: cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten back -> When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundar",
+      "provenance": {
+        "source_uri": "project://skyhook-io-radar/skyhook-io-radar-learnings.md",
+        "source_version": "3e7e36d6",
+        "observed_at": "2026-12-29T18:27:50.532Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (skyhook-io-radar)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of skyhook-io-radar"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.68,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T18:28:54.178Z"
     }
   }
 }

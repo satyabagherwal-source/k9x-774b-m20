@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T15:25:04.546Z",
+  "timestamp": "2026-12-29T18:28:07.728Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-solidjs-solid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [solidjs-solid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T15:25:04.546Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T18:28:07.728Z`  
 > **Learning ID**: `LEARN-EVO-solidjs-solid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from solidjs-solid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/solidjs-solid-learnings.md`  
 > **Source**: github ([https://github.com/solidjs/solid](https://github.com/solidjs/solid))  
-> **Source Version**: `c6b68980`  
+> **Source Version**: `1e18a6f4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:24:17.092Z  
+> **Timestamp**: 2026-12-29T18:27:46.128Z  
 > **Learning ID**: `learn-github-solidjs-solid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/solidjs-solid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/solidjs/solid](https://github.com/solidjs/solid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:24:17.087Z  
+> **Harvest Timestamp**: 2026-12-29T18:27:46.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A declarative, efficient, and flexible JavaScript library for building user interfaces.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 37106 stars
+- **Stars / Engagement**: 37298 stars
 
 ---
 
@@ -598,655 +598,748 @@ export default function Shell(props: ParentProps<{ clientEntry: string }>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `185a5c2f` (2026-12-04)
-**Commit Message**: fix(web): keep pending sibling boundaries and hold hydration for root preloads (#5320)
+### Incident Patch 1: `2bed5c68` (2026-12-28)
+**Commit Message**: fix(signals): keep content on screen when a guess ends before it was shown (#5762)
 
-* fix(release): skip already-published packages in artifact verification
+An optimistic value can rebuild content that makes a request, and its action can
+end before the answer arrives. That content was never shown, but the content
+still on screen was cleaned up, and stayed visible with its `onCleanup` already
+run. It now stays live until its replacement commits.
 
-Since #4985, h, html and element version on their own, so a core release
-leaves them at a version already on npm. verify-release-artifacts.mjs
-dry-run-published every public package, and npm refuses even a dry run over
-a published version, so the 2.0.1 release failed before publishing anything.
-It now skips a published version the same way release.mjs does, with
-packageIsPublished shared from release-packages.mjs.
+When a held write lands early and shows the guess's content, the guess's lane is
+marked as shown, so that content is kept in the same way.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_0117BoWMR7ndYUnqBW5NjTbC
-
-* fix(signals): a reader linked to a settled source no longer stays pending on it
-
-retryReaches counted a dep that is the source itself as a path even after
-that source settled, so settleFamily and the re-park sweep in recompute
-kept a settled derive node in a reader's pending sources. With an
-optimistic store over one async memo and a slower sibling memo whose
-re-ask answers unchanged, the reader stayed pending and the action's
-transaction never landed. A direct link now counts only while 
-
-**File**: `.changeset/hold-hydration-for-root-preload.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+---
-+"solid-js": patch
-+"@solidjs/web": patch
-+---
-+
-+Keep hydration open while a root waits on its module preload. Another root finishing first ended hydration for the page: `onHydrationEnd` fired and early input on the waiting root was lost before it claimed anything. A root that starts in the same tick after another root finished now also cancels that root's queued cleanup, which marked the page done and cleared the new root's registry. The same holds for a root started from an `onHydrationEnd` callback.
-```
-
-**File**: `.changeset/keep-pending-sibling-boundary-nodes.md` (added, +5/-0)
+**File**: `.changeset/unseen-guess-ends.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"@solidjs/web": patch
++"@solidjs/signals": patch
 +---
 +
-+Keep a pending `<Loading>` boundary's server-rendered elements in the document when a sibling boundary in the same insert resumes first. They were removed at the sibling's resume and re-inserted at their own. A boundary whose server output is text only is not covered yet.
++Content on screen is no longer cleaned up when an optimistic value that was still waiting for a request ends before it was ever shown. The content stays live until what replaces it is ready.
 ```
 
-**File**: `documentation/server-components/frames-consistency-contract.md` (modified, +7/-1)
+**File**: `packages/signals/src/core/lanes.ts` (modified, +5/-3)
 ```diff
-@@ -947,7 +947,7 @@ harness found.
- | --- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
- | C1  | generic-restated | §3 1–2, 8 — `getNextElement` claim-by-key, the claim pass never mutates (`client.ts:insertExpression`)                       | holds; key misses only as consequences of GH3 (GH4 fixed)         |
- | C2  | generic-restated | §3 70, 76 — `resumeBoundaryHydration` is driven by the `_fr` settle + `whenRevealed`, not by the DOM reveal                  | holds (every range live and reactive, 1000 cases)                 |
--| C3  | generic-restated | §3 35–37, 69 — `_pendingBoundaries` / `checkHydrationComplete`; the root preload wait (`client.ts:hydrate` `rootMapping`)    | holds for `<Loading>`; **red GH5** (preload hold not counted)     |
-+| C3  | generic-restated | §3 35–37, 69 — `_pendingBoundaries` / `checkHydrationComplete`; the root preload wait (`client.ts:hydrate` `rootMapping`)    | holds (GH5 fixed: the preload wait holds hydration open)          |
- | C4  | SC-only          | document records (`drainRecords`) have no plain twin; the plain "applies once" is C1's no-duplicate                          | —                                                                 |
- | C5  | SC-only          | per-response data tables                                                                                                     | —                                                                 |
- | C6  | SC-only          | held `slot:*` records across rebind                                                                                          | —                                                                 |
-@@ -1100,6 +1100,12 @@ unrevealed boundary over a pending source with NO snapshot still falls back.
- 
- #### GH5 — C3: hydration-done does not count a root's module preload
- 
-+**Fixed.** `hydrate()` takes `sharedConfig.holdHydration()` (a pending
-+registration with no owner) for the preload wait and releases it after the
-+deferred render or on a preload failure. The `preload-hold.spec.tsx` pins
-+pass, plus a two-deferred-roots case. The record below is the original
-+finding.
-+
- **Shape.** Two roots; A's `hydrate()` finds `a_assets` and defers its render
- behind `loadModuleAssets`; B's `hydrate()` runs synchronously meanwhile
- (islands entry-clients start several roots in one tick — the code comment
-```
-
-**File**: `documentation/solid-2.0/12-ssr-http.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ What the callback does and does not tell you:
- 
- - **Register it after calling `hydrate()`.** Registered before hydration starts, the callback runs in the next microtask and does not wait for hydration work started afterward. The same holds when `hydrate()` parks because the entry ran while the parser was still inside the server shell (an `async` entry, #3971): hydration starts at the shell-end marker, after `hydrate()` has returned.
- - **It reports that the phase ended, not that hydration succeeded.** When a document root's module preload fails, `hydrate()` abandons hydration and keeps the server markup, which is not interactive; the callback still runs. A non-document root whose preload fails runs it before falling back to a client render. Check the expected behavior (and the reported error) separately.
--- **It is not page-wide completion with several hydration roots.** A root whose render waits on its module preload is not counted, so another root finishing ends the phase before that root has claimed anything (GH5 in `documentation/server-components/frames-consistency-contract.md`).
-+- **It waits for every hydration root started so far.** A root whose render waits on its module preload holds the phase open until it has rendered, or until its preload fails (GH5 in `documentation/server-components/frames-consistency-contract.md`).
- 
- ### Consuming the stream: `pipe`, `pipeTo`, `readable`
- 
-```
-
-**File**: `packages/solid/src/client/hydration.ts` (modified, +21/-3)
-```diff
-@@ -231,6 +231,14 @@ type SharedConfig = {
-    * @internal
-    */
-   holdBoundary?: (id: string) => () => void;
-+  /**
-+   * Hold hydration open with no boundary or owner: one pending registration
-+   * until the returned release runs (call it once). `hydrate()` takes one while
-+   * a root waits on its module preload. Assigned by `enableHydration()`.
-+   *
-+   * @internal
-+   */
-+  holdHydration?: () => () => void;
-   /**
-    * Run `fn` as a CLAIM of server-rendered DOM under `id`'s keys — the
-    * re-entry a streamed `<Loading>` resume takes, for an integration that
-@@ -413,9 +421,9 @@ export function isHydratable(): boolean {
-  *   preload fails, hydration is abandoned with the server markup left in
-  *   place and not interactive, and the callback still runs. A non-document
-  *   root whose preload fails runs it before falling back to a client render.
-- * - **It is not page-wide completion with several hydration roots.** A root
-- *   whose render waits on its module preload is not counted, so another
-- *   root finishing can end the phase before that root has claimed anything.
-+ * - **It waits for every hydration root started so far.** A root whose
-+ *   render waits on its module preload holds the phase open until it has
-+ *   rendered, or until its preload fails.
-  *
-  * @example
-  * ```ts
-@@ -446,6 +454,9 @@ function drainHydrationCallbacks() {
-   _hydrationEndCallbacks = null;
-   if (cbs) for (const cb of cbs) cb();
-   setTimeout(() => {
-+    // A root that started since (in this tick, or from a callback above)
-+    // reopened the phase; its own end cleans up (preload-hold.spec.tsx).
-+    if (!_hydrationDone) return;
-     if (IS_DEV && sharedConfig.verifyHydration) sharedConfig.verifyHydration();
-     if ((globalThis as any)._$HY) (globalThis as any)._$HY.done = true;
-     sharedConfig.registry?.clear();
-@@ -1585,6 +1596,13 @@ export function enableHydration() {
-   _createEffect = hydratedCreateEffect;
-   _createLoadingBoundary = hydratedCreateLoadingBoundary;
-   _lazyHydrationLookup = lazyHydrationLookup;
-+  sharedConfig.holdHydration = () => {
-+    _pendingBoundaries++;
-+    return () => {
-+      _pendingBoundaries--;
-+      checkHydrationComplete();
-+    };
-+  };
-   sharedConfig.getNextContextId = hydrationGetNextContextId;
-   if (IS_DEV) sharedConfig.devPeekNextContextId = hydrationDevPeekNextContextId;
-   // Installed here rather than in the sharedConfig literal so CSR bundles
-```
-
-**File**: `packages/web/src/client.ts` (modified, +26/-7)
-```diff
-@@ -2686,6 +2686,9 @@ export function hydrate(code, element, options = {}) {
-       // resume gets from captureBoundaryScope).
-       const registry = sharedConfig.registry;
-       const gather = sharedConfig.gather;
-+      // This root has claimed nothing yet; another root finishing must not
-+      // end hydration for the page (preload-hold.spec.tsx).
-+      const release = sharedConfig.holdHydration?.();
-       let disposer;
-       p.then(
-         () => {
-@@ -2696,6 +2699,7 @@ export function hydrate(code, element, options = {}) {
-             disposer = render(code, element, [...element.childNodes], options);
-           } finally {
-             sharedConfig.hydrating = false;
-+            release?.();
-           }
-         },
-         err => {
-@@ -2712,6 +2716,7 @@ export function hydrate(code, element, options = {}) {
-           // the same way an uncaught reactive error is reported.
-           sharedConfig.hydrating = false;
-           sharedConfig.registry = undefined;
-+          release?.();
-           if (element.nodeType === 9) {
-             // The preload failure itself is what monitoring needs (which chunk,
-             // why); the framing is dev-only so prod ships no wrapper Error.
-@@ -3275,13 +3280,27 @@ function insertExpression(parent, value, current, marker) {
-   // in the same order — a removal or a reorder still reconciles.
-   if (hydrationRt !== null && sharedConfig.hydrating && value && value.length !== 0) {
-     const tracked = [].concat(current ?? []);
--    if (
--      []
--        .concat(value)
--        .every(n => (n === tracked[0] && tracked.shift(), n?.parentNode === parent)) &&
--      !tracked.length
--    )
--      return value;
-+    const items = [].concat(value);
-+    if (items.every(n => (n === tracked[0] && tracked.shift(), n?.parentNode === parent))) {
-+      if (!tracked.length) return value;
-+      // A dropped element still unclaimed in the registry belongs to a sibling
-+      // boundary that has not resumed: keep the region until it does
-+      // (loading-lazy-sibling-boundaries.spec.tsx). Text-only output is not covered.
-+      let i = 0,
-+        held;
-+      if (
-+        []
-+          .concat(current)
-+          .every(n =>
-+            n === items[i]
-+              ? ++i
-+              : n.nodeType !== 1 || (held = sharedConfig.registry?.get(n.getAttribute("_hk")) === n)
-+          ) &&
-+        held &&
-+        i === items.length
-+      )
-+        return current;
-+    }
-   }
-   const t = typeof value;
- 
-```
-
-**File**: `packages/web/test/consistency/generic/preload-hold.spec.tsx` (modified, +265/-57)
-```diff
-@@ -7,10 +7,11 @@
-  * §"Generic hydration", GH5 / GH6). `hydrate()` with a root module map
-  * (`<renderId>_assets`) defers its render behind `loadModuleAssets`
-  * (web/src/client.ts `hydrate`, the `rootMapping` branch). That wait is a
-- * hold on the page's hydration — the root has claimed nothing yet — and
-- * it registers with nothing `checkHydrationComplete` counts: only
-- * `sharedConfig.hydrating` (the root's own flag) and `_pendingBoundaries`
-- * (`<Loading>` registrations). Plain Solid 2, hand-built `_$HY` fixtures
-+ * hold on the page's hydration — the root has claimed nothing yet — so
-+ * `hydrate()` takes `sharedConfig.holdHydration()` for it, one pending
-+ * registration `checkHydrationComplete` counts until the deferred render
-+ * (or the preload failure) releases it (GH5). GH6 is still open.
-+ * Plain Solid 2, hand-built `_$HY` fixtures
-  * (as hydration/loading-lazy-resume-3749.spec.tsx builds its preload).
-  */
- import { afterEach, describe, expect, test } from "vitest";
-@@ -42,7 +43,7 @@ afterEach(async () => {
-   document.body.innerHTML = "";
- });
- 
--describe("GH5 — hydration-done does not count a root's module preload (C3)", () => {
-+describe("GH5 — hydration-done counts a root's module preload (C3)", () => {
-   function twoRoots() {
-     const hy = bootHy({ r: { a_assets: { a0: "/assets/A.js" } }, modules: {}, loading: {} });
-     const land = pendingPreload(hy, "a0");
-@@ -81,69 +82,276 @@ describe("GH5 — hydration-done does not count a root's module preload (C3)", (
-     return { hy, land, A, B, serverA, startA, startB, clicks: () => ({ a: aClicks, b: bClicks }) };
-   }
- 
--  // Observed: B's synchronous pass ends → `checkHydrationComplete` sees no
--  // pending boundary → done drains (onHydrationEnd fires, isHydrationInProgress
--  // false, `_$HY.done = true` a macrotask later) while A — a hydration root
--  // this page started — has not claimed a node and cannot until its module
--  // lands. Expected: done waits for (or counts) the preload.
--  test.fails(
--    "root A deferred behind its preload, root B hydrates synchronously: done fires before A has claimed",
--    async () => {
--      const t = twoRoots();
--      const spies = spyConsole();
--      const ends: string[] = [];
--      t.startA();
--      onHydrationEnd(() => ends.push("end"));
-+  // B finishes before A starts, in the same tick: B's drain has queued its
-+  // cleanup (mark done, clear the registry). A's start reopens the phase and
-+  // must cancel that cleanup, or it clears A's registry and A claims nothing.
-+  test("root B first, then A deferred in the same tick: done still waits for A", async () => {
-+    const t = twoRoots();
-+    const spies = spyConsole();
-+    const ends: string[] = [];
-+    t.startB();
-+    t.startA();
-+    onHydrationEnd(() => ends.push("end"));
-+    expect(hydrationInProgress()).toBe(true);
-+    flush();
-+    await macrotask();
-+    try {
-+      // A is still waiting; its server markup is unclaimed.
-+      expect(t.hy.completed.has(t.serverA)).toBe(false);
-       expect(hydrationInProgress()).toBe(true);
--      t.startB();
--      flush();
-+      expect(ends).toEqual([]);
-+
-+      t.land();
-       await macrotask();
--      try {
--        // A is still waiting; its server markup is unclaimed.
--        expect(t.hy.completed.has(t.serverA)).toBe(false);
--        expect(hydrationInProgress()).toBe(true);
--        expect(ends).toEqual([]);
--        expect(t.hy.done).not.toBe(true);
--      } finally {
--        t.land();
--        await macrotask();
--        await macrotask();
--        spies.restore();
--      }
-+      await macrotask();
-+      flush();
-+      // A claimed its server markup (still in place), and the click reaches its handler.
-+      expect(t.A.firstElementChild).toBe(t.serverA);
-+      t.A.querySelector("button")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-+      expect(t.clicks().a).toBe(1);
-+      expect(ends).toEqual(["end"]);
-+    } finally {
-+      spies.restore();
+@@ -730,9 +730,11 @@ export function dissolveLane(l: Transaction, into: Transaction | null, except?:
+         // #4831). (A lane's pass of an effect always owes a run.)
+         else if (l._held && (n as any)._prevValue === undefined) enqueueSub(n as Computed<any>);
+       } else {
+-        if (x._pendingFirstChild !== null || x._pendingDisposal !== null)
+-          disposeChildren(n as Computed<any>, false, true);
+-        n._config &= ~(CONFIG_STAGED | CONFIG_HELD | CONFIG_HELD_FRAME);
++        // Its frame was never on screen and the parked one is: still
++        // CONFIG_STAGED, the re-derivation drops the first and keeps the
++        // second until its own commit (`recompute`; F-1, D-34).
++        n._config &= ~(CONFIG_HELD | CONFIG_HELD_FRAME);
++        if (n._config & CONFIG_STAGED) enqueueSub(n as Computed<any>);
+       }
      }
--  );
-+  });
- 
--  // The consequence a user sees: once done has drained an empty replay
--  // queue, `_$HY.events` is nulled and the bootstrap stops capturing. A
--  // click on A's server markup during A's preload wait is neither queued
--  // nor handled — the page had declared itself hydrated.
--  test.fails(
--    "a click on the deferred root during its wait is lost once the wrong done drained the queue",
--    async () => {
--      const t = twoRoots();
--      const spies = spyConsole();
--      const uncapture = installBootstrapCapture(document.body);
--      // one pre-hydration click on B, so the replay has a queue to drain
--      t.B.querySelector("button")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
--      t.startA();
--      t.startB();
-+  // A root started from an `onHydrationEnd` callback reopens the phase while
-+  // the drain that ran the callback is still on the stack. That drain must
-+  // not queue its cleanup afterwards: it would clear the new root's registry
-+  // while the
+   }
 ```
 
-**File**: `packages/web/test/hydration/loading-lazy-sibling-boundaries.spec.tsx` (added, +144/-0)
+**File**: `packages/signals/src/core/scheduler.ts` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,144 @@
-+/**
-+ * @jsxImportSource @solidjs/web
-+ * @vitest-environment jsdom
-+ *
-+ * Two <Loading> boundaries in one insert, each waiting on its own lazy()
-+ * module. When one module lands, that boundary's resume re-runs the shared
-+ * insert with the other boundary still empty; the other boundary's server
-+ * nodes must stay in the document until its own resume claims them.
-+ */
-+import { expect, test } from "vitest";
-+import { flush, lazy, Loading } from "solid-js";
-+import { hydrate } from "@solidjs/web";
-+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-+for (const first of ["B", "C"])
-+  test(`two lazy sibling boundaries, ${first} lands first`, async () => {
-+    const container = document.body.appendChild(document.createElement("div"));
-+    container.innerHTML = "<span _hk=0>A</span><span _hk=10000>B</span><span _hk=20000>C</span>";
-+    const server = [...container.childNodes];
-+    const land: Record<string, () => void> = {};
-+    const hy: any = {
-+      events: [],
-+      completed: new WeakSet(),
-+      r: { "1_assets": { "1000": "/assets/b.js" }, "2_assets": { "2000": "/assets/c.js" } },
-+      fe() {},
-+      modules: {},
-+      loading: {}
+@@ -1572,6 +1572,14 @@ function land(u: Transaction): void {
+  * pass would have queued them — a shell re-derived at the landing before a
+  * boundary swap held since the write (#3540's log order). */
+ export function releaseQueues(u: Transaction): void {
++  // A held lane can have taken over an effect `u` holds a run for: this run
++  // shows the lane's value, so the lane has shown and its end keeps that
++  // content until its replacement commits (`dissolveLane`; F-1).
++  if (guessing)
++    for (const r of u._queues[0] as any[]) {
++      const l = r._modified && r._x?._transaction;
++      if (l && l._held) l._shown = true;
++    }
+   for (let i = 0; i < 2; i++) {
+     append(globalQueue._queues[i], u._queues[i]);
+     u._queues[i] = [];
+```
+
+**File**: `packages/signals/tests/unseen-guess-ends.test.ts` (added, +177/-0)
+```diff
+@@ -0,0 +1,177 @@
++// A guess rebuilds content that asks for something, and its action ends before the
++// answer: the guess's content was never on screen. What is on screen stays, whole and
++// not cleaned up, until what replaces it is ready (F-1, D-34).
++import { describe, expect, it } from "vitest";
++import {
++  action,
++  createMemo,
++  createOptimistic,
++  createRenderEffect,
++  createRoot,
++  createSignal,
++  flush,
++  onCleanup
++} from "../src/index.js";
++
++interface Content {
++  key: number;
++  live: boolean;
++  answer?: number;
++}
++
++/** One piece of content keyed on `key`, with a request of its own. */
++function setup(owner: "memo" | "effect") {
++  const asks: (() => void)[] = [];
++  const built: Content[] = [];
++  let shown!: Content;
++  let text!: number;
++  let end!: () => void;
++  const settle = async () => {
++    for (let i = 0; i < 4; i++) {
++      await new Promise(r => setTimeout(r));
++      flush();
++    }
++  };
++  const [real, setReal] = createSignal(1);
++  const [guessed, setGuessed] = createOptimistic<number | null>(null);
++  const key = () => guessed() ?? real();
++  const dispose = createRoot(d => {
++    const content = () => {
++      const c: Content = { key: key(), live: true };
++      built.push(c);
++      onCleanup(() => (c.live = false));
++      const answer = createMemo(() => {
++        const k = key();
++        return new Promise<number>(r => asks.push(() => r(k)));
++      });
++      createRenderEffect(answer, v => void (c.answer = v));
++      return c;
 +    };
-+    const B = () => <span>B</span>;
-+    const C = () => <span>C</span>;
-+    hy.loading["1000"] = new Promise<void>(r => (land.B = r)).then(
-+      () => void (hy.modules["1000"] = { default: B })
-+    );
-+    hy.loading["2000"] = new Promise<void>(r => (land.C = r)).then(
-+      () => void (hy.modules["2000"] = { default: C })
-+    );
-+    (globalThis as any)._$HY = hy;
-+    const LazyB = lazy(() => Promise.resolve({ default: B }), undefined, "src/B.tsx");
-+    const LazyC = lazy(() => Promise.resolve({ default: C }), undefined, "src/C.tsx");
-+    const removed: string[] = [];
-+    const observer = new MutationObserver(rs =>
-+      rs.forEach(r => r.removedNodes.forEach(n => removed.push(n.textContent!)))
-+    );
-+    observer.observe(container, { childList: true });
-+    const dispose = hydrate(
-+      () => (
-+        <>
-+          <span>A</span>
-+          <Loading fallback="b">
-+            <LazyB />
-+          </Loading>
-+          <Loading fallback="c">
-+            <LazyC />
-+          </Loading>
-+        </>
-+      ),
-+      container
-+    );
++    createRenderEffect(owner === "memo" ? createMemo(content) : content, c => void (shown = c));
++    createRenderEffect(key, k => void (text = k));
++    return d;
++  });
++  return {
++    settle,
++    setReal,
++    dispose,
++    guess: (v: number, confirm?: boolean) =>
++      void action(function* () {
++        setGuessed(v);
++        yield new Promise<void>(r => (end = r));
++        if (confirm) setReal(v);
++      })(),
++    end: () => end(),
++    text: () => text,
++    answer: () => asks.splice(0).forEach(f => f()),
++    live: () => built.filter(c => c.live).length,
++    /** What is on screen has not been cleaned up. */
++    expectLive: () => expect(shown.live).toBe(true),
++    /** The text, the content and its answer agree, and the content is live. */
++    expectWhole(k: number) {
++      expect({ text, ...shown }).toEqual({ text: k, key: k, live: true, answer: k });
++    }
++  };
++}
++
++async function started(owner: "memo" | "effect") {
++  const t = setup(owner);
++  flush();
++  t.answer();
++  await t.settle();
++  t.expectWhole(1);
++  return t;
++}
++
++describe.each(["memo", "effect"] as const)("content built by a %s", owner => {
++  it("keeps what is on screen when a guess ends before its answer", async () => {
++    const t = await started(owner);
++    t.guess(2);
 +    flush();
-+    await sleep(10);
-+    land[first]();
-+    await sleep(10);
-+    flush();
-+    const mid = container.textContent;
-+    land[first === "B" ? "C" : "B"]();
-+    await sleep(10);
-+    flush();
-+    await sleep(10);
-+    expect(mid).toBe("ABC");
-+    expect(removed).toEqual([]);
-+    expect(container.textContent).toBe("ABC");
-+    expect([...container.childNodes]).toEqual(server);
-+    dispose();
-+    container.remove();
-+    delete (globalThis as any)._$HY;
++    t.expectWhole(1);
++    t.end();
++    await t.settle();
++    t.expectWhole(1);
++    for (let i = 0; i < 3; i++) {
++      t.answer();
++      await t.settle();
++      t.expectWhole(1);
++    }
++    expect(t.live()).toBe(1);
++    t.dispose();
++    expect(t.live()).toBe(0);
 +  });
 +
-+// Known gap: text-only server output has no `_hk` element in the registry,
-+// so a sibling's resume still removes it.
-+for (const first of ["B", "C"])
-+  test.fails(`text-only sibling boundary, ${first} lands first`, async () => {
-+    const container = document.body.appendChild(document.createElement("div"));
-+    container.innerHTML = "<span _hk=0>A</span><span _hk=10000>B</span>C";
-+    const server = [...container.childNodes];
-+    const land: Record<string, () => void> = {};
-+    const hy: any = {
-+      events: [],
-+      completed: new WeakSet(),
-+      r: { "1_assets": { "1000": "/assets/b.js" }, "2_assets": { "2000": "/assets/c.js" } },
-+      fe() {},
-+      modules: {},
-+      loading: {}
-+    };
-+    const B = () => <span>B</span>;
-+    const C = () => "C";
-+    hy.loading["1000"] = new Promise<void>(r => (land.B = r)).then(
-+      () => void (hy.modules["1000"] = { default: B })
-+    );
-+    hy.loading["2000"] = new Promise<void>(r => (land.C = r)).then(
-+      () => void (hy.modules["2000"] = { default: C })
-+    );
-+    (globalThis as any)._$HY = hy;
-+    const LazyB = lazy(() => Promise.resolve({ default: B }), undefined, "src/B.tsx");
-+    const LazyC = lazy(() => Promise.resolve({ default: C }), undefined, "src/C.tsx");
-+    const removed: string[] = [];
-+    const observer = new MutationObserver(rs =>
-+      rs.forEach(r => r.removedNodes.forEach(n => removed.push(n.textContent!)))
-+    );
-+    observer.observe(container, { childList: true });
-+    const dispose = hydrate(
-+      () => (
-+        <>
-+          <span>A</span>
-+          <Loading fallback="b">
-+            <LazyB />
-+          </Loading>
-+          <Loading fallback="c">
-+            <LazyC />
-+          </Loading>
-+        </>
-+      ),
-+      container
-+    );
++  it("shows a guess whole when its answer comes just before its end, then goes back", async () => {
++    const t = await started(owner);
++    t.guess(2);
 +    flush();
-+    await sleep(10);
-+    land[first]();
-+    await sleep(10);
-+    flush();
-+    const mid = container.textContent;
-+    land[first === "B" ? "C" : "B"]();
-+    await sleep(10);
-+    flush();
-+    await sleep(10);
-+    try {
-+      expect(mid).toBe("ABC");
-+      expect(removed).toEqual([]);
-+      expect(container.textContent).toBe("ABC");
-+      expect([...container.childNodes]).toEqual(server);
-+    } finally {
-+      observer.disco
-```
-
----
-
-### Incident Patch 2: `6e6963b0` (2026-12-04)
-**Commit Message**: fix(web): guard `_$HY` when clearing the hydration event queue (#5302) (#5318)
-
-* fix(release): skip already-published packages in artifact verification
-
-Since #4985, h, html and element version on their own, so a core release
-leaves them at a version already on npm. verify-release-artifacts.mjs
-dry-run-published every public package, and npm refuses even a dry run over
-a published version, so the 2.0.1 release failed before publishing anything.
-It now skips a published version the same way release.mjs does, with
-packageIsPublished shared from release-packages.mjs.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_0117BoWMR7ndYUnqBW5NjTbC
-
-* fix(signals): a reader linked to a settled source no longer stays pending on it
-
-retryReaches counted a dep that is the source itself as a path even after
-that source settled, so settleFamily and the re-park sweep in recompute
-kept a settled derive node in a reader's pending sources. With an
-optimistic store over one async memo and a slower sibling memo whose
-re-ask answers unchanged, the reader stayed pending and the action's
-transaction never landed. A direct link now counts only while the sour
-
-**File**: `.changeset/hydration-events-cleanup.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@solidjs/web": patch
-+---
-+
-+Guard the global `_$HY` when `runHydrationEvents` clears the hydration event queue, so a client render after a hydration with no delegated events does not throw once `_$HY` is removed.
-```
-
-**File**: `packages/web/src/client.ts` (modified, +3/-2)
-```diff
-@@ -2934,8 +2934,9 @@ export function runHydrationEvents() {
-         flush();
-       }
-       if (sharedConfig.done) {
--        sharedConfig.events = _$HY.events = null;
--        sharedConfig.completed = _$HY.completed = null;
-+        const hy = globalThis._$HY;
-+        sharedConfig.events = sharedConfig.completed = null;
-+        if (hy) hy.events = hy.completed = null;
-       }
-     });
-     sharedConfig.events.queued = true;
-```
-
-**File**: `packages/web/test/hydration/hydration-events-cleanup-5302.spec.tsx` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+/**
-+ * @jsxImportSource @solidjs/web
-+ * @vitest-environment jsdom
-+ *
-+ * #5302: when a hydrated tree has no delegated events, runHydrationEvents()
-+ * never runs to clear sharedConfig.events / _$HY.events, leaving a subsequent
-+ * client render or runHydrationEvents() call to crash if globalThis._$HY was
-+ * removed.
-+ */
-+import { afterEach, describe, expect, test } from "vitest";
-+import { enableHydration, flush } from "solid-js";
-+import { sharedConfig } from "solid-js/internal";
-+import { hydrate, render, runHydrationEvents } from "@solidjs/web";
-+
-+enableHydration();
-+
-+const macrotask = () => new Promise<void>(r => setTimeout(r, 10));
-+const microtask = () => Promise.resolve();
-+
-+describe("#5302: hydration clears event queue even with no delegated events", () => {
-+  const roots: HTMLElement[] = [];
-+  const disposers: (() => void)[] = [];
-+
-+  afterEach(async () => {
-+    for (const d of disposers.splice(0)) d();
-+    for (const r of roots.splice(0)) r.remove();
-+    await macrotask();
-+    delete (globalThis as any)._$HY;
++    t.answer();
++    t.end();
++    for (let i = 0; i < 3; i++) {
++      await t.settle();
++      t.expectWhole(t.text());
++      t.answer();
++    }
++    t.expectWhole(1);
++    expect(t.live()).toBe(1);
++    t.dispose();
 +  });
 +
-+  test("a client render after a hydration with no delegated events survives a removed _$HY", async () => {
-+    const hy: any = { events: [], completed: new WeakSet(), r: {} };
-+    (globalThis as any)._$HY = hy;
-+    const hyRoot = document.createElement("div");
-+    const clientRoot = document.createElement("div");
-+    document.body.append(hyRoot, clientRoot);
-+    roots.push(hyRoot, clientRoot);
-+
-+    disposers.push(hydrate(() => null, hyRoot));
++  it("ends on the confirmed value's content", async () => {
++    const t = await started(owner);
++    t.guess(2, true);
 +    flush();
-+    await macrotask();
-+
-+    expect(sharedConfig.done).toBe(true);
-+
-+    disposers[0]();
-+    delete (globalThis as any)._$HY;
-+
-+    let clicked = 0;
-+    disposers.push(render(() => <button onClick={() => clicked++}>click</button>, clientRoot));
-+    await macrotask();
-+
-+    expect(sharedConfig.events).toBeNull();
-+    expect(sharedConfig.completed).toBeNull();
-+    clientRoot.querySelector("button")!.click();
-+    expect(clicked).toBe(1);
++    t.end();
++    await t.settle();
++    t.expectWhole(1);
++    for (let i = 0; i < 3; i++) {
++      t.answer();
++      await t.settle();
++    }
++    t.expectWhole(2);
++    expect(t.live()).toBe(1);
++    t.dispose();
 +  });
 +
-+  test("runHydrationEvents does not throw when globalThis._$HY is removed before trailing cleanup", async () => {
-+    (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {} };
-+    const hyRoot = document.createElement("div");
-+    const clientRoot = document.createElement("div");
-+    document.body.append(hyRoot, clientRoot);
-+    roots.push(hyRoot, clientRoot);
-+
-+    const dispose = hydrate(() => null, hyRoot);
++  it("ends on a write made as the guess ends", async () => {
++    const t = await started(owner);
++    t.guess(2);
 +    flush();
-+    dispose();
-+    delete (globalThis as any)._$HY;
-+
-+    let clicked = 0;
-+    disposers.push(render(() => <button onClick={() => clicked++}>click</button>, clientRoot));
-+    runHydrationEvents();
-+    await microtask();
-+
-+    expect(sharedConfig.events).toBeNull();
-+    expect(sharedConfig.completed).toBeNull();
-+    clientRoot.querySelector("button")!.click();
-+    expect(clicked).toBe(1);
++    t.end();
++    t.setReal(3);
++    await t.settle();
++    for (let i = 0; i < 3; i++) {
++      t.answer();
++      await t.settle();
++    }
++    t.expectWhole(3);
++    expect(t.live()).toBe(1);
++    t.dispose();
 +  });
 +
-+  test("synchronous multi-root hydration still replays events queued for a later root", async () => {
-+    const hy: any = { events: [], completed: new WeakSet(), r: {} };
-+    (globalThis as any)._$HY = hy;
-+    const rootA = document.createElement("div");
-+    const rootB = document.createElement("div");
-+    rootB.innerHTML = "<button _hk=0>+</button>";
-+    document.body.append(rootA, rootB);
-+    roots.push(rootA, rootB);
-+
-+    const button = rootB.querySelector("button")!;
-+    const record = (event: Event) => hy.events.push([button, event]);
-+    button.addEventListener("click", record, true);
-+    button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-+    button.removeEventListener("click", record, true);
-+
-+    let clicks = 0;
-+    disposers.push(hydrate(() => null, rootA));
-+    disposers.push(hydrate(() => <button onClick={() => clicks++}>+</button>, rootB));
++  // The guess's pass replaces the held write's content and its request, so the write
++  // lands and its run shows the guess's content before its answer. From then on that
++  // content is what the screen shows, and it is the one to keep.
++  it.each([1, 2, 3])("keeps what a held write's landing showed of a guess (%i)", async v => {
++    const t = await started(owner);
++    t.setReal(2);
 +    flush();
-+    await macrotask();
-+
-+    expect(clicks).toBe(1);
-+    expect(sharedConfig.events).toBeNull();
-+    expect(hy.events).toBeNull();
++    t.guess(v);
++    flush();
++    t.expectLive();
++    await t.settle();
++    t.expectLive();
++    t.end();
++    for (let i = 0; i < 3; i++) {
++      await t.settle();
++      t.expectLive();
++      t.answer();
++    }
++    await t.settle();
++    t.expectWhole(2);
++    expect(t.live()).toBe(1);
++    t.dispose();
++    expect(t.live()).toBe(0);
 +  });
 +});
 ```
 
 ---
 
-### Incident Patch 3: `a3676778` (2026-12-04)
-**Commit Message**: fix(signals): expand cleanup globs on Windows (#5306)
+### Incident Patch 2: `08490a96` (2026-12-28)
+**Commit Message**: fix(signals): prepare what a landing replaces before it commits (#5739)
 
-**File**: `packages/signals/package.json` (modified, +1/-1)
+A hold landed first and re-ran the readers it had served the screen a round
+later. When one of them built content with a request of its own, the commit
+already stood: the screen showed the new input beside disposed or unanswered
+content. The readers now re-derive inside the hold, which is judged again with
+the requests they make, and one landing publishes all of it (F-1, F-2).
+
+A nested render effect replaced by a landing is cleaned up before its
+replacement first runs, as at every ordinary commit; the #3404 test records
+the new order.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_0117BoWLLSDgv9zE3utH4zHw
+
+**File**: `.changeset/one-publication-decision.md` (added, +5/-0)
 ```diff
-@@ -46,7 +46,7 @@
-   },
-   "scripts": {
-     "build": "npm-run-all -nl build:* && pnpm types",
--    "build:clean": "rimraf dist/dev dist/prod dist/observe dist/*.js",
-+    "build:clean": "rimraf --glob dist/dev dist/prod dist/observe \"dist/*.js\"",
-     "build:js": "rollup -c && node ./scripts/mangle-props.mjs dist/prod dist/observe && node ./scripts/check-pure.mjs dist/prod && node ./scripts/check-pure.mjs dist/observe",
-     "types": "tsc -p tsconfig.build.json",
-     "test": "vitest run",
+@@ -0,0 +1,5 @@
++---
++"@solidjs/signals": patch
++---
++
++A held change no longer shows half of itself when landing it starts a new request: content that must be rebuilt is prepared before the change commits, and its cleanup, commit and effects happen together once every request has its answer. When a held change replaces a nested render effect, the old content's cleanup now runs before the new content's first run, as in every ordinary update.
+```
+
+**File**: `packages/signals/src/core/lanes.ts` (modified, +10/-19)
+```diff
+@@ -613,7 +613,7 @@ export function dissolveLane(l: Transaction, into: Transaction | null, except?:
+   const v = l._verdict;
+   if (v !== null) {
+     l._verdict = null;
+-    if (lanes.indexOf(v) !== -1) dissolveLane(v, null);
++    if (lanes.includes(v)) dissolveLane(v, null);
+   }
+   for (let i = 0; i < l._nodes.length; i++) {
+     const n = l._nodes[i];
+@@ -1153,7 +1153,7 @@ function replacedIn(r: Computed<any>, l: Transaction): boolean {
+   let o: any = r._parent;
+   while (o._flags & REACTIVE_ZOMBIE) o = o._parent;
+   const t = o._x?._transaction;
+-  return t === l || (!!t && !!l._links && l._links.indexOf(t) !== -1);
++  return t === l || (!!t && !!l._links && l._links.includes(t));
+ }
+ /** Whether `o`'s pass mounted content that waits on its own async, on screen
+  * once attached (F-2, S-46): not behind a fallback of its own (S-31). */
+@@ -1206,7 +1206,7 @@ export function heldMountUnder(o: Owner | null, l: Transaction | null): boolean
+       (l !== null &&
+         !holds &&
+         !r._x!._pendingSources?.size &&
+-        (l._links || [l]).some(u => u._reruns.indexOf(r) !== -1)) ||
++        (l._links || [l]).some(u => u._reruns.includes(r))) ||
+       // On a frame `l`'s own re-run replaced: `l`'s reveal disposes it, so it never shows (S-46, #5211).
+       (l !== null && r._flags & REACTIVE_ZOMBIE && replacedIn(r, l))
+     )
+@@ -1261,7 +1261,7 @@ function laneWait(el: Computed<any>, l: Transaction): void {
+ const revealing: Transaction[] = [];
+ /** The lanes under hold `t`. */
+ function nestedBlocked(t: Transaction): boolean {
+-  if (revealing.indexOf(t) !== -1) return true;
++  if (revealing.includes(t)) return true;
+   for (let i = 0; i < lanes.length; i++) {
+     const l = lanes[i];
+     if (resolveTx(l._parent!) !== t) continue;
+@@ -1316,18 +1316,9 @@ function landing(u: Transaction): void {
+ function walk(u: Transaction): void {
+   // A reader served a kept guess re-derives after this landing (`endLanes`).
+   const kept = guessed && u._nodes.some(n => marked.has(n));
+-  // As `reruns` judges it: a stale-reader memo re-derives onto a question of
+-  // its own, and the landing's held runs wait for a re-derivation.
+-  if (
+-    !kept &&
+-    (!u._reruns.some(r => !(r as any)._type && r._flags & REACTIVE_FRAME_READ) ||
+-      !u._reruns.some(
+-        r =>
+-          (r._flags & REACTIVE_FRAME_READ || r._config & CONFIG_VERDICT) &&
+-          ((r as any)._type || r._config & CONFIG_HELD)
+-      ))
+-  )
+-    return;
++  // A stale-reader memo re-derives onto a question of its own, and the landing's
++  // held runs wait for a re-derivation (`land`).
++  if (!kept && !u._reruns.some(r => !(r as any)._type && r._flags & REACTIVE_FRAME_READ)) return;
+   waiting ||= new WeakSet();
+   // The hold's own effects wait with its held runs, or a landing answer shows
+   // beside content the hold still keeps back (F-1, F-2).
+@@ -1446,10 +1437,10 @@ const laneSeams = (t: Transaction | null): void => {
+       else if (!l?._lane && r._flags & REACTIVE_PROBE_UNANSWERED) {
+         // (verdict.ts `r5`: only the verdict engine leaves a probe unanswered.)
+         if (r5Hook!(r, t)) continue;
+-        if (t?._verdict && leaked.indexOf(t._verdict) === -1) leaked.push(t._verdict);
++        if (t?._verdict && !leaked.includes(t._verdict)) leaked.push(t._verdict);
+       }
+       enqueueSub(r);
+-      if (l?._lane && leaked.indexOf(l) === -1) leaked.push(l);
++      if (l?._lane && !leaked.includes(l)) leaked.push(l);
+     }
+   // A verdict lane born at this seam is judged with it: it exists only once
+   // a pass routed into it — the park seam's zombie verdict readers re-run
+@@ -1458,7 +1449,7 @@ const laneSeams = (t: Transaction | null): void => {
+   // next round: its reveal is whole (#4775).
+   for (let k = lanes.length - 1; k >= 0; k--)
+     if ((k < judged && lanes[k]._reguessed !== clock) || isVerdict(lanes[k]))
+-      laneSeam(lanes[k], leaked.indexOf(lanes[k]) !== -1);
++      laneSeam(lanes[k], leaked.includes(lanes[k]));
+   // A verdict reader that entered a lane this seam held: its run waits with
+   // the lane, and the verdict beside it would freeze — it re-derives next
+   // round from the frame's seat, a stale reader of the lane (#4284). Not one
+```
+
+**File**: `packages/signals/src/core/scheduler.ts` (modified, +56/-63)
+```diff
+@@ -330,7 +330,9 @@ export interface Transaction {
+    * as a transaction. */
+   _lane: boolean;
+   /** A lane: the clock of the seam a guess re-asked in it (guesses.ts
+-   * `applyGuesses`) — judged with that guess's passes, next round (#4775). */
++   * `applyGuesses`) — judged with that guess's passes, next round (#4775).
++   * A transaction: set once its frame's readers re-derived in it (`reruns`), so
++   * it does that once per judgement; cleared when it is found blocked. */
+   _reguessed?: number;
+   /** The lane the readers of this transaction's verdicts (`isPending`,
+    * `latest`) break out into — a guess the system supplies: "pending, until
+@@ -1223,12 +1225,10 @@ export class GlobalQueue implements IQueue {
+       for (let i = 0; i < count; i++) {
+         const n = pendingNodes[i];
+         // Already held: the pass that re-staged it joined its transaction,
+-        // which is `t` (or merged into it). Lane work is the lane's (a
+-        // pending mark propagated onto it queued it here too).
+-        if (
+-          !(n._config & (CONFIG_HELD | CONFIG_OVERRIDE)) &&
+-          (n._x === null || n._x._transaction === null || !n._x._transaction._lane)
+-        ) {
++        // which is `t` (or merged into it) — but for a held frame's, below.
++        // Lane work is the lane's (a pending mark propagated onto it queued
++        // it here too).
++        if (!(n._config & (CONFIG_HELD | CONFIG_OVERRIDE)) && !n._x?._transaction?._lane) {
+           // A loading source — pending with nothing staged and no committed
+           // value (A16, A19 exc. 1: uninitialized is loading, not pending)
+           // that is not an observer — is nobody's frame: not held. Its
+@@ -1277,7 +1277,12 @@ export class GlobalQueue implements IQueue {
+             continue;
+           }
+           holdNode(n, t);
+-        } else if (guessing && n._config & CONFIG_GUESS)
++        } else if (n._config & CONFIG_HELD_FRAME)
++          // A pass over a frame another hold built ran in this one, and read its
++          // writes: one frame shows both (D-9). In a flush that commits, it only
++          // stages again and the write shows at once (#4010, #4354).
++          merge(txOf(n), t);
++        else if (guessing && n._config & CONFIG_GUESS)
+           // A re-ask in a hold over a guess merges the holds (D-31, D-33).
+           merge(txOf(n)._parent!, t);
+         // A held pass's frame is held with it (ruling A, O2): the children it
+@@ -1353,7 +1358,23 @@ export class GlobalQueue implements IQueue {
+     this._queues = [[], []];
+     for (let k = transactions.length - 1; k >= 0; k--) {
+       const u = transactions[k];
+-      if (blocked(u)) continue;
++      if (blocked(u)) {
++        u._reguessed = 0;
++        continue;
++      }
++      // One publication decision per frame (F-1, F-2): the frame's readers it
++      // served the screen re-derive in it first, in a round of its own, and it is
++      // judged again with the requests they make; one landing publishes all of it.
++      // Beside a reader a lane runs, which no parked round re-derives with them,
++      // they all re-derive after the landing (`land`, #4491).
++      if (
++        !u._reguessed &&
++        !(laneSeamsHook && u._reruns.some(r => r._x?._transaction?._lane)) &&
++        (u._reguessed = reruns(u, true))
++      ) {
++        this._queues[1].push(() => (joinFuture(u), releaseQueues(resolveTx(u))));
++        break;
++      }
+       // A landed transaction holds nothing (#5161): the flush stops calling
+       // `u` its own before its lanes end and its commits run. A cleanup an
+       // earlier landing ran can have opened it; a callback either step runs
+@@ -1484,66 +1505,38 @@ export class GlobalQueue implements IQueue {
+  * or without the held read) owes nothing. A run this transaction stashed
+  * for it is void (#3322: an effect has one value slot, and the stale pass
+  * overwrote the value that run was for) — the re-derivation's run replaces
+- * it. Truthy when an effect re-derives (`land`). */
+-export function reruns(u: Transaction): unknown {
+-  let frame: unknown;
+-  for (let i = 0; i < u._reruns.length; i++) {
+-    const r = u._reruns[i];
+-    // An errored reader's display is its error (D-39): the landing gives it
+-    // nothing to re-derive, and a re-run would be a read that retries the
+-    // errored source (#3945) — unless that source is errored no longer: the
+-    // reader was served a shown error the landing replaces (`throwShown`).
+-    // Nor is the reader's own error: its pass threw over the committed value
+-    // of what the landing carries, served as the screen (A10; a lane's node
+-    // reading its parent's hold, or a pass with no value yet reading a
+-    // staging, `stagedScreen`) — the landing is the new answer, and the
+-    // reader re-derives on it (A15; D-39). A first load read so has no other
+-    // run: its error would stay the screen (async-gen 91501 #1158, #119).
+-    // A boundary's structure (its tree, its output: CONFIG_FRAM
+```
+
+**File**: `packages/signals/tests/nested-render-effect-async-cleanup.test.ts` (modified, +7/-7)
+```diff
+@@ -166,17 +166,17 @@ describe("#3404 nested render effect reading a downstream async value", () => {
+     await advanceTo(3000);
+     expect(log).toEqual(["run 1.0/1@1500", "run 1.1/1@2600", "cleanup 1.0/1@2600"]);
+     await advanceTo(4000);
+-    // The landing re-derives the outer effect (a stale reader of `b`): the
+-    // frame it builds replaces the mainline one — new frame's first run,
+-    // then the replaced frame's cleanup at the commit, the same order as the
+-    // mainline replacement at 2600 (L2; `next` disposed first). The inner
+-    // effect `c` landed on never runs with the new `c` under the old frame.
++    // The outer effect (a stale reader of `b`) re-derives in the hold before it
++    // lands: the landing commits the frame it builds, so the replaced frame's
++    // cleanup runs, then the new one's first run, as at every ordinary commit
++    // (F-1, F-2). The inner effect `c` landed on never runs with the new `c`
++    // under the old frame.
+     expect(log).toEqual([
+       "run 1.0/1@1500",
+       "run 1.1/1@2600",
+       "cleanup 1.0/1@2600",
+-      "run 2.1/2@3500",
+-      "cleanup 1.1/1@3500"
++      "cleanup 1.1/1@3500",
++      "run 2.1/2@3500"
+     ]);
+   });
+ 
+```
+
+**File**: `packages/signals/tests/prepare-before-commit.test.ts` (added, +349/-0)
+```diff
+@@ -0,0 +1,349 @@
++/**
++ * F-1, F-2, D-9: one publication decision per frame. What a hold's landing
++ * replaces is prepared inside the hold, with the requests it makes; the
++ * commit, the cleanup and the effects come together once all of it is ready.
++ *
++ * The ordinary scenarios run twice: on the source, where importing the index
++ * installs every optional engine, and on a bundle of the ordinary primitives
++ * alone, where the scheduler's hooks for guesses and `isPending` are absent.
++ */
++import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
++import { build, type Rollup } from "vite";
++import { afterAll, describe, expect, it } from "vitest";
++import * as full from "../src/index.js";
++
++type Core = Pick<
++  typeof full,
++  "createMemo" | "createRenderEffect" | "createRoot" | "createSignal" | "flush" | "onCleanup"
++>;
++
++const SRC = resolve(dirname(fileURLToPath(import.meta.url)), "../src");
++const dir = mkdtempSync(join(tmpdir(), "solid-prepare-"));
++afterAll(() => rmSync(dir, { recursive: true, force: true }));
++
++/** The ordinary primitives alone, tree-shaken as an app without guesses. */
++async function coreOnly(): Promise<Core> {
++  const entry = join(dir, "entry.ts"),
++    out = join(dir, "core.mjs");
++  writeFileSync(
++    entry,
++    `export { createMemo, createRenderEffect, createRoot, createSignal, flush, onCleanup } from "sigsrc";`
++  );
++  const result = (await build({
++    configFile: false,
++    logLevel: "silent",
++    define: { __DEV__: "false", __OBSERVE__: "false", __TEST__: "false" },
++    resolve: { alias: { sigsrc: join(SRC, "index.ts") } },
++    build: {
++      write: false,
++      minify: false,
++      target: "esnext",
++      lib: { entry, formats: ["es"], fileName: "out" }
++    }
++  })) as Rollup.RollupOutput[];
++  const chunk = result[0].output[0];
++  const kept = Object.entries(chunk.modules).filter(([, m]) => m.renderedLength > 0);
++  expect(kept.filter(([id]) => /core\/(lanes|guesses|verdict)\.ts$/.test(id))).toEqual([]);
++  writeFileSync(out, chunk.code);
++  return import(/* @vite-ignore */ pathToFileURL(out).href);
++}
++
++const engines: [string, Core][] = [
++  ["every engine installed", full],
++  ["ordinary primitives alone", await coreOnly()]
++];
++
++const tick = async (flush: () => void) => {
++  for (let i = 0; i < 4; i++) {
++    await new Promise(r => setTimeout(r, 0));
++    flush();
++  }
++};
++
++/** Outer content for `k`, inner content for `j` that asks for its answer. */
++function setup(core: Core, owned: boolean) {
++  const { createMemo, createRenderEffect, createRoot, createSignal, flush, onCleanup } = core;
++  const [k, setK] = createSignal(0),
++    [j, setJ] = createSignal(0),
++    [n, setN] = createSignal(0);
++  const answers: (() => void)[] = [],
++    log: string[] = [];
++  let screen: any = null,
++    shownK = 0,
++    shownJ = 0;
++  const piece = (name: string, body: (o: any) => void) => {
++    const o: any = { name, live: true, answer: undefined, inner: null };
++    onCleanup(() => ((o.live = false), log.push("clean " + name)));
++    body(o);
++    return o;
++  };
++  const show = (make: () => any, to: (o: any) => void) => {
++    if (owned) createRenderEffect(make, to);
++    else createRenderEffect(createMemo(make), to);
++  };
++  const dispose = createRoot(dispose => {
++    const outer = createMemo(() => {
++      const key = k();
++      return piece("k" + key, o =>
++        show(
++          () =>
++            piece(`k${key} j${j()}`, i => {
++              const a = createMemo(() => {
++                const v = j();
++                return new Promise<number>(r => answers.push(() => r(v)));
++              });
++              createRenderEffect(a, v => void (i.answer = v));
++            }),
++          i => void (o.inner = i)
++        )
++      );
++    });
++    createRenderEffect(outer, o => void (screen = o));
++    createRenderEffect(k, v => void (shownK = v));
++    createRenderEffect(j, v => void (shownJ = v));
++    createRenderEffect(n, v => void log.push("n" + v));
++    return dispose;
++  });
++  flush();
++  const answer = async () => {
++    for (const a of answers.splice(0)) a();
++    await tick(flush);
++  };
++  const check = () => {
++    expect(screen.live && screen.inner.live).toBe(true);
++    expect(screen.name).toBe("k" + shownK);
++    expect(screen.inner.name).toBe(`k${shownK} j${shownJ}`);
++    expect(screen.inner.answer).toBe(shownJ);
++    return screen.inner.name;
++  };
++  return {
++    setK,
++    setJ,
++    setN,
++    flush,
++    answer,
++    check,
++    log,
++    dispose,
++    asks: () => answers.length
++  };
++}
++
++for (const [engine, core] of engines)
++  describe(engine, () => {
++    describe.each([false, true])("inner content created by a render effect: %s", owned => {
++      for (const [name, first, second] of [
++        ["outer then inner", "setK", "setJ"],
++        ["inner then outer", "setJ", "setK"
+```
+
+---
+
+### Incident Patch 3: `aa9ad1e4` (2026-12-28)
+**Commit Message**: fix(signals): an action opens content that reads isPending at once (#5789) (#5793)
+
+An action that opened content with an `isPending` read of a request it started waited for that request. Since #5739 a landing re-runs its readers inside the hold first; the new probe, asked again there, held the change it reports on. A probe that was not served the screen now waits for the commit (F-6).
+
+Fixes #5789
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_0117BoWPLP5ZgG1wSyxASVwK
+
+**File**: `.changeset/pick-in-action-beside-pending.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@solidjs/signals": patch
++---
++
++Content opened by an action shows at once when something in it reads `isPending` of a request the action started (#5789).
+```
+
+**File**: `packages/signals/src/core/scheduler.ts` (modified, +7/-6)
+```diff
+@@ -1515,13 +1515,14 @@ export function reruns(u: Transaction, seat?: boolean): number | undefined {
+   let frame: number | undefined;
+   for (const r of u._reruns.splice(0)) {
+     // Not a reader of the frame (`until`, `refresh`), or one another hold is
+-    // removing, which no parked round re-runs: it waits for the commit.
+-    if (seat && (!(r._config & CONFIG_FRAME) || r._flags & REACTIVE_ZOMBIE)) {
++    // removing, which no parked round re-runs: it waits for the commit. So does
++    // a probe that was not served the screen: asked again in the hold, it would
++    // hold what it reports on (F-6, #5789).
++    const probe =
++      observeFlightHook && r._config & CONFIG_VERDICT && !(r._flags & REACTIVE_FRAME_READ);
++    if (seat && (probe || !(r._config & CONFIG_FRAME) || r._flags & REACTIVE_ZOMBIE)) {
+       u._reruns.push(r);
+-    } else if (
+-      !(r._flags & REACTIVE_DISPOSED) &&
+-      (r._flags & REACTIVE_FRAME_READ || (observeFlightHook && r._config & CONFIG_VERDICT))
+-    ) {
++    } else if (!(r._flags & REACTIVE_DISPOSED) && (probe || r._flags & REACTIVE_FRAME_READ)) {
+       // Any reader, memo or effect: the held runs read it, so shown first they
+       // showed the stale pass beside a frame about to replace it (F-1, #4407,
+       // #4648). One that asks was served the screen and asked the screen's
+```
+
+**File**: `packages/signals/src/core/verdict.ts` (modified, +1/-1)
+```diff
+@@ -185,7 +185,7 @@ let probeFound = false;
+ function verdictRead(c: Computed<any>, t: Transaction, plain?: boolean): void {
+   route(c, t);
+   if (plain) staleReader(c, t);
+-  else if (probing && t._reruns[t._reruns.length - 1] !== c) t._reruns.push(c);
++  else if (probing) t._reruns.push(c);
+ }
+ 
+ /** A verdict read of a node staged this flush but not held: whether it will
+```
+
+**File**: `packages/signals/tests/pick-in-action-beside-pending-5789.test.ts` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++import { expect, test } from "vitest";
++import {
++  action,
++  createMemo,
++  createRenderEffect,
++  createRoot,
++  createSignal,
++  flush,
++  isPending
++} from "../src/index.js";
++const tick = async () => {
++  for (let i = 0; i < 6; i++) {
++    await new Promise(r => setTimeout(r));
++    flush();
++  }
++};
++
++for (const how of ["a setter", "an action"])
++  test(`a pick made in ${how} opens its detail at once`, async () => {
++    let pick!: (id: number) => void;
++    const seen: any = {};
++    createRoot(() => {
++      const [selected, setSelected] = createSignal(0);
++      const card = createMemo<any>(() => (selected() ? new Promise(() => {}) : null)); // never answers here
++      pick =
++        how === "a setter"
++          ? id => {
++              setSelected(id);
++            }
++          : action(function* (id: number) {
++              setSelected(id);
++            });
++      const detail = createMemo(() => {
++        if (!selected()) return "nothing picked";
++        createRenderEffect(
++          () => isPending(card),
++          v => {
++            seen.busy = v;
++          }
++        ); // <button disabled={isPending(card)}>
++        return "detail";
++      });
++      createRenderEffect(detail, v => {
++        seen.detail = v;
++      });
++    });
++    await tick();
++    expect(seen).toEqual({ detail: "nothing picked" });
++    pick(1);
++    await tick();
++    expect(seen).toEqual({ detail: "detail", busy: true }); // fails for the action: still "nothing picked"
++  });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5348** (2026-12-06): chore: add changeset for #5323 (@ryansolid)
-- **PR #5347** (2026-12-06): fix(compiler): preserve named form defaults in SSR spreads (@akzarma)
-- **PR #5345** (2026-12-06): compiler: expose the secondary passes to Rust hosts (@devongovett)
-- **PR #5342** (2026-12-06): fix(signals): wait for sibling registration in together reveals (@MuhammadFaizan-prog)
-- **PR #5341** (2026-12-05): fix(signals): a rejected declared reload no longer strands isPending (#5329) (@ryansolid)
-- **PR #5340** (2026-12-05): fix(web): send live and broadcast requests with cache: "no-store" (#5335) (@ryansolid)
+- **PR #5797** (2026-12-28): fix(signals): a switch made in an action no longer waits behind an isPending gate (#5796) (@ryansolid)
+- **PR #5793** (2026-12-28): fix(signals): an action opens content that reads isPending at once (#5789) (@ryansolid)
+- **PR #5788** (2026-12-28): fix(signals): a label with an inline isPending shows at once beside a loading item (#5784) (@ryansolid)
+- **PR #5783** (2026-12-28): fix(signals): a close beside a pending label does not wait for it (#5781) (@ryansolid)
+- **PR #5782** (2026-12-28): fix(signals): show the last answer after a failed refresh (#5775) (@ryansolid)
+- **PR #5780** (2026-12-28): fix(signals): keep held content closed beside a guess and a refresh (#5774) (@ryansolid)
 
 ---
 
@@ -1266,26 +1359,25 @@ transaction never landed. A direct link now counts only while the sour
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): keep pending sibling boundaries and hold hydration for root preloads
+## X. signals): keep content on screen when a guess ends before it was shown
 
 **RULE**:
-When implementing operations in `.changeset/hold-hydration-for-root-preload.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in solidjs/solid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/unseen-guess-ends.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in solidjs/solid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `185a5c2f`: web): keep pending sibling boundaries and hold hydration for root preloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bed5c68`: signals): keep content on screen when a guess ends before it was shown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/hold-hydration-for-root-preload.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/unseen-guess-ends.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-"solid-js": patch
-"@solidjs/web": patch
+"@solidjs/signals": patch
 ---
 
-Keep hydration open while a root waits on its module preload. Another root finishing first ended hydration for the page: `onHydrationEnd` fired and early input on the waiting root was lost before it claimed anything. A root that starts in the same tick after another root finished now also cancels that root's queued cleanup, which marked the page done and cleared the new root's registry. The same holds for a root started from an `onHydrationEnd` callback.
+Content on screen is no longer cleaned up when an optimistic value that was still waiting for a request ends before it was ever shown. The content stays live until what replaces it is ready.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1295,7 +1387,7 @@ Keep hydration open while a root waits on its module preload. Another root finis
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `185a5c2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bed5c68` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

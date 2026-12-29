@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T18:09:58.815Z",
+  "updated_at": "2026-12-29T18:28:54.290Z",
   "statistics": {
-    "total_nodes": 1291,
+    "total_nodes": 1292,
     "total_edges": 446,
     "domain_distribution": {
       "D": 605,
@@ -12,7 +12,7 @@
       "H": 350,
       "J": 44,
       "K": 118,
-      "L": 37,
+      "L": 38,
       "G": 1,
       "F": 81,
       "B": 20,
@@ -28776,6 +28776,28 @@
       ],
       "created_at": "2026-12-29T18:09:58.815Z",
       "updated_at": "2026-12-29T18:09:58.815Z"
+    },
+    "DOM-L-15FE052C": {
+      "id": "DOM-L-15FE052C",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+      "summary": "Prevents defects observed in production commit `27d52954`: cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten back -> When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundar",
+      "confidence": 0.68,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://skyhook-io-radar/skyhook-io-radar-learnings.md",
+        "source_version": "3e7e36d6",
+        "observed_at": "2026-12-29T18:27:50.532Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (skyhook-io-radar)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-29T18:28:54.290Z",
+      "updated_at": "2026-12-29T18:28:54.290Z"
     }
   },
   "edges": [

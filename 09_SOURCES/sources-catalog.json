@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "8d21bfec",
+    "sourceVersion": "3e7e36d6",
     "license": "Apache-2.0",
-    "contentHash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
-    "lastHarvestedAt": "2026-12-28T08:18:29.432Z",
+    "contentHash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
+    "lastHarvestedAt": "2026-12-29T18:27:53.297Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "c565d212",
+    "sourceVersion": "12aeae8a",
     "license": "Apache-2.0",
-    "contentHash": "44ffcf66b7b3f8bd7ad8ce2abd2cbfa2ea29b0068003233cedd1955b73f2cbb3",
-    "lastHarvestedAt": "2026-12-26T15:18:33.073Z",
+    "contentHash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
+    "lastHarvestedAt": "2026-12-29T18:27:58.458Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -9973,10 +9973,10 @@
     "repository": "solidjs/solid",
     "platform": "github",
     "sourceUrl": "https://github.com/solidjs/solid",
-    "sourceVersion": "3ac4e7b6",
+    "sourceVersion": "1e18a6f4",
     "license": "MIT",
-    "contentHash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
-    "lastHarvestedAt": "2026-12-21T16:37:38.267Z",
+    "contentHash": "8f2c3bdbe4de91042e57411ec9e96e11444b0f3fb85711fc5b659e6dfe9c1577",
+    "lastHarvestedAt": "2026-12-29T18:27:48.694Z",
     "learningId": "learn-github-solidjs-solid"
   },
   "zekunyan-ttgtagcollectionview": {
@@ -15718,5 +15718,15 @@
     "contentHash": "152f633155f8b829842f5db5a45694b8a573b0b3382a6bd2326063b6b256edab",
     "lastHarvestedAt": "2026-12-29T08:03:02.918Z",
     "learningId": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k"
+  },
+  "vapi-network-vapi-network": {
+    "repository": "vAPI-Network/vapi-network",
+    "platform": "github",
+    "sourceUrl": "https://github.com/vAPI-Network/vapi-network",
+    "sourceVersion": "d50241ce",
+    "license": "Apache-2.0",
+    "contentHash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
+    "lastHarvestedAt": "2026-12-29T18:27:40.743Z",
+    "learningId": "learn-github-vapi-network-vapi-network"
   }
 }

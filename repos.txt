@@ -6298,3 +6298,7 @@ https://huggingface.co/sand-ai/MAGI-2
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T08:02:13.121Z] ---
 # [HUGGINGFACE-AI-MODELS] timm/tf_efficientnetv2_s.in21k_ft_in1k (2210 score) - Verified Hugging Face Model: timm/tf_efficientnetv2_s.in21k_ft_in1k (21 likes, 1
 https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-29T18:27:31.681Z] ---
+# [AI-AGENTS] vAPI-Network/vapi-network (3675 score) - Open-source client for AI agents on vAPI: post tasks, do work and get paid from 
+https://github.com/vAPI-Network/vapi-network

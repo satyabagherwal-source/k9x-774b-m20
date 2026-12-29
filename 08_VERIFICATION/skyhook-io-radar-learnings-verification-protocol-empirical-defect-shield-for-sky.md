@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T08:19:04.047Z",
+  "timestamp": "2026-12-29T18:28:56.115Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T08:19:04.047Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T18:28:56.115Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `8d21bfec`  
+> **Source Version**: `3e7e36d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T08:18:26.823Z  
+> **Timestamp**: 2026-12-29T18:27:50.532Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T08:18:11.585Z  
+> **Harvest Timestamp**: 2026-12-29T18:27:50.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4569 stars
+- **Stars / Engagement**: 4586 stars
 
 ---
 
@@ -1050,21 +1050,21 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 	for _, kind := range []string{"MutatingWebhookConfiguration", "ValidatingWebhookConfiguration"} {
 		const group = "admissionregistration.k8s.io"
 		if access.cluster != nil && !access.cluster(kind, group) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: the caller cannot list them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: your permissions do not allow listing them.")
 			continue
 		}
 		if p.dynamic == nil || p.discovery == nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		gvr, ok := p.discovery.GetGVRWithGroup(kind, group)
 		if !ok || !p.dynamic.IsClusterWideSynced(gvr) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		items, err := p.dynamic.ListWatched(gvr)
 		if err != nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		unreadable := false
@@ -1081,7 +1081,7 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 			set.webhooks = append(set.webhooks, webhooks...)
 		}
 		if unreadable {
-			set.unchecked = append(set.unchecked, "Some "+kind+"s are not readable by the caller and were not checked.")
+			set.unchecked = append(set.unchecked, "Some "+kind+"s could not be checked with your permissions.")
 		}
 	}
 	return set
@@ -1197,8 +1197,7 @@ func namedWebhookMessage(name string, lines []string) string {
 }
 
 // createTimeoutFact lists the webhooks that match Pod creation in the
-// issue's namespace. The timeout names no webhook, so they are candidates.
-func (p *CacheProvider) createTimeoutF
+// issue's namespace. The timeout names no webhook, so
 ```
 
 ### Core Architecture Module: `internal/k8s/connection_state.go`
@@ -2279,14 +2278,11 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3434** (2026-12-25): **v1.24.2 missing all binary release files**
-  *Symptoms*: v1.24.2 has no .deb file in the release file list and others are missing, too.
-  **Post-Mortem & Fix Analysis**:
-  > sorry about this - there was a github issue (surprise...) that failed the release job. will fix
-  > Radar 1.25 is out, and we'll see what we can do to avoid the missing dekstop app on GH failures next time.
+- **Issue #3482** (2026-12-29): **ReadinessProbeFailed is shown while the startupProbe is still running**
+  *Symptoms*: ## Describe the bug  If a container has a `startupProbe`, Kubernetes doesn't run its readiness probe until the startup probe has passed. But when the start takes more than 5 minutes, Radar reports `ReadinessProbeFailed` for a probe that hasn't run yet.  I hit this while checking how Radar shows a large model that is still loading. I started 14 open models with vLLM on rented GPUs, and five of them needed more than ten minutes, not counting the download: 14.6, 16.8, 28, 29 and 53 minutes. All five came up normally. So a long start is normal there, and the readiness probe is the wrong place to look.  This isn't an unusual setup. [vLLM's Helm chart](https://github.com/vllm-project/production-stack/blob/405a2fa79992754d31f754c31b1eabb7183a540e/helm/values.yaml#L346) sets both probes by default, and its `startupProbe` allows about 10 minutes, so a model that loads for more than 5 gets this warning.  This is what Issues showed for a Deployment that needs 25 minutes to start and has a `startupProbe` that allows 30:  | Time | Issues | |---|---| | after 20 seconds | critical: "0/1 available" | | after 5 minutes | also a warning: `ReadinessProbeFailed` | | after 10 minutes | critical: "Rollout stuck", with the advice to inspect the image, readiness probe and resources |  The only probe events on the pod were "Startup probe failed", and its status said `started: false`.  ## To reproduce  No GPU or model needed. Apply this and open Issues after 5 minutes:  ```yaml apiVersion: apps/v1 kin
 
-- **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
-  *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
+- **Issue #3481** (2026-12-29): **crashCause jumps between the real error and vLLM's wrapper line as tail_lines grows**
+  *Symptoms*: ## Describe the bug  I started GLM-5.3-Flash with vLLM on a rented machine with four H200s, and it crashed at startup. Each GPU worker logged the real error:  ``` RuntimeError: NCCL error: unhandled cuda error ```  The main process then logged a wrapper around it: `WorkerProc initialization failed ... See stack trace for root cause.`  I replayed that log in a local cluster: a pod prints it and exits 1. Then I called Radar's `diagnose` on the Deployment. As `tail_lines` grows, `crashCause` jumps back and forth, always marked `fatal_pattern`:  | `tail_lines` | `crashCause` picks | |---|---| | 100 (default) | wrapper | | 150 | NCCL error | | 170 | wrapper | | 200 | NCCL error | | 215 | wrapper | | 250 | NCCL error | | 300, 400 | wrapper |  At 100 lines the real error isn't in the log yet. After that it is, but [`FilterLogs`](https://github.com/skyhook-io/radar/blob/6ef207179a1c446e414767cebeea932effd0623d/pkg/ai/context/logs.go#L55) keeps only the first 30 and last 20 matching lines. Every line of a worker's traceback matches because vLLM puts `ERROR` in front of it, so the traceback fills the first 30 places and the error at its end is cut out.  When the wrapper is picked, the NCCL error isn't anywhere else in the `diagnose` answer either. So an agent that asks for more lines can lose the answer it already had. It can still find the error with `get_pod_logs` and `grep`, if it knows what to look for.  Here that matters, because the machine was at fault and not the model: on the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2303,729 +2299,873 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `916be9e7` (2026-12-27)
-**Commit Message**: feat(logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping (#3524)
+### Incident Patch 1: `27d52954` (2026-12-29)
+**Commit Message**: fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (#3575)
 
 ## Summary
+Cleans up CloudNativePG alert stacking, duplicate switchover banners,
+bloated inline provenance/PDB cells, and defensive legalisms while
+keeping critical recovery, failover, and single-instance downtime
+warnings visible.
 
-Hardens Radar's frontend Log Viewer severity detection, structured
-logfmt badge rendering, and Python stack-trace grouping — backed by a
-shared 203-vector real-world conformance fixture
-(`pkg/ai/context/testdata/log_severity.json`) that both the UI and
-upcoming Go backend severity detection will validate against.
+## What changed
+- **Cluster drawer alerts
+(`packages/k8s-ui/src/components/resources/renderers/CNPGClusterRenderer.tsx`):**
+- Suppressed the duplicate `"Switchover Pending"` banner during active
+switchovers/failovers, surfacing `${currentPrimary} to ${targetPrimary}`
+directly in the active banner and handling `targetPrimary: "pending"`
+explicitly instead of printing `"to pending"`.
+- Consolidated expired, critical, and warning certificates into a single
+certificate `<AlertBanner>` at worst severity.
+- Ranked active availability incidents ahead of chronic alerts, capped
+direct banners above Overview at 2, and surfaced any overflow alerts in
+a severity-colored `<Disclosure>` naming each hidden alert (including
+WAL PITR risk) so no critical alert disappears silently.
+- Tightened the WAL archiving failure banner and gated `"All reported
+instances are ready.
 
-Previously, the Log Viewer had three user-visible failure modes on real
-cluster logs:
-- **Missed real errors & badge mismatches:** Python/OTel numeric+text
-logfmt pairs (`level=40 levelname=ERROR`, `severity=17
-severityText=ERROR`), duplicate `slog` `level=` keys, unquoted logfmt
-fields (`msg=[INFO] level=error`), crash heads followed by uppercase
-tokens (`panic: failed to open LOG file`, `ValueError: invalid log
-level: INFO`), CRI double-timestamps before `E!`, `npm ERR!`, native
-crash signals (`*** SIGSEGV ***`), and fatal runtime messages (`address
-already in use`) were misclassified or rendered with conflicting badge
-colors and labels.
-- **False-positive error noise:** Prometheus zero-valued metrics
-(`http_requests_total{status="error"} 0`), zero-c
-
-**File**: `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx` (modified, +21/-0)
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx` (modified, +32/-0)
 ```diff
-@@ -3,6 +3,7 @@ import { act } from 'react'
- import { renderToStaticMarkup } from 'react-dom/server'
- import { createRoot } from 'react-dom/client'
- import { describe, expect, it, vi } from 'vitest'
-+import { detectLevel } from '../../utils/log-level'
- import { StructuredLogLine } from './StructuredLogLine'
- 
- const render = (content: string) => renderToStaticMarkup(<StructuredLogLine content={content} level="info" wordWrap={false} />)
-@@ -44,6 +45,26 @@ describe('StructuredLogLine summary', () => {
-     expect(html).toContain('>record<')
-     expect(html).not.toContain('unverified nested text')
-   })
-+
-+  it.each([
-+    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
-+  ])('matches detectLevel severity and rendered badge on mixed logfmt: $line', ({ line, wantLevel, wantBadge }) => {
-+    const detected = detectLevel(line)
-+    expect(detected.level).toBe(wantLevel)
-+    expect(detected.source).toBe('structured')
-+    const html = renderToStaticMarkup(<StructuredLogLine content={line} level={detected.level} isLogfmt wordWrap={false} />)
-+    expect(html).toContain(`>${wantBadge}<`)
-+  })
- })
- 
- it.each([false, true])('keeps annotations intact with word wrapping, expanded=%s', (expanded) => {
-```
-
-**File**: `packages/k8s-ui/src/utils/log-format.test.ts` (modified, +28/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from 'vitest'
--import { formatLogTimestamp, highlightJson, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
-+import { formatLogTimestamp, highlightJson, parseLogfmt, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
- 
- it('uses the default local clock for an unknown format from a JavaScript caller', () => {
-   const ts = '2026-11-01T05:30:00Z'
-@@ -44,3 +44,30 @@ describe('JSON highlighting', () => {
-     expect(highlightJson(text)).toBe(text)
-   })
- })
-+
-+describe('parseLogfmt', () => {
-+  it('trims trailing punctuation only on unquoted level fields, keeps first duplicate level, skips quoted spans, and stays linear on long comma runs', () => {
-+    expect(parseLogfmt('ts=now level=error, dsn=host=db;port=5;')).toEqual({
-+      ts: 'now',
-+      level: 'error',
-+      dsn: 'host=db;port=5;',
-+    })
-+    expect(parseLogfmt('level=INFO msg="client log level set" level=error')).toEqual({
-+      level: 'INFO',
-+      msg: 'client log level set',
-+    })
-+    expect(parseLogfmt('ts=now level=\' severity=50 msg=ok')).toEqual({
-+      ts: 'now',
-+      level: '\'',
-+      severity: '50',
-+      msg: 'ok',
-+    })
-+    expect(parseLogfmt('ts=now level=info "upstream level=error ok" status=200')).toEqual({
-+      ts: 'now',
-+      level: 'info',
-+      status: '200',
-+    })
-+    const longCommas = ','.repeat(16_000) + 'x'
-+    expect(parseLogfmt(`ts=now level=${longCommas} msg=ok`)?.level).toBe(longCommas)
-+  })
-+})
-```
-
-**File**: `packages/k8s-ui/src/utils/log-format.ts` (modified, +59/-5)
-```diff
-@@ -454,9 +454,50 @@ export function unescapeJsonStrings(text: string): string {
-   return result + text.slice(copied)
- }
- 
--// logfmt detection and parsing
-+// logfmt detection and parsing — shared with log-level.ts so severity detection
-+// and structured logfmt rendering tokenize the exact same pairs.
- 
--const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
-+export const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.-]*)=((?:"(?:[^"\\]|\\.)*")|(?:'(?:[^'\\]|\\.)*')|(?:[^\s]*))/g
-+
-+export const LEVEL_FIELD_KEYS = ['level', 'level_name', 'lvl', 'severity', 'levelname', 'severityText', 'log.level'] as const
-+export const LOGFMT_LEVEL_KEYS = new Set<string>(LEVEL_FIELD_KEYS)
-+
-+/**
-+ * Replace characters inside balanced double-quoted strings and `='...'`
-+ * single-quoted logfmt values with spaces of the same length in a single O(n)
-+ * pass so token and header scans ignore text inside quoted values without
-+ * shifting offsets or disturbing prose apostrophes.
-+ */
-+export function maskQuotedSpans(s: string): string {
-+  if (!s.includes('"') && !s.includes('\'')) return s
-+  const parts: string[] = []
-+  let copied = 0
-+  for (let i = 0; i < s.length; i++) {
-+    const quote = s[i]
-+    if (quote !== '"' && !(quote === '\'' && i > 0 && s[i - 1] === '=')) continue
-+    let j = i + 1
-+    while (j < s.length) {
-+      if (s[j] === '\\' && j + 1 < s.length) {
-+        j += 2
-+        continue
-+      }
-+      if (s[j] === quote) break
-+      j++
-+    }
-+    if (j >= s.length) {
-+      // Unterminated quote: stop scanning immediately to stay O(n).
-+      break
-+    }
-+    if (j > i + 1) {
-+      parts.push(s.slice(copied, i + 1), ' '.repeat(j - i - 1))
-+      copied = j
-+    }
-+    i = j
-+  }
-+  if (copied === 0) return s
-+  parts.push(s.slice(copied))
-+  return parts.join('')
-+}
- 
- /**
-  * Detect if a log line is in logfmt format (key=value pairs).
-@@ -475,20 +516,33 @@ export function isLogfmt(content: string): boolean {
- 
- /**
-  * Parse a logfmt line into a key-value record.
-- * Handles quoted values with escape sequences.
-+ * Handles quoted values with escape sequences, skips pairs inside standalone
-+ * quoted spans, and keeps the first occurrence of duplicate level keys (matching
-+ * Go slog text output where the logger's own level comes first).
-  */
- export function parseLogfmt(content: string): Record<string, string> | null {
-+  const masked = maskQuotedSpans(content)
-   const result: Record<string, string> = {}
-   let count = 0
-   let match: RegExpExecArray | null
-   const re = new RegExp(LOGFMT_PAIR_RE.source, 'g')
-   while ((match = re.exec(content)) !== null) {
-     const key = match[1]
-+    const keyOffset = match[0].startsWith(key) ? match.index : match.index + 1
-+    if (masked[keyOffset] !== content[keyOffset]) continue
-     let val = match[2]
--    if (val.startsWith('"') && val.endsWith('"')) {
-+    if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
-       val = val.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
-+    } else if (val.length >= 2 && val.startsWith('\'') && val.endsWith('\'')) {
-+      val = val.slice(1, -1).replace(/\\'/g, '\'').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
-+    } else if (LOGFMT_LEVEL_KEYS.has(key)) {
-+      let end = val.length
-+      while (end > 0 && (val[end - 1] === ',' || val[end - 1] === ';')) end--
-+      if (end < val.length) val = val.slice(0, end)
-+    }
-+    if (!LOGFMT_LEVEL_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(result, key)) {
-+      result[key] = val
-     }
--    result[key] = val
-     count++
+@@ -88,3 +88,35 @@ it('keeps each Job reason and scheduler disclosure inside its own block', () =>
+     expect(blocks[i].textContent).not.toContain(jobs[1 - i].name)
    }
-   return count >= 2 ? result : null
-```
-
-**File**: `packages/k8s-ui/src/utils/log-level.test.ts` (modified, +177/-1)
-```diff
-@@ -1,3 +1,5 @@
-+import { readFileSync } from 'node:fs'
-+import { fileURLToPath } from 'node:url'
- import { describe, expect, it } from 'vitest'
- import {
-   associateContinuations,
-@@ -11,6 +13,19 @@ import {
- } from './log-level'
- import { applySearchMode } from '../components/logs/useLogSearch'
- 
-+interface SharedSeverityFixture {
-+  cases: Array<{
-+    name: string
-+    line: string
-+    level: LogLevel
-+    source: LevelSource
-+  }>
-+}
-+
-+const SHARED_SEVERITY_FIXTURE: SharedSeverityFixture = JSON.parse(
-+  readFileSync(fileURLToPath(new URL('../../../../pkg/ai/context/testdata/log_severity.json', import.meta.url)), 'utf8'),
-+)
-+
- // Lines taken from real clusters (lightly shortened), grouped by the library that wrote them.
- const CASES: [string, string, LogLevel, LevelSource][] = [
-   // klog — most Kubernetes controllers
-@@ -33,7 +48,7 @@ const CASES: [string, string, LogLevel, LevelSource][] = [
-   // JSON — zap, controller-runtime, pino, GCP, ECS
-   ['zap json', '{"level":"error","ts":"2026-09-29T22:20:12.561715963Z","msg":"Reconciler error","controller":"cluster"}', 'error', 'structured'],
-   ['json info with error key', '{"level":"info","ts":"2026-09-29T20:42:20.831Z","message":"RequestCompleted HTTP/1.1 GET / 404","error":null}', 'info', 'structured'],
--  ['pino numeric wins over severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
-+  ['pino numeric aligns with severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
-   ['gcp severity', '{"time":"2026-09-29T12:18:58.483192609Z","severity":"INFO","message":"[audit] retention sweep"}', 'info', 'structured'],
-   ['logfmt dotted level key', 'time=2026-09-30T10:00:00Z log.level=info msg="retry after error"', 'info', 'structured'],
-   ['ecs dotted key', '{"@timestamp":"2026-09-30T10:00:00Z","log.level":"warn","message":"slow"}', 'warn', 'structured'],
-@@ -80,6 +95,15 @@ describe('detectLevel', () => {
-   })
  })
- 
-+describe('detectLevel shared Go/TS conformance fixture', () => {
-+  it.each(SHARED_SEVERITY_FIXTURE.cases.map(c => [c.name, c.line, c.level, c.source] as const))(
-+    '%s',
-+    (_name, line, level, source) => {
-+      expect(detectLevel(line)).toEqual({ level, source })
++
++it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
++  const ha: CNPGClusterHA = {
++    ...noInstances,
++    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
++  }
++  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
++  expect(html).toContain('pg-server')
++  expect(html).not.toContain('status.certificates.expirations')
++})
++
++it('renders a focusable non-button info cue when disruption budget detail is present', () => {
++  const withDetail: CNPGClusterHA = {
++    ...noInstances,
++    pdbs: {
++      state: 'ok',
++      enabled: true,
++      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
 +    },
-+  )
++  }
++  const host = document.createElement('div')
++  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
++  const cue = host.querySelector('[aria-label="Disruption budget details"]')
++  expect(cue?.tagName).toBe('SPAN')
++  expect(cue?.getAttribute('tabindex')).toBe('0')
++  expect(cue?.getAttribute('role')).toBe('img')
++  expect(cue?.getAttribute('aria-description')).toContain("Radar can't confirm the switchover will succeed")
++
++  const plainHost = document.createElement('div')
++  plainHost.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={noInstances} showCertificates={false} />)
++  expect(plainHost.querySelector('[aria-label="Disruption budget details"]')).toBeNull()
++})
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.tsx` (modified, +23/-3)
+```diff
+@@ -1,4 +1,5 @@
+ import { clsx } from 'clsx'
++import { Info } from 'lucide-react'
+ import { Badge } from '../ui/Badge'
+ import { Tooltip } from '../ui/Tooltip'
+ import { formatAge, summarizeSchedulerMessage } from '../resources/resource-utils'
+@@ -242,7 +243,27 @@ export function CNPGClusterHASection({
+           </FactRow>
+ 
+           <FactRow label="Disruption budgets">
+-            <FactValue fact={cnpgPDBFact(ha.pdbs)} />
++            {(() => {
++              const pdbFact = cnpgPDBFact(ha.pdbs)
++              return (
++                <span className="inline-flex items-baseline gap-1.5">
++                  <FactValue fact={pdbFact} />
++                  {pdbFact.detail && (
++                    <Tooltip content={pdbFact.detail} position="top">
++                      <span
++                        tabIndex={0}
++                        role="img"
++                        aria-label="Disruption budget details"
++                        aria-description={pdbFact.detail}
++                        className="inline-flex cursor-help items-center self-center rounded-sm text-theme-text-tertiary hover:text-theme-text-secondary focus-visible:text-theme-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
++                      >
++                        <Info className="h-3.5 w-3.5" aria-hidden="true" />
++                      </span>
++                    </Tooltip>
++                  )}
++                </span>
++              )
++            })()}
+           </FactRow>
+ 
+           <FactRow label="Primary lease">
+@@ -293,7 +314,7 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
+   return (
+     <FoldSection title="Certificates" summary={certSummary.text} attention={certSummary.attention}>
+       <FactGrid>
+-        <FactRow label="Expiry">
++        <FactRow label={<Tooltip content="From Cluster status.certificates.expirations"><span>Expiry</span></Tooltip>}>
+           {certs.length === 0 ? (
+             <Unknown text="No expiry reported by the operator" />
+           ) : (
+@@ -321,7 +342,6 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
+                     ))}
+                 </div>
+               ))}
+-              <div className="text-[11.5px] text-theme-text-tertiary">status.certificates.expirations</div>
+             </div>
+           )}
+         </FactRow>
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.test.tsx` (modified, +31/-1)
+```diff
+@@ -2,7 +2,7 @@
+ import { act, type ReactNode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import { afterEach, describe, expect, it, vi } from 'vitest'
+-import { CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
++import { CNPGClusterBackupFacts, CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
+ import type { CNPGFleetRow, CNPGProblem } from './workspace'
+ import type { CNPGDimension } from './ha'
+ import { OpenIssueContext } from '../problems'
+@@ -281,3 +281,33 @@ it('compacts only the scheduler disclosure inside the CNPG problem callout', ()
+   expect(disclosure.getAttribute('aria-expanded')).toBe('false')
+   act(() => root.unmount())
+ })
++
++it('shows restore validation detail on hover when restoredInto renders a RefLink', () => {
++  vi.useFakeTimers()
++  try {
++    const r = row({
++      protection: {
++        ...row().protection,
++        restoreValidation: {
++          text: 'Archive restored into pg-restore',
++          tone: 'neutral',
++          source: 'From the same archive currently configured for this Cluster · restored Cluster created 2d ago · No validation linked to this source',
++          detail: 'Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.',
++          restoredInto: { namespace: 'db', name: 'pg-restore' },
++        },
++      },
++    })
++    const root = render(<CNPGClusterBackupFacts row={r} />)
++    const link = [...document.body.querySelectorAll('span')].find((el) => el.textContent === 'Archive restored into pg-restore')!
++    expect(document.body.textContent).toContain('No validation linked to this source')
++    expect(document.body.textContent).not.toContain('Proves one past recovery')
++    act(() => {
++      link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
++      vi.advanceTimersByTime(350)
++    })
++    expect(document.body.textContent).toContain('Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.')
++    act(() => root.unmount())
++  } finally {
++    vi.useRealTimers()
++  }
++})
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.tsx` (modified, +22/-4)
+```diff
+@@ -390,13 +390,31 @@ export function CNPGClusterBackupFacts({ row, onNavigate }: { row: CNPGFleetRow;
+         </FactRow>
+         <FactRow label="Restore validation">
+           {p.restoreValidation.restoredInto ? (
+-            <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
+-              {p.restoreValidation.text}
+-            </RefLink>
++            <div>
++              <Tooltip
++                content={[
++                  p.restoreValidation.at ? new Date(p.restoreValidation.at).toUTCString() : null,
++                  p.restoreValidation.detail,
++                ].filter(Boolean).join(' · ') || undefined}
++                position="top"
++              >
++                <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
++                  {p.restoreValidation.text}
++                </RefLink>
++              </Tooltip>
++            </div>
+           ) : (
+             <FactValue fact={p.restoreValidation} />
+           )}
+-          <FactSource fact={p.restoreValidation} />
++          {p.restoreValidation.detail ? (
++            <div>
++              <Tooltip content={p.restoreValidation.detail} position="top">
++                <FactSource fact={p.restoreValidation} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={p.restoreValidation} />
++          )}
+         </FactRow>
+       </FactGrid>
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.test.tsx` (modified, +58/-2)
+```diff
+@@ -1,11 +1,21 @@
+-import { describe, expect, it } from 'vitest'
++// @vitest-environment jsdom
++import { act } from 'react'
++import { createRoot } from 'react-dom/client'
++import { afterEach, describe, expect, it, vi } from 'vitest'
+ import { renderToStaticMarkup } from 'react-dom/server'
+ import { CNPGLogicalPathView } from './CNPGLogicalPath'
+ import type { CNPGLogicalPath } from './logicalReplication'
+ 
++;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
++
++afterEach(() => {
++  document.body.innerHTML = ''
++  vi.useRealTimers()
 +})
 +
- describe('normalizeLevel', () => {
-   it('treats absent values as no level and unrecognized names as unknown', () => {
-     expect(normalizeLevel(undefined)).toBeNull()
-@@ -168,6 +192,46 @@ describe('isContinuationLine', () => {
-     expect(associateContinuations(lines).headOf).toEqual([0, 0, 0, 0])
+ const path: CNPGLogicalPath = {
+   subscription: { namespace: 'db', name: 'sub', cluster: 'pg', applied: true },
+-  externalCluster: { name: 'upstream', declared: true },
++  externalCluster: { name: 'upstream', declared: true, subscriberVisible: true },
+   publisher: { kind: 'external', reason: 'the external cluster names no host' },
+   publication: { name: 'pub' },
+   slot: { name: 'sub' },
+@@ -19,4 +29,50 @@ describe('CNPGLogicalPathView', () => {
+     expect(html).toContain('database unknown')
+     expect(html).not.toMatch(/upstream<\/span>\/\?|\/\?/)
    })
- 
-+  it('keeps interleaved multiprocess and PyTorch rank tracebacks grouped per worker prefix', () => {
-+    const lines = [
-+      entry(0, '(Worker pid=1) Traceback (most recent call last):'),
-+      entry(1, '(Worker pid=2) INFO ready'),
-+      entry(2, '(Worker pid=1)   File "/app/core.py", line 704, in run'),
-+      entry(3, '(Worker pid=1)     self._start()'),
-+      entry(4, '(Worker pid=1) RuntimeError: Engine core failed'),
-+      entry(5, '(Worker pid=1) INFO shutting down'),
-+      entry(6, '[rank0]: Traceback (most recent call last):'),
-+      entry(7, '[rank1]: INFO step 10'),
-+      entry(8, '[rank0]:   File "/app/train.py", line 42, in step'),
-+      entry(9, '[rank0]: RuntimeError: NCCL error'),
-+    ]
-+    const { headOf, effectiveLevel } = associateContinuations(lines)
-+    expect(headOf).toEqual([0, 1, 0, 0, 0, 5, 6, 7, 6, 6])
-+    expect(effectiveLevel).toEqual(['error', 'info', 'error', 'error', 'error', 'info', 'error', 'info', 'error', 'error'])
 +
-+    // ANSI-colored multiprocess prefixes also stay grouped.
-+    const colored = [
-+      entry(0, '\x1b[36m(Worker pid=1)\x1b[0m Traceback (most recent call last):'),
-+      entry(1, '\x1b[36m(Worker pid=1)\x1b[0m   File "/app/core.py", line 12, in run'),
-+      entry(2, '\x1b[36m(Worker pid=1)\x1b[0m RuntimeError: colored failure'),
-+    ]
-+    expect(associateContinuations(colored).headOf).toEqual([0, 0, 0])
++  it('keeps raw CRD host paths and pg_stat_subscription details out of inline copy and distinguishes undeclared/unset external clusters', () => {
++    const declared = renderToStaticMarkup(<CNPGLogicalPathView path={path} />)
++    expect(declared).toContain('From external cluster upstream')
++    expect(declared).toContain('Apply errors and replication lag are not reported')
++    expect(declared).not.toContain('spec.externalClusters[')
++    expect(declared).not.toContain('pg_stat_subscription')
 +
-+    // A stale unprefixed traceback must NOT splice later indented config/JSON
-+    // output or lowercase words like "ok" after another record starts.
-+    const staleUnprefixed = [
-+      entry(0, 'Traceback (most recent call last):'),
-+      entry(1, '[worker-2] INFO active config:'),
-+      entry(2, '  replicas: 3'),
-+      entry(3, '  minReadySeconds: 20'),
-+      entry(4, '[worker-2] INFO ready'),
-+      entry(5, 'ok'),
-+    ]
-+    const staleRes = associateContinuations(staleUnprefixed)
-+    expect(staleRes.headOf).toEqual([0, 1, 1, 1, 4, 5])
-+    expect(staleRes.effectiveLevel).toEqual(['error', 'info', 'info', 'info', 'info', 'unknown'])
++    const undeclared = renderToStaticMarkup(
++      <CNPGLogicalPathView path={{ ...path, externalCluster: { name: 'missing-ext', declared: false, subscriberVisible: true } }} />,
++    )
++    expect(undeclared).toContain('Subscription references missing-ext')
++    expect(undeclared).not.toContain('From external cluster missing-ext')
++
++    const unset = renderToStaticMarkup(
++      <CNPGLogicalPathView path={{ ...path, externalCluster: { declared: false, subscriberVisible: true } }} />,
++    )
++    expect(unset).toContain('The Subscription does not name an external cluster')
++    expect(unset).not.toContain('No external cluster configured on the subscriber')
 +  })
 +
-   it('keeps a Go panic together as one error record', () => {
-     const lines = [
-       entry(0, 'panic: runtime error: invalid memory address or nil pointer dereference'),
-@@ -177,9 +241,121 @@ describe('isContinuationLine', () => {
-     ]
-     expect(associateContinuations(
-```
-
-**File**: `packages/k8s-ui/src/utils/log-level.ts` (modified, +417/-87)
-```diff
-@@ -1,4 +1,4 @@
--import { stripAnsi } from './log-format'
-+import { LEVEL_FIELD_KEYS, LOGFMT_LEVEL_KEYS, LOGFMT_PAIR_RE, maskQuotedSpans, stripAnsi } from './log-format'
- import type { LogEntry } from '../components/logs/useLogBuffer'
- 
- export type LogLevel = 'error' | 'warn' | 'info' | 'debug' | 'unknown'
-@@ -21,21 +21,30 @@ const WARN_NAMES = new Set(['warn', 'warning', 'wrn'])
- const INFO_NAMES = new Set(['info', 'inf', 'information', 'notice', 'log'])
- const DEBUG_NAMES = new Set(['debug', 'dbg', 'debg', 'trace', 'trc', 'verbose', 'fine', 'finer', 'finest'])
- 
--function levelFromNumber(n: number): LogLevel {
--  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal
-+function levelFromNumber(n: number): LogLevel | null {
-+  // Ignore syslog/GELF 0..7 (inverted scale), Monolog 100..600 (which ships
-+  // level_name alongside level), and non-finite values.
-+  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal.
-+  if (!Number.isFinite(n) || n < 10 || n >= 100) return null
-   if (n >= 50) return 'error'
-   if (n >= 40) return 'warn'
-   if (n >= 30) return 'info'
-   return 'debug'
- }
- 
-+function isNumericLevelRaw(raw: unknown): boolean {
-+  if (typeof raw === 'number') return true
-+  if (typeof raw === 'string') return /^\d+$/.test(raw.trim())
-+  return false
-+}
-+
- /**
-  * Map a raw level value to a LogLevel. Returns null when the value carries no
-  * level at all (missing, empty, non-scalar) so callers can fall through to the
-  * next source; a present but unrecognized name is `unknown`.
-  */
- export function normalizeLevel(raw: unknown): LogLevel | null {
--  if (typeof raw === 'number') return Number.isFinite(raw) ? levelFromNumber(raw) : null
-+  if (typeof raw === 'number') return levelFromNumber(raw)
-   if (typeof raw !== 'string') return null
-   const v = raw.trim().toLowerCase()
-   if (!v) return null
-@@ -54,8 +63,6 @@ const POSTGRES_SEVERITIES: Record<string, LogLevel> = {
-   DEBUG: 'debug', LOG: 'info', INFO: 'info', NOTICE: 'info', WARNING: 'warn', ERROR: 'error', FATAL: 'error', PANIC: 'error',
- }
- 
--const LEVEL_FIELD_KEYS = ['level', 'lvl', 'severity', 'levelname', 'log.level'] as const
--
- export function selectPostgresRecord(obj: Record<string, unknown>): { record: Record<string, unknown>; raw: string; level: LogLevel } | null {
-   const record = obj.record
-   if (obj.logger !== 'postgres' || obj.msg !== 'record' || !record || typeof record !== 'object' || Array.isArray(record)) return null
-@@ -75,44 +82,126 @@ export function selectLevelField(obj: Record<string, unknown>): { raw: unknown;
-   // whose own level is usually info; the database's severity is nested.
-   const pgRecord = selectPostgresRecord(obj)
-   if (pgRecord) return { raw: pgRecord.raw, level: pgRecord.level }
--  for (const key of LEVEL_FIELD_KEYS) {
--    const level = normalizeLevel(obj[key])
--    if (level) return { raw: obj[key], level }
--  }
-   const log = obj.log
--  if (log && typeof log === 'object' && !Array.isArray(log)) {
--    const raw = (log as Record<string, unknown>).level
-+  const nestedRaw = log && typeof log === 'object' && !Array.isArray(log)
-+    ? (log as Record<string, unknown>).level
-+    : undefined
-+
-+  // Prefer an explicit recognized textual severity name over a numeric level
-+  // when both exist (e.g. Python `{"level":40,"levelname":"ERROR"}` or
-+  // `{"severity":17,"severityText":"ERROR"}`).
-+  let fallback: { raw: unknown; level: LogLevel } | null = null
-+  for (const key of LEVEL_FIELD_KEYS) {
-+    const raw = obj[key]
-     const level = normalizeLevel(raw)
--    if (level) return { raw, level }
-+    if (!level) continue
-+    if (!isNumericLevelRaw(raw) && level !== 'unknown') return { raw, level }
-+    if (!fallback) fallback = { raw, level }
-   }
--  return null
-+  if (nestedRaw !== undefined) {
-+    const level = normalizeLevel(nestedRaw)
-+    if (level) {
-+      if (!isNumericLevelRaw(nestedRaw) && level !== 'unknown') return { raw: nestedRaw, level }
-+      if (!fallback) fallback = { raw: nestedRaw, level }
++  it('distinguishes an unreadable subscriber Cluster from a missing externalCluster in the hover tooltip', () => {
++    vi.useFakeTimers()
++    const hoverText = (externalCluster: CNPGLogicalPath['externalCluster']) => {
++      const host = document.createElement('div')
++      document.body.appendChild(host)
++      const root = createRoot(host)
++      act(() => root.render(<CNPGLogicalPathView path={{ ...path, externalCluster }} />))
++      const trigger = [...host.querySelectorAll('span')].find((el) => el.textContent === `Subscription references ${externalCluster.name}`)!
++      act(() => {
++        trigger.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
++        vi.advanceTimersByTime(350)
++      })
++      const tooltip = document.body.querySelector('[role="tooltip"]')?.textContent ?? ''
++      act(() => root.unmount())
++      host.remove()
++      return tooltip
 +    }
-+  }
-+  return fallback
- }
- 
--// Same tokenization as parseLogfmt: a quoted value is consumed whole, so a
--// `level=` inside a quoted message is never read as the line's own level.
--const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
--const LOGFMT_LEVEL_KEYS = new Set(['level', 'lvl', 'severity', 'log.level'])
--const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|lvl|severity|log\.level)=/
-+// Uses shared LOGFMT_PAIR_RE and LOGFMT_LEVEL_KEYS from log-format.ts so
-+// severity detection and structured logfmt rendering tokenize identical pairs.
-+const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|level_name|lvl|severity|levelname|severityText|log\.level)=/
- 
- interface PlacedLevel {
-   level: LogLevel
-   /** Where in the line the level marker starts */
-   at: number
- }
- 
--function logfmtLevel(line: string): PlacedLevel | null {
--  if (!LOGFMT_LEVEL_HINT.test(line)) return null
--  const re = LOGFMT_PAIR_RE
--  re.lastIndex = 0
-+funct
-```
-
-**File**: `pkg/ai/context/testdata/log_severity.json` (added, +207/-0)
-```diff
-@@ -0,0 +1,207 @@
-+{
-+  "cases": [
-+    {"name": "klog error", "line": "E0929 22:27:48.228549       1 controller.go:157] \"re-queuing item due to error processing\" err=\"secrets \\\"capi-serving-cert-\\\" is forbidden\"", "level": "error", "source": "header", "fatal": false},
-+    {"name": "klog info", "line": "I0929 22:27:51.404929       1 reflector.go:376] Caches populated for *v1.Gateway from k8s.io/client-go@v0.32.0/tools/cache/reflector.go:251", "level": "info", "source": "header", "fatal": false},
-+    {"name": "klog warning", "line": "W0930 10:00:00.000001       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+", "level": "warn", "source": "header", "fatal": false},
-+    {"name": "klog fatal", "line": "F0930 10:00:00.000001       1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed klog fatal", "line": "2026-07-20T10:00:00.123456Z F0720 10:00:00.123456 1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed klog error", "line": "2026-07-20T10:00:00Z E0720 10:00:00.123456 1 controller.go:157] reconcile failed", "level": "error", "source": "header", "fatal": false},
-+    {"name": "kubelet RFC3339 prefixed klog info", "line": "2026-07-20T10:00:00Z I0720 10:00:00.123456 1 reflector.go:376] synced after error", "level": "info", "source": "header", "fatal": false},
-+    {"name": "logfmt level beats message words", "line": "time=2026-09-30T10:00:00Z level=info msg=\"retrying after error: connection reset\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "two-pair logfmt", "line": "level=info msg=\"retrying after error\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "argocd logfmt", "line": "time=\"2026-09-29T22:28:21Z\" level=info msg=\"started call\" grpc.component=server grpc.method=GetGitFiles", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "slog uppercase warn", "line": "time=2026-09-12T22:00:43.702Z level=WARN msg=\"can't fetch Kubernetes Cluster Name\"", "level": "warn", "source": "structured", "fatal": false},
-+    {"name": "prometheus warning text at INFO", "line": "time=2026-09-25T09:12:00.796Z level=INFO source=warnings.go:107 msg=\"Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "grafana logfmt", "line": "logger=dashboard-service t=2026-09-29T22:28:31.732506197Z level=info msg=\"No last resource version found, starting from scratch\" orgID=1", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "header level before a level= pair in the message", "line": "2026-09-30T10:00:00Z ERROR request failed level=debug", "level": "error", "source": "header", "fatal": false},
-+    {"name": "level inside quoted message", "line": "msg=\"upstream said level=error\" level=info", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "unrecognized structured level", "line": "level=custom_level msg=\"error happened\"", "level": "unknown", "source": "structured", "fatal": false},
-+    {"name": "logfmt empty level falls through", "line": "level= severity=error msg=\"failed\"", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "logfmt dotted level key", "line": "time=2026-09-30T10:00:00Z log.level=info msg=\"retry after error\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "logfmt fatal", "line": "time=2026-09-30T10:00:00Z level=fatal msg=\"cannot bind listener\"", "level": "error", "source": "structured", "fatal": true},
-+    {"name": "zap json error", "line": "{\"level\":\"error\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"Reconciler error\",\"controller\":\"cluster\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "zap json fatal", "line": "{\"level\":\"fatal\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"database unreachable\"}", "level": "error", "source": "structured", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed json error", "line": "2026-09-29T22:20:12.561715963Z {\"level\":\"error\",\"msg\":\"Reconciler error\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "json info with error key", "line": "{\"level\":\"info\",\"ts\":\"2026-09-29T20:42:20.831Z\",\"message\":\"RequestCompleted HTTP/1.1 GET / 404\",\"error\":null}", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "json info with fatal false", "line": "{\"level\":\"info\",\"fatal\":false,\"msg\":\"ok\"}", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "pino numeric error aligns with severity text", "line": "{\"severity\":\"ERROR\",\"level\":50,\"time\":1790720767281,\"errmsg\":\"Authentication failed.\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "pino numeric fatal", "line": "{\"l
-```
-
----
-
-### Incident Patch 2: `8423d9cf` (2026-12-27)
-**Commit Message**: Keep Homebrew and Scoop credentials out of prerelease GoReleaser builds (#3511)
-
-An RC publishes only a container image and a Helm chart. The CLI
-workflow still needs GoReleaser to build the binaries, and until now
-that process also received credentials that can write to the Homebrew
-tap and Scoop bucket. The existing npm hook clears those tokens only for
-its child process.
-
-## Scope
-
-GoReleaser receives both package credentials only when the version step
-reports `is_prerelease == 'false'`. That same check selects its
-publishing command. A prerelease or a missing output gives it empty
-values and `release --clean --skip=publish`. The variables stay defined
-because the Homebrew and Scoop templates read them.
-
-Stable releases use the same secrets and command as before. The current
-version step always writes a result or fails. If that contract breaks,
-other publishers can still run independently of the GoReleaser decision.
-
-This narrows what reaches the GoReleaser process. It leaves the job's
-GitHub token, runner trust, permissions and all other publishers
-unchanged.
-
-## Verification
-
-- Exercised the workflow's actual tag validation and version step with
-dummy credentials and GitHub's 
-
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
-```diff
-@@ -76,12 +76,12 @@ jobs:
-         with:
-           # Keep in sync with release-image.yml
-           version: v2.20.7
--          args: ${{ steps.version.outputs.is_prerelease == 'true' && 'release --clean --skip=publish' || 'release --clean' }}
-+          args: ${{ steps.version.outputs.is_prerelease == 'false' && 'release --clean' || 'release --clean --skip=publish' }}
-         env:
-           GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
--          SCOOP_BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
-+          HOMEBREW_TAP_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.HOMEBREW_TAP_TOKEN || '' }}
-+          SCOOP_BUCKET_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.SCOOP_BUCKET_TOKEN || '' }}
- 
-       - name: Upload binaries for Docker job
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-```
-
-**File**: `internal/server/workflow_hygiene_test.go` (modified, +33/-1)
-```diff
-@@ -12,12 +12,17 @@ import (
- )
- 
- type workflowStep struct {
-+	ID   string
- 	Uses string
- 	With map[string]any
- 	Run  string
- 	Env  map[string]string
- }
- 
-+func (step workflowStep) usesGoReleaser() bool {
-+	return strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@")
-+}
 +
- type workflowJob struct {
- 	Uses        string
- 	Permissions any
-@@ -72,7 +77,7 @@ func TestWorkflowHygiene(t *testing.T) {
- 				}
- 				checkWorkflowSteps(t, where, job.Steps)
- 				for _, step := range job.Steps {
--					if !strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@") {
-+					if !step.usesGoReleaser() {
- 						continue
- 					}
- 					v, _ := step.With["version"].(string)
-@@ -91,6 +96,33 @@ func TestWorkflowHygiene(t *testing.T) {
- 			}
- 		}
- 	}
-+	t.Run("release package credentials", func(t *testing.T) {
-+		const stable = "steps.version.outputs.is_prerelease == 'false'"
-+		classified, found := false, false
-+		for _, step := range workflows["release.yml"].Jobs["release"].Steps {
-+			if step.ID == "version" {
-+				classified = strings.Contains(step.Run, "is_prerelease=true") && strings.Contains(step.Run, "is_prerelease=false")
-+			}
-+			if !step.usesGoReleaser() {
-+				continue
-+			}
-+			found = true
-+			if !classified {
-+				t.Error("release.yml: the version step must set is_prerelease before GoReleaser")
-+			}
-+			if step.With["args"] != "${{ "+stable+" && 'release --clean' || 'release --clean --skip=publish' }}" {
-+				t.Error("release.yml: publish only for an explicitly stable release")
-+			}
-+			for _, key := range []string{"HOMEBREW_TAP_TOKEN", "SCOOP_BUCKET_TOKEN"} {
-+				if step.Env[key] != "${{ "+stable+" && secrets."+key+" || '' }}" {
-+					t.Errorf("release.yml: pass %s only for an explicitly stable release", key)
-+				}
-+			}
-+		}
-+		if !found {
-+			t.Error("release.yml: missing GoReleaser step")
-+		}
-+	})
- 	t.Run("pinned actions", func(t *testing.T) {
- 		for _, name := range []string{
- 			"release.yml", "release-desktop.yml", "release-image.yml",
++    const unreadableTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: false })
++    expect(unreadableTip).toContain('subscriber Cluster is not visible')
++    expect(unreadableTip).not.toContain('not found')
++
++    const missingTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: true })
++    expect(missingTip).toContain("not found in subscriber's spec.externalClusters")
++  })
+ })
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.tsx` (modified, +41/-6)
+```diff
+@@ -4,6 +4,7 @@ import { CNPG_GROUP } from '../resources/resource-utils-cnpg'
+ import { type Fact } from '../facts'
+ import { cnpgLogicalLocation, type CNPGLogicalPath } from './logicalReplication'
+ import { type NavigateToRef, RefLink } from '../ui/RefLink'
++import { Tooltip } from '../ui/Tooltip'
+ import { toneTextClass } from '../ui/status-tone'
+ import { FactGrid, FactRow, FactSource, FactValue } from '../facts'
+ 
+@@ -104,9 +105,25 @@ export function CNPGLogicalPathView({
+             <span className="text-theme-text-secondary">Outside Radar's view: {publisher.reason}</span>
+           )}
+           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
+-            {path.externalCluster.name
+-              ? `From the subscriber's spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`
+-              : "The subscriber's spec.externalClusterName is not set, so no external cluster names the host"}
++            {path.externalCluster.name && path.externalCluster.declared ? (
++              <Tooltip content={`Subscriber spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`}>
++                <span>From external cluster {path.externalCluster.name}</span>
++              </Tooltip>
++            ) : path.externalCluster.name ? (
++              <Tooltip
++                content={
++                  path.externalCluster.subscriberVisible
++                    ? `From the Subscription's spec.externalClusterName; not found in subscriber's spec.externalClusters`
++                    : `From the Subscription's spec.externalClusterName; subscriber Cluster is not visible so this reference could not be checked`
++                }
++              >
++                <span>Subscription references {path.externalCluster.name}</span>
++              </Tooltip>
++            ) : (
++              <Tooltip content="Subscription spec.externalClusterName is not set">
++                <span>The Subscription does not name an external cluster</span>
++              </Tooltip>
++            )}
+           </div>
+         </FactRow>
+         <FactRow label="Publication object">
+@@ -126,11 +143,27 @@ export function CNPGLogicalPathView({
+         </FactRow>
+         <FactRow label="Slot">
+           <FactValue fact={slotFact} />
+-          <FactSource fact={slotFact} />
++          {slotFact.detail ? (
++            <div>
++              <Tooltip content={slotFact.detail}>
++                <FactSource fact={slotFact} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={slotFact} />
++          )}
+         </FactRow>
+         <FactRow label="Survives failover">
+           <FactValue fact={path.failover} />
+-          <FactSource fact={path.failover} />
++          {path.failover.detail ? (
++            <div>
++              <Tooltip content={path.failover.detail}>
++                <FactSource fact={path.failover} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={path.failover} />
++          )}
+         </FactRow>
+         <FactRow label="Subscription status">
+           {s.applied === false ? (
+@@ -141,7 +174,9 @@ export function CNPGLogicalPathView({
+             <span className="text-theme-text-tertiary">Pending</span>
+           )}
+           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
+-            Subscription status. Apply errors and lag are not reported: CloudNativePG's default exporter has no pg_stat_subscription query.
++            <Tooltip content="CloudNativePG's default exporter does not query pg_stat_subscription">
++              <span>Apply errors and replication lag are not reported</span>
++            </Tooltip>
+           </div>
+         </FactRow>
+       </FactGrid>
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGObjectSummary.test.tsx` (modified, +4/-1)
+```diff
+@@ -328,7 +328,10 @@ describe('logical replication summaries', () => {
+     expect(t).toContain('orders_pub')
+     expect(t).toContain('Slot orders_sub: not read')
+     expect(t).toContain('Lost on failover')
+-    expect(t).toContain('no pg_stat_subscription query')
++    expect(t).toContain('Declared config')
++    expect(t).toContain('Apply errors and replication lag are not reported')
++    expect(t).not.toContain('spec.replicationSlots.highAvailability')
++    expect(t).not.toContain('pg_stat_subscription')
+   })
+ 
+   it('never says no Publication declares it when Publications are unreadable', () => {
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/ha.test.ts` (modified, +31/-14)
+```diff
+@@ -147,25 +147,42 @@ describe('cnpgPDBFact', () => {
+   it('keeps the plain budget line when Radar did not classify the primary budget', () => {
+     expect(fact(primary())).toEqual({ text: 'primary: 0 disruptions allowed (1/1 healthy)', tone: 'neutral', source: 'PodDisruptionBudget status' })
+   })
+-  it('explains the expected primary budget without promising a switchover', () => {
+-    const f = fact(primary({ protection: 'expected' }))
++  it('keeps the expected primary budget concise inline and puts switchover caveat on hover', () => {
++    const f = cnpgPDBFact({
++      state: 'ok',
++      enabled: true,
++      items: [
++        primary({ protection: 'expected' }),
++        { name: 'pg', role: 'replicas', expectedPods: 2, currentHealthy: 2, desiredHealthy: 1, disruptionsAllowed: 1, observed: true },
++      ],
++    })
+     expect(f.tone).toBe('neutral')
+-    expect(f.text).toBe(
+-      "primary: 0 disruptions allowed (1/1 healthy) — expected. CloudNativePG holds the primary in place; when its node is cordoned or drained, the operator first tries to switch over to a ready standby on a schedulable node. Radar can't see replication state, so it can't confirm that a switchover will succeed.",
+-    )
++    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · expected) · standbys: 1 disruption allowed (2/2 healthy)')
++    expect(f.detail).toContain('tries to switch over to a ready standby on a schedulable node')
++    expect(f.detail).toContain("Check replication lag before draining; Radar can't confirm the switchover will succeed.")
+   })
+-  it('names the single-instance drain wait and the downtime of a maintenance window', () => {
++  it('keeps single-instance drain wait and downtime inline and puts maintenance-window steps on hover', () => {
+     const f = fact(primary({ protection: 'singleInstance' }))
+     expect(f.tone).toBe('neutral')
+-    expect(f.text).toBe(
+-      "primary: 0 disruptions allowed (1/1 healthy) — a drain of this instance's node waits: there is no standby. For planned maintenance use spec.nodeMaintenanceWindow with reusePVC: true and expect downtime until the node returns.",
+-    )
++    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · no standby; drains wait, maintenance means downtime)')
+     expect(f.text).not.toContain('enablePDB')
+-  })
+-  it('says why an HA primary budget is not in its idle state', () => {
+-    const f = fact(primary({ protection: 'blocking', protectionReason: "a standby shares the primary's node" }))
+-    expect(f.tone).toBe('degraded')
+-    expect(f.text).toBe("primary: 0 disruptions allowed (1/1 healthy) — not the normal idle state (a standby shares the primary's node); a drain of the primary's node may stall.")
++    expect(f.text).not.toContain('nodeMaintenanceWindow')
++    expect(f.detail).toContain('nodeMaintenanceWindow')
++    expect(f.detail).toContain('reusePVC: true')
++  })
++  it('says concisely why an HA primary budget may stall drains and adds blocking guidance that holds for every reason', () => {
++    for (const reason of [
++      "the primary's node is cordoned, draining or not ready",
++      'reconciliation is disabled on this Cluster',
++      'no CloudNativePG operator instance is leading: its leader Lease has expired',
++      'another PodDisruptionBudget selects the primary',
++      "a standby shares the primary's node",
++    ]) {
++      const f = fact(primary({ protection: 'blocking', protectionReason: reason }))
++      expect(f.tone).toBe('degraded')
++      expect(f.text).toBe(`primary: 0 disruptions allowed (1/1 healthy · drain may stall: ${reason})`)
++      expect(f.detail).toBe("A drain of the primary's node may wait while this holds. Address the reason shown; if the node is already cordoned for a drain, leave it cordoned and check for a ready standby on another schedulable node. Relaxing this budget by hand doesn't fix it.")
++    }
+   })
+   it('summarises a blocking primary budget as a drain risk, not a missing budget', () => {
+     const summary = cnpgHASummary(ha({ pdbs: { state: 'ok', enabled: true, items: [primary({ protection: 'blocking', protectionReason: 'x' })] }, operatorLease: { state: 'ok' } }), [] as never)
 ```
 
 ---
 
-### Incident Patch 3: `fa37e53f` (2026-12-27)
-**Commit Message**: fix(cron): stop reading hour ranges and lists as one daily time (#3500)
+### Incident Patch 2: `28c4ce3d` (2026-12-29)
+**Commit Message**: fix(ux): tighten node removal banners and dialog caveats, fix GPU tooltip, and remove word-count budgets (#3565)
 
-## Description
+## Summary
+Improves scannability and progressive disclosure across core Kubernetes
+node banners, drain/delete confirmation dialogs, and a broken NVIDIA GPU
+Operator column tooltip — while updating `DESIGN.md` and `CLAUDE.md` so
+operator-copy guidance optimizes for clarity and per-surface UX instead
+of rigid word counts.
 
-The CronJobs list and the CronJob page put a plain-English line under
-each schedule. For a schedule with an hour range, list or step, that
-line names one time a day that the schedule never runs:
+## What changed
+- **Node drawer banners
+(`packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx`):**
+- Flattened the nested `<AlertBanner>` inside the active node-removal
+banner into a theme-token (`bg-theme-surface`) inset warning block with
+an `AlertTriangle` icon, blocker count, and bounded height (`max-h-32
+overflow-y-auto`), placed above the scrolling pod list so PDB blockers
+appear immediately.
+- Moved drain-estimate methodology and Karpenter / Cluster Autoscaler
+annotation caveats into a collapsed `<Disclosure>` below the pod list.
+- Tightened HyperPod replacement/reboot, cordoned-node, and
+drain-condition banner copy while preserving local-volume destruction,
+drain, interruption, and NVSentinel recovery nuances.
+- **Drain & force-d
 
-| Schedule | What it does | Shown before | Shown now |
-|---|---|---|---|
-| `0 9-17 * * *` | every hour from 9:00 to 17:00 | Daily at 9-17:00 | `0
-9-17 * * *` |
-| `0 8,20 * * *` | at 8:00 and 20:00 | Daily at 8,20:00 | `0 8,20 * * *`
-|
-| `0 1-23/2 * * *` | every other hour | Daily at 1-23/2:00 | `0 1-23/2 *
-* *` |
-| `0,30 * * * *` | twice an hour | Every hour at :0,30 | `0,30 * * * *`
-|
-| `0 9-17 * * 1-5` | hourly, 9 to 17, on weekdays | Weekdays at 9-17:00
-| `0 9-17 * * 1-5` |
-| `0 9 * 1 1-5` | weekdays in January only | Weekdays at 9:00 | `0 9 * 1
-1-5` |
+**File**: `CLAUDE.md` (modified, +3/-3)
+```diff
+@@ -13,10 +13,10 @@ Radar is a modern Kubernetes visibility tool — local-first, no account require
+ 
+ ## Operator UX and copy — prefer usable design over "technically exhaustive"
+ 
+-- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Shorter copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
+-- **Two-tier progressive disclosure.** Primary banners, dialogs, issue rows, and control/table-header tooltips (≤ 15 words) state the operator truth in 1–2 plain-English sentences plus the next step. Caveats, methodology, and upstream version quirks go in an `(i)` tooltip (≤ ~40 words) or a collapsed `<Disclosure>` — never inline in primary copy.
++- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Optimize for clarity and the best UX for each surface — not a rigid word count. Concise copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
++- **Progressive disclosure over inline bloat.** Keep always-visible primary surfaces (banners, dialogs, issue rows) scannable so operators immediately see what happened and what to do next. Move secondary caveats, methodology notes, and upstream version quirks into hover/`(i)` tooltips or a collapsed `<Disclosure>` — and don't strip helpful operational gotchas out of on-demand tooltips just to shorten them.
+ - **Keep browser copy human — split UI from MCP/agent copy.** Never leak MCP tool names (`manage_workload`, `dry_run=false`), raw HTTP routes, `"the caller"`, client-go internals (`informer scope`, `cache scope`, `observedGeneration`), or Radar-internal enum codes (`AutoSyncBlockedEmpty`, `lower_bound`) into primary UI copy. Standard Kubernetes-native reasons, kinds, and conditions (`CrashLoopBackOff`, `ImagePullBackOff`, `OOMKilled`) stay as-is.
+-- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it concisely, use progressive disclosure, or split UI vs MCP copy. Full copy budgets and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
++- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it clearly, use progressive disclosure, or split UI vs MCP copy. Full guidance and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
+ 
+ ## Release and publishing authorization
+ 
+```
 
-### Why
-
-In `cronToHuman`, three branches ("Daily at H:00", "Every hour at :MM",
-"Weekdays at") took any value other than `*` or `*/N` as one time. On
-top of that, the weekday branch never looked at day of month or month.
-Only the last branch checks for a plain number. Its comment and the
-existing `0 1,13 * * 0` test already say a list or a range is 
+**File**: `DESIGN.md` (modified, +14/-14)
+```diff
+@@ -221,26 +221,26 @@ Resource tables size their columns from the data (rules in `packages/k8s-ui/src/
+ 
+ Keep unavailable values visible and name why they could not be read; never substitute zero, “none” or a healthy tone. Partial totals are bounds (`CertaintyGlyph`), not exact counts. Recorded declarations and observed state need distinct source labels. Use `FactValue` with `FactSource` for values and their provenance, and `worseTone` when combining health readings so an unread part cannot produce a healthy result. Workspace problem presentation maps issue severity to the canonical health tones; it does not classify evidence or authorize reads.
+ 
+-**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a 50-word epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
++**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a multi-sentence epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
+ 
+ ### Operator Copy and Progressive Disclosure
+ 
+ **Prefer good UI/UX/design over "technically correct but less usable."** Operators scan Radar during incidents — walls of reviewer-defensive caveats, raw Kubernetes plumbing, and upstream version changelogs bury the signal and make the screen harder to act on.
+ 
+-**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it concisely and accurately.
++**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it clearly and accurately.
+ 
+-**Two-tier rule:**
+-- **Tier 1 (always visible):** 1–2 plain-English sentences answering *what happened* and *what to do next*, plus concise control and table-header tooltips (≤ 15 words).
+-- **Tier 2 (on demand — `(i)` info tooltip ≤ ~40 words, or `<Disclosure>` for anything longer):** rare edge cases, upstream version quirks (`before 2.11`, `2.18/2.19`), methodology notes, and raw API field paths.
++**Clarity and UX per surface — not word counts:** Do not enforce arbitrary word or sentence limits. Optimize each surface for how an operator actually reads it:
++- **Always-visible primary surfaces** (banners, dialogs, issue rows, property cells) should stay scannable so an operator immediately sees *what happened* and *what to do next*.
++- **On-demand surfaces** (hover tooltips, `(i)` info tooltips, collapsed `<Disclosure>` sections) hold secondary caveats, methodology notes, upstream version quirks (`before 2.11`, `2.18/2.19`), and raw API field paths. Because hover tooltips are already hidden until requested, keep genuinely useful operational gotchas in them instead of shaving them down to hit a length target.
+ 
+-**Copy budgets (rules of thumb):**
+-| Surface | Target | Anti-pattern to avoid |
++**Surface guidance:**
++| Surface | Good UX | Anti-pattern to avoid |
+ |---|---|---|
+-| Control / table-header tooltip (Tier 1) | **≤ 15 words** | 45-word mini release notes or `"X does not establish / prove / guarantee Y"` legalisms |
+-| `(i)` info tooltip (Tier 2) | **≤ ~40 words** | Multi-paragraph essays inside a tooltip (move anything longer into `<Disclosure>`) |
+-| Property cell / badge | **Short value (≤ 6 words)** | Multi-sentence paragraphs inside a key-value cell; contradictory pairs like `Missing` + `Found by Radar` |
+-| `<AlertBanner>` / issue row | **1–2 sentences (≤ 35 words)** | Nesting an `AlertBanner` inside an `AlertBanner`; stacking >2 banners above content (consolidate secondary coverage notes into one strip) |
+-| Confirmation modal warning | **1 short risk block** (keep all destructive/data-loss risks) | Stacking multiple amber alert boxes covering >40% of the modal, or printing upstream version matrices inline |
++| Table-header / control tooltip | Clearly state what the value means plus any non-obvious operational gotcha | Multi-sentence release notes, `"X does not establish / prove / guarantee Y"` legalisms, or deleting useful gotchas just to shorten the string |
++| `(i)` info tooltip vs `<Disclosure>` | Use `(i)` for concise on-demand context; use `<Disclosure>` for multi-part explanations, command snippets, or deeper caveats | Multi-paragraph essays crammed into a hover tooltip |
++| Property cell / badge | Scannable value or status label | Multi-sentence paragraphs inside a k
+```
 
 **File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
 ```diff
-@@ -10248,7 +10248,7 @@ function CronJobCell({ resource, column }: { resource: any; column: string }) {
-       return (
-         <div className="flex flex-col">
-           <span className="text-sm text-theme-text-secondary font-mono">{cron}</span>
--          <span className="text-xs text-theme-text-tertiary">{readable}</span>
-+          {readable !== cron && <span className="text-xs text-theme-text-tertiary">{readable}</span>}
-         </div>
-       )
-     }
+@@ -1218,7 +1218,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+   nvidiaclusterpolicies: [
+     { key: 'name', label: 'Name' },
+     { key: 'status', label: 'Status', width: 'w-28' },
+-    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'Enabled GPU Operator components" with "GPU Operator components enabled in spec — not whether they are running' },
++    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'GPU Operator components enabled in spec — not whether they are running' },
+     { key: 'mig', label: 'MIG', width: 'w-24', tooltip: 'Multi-Instance GPU exposure: single advertises uniform partitions as nvidia.com/gpu; mixed advertises separate partition profiles; none disables MIG-aware exposure' },
+     { key: 'age', label: 'Age', width: 'w-24' },
+   ],
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/cron-to-human.test.ts` (modified, +14/-0)
+**File**: `packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx` (modified, +34/-16)
 ```diff
-@@ -25,6 +25,10 @@ describe('cronToHuman', () => {
-     ['0 9 * * 1-5', 'Weekdays at 9:00'],
-     ['0 9 * * MON-FRI', 'Weekdays at 9:00'],
-     ['30 14 * * 1-5', 'Weekdays at 14:30'],
-+    // The Quartz "?" reads as "*" in any field.
-+    ['0 9 ? * MON-FRI', 'Weekdays at 9:00'],
-+    ['0 9 * ? 1-5', 'Weekdays at 9:00'],
-+    ['0 0 ? * *', 'Daily at midnight'],
-     // A literal time with minutes, daily or on one weekday.
-     ['15 1 * * *', 'Daily at 1:15'],
-     ['0 2 * * 0', 'Weekly on Sunday at 2:00'],
-@@ -33,6 +37,16 @@ describe('cronToHuman', () => {
-     ['0 1,13 * * 0', '0 1,13 * * 0'],
-     ['0 2 * * 1,3', '0 2 * * 1,3'],
-     ['70 2 * * *', '70 2 * * *'],
-+    ['0 9-17 * * *', '0 9-17 * * *'],
-+    ['0 8,20 * * *', '0 8,20 * * *'],
-+    ['0 1-23/2 * * *', '0 1-23/2 * * *'],
-+    ['0 9-17 * * 1-5', '0 9-17 * * 1-5'],
-+    ['1-5 9 * * 1-5', '1-5 9 * * 1-5'],
-+    ['0,30 * * * *', '0,30 * * * *'],
-+    ['15-45 * * * *', '15-45 * * * *'],
-+    // Weekdays in only some months, or also on a day of the month, is not every weekday.
-+    ['0 9 * 1 1-5', '0 9 * 1 1-5'],
-+    ['0 9 15 * 1-5', '0 9 15 * 1-5'],
-     // Constrained step-minute must NOT claim an unconstrained interval — these run
-     // only in a window, so we fall back to the raw cron rather than mislead.
-     ['*/5 9 * * *', '*/5 9 * * *'],
+@@ -1,6 +1,7 @@
+-import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge } from 'lucide-react'
++import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge, AlertTriangle } from 'lucide-react'
+ import { clsx } from 'clsx'
+ import { Section, PropertyList, Property, ConditionsSection, AlertBanner } from '../../ui/drawer-components'
++import { Disclosure } from '../../ui/Disclosure'
+ import { Badge } from '../../ui/Badge'
+ import { CertaintyGlyph, type Certainty } from '../../facts/certainty'
+ import { MetricsChart } from '../../ui/MetricsChart'
+@@ -924,8 +925,8 @@ export function NodeRenderer({
+           variant={lifecycle.level === 'unhealthy' ? 'error' : 'warning'}
+           title={lifecycle.label}
+           message={lifecycle.pending === 'replacement'
+-            ? 'This node is labeled for replacement by SageMaker HyperPod, after a failed health check or by hand. HyperPod replaces it only when automatic node recovery is on, and replacing it destroys its local volumes. AWS does not document moving running Pods off first, so drain the node if they need to stop cleanly.'
+-            : 'This node is labeled for a reboot by SageMaker HyperPod, after a failed health check or by hand. HyperPod reboots it only when automatic node recovery is on. The node comes back afterwards, but Pods running here are interrupted.'}
++            ? 'Marked for SageMaker HyperPod replacement (runs only when automatic node recovery is enabled). Replacement destroys its local volumes and may not evict pods first—drain the node to stop workloads cleanly.'
++            : 'Marked for a SageMaker HyperPod reboot (runs only when automatic node recovery is enabled). The node comes back afterwards, but running pods will be interrupted.'}
+         />
+       )}
+ 
+@@ -934,8 +935,8 @@ export function NodeRenderer({
+           variant={lifecycle.level === 'unhealthy' ? 'error' : lifecycle.level === 'degraded' ? 'warning' : 'info'}
+           title={lifecycle.delayed ? `${lifecycle.label} — taking longer than expected` : lifecycle.label}
+           message={lifecycle.delayed
+-            ? 'Check remaining pods, disruption budgets and controller events. Do not uncordon during removal.'
+-            : 'This node is marked for removal. New pods are kept off it while the controller prepares or completes removal.'}
++            ? 'Check remaining pods, disruption budgets, and controller events. Do not uncordon during removal.'
++            : 'This node is being removed.'}
+         >
+           <div className="mt-2 space-y-2 text-xs">
+             <p>{lifecycle.startedAt !== undefined ? `Marked for removal ${formatRelativeAgeTime(new Date(lifecycle.startedAt).toISOString())}.` : 'Removal start time is not reported.'}</p>
+@@ -944,9 +945,21 @@ export function NodeRenderer({
+             {!removalPlanLoading && !removalPlanError && !currentPlan && <p>Pod and disruption-budget checks are not available from this host.</p>}
+             {currentPlan && (
+               <>
+-                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static or completed).</p>
+-                <p className="text-theme-text-secondary">Checked {formatRelativeAgeTime(currentPlan.generatedAt)}. This is a snapshot, not an eviction history. Disruption-budget checks estimate what the Eviction API would allow now.</p>
+-                <p className="text-theme-text-secondary">Removal controllers can also hold pods marked karpenter.sh/do-not-disrupt or cluster-autoscaler.kubernetes.io/safe-to-evict=false. Those policies are not evaluated by this drain estimate.</p>
++                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static, or completed).</p>
++                {!currentPlan.pdbsEvaluated && <p>Disruption-budget checks are incomplete: {currentPlan.pdbError}</p>}
++                {possibleBlockers.length > 0 && (
++                  <div className="rounded border border-amber-500/30 bg-theme-surface px-2.5 py-2 space-y-1">
++                    <p className="flex items-center gap-1.5 font-medium text-warning-text">
++                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
++                      Disruption budgets may block removal of {pluralize(possibleBlockers.length, 'pod')}
++                    </p>
++                    <ul className="max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-theme-text-secondary">
++                      {possibleBlockers.map(pod => (
++                        <li key={`${pod.namespace}/${pod.name}`}>{pod.namespace}/{pod.name}: {pod.reason}</li>
++                      ))}
++                    </ul>
++                  </div>
++                )}
+    
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/resource-primitives.ts` (modified, +8/-15)
+**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +1/-3)
 ```diff
-@@ -211,16 +211,19 @@ export function cronToHuman(cron: string): string {
-   if (!cron) return '-'
-   const parts = cron.split(' ')
-   if (parts.length !== 5) return cron
--  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
-+  // The Quartz "?" means "*" in any field, as in pkg/cronsched.
-+  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts.map(p => (p === '?' ? '*' : p))
-+  // A literal time is a plain number: a list, range or step ("1,13", "9-17",
-+  // "9/2") is several times, so those shapes fall through to the raw cron.
-+  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
-   if (minute === '0' && hour === '0' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Daily at midnight'
-   if (minute === '0' && hour.startsWith('*/') && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-     const interval = hour.slice(2)
-     return interval === '1' ? 'Every hour' : `Every ${interval} hours`
-   }
--  if (minute === '0' && hour !== '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return `Daily at ${hour}:00`
-   // Exclude step-minute ("*/N") so it falls through to the interval branch
-   // ("Every N minutes"); a literal minute like "30" reads "Every hour at :30".
--  if (minute !== '*' && !minute.startsWith('*/') && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-+  if (literal(minute, 59) && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-     return `Every hour at :${minute.padStart(2, '0')}`
-   }
-   if (minute === '*' && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Every minute'
-@@ -232,21 +235,11 @@ export function cronToHuman(cron: string): string {
-     const interval = minute.slice(2)
-     return interval === '1' ? 'Every minute' : `Every ${interval} minutes`
-   }
--  // Weekday phrasing needs a literal hour:minute — a wildcard/step in either field
--  // (e.g. "*/5 * * * 1-5") would render "Weekdays at *:*/5", so let it fall to raw.
--  if (
--    (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') &&
--    hour !== '*' && !hour.startsWith('*/') &&
--    minute !== '*' && !minute.startsWith('*/')
--  ) {
--    return `Weekdays at ${hour}:${minute.padStart(2, '0')}`
--  }
--  // A literal time on every day, or on one day of the week. Literal means a
--  // plain number: a list or range ("1,13", "9-17") is not one time.
--  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
-+  // A literal time on every day, on weekdays, or on one day of the week.
-   if (literal(minute, 59) && literal(hour, 23) && dayOfMonth === '*' && month === '*') {
-     const at = `${hour}:${minute.padStart(2, '0')}`
-     if (dayOfWeek === '*') return `Daily at ${at}`
-+    if (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') return `Weekdays at ${at}`
-     const day = CRON_WEEKDAYS[dayOfWeek.toUpperCase()]
-     if (day) return `Weekly on ${day} at ${at}`
-   }
-```
-
-**File**: `packages/k8s-ui/src/components/resources/resource-utils-velero.ts` (modified, +4/-4)
-```diff
-@@ -384,11 +384,11 @@ export function getScheduleCron(resource: any): string {
+@@ -95,9 +95,7 @@ const OUTCOME_LABEL: Record<DrainOutcome, string> = {
  }
  
- // The schedule cell shows the raw cron with its plain-English reading beneath,
--// matching CronJob. Two departures from that cell, both deliberate:
-+// matching CronJob. `readable` is empty when cronToHuman gives the expression
-+// back unchanged — it recognises a handful of shapes and returns the input for
-+// the rest, so rendering unconditionally would print the same string twice.
- //
--// `readable` is empty when cronToHuman gives the expression back unchanged —
--// it recognises a handful of shapes and returns the input for the rest, so
--// rendering unconditionally prints the same string twice (which CronJob does).
-+// One departure from that cell, deliberate:
- //
- // `malformed` is a field-count check, the same thing Velero's own parser
- // complains about first ("expected exactly 5 fields"). It is deliberately not
+ const ESTIMATE_CAVEAT =
+-  'An estimate, not a guarantee: the drain re-lists live state when it runs, and pods, budgets and permissions can change until then. ' +
+-  'Drain normally waits up to 2 minutes for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
+-  'Older Radar versions may return before pods are deleted. A pod covered by more than one budget is refused outright.'
++  'Live state is re-checked when draining starts. Drain waits up to 2 minutes, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright. Older Radar agents may return before pods finish deleting.'
+ 
+ interface DrainPlanContentProps {
+   nodeName: string
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.test.tsx` (modified, +1/-1)
+```diff
+@@ -114,7 +114,7 @@ describe('Deletion preview states', () => {
+   expect(document.body.textContent).not.toContain('Garbage collection is expected')
+   await act(async () => (document.querySelector('input[type="checkbox"]') as HTMLInputElement).click())
+   expect(document.body.textContent).not.toContain('dependents are orphaned')
+-  expect(document.body.textContent).toContain('Force delete removes the orphan finalizer')
++  expect(document.body.textContent).toContain('Force delete overrides the orphan policy')
+   expect(document.body.textContent).toContain('Garbage collection is expected')
+  })
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.tsx` (modified, +4/-4)
+```diff
+@@ -131,7 +131,7 @@ export function ForceDeleteConfirmDialog({
+             <CascadeDependentsList
+               dependents={cascadeDependents}
+               title={`Garbage collection is expected to delete ${pluralize(cascadeDependents.length, 'dependent resource')}`}
+-              note="Kubernetes deletes these through their owner references. Finalizers may delay deletion. This is an observation of the current cache, not a guarantee of completion."
++              note="Kubernetes deletes these via owner references. Based on current cluster state; finalizers may delay deletion."
+             />
+           ) : (
+             <CascadeDependentsList
+@@ -167,10 +167,10 @@ export function ForceDeleteConfirmDialog({
+         )}
+ 
+         {!cascadeLoading && !cascadePreviewFailed && orphaning && <p className="text-xs text-theme-text-secondary">Keeping the pending orphan policy: owner-reference dependents are orphaned. Controller cleanup may still delete resources.</p>}
+-        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete removes the orphan finalizer and uses Background propagation. Owner-reference dependents may now be garbage collected.</p>}
+-        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources Radar observes and you can read are listed.</p>}
++        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete overrides the orphan policy, so Kubernetes may also delete owned dependent resources.</p>}
++        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources you can view are listed; others may also be deleted.</p>}
+         {!cascadeLoading && cascadePreviewFailed && <AlertBanner variant="warning" title="Deletion preview unavailable" message="Additional resources may be deleted." className="mb-0" />}
+-        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not enumerated: {item}.</p>)}
++        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not listed: {item}.</p>)}
+         <CrossplaneDeleteNotice resources={[resourceData]} force={forceDelete} />
+         <VolumeAttachmentDeleteNotice resources={[resourceData]} force={forceDelete} />
+ 
+```
+
+**File**: `web/src/components/gpus/GPUDeviceRowActions.tsx` (modified, +1/-4)
+```diff
+@@ -245,10 +245,7 @@ export function GPUDeviceRowActions({ row, nodeReadOnly, onStart }: { row: GPUDe
+ }
+ 
+ const REVIEWED_DRAIN_CAVEAT =
+-  'An estimate, not a guarantee: pods, budgets and permissions can change before the drain runs. ' +
+-  'The drain evicts only the pods in this plan (plus any already terminating) and evicts none if other pods it would evict have arrived on the node since. ' +
+-  'It waits up to 45 seconds for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
+-  'A pod covered by more than one budget is refused outright.'
++  'Evicts only pods in this plan; if other evictable pods have arrived when draining starts, none are evicted (the node may remain cordoned). Waits up to 45 seconds, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright.'
+ 
+ const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+ 
+```
+
+---
+
+### Incident Patch 3: `b73d5099` (2026-12-29)
+**Commit Message**: fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (#3576)
+
+## Summary
+Removes remaining browser-facing internal jargon leaks (Karpenter cache
+internals, Reachability informer sync wording, MCP `exec_pod` caller
+phrasing) and improves GitOps incident scannability across both the
+GitOps detail page and Cluster Issues.
+
+## What changed
+- **Browser-facing internal copy leaks:**
+- `internal/issues/source_karpenter.go`: replaced `"but the
+authoritative cache contains no such object"` with `"which was not found
+in the cluster"`.
+- `internal/trace/trace.go`: replaced `"cache syncing - initial informer
+sync has not completed yet"` with `"Service data is not available yet —
+if this persists, check Radar's access to Services"` (covering both
+initial sync and disabled/denied Service collection).
+- `web/src/components/home/mcpToolCatalog.ts`: replaced `"as the
+caller"` on `exec_pod` with `"run one command inside a container
+(requires Kubernetes pod exec permission)"` while keeping secrets,
+read-only, and `--disable-exec` caveats intact.
+- **Humanized GitOps issue labels
+(`packages/k8s-ui/src/utils/issue-reason-labels.ts`,
+`GitOpsInsightViews.tsx`, `IssuesView.tsx`):**
+- 
+
+**File**: `docs/gitops.md` (modified, +3/-3)
+```diff
+@@ -59,7 +59,7 @@ Open **GitOps** in the sidebar to see Argo CD, Flux and Sveltos in one table or
+ - **Default sort**: smart-tiered by urgency — Failed > Terminating > Degraded > Missing > OutOfSync > Suspended > Progressing > Synced
+ - **Live updates**: rows follow changes to Applications, ApplicationSets, Kustomizations, HelmReleases, Flux sources, Sveltos profiles, ClusterSummaries and SveltosClusters within about 15 seconds through the live event stream. The totals behind the empty state refresh when a GitOps object is added or deleted. A 2-minute poll is the fallback. Some spec-only edits, such as a change to a Kustomization's `interval`, produce no live event and wait for the poll
+ 
+-**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux runs HelmReleases, the card notes their inventory: below 2.8 helm-controller records none; from 2.8 it records one at each install or upgrade, so a release installed earlier and not upgraded since has none. Either way Radar attributes such a release's resources by Flux labels and shows "Tracked by". The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
++**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux below 2.8 runs HelmReleases, the card adds a brief note that Flux does not record HelmRelease inventories and that Radar maps HelmRelease resources from Flux labels; on Flux 2.8+ (or unknown versions) the note is omitted. The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
+ 
+ The **Activity** column and cards name the event beside its age: a Flux apply (**Applied** when it succeeded, **Apply attempt** when it did not), a Helm deployment, an Argo sync attempt or deployment, or a status change. When Flux apply or deployment timing is unavailable, they show the latest recorded condition transition as **Status changed**. If neither event date is available, they show the resource's creation date with a **Created** label. An old deployment date does not make a healthy application stale.
+ 
+@@ -145,9 +145,9 @@ The Issues band at the top of the detail page surfaces eight classes of problems
+ - **Per-resource health** — Degraded / Missing children get a critical Issue each, deduped against any operation failure that already named the same resource (no triplicate rendering). See [Per-resource health](#per-resource-health) for where that health comes from
+ - **Pending deletion** (lifecycle) — see [Lifecycle awareness](#lifecycle-awareness) below
+ 
+-**Blocked empty auto-sync** — when an OutOfSync Application reports "auto-sync will wipe out all resources", the render includes none of the resources the Application manages, and Argo refuses the auto-sync. Radar explains the guard rather than suggesting a 
+```
+
+**File**: `internal/issues/gitops_conditions_integration_test.go` (modified, +2/-2)
+```diff
+@@ -89,7 +89,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
+ 				if err != nil || !strings.Contains(string(wire), `"action_primary":`) || !strings.Contains(string(wire), `"action_secondary":`) || !strings.Contains(string(wire), "syncPolicy.automated.allowEmpty: true") {
+ 					t.Fatalf("API/MCP response must include all guidance: %s, %v", wire, err)
+ 				}
+-				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "A sync with Prune enabled") || row.RemediationKind != "" {
++				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "a sync with Prune enabled could delete all of them") || row.RemediationKind != "" {
+ 					t.Fatalf("lost safe blocked-auto-sync diagnosis: %+v", row)
+ 				}
+ 			case "SharedResourceWarning", "OrphanedResourceWarning":
+@@ -117,7 +117,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
+ 		t.Fatalf("detail must retain one condition row each, got %+v", detail.Issues)
+ 	}
+ 	for _, issue := range detail.Issues {
+-		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 12 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
++		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 7 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
+ 			t.Fatalf("detail insights lost ordered move guidance: %+v", issue)
+ 		}
+ 		if issue.Reason == "RepeatedResourceWarning" && issue.Severity != insights.SeverityInfo {
+```
+
+**File**: `internal/issues/source_karpenter.go` (modified, +1/-1)
+```diff
+@@ -424,7 +424,7 @@ func CanReadIssueRelatedRefs(issue Issue, canRead func(Ref) bool) bool {
+ 
+ func karpenterMissingNodeClassIssue(pool *unstructured.Unstructured, ref karpenter.NodeClassRef, reason string) Issue {
+ 	message := fmt.Sprintf("Referenced %s %q was not found.", ref.Kind, ref.Name)
+-	cause := fmt.Sprintf("The NodePool references %s %q, but the authoritative cache contains no such object.", ref.Kind, ref.Name)
++	cause := fmt.Sprintf("The NodePool references %s %q, which was not found in the cluster.", ref.Kind, ref.Name)
+ 	action := fmt.Sprintf("Create the referenced %s or update spec.template.spec.nodeClassRef to an existing object.", ref.Kind)
+ 	if reason == ReasonKarpenterNodeClassKindNotInstalled {
+ 		message = fmt.Sprintf("Referenced NodeClass API %s/%s is not installed.", ref.Group, ref.Kind)
+```
+
+**File**: `internal/issues/source_karpenter_test.go` (modified, +4/-0)
+```diff
+@@ -2,6 +2,7 @@ package issues
+ 
+ import (
+ 	"reflect"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+@@ -179,6 +180,9 @@ func TestComposeKarpenterMissingNodeClassRequiresAuthoritativeCoverage(t *testin
+ 	if byName["missing-object"].Reason != ReasonKarpenterNodeClassNotFound {
+ 		t.Errorf("missing-object issue = %+v", byName["missing-object"])
+ 	}
++	if !strings.Contains(byName["missing-object"].Cause, "which was not found in the cluster.") || strings.Contains(byName["missing-object"].Cause, "authoritative cache") {
++		t.Errorf("missing-object cause = %q, want plain-English missing-in-cluster wording", byName["missing-object"].Cause)
++	}
+ 	if !byName["missing-object"].FirstSeen.IsZero() || !byName["missing-object"].OnsetUnknown || byName["missing-object"].IssueTiming != "" || byName["missing-object"].IssueTimingBasis != "" {
+ 		t.Errorf("missing-object fabricated age evidence: firstSeen:%s timing:%q/%q", byName["missing-object"].FirstSeen, byName["missing-object"].IssueTiming, byName["missing-object"].IssueTimingBasis)
+ 	}
+```
+
+**File**: `internal/k8s/detect_gitops_test.go` (modified, +5/-5)
+```diff
+@@ -1066,10 +1066,10 @@ func TestDetectArgoAppProblems_EmptyAutoSyncCondition(t *testing.T) {
+ 				t.Errorf("lost condition evidence: %+v", d)
+ 			}
+ 			// Issue lists truncate the message; the revision SHA must not lead it.
+-			if !strings.HasPrefix(d.Message, "Auto-sync blocked: the render includes none of the managed resources") {
++			if !strings.HasPrefix(d.Message, "Auto-sync blocked to prevent deleting managed resources") {
+ 				t.Errorf("message must lead with the meaning: %q", d.Message)
+ 			}
+-			if !strings.Contains(d.Cause, "the render includes none of the resources this Application manages") || !strings.Contains(d.Action, "A sync with Prune enabled") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
++			if !strings.Contains(d.Cause, "reported render included none of this Application's managed resources") || !strings.Contains(d.Action, "a sync with Prune enabled could delete all of them") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
+ 				t.Errorf("missing safe, specific advice: %+v", d)
+ 			}
+ 			if d.RemediationKind != "" || d.RemediationTarget != "" {
+@@ -1244,7 +1244,7 @@ func TestDetectArgoAppProblems_ManualDriftAdviceRespectsSyncHazards(t *testing.T
+ 		{"shared resources", "also tracked by Application payments", func(app *unstructured.Unstructured) {
+ 			_ = unstructured.SetNestedSlice(app.Object, []any{map[string]any{"type": "SharedResourceWarning", "message": "Deployment/web is part of applications argocd/billing and payments"}}, "status", "conditions")
+ 		}},
+-		{"empty render", "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options.", func(app *unstructured.Unstructured) {
++		{"empty render", "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation.", func(app *unstructured.Unstructured) {
+ 			_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
+ 		}},
+ 	} {
+@@ -1318,7 +1318,7 @@ func TestDetectArgoAppProblems_SyncHazardDisarmsRetryAdvice(t *testing.T) {
+ 		want            string
+ 	}{
+ 		{"failed namespace sync, then an empty render", `namespaces "demo" not found`, true,
+-			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."},
++			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."},
+ 		{"failed namespace sync with shared resources", `namespaces "demo" not found`, false, []any{shared}, "also tracked by Application payments"},
+ 		{"failed-attempt condition carrying the namespace fix, shared", "", false,
+ 			[]any{map[string]any{"type": "SyncError", "message": `Failed sync attempt to x: namespaces "demo" not found`}, shared}, "also tracked by Application payments"},
+@@ -1371,7 +1371,7 @@ func TestDetectArgoAppProblems_EmptyGuardWithFailedComparisonKeepsHazardInAction
+ 	_ = unstructured.SetNestedField(app.Object, true, "spec", "syncPolicy", "automated", "prune")
+ 	_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
+ 	d, ok := findDetectionReason(detectArgoAppProblems([]*unstructured.Unstructured{app}, nil, time.Now()), "AutoSyncBlockedEmpty")
+-	if !ok || !strings.Contains(d.Hazard, "latest comparison reported an error") || !strings.Contains(d.Action, d.Hazard) {
++	if !ok || !strings.Contains(d.Hazard, "latest comparison may be incomplete") || !strings.Contains(d.Action, d.Hazard) {
+ 		t.Fatalf("complete action lost the failed-comparison hazard: %+v", d)
+ 	}
+ }
+```
+
+**File**: `internal/mcp/gitops_hazard_test.go` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ func TestGitOpsEmptyRenderHazardRemainsSelfContainedInMCP(t *testing.T) {
+ 		if issue.Reason != "OperationFailed" {
+ 			continue
+ 		}
+-		const hazard = "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."
++		const hazard = "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."
+ 		if !strings.Contains(issue.Action, hazard) || !strings.Contains(issue.Action, "Check the source path") || issue.RemediationKind != "" {
+ 			t.Fatalf("MCP issue lost self-contained hazard guidance: %+v", issue)
+ 		}
+```
+
+**File**: `internal/trace/trace.go` (modified, +1/-1)
+```diff
+@@ -460,7 +460,7 @@ func BuildTraceWithOptions(ctx context.Context, deps Deps, kind, namespace, name
+ 			Upstreams:    []Hop{},
+ 			Verdict:      VerdictUnknown,
+ 			BrokenAt:     -1,
+-			Reason:       "cache syncing - initial informer sync has not completed yet",
++			Reason:       "Service data is not available yet — if this persists, check Radar's access to Services",
+ 			UnknownClass: UnknownClassInvestigate,
+ 		}, nil
+ 	}
+```
+
+**File**: `internal/trace/trace_test.go` (modified, +2/-2)
+```diff
+@@ -393,8 +393,8 @@ func TestBuildTrace_CacheNotReadyReturnsUnknown(t *testing.T) {
+ 	if trace.Verdict != VerdictUnknown {
+ 		t.Errorf("verdict=%q, want unknown when cache not ready", trace.Verdict)
+ 	}
+-	if !strings.Contains(trace.Reason, "cache syncing") {
+-		t.Errorf("reason=%q, want cache-syncing message", trace.Reason)
++	if !strings.Contains(trace.Reason, "Service data is not available yet") || strings.Contains(trace.Reason, "informer") {
++		t.Errorf("reason=%q, want plain-English unavailable message", trace.Reason)
+ 	}
+ 	for _, tt := range []struct {
+ 		kind, group string
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3536** (2026-12-28): refactor(pkg): extract pkg/redaction and pkg/logs out of pkg/ai/context (@nadaverell)
-- **PR #3535** (2026-12-28): Link objects and Helm releases to the Sveltos profile on another cluster (@nadaverell)
-- **PR #3533** (2026-12-28): Split the hardening grants table by who holds each grant (@nadaverell)
-- **PR #3532** (2026-12-27): Remove make docker-push and make docker-multiarch (@nadaverell)
-- **PR #3531** (2026-12-27): Remove local publishing from make release and pin the Krew image by digest (@nadaverell)
-- **PR #3530** (2026-12-27): Avoid copying RayService deployment trees when building serving summaries (@1akashkalita)
+- **PR #3579** (2026-12-29): Verify the reported request before attributing an investigation finding (@nadaverell)
+- **PR #3577** (2026-12-29): fix(ux): clean up Strimzi, Ray, and Capacity banners, scope chips, and wire enums (@nadaverell)
+- **PR #3576** (2026-12-29): fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (@nadaverell)
+- **PR #3575** (2026-12-29): fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (@nadaverell)
+- **PR #3574** (2026-12-29): fix(ux): improve KEDA, Crossplane apply, PushSecret, and issue guidance copy (@nadaverell)
+- **PR #3572** (2026-12-29): fix(ui): keep solid button labels readable in both themes (@arlenvasconcelos)
 
 ---
 
@@ -3045,35 +3185,46 @@ existing `0 1,13 * * 0` test already say a list or a range is
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logs): harden Log Viewer severity detection, logfmt badge parity, and worker tra
+## X. cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `916be9e7`: logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27d52954`: cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import { detectLevel } from '../../utils/log-level'
 
-  it.each([
-    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
-  ])('matches detectLevel 
+it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
+  const ha: CNPGClusterHA = {
+    ...noInstances,
+    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
+  }
+  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
+  expect(html).toContain('pg-server')
+  expect(html).not.toContain('status.certificates.expirations')
+})
+
+it('renders a focusable non-button info cue when disruption budget detail is present', () => {
+  const withDetail: CNPGClusterHA = {
+    ...noInstances,
+    pdbs: {
+      state: 'ok',
+      enabled: true,
+      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
+    },
+  }
+  const host = document.createElement('div')
+  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
+  const cue = host.querySelector('[aria-label="Disruption budget details"]')
+  expect(cue?.tagName).toBe('SPAN')
+  expect(cue?.getAttribute('tabindex')).toBe('0')
+  expect(cue?.getAttribute('role')).toBe
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3083,7 +3234,7 @@ import { detectLevel } from '../../utils/log-level'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `916be9e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27d52954` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

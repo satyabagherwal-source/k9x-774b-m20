@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-46Q4",
-    "timestamp": "2026-12-26T23:34:54.988Z",
-    "repository": "Cloudflare/clef",
-    "learningId": "learn-huggingface-cloudflare-clef",
-    "contentHash": "45f136dafd3fa1919b1c780fd7fed0feaba428a221b98e87e9fe031d8e3250d9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-4IFB",
-    "timestamp": "2026-12-26T23:35:10.151Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-MC6X",
-    "timestamp": "2026-12-26T23:49:01.881Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "314d6f384cfeb775cb01e9e1ca9e5b4ea902eb7e8bd68796096847b1ced73972",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-6VDR",
-    "timestamp": "2026-12-27T00:04:59.871Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-    "contentHash": "caa0af6fd9a5a0a35402b98666373397b6310053d44498f46ec217661cfcc8cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-76AL",
     "timestamp": "2026-12-27T00:05:14.013Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7492,6 +7432,66 @@
     "contentHash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-GMRJ",
+    "timestamp": "2026-12-29T18:27:40.735Z",
+    "repository": "vAPI-Network/vapi-network",
+    "learningId": "learn-github-vapi-network-vapi-network",
+    "contentHash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-GSWE",
+    "timestamp": "2026-12-29T18:27:48.686Z",
+    "repository": "solidjs/solid",
+    "learningId": "learn-github-solidjs-solid",
+    "contentHash": "8f2c3bdbe4de91042e57411ec9e96e11444b0f3fb85711fc5b659e6dfe9c1577",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-GWG8",
+    "timestamp": "2026-12-29T18:27:53.288Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-H0FM",
+    "timestamp": "2026-12-29T18:27:58.450Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

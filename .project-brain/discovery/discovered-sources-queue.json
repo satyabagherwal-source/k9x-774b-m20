@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T18:09:59.519Z",
+  "updated_at": "2026-12-29T18:28:55.416Z",
   "stats": {
-    "total_discovered": 24137,
-    "approved_pending_harvest": 22964,
+    "total_discovered": 24145,
+    "approved_pending_harvest": 22972,
     "harvested_count": 0,
     "rejected_count": 1173,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22934,
+      "COMMUNITY_AND_EXPERT": 22942,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -522838,6 +522838,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
         "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
+      }
+    },
+    "SRC-73ED0421C08D": {
+      "id": "SRC-73ED0421C08D",
+      "url": "https://github.com/vAPI-Network/vapi-network",
+      "title": "https://github.com/vAPI-Network/vapi-network",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:03.641Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vapi-network-vapi-network-learnings.md",
+        "fileName": "vapi-network-vapi-network-learnings.md"
+      }
+    },
+    "SRC-6A3B97F3DE47": {
+      "id": "SRC-6A3B97F3DE47",
+      "url": "https://github.com/user-attachments/files/35865371/2026-12-04T10-40-50-501Z.json",
+      "title": "https://github.com/user-attachments/files/35865371/2026-12-04T10-40-50-501Z.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:03.974Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vapi-network-vapi-network-learnings.md",
+        "fileName": "vapi-network-vapi-network-learnings.md"
+      }
+    },
+    "SRC-FCC3E34EFF95": {
+      "id": "SRC-FCC3E34EFF95",
+      "url": "https://api.stablecoingateways.com/v1/fx/rates?base=EUR&symbols=USD%2CGBP",
+      "title": "https://api.stablecoingateways.com/v1/fx/rates?base=EUR&symbols=USD%2CGBP",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:04.298Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vapi-network-vapi-network-learnings.md",
+        "fileName": "vapi-network-vapi-network-learnings.md"
+      }
+    },
+    "SRC-608D0152D351": {
+      "id": "SRC-608D0152D351",
+      "url": "https://claude.ai/code/session_0117BoWLLSDgv9zE3utH4zHw",
+      "title": "https://claude.ai/code/session_0117BoWLLSDgv9zE3utH4zHw",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:06.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md",
+        "fileName": "solidjs-solid-learnings.md"
+      }
+    },
+    "SRC-574394A8785E": {
+      "id": "SRC-574394A8785E",
+      "url": "https://claude.ai/code/session_0117BoWPLP5ZgG1wSyxASVwK",
+      "title": "https://claude.ai/code/session_0117BoWPLP5ZgG1wSyxASVwK",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:07.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md",
+        "fileName": "solidjs-solid-learnings.md"
+      }
+    },
+    "SRC-8B99BBDF3174": {
+      "id": "SRC-8B99BBDF3174",
+      "url": "https://github.com/vllm-project/production-stack/blob/405a2fa79992754d31f754c31b1eabb7183a540e/helm/values.yaml",
+      "title": "https://github.com/vllm-project/production-stack/blob/405a2fa79992754d31f754c31b1eabb7183a540e/helm/values.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:54.619Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-FE8DA0F429FE": {
+      "id": "SRC-FE8DA0F429FE",
+      "url": "https://github.com/skyhook-io/radar/blob/6ef207179a1c446e414767cebeea932effd0623d/pkg/ai/context/logs.go",
+      "title": "https://github.com/skyhook-io/radar/blob/6ef207179a1c446e414767cebeea932effd0623d/pkg/ai/context/logs.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:55.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-885C534A9635": {
+      "id": "SRC-885C534A9635",
+      "url": "https://fluxcd.control-plane.io/operator",
+      "title": "https://fluxcd.control-plane.io/operator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T18:28:55.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

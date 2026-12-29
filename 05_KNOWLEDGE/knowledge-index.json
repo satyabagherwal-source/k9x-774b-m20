@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T18:10:00.124Z",
-  "total_verified_learnings": 9443,
+  "last_updated": "2026-12-29T18:28:58.100Z",
+  "total_verified_learnings": 9444,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42477,
+  "total_items": 42493,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217893,8 +217893,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "c565d212",
-      "content_hash": "44ffcf66b7b3f8bd7ad8ce2abd2cbfa2ea29b0068003233cedd1955b73f2cbb3",
+      "source_version": "12aeae8a",
+      "content_hash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -218032,6 +218032,11 @@
           "number": 16064,
           "title": "make temporary writeback staging optional and seal build scratch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16468,
+          "title": "record the thread-local context slot atomically on first use",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218039,7 +218044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T15:18:32.598Z",
+      "verified_at": "2026-12-29T18:27:57.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218093,10 +218098,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "c565d212",
-      "content_hash": "7051578acdfbd47f38c61443d35506502bd07ef572f50079db15034b7a4e70ea",
+      "source_version": "12aeae8a",
+      "content_hash": "218637fb1aa112d3bad0c8fe4faa97a366ed4d7167e86c723a338809f5e7a0c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:18:34.174Z"
+      "persisted_at": "2026-12-29T18:28:00.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -239159,8 +239164,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "8d21bfec",
-      "content_hash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
+      "source_version": "3e7e36d6",
+      "content_hash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -239353,6 +239358,11 @@
           "number": 16254,
           "title": "harden Log Viewer severity detection, logfmt badge parity, and worker tra",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16467,
+          "title": "consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239360,7 +239370,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T08:18:28.749Z",
+      "verified_at": "2026-12-29T18:27:52.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239402,10 +239412,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "f1396f79",
-      "content_hash": "53623f2f3248ee2662cfa278ed8c66330f596e59391ec90e007890df0001cd9d",
+      "source_version": "3e7e36d6",
+      "content_hash": "40dff0d467959b533b60391c7635e5d66459bf8468a1567fab2b698be31a50ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T23:05:34.431Z"
+      "persisted_at": "2026-12-29T18:27:54.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -239414,10 +239424,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "8d21bfec",
-      "content_hash": "2234583fe5e3b62105db6514f39a391f4e49292191bf0c9044bfb2aae32c9ac5",
+      "source_version": "3e7e36d6",
+      "content_hash": "2076a1b0c12ef956985a67bf3309076adb8f5574dacb269a664c9446e0bb07c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:18:31.046Z"
+      "persisted_at": "2026-12-29T18:27:55.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -239451,9 +239461,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "12cd45929638d70e011c4180e31b21e794c37b265808cbaa258f57db83586e53",
+      "content_hash": "1d9b29043bf895d8883705b21a6d63047109702dce5c527d8cb040e8a84a9c5a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T23:05:45.595Z"
+      "persisted_at": "2026-12-29T18:28:57.003Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -239463,9 +239473,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3ee754b3cad83f901c9ba8dfc9c89bf8db3dc31a0a50efbc337a69acd034489",
+      "content_hash": "9e7601f86c50dd674feb3693835ce511070af23716477e631febad349d536305",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:19:05.435Z"
+      "persisted_at": "2026-12-29T18:28:58.100Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -272394,10 +272404,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "40048773",
-      "content_hash": "ecbeb126a7f18fa52840bcc407762398b5bca5acaa4503971aaaf99c9df01d64",
+      "source_version": "3e7e36d6",
+      "content_hash": "914d78a67cbb012ef973bb50ece7757aa59d4e215196de3ec597a0fcd949afba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:18:57.836Z"
+      "persisted_at": "2026-12-29T18:27:54.949Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -284810,10 +284820,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "c565d212",
-      "content_hash": "b74ad173d68308ff337e3a4bf546873c52f4de305564ad67c56c2609469e3faa",
+      "source_version": "12aeae8a",
+      "content_hash": "d65efce29467de029909b354e37c6e8da49a8273fa686fbdafae4656652b60f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:18:33.831Z"
+      "persisted_at": "2026-12-29T18:27:59.565Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -292130,8 +292140,8 @@
       "slug": "solidjs-solid",
       "platform": "github",
       "source_url": "https://github.com/solidjs/solid",
-      "source_version": "3ac4e7b6",
-      "content_hash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
+      "source_version": "1e18a6f4",
+      "content_hash": "8f2c3bdbe4de91042e57411ec9e96e11444b0f3fb85711fc5b659e6dfe9c1577",
       "dossier_path": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "promoted_rules": [
@@ -292174,6 +292184,11 @@
           "number": 15295,
           "title": "stop treating an unmounted optimistic fetch as live",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16466,
+          "title": "keep content on screen when a guess ends before it was shown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292181,7 +292196,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:37:37.881Z",
+      "verified_at": "2026-12-29T18:27:48.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292235,10 +292250,10 @@
       "relative_path": "08_VERIFICATION/solidjs-solid-verification-protocol-empirical-defect-shield-for-solidjs-solid.md",
       "title": "Verification Protocol: Empirical Defect Shield for solidjs/solid",
       "repository": "solidjs/solid",
-      "source_version": "3ac4e7b6",
-      "content_hash": "9a0d19bba723a41dff2d0f3388dd8ef592c410f555acfa23e8d85104de3014a6",
+      "source_version": "1e18a6f4",
+      "content_hash": "3e8561e95733b1bebfcd3a405d8a61f8746858364da8b68bf1ec7bd3fb16a347",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:37:39.337Z"
+      "persisted_at": "2026-12-29T18:27:50.489Z"
     },
     "learn-github-software-mansion-react-native-screens": {
       "learning_id": "learn-github-software-mansion-react-native-screens",
@@ -292419,9 +292434,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for solidjs-solid-learnings",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5437bc18a98726ea54a98d879558274cb59e9082a53ad3ad287483bed46b802",
+      "content_hash": "8619f124fa083154c93db4dedcdeaba0e9111984394d5503e4c3fee499b02874",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:38:28.433Z"
+      "persisted_at": "2026-12-29T18:28:09.105Z"
     },
     "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops": {
       "item_id": "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops",
@@ -310374,9 +310389,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "46dd61bf16315a0f4cc09fbba7897e2ab6f363ef228b34ae6c3d217de5e5879f",
+      "content_hash": "a8b6a80a1b9d9833162e50b76f34af5cd5460120b565c83779cd232ce8889b09",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:19:06.558Z"
+      "persisted_at": "2026-12-29T18:28:57.612Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -368819,10 +368834,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-solidjs-solid-technical-construction-intelligence-solidjs-solid-core-invariants.md",
       "title": "Technical Construction Intelligence: solidjs/solid Core Invariants",
       "repository": "solidjs/solid",
-      "source_version": "c6b68980",
-      "content_hash": "c7034e7b51fc50e60035c3b05b8ef7beebf404808d9e99f515db059baa20931a",
+      "source_version": "1e18a6f4",
+      "content_hash": "870b5cb6e6ac9f7ffd91d1604f99ee761063add6842d43b19fe4cab998b34401",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:24:19.138Z"
+      "persisted_at": "2026-12-29T18:27:49.864Z"
     },
     "learn-github-zilliztech-claude-context": {
       "learning_id": "learn-github-zilliztech-claude-context",
@@ -368927,9 +368942,9 @@
       "title": "Technical Construction Intelligence: solidjs-solid-learnings Core Invariants",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "75b56dd078796b53886da4833e4add1a31b11c6cc96c13619d7880f124650250",
+      "content_hash": "8abcdcfc6b29a54c8c9ea40a4c647440544099101bd3522486cd232ee5c07bf4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:25:04.984Z"
+      "persisted_at": "2026-12-29T18:28:08.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zilliztech-claude-context-learnings-core-inv",
@@ -599147,6 +599162,227 @@
       "content_hash": "8507b3eea6eefa3cb04416f25bc4377ed6ac5dfabb1d7d6c1db318102a7571af",
       "domain_letter": "B",
       "persisted_at": "2026-12-29T18:09:19.224Z"
+    },
+    "learn-github-vapi-network-vapi-network": {
+      "learning_id": "learn-github-vapi-network-vapi-network",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "vAPI-Network/vapi-network",
+      "repository": "vAPI-Network/vapi-network",
+      "slug": "vapi-network-vapi-network",
+      "platform": "github",
+      "source_url": "https://github.com/vAPI-Network/vapi-network",
+      "source_version": "d50241ce",
+      "content_hash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
+      "dossier_path": "07_PROJECT_LEARNING/vapi-network-vapi-network-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/vapi-network-vapi-network-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16465,
+          "title": "preserve unverified file locks and bound recovery",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T18:27:39.966Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16465": {
+      "learning_id": "rule-16465",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16465,
+      "title": "preserve unverified file locks and bound recovery",
+      "source_url": "https://github.com/vAPI-Network/vapi-network",
+      "source_version": "d50241ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:27:39.966Z"
+    },
+    "candidate_directive-preserve-unverified-file-locks-and-bound-recovery": {
+      "item_id": "candidate_directive-preserve-unverified-file-locks-and-bound-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GN72-preserve-unverified-file-locks-and-bound-recovery.md",
+      "title": "preserve unverified file locks and bound recovery",
+      "repository": "vAPI-Network/vapi-network",
+      "source_version": "d50241ce",
+      "content_hash": "2e06e97152893bf7dd7e7d6a6f3332a6f789436e6eee2515936ba2651e43f2b7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T18:27:41.296Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vapi-network-vapi-network-technical-construction-intelligence-vapi-network-vapi-.md",
+      "title": "Technical Construction Intelligence: vAPI-Network/vapi-network Core Invariants",
+      "repository": "vAPI-Network/vapi-network",
+      "source_version": "d50241ce",
+      "content_hash": "a6b139918e84cab86e6ce74193e0ede03ddcb4c7a02a2059fce2ebf5deb8906f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T18:27:41.977Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-vapi-network-vapi-network": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vapi-network-vapi-network",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/vapi-network-vapi-network-verification-protocol-empirical-defect-shield-for-vapi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for vAPI-Network/vapi-network",
+      "repository": "vAPI-Network/vapi-network",
+      "source_version": "d50241ce",
+      "content_hash": "a7ce9bd85499d46d15c43f6bd9f92fc5f98148a408f96dd109dc80f473a579c0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T18:27:42.604Z"
+    },
+    "rule-16466": {
+      "learning_id": "rule-16466",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16466,
+      "title": "keep content on screen when a guess ends before it was shown",
+      "source_url": "https://github.com/solidjs/solid",
+      "source_version": "1e18a6f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:27:48.081Z"
+    },
+    "candidate_directive-keep-content-on-screen-when-a-guess-ends-before-it-was-shown": {
+      "item_id": "candidate_directive-keep-content-on-screen-when-a-guess-ends-before-it-was-shown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTBP-keep-content-on-screen-when-a-guess-ends-before-it-was-shown.md",
+      "title": "keep content on screen when a guess ends before it was shown",
+      "repository": "solidjs/solid",
+      "source_version": "1e18a6f4",
+      "content_hash": "2ec9be6207bfca13a28b99537bba84b82fdd2d50d3b6e82e9e6e2328a113551e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T18:27:49.238Z"
+    },
+    "rule-16467": {
+      "learning_id": "rule-16467",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16467,
+      "title": "consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "3e7e36d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:27:52.551Z"
+    },
+    "candidate_directive-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac": {
+      "item_id": "candidate_directive-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GWW7-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac.md",
+      "title": "consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+      "repository": "skyhook-io/radar",
+      "source_version": "3e7e36d6",
+      "content_hash": "ba30b749a4f567f1267c1caab08ebd9595ae9f026d24cebe076b0ef81cdefd23",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T18:27:53.865Z"
+    },
+    "rule-16468": {
+      "learning_id": "rule-16468",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16468,
+      "title": "record the thread-local context slot atomically on first use",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "12aeae8a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:27:57.772Z"
+    },
+    "candidate_directive-record-the-thread-local-context-slot-atomically-on-first-use": {
+      "item_id": "candidate_directive-record-the-thread-local-context-slot-atomically-on-first-use",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H0UO-record-the-thread-local-context-slot-atomically-on-first-use.md",
+      "title": "record the thread-local context slot atomically on first use",
+      "repository": "alibaba/zvec",
+      "source_version": "12aeae8a",
+      "content_hash": "b3cca3f26a6372b279328808fc874a70f3c2c3cddec0a01581e120659c6e9973",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T18:27:58.994Z"
+    },
+    "candidate_directive-core-preserve-unverified-file-locks-and-bound-recovery": {
+      "item_id": "candidate_directive-core-preserve-unverified-file-locks-and-bound-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H5IB-core-preserve-unverified-file-locks-and-bound-recovery.md",
+      "title": "core): preserve unverified file locks and bound recovery",
+      "repository": "vapi-network-vapi-network-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6190bca89f6a94721a8fdc19dbbc3b92af7a493ebc99fc26b5b5332209629cce",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T18:28:05.028Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vapi-network-vapi-network-learnings-technical-construction-intelligence-vapi-net.md",
+      "title": "Technical Construction Intelligence: vapi-network-vapi-network-learnings Core Invariants",
+      "repository": "vapi-network-vapi-network-learnings",
+      "source_version": "HEAD",
+      "content_hash": "af24d1869745a8d8285fe336d8a8d9c33a7069a8eddcb0eb5c2b02ed16498b1a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T18:28:05.583Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-vapi-network-vapi-network-lear": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vapi-network-vapi-network-lear",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/vapi-network-vapi-network-learnings-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for vapi-network-vapi-network-learnings",
+      "repository": "vapi-network-vapi-network-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a684a73ae42eb6a4b6ee3f1d9f04daadf527cd7421c2a5ade50c361fada47a71",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T18:28:06.095Z"
+    },
+    "candidate_directive-signals-keep-content-on-screen-when-a-guess-ends-before-it-was-shown": {
+      "item_id": "candidate_directive-signals-keep-content-on-screen-when-a-guess-ends-before-it-was-shown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7SO-signals-keep-content-on-screen-when-a-guess-ends-before-it-was-shown.md",
+      "title": "signals): keep content on screen when a guess ends before it was shown",
+      "repository": "solidjs-solid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d7e86e006a62fe47302c8af0af64ccd6dcb86cd9a334da76252df7e4c30ea04",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T18:28:07.992Z"
+    },
+    "candidate_directive-cnpg-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac": {
+      "item_id": "candidate_directive-cnpg-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I950-cnpg-consolidate-stacked-alerts-move-raw-caveats-to-tooltips-and-tighten-bac.md",
+      "title": "cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e676f72601b1407323c72c554b5afaf268a8dfbea6bdacd7db9fa1d9c53e4ce0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T18:28:56.389Z"
     }
   },
   "ai-builder-brain": {

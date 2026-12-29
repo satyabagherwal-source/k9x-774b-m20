@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T18:09:11.169Z",
+  "last_updated": "2026-12-29T18:27:58.474Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
-      "verified_at": "2026-12-28T08:18:29.446Z",
+      "content_hash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
+      "verified_at": "2026-12-29T18:27:53.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T08:18:29.446Z"
+      "last_updated": "2026-12-29T18:27:53.311Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "44ffcf66b7b3f8bd7ad8ce2abd2cbfa2ea29b0068003233cedd1955b73f2cbb3",
-      "verified_at": "2026-12-26T15:18:33.082Z",
+      "content_hash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
+      "verified_at": "2026-12-29T18:27:58.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T15:18:33.082Z"
+      "last_updated": "2026-12-29T18:27:58.473Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -15006,14 +15006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-solidjs-solid",
-      "content_hash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
-      "verified_at": "2026-12-21T16:37:38.276Z",
+      "content_hash": "8f2c3bdbe4de91042e57411ec9e96e11444b0f3fb85711fc5b659e6dfe9c1577",
+      "verified_at": "2026-12-29T18:27:48.708Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:37:38.276Z"
+      "last_updated": "2026-12-29T18:27:48.708Z"
     },
     "zekunyan/TTGTagCollectionView": {
       "repository": "zekunyan/TTGTagCollectionView",
@@ -23789,6 +23789,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T08:03:02.930Z"
+    },
+    "vAPI-Network/vapi-network": {
+      "repository": "vAPI-Network/vapi-network",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-vapi-network-vapi-network",
+      "content_hash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
+      "verified_at": "2026-12-29T18:27:40.758Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T18:27:40.758Z"
     }
   },
   "repos": {

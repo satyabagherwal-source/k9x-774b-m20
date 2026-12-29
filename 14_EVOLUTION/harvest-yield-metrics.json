@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T18:09:11.164Z",
-  "total_cycles_completed": 21208,
-  "total_learnings_persisted": 21208,
-  "total_rules_promoted": 17805,
+  "last_updated": "2026-12-29T18:27:58.468Z",
+  "total_cycles_completed": 21212,
+  "total_learnings_persisted": 21212,
+  "total_rules_promoted": 17809,
   "history": [
-    {
-      "timestamp": "2026-12-28T16:34:34.913Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T16:34:37.770Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T16:34:52.376Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T16:57:04.565Z",
-      "repository": "KrisWuli006/k-graph-saas",
-      "learningId": "learn-github-kriswuli006-k-graph-saas",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T17:16:25.349Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1375,34 @@
       "repository": "mikelikesdesign/SwiftUI-experiments",
       "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:27:40.753Z",
+      "repository": "vAPI-Network/vapi-network",
+      "learningId": "learn-github-vapi-network-vapi-network",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:27:48.704Z",
+      "repository": "solidjs/solid",
+      "learningId": "learn-github-solidjs-solid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:27:53.307Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:27:58.468Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,17 +4,17 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "40048773",
+  "source_version": "3e7e36d6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T06:18:56.916Z",
+  "timestamp": "2026-12-29T18:27:53.864Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `40048773`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:18:56.916Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `3e7e36d6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T18:27:53.864Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:18:54.281Z  
+> **Harvest Timestamp**: 2026-12-29T18:27:50.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4487 stars
+- **Stars / Engagement**: 4586 stars
 
 ---
 
@@ -109,6 +109,51 @@ export function InlineVariants() {
       <EmptyState variant="inline" tone="filtered" icon={Funnel} headline="No events in the last 15m" />
     </div>
   )
+}
+
+```
+
+### Core Architecture Module: `cmd/desktop/state_file.go`
+```
+package main
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+)
+
+// desktopStatePath is where Desktop keeps a small value of its own between
+// launches. Empty when the home folder is unknown.
+func desktopStatePath(name string) string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".radar", name)
+}
+
+// writeDesktopState replaces the file in one step, so a quit or crash midway
+// leaves the previous value.
+func writeDesktopState(path, text string) error {
+	if path == "" {
+		return errors.New("home folder unknown")
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	_, werr := tmp.WriteString(text + "\n")
+	cerr := tmp.Close()
+	if err := errors.Join(werr, cerr); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 ```
@@ -488,6 +533,7 @@ var (
 package helm
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -496,8 +542,9 @@ import (
 	"time"
 
 	"github.com/skyhook-io/radar/internal/podlogs"
-	aicontext "github.com/skyhook-io/radar/pkg/ai/context"
 	"github.com/skyhook-io/radar/pkg/k8score"
+	radarlogs "github.com/skyhook-io/radar/pkg/logs"
+	"github.com/skyhook-io/radar/pkg/redaction"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -668,7 +715,7 @@ func hookJobEvidence(job *batchv1.Job) HookJobEvidence {
 			parts = append(parts, cond.Reason)
 		}
 		if cond.Message != "" {
-			parts = append(parts, truncateHookText(aicontext.RedactSecrets(cond.Message), 220))
+			parts = append(parts, truncateHookText(redaction.RedactSecrets(cond.Message), 220))
 		}
 		out.Conditions = append(out.Conditions, strings.Join(parts, ": "))
 	}
@@ -681,7 +728,7 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		Namespace: pod.Namespace,
 		Phase:     string(pod.Status.Phase),
 		Reason:    pod.Status.Reason,
-		Message:   truncateHookText(aicontext.RedactSecrets(pod.Status.Message), 220),
+		Message:   truncateHookText(redaction.RedactSecrets(pod.Status.Message), 220),
 	}
 	var ready, total int
 	consider := func(status corev1.ContainerStatus) {
@@ -693,10 +740,10 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		if out.Reason == "" {
 			if status.State.Waiting != nil {
 				out.Reason = status.State.Waiting.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Waiting.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Waiting.Message), 220)
 			} else if status.State.Terminated != nil && status.State.Terminated.ExitCode != 0 {
 				out.Reason = status.State.Terminated.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Terminated.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Terminated.Message), 220)
 			}
 		}
 	}
@@ -800,7 +847,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 			InvolvedName: event.InvolvedObject.Name,
 			Type:         event.Type,
 			Reason:       event.Reason,
-			Message:      truncateHookText(aicontext.RedactSecrets(event.Message), 260),
+			Message:      truncateHookText(redaction.RedactSecrets(event.Message), 260),
 			Count:        event.Count,
 			LastSeen:     formatHookTime(hookEventTime(event)),
 		})
@@ -810,9 +857,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 
 func hookEventTime(event corev1.Event) time.Time {
 	if !event.EventTime.Time.IsZero() {
-		return event.EventTime.Time
-	}
-	if !event.LastTimestamp.Time.IsZero()
+		return event.EventTim
 ```
 
 ### Core Architecture Module: `internal/imageutil/image.go`
@@ -992,21 +1037,21 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 	for _, kind := range []string{"MutatingWebhookConfiguration", "ValidatingWebhookConfiguration"} {
 		const group = "admissionregistration.k8s.io"
 		if access.cluster != nil && !access.cluster(kind, group) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: the caller cannot list them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: your permissions do not allow listing them.")
 			continue
 		}
 		if p.dynamic == nil || p.discovery == nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		gvr, ok := p.discovery.GetGVRWithGroup(kind, group)
 		if !ok || !p.dynamic.IsClusterWideSynced(gvr) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		items, err := p.dynamic.ListWatched(gvr)
 		if err != nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		unreadable := false
@@ -1023,7 +1068,7 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 			set.webhooks = append(set.webhooks, webhooks...)
 		}
 		if unreadable {
-			set.unchecked = append(set.unchecked, "Some "+kind+"s are not readable by the caller and were not checked.")
+			set.unchecked = append(set.unchecked, "Some "+kind+"s could not be checked with your permissions.")
 		}
 	}
 	return set
@@ -1139,8 +1184,7 @@ func namedWebhookMessage(name string, lines []string) string {
 }
 
 // createTimeoutFact lists the webhooks that match Pod creation in the
-// issue's namespace. The timeout names no webhook, so they are candidates.
-func (p *CacheProvider) createTimeoutF
+// issue's namespace. The timeout names no webhook, so
 ```
 
 ### Core Architecture Module: `internal/k8s/connection_state.go`
@@ -1459,6 +1503,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/skyhook-io/radar/pkg/redaction"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/labels"
 )
@@ -1547,7 +1592,7 @@ func corefileRules(corefile string) []corefileRule {
 		for _, l := range rawLines[first-1 : last] {
 			lines = append(lines, strings.TrimSpace(l))
 		}
-		text := strings.Join(lines, "\n")
+		text := redaction.BeforeCut(strings.Join(lines, "\n"), maxCoreDNSRuleChars)
 		if len(text) <= maxCoreDNSRuleChars {
 			return text, false
 		}
@@ -2214,121 +2259,17 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/poll/state.go`
-```
-package poll
-
-import (
-	"encoding/json"
-	"errors"
-	"os"
-	"path/filepath"
-	"sync"
-	"time"
-)
-
-// State is what a local Radar remembers about the poll, in ~/.radar/poll.json.
-// A shared Radar keeps none: one viewer's "Not now" must not hide the poll
-// from everyone else, so each browser keeps that state instead.
-type State struct {
-	ShownAt        time.Time `json:"shownAt,omitzero"`
-	NeverAt        time.Time `json:"neverAt,omitzero"`
-	SubmittedRound string    `json:"submittedRound,omitempty"`
-	SubmittedAt    time.Time `json:"submittedAt,omitzero"`
-}
-
-// Store serializes read-modify-write cycles. Several tabs can dismiss, record
-// a showing and submit at nearly the same moment.
-type Store struct {
-	mu   sync.Mutex
-	path string
-}
-
-func NewStore(path string) *Store {
-	return &Store{path: path}
-}
-
-// DefaultPath is ~/.radar/poll.json, or "" when there is no home directory.
-func DefaultPath() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".radar", "poll.json")
-}
-
-func (s *Store) Load() State {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.loadLocked()
-}
-
-// Update applies fn to the current state and saves the result.
-func (s *Store) Update(fn func(*State)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st := s.loadLocked()
-	fn(&st)
-	return s.saveLocked(st)
-}
-
-func (s *Store) loadLocked() State {
-	if s.path == "" {
-		return State{}
-	}
-	data, err := os.ReadFile(s.path)
-	if err != nil {
-		return State{}
-	}
-	var st State
-	if err := json.Unmarshal(data, &st); err != nil {
-		return State{}
-	}
-	return st
-}
-
-func (s *Store) saveLocked(st State) error {
-	if s.path == "" {
-		return errors.New("no home directory to save poll state in")
-	}
-	dir := filepath.Dir(s.path)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	data, err := json.MarshalIndent(st, "", "  ")
-	if err != nil {
-		return err
-	}
-	// A unique temp file per write: two processes sharing ~/.radar (the CLI
-	// and the desktop app) must not clobber each other's half-written file.
-	tmp, err := os.CreateTemp(dir, "poll-*.json.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(tmp.Name())
-	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), s.path)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
-  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
+- **Issue #3482** (2026-12-29): **ReadinessProbeFailed is shown while the startupProbe is still running**
+  *Symptoms*: ## Describe the bug  If a container has a `startupProbe`, Kubernetes doesn't run its readiness probe until the startup probe has passed. But when the start takes more than 5 minutes, Radar reports `ReadinessProbeFailed` for a probe that hasn't run yet.  I hit this while checking how Radar shows a large model that is still loading. I started 14 open models with vLLM on rented GPUs, and five of them needed more than ten minutes, not counting the download: 14.6, 16.8, 28, 29 and 53 minutes. All five came up normally. So a long start is normal there, and the readiness probe is the wrong place to look.  This isn't an unusual setup. [vLLM's Helm chart](https://github.com/vllm-project/production-stack/blob/405a2fa79992754d31f754c31b1eabb7183a540e/helm/values.yaml#L346) sets both probes by default, and its `startupProbe` allows about 10 minutes, so a model that loads for more than 5 gets this warning.  This is what Issues showed for a Deployment that needs 25 minutes to start and has a `startupProbe` that allows 30:  | Time | Issues | |---|---| | after 20 seconds | critical: "0/1 available" | | after 5 minutes | also a warning: `ReadinessProbeFailed` | | after 10 minutes | critical: "Rollout stuck", with the advice to inspect the image, readiness probe and resources |  The only probe events on the pod were "Startup probe failed", and its status said `started: false`.  ## To reproduce  No GPU or model needed. Apply this and open Issues after 5 minutes:  ```yaml apiVersion: apps/v1 kin
 
-- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
-  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
+- **Issue #3481** (2026-12-29): **crashCause jumps between the real error and vLLM's wrapper line as tail_lines grows**
+  *Symptoms*: ## Describe the bug  I started GLM-5.3-Flash with vLLM on a rented machine with four H200s, and it crashed at startup. Each GPU worker logged the real error:  ``` RuntimeError: NCCL error: unhandled cuda error ```  The main process then logged a wrapper around it: `WorkerProc initialization failed ... See stack trace for root cause.`  I replayed that log in a local cluster: a pod prints it and exits 1. Then I called Radar's `diagnose` on the Deployment. As `tail_lines` grows, `crashCause` jumps back and forth, always marked `fatal_pattern`:  | `tail_lines` | `crashCause` picks | |---|---| | 100 (default) | wrapper | | 150 | NCCL error | | 170 | wrapper | | 200 | NCCL error | | 215 | wrapper | | 250 | NCCL error | | 300, 400 | wrapper |  At 100 lines the real error isn't in the log yet. After that it is, but [`FilterLogs`](https://github.com/skyhook-io/radar/blob/6ef207179a1c446e414767cebeea932effd0623d/pkg/ai/context/logs.go#L55) keeps only the first 30 and last 20 matching lines. Every line of a worker's traceback matches because vLLM puts `ERROR` in front of it, so the traceback fills the first 30 places and the error at its end is cut out.  When the wrapper is picked, the NCCL error isn't anywhere else in the `diagnose` answer either. So an agent that asks for more lines can lose the answer it already had. It can still find the error with `get_pod_logs` and `grep`, if it knows what to look for.  Here that matters, because the machine was at fault and not the model: on the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2345,1353 +2286,873 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ddff8f03` (2026-12-18)
-**Commit Message**: Show live GPU compute and memory on the GPUs Devices and Workloads tabs (#3224)
-
-## What this adds
-
-The GPUs workspace showed how many GPUs each Node has and each workload
-requests, but not whether those GPUs are doing anything. This adds two
-live columns, **Compute** and **GPU memory**, to the Devices and
-Workloads tabs, read from NVIDIA DCGM Exporter metrics in the connected
-Prometheus.
-
-- **Devices:** per Node row, the average compute over the GPUs that
-reported (on one DCGM compute metric; GPUs on a lesser one are noted as
-not included), with "3 of 4 reporting", and memory used / total. MIG
-profiles, physical GPUs and other vendors' rows are never mixed.
-- **Workloads:** per workload, the same figures from readings attributed
-to that workload's own Pods. A Pod on a shared GPU (time-sliced, MPS,
-HAMi) gets no number of its own, because the GPU's reading includes the
-other tenants; the cell says "Shared GPU".
-- Missing data never shows as 0%. Each gap is named ("No Prometheus",
-"No DCGM", "Not measured" for non-NVIDIA accelerators, "No reading",
-"Not scheduled", "Withheld") with the reason on hover, and partial
-coverage is spelled out ("1 of 4 GPUs", "1 Pod without a reading",
-"n
-
-**File**: `docs/gpu-telemetry.md` (modified, +2/-0)
-```diff
-@@ -18,6 +18,8 @@ All routes accept an optional `?range=10m|30m|1h|3h|6h|12h|24h|48h|7d|14d` query
- | `GET /api/prometheus/gpu/nodes/{name}` | `get nodes` | Same per-namespace Pod redaction as cluster scope. |
- | `GET /api/prometheus/gpu/workloads/{kind}/{namespace}/{name}` | `get <kind>` in `{namespace}` (+ `list pods` in `{namespace}` for controller kinds) | Accepts `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`, `Job`, `CronJob` (case-insensitive; canonical casing echoed in `target.kind`). Controller kinds resolve current owned Pods (capped at 500): `pods` reports the selected Pod count (including explicit `0`, populated before backend/scope checks), and `podsTotal` is emitted for any positive workload scope total (not only when capped). |
- 
-+The `/gpus` Devices and Workloads columns read `GET /api/gpus/telemetry`, which runs the cluster read under Radar's identity (memoized per connection for 30 seconds) and projects it per caller instead of applying this route's gate; see [gpus.md](gpus.md#api-contract-featurecapabilitiesgpuworkspace).
-+
- AI clients read the Node and workload routes through MCP `get_resource` with `include=gpu`: the same handler serves it, so the body under `gpu` (an instant read, no `range`), its states and its gate are the route's own. `get_resource`'s own read gate applies first. MCP adds two things: a target that cannot be using a GPU is answered `no_gpu_requested` without querying (decided from the Pods the read would query, or the Node's GPU signals; the REST routes never return this state), and the device list is bounded with a summary over all devices. See [mcp.md](mcp.md).
- 
- ## Response states
-```
-
-**File**: `docs/gpus.md` (modified, +6/-0)
-```diff
-@@ -50,3 +50,9 @@ Operator CRDs alone (`ClusterPolicy`, `NVIDIADriver`, `DeviceConfig`), zero-node
- - `GET /api/gpus/workspace?view=sidebar` (`GPUWorkspaceSidebarResponse`): minimal discovery-only DTO (`context`, `discovered`) with early positive exit and without issue composition, ownership walks, or telemetry probes.
- - `GET /api/gpus/devices?class=&q=&limit=&offset=`: bounded (`limit` default 50, max 200; `offset` 0-based), searchable (Node, pool, `sliceName`, product, resource key, sharing, MIG profile), paginated `DeviceRow` list ordered problems first (with DRA `taintedCount` and `sliceName` separate from extended-resource `notAllocatable`, plus `nodeReadOnly` / `sliceReadOnly`), and unfiltered `classes` catalog.
- - `GET /api/gpus/workloads?namespaces=&class=&q=&limit=&offset=`: bounded, searchable, paginated `GPUWorkloadRow` list (`status: running | pending | degraded`; `nodes` holds a 5-node preview while `nodeCount` reports all distinct bound nodes and `?q=` searches the full node set), plus `visibleTotal`, `selectedNamespaces`, `unresolvedDemand`, and unfiltered `classes` catalog. A row carries the root's `uid`, and `kueueWorkload` (a name in the root's namespace) with its `kueueWorkloadUid` when the root is the controller owner of exactly one unfinished, undeleted Kueue Workload the caller can list.
-+- `GET /api/gpus/telemetry?namespaces=` (`FeatureCapabilities.gpuFleetTelemetry`): live **Compute** and **GPU memory** for the Devices and Workloads tabs. One instant cluster DCGM read under Radar's identity, shared by every request on the connection for 30 seconds, then projected per caller:
-+  - `nodes`: per Node, measurement unit (`physical_gpu`, `mig_slice`, `mig_compute_instance`, never mixed) and MIG profile, the mean compute over GPUs with a fresh reading of the most preferred DCGM compute metric present (GPUs reporting only a less preferred one are counted in `computeOtherFamilyDevices` and left out, so one mean never blends two metrics), framebuffer used/total summed over GPUs reporting both, how many reported, and `expectedDevices` (the Node's provable physical GPU count, physical GPUs on a Node without MIG only). Empty with `nodesWithheld: true` when the caller cannot list Nodes.
-+  - `workloads`: one entry per `/api/gpus/workloads` row ID (with the row's root `uid`) with a scheduled Pod, from the caller's readable GPU Pods within the Namespace Picker. `reading` covers only readings attributed to the workload's own Pods on unshared GPUs (`provenance` is `pod_label_only` when any was matched by Pod name without a UID; a reading recorded for another UID, or a name-matched one taken before the Pod was created, is dropped). `scheduledPods` and `readingPods` say how many of its scheduled GPU Pods have a reading, and `expectedDevices` how many whole NVIDIA GPUs the reading Pods request. A Pod on a shared GPU counts in `sharedPods` and gets no number of its own; `sharedDevices` (the shared GPUs' whole-device readings) is sent only to callers who can list Nodes.
-+  - `?view=nodes` (the Devices tab) skips the Pod reads and returns `workloads: []`.
-+  - A caller who can list neither Nodes nor Pods in any namespace gets `status: "access_denied"` (HTTP 200) with empty lists, and Radar does not run the read, so they learn nothing about whether GPU metrics exist.
-+  - `status`/`reason` are the fleet read's telemetry state (see [gpu-telemetry.md](gpu-telemetry.md#response-states)); the cluster-scope details are not sent and `scope_unprovable` carries a generic reason, since they can name the store's partition labels; `nodes` and `workloads` are empty unless `available`. The UI names each missing state and never shows it as 0%; on a Radar without the flag the two columns are hidden.
-```
-
-**File**: `internal/k8s/capabilities.go` (modified, +4/-1)
-```diff
-@@ -362,8 +362,11 @@ type FeatureCapabilities struct {
- 	// /api/prometheus/gpu/nodes/{name}/advisory, served only while
- 	// Capabilities.GPUAdvisory is on.
- 	GPUAdvisory bool `json:"gpuAdvisory"`
--	// GET /api/gpus/advisories, served only while Capabilities.GPUAdvisory is on.
-+	// GET /api/gpus/advisories.
- 	GPUAdvisoryFleet bool `json:"gpuAdvisoryFleet"`
-+	// GET /api/gpus/telemetry: live Compute and GPU memory for the /gpus
-+	// Devices and Workloads tabs.
-+	GPUFleetTelemetry bool `json:"gpuFleetTelemetry"`
- 
- 	// Capabilities' impersonation and reasons, error_code radar_ceiling,
- 	// impersonation_identity_unsupported and impersonation_unavailable, and
-```
-
-**File**: `internal/prometheus/client.go` (modified, +1/-0)
-```diff
-@@ -117,6 +117,7 @@ type Client struct {
- 	cache            *k8s.ResourceCache
- 	scans            *RightsizingScanManager
- 	gpuAdvisoryFleet *gpuAdvisoryFleet
-+	gpuFleet         gpuFleetMemo
- 	unsubscribe      func()
- 
- 	// K8s clients for discovery
-```
-
-**File**: `internal/prometheus/gpu_fleet.go` (added, +440/-0)
-```diff
-@@ -0,0 +1,440 @@
-+package prometheus
-+
-+import (
-+	"cmp"
-+	"context"
-+	"errors"
-+	"fmt"
-+	"slices"
-+	"strings"
-+	"sync"
-+	"time"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/internal/portforward"
-+	"github.com/skyhook-io/radar/pkg/accelerators"
-+	"golang.org/x/sync/singleflight"
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+)
-+
-+// GPUMeasurementUnit names what one telemetry device row measures, so
-+// physical GPUs, MIG slices and MIG compute instances are never averaged or
-+// summed together.
-+type GPUMeasurementUnit string
-+
-+const (
-+	GPUMeasurementUnitPhysicalGPU        GPUMeasurementUnit = "physical_gpu"
-+	GPUMeasurementUnitMIGSlice           GPUMeasurementUnit = "mig_slice"
-+	GPUMeasurementUnitMIGComputeInstance GPUMeasurementUnit = "mig_compute_instance"
-+)
-+
-+func gpuDeviceMeasurementUnit(d GPUDeviceTelemetry) GPUMeasurementUnit {
-+	if strings.TrimSpace(d.MIGComputeInstanceID) != "" {
-+		return GPUMeasurementUnitMIGComputeInstance
-+	}
-+	if strings.TrimSpace(d.MIGProfile) != "" || strings.TrimSpace(d.MIGInstanceID) != "" {
-+		return GPUMeasurementUnitMIGSlice
-+	}
-+	return GPUMeasurementUnitPhysicalGPU
-+}
-+
-+// GPUReadingSummary rolls up the latest fresh readings of devices of one
-+// unit. A device without a fresh reading counts in Devices only, so a mean is
-+// never taken over missing data and is absent when no device reported.
-+type GPUReadingSummary struct {
-+	// Devices counts the devices the read returned.
-+	Devices int `json:"devices"`
-+	// ComputeDevices counts the devices behind ComputeMeanPercent.
-+	ComputeDevices     int      `json:"computeDevices"`
-+	ComputeMeanPercent *float64 `json:"computeMeanPercent,omitempty"`
-+	// ComputeOtherFamilyDevices counts fresh devices whose compute comes from
-+	// a less preferred DCGM metric family than the best one present. They are
-+	// left out of ComputeMeanPercent, so a mean never blends two metrics.
-+	ComputeOtherFamilyDevices int `json:"computeOtherFamilyDevices,omitempty"`
-+	// MemoryDevices counts the devices with both framebuffer used and total,
-+	// the ones behind FBUsedBytes and FBTotalBytes.
-+	MemoryDevices int    `json:"memoryDevices"`
-+	FBUsedBytes   *int64 `json:"fbUsedBytes,omitempty"`
-+	FBTotalBytes  *int64 `json:"fbTotalBytes,omitempty"`
-+}
-+
-+func summarizeGPUReadings(devices []GPUDeviceTelemetry) GPUReadingSummary {
-+	var s GPUReadingSummary
-+	var computeSum float64
-+	var used, total int64
-+	best := len(dcgmMetrics)
-+	for _, d := range devices {
-+		if d.Fresh && d.ComputePercent != nil {
-+			best = min(best, computeFamilyRank(d.ComputeMetricFamily))
-+		}
-+	}
-+	for _, d := range devices {
-+		s.Devices++
-+		if !d.Fresh {
-+			continue
-+		}
-+		if d.ComputePercent != nil {
-+			if computeFamilyRank(d.ComputeMetricFamily) == best {
-+				s.ComputeDevices++
-+				computeSum += *d.ComputePercent
-+			} else {
-+				s.ComputeOtherFamilyDevices++
-+			}
-+		}
-+		if d.FBUsedBytes != nil && d.FBTotalBytes != nil {
-+			s.MemoryDevices++
-+			used += *d.FBUsedBytes
-+			total += *d.FBTotalBytes
-+		}
-+	}
-+	if s.ComputeDevices > 0 {
-+		mean := computeSum / float64(s.ComputeDevices)
-+		s.ComputeMeanPercent = &mean
-+	}
-+	if s.MemoryDevices > 0 {
-+		s.FBUsedBytes, s.FBTotalBytes = &used, &total
-+	}
-+	return s
-+}
-+
-+// computeFamilyRank orders compute families as dcgmMetrics prefers them; an
-+// unrecorded family ranks last.
-+func computeFamilyRank(f GPUMetricFamily) int {
-+	for i, spec := range dcgmMetrics {
-+		if spec.kind == dcgmKindCompute && spec.family == f {
-+			return i
-+		}
-+	}
-+	return len(dcgmMetrics)
-+}
-+
-+// GPUFleetNodeTelemetry is one Node's readings of one unit, for callers who
-+// can list Nodes. It names no Pod.
-+type GPUFleetNodeTelemetry struct {
-+	Node string             `json:"node"`
-+	Unit GPUMeasurementUnit `json:"unit"`
-+	// MIGProfile keeps each MIG profile apart, as the Devices tab lists them.
-+	MIGProfile string `json:"migProfile,omitempty"`
-+	// Sharing is the devices' common sharing mode, or unknown when they differ.
-+	Sharing accelerators.SharingMode `json:"sharing"`
-+	// ExpectedDevices is the Node's provable physical GPU count, set only for
-+	// physical GPUs on a Node without MIG, so a UI can say "3 of 4 reporting".
-+	ExpectedDevices *int `json:"expectedDevices,omitempty"`
-+	GPUReadingSummary
-+}
-+
-+// GPUFleetNodes projects a fleet read onto the given Nodes, one entry per
-+// Node and unit that has readings. Readings of Nodes not in the list are
-+// dropped, so the caller's Node list bounds the answer.
-+func GPUFleetNodes(resp GPUTelemetryResponse, nodes []*corev1.Node) []GPUFleetNodeTelemetry {
-+	out := []GPUFleetNodeTelemetry{}
-+	if resp.Status != GPUTelemetryAvailable {
-+		return out
-+	}
-+	byName := make(map[string]*corev1.Node, len(nodes))
-+	for _, n := range nodes {
-+		if n != nil {
-+			byName[n.Name] = n
-+		}
-+	}
-+	type key struct {
-+		node, profile string
-+		unit          GPUMeasurementUnit
-+	}
-+	// A partitioned card's parent row can keep a metric its slices lack; it
-
-```
-
-**File**: `internal/prometheus/gpu_fleet_test.go` (added, +290/-0)
-```diff
-@@ -0,0 +1,290 @@
-+package prometheus
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"strconv"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+)
-+
-+func fmtPercent(p *float64) string {
-+	if p == nil {
-+		return "-"
-+	}
-+	return strconv.FormatFloat(*p, 'f', 1, 64)
-+}
-+
-+func fmtBytes(p *int64) string {
-+	if p == nil {
-+		return "-"
-+	}
-+	return strconv.FormatInt(*p, 10)
-+}
-+
-+func fmtInt(p *int) string {
-+	if p == nil {
-+		return "-"
-+	}
-+	return strconv.Itoa(*p)
-+}
-+
-+// The fleet read is the cluster read under Radar's identity; its projections
-+// over the demo fixture give each case the cell the UI shows.
-+func TestGPUFleetProjectionsOverDemoFixture(t *testing.T) {
-+	now := time.Now().Truncate(time.Second)
-+	st, nodes, pods := loadGPUDemoFixture(t, now)
-+	objs := make([]runtime.Object, 0, len(nodes)+len(pods))
-+	for _, n := range nodes {
-+		objs = append(objs, n)
-+	}
-+	for _, p := range pods {
-+		objs = append(objs, p)
-+	}
-+	cache := initGPUCache(t, objs...)
-+	deps := gpuDeps{q: st.querier(t, now), resolve: singleClusterScopeResolver(), cache: cache}
-+	opts := gpuTelemetryOptions{now: now, canReadNode: true, canReadPod: podReadableInCache(cache, nil)}
-+	resp, err := collectGPUTelemetry(context.Background(), deps, GPUTarget{Scope: GPUTargetScopeCluster}, opts)
-+	if err != nil || resp.Status != GPUTelemetryAvailable {
-+		t.Fatalf("fleet read: %v %s", err, resp.Status)
-+	}
-+	const w = "radar-gpu-metrics-demo-worker"
-+	const mib = 1 << 20
-+
-+	got := map[string]string{}
-+	for _, n := range GPUFleetNodes(resp, nodes) {
-+		got[n.Node+" "+string(n.Unit)] = fmt.Sprintf("%s %s/%d compute %s over %d fb %s/%s", n.Sharing, fmtInt(n.ExpectedDevices), n.Devices,
-+			fmtPercent(n.ComputeMeanPercent), n.ComputeDevices, fmtBytes(n.FBUsedBytes), fmtBytes(n.FBTotalBytes))
-+	}
-+	want := map[string]string{
-+		// GPU 3's reading is stale, so the instant read has 3 of the 4 GPUs.
-+		w + " physical_gpu": fmt.Sprintf("exclusive 4/3 compute 41.7 over 3 fb %d/%d", int64(64424509440+17179869184+524288000),
-+			int64(64424509440+21096300544+17179869184+68340940800+524288000+84996521984)),
-+		w + "2 physical_gpu":         fmt.Sprintf("time_sliced 1/1 compute 57.0 over 1 fb %d/%d", 9216*mib, (9216+13812)*mib),
-+		w + "3 mig_compute_instance": fmt.Sprintf("mig -/1 compute 35.0 over 1 fb %d/%d", 2147483648, 2147483648+2952790016),
-+		w + "4 physical_gpu":         fmt.Sprintf("hami 1/1 compute 24.0 over 1 fb %d/%d", 4000*mib, (4000+19028)*mib),
-+	}
-+	for k, v := range want {
-+		if got[k] != v {
-+			t.Errorf("node %s:\n got  %q\n want %q", k, got[k], v)
-+		}
-+	}
-+	if len(got) != len(want) {
-+		t.Errorf("node entries %v, want exactly %d (worker5 has no exporter, so no entry)", got, len(want))
-+	}
-+
-+	// A caller's Node list bounds the node projection.
-+	if only := GPUFleetNodes(resp, nodes[:1]); len(only) != 1 || only[0].Node != w {
-+		t.Errorf("projection over one Node: %+v", only)
-+	}
-+
-+	view := NewGPUFleetPodView(resp)
-+	podCell := func(p *corev1.Pod) string {
-+		attributed, shared := view.For(p.Namespace, p.Name, p.UID, p.CreationTimestamp.Time)
-+		switch r := SummarizeGPUWorkloadReadings(attributed); {
-+		case r != nil:
-+			return fmt.Sprintf("%s %s compute %s", r.Unit, r.Provenance, fmtPercent(r.ComputeMeanPercent))
-+		case len(shared) > 0:
-+			d := SummarizeGPUDevices(shared)
-+			return fmt.Sprintf("shared device compute %s", fmtPercent(d.ComputeMeanPercent))
-+		}
-+		return "none"
-+	}
-+	wantPods := map[string]string{
-+		"train-uid":   "physical_gpu uid_verified compute 83.0",
-+		"infer-name":  "physical_gpu pod_label_only compute 42.0",
-+		"idle-zero":   "physical_gpu pod_label_only compute 0.0", // measured 0%, not missing
-+		"ts-a":        "shared device compute 57.0",
-+		"ts-b":        "shared device compute 57.0",
-+		"mig-slice":   "mig_compute_instance pod_label_only compute 35.0",
-+		"hami-vgpu":   "shared device compute 24.0",
-+		"no-exporter": "none",
-+	}
-+	for _, p := range pods {
-+		if g := podCell(p); g != wantPods[p.Name] {
-+			t.Errorf("pod %s: got %q, want %q", p.Name, g, wantPods[p.Name])
-+		}
-+	}
-+
-+	// A recreated Pod of the same name does not inherit its predecessor's reading.
-+	for _, p := range pods {
-+		if p.Name == "train-uid" {
-+			if attributed, _ := view.For(p.Namespace, p.Name, "uid-other", p.CreationTimestamp.Time); len(attributed) != 0 {
-+				t.Errorf("a different UID must not match train-uid's reading: %+v", attributed)
-+			}
-+		}
-+		// Without a UID, a reading taken before the Pod existed is a predecessor's.
-+		if p.Name == "infer-name" {
-+			if attributed, _ := view.For(p.Namespace, p.Name, p.UID, now.Add(time.Minute)); len(attributed) != 0 {
-+				t.Errorf("a name-matched reading older than the Pod must not match: %+v", attributed)
-+			}
-+		}
-+	}
-+
-+	// An unavailable read projects to nothing, never to zeros.
-+	empty := GPUTelemetryResponse{Status: GPUTelemetryNoDCGMSeries, Devices: resp.Devices}
-+	if n := GPUFleetNodes(empty, nodes); len(
-```
-
-**File**: `internal/server/gpus_telemetry.go` (added, +248/-0)
-```diff
-@@ -0,0 +1,248 @@
-+package server
-+
-+import (
-+	"context"
-+	"errors"
-+	"net/http"
-+	"slices"
-+	"sort"
-+
-+	corev1 "k8s.io/api/core/v1"
-+
-+	"github.com/skyhook-io/radar/internal/connectionruntime"
-+	"github.com/skyhook-io/radar/internal/gpus"
-+	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
-+	"github.com/skyhook-io/radar/pkg/accelerators"
-+	"k8s.io/apimachinery/pkg/types"
-+)
-+
-+// GPUWorkloadTelemetry is the live GPU reading of one /gpus/workloads row,
-+// joined by ID. Every row with a scheduled Pod has an entry while the fleet
-+// read is available; an entry with neither a reading nor shared Pods means
-+// DCGM attributes no GPU reading to its Pods.
-+type GPUWorkloadTelemetry struct {
-+	ID string `json:"id"`
-+	// UID is the root's, as on the row, so a UI can refuse to join a reading
-+	// to a same-name replacement.
-+	UID types.UID `json:"uid,omitempty"`
-+	// Reading covers only readings attributed to the workload's own Pods on
-+	// GPUs they do not share.
-+	Reading *prometheuspkg.GPUWorkloadReading `json:"reading,omitempty"`
-+	// SharedPods counts the workload's Pods on a shared GPU without a reading
-+	// of their own: a shared GPU's reading is every tenant's activity.
-+	SharedPods int `json:"sharedPods,omitempty"`
-+	// SharedDevices summarizes those shared GPUs' device readings, for callers
-+	// who can list Nodes, as the Devices tab shows them.
-+	SharedDevices *prometheuspkg.GPUReadingSummary `json:"sharedDevices,omitempty"`
-+	// ScheduledPods counts the workload's scheduled GPU Pods; those neither in
-+	// ReadingPods nor SharedPods have no reading at all.
-+	ScheduledPods int `json:"scheduledPods"`
-+	ReadingPods   int `json:"readingPods"`
-+	// ExpectedDevices is the whole NVIDIA GPUs the reading Pods request, so a
-+	// Pod reporting one of its four GPUs reads as partial; absent when unknown.
-+	ExpectedDevices int `json:"expectedDevices,omitempty"`
-+}
-+
-+// GPUFleetTelemetryResponse is GET /api/gpus/telemetry.
-+type GPUFleetTelemetryResponse struct {
-+	// Status is the fleet read's telemetry state; nodes and workloads are
-+	// empty unless it is "available", and missing data never reads as 0%.
-+	Status      prometheuspkg.GPUTelemetryState `json:"status"`
-+	Reason      string                          `json:"reason,omitempty"`
-+	EvaluatedAt int64                           `json:"evaluatedAt"`
-+	// NodesWithheld is true when the caller cannot list Nodes: nodes is empty
-+	// and shared GPUs carry no device reading.
-+	NodesWithheld      bool                                  `json:"nodesWithheld,omitempty"`
-+	Nodes              []prometheuspkg.GPUFleetNodeTelemetry `json:"nodes"`
-+	Workloads          []GPUWorkloadTelemetry                `json:"workloads"`
-+	SelectedNamespaces []string                              `json:"selectedNamespaces"`
-+}
-+
-+// gpuFleetTelemetryRead is the memoized fleet read; tests replace it.
-+var gpuFleetTelemetryRead = func(ctx context.Context) (prometheuspkg.GPUTelemetryResponse, error) {
-+	client, err := connectionruntime.Capture(ctx).MetricsClient()
-+	if errors.Is(err, prometheuspkg.ErrPrometheusUnavailable) {
-+		return prometheuspkg.GPUTelemetryResponse{Status: prometheuspkg.GPUTelemetryPrometheusUnavailable, Reason: err.Error()}, nil
-+	}
-+	if err != nil {
-+		return prometheuspkg.GPUTelemetryResponse{}, err
-+	}
-+	return client.GPUFleetTelemetry(ctx)
-+}
-+
-+// handleGPUsTelemetry serves GET /api/gpus/telemetry?namespaces=: live
-+// Compute and GPU memory for the Devices and Workloads tabs, from one instant
-+// cluster read under Radar's identity (memoized per connection) projected
-+// for the caller. Nodes appear only for callers who can list Nodes; a caller
-+// who can list neither Nodes nor Pods in any namespace gets access_denied
-+// without the read. Workloads
-+// come from the caller's /gpus Pods within the Namespace Picker, grouped by
-+// the same roots as /api/gpus/workloads; a Pod on a shared GPU gets no
-+// number of its own.
-+func (s *Server) handleGPUsTelemetry(w http.ResponseWriter, r *http.Request) {
-+	if !s.requireConnected(w) {
-+		return
-+	}
-+	snap, ok := captureGPUClusterSnapshot(r)
-+	if !ok {
-+		s.writeError(w, http.StatusServiceUnavailable, "Resource cache not available")
-+		return
-+	}
-+	selected, refused := clampViewNamespaces(parseNamespaces(r.URL.Query()), snap.forcedNamespace)
-+	if refused {
-+		s.writeError(w, http.StatusForbidden, "namespace is outside Radar's namespace scope")
-+		return
-+	}
-+	nodesOnly := r.URL.Query().Get("view") == "nodes"
-+	snap.nodes, snap.nodesState, _ = s.readGPUNodes(r, snap.cache)
-+	if snap.nodesState == gpus.SourceDenied {
-+		// A caller denied Node list gets nothing from view=nodes; for workloads,
-+		// not even whether GPU metrics exist is told to a caller who could see
-+		// none of them.
-+		anyPods := false
-+		if !nodesOnly {
-+			_, _, _, anyPods = s.listScopeWithCandidates(r, snap.clusterScope, "", "pods", gpuKnownNamespaces(snap.cache))
-+		}
-+		if nodesOnly || !anyPods {
-+			reason := "Live GPU readings need per
-```
-
-**File**: `internal/server/gpus_telemetry_test.go` (added, +289/-0)
-```diff
-@@ -0,0 +1,289 @@
-+package server
-+
-+import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+
-+	appsv1 "k8s.io/api/apps/v1"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+
-+	"github.com/skyhook-io/radar/internal/auth"
-+	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
-+	"github.com/skyhook-io/radar/pkg/accelerators"
-+)
-+
-+func stubGPUFleetRead(t *testing.T, resp prometheuspkg.GPUTelemetryResponse) {
-+	t.Helper()
-+	prev := gpuFleetTelemetryRead
-+	gpuFleetTelemetryRead = func(context.Context) (prometheuspkg.GPUTelemetryResponse, error) { return resp, nil }
-+	t.Cleanup(func() { gpuFleetTelemetryRead = prev })
-+}
-+
-+// seedGPUTelemetryCluster: a Deployment's Pod and a bare notebook Pod on an
-+// exclusive two-GPU Node, two Pods from different namespaces on a
-+// time-sliced GPU, and the fleet read Radar would see for them.
-+func seedGPUTelemetryCluster(t *testing.T) prometheuspkg.GPUTelemetryResponse {
-+	t.Helper()
-+	controller := true
-+	deploy := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Namespace: "ml", Name: "trainer", UID: "uid-deploy-trainer"}}
-+	rs := &appsv1.ReplicaSet{ObjectMeta: metav1.ObjectMeta{
-+		Namespace: "ml", Name: "trainer-abc", UID: "uid-rs-trainer",
-+		OwnerReferences: []metav1.OwnerReference{{APIVersion: "apps/v1", Kind: "Deployment", Name: "trainer", UID: "uid-deploy-trainer", Controller: &controller}},
-+	}}
-+	rsOwner := &metav1.OwnerReference{APIVersion: "apps/v1", Kind: "ReplicaSet", Name: "trainer-abc", UID: "uid-rs-trainer", Controller: &controller}
-+	exclusive := gpuTestNode("gpu-1", map[string]string{
-+		"nvidia.com/gpu.product": "NVIDIA-L4", "nvidia.com/gpu.count": "2", "nvidia.com/gpu.replicas": "1",
-+	}, map[string]string{"nvidia.com/gpu": "2"}, true)
-+	exclusive.Status.Capacity = exclusive.Status.Allocatable
-+	shared := gpuTestNode("gpu-ts", map[string]string{
-+		"nvidia.com/gpu.product": "NVIDIA-A10G-SHARED", "nvidia.com/gpu.count": "1", "nvidia.com/gpu.replicas": "4",
-+		"nvidia.com/gpu.sharing-strategy": "time-slicing",
-+	}, map[string]string{"nvidia.com/gpu": "4"}, true)
-+	shared.Status.Capacity = shared.Status.Allocatable
-+	gpu := map[string]string{"nvidia.com/gpu": "1"}
-+	objs := []runtime.Object{
-+		exclusive, shared, deploy, rs,
-+		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "ml"}},
-+		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "research"}},
-+		gpuTestPod("ml", "trainer-abc-0", "gpu-1", corev1.PodRunning, gpu, rsOwner),
-+		gpuTestPod("research", "notebook-0", "gpu-1", corev1.PodRunning, gpu, nil),
-+		gpuTestPod("ml", "ts-a", "gpu-ts", corev1.PodRunning, gpu, nil),
-+		gpuTestPod("research", "ts-b", "gpu-ts", corev1.PodRunning, gpu, nil),
-+		gpuTestPod("ml", "waiting", "", corev1.PodPending, gpu, nil),
-+	}
-+	seedGPUsTestCluster(t, objs, nil)
-+
-+	pct := func(v float64) *float64 { return &v }
-+	b := func(v int64) *int64 { return &v }
-+	return prometheuspkg.GPUTelemetryResponse{
-+		Status: prometheuspkg.GPUTelemetryAvailable,
-+		Devices: []prometheuspkg.GPUDeviceTelemetry{
-+			{
-+				Node: "gpu-1", GPU: "0", UUID: "GPU-0", Sharing: accelerators.SharingExclusive, Fresh: true,
-+				ReadingScope: prometheuspkg.GPUReadingScopePod, Provenance: prometheuspkg.GPUProvenanceUIDVerified,
-+				Pod:            &prometheuspkg.GPUPodRef{Namespace: "ml", Name: "trainer-abc-0", UID: "uid-ml-trainer-abc-0"},
-+				ComputePercent: pct(80), FBUsedBytes: b(30), FBTotalBytes: b(100),
-+			},
-+			{
-+				Node: "gpu-1", GPU: "1", UUID: "GPU-1", Sharing: accelerators.SharingExclusive, Fresh: true,
-+				ReadingScope: prometheuspkg.GPUReadingScopePod, Provenance: prometheuspkg.GPUProvenancePodLabelOnly,
-+				Pod:            &prometheuspkg.GPUPodRef{Namespace: "research", Name: "notebook-0"},
-+				ComputePercent: pct(10), FBUsedBytes: b(10), FBTotalBytes: b(100),
-+			},
-+			{
-+				Node: "gpu-ts", GPU: "0", UUID: "GPU-TS", Sharing: accelerators.SharingTimeSliced, Fresh: true,
-+				ReadingScope: prometheuspkg.GPUReadingScopeDevice, Provenance: prometheuspkg.GPUProvenanceDeviceOnly,
-+				CoResidentPods: []prometheuspkg.GPUPodRef{
-+					{Namespace: "ml", Name: "ts-a", UID: "uid-ml-ts-a"},
-+					{Namespace: "research", Name: "ts-b", UID: "uid-research-ts-b"},
-+				},
-+				ComputePercent: pct(50), FBUsedBytes: b(40), FBTotalBytes: b(200),
-+			},
-+		},
-+	}
-+}
-+
-+func telemetryByID(resp GPUFleetTelemetryResponse) map[string]GPUWorkloadTelemetry {
-+	out := map[string]GPUWorkloadTelemetry{}
-+	for _, w := range resp.Workloads {
-+		out[w.ID] = w
-+	}
-+	return out
-+}
-+
-+func TestGPUsTelemetryProjectsPerWorkloadAndNode(t *testing.T) {
-+	stubGPUFleetRead(t, seedGPUTelemetryCluster(t))
-+	s := newTestServer(t)
-+
-+	resp := getGPUsJSON[GPUFleetTelemetryResponse](t, s.handleGPUsTelemetry, httptest.NewRequest(http.MethodGet, "/api/gpus/telemetry", nil))
-+	if resp.Status != prometheuspkg.GPUTelemetryAvailable || resp.NodesWithheld || len(resp.Nodes) != 2 {
-+		t.Fatalf("status %s withheld %v node
-```
-
----
-
-### Incident Patch 2: `75da459b` (2026-12-18)
-**Commit Message**: fix(cnpg): clear the copy button's Copied timer on unmount (#3349)
-
-## Description
-
-The CloudNativePG connect section's copy buttons start a 2-second timer
-that turns "Copied" back into the copy icon, and never cancel it when
-the section unmounts. When the test worker shuts down inside those 2
-seconds, the timer fires into a torn-down jsdom environment ("window is
-not defined"), and the k8s-ui job fails without any failing test.
-
-The button now clears its timer on unmount, and a repeat click restarts
-the 2 seconds instead of stacking another timer, the same pattern
-`HostLinkActions` uses. No visible change for users.
-
-## Testing
-
-- The existing connect-section test now checks that no timer is pending
-after unmount. It failed before the fix (7 pending, one per copy click)
-and passes after.
-- k8s-ui suite: 521 files, 8,702 tests, no unhandled errors. `make tsc`
-clean.
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGConnectSection.test.tsx` (modified, +17/-0)
-```diff
-@@ -9,6 +9,7 @@ const cluster = { metadata: { name: 'orders', namespace: 'radar-cnpg-prod' }, sp
- ;(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true
- 
- it('pairs a namespace-qualified port-forward with matching loopback templates and copies each', async () => {
-+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-   const writeText = vi.fn().mockResolvedValue(undefined)
-   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-   const host = document.createElement('div'); const root = createRoot(host)
-@@ -36,6 +37,22 @@ it('pairs a namespace-qualified port-forward with matching loopback templates an
-     ['connection string', 'postgresql://app:<password>@orders-rw.radar-cnpg-prod.svc:5432/appdb'],
-   ])
-   act(() => root.unmount())
-+  expect(vi.getTimerCount()).toBe(0)
-+  vi.useRealTimers()
-+})
-+
-+it('arms no Copied timer when the copy finishes after the section unmounts', async () => {
-+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-+  let finish!: () => void
-+  const writeText = vi.fn(() => new Promise<void>((resolve) => { finish = resolve }))
-+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-+  const host = document.createElement('div'); const root = createRoot(host)
-+  act(() => root.render(<CNPGConnectSection cluster={cluster} />))
-+  act(() => host.querySelector<HTMLButtonElement>('[aria-label="Copy password command"]')!.click())
-+  act(() => root.unmount())
-+  await act(async () => finish())
-+  expect(vi.getTimerCount()).toBe(0)
-+  vi.useRealTimers()
- })
- 
- it('uses one three-column grid with every explanation under its own host', () => {
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGConnectSection.tsx` (modified, +7/-4)
-```diff
-@@ -1,5 +1,5 @@
- import type { CNPGClusterHA } from './ha'
--import { useState, type ReactNode } from 'react'
-+import { useEffect, useState, type ReactNode } from 'react'
- import { Check, Copy } from 'lucide-react'
- import { Tooltip } from '../ui/Tooltip'
- import { CNPG_GROUP } from '../resources/resource-utils-cnpg'
-@@ -11,11 +11,14 @@ import { copyText } from '../../utils/clipboard'
- 
- function CopyButton({ text, label }: { text: string; label: string }) {
-   const [copied, setCopied] = useState(false)
-+  useEffect(() => {
-+    if (!copied) return
-+    const timer = setTimeout(() => setCopied(false), 2000)
-+    return () => clearTimeout(timer)
-+  }, [copied])
-   const copy = () => {
-     void copyText(text).then((ok) => {
--      if (!ok) return
--      setCopied(true)
--      setTimeout(() => setCopied(false), 2000)
-+      if (ok) setCopied(true)
-     })
-   }
-   return (
-```
-
----
-
-### Incident Patch 3: `652be441` (2026-12-18)
-**Commit Message**: fix(portforward): prefer remote local ports and apply edits on blur (#3248)
+### Incident Patch 1: `27d52954` (2026-12-29)
+**Commit Message**: fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (#3575)
 
 ## Summary
+Cleans up CloudNativePG alert stacking, duplicate switchover banners,
+bloated inline provenance/PDB cells, and defensive legalisms while
+keeping critical recovery, failover, and single-instance downtime
+warnings visible.
 
-Fixes #3236.
+## What changed
+- **Cluster drawer alerts
+(`packages/k8s-ui/src/components/resources/renderers/CNPGClusterRenderer.tsx`):**
+- Suppressed the duplicate `"Switchover Pending"` banner during active
+switchovers/failovers, surfacing `${currentPrimary} to ${targetPrimary}`
+directly in the active banner and handling `targetPrimary: "pending"`
+explicitly instead of printing `"to pending"`.
+- Consolidated expired, critical, and warning certificates into a single
+certificate `<AlertBanner>` at worst severity.
+- Ranked active availability incidents ahead of chronic alerts, capped
+direct banners above Overview at 2, and surfaced any overflow alerts in
+a severity-colored `<Disclosure>` naming each hidden alert (including
+WAL PITR risk) so no critical alert disappears silently.
+- Tightened the WAL archiving failure banner and gated `"All reported
+instances are ready.
 
-Starting a local forward without a local port always picked a random
-ephemeral port, and the inline port editor applied only on Enter. Tab or
-a click elsewhere silently discarded the typed value.
-
-- When `localPort` is omitted, try the requested remote port on the
-selected listen address first, matching `kubectl port-forward`. A
-service request keeps the picked service port as the preferred local
-port before its target port is resolved. If the local port is busy or
-cannot be bound, fall back to an ephemeral port as before.
-- Add an explicit inline `LocalPortEditor` with Enter, check/cancel
-buttons, and apply-on-blur. Moving focus to another control keeps the
-edit open with its value, so copy, network-toggle, and stop actions
-cannot race a DELETE+POST port restart. Invalid input reports an error
-and never replaces the running forward.
-- Add tests for the preferred/busy/empty remote port cases and for
-keyboard, blur, and button behavior in the editor.
-
-## Testing
-
-- `go test ./internal/server -count=1` (213s)
-- `go test ./internal/server -run TestFindLocalPort -count=1 -v`
-- `go vet
-
-**File**: `internal/server/portforward.go` (modified, +70/-13)
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx` (modified, +32/-0)
 ```diff
-@@ -9,6 +9,7 @@ import (
- 	"log"
- 	"net"
- 	"net/http"
-+	"strconv"
- 	"strings"
- 	"sync"
- 	"time"
-@@ -100,6 +101,33 @@ func (m *PortForwardManager) listForAdmission(admissionID string) []*PortForward
- 	return sessions
- }
- 
-+// holdsLocalPort reports whether a live forward owns the local port,
-+// including one still starting that has not bound it yet.
-+func (m *PortForwardManager) holdsLocalPort(port int) bool {
-+	if m == nil {
-+		return false
-+	}
-+	m.mu.RLock()
-+	defer m.mu.RUnlock()
-+	for _, session := range m.sessions {
-+		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running") {
-+			return true
-+		}
-+	}
-+	return false
-+}
+@@ -88,3 +88,35 @@ it('keeps each Job reason and scheduler disclosure inside its own block', () =>
+     expect(blocks[i].textContent).not.toContain(jobs[1 - i].name)
+   }
+ })
 +
-+// autoLocalPort picks the local port for a forward that did not ask for one:
-+// the remote port when free (see findLocalPort), otherwise an ephemeral one.
-+// A forward binds only after its Kubernetes connection is set up, so a port
-+// another forward has chosen can still look free to the probe.
-+func (m *PortForwardManager) autoLocalPort(remotePort int, listenAddr string) (int, error) {
-+	if m.holdsLocalPort(remotePort) {
-+		remotePort = 0
-+	}
-+	return findLocalPort(remotePort, listenAddr)
-+}
++it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
++  const ha: CNPGClusterHA = {
++    ...noInstances,
++    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
++  }
++  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
++  expect(html).toContain('pg-server')
++  expect(html).not.toContain('status.certificates.expirations')
++})
 +
- func (m *PortForwardManager) stopForAdmission(sessionID, admissionID string) bool {
- 	if m == nil || admissionID == "" {
- 		return false
-@@ -288,23 +316,27 @@ func (s *Server) handleStartPortForward(w http.ResponseWriter, r *http.Request)
- 		scheme = podScheme
- 	}
- 
--	// Find available local port if not specified
-+	listenAddr, err := normalizePortForwardAddress(req.ListenAddress)
-+	if err != nil {
-+		s.writeError(w, http.StatusBadRequest, err.Error())
-+		return
-+	}
++it('renders a focusable non-button info cue when disruption budget detail is present', () => {
++  const withDetail: CNPGClusterHA = {
++    ...noInstances,
++    pdbs: {
++      state: 'ok',
++      enabled: true,
++      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
++    },
++  }
++  const host = document.createElement('div')
++  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
++  const cue = host.querySelector('[aria-label="Disruption budget details"]')
++  expect(cue?.tagName).toBe('SPAN')
++  expect(cue?.getAttribute('tabindex')).toBe('0')
++  expect(cue?.getAttribute('role')).toBe('img')
++  expect(cue?.getAttribute('aria-description')).toContain("Radar can't confirm the switchover will succeed")
 +
-+	// If no local port was requested, mirror kubectl port-forward and use the
-+	// remote port the user picked when it is available on this machine. This
-+	// keeps the common case (for example 9898 -> 9898) from needing an edit
-+	// after the forward starts. Fall back to an ephemeral port when the local
-+	// port is already taken or cannot be bound.
- 	localPort := req.LocalPort
- 	if localPort == 0 {
--		port, err := findFreePort()
-+		port, err := s.portForwards.autoLocalPort(req.PodPort, listenAddr)
- 		if err != nil {
- 			s.writeError(w, http.StatusInternalServerError, "Failed to find free port")
- 			return
- 		}
- 		localPort = port
- 	}
- 
--	listenAddr, err := normalizePortForwardAddress(req.ListenAddress)
--	if err != nil {
--		s.writeError(w, http.StatusBadRequest, err.Error())
--		return
--	}
--
- 	admission, ok := k8s.AdmissionFrom(r.Context())
- 	if !ok {
- 		s.writeErrorCode(w, http.StatusServiceUnavailable, errCodeClusterUnavailable,
-@@ -582,13 +614,15 @@ func podPortScheme(pod *corev1.Pod, port int) (string, bool) {
- 	return "", false
- }
- 
--func findFreePort() (int, error) {
--	addr, err := net.ResolveTCPAddr("tcp", "localhost:0")
--	if err != nil {
--		return 0, err
-+// findLocalPort returns preferred when nothing on this machine holds it and an
-+// ephemeral port otherwise. The probe listeners are closed before returning so
-+// the forwarder can bind the selected port itself.
-+func findLocalPort(preferred int, listenAddr string) (int, error) {
-+	if preferred > 0 && preferred <= 65535 && localPortFree(preferred, listenAddr) {
-+		return preferred, nil
- 	}
- 
--	l, err := net.ListenTCP("tcp", addr)
-+	l, err := net.Listen("tcp", net.JoinHostPort(listenAddr, "0"))
- 	if err != nil {
- 		return 0, err
- 	}
-@@ -597,6 +631,29 @@ func findFreePort() (int, error) {
- 	return l.Addr().(*net.TCPAddr).Port, nil
- }
- 
-+// localPortFree reports whether port can be bound on listenAddr and is not
-+// held on another local address. A bind on 127.0.0.1 succeeds even while a
-+// process (a Docker-published port, a dev server on ::1) listens on the
-+// wildcard or on ::1, and that process would then answer some connections to
-+// localhost:<port>. A machine without IPv6 loopback skips the ::1 check.
-+func localPortFree(port int, listenAddr string) bool {
-+	for _, addr := range []string{listenAddr, "127.0.0.1", "0.0.0.0", "::1"} {
-+		if !canListen(addr, port) && (addr != "::1" || canListen(addr, 0)) {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+func canListen(addr string, port int) bool {
-+	l, err := net.Listen("tcp", net.JoinHostPort(addr, strconv.Itoa(port)))
-+	if err != nil {
-+		return false
-+	}
-+	_ = l.Close()
-+	return true
-+}
-+
- // AvailablePort represents a port that can be forwarded
- type AvailablePort struct {
- 	Port          int    `json:"port"`
++  const plainHost = document.createElement('div')
++  plainHost.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={noInstances} showCertificates={false} />)
++  expect(plainHost.querySelector('[aria-label="Disruption budget details"]')).toBeNull()
++})
 ```
 
-**File**: `internal/server/portforward_local_port_test.go` (added, +117/-0)
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.tsx` (modified, +23/-3)
 ```diff
-@@ -0,0 +1,117 @@
-+package server
-+
-+import (
-+	"net"
-+	"strconv"
-+	"testing"
-+)
-+
-+func TestFindLocalPortPrefersRemotePort(t *testing.T) {
-+	reserved, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("reserve a free port: %v", err)
-+	}
-+	preferred := reserved.Addr().(*net.TCPAddr).Port
-+	if err := reserved.Close(); err != nil {
-+		t.Fatalf("release the reserved port: %v", err)
-+	}
-+
-+	got, err := findLocalPort(preferred, "127.0.0.1")
-+	if err != nil {
-+		t.Fatalf("findLocalPort(%d): %v", preferred, err)
-+	}
-+	if got != preferred {
-+		t.Fatalf("findLocalPort(%d) = %d, want the preferred port", preferred, got)
-+	}
-+}
-+
-+func TestFindLocalPortFallsBackWhenRemotePortIsBusy(t *testing.T) {
-+	occupied, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("listen on the preferred port: %v", err)
-+	}
-+	defer occupied.Close()
-+	busyPort := occupied.Addr().(*net.TCPAddr).Port
-+
-+	got, err := findLocalPort(busyPort, "127.0.0.1")
-+	if err != nil {
-+		t.Fatalf("findLocalPort(%d): %v", busyPort, err)
-+	}
-+	if got <= 0 || got > 65535 {
-+		t.Fatalf("findLocalPort(%d) = %d, want a usable port", busyPort, got)
-+	}
-+	if got == busyPort {
-+		t.Fatalf("findLocalPort(%d) returned the busy port", busyPort)
-+	}
-+
-+	probe, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(got)))
-+	if err != nil {
-+		t.Fatalf("fallback port %d is not available: %v", got, err)
-+	}
-+	_ = probe.Close()
-+}
-+
-+func TestFindLocalPortUsesEphemeralPortWhenNoRemotePortIsGiven(t *testing.T) {
-+	got, err := findLocalPort(0, "127.0.0.1")
-+	if err != nil {
-+		t.Fatalf("findLocalPort(0): %v", err)
-+	}
-+	if got <= 0 || got > 65535 {
-+		t.Fatalf("findLocalPort(0) = %d, want a usable port", got)
-+	}
-+}
-+
-+func TestFindLocalPortFallsBackWhenAnotherLocalAddressHoldsThePort(t *testing.T) {
-+	for _, holder := range []string{"127.0.0.1", "0.0.0.0", "::", "::1"} {
-+		for _, listenAddr := range []string{"127.0.0.1", "0.0.0.0"} {
-+			t.Run(holder+"/"+listenAddr, func(t *testing.T) {
-+				occupied, err := net.Listen("tcp", net.JoinHostPort(holder, "0"))
-+				if err != nil {
-+					t.Skipf("cannot listen on %s: %v", holder, err)
-+				}
-+				defer occupied.Close()
-+				busyPort := occupied.Addr().(*net.TCPAddr).Port
-+
-+				got, err := findLocalPort(busyPort, listenAddr)
-+				if err != nil {
-+					t.Fatalf("findLocalPort(%d, %s): %v", busyPort, listenAddr, err)
-+				}
-+				if got == busyPort {
-+					t.Fatalf("findLocalPort(%d, %s) returned the port %s holds", busyPort, listenAddr, holder)
-+				}
-+			})
-+		}
-+	}
-+}
-+
-+func TestAutoLocalPortSkipsAPortAStartingForwardHolds(t *testing.T) {
-+	reserved, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("reserve a free port: %v", err)
-+	}
-+	port := reserved.Addr().(*net.TCPAddr).Port
-+	_ = reserved.Close()
-+
-+	// The first forward has chosen port but not bound it yet: its Kubernetes
-+	// connection is still being set up.
-+	m := &PortForwardManager{sessions: map[string]*PortForwardSession{
-+		"pf-1": {ID: "pf-1", LocalPort: port, Status: "starting"},
-+	}}
-+
-+	got, err := m.autoLocalPort(port, "127.0.0.1")
-+	if err != nil {
-+		t.Fatalf("autoLocalPort(%d): %v", port, err)
-+	}
-+	if got == port {
-+		t.Fatalf("autoLocalPort(%d) returned the port a starting forward holds", port)
-+	}
-+
-+	m.sessions["pf-1"].Status = "stopped"
-+	got, err = m.autoLocalPort(port, "127.0.0.1")
-+	if err != nil {
-+		t.Fatalf("autoLocalPort(%d): %v", port, err)
-+	}
-+	if got != port {
-+		t.Fatalf("autoLocalPort(%d) = %d after the forward stopped, want the remote port", port, got)
-+	}
-+}
+@@ -1,4 +1,5 @@
+ import { clsx } from 'clsx'
++import { Info } from 'lucide-react'
+ import { Badge } from '../ui/Badge'
+ import { Tooltip } from '../ui/Tooltip'
+ import { formatAge, summarizeSchedulerMessage } from '../resources/resource-utils'
+@@ -242,7 +243,27 @@ export function CNPGClusterHASection({
+           </FactRow>
+ 
+           <FactRow label="Disruption budgets">
+-            <FactValue fact={cnpgPDBFact(ha.pdbs)} />
++            {(() => {
++              const pdbFact = cnpgPDBFact(ha.pdbs)
++              return (
++                <span className="inline-flex items-baseline gap-1.5">
++                  <FactValue fact={pdbFact} />
++                  {pdbFact.detail && (
++                    <Tooltip content={pdbFact.detail} position="top">
++                      <span
++                        tabIndex={0}
++                        role="img"
++                        aria-label="Disruption budget details"
++                        aria-description={pdbFact.detail}
++                        className="inline-flex cursor-help items-center self-center rounded-sm text-theme-text-tertiary hover:text-theme-text-secondary focus-visible:text-theme-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
++                      >
++                        <Info className="h-3.5 w-3.5" aria-hidden="true" />
++                      </span>
++                    </Tooltip>
++                  )}
++                </span>
++              )
++            })()}
+           </FactRow>
+ 
+           <FactRow label="Primary lease">
+@@ -293,7 +314,7 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
+   return (
+     <FoldSection title="Certificates" summary={certSummary.text} attention={certSummary.attention}>
+       <FactGrid>
+-        <FactRow label="Expiry">
++        <FactRow label={<Tooltip content="From Cluster status.certificates.expirations"><span>Expiry</span></Tooltip>}>
+           {certs.length === 0 ? (
+             <Unknown text="No expiry reported by the operator" />
+           ) : (
+@@ -321,7 +342,6 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
+                     ))}
+                 </div>
+               ))}
+-              <div className="text-[11.5px] text-theme-text-tertiary">status.certificates.expirations</div>
+             </div>
+           )}
+         </FactRow>
 ```
 
-**File**: `web/src/components/portforward/LocalPortEditor.test.tsx` (added, +158/-0)
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.test.tsx` (modified, +31/-1)
 ```diff
-@@ -0,0 +1,158 @@
+@@ -2,7 +2,7 @@
+ import { act, type ReactNode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import { afterEach, describe, expect, it, vi } from 'vitest'
+-import { CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
++import { CNPGClusterBackupFacts, CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
+ import type { CNPGFleetRow, CNPGProblem } from './workspace'
+ import type { CNPGDimension } from './ha'
+ import { OpenIssueContext } from '../problems'
+@@ -281,3 +281,33 @@ it('compacts only the scheduler disclosure inside the CNPG problem callout', ()
+   expect(disclosure.getAttribute('aria-expanded')).toBe('false')
+   act(() => root.unmount())
+ })
++
++it('shows restore validation detail on hover when restoredInto renders a RefLink', () => {
++  vi.useFakeTimers()
++  try {
++    const r = row({
++      protection: {
++        ...row().protection,
++        restoreValidation: {
++          text: 'Archive restored into pg-restore',
++          tone: 'neutral',
++          source: 'From the same archive currently configured for this Cluster · restored Cluster created 2d ago · No validation linked to this source',
++          detail: 'Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.',
++          restoredInto: { namespace: 'db', name: 'pg-restore' },
++        },
++      },
++    })
++    const root = render(<CNPGClusterBackupFacts row={r} />)
++    const link = [...document.body.querySelectorAll('span')].find((el) => el.textContent === 'Archive restored into pg-restore')!
++    expect(document.body.textContent).toContain('No validation linked to this source')
++    expect(document.body.textContent).not.toContain('Proves one past recovery')
++    act(() => {
++      link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
++      vi.advanceTimersByTime(350)
++    })
++    expect(document.body.textContent).toContain('Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.')
++    act(() => root.unmount())
++  } finally {
++    vi.useRealTimers()
++  }
++})
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.tsx` (modified, +22/-4)
+```diff
+@@ -390,13 +390,31 @@ export function CNPGClusterBackupFacts({ row, onNavigate }: { row: CNPGFleetRow;
+         </FactRow>
+         <FactRow label="Restore validation">
+           {p.restoreValidation.restoredInto ? (
+-            <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
+-              {p.restoreValidation.text}
+-            </RefLink>
++            <div>
++              <Tooltip
++                content={[
++                  p.restoreValidation.at ? new Date(p.restoreValidation.at).toUTCString() : null,
++                  p.restoreValidation.detail,
++                ].filter(Boolean).join(' · ') || undefined}
++                position="top"
++              >
++                <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
++                  {p.restoreValidation.text}
++                </RefLink>
++              </Tooltip>
++            </div>
+           ) : (
+             <FactValue fact={p.restoreValidation} />
+           )}
+-          <FactSource fact={p.restoreValidation} />
++          {p.restoreValidation.detail ? (
++            <div>
++              <Tooltip content={p.restoreValidation.detail} position="top">
++                <FactSource fact={p.restoreValidation} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={p.restoreValidation} />
++          )}
+         </FactRow>
+       </FactGrid>
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.test.tsx` (modified, +58/-2)
+```diff
+@@ -1,11 +1,21 @@
+-import { describe, expect, it } from 'vitest'
 +// @vitest-environment jsdom
 +import { act } from 'react'
-+import { createRoot, type Root } from 'react-dom/client'
-+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-+import { LocalPortEditor } from './LocalPortEditor'
-+
-+let container: HTMLDivElement
-+let root: Root
-+const interaction = vi.fn()
-+const invalid = vi.fn()
-+const apply = vi.fn()
-+const cancel = vi.fn()
-+
-+beforeEach(() => {
-+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-+  vi.clearAllMocks()
-+  container = document.createElement('div')
-+  document.body.appendChild(container)
-+  root = createRoot(container)
-+  act(() =>
-+    root.render(
-+      <LocalPortEditor
-+        listenAddress="127.0.0.1"
-+        initialPort={8080}
-+        onInteraction={interaction}
-+        onInvalid={invalid}
-+        onApply={apply}
-+        onCancel={cancel}
-+      />,
-+    ),
-+  )
-+})
++import { createRoot } from 'react-dom/client'
++import { afterEach, describe, expect, it, vi } from 'vitest'
+ import { renderToStaticMarkup } from 'react-dom/server'
+ import { CNPGLogicalPathView } from './CNPGLogicalPath'
+ import type { CNPGLogicalPath } from './logicalReplication'
+ 
++;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 +
 +afterEach(() => {
-+  act(() => root.unmount())
-+  container.remove()
-+  vi.unstubAllGlobals()
++  document.body.innerHTML = ''
++  vi.useRealTimers()
 +})
 +
-+const input = () => container.querySelector<HTMLInputElement>('input')!
-+const button = (label: string) =>
-+  container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!
+ const path: CNPGLogicalPath = {
+   subscription: { namespace: 'db', name: 'sub', cluster: 'pg', applied: true },
+-  externalCluster: { name: 'upstream', declared: true },
++  externalCluster: { name: 'upstream', declared: true, subscriberVisible: true },
+   publisher: { kind: 'external', reason: 'the external cluster names no host' },
+   publication: { name: 'pub' },
+   slot: { name: 'sub' },
+@@ -19,4 +29,50 @@ describe('CNPGLogicalPathView', () => {
+     expect(html).toContain('database unknown')
+     expect(html).not.toMatch(/upstream<\/span>\/\?|\/\?/)
+   })
 +
-+function type(value: string) {
-+  act(() => {
-+    const setter = Object.getOwnPropertyDescriptor(
-+      HTMLInputElement.prototype,
-+      'value',
-+    )!.set!
-+    setter.call(input(), value)
-+    input().dispatchEvent(new Event('input', { bubbles: true }))
-+  })
-+}
++  it('keeps raw CRD host paths and pg_stat_subscription details out of inline copy and distinguishes undeclared/unset external clusters', () => {
++    const declared = renderToStaticMarkup(<CNPGLogicalPathView path={path} />)
++    expect(declared).toContain('From external cluster upstream')
++    expect(declared).toContain('Apply errors and replication lag are not reported')
++    expect(declared).not.toContain('spec.externalClusters[')
++    expect(declared).not.toContain('pg_stat_subscription')
 +
-+function key(name: string) {
-+  act(() => {
-+    input().dispatchEvent(
-+      new KeyboardEvent('keydown', {
-+        key: name,
-+        bubbles: true,
-+        cancelable: true,
-+      }),
++    const undeclared = renderToStaticMarkup(
++      <CNPGLogicalPathView path={{ ...path, externalCluster: { name: 'missing-ext', declared: false, subscriberVisible: true } }} />,
 +    )
++    expect(undeclared).toContain('Subscription references missing-ext')
++    expect(undeclared).not.toContain('From external cluster missing-ext')
++
++    const unset = renderToStaticMarkup(
++      <CNPGLogicalPathView path={{ ...path, externalCluster: { declared: false, subscriberVisible: true } }} />,
++    )
++    expect(unset).toContain('The Subscription does not name an external cluster')
++    expect(unset).not.toContain('No external cluster configured on the subscriber')
 +  })
-+}
 +
-+test('losing focus keeps the edit open without applying or discarding it', () => {
-+  type('18080')
-+  act(() => {
-+    input().focus()
-+    input().blur()
-+  })
-+  expect(apply).not.toHaveBeenCalled()
-+  expect(cancel).not.toHaveBeenCalled()
-+  expect(input().value).toBe('18080')
-+
-+  act(() => button('Apply local port').click())
-+  expect(apply).toHaveBeenCalledWith(18080)
-+})
-+
-+test('applies the typed port with Enter', () => {
-+  type('18080')
-+  act(() => input().focus())
-+  key('Enter')
-+  expect(apply).toHaveBeenCalledWith(18080)
-+  expect(interaction).toHaveBeenCalled()
-+})
-+
-+test('the check button applies the typed port', () => {
-+  type('18080')
-+  act(() => button('Apply local port').click())
-+  expect(apply).toHaveBeenCalledWith(18080)
-+})
-+
-+test('the cancel button discards the typed port', () => {
-+  type('18080')
-+  act(() => button('Cancel local port edit').click())
-+  expect(cancel).toHaveBeenCalledOnce()
-+  expect(apply).not.toHaveBeenCalled()
-+})
-+
-+test('Escape discards the typed port', () => {
-+  type('18080')
-+  key('Escape')
-+  expect(cancel).toHaveBeenCalledOnce()
-+  expect(apply).not.toHaveBeenCalled()
-+})
-+
-+test('an invalid port on Enter reports it and keeps the editor open', () => {
-+  type('70000')
-+  key('Enter')
-+  expect(invalid).toHaveBeenCalledOnce()
-+  expect(cancel).not.toHaveBeenCalled()
-+  expect(apply).not.toHaveBeenCalled()
-+  expect(container.contains(input())).toBe(true)
-+})
-+
-+test('a port is applied only once if the check button follows Enter', () => {
-+  type('18080')
-+  act(() => input().focus())
-+  key('Enter')
-+  act(() => button('Apply local port').click())
-+  expect(apply).toHaveBeenCalledOnce()
-+  expect(apply).toHaveBeenCalledWith(18080)
-+})
-+
-+test('moving focus to the editor buttons does not apply before a button is pressed', () => {
-+  type('18080')
-+  act(() => {
-+    input().focus()
-+    button('Apply local port').focus()
-+  })
-+  expect(apply).not.toHaveBeenCalled()
-+  expect(cancel).not.toHaveBeenCalled()
-+
-+  act(() => button('Apply local port').click())
-+  expect(apply).toHaveBeenCalledWith(18080)
-+})
-+
-+test('moving focus to another control keeps the edit open until the user applies it', () => {
-+  const other = document.createElement('button')
-+  document.body.appendChild(other)
-+  try {
-+    type('18080')
-+    act(() => {
-+      input().focus()
-+      other.focus()
-+    })
-+    expect(apply).not.toHaveBeenCalled()
-+    expect(cancel).not.toHaveBeenCalled()
-+    expect(input().value).toBe('18080')
-+
-+    act(() => button('Apply local port').click())
-+    expect(apply).toHaveBeenCalledWith(18080)
-+  } finally {
-+    other.remove()
-+  }
-+})
-```
-
-**File**: `web/src/components/portforward/LocalPortEditor.tsx` (added, +114/-0)
-```diff
-@@ -0,0 +1,114 @@
-+import { useRef, useState } from 'react'
-+import { Check, X } from 'lucide-react'
-+import { Tooltip } from '../ui/Tooltip'
-+
-+interface LocalPortEditorProps {
-+  listenAddress: string
-+  initialPort: number
-+  onInteraction: () => void
-+  onInvalid: () => void
-+  onApply: (port: number) => void
-+  onCancel: () => void
-+}
-+
-+function parsePort(value: string): number | null {
-+  if (value.trim() === '') return null
-+  const port = Number(value)
-+  if (!Number.isInteger(port) || port < 1 || port > 65535) return null
-+  return port
-+}
-+
-+// Inline local-port editor for a running forward. Enter and the check button
-+// apply the value; Escape and the cancel button discard it. Losing focus does
-+// neither: Safari and Firefox on macOS don't focus a clicked button, so a blur
-+// can't tell a click on Stop from a click on empty space, and applying there
-+// would race that button's own restart of the same forward.
-+export function LocalPortEditor({
-+  listenAddress,
-+  initialPort,
-+  onInteraction,
-+  onInvalid,
-+  onApply,
-+  onCancel,
-+}: LocalPortEditorProps) {
-+  const [value, setValue] = useState(String(initialPort))
-+  const settledRef = useRef(false)
-+
-+  const cancel = () => {
-+    if (settledRef.current) return
-+    settledRef.current = true
-+    onCancel()
-+  }
-+
-+  const apply = () => {
-+    if (settledRef.current) return
-+    const port = parsePort(value)
-+    if (port === null) {
-+      onInvalid()
-+      return
++  it('distinguishes an unreadable subscriber Cluster from a missing externalCluster in the hover tooltip', () => {
++    vi.useFakeTimers()
++    const hoverText = (externalCluster: CNPGLogicalPath['externalCluster']) => {
++      const host = document.createElement('div')
++      document.body.appendChild(host)
++      const root = createRoot(host)
++      act(() => root.render(<CNPGLogicalPathView path={{ ...path, externalCluster }} />))
++      const trigger = [...host.querySelectorAll('span')].find((el) => el.textContent === `Subscription references ${externalCluster.name}`)!
++      act(() => {
++        trigger.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
++        vi.advanceTimersByTime(350)
++      })
++      const tooltip = document.body.querySelector('[role="tooltip"]')?.textContent ?? ''
++      act(() => root.unmount())
++      host.remove()
++      return tooltip
 +    }
-+    settledRef.current = true
-+    onApply(port)
-+  }
 +
-+  return (
-+    <div
-+      className="flex items-center gap-1 text-xs"
-+      onKeyDown={(event) => {
-+        if (event.key === 'Escape') {
-+          event.stopPropagation()
-+          cancel()
-+        }
-+      }}
-+    >
-+      <div className="flex items-center bg-theme-base rounded text-accent-text font-mono">
-+        <span className="pl-2 py-1 text-theme-text-disabled select-none">
-+          {listenAddress === '0.0.0.0' ? '0.0.0.0' : 'localhost'}:
-+        </span>
-+        <input
-+          type="number"
-+          autoFocus
-+          min={1}
-+          max={65535}
-+          inputMode="numeric"
-+          aria-label="Local port"
-+          value={value}
-+          onChange={(e) => {
-+            // Any keystroke is a deliberate user action — keep the panel open.
-+            onInteraction()
-+            setValue(e.target.value)
-+          }}
-+          onKeyDown={(e) => {
-+            if (e.key === 'Enter') {
-+              e.preventDefault()
-+              apply()
-+            }
-+          }}
-+          className="w-16 bg-transparent border-none px-0 pr-2 py-1 text-accent-text font-mono text-xs outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-+        />
-+      </div>
-+      <Tooltip content="Apply (Enter)" delay={300} position="bottom">
-+      <button
-+        type="button"
-+        aria-label="Apply local port"
-+        onMouseDown={(e) => e.preventDefault()}
-+        onClick={() => apply()}
-+        className="p-1 rounded text-green-400 hover:bg-theme-hover"
-+      >
-+        <Check className="w-3.5 h-3.5" />
-+      </button>
-+      </Tooltip>
-+      <Tooltip content="Cancel (Esc)" delay={300} position="bottom">
-+      <button
-+        type="button"
-+        aria-label="Cancel local port edit"
-+        onMouseDown={(e) => e.preventDefault()}
-+        onClick={cancel}
-+        className="p-1 rounded text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-hover"
-+      >
-+        <X className="w-3.5 h-3.5" />
-+      </button>
-+      </Tooltip>
-+    </div>
-+  )
-+}
++    const unreadableTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: false })
++    expect(unreadableTip).toContain('subscriber Cluster is not visible')
++    expect(unreadableTip).not.toContain('not found')
++
++    const missingTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: true })
++    expect(missingTip).toContain("not found in subscriber's spec.externalClusters")
++  })
+ })
 ```
 
-**File**: `web/src/components/portforward/PortForwardManager.tsx` (modified, +16/-43)
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.tsx` (modified, +41/-6)
 ```diff
-@@ -34,6 +34,7 @@ import { apiUrl } from '../../api/config'
- import { apiFetch, useCapabilities } from '../../api/client'
- import { pluralize } from '@skyhook-io/k8s-ui'
- import { Collapse } from '@skyhook-io/k8s-ui/components/ui/Collapse'
-+import { LocalPortEditor } from './LocalPortEditor'
+@@ -4,6 +4,7 @@ import { CNPG_GROUP } from '../resources/resource-utils-cnpg'
+ import { type Fact } from '../facts'
+ import { cnpgLogicalLocation, type CNPGLogicalPath } from './logicalReplication'
+ import { type NavigateToRef, RefLink } from '../ui/RefLink'
++import { Tooltip } from '../ui/Tooltip'
+ import { toneTextClass } from '../ui/status-tone'
+ import { FactGrid, FactRow, FactSource, FactValue } from '../facts'
  
- // --- Types -------------------------------------------------------------------
+@@ -104,9 +105,25 @@ export function CNPGLogicalPathView({
+             <span className="text-theme-text-secondary">Outside Radar's view: {publisher.reason}</span>
+           )}
+           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
+-            {path.externalCluster.name
+-              ? `From the subscriber's spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`
+-              : "The subscriber's spec.externalClusterName is not set, so no external cluster names the host"}
++            {path.externalCluster.name && path.externalCluster.declared ? (
++              <Tooltip content={`Subscriber spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`}>
++                <span>From external cluster {path.externalCluster.name}</span>
++              </Tooltip>
++            ) : path.externalCluster.name ? (
++              <Tooltip
++                content={
++                  path.externalCluster.subscriberVisible
++                    ? `From the Subscription's spec.externalClusterName; not found in subscriber's spec.externalClusters`
++                    : `From the Subscription's spec.externalClusterName; subscriber Cluster is not visible so this reference could not be checked`
++                }
++              >
++                <span>Subscription references {path.externalCluster.name}</span>
++              </Tooltip>
++            ) : (
++              <Tooltip content="Subscription spec.externalClusterName is not set">
++                <span>The Subscription does not name an external cluster</span>
++              </Tooltip>
++            )}
+           </div>
+         </FactRow>
+         <FactRow label="Publication object">
+@@ -126,11 +143,27 @@ export function CNPGLogicalPathView({
+         </FactRow>
+         <FactRow label="Slot">
+           <FactValue fact={slotFact} />
+-          <FactSource fact={slotFact} />
++          {slotFact.detail ? (
++            <div>
++              <Tooltip content={slotFact.detail}>
++                <FactSource fact={slotFact} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={slotFact} />
++          )}
+         </FactRow>
+         <FactRow label="Survives failover">
+           <FactValue fact={path.failover} />
+-          <FactSource fact={path.failover} />
++          {path.failover.detail ? (
++            <div>
++              <Tooltip content={path.failover.detail}>
++                <FactSource fact={path.failover} />
++              </Tooltip>
++            </div>
++          ) : (
++            <FactSource fact={path.failover} />
++          )}
+         </FactRow>
+         <FactRow label="Subscription status">
+           {s.applied === false ? (
+@@ -141,7 +174,9 @@ export function CNPGLogicalPathView({
+             <span className="text-theme-text-tertiary">Pending</span>
+           )}
+           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
+-            Subscription status. Apply errors and lag are not reported: CloudNativePG's default exporter has no pg_stat_subscription query.
++            <Tooltip content="CloudNativePG's default exporter does not query pg_stat_subscription">
++              <span>Apply errors and replication lag are not reported</span>
++            </Tooltip>
+           </div>
+         </FactRow>
+       </FactGrid>
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/CNPGObjectSummary.test.tsx` (modified, +4/-1)
+```diff
+@@ -328,7 +328,10 @@ describe('logical replication summaries', () => {
+     expect(t).toContain('orders_pub')
+     expect(t).toContain('Slot orders_sub: not read')
+     expect(t).toContain('Lost on failover')
+-    expect(t).toContain('no pg_stat_subscription query')
++    expect(t).toContain('Declared config')
++    expect(t).toContain('Apply errors and replication lag are not reported')
++    expect(t).not.toContain('spec.replicationSlots.highAvailability')
++    expect(t).not.toContain('pg_stat_subscription')
+   })
  
-@@ -397,7 +398,6 @@ export function PortForwardPanel() {
+   it('never says no Publication declares it when Publications are unreadable', () => {
+```
+
+**File**: `packages/k8s-ui/src/components/cnpg/ha.test.ts` (modified, +31/-14)
+```diff
+@@ -147,25 +147,42 @@ describe('cnpgPDBFact', () => {
+   it('keeps the plain budget line when Radar did not classify the primary budget', () => {
+     expect(fact(primary())).toEqual({ text: 'primary: 0 disruptions allowed (1/1 healthy)', tone: 'neutral', source: 'PodDisruptionBudget status' })
+   })
+-  it('explains the expected primary budget without promising a switchover', () => {
+-    const f = fact(primary({ protection: 'expected' }))
++  it('keeps the expected primary budget concise inline and puts switchover caveat on hover', () => {
++    const f = cnpgPDBFact({
++      state: 'ok',
++      enabled: true,
++      items: [
++        primary({ protection: 'expected' }),
++        { name: 'pg', role: 'replicas', expectedPods: 2, currentHealthy: 2, desiredHealthy: 1, disruptionsAllowed: 1, observed: true },
++      ],
++    })
+     expect(f.tone).toBe('neutral')
+-    expect(f.text).toBe(
+-      "primary: 0 disruptions allowed (1/1 healthy) — expected. CloudNativePG holds the primary in place; when its node is cordoned or drained, the operator first tries to switch over to a ready standby on a schedulable node. Radar can't see replication state, so it can't confirm that a switchover will succeed.",
+-    )
++    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · expected) · standbys: 1 disruption allowed (2/2 healthy)')
++    expect(f.detail).toContain('tries to switch over to a ready standby on a schedulable node')
++    expect(f.detail).toContain("Check replication lag before draining; Radar can't confirm the switchover will succeed.")
+   })
+-  it('names the single-instance drain wait and the downtime of a maintenance window', () => {
++  it('keeps single-instance drain wait and downtime inline and puts maintenance-window steps on hover', () => {
+     const f = fact(primary({ protection: 'singleInstance' }))
+     expect(f.tone).toBe('neutral')
+-    expect(f.text).toBe(
+-      "primary: 0 disruptions allowed (1/1 healthy) — a drain of this instance's node waits: there is no standby. For planned maintenance use spec.nodeMaintenanceWindow with reusePVC: true and expect downtime until the node returns.",
+-    )
++    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · no standby; drains wait, maintenance means downtime)')
+     expect(f.text).not.toContain('enablePDB')
+-  })
+-  it('says why an HA primary budget is not in its idle state', () => {
+-    const f = fact(primary({ protection: 'blocking', protectionReason: "a standby shares the primary's node" }))
+-    expect(f.tone).toBe('degraded')
+-    expect(f.text).toBe("primary: 0 disruptions allowed (1/1 healthy) — not the normal idle state (a standby shares the primary's node); a drain of the primary's node may stall.")
++    expect(f.text).not.toContain('nodeMaintenanceWindow')
++    expect(f.detail).toContain('nodeMaintenanceWindow')
++    expect(f.detail).toContain('reusePVC: true')
++  })
++  it('says concisely why an HA primary budget may stall drains and adds blocking guidance that holds for every reason', () => {
++    for (const reason of [
++      "the primary's node is cordoned, draining or not ready",
++      'reconciliation is disabled on this Cluster',
++      'no CloudNativePG operator instance is leading: its leader Lease has expired',
++      'another PodDisruptionBudget selects the primary',
++      "a standby shares the primary's node",
++    ]) {
++      const f = fact(primary({ protection: 'blocking', protectionReason: reason }))
++      expect(f.tone).toBe('degraded')
++      expect(f.text).toBe(`primary: 0 disruptions allowed (1/1 healthy · drain may stall: ${reason})`)
++      expect(f.detail).toBe("A drain of the primary's node may wait while this holds. Address the reason shown; if the node is already cordoned for a drain, leave it cordoned and check for a ready standby on another schedulable node. Relaxing this budget by hand doesn't fix it.")
++    }
+   })
+   it('summarises a blocking primary budget as a drain risk, not a missing budget', () => {
+     const summary = cnpgHASummary(ha({ pdbs: { state: 'ok', enabled: true, items: [primary({ protection: 'blocking', protectionReason: 'x' })] }, operatorLease: { state: 'ok' } }), [] as never)
+```
+
+---
+
+### Incident Patch 2: `28c4ce3d` (2026-12-29)
+**Commit Message**: fix(ux): tighten node removal banners and dialog caveats, fix GPU tooltip, and remove word-count budgets (#3565)
+
+## Summary
+Improves scannability and progressive disclosure across core Kubernetes
+node banners, drain/delete confirmation dialogs, and a broken NVIDIA GPU
+Operator column tooltip — while updating `DESIGN.md` and `CLAUDE.md` so
+operator-copy guidance optimizes for clarity and per-surface UX instead
+of rigid word counts.
+
+## What changed
+- **Node drawer banners
+(`packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx`):**
+- Flattened the nested `<AlertBanner>` inside the active node-removal
+banner into a theme-token (`bg-theme-surface`) inset warning block with
+an `AlertTriangle` icon, blocker count, and bounded height (`max-h-32
+overflow-y-auto`), placed above the scrolling pod list so PDB blockers
+appear immediately.
+- Moved drain-estimate methodology and Karpenter / Cluster Autoscaler
+annotation caveats into a collapsed `<Disclosure>` below the pod list.
+- Tightened HyperPod replacement/reboot, cordoned-node, and
+drain-condition banner copy while preserving local-volume destruction,
+drain, interruption, and NVSentinel recovery nuances.
+- **Drain & force-d
+
+**File**: `CLAUDE.md` (modified, +3/-3)
+```diff
+@@ -13,10 +13,10 @@ Radar is a modern Kubernetes visibility tool — local-first, no account require
  
-   const [copiedId, setCopiedId] = useState<string | null>(null)
-   const [editingPortId, setEditingPortId] = useState<string | null>(null)
--  const [editPortValue, setEditPortValue] = useState('')
-   const [changingPortId, setChangingPortId] = useState<string | null>(null)
-   const [togglingId, setTogglingId] = useState<string | null>(null)
-   // Per-session stop tracking — allows stopping multiple forwards simultaneously
-@@ -819,47 +819,21 @@ export function PortForwardPanel() {
-                   <div className="pt-0.5 flex items-center justify-between gap-2">
-                     <div className="flex items-center gap-1.5 min-w-0">
-                       {editingPortId === session.id ? (
--                          <div className="flex items-center text-xs bg-theme-base rounded text-accent-text font-mono">
--                            <span className="pl-2 py-1 text-theme-text-disabled select-none">
--                              {session.listenAddress === '0.0.0.0' ? '0.0.0.0' : 'localhost'}:
--                            </span>
--                            <input
--                              type="number"
--                              autoFocus
--                              min={1}
--                              max={65535}
--                              value={editPortValue}
--                              onChange={(e) => {
--                                // Any keystroke is a deliberate user action — keep the panel open.
--                                commitInteraction()
--                                setEditPortValue(e.target.value)
--                              }}
--                              onKeyDown={(e) => {
--                                if (e.key === 'Enter') {
--                                  const val = Number(editPortValue)
--                                  if (
--                                    isNaN(val) ||
--                                    val < 1 ||
--                                    val > 65535 ||
--                                    !Number.isInteger(val)
--                                  ) {
--                                    commitInteraction()
--                                    showError(
--                                      'Invalid port',
--                                      'Port must be a number between 1 and 65535'
--                                    )
--                                    return
--                                  }
--                                  changeLocalPort(session, val)
--                                } else if (e.key === 'Escape') {
--                                  commitInteraction()
--                                  setEditingPortId(null)
--                                }
--                              }}
--                              onBlur={() => setEditingPortId(null)}
--                              className="w-16 bg-transparent border-none pr-2 py-1 text-accent-text font-mono text-xs outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
--                            />
--                          </div>
-+                          <LocalPortEditor
-+                            key={session.id}
-+                            listenAddress={session.listenAddress}
-+                            initialPort={session.localPort}
-+                            onInteraction={commitInteraction}
-+                            onInvalid={() => {
-+                              commitInteraction()
-+                              showError(
-+                                'Invalid port',
-+                                'Port must be a number between 1 and 65535'
-+                              )
-+                            }}
-+                            onApply={(port) => changeLocalPort(session, port)}
-+                            onCancel={() => setEditingPortId(null)}
-+                          />
-                         ) : (
-                           <>
-                           <Tooltip content="Click to change local port" delay={300} position="bottom" disabled={!isPanelOpen}>
-@@ -874,7 +848,6 @@ export function PortForwardPanel() {
-                               if (changingPortId || togglingId) return
-                               commitInteraction()
-                               setEditingPortId(session.id)
--                              setEditPortValue(String(session.localPort))
-                             }}
-                           >
-                             {changingPortId === session.id && (
+ ## Operator UX and copy — prefer usable design over "technically exhaustive"
+ 
+-- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Shorter copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
+-- **Two-tier progressive disclosure.** Primary banners, dialogs, issue rows, and control/table-header tooltips (≤ 15 words) state the operator truth in 1–2 plain-English sentences plus the next step. Caveats, methodology, and upstream version quirks go in an `(i)` tooltip (≤ ~40 words) or a collapsed `<Disclosure>` — never inline in primary copy.
++- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Optimize for clarity and the best UX for each surface — not a rigid word count. Concise copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
++- **Progressive disclosure over inline bloat.** Keep always-visible primary surfaces (banners, dialogs, issue rows) scannable so operators immediately see what happened and what to do next. Move secondary caveats, methodology notes, and upstream version quirks into hover/`(i)` tooltips or a collapsed `<Disclosure>` — and don't strip helpful operational gotchas out of on-demand tooltips just to shorten them.
+ - **Keep browser copy human — split UI from MCP/agent copy.** Never leak MCP tool names (`manage_workload`, `dry_run=false`), raw HTTP routes, `"the caller"`, client-go internals (`informer scope`, `cache scope`, `observedGeneration`), or Radar-internal enum codes (`AutoSyncBlockedEmpty`, `lower_bound`) into primary UI copy. Standard Kubernetes-native reasons, kinds, and conditions (`CrashLoopBackOff`, `ImagePullBackOff`, `OOMKilled`) stay as-is.
+-- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it concisely, use progressive disclosure, or split UI vs MCP copy. Full copy budgets and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
++- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it clearly, use progressive disclosure, or split UI vs MCP copy. Full guidance and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
+ 
+ ## Release and publishing authorization
+ 
+```
+
+**File**: `DESIGN.md` (modified, +14/-14)
+```diff
+@@ -221,26 +221,26 @@ Resource tables size their columns from the data (rules in `packages/k8s-ui/src/
+ 
+ Keep unavailable values visible and name why they could not be read; never substitute zero, “none” or a healthy tone. Partial totals are bounds (`CertaintyGlyph`), not exact counts. Recorded declarations and observed state need distinct source labels. Use `FactValue` with `FactSource` for values and their provenance, and `worseTone` when combining health readings so an unread part cannot produce a healthy result. Workspace problem presentation maps issue severity to the canonical health tones; it does not classify evidence or authorize reads.
+ 
+-**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a 50-word epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
++**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a multi-sentence epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
+ 
+ ### Operator Copy and Progressive Disclosure
+ 
+ **Prefer good UI/UX/design over "technically correct but less usable."** Operators scan Radar during incidents — walls of reviewer-defensive caveats, raw Kubernetes plumbing, and upstream version changelogs bury the signal and make the screen harder to act on.
+ 
+-**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it concisely and accurately.
++**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it clearly and accurately.
+ 
+-**Two-tier rule:**
+-- **Tier 1 (always visible):** 1–2 plain-English sentences answering *what happened* and *what to do next*, plus concise control and table-header tooltips (≤ 15 words).
+-- **Tier 2 (on demand — `(i)` info tooltip ≤ ~40 words, or `<Disclosure>` for anything longer):** rare edge cases, upstream version quirks (`before 2.11`, `2.18/2.19`), methodology notes, and raw API field paths.
++**Clarity and UX per surface — not word counts:** Do not enforce arbitrary word or sentence limits. Optimize each surface for how an operator actually reads it:
++- **Always-visible primary surfaces** (banners, dialogs, issue rows, property cells) should stay scannable so an operator immediately sees *what happened* and *what to do next*.
++- **On-demand surfaces** (hover tooltips, `(i)` info tooltips, collapsed `<Disclosure>` sections) hold secondary caveats, methodology notes, upstream version quirks (`before 2.11`, `2.18/2.19`), and raw API field paths. Because hover tooltips are already hidden until requested, keep genuinely useful operational gotchas in them instead of shaving them down to hit a length target.
+ 
+-**Copy budgets (rules of thumb):**
+-| Surface | Target | Anti-pattern to avoid |
++**Surface guidance:**
++| Surface | Good UX | Anti-pattern to avoid |
+ |---|---|---|
+-| Control / table-header tooltip (Tier 1) | **≤ 15 words** | 45-word mini release notes or `"X does not establish / prove / guarantee Y"` legalisms |
+-| `(i)` info tooltip (Tier 2) | **≤ ~40 words** | Multi-paragraph essays inside a tooltip (move anything longer into `<Disclosure>`) |
+-| Property cell / badge | **Short value (≤ 6 words)** | Multi-sentence paragraphs inside a key-value cell; contradictory pairs like `Missing` + `Found by Radar` |
+-| `<AlertBanner>` / issue row | **1–2 sentences (≤ 35 words)** | Nesting an `AlertBanner` inside an `AlertBanner`; stacking >2 banners above content (consolidate secondary coverage notes into one strip) |
+-| Confirmation modal warning | **1 short risk block** (keep all destructive/data-loss risks) | Stacking multiple amber alert boxes covering >40% of the modal, or printing upstream version matrices inline |
++| Table-header / control tooltip | Clearly state what the value means plus any non-obvious operational gotcha | Multi-sentence release notes, `"X does not establish / prove / guarantee Y"` legalisms, or deleting useful gotchas just to shorten the string |
++| `(i)` info tooltip vs `<Disclosure>` | Use `(i)` for concise on-demand context; use `<Disclosure>` for multi-part explanations, command snippets, or deeper caveats | Multi-paragraph essays crammed into a hover tooltip |
++| Property cell / badge | Scannable value or status label | Multi-sentence paragraphs inside a k
+```
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
+```diff
+@@ -1218,7 +1218,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+   nvidiaclusterpolicies: [
+     { key: 'name', label: 'Name' },
+     { key: 'status', label: 'Status', width: 'w-28' },
+-    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'Enabled GPU Operator components" with "GPU Operator components enabled in spec — not whether they are running' },
++    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'GPU Operator components enabled in spec — not whether they are running' },
+     { key: 'mig', label: 'MIG', width: 'w-24', tooltip: 'Multi-Instance GPU exposure: single advertises uniform partitions as nvidia.com/gpu; mixed advertises separate partition profiles; none disables MIG-aware exposure' },
+     { key: 'age', label: 'Age', width: 'w-24' },
+   ],
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx` (modified, +34/-16)
+```diff
+@@ -1,6 +1,7 @@
+-import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge } from 'lucide-react'
++import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge, AlertTriangle } from 'lucide-react'
+ import { clsx } from 'clsx'
+ import { Section, PropertyList, Property, ConditionsSection, AlertBanner } from '../../ui/drawer-components'
++import { Disclosure } from '../../ui/Disclosure'
+ import { Badge } from '../../ui/Badge'
+ import { CertaintyGlyph, type Certainty } from '../../facts/certainty'
+ import { MetricsChart } from '../../ui/MetricsChart'
+@@ -924,8 +925,8 @@ export function NodeRenderer({
+           variant={lifecycle.level === 'unhealthy' ? 'error' : 'warning'}
+           title={lifecycle.label}
+           message={lifecycle.pending === 'replacement'
+-            ? 'This node is labeled for replacement by SageMaker HyperPod, after a failed health check or by hand. HyperPod replaces it only when automatic node recovery is on, and replacing it destroys its local volumes. AWS does not document moving running Pods off first, so drain the node if they need to stop cleanly.'
+-            : 'This node is labeled for a reboot by SageMaker HyperPod, after a failed health check or by hand. HyperPod reboots it only when automatic node recovery is on. The node comes back afterwards, but Pods running here are interrupted.'}
++            ? 'Marked for SageMaker HyperPod replacement (runs only when automatic node recovery is enabled). Replacement destroys its local volumes and may not evict pods first—drain the node to stop workloads cleanly.'
++            : 'Marked for a SageMaker HyperPod reboot (runs only when automatic node recovery is enabled). The node comes back afterwards, but running pods will be interrupted.'}
+         />
+       )}
+ 
+@@ -934,8 +935,8 @@ export function NodeRenderer({
+           variant={lifecycle.level === 'unhealthy' ? 'error' : lifecycle.level === 'degraded' ? 'warning' : 'info'}
+           title={lifecycle.delayed ? `${lifecycle.label} — taking longer than expected` : lifecycle.label}
+           message={lifecycle.delayed
+-            ? 'Check remaining pods, disruption budgets and controller events. Do not uncordon during removal.'
+-            : 'This node is marked for removal. New pods are kept off it while the controller prepares or completes removal.'}
++            ? 'Check remaining pods, disruption budgets, and controller events. Do not uncordon during removal.'
++            : 'This node is being removed.'}
+         >
+           <div className="mt-2 space-y-2 text-xs">
+             <p>{lifecycle.startedAt !== undefined ? `Marked for removal ${formatRelativeAgeTime(new Date(lifecycle.startedAt).toISOString())}.` : 'Removal start time is not reported.'}</p>
+@@ -944,9 +945,21 @@ export function NodeRenderer({
+             {!removalPlanLoading && !removalPlanError && !currentPlan && <p>Pod and disruption-budget checks are not available from this host.</p>}
+             {currentPlan && (
+               <>
+-                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static or completed).</p>
+-                <p className="text-theme-text-secondary">Checked {formatRelativeAgeTime(currentPlan.generatedAt)}. This is a snapshot, not an eviction history. Disruption-budget checks estimate what the Eviction API would allow now.</p>
+-                <p className="text-theme-text-secondary">Removal controllers can also hold pods marked karpenter.sh/do-not-disrupt or cluster-autoscaler.kubernetes.io/safe-to-evict=false. Those policies are not evaluated by this drain estimate.</p>
++                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static, or completed).</p>
++                {!currentPlan.pdbsEvaluated && <p>Disruption-budget checks are incomplete: {currentPlan.pdbError}</p>}
++                {possibleBlockers.length > 0 && (
++                  <div className="rounded border border-amber-500/30 bg-theme-surface px-2.5 py-2 space-y-1">
++                    <p className="flex items-center gap-1.5 font-medium text-warning-text">
++                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
++                      Disruption budgets may block removal of {pluralize(possibleBlockers.length, 'pod')}
++                    </p>
++                    <ul className="max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-theme-text-secondary">
++                      {possibleBlockers.map(pod => (
++                        <li key={`${pod.namespace}/${pod.name}`}>{pod.namespace}/{pod.name}: {pod.reason}</li>
++                      ))}
++                    </ul>
++                  </div>
++                )}
+    
+```
+
+**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +1/-3)
+```diff
+@@ -95,9 +95,7 @@ const OUTCOME_LABEL: Record<DrainOutcome, string> = {
+ }
+ 
+ const ESTIMATE_CAVEAT =
+-  'An estimate, not a guarantee: the drain re-lists live state when it runs, and pods, budgets and permissions can change until then. ' +
+-  'Drain normally waits up to 2 minutes for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
+-  'Older Radar versions may return before pods are deleted. A pod covered by more than one budget is refused outright.'
++  'Live state is re-checked when draining starts. Drain waits up to 2 minutes, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright. Older Radar agents may return before pods finish deleting.'
+ 
+ interface DrainPlanContentProps {
+   nodeName: string
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.test.tsx` (modified, +1/-1)
+```diff
+@@ -114,7 +114,7 @@ describe('Deletion preview states', () => {
+   expect(document.body.textContent).not.toContain('Garbage collection is expected')
+   await act(async () => (document.querySelector('input[type="checkbox"]') as HTMLInputElement).click())
+   expect(document.body.textContent).not.toContain('dependents are orphaned')
+-  expect(document.body.textContent).toContain('Force delete removes the orphan finalizer')
++  expect(document.body.textContent).toContain('Force delete overrides the orphan policy')
+   expect(document.body.textContent).toContain('Garbage collection is expected')
+  })
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.tsx` (modified, +4/-4)
+```diff
+@@ -131,7 +131,7 @@ export function ForceDeleteConfirmDialog({
+             <CascadeDependentsList
+               dependents={cascadeDependents}
+               title={`Garbage collection is expected to delete ${pluralize(cascadeDependents.length, 'dependent resource')}`}
+-              note="Kubernetes deletes these through their owner references. Finalizers may delay deletion. This is an observation of the current cache, not a guarantee of completion."
++              note="Kubernetes deletes these via owner references. Based on current cluster state; finalizers may delay deletion."
+             />
+           ) : (
+             <CascadeDependentsList
+@@ -167,10 +167,10 @@ export function ForceDeleteConfirmDialog({
+         )}
+ 
+         {!cascadeLoading && !cascadePreviewFailed && orphaning && <p className="text-xs text-theme-text-secondary">Keeping the pending orphan policy: owner-reference dependents are orphaned. Controller cleanup may still delete resources.</p>}
+-        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete removes the orphan finalizer and uses Background propagation. Owner-reference dependents may now be garbage collected.</p>}
+-        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources Radar observes and you can read are listed.</p>}
++        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete overrides the orphan policy, so Kubernetes may also delete owned dependent resources.</p>}
++        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources you can view are listed; others may also be deleted.</p>}
+         {!cascadeLoading && cascadePreviewFailed && <AlertBanner variant="warning" title="Deletion preview unavailable" message="Additional resources may be deleted." className="mb-0" />}
+-        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not enumerated: {item}.</p>)}
++        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not listed: {item}.</p>)}
+         <CrossplaneDeleteNotice resources={[resourceData]} force={forceDelete} />
+         <VolumeAttachmentDeleteNotice resources={[resourceData]} force={forceDelete} />
+ 
+```
+
+**File**: `web/src/components/gpus/GPUDeviceRowActions.tsx` (modified, +1/-4)
+```diff
+@@ -245,10 +245,7 @@ export function GPUDeviceRowActions({ row, nodeReadOnly, onStart }: { row: GPUDe
+ }
+ 
+ const REVIEWED_DRAIN_CAVEAT =
+-  'An estimate, not a guarantee: pods, budgets and permissions can change before the drain runs. ' +
+-  'The drain evicts only the pods in this plan (plus any already terminating) and evicts none if other pods it would evict have arrived on the node since. ' +
+-  'It waits up to 45 seconds for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
+-  'A pod covered by more than one budget is refused outright.'
++  'Evicts only pods in this plan; if other evictable pods have arrived when draining starts, none are evicted (the node may remain cordoned). Waits up to 45 seconds, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright.'
+ 
+ const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+ 
+```
+
+---
+
+### Incident Patch 3: `b73d5099` (2026-12-29)
+**Commit Message**: fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (#3576)
+
+## Summary
+Removes remaining browser-facing internal jargon leaks (Karpenter cache
+internals, Reachability informer sync wording, MCP `exec_pod` caller
+phrasing) and improves GitOps incident scannability across both the
+GitOps detail page and Cluster Issues.
+
+## What changed
+- **Browser-facing internal copy leaks:**
+- `internal/issues/source_karpenter.go`: replaced `"but the
+authoritative cache contains no such object"` with `"which was not found
+in the cluster"`.
+- `internal/trace/trace.go`: replaced `"cache syncing - initial informer
+sync has not completed yet"` with `"Service data is not available yet —
+if this persists, check Radar's access to Services"` (covering both
+initial sync and disabled/denied Service collection).
+- `web/src/components/home/mcpToolCatalog.ts`: replaced `"as the
+caller"` on `exec_pod` with `"run one command inside a container
+(requires Kubernetes pod exec permission)"` while keeping secrets,
+read-only, and `--disable-exec` caveats intact.
+- **Humanized GitOps issue labels
+(`packages/k8s-ui/src/utils/issue-reason-labels.ts`,
+`GitOpsInsightViews.tsx`, `IssuesView.tsx`):**
+- 
+
+**File**: `docs/gitops.md` (modified, +3/-3)
+```diff
+@@ -59,7 +59,7 @@ Open **GitOps** in the sidebar to see Argo CD, Flux and Sveltos in one table or
+ - **Default sort**: smart-tiered by urgency — Failed > Terminating > Degraded > Missing > OutOfSync > Suspended > Progressing > Synced
+ - **Live updates**: rows follow changes to Applications, ApplicationSets, Kustomizations, HelmReleases, Flux sources, Sveltos profiles, ClusterSummaries and SveltosClusters within about 15 seconds through the live event stream. The totals behind the empty state refresh when a GitOps object is added or deleted. A 2-minute poll is the fallback. Some spec-only edits, such as a change to a Kustomization's `interval`, produce no live event and wait for the poll
+ 
+-**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux runs HelmReleases, the card notes their inventory: below 2.8 helm-controller records none; from 2.8 it records one at each install or upgrade, so a release installed earlier and not upgraded since has none. Either way Radar attributes such a release's resources by Flux labels and shows "Tracked by". The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
++**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux below 2.8 runs HelmReleases, the card adds a brief note that Flux does not record HelmRelease inventories and that Radar maps HelmRelease resources from Flux labels; on Flux 2.8+ (or unknown versions) the note is omitted. The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
+ 
+ The **Activity** column and cards name the event beside its age: a Flux apply (**Applied** when it succeeded, **Apply attempt** when it did not), a Helm deployment, an Argo sync attempt or deployment, or a status change. When Flux apply or deployment timing is unavailable, they show the latest recorded condition transition as **Status changed**. If neither event date is available, they show the resource's creation date with a **Created** label. An old deployment date does not make a healthy application stale.
+ 
+@@ -145,9 +145,9 @@ The Issues band at the top of the detail page surfaces eight classes of problems
+ - **Per-resource health** — Degraded / Missing children get a critical Issue each, deduped against any operation failure that already named the same resource (no triplicate rendering). See [Per-resource health](#per-resource-health) for where that health comes from
+ - **Pending deletion** (lifecycle) — see [Lifecycle awareness](#lifecycle-awareness) below
+ 
+-**Blocked empty auto-sync** — when an OutOfSync Application reports "auto-sync will wipe out all resources", the render includes none of the resources the Application manages, and Argo refuses the auto-sync. Radar explains the guard rather than suggesting a 
+```
+
+**File**: `internal/issues/gitops_conditions_integration_test.go` (modified, +2/-2)
+```diff
+@@ -89,7 +89,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
+ 				if err != nil || !strings.Contains(string(wire), `"action_primary":`) || !strings.Contains(string(wire), `"action_secondary":`) || !strings.Contains(string(wire), "syncPolicy.automated.allowEmpty: true") {
+ 					t.Fatalf("API/MCP response must include all guidance: %s, %v", wire, err)
+ 				}
+-				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "A sync with Prune enabled") || row.RemediationKind != "" {
++				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "a sync with Prune enabled could delete all of them") || row.RemediationKind != "" {
+ 					t.Fatalf("lost safe blocked-auto-sync diagnosis: %+v", row)
+ 				}
+ 			case "SharedResourceWarning", "OrphanedResourceWarning":
+@@ -117,7 +117,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
+ 		t.Fatalf("detail must retain one condition row each, got %+v", detail.Issues)
+ 	}
+ 	for _, issue := range detail.Issues {
+-		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 12 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
++		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 7 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
+ 			t.Fatalf("detail insights lost ordered move guidance: %+v", issue)
+ 		}
+ 		if issue.Reason == "RepeatedResourceWarning" && issue.Severity != insights.SeverityInfo {
+```
+
+**File**: `internal/issues/source_karpenter.go` (modified, +1/-1)
+```diff
+@@ -424,7 +424,7 @@ func CanReadIssueRelatedRefs(issue Issue, canRead func(Ref) bool) bool {
+ 
+ func karpenterMissingNodeClassIssue(pool *unstructured.Unstructured, ref karpenter.NodeClassRef, reason string) Issue {
+ 	message := fmt.Sprintf("Referenced %s %q was not found.", ref.Kind, ref.Name)
+-	cause := fmt.Sprintf("The NodePool references %s %q, but the authoritative cache contains no such object.", ref.Kind, ref.Name)
++	cause := fmt.Sprintf("The NodePool references %s %q, which was not found in the cluster.", ref.Kind, ref.Name)
+ 	action := fmt.Sprintf("Create the referenced %s or update spec.template.spec.nodeClassRef to an existing object.", ref.Kind)
+ 	if reason == ReasonKarpenterNodeClassKindNotInstalled {
+ 		message = fmt.Sprintf("Referenced NodeClass API %s/%s is not installed.", ref.Group, ref.Kind)
+```
+
+**File**: `internal/issues/source_karpenter_test.go` (modified, +4/-0)
+```diff
+@@ -2,6 +2,7 @@ package issues
+ 
+ import (
+ 	"reflect"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+@@ -179,6 +180,9 @@ func TestComposeKarpenterMissingNodeClassRequiresAuthoritativeCoverage(t *testin
+ 	if byName["missing-object"].Reason != ReasonKarpenterNodeClassNotFound {
+ 		t.Errorf("missing-object issue = %+v", byName["missing-object"])
+ 	}
++	if !strings.Contains(byName["missing-object"].Cause, "which was not found in the cluster.") || strings.Contains(byName["missing-object"].Cause, "authoritative cache") {
++		t.Errorf("missing-object cause = %q, want plain-English missing-in-cluster wording", byName["missing-object"].Cause)
++	}
+ 	if !byName["missing-object"].FirstSeen.IsZero() || !byName["missing-object"].OnsetUnknown || byName["missing-object"].IssueTiming != "" || byName["missing-object"].IssueTimingBasis != "" {
+ 		t.Errorf("missing-object fabricated age evidence: firstSeen:%s timing:%q/%q", byName["missing-object"].FirstSeen, byName["missing-object"].IssueTiming, byName["missing-object"].IssueTimingBasis)
+ 	}
+```
+
+**File**: `internal/k8s/detect_gitops_test.go` (modified, +5/-5)
+```diff
+@@ -1066,10 +1066,10 @@ func TestDetectArgoAppProblems_EmptyAutoSyncCondition(t *testing.T) {
+ 				t.Errorf("lost condition evidence: %+v", d)
+ 			}
+ 			// Issue lists truncate the message; the revision SHA must not lead it.
+-			if !strings.HasPrefix(d.Message, "Auto-sync blocked: the render includes none of the managed resources") {
++			if !strings.HasPrefix(d.Message, "Auto-sync blocked to prevent deleting managed resources") {
+ 				t.Errorf("message must lead with the meaning: %q", d.Message)
+ 			}
+-			if !strings.Contains(d.Cause, "the render includes none of the resources this Application manages") || !strings.Contains(d.Action, "A sync with Prune enabled") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
++			if !strings.Contains(d.Cause, "reported render included none of this Application's managed resources") || !strings.Contains(d.Action, "a sync with Prune enabled could delete all of them") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
+ 				t.Errorf("missing safe, specific advice: %+v", d)
+ 			}
+ 			if d.RemediationKind != "" || d.RemediationTarget != "" {
+@@ -1244,7 +1244,7 @@ func TestDetectArgoAppProblems_ManualDriftAdviceRespectsSyncHazards(t *testing.T
+ 		{"shared resources", "also tracked by Application payments", func(app *unstructured.Unstructured) {
+ 			_ = unstructured.SetNestedSlice(app.Object, []any{map[string]any{"type": "SharedResourceWarning", "message": "Deployment/web is part of applications argocd/billing and payments"}}, "status", "conditions")
+ 		}},
+-		{"empty render", "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options.", func(app *unstructured.Unstructured) {
++		{"empty render", "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation.", func(app *unstructured.Unstructured) {
+ 			_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
+ 		}},
+ 	} {
+@@ -1318,7 +1318,7 @@ func TestDetectArgoAppProblems_SyncHazardDisarmsRetryAdvice(t *testing.T) {
+ 		want            string
+ 	}{
+ 		{"failed namespace sync, then an empty render", `namespaces "demo" not found`, true,
+-			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."},
++			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."},
+ 		{"failed namespace sync with shared resources", `namespaces "demo" not found`, false, []any{shared}, "also tracked by Application payments"},
+ 		{"failed-attempt condition carrying the namespace fix, shared", "", false,
+ 			[]any{map[string]any{"type": "SyncError", "message": `Failed sync attempt to x: namespaces "demo" not found`}, shared}, "also tracked by Application payments"},
+@@ -1371,7 +1371,7 @@ func TestDetectArgoAppProblems_EmptyGuardWithFailedComparisonKeepsHazardInAction
+ 	_ = unstructured.SetNestedField(app.Object, true, "spec", "syncPolicy", "automated", "prune")
+ 	_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
+ 	d, ok := findDetectionReason(detectArgoAppProblems([]*unstructured.Unstructured{app}, nil, time.Now()), "AutoSyncBlockedEmpty")
+-	if !ok || !strings.Contains(d.Hazard, "latest comparison reported an error") || !strings.Contains(d.Action, d.Hazard) {
++	if !ok || !strings.Contains(d.Hazard, "latest comparison may be incomplete") || !strings.Contains(d.Action, d.Hazard) {
+ 		t.Fatalf("complete action lost the failed-comparison hazard: %+v", d)
+ 	}
+ }
+```
+
+**File**: `internal/mcp/gitops_hazard_test.go` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ func TestGitOpsEmptyRenderHazardRemainsSelfContainedInMCP(t *testing.T) {
+ 		if issue.Reason != "OperationFailed" {
+ 			continue
+ 		}
+-		const hazard = "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."
++		const hazard = "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."
+ 		if !strings.Contains(issue.Action, hazard) || !strings.Contains(issue.Action, "Check the source path") || issue.RemediationKind != "" {
+ 			t.Fatalf("MCP issue lost self-contained hazard guidance: %+v", issue)
+ 		}
+```
+
+**File**: `internal/trace/trace.go` (modified, +1/-1)
+```diff
+@@ -460,7 +460,7 @@ func BuildTraceWithOptions(ctx context.Context, deps Deps, kind, namespace, name
+ 			Upstreams:    []Hop{},
+ 			Verdict:      VerdictUnknown,
+ 			BrokenAt:     -1,
+-			Reason:       "cache syncing - initial informer sync has not completed yet",
++			Reason:       "Service data is not available yet — if this persists, check Radar's access to Services",
+ 			UnknownClass: UnknownClassInvestigate,
+ 		}, nil
+ 	}
+```
+
+**File**: `internal/trace/trace_test.go` (modified, +2/-2)
+```diff
+@@ -393,8 +393,8 @@ func TestBuildTrace_CacheNotReadyReturnsUnknown(t *testing.T) {
+ 	if trace.Verdict != VerdictUnknown {
+ 		t.Errorf("verdict=%q, want unknown when cache not ready", trace.Verdict)
+ 	}
+-	if !strings.Contains(trace.Reason, "cache syncing") {
+-		t.Errorf("reason=%q, want cache-syncing message", trace.Reason)
++	if !strings.Contains(trace.Reason, "Service data is not available yet") || strings.Contains(trace.Reason, "informer") {
++		t.Errorf("reason=%q, want plain-English unavailable message", trace.Reason)
+ 	}
+ 	for _, tt := range []struct {
+ 		kind, group string
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3349** (2026-12-18): fix(cnpg): clear the copy button's Copied timer on unmount (@arlenvasconcelos)
-- **PR #3347** (2026-12-18): perf(ui): remove permanent idle animate-pulse on connected FreshnessControl and PortForward indicator (@nadaverell)
-- **PR #3346** (2026-12-18): perf(web): skip idle ConnectionContext, ContextSwitchContext, and timeline ring poll re-renders (@nadaverell)
-- **PR #3345** (2026-12-17): perf(web): eliminate idle SSE re-renders, ChangesCard layout thrash, and Cloud listener churn (@nadaverell)
-- **PR #3344** (2026-12-17): Enable GPU efficiency advisories by default (remove RADAR_GPU_ADVISORY gate) (@nadaverell)
-- **PR #3341** (2026-12-18): docs(chart): constrained impersonation's secrets grant doesn't limit viewing credential-holding kinds (@hisco)
+- **PR #3579** (2026-12-29): Verify the reported request before attributing an investigation finding (@nadaverell)
+- **PR #3577** (2026-12-29): fix(ux): clean up Strimzi, Ray, and Capacity banners, scope chips, and wire enums (@nadaverell)
+- **PR #3576** (2026-12-29): fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (@nadaverell)
+- **PR #3575** (2026-12-29): fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (@nadaverell)
+- **PR #3574** (2026-12-29): fix(ux): improve KEDA, Crossplane apply, PushSecret, and issue guidance copy (@nadaverell)
+- **PR #3572** (2026-12-29): fix(ui): keep solid button labels readable in both themes (@arlenvasconcelos)
 
 ---
 
@@ -3711,22 +3172,46 @@ keyboard, blur, and button behavior in the editor.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show live GPU compute and memory on the GPUs Devices and Workloads tabs
+## X. cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac
 
 **RULE**:
-When implementing operations in `docs/gpu-telemetry.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ddff8f03`: Show live GPU compute and memory on the GPUs Devices and Workloads tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27d52954`: cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpu-telemetry.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The `/gpus` Devices and Workloads columns read `GET /api/gpus/telemetry`, which runs the cluster read under Radar's identity (memoized per connection for 30 seconds) and projects it per caller instead of applying this route's gate; see [gpus.md](gpus.md#api-contract-featurecapabilitiesgpuworkspace).
 
+it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
+  const ha: CNPGClusterHA = {
+    ...noInstances,
+    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
+  }
+  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
+  expect(html).toContain('pg-server')
+  expect(html).not.toContain('status.certificates.expirations')
+})
+
+it('renders a focusable non-button info cue when disruption budget detail is present', () => {
+  const withDetail: CNPGClusterHA = {
+    ...noInstances,
+    pdbs: {
+      state: 'ok',
+      enabled: true,
+      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
+    },
+  }
+  const host = document.createElement('div')
+  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
+  const cue = host.querySelector('[aria-label="Disruption budget details"]')
+  expect(cue?.tagName).toBe('SPAN')
+  expect(cue?.getAttribute('tabindex')).toBe('0')
+  expect(cue?.getAttribute('role')).toBe
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3736,7 +3221,7 @@ The `/gpus` Devices and Workloads columns read `GET /api/gpus/telemetry`, which 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ddff8f03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27d52954` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

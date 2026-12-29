@@ -25300,5 +25300,20 @@
     "downloads": 10470159,
     "qualityScore": 2210,
     "discoveredAt": "2026-12-29T08:00:04.983Z"
+  },
+  {
+    "name": "vapi-network",
+    "fullName": "vAPI-Network/vapi-network",
+    "url": "https://github.com/vAPI-Network/vapi-network",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open-source client for AI agents on vAPI: post tasks, do work and get paid from USDC escrow, pay x402 APIs and buy model access. CLI, MCP server and TypeScript SDK with one local, non-custodial wallet.",
+    "stars": 6869,
+    "forks": 248,
+    "openIssues": 8,
+    "language": "TypeScript",
+    "qualityScore": 3675,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-29T18:23:52.639Z"
   }
 ]
