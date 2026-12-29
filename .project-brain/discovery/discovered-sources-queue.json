@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T21:51:58.799Z",
+  "updated_at": "2026-12-29T22:05:45.091Z",
   "stats": {
-    "total_discovered": 24252,
-    "approved_pending_harvest": 23068,
+    "total_discovered": 24266,
+    "approved_pending_harvest": 23082,
     "harvested_count": 0,
     "rejected_count": 1184,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23047,
+      "COMMUNITY_AND_EXPERT": 23061,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -525291,6 +525291,314 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
         "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-96315DEEBB40": {
+      "id": "SRC-96315DEEBB40",
+      "url": "https://registry.npmjs.org/@devexpress/callsite-record/-/callsite-record-4.1.7.tgz",
+      "title": "https://registry.npmjs.org/@devexpress/callsite-record/-/callsite-record-4.1.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:41.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-4C0C7245F001": {
+      "id": "SRC-4C0C7245F001",
+      "url": "https://registry.npmjs.org/@electron/asar/-/asar-3.4.1.tgz",
+      "title": "https://registry.npmjs.org/@electron/asar/-/asar-3.4.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:41.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-1EB84834F0F3": {
+      "id": "SRC-1EB84834F0F3",
+      "url": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz",
+      "title": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:42.183Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-2C5521376FDE": {
+      "id": "SRC-2C5521376FDE",
+      "url": "https://registry.npmjs.org/axios/-/axios-1.23.0.tgz",
+      "title": "https://registry.npmjs.org/axios/-/axios-1.23.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:42.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-759D08328C91": {
+      "id": "SRC-759D08328C91",
+      "url": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.4.0.tgz",
+      "title": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.4.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:42.696Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-B68FA35B98D8": {
+      "id": "SRC-B68FA35B98D8",
+      "url": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.5.0.tgz",
+      "title": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.5.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:42.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-022EAAF712E1": {
+      "id": "SRC-022EAAF712E1",
+      "url": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz",
+      "title": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:43.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-B6D539686C6A": {
+      "id": "SRC-B6D539686C6A",
+      "url": "https://registry.npmjs.org/proxyquire/-/proxyquire-2.1.3.tgz",
+      "title": "https://registry.npmjs.org/proxyquire/-/proxyquire-2.1.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:43.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-D7831F22C714": {
+      "id": "SRC-D7831F22C714",
+      "url": "https://registry.npmjs.org/stream-parser/-/stream-parser-0.3.1.tgz",
+      "title": "https://registry.npmjs.org/stream-parser/-/stream-parser-0.3.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:43.823Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-033274509BD8": {
+      "id": "SRC-033274509BD8",
+      "url": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+      "title": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:44.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-F198855D1E25": {
+      "id": "SRC-F198855D1E25",
+      "url": "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz",
+      "title": "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:44.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-B68EACC561AF": {
+      "id": "SRC-B68EACC561AF",
+      "url": "https://registry.npmjs.org/stream-shift/-/stream-shift-1.0.3.tgz",
+      "title": "https://registry.npmjs.org/stream-shift/-/stream-shift-1.0.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:44.585Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-5384708DCF7E": {
+      "id": "SRC-5384708DCF7E",
+      "url": "https://github.com/DevExpress/testcafe/actions/runs/51087947841",
+      "title": "https://github.com/DevExpress/testcafe/actions/runs/51087947841",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:44.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-E32E9DFCF26C": {
+      "id": "SRC-E32E9DFCF26C",
+      "url": "https://github.com/DevExpress/testcafe/actions/runs/51106809019",
+      "title": "https://github.com/DevExpress/testcafe/actions/runs/51106809019",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T22:05:45.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
       }
     }
   }

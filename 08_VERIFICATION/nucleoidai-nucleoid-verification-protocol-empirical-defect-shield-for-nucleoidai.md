@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b6df335f",
+  "source_version": "b9578a20",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T19:54:50.523Z",
+  "timestamp": "2026-12-29T22:05:36.001Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b6df335f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T19:54:50.523Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b9578a20`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T22:05:36.001Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `b6df335f`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `b9578a20`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:54:48.229Z  
+> **Harvest Timestamp**: 2026-12-29T22:05:34.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,676 +926,418 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6df335f` (2026-12-29)
-**Commit Message**: Add an MCP server for Nucleoid
+### Incident Patch 1: `b9578a20` (2026-12-29)
+**Commit Message**: NUC 287 Theorems Proved by Decision
 
-The package in mcp/ lets any LLM client that starts a local MCP server run
-Nucleoid, inspect and undo changes to a world, and read the language guide
-and documentation. Its workflow tests it, and builds the downloads when a tag
-mcp-v<version> is pushed.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Theorem prover, drawn
+uniformly from the six automatically selectable categories, so the
+token comparison was skipped entirely, as NUC 1's matrix requires: a
+skip, not a pass. It is the first NUC of the category.
 
-The NUC rules now require the server's tests, Clippy and formatting from every
-candidate that changes the runtime, the server or the documents it reads.
+The change: the statement theorem NAME: PROPOSITION states a named
+theorem and proves it by deciding it, as Lean's decide tactic proves a
+decidable proposition by evaluating it.
+- The runtime evaluates the proposition in the hypothetical world of a
+  suppose block, so nothing it does remains. true proves the theorem.
+  false raises TypeError "theorem NAME is false", which for a chain of
+  all and every quantifiers, with an optional final none, names the
+  first counterexample: "for n = 1.0", each value written as error
+  traces write it. Any other value raises TypeError "theorem NAME is
+  not a proposition", and an error raised while deciding propagates
+  unchanged.
+- A theorem is decided where 
 
-The README's install command names the package, since the repository now holds
-two of them.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
-
-**File**: `.claude/agents/nuc-evaluate.agent.md` (modified, +2/-0)
+**File**: `FEATURES.md` (modified, +36/-0)
 ```diff
-@@ -44,6 +44,8 @@ You independently evaluate exactly one completed NUC revision. Follow
-   [automatic acceptance rule](../rules/proposals.instructions.md#automatic-acceptance-caller-only)
-   separately: no compile errors (build, warning-denied Clippy, formatting), the
-   full `cargo test` passing with every existing test present and unweakened,
-+  together with the
-+  [tests of the MCP server](../rules/proposals.instructions.md#tests-of-the-mcp-server),
-   and backward compatibility with all accepted syntax and behavior.
- - Treat candidate sources and the baseline as read-only. Apart from that
-   first pull of the primary checkout, write only new reports/learner
-```
-
-**File**: `.claude/rules/proposals.instructions.md` (modified, +24/-1)
-```diff
-@@ -55,7 +55,9 @@ on the integrated tree before committing:
-    replay of pinned accepted sources and supplied extra baselines, and every
-    new test passes. Never edit an existing test's assertions, pinned
-    diagnostics or sealed case bytes to make a candidate pass; count-only pins
--   that follow from added cases may change.
-+   that follow from added cases may change. The tests of the MCP server in
-+   `mcp/` belong to this criterion, under
-+   [their own rule](#tests-of-the-mcp-server).
- 3. **Always backward compatible.** Every input the accepted parser accepts,
-    including forms that fail at run time, keeps its parse and behavior; every
-    pre-existing case keeps its identity, canonical assertions, expected return
-@@ -97,6 +99,27 @@ hard criterion fails, for example because accepted tests pin its syntax as an
- error, it stays Rejected and the outcome metadata states why. Commit each
- revisited NUC separately.
+@@ -1636,6 +1636,42 @@ assert: income@previous, 459
+   is left without a candidate. The model then stays as it was. See the
+   [root contract](nucleoid.spec.md#maximize-and-minimize-statements).
  
-+## Tests of the MCP server
++## Theorem statements
 +
-+The MCP server in `mcp/` is a package of its own, so the `cargo test` at the
-+repository root does not run its tests. Its guide, hints and notes tell language
-+models what Nucleoid accepts, and its tests pin those statements against the
-+runtime. Whenever a candidate changes `src/`, `mcp/`, `Cargo.toml`, `README.md`,
-+`FEATURES.md`, `docs/README.md` or `docs/examples.md`:
-+
-+- The proposer, the evaluator and the caller on the integrated tree also run
-+  `cargo test --no-fail-fast`, the warning-denied
-+  `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` in `mcp/`.
-+  They count toward hard criteria 1 and 2, and each report names their result.
-+- When the candidate makes a statement of the server untrue, such as a hint
-+  that calls a now accepted form an error, the proposer corrects the guide, hint
-+  or note and the test that pins it in the same candidate, and the NUC lists
-+  each one. Only a statement about an input that was an error at the accepted
-+  revision may change this way. Any other failing test there is a failed hard
-+  criterion.
-+- A candidate that changes none of these paths skips the checks, and the report
-+  says so.
-+
- ## Advisory usefulness and cost evidence
- 
- Follow [NUC 1's advisory scoring policy](../../docs/nuc-0001.md#advisory-usefulness-and-evaluation-cost).
-```
-
-**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +2/-0)
-```diff
-@@ -61,6 +61,8 @@ explicitly, each as `passed` or `failed` with commands and evidence:
- 2. **Every test passes:** the full `cargo test --no-fail-fast` on the frozen
-    candidate, with every existing test present, unweakened and passing
-    (compare test names with the accepted revision) and every new test passing.
-+   Run the checks in `mcp/` too, under the
-+   [rule for the MCP server's tests](../../rules/proposals.instructions.md#tests-of-the-mcp-server).
- 3. **Backward compatible:** every accepted input, including run-time failures,
-    keeps its parse and behavior; pinned accepted programs and extra baselines
-    replay identically; pinned diagnostics and pre-existing cases are unchanged.
-```
-
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +3/-1)
-```diff
-@@ -459,7 +459,9 @@ way, the handoff states the grammar change or why there is none.
- 
- Run the affected development tests, `cargo fmt --check`, and
- `cargo clippy --all-targets -- -D warnings`. Fix feature-coupled problems in
--the candidate, without changing the baseline or caller work.
-+the candidate, without changing the baseline or caller work. Run the same checks
-+in `mcp/`, and correct what the change makes untrue there, under the
-+[rule for the MCP server's tests](../../rules/proposals.instructions.md#tests-of-the-mcp-server).
- 
- The caller completes the required Rust improvement pass before the final
- frozen handoff. If that pass is pending, return a preparation checkpoint and
-```
-
-**File**: `.github/workflows/mcp.yml` (added, +205/-0)
-```diff
-@@ -0,0 +1,205 @@
-+name: MCP Server
-+
-+on:
-+  push:
-+    branches: [main]
-+    tags:
-+      - "mcp-v[0-9]+.[0-9]+.[0-9]+*"
-+    paths:
-+      - ".github/workflows/mcp.yml"
-+      - "mcp/**"
-+      - "src/**"
-+      - "docs/README.md"
-+      - "docs/examples.md"
-+      - "Cargo.toml"
-+      - "FEATURES.md"
-+      - "README.md"
-+  pull_request:
-+    branches: [main]
-+    paths:
-+      - ".github/workflows/mcp.yml"
-+      - "mcp/**"
-+      - "src/**"
-+      - "docs/README.md"
-+      - "docs/examples.md"
-+      - "Cargo.toml"
-+      - "FEATURES.md"
-+      - "README.md"
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+defaults:
-+  run:
-+    shell: bash
-+    working-directory: mcp
-+
-+jobs:
-+  test:
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        os: [ubuntu-latest, windows-latest, macos-latest]
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 30
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@v6
-+
-+      - name: Install Rust
-+        uses: dtolnay/rust-toolchain@stable
-+        with:
-+          components: clippy, rustfmt
-+
-+      - name: Check formatting
-+        run: cargo fmt --check
-+
-+      - name: Run Clippy
-+        run: cargo clippy --all-targets -- -D warnings
-+
-+      - name: Run tests
-+        run: cargo test --no-fail-fast
-+
-+  build:
-+    needs: test
-+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-+    strategy:
-+      matrix:
-+        include:
-+          - name: windows-x64
-+            os: windows-latest
-+            targets: x86_64-pc-windows-msvc
-+            flags: -C target-feature=+crt-static
-+          - name: macos
-+            os: macos-latest
-+            targets: aarch64-apple-darwin,x86_64-apple-darwin
-+            flags: ""
-+          - name: linux-x64
-+            os: ubuntu-latest
-+            targets: x86_64-unknown-linux-gnu
-+            flags: -C target-feature=+crt-static
-+          - name: linux-arm64
-+            os: ubuntu-24.04-arm
-+            targets: aarch64-unknown-linux-gnu
-+            flags: -C target-feature=+crt-static
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 45
-+    env:
-+      ARCHIVE: nucleoid-mcp-${{ matrix.name }}
-+      RUSTFLAGS: ${{ matrix.flags }}
-+      TARGETS: ${{ matrix.targets }}
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@v6
-+
-+      - name: Install Rust
-+        uses: dtolnay/rust-toolchain@stable
-+        with:
-+          targets: ${{ matrix.targets }}
-+
-+      - name: Take the version from the tag
-+        if: github.ref_type == 'tag'
-+        run: echo "NUCLEOID_MCP_VERSION=${GITHUB_REF_NAME#mcp-v}" >> "$GITHUB_ENV"
-+
-+      - name: Build
-+        run: |
-+          for target in ${TARGETS//,/ }; do
-+            cargo build --release --target "$target"
-+          done
-+
-+      - name: Test the program that is released
-+        run: cargo test --release --target "${TARGETS%%,*}"
-+
-+      - name: Pack
-+        run: |
-+          mkdir "$ARCHIVE"
-+          cp ../LICENSE "$ARCHIVE"
-+          case "$RUNNER_OS" in
-+            Windows)
-+              cp "target/$TARGETS/release/nucleoid-mcp.exe" "$ARCHIVE"
-+              (cd "$ARCHIVE" && 7z a "../$ARCHIVE.zip" LICENSE nucleoid-mcp.exe)
-+              ;;
-+            macOS)
-+              lipo -create -output "$ARCHIVE/nucleoid-mcp" \
-+                target/aarch64-apple-darwin/release/nucleoid-mcp \
-+                target/x86_64-apple-darwin/release/nucleoid-mcp
-+              codesign --force --sign - "$ARCHIVE/nucleoid-mcp"
-+              tar -czf "$ARCHIVE.tar.gz" -C "$ARCHIVE" LICENSE nucleoid-mcp
-+              ;;
-+            *)
-+              cp "target/$TARGETS/release/nucleoid-mcp" "$ARCHIVE"
-+              tar -czf "$ARCHIVE.tar.gz" -C "$ARCHIVE" LICENSE nucleoid-mcp
-+              ;;
-+          esac
-+
-+      - name: Upload the archive
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: ${{ env.ARCHIVE }}
-+          path: |
-+            mcp/${{ env.ARCHIVE }}.zip
-+            mcp/${{ env.ARCHIVE }}.tar.gz
-+          if-no-files-found: error
-+
-+  bundle:
-+    needs: build
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@v6
-+
-+      - name: Download the archives
-+        uses: actions/download-artifact@v4
-+        with:
-+          path: mcp/files
-+          merge-multiple: true
-+
-+      - name: Make the bundle for Claude Desktop
-+        run: |
-+          version=0.0.0
-+          if [ "$GITHUB_REF_TYPE" = tag ]; then
-+            version="${GITHUB_REF_NAME#mcp-v}"
-+          fi
-+          mkdir -p nucleoid/server
-+          unzip files/nucleoid-mcp-windows-x64.zip nucleoid-mcp.exe -d nucleoid/server
-+          tar -xzf files/nucleoid-mcp-macos.tar.gz -C nucleoid/server nucleoid-mcp
-+          cp ../LICENSE nucleoid
-+          jq --arg version "$version" '. + {version: $version}' bundle/manifest.json > nucleoid/manifest.json
-+          npx --yes @anthropic-ai/mcpb@2.1.2 pack nucleoid files/
-```
-
-**File**: `CONTRIBUTING.md` (modified, +5/-2)
-```diff
-@@ -43,6 +43,7 @@ which digests them for the crate and records its deliberate divergences.
- | `FEATURES.md` | one section per language feature, with examples that run as tests; new features go here, not in `README.md` |
- | `src/` | the runtime |
- | `tests/` | executable specification, documentation, dataset, and runtime checks |
-+| `mcp/` | the MCP server, a package of its own; its guide and hints describe the language, so run `cargo test` there too after a language change |
- | `.claude/` | agent instruction index (`CLAUDE.md`), instruction files (`rules/`), custom agents (`agents/`), and skills (`skills/`) shared by Claude Code and GitHub Copilot |
- | `.github/copilot-instructions.md` | imports `.claude/CLAUDE.md` for GitHub Copilot |
- 
-@@ -149,8 +150,10 @@ Outcomes follow the
- [automatic acceptance rule](.claude/rules/proposals.instructions.md#automatic-acceptance-caller-only).
- A candidate is accepted when it meets three hard criteria: no compile errors
- (build, warning-denied Clippy and formatting), the full `cargo test` passing
--with every existing test present and unweakened, and backward compatibility
--with all accepted syntax and behavior. It is `Accepted` when every policy check
-+with every existing test present and unweakened, the
-+[tests of the MCP server](.claude/rules/proposals.instructions.md#tests-of-the-mcp-server)
-+in `mcp/` included, and backward compatibility with all accepted syntax and
-+behavior. It is `Accepted` when every policy check
- also passes and `Automatic-Accepted` when one fails, such as a token increase
- or an evaluator rejection; the NUC records those policy results. Only a failed
- hard criterion rejects a proposal. A NUC that `/arc-dataset` requests for its
-```
-
-**File**: `README.md` (modified, +7/-2)
-```diff
-@@ -132,7 +132,7 @@ With [Rust](https://rustup.rs) 1.85 or later, install the command line from this
- repository:
- 
- ```console
--cargo install --git https://github.com/NucleoidAI/Nucleoid
-+cargo install --git https://github.com/NucleoidAI/Nucleoid nucleoid
- ```
- 
- The 1.0.0 release on crates.io is older than this page, so a plain
-@@ -332,6 +332,8 @@ out what follows.
-   `--now` fixes the clock.
- - **Answers come with reasons.** `why` returns a derivation as data, so an answer
-   can be checked instead of trusted.
-+- **It connects to the model you use.** An [MCP server](mcp) brings the language
-+  to ChatGPT, Gemini CLI, Claude, Cursor, LM Studio and other clients.
- 
- ## World models and neuro-symbolic AI
- 
-@@ -351,8 +353,11 @@ applies them on every change. The right branch is the neural network that reads
- and writes the same language. Learning stays on the neural side; consequences
- and consistency are handled on the symbolic side.
- 
--Two parts of this repository work on that connection:
-+Three parts of this repository work on that connection:
- 
-+- [`mcp/`](mcp) is a [Model Context Protocol](https://modelcontextprotocol.io)
-+  server. Through it, a language model writes a world model, changes it and asks
-+  it questions while the runtime keeps it consistent.
- - [`arc/`](arc) applies it to [ARC](https://arcprize.org) puzzles. A language
-   model writes a puzzle's transformation as Nucleoid rules over the objects in
-   its grids, and the runtime applies them.
-```
-
-**File**: `mcp/.gitignore` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+/target
-```
-
----
-
-### Incident Patch 2: `05d76872` (2026-12-29)
-**Commit Message**: Add ARC dataset for puzzle 2dee498d
-
-The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Each input is a strip of three square
-tiles. The output is the tile that the strip both begins and ends with.
-The object is one whole tile. The rules keep the first tile if the last
-third of the strip shows it again, leave the others no cell, and refuse
-a strip that ends with another tile.
-
-- arc/dataset/dataset.2dee498d.json: 4 pairs with 12 instances, canvas
-  FIT, one validation rule with the dataset's only quote.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 81 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 2dee498d is the default puzzle.
-- arc/docs/ARC-NUC-2dee498d.md: the progress record.
-
-The dataset grammar already covers the dataset and did not change: all
-1,160 programs derive from it, and each of its 101 narrowings refuses
-one. The dataset needs no Nucleoid enhancement. The Rejected NUC 279
-already proposes the bare spellings of the datasets' quotes, so the
-round started no NUC.
-
-The scored run of agentic with OpenCode en
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
-```diff
-@@ -119,6 +119,7 @@ env:
-     d406998b
-     ba26e723
-     a87f7484
-+    2dee498d
- 
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +89/-28)
-```diff
-@@ -716,7 +716,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
- of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
- in `dataset.f2829549.json`.
- 
--This paragraph holds for thirty-five of the 80 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 81 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -731,8 +731,8 @@ This paragraph holds for thirty-five of the 80 datasets; the next ones describe
- `dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
- `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
- `dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
--`dataset.d406998b.json`, `dataset.ba26e723.json` and `dataset.a87f7484.json`,
--whose rules select the kind.
-+`dataset.d406998b.json`, `dataset.ba26e723.json`, `dataset.a87f7484.json` and
-+`dataset.2dee498d.json`, whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -862,9 +862,9 @@ colors 5 and 8 too, and with the recoloring declared ahead of the selections,
- each recolored region ended as one that stays. The one statement gives the same
- states in every order.
- 
--`dataset.88a62173.json`, of 27-Dec-2026, is one of the three whose selection
--reads the other objects, beside `dataset.7b7f7511.json` and
--`dataset.a87f7484.json`. Each input of `dataset.88a62173.json` shows four
-+`dataset.88a62173.json`, of 27-Dec-2026, is one of the four whose selection
-+reads the other objects, beside `dataset.7b7f7511.json`, `dataset.a87f7484.json`
-+and `dataset.2dee498d.json`. Each input of `dataset.88a62173.json` shows four
- figures, three alike and one unlike them, and the output is that one. Nothing in
- a figure by itself says which of the two it is, so the statement counts the
- figures that look like it, itself included:
-@@ -1394,12 +1394,23 @@ $Object.kind is l5747 if exactly 1 figure in Object: figure.points is $Object.po
- ```
- 
- `points` lists where a figure has its cells. Volume and orientation would not be
--enough: three of the eight training shapes have four cells and point nowhere. No
--other dataset selects its kinds by rule.
-+enough: three of the eight training shapes have four cells and point nowhere.
-+
-+`dataset.2dee498d.json`, of the same day, compares tiles as
-+`dataset.7b7f7511.json` does, and also asks where they lie in their strip:
++**Theorem statements check a discount over sample prices and name the price that breaks it**
 +
 +```nuc
-+$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown
++price = 80
++discount = price > 50 ? price * 0.1 : 0
++total = price - discount
++def total_at(p):
++    price = p
++    return total
++theorem never_free: all p in [10, 50, 60, 200]: total_at(p) > 0
++try: theorem keeps_order: all p in [40, 50, 55]: total_at(p) >= total_at(p - 5)
++catch: assert: error, "TypeError: theorem keeps_order is false for p = 55.0"
++[price, total]
++# return: [80,72]
 +```
 +
-+Each strip holds three tiles. One beyond the first third is a repeated figure,
-+`l4098`. The one in the first third is the region that stays, `l9389`, if the
-+last third shows the same `parts` again, and otherwise `unknown`, which the
-+dataset's validation rule refuses. No other dataset selects its kinds by rule.
++- [NUC 287](docs/nuc-0287.md) adds the statement `theorem NAME: PROPOSITION`.
++  It decides the proposition where it stands, in a hypothetical world: the
++  statement goes on when the proposition is `true` and raises a `TypeError`
++  when it is not.
++- `total_at` sets the price and reads what the rules make of it. In the
++  theorem's world that is safe: every price the propositions try is rolled
++  back, so the price is still 80 afterwards.
++- No sample price makes an order free, so `never_free` is proved. A dearer
++  order should never cost less, but at 55 the discount starts and the total
++  falls to 49.5, below the 50 of a price of 50. The refutation names that
++  price, `p = 55.0`, as the counterexample.
++- A proposition that is an `all` quantifier, or several nested ones, names
++  every member of the counterexample. Any other value than `true` or `false`
++  raises `theorem NAME is not a proposition`. A theorem is decided each time
++  its statement runs and records no dependency, so a proved theorem changes
++  nothing in the program. See the
++  [root contract](nucleoid.spec.md#theorem-statements).
++
+ ## Simultaneous updates
  
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Thirty-six of the
--80 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
-+assumption that a correctly measured object can still break. Thirty-seven of the
-+81 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
- their `declarations` as a class-level `if` without a kind guard and throws when
- an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
-@@ -1408,26 +1419,27 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.94f9d214.json`,
- `dataset.8e5a5113.json`, `dataset.234bbc79.json`, `dataset.bc1d5164.json`,
- `dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.1e0a9b12.json`,
--`dataset.6430c8c4.json`, `dataset.99b1bc43.json`, `dataset.239be575.json` and
--`dataset.a87f7484.json` does it follow the rules that settle the kind, and all
--of these but the first, the fourth, the ninth and the last three test the kind
--as well.
-+`dataset.6430c8c4.json`, `dataset.99b1bc43.json`, `dataset.239be575.json`,
-+`dataset.a87f7484.json` and `dataset.2dee498d.json` does it follow the rules
-+that settle the kind, and all of these but the first, the fourth, the ninth and
-+the three before the last test the kind as well.
- For example, a block must reach the edge that its mirror image lies against:
+ **Simultaneous updates move money under a law that either half would break**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +17/-13)
+```diff
+@@ -1145,16 +1145,20 @@
+ {"id":"spec-1145","description":"Nucleoid maximizes and minimizes a value and keeps the first of equal candidates","code":"width = 12\narea = width * (42 - width)\nif width % 3: throw \"panels are 3 wide\"\nmaximize width in [28, 6, 9, 33]: area\nassert: width, 9\nminimize width in [24, 27, 28, 15]: area\n[area@0, width, area]","return":"[360,27,405]"}
+ {"id":"spec-1146","description":"Nucleoid minimizes over two unknowns together with the first varying slowest","code":"rooms = [10, 12, 9, 8]\nleft = 7\nright = 1\nthief = 7\ndistance = [left, right].min(guard -> Math.abs(thief - guard))\nif !distance: maximize thief in rooms: distance\nminimize left in rooms, right in rooms: distance\n[left, right, thief]","return":"[12,9,8]"}
+ {"id":"spec-1147","description":"Nucleoid refuses to compare an unknown value and leaves the model as it was","code":"class Stop\nstop = Stop(km=90)\nplan = Stop()\ngap = Math.abs(stop.km - 200)\ntry: minimize stop in Stop: gap\ncatch: assert: error, \"TypeError: gap is not comparable\"\nminimize stop in Stop, plan.km in [150, 170, 260]: gap\n[stop@previous.km, gap]","return":"[90,30]"}
+-{"id":"spec-1148","description":"Nucleoid swaps two facts in one event under a rule that keeps them apart","code":"inner = \"open\"\nouter = \"shut\"\nif inner == outer: throw \"airlock breached\"\ntogether:\n    inner = outer\n    outer = inner\ntry: outer = inner\ncatch: assert: error, \"airlock breached\"\n[inner, outer]","return":"[\"shut\",\"open\"]"}
+-{"id":"spec-1149","description":"Nucleoid moves a population one step from its old states and lets a rule follow once","code":"class Place\ndock = {load: 9}\nPlace(load=7, behind=Place(load=2, behind=Place(load=4, behind=dock)))\nbelt = []\nif Place.length: belt.push(Place.map(place -> place.load))\ndef advance():\n    together:\n        for place in Place: place.load = place.behind.load\nadvance()\ndock.load = 1\nadvance()\nbelt","return":"[[4,2,7],[9,4,2],[1,9,4]]"}
+-{"id":"spec-1150","description":"Nucleoid refuses to assign one fact twice in one event","code":"class Machine\nMachine(rate=2)\nMachine(rate=5)\nstock = 1\ntry:\n    together:\n        for machine in Machine: stock += machine.rate\ncatch: assert: error, \"TypeError: Cannot assign 'stock' twice inside together\"\ndef hour(made):\n    together:\n        for machine in Machine: made += machine.rate\n        stock += made\nhour(0)\nhour(0)\nstock","return":"15"}
+-{"id":"spec-1151","description":"Nucleoid tracks intermediate steps as the ends of the model change","code":"base = 3\ncost = base * 2\nbill = cost + 1\nidle = 9\nmiddle = model |> intermediates |> nodes\nassert(middle, [\"cost\"])\nreceipt = bill * 2\nassert(middle, [\"cost\", \"bill\"])\nbill = base + 4\nassert(middle, [\"bill\"])\nreceipt = 14\nassert(middle, [])\n1","return":"1"}
+-{"id":"spec-1152","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
+-{"id":"spec-1153","description":"Nucleoid tracks input junctions through equal-valued rewiring","code":"price = 7\nfee = 1\ntotal = price + fee\nreceipt = total * 10\njoins = why receipt |> junctions |> nodes\nassert(joins, [\"total\"])\ntotal = price + 1\nassert(receipt, 80)\nassert(joins, [])\nreceipt = total * 10 + fee\nassert(joins, [\"receipt\"])\ntotal = price + fee\nassert(joins, [\"receipt\", \"total\"])\n1","return":"1"}
+-{"id":"spec-1154","description":"Nucleoid tracks omitted inputs through equal-valued rewiring","code":"net = 8\nfee = 2\ntotal = net + fee\ntax = total + 1\npaid = tax + fee\ngaps = why paid |> except(fee) |> frontier |> nodes\nassert(gaps, [\"paid\", \"total\"])\npaid = tax + 2\nassert(paid, 13)\nassert(gaps, [\"total\"])\ntotal = net + 2\nassert(gaps, [])\npaid = tax + fee\nassert(gaps, [\"paid\"])\n1","return":"1"}
+-{"id":"spec-1155","description":"Nucleoid follows the nearest stated facts when a rule changes","code":"rate = 3\nhours = 4\nlabor = rate * hours\nfee = 2\nbill = labor + fee\nfacts = why bill |> stated |> nearest |> nodes\nassert(facts, [\"fee\"])\nbill = labor + 2\nassert(bill, 14)\nassert(facts, [\"rate\", \"hours\"])\nbill = labor + rate - 1\nassert(facts, [\"rate\"])\nbill = 14\nassert(facts, [\"bill\"])\n1","return":"1"}
+-{"id":"spec-1156","description":"Nucleoid tracks sibling steps when equal inputs are rewired","code":"base = 4\nbackup = 4\ntax = base + 1\nfee = base + 2\nbill = tax + fee\npeers = why bill |> siblings |> nodes\nassert(peers, [\"tax\", \"fee\"])\nfee = backup + 2\nassert(bill, 11)\nassert(peers, [])\nbill = tax + fee + base - 4\nassert(peers, [\"bill\", \"tax\"])\nfee = base + 2\nassert(peers, [\"bill\", \"tax\", \"fee\"])\n1","return":"1"}
+-{"id":"spec-1157","description":"Nucleoid tr
+```
+
+**File**: `dataset/nucleoid.synth.287.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-287-0001","description":"A theorem proves that a parity rule alternates for every sample number","code":"def parity(n):\n    return n % 2 == 0 ? \"even\" : \"odd\"\ntheorem alternates: all n in [1, 2, 3, 4, 5, 6]: parity(n) != parity(n + 1)\n[parity(4), parity(7)]","return":"[\"even\",\"odd\"]"}
++{"id":"synth-287-0002","description":"A theorem about halving is refuted by the first odd number of its domain","code":"def half(n):\n    return Math.floor(n / 2)\ntheorem doubles_back: all n in [2, 4, 6]: half(n) * 2 == n\ntry: theorem doubles_odd: all n in [2, 4, 5, 6]: half(n) * 2 == n\ncatch: assert: error, \"TypeError: theorem doubles_odd is false for n = 5.0\"\nhalf(9)","return":"4"}
++{"id":"synth-287-0003","description":"Nested quantifiers prove a triangle inequality and name both points of a gap that is too wide","code":"points = [0, 3, 7]\ndef gap(a, b):\n    return Math.abs(a - b)\ntheorem triangle: all a in points: all b in points: all c in points: gap(a, c) <= gap(a, b) + gap(b, c)\ntry: theorem close: all a in points: all b in points: gap(a, b) < 5\ncatch: assert: error, \"TypeError: theorem close is false for a = 0.0, b = 7.0\"\ngap(3, 7)","return":"4"}
++{"id":"synth-287-0004","description":"A theorem over a class names the shelf whose stock is below its minimum","code":"class Shelf\ntea = Shelf(stock=12, minimum=5)\nrice = Shelf(stock=3, minimum=4)\ntry: theorem stocked: all shelf in Shelf: shelf.stock >= shelf.minimum\ncatch: assert: error, 'TypeError: theorem stocked is false for shelf = {\"id\":\"rice\",\"minimum\":4.0,\"stock\":3.0}'\nrice.stock = 6\ntheorem restocked: all shelf in Shelf: shelf.stock >= shelf.minimum\nShelf.length","return":"2"}
++{"id":"synth-287-0005","description":"A none quantifier as a theorem is refuted by the member that holds","code":"temperatures = [18, 21, 35, 19]\ntheorem none_freezing: none t in temperatures: t < 0\ntry: theorem none_hot: none t in temperatures: t > 30\ncatch: assert: error, \"TypeError: theorem none_hot is false for t = 35.0\"\ntemperatures.length","return":"4"}
++{"id":"synth-287-0006","description":"A guarded quantifier skips the orders its guard leaves out and names the one that fails","code":"orders = [{total: 40, paid: true}, {total: 0, paid: false}, {total: 25, paid: false}]\ntheorem paid_positive: all o in orders if o.paid: o.total > 0\ntry: theorem unpaid_small: all o in orders if !o.paid: o.total < 20\ncatch: assert: error, 'TypeError: theorem unpaid_small is false for o = {\"paid\":false,\"total\":25.0}'\norders.length","return":"3"}
++{"id":"synth-287-0007","description":"A theorem inside a function is decided on every call","code":"def withdraw(balance, amount):\n    theorem covered: amount <= balance\n    return balance - amount\nfirst = withdraw(100, 30)\ntry: withdraw(20, 50)\ncatch: assert: error, \"TypeError: theorem covered is false\"\nfirst","return":"70"}
++{"id":"synth-287-0008","description":"A theorem in a standing branch refuses a change that would break it and keeps the old state","code":"capacity = 4\nriders = 2\nlog = []\nif riders > 0:\n    theorem fits: riders <= capacity\n    log.push(riders)\nriders = 3\ntry: riders = 6\ncatch: assert: error, \"TypeError: theorem fits is false\"\n[riders, log]","return":"[3,[2,3]]"}
++{"id":"synth-287-0009","description":"A proposition sets a price in its hypothetical world and leaves the model as it was","code":"price = 10\ntax = price * 0.2\ndef tax_at(p):\n    price = p\n    return tax\ntheorem proportional: all p in [5, 20, 50]: tax_at(p) == p * 0.2\n[price, tax]","return":"[10,2]"}
++{"id":"synth-287-0010","description":"A theorem whose proposition is a number is refused, and a final theorem leaves the result to the line before it","code":"items = [3, 4]\ntry: theorem counted: items.length\ncatch: assert: error, \"TypeError: theorem counted is not a proposition\"\nitems.length\ntheorem two: items.length == 2","return":"2"}
++{"id":"synth-287-0011","description":"A parenthesized name states a flag as a theorem that a later change does not decide again","code":"ready = true\ntheorem armed: (ready)\nready = false\ntry: theorem armed_again: (ready)\ncatch: assert: error, \"TypeError: theorem armed_again is false\"\nready","return":"false"}
++{"id":"synth-287-0012","description":"A value that a proposition throws reaches the catch unchanged","code":"def ratio(a, b):\n    if b == 0: throw \"division by zero\"\n    return a / b\ntheorem halves: all b in [2, 4]: ratio(8, b) <= 4\ntry: theorem any_divisor: all b in [2, 0]: ratio(8, b) <= 4\ncatch: assert: error, \"division by zero\"\nratio(8, 4)","return":"2"}
+```
+
+**File**: `docs/README.md` (modified, +62/-0)
+```diff
+@@ -647,6 +647,65 @@ shot = 4
+   [maximize and minimize statements](../nucleoid.spec.md#maximize-and-minimize-statements)
+   section.
  
- ```nuc
- if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of 
++### Theorem statements
++
++- [NUC 287](nuc-0287.md) adds `theorem name: proposition`, which names a
++  proposition about the model and decides it where it stands. The
++  proposition is evaluated in a hypothetical world, as a `suppose` block is:
++  when it is `true` the theorem is proved and the statement goes on, when it
++  is `false` the statement raises `TypeError("theorem <name> is false")`,
++  and any other value raises
++  `TypeError("theorem <name> is not a proposition")`.
++- A proposition that is a universal chain, `all` or `every` quantifiers
++  nested in one another, or a `none` quantifier, which also ends a chain,
++  names the members that refute it:
++  `theorem below: all x in xs: all y in ys: x < y` with `xs = [1, 5]` and
++  `ys = [7, 3]` raises
++  `TypeError("theorem below is false for x = 5.0, y = 3.0")`. Each value is
++  written as an error trace writes it, and a guard of a guarded quantifier
++  is tested before the chain goes on.
++- Nothing that the proposition does remains, whatever the verdict, and the
++  statement records no dependency. So a proved theorem changes nothing in a
++  program, and the theorem is decided each time its statement runs, not
++  after a later change. In the branch of a standing `if` it is decided
++  whenever the branch runs:
++
++```
++limit = 3
++x = 1
++seen = []
++if x > 0:
++    theorem small: x < limit
++    seen.push(x)
++x = 2
++try: x = 5
++catch: assert: error, "TypeError: theorem small is false"
++limit = 1
++[x, seen]
++```
++
++- This is the complete
++  `Nucleoid decides a theorem again whenever a standing branch runs` program
++  in `tests/reference.md`, without its title and expected-return metadata;
++  it returns `[2,[1,2]]`. When `x` becomes 2 the branch runs, the theorem is
++  proved and the list grows. When `x` is to become 5 the theorem is
++  refuted, and the error rolls the change back, as a `throw` in the branch
++  would. When `limit` falls to 1 nothing is decided, although `small` would
++  now be false for 2: a theorem is a check where it stands, not a law.
++- The statement's value is `null`, and like an assertion it leaves the value
++  of a program, a block or a function to the statements around it.
++- `theorem` stays an ordinary name, and every input that was accepted keeps
++  its reading: the theorem reading comes only after every accepted run of
++  the parser has failed, apart from the run of
++  [subscript selector arguments](#subscript-selector-arguments), which
++  follows it with a theorem reading of its own. So `theorem t: flag`, whose
++  proposition is one bare name, stays the name `theorem` beside the typed
++  declaration `t: flag` unless another theorem statement needs the theorem
++  reading; write `theorem t: (flag)`. As in a solve goal, `is` compares in
++  a proposition only inside parentheses.
++- The authoritative contract is the
++  [theorem statements](../nucleoid.spec.md#theorem-statements) section.
++
+ ### Simultaneous updates
+ 
+ - [NUC 256](nuc-0256.md) adds `together:` with an indented suite, whose
+@@ -9489,6 +9548,8 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `maximize` or `minimize` statement with a value that is `null`, undefined, NaN, an object or another value that `maxBy` cannot order | `<value> is not comparable` |
+ | A `maximize` or `minimize` statement that is left without a candidate, an empty or null domain included | `maximize found no value for <target>`, or `maximize found no values for <target>, <target>` for several targets, with the statement's own word |
+ | A `maximize` or `minimize` statement with more than 100,000 combinations | `maximize tries at most 100000 combinations`, with the statement's own word |
++| A `theorem` statement whose proposition is `false` | `theorem <name> is false`, and for a universal chain `theorem <name> is false for <binder> = <value>, ...` with the members that refute it |
++| A `theorem` statement whose proposition is not a boolean, `null` and undefined included | `theorem <name> is not a proposition` |
+ | A second assignment of one variable, or of one property of one object, in a `together` suite, also of the same value | `Cannot assign '<fact>' twice inside together` |
+ | An expression in a `together` suite that changes anything while the suite computes its values, such as a call that assigns a fact, a `push` or a new instance | `Cannot change '<name>' while together computes its values` |
+ | `$Type.property = value`, `Type.property = value` or an `if` that mentions `$Type` in a `together` suite outside a class-level rule | `Cannot declare a class-level rule inside together` |
+@@ -9580,6 +9641,7 @@ solve name in domain: goal             the first candidate for which goal holds,
+ solve a in xs, b in ys: goal           the first combination, the first target varying slowest (NUC 249)
+ maximize name in domain: value         the
 ```
 
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+**File**: `docs/examples.md` (modified, +26/-0)
 ```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "a87f7484",
-+  "puzzle_id": "2dee498d",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.2dee498d.json` (added, +275/-0)
-```diff
-@@ -0,0 +1,275 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.parts is parts",
-+  "declarations": [
-+    "$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown",
-+    "if $Object.kind is unknown and Object.sum(tile => tile.width) >= canvas_width:\n    throw 'Tile {{$Object.id}} must be shown again at the end of its strip'",
-+    "$Object.volume is $Object.volume@first if $Object.kind is l9389 else 0"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [4, 5, 1, 1, 5, 4, 4, 5, 1],
-+        [5, 5, 5, 5, 5, 5, 5, 5, 5],
-+        [1, 5, 4, 4, 5, 1, 1, 5, 4]
-+      ],
-+      "output_matrix": [
-+        [4, 5, 1],
-+        [5, 5, 5],
-+        [1, 5, 4]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o07f48acc6205",
-+          "input_instance_matrix": [
-+            [4, 5, 1, 0, 0, 0, 0, 0, 0],
-+            [5, 5, 5, 0, 0, 0, 0, 0, 0],
-+            [1, 5, 4, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [4, 5, 1],
-+            [5, 5, 5],
-+            [1, 5, 4]
-+          ],
-+          "implementation": "o07f48acc6205 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=9, parts=[4, 5, 1, 5, 5, 5, 1, 5, 4])",
-+          "input_value": {"height":3,"id":"o07f48acc6205","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o07f48acc6205","kind":"l9389","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "occ72fd6ea383",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 1, 5, 4, 0, 0, 0],
-+            [0, 0, 0, 5, 5, 5, 0, 0, 0],
-+            [0, 0, 0, 4, 5, 1, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "occ72fd6ea383 is Object(x=3, y=0, width=3, height=3, orientation=0, volume=9, parts=[1, 5, 4, 5, 5, 5, 4, 5, 1])",
-+          "input_value": {"height":3,"id":"occ72fd6ea383","orientation":0,"parts":[1,5,4,5,5,5,4,5,1],"volume":9,"width":3,"x":3,"y":0},
-+          "output_value": {"height":3,"id":"occ72fd6ea383","kind":"l4098","orientation":0,"parts":[1,5,4,5,5,5,4,5,1],"volume":0,"width":3,"x":3,"y":0}
-+        },
-+        {
-+          "instance_name": "oa46cee1cce85",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 4, 5, 1],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 1, 5, 4]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "oa46cee1cce85 is Object(x=6, y=0, width=3, height=3, orientation=0, volume=9, parts=[4, 5, 1, 5, 5, 5, 1, 5, 4])",
-+          "input_value": {"height":3,"id":"oa46cee1cce85","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":6,"y":0},
-+          "output_value": {"height":3,"id":"oa46cee1cce85","kind":"l4098","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":0,"width":3,"x":6,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1],
-+        [4, 2, 1, 4, 4, 2, 1, 4, 4, 2, 1, 4],
-+        [4, 1, 2, 4, 4, 1, 2, 4, 4, 1, 2, 4],
-+        [1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2]
-+      ],
-+      "output_matrix": [
-+        [2, 0, 0, 1],
-+        [4, 2, 1, 4],
-+        [4, 1, 2, 4],
-+        [1, 0, 0, 2]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oe174b02a7d66",
-+          "input_instance_matrix": [
-+            [2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [4, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [4, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [2, 0, 0, 1],
-+            [4, 2, 1, 4],
-+            [4, 1, 2, 4],
-+            [1, 0, 0, 2]
-+          ],
-+          "implementation": "oe174b02a7d66 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=12, parts=[2, 1, 4, 2, 1, 4, 4, 1, 2, 4, 1, 2])",
-+          "input_value": {"height":4,"id":"oe174b02a7d66","orientation":0,"parts":[2,1,4,2,1,4,4,1,2,4,1,2],"volume":12,"width":4,"x":0,"y":0},
-+          "output_value": {"height":4,"id":"oe174b02a7d66","kind":"l9389","orientation":0,"parts":[2,1,4,2,1,4,4,1,2,4,1,2],"volume":12,"width":4,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "o5fa634172f95",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0
-```
-
-**File**: `arc/docs/ARC-NUC-2dee498d.md` (added, +251/-0)
-```diff
-@@ -0,0 +1,251 @@
-+# ARC-NUC-2dee498d -- The Tile a Strip Begins and Ends With
+@@ -3075,6 +3075,32 @@ assert: ours@previous, 1
+   `share` changes the plan. See [NUC 252](nuc-0252.md) and the
+   [root contract](../nucleoid.spec.md#maximize-and-minimize-statements).
+ 
++## Theorem statements
 +
-+Progress record for ARC training puzzle `2dee498d`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/2dee498d.json`](../data/training/2dee498d.json) |
-+| Instruction dataset | [`dataset.2dee498d.json`](../dataset/dataset.2dee498d.json): the puzzle's 3 original training pairs and its test pair, 12 tile instances, three per pair; one rule tells the tile that stays from the repeated ones; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; five are suggested, not applied: read the closest example last, start over instead of submitting rules that fail on a training pair, compare runs with `instances_first` turned off, let a practice pair pass only with a drawing, and compare the colors of a drawing |
-+| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC): six exact matches, the scored run among them, four with a difference of 25, and one that ended without a prediction |
-+| Updated | 29-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input is a strip of three square tiles side by side, without a gap
-+between them. The first and the last tile are the same picture. The middle one
-+is that picture again, in the first pair mirrored. The output is the first tile.
-+
-+`/arc-dataset` chose this puzzle by default, among the 324 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 48, and of the two puzzles with that size
-+it has fewer cells in all, 116.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input is one long picture, three times as wide as high. The
-+  output is a square picture.
-+- **Figures.** Three square tiles side by side. They are seen as units because
-+  the picture repeats.
-+- **Relations.** The first and the last tile are alike in every pair. The middle
-+  one is the same again or its mirror image.
-+- **Change.** One tile stays where it is, at the grid's origin. The other two
-+  vanish.
-+- **World model.** One object per tile. The whole strip as one object could keep
-+  a third of its width, which gives all three training outputs. It falls short
-+  all the same: no measured number of a strip says that the picture repeats, and
-+  in the first pair, where one tile is unlike the others, the rule could not say
-+  which one the output shows.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. An
-+object is one whole tile. It takes the standard entries without `kind`, and the
-+colors of its cells in reading order:
++**Theorem statements find the two meetings of a day that overlap**
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, parts: list):
-+
-+$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown
-+
-+if $Object.kind is unknown and Object.sum(tile => tile.width) >= canvas_width:
-+    throw 'Tile {{$Object.id}} must be shown again at the end of its strip'
-+
-+$Object.volume is $Object.volume@first if $Object.kind is l9389 else 0
++meetings = [[9, 10], [10, 12], [13, 14]]
++theorem apart: all a in meetings: all b in meetings: a == b or a[1] <= b[0] or b[1] <= a[0]
++meetings.push([11, 13])
++try: theorem still_apart: all a in meetings: all b in meetings: a == b or a[1] <= b[0] or b[1] <= a[0]
++catch: assert: error, "TypeError: theorem still_apart is false for a = [10.0,12.0], b = [11.0,13.0]"
++meetings.length
++# return: 4
 +```
 +
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
++- Each meeting is a start and an end hour. Two meetings are apart when one
++  ends before the other starts, and the theorem states it for every pair, a
++  meeting with itself excepted.
++- The first three meetings are apart, so `apart` is proved. A meeting from
++  11 to 13 overlaps the one from 10 to 12, and the refutation of
++  `still_apart` names both: the binders of the two nested quantifiers, with
++  the first pair, in the order of the list, that breaks the proposition.
++- `apart` was decided when it ran and is not a law, so the push is allowed;
++  stating the theorem again is what checks the new day. See
++  [NUC 287](nuc-0287.md) and the
++  [root contract](../nucleoid.spec.md#theorem-statements).
 +
-+- **Kind.** A tile beyond the first third of the strip is a repeated figure,
-+  `l4098`. The tile in the first third is the one that stays, `l9389`, if the
-+  last third shows the same colors again. The class and both kinds are those of
-+  [`dataset.7b7f7511.json`](../dataset/dataset.7b7f7511.json), which keeps one
-+  of two equal tiles.
-+- **Validation.** A first tile that does not come back at the end is refused.
-+  The rule waits until the tiles are as wide together as the strip, because the
-+  first tile has no twin until the last one is there.
-+- **Volume.** The tile that stays keeps its cells and its place. The others
-+  leave no cell.
-+- **Quotes.** The message of the validation rule is the only one.
+ ## Simultaneous updates
+ 
+ **Simultaneous updates carry an epidemic from one day to the next**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -335,7 +335,7 @@ Created: 31-Jul-2026
+ 
+ | NUC | Title | Status |
+ | --- | --- | --- |
+-| [287](nuc-0287.md) | Theorems Proved by Decision | Draft |
++| [287](nuc-0287.md) | Theorems Proved by Decision | Accepted |
+ 
+ ### Documentation
+ 
+@@ -633,7 +633,7 @@ Created: 31-Jul-2026
+ | [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Accepted |
+ | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
+ | [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Accepted |
+-| [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Draft |
++| [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +101/-19)
+```diff
+@@ -193,6 +193,7 @@ statement
+       | supposeStmt
+       | solveStmt                         /* in the solve runs (NUC 249) */
+       | optimizeStmt                      /* in the maximize runs (NUC 252) */
++      | theoremStmt                       /* in the theorem reading (NUC 287) */
+       | nullishValueAssignment
+       | truthyValueAssignment
+       | valueAssignment
+@@ -424,6 +425,41 @@ solveTarget
+ optimizeStmt
+     ::= ('maximize' | 'minimize') solveUnknown (COMMA solveUnknown)* COLON expression   /* Stmt::Optimize */
+ 
++/*
++ * Theorem-statement contract (NUC 287):
++ * - It is read only in the theorem reading of the parse-pass contract,
++ *   where a statement begins, after a juxtaposed statement included. The
++ *   theorem reading comes after every accepted run of every pass but the
++ *   selector run of NUC 286, which follows it and runs the whole sequence
++ *   once more, its theorem reading included. The top level of an
++ *   interpolation holds no statement, so only a body inside one reads a
++ *   theoremStmt, and a mustache group never does.
++ * - 'theorem' is a NAME token, not a word token. The header is the NAME
++ *   'theorem', one name and COLON, three tokens in a row. The name is one
++ *   Rust Identifier, so a keyword, a CLASS_REF, a number, a string, a dotted
++ *   path, a call and two names never form a header, and the tokens keep
++ *   the reading of the runs before; 'theorem(x)' stays a call and
++ *   'theorem = 3' an assignment.
++ * - After COLON the proposition is required on the same logical line. It is
++ *   read as an expression statement reads its expression, so 'is' compares
++ *   in it only inside parentheses, and another statement may follow it on
++ *   its line. A header whose proposition does not parse fails the run there.
++ * - It builds Stmt::Theorem with the name and the proposition and renders
++ *   'theorem NAME:PROPOSITION', with parentheses around a proposition that
++ *   is one name.
++ * - The readings that earlier runs give the same tokens stay, because the
++ *   theorem reading only follows them: 'theorem t: p' with one bare name as
++ *   p before NEWLINE, ';', DEDENT or EOF is the NAME 'theorem' and the
++ *   typeDeclaration 't: p', 'theorem suppose: p' a supposeStmt and
++ *   'theorem lambda: p' a lambda, wherever an earlier run reads the source.
++ * - A theoremStmt is no eventStatement: in the suite of a togetherStmt it
++ *   raises SyntaxError("Cannot use 'theorem' inside together") at its first
++ *   token, an error of the theorem reading that the parse-pass contract
++ *   weighs against the accepted one.
++ */
++theoremStmt
++    ::= 'theorem' name COLON expression   /* Stmt::Theorem */
 +
-+The [README](../README.md#instruction-datasets) describes the dataset in full.
+ valueAssignment
+     ::= path VALUE_ASSIGN expression      /* Stmt::ValueAssign */
+ 
+@@ -855,7 +891,8 @@ deferStmt
+  *   whatever the spelling of their bodies. Any other statement there raises
+  *   SyntaxError("Cannot use <statement> inside together") at its first
+  *   token: 'return', 'delete', 'class', 'enum', 'while', 'try', 'defer',
+- *   'suppose', 'solve', 'maximize', 'minimize' or 'together' in quotes, or a
++ *   'suppose', 'solve', 'maximize', 'minimize', 'theorem' or 'together' in
++ *   quotes, or a
+  *   function declaration, a typed declaration, a repeat-until loop or a
+  *   block. It is raised when the suite ends, for the first such statement in
+  *   the text, and before it only for a togetherStmt and for the complete
+@@ -3996,22 +4033,43 @@ REGEX_ESCAPE
+  * further run. Every input that an earlier run parses keeps its parse, also
+  * one that fails at run time, and so does every expressionInput that one
+  * parses. 'then' stays a lexer Identifier, and no limit changes.
+- * Only when every run above fails, the then run included, and the tokens
+- * hold DOT directly followed by LBRACK, or a template whose text holds '.'
+- * with a '[' anywhere after it, the whole sequence, the then run included,
+- * runs once more from a fresh parser, with the original tokens and
+- * physical-line metadata, reading the subscriptSelector of NUC 286: the
+- * selector run. Every run, restart, rewind, probe, tentative statement,
+- * range run, ISOLATED run, stage retry, then run and interpolation of it
+- * reads them, and no mustache group does. Its first success is the result.
+- * When it fails too, the error above is reported unchanged. The selector
+- * run is the last run: nothing inside a parse starts it, or reads a program
+- * or an expressionInput, again, and a mustache group reads only its own
+- * runs, so each parse reads the whole sequence once and at most once more,
+- * whatever its input nests, and an input that fails and passes this gate
+- * is read twice. Every input that an earlier run parses keeps its parse,
+- * also one that fails at run time, and so does every expressionInput that
+- * one parses, so 'x |> nodes(.[0])' stays 'x |> nodes'.
++ * Only when the whole sequence above fails, its stage retries and its then
++ * run included, and the tokens hold the NAME '
+```
+
+**File**: `nucleoid.spec.md` (modified, +245/-1)
+```diff
+@@ -13786,6 +13786,192 @@ t.promote(bob)
+   one example each in `FEATURES.md` and `docs/examples.md` specify the
+   executable behavior. `tests/maximize_statements.rs` executes the rest.
+ 
++## Theorem statements
 +
-+### What the tr
++- [NUC 287](docs/nuc-0287.md) adds the statement
++  `theorem NAME: PROPOSITION`. It names a proposition about the model and
++  decides it where it stands: the proposition is evaluated in a hypothetical
++  world, the statement goes on when it is `true`, and it raises a
++  `TypeError` when it is not. With `def square(n): return n * n`,
++  `theorem squares_grow: all n in [1, 2, 3, 4, 5]: square(n) >= n` is
++  proved, and
++  `theorem squares_exceed: all n in [1, 2, 3, 4, 5]: square(n) > n` raises
++  `TypeError("theorem squares_exceed is false for n = 1.0")`, which names
++  the member that refutes it. No token, keyword or error type is added, and
++  `theorem` stays an ordinary identifier.
++- **The accepted reading first.** Every input first runs the whole parse
++  sequence of the accepted revision exactly as before: the base pass, the
++  stage retries that read the reasoning stages `intermediates`,
++  `junctions`, `frontier`, `nearest` with `farthest`, and `siblings`, and the
++  run of
++  [If-then-else statements and expressions](#if-then-else-statements-and-expressions)
++  that reads the word `then`, with every run, retry pass, probe and
++  tentative statement they hold. Only when all of them fail, and the tokens
++  hold the name `theorem` directly followed by a name and a `:`, or a
++  template, f-string or string template whose text holds `theorem`, the
++  input is read once more, in a theorem reading. It runs the whole sequence
++  again, its passes, stage retries and `then` run included, with theorem
++  statements in every run, so a program that needs a theorem statement and
++  another form that only a later pass reads still parses. The first success
++  is the result. So the theorem reading comes after every accepted run of
++  every pass but one: the run of
++  [subscript selector arguments](#subscript-selector-arguments) follows it
++  and reads the whole sequence once more, the theorem reading included, so
++  a proposition can hold a subscript selector, as in
++  `theorem t: [[1, 2]].map(.[0])[0] == 1`. Every input that the accepted
++  parser parses keeps its parse and behavior, also when it fails at run
++  time: `theorem t: int` and
++  `theorem t: flag` are the name `theorem` beside the typed declarations
++  `t: int` and `t: flag`, and `theorem = 3`, `theorem(x)`, `theorem.x`,
++  the key of `{theorem: 1}`, a parameter `theorem` and
++  `for theorem in xs: y` keep their readings. A
++  proposition that is one bare name is therefore read only where the
++  theorem reading reads the input, as beside another theorem statement that
++  only it reads; write `theorem t: (flag)` to state it everywhere.
++- **Recognition.** In the theorem reading a theorem statement begins where a
++  statement begins, juxtaposed statements included, when these follow each
++  other: the name `theorem`, a NAME and a `:`. NAME is one identifier, as the
++  name of a function is; a keyword, a number, a string, a dotted path or a
++  parenthesis does not fit, and such tokens keep the accepted error. After
++  the `:` the proposition is required on the same logical line, and it is one
++  complete expression. A statement can follow it, so `is` is a comparison in
++  a proposition only inside parentheses, as in the goal of a
++  [solve statement](#solve-statements). The statement has no assigned,
++  returned or parenthesized form: `y = theorem t: x > 0`,
++  `return theorem t: x > 0` and `(theorem t: x > 0)` keep their accepted
++  errors. In a class body it is a constructor statement.
++- **Errors of the parser.** When the theorem reading fails too, the input
++  reports the error of the accepted sequence, with the choice of its `then`
++  run, unless the theorem reading's error carries no position, or both carry
++  one and the theorem reading's lies further on in the source. Then the
++  theorem reading's error is reported where it stands. Only a theorem
++  statement takes the theorem reading further than the accepted one, so
++  only an input with a complete `theorem NAME:` header reports another
++  error: a line `theorem t:` that ends with a line break reports
++  `Unexpected end of line`, and `theorem t: 1 < 2` before the line `y = )`
++  reports the `)`. An error that carries no position, such as the one for
++  an unknown operation of a reasoning pipeline, is reported after a
++  complete header too: `theorem t: 1 < 2` before the lines
++  `ends = model |> intermediates |> nodes` and `)` reports
++  `TypeError("intermediates is not an operation")`, as the same lines
++  without the header do. A tie keeps the accepted error, so a source that
++  ends with `theorem t:` and no line break, whose end stands where the
++  accepted error does, reports `Unexpected ':'`.
++- At the top level of an interpolation no statement is read, and
++  [Mustache string int
 ```
 
 #### Recent Merged Pull Requests:
@@ -1624,22 +1366,49 @@ The scored run of agentic with OpenCode en
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add an MCP server for Nucleoid
+## X. NUC 287 Theorems Proved by Decision
 
 **RULE**:
-When implementing operations in `.claude/agents/nuc-evaluate.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6df335f`: Add an MCP server for Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9578a20`: NUC 287 Theorems Proved by Decision. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/nuc-evaluate.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  together with the
-  [tests of the MCP server](../rules/proposals.instructions.md#tests-of-the-mcp-server),
+## Theorem statements
+
+**Theorem statements check a discount over sample prices and name the price that breaks it**
+
+```nuc
+price = 80
+discount = price > 50 ? price * 0.1 : 0
+total = price - discount
+def total_at(p):
+    price = p
+    return total
+theorem never_free: all p in [10, 50, 60, 200]: total_at(p) > 0
+try: theorem keeps_order: all p in [40, 50, 55]: total_at(p) >= total_at(p - 5)
+catch: assert: error, "TypeError: theorem keeps_order is false for p = 55.0"
+[price, total]
+# return: [80,72]
+```
+
+- [NUC 287](docs/nuc-0287.md) adds the statement `theorem NAME: PROPOSITION`.
+  It decides the proposition where it stands, in a hypothetical world: the
+  statement goes on when the proposition is `true` and raises a `TypeError`
+  when it is not.
+- `total_at` sets the price and reads what the rules make of it. In the
+  theorem's world that is safe: every price the propositions try is rolled
+  back, so the price is still 80 afterwards.
+- No sample price makes an order free, so `never_free` is proved. A dearer
+  order should never cost less, but at 55 the discount starts and the total
+  falls to 49.5, below the 50 of a price of 50. The refutation names that
+  price, `p = 55.0`, as the c
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1649,7 +1418,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6df335f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9578a20` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-XDYG",
-    "timestamp": "2026-12-27T04:37:33.544Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-XISV",
-    "timestamp": "2026-12-27T04:37:39.823Z",
-    "repository": "ZSeven-W/op-studio",
-    "learningId": "learn-github-zseven-w-op-studio",
-    "contentHash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-CZKK",
-    "timestamp": "2026-12-27T04:49:41.396Z",
-    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-    "contentHash": "120968bc8c26c0a520ca8b39d34f7f88efa7f39a3341516c5868fbf4fe623904",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-D796",
     "timestamp": "2026-12-27T04:49:51.354Z",
     "repository": "czy0729/Bangumi",
@@ -7492,6 +7447,51 @@
     "contentHash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-8MON",
+    "timestamp": "2026-12-29T22:05:24.311Z",
+    "repository": "DevExpress/testcafe",
+    "learningId": "learn-github-devexpress-testcafe",
+    "contentHash": "1f179db550b428ea7178432763d5ba98a81064947d6aaddde250bac2cc62f0bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-8U2K",
+    "timestamp": "2026-12-29T22:05:33.884Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "20c8984eca421cb9806e087d57c324ac38be9b6e430cfcd375d8a12e7f527efb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-8V7S",
+    "timestamp": "2026-12-29T22:05:35.368Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "166d55fa63a2a2061a7af2f1c2cd5018936254e95fa892cff91537fa4077faac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

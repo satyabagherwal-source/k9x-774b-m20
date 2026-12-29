@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T21:51:59.825Z",
+  "last_updated": "2026-12-29T22:05:51.945Z",
   "total_records": 5014,
   "domains": {
     "A": {
@@ -14528,8 +14528,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "9f1729db65e13eaf9b28d72c2c0023aea7ebc3003bc890488353e7a465328135",
-      "created_at": "2026-12-28T08:45:06.943Z"
+      "content_hash": "678522a4e2d2932e1d802cfc0135639686089884ec51b3e4ab9ea93aa9cfaa6e",
+      "created_at": "2026-12-29T22:05:34.922Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -14594,8 +14594,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "61a56c5bff53e286649b5cacd31a2e40ce16e865258bcf26dc09852471f5465b",
-      "created_at": "2026-12-28T08:45:16.192Z"
+      "content_hash": "ccc1984c691371cd47e6c6cba8ac1dafbd43f29a474b31da439bdda87e70805b",
+      "created_at": "2026-12-29T22:05:48.438Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -18777,8 +18777,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5634381dcb2e019db0f59931aca6258f3fd6b1b6b88dc8d64e879313515ee978",
-      "created_at": "2026-12-29T21:00:49.096Z"
+      "content_hash": "40471fba4f3ef9272fd9e84c0bba2c75e060e60c4e154e2f0393641fe9c2074d",
+      "created_at": "2026-12-29T22:05:36.489Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18837,8 +18837,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "956ee32f2ac497f13dd90c04ba56cc2a905849ddc5902a2cce869cf309b131bd",
-      "created_at": "2026-12-29T21:01:37.275Z"
+      "content_hash": "0f00767a0f0dde542b9eaeda10162b5e9096a81e4abd062bd8bc7bfde4c04c23",
+      "created_at": "2026-12-29T22:05:51.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -51370,8 +51370,8 @@
       "title": "Technical Construction Intelligence: DevExpress/testcafe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-technical-construction-intelligence-devexpress-testcafe-core.md",
       "repository": "DevExpress/testcafe",
-      "content_hash": "7a5f5ecf1d167bd4c3c75932b60b3173ba960b574e085a6d7a39c9d597ab04f7",
-      "created_at": "2026-12-07T17:50:48.940Z"
+      "content_hash": "22b403850015fbdedcc401cf04ca41a9129af38adbf0bf25ffaa504d935c65bc",
+      "created_at": "2026-12-29T22:05:25.302Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant",
@@ -51379,8 +51379,8 @@
       "title": "Technical Construction Intelligence: devexpress-testcafe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-learnings-technical-construction-intelligence-devexpress-tes.md",
       "repository": "devexpress-testcafe-learnings",
-      "content_hash": "4c5c7feb38a22927aec175a9357581bca7bfe1ef268d799fa1f34f6cd24481fe",
-      "created_at": "2026-12-07T17:51:30.413Z"
+      "content_hash": "c28d862421333a9810c95272691461791ffa2da4cb64bb91d29c2dff4a8a951f",
+      "created_at": "2026-12-29T22:05:46.324Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants",

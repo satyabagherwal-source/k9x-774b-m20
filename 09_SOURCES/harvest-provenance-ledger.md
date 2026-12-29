@@ -22702,3 +22702,6 @@ Every entry in this ledger must capture:
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `a4d9696d` | Multi-dimensional audit evidence | 2026-12-29T21:51:33.054Z |
 | `learn-github-webdriverio-webdriverio` | `https://github.com/webdriverio/webdriverio` | `29005535` | Multi-dimensional audit evidence | 2026-12-29T21:51:34.388Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `7ca603eb` | Multi-dimensional audit evidence | 2026-12-29T21:51:44.008Z |
+| `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `c9cd2f55` | Multi-dimensional audit evidence | 2026-12-29T22:05:24.316Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `85078df7` | Multi-dimensional audit evidence | 2026-12-29T22:05:33.890Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b9578a20` | Multi-dimensional audit evidence | 2026-12-29T22:05:35.374Z |

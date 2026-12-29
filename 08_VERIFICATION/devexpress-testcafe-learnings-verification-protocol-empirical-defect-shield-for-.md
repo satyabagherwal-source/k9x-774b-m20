@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T11:00:11.071Z",
+  "timestamp": "2026-12-29T22:05:45.633Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-devexpress-testcafe-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [devexpress-testcafe-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T11:00:11.071Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T22:05:45.633Z`  
 > **Learning ID**: `LEARN-EVO-devexpress-testcafe-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  
 > **Source**: github ([https://github.com/DevExpress/testcafe](https://github.com/DevExpress/testcafe))  
-> **Source Version**: `60672f45`  
+> **Source Version**: `c9cd2f55`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T10:59:59.726Z  
+> **Timestamp**: 2026-12-29T22:05:22.111Z  
 > **Learning ID**: `learn-github-devexpress-testcafe`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DevExpress/testcafe](https://github.com/DevExpress/testcafe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:59:59.721Z  
+> **Harvest Timestamp**: 2026-12-29T22:05:21.903Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Node.js tool to automate end-to-end web testing.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9892 stars
+- **Stars / Engagement**: 9891 stars
 
 ---
 
@@ -626,11 +626,11 @@ export function parseConfig (str) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8583** (2026-12-03): **build: added permissions for workflows**
-  *Symptoms*: <!-- Thank you for your contribution.  Before making a PR, please read our contributing guidelines at https://github.com/DevExpress/testcafe/blob/master/CONTRIBUTING.md#code-contribution  We recommend creating a *draft* PR, so that you can mark it as 'ready for review' when you are done. -->  ## Purpose _Describe the problem you want to address or the feature you want to implement._  ## Approach _Describe how your changes address the issue or implement the desired functionality in as much detail as possible._  ## References _Provide a link to the existing issue(s), if any._  ## Pre-Merge TODO - [ ] Write tests for your proposed changes - [ ] Make sure that existing tests do not fail 
+- **Issue #8605** (2026-12-29): **build: added missing permissions for workflows**
+  *Symptoms*: 
 
-- **Issue #8581** (2026-12-02): **TestCafe fails to initiate tests and remains stuck in the startup loop with the new Chrome version 158.0.8127.38.**
-  *Symptoms*: ### What is your Scenario?  When triggering TestCafe tests, the execution gets stuck at the initialization stage and never proceeds to run the test cases in Chrome.  ### What is the Current behavior?  TestCafe remains stuck in the initialization loop, and test execution never starts.  **Observed Since:** Chrome update to Version **158.0.8127.38.**  ### What is the Expected behavior?  TestCafe should successfully initialize Chrome and start executing the tests.  ### What is the public URL of the test page? (attach your complete example)  **Screenshot:** Attached for reference.  <img width="1134" height="738" alt="Screenshot 2026-12-01 at 12 09 23 PM" src="https://github.com/user-attachments/assets/c81f1b32-8616-4df0-bee6-d6173bbeeb4e" />  ### What is your TestCafe test code?  **Sharing my package json file content:**  `{   "name": "idea_hub_automation_tests",   "version": "1.0.0",   "private": true,   "engines": {     "node": "v24.2.0",     "npm": "11.3.0"   },   "author": "Shivaprasad Reddy Annareddy",   "dependencies": {     "env-cmd": "^10.1.0",     "express": "^4.19.2",     "fast-xml-parser": "^5.5.10",     "nodemailer": "^6.9.14",     "puppeteer": "^22.13.0",     "testcafe-reporter-allure": "^1.0.5",     "uuid": "^11.0.2"   },   "scripts": {     "set-env-dev": "env-cmd -e dev",     "set-env-local": "env-cmd -e local",     "all-tests": "npm run set-env-dev -- testcafe  src/tests -s takeOnFails=true",     "all-tests-local": "npm run set-env-local -- testcafe  src/tests -s t
+- **Issue #8604** (2026-12-28): **release: 3.7.10**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -647,277 +647,939 @@ export function parseConfig (str) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60672f45` (2026-12-03)
-**Commit Message**: build: added permissions for workflows (#8583)
+### Incident Patch 1: `14b591f4` (2026-12-23)
+**Commit Message**: fix: test files excluded from the ESLint security scan (#8600)
 
-<!--
-Thank you for your contribution.
+Co-authored-by: adil.rakhaliyev <[REDACTED_EMAIL]>
 
-Before making a PR, please read our contributing guidelines at
-
-https://github.com/DevExpress/testcafe/blob/master/CONTRIBUTING.md#code-contribution
-
-We recommend creating a *draft* PR, so that you can mark it as 'ready
-for review' when you are done.
--->
-
-## Purpose
-_Describe the problem you want to address or the feature you want to
-implement._
-
-## Approach
-_Describe how your changes address the issue or implement the desired
-functionality in as much detail as possible._
-
-## References
-_Provide a link to the existing issue(s), if any._
-
-## Pre-Merge TODO
-- [ ] Write tests for your proposed changes
-- [ ] Make sure that existing tests do not fail
-
-**File**: `.github/workflows/deploy-to-artifacts.yml` (modified, +3/-0)
+**File**: `.github/eslint-js-security.config.json` (added, +8/-0)
 ```diff
-@@ -96,6 +96,9 @@ jobs:
-     needs: [build, changes]
-     runs-on: ubuntu-latest
-     environment: CI
-+    permissions:
-+      contents: read
-+      actions: write
-     steps:
-       - uses: actions/download-artifact@v4
-         with:
-```
-
-**File**: `.github/workflows/handle-stale.yml` (modified, +4/-0)
-```diff
-@@ -6,6 +6,10 @@ on:
- jobs:
-   stale:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
-+      pull-requests: write
-     steps:
-     - uses: actions/stale@v3
-       with:
-```
-
-**File**: `.github/workflows/helper-rebase.yml` (modified, +2/-0)
-```diff
-@@ -12,6 +12,8 @@ jobs:
-     name: Rebase
-     if: github.event.issue.pull_request && (contains(github.event.comment.body, '/rebase') || contains(github.event.comment.body, '\rebase'))
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-     steps:
-       - name: Checkout the latest code
-         uses: actions/checkout@v3
-```
-
-**File**: `.github/workflows/no-response.yml` (modified, +3/-0)
-```diff
-@@ -12,6 +12,9 @@ on:
- jobs:
-   noResponse:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
-     steps:
-       - uses: lee-dohm/no-response@v0.5.0
-         with:
-```
-
-**File**: `.github/workflows/release-commenter.yml` (modified, +3/-0)
-```diff
-@@ -5,6 +5,9 @@ on:
- jobs:
-   release:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
- 
-     steps:
-       - uses: apexskier/github-release-commenter@v1
-```
-
-**File**: `.github/workflows/request-deploy.yml` (modified, +4/-0)
-```diff
-@@ -30,6 +30,10 @@ jobs:
-     environment: CI
-     needs: authenticate
-     if: ${{ !cancelled() && (needs.authenticate.result == 'success' || needs.authenticate.result == 'skipped') }}
-+    permissions:
-+      contents: read
-+      actions: write
-+      pull-requests: read
-     
-     steps:
-       - name: Request Deployment
+@@ -0,0 +1,8 @@
++{
++    "ignores": [
++        "test/client/fixtures/core/dom-utils-test.js",
++        "test/functional/utils/run-in-cli.js",
++        "test/server/compiler-test.js",
++        "test/server/data/**"
++    ]
++}
 ```
 
 ---
 
-### Incident Patch 2: `eded2433` (2026-12-02)
-**Commit Message**: fix: do not share a new temp directory locked by another browser (#8580)
+### Incident Patch 2: `2d82b710` (2026-12-23)
+**Commit Message**: fix: npm audit vulnerabilities in the root and example lockfiles (#8598)
 
 Co-authored-by: adil.rakhaliyev <[REDACTED_EMAIL]>
 
-**File**: `src/browser/provider/built-in/dedicated/chrome/build-chrome-args.js` (modified, +1/-1)
+**File**: `examples/basic/package-lock.json` (modified, +36/-36)
 ```diff
-@@ -3,7 +3,7 @@ export const CONTAINERIZED_CHROME_FLAGS = ['--no-sandbox', '--disable-dev-shm-us
- export function buildChromeArgs ({ config, cdpPort, platformArgs, tempProfileDir, isContainerized, isNativeAutomation, browserName }) {
-     const headlessMode = ['chrome', 'chromium'].includes(browserName) ? '--headless=new' : '--headless';
-     const defaultArgs  = [
--        '--disable-features=LocalNetworkAccessChecks',
-+        '--disable-features=LocalNetworkAccessChecks,DeprecateUnload,DeprecateUnloadByBucket',
-         '--disable-search-engine-choice-screen',
-         '--disable-component-extensions-with-background-pages',
-         '--allow-pre-commit-input',
+@@ -76,9 +76,9 @@
+       }
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -133,9 +133,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -165,9 +165,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -193,9 +193,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1494,9 +1494,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1765,9 +1765,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2298,9 +2298,9 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2660,9 +2660,9 @@
+       "license": "MIT"
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -3337,9 +3337,9 @@
+       "license": "MIT"
+     },
+     "node_modules/http-cac
 ```
 
-**File**: `src/utils/temp-directory/index.js` (modified, +18/-4)
+**File**: `examples/running-tests-in-chrome-using-bitbucket-pipelines-ci/package-lock.json` (modified, +36/-36)
 ```diff
-@@ -6,6 +6,7 @@ import tmp from 'tmp';
- import makeDir from 'make-dir';
- import LockFile from './lockfile';
- import cleanupProcess from './cleanup-process';
-+import delay from '../delay';
- import { readDir } from '../../utils/promisified-functions';
+@@ -105,9 +105,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -162,9 +162,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -194,9 +194,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -222,9 +222,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1548,9 +1548,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1819,9 +1819,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2377,9 +2377,9 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2804,9 +2804,9 @@
+       "license": "MIT"
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -3548,9 +3548,9 @@
+       "license": "MIT"
+     },
+     "node
+```
+
+**File**: `examples/running-tests-in-firefox-and-chrome-using-travis-ci/package-lock.json` (modified, +36/-36)
+```diff
+@@ -105,9 +105,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -162,9 +162,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -194,9 +194,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -222,9 +222,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1548,9 +1548,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1819,9 +1819,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2377,9 +2377,9 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2804,9 +2804,9 @@
+       "license": "MIT"
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -3548,9 +3548,9 @@
+       "license": "MIT"
+     },
+     "node
+```
+
+**File**: `examples/running-tests-using-travis-and-saucelabs/package-lock.json` (modified, +46/-76)
+```diff
+@@ -106,9 +106,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -163,9 +163,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -195,9 +195,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -223,9 +223,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1549,9 +1549,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1820,9 +1820,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1966,29 +1966,6 @@
+         "node": ">=6.9.0"
+       }
+     },
+-    "node_modules/@devexpress/bin-v8-flags-filter": {
+-      "version": "1.3.0",
+-      "resolved": "https://registry.npmjs.org/@devexpress/bin-v8-flags-filter/-/bin-v8-flags-filter-1.3.0.tgz",
+-      "integrity": "sha512-LWLNfYGwVJKYpmHUDoODltnlqxdEAl5Qmw7ha1+TSpsABeF94NKSWkQTTV1TB4CM02j2pZyqn36nHgaFl8z7qw==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+-    "node_modules/@devexpress/callsite-record": {
+-      "version": "4.1.7",
+-      "resolved": "https://registry.npmjs.org/@devexpress/callsite-record/-/callsite-record-4.1.7.tgz",
+-      "integrity": "sha512-qr3VQYc0KopduFkEY6SxaOIi1Xhm0jIWQfrxxMVboI/p2rjF/Mj/iqaiUxQQP6F3ujpW/7l0mzhf17uwcFZhBA==",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "@types/lodash": "^4.14.72",
+-        "callsite": "^1.0.0",
+-        "chalk": "^2.4.0",
+-        "error-stack-parser": "^2.1.4",
+-        "highlight-es": "^1.0.0",
+-        "lodash": "4.6.1 || ^4.16.1",
+-        "pinkie-promise": "^2.0.0"
+-      }
+-    },
+     "node_modules/@electron/asar": {
+       "version": "3.4.1",
+       "resolved": "https://registry.npmjs.org/@electron/asar/-/asar-3.4.1.tgz",
+@@ -2240,13 +2217,6 @@
+         "@types/node": "*"
+       }
+     },
+-    "node_modul
+```
+
+**File**: `examples/using-assertions/package-lock.json` (modified, +36/-36)
+```diff
+@@ -76,9 +76,9 @@
+       }
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -133,9 +133,9 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -165,9 +165,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -193,9 +193,9 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1494,9 +1494,9 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -1765,9 +1765,9 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2298,9 +2298,9 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -2660,9 +2660,9 @@
+       "license": "MIT"
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -3337,9 +3337,9 @@
+       "license": "MIT"
+     },
+     "node_modules/http-cac
+```
+
+**File**: `package-lock.json` (modified, +9/-51)
+```diff
+@@ -4585,16 +4585,15 @@
+       "license": "MIT"
+     },
+     "node_modules/axios": {
+-      "version": "1.20.0",
+-      "resolved": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz",
+-      "integrity": "sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==",
++      "version": "1.23.0",
++      "resolved": "https://registry.npmjs.org/axios/-/axios-1.23.0.tgz",
++      "integrity": "sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "follow-redirects": "^1.16.0",
++        "follow-redirects": "^1.16.2",
+         "form-data": "^4.0.6",
+-        "https-proxy-agent": "^5.0.1",
+-        "proxy-from-env": "^2.1.0"
++        "https-proxy-agent": "^5.0.1"
+       }
+     },
+     "node_modules/babel-plugin-add-module-exports": {
+@@ -11126,9 +11125,9 @@
+       }
+     },
+     "node_modules/probe-image-size": {
+-      "version": "7.4.0",
+-      "resolved": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.4.0.tgz",
+-      "integrity": "sha512-cdEprVtZxV+awMde9X+4jILBFYh4CARxVrQaMl4wY4YcPWbul9jntXrIW95NInBDyJwcVUP3U0T6yukN8rMBaQ==",
++      "version": "7.5.0",
++      "resolved": "https://registry.npmjs.org/probe-image-size/-/probe-image-size-7.5.0.tgz",
++      "integrity": "sha512-ietdx4XPgmnzHRZOq1/KtcnsBkL4bRsBe+Szj5Tuq1/KPqDG42OspG1IhJb7vz6Z9pSzhp0J6UPnw6hujJTWoQ==",
+       "dev": true,
+       "funding": [
+         {
+@@ -11144,8 +11143,7 @@
+       "optional": true,
+       "dependencies": {
+         "lodash.merge": "^4.6.2",
+-        "needle": "^2.5.2",
+-        "stream-parser": "~0.3.1"
++        "needle": "^2.5.2"
+       }
+     },
+     "node_modules/probe-image-size/node_modules/debug": {
+@@ -11246,16 +11244,6 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
+-    "node_modules/proxy-from-env": {
+-      "version": "2.1.0",
+-      "resolved": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz",
+-      "integrity": "sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": ">=10"
+-      }
+-    },
+     "node_modules/proxyquire": {
+       "version": "2.1.3",
+       "resolved": "https://registry.npmjs.org/proxyquire/-/proxyquire-2.1.3.tgz",
+@@ -12444,36 +12432,6 @@
+       "dev": true,
+       "license": "MIT"
+     },
+-    "node_modules/stream-parser": {
+-      "version": "0.3.1",
+-      "resolved": "https://registry.npmjs.org/stream-parser/-/stream-parser-0.3.1.tgz",
+-      "integrity": "sha512-bJ/HgKq41nlKvlhccD5kaCr/P+Hu0wPNKPJOH7en+YrJu/9EgqUF+88w5Jb6KNcjOFMhfX4B2asfeAtIGuHObQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "debug": "2"
+-      }
+-    },
+-    "node_modules/stream-parser/node_modules/debug": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+-      "integrity": "sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "ms": "2.0.0"
+-      }
+-    },
+-    "node_modules/stream-parser/node_modules/ms": {
+-      "version": "2.0.0",
+-      "resolved": "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz",
+-      "integrity": "sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true
+-    },
+     "node_modules/stream-shift": {
+       "version": "1.0.3",
+       "resolved": "https://registry.npmjs.org/stream-shift/-/stream-shift-1.0.3.tgz",
+```
+
+---
+
+### Incident Patch 3: `45077b22` (2026-12-28)
+**Commit Message**: fix: ESM loader no longer loads CommonJS .js files as ES modules (#8597)
+
+## Problem
+
+On newer Node versions (for example, 20.19, 22.12 and 24), tests that
+run with `--esm` fail when they import a CommonJS `.js` file and the
+nearest `package.json` has no `"type"` field:
+
+```
+SyntaxError: The requested module '../config.js' does not provide an export named 'default'
+```
+
+These Node versions no longer tell our ESM loader what format such a
+file has. The loader then assumes it is an ES module, so the import
+breaks.
+
+We don't see this in CI because the ESM tests still run on Node 16.
+
+## Fix
+
+If Node doesn't tell us the format of an imported `.js` file, the loader
+now asks Node to detect it. If the file is not an ES module, we let Node
+load it as usual.
+
+This PR also fixes wrong line numbers in error reports for TypeScript
+and CoffeeScript tests in ESM mode on Node 20 and later.
+
+## Test runs
+
+| | Node | Result |
+|---|---|---|
+| Without the fix | 24 | [91 tests
+fail](https://github.com/DevExpress/testcafe/actions/runs/51087947841) |
+| With the fix | 24 | [2 tests
+fail](https://github.com/DevExpress/testcafe/actions/runs/51106809019),
+and two of the three jobs are green
+([1](https://git
+
+**File**: `.github/workflows/test-functional-local-esm.yml` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@ jobs:
+     uses: ./.github/workflows/test-functional.yml
+     with:
+       test-script: 'npx --no-install gulp prepare-functional-tests --steps-as-tasks && npm run test-functional-local-headless-chrome-run-esm'
+-      node_version: 16
++      node_version: 24
+```
+
+**File**: `src/compiler/esm-loader.ts` (modified, +11/-0)
+```diff
+@@ -1,6 +1,8 @@
+ import APIBasedTestFileCompilerBase from './test-file/api-based';
+ import urlUtils from 'url';
++import path from 'path';
+ import Compiler from './index';
++import PREVENT_MODULE_CACHING_SUFFIX from './prevent-module-caching-suffix';
+ import { fileContentsCache } from '../utils/setup-sourcemap-support';
  
+ interface Load {
+@@ -35,6 +37,15 @@ export async function load (url: string, context: Context, defaultLoad: Function
+     const testFilesInfo = await Compiler.createTestFileInfo(filename, true);
  
-@@ -15,6 +16,9 @@ const DEFAULT_NAME_PREFIX    = 'tmp';
- const USED_TEMP_DIRS         = {};
- const DEBUG_LOGGER           = debug('testcafe:utils:temp-directory');
- 
-+const MAX_NEW_TMP_DIR_ATTEMPTS = 10;
-+const NEW_TMP_DIR_RETRY_DELAY  = 100;
+     if (testFilesInfo?.compiler) {
++        const isTestFile = url.includes(PREVENT_MODULE_CACHING_SUFFIX);
 +
- export default class TempDirectory {
-     constructor (namePrefix) {
-         this.namePrefix = namePrefix || DEFAULT_NAME_PREFIX;
-@@ -49,13 +53,23 @@ export default class TempDirectory {
-     }
- 
-     async _createNewTmpDir () {
--        this.path = tmp.tmpNameSync({ tmpdir: TempDirectory.TEMP_DIRECTORIES_ROOT, prefix: this.namePrefix + '-' });
-+        for (let attempt = 1; attempt <= MAX_NEW_TMP_DIR_ATTEMPTS; attempt++) {
-+            if (attempt > 1)
-+                await delay(NEW_TMP_DIR_RETRY_DELAY);
++        if (!context.format && !isTestFile && path.extname(filename) === '.js') {
++            const defaultLoadResult = await defaultLoad(url, context, defaultLoad);
 +
-+            this.path = tmp.tmpNameSync({ tmpdir: TempDirectory.TEMP_DIRECTORIES_ROOT, prefix: this.namePrefix + '-' });
-+
-+            await makeDir(this.path);
- 
--        await makeDir(this.path);
-+            this.lockFile = new LockFile(this.path);
- 
--        this.lockFile = new LockFile(this.path);
-+            if (this.lockFile.init())
-+                return;
-+
-+            DEBUG_LOGGER('Failed to lock new temp directory: ', this.path);
++            if (defaultLoadResult.format !== 'module')
++                return defaultLoadResult;
 +        }
++
+         const [compiledCode] = await testFilesInfo.compiler.precompile([testFilesInfo]);
  
--        this.lockFile.init();
-+        throw new Error(`Failed to create a locked temp directory in ${TempDirectory.TEMP_DIRECTORIES_ROOT} after ${MAX_NEW_TMP_DIR_ATTEMPTS} attempts.`);
-     }
- 
-     _disposeSync () {
+         fileContentsCache[url] = compiledCode;
 ```
 
-**File**: `test/server/util-test.js` (modified, +62/-0)
+**File**: `src/compiler/test-file/api-based.js` (modified, +8/-1)
 ```diff
-@@ -4,6 +4,7 @@ const EventEmitter                     = require('events');
- const Module                           = require('module');
- const fs                               = require('fs');
- const del                              = require('del');
-+const makeDir                          = require('make-dir');
- const osFamily                         = require('os-family');
- const { expect }                       = require('chai');
- const { noop }                         = require('lodash');
-@@ -276,6 +277,67 @@ describe('Utils', () => {
-                 });
-         });
+@@ -40,6 +40,8 @@ const Module = module.constructor;
  
-+        it('Should not use a new temp directory locked by another TempDirectory', async () => {
-+            let lockedDir = null;
+ const errRequireEsmErrorCode = 'ERR_REQUIRE_ESM';
+ 
++let isEsmLoaderRegistered = false;
 +
-+            const RacingTempDirectory = proxyquire('../../lib/utils/temp-directory', {
-+                'make-dir': async dirPath => {
-+                    await makeDir(dirPath);
-+
-+                    if (dirPath !== TMP_ROOT && !lockedDir) {
-+                        lockedDir = dirPath;
-+
-+                        fs.writeFileSync(path.join(dirPath, '.testcafe-lockfile'), '');
-+                    }
-+                },
-+            });
-+
-+            RacingTempDirectory.TEMP_DIRECTORIES_ROOT = TMP_ROOT;
-+
-+            const tempDir = await RacingTempDirectory.createDirectory();
-+
-+            expect(lockedDir).not.eql(null);
-+            expect(tempDir.path).not.eql(lockedDir);
-+
-+            await tempDir.dispose();
-+        });
-+
-+        it('Should stop creating new temp directories after the attempt limit', async () => {
-+            const createdDirs = [];
-+            let delayCalls    = 0;
-+            let error         = null;
-+
-+            const LockedTempDirectory = proxyquire('../../lib/utils/temp-directory', {
-+                'make-dir': async dirPath => {
-+                    await makeDir(dirPath);
-+
-+                    if (dirPath !== TMP_ROOT) {
-+                        createdDirs.push(dirPath);
-+
-+                        fs.writeFileSync(path.join(dirPath, '.testcafe-lockfile'), '');
-+                    }
-+                },
-+
-+                '../delay': async () => {
-+                    delayCalls++;
-+                },
-+            });
-+
-+            LockedTempDirectory.TEMP_DIRECTORIES_ROOT = TMP_ROOT;
-+
-+            try {
-+                await LockedTempDirectory.createDirectory();
-+            }
-+            catch (e) {
-+                error = e;
+ export default class APIBasedTestFileCompilerBase extends TestFileCompilerBase {
+     constructor ({ baseUrl, esm }) {
+         super({ baseUrl });
+@@ -70,9 +72,14 @@ export default class APIBasedTestFileCompilerBase extends TestFileCompilerBase {
+ 
+     async _execAsModule (code, filename) {
+         if (this.esm) {
+-            if (semver.satisfies(process.version, '18.19.0 - 18.x || >=20.8.0'))
++            if (!isEsmLoaderRegistered && semver.satisfies(process.version, '18.19.0 - 18.x || >=20.8.0')) {
+                 register('../esm-loader.js', pathToFileURL(__filename));
+ 
++                isEsmLoaderRegistered = true;
 +            }
 +
-+            expect(error).not.eql(null);
-+            expect(error.message).contains('after 10 attempts');
-+            expect(createdDirs.length).eql(10);
-+            expect(delayCalls).eql(9);
++            process.setSourceMapsEnabled(true);
++
+             const fileUrl = url.pathToFileURL(filename);
+ 
+             //NOTE: It is necessary to prevent module caching during live mode.
+```
+
+**File**: `src/utils/setup-sourcemap-support.ts` (modified, +14/-1)
+```diff
+@@ -1,18 +1,31 @@
+ import { Dictionary } from 'lodash';
+-import sourceMapSupport from 'source-map-support';
++import { findSourceMap } from 'module';
++import sourceMapSupport, { UrlAndMap } from 'source-map-support';
+ 
+ const fileContentsCache: Dictionary<string> = {};
+ 
+ function retrieveFile (fileName: string): string {
+     return fileContentsCache[fileName];
+ }
+ 
++function retrieveSourceMap (source: string): UrlAndMap | null {
++    try {
++        const sourceMap = source.startsWith('file:') && findSourceMap(source);
++
++        return sourceMap ? { map: JSON.stringify(sourceMap.payload) } : null;
++    }
++    catch (_) {
++        return null;
++    }
++}
++
+ function setupSourceMapSupport (): void {
+     sourceMapSupport.install({
+         hookRequire:              true,
+         handleUncaughtExceptions: false,
+         environment:              'node',
+         retrieveFile,
++        retrieveSourceMap,
+     });
+ }
+ 
+```
+
+**File**: `test/server/esm-loader-test.js` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++const fs                = require('fs');
++const os                = require('os');
++const path              = require('path');
++const { execFileSync }  = require('child_process');
++const { pathToFileURL } = require('url');
++const { expect }        = require('chai');
++const { load }          = require('../../lib/compiler/esm-loader');
++
++const PREVENT_MODULE_CACHING_SUFFIX = require('../../lib/compiler/prevent-module-caching-suffix');
++
++describe('ESM loader', () => {
++    let dataDir = null;
++
++    function getFileUrl (fileName) {
++        return pathToFileURL(path.join(dataDir, fileName)).href;
++    }
++
++    before(() => {
++        dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'testcafe-esm-loader-'));
++
++        fs.writeFileSync(path.join(dataDir, 'commonjs.js'), 'module.exports = { commonJsValue: 1 };\n');
++        fs.writeFileSync(path.join(dataDir, 'es-module.js'), 'export default \'esModuleValue\';\n');
++        fs.writeFileSync(path.join(dataDir, 'test-file.js'), 'fixture(\'Fixture\');\n\ntest(\'Test\', async () => {});\n');
++        fs.writeFileSync(path.join(dataDir, 'missing-source-map.mjs'), 'export default () => new Error(\'test\').stack;\n//# sourceMappingURL=missing.map\n');
++    });
++
++    after(() => {
++        fs.rmSync(dataDir, { recursive: true, force: true });
++    });
++
++    it('Should leave a CommonJS .js file without a format hint to Node.js', async () => {
++        const defaultLoadResult = { format: 'commonjs', source: null };
++        const result            = await load(getFileUrl('commonjs.js'), { format: null }, async () => defaultLoadResult);
++
++        expect(result).equal(defaultLoadResult);
++    });
++
++    it('Should compile an ES module .js file without a format hint', async () => {
++        const result = await load(getFileUrl('es-module.js'), { format: null }, async () => ({ format: 'module', source: null }));
++
++        expect(result.format).eql('module');
++        expect(result.shortCircuit).to.be.true;
++        expect(result.source).contains('esModuleValue');
++    });
++
++    it('Should keep the format hint and not detect the format', async () => {
++        let defaultLoadCalled = false;
++
++        const result = await load(getFileUrl('es-module.js'), { format: 'module' }, async () => {
++            defaultLoadCalled = true;
 +        });
 +
-         it('Should remove temp directories after asynchronous disposal', function () {
-             const tempDir = new TempDirectory();
- 
++        expect(defaultLoadCalled).to.be.false;
++        expect(result.format).eql('module');
++        expect(result.source).contains('esModuleValue');
++    });
++
++    it('Should not detect the format of a test file', async () => {
++        let defaultLoadCalled = false;
++
++        const result = await load(`${getFileUrl('test-file.js')}?${PREVENT_MODULE_CACHING_SUFFIX}=1`, { format: null }, async () => {
++            defaultLoadCalled = true;
++        });
++
++        expect(defaultLoadCalled).to.be.false;
++        expect(result.format).eql('module');
++        expect(result.source).contains('fixture');
++    });
++
++    it('Should not fail if the source map of an ES module is missing', () => {
++        const script = `
++            require(${JSON.stringify(require.resolve('../../lib/utils/setup-sourcemap-support'))}).setupSourceMapSupport();
++            process.setSourceMapsEnabled(true);
++
++            import(${JSON.stringify(getFileUrl('missing-source-map.mjs'))}).then(getStack => console.log(getStack.default()));
++        `;
++
++        const output = execFileSync(process.execPath, ['-e', script], { encoding: 'utf8' });
++
++        expect(output).contains('missing-source-map.mjs:1:');
++    });
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8583** (2026-12-03): build: added permissions for workflows (@Aleksey28)
-- **PR #8580** (2026-12-02): fix: do not share a new temp directory locked by another browser (@Bayheck)
-- **PR #8577** (2026-11-26): fixed publishing workflow (@Aleksey28)
-- **PR #8576** (2026-11-26): build: updated testcafe version (@Aleksey28)
-- **PR #8575** (2026-11-25): fix: fixed clearing storage by origin in CDP (@Aleksey28)
-- **PR #8572** (2026-11-11): Remove gulp-ll-next depemdency (@aleks-pro)
+- **PR #8605** (2026-12-29): build: added missing permissions for workflows (@Bayheck)
+- **PR #8604** (2026-12-28): release: 3.7.10 (@Bayheck)
+- **PR #8602** (2026-12-28): release: 3.7.10-rc.1 (@Bayheck)
+- **PR #8600** (2026-12-23): fix: test files excluded from the ESLint security scan (@Bayheck)
+- **PR #8598** (2026-12-23): fix: npm audit vulnerabilities in the root and example lockfiles (@Bayheck)
+- **PR #8597** (2026-12-28): fix: ESM loader no longer loads CommonJS .js files as ES modules (@Bayheck)
 
 ---
 
@@ -937,23 +1599,28 @@ Co-authored-by: adil.rakhaliyev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: added permissions for workflows
+## X. test files excluded from the ESLint security scan
 
 **RULE**:
-When implementing operations in `.github/workflows/deploy-to-artifacts.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DevExpress/testcafe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/eslint-js-security.config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DevExpress/testcafe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60672f45`: build: added permissions for workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14b591f4`: test files excluded from the ESLint security scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-to-artifacts.yml`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/eslint-js-security.config.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    permissions:
-      contents: read
-      actions: write
+{
+    "ignores": [
+        "test/client/fixtures/core/dom-utils-test.js",
+        "test/functional/utils/run-in-cli.js",
+        "test/server/compiler-test.js",
+        "test/server/data/**"
+    ]
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -963,7 +1630,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60672f45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14b591f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

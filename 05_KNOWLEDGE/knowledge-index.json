@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T21:52:00.273Z",
+  "last_updated": "2026-12-29T22:05:52.803Z",
   "total_verified_learnings": 9449,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42583,
+  "total_items": 42586,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224244,8 +224244,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "1dd48341",
-      "content_hash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
+      "source_version": "85078df7",
+      "content_hash": "20c8984eca421cb9806e087d57c324ac38be9b6e430cfcd375d8a12e7f527efb",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224405,7 +224405,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T08:45:05.320Z",
+      "verified_at": "2026-12-29T22:05:33.373Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224447,10 +224447,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "1dd48341",
-      "content_hash": "9f1729db65e13eaf9b28d72c2c0023aea7ebc3003bc890488353e7a465328135",
+      "source_version": "85078df7",
+      "content_hash": "678522a4e2d2932e1d802cfc0135639686089884ec51b3e4ab9ea93aa9cfaa6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T08:45:06.943Z"
+      "persisted_at": "2026-12-29T22:05:34.922Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -224459,10 +224459,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "1dd48341",
-      "content_hash": "3c4fb889956f3f07cc704828c61966f5bc31bb2d7fb675170d16db65c6b58c58",
+      "source_version": "85078df7",
+      "content_hash": "a6e8a7ce41440bcd936bc2dfe2ee61e594e08306659b5514f942ee4c30414b0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:45:07.427Z"
+      "persisted_at": "2026-12-29T22:05:35.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224484,9 +224484,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "61a56c5bff53e286649b5cacd31a2e40ce16e865258bcf26dc09852471f5465b",
+      "content_hash": "ccc1984c691371cd47e6c6cba8ac1dafbd43f29a474b31da439bdda87e70805b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T08:45:16.192Z"
+      "persisted_at": "2026-12-29T22:05:48.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -224496,9 +224496,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bdbba246f202bfc24c41fbc181058b961f68b2aa5bb7cc2bbd6a8693c093f77",
+      "content_hash": "10a9dd8836f803db3d15ae825a1170f12489c8a3c14cfc40649e9f4dfaa876c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:45:16.641Z"
+      "persisted_at": "2026-12-29T22:05:48.906Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -241403,10 +241403,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b6df335f",
-      "content_hash": "efbf0e395560db2b6f0babe6764223e12da07ae74fea24342863a37c9063ef97",
+      "source_version": "b9578a20",
+      "content_hash": "102f4f532117e2b54e9e01a8d5a6503d0ddeb9684c9b7777ebf4d8894cf126c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:54:51.696Z"
+      "persisted_at": "2026-12-29T22:05:37.377Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243137,9 +243137,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef60ae6be9d404abf914fb92becf88b69797beb5e162296b9ef3f7805a1c2a62",
+      "content_hash": "b032d71de43c04f33bf67eb6a590de11253d60aa43a7b6c5772ff79869cda7ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:36:30.318Z"
+      "persisted_at": "2026-12-29T22:05:52.803Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243729,10 +243729,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "70c32e10",
-      "content_hash": "5634381dcb2e019db0f59931aca6258f3fd6b1b6b88dc8d64e879313515ee978",
+      "source_version": "b9578a20",
+      "content_hash": "40471fba4f3ef9272fd9e84c0bba2c75e060e60c4e154e2f0393641fe9c2074d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T21:00:49.096Z"
+      "persisted_at": "2026-12-29T22:05:36.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243754,9 +243754,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "956ee32f2ac497f13dd90c04ba56cc2a905849ddc5902a2cce869cf309b131bd",
+      "content_hash": "0f00767a0f0dde542b9eaeda10162b5e9096a81e4abd062bd8bc7bfde4c04c23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T21:01:37.275Z"
+      "persisted_at": "2026-12-29T22:05:51.945Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -309741,25 +309741,25 @@
       "rule_number": 9092,
       "title": "Empirical Invariant Guard in AGENTS.md",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "930fff03",
+      "source_version": "85078df7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-26T19:51:40.788Z"
+      "verified_at": "2026-12-29T22:05:33.373Z"
     },
     "candidate_directive-empirical-invariant-guard-in-agents-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-agents-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6432-empirical-invariant-guard-in-agents-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-94WK-empirical-invariant-guard-in-agents-md.md",
       "title": "Empirical Invariant Guard in AGENTS.md",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "f98edad4eb63f441c455f547f4087717d1e5f0a588e7b97974a60dbdda582049",
+      "content_hash": "a30a7e8f5cf1192075ab6acd78c67d95a5cdf68ff6f8aea432d5a2c8acb4160f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T19:52:27.951Z"
+      "persisted_at": "2026-12-29T22:05:47.925Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -377846,10 +377846,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "70c32e10",
-      "content_hash": "96a8ba7cc653f25f7c22b5bca7fc52cfb1b70031872b7db725c6edb965388d8a",
+      "source_version": "b9578a20",
+      "content_hash": "2c93dd70002a28b1974fdf5b5129354b8c2913cf4e67c68aa23d7027020ea1e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T21:00:49.522Z"
+      "persisted_at": "2026-12-29T22:05:36.968Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -397409,8 +397409,8 @@
       "slug": "devexpress-testcafe",
       "platform": "github",
       "source_url": "https://github.com/DevExpress/testcafe",
-      "source_version": "7a10d5c1",
-      "content_hash": "a7f580e3e2a45a7baa949a8b974008b07c5228943fb856e004b550fb18f4bd8a",
+      "source_version": "c9cd2f55",
+      "content_hash": "1f179db550b428ea7178432763d5ba98a81064947d6aaddde250bac2cc62f0bf",
       "dossier_path": "07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
       "promoted_rules": [
@@ -397423,6 +397423,11 @@
           "number": 11975,
           "title": "added permissions for workflows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16500,
+          "title": "test files excluded from the ESLint security scan",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -397430,7 +397435,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:50:48.321Z",
+      "verified_at": "2026-12-29T22:05:23.688Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -397472,10 +397477,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-technical-construction-intelligence-devexpress-testcafe-core.md",
       "title": "Technical Construction Intelligence: DevExpress/testcafe Core Invariants",
       "repository": "DevExpress/testcafe",
-      "source_version": "7a10d5c1",
-      "content_hash": "7a5f5ecf1d167bd4c3c75932b60b3173ba960b574e085a6d7a39c9d597ab04f7",
+      "source_version": "c9cd2f55",
+      "content_hash": "22b403850015fbdedcc401cf04ca41a9129af38adbf0bf25ffaa504d935c65bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:50:48.940Z"
+      "persisted_at": "2026-12-29T22:05:25.302Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe",
@@ -397484,10 +397489,10 @@
       "relative_path": "08_VERIFICATION/devexpress-testcafe-verification-protocol-empirical-defect-shield-for-devexpress.md",
       "title": "Verification Protocol: Empirical Defect Shield for DevExpress/testcafe",
       "repository": "DevExpress/testcafe",
-      "source_version": "60672f45",
-      "content_hash": "bf365fb8a92c7986d75487b60ad5e62664ac963f4551d9856697cce51d454c8b",
+      "source_version": "c9cd2f55",
+      "content_hash": "ed09dc9818c84dd34e45736039ea5f3c08147bf00aef4fb1ec5665481bdc8078",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:00:01.940Z"
+      "persisted_at": "2026-12-29T22:05:25.848Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant",
@@ -397497,9 +397502,9 @@
       "title": "Technical Construction Intelligence: devexpress-testcafe-learnings Core Invariants",
       "repository": "devexpress-testcafe-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c5c7feb38a22927aec175a9357581bca7bfe1ef268d799fa1f34f6cd24481fe",
+      "content_hash": "c28d862421333a9810c95272691461791ffa2da4cb64bb91d29c2dff4a8a951f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:51:30.413Z"
+      "persisted_at": "2026-12-29T22:05:46.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe-learnings",
@@ -397509,9 +397514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for devexpress-testcafe-learnings",
       "repository": "devexpress-testcafe-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5a166922c476d4e8638287901046fcc55057a9c3c0fbe234b7cfc45762a138f",
+      "content_hash": "5352b0c15e40d3cb5a5a6d3a936a202a01026e93c03d3a6b130b4c67d92ce221",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:00:11.721Z"
+      "persisted_at": "2026-12-29T22:05:46.806Z"
     },
     "rule-11100": {
       "learning_id": "rule-11100",
@@ -548420,9 +548425,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "18c9d516607d3d837d6a100299fe7b604f8dfdfdab0878b0cc4a9793628cc1d1",
+      "content_hash": "36f16f67777530afaa9900b240b26359a55995e6a211ee69bea67cdd03986486",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T21:01:39.362Z"
+      "persisted_at": "2026-12-29T22:05:52.404Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -600749,6 +600754,44 @@
       "content_hash": "31a2b5dd28a645a192c8274b4d77801aee6f63407de0b453671249e8c1e2a57a",
       "domain_letter": "K",
       "persisted_at": "2026-12-29T21:51:51.365Z"
+    },
+    "rule-16500": {
+      "learning_id": "rule-16500",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16500,
+      "title": "test files excluded from the ESLint security scan",
+      "source_url": "https://github.com/DevExpress/testcafe",
+      "source_version": "c9cd2f55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T22:05:23.688Z"
+    },
+    "candidate_directive-test-files-excluded-from-the-eslint-security-scan": {
+      "item_id": "candidate_directive-test-files-excluded-from-the-eslint-security-scan",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-93AO-test-files-excluded-from-the-eslint-security-scan.md",
+      "title": "test files excluded from the ESLint security scan",
+      "repository": "devexpress-testcafe-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e474aca2df3f05b3f09d5c6d3fcb34cebb2b1bed58d846371fbe34de7d1b05e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T22:05:45.841Z"
+    },
+    "candidate_directive-nuc-287-theorems-proved-by-decision": {
+      "item_id": "candidate_directive-nuc-287-theorems-proved-by-decision",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-97MM-nuc-287-theorems-proved-by-decision.md",
+      "title": "NUC 287 Theorems Proved by Decision",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "652c3a2efa153c881251866498284168f706a35f43ff916799de85a7404bd614",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T22:05:51.455Z"
     }
   },
   "ai-builder-brain": {

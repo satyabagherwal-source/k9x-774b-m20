@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "70c32e10",
+    "sourceVersion": "b9578a20",
     "license": "Apache-2.0",
-    "contentHash": "46cb673650ce10cbfa0e582b66d7b0b0d426742fa524f1d3769ae711a8c6444b",
-    "lastHarvestedAt": "2026-12-29T21:00:48.608Z",
+    "contentHash": "166d55fa63a2a2061a7af2f1c2cd5018936254e95fa892cff91537fa4077faac",
+    "lastHarvestedAt": "2026-12-29T22:05:35.374Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "1dd48341",
+    "sourceVersion": "85078df7",
     "license": "Apache-2.0",
-    "contentHash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
-    "lastHarvestedAt": "2026-12-28T08:45:05.929Z",
+    "contentHash": "20c8984eca421cb9806e087d57c324ac38be9b6e430cfcd375d8a12e7f527efb",
+    "lastHarvestedAt": "2026-12-29T22:05:33.890Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -10133,10 +10133,10 @@
     "repository": "DevExpress/testcafe",
     "platform": "github",
     "sourceUrl": "https://github.com/DevExpress/testcafe",
-    "sourceVersion": "7a10d5c1",
+    "sourceVersion": "c9cd2f55",
     "license": "MIT",
-    "contentHash": "a7f580e3e2a45a7baa949a8b974008b07c5228943fb856e004b550fb18f4bd8a",
-    "lastHarvestedAt": "2026-12-07T17:50:48.636Z",
+    "contentHash": "1f179db550b428ea7178432763d5ba98a81064947d6aaddde250bac2cc62f0bf",
+    "lastHarvestedAt": "2026-12-29T22:05:24.316Z",
     "learningId": "learn-github-devexpress-testcafe"
   },
   "planetable-planet": {
