@@ -22474,3 +22474,6 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T00:39:51.024Z` | `apple-foundationdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-416B23FB` [Domain D] | Yes (`267ce607...`) |
 | `CYCLE-20261229-U6NC` | `2026-12-29T00:54:27.624Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16345` | Yes (`c4f7dfa9...`) |
 | `CYCLE-20261229-UAMS` | `2026-12-29T00:54:32.788Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16346` | Yes (`2bf189ed...`) |
+| `CYCLE-20261229-EX6L` | `2026-12-29T01:10:35.133Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md` | Yes (`eb2fc5eb...`) |
+| `CYCLE-20261229-F1VH` | `2026-12-29T01:10:41.213Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16347` | Yes (`ef791860...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T01:11:15.321Z` | `juicedata-juicefs` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-22B10D17` [Domain D] | Yes (`cb4685b0...`) |

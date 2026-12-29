@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "90cc627b",
+  "source_version": "1f5e6c90",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T09:27:39.698Z",
+  "timestamp": "2026-12-29T01:10:41.610Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `90cc627b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T09:27:39.698Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `1f5e6c90`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T01:10:41.610Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `90cc627b`)
+- **Target Repository**: `trinodb/trino` (Commit: `1f5e6c90`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T09:27:32.360Z  
+> **Harvest Timestamp**: 2026-12-29T01:10:39.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13629 stars
+- **Stars / Engagement**: 13631 stars
 
 ---
 
@@ -1865,469 +1865,461 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a98f997a` (2026-12-26)
-**Commit Message**: Gather small aggregated join builds locally
+### Incident Patch 1: `361ce912` (2026-12-28)
+**Commit Message**: Check for signed overflow in Int128Math.remainder
 
-A small build is gathered to avoid the slower partitioned lookup, but
-not when its partitioned local exchange is below an aggregation.
+dividePositives produces an unsigned 128-bit remainder, so values in
+[2^127, 2^128) silently wrapped negative instead of throwing an overflow
+exception. This path is not reachable from SQL today, because decimal
+modulus always passes at least one zero scale factor and inputs are
+bounded by 10^38 - 1 < 2^127.
 
-CPU time of a join with a build grouped on the join keys, probe of
-4.5M rows, task concurrency 8, median of three rounds of 25 runs:
-
-  build source rows    before     after
-              1.5K     116 ms     86 ms
-               15K     138 ms    107 ms
-              750K     631 ms    475 ms
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java` (modified, +30/-11)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java` (modified, +5/-0)
 ```diff
-@@ -17,7 +17,6 @@
- import com.google.common.collect.ImmutableList;
- import io.trino.Session;
- import io.trino.cost.StatsProvider;
--import io.trino.matching.Capture;
- import io.trino.matching.Captures;
- import io.trino.matching.Pattern;
- import io.trino.operator.join.spilling.LookupJoinOperator;
-@@ -26,9 +25,12 @@
- import io.trino.sql.planner.iterative.Lookup;
- import io.trino.sql.planner.iterative.Rule;
- import io.trino.sql.planner.optimizations.PlanNodeSearcher;
-+import io.trino.sql.planner.plan.AggregationNode;
- import io.trino.sql.planner.plan.ExchangeNode;
-+import io.trino.sql.planner.plan.FilterNode;
- import io.trino.sql.planner.plan.JoinNode;
- import io.trino.sql.planner.plan.PlanNode;
-+import io.trino.sql.planner.plan.ProjectNode;
- import io.trino.sql.planner.plan.TableScanNode;
- import io.trino.sql.planner.plan.UnnestNode;
- import io.trino.sql.planner.plan.ValuesNode;
-@@ -40,8 +42,7 @@
- import static io.trino.sql.planner.SystemPartitioningHandle.SINGLE_DISTRIBUTION;
- import static io.trino.sql.planner.plan.ExchangeNode.Scope.LOCAL;
- import static io.trino.sql.planner.plan.ExchangeNode.Type.GATHER;
--import static io.trino.sql.planner.plan.Patterns.Join.right;
--import static io.trino.sql.planner.plan.Patterns.exchange;
-+import static io.trino.sql.planner.plan.ExchangeNode.gatheringExchange;
- import static io.trino.sql.planner.plan.Patterns.join;
+@@ -991,6 +991,11 @@ public static Int128 remainder(long dividendHigh, long dividendLow, int dividend
  
- /**
-@@ -60,16 +61,13 @@
-  *         localExchange(gather)
-  * </pre>
-  * for small build sides.
-+ * When the partitioned exchange is below an aggregation, projection or filter, the gathering exchange is added on top of the build.
-  * Avoiding partitioned exchange on the probe side improves {@link LookupJoinOperator} performance.
-  */
- public class UseNonPartitionedJoinLookupSource
-         implements Rule<JoinNode>
- {
--    private static final Capture<ExchangeNode> RIGHT_EXCHANGE_NODE = Capture.newCapture();
--    private static final Pattern<JoinNode> JOIN_PATTERN = join()
--            .with(right().matching(exchange()
--                    .matching(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
--                    .capturedAs(RIGHT_EXCHANGE_NODE)));
-+    private static final Pattern<JoinNode> JOIN_PATTERN = join();
+         dividePositives(dividendHigh, dividendLow, dividendScaleFactor, divisorHigh, divisorLow, divisorScaleFactor, quotient, remainder);
  
-     @Override
-     public Pattern<JoinNode> getPattern()
-@@ -86,7 +84,12 @@ public boolean isEnabled(Session session)
-     @Override
-     public Result apply(JoinNode node, Captures captures, Context context)
-     {
--        double buildSideRowCount = getSourceTablesRowCount(node.getRight(), context);
-+        PlanNode build = context.getLookup().resolve(node.getRight());
-+        if (!isPartitionedByLocalExchange(build, context.getLookup())) {
-+            return Result.empty();
++        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
++        if (remainder[0] < 0) {
++            throw overflowException();
 +        }
 +
-+        double buildSideRowCount = getSourceTablesRowCount(build, context);
-         if (Double.isNaN(buildSideRowCount)) {
-             // buildSideRowCount = NaN means stats are not available or build side contains join
-             return Result.empty();
-@@ -96,11 +99,27 @@ public Result apply(JoinNode node, Captures captures, Context context)
-             return Result.empty();
-         }
- 
--        ExchangeNode rightSideExchange = captures.get(RIGHT_EXCHANGE_NODE);
--        ExchangeNode singleThreadedExchange = toGatheringExchange(rightSideExchange);
-+        ExchangeNode singleThreadedExchange;
-+        if (build instanceof ExchangeNode rightSideExchange) {
-+            singleThreadedExchange = toGatheringExchange(rightSideExchange);
-+        }
-+        else {
-+            singleThreadedExchange = gatheringExchange(context.getIdAllocator().getNextId(), LOCAL, node.getRight());
-+        }
-         return Result.ofPlanNode(node.replaceChildren(ImmutableList.of(node.getLeft(), singleThreadedExchange)));
-     }
- 
-+    private static boolean isPartitionedByLocalExchange(PlanNode build, Lookup lookup)
-+    {
-+        return PlanNodeSearcher.searchFrom(build, lookup)
-+                .where(ExchangeNode.class::isInstance)
-+                .recurseOnlyWhen(node -> node instanceof AggregationNode || node instanceof ProjectNode || node instanceof FilterNode)
-+                .findFirst()
-+                .map(ExchangeNode.class::cast)
-+                .filter(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
-+                .isPresent();
-+    }
-+
-     private static ExchangeNode toGatheringExchange(ExchangeNode exchangeNode)
-     {
-         return new ExchangeNode(
+         if (dividendIsNegative) {
+             // negateExact not needed since all positive values can be negated without overflow
+             negate(remainder, 0);
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/planner/iterative/rule/TestUseNonPartitionedJoinLookupSource.java` (modified, +45/-0)
+**File**: `core/trino-spi/src/test/java/io/trino/spi/type/TestInt128Math.java` (modified, +3/-0)
 ```diff
-@@ -14,6 +14,7 @@
- package io.trino.sql.planner.iterative.rule;
+@@ -458,6 +458,9 @@ public void testDivide()
+         assertDivideAllSigns("10000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
+         assertDivideAllSigns("20000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
  
- import com.google.common.collect.ImmutableList;
-+import com.google.common.collect.ImmutableMap;
- import io.trino.cost.PlanNodeStatsEstimate;
- import io.trino.sql.planner.Symbol;
- import io.trino.sql.planner.iterative.rule.test.BaseRuleTest;
-@@ -25,6 +26,7 @@
- import org.junit.jupiter.api.Test;
- 
- import static io.trino.SystemSessionProperties.JOIN_PARTITIONED_BUILD_MIN_ROW_COUNT;
-+import static io.trino.sql.planner.assertions.PlanMatchPattern.aggregation;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.exchange;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.join;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.values;
-@@ -70,6 +72,49 @@ public void testLocalRepartitioningExchangeChangedToGather()
-                                 .right(exchange(LOCAL, GATHER, values("b")))));
-     }
- 
-+    @Test
-+    public void testGatherAddedAboveAggregationOverLocalRepartitioningExchange()
-+    {
-+        tester().assertThat(new UseNonPartitionedJoinLookupSource())
-+                .on(p -> {
-+                    Symbol a = p.symbol("a");
-+                    Symbol b = p.symbol("b");
-+                    return p.join(
-+                            INNER,
-+                            p.values(a),
-+                            p.aggregation(aggregation -> aggregation
-+                                    .singleGroupingSet(b)
-+                                    .source(repartitioningExchange(p, b, p.values(b)))));
-+                })
-+                .matches(
-+                        join(INNER, builder -> builder
-+                                .left(values("a"))
-+                                .right(exchange(LOCAL, GATHER,
-+                                        aggregation(ImmutableMap.of(),
-+                                                exchange(LOCAL, REPARTITION, values("b")))))));
-+    }
++        // remainder in [2^127, 2^128) overflows signed Int128
++        assertDivideAllSigns("20000000000000000000000000000000000000", 1, "30000000000000000000000000000000000000", 1);
 +
-+    @Test
-+    public void testAggregationOverLocalRepartitioningExchangeNotChangedIfBuildSideTooBig()
-+    {
-+        tester()
-+                .assertThat(new UseNonPartitionedJoinLookupSource())
-+                .overrideStats("source", PlanNodeStatsEstimate.builder()
-+                        .setOutputRowCount(5_000_001)
-+                        .build())
-+                .on(p -> {
-+                    Symbol a = p.symbol("a");
-+                    Symbol b = p.symbol("b");
-+                    return p.join(
-+                            INNER,
-+                            p.values(a),
-+                            p.aggregation(aggregation -> aggregation
-+                                    .singleGroupingSet(b)
-+                                    .source(repartitioningExchange(p, b, p.values(new PlanNodeId("source"), b)))));
-+                })
-+                .doesNotFire();
-+    }
-+
-     @Test
-     public void testLeftRepartitionNotChanged()
-     {
+         assertThatThrownBy(() -> divideRoundUp(0, 1, 0, 0, 0, 1))
+                 .isInstanceOf(ArithmeticException.class)
+                 .hasMessage("Division by zero");
 ```
 
 ---
 
-### Incident Patch 2: `f872789a` (2026-12-24)
-**Commit Message**: Stop counting index builds as task output
+### Incident Patch 2: `9c0ba414` (2026-12-28)
+**Commit Message**: Release exchange memory of superseded attempts
 
-The index loader registered its index-build pipeline as an output
-pipeline, although that pipeline ends in the index builder, which
-records every row it buffers for the join as output. Index joins
-therefore reported the index rows as task, stage and query output: a
-join returning 7367 rows reported 13149, the extra bytes counted
-toward the query output data size limit, output blocked time included
-time the index buffer was full, and the last operator of that output
-pipeline was the index builder rather than the stage output operator.
+With query retries, the exchange client's deduplicating buffer drops
+the pages it holds for an attempt as soon as a task of a later attempt
+is added. The client recharged buffer memory only when a page arrived
+or was read, so the dropped pages stayed charged until that next
+happened, or until the exchange closed. A coordinator-only stage, such
+as the one that commits a write or runs EXPLAIN ANALYZE, survives the
+retry, so its exchange kept up to the deduplication buffer size
+charged to the query while the new attempt ran.
 
-Register the index-build pipeline as a non-output pipeline.
+Adding a task now reports whether the buffer dropped pages, and the
+client then recharges memory, outside the client lock like the other
+updates.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/index/IndexLoader.java` (modified, +1/-1)
+**File**: `core/trino-main/src/main/java/io/trino/operator/DeduplicatingDirectExchangeBuffer.java` (modified, +8/-5)
 ```diff
-@@ -245,7 +245,7 @@ private synchronized void initializeStateIfNecessary()
-         if (pipelineContext == null) {
-             TaskContext taskContext = taskContextReference.get();
-             checkState(taskContext != null, "Task context must be set before index can be built");
--            pipelineContext = taskContext.addPipelineContext(indexBuildDriverFactoryProvider.getPipelineId(), true, true, false);
-+            pipelineContext = taskContext.addPipelineContext(indexBuildDriverFactoryProvider.getPipelineId(), true, false, false);
+@@ -188,10 +188,10 @@ public synchronized Slice pollPage()
+     }
+ 
+     @Override
+-    public synchronized void addTask(TaskId taskId)
++    public synchronized boolean addTask(TaskId taskId)
+     {
+         if (closed) {
+-            return;
++            return false;
          }
-         if (indexSnapshotLoader == null) {
-             indexSnapshotLoader = new IndexSnapshotLoader(
+ 
+         checkState(!noMoreTasks, "no more tasks expected");
+@@ -200,9 +200,11 @@ public synchronized void addTask(TaskId taskId)
+         if (taskId.attemptId() > maxAttemptId) {
+             maxAttemptId = taskId.attemptId();
+ 
+-            pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
++            boolean pagesRemoved = pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
+             updateMaxRetainedSize();
++            return pagesRemoved;
+         }
++        return false;
+     }
+ 
+     @Override
+@@ -638,12 +640,12 @@ private void updateSinkInstanceHandleIfNecessary()
+             }
+         }
+ 
+-        public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
++        public synchronized boolean removePagesForPreviousAttempts(int currentAttemptId)
+         {
+             checkState(!inputFinished, "input is finished");
+ 
+             if (closed) {
+-                return;
++                return false;
+             }
+ 
+             long removedPagesRetainedSizeInBytes = 0;
+@@ -662,6 +664,7 @@ public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
+             }
+             pageBufferRetainedSizeInBytes -= removedPagesRetainedSizeInBytes;
+             bufferedPageCount -= removedPagesCount;
++            return removedPagesCount > 0;
+         }
+ 
+         public synchronized OutputSource createOutputSource(Set<TaskId> selectedTasks)
 ```
 
-**File**: `testing/trino-testing/src/main/java/io/trino/testing/AbstractTestIndexedQueries.java` (modified, +18/-0)
+**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeBuffer.java` (modified, +4/-1)
 ```diff
-@@ -61,6 +61,24 @@ public void testExplainAnalyzeIndexJoin()
-                 """);
+@@ -32,7 +32,10 @@ public interface DirectExchangeBuffer
+ 
+     Slice pollPage();
+ 
+-    void addTask(TaskId taskId);
++    /**
++     * @return true if adding the task dropped buffered pages, changing the retained size
++     */
++    boolean addTask(TaskId taskId);
+ 
+     void addPages(TaskId taskId, List<Slice> pages);
+ 
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java` (modified, +13/-3)
+```diff
+@@ -197,21 +197,30 @@ List<PageBufferClientStatus> getPageBufferClientStatuses()
+         return pageBufferClientStatusBuilder.build();
+     }
+ 
+-    public synchronized void addLocation(TaskId taskId, URI location, String nodeInstanceId)
++    public void addLocation(TaskId taskId, URI location, String nodeInstanceId)
++    {
++        // a task of a new attempt makes the buffer drop the pages of earlier attempts
++        if (addTaskLocation(taskId, location, nodeInstanceId)) {
++            // updating retained memory might be expensive, therefore it needs to be updated outside of the client lock
++            updateRetainedMemory();
++        }
++    }
++
++    private synchronized boolean addTaskLocation(TaskId taskId, URI location, String nodeInstanceId)
+     {
+         requireNonNull(location, "location is null");
+         requireNonNull(nodeInstanceId, "nodeInstanceId is null");
+ 
+         // Ignore new locations after close
+         // NOTE: this MUST happen before checking no more locations is checked
+         if (closed) {
+-            return;
++            return false;
+         }
+ 
+         checkArgument(!allClients.containsKey(location), "location already exist: %s", location);
+ 
+         checkState(!noMoreLocations, "No more locations already set");
+-        buffer.addTask(taskId);
++        boolean pagesDropped = buffer.addTask(taskId);
+         PageBufferClient client;
+         if (localTaskManager.isPresent() && localNodeInstanceId.equals(nodeInstanceId)) {
+             client = new LocalPageBufferClient(
+@@ -245,6 +254,7 @@ public synchronized void addLocation(TaskId taskId, URI location, String nodeIns
+         queuedClients.add(client);
+ 
+         scheduleRequestIfNecessary();
++        return pagesDropped;
+     }
+ 
+     public synchronized void noMoreLocations()
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/StreamingDirectExchangeBuffer.java` (modified, +3/-2)
+```diff
+@@ -97,13 +97,14 @@ public synchronized Slice pollPage()
+     }
+ 
+     @Override
+-    public synchronized void addTask(TaskId taskId)
++    public synchronized boolean addTask(TaskId taskId)
+     {
+         if (closed) {
+-            return;
++            return false;
+         }
+         checkState(!noMoreTasks, "no more tasks are expected");
+         activeTasks.add(taskId);
++        return false;
+     }
+ 
+     @Override
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/TestDirectExchangeClient.java` (modified, +56/-0)
+```diff
+@@ -631,6 +631,62 @@ public void testDeduplication()
+         exchangeClient.close();
      }
  
 +    @Test
-+    public void testIndexJoinOutputPositions()
++    public void testDeduplicationReleasesMemoryOfPreviousAttempt()
 +    {
-+        assertQueryStats(
-+                getSession(),
-+                """
-+                SELECT *
-+                FROM (
-+                  SELECT *
-+                  FROM lineitem
-+                  WHERE partkey % 8 = 0) l
-+                JOIN orders o
-+                  ON l.orderkey = o.orderkey
-+                """,
-+                queryStats -> assertThat(queryStats.getOutputPositions()).isEqualTo(7367),
-+                results -> assertThat(results.getRowCount()).isEqualTo(7367));
++        DataSize maxResponseSize = DataSize.of(10, Unit.MEGABYTE);
++        MockExchangeRequestProcessor processor = new MockExchangeRequestProcessor(maxResponseSize);
++
++        TaskId taskP0A0 = new TaskId(new StageId("query", 1), 0, 0);
++        TaskId taskP0A1 = new TaskId(new StageId("query", 1), 0, 1);
++        TaskId taskP0A2 = new TaskId(new StageId("query", 1), 0, 2);
++        URI locationP0A0 = URI.create("http://localhost:8080/1");
++        URI locationP0A1 = URI.create("http://localhost:8080/2");
++        URI locationP0A2 = URI.create("http://localhost:8080/3");
++        processor.addPage(locationP0A0, createSerializedPage(1));
++
++        DeduplicatingDirectExchangeBuffer buffer = new DeduplicatingDirectExchangeBuffer(
++                scheduler,
++                DataSize.of(1, Unit.KILOBYTE),
++                RetryPolicy.QUERY,
++                new ExchangeManagerRegistry(OpenTelemetry.noop(), Tracing.noopTracer(), new SecretsResolver(ImmutableMap.of()), new ExchangeManagerConfig()),
++                Optional.empty(),
++                new QueryId("query"),
++                Span.getInvalid(),
++                createRandomExchangeId());
++        LocalMemoryContext memoryContext = new SimpleLocalMemoryContext(newSimpleAggregatedMemoryContext(), "test");
++
++        try (DirectExchangeClient exchangeClient = new DirectExchangeClient(
++                "localhost",
++                DataIntegrityVerification.ABORT,
++                buffer,
++                maxResponseSize,
++                MAX_RESPONSE_CONTENT_LENGTH,
++                1,
++                new Duration(1, SECONDS),
++                true,
++                new TestingHttpClient(processor, scheduler),
++                scheduler,
++                memoryContext,
++                pageBufferClientCallbackExecutor,
++                (_, _) -> {})) {
++            exchangeClient.addLocation(taskP0A0, locationP0A0, "node-instance");
++            assertEventually(() -> assertThat(memoryContext.getBytes())
++                    .isPositive()
++                    .isEqualTo(buffer.getRetainedSizeInBytes()));
++
++            // a task of the next attempt makes the buffer drop the page of the first attempt
++            exchangeClient.addLocation(taskP0A1, locationP0A1, "node-instance");
++            assertThat(buffer.getRetainedSizeInBytes()).isZero();
++            assertThat(memoryContext.getBytes()).isZero();
++
++            // a location added after close must not touch the released memory context
++            exchangeClient.close();
++            memoryContext.close();
++            exchangeClient.addLocation(taskP0A2, locationP0A2, "node-instance");
++        }
 +    }
 +
      @Test
-     public void testBasicIndexJoin()
+     public void testTaskFailure()
+             throws Exception
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/TestingDirectExchangeBuffer.java` (modified, +2/-1)
+```diff
+@@ -65,9 +65,10 @@ public synchronized Slice pollPage()
+     }
+ 
+     @Override
+-    public synchronized void addTask(TaskId taskId)
++    public synchronized boolean addTask(TaskId taskId)
      {
+         checkState(allTasks.add(taskId), "task is already present: %s", taskId);
++        return false;
+     }
+ 
+     public synchronized Set<TaskId> getAllTasks()
 ```
 
 ---
 
-### Incident Patch 3: `1524a5ff` (2026-12-26)
-**Commit Message**: Flip partitioned joins with no build exchange
+### Incident Patch 3: `d7d5bed8` (2026-12-28)
+**Commit Message**: Skip unchanged memory pool updates in resource group manager
 
-A build already partitioned on the join keys has no local exchange, so
-the rule never flipped it.
+In AbstractResourceConfigurationManager, return early from the
+ClusterMemoryPoolManager listener when MemoryPoolInfo.getMaxBytes()
+has not changed and no existing group's memory fraction was updated.
+This avoids copying the fractional groups map and acquiring root
+group locks every second while still repairing limits if a reload
+changes a group's fraction concurrently with a pool resize.
 
-**File**: `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/AdaptiveReorderPartitionedJoin.java` (modified, +32/-47)
+Also use Math.round() in configureGroup() to match the listener's
+rounding when calculating fractional memory limits.
+
+**File**: `plugin/trino-resource-group-managers/src/main/java/io/trino/plugin/resourcegroups/AbstractResourceConfigurationManager.java` (modified, +22/-9)
 ```diff
-@@ -15,11 +15,9 @@
- package io.trino.sql.planner.iterative.rule;
+@@ -49,6 +49,8 @@ public abstract class AbstractResourceConfigurationManager
+     private final Map<ResourceGroup, Double> memoryPoolFraction = new HashMap<>();
+     @GuardedBy("memoryPoolFraction")
+     private long memoryPoolBytes;
++    @GuardedBy("memoryPoolFraction")
++    private boolean reapplyMemoryLimits;
  
- import com.google.common.collect.ImmutableList;
--import com.google.common.collect.ImmutableSet;
- import com.google.common.collect.Lists;
- import io.airlift.units.DataSize;
- import io.trino.Session;
--import io.trino.matching.Capture;
- import io.trino.matching.Captures;
- import io.trino.matching.Pattern;
- import io.trino.metadata.Metadata;
-@@ -36,7 +34,6 @@
+     protected abstract Optional<Duration> getCpuQuotaPeriod();
  
- import java.util.List;
- import java.util.Optional;
--import java.util.Set;
- 
- import static com.google.common.base.Verify.verify;
- import static com.google.common.collect.ImmutableList.toImmutableList;
-@@ -52,15 +49,10 @@
- import static io.trino.sql.planner.plan.AggregationNode.Step.PARTIAL;
- import static io.trino.sql.planner.plan.ChildReplacer.replaceChildren;
- import static io.trino.sql.planner.plan.ExchangeNode.Scope.LOCAL;
--import static io.trino.sql.planner.plan.ExchangeNode.Type.GATHER;
- import static io.trino.sql.planner.plan.ExchangeNode.partitionedExchange;
- import static io.trino.sql.planner.plan.ExchangeNode.roundRobinExchange;
- import static io.trino.sql.planner.plan.JoinNode.DistributionType.PARTITIONED;
--import static io.trino.sql.planner.plan.Patterns.Join.right;
--import static io.trino.sql.planner.plan.Patterns.aggregation;
--import static io.trino.sql.planner.plan.Patterns.exchange;
- import static io.trino.sql.planner.plan.Patterns.join;
--import static io.trino.sql.planner.plan.Patterns.source;
- import static io.trino.sql.planner.plan.SimplePlanRewriter.rewriteWith;
- import static java.util.Objects.requireNonNull;
- 
-@@ -82,30 +74,14 @@
-  *      - Exchange (LOCAL) (if needed, derived using source stream properties)
-  *          - left side (partitioned)
-  * </pre>
-+ * A right side with no local exchange on top, whose streams are partitioned on exactly the join keys, in join order,
-+ * moves to the left unchanged.
-  */
- public class AdaptiveReorderPartitionedJoin
-         implements Rule<JoinNode>
- {
--    private static final Capture<ExchangeNode> LOCAL_EXCHANGE_NODE = Capture.newCapture();
-     private static final Pattern<JoinNode> PATTERN = join()
--            .matching(AdaptiveReorderPartitionedJoin::isPartitionedJoin)
--            .or(
--                    // In case partial aggregation is missing
--                    prev -> prev.with(right().matching(
--                            exchange()
--                                    .matching(exchangeNode -> exchangeNode.getScope().equals(LOCAL)
--                                            // Skip when exchange is gather
--                                            && !exchangeNode.getType().equals(GATHER))
--                                    .capturedAs(LOCAL_EXCHANGE_NODE))),
--                    // In case partial aggregation is present
--                    prev -> prev.with(right().matching(
--                            aggregation().matching(node -> node.getStep() == PARTIAL)
--                                    .with(source().matching(
--                                            exchange()
--                                                    .matching(exchangeNode -> exchangeNode.getScope().equals(LOCAL)
--                                                            // Skip when exchange is gather
--                                                            && !exchangeNode.getType().equals(GATHER))
--                                                    .capturedAs(LOCAL_EXCHANGE_NODE))))));
-+            .matching(AdaptiveReorderPartitionedJoin::isPartitionedJoin);
- 
-     private final Metadata metadata;
- 
-@@ -116,7 +92,6 @@ public AdaptiveReorderPartitionedJoin(Metadata metadata)
- 
-     private static boolean isPartitionedJoin(JoinNode joinNode)
+@@ -143,17 +145,25 @@ private void validateQueryType(String queryType)
+     protected AbstractResourceConfigurationManager(ClusterMemoryPoolManager memoryPoolManager)
      {
--        // Check if the join is partitioned and does not have hash symbols
-         return joinNode.getDistributionType().equals(Optional.of(PARTITIONED));
+         memoryPoolManager.addChangeListener(poolInfo -> {
+-            Map<ResourceGroup, DataSize> memoryLimits = new HashMap<>();
++            long maxBytes = poolInfo.getMaxBytes();
++            Map<ResourceGroup, Long> memoryLimits;
+             synchronized (memoryPoolFraction) {
++                if (maxBytes == memoryPoolBytes && !reapplyMemoryLimits) {
++                    return;
++                }
++                memoryPoolBytes = maxBytes;
++                reapplyMemoryLimits = false;
++                if (memoryPoolFraction.isEmpty()) {
++                    return;
++                }
++                memoryLimits = HashMap.newHashMap(memoryPoolFraction.size());
+                 for (Entry<ResourceGroup, Double> entry : memoryPoolFraction.entrySet()) {
+-                    long bytes = Math.round(poolInfo.getMaxBytes() * entry.getValue());
+-                    // setSoftMemoryLimit() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
+-                    memoryLimits.put(entry.getKey(), DataSize.ofBytes(bytes));
++                    long bytes = Math.round(maxBytes * entry.getValue());
++                    // setSoftMemoryLimitBytes() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
++                    memoryLimits.put(entry.getKey(), bytes);
+                 }
+-                memoryPoolBytes = poolInfo.getMaxBytes();
+             }
+-            memoryLimits.forEach((group, limit) ->
+-                    group.setSoftMemoryLimitBytes(limit.toBytes()));
++            memoryLimits.forEach(ResourceGroup::setSoftMemoryLimitBytes);
+         });
      }
  
-@@ -136,28 +111,41 @@ public boolean isEnabled(Session session)
-     @Override
-     public Result apply(JoinNode joinNode, Captures captures, Context context)
-     {
--        ExchangeNode localExchangeNode = captures.get(LOCAL_EXCHANGE_NODE);
--        // Check if the captured exchange node is the build side local exchange node, otherwise bail out
-+        if (!flipJoinBasedOnStats(joinNode, context)) {
-+            return Result.empty();
-+        }
-         List<Symbol> buildSymbols = Lists.transform(joinNode.getCriteria(), JoinNode.EquiJoinClause::getRight);
--        if (!isBuildSideLocalExchangeNode(localExchangeNode, ImmutableSet.copyOf(buildSymbols))) {
-+        if (!isExactlyPartitionedOnBuildSymbols(joinNode.getRight(), buildSymbols, metadata, context)) {
-             return Result.empty();
+@@ -208,8 +218,11 @@ protected void configureGroup(ResourceGroup group, ResourceGroupSpec match)
+         else {
+             synchronized (memoryPoolFraction) {
+                 double fraction = match.getSoftMemoryLimitFraction().orElseThrow();
+-                memoryPoolFraction.put(group, fraction);
+-                group.setSoftMemoryLimitBytes((long) (memoryPoolBytes * fraction));
++                Double previousFraction = memoryPoolFraction.put(group, fraction);
++                if (previousFraction != null && !previousFraction.equals(fraction)) {
++                    reapplyMemoryLimits = true;
++                }
++                group.setSoftMemoryLimitBytes(Math.round(memoryPoolBytes * fraction));
+             }
          }
--
--        if (flipJoinBasedOnStats(joinNode, context) && !hasOutputStreamGuarantees(joinNode, metadata, context)) {
--            return Result.ofPlanNode(flipJoinAndFixLocalExchanges(joinNode, localExchangeNode.getId(), metadata, context));
-+        if (hasOutputStreamGuarantees(joinNode, metadata, con
+         group.setMaxQueuedQueries(match.getMaxQueued());
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/planner/iterative/rule/TestAdaptiveReorderPartitionedJoin.java` (modified, +146/-0)
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/TestFileResourceGroupConfigurationManager.java` (modified, +163/-0)
 ```diff
-@@ -33,6 +33,7 @@
+@@ -26,7 +26,11 @@
  import org.junit.jupiter.api.Test;
  
+ import java.time.Duration;
++import java.util.List;
  import java.util.Optional;
-+import java.util.function.BiFunction;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicReference;
++import java.util.function.Consumer;
+ import java.util.regex.Pattern;
  
- import static com.google.common.collect.ImmutableList.toImmutableList;
- import static io.trino.SystemSessionProperties.RETRY_POLICY;
-@@ -51,6 +52,7 @@
- import static io.trino.sql.planner.plan.ExchangeNode.Type.REPARTITION;
- import static io.trino.sql.planner.plan.JoinNode.DistributionType.PARTITIONED;
- import static io.trino.sql.planner.plan.JoinType.INNER;
-+import static io.trino.sql.planner.plan.JoinType.RIGHT;
- import static io.trino.testing.TestingSession.testSessionBuilder;
- 
- public class TestAdaptiveReorderPartitionedJoin
-@@ -292,6 +294,94 @@ public void testReorderPartitionedJoinWithProbePartitionedInJoinKeyOrder()
-                                                         REPARTITION))))));
+ import static com.google.common.io.Resources.getResource;
+@@ -331,6 +335,165 @@ public void testLegacyConfiguration()
+         assertThat(global.getHardConcurrencyLimit()).isEqualTo(42);
      }
  
 +    @Test
-+    public void testReorderPartitionedJoinWithBuildPartitionedBelowFinalAggregation()
++    public void testMemoryPoolChangeListenerSkipsUnchangedMaxBytes()
 +    {
-+        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"), new Symbol(BIGINT, "buildSymbol2"))
-+                .matches(
-+                        join(INNER, builder -> builder
-+                                .equiCriteria(ImmutableList.of(
-+                                        equiJoinClause("buildSymbol1", "probeSymbol1"),
-+                                        equiJoinClause("buildSymbol2", "probeSymbol2")))
-+                                .distributionType(PARTITIONED)
-+                                .left(aggregation(
-+                                        ImmutableMap.of(),
-+                                        FINAL,
-+                                        exchange(
-+                                                LOCAL,
-+                                                REPARTITION,
-+                                                ImmutableList.of(),
-+                                                ImmutableSet.of("buildSymbol1", "buildSymbol2"),
-+                                                remoteSource(
-+                                                        ImmutableList.of(new PlanFragmentId("2")),
-+                                                        ImmutableList.of("buildSymbol1", "buildSymbol2", "buildSymbol3"),
-+                                                        REPARTITION))))
-+                                .right(exchange(
-+                                        LOCAL,
-+                                        REPARTITION,
-+                                        ImmutableList.of(),
-+                                        ImmutableSet.of("probeSymbol1", "probeSymbol2"),
-+                                        remoteSource(
-+                                                ImmutableList.of(new PlanFragmentId("1")),
-+                                                ImmutableList.of("probeSymbol1", "probeSymbol2"),
-+                                                REPARTITION)))));
++        ResourceGroupSpec userSpec = fractionalGroupSpec("${USER}", "10%", Optional.empty());
++        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(userSpec)));
++        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
++
++        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
++        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
++                listenerReference::set,
++                managerSpec);
++        Consumer<MemoryPoolInfo> listener = listenerReference.get();
++        assertThat(listener).isNotNull();
++
++        // Initial pool size update (uneven size to also verify rounding consistency with configureGroup)
++        listener.accept(memoryPoolInfo(1_000_005, 0));
++
++        ResourceGroupId aliceId = new ResourceGroupId(new ResourceGroupId("global"), "alice");
++        CountingResourceGroup alice = new CountingResourceGroup(aliceId);
++        manager.configure(alice, new SelectionContext<>(aliceId, new ResourceGroupIdTemplate("global.${USER}")));
++        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
++
++        // Unchanged maxBytes skips regardless of whether reservedBytes is zero or non-zero
++        listener.accept(memoryPoolInfo(1_000_005, 0));
++        listener.accept(memoryPoolInfo(1_000_005, 500_000));
++        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
++
++        // Dynamically added fractional group still initializes with the current memory pool size
++        ResourceGroupId bobId = new ResourceGroupId(new ResourceGroupId("global"), "bob");
++        CountingResourceGroup bob = new CountingResourceGroup(bobId);
++        manager.configure(bob, new SelectionContext<>(bobId, new ResourceGroupIdTemplate("global.${USER}")));
++        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(100_001);
++        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
++
++        // Unchanged maxBytes still skips both groups
++        listener.accept(memoryPoolInfo(1_000_005, 250_000));
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
++        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
++
++        // Changed maxBytes updates all fractional groups even when reservedBytes is unchanged and non-zero
++        listener.accept(memoryPoolInfo(2_500_005, 250_000));
++        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(250_001);
++        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(250_001);
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
++        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
++
++        // Subsequent unchanged maxBytes with zero reservedBytes skips again
++        listener.accept(memoryPoolInfo(2_500_005, 0));
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
++        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
++
++        // Shrinking to 0 updates all fractional groups
++        listener.accept(memoryPoolInfo(0, 0));
++        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(0);
++        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(0);
++        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(3);
++        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(3);
 +    }
 +
 +    @Test
-+    public void testNoChangesWhenBuildIsPartitionedInAnotherKeyOrderBelowFinalAggregation()
++    public void testMemoryPoolChangeListenerReappliesAfterConcurrentFractionChange()
 +    {
-+        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol2"), new Symbol(BIGINT, "buildSymbol1"))
-+                .doesNotFire();
-+    }
++        ResourceGroupSpec initialUserSpec = fractionalGroupSpec("${USER}", "50%", Optional.empty());
++        ResourceGroupSpec updatedUserSpec = fractionalGroupSpec("${USER}", "30%", Optional.empty());
++        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(initialUserSpec)));
++        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
 +
-+    @Test
-+    public void testNoChangesWhenBuildIsPartitionedOnSubsetOfJoinKeysBelowFinalAggregation()
-+    {
-+        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"))
-+                .doesNotFire();
-+    }
++        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
++        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
++                listenerReference::set,
++                managerSpec);
++        Consumer<MemoryPoolInfo> listener = listenerReference.get();
++        assertThat(listener).isNotNull();
 +
-+    @Test
-+    public void testNoChangesWhenBuildIsPartitionedOnSupersetOfJoinKeysBelowFinalAggregation()
-+    {
-+        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"), new Symbol(BIGINT, "buildSymbol2"), new Symbol(BIGINT, "buildSymbol3"))
-+                .doesNotFire();
-+    }
-+
-+    @Test
-+    public void testNoChangesWhenBuildIsNotPartitioned()
-+    {
-+        assertWithBuildSide((_, buildRemoteSource) -> buildRemoteSource)
-+                .doesNotFire();
-+    }
-+
-+    @Test
-+    public void testNoChangesWhenBuildExchangeIsNotOnJoinKeys()
-+    {
-+        assertWithBuildSide((p, buildRemoteSource) -> localHashExchange(p, buildRemoteSource, p.symbol("symbol1", BIGINT)))
-+                .doesNotFire();
-+    }
-+
-+    @Test
-+    public void testNoChangesWhenJoinHasNoKeys()
-+    {
-+        RuleTester ruleTester = tester();
-+        ruleTester.assertThat(new AdaptiveReorderPartitionedJoin(ruleTester.getMetadata()))
-+                .setSystemProperty(RETRY_POLICY, TASK.name())
-+                .overrideStats("buildRemoteSourceId", PlanNodeStatsEstimate.builder()
-+                        .setOutputRowCount(20_000_000_000L)
-+                        .build())
-+                .overrideStats("probeRemoteSourceId", PlanNodeStatsEstimate.builder()
-+                        .setOutputRowCount(10_000_000_000L)
-+                        .build())
-+                .on(p -> p.join(
-+                        RIGHT,
-+                        PARTITIONED,
-+                        remoteSourceNod
++    
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33104** (closed): Derive UTF-8 prefix ranges for non-ASCII LIKE and starts_with (@dmd4)
-- **PR #33072** (2026-12-26): Keep columns that only a lambda uses (@dain)
-- **PR #33071** (2026-12-26): Fix Parquet statistics of extreme timestamps (@dain)
-- **PR #33070** (2026-12-26): Fix encrypted Parquet reads that skip pages (@dain)
-- **PR #33069** (2026-12-26): Find negative zero with bloom filters (@dain)
-- **PR #33068** (2026-12-26): Fix statistics of padded short decimals (@dain)
+- **PR #33279** (2026-12-28): Disable SuiteDeltaLakeDatabricks154 in CI (@wendigo)
+- **PR #33277** (closed): Fix array_distinct after a comparator array_sort (@dain)
+- **PR #33272** (2026-12-28): Disable SuiteDeltaLakeDatabricks18 in CI (@wendigo)
+- **PR #33256** (2026-12-29): Reuse JsonStreamWriter across pages in BigQuery (@wendigo)
+- **PR #33249** (2026-12-28): Remove unused split length from OrcRecordReader (@chenjian2664)
+- **PR #33230** (2026-12-29): Pass known sizes for Delta V2 checkpoints (@wendigo)
 
 ---
 
@@ -2347,63 +2339,35 @@ the rule never flipped it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Gather small aggregated join builds locally
+## X. Check for signed overflow in Int128Math.remainder
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a98f997a`: Gather small aggregated join builds locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `361ce912`: Check for signed overflow in Int128Math.remainder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.trino.sql.planner.plan.AggregationNode;
-import io.trino.sql.planner.plan.FilterNode;
-import io.trino.sql.planner.plan.ProjectNode;
-import static io.trino.sql.planner.plan.ExchangeNode.gatheringExchange;
- * When the partitioned exchange is below an aggregation, projection or filter, the gathering exchange is added on top of the build.
-    private static final Pattern<JoinNode> JOIN_PATTERN = join();
-        PlanNode build = context.getLookup().resolve(node.getRight());
-        if (!isPartitionedByLocalExchange(build, context.getLookup())) {
-            return Result.empty();
+        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
+        if (remainder[0] < 0) {
+            throw overflowException();
         }
 
-        double buildSideRowCount = getSourceTablesRowCount(build, context);
-        ExchangeNode singleThreadedExchange;
-        if (build instanceof ExchangeNode rightSideExchange) {
-            singleThreadedExchange = toGatheringExchange(rightSideExchange);
-        }
-        else {
-            singleThreadedExchange = gatheringExchange(context.getIdAllocator().getNextId(), LOCAL, node.getRight());
-        }
-    private static boolean isPartitionedByLocalExchange(PlanNode build, Lookup lookup)
-    {
-        return PlanNodeSearcher.searchFrom(build, lookup)
-                .where(ExchangeNo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import io.trino.matching.Capture;
-import static io.trino.sql.planner.plan.Patterns.Join.right;
-import static io.trino.sql.planner.plan.Patterns.exchange;
-    private static final Capture<ExchangeNode> RIGHT_EXCHANGE_NODE = Capture.newCapture();
-    private static final Pattern<JoinNode> JOIN_PATTERN = join()
-            .with(right().matching(exchange()
-                    .matching(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
-                    .capturedAs(RIGHT_EXCHANGE_NODE)));
-        double buildSideRowCount = getSourceTablesRowCount(node.getRight(), context);
-        ExchangeNode rightSideExchange = captures.get(RIGHT_EXCHANGE_NODE);
-        ExchangeNode singleThreadedExchange = toGatheringExchange(rightSideExchange);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a98f997a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `361ce912` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T00:54:37.168Z",
-    "lastVerified": "2026-12-29T00:54:37.168Z",
+    "lastChecked": "2026-12-29T01:10:45.090Z",
+    "lastVerified": "2026-12-29T01:10:45.090Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -238,9 +238,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T00:03:31.140Z",
+    "lastChecked": "2026-12-29T01:10:36.609Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T00:03:31.140Z"
+    "lastVerified": "2026-12-29T01:10:36.609Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1904,9 +1904,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-28T17:16:14.078Z",
+    "lastChecked": "2026-12-29T01:10:31.505Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-28T17:16:14.078Z"
+    "lastVerified": "2026-12-29T01:10:31.505Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3160,9 +3160,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-26T23:48:58.098Z",
+    "lastChecked": "2026-12-29T01:10:21.384Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-26T23:48:58.098Z"
+    "lastVerified": "2026-12-29T01:10:21.384Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -5198,14 +5198,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-27T09:27:32.360Z",
-    "lastVerified": "2026-12-27T09:27:32.360Z",
+    "lastChecked": "2026-12-29T01:10:39.466Z",
+    "lastVerified": "2026-12-29T01:10:39.466Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "e0d59b561ed08f5353028ae28869664506867e1cb99a6d8825aed8f79cfde1e3",
+    "contentHash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5908,11 +5908,21 @@
     "lastVerified": "2026-12-27T15:59:19.400Z"
   },
   "juicedata-juicefs": {
-    "name": "juicefs",
+    "name": "juicedata/juicefs",
     "officialUrl": "https://github.com/juicedata/juicefs",
-    "lastChecked": "2026-12-27T15:59:21.727Z",
-    "revisionIdentifier": "676c81eb",
-    "lastVerified": "2026-12-27T15:59:21.727Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T01:10:34.049Z",
+    "lastVerified": "2026-12-29T01:10:34.049Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
@@ -9494,5 +9504,19 @@
     "lastChecked": "2026-12-29T00:54:19.304Z",
     "revisionIdentifier": "9d6cb630",
     "lastVerified": "2026-12-29T00:54:19.304Z"
+  },
+  "giuucmp-seoaudit": {
+    "name": "seoaudit",
+    "officialUrl": "https://github.com/giuucmp/seoaudit",
+    "lastChecked": "2026-12-29T01:10:23.933Z",
+    "revisionIdentifier": "9d5b0d4f",
+    "lastVerified": "2026-12-29T01:10:23.933Z"
+  },
+  "seabdulbasit-musicapp-kmp": {
+    "name": "MusicApp-KMP",
+    "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
+    "lastChecked": "2026-12-29T01:10:26.437Z",
+    "revisionIdentifier": "3048f024",
+    "lastVerified": "2026-12-29T01:10:26.437Z"
   }
 }

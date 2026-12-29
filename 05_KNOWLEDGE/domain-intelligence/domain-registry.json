@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T00:54:50.681Z",
-  "total_records": 4958,
+  "last_updated": "2026-12-29T01:11:24.578Z",
+  "total_records": 4959,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1582,
+      "total": 1583,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1736,7 +1736,8 @@
         "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-core-invariants",
         "DOM-D-E859EF01",
         "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants",
-        "DOM-D-416B23FB"
+        "DOM-D-416B23FB",
+        "DOM-D-22B10D17"
       ]
     },
     "E": {
@@ -10728,8 +10729,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "1275b025645d3d527714646e521745eb907019ea2cd1470c6a9ddb24767e6853",
-      "created_at": "2026-12-29T00:54:50.681Z"
+      "content_hash": "6cb3a7ced9cab12bd35c0a26c61db91867f76fc8cd216f44c66c7be24e16338f",
+      "created_at": "2026-12-29T01:11:24.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -12726,8 +12727,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "8389ae7ca2843c5bb02ad6ff90e8eb24d8fadb31a999d84f3c98e014e347429c",
-      "created_at": "2026-12-26T01:04:13.814Z"
+      "content_hash": "f57b24f6505276303674c1b90a269bd328b969671d4be9bedf5fb65dd17f939d",
+      "created_at": "2026-12-29T01:10:35.530Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -19216,8 +19217,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "c4908b45be09df89211f49a40083d1cb27ff1cb9877214829ec7ce657f1e697e",
-      "created_at": "2026-12-27T09:27:40.231Z"
+      "content_hash": "552b0640839f70df63ce4554ffd4d86f4fbeb5dd75434558fdee387800aab6db",
+      "created_at": "2026-12-29T01:10:41.949Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25898,8 +25899,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "c7c34b281fc1468ab23a78a9083a9bf056df538f971e7a5403055edf4ab5825b",
-      "created_at": "2026-12-27T09:33:24.199Z"
+      "content_hash": "0f867954c7f1a900dfff2c86d79408810352b1c9c52338a23b0ed3de42b75abb",
+      "created_at": "2026-12-29T01:11:21.906Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -26693,8 +26694,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "b4791b8eb80e2cc15a35e41231db3db8cb0b6cd397fb1d4fb077983b486133d5",
-      "created_at": "2026-12-26T01:04:25.714Z"
+      "content_hash": "e5b700aa028b5895ace63903f4a76b27837d97ae1e9f60fd74065b7c9e1113a1",
+      "created_at": "2026-12-29T01:11:18.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -90286,6 +90287,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T00:39:50.908Z"
+    },
+    "DOM-D-22B10D17": {
+      "record_id": "DOM-D-22B10D17",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): juicedata/juicefs",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  \n> **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  \n> **Source Version**: `b4eb0f72`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "cb4685b0f5e2fa34570d615e2d0468b1e7ea7b44d121d772096d29d3eada1241",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  \n> **Source**: github ([https://github.com/juicedat -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  \n> **Source**: github ([https://github.com/juicedat",
+      "provenance": {
+        "source_uri": "project://juicedata-juicefs/juicedata-juicefs-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T01:10:45.282Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (juicedata-juicefs)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of juicedata-juicefs"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T01:11:15.254Z"
     }
   }
 }

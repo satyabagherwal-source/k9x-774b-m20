@@ -22507,3 +22507,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-416b23fb` | `project://apple-foundationdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-29T00:39:51.024Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `5f1984c0` | Multi-dimensional audit evidence | 2026-12-29T00:54:27.629Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `4cf3fd19` | Multi-dimensional audit evidence | 2026-12-29T00:54:32.793Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `b4eb0f72` | Multi-dimensional audit evidence | 2026-12-29T01:10:35.139Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `1f5e6c90` | Multi-dimensional audit evidence | 2026-12-29T01:10:41.220Z |
+| `learn-dom-d-22b10d17` | `project://juicedata-juicefs` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md` | 2026-12-29T01:11:15.321Z |

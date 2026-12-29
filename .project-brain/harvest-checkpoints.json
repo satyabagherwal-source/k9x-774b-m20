@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T00:54:32.805Z",
+  "last_updated": "2026-12-29T01:10:41.230Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "e0d59b561ed08f5353028ae28869664506867e1cb99a6d8825aed8f79cfde1e3",
-      "verified_at": "2026-12-27T09:27:39.228Z",
+      "content_hash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
+      "verified_at": "2026-12-29T01:10:41.229Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T09:27:39.228Z"
+      "last_updated": "2026-12-29T01:10:41.229Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
-      "verified_at": "2026-12-26T01:04:13.032Z",
+      "content_hash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
+      "verified_at": "2026-12-29T01:10:35.148Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T01:04:13.032Z"
+      "last_updated": "2026-12-29T01:10:35.148Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

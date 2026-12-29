@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `676c81eb`  
+> **Source Version**: `b4eb0f72`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:04:10.970Z  
+> **Timestamp**: 2026-12-29T01:10:34.213Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:04:10.842Z  
+> **Harvest Timestamp**: 2026-12-29T01:10:34.049Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14870 stars
+- **Stars / Engagement**: 14890 stars
 
 ---
 
@@ -1159,11 +1159,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8124** (2026-12-25): **sync: preserve object size for check-all tasks in checkpoint**
-  *Symptoms*: ## Problem  `PrefixState.MarshalJSON` serializes pending and failed objects with `object.MarshalObject(obj)` directly. For tasks wrapped with `withSize` (such as `markChecksum` under `--check-all`), this writes the sentinel marker (`-4`) into `"size"` and discards the underlying object size, causing resumed `--check-all` runs to skip byte comparison and report differing objects as equal.  Fixes #8120  ## Change  - Share `marshalObject` / `unmarshalObject` helpers between checkpoint persistence (`PrefixState`) and cluster task dispatch (`marshalObjects` / `unmarshalObjects`) so `size` keeps the real object size and sentinel markers are stored in `nsize`. - In `worker`, fall back to `src.Head` when a resumed `markChecksum` object still has a negative size (for checkpoints saved before this fix). - Add regression tests in `pkg/sync/checkpoint_test.go` covering size-marker round-trips and `--check-all` checkpoint resume (both new and legacy checkpoints).  ## Validation  - New tests failed before the fix (`diff.bin` not overwritten, `skipped: 2 (-8 B)`, `checked: 2 (-8 B)`). - `go test -race -count=1 ./pkg/sync/...` passed after the fix. - `go vet ./pkg/sync/...` and `gofmt -l` passed.
+- **Issue #8163** (2026-12-28): **cmd/destroy: preserve metadata when object listing fails mid-scan**
+  *Symptoms*: ## Problem  Fixes #8162. If a later page of objects fails to load or listing skips an unreadable subdirectory, `juicefs destroy` could report success and erase the volume configuration while objects remained in storage.  ## Change  Track both failures with an atomic flag. By default, `destroy` now reports incomplete cleanup and exits before resetting metadata. After fixing the listing error, rerun the command with the same UUID to remove the remaining objects.  With `--force`, the command warns and continues to reset metadata. This can leave objects behind for manual cleanup. The existing missing-bucket exception is unchanged.  ## Validation  Verified locally at `23489f89` with Go 1.26.11 and SQLite. An injected second-page failure and an unreadable directory on local file storage each produced exit code 1 and preserved the UUID. Retrying with the same UUID succeeded in both cases. With `--force`, the CLI warned, exited 0, and reset metadata.  The object listing retry and permission tests passed. The local pagination regression also passed three times under `-race` with SQLite enabled in the lite build. The regression fixture was run outside the PR. The full `make test.cmd` suite was blocked by the local sudo password requirement.  AI assisted with the original patch, testing, and PR description. 
 
-- **Issue #8117** (2026-12-24): **deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection**
-  *Symptoms*: ## Problem  #7809 fixed the startup crash, but `go-m1cpu` v0.2.2 still misreports clock speeds on Apple M5. See [the follow-up in #7911](https://github.com/juicedata/juicefs/issues/7911#issuecomment-8010227008).  ## Change  Bump `go-m1cpu` to v0.2.4 for correct frequency conversion and [M5 Pro/Max core detection](https://github.com/shoenig/go-m1cpu/pull/37).  The dependency **raises the minimum Go version from 1.25.10 to 1.26**. Update the SDK docs, move the build matrix to Go 1.26 and 1.27, and use golangci-lint v2.10 for Go 1.26 support.  ## Validation  On Apple M5 with macOS 27.3.1, all four upstream frequency tests failed with v0.2.2 and passed with v0.2.4. The two core types now report 4.608 and 3.048 GHz, up from 0 GHz for both. M5 Pro/Max coverage comes from upstream test cases only.  - Built and ran `juicefs version` with Go 1.26.0, 1.26.12 and 1.27.4. - Passed `go mod tidy -diff`, `go mod verify`, golangci-lint v2.10.1, and the `go-m1cpu`, `gopsutil/v3/cpu`, `pkg/version` and Go SDK tests.
+- **Issue #8162** (2026-12-28): **destroy: resets metadata and reports success when object listing fails mid-scan**
+  *Symptoms*: ### What happened  Even without `--force`, `juicefs destroy` reported success after exhausting all retries while fetching the second page of objects. It deleted only the first of two objects, then reset the volume metadata. The second object remained in storage, and the original volume metadata was no longer available to retry cleanup.  ### Steps to reproduce  1. Initialize a test volume named `probe` with a temporary SQLite database. Write `probe/a` and `probe/y` to an in-memory object store. 2. Use `object.Register` to register a wrapper around the store. Have its `ListAll` method return `utils.ErrNotSUP` so JuiceFS falls back to paginated `List` calls. Return only `probe/a` on the first page with `hasMore=true`. Inject an error on the initial request for the second page and on all three retries. 3. Run `juicefs destroy --yes <SQLite URI> <volume UUID>` via `cmd.Main`. Check both objects with `Head` and try to load the volume configuration with a new metadata client.  ### Observed result  ```text Stop listing mem://page/probe/ at marker "a": injected page fault Deleted 1 objects The volume has been destroyed! You may need to delete cache directory manually. ```  `cmd.Main` returned `nil`. `probe/a` was gone, but `probe/y` still existed. Loading the volume configuration returned `database is not formatted`.  ### Expected behavior  If the listing fails partway through, `destroy` should exit with a nonzero status, report that cleanup is incomplete, and preserve the volume meta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1180,265 +1180,496 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `676c81eb` (2026-12-25)
-**Commit Message**: sync: preserve equals signs in inline include and exclude patterns (#8109)
+### Incident Patch 1: `b4eb0f72` (2026-12-28)
+**Commit Message**: sync: handle SIGINT/SIGTERM gracefully in cluster workers (#8128)
 
-Co-authored-by: yyywah <[REDACTED_EMAIL]>
-
-**File**: `pkg/sync/filter.go` (modified, +3/-3)
+**File**: `cmd/sync.go` (modified, +0/-3)
 ```diff
-@@ -51,12 +51,12 @@ func parseIncludeRules(args []string) (rules []rule) {
- 			}
- 			rules = append(rules, parseRule(a, args[i+1]))
- 		} else if strings.HasPrefix(a, "-include=") || strings.HasPrefix(a, "-exclude=") {
--			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
--				if _, err := path.Match(s[1], "xxxx"); err != nil {
-+			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
-+				if _, err := path.Match(pattern, "xxxx"); err != nil {
- 					logger.Warnf("ignore invalid pattern: %q", a)
- 					continue
- 				}
--				rules = append(rules, parseRule(s[0], s[1]))
-+				rules = append(rules, parseRule(name, pattern))
- 			}
+@@ -655,9 +655,6 @@ func doSync(c *cli.Context) error {
  		}
  	}
+ 	signal.Ignore(syscall.SIGPIPE)
+-	if config.Manager != "" {
+-		return sync.Sync(c.Context, src, dst, config)
+-	}
+ 	ctx, cancel := context.WithCancel(c.Context)
+ 	defer cancel()
+ 
 ```
 
-**File**: `pkg/sync/sync_test.go` (modified, +28/-3)
+**File**: `pkg/sync/cluster.go` (modified, +34/-12)
 ```diff
-@@ -299,8 +299,9 @@ func TestSyncDirsWithStartAndListThreads(t *testing.T) {
+@@ -89,12 +89,12 @@ func updateStats(r *Stat) {
+ 	handled.IncrInt64(r.Copied + r.Deleted + r.Skipped + r.Failed)
+ }
+ 
+-func httpRequest(url string, body []byte) (ans []byte, err error) {
++func httpRequest(ctx context.Context, url string, body []byte) (ans []byte, err error) {
+ 	method := "GET"
+ 	if body != nil {
+ 		method = "POST"
+ 	}
+-	req, err := http.NewRequest(method, url, bytes.NewReader(body))
++	req, err := http.NewRequestWithContext(ctx, method, url, bytes.NewReader(body))
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -176,7 +176,7 @@ func clearSentMultipartParts(workerUploads *workerMultipartUploads, uploads map[
  	}
  }
  
--// nolint:errcheck
- func TestSyncIncludeAndExclude(t *testing.T) {
-+	oldArgs := os.Args
-+	t.Cleanup(func() { os.Args = oldArgs })
- 	tmpA := t.TempDir() + "/"
- 	tmpB := t.TempDir() + "/"
- 	config := &Config{
-@@ -324,7 +325,8 @@ func TestSyncIncludeAndExclude(t *testing.T) {
- 
- 	simple := []string{"a1/z1/z2", "a2", "ab1", "ab2", "b1", "b2", "c1", "c2"}
- 	testCases := []struct {
--		srcKey, args, want []string
-+		srcKey, dstKey, args, want []string
-+		deleteDst                  bool
- 	}{
- 		{
- 			srcKey: simple,
-@@ -361,14 +363,29 @@ func TestSyncIncludeAndExclude(t *testing.T) {
- 			args:   []string{"--exclude", "a*/b[1-2]/c1", "--exclude", "a4"},
- 			want:   []string{"a1/", "a1/b1/", "a1/b1/c2", "a1/b2/", "a1/b2/c2", "a2/", "a2/b1/", "a2/b1/c2", "a3/", "a3/b2/", "a3/b2/c2"},
- 		},
-+		{
-+			srcKey:    []string{"dt=2026/part=1", "dt=2026/part=2", "keep"},
-+			dstKey:    []string{"dt=2026/save", "extra"},
-+			args:      []string{"--include=dt=2026/part=1", "--exclude=dt=2026/*"},
-+			deleteDst: true,
-+			want:      []string{"dt=2026/", "dt=2026/part=1", "dt=2026/save", "keep"},
-+		},
+-func sendStats(addr string, multipartUploads *workerMultipartUploads) {
++func sendStats(addr string, multipartUploads *workerMultipartUploads) error {
+ 	sendStatMu.Lock()
+ 	defer sendStatMu.Unlock()
+ 	var r Stat
+@@ -206,7 +206,9 @@ func sendStats(addr string, multipartUploads *workerMultipartUploads) {
  	}
- 
- 	for _, testCase := range testCases {
- 		_ = os.RemoveAll(tmpA)
- 		_ = os.RemoveAll(tmpB)
- 		os.Args = testCase.args
-+		config.DeleteDst = testCase.deleteDst
- 		for _, k := range testCase.srcKey {
--			a.Put(ctx, k, bytes.NewReader([]byte(k)))
-+			if err := a.Put(ctx, k, strings.NewReader(k)); err != nil {
-+				t.Fatal(err)
-+			}
+ 	r.MultipartUploads = getMultipartUploads(multipartUploads)
+ 	d, _ := json.Marshal(r)
+-	ans, err := httpRequest(fmt.Sprintf("http://%s/stats", addr), d)
++	reqCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	ans, err := httpRequest(reqCtx, fmt.Sprintf("http://%s/stats", addr), d)
+ 	if err != nil || string(ans) != "OK" {
+ 		srcDelayDelMu.Lock()
+ 		srcDelayDel = append(srcDelayDel, r.DelayDelDir...)
+@@ -217,9 +219,13 @@ func sendStats(addr string, multipartUploads *workerMultipartUploads) {
+ 		completionMu.Unlock()
+ 		if errors.Is(err, syscall.ECONNREFUSED) {
+ 			logger.Errorf("the management process has been stopped, so the worker process now exits")
+-			os.Exit(1)
++			return err
+ 		}
+ 		logger.Errorf("update stats: %s %s", string(ans), err)
++		if err != nil {
++			return err
 +		}
-+		for _, k := range testCase.dstKey {
-+			if err := b.Put(ctx, k, strings.NewReader(k)); err != nil {
-+				t.Fatal(err)
++		return fmt.Errorf("update stats: %s", string(ans))
+ 	} else {
+ 		skipped.IncrInt64(-r.Skipped)
+ 		skippedBytes.IncrInt64(-r.SkippedBytes)
+@@ -237,6 +243,7 @@ func sendStats(addr string, multipartUploads *workerMultipartUploads) {
+ 		}
+ 		clearSentMultipartParts(multipartUploads, r.MultipartUploads)
+ 	}
++	return nil
+ }
+ 
+ func startManager(ctx context.Context, config *Config, tasks <-chan object.Object, checkpointMgr *CheckpointManager) (string, func(), error) {
+@@ -629,26 +636,38 @@ func unmarshalObjects(d []byte) ([]object.Object, error) {
+ 	return objs, nil
+ }
+ 
+-func fetchJobs(tasks chan<- object.Object, config *Config, uploads multipartUploads) {
++func fetchJobs(ctx context.Context, tasks chan<- object.Object, config *Config, uploads multipartUploads) {
++	defer close(tasks)
+ 	for {
+ 		url := fmt.Sprintf("http://%s/fetch", config.Manager)
+-		ans, err := httpRequest(url, nil)
++		ans, err := httpRequest(ctx, url, nil)
+ 		if err != nil {
++			if ctx.Err() != nil {
++				return
++			}
+ 			logger.Errorf("fetch jobs: %s", err)
+-			time.Sleep(time.Second)
++			select {
++			case <-time.After(time.Second):
++			case <-ctx.Done():
++				return
++			}
+ 			continue
+ 		}
+ 		var jobs []object.Object
+ 		jobs, err = unmarshalObjects(ans)
+ 		if err != nil {
+ 			logger.Errorf("Unmarshal %s: %s", string(ans), err)
+-			time.Sleep(time.Second)
++			select {
++			case <-time.After(time.Second):
++			case <-ctx.Done():
++				return
++			}
+ 			continue
+ 		}
+ 		logger.Debugf("got %d jobs", len(jobs))
+ 		if len(jobs) == 0 {
+ 			logger.Infof("no more jobs")
+-			break
++			return
+ 		}
+ 		for _, obj := range jobs {
+ 			if cp := multipartCheckpoint(obj); cp != nil {
+@@ -657,8 +676,11 @@ func fetchJobs(tasks chan<- object.Object, config *Config, uploads multipartUplo
+ 				}
+ 				obj = withoutMultipart(obj)
+ 			}
+-			tasks <- obj
++			select {
++			case tasks <- obj:
++			case <-ctx.Done():
++				return
 +			}
  		}
- 		if err := Sync(ctx, a, b, config); err != nil {
- 			t.Fatalf("sync: %s", err)
-@@ -422,6 +439,14 @@ func TestParseRules(t *testing.T) {
- 			args:      []string{"-include=a", "--test", "t", "--include=b", "--exclude=c", "-exclude="},
- 			wantRules: []rule{{pattern: "a", include: true}, {pattern: "b", include: true}, {pattern: "c"}},
- 		},
-+		{
-+			args:      []string{"--include=dt=2026/part=1", "-exclude=dt=2026/*", "--exclude", "x=y"},
-+			wantRules: []rule{{pattern: "dt=2026/part=1", include: true}, {pattern: "dt=2026/*"}, {pattern: "x=y"}},
-+		},
-+		{
-+			args:      []string{"--exclude=dt=[", "--include==", "--exclude=*"},
-+			wantRules: []rule{{pattern: "=", include: true}, {pattern: "*"}},
-+		},
  	}
- 	for _, tt := range tests {
- 		if gotRules := parseIncludeRules(tt.args); !reflect.DeepEqual(gotRules, tt.wantRules) {
+-	close(tasks)
+ }
+```
+
+**File**: `pkg/sync/cluster_test.go` (modified, +84/-2)
+```diff
+@@ -92,7 +92,7 @@ func TestCluster(t *testing.T) {
+ 	// worker
+ 	conf.Manager = addr
+ 	mytodo := make(chan object.Object, 100)
+-	go fetchJobs(mytodo, &conf, nil)
++	go fetchJobs(ctx, mytodo, &conf, nil)
+ 
+ 	todo <- &obj{key: "test"}
+ 	close(todo)
+@@ -109,7 +109,7 @@ func TestCluster(t *testing.T) {
+ 	stop()
+ 	// drop the keep-alive connection closed by the manager, then ECONNREFUSED makes the worker exit (see sendStats)
+ 	http.DefaultClient.CloseIdleConnections()
+-	if _, err := httpRequest("http://"+addr+"/stats", nil); !errors.Is(err, syscall.ECONNREFUSED) {
++	if _, err := httpRequest(ctx, "http://"+addr+"/stats", nil); !errors.Is(err, syscall.ECONNREFUSED) {
+ 		t.Fatalf("manager should refuse stats after stopped, got %v", err)
+ 	}
+ }
+@@ -486,3 +486,85 @@ func TestClusterCancelFinishesFetchedBatch(t *testing.T) {
+ 		t.Fatalf("expected 7 unfinished and 0 failed, got %d unfinished, %d failed", len(unfinished), nFailed)
+ 	}
+ }
++
++func TestClusterWorkerCancel(t *testing.T) {
++	src, _ := object.CreateStorage("mem", "", "", "", "")
++	dstBase, _ := object.CreateStorage("mem", "", "", "", "")
++	mgrCfg := newTestConfig()
++	mgrCfg.Threads, mgrCfg.Workers, mgrCfg.ManagerAddr = 1, []string{"127.0.0.1"}, "127.0.0.1:0"
++	ckptMgr := NewCheckpointManager(src, dstBase, mgrCfg)
++
++	todo := make(chan object.Object, 10)
++	for _, item := range []struct {
++		key  string
++		data []byte
++	}{
++		{"k0", []byte("small")},
++		{"k1", make([]byte, 3*defaultPartSize)},
++		{"k2", []byte("queued")},
++	} {
++		if err := src.Put(ctx, item.key, bytes.NewReader(item.data)); err != nil {
++			t.Fatalf("put %s: %v", item.key, err)
++		}
++		o, err := src.Head(ctx, item.key)
++		if err != nil {
++			t.Fatalf("head %s: %v", item.key, err)
++		}
++		ckptMgr.AddPendingKey("", o)
++		todo <- o
++	}
++
++	addr, stop, err := startManager(ctx, mgrCfg, todo, ckptMgr)
++	if err != nil {
++		t.Fatalf("startManager: %v", err)
++	}
++	defer stop()
++
++	workerCtx, workerCancel := context.WithCancel(context.Background())
++	defer workerCancel()
++	dst := &multipartHookStore{ObjectStorage: dstBase, onUploadPart: workerCancel}
++
++	workerCfg := newTestConfig()
++	workerCfg.Threads, workerCfg.Manager = 1, addr
++	if err := Sync(workerCtx, src, dst, workerCfg); !errors.Is(err, context.Canceled) {
++		t.Fatalf("expected context.Canceled, got %v", err)
++	}
++	if p, c, a := dst.parts.Load(), dst.completes.Load(), dst.aborts.Load(); p != 1 || c != 0 || a != 1 {
++		t.Fatalf("got %d parts, %d completes, %d aborts", p, c, a)
++	}
++	assertDstHasKeys(t, dstBase, "k0")
++	if _, err := dstBase.Head(ctx, "k2"); !os.IsNotExist(err) {
++		t.Fatalf("queued k2 should not be copied after cancel, got err: %v", err)
++	}
++	if unfinished, nFailed := ckptMgr.unfinishedObjects(); nFailed != 0 || len(unfinished) != 2 {
++		t.Fatalf("expected 2 unfinished and 0 failed, got %d unfinished, %d failed", len(unfinished), nFailed)
++	}
++
++	t.Run("manager stopped", func(t *testing.T) {
++		o, _ := src.Head(ctx, "k1")
++		todo := make(chan object.Object, 1)
++		todo <- o
++		close(todo)
++		addr, stop, err := startManager(ctx, mgrCfg, todo, nil)
++		if err != nil {
++			t.Fatalf("startManager: %v", err)
++		}
++		dstBase, _ := object.CreateStorage("mem", "", "", "", "")
++		dst := &multipartHookStore{
++			ObjectStorage: dstBase,
++			onUploadPart: func() {
++				stop()
++				http.DefaultClient.CloseIdleConnections()
++				time.Sleep(1200 * time.Millisecond)
++			},
++		}
++		workerCfg := newTestConfig()
++		workerCfg.Threads, workerCfg.Manager = 1, addr
++		if err := Sync(context.Background(), src, dst, workerCfg); !errors.Is(err, context.Canceled) {
++			t.Fatalf("expected context.Canceled, got %v", err)
++		}
++		if p, c, a := dst.parts.Load(), dst.completes.Load(), dst.aborts.Load(); p != 1 || c != 0 || a != 1 {
++			t.Fatalf("got %d parts, %d completes, %d aborts", p, c, a)
++		}
++	})
++}
+```
+
+**File**: `pkg/sync/copy.go` (modified, +4/-0)
+```diff
+@@ -24,6 +24,7 @@ import (
+ 	"hash/crc32"
+ 	"io"
+ 	"os"
++	"slices"
+ 	"strings"
+ 	"time"
+ 
+@@ -332,6 +333,9 @@ func doCopyMultiple(stopCtx context.Context, src, dst object.ObjectStorage, key
+ 	if err != nil {
+ 		if uploads == nil {
+ 			dst.AbortUpload(ctx, key, upload.UploadID)
++		} else if !slices.ContainsFunc(parts, func(p *object.Part) bool { return p != nil }) {
++			dst.AbortUpload(ctx, key, upload.UploadID)
++			uploads.FinishMultipartUpload(key)
+ 		} else if _, e := src.Head(ctx, key); os.IsNotExist(e) {
+ 			dst.AbortUpload(ctx, key, upload.UploadID)
+ 			uploads.FinishMultipartUpload(key)
+```
+
+**File**: `pkg/sync/sync.go` (modified, +39/-8)
+```diff
+@@ -440,9 +440,25 @@ func Sync(ctx context.Context, src, dst object.ObjectStorage, config *Config) er
+ 				}
+ 			}
+ 		} else {
+-			sendStats(config.Manager, workerUploads)
+-			for len(srcDelayDel) > 0 {
+-				sendStats(config.Manager, workerUploads)
++			if ctx.Err() != nil {
++				_ = sendStats(config.Manager, workerUploads)
++				return ctx.Err()
++			}
++			for {
++				if err := sendStats(config.Manager, workerUploads); errors.Is(err, syscall.ECONNREFUSED) {
++					return err
++				}
++				srcDelayDelMu.Lock()
++				remaining := len(srcDelayDel)
++				srcDelayDelMu.Unlock()
++				if remaining == 0 {
++					break
++				}
++				select {
++				case <-time.After(time.Second):
++				case <-ctx.Done():
++					return ctx.Err()
++				}
+ 			}
+ 			logger.Infof("This worker process has already completed its tasks")
+ 		}
+@@ -498,6 +514,7 @@ func Sync(ctx context.Context, src, dst object.ObjectStorage, config *Config) er
+ 	}
+ 
+ 	var stopManager func()
++	var stopStats func()
+ 	if config.Manager == "" {
+ 		if len(config.Workers) > 0 {
+ 			addr, stop, err := startManager(ctx, config, tasks, checkpointMgr)
+@@ -529,21 +546,35 @@ func Sync(ctx context.Context, src, dst object.ObjectStorage, config *Config) er
+ 		}
+ 		close(tasks)
+ 	} else {
+-		go fetchJobs(tasks, config, uploads)
+-		go func() {
++		wg.Go(func() {
++			fetchJobs(ctx, tasks, config, uploads)
++		})
++		statsStop := make(chan struct{})
++		var statsWg sync.WaitGroup
++		statsWg.Go(func() {
+ 			ticker := time.NewTicker(time.Second)
+ 			defer ticker.Stop()
+ 			for {
+ 				select {
+ 				case <-ticker.C:
+-					sendStats(config.Manager, workerUploads)
+-				case <-ctx.Done():
++					if err := sendStats(config.Manager, workerUploads); errors.Is(err, syscall.ECONNREFUSED) {
++						cancel()
++						return
++					}
++				case <-statsStop:
+ 					return
+ 				}
+ 			}
+-		}()
++		})
++		stopStats = func() {
++			close(statsStop)
++			statsWg.Wait()
++		}
+ 	}
+ 	wg.Wait()
++	if stopStats != nil {
++		stopStats()
++	}
+ 
+ 	if stopManager != nil {
+ 		stopManager()
+```
+
+**File**: `pkg/sync/sync_test.go` (modified, +12/-1)
+```diff
+@@ -1812,7 +1812,7 @@ func TestSyncCancel(t *testing.T) {
+ 		t.Cleanup(func() { concurrent = oldConcurrent })
+ 
+ 		mem, _ := object.CreateStorage("mem", "", "", "", "")
+-		putObjects(t, mem, "k")
++		putObjects(t, mem, "k", "k0")
+ 		src := &zeroStore{mem}
+ 		dstBase, _ := object.CreateStorage("mem", "", "", "", "")
+ 		dst := &multipartHookStore{ObjectStorage: dstBase}
+@@ -1835,6 +1835,17 @@ func TestSyncCancel(t *testing.T) {
+ 				t.Fatalf("round %d: expected multipart upload kept for resume", round)
+ 			}
+ 		}
++
++		// cancelled before any part completes: abort and don't keep an empty upload
++		cancelledCtx, cancel := context.WithCancel(context.Background())
++		cancel()
++		dst0 := &multipartHookStore{ObjectStorage: dstBase}
++		if _, err := copyData(cancelledCtx, src, dst0, "k0", size, mtime, false, uploads); !errors.Is(err, context.Canceled) {
++			t.Fatalf("expected context.Canceled, got %v", err)
++		}
++		if dst0.aborts.Load() != 1 || uploads.FindMultipartUpload("k0", size, mtime) != nil {
++			t.Fatalf("expected zero-part upload aborted and cleared, aborts=%d", dst0.aborts.Load())
++		}
+ 	})
+ 
+ 	t.Run("dst cancel does not fake EOF", func(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `06949e20` (2026-12-25)
-**Commit Message**: lance-resolver: degrade instead of failing on corrupt or unresolvable metadata (#7840)
+### Incident Patch 2: `5451ee78` (2026-12-28)
+**Commit Message**: docs: link both contribution guides to CONTRIBUTING.md (#8160)
 
-Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
-
-**File**: `tools/lance-resolver/README.md` (modified, +3/-2)
+**File**: `docs/en/development/contributing_guide.md` (modified, +4/-34)
 ```diff
-@@ -76,8 +76,9 @@ Data files are resolved through the manifest's `base_paths` when they carry a
- directory): dataset-root bases keep files under `data/`, direct-file bases use
- the base path as-is, and the base paths must point into the JuiceFS mount for
- warmup to reach them. A deletion file with a `base_id` resolves against that
--base's dataset root and fails resolution if the base is missing or is not a
--dataset-root base.
-+base's dataset root; if the base is missing or is not a dataset-root base, the
-+resolver warns and falls back to the current dataset root, keeping the rest of
-+the warmup plan intact.
+@@ -1,41 +1,11 @@
+ ---
+ title: Contributing Guide
+ sidebar_position: 1
+-description: JuiceFS is open source software and the code is contributed and maintained by developers worldwide. Learn how to participate in this article.
++description: Find the contribution guidelines for JuiceFS and learn about its internals.
+ ---
  
- ## Examples
+-## Guidelines
++Thank you for contributing to JuiceFS!
  
+-- Before starting work on a feature or bug fix, search GitHub or reach out to us via GitHub or Discord, make sure no one else is already working on it and we'll ask you to open a GitHub issue if necessary.
+-- Before contributing, use the GitHub issue to discuss the feature and reach an agreement with the core developers.
+-- For major feature updates, write a design document to help the community understand your motivation and solution.
+-- Find issues with the label ["kind/good-first-issue"](https://github.com/juicedata/juicefs/labels/kind%2Fgood-first-issue) or ["kind/help-wanted"](https://github.com/juicedata/juicefs/labels/kind%2Fhelp-wanted).
++Before opening an issue or a pull request, read the [contribution guidelines on GitHub](https://github.com/juicedata/juicefs/blob/main/CONTRIBUTING.md).
+ 
+-Read [internals](./internals.md) for important data structure references.
+-
+-## Coding style
+-
+-- We're following ["Effective Go"](https://go.dev/doc/effective_go) and ["Go Code Review Comments"](https://github.com/golang/go/wiki/CodeReviewComments).
+-- Use `go fmt` to format your code before committing. You can find information in editor support for Go tools in ["IDEs and Plugins for Go"](https://github.com/golang/go/wiki/IDEsAndTextEditorPlugins).
+-- Every new source file must begin with a license header.
+-- Install [pre-commit](https://pre-commit.com) and use it to set up a pre-commit hook for static analysis. Just run `pre-commit install` in the root of the repo.
+-
+-## Sign the CLA
+-
+-Before you can contribute to JuiceFS, you will need to sign the [Contributor License Agreement](https://cla-assistant.io/juicedata/juicefs). There're a CLA assistant to guide you when you first time submit a pull request.
+-
+-## What is a good PR
+-
+-- Presence of unit tests
+-- Adherence to the coding style
+-- Adequate in-line comments
+-- Explanatory commit message
+-
+-## Contribution flow
+-
+-1. Create a topic branch from where to base the contribution. This is usually `main`.
+-1. Make commits of logical units.
+-1. Make sure commit messages are in the proper format.
+-1. Push changes in a topic branch to a personal fork of the repository.
+-1. Submit a pull request to [`juicedata/juicefs`](https://github.com/juicedata/juicefs/compare). The PR should link to one issue which either created by you or others.
+-1. The PR must receive approval from at least one maintainer before it be merged.
++To learn how JuiceFS works, see [Internals](./internals.md).
 ```
 
-**File**: `tools/lance-resolver/resolver.go` (modified, +6/-1)
+**File**: `docs/zh_cn/development/contributing_guide.md` (modified, +4/-32)
 ```diff
-@@ -194,7 +194,8 @@ func resolveLanceDataset(datasetPath, version string, manifestOnly bool, include
- 			if delPath != "" {
- 				root, err := deletionFileRoot(datasetPath, manifest, frag.DeletionFile.BaseId)
- 				if err != nil {
--					return nil, fmt.Errorf("resolve deletion file for fragment %d: %w", frag.GetId(), err)
-+					fmt.Fprintf(os.Stderr, "warning: resolve deletion file for fragment %d: %v; assuming dataset root\n", frag.GetId(), err)
-+					root = datasetPath
- 				}
- 				paths = append(paths, path.Join(root, delPath))
- 			}
-@@ -792,6 +793,10 @@ func columnWarmupPath(datasetPath string, manifest *lancepb.Manifest, dataFile *
- 		cmPos := binary.LittleEndian.Uint64(entry[0:8])
- 		cmLen := binary.LittleEndian.Uint64(entry[8:16])
- 		fileLimit := uint64(fileSize - lanceFileFooterLen)
-+		if cmLen == 0 {
-+			fmt.Fprintf(os.Stderr, "warning: empty column metadata in %s; warming full file instead\n", dataFile.Path)
-+			return "", false, nil
-+		}
- 		// Avoid uint64 overflow in cmPos+cmLen: validate with subtraction so a
- 		// corrupt CMO entry cannot wrap the sum and defeat this bounds check.
- 		if cmLen > fileLimit || cmPos > fileLimit-cmLen {
-```
-
-**File**: `tools/lance-resolver/resolver_test.go` (modified, +90/-0)
-```diff
-@@ -31,6 +31,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"slices"
- 	"strings"
- 	"testing"
+@@ -1,39 +1,11 @@
+ ---
+ title: 贡献指南
+ sidebar_position: 1
+-description: JuiceFS 是开源软件，代码由全球开发者共同贡献和维护，您可以参考本文了解参与开发的流程和注意事项。
++description: 查阅 JuiceFS 贡献指南，了解 JuiceFS 的内部实现。
+ ---
  
-@@ -1111,6 +1112,95 @@ func TestDeletionFileRoot(t *testing.T) {
- 	}
- }
+-## 基本准则 {#guidelines}
++感谢你对 JuiceFS 社区的贡献！
  
-+func TestColumnWarmupPath_EmptyColumnMetadataFallback(t *testing.T) {
-+	dir := t.TempDir()
-+	dsPath := filepath.Join(dir, "ds.lance")
-+	dataDir := filepath.Join(dsPath, "data")
-+	if err := os.MkdirAll(dataDir, 0755); err != nil {
-+		t.Fatalf("mkdir: %v", err)
-+	}
-+
-+	buf := make([]byte, 128)
-+	binary.LittleEndian.PutUint64(buf[16:24], 32)
-+	binary.LittleEndian.PutUint64(buf[24:32], 0)
-+
-+	addGBOTable(buf, 64, 48, 16)
-+	binary.LittleEndian.PutUint64(buf[96:104], 16)
-+	binary.LittleEndian.PutUint32(buf[116:120], 1)
-+	binary.LittleEndian.PutUint16(buf[120:122], 2)
-+	binary.LittleEndian.PutUint16(buf[122:124], 1)
-+	copy(buf[124:128], lanceMagic)
-+
-+	if err := os.WriteFile(filepath.Join(dataDir, "data_0.lance"), buf, 0644); err != nil {
-+		t.Fatalf("write data file: %v", err)
-+	}
-+	manifest := &lancepb.Manifest{
-+		Fields: []*lancepb.Field{{Id: 0, Name: "id", ParentId: -1}},
-+	}
-+	dataFile := &lancepb.DataFile{
-+		Path:             "data_0.lance",
-+		FileMajorVersion: 2,
-+		Fields:           []int32{0},
-+		ColumnIndices:    []int32{0},
-+	}
-+
-+	_, ok, err := columnWarmupPath(dsPath, manifest, dataFile, []string{"id"}, false)
-+	if err != nil {
-+		t.Fatalf("columnWarmupPath: %v", err)
-+	}
-+	if ok {
-+		t.Fatal("expected ok=false (full-file fallback) for empty column metadata")
-+	}
-+}
-+
-+func TestResolveLanceDataset_DeletionFileUnresolvable(t *testing.T) {
-+	dir := t.TempDir()
-+	dsPath := filepath.Join(dir, "test.lance")
-+	versionsDir := filepath.Join(dsPath, "_versions")
-+	if err := os.MkdirAll(versionsDir, 0755); err != nil {
-+		t.Fatalf("mkdir: %v", err)
-+	}
-+
-+	baseID := uint32(2)
-+	manifest := &lancepb.Manifest{
-+		Version: 1,
-+		BasePaths: []*lancepb.BasePath{
-+			{Id: baseID, Path: "/mnt/imported", IsDatasetRoot: false},
-+		},
-+		Fragments: []*lancepb.DataFragment{
-+			{
-+				Id:    4,
-+				Files: []*lancepb.DataFile{{Path: "data_0.lance"}},
-+				DeletionFile: &lancepb.DeletionFile{
-+					FileType:    lancepb.DeletionFile_ARROW_ARRAY,
-+					ReadVersion: 3,
-+					Id:          1,
-+					BaseId:      &baseID,
-+				},
-+			},
-+		},
-+	}
-+	writeManifestFile(t, filepath.Join(versionsDir, "1.manifest"), manifest)
-+	os.WriteFile(filepath.Join(versionsDir, "latest_version_hint.json"), []byte(`{"version":1}`), 0644)
-+
-+	paths, err := resolveLanceDataset(dsPath, "", false, false, nil, false)
-+	if err != nil {
-+		t.Fatalf("resolveLanceDataset must degrade instead of failing: %v", err)
-+	}
-+	want := []string{
-+		filepath.ToSlash(filepath.Join(versionsDir, "1.manifest")),
-+		filepath.ToSlash(filepath.Join(dsPath, "data", "data_0.lance")),
-+		filepath.ToSlash(path.Join(dsPath, "_deletions", "4-3-1.arrow")),
-+	}
-+	got := make([]string, len(paths))
-+	for i, p := range paths {
-+		got[i] = filepath.ToSlash(p)
-+	}
-+	if !slices.Equal(got, want) {
-+		t.Fatalf("warmup plan = %v, want %v (manifest, data file and deletion file must all be kept)", got, want)
-+	}
-+}
-+
- func TestFindLatestManifestByListing_V1(t *testing.T) {
- 	dir := t.TempDir()
- 	os.WriteFile(filepath.Join(dir, "1.manifest"), []byte("v1"), 0644)
+-- 在开始修复功能或错误之前，请先通过 GitHub、Discord 等渠道与我们沟通。此步骤的目的是确保没有其他人已经在处理它，如有必要，我们将要求您创建一个 GitHub issue。
+-- 在开始贡献前，使用 GitHub issue 来讨论功能实现并与核心开发者达成一致。
+-- 如果这是一个重大的特性更新，写一份设计文档来帮助社区理解你的动机和解决方案。
+-- 对于首次贡献者来说，找到合适 issue 的好方法是使用标签 ["kind/good-first-issue"](https://github.com/juicedata/juicefs/labels/kind%2Fgood-first-issue) 或 ["kind/help-wanted"](https://github.com/juicedata/juicefs/labels/kind%2Fhelp-wanted) 搜索未解决的问题。
++提交 Issue 或 Pull Request 前，请阅读 GitHub 上的[贡献指南（英文）](https://github.com/juicedata/juicefs/blob/main/CONTRIBUTING.md)。
+ 
+-## 代码风格 {#coding-style}
+-
+-- 我们遵循 ["Effective Go"](https://go.dev/doc/effective_go) 和 ["Go Code Review Comments"](https://github.com/golang/go/wiki/CodeReviewComments)。
+-- 在提交前使用 `go fmt` 格式化你的代码。你可以在 [Go 的编辑器和 IDE](https://github.com/golang/go/wiki/IDEsAndTextEditorPlugins) 中找到支持 Go 的相关工具的信息。
+-- 每个新的源文件都必须以许可证头开始。
+-- 安装 [pre-commit](https://pre-commit.com) 并使用它来设置一个预提交钩子来进行静态分析。只需在仓库根目录下运行 `pre-commit install` 即可。
+-
+-## 签署 CLA {#sign-the-cla}
+-
+-在您为 JuiceFS 进行贡献之前，您需要签署[贡献者许可协议](https://cla-assistant.io/juicedata/juicefs)。当你第一次提交 PR 的时候，将有一个 CLA 助手指导你。
+-
+-## 什么是好的 PR {#what-is-a-good-pr}
+-
+-- 足够的单元测试
+-- 遵循编码风格
+-- 足够的行内注释
+-- 简要解释的提交内容
+-
+-## 贡献流程 {#contribution-flow}
+-
+-1. 基于主分支创建一个要贡献的主题分支。这个主分支通常是 `main` 分支；
+-1. 提交代码；
+-1. 确保提交消息的格式正确；
+-1. 将主题分支中的更改推到个人 fork 的仓库；
+-1. 提交一个 PR 到 [`juicedata/juicefs`](https://github.com/juicedata/juicefs/compare) 仓库。这个 PR 应该链接到你或其他人创建的一个 issue；
+-1. PR 在合并之前必须得到至少一个维护者的批准。
++如需了解 JuiceFS 的内部设计，请参阅[内部实现](./internals.md)。
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8163** (2026-12-28): cmd/destroy: preserve metadata when object listing fails mid-scan (@kayden-vs)
+- **PR #8160** (2026-12-28): docs: link both contribution guides to CONTRIBUTING.md (@jiefenghuang)
+- **PR #8139** (closed): [1.4] vfs: backport #7768 to keep shared blocks intact on reread (@LuisQin01)
+- **PR #8128** (2026-12-28): sync: handle SIGINT/SIGTERM gracefully in cluster workers (@zxh326)
 - **PR #8124** (closed): sync: preserve object size for check-all tasks in checkpoint (@1yuxiangJ)
-- **PR #8117** (closed): deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection (@jiefenghuang)
-- **PR #8115** (closed): cmd/gc: skip chunk prefixes that fail to list with permission errors (@AbdAlrahmanAlQaroot)
-- **PR #8114** (closed): object: url-encode the s3 copy source (#7579) (@zxh326)
-- **PR #8110** (2026-12-25): meta: preserve literal percent sequences in binary symlink backups (@yyywah)
-- **PR #8109** (2026-12-25): sync: preserve equals signs in inline include and exclude patterns (@yyywah)
+- **PR #8119** (2026-12-28): sync: retry network errors such as EPIPE and ECONNRESET (#8090) (@zxh326)
 
 ---
 
@@ -1452,38 +1683,3 @@ Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. sync: preserve equals signs in inline include and exclude patterns
-
-**RULE**:
-When implementing operations in `pkg/sync/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `676c81eb`: sync: preserve equals signs in inline include and exclude patterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/filter.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
-				if _, err := path.Match(pattern, "xxxx"); err != nil {
-				rules = append(rules, parseRule(name, pattern))
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
-				if _, err := path.Match(s[1], "xxxx"); err != nil {
-				rules = append(rules, parseRule(s[0], s[1]))
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `676c81eb` are properly handled with clean fallback behavior.
