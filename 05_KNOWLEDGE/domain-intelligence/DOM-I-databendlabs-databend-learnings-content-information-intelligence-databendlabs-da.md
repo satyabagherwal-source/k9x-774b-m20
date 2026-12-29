@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T06:19:26.759Z",
+  "timestamp": "2026-12-29T20:25:54.269Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T06:19:26.759Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T20:25:54.269Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs-databend-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `79c75085`  
+> **Source Version**: `04c93ad8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T06:19:18.282Z  
+> **Timestamp**: 2026-12-29T20:25:36.931Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T06:19:18.276Z  
+> **Harvest Timestamp**: 2026-12-29T20:25:36.924Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9543 stars
+- **Stars / Engagement**: 9546 stars
 
 ---
 
@@ -170,72 +170,6 @@ def main(repo_root: Path | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-```
-
-### Core Architecture Module: `src/bendsave/src/utils.rs`
-```
-// Copyright 2023 Databend Cloud
-//
-// Licensed under the Elastic License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     https://www.elastic.co/licensing/elastic-license
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use anyhow::Result;
-use futures::SinkExt;
-use futures::StreamExt;
-use log::info;
-use opendal::Operator;
-
-/// The backup path for databend meta.
-pub static DATABEND_META_BACKUP_PATH: &str = "databend_meta.db";
-
-/// Copy the entire storage from one operator to another.
-pub async fn storage_copy(src: Operator, dst: Operator) -> Result<()> {
-    let mut list = src.lister_with("/").recursive(true).await?;
-    while let Some(entry) = list.next().await.transpose()? {
-        if entry.metadata().is_dir() {
-            continue;
-        }
-
-        let src_meta = src.stat(entry.path()).await?;
-
-        // Skip if the file is already exists.
-        if let Ok(dst_meta) = dst.stat(entry.path()).await {
-            if src_meta.content_length() == dst_meta.content_length()
-                && src_meta.etag() == dst_meta.etag()
-            {
-                continue;
-            }
-        }
-
-        let mut stream = src
-            .reader_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_stream(..)
-            .await?;
-
-        let mut file = dst
-            .writer_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_sink();
-        file.send_all(&mut stream).await?;
-        file.close().await?;
-        info!("file {} has been copied", entry.path());
-    }
-    info!("storage copy has been finished");
-    Ok(())
-}
 
 ```
 
@@ -1287,17 +1221,100 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ```
 
+### Core Architecture Module: `src/common/column/src/bitmap/utils/chunks_exact_mut.rs`
+```
+// Copyright 2020-2022 Jorge C. Leitão
+// Copyright 2021 Datafuse Labs
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+use super::BitChunk;
+
+/// An iterator over mutable slices of bytes of exact size.
+///
+/// # Safety
+/// The slices returned by this iterator are guaranteed to have length equal to
+/// `std::mem::size_of::<T>()`.
+#[derive(Debug)]
+pub struct BitChunksExactMut<'a, T: BitChunk> {
+    chunks: std::slice::ChunksExactMut<'a, u8>,
+    remainder: &'a mut [u8],
+    remainder_len: usize,
+    marker: std::marker::PhantomData<T>,
+}
+
+impl<'a, T: BitChunk> BitChunksExactMut<'a, T> {
+    /// Returns a new [`BitChunksExactMut`]
+    #[inline]
+    pub fn new(bitmap: &'a mut [u8], length: usize) -> Self {
+        assert!(length <= bitmap.len() * 8);
+        let size_of = std::mem::size_of::<T>();
+
+        let bitmap = &mut bitmap[..length.saturating_add(7) / 8];
+
+        let split = (length / 8 / size_of) * size_of;
+        let (chunks, remainder) = bitmap.split_at_mut(split);
+        let remainder_len = length - chunks.len() * 8;
+
+        let chunks = chunks.chunks_exact_mut(size_of);
+        Self {
+            chunks,
+            remainder,
+            remainder_len,
+            marker: std::marker::PhantomData,
+        }
+    }
+
+    /// The remainder slice
+    #[inline]
+    pub fn remainder(&mut self) -> &mut [u8] {
+        self.remainder
+    }
+
+    /// The length of the remainder slice in bits.
+    #[inline]
+    pub fn remainder_len(&mut self) -> usize {
+        self.remainder_len
+    }
+}
+
+impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
+    type Item = &'a mut [u8];
+
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        self.chunks.next()
+    }
+
+    #[inline]
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.chunks.size_hint()
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21603** (2026-12-24): **ci(release): start minio before the release sqllogic test**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - #21545 pointed the CI deployment `[storage]` at minio on `127.0.0.1:9900` and started minio from `setup_test`. - The Release workflow runs `ci-run-sqllogic-tests.sh base` directly without `setup_test`, so databend-query fails its storage check (`StorageUnavailable`, code 3901) and `Basic Sqllogic Test` fails on both architectures. - This PR runs `setup_minio` before that step in the `query` build group.  | | `main` | This PR | |---|---|---| | Release `Basic Sqllogic Test` | query fails to start: `127.0.0.1:9900` unreachable | minio starts first, query starts on it | | `tools` build group | no test | unchanged, no minio |  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - Workflow-only change; the next Release run exercises it.  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [x] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [ ] Passed (no open P0 or P1 issues) - Models: None  ## AI assistance  - AI usage: Agent d
+- **Issue #21650** (2026-12-29): **refactor(query): remove the spill adapter**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Spilling had two implementations. Hilbert recluster and HTTP result paging used an older one with its own upload, read, layout and local-disk code, and the other operators had to register their files with its types.  - Hilbert recluster now spills through the sort spiller. Parquet encoding and decoding move from the IO runtime to the query worker threads. - Result paging writes and reads its pages with two functions, and deletes them itself. - A result page whose upload ends after the client has closed the query is now deleted. - Part of #21617.  | | main | This PR | |---|---|---| | Spill implementations | 2 | 1 | | Hilbert encode / decode | IO runtime | query worker threads | | Hilbert, and result paging if its disk quota is set, with a `[spill]` local disk | local disk first, then remote | remote only |  No operator uses the `[spill]` local-disk options any more. They are kept, so existing config files stay valid.  ## Tests  - [x] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review
 
-- **Issue #21601** (2026-12-24): **fix(storage): keep native operator presign on GlobalQueryRuntime**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Follow-up to #21593: routes OpenDAL `RuntimeLayer::presign` onto `GlobalQueryRuntime` (when initialized) instead of bouncing native S3/GCS/OSS/COS URL signing back onto `GlobalIORuntime`, keeping batch HMAC/RSA signing off storage I/O workers while leaving regular storage I/O (`read`/`write`/`list`/`stat`/`delete`) on `GlobalIORuntime`.  ### Execution Paths (main vs this PR)  ```text SQL: SELECT get_presigned_url(@my_stage, f.name, 600) FROM list_stage('@my_stage/') AS f Scale: 65,536 distinct paths in one batch on native S3/GCS backend  main:    QueryRuntime(batch) -> RuntimeLayer::presign -> spawn(IO-worker) x65k [CPU on IO] this PR: QueryRuntime(batch) -> RuntimeLayer::presign -> inline(QueryRuntime)  [0 IO hops] ```  ### `main` vs `This PR`  | Dimension | `main` | **This PR** | |---|---|---| | Native `op.presign_*` runtime | `RuntimeAccessor::presign` respawns onto `GlobalIORuntime` (undoes outer offload) | Runs inline on `GlobalQueryRuntime` (or offloads there when called from `GlobalIORuntime`) | | Cross-runtime spawns per 65k batch | 65,536 spawns back to `GlobalIORuntime` | **0** extra spawns | | Storage I/O (`read`/`write`/`list`/`stat`/`delete`) | Routed to `GlobalIORuntime` | Unchanged (`GlobalIORuntime`) | | Fallback without `GlobalQueryRuntime` | Routed to `GlobalIORuntime` | Unchanged (`GlobalIORuntime`) |  ## Tests  - [x] Unit Test - [ ] Logic Test - [ 
+- **Issue #21647** (2026-12-29): **feat(query): decode fuse blocks in small batches and buffer rows before the aggregate shuffle**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Low-cardinality aggregations slow down with 65536-row scan blocks, while high-cardinality ones slow down with small blocks, so no single `max_block_size` suits both.  - Fuse scans decode large blocks in batches of 8192 rows, whatever `max_block_size` is. - Raw rows are buffered per partition (64K rows or 8 MiB per stream) before the local aggregate shuffle, so small batches do not make its single processor the bottleneck. - Encoded columns, on by default since #21627, no longer turn batched decoding off.  Execution Paths (main vs this PR)  ```text SELECT k, sum(v) FROM t GROUP BY k  -- 1M-row blocks, high-cardinality k  main:    decode whole block -> split 64K -> partial agg -> scatter -> shuffle -> final agg this PR: decode 8K batch ----------------> partial agg -> buffer 64K -> shuffle -> final agg          [-block-sized columns]                           [+per partition] ```  TPC-H SF100 on one 32-thread host (15 GiB RAM), local S3-compatible storage (RustFS), warm cache, default settings, best of 2 runs in the order main, PR, PR, main. Real S3 and cluster mode are not measured yet.  | | `main` (`b4fd290212`) | This PR | |---|---|---| | 22 queries, total / geomean | 260.1s / 6.57s | 210.5s / 4.75s | | Q1 | 17.3s | 5.8s | | Q9 | 46.4s | 38.4s | | Q17 | 9.3s | 3.3s | | Top 100 of `lineitem` | 21.4s | 2.5s | | Q16 (slower) | 2.61s | 2.77s | | Q18 (slower) | 45.6s | 46
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1314,934 +1331,551 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79c75085` (2026-12-25)
-**Commit Message**: fix(query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time zone (#21578)
+### Incident Patch 1: `c8348d4e` (2026-12-28)
+**Commit Message**: fix(query): keep security policies and access limits on table history (#21583)
 
-For `CAST(date_col AS TIMESTAMP) = <TIMESTAMP>`, the bloom pruner probes
-the filter with the constant cast back to DATE. It computed that cast with
-`FunctionContext::default()` (UTC), while the filter casts the column in
-the session time zone. East of UTC the probe looked for the previous day,
-so the block holding the matching date was pruned: SELECT returned no
-rows and DELETE/UPDATE affected 0 rows.
+* fix(query): keep security policies and access limits on table history
 
-Pass the pruner's function context to the bloom index visitors and use it
-for the inverse cast and the domain check.
+Time Travel and history table functions could read data that the current
+table hides:
 
-Fixes #21164
+- A snapshot that predates a column of the row access policy dropped the
+  policy and returned every row. The policy now stays, and reading such a
+  snapshot fails, naming the column, as CLONE and FLASHBACK already do.
+  A masking policy that reads a column the snapshot lacks rejects reading
+  only the column it masks, instead of every navigation to the snapshot.
+- Time Travel on an ATTACH table with a column list returned the columns
+  the list excludes. The historical schema is now projected through the
+  list; fuse_dump_snapshots, table_statistics, fuse_statistic and the
+  virtual column functions no longer show the excluded columns.
+- A consumer of a shared table could read snapshots from before sharing,
+  by AT and by history table functions. Consumers now read only the
+  current snapshot; streams keep working.
 
-**File**: `src/query/storages/common/index/src/bloom_index.rs` (modified, +39/-24)
+FLASHBACK no longer clears a legacy row access policy, and the missing
+column errors of CLONE and FLASHBACK name the columns instea
+
+**File**: `src/query/ee/tests/it/stream/shared_stream.rs` (modified, +15/-5)
 ```diff
-@@ -411,6 +411,7 @@ impl BloomIndex {
-         };
-         let (expr, domains) = Self::rewrite_expr_all(
-             indexes,
-+            &first.func_ctx,
-             expr,
-             eq_scalar_map,
-             like_scalar_map,
-@@ -446,6 +447,7 @@ impl BloomIndex {
-     ) -> Result<(Expr<String>, HashMap<String, Domain>)> {
-         Self::rewrite_expr_all(
-             std::slice::from_ref(self),
-+            &self.func_ctx,
-             expr,
-             eq_scalar_map,
-             like_scalar_map,
-@@ -457,6 +459,7 @@ impl BloomIndex {
+@@ -350,19 +350,29 @@ async fn test_shared_stream_create_and_independent_offsets() -> anyhow::Result<(
+     fixture
+         .execute_command("INSERT INTO provider.t VALUES (3)")
+         .await?;
+-    command(&consumer, &format!(
++    // Consumers cannot travel back on a shared table: a stream starts at its current
++    // snapshot or at another stream.
++    let error = command(&consumer, &format!(
+         "CREATE STREAM local_db.history ON TABLE shared.t AT(TIMESTAMP => '{boundary:?}'::TIMESTAMP)"
+-    )).await?;
++    ))
++    .await
++    .unwrap_err();
++    assert!(
++        error
++            .message()
++            .contains("Time travel is not supported on shared table"),
++        "{error}"
++    );
+     assert_eq!(
+-        rows(&consumer, "SELECT a FROM local_db.history WHERE a = 3").await?,
++        rows(&consumer, "SELECT a FROM local_db.s WHERE a = 3").await?,
+         1
+     );
+-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
++    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
+     fixture
+         .execute_command("ALTER DATABASE provider RENAME TO provider_renamed")
+         .await?;
+     command(&consumer, "ALTER DATABASE shared RENAME TO shared_renamed").await?;
+-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
++    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
+     Ok(())
+ }
  
-     fn rewrite_expr_all(
-         indexes: &[BloomIndex],
-+        func_ctx: &FunctionContext,
-         expr: Expr<String>,
-         eq_scalar_map: &HashMap<Scalar, u64>,
-         like_scalar_map: &NgramLikeScalarMap,
-@@ -498,6 +501,7 @@ impl BloomIndex {
-         let visitor = RewriteVisitor {
-             new_col_id: 1,
-             indexes,
-+            func_ctx,
-             data_schema,
-             eq_scalar_map,
-             like_scalar_map,
-@@ -792,11 +796,13 @@ impl BloomIndex {
+```
+
+**File**: `src/query/service/src/table_functions/system/table_statistics.rs` (modified, +5/-0)
+```diff
+@@ -256,6 +256,11 @@ pub async fn get_fuse_table_snapshot(
+ pub async fn get_fuse_table_statistics(
+     table: Arc<dyn databend_common_catalog::table::Table>,
+ ) -> Result<Option<String>> {
++    // A snapshot holds the schema and the statistics of every column of the source table, the
++    // ones the column list of an ATTACH table excludes included: such a table shows none.
++    if FuseTable::has_attached_column_list(&table.schema()) {
++        return Ok(None);
++    }
+     // Try to convert to FuseTable
+     if let Some(table_snapshot) = get_fuse_table_snapshot(table).await? {
+         // Convert snapshot to JSON, but filter out segments field
+```
+
+**File**: `src/query/service/tests/it/storages/fuse/operations/clone.rs` (modified, +7/-2)
+```diff
+@@ -535,7 +535,9 @@ async fn test_clone_rejects_legacy_policies_without_changing_flashback() -> anyh
+     );
  
-     /// Find all columns that can be use for index in the expression.
-     pub fn filter_index_field(
-+        func_ctx: &FunctionContext,
-         expr: &Expr<String>,
-         bloom_fields: Vec<TableField>,
-         ngram_fields: Vec<TableField>,
-     ) -> Result<BloomIndexResult> {
-         let mut visitor = Visitor(ShortListVisitor {
-+            func_ctx,
-             bloom_fields,
-             ngram_fields,
-             bloom_founds: Vec::new(),
-@@ -1601,6 +1607,9 @@ trait EqVisitor {
- struct RewriteVisitor<'a> {
-     new_col_id: usize,
-     indexes: &'a [BloomIndex],
-+    /// The session's context, so that the inverse cast of a constant agrees with the
-+    /// cast the filter applies to the column (`DATE` to `TIMESTAMP` depends on the time zone).
-+    func_ctx: &'a FunctionContext,
-     data_schema: TableSchemaRef,
-     eq_scalar_map: &'a HashMap<Scalar, u64>,
-     like_scalar_map: &'a NgramLikeScalarMap,
-@@ -1755,7 +1764,7 @@ impl EqVisitor for RewriteVisitor<'_> {
-         if ConstantFolder::<String>::fold_with_domain(
-             Cow::Borrowed(cast),
-             self.domains,
--            &FunctionContext::default(),
-+            self.func_ctx,
-             &BUILTIN_FUNCTIONS,
-         )
-         .1
-@@ -1764,11 +1773,7 @@ impl EqVisitor for RewriteVisitor<'_> {
-             return Ok(ControlFlow::Break(None));
+     // Unlike same-schema FLASHBACK above, changing the schema must clear unversioned virtual
+-    // columns and legacy policies, just as it did before CLONE introduced stricter validation.
++    // columns and the legacy masking policies, just as it did before CLONE introduced stricter
++    // validation. A legacy row access policy stays, so the table stays unreadable until it is
++    // migrated instead of losing its protection.
+     fixture
+         .execute_command(&format!(
+             "ALTER TABLE {database}.{name} ADD COLUMN extra VARIANT"
+@@ -571,7 +573,10 @@ async fn test_clone_rejects_legacy_policies_without_changing_flashback() -> anyh
+     assert!(restored.schema().field_with_name("extra").is_err());
+     assert!(restored.get_table_info().meta.virtual_schema.is_none());
+     assert!(restored.get_table_info().meta.column_mask_policy.is_none());
+-    assert!(restored.get_table_info().meta.row_access_policy.is_none());
++    assert_eq!(
++        restored.get_table_info().meta.row_access_policy.as_deref(),
++        Some("legacy_row_policy")
++    );
+     Ok(())
+ }
+ 
+```
+
+**File**: `src/query/sql/src/planner/binder/ddl/table.rs` (modified, +29/-13)
+```diff
+@@ -76,6 +76,7 @@ use databend_common_config::GlobalConfig;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_expression::AutoIncrementExpr;
++use databend_common_expression::ColumnId;
+ use databend_common_expression::ColumnRef;
+ use databend_common_expression::ComputedExpr;
+ use databend_common_expression::DataField;
+@@ -3037,13 +3038,19 @@ impl Binder {
+     }
+ }
+ 
++/// `masked_column` is the column a masking policy masks, `None` for the row access policy.
+ fn validate_policy_column_types(
+     table_meta: &TableMeta,
++    current_schema: &TableSchema,
+     policy: &SecurityPolicyColumnMap,
+     policy_args: &[(String, String)],
+-    policy_kind: &str,
++    masked_column: Option<ColumnId>,
+     operation: &str,
+ ) -> Result<()> {
++    let policy_kind = match masked_column {
++        Some(_) => "masking",
++        None => "row access",
++    };
+     if policy.columns_ids.len() != policy_args.len() {
+         return Err(ErrorCode::UnmatchColumnDataType(format!(
+             "Cannot {operation} the selected snapshot: {policy_kind} policy {} expects {} column(s), but its assignment contains {}",
+@@ -3054,15 +3061,20 @@ fn validate_policy_column_types(
+     }
+ 
+     for (column_id, (_, type_name)) in policy.columns_ids.iter().zip(policy_args) {
+-        let field = table_meta
+-            .schema
+-            .field_of_column_id(*column_id)
+-            .map_err(|_| {
+-                ErrorCode::IllegalReference(format!(
+-                    "Cannot {operation} the selected snapshot: {policy_kind} policy {} references column ID {} that does not exist in its schema",
+-                    policy.policy_id, column_id
+-                ))
+-            })?;
++        // The snapshot lacks the column, so only the current table names it.
++        let Ok(field) = table_meta.schema.field_of_column_id(*column_id) else {
++            let owner = match masked_column {
++                Some(masked) => format!(
++                    "the masking policy of column '{}'",
++                    current_schema.field_of_column_id(masked)?.name()
++                ),
++                None => "the row access policy".to_string(),
++            };
++            return Err(ErrorCode::IllegalReference(format!(
++                "Cannot {operation} the selected snapshot: {owner} reads column '{}', which does not exist in the snapshot",
++                current_schema.field_of_column_id(*column_id)?.name()
++            )));
++        };
+         let policy_type = resolve_type_name_by_str(type_name, false)?.remove_nullable();
+         if field.data_type().remove_nullable() != policy_type {
+             return Err(ErrorCode::UnmatchColumnDataType(format!(
+@@ -3081,10 +3093,12 @@ fn validate_policy_column_types(
+ ///
+ /// Policy definitions live in Meta and belong to the SQL/security layer rather than storage.
+ /// Callers that persist historical metadata use this to reject missing or type-incompatible
+-/// definitions before publishing the projected schema.
++/// definitions before publishing the projected schema. `current_schema`, the schema of the
++/// table now, names the columns the projected schema lacks.
+ pub async fn validate_security_policies_by_schema(
+     ctx: Arc<dyn TableContext>,
+     table_meta: &TableMeta,
++    current_schema: &TableSchema,
+     operation: &str,
+ ) -> Result<()> {
+     if table_meta.column_mask_policy_columns_ids.is_empty()
+@@ -3143,9 +3157,10 @@ pub async fn validate_security_policies_by_schema(
          }
- 
--        let Some(s) = cast_const(
--            &FunctionContext::default(),
--            src_type.to_owned(),
--            constant.clone(),
--        ) else {
-+        let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-             return Ok(ControlFlow::Break(None));
-         };
-         if s.is_null() {
-@@ -1790,7 +1795,9 @@ impl EqVisitor for RewriteVisitor<'_> {
+         validate_policy_column_types(
+             table_meta,
++            current_schema,
+             policy,
+             &definition.data.args,
+-            "masking",
++            Some(*column_id),
+             operation,
+         )?;
      }
- }
- 
--struct ShortListVisitor {
-+struct ShortListVisitor<'a> {
-+    /// See `RewriteVisitor::func_ctx`.
-+    func_ctx: &'a FunctionContext,
-     bloom_fields: Vec<TableField>,
-     ngram_fields: Vec<TableField>,
-     bloom_founds: Vec<TableField>,
-@@ -1799,7 +1806,7 @@ struct ShortListVisitor {
-     ngram_scalars: Vec<(usize, Scalar)>,
- }
- 
--impl ShortListVisitor {
-+impl ShortListVisitor<'_> {
-     fn found_field<'a>(fields: &'a [TableField], name: &str) -> Option<(usize, &'a TableField)> {
-         fields
-             .iter()
-@@ -1808,7 +1815,7 @@ impl ShortListVisitor {
+@@ -3163,9 +3178,10 @@ pub async fn validate_security_policies_by_schema(
+             })?;
+         validate_policy_column_types(
+             table_meta,
++            current_schema,
+             policy,
+             &definition.data.args,
+-            "row access",
++            None,
+             operation,
+         )?;
      }
- }
- 
--impl EqVisitor for ShortListVisitor {
-+impl EqVisitor for ShortListVisitor<'_> {
-     fn enter_target(
-         &mut self,
-         _: Span,
-@@ -1863,11 +1870,7 @@ impl EqVisitor for ShortListVisitor {
-                 return Ok(ControlFlow::Break(None));
-             };
- 
--            let Some(s) = cast_const(
--                &FunctionContext::default(),
--                src_type.to_owned(),
--                constant.clone(),
--            ) else {
-+            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-                 return Ok(ControlFlow::Break(None));
-             };
- 
-@@ -1885,11 +1888,7 @@ impl EqVisitor for ShortListVisitor {
-                 return Ok(ControlFlow::Break(None));
-             }
- 
--            let Some(s) = cast_const(
--                &FunctionContext::default(),
--                src_type.to_owned(),
--                constant.clone(),
--            ) else {
-+            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-                 return Ok(ControlFlow::Break(None));
-             };
- 
-@@ -2188,8 +2187,13 @@ mod tests {
-                 arr_c(Int64Type::from_data(ids), i64_ty.clone()),
-                 col_ref.clone(),
-             );
--            let found =
--                BloomIndex::filter_index_field(&e, schema.fields().clone(), vec![]).unwrap();
-+            let found = BloomIndex::filter_index_field(
-+                &FunctionContext::default(),
-+                &e,
-+                schema.fields().clone(),
-+                vec![],
-+            )
-+  
 ```
 
-**File**: `src/query/storages/common/index/tests/it/bloom_pruner.rs` (modified, +27/-7)
+**File**: `src/query/sql/src/planner/binder/table.rs` (modified, +33/-8)
 ```diff
-@@ -343,7 +343,13 @@ fn test_bloom_filter_casts_string_literal_to_integer_column_type() {
-     let field = TableField::new("x", TableDataType::Number(NumberDataType::Int32));
-     let expr = eq_expr_with_string_constant(column_type.clone(), "20240604");
- 
--    let result = BloomIndex::filter_index_field(&expr, vec![field.clone()], vec![]).unwrap();
-+    let result = BloomIndex::filter_index_field(
-+        &FunctionContext::default(),
-+        &expr,
-+        vec![field.clone()],
-+        vec![],
-+    )
-+    .unwrap();
- 
-     assert_eq!(result.bloom_fields, vec![field]);
-     assert_eq!(result.bloom_scalars, vec![(
-@@ -378,7 +384,9 @@ fn test_bloom_filter_does_not_cast_number_literal_to_string_column_type() {
-     )
-     .unwrap();
- 
--    let result = BloomIndex::filter_index_field(&expr, vec![field], vec![]).unwrap();
-+    let result =
-+        BloomIndex::filter_index_field(&FunctionContext::default(), &expr, vec![field], vec![])
-+            .unwrap();
- 
-     assert!(result.bloom_fields.is_empty());
-     assert!(result.bloom_scalars.is_empty());
-@@ -390,7 +398,9 @@ fn test_bloom_filter_does_not_cast_string_literal_to_float_column_type() {
-     let field = TableField::new("x", TableDataType::Number(NumberDataType::Float64));
-     let expr = eq_expr_with_string_constant(column_type, "0");
- 
--    let result = BloomIndex::filter_index_field(&expr, vec![field], vec![]).unwrap();
-+    let result =
-+        BloomIndex::filter_index_field(&FunctionContext::default(), &expr, vec![field], vec![])
-+            .unwrap();
- 
-     assert!(result.bloom_fields.is_empty());
-     assert!(result.bloom_scalars.is_empty());
-@@ -406,9 +416,13 @@ fn test_bloom_filter_rewrites_string_literal_integer_comparison() {
-     let block = DataBlock::new_from_columns(vec![Int32Type::from_data(vec![1, 2])]);
-     let expr = eq_expr_with_string_constant(column_type, "20240604");
- 
--    let result =
--        BloomIndex::filter_index_field(&expr, bloom_columns.values().cloned().collect(), vec![])
--            .unwrap();
-+    let result = BloomIndex::filter_index_field(
-+        &FunctionContext::default(),
-+        &expr,
-+        bloom_columns.values().cloned().collect(),
-+        vec![],
-+    )
-+    .unwrap();
-     let mut eq_scalar_map = HashMap::<Scalar, u64>::new();
-     for (_, scalar, ty) in result.bloom_scalars.into_iter() {
-         eq_scalar_map.entry(scalar).or_insert_with_key(|scalar| {
-@@ -977,7 +991,13 @@ fn eval_index_expr(
-         .iter()
-         .map(|arg| arg.field().clone())
-         .collect::<Vec<_>>();
--    let result = BloomIndex::filter_index_field(&expr, bloom_fields, ngram_fields).unwrap();
-+    let result = BloomIndex::filter_index_field(
-+        &FunctionContext::default(),
-+        &expr,
-+        bloom_fields,
-+        ngram_fields,
-+    )
-+    .unwrap();
- 
-     let mut eq_scalar_map = HashMap::<Scalar, u64>::new();
-     for (_, scalar, ty) in result.bloom_scalars.into_iter() {
+@@ -567,19 +567,44 @@ impl Binder {
+         // Collect arguments in policy.columns_ids order (matches the policy parameter list).
+         // Previously this iterated `fields` (schema order) with a contains-filter, which
+         // silently reordered arguments when USING column order differed from schema order.
+-        let arguments: Vec<Expr> = policy
+-            .columns_ids
+-            .iter()
+-            .filter_map(|col_id| fields.iter().find(|t| t.column_id == *col_id))
+-            .map(|t| Expr::ColumnRef {
++        // A snapshot read by Time Travel may predate a column the policy reads: its rows
++        // cannot be filtered, so they are not read. Only the current table names the column.
++        let mut arguments = Vec::with_capacity(policy.columns_ids.len());
++        for col_id in &policy.columns_ids {
++            let Some(field) = fields.iter().find(|t| t.column_id == *col_id) else {
++                let catalog = self
++                    .metadata
++                    .read()
++                    .table(table_index)
++                    .catalog()
++                    .to_string();
++                let current = databend_common_base::runtime::block_on(self.ctx.get_table(
++                    &catalog,
++                    database_name,
++                    table_name,
++                ))?;
++                let column = current
++                    .schema()
++                    .field_of_column_id(*col_id)?
++                    .name()
++                    .to_string();
++                return Err(ErrorCode::IllegalReference(format!(
++                    "Cannot read table '{database_name}'.'{table_name}': its row access policy \
++                     reads column '{column}', which does not exist in the snapshot being read"
++                )));
++            };
++            arguments.push(Expr::ColumnRef {
+                 span: None,
+                 column: ColumnRef {
+                     database: None,
+                     table: None,
+-                    column: ast::ColumnID::Name(Identifier::from_name(None, t.name.to_string())),
++                    column: ast::ColumnID::Name(Identifier::from_name(
++                        None,
++                        field.name.to_string(),
++                    )),
+                 },
+-            })
+-            .collect();
++            });
++        }
+         let policy = policy.policy_id;
+         let tenant = self.ctx.get_tenant();
+         let cache = SecurityPolicyCacheManager::instance();
 ```
 
-**File**: `src/query/storages/fuse/src/pruning/bloom_pruner.rs` (modified, +7/-3)
+**File**: `src/query/sql/src/planner/semantic/type_check/masking.rs` (modified, +18/-0)
 ```diff
-@@ -156,7 +156,7 @@ pub(crate) async fn should_prune_runtime_inlist_by_bloom_index(
-         .filter(|field| BloomIndex::supported_type(field.data_type()))
-         .cloned()
-         .collect::<Vec<_>>();
--    let result = BloomIndex::filter_index_field(expr, bloom_fields, vec![])?;
-+    let result = BloomIndex::filter_index_field(func_ctx, expr, bloom_fields, vec![])?;
-     if result.bloom_fields.is_empty() {
-         return Ok(false);
+@@ -173,6 +173,24 @@ where A: TypeCheckAdapter
+                 policy.using_columns.len()
+             )));
+         }
++        // A snapshot read by Time Travel may predate a column the policy reads: the column it
++        // masks cannot be masked, so it is not read.
++        let missing = {
++            let metadata = self.metadata.read();
++            let table = metadata.table(policy.table_index);
++            let schema = table.table().schema();
++            policy.using_columns[..cached.args.len()]
++                .iter()
++                .any(|id| schema.field_of_column_id(*id).is_err())
++                .then(|| (table.database().to_string(), table.name().to_string()))
++        };
++        if let Some((database, table)) = missing {
++            return Err(ErrorCode::IllegalReference(format!(
++                "Cannot read table '{database}'.'{table}': the masking policy of column '{}' \
++                 reads a column that does not exist in the snapshot being read",
++                column.column_name
++            )));
++        }
+         // Parameter names are normalized to lowercase when the policy is
+         // created, see `data_mask.rs`. The body of a policy created with the
+         // compatible syntax may name the columns of the masked table, which
+```
+
+**File**: `src/query/storages/fuse/src/fuse_table.rs` (modified, +51/-37)
+```diff
+@@ -1320,43 +1320,13 @@ impl FuseTable {
+                     .insert(OPT_KEY_SNAPSHOT_LOCATION.to_string(), location);
+ 
+                 // tweak schema
+-                if let Some(ids_string) = table_info
+-                    .schema()
+-                    .metadata
+-                    .get(FUSE_OPT_KEY_ATTACH_COLUMN_IDS)
+-                {
+-                    // extract ids of column to include
+-                    let ids: Vec<ColumnId> = ids_string
+-                        .as_str()
+-                        .split(",")
+-                        .map(|s| s.parse::<u32>())
+-                        .try_collect()?;
+-
+-                    // retain the columns that are still there
+-                    let fields: Vec<TableField> = ids
+-                        .iter()
+-                        .filter_map(|id| base_table_schema.field_of_column_id(*id).ok().cloned())
+-                        .collect();
+-
+-                    if fields.is_empty() {
+-                        return Err(ErrorCode::StorageOther(format!(
+-                            "no effective columns found in ATTACH table {}",
+-                            table_info.desc
+-                        )));
+-                    }
+-
+-                    let mut new_schema = table_info.meta.schema.as_ref().clone();
+-                    new_schema.metadata = base_table_schema.metadata.clone();
+-                    new_schema.metadata.insert(
+-                        FUSE_OPT_KEY_ATTACH_COLUMN_IDS.to_owned(),
+-                        ids_string.clone(),
+-                    );
+-                    new_schema.next_column_id = base_table_schema.next_column_id();
+-                    new_schema.fields = fields;
+-                    table_info.meta.schema = Arc::new(new_schema);
+-                } else {
+-                    table_info.meta.schema = Arc::new(base_table_schema);
+-                }
++                let schema = Self::project_attached_schema(
++                    &table_info.meta.schema,
++                    &base_table_schema,
++                    &table_info.desc,
++                )?
++                .unwrap_or(base_table_schema);
++                table_info.meta.schema = Arc::new(schema);
+ 
+                 // tweak table/field comments
+                 let comments = hint.entity_comments;
+@@ -1383,6 +1353,50 @@ impl FuseTable {
+         Ok(())
      }
-@@ -273,8 +273,12 @@ impl BloomPrunerCreator {
-         let bloom_column_fields = bloom_columns_map.values().cloned().collect::<Vec<_>>();
-         let ngram_column_fields: Vec<TableField> =
-             ngram_args.iter().map(|arg| arg.field().clone()).collect();
--        let mut result =
--            BloomIndex::filter_index_field(expr, bloom_column_fields, ngram_column_fields)?;
-+        let mut result = BloomIndex::filter_index_field(
-+            &func_ctx,
-+            expr,
-+            bloom_column_fields,
-+            ngram_column_fields,
-+        )?;
  
-         if result.bloom_fields.is_empty() && result.ngram_fields.is_empty() {
-             return Ok(None);
++    /// Whether `schema` is the schema of an ATTACH table with a column list: the snapshots it
++    /// reads hold columns it does not show, see `project_attached_schema`.
++    pub fn has_attached_column_list(schema: &TableSchema) -> bool {
++        schema.metadata.contains_key(FUSE_OPT_KEY_ATTACH_COLUMN_IDS)
++    }
++
++    /// The schema of an ATTACH table with a column list, `attached_schema`, over a snapshot
++    /// of the source table whose schema is `base_schema`: the listed columns still there, in
++    /// list order. The column list is access control, so every snapshot is read through it.
++    /// `None` when the table attaches all columns.
++    pub(crate) fn project_attached_schema(
++        attached_schema: &TableSchema,
++        base_schema: &TableSchema,
++        table_desc: &str,
++    ) -> Result<Option<TableSchema>> {
++        let Some(ids_string) = attached_schema.metadata.get(FUSE_OPT_KEY_ATTACH_COLUMN_IDS) else {
++            return Ok(None);
++        };
++        let ids: Vec<ColumnId> = ids_string
++            .as_str()
++            .split(",")
++            .map(|s| s.parse::<u32>())
++            .try_collect()?;
++        let fields: Vec<TableField> = ids
++            .iter()
++            .filter_map(|id| base_schema.field_of_column_id(*id).ok().cloned())
++            .collect();
++        if fields.is_empty() {
++            return Err(ErrorCode::StorageOther(format!(
++                "no effective columns found in ATTACH table {table_desc}"
++            )));
++        }
++
++        let mut schema = attached_schema.clone();
++        schema.metadata = base_schema.metadata.clone();
++        schema.metadata.insert(
++            FUSE_OPT_KEY_ATTACH_COLUMN_IDS.to_owned(),
++            ids_string.clone(),
++        );
++        schema.next_column_id = base_schema.next_column_id();
++        schema.fields = fields;
++        Ok(Some(schema))
++    }
++
+     pub fn get_table_retention_period(&self) -> Option<std::time::Duration> {
+         self.table_info
+             .options()
 ```
 
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0009_06_bloom_cast_session_timezone.test` (added, +74/-0)
+**File**: `src/query/storages/fuse/src/operations/navigate.rs` (modified, +48/-49)
 ```diff
-@@ -0,0 +1,74 @@
-+# Bloom pruning of `date_col = <TIMESTAMP>` probes the filter with the constant cast
-+# back to DATE. That cast must use the session time zone, like the filter does.
-+# East of UTC, the probe used to look for the previous day and skip the block that
-+# holds the matching date. Issue #21164.
-+
-+statement ok
-+DROP DATABASE IF EXISTS db_09_0009_06
-+
-+statement ok
-+CREATE DATABASE db_09_0009_06
-+
-+statement ok
-+USE db_09_0009_06
-+
-+statement ok
-+SET timezone = 'Asia/Shanghai'
-+
-+statement ok
-+CREATE TABLE t(id INT, d DATE)
-+
-+# Block 1 holds 2024-01-10 but not 2024-01-09; block 2 holds 2024-01-09.
-+# Both blocks overlap in range, so only bloom pruning can tell them apart.
-+statement ok
-+INSERT INTO t SELECT number, add_days('2024-01-02'::DATE, (number * 2)::INT64) FROM numbers(30)
-+
-+statement ok
-+INSERT INTO t SELECT number + 100, add_days('2023-12-01'::DATE, (number * 2 + 1)::INT64) FROM numbers(60)
-+
-+query IT
-+SELECT id, d FROM t WHERE d = TIMESTAMP '2024-01-10 00:00:00'
-+----
-+4 2024-01-10
-+
-+query IT
-+SELECT id, d FROM t WHERE d = to_timestamp('2024-01-10 00:00:00')
-+----
-+4 2024-01-10
-+
-+query I
-+SELECT count(*) FROM t WHERE d IN (TIMESTAMP '2024-01-02 00:00:00', TIMESTAMP '2024-01-10 00:00:00')
-+----
-+2
-+
-+query IT
-+SELECT id, d FROM t WHERE d::TIMESTAMP = TIMESTAMP '2024-01-12 00:00:00'
-+----
-+5 2024-01-12
-+
-+# A timestamp that is not midnight matches no date.
-+query I
-+SELECT count(*) FROM t WHERE d = TIMESTAMP '2024-01-10 08:00:00'
-+----
-+0
-+
-+query I
-+UPDATE t SET id = 50 WHERE d = TIMESTAMP '2024-01-12 00:00:00'
-+----
-+1
-+
-+query I
-+DELETE FROM t WHERE d = TIMESTAMP '2024-01-10 00:00:00'
-+----
-+1
-+
-+statement ok
-+UNSET timezone
-+
-+query IT
-+SELECT id, d FROM t WHERE d IN ('2024-01-10', '2024-01-12') ORDER BY id
-+----
-+50 2024-01-12
-+
-+statement ok
-+DROP DATABASE db_09_0009_06
+@@ -77,6 +77,7 @@ impl FuseTable {
+         ctx: &Arc<dyn TableContext>,
+         point: &NavigationPoint,
+     ) -> Result<Arc<FuseTable>> {
++        self.check_shared_navigation(point)?;
+         match point {
+             NavigationPoint::SnapshotID(snapshot_id) => {
+                 self.navigate_to_snapshot(ctx, snapshot_id.as_str()).await
+@@ -235,10 +236,11 @@ impl FuseTable {
+             && self.apply_snapshot_metadata_to_meta(&mut table_info.meta, snapshot)?
+         {
+             // Read-only Time Travel discards root-specific virtual metadata and applies
+-            // best-effort policy projection, unlike persistent CLONE.
++            // best-effort policy projection, unlike persistent CLONE. The row access policy
++            // stays: the binder rejects reading a snapshot that lacks a column it reads, and a
++            // legacy policy, as it does on the current table.
+             table_info.meta.virtual_schema = None;
+             table_info.meta.column_mask_policy = None;
+-            table_info.meta.row_access_policy = None;
+             self.apply_navigation_metadata(&mut table_info.meta)?;
+         }
+         Self::apply_snapshot_statistics(&mut table_info.meta, snapshot);
+@@ -256,6 +258,7 @@ impl FuseTable {
+         ctx: &Arc<dyn TableContext>,
+         point: &NavigationPoint,
+     ) -> Result<Arc<FuseTable>> {
++        self.check_shared_navigation(point)?;
+         match point {
+             NavigationPoint::SnapshotID(snapshot_id) => {
+                 self.navigate_to_snapshot_unchecked(ctx, snapshot_id.as_str())
+@@ -456,6 +459,7 @@ impl FuseTable {
+         ctx: Arc<dyn TableContext>,
+         point: &NavigationPoint,
+     ) -> Result<Option<String>> {
++        self.check_shared_navigation(point)?;
+         match point {
+             NavigationPoint::SnapshotID(snapshot_id) => {
+                 // Because the user explicitly asked for a specific snapshot,
+@@ -621,10 +625,12 @@ impl FuseTable {
+     /// Project snapshot metadata and clear incompatible bloom/HLL options when the schema changes.
+     /// Returns whether the schema changed. Constraints, indexes and policies remain untouched;
+     /// callers validate them before publication or apply the read-only Time Travel projection.
++    /// An ATTACH table with a column list keeps only those columns of the snapshot schema.
+     ///
+     /// This does not prepare `virtual_schema` or the legacy name-based `column_mask_policy` and
+-    /// `row_access_policy` fields. Time Travel and FLASHBACK clear these fields when the schema
+-    /// changes, before their path-specific projection or validation. CLONE must instead call
++    /// `row_access_policy` fields. When the schema changes, Time Travel and FLASHBACK clear the
++    /// first two and keep a legacy row access policy, which the binder rejects. CLONE must
++    /// instead call
+     /// `prepare_persistent_navigation_metadata` and `validate_persistent_navigation_metadata`,
+     /// even when the schema is unchanged: reject unsupported legacy policies rather than silently
+     /// dropping protection, and retain compatible virtual-column definitions but reset progress.
+@@ -654,7 +660,12 @@ impl FuseTable {
+         table_meta.cluster_key = None;
+         table_meta.cluster_key_v2 = cluster_key_meta;
+ 
+-        let mut historical_schema = snapshot.schema.clone();
++        let mut historical_schema = Self::project_attached_schema(
++            &self.table_info.meta.schema,
++            &snapshot.schema,
++            &self.table_info.desc,
++        )?
++        .unwrap_or_else(|| snapshot.schema.clone());
+         historical_schema.next_column_id = self
+             .table_info
+             .meta
+@@ -683,7 +694,7 @@ impl FuseTable {
+                 .collect::<BTreeMap<_, _>>();
+ 
+             table_meta.schema = Arc::new(historical_schema);
+-            table_meta.field_comments = snapshot
++            table_meta.field_comments = table_meta
+                 .schema
+                 .fields()
+                 .iter()
+@@ -751,53 +762,35 @@ impl FuseTable {
+                 .all(|column_id| column_ids.contains(column_id))
+         });
+ 
+-        let mut broken_mask_column_ids = Vec::new();
+-        // Time travel may drop policy metadata from the derived table when the target column
+-        // disappeared, but still rejects partially broken references.
++        // Time travel drops a mask whose column the snapshot lacks. A mask that reads another
++        // column the snapshot lacks stays: reading the column it masks is rejected, see
++        // `TypeChecker::apply_masking_policy`, and the other columns stay readable.
+         table_meta
+             .column_mask_policy_columns_ids
+-            .retain(|column_id, policy_map| {
+-                if !column_ids.contains(column_id) {
+-                    return false;
+-                }
+-                if !policy_map
+-                    .columns_ids
+-                    .iter()
+-                    .all(|id| column_ids.contains(id))
 ```
 
 ---
 
-### Incident Patch 2: `19ddf87f` (2026-12-24)
-**Commit Message**: fix(query): validate UDF results and enforce Arrow conversion rules by type and source (#21559)
+### Incident Patch 2: `84a4486b` (2026-12-29)
+**Commit Message**: fix(udf): preload MIME mappings before Python confinement and diagnose pip failures (#21602)
 
-* fix(query): check the shape of external UDF results
-
-A UDF server or script runtime returns a record batch that the caller adds
-to the input block as is, and later operators index it by the rows of that
-block without bounds checks. Check that a server result has one column of
-each declared return type and the number of rows it was called with, and
-that a script result has a result column for every input row.
-
-* fix(iceberg): declare the optional fields of inspect tables nullable
-
-iceberg_snapshot and iceberg_manifest convert the batches iceberg-rust
-scans into a schema written by hand, which declared fields not nullable
-that iceberg-rust declares optional: parent_id, operation, manifest_list
-and summary of a snapshot, and lower_bound and upper_bound of a partition
-summary. The first snapshot has no parent, and a partition of only NULLs
-has no bounds, so their NULLs were read as zeros and empty strings, and
-are now rejected by the conversion. Declare these fields nullable, as
-iceberg-rust does.
-
-* fix(storage): read legacy Parquet extension types only from their own entries
-
-Parquet fi
-
-**File**: `src/common/storage/src/parquet.rs` (modified, +118/-30)
+**File**: `src/query/script_udf_support/README.md` (modified, +6/-1)
 ```diff
-@@ -43,39 +43,52 @@ pub async fn read_parquet_schema_async_rs(
-     infer_schema_with_extension(meta.file_metadata())
- }
+@@ -307,14 +307,19 @@ Additional hardening:
+   (`SSL_CERT_FILE`, `SSL_CERT_DIR`) and BLAS thread counts. `TMPDIR` is set to
+   the private directory.
+ - Workers run with `no_new_privs` and `RLIMIT_CORE=0`.
++- Before confinement, the trusted worker prelude initializes `mimetypes` with
++  `/etc/mime.types` when available, otherwise using Python's built-in mappings.
++  This does not grant user code read access to the file.
+ - `pip install` runs in the query node, not in the sandbox. It receives only
+   `name[extras]<version specifiers>` requirements, after `--`, so requirements
+   can never become pip options, URLs, direct references, local paths or
+   environment markers. pip runs with the same environment allowlist plus `PIP_*`,
+   proxy, CA-bundle and XDG variables, so operator-configured mirrors keep
+   working. With `python_udf_pip_only_binary = true` (default) only wheels are
+   installed: source distributions would run build scripts on the query node. Set
+-  it to `false` for sdist-only packages.
++  it to `false` for sdist-only packages. Installation errors report the pip exit
++  status and a failure category derived from the last 16 KiB of stderr. Raw pip
++  output can contain private index credentials and is not returned or logged.
  
-+/// The extension types that Parquet files unloaded by Databend from #12002 until #16386 name in
-+/// their key-value metadata, under the name of each column of such a type. Those files have no
-+/// `ARROW:schema` that carries the types. The names are those files' format, so they are kept
-+/// here as written then rather than taken from the extension types Databend writes now.
-+const LEGACY_EXTENSION_TYPES: [&str; 6] = [
-+    "EmptyArray",
-+    "EmptyMap",
-+    "Variant",
-+    "Bitmap",
-+    "Geometry",
-+    "Geography",
-+];
-+
-+/// The Arrow schema of a Parquet file with the extension types of Databend: those its
-+/// `ARROW:schema` carries, and for a column without one, a legacy key-value entry named after
-+/// the column whose value is one of [`LEGACY_EXTENSION_TYPES`]. Other key-value entries are the
-+/// metadata of other writers, whatever their keys.
- pub fn infer_schema_with_extension(meta: &FileMetaData) -> Result<ArrowSchema> {
--    let mut arrow_schema = parquet_to_arrow_schema(meta.schema_descr(), meta.key_value_metadata())?;
--    // Convert data types to extension types using meta information.
--    // Mainly used for types such as Variant and Bitmap,
--    // as they have the same physical type as String.
--    if let Some(metas) = meta.key_value_metadata() {
--        let mut new_fields = Vec::with_capacity(arrow_schema.fields.len());
--        for field in arrow_schema.fields.iter() {
--            let mut new_field = field.clone();
--            for meta in metas {
--                match &meta.value {
--                    Some(ty) if field.name() == &meta.key => {
--                        let f = arrow_schema::Field::new(
--                            field.name(),
--                            field.data_type().clone(),
--                            field.is_nullable(),
--                        )
--                        .with_metadata(HashMap::from([(
--                            EXTENSION_KEY.to_string(),
--                            ty.to_string(),
--                        )]));
--                        new_field = Arc::new(f);
--                        break;
--                    }
--                    _ => {}
--                }
--            }
--            new_fields.push(new_field);
-+    let arrow_schema = parquet_to_arrow_schema(meta.schema_descr(), meta.key_value_metadata())?;
-+    let mut legacy: HashMap<&str, &str> = HashMap::new();
-+    for kv in meta.key_value_metadata().into_iter().flatten() {
-+        if let Some(value) = kv.value.as_deref()
-+            && LEGACY_EXTENSION_TYPES.contains(&value)
-+        {
-+            legacy.entry(kv.key.as_str()).or_insert(value);
-         }
--        arrow_schema = ArrowSchema::new_with_metadata(new_fields, arrow_schema.metadata);
-     }
--
--    Ok(arrow_schema)
-+    if legacy.is_empty() {
-+        return Ok(arrow_schema);
-+    }
-+    let fields = arrow_schema
-+        .fields
-+        .iter()
-+        .map(|field| match legacy.get(field.name().as_str()) {
-+            Some(extension) if !field.metadata().contains_key(EXTENSION_KEY) => {
-+                let mut metadata = field.metadata().clone();
-+                metadata.insert(EXTENSION_KEY.to_string(), extension.to_string());
-+                Arc::new(field.as_ref().clone().with_metadata(metadata))
-+            }
-+            _ => field.clone(),
-+        })
-+        .collect::<Vec<_>>();
-+    Ok(ArrowSchema::new_with_metadata(
-+        fields,
-+        arrow_schema.metadata,
-+    ))
- }
- 
- /// Layout of Parquet file
-@@ -218,6 +231,7 @@ mod tests {
- 
-     use crate::parquet::ParquetSchemaTreeNode;
-     use crate::parquet::build_parquet_schema_tree;
-+    use crate::parquet::infer_schema_with_extension;
- 
-     #[test]
-     fn test_build_parquet_schema_tree() {
-@@ -269,4 +283,78 @@ mod tests {
-         ]);
-         assert_eq!(tree, expected_tree);
-     }
-+
-+    fn file_metadata(
-+        schema: &arrow_schema::Schema,
-+        key_values: Vec<(&str, &str)>,
-+    ) -> parquet::file::metadata::FileMetaData {
-+        let schema_descr = ArrowSchemaConverter::new().convert(schema).unwrap();
-+        let key_values = key_values
-+            .into_iter()
-+            .map(|(key, value)| {
-+                parquet::file::metadata::KeyValue::new(key.to_string(), value.to_string())
-+            })
-+            .collect();
-+        parquet::file::metadata::FileMetaData::new(
-+            1,
-+            0,
-+            None,
-+            Some(key_values),
-+            std::sync::Arc::new(schema_descr),
-+            None,
-+        )
-+    }
-+
-+    fn extension(schema: &arrow_schema::Schema, name: &str) -> Option<String> {
-+        schema
-+            .field_with_name(name)
-+            .unwrap()
-+            .metadata()
-+            .get(databend_common_expression::converts::arrow::EXTENSION_KEY)
-+            .cloned()
-+    }
-+
-+    /// A legacy unloaded file names an extension type by a key-va
+ The process limit bounds manager-created workers. Process-group cleanup is best
+ effort and is not a substitute for cgroups.
 ```
 
-**File**: `src/query/expression/src/block.rs` (modified, +0/-38)
+**File**: `src/query/script_udf_support/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -17,7 +17,6 @@ use std::collections::HashSet;
- use std::fmt::Debug;
- use std::ops::Range;
+@@ -16,6 +16,8 @@
+ #![feature(deref_patterns)]
+ #![cfg_attr(feature = "python-udf", feature(ip))]
  
--use arrow_array::ArrayRef;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use enum_as_inner::EnumAsInner;
-@@ -902,43 +901,6 @@ impl DataBlock {
-         self.meta
-     }
- 
--    // If default_vals[i].is_some(), then DataBlock.column[i] = num_rows * default_vals[i].
--    // Else, DataBlock.column[i] = self.column.
--    // For example, Schema.field is [a,b,c] and default_vals is [Some("a"), None, Some("c")],
--    // then the return block column will be ["a"*num_rows, chunk.column[0], "c"*num_rows].
--    pub fn create_with_opt_default_value(
--        arrays: Vec<ArrayRef>,
--        schema: &DataSchema,
--        default_vals: &[Option<Scalar>],
--        num_rows: usize,
--    ) -> Result<DataBlock> {
--        let mut chunk_idx: usize = 0;
--        let schema_fields = schema.fields();
--
--        let mut entries = Vec::with_capacity(default_vals.len());
--        for (i, default_val) in default_vals.iter().enumerate() {
--            let field = &schema_fields[i];
--            let data_type = field.data_type();
--
--            let entry = match default_val {
--                Some(default_val) => BlockEntry::new_const_column(
--                    data_type.clone(),
--                    default_val.to_owned(),
--                    num_rows,
--                ),
--                None => {
--                    let value = Value::from_arrow_rs(arrays[chunk_idx].clone(), data_type)?;
--                    chunk_idx += 1;
--                    BlockEntry::new(value, || (data_type.clone(), num_rows))
--                }
--            };
--
--            entries.push(entry);
--        }
--
--        Ok(DataBlock::new(entries, num_rows))
--    }
--
-     pub fn create_with_default_value(
-         schema: &DataSchema,
-         default_vals: &[Scalar],
++#[cfg(feature = "script-udf")]
++mod pip_diagnostics;
+ #[cfg(feature = "python-udf")]
+ mod python_egress;
+ #[cfg(feature = "python-udf")]
 ```
 
-**File**: `src/query/expression/src/converts/arrow/from.rs` (modified, +657/-365)
+**File**: `src/query/script_udf_support/src/pip_diagnostics.rs` (added, +83/-0)
 ```diff
-@@ -12,20 +12,27 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+//! Conversion of Arrow data into Databend types.
-+//!
-+//! The inverse of `to.rs`: the type of an Arrow field (`extension_type`, `arrow_type`), and
-+//! the column of an Arrow array (`Conversion`).
-+
- use std::sync::Arc;
- 
- use arrow_array::Array;
- use arrow_array::ArrayRef;
-+use arrow_array::OffsetSizeTrait;
- use arrow_array::RecordBatch;
-+use arrow_buffer::BooleanBufferBuilder;
-+use arrow_buffer::NullBuffer;
- use arrow_schema::DataType as ArrowDataType;
- use arrow_schema::Field;
- use arrow_schema::Schema;
-+use arrow_schema::TimeUnit;
- use databend_common_column::binary::BinaryColumn;
--use databend_common_column::binview::StringColumn;
- use databend_common_column::bitmap::Bitmap;
- use databend_common_column::buffer::Buffer;
--use databend_common_column::types::months_days_micros;
--use databend_common_column::types::timestamp_tz;
-+use databend_common_column::types::NativeType;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- 
-@@ -60,6 +67,7 @@ use crate::types::DecimalSize;
- use crate::types::GeographyColumn;
- use crate::types::NumberColumn;
- use crate::types::NumberDataType;
-+use crate::types::StringColumn;
- use crate::types::VectorColumn;
- use crate::types::VectorDataType;
- use crate::types::opaque::OpaqueColumn;
-@@ -74,138 +82,9 @@ impl TryFrom<&Field> for DataField {
- impl TryFrom<&Field> for TableField {
-     type Error = ErrorCode;
-     fn try_from(arrow_f: &Field) -> Result<TableField> {
--        let mut data_type = match arrow_f
--            .metadata()
--            .get(EXTENSION_KEY)
--            .map(|x| x.as_str())
--            .unwrap_or("")
--        {
--            ARROW_EXT_TYPE_EMPTY_ARRAY => TableDataType::EmptyArray,
--            ARROW_EXT_TYPE_EMPTY_MAP => TableDataType::EmptyMap,
--            ARROW_EXT_TYPE_BITMAP => TableDataType::Bitmap,
--            ARROW_EXT_TYPE_VARIANT => TableDataType::Variant,
--            ARROW_EXT_TYPE_GEOMETRY => TableDataType::Geometry,
--            ARROW_EXT_TYPE_GEOGRAPHY => TableDataType::Geography,
--            ARROW_EXT_TYPE_INTERVAL => TableDataType::Interval,
--            ARROW_EXT_TYPE_VECTOR => match arrow_f.data_type() {
--                ArrowDataType::FixedSizeList(field, dimension) => {
--                    let vector_ty = match field.data_type() {
--                        ArrowDataType::Int8 => VectorDataType::Int8(*dimension as u64),
--                        ArrowDataType::Float32 => VectorDataType::Float32(*dimension as u64),
--                        _ => {
--                            return Err(ErrorCode::Internal(format!(
--                                "Unsupported FixedSizeList Arrow type: {:?}",
--                                field.data_type()
--                            )));
--                        }
--                    };
--                    TableDataType::Vector(vector_ty)
--                }
--                arrow_type => {
--                    return Err(ErrorCode::Internal(format!(
--                        "Unsupported Arrow type: {:?}",
--                        arrow_type
--                    )));
--                }
--            },
--            ARROW_EXT_TYPE_TIMESTAMP_TIMEZONE => TableDataType::TimestampTz,
--            ARROW_EXT_TYPE_TIMESTAMP_NTZ => TableDataType::TimestampNtz,
--            ARROW_EXT_TYPE_OPAQUE => {
--                let ArrowDataType::FixedSizeList(_, size) = arrow_f.data_type() else {
--                    unreachable!()
--                };
--                TableDataType::Opaque(*size as _)
--            }
--            _ => match arrow_f.data_type() {
--                ArrowDataType::Null => TableDataType::Null,
--                ArrowDataType::Boolean => TableDataType::Boolean,
--                ArrowDataType::Int8 => TableDataType::Number(NumberDataType::Int8),
--                ArrowDataType::Int16 => TableDataType::Number(NumberDataType::Int16),
--                ArrowDataType::Int32 => TableDataType::Number(NumberDataType::Int32),
--                ArrowDataType::Int64 => TableDataType::Number(NumberDataType::Int64),
--                ArrowDataType::UInt8 => TableDataType::Number(NumberDataType::UInt8),
--                ArrowDataType::UInt16 => TableDataType::Number(NumberDataType::UInt16),
--                ArrowDataType::UInt32 => TableDataType::Number(NumberDataType::UInt32),
--                ArrowDataType::UInt64 => TableDataType::Number(NumberDataType::UInt64),
--                ArrowDataType::Float32 => TableDataType::Number(NumberDataType::Float32),
--                ArrowDataType::Float64 => TableDataType::Number(NumberDataType::Float64),
--
--                ArrowDataType::FixedSizeBinary(_)
--                | ArrowDataType::Binary
--                | ArrowDataType::LargeBinary
--                | ArrowDataType::BinaryView => TableDataType::Binary,
--                ArrowDataType::Utf8 | ArrowDataType::LargeUtf8 | ArrowDataType::Utf8View => {
--  
-```
-
-**File**: `src/query/expression/src/converts/arrow/mod.rs` (modified, +4/-0)
-```diff
-@@ -16,6 +16,10 @@ mod from;
- mod to;
- pub use self::to::table_schema_arrow_leaf_paths;
- 
-+/// Databend's Arrow field metadata key for the logical type, distinct from Arrow's
-+/// `ARROW:extension:name`. Even on import, Databend treats this key as a type declaration:
-+/// an unknown name or incompatible layout is an error. Only an absent key permits inference
-+/// from the physical type alone, so an older reader cannot silently read a new type as binary.
- pub const EXTENSION_KEY: &str = "Extension";
- pub const ARROW_EXT_TYPE_EMPTY_ARRAY: &str = "EmptyArray";
- pub const ARROW_EXT_TYPE_EMPTY_MAP: &str = "EmptyMap";
-```
-
-**File**: `src/query/expression/src/utils/udf_client.rs` (modified, +106/-41)
-```diff
-@@ -236,7 +236,7 @@ impl UDFFlightClient {
-                     "Decode UDF schema failed on UDF function {func_name}: {err}"
-                 ))
-             })
--            .and_then(|schema| DataSchema::try_from(&schema))?;
-+            .and_then(|schema| DataSchema::from_foreign_arrow(&schema))?;
- 
-         let fields_num = schema.fields().len();
-         if fields_num == 0 {
-@@ -329,57 +329,32 @@ impl UDFFlightClient {
-         record_request_external_duration(func_name, request_duration);
- 
-         let result_batch = result_batch?;
--        let schema = DataSchema::try_from(&(*result_batch.schema()))?;
--        let mut result_block =
--            DataBlock::from_record_batch(&schema, &result_batch).map_err(|err| {
--                ErrorCode::UDFDataError(format!(
--                    "Cannot convert arrow record batch to data block: {err}"
--                ))
--            })?;
--
-+        let schema = DataSchema::from_foreign_arrow(&result_batch.schema())?;
-         let result_fields = schema.fields();
--        if result_fields.is_empty() || result_block.is_empty() {
-+        let result_rows = result_batch.num_rows();
-+        if result_fields.is_empty() || result_rows == 0 {
-             return Err(ErrorCode::EmptyDataFromServer(
-                 "Get empty data from UDF Server",
-             ));
-         }
--
-         if let Some(expected_rows) = num_rows {
--            if result_block.num_rows() != expected_rows {
-+            if result_rows != expected_rows {
-                 return Err(ErrorCode::UDFDataError(format!(
--                    "UDF server should return {} rows, but it returned {} rows",
--                    expected_rows,
--                    result_block.num_rows()
-+                    "UDF server should return {expected_rows} rows, but it returned {result_rows} rows"
-                 )));
-             }
-         }
--        record_request_external_batch_rows(func_name, result_block.num_rows());
-+        record_request_external_batch_rows(func_name, result_rows);
-+        // Only a table function is called without knowing the number of rows.
-+        check_result_types(return_type, num_rows.is_none(), result_fields)?;
- 
--        if return_type.remove_nullable().is_tuple() && result_fields.len() > 1 {
--            if let DataType::Tuple(tys) = return_type.remove_nullable() {
--                if tys
--                    .iter()
--                    .zip(result_fields.iter().map(|f| f.data_type()))
--                    .any(|(ty_a, ty_b)| ty_a != ty_b)
--                {
--                    return Err(ErrorCode::UDFSchemaMismatch(format!(
--                        "UDF server return incorrect type, expected: {}, but got: {}",
--                        tys.iter().map(|ty| ty.to_string()).join(","),
--                        result_fields
--                            .iter()
--                            .map(|f| f.data_type())
--                            .map(|ty| ty.to_string())
--                            .join(", ")
--                    )));
--                }
--            }
--        } else if result_fields[0].data_type() != return_type {
--            return Err(ErrorCode::UDFSchemaMismatch(format!(
--                "UDF server return incorrect type, expected: {}, but got: {}",
--                return_type,
--                result_fields[0].data_type()
--            )));
--        }
-+        let mut result_block =
-+            // A UDF server declares its own Arrow types: only their Databend types are checked.
-+            DataBlock::from_foreign_record_batch(&schema, &result_batch).map_err(|err| {
-+                ErrorCode::UDFDataError(format!(
-+                    "Cannot convert arrow record batch to data block: {err}"
-+                ))
-+            })?;
-         for (entry, field) in result_block
-             .columns_mut()
-             .iter_mut()
-@@ -431,6 +406,37 @@ impl UDFFlightClient {
-     }
- }
- 
-+/// Checks the columns returned by the UDF server against the declared return type.
-+///
-+/// A scalar function returns exactly one column of the return type, a table function
-+/// returns one column for each field of its tuple return type. The callers use the
-+/// returned columns as the declared types, so every column must match, not only the first.
-+fn check_result_types(
-+    return_type: &DataType,
-+    is_table_function: bool,
-+    result_fields: &[DataField],
-+) -> Result<()> {
-+    let expected_types = match return_type {
-+        DataType::Tuple(tys) if is_table_function => tys.as_slice(),
-+        _ => std::slice::from_ref(return_type),
-+    };
-+    if !expected_types
-+        .iter()
-+        .eq(result_fields.iter().map(|f| f.data_type()))
-+    {
-+        return Err(ErrorCode::UDFSchemaMismatch(format!(
-+            "UDF server return incorrect type, expected: {}, but got: {}",
-+            expected_types.iter().map(|ty| ty.to_string()).join(", "),
-+            result_fields
-+                .iter()
-+                .map(|f| f.data_type())
-+                .map(|ty| ty.
-```
-
-**File**: `src/query/expression/tests/it/arrow.rs` (modified, +96/-4)
-```diff
-@@ -51,8 +51,10 @@ fn test_from_arrow_rs() {
- 
-     let array_dict = Arc::new(DictionaryArray::new(array_k, array_v)) as _;
- 
-+    // Strings of an import, plain and as a dictionary.
-     for arr in [array, array_dict] {
--        let column = Column::from_arrow_rs(arr.clone(), &DataType::String.wrap_nullable()).unwrap();
-+        let column =
-+            Column::from_foreign_arrow(arr.clone(), &DataType::String.wrap_nullable()).unwrap();
-         let c = column.into_arrow_rs();
-         assert_eq!(c.len(), arr.len());
-     }
-@@ -107,12 +109,12 @@ fn test_from_arrow_rs_rejects_other_type() {
-         );
-     }
- 
--    // All NULL reads back as a constant NULL only for a nullable type.
-+    // All NULL reads back as a constant NULL only for a nullable type; a type that is not
-+    // nullable has no NULL.
-     let all_null = Arc::new(Int8Array::from(vec![None, None])) as ArrayRef;
-     assert!(Value::from_arrow_rs(all_null.clone(), &int64).is_err());
-     let int8_type = DataType::Number(NumberDataType::Int8);
--    let value = Value::from_arrow_rs(all_null.clone(), &int8_type).unwrap();
--    assert!(value.as_column().is_some());
-+    assert!(Value::from_arrow_rs(all_null.clone(), &int8_type).is_err());
-     let value = Value::from_arrow_rs(all_null, &int8_type.wrap_nullable()).unwrap();
-     assert_eq!(value.as_scalar(), Some(&Scalar::Null));
- 
-@@ -222,3 +224,93 @@ fn test_timestamp_ntz_arrow_field_keeps_type() -> Result<()> {
-     );
-     Ok(())
- }
-+
-+#[test]
-+fn test_foreign_arrow_cannot_name_opaque() {
-+    use std::collections::HashMap;
-+
-+    use arrow_schema::DataType as ArrowDataType;
-+    use arrow_schema::Field;
-+    use arrow_schema::Schema;
-+    use databend_common_exception::ErrorCode;
-+    use databend_common_expression::TableDataType;
-+    use databend_common_expression::TableField;
-+    use databend_common_expression::TableSchema;
-+    use databend_common_expression::converts::arrow::ARROW_EXT_TYPE_OPAQUE;
-+    use databend_common_expression::converts::arrow::EXTENSION_KEY;
-+
-+    // The layout Databend writes for OPAQUE(2), which is internal to the engine.
-+    let opaque = Field::new(
-+        "o",
-+        ArrowDataType::FixedSizeList(
-+            Arc::new(Field::new_list_field(ArrowDataType::UInt64, false)),
-+            2,
-+        ),
-+        false,
-+    )
-+    .with_metadata(HashMap::from([(
-+        EXTENSION_KEY.to_string(),
-+        ARROW_EXT_TYPE_OPAQUE.to_string(),
-+    )]));
-+    assert_eq!(
-+        TableField::try_from(&opaque).unwrap().data_type,
-+        TableDataType::Opaque(2)
-+    );
-+
-+    let nested = [
-+        opaque.clone(),
-+        Field::new_list("l", opaque.clone(), false),
-+        Field::new_struct(
-+            "s",
-+            vec![Field::new("i", ArrowDataType::Int32, false), opaque],
-+            false,
-+        ),
-+    ];
-+    for field in nested {
-+        let err = TableField::from_foreign_arrow(&field).unwrap_err();
-+        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
-+        let err = TableSchema::from_foreign_arrow(&Schema::new(vec![field])).unwrap_err();
-+        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
-+    }
-+
-+    // Other types are inferred as before.
-+    let int = Field::new("i", ArrowDataType::Int32, true);
-+    assert_eq!(
-+        TableField::from_foreign_arrow(&int).unwrap(),
-+        TableField::try_from(&int).unwrap()
-+    );
-+}
-+
-+/// The HTTP handler writes VARIANT as JSON text in Arrow query results, which a saved result
-+/// carries into a file; the error says so.
-+#[test]
-+fn test_variant_json_text_error_names_query_result() {
-+    use std::collections::HashMap;
-+
-+    use arrow_schema::DataType as ArrowDataType;
-+    use arrow_schema::Field;
-+    use databend_common_exception::ErrorCode;
-+    use databend_common_expression::TableField;
-+    use databend_common_expression::converts::arrow::ARROW_EXT_TYPE_VARIANT;
-+    use databend_common_expression::converts::arrow::EXTENSION_KEY;
-+
-+    let variant = |data_type| {
-+        Field::new("v", data_type, true).with_metadata(HashMap::from([(
-+            EXTENSION_KEY.to_string(),
-+            ARROW_EXT_TYPE_VARIANT.to_string(),
-+        )]))
-+    };
-+    for (data_type, query_result) in [
-+        (ArrowDataType::LargeUtf8, true),
-+        (ArrowDataType::Utf8, true),
-+        (ArrowDataType::Int32, false),
-+    ] {
-+        let err = TableField::from_foreign_arrow(&variant(data_type.clone())).unwrap_err();
-+        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
-+        assert_eq!(
-+            err.message().contains("query result"),
-+            query_result,
-+            "{data_type}: {err}"
-+        );
-+    }
-+}
-```
-
-**File**: `src/query/expression/tests/it/arrow_conversion.rs` (added, +631/-0)
-```diff
-@@ -0,0 +1,631 @@
+@@ -0,0 +1,83 @@
 +// Copyright 2021 Datafuse Labs
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2256,838 +1890,423 @@ Parquet fi
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+//! What `TableField::try_from` infers for each Arrow field, and the Arrow arrays that
-+//! `Column::from_arrow_rs` and `Column::from_foreign_arrow` accept for each type, kept as a
-+//! golden file.
++use std::io::Read;
 +
-+use std::collections::HashMap;
-+use std::io::Write;
-+use std::sync::Arc;
++/// Drain stderr while pip runs. Keep a bounded tail even for long build logs,
++/// and never echo arbitrary index URLs, credentials or build output into SQL.
++pub(crate) fn failure_reason(mut stderr: impl Read) -> &'static str {
++    const LIMIT: usize = 16 * 1024;
++    let mut tail = Vec::with_capacity(LIMIT);
++    let mut buf = [0; 4096];
++    loop {
++        let n = match stderr.read(&mut buf) {
++            Ok(0) => break,
++            Ok(n) => n,
++            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
++            Err(_) => return "could not read pip diagnostics",
++        };
++        tail.drain(..(tail.len() + n).saturating_sub(LIMIT));
++        tail.extend_from_slice(&buf[..n]);
++    }
 +
-+use arrow_array::Array;
-+use arrow_array::ArrayRef;
-+use arrow_array::BinaryArray;
-+use arrow_array::BinaryViewArray;
-+use arrow_array::BooleanArray;
-+use arrow_array::Date32Array;
-+use arrow_array::Date64Array;
-+use arrow_array::Decimal64Array;
-+use arrow_array::Decimal128Array;
-+use arrow_array::Decimal256Array;
-+use arrow_array::DictionaryArray;
-+use arrow_array::FixedSizeBinaryArray;
-+use arrow_array::FixedSizeListArray;
-+use arrow_array::Float32Array;
-+use arrow_array::Float64Array;
-+use arrow_array::Int8Array;
-+use arrow_array::Int32Array;
-+use arrow_array::Int64Array;
-+use arrow_array::LargeBinaryArray;
-+use arrow_array::LargeListArray;
-+use arrow_array::LargeStringArray;
-+use arrow_array::ListArray;
-+use arrow_array::MapArray;
-+use arrow_array::NullArray;
-+use arrow_array::StringArray;
-+use arrow_array::StringViewArray;
-+use arrow_array::StructArray;
-+use arrow_array::TimestampMicrosecondArray;
-+use arrow_array::TimestampNanosecondArray;
-+use arrow_array::TimestampSecondArray;
-+use arrow_array::UInt64Array;
-+use arrow_array::types::Float32Type;
-+use arrow_array::types::Int32Type;
-+use arrow_array::types::Int64Type;
-+use arrow_buffer::NullBuffer;
-+use arrow_buffer::OffsetBuffer;
-+use arrow_buffer::i256;
-+use arrow_schema::DataType as ArrowDataType;
-+use arrow_schema::Field;
-+use arrow_schema::Fields;
-+use arrow_schema::TimeUnit;
-+use databend_common_expression::Column;
-+use databend_common_expression::TableField;
-+use databend_common_expression::converts::arrow::EXTENSION_KEY;
-+use databend_common_expression::types::DataType;
-+use databend_common_expression::types::DecimalSize;
-+use databend_common_expression::types::NumberDataType;
-+use databend_common_expression::types::VectorDataType;
-+use goldenfile::Mint;
++    // pip also reports 'No matching distribution' after exhausting retries.
++    let text = String::from_utf8_lossy(&tail);
++    if text.contains("CERTIFICATE_VERIFY_FAILED") {
++        "TLS certificate verification failed"
++    } else if text.contains("401 Client Error")
++        || text.contains("403 Client Error")
++        || text.contains("401 Error")
++    {
++        "package index access denied"
++    } else if text.contains("Retrying (")
++        || text.contains("ConnectionError")
++        || text.contains("timed out")
++    {
++        "package download or index connection failed"
++    } else if text.contains("No matching distribution found") {
++        "no matching distribution found for the package, version and platform"
++    } else if text.contains("ResolutionImpossible") {
++        "conflicting dependencies"
++    } else if text.contains("Failed building wheel") || text.contains("Failed to build") {
++        "package build failed"
++    } else {
++        "pip reported an unrecognized error"
++    }
++}
 +
-+/// The inputs of the conversions, each with the producers that write it, which make it a case
-+/// a conversion must keep accepting. An input no producer writes shows what is rejected.
-+fn sources() -> Vec<(&'static str, ArrayRef)> {
-+    let item = |ty| Arc::new(Field::new_list_field(ty, true));
-+    let struct_fields = Fields::from(vec![
-+        Field::new("a", ArrowDataType::Int8, true),
-+        Field::new("b", ArrowDataType::Utf8, true),
-+    ]);
-+    let entries = StructArray::new(
-+        Fields::from(vec![
-+            Field::new("key", ArrowDataType::Utf8, false),
-+            Field::new("value", ArrowDataType::Int32, true),
-+        ]),
-+        vec![
-+            Arc::new(StringArray::from(vec!["k1", "k2", "k3"])),
-+            Arc::new(Int32Array::from(vec![1, 2, 3])),
-+        ],
-+        None,
-+    );
-+    let map_field = Arc::new(Field::new("entries", entries.data_type().clone(), false));
-+    vec![
-+        // Numbers and booleans have one layout, written by every producer.
-+        ("int8", Arc::new(Int8Array::from(vec![1, 2, -3]))),
-+        ("int32", Arc::new(Int32Array::from(vec![1, 2, 3]))),
-+        ("int64", Arc::new(Int64Array::from(vec![1, 2, i64::MAX]))),
-+        ("uint64", Arc::new(UInt64Array::from(vec![1, 2, u64::MAX]))),
-+        (
-+            "float32",
-+            Arc::new(Float32Array::from(vec![1.5, -2.0, 3.25])),
-+        ),
-+        (
-+            "float64",
-+            Arc::new(Float64Array::from(vec![1.5, 0.0, 1e300])),
-+        ),
-+        (
-+            "boolean",
-+            Arc::new(BooleanArray::from(vec![true, false, false])),
-+        ),
-+        // Fuse reading dictionary pages (`dictionary_values_as_utf8`), the error column of
-+        // Python script UDFs (arrow-udf-runtime), databend-udf before d016db3 (2024-01), and
-+        // Parquet strings read without `ARROW:schema`.
-+        (
-+            "utf8",
-+            Arc::new(StringArray::from(vec!["1", "", "2020-01-02"])),
-+        ),
-+        // Databend before #16610 (2024-11), databend-udf since d016db3, and pyarrow
-+        // `large_string`.
-+        (
-+            "large_utf8",
-+            Arc::new(LargeStringArray::from(vec!["x", "{\"a\":1}", "3"])),
-+        ),
-+        // Databend since #16610.
-+        (
-+            "utf8_view",
-+            Arc::new(StringViewArray::from(vec!["a", "bb",
++#[cfg(test)]
++mod tests {
++    use super::failure_reason;
++
++    #[test]
++    fn distinguishes_download_failure_from_missing_distribution() {
++        let mut log =
++            b"WARNING: Retrying (Retry(total=0)) https://private.example/token\n".to_vec();
++        let missing = b"ERROR: No matching distribution found for example\n";
++        log.extend_from_slice(missing);
++        assert_eq!(
++            failure_reason(&log[..]),
++            "package download or index connection failed"
++        );
++        assert!(failure_reason(&missing[..]).starts_with("no matching distribution"));
++    }
++
++    #[test]
++    fn ignores_stale_diagnostics_and_private_output() {
++        let mut log = b"Retrying (".to_vec();
++        log.resize(100_000, b'x');
++        log.extend_from_slice(b"\xffERROR: ResolutionImpossible https://private.example/token");
++        assert_eq!(failure_reason(&log[..]), "conflicting dependencies");
++    }
++}
 ```
 
-**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
+**File**: `src/query/script_udf_support/src/transform_udf_script.rs` (modified, +26/-7)
 ```diff
-@@ -26,6 +26,7 @@ extern crate core;
- mod aggregate;
- mod aggregate_group_keys;
- mod arrow;
-+mod arrow_conversion;
- mod block;
- mod block_thresholds;
- mod block_vec;
+@@ -549,6 +549,16 @@ import builtins, sys
+ if "DATABEND_RESTRICTED_PYTHON" not in sys._xoptions:
+     sys._xoptions['DATABEND_RESTRICTED_PYTHON'] = '1'
+ 
++    # The trusted prelude runs before Landlock and before user imports. Load
++    # only the system MIME database now, never grant UDFs access to /etc.
++    import mimetypes
++    mimetypes.knownfiles = []
++    try:
++        mimetypes.init(files=['/etc/mime.types'])
++    except (OSError, UnicodeError):
++        # An unreadable or malformed optional database must not break workers.
++        mimetypes.init()
++
+     ALLOWED_BASES = {Path("/tmp")}
+     for key in ("stdlib", "platstdlib", "purelib", "platlib"):
+         path = sysconfig.get_path(key)
+@@ -1323,25 +1333,34 @@ pub(super) mod venv {
+         }
+         // `--` ends option parsing: a requirement can never become a pip option.
+         command.arg("--").args(deps.iter().map(|dep| dep.trim()));
+-        let status = command
++        let mut child = command
+             .env_clear()
+             .envs(allowed_env(&[PYTHON_ENV, PIP_ENV].concat(), &[
+                 "LC_", "PIP_",
+             ]))
+             .current_dir(temp_dir_path)
+             .stdin(std::process::Stdio::null())
+             .stdout(std::process::Stdio::null())
+-            .stderr(std::process::Stdio::null())
+-            .status()
+-            .map_err(|e| format!("Failed to install dependencies: {}", e))?;
++            .stderr(std::process::Stdio::piped())
++            .spawn()
++            .map_err(|e| format!("Failed to install dependencies: {e}"))?;
++        let reason = crate::pip_diagnostics::failure_reason(child.stderr.take().unwrap());
++        let status = child
++            .wait()
++            .map_err(|e| format!("Failed to wait for pip: {e}"))?;
+ 
+         if status.success() {
+             log::info!("Dependency installation success {}", deps.join(", "));
+             Ok(())
+-        } else if only_binary {
+-            Err("Dependency installation failed (only wheels are allowed: 'python_udf_pip_only_binary' is enabled)".into())
+         } else {
+-            Err("Dependency installation failed".into())
++            let policy = if only_binary {
++                " (wheel-only mode)"
++            } else {
++                ""
++            };
++            Err(format!(
++                "Dependency installation failed{policy}: {reason} (pip {status})"
++            ))
+         }
+     }
+ 
+```
+
+**File**: `src/query/script_udf_support/tests/python_worker_process.rs` (modified, +9/-1)
+```diff
+@@ -158,7 +158,15 @@ async fn hardening_tests() {
+         query.clone(),
+         "hardening",
+         r#"
+-import os, resource
++import mimetypes, os, resource
++
++mimetypes.guess_type('a.xlsx')
++try:
++    open('/etc/mime.types')
++except PermissionError:
++    pass
++else:
++    raise AssertionError('MIME initialization granted direct file access')
+ 
+ def handler(x):
+     assert 'DATABEND_TEST_SECRET' not in os.environ, 'query node environment leaked'
+```
+
+**File**: `tests/sqllogictests/suites/udf_native/03_0001_udf_py.test` (modified, +18/-0)
+```diff
+@@ -1,3 +1,21 @@
++# Like openpyxl, initialize the MIME database during module import. The
++# installed MIME database may or may not contain an entry for .xlsx.
++statement ok
++CREATE OR REPLACE FUNCTION mime_repro() RETURNS STRING LANGUAGE python HANDLER='h' AS $$
++import mimetypes
++mimetypes.guess_type('a.xlsx')
++def h():
++    return mimetypes.guess_type('a.txt')[0]
++$$;
++
++query T
++SELECT mime_repro();
++----
++text/plain
++
++statement ok
++DROP FUNCTION mime_repro;
++
+ ## enable it when compiled with ee feature
+ ## statement ok
+ ## CREATE OR REPLACE FUNCTION gcd_py (INT, INT) RETURNS BIGINT LANGUAGE python HANDLER = 'gcd' AS $$
 ```
 
 ---
 
-### Incident Patch 3: `90fccff9` (2026-12-24)
-**Commit Message**: fix(query): read script names in subqueries as variables when SQL names nothing (#21569)
+### Incident Patch 3: `f8231146` (2026-12-28)
+**Commit Message**: fix(storage): refresh async indexes on each INSERT ALL target (#21625)
 
-* fix(query): read script names in subqueries as variables when SQL names nothing
+fix(storage): refresh indexes for each multi-table insert target
 
-#21219 rejected every bare variable name and `r.col` in nested SQL of a
-script expression. The planner now reads such a name as the script value
-where SQL resolves nothing by it, and keeps the error where it also names
-a column, alias, outer column or lambda parameter. Views, stream queries
-and virtual computed columns never see script names.
+Record new segment locations only after the multi-table metadata update succeeds. Scope the hints by table ID so immediate, deferred and coalesced hooks refresh only the intended table.
 
-* test(query): cover stream and star expansion script name scoping
+Fixes #21134
 
-Add EE logic tests showing that the generated change query of a stream
-and the virtual computed columns that `*` expands to never see script
-names. Pass the clause scope of a script name to its resolution, which
-drops an unreachable branch.
-
-* fix(query): read only written column references as script names
-
-The binder builds unqualified column references of its own, such as the
-source columns of an UNPIVOT and the arguments of a row access policy.
-They name columns, never script values, but matched a script name of the
-same name and failed as ambiguous. Such references have no span, unlike
-those the parser
-
-**File**: `src/query/ast/src/ast/common.rs` (modified, +6/-0)
+**File**: `src/query/common/component/src/segment_locations.rs` (modified, +16/-14)
 ```diff
-@@ -42,6 +42,8 @@ pub enum IdentifierType {
-     None,
-     Hole,
-     Variable,
-+    /// A column reference that a script marks as a script variable reference.
-+    ScriptVarRef,
+@@ -12,30 +12,32 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::collections::HashSet;
++use std::collections::HashMap;
+ use std::sync::RwLock;
+ 
+ use databend_storages_common_table_meta::meta::Location;
+ 
+ #[derive(Default)]
+ pub struct SegmentLocationsState {
+-    locations: RwLock<HashSet<Location>>,
++    locations: RwLock<HashMap<u64, Vec<Location>>>,
  }
  
- impl Identifier {
-@@ -57,6 +59,10 @@ impl Identifier {
-         self.ident_type == IdentifierType::Variable
+ impl SegmentLocationsState {
+-    pub fn add(&self, location: Location) {
+-        self.locations.write().unwrap().insert(location);
++    pub fn extend(&self, table_id: u64, locations: impl IntoIterator<Item = Location>) {
++        self.locations
++            .write()
++            .unwrap()
++            .entry(table_id)
++            .or_default()
++            .extend(locations);
      }
  
-+    pub fn is_script_var_ref(&self) -> bool {
-+        self.ident_type == IdentifierType::ScriptVarRef
-+    }
-+
-     /// The identifier that `IDENTIFIER(..)` stands for once its variable holds `name`,
-     /// shared by scripts and the planner. The value is one unquoted name, so it is
-     /// quoted unless it is lexed as one identifier token: otherwise `Display` would
+-    pub fn extend(&self, locations: impl IntoIterator<Item = Location>) {
+-        self.locations.write().unwrap().extend(locations);
+-    }
+-
+-    pub fn clear(&self) {
+-        self.locations.write().unwrap().clear();
+-    }
+-
+-    pub fn list(&self) -> Vec<Location> {
+-        self.locations.read().unwrap().iter().cloned().collect()
++    pub fn get(&self, table_id: u64) -> Vec<Location> {
++        self.locations
++            .read()
++            .unwrap()
++            .get(&table_id)
++            .cloned()
++            .unwrap_or_default()
+     }
+ }
 ```
 
-**File**: `src/query/script/src/compiler.rs` (modified, +70/-36)
+**File**: `src/query/service/src/interpreters/hook/hook.rs` (modified, +6/-2)
 ```diff
-@@ -39,7 +39,6 @@ use databend_common_ast::ast::SetExpr;
- use databend_common_ast::ast::Statement;
- use databend_common_ast::ast::TableReference;
- use databend_common_ast::ast::UnaryOperator;
--use databend_common_ast::span::merge_span;
- use databend_common_ast::visit::VisitControl;
- use databend_common_ast::visit::VisitorMut;
- use databend_common_ast::visit::WalkMut;
-@@ -51,6 +50,8 @@ use crate::ir::IterRef;
- use crate::ir::LabelRef;
- use crate::ir::Ref;
- use crate::ir::ScriptIR;
-+use crate::ir::ScriptVarRef;
-+use crate::ir::ScriptVarSource;
- use crate::ir::SetRef;
- use crate::ir::StatementTemplate;
- use crate::ir::VarRef;
-@@ -379,7 +380,7 @@ impl Compiler {
-     fn compile_expr(&mut self, expr: &Expr, to_var: VarRef) -> Result<Vec<ScriptIR>> {
-         let mut output = vec![];
- 
--        let (mut lines, expr) = self.quote_expr(expr)?;
-+        let (mut lines, expr, names) = self.quote_expr(expr)?;
-         output.append(&mut lines);
- 
-         // QUERY 'SELECT <expr>', expr_result
-@@ -407,7 +408,8 @@ impl Compiler {
-             offset: None,
-             ignore_result: false,
-         }));
--        let stmt = StatementTemplate::new(expr.whole_span(), select_stmt);
-+        let stmt =
-+            StatementTemplate::new(expr.whole_span(), select_stmt).with_script_var_refs(names);
-         let set_ref = SetRef::new_internal(expr.span(), "expr_result", &mut self.ref_allocator);
-         output.push(ScriptIR::Query {
-             stmt,
-@@ -452,10 +454,18 @@ impl Compiler {
-         };
- 
-         // QUERY 'SELECT * FROM generate_series(<start>, <end>, <step>)', for_index_set
--        let (mut lines, lower_bound) = self.quote_expr(lower_bound)?;
-+        let (mut lines, lower_bound, mut names) = self.quote_expr(lower_bound)?;
-         output.append(&mut lines);
--        let (mut lines, upper_bound) = self.quote_expr(upper_bound)?;
-+        let (mut lines, upper_bound, upper_names) = self.quote_expr(upper_bound)?;
-         output.append(&mut lines);
-+        for name in upper_names {
-+            if !names
-+                .iter()
-+                .any(|n| n.table == name.table && n.column == name.column)
-+            {
-+                names.push(name);
-+            }
-+        }
-         let (start, end, step) = if is_reverse {
-             (upper_bound, lower_bound, -1)
-         } else {
-@@ -500,7 +510,7 @@ impl Compiler {
-             offset: None,
-             ignore_result: false,
-         }));
--        let stmt = StatementTemplate::new(variable.span, select_stmt);
-+        let stmt = StatementTemplate::new(variable.span, select_stmt).with_script_var_refs(names);
-         let to_set = SetRef::new_internal(variable.span, "for_index_set", &mut self.ref_allocator);
-         output.push(ScriptIR::Query {
-             stmt,
-@@ -860,44 +870,43 @@ impl Compiler {
-         Ok(())
-     }
- 
--    /// Reject names in nested SQL that older versions resolved to script
--    /// variables, so they cannot silently change meaning now that nested SQL
--    /// follows SQL name resolution.
--    fn check_nested_sql_column_ref(&self, expr: &Expr) -> Result<()> {
-+    /// A bare variable name or `r.col` of a row variable. `IDENTIFIER(:v)` is none.
-+    fn script_var_ref(&self, expr: &Expr) -> Option<ScriptVarRef> {
-         let Expr::ColumnRef {
--            span,
-             column:
-                 ColumnRef {
-                     database: None,
+@@ -197,7 +197,11 @@ impl HookOperator {
+                     },
                      table,
-                     column: ColumnID::Name(column),
-                 },
-+            ..
-         } = expr
-         else {
--            return Ok(());
-+            return None;
-         };
--
--        match table {
--            None if matches!(self.lookup_ref(column), Ok(RefItem::Var(_))) => {
--                let name = self.normalize_ident(column);
--                Err(ErrorCode::ScriptSemanticError(format!(
--                    "`{name}` is ambiguous in a subquery: use `:{name}` for the \
--                     script variable, or qualify the column with its table name"
--                ))
--                .set_span(*span))
--            }
--            Some(iter) if matches!(self.lookup_ref(iter), Ok(RefItem::Iter(_))) => {
--                let span = merge_span(*span, column.span);
--                let iter = self.normalize_ident(iter);
--                let column = self.normalize_ident(column);
--                Err(ErrorCode::ScriptSemanticError(format!(
--                    "`{iter}.{column}` is ambiguous in a subquery: assign `{iter}.{column}` \
--                     to a variable and use it as `:var`, or use a table alias other than `{iter}`"
--                ))
--                .set_span(span))
--            }
--            _ => Ok(()),
-+        let plain = |ident: &Identifier| ident.ident_type == IdentifierType::None;
-+        if !plain(column) || table.as_ref().is_some_and(|table| !plain(table)) {
-+            return None;
+                     table_id,
+-                    written_segments: ctx.written_segment_locations().list().into_iter().collect(),
++                    written_segments: ctx
++                        .written_segment_locations()
++                        .get(table_id)
++                        .into_iter()
++                        .collect(),
+                     enable_auto_analyze: ctx.get_enable_auto_analyze(),
+                 };
+                 ctx.txn_mgr()
+@@ -299,7 +303,7 @@ async fn create_deferred_table_hook_task(
+     )?;
+     ctx.set_compaction_num_block_hint(&hook.table, hook.compaction_num_block_hint);
+     ctx.written_segment_locations()
+-        .extend(hook.written_segments);
++        .extend(hook.table_id, hook.written_segments);
+     ctx.set_enable_auto_analyze(hook.enable_auto_analyze);
+     Ok(TableHookTask {
+         ctx,
+```
+
+**File**: `src/query/service/src/interpreters/hook/refresh_hook.rs` (modified, +2/-6)
+```diff
+@@ -81,14 +81,10 @@ impl TableHookTask {
+         if names.is_empty() {
+             return Ok(());
          }
-+
-+        let value = match table {
-+            None => match self.lookup_ref(column) {
-+                Ok(RefItem::
++        let segments = ctx.written_segment_locations().get(desc.table_id);
+         let mut pipeline = Pipeline::create();
+         FuseTable::try_from_table(table.as_ref())?
+-            .do_refresh_indexes(
+-                ctx.clone(),
+-                &names,
+-                Some(ctx.written_segment_locations().list()),
+-                &mut pipeline,
+-            )
++            .do_refresh_indexes(ctx.clone(), &names, Some(segments), &mut pipeline)
+             .await?;
+         if pipeline.is_empty() {
+             return Ok(());
 ```
 
-**File**: `src/query/script/src/executor.rs` (modified, +43/-7)
+**File**: `src/query/service/src/interpreters/hook/table_hook_task.rs` (modified, +2/-1)
 ```diff
-@@ -16,13 +16,16 @@ use std::collections::HashMap;
+@@ -147,10 +147,11 @@ impl SchedulerTask for TableHookTask {
+     fn merge(&mut self, mut other: Self) {
+         other.hook_settings.merge(self.hook_settings);
  
- use databend_common_ast::Span;
- use databend_common_ast::ast::Expr;
-+use databend_common_ast::ast::Statement;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
++        let table_id = self.target.table_id;
+         other
+             .ctx
+             .written_segment_locations()
+-            .extend(self.ctx.written_segment_locations().list());
++            .extend(table_id, self.ctx.written_segment_locations().get(table_id));
  
- use crate::ir::ColumnAccess;
- use crate::ir::IterRef;
- use crate::ir::LabelRef;
- use crate::ir::ScriptIR;
-+use crate::ir::ScriptVarRef;
-+use crate::ir::ScriptVarSource;
- use crate::ir::SetRef;
- use crate::ir::VarRef;
- 
-@@ -31,7 +34,7 @@ pub trait Client {
-     type Set: Clone;
- 
-     #[allow(async_fn_in_trait)]
--    async fn query(&self, query: &str) -> Result<Self::Set>;
-+    async fn query(&self, stmt: &Statement, names: Vec<ScriptVarValue>) -> Result<Self::Set>;
-     fn var_to_ast(&self, scalar: &Self::Var) -> Result<Expr>;
-     fn read_from_set(&self, block: &Self::Set, row: usize, col: &ColumnAccess)
-     -> Result<Self::Var>;
-@@ -48,6 +51,13 @@ pub enum ReturnValue<C: Client> {
-     Set(C::Set),
- }
- 
-+#[derive(Debug, Clone)]
-+pub struct ScriptVarValue {
-+    pub table: Option<String>,
-+    pub column: String,
-+    pub value: Expr,
-+}
-+
- #[derive(Debug)]
- struct Cursor {
-     set: SetRef,
-@@ -120,14 +130,13 @@ impl<C: Client> Executor<C> {
-             .clone();
-         match &line {
-             ScriptIR::Query { stmt, to_set } => {
--                let sql = stmt
--                    .subst(self.client.unquoted_ident_case_sensitive()?, |var| {
--                        self.client.var_to_ast(self.get_var(&var)?)
--                    })?
--                    .to_string();
-+                let query = stmt.subst(self.client.unquoted_ident_case_sensitive()?, |var| {
-+                    self.client.var_to_ast(self.get_var(&var)?)
-+                })?;
-+                let names = self.script_var_values(&stmt.script_var_refs)?;
-                 let block = self
-                     .client
--                    .query(&sql)
-+                    .query(&query, names)
-                     .await
-                     .map_err(|err| err.set_span(stmt.span))?;
-                 self.sets.insert(to_set.clone(), block);
-@@ -202,6 +211,33 @@ impl<C: Client> Executor<C> {
-         Ok(())
-     }
- 
-+    /// A row variable column missing from the current row has no value; SQL resolves it.
-+    fn script_var_values(&self, names: &[ScriptVarRef]) -> Result<Vec<ScriptVarValue>> {
-+        let mut values = Vec::with_capacity(names.len());
-+        for name in names {
-+            let value = match &name.value {
-+                ScriptVarSource::Var(var) => self.client.var_to_ast(self.get_var(var)?)?,
-+                ScriptVarSource::Column { iter, column } => {
-+                    let cursor = self.get_iter(iter)?;
-+                    if cursor.row >= cursor.len {
-+                        continue;
-+                    }
-+                    let block = self.get_set(&cursor.set)?;
-+                    let Ok(scalar) = self.client.read_from_set(block, cursor.row, column) else {
-+                        continue;
-+                    };
-+                    self.client.var_to_ast(&scalar)?
+         let compaction_num_block_hint = self
+             .ctx
+```
+
+**File**: `src/query/service/tests/it/indexes/inverted_index/index_refresh.rs` (modified, +1/-1)
+```diff
+@@ -290,7 +290,7 @@ async fn test_partial_compact_refreshes_untouched_blocks() -> anyhow::Result<()>
+     assert_eq!(before.segments.len(), 3);
+     // Model accumulated write hints, as when async hooks coalesce writes.
+     ctx.written_segment_locations()
+-        .extend(before.segments.iter().cloned());
++        .extend(table.get_id(), before.segments.iter().cloned());
+     // A threshold of 1 gives a two-block hint. Compact includes one boundary
+     // segment, rewriting three of the four segments and leaving one untouched.
+     TestFixture::execute_query_with_ctx(
+```
+
+**File**: `src/query/storages/fuse/src/operations/common/processors/multi_table_insert_commit.rs` (modified, +7/-0)
+```diff
+@@ -102,6 +102,7 @@ impl AsyncSink for CommitMultiTableInsert {
+         let mut top_ns = HashMap::with_capacity(self.commit_metas.len());
+         let mut imperfect_counts = HashMap::with_capacity(self.commit_metas.len());
+         let mut logical_deltas = HashMap::with_capacity(self.commit_metas.len());
++        let mut new_segment_locs = Vec::with_capacity(self.commit_metas.len());
+         let insert_rows = std::mem::take(&mut self.insert_rows);
+         for (table_id, commit_meta) in std::mem::take(&mut self.commit_metas).into_iter() {
+             let table = self.tables.get(&table_id).unwrap();
+@@ -138,6 +139,7 @@ impl AsyncSink for CommitMultiTableInsert {
+                 logical_deltas.insert(table_id, prepared.logical_delta);
+                 imperfect_counts.insert(table_id, prepared.imperfect_count);
+             }
++            new_segment_locs.push((table_id, commit_meta.new_segment_locs));
+             snapshot_generators.insert(table_id, snapshot_generator);
+             top_ns.insert(table_id, commit_meta.top_n);
+             hlls.insert(table_id, commit_meta.hll);
+@@ -211,6 +213,11 @@ impl AsyncSink for CommitMultiTableInsert {
+                         );
+                     }
+                 }
++                for (table_id, locations) in new_segment_locs {
++                    self.ctx
++                        .written_segment_locations()
++                        .extend(table_id, locations);
 +                }
-+            };
-+            values.push(ScriptVarValue {
-+                table: name.table.clone(),
-+                column: name.column.clone(),
-+                value,
-+            });
-+        }
-+        Ok(values)
-+    }
-+
-     fn get_var(&self, var: &VarRef) -> Result<&C::Var> {
-         self.vars
-             .get(var)
+                 self.ctx
+                     .mutation_state()
+                     .set_multi_table_insert_rows(insert_rows.clone());
 ```
 
-**File**: `src/query/script/src/ir.rs` (modified, +52/-2)
+**File**: `src/query/storages/fuse/src/operations/common/processors/sink_commit.rs` (modified, +4/-3)
 ```diff
-@@ -157,19 +157,69 @@ impl Display for ColumnAccess {
+@@ -996,9 +996,10 @@ where F: SnapshotGenerator + Send + Sync + 'static
+                         if let Some(files) = &self.copied_files {
+                             metrics_inc_commit_copied_files(files.file_info.len() as u64);
+                         }
+-                        for segment_loc in std::mem::take(&mut self.new_segment_locs).into_iter() {
+-                            self.ctx.written_segment_locations().add(segment_loc);
+-                        }
++                        self.ctx.written_segment_locations().extend(
++                            self.table.get_id(),
++                            std::mem::take(&mut self.new_segment_locs),
++                        );
  
- impl Display for StatementTemplate {
-     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
--        write!(f, "{}", self.stmt)
-+        write!(f, "{}", self.stmt)?;
-+        if !self.script_var_refs.is_empty() {
-+            write!(f, " NAMES [")?;
-+            for (i, name) in self.script_var_refs.iter().enumerate() {
-+                if i > 0 {
-+                    write!(f, ", ")?;
-+                }
-+                write!(f, "{name}")?;
-+            }
-+            write!(f, "]")?;
-+        }
-+        Ok(())
-     }
- }
- 
- #[derive(Debug, Clone)]
- pub struct StatementTemplate {
-     pub span: Span,
-     pub stmt: Statement,
-+    pub script_var_refs: Vec<ScriptVarRef>,
-+}
-+
-+/// A bare name `x` or `r.col` in nested SQL. The planner reads it as the script
-+/// variable if SQL resolves nothing by it, and as ambiguous if SQL resolves it too.
-+#[derive(Debug, Clone)]
-+pub struct ScriptVarRef {
-+    /// The row variable of `r.col`, or `None` for a bare name.
-+    pub table: Option<String>,
-+    pub column: String,
-+    pub value: ScriptVarSource,
-+}
-+
-+#[derive(Debug, Clone)]
-+pub enum ScriptVarSource {
-+    Var(VarRef),
-+    Column { iter: IterRef, column: ColumnAccess },
-+}
-+
-+impl Display for ScriptVarRef {
-+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-+        if let Some(table) = &self.table {
-+            write!(f, "{table}.")?;
-+        }
-+        write!(f, "{} = ", self.column)?;
-+        match &self.value {
-+            ScriptVarSource::Var(var) => write!(f, "{var}"),
-+            ScriptVarSource::Column { iter, column } => write!(f, "{iter}.{column}"),
-+        }
-+    }
- }
- 
- impl StatementTemplate {
-     pub fn new(span: Span, stmt: Statement) -> Self {
--        StatementTemplate { span, stmt }
-+        StatementTemplate {
-+            span,
-+            stmt,
-+            script_var_refs: vec![],
-+        }
-+    }
-+
-+    pub fn with_script_var_refs(mut self, names: Vec<ScriptVarRef>) -> Self {
-+        self.script_var_refs = names;
-+        self
-     }
- 
-     /// The statement with the values of its variables in place. `unquoted_ident_case_sensitive`
+                         if enable_auto_analyze {
+                             self.ctx.set_enable_auto_analyze(true);
 ```
 
-**File**: `src/query/script/src/lib.rs` (modified, +1/-0)
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0101_multi_table_insert_auto_compact.test` (modified, +32/-0)
 ```diff
-@@ -22,3 +22,4 @@ mod executor;
- pub use executor::Client;
- pub use executor::Executor;
- pub use executor::ReturnValue;
-+pub use executor::ScriptVarValue;
-```
-
-**File**: `src/query/script/tests/it/main.rs` (modified, +80/-43)
-```diff
-@@ -25,6 +25,7 @@ use std::sync::Mutex;
- use databend_common_ast::Range;
- use databend_common_ast::ast::Expr;
- use databend_common_ast::ast::Literal;
-+use databend_common_ast::ast::Statement;
- use databend_common_ast::parser::Dialect;
- use databend_common_ast::parser::ParseMode;
- use databend_common_ast::parser::run_parser;
-@@ -34,6 +35,7 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_script::Client;
- use databend_common_script::Executor;
-+use databend_common_script::ScriptVarValue;
- use databend_common_script::compile;
- use databend_common_script::ir::ColumnAccess;
- use goldenfile::Mint;
-@@ -386,6 +388,45 @@ fn test_script() {
-             RETURN y;
-         "#,
-     );
-+    // Bare names in nested SQL reach the planner as script variable references.
-+    run_script(
-+        file,
-+        r#"
-+            LET id := 1;
-+            LET y := (SELECT number FROM numbers(3) WHERE number = id);
-+            RETURN y;
-+        "#,
-+    );
-+    run_script(
-+        file,
-+        r#"
-+            LET x RESULTSET := SELECT * FROM numbers(3);
-+            FOR r IN x DO
-+                LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1);
-+                RETURN y;
-+            END FOR;
-+        "#,
-+    );
-+    // A row variable whose row has no such column leaves the name to SQL.
-+    run_script(
-+        file,
-+        r#"
-+            LET x RESULTSET := SELECT * FROM numbers(3);
-+            FOR r IN x DO
-+                LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing);
-+                RETURN y;
-+            END FOR;
-+        "#,
-+    );
-+    // LIMIT and OFFSET read no column: a bare name there is the variable.
-+    run_script(
-+        file,
-+        r#"
-+            LET n := 2;
-+            LET y := (SELECT count(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n));
-+            RETURN y;
-+        "#,
-+    );
-     run_script(
-         file,
-         r#"
-@@ -461,40 +502,6 @@ fn test_script_error() {
-             LET x := (SELECT :missing);
-         "#,
-     );
--    // Nested SQL names that older versions resolved to script variables must
--    // not silently resolve to columns.
--    run_script(
--        file,
--        r#"
--            LET id := 1;
--            LET y := (SELECT number FROM numbers(3) WHERE number = id);
--        "#,
--    );
--    run_script(
--        file,
--        r#"
--            LET number := 1;
--            LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
--        "#,
--    );
--    run_script(
--        file,
--        r#"
--            LET x RESULTSET := SELECT * FROM numbers(3);
--            FOR r IN x DO
--                LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
--            END FOR;
--        "#,
--    );
--    run_script(
--        file,
--        r#"
--            LET x RESULTSET := SELECT * FROM numbers(3);
--            FOR r IN x DO
--                LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
--            END FOR;
--        "#,
--    );
-     run_script(
-         file,
-         r#"
-@@ -613,6 +620,22 @@ fn mock_client() -> MockClient {
-             "SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = 1)",
-             MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
-         )
-+        .response_when(
-+            "SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = 1]",
-+            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
-+        )
-+        .response_when(
-+            "SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = 0]",
-+            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
-+        )
-+        .response_when(
-+            "SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing)",
-+            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
-+        )
-+        .response_when(
-+            "SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = 2]",
-+            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
-+        )
-         .response_when(
-             "SELECT EXISTS (SELECT * FROM numbers(1) AS t WHERE t.number = 0)",
-             MockSet::unnamed(vec![vec![Literal::Boolean(true)]]),
-@@ -793,20 +816,30 @@ impl Client for MockClient {
-         Ok(false)
-     }
- 
--    async fn query(&self, query: &str) -> Result<Self::Set> {
--        if let Some(block) = self.responses.get(query) {
--            self.query_log
--                .lock()
--                .unwrap()
--                .push((query.to_string(), block.clone()));
-+    async fn query(&self, query: &Statement, names: Vec<ScriptVarValue>) -> Result<Self::Set> {
-+        let logged = if names.is_empty() {
-+            query.to_string()
-+        } else {
-+            let names = names
-+                .iter()
-+                .map(|name| match &name.table {
-+                    Some(table) => format!("{t
-```
-
-**File**: `src/query/script/tests/it/testdata/script-error.txt` (modified, +0/-54)
-```diff
-@@ -102,60 +102,6 @@ error:
-   |                  ^^^^^^^^ `missing` is not defined
- 
- 
------------ Input ----------
--LET id := 1;
--LET y := (SELECT number FROM numbers(3) WHERE number = id);
------------ Output ----------
--error: 
--  --> SQL:2:56
--  |
--1 | LET id := 1;
--2 | LET y := (SELECT number FROM numbers(3) WHERE number = id);
--  |                                                        ^^ `id` is ambiguous in a subquery: use `:id` for the script variable, or qualify the column with its table name
--
--
------------ Input ----------
--LET number := 1;
--LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
------------ Output ----------
--error: 
--  --> SQL:2:65
--  |
--1 | LET number := 1;
--2 | LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
--  |                                                                 ^^^^^^ `number` is ambiguous in a subquery: use `:number` for the script variable, or qualify the column with its table name
--
--
------------ Input ----------
--LET x RESULTSET := SELECT * FROM numbers(3);
--FOR r IN x DO
--    LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
--END FOR;
------------ Output ----------
--error: 
--  --> SQL:3:22
--  |
--1 | LET x RESULTSET := SELECT * FROM numbers(3);
--2 | FOR r IN x DO
--3 |     LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
--  |                      ^^^^^^^^ `r.number` is ambiguous in a subquery: assign `r.number` to a variable and use it as `:var`, or use a table alias other than `r`
--
--
------------ Input ----------
--LET x RESULTSET := SELECT * FROM numbers(3);
--FOR r IN x DO
--    LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
--END FOR;
------------ Output ----------
--error: 
--  --> SQL:3:67
--  |
--1 | LET x RESULTSET := SELECT * FROM numbers(3);
--2 | FOR r IN x DO
--3 |     LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
--  |                                                                   ^^^^^^^^ `r.number` is ambiguous in a subquery: assign `r.number` to a variable and use it as `:var`, or use a table alias other than `r`
--
--
- ---------- Input ----------
- LET x := 1;
- FOR r IN x DO
-```
-
-**File**: `src/query/script/tests/it/testdata/script.txt` (modified, +116/-0)
-```diff
-@@ -1039,6 +1039,122 @@ BLOCK: ($0): (1)
- Some(Var(UInt64(1)))
- 
- 
-+---------- Input ----------
-+LET id := 1;
-+LET y := (SELECT number FROM numbers(3) WHERE number = id);
-+RETURN y;
-+---------- IR -------------
-+QUERY SELECT 1, __expr_result1(1)
-+ITER __expr_result1(1), __expr_result_iter2(2)
-+READ __expr_result_iter2(2), $0, id(0)
-+QUERY SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = id(0)], __expr_result4(4)
-+ITER __expr_result4(4), __expr_result_iter5(5)
-+READ __expr_result_iter5(5), $0, y(3)
-+QUERY SELECT :3, __expr_result7(7)
-+ITER __expr_result7(7), __expr_result_iter8(8)
-+READ __expr_result_iter8(8), $0, __return_val6(6)
-+RETURN __return_val6(6)
-+---------- QUERY ---------
-+QUERY: SELECT 1
-+BLOCK: ($0): (1)
-+QUERY: SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = 1]
-+BLOCK: ($0): (1)
-+QUERY: SELECT 1
-+BLOCK: ($0): (1)
-+---------- Output ---------
-+Some(Var(UInt64(1)))
+@@ -97,3 +97,35 @@ select segment_count , block_count , row_count from fuse_snapshot('multi_table_i
+ 3 3 3
+ 2 2 2
+ 1 1 1
 +
++# Refresh both targets at COMMIT without relying on compaction to rewrite the blocks.
++statement ok
++set auto_compaction_imperfect_blocks_threshold = 0;
 +
-+---------- Input ----------
-+LET x RESULTSET := SELECT * FROM numbers(3);
-+FOR r IN x DO
-+    LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1);
-+    RETURN y;
-+END FOR;
-+---------- IR -------------
-+QUERY SELECT * FROM numbers(3), x(0)
-+ITER x(0), r(3)
-+__LOOP1(1):
-+JUMP_IF_ENDED r(3), __LOOP_END2(2)
-+QUERY SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = r(3)."number"], __expr_result5(5)
-+ITER __expr_result5(5), __expr_result_iter6(6)
-+READ __expr_result_iter6(6), $0, y(4)
-+QUERY SELECT :4, __expr_result8(8)
-+ITER __expr_result8(8), __expr_result_iter9(9)
-+READ __expr_result_iter9(9), $0, __return_val7(7)
-+RETURN __return_val7(7)
-+NEXT r(3)
-+GOTO __LOOP1(1)
-+__LOOP_END2(2):
-+---------- QUERY ---------
-+QUERY: SELECT * FROM numbers(3)
-+BLOCK: (number): (0), (1), (2)
-+QUERY: SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = 0]
-+BLOCK: ($0): (1)
-+QUERY: SELECT 1
-+BLOCK: ($0): (1)
-+---------- Output ---------
-+Some(Var(UInt64(1)))
++statement ok
++create table a (s string, async inverted index inv(s));
 +
++statement ok
++create table b (s string, async inverted index inv(s));
 +
-+---------- Input ----------
-+LET x RESULTSET := SELECT * FROM numbers(3);
-+FOR r IN x DO
-+    LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing);
-+    RETURN y;
-+END FOR;
-+---------- IR -------------
-+QUERY SELECT * FROM numbers(3), x(0)
-+ITER x(0), r(3)
-+__LOOP1(1):
-+JUMP_IF_ENDED r(3), __LOOP_END2(2)
-+QUERY SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing) NAMES [r.missing = r(3)."missing"], __expr_result5(5)
-+ITER __expr_result5(5), __expr_result_iter6(6)
-+READ __expr_result_iter6(6), $0, y(4)
-+QUERY SELECT :4, __expr_result8(8)
-+ITER __expr_result8(8), __expr_result_iter9(9)
-+READ __expr_result_iter9(9), $0, __return_val7(7)
-+RETURN __return_val7(7)
-+NEXT r(3)
-+GOTO __LOOP1(1)
-+__LOOP_END2(2):
-+---------- QUERY ---------
-+QUERY: SELECT * FROM numbers(3)
-+BLOCK: (number): (0), (1), (2)
-+QUERY: SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing)
-+BLOCK: ($0): (1)
-+QUERY: SELECT 1
-+BLOCK: ($0): (1)
-+---------- Output ---------
-+Some(Var(UInt64(1)))
++statement ok
++begin;
 +
++statement ok
++insert all into a into b select 'alpha';
 +
-+---------- Input ----------
-+LET n := 2;
-+LET y := (SELECT count(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n));
-+RETURN y;
-+---------- IR -------------
-+QUERY SELECT 2, __expr_result1(1)
-+ITER __expr_result1(1), __expr_result_iter2(2)
-+READ __expr_result_iter2(2), $0, n(0)
-+QUERY SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = n(0)], __expr_result4(4)
-+ITER __expr_result4(4), __expr_result_iter5(5)
-+READ __expr_result_iter5(5), $0, y(3)
-+QUERY SELECT :3, __expr_result7(7)
-+ITER __expr_result7(7), __expr_result_iter8(8)
-+READ __expr_result_iter8(8), $0, __return_val6(6)
-+RETURN __return_val6(6)
-+---------- QUERY ---------
-+QUERY: SELECT 2
-+BLOCK: ($0): (2)
-+QUERY: SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = 2]
-+BLOCK: ($0): (1)
-+QUERY: SELECT 1
-+BLOCK: ($0): (1)
-+---------- Output ---------
-+Some(Var(UInt64(1)))
++statement ok
++commit;
 +
++query II
++select count_if(inverted_index_size > 0), count(*) from fuse_block('multi_table_insert_auto_compact', 'a');
++----
++1 1
 +
- ---------- Input ----------
- LET ok := EXISTS (SELECT * FROM numbers(1) AS t WHERE t.number = 0);
- RETURN ok;
++query II
++select count_if(inverted_index_size > 0), count(*) from fuse_block('multi_table_insert_auto_compact', 'b');
++----
++1 1
++
++statement ok
++unset (enable_compact_after_multi_table_insert, auto_compaction_imperfect_blocks_threshold);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21603** (2026-12-24): ci(release): start minio before the release sqllogic test (@zhang2014)
-- **PR #21601** (2026-12-24): fix(storage): keep native operator presign on GlobalQueryRuntime (@bohutang)
-- **PR #21600** (2026-12-24): fix(query): merge the shortest sort spill runs first (@dqhl76)
-- **PR #21599** (2026-12-24): refactor(query): remove the legacy hash join (@dqhl76)
-- **PR #21595** (2026-12-24): fix(query): check nested inverted index search queries and WKT input (@b41sh)
-- **PR #21594** (2026-12-24): fix(ci): pin BendSQL 0.35.0 and normalize query error headers (@youngsofun)
+- **PR #21650** (2026-12-29): refactor(query): remove the spill adapter (@dqhl76)
+- **PR #21647** (2026-12-29): feat(query): decode fuse blocks in small batches and buffer rows before the aggregate shuffle (@sundy-li)
+- **PR #21645** (closed): perf(storage): skip VKR leading pages via Parquet OffsetIndex and tighten lineage memory (@bohutang)
+- **PR #21636** (2026-12-29): chore(tls): cover the MySQL listener handshake and SEC1 keys (@dantengsky)
+- **PR #21628** (2026-12-28): refactor(storage): skip unneeded block statistics in row-oriented segments (@KKould)
+- **PR #21627** (2026-12-28): feat(query): enable encoded columns by default (@sundy-li)
 
 ---
 
@@ -3107,75 +2326,49 @@ those the parser
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time z
+## X. query): keep security policies and access limits on table history
 
 **RULE**:
-When implementing operations in `src/query/storages/common/index/src/bloom_index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/ee/tests/it/stream/shared_stream.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79c75085`: query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8348d4e`: query): keep security policies and access limits on table history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/index/src/bloom_index.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/ee/tests/it/stream/shared_stream.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            &first.func_ctx,
-            &self.func_ctx,
-        func_ctx: &FunctionContext,
-            func_ctx,
-        func_ctx: &FunctionContext,
-            func_ctx,
-    /// The session's context, so that the inverse cast of a constant agrees with the
-    /// cast the filter applies to the column (`DATE` to `TIMESTAMP` depends on the time zone).
-    func_ctx: &'a FunctionContext,
-            self.func_ctx,
-        let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-struct ShortListVisitor<'a> {
-    /// See `RewriteVisitor::func_ctx`.
-    func_ctx: &'a FunctionContext,
-impl ShortListVisitor<'_> {
-impl EqVisitor for ShortListVisitor<'_> {
-            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
-            let found = BloomIndex::filter_index_field(
-                &FunctionContext::default(),
-                &e,
-                schema.fields().clone(),
-                vec![],
-            )
-  
+    // Consumers cannot travel back on a shared table: a stream starts at its current
+    // snapshot or at another stream.
+    let error = command(&consumer, &format!(
+    ))
+    .await
+    .unwrap_err();
+    assert!(
+        error
+            .message()
+            .contains("Time travel is not supported on shared table"),
+        "{error}"
+    );
+        rows(&consumer, "SELECT a FROM local_db.s WHERE a = 3").await?,
+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            &FunctionContext::default(),
-        let Some(s) = cast_const(
-            &FunctionContext::default(),
-            src_type.to_owned(),
-            constant.clone(),
-        ) else {
-struct ShortListVisitor {
-impl ShortListVisitor {
-impl EqVisitor for ShortListVisitor {
-            let Some(s) = cast_const(
-                &FunctionContext::default(),
-                src_type.to_owned(),
-                constant.clone(),
-            ) else {
-            let Some(s) = cast_const(
-                &FunctionContext::default(),
-                src_type.to_owned(),
-                constant.clone(),
-            ) else {
-            let found =
-                BloomIndex::filter_index_field(&e, schema.fields().clone(), vec![]).unwrap();
+    command(&consumer, &format!(
+    )).await?;
+        rows(&consumer, "SELECT a FROM local_db.history WHERE a = 3").await?,
+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79c75085` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8348d4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

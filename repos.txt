@@ -6310,3 +6310,7 @@ https://huggingface.co/inclusionAI/Agent-Venus-35BA3B
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T19:41:33.444Z] ---
 # [AI-AGENTS] thom-heinrich/piratecontextprotocol (1146 score) - New Release: Freebotter - give your free Chatbot features other pay for: Termina
 https://github.com/thom-heinrich/piratecontextprotocol
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-29T20:25:11.528Z] ---
+# [HUGGINGFACE-AI-MODELS] openbmb/MiniCPM-o-5_5 (2023 score) - Verified Hugging Face Model: openbmb/MiniCPM-o-5_5 (198 likes, 43 downloads)
+https://huggingface.co/openbmb/MiniCPM-o-5_5

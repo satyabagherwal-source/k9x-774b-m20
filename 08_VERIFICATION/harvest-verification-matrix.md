@@ -22648,3 +22648,8 @@
 | `CYCLE-20261229-KPRP` | `2026-12-29T19:54:50.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16483` | Yes (`cadda63d...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:55:23.807Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-EFDF6EAA` [Domain F] | Yes (`137903bb...`) |
 | `CYCLE-20261229-14LD` | `2026-12-29T20:07:35.809Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16484` | Yes (`c6d55149...`) |
+| `CYCLE-20261229-NWY3` | `2026-12-29T20:25:18.987Z` | `openbmb/MiniCPM-o-5_5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-o-5_5-learnings.md` | Yes (`43fa8fbc...`) |
+| `CYCLE-20261229-O3PY` | `2026-12-29T20:25:27.766Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16485` | Yes (`d383762a...`) |
+| `CYCLE-20261229-O6FQ` | `2026-12-29T20:25:31.286Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16486` | Yes (`10018a08...`) |
+| `CYCLE-20261229-OCOW` | `2026-12-29T20:25:39.392Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16487` | Yes (`c0d6a013...`) |
+| `CYCLE-20261229-OCU0` | `2026-12-29T20:25:39.576Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16475` | Yes (`c5a48a23...`) |

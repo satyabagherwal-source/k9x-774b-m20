@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T20:07:35.820Z",
-  "total_cycles_completed": 21232,
-  "total_learnings_persisted": 21232,
-  "total_rules_promoted": 17825,
+  "last_updated": "2026-12-29T20:25:39.592Z",
+  "total_cycles_completed": 21237,
+  "total_learnings_persisted": 21237,
+  "total_rules_promoted": 17829,
   "history": [
-    {
-      "timestamp": "2026-12-28T20:03:04.355Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T20:03:07.858Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T20:03:10.478Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T20:17:40.291Z",
-      "repository": "bridgecrewio/checkov",
-      "learningId": "learn-github-bridgecrewio-checkov",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T20:31:11.912Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T20:31:21.602Z",
       "repository": "DefGuard/defguard",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-29T20:07:35.820Z",
       "repository": "TanStack/router",
       "learningId": "learn-github-tanstack-router",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:25:19.003Z",
+      "repository": "openbmb/MiniCPM-o-5_5",
+      "learningId": "learn-huggingface-openbmb-minicpm-o-5_5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:25:27.782Z",
+      "repository": "TanStack/query",
+      "learningId": "learn-github-tanstack-query",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:25:31.302Z",
+      "repository": "rafsoh/dimeApp",
+      "learningId": "learn-github-rafsoh-dimeapp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:25:39.410Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:25:39.592Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

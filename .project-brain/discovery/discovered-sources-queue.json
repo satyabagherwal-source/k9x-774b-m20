@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T20:07:42.322Z",
+  "updated_at": "2026-12-29T20:25:53.780Z",
   "stats": {
-    "total_discovered": 24183,
-    "approved_pending_harvest": 23001,
+    "total_discovered": 24193,
+    "approved_pending_harvest": 23011,
     "harvested_count": 0,
     "rejected_count": 1182,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22979,
+      "COMMUNITY_AND_EXPERT": 22989,
       "OFFICIAL_DOCUMENTATION": 700,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -523787,6 +523787,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
         "fileName": "tanstack-router-learnings.md"
+      }
+    },
+    "SRC-407A4FF5F49B": {
+      "id": "SRC-407A4FF5F49B",
+      "url": "https://github.com/TanStack",
+      "title": "https://github.com/TanStack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:45.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-57E46E3D8579": {
+      "id": "SRC-57E46E3D8579",
+      "url": "https://github.com/TanStack/query/blob/main/packages/query-core/src/retryer.ts",
+      "title": "https://github.com/TanStack/query/blob/main/packages/query-core/src/retryer.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:45.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-CB449F5A987C": {
+      "id": "SRC-CB449F5A987C",
+      "url": "https://github.com/TanStac",
+      "title": "https://github.com/TanStac",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:46.076Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-242EE96A3234": {
+      "id": "SRC-242EE96A3234",
+      "url": "https://github.com/T",
+      "title": "https://github.com/T",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:46.649Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-E54E4C691D63": {
+      "id": "SRC-E54E4C691D63",
+      "url": "https://github.com/TanStack/q",
+      "title": "https://github.com/TanStack/q",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:46.973Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-8EA0A8FB834F": {
+      "id": "SRC-8EA0A8FB834F",
+      "url": "https://claude.ai/code/session_01LmsC7LyzunPCCcUEwL7hNi",
+      "title": "https://claude.ai/code/session_01LmsC7LyzunPCCcUEwL7hNi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:49.907Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
+        "fileName": "rafsoh-dimeapp-learnings.md"
+      }
+    },
+    "SRC-DED8BF9BCB13": {
+      "id": "SRC-DED8BF9BCB13",
+      "url": "https://claude.ai/code/session_01LmsC7M5bGtKHyarFbfAGvE",
+      "title": "https://claude.ai/code/session_01LmsC7M5bGtKHyarFbfAGvE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:50.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
+        "fileName": "rafsoh-dimeapp-learnings.md"
+      }
+    },
+    "SRC-1E305A51CB82": {
+      "id": "SRC-1E305A51CB82",
+      "url": "https://claude.ai/code/session_01LmsC7MPscHgjso3UVdwZCj",
+      "title": "https://claude.ai/code/session_01LmsC7MPscHgjso3UVdwZCj",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:50.505Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
+        "fileName": "rafsoh-dimeapp-learnings.md"
+      }
+    },
+    "SRC-77215CBBEA26": {
+      "id": "SRC-77215CBBEA26",
+      "url": "https://private.example/token/n",
+      "title": "https://private.example/token/n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:53.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-D9DC4E201BA4": {
+      "id": "SRC-D9DC4E201BA4",
+      "url": "https://private.example/token",
+      "title": "https://private.example/token",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:25:53.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
       }
     }
   }

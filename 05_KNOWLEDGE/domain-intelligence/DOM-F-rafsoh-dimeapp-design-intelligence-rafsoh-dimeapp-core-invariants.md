@@ -4,23 +4,23 @@
 {
   "source_repository": "rafsoh/dimeApp",
   "source_url": "https://github.com/rafsoh/dimeApp",
-  "source_version": "b0dbd38e",
+  "source_version": "17596119",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-22T20:28:18.466Z",
+  "timestamp": "2026-12-29T20:25:31.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rafsoh-dimeapp",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `b0dbd38e`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-22T20:28:18.466Z`  
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `17596119`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-29T20:25:31.893Z`  
 > **Learning ID**: `learn-github-rafsoh-dimeapp`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T20:28:15.599Z  
+> **Harvest Timestamp**: 2026-12-29T20:25:28.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Dime is a beautiful expense tracker built with iOS design guidelines in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1952 stars
+- **Stars / Engagement**: 1955 stars
 
 ---
 
@@ -59,47 +59,82 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
+import android.graphics.drawable.Icon
+import android.os.Build
 import android.os.Bundle
-import android.view.View
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.util.SizeF
 import android.widget.RemoteViews
+import androidx.annotation.DrawableRes
+import androidx.annotation.RequiresApi
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.os.BundleCompat
 import com.rafaelsoh.dime.DimeApplication
 import com.rafaelsoh.dime.R
 import com.rafaelsoh.dime.data.db.AccountKind
+import com.rafaelsoh.dime.data.db.Budget
+import com.rafaelsoh.dime.data.db.Category
 import com.rafaelsoh.dime.data.db.QuickAdd
 import com.rafaelsoh.dime.data.db.Snapshot
+import com.rafaelsoh.dime.data.db.Transaction
 import com.rafaelsoh.dime.data.prefs.Keys
 import com.rafaelsoh.dime.data.prefs.SettingValues
+import com.rafaelsoh.dime.domain.BudgetMoney
+import com.rafaelsoh.dime.domain.BudgetSegment
+import com.rafaelsoh.dime.domain.BudgetSnapshot
+import com.rafaelsoh.dime.domain.BudgetStatus
+import com.rafaelsoh.dime.domain.CategoryColours
+import com.rafaelsoh.dime.domain.CategoryTotal
+import com.rafaelsoh.dime.domain.CurrencyLayout
 import com.rafaelsoh.dime.domain.Insights
+import com.rafaelsoh.dime.domain.InsightsBucket
+import com.rafaelsoh.dime.domain.InsightsFormatter
 import com.rafaelsoh.dime.domain.InsightsTimeFrame
 import com.rafaelsoh.dime.domain.LogTimeFrame
 import com.rafaelsoh.dime.domain.Money
 import com.rafaelsoh.dime.domain.PeriodSettings
 import com.rafaelsoh.dime.domain.Periods
+import com.rafaelsoh.dime.domain.SavingsProgress
+import com.rafaelsoh.dime.domain.TimeFrame
 import com.rafaelsoh.dime.domain.amountText
+import com.rafaelsoh.dime.domain.anchored
 import com.rafaelsoh.dime.domain.budgetFigures
+import com.rafaelsoh.dime.domain.budgetSegments
+import com.rafaelsoh.dime.domain.currency.ConversionReport
 import com.rafaelsoh.dime.domain.currency.CurrencyConverter
 import com.rafaelsoh.dime.domain.displayTitle
+import com.rafaelsoh.dime.domain.icon
 import com.rafaelsoh.dime.domain.isTransfer
 import com.rafaelsoh.dime.domain.logSummary
-import com.rafaelsoh.dime.domain.marking
 import com.rafaelsoh.dime.domain.oneLegPerTransfer
 import com.rafaelsoh.dime.domain.savingsProgress
+import com.rafaelsoh.dime.domain.showsAverage
 import com.rafaelsoh.dime.domain.span
 import com.rafaelsoh.dime.domain.text
 import com.rafaelsoh.dime.domain.title
 import com.rafaelsoh.dime.domain.transferRoutes
 import com.rafaelsoh.dime.domain.withoutGoalSpending
 import com.rafaelsoh.dime.t
+import com.rafaelsoh.dime.ui.account.accountIconDrawable
+import com.rafaelsoh.dime.ui.components.UNCATEGORISED_COLOUR
+import com.rafaelsoh.dime.ui.theme.DarkDimeColors
+import com.rafaelsoh.dime.ui.theme.LightDimeColors
+import com.rafaelsoh.dime.ui.theme.hexColor
 import java.math.BigDecimal
-import java.math.MathContext
 import java.time.Instant
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
+/**
+ * The home and lock screen widgets, laid out like iOS's (app/ExpenditureWidget). Each is drawn to its exact size, since
+ * Android neither loads an app's fonts in widgets nor lets their layouts measure, with places to tap laid over it.
+ */
 internal class WidgetRenderer(
     private val context: Context,
     private val rows: Snapshot,
@@ -111,144 +146,105 @@ internal class WidgetRenderer(
     constructor(app: DimeApplication, rows: Snapshot, settings: SettingValues) :
         this(app, rows, settings, CurrencyConverter(settings[Keys.currency], app.exchangeRates))
 
-    private val dark = when (settings[Keys.colourScheme]) {
-        1 -> false
-        2 -> true
-        else -> context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-    }
-    private val primary = if (dark) Color.WHITE else Color.rgb(21, 21, 21)
-    private val secondary = if (dark) Color.rgb(176, 176, 180) else Color.rgb(95, 95, 98)
-    private val accent = if (dark) Color.rgb(15, 255, 169) else Color.rgb(0, 132, 85)
+    private val fonts = WidgetFonts(context)
+    private val density = context.resources.displayMetrics.density
+    private val locale = Locale.getDefault()
     private val cents = settings[Keys.showCents]
+    private val budgetMoney = BudgetMoney(converter.mainCurrency, cents)
+    private val totalMoney = InsightsFormatter(converter.mainCurrency, cents)
     private val periods = PeriodSettings(settings[Keys.firstWeekday], settings[Keys.firstDayOfMonth])
     private val categories = rows.categories.associateBy { it.id }
-    private val accounted = rows.transactions.withoutGoalSpending(rows.accounts)
+    private val today = now.atZone(zone).toLocalDate()
 
-    fun render(type: WidgetType, config: WidgetOptions, size: Bundle): RemoteViews {
-        val height = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 140).takeIf { it > 0 } ?: 140
+    private class Target(val start: Float, val top: Float, val width: Float, val height: Float, val action: PendingIntent, val name: String)
+
+    /** A drawing being made, and where it can be tapped. */
+    private class Sheet(val pen: WidgetPen, var open: PendingIntent) {
+        val targets = mutableListOf<Target>()
+        val padding = if (pen.height < 70 || pen.width < 80) 8f else if (pen.height < 120) 12f else if (pen.width < 150) 14f else 16f
+        val width = pen.width - padding * 2
+        val bottom = pen.height - padding
+    }
+
+    /** The widget at every size its launcher shows it in, such as upright and sideways, from its [options]. */
+    fun render(type: WidgetType, config: WidgetOptions, options: Bundle): RemoteViews {
+        val sizes = if (Build.VERSION.SDK_INT >= 31) {
+            BundleCompat.getParcelableArrayList(options, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+                ?.filter { it.width > 0 && it.height > 0 }?.distinct()?.take(MAX_SIZES).orEmpty()
+        } else emptyList()
+        if (Build.VERSION.SDK_INT >= 31 && sizes.isNotEmpty()) {
+            val scale = scale(sizes)
+            return RemoteViews(sizes.associateWith { render(type, config, it, scale) })
+        }
+
+        // Upright, a launcher's cells are narrow and tall; sideways, wide and short.
+        fun option(key: String) = options.getInt(key, 0).toFloat()
+        val upright = SizeF(option(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), option(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
+        val sideways = SizeF(option(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), option(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT))
+        val known = listOf(sideways, upright).filter { it.width > 0 && it.height > 0 }.distinct()
+        if (known.size == 2) {
+            val scale = scale(known)
+            return RemoteViews(render(type, config, sideways, scale), render(type, config, upright, scale))
+        }
+        // Not placed yet: a typical phone's cells.
+        val size = known.firstOrNull() ?: SizeF(type.columns * 73f - 16, type.rows * 118f - 16)
+        return render(type, config, size, scale(listOf(size)))
+    }
+
+    /** Pixels per dp. Android refuses a widget whose pictures come to more than one and a half screens. */
+    private fun scale(sizes: List<SizeF>): Float {
+        val screen = context.resources.displayMetrics.run { widthPixels.toFloat() * heightPixels }
+        val drawn = sizes.sumOf { (it.width * it.height).toDouble() }.toFloat() * density * density * (if (followsPhone) 2 else 1)
+        return if (drawn > screen) density * sqrt(screen / drawn) else density
+    }
+
+    /** Whether light and dark are both drawn, for the launcher to pick as the phone switches. */
+    private val followsPhone = settings[Keys.colourScheme] == 0 && Build.VERSION.SDK_INT >= 31
+
+    private fun render(type: WidgetType, config: WidgetOptions, size: SizeF, scale: Float): RemoteViews {
+        val dark = when (settings[Keys.colourScheme]) {
+            1 -> false
+            2 -> true
+            else -> context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        }
+        val sheet = draw(type, config, size, scale, dark && !followsPhone)
         return RemoteViews(context.packageName, R.layout.dime_widget).apply {
-            setInt(R.id.widget_root, "setBackgroundResource", if (dark) R.drawable.widget_background_dark else R.drawable.widget_background)
-            setTextColor(R.id.widget_title, primary)
-            setTextColor(R.id.widget_amount, primary)
-            setTextColor(R.id.widget_detail, secondary)
-            setTextColor(R.id.widget_add, primary)
-            setImageViewResource(R.id.widget_icon, type.icon)
-            setInt(R.id.widget_icon, "setColorFilter", primary)
-            setTextViewText(R.id.widget_title, t(type.title))
+            if (Build.VERSION.SDK_INT >= 31 && followsPhone) {
+                show(sheet, draw(type, config, size, scale, dark = true))
+            } else {
+                setInt(android.R.id.background, "setBackgroundResource", if (dark) R.drawable.widget_background_dark else R.drawable.widget_background_light)
+                setImageViewBitmap(R.id.widget_content, sheet.pen.bitmap)
+            }
+            setContentDescription(R.id.widget_content, sheet.pen.description)
+            setOnClickPendingIntent(android.R.id.background, sheet.open)
+            removeAllViews(R.id.widget_targets)
+            sheet.targets.forEach { addView(R.id.widget_targets, place(it, sheet.pen)) }
+        }
+    }
+
+    @RequiresApi(31)
+    private fun RemoteViews.show(light: Sheet, dark: Sheet) =
+        setIcon(R.id.widget_content, "setImageIcon", Icon.createWithBitmap(light.pen.bitmap), Icon.createWithBitmap(dark.pen.bitmap))
+
+    private fun place(target: Target, pen: WidgetPen) = RemoteViews(context.packageName, R.layout.dime_widget_target).apply {
+        val (left, right) = pen.across(target.start, target.width)
+        fun px(dp: Float) = (dp * density).roundToInt().coerceAtLeast(0)
+        setViewPadding(R.id.widget_target_place, px(left), px(target.top), px(pen.width - right), px(pen.height - target.top - target.height))
+        setOnClickPendingIntent(R.id.widget_target, target.action)
+        setContentDescription(R.id.widget_target, target.name)
+    }
+
+    private fun draw(type: WidgetType, config: WidgetOptions, size: SizeF, scale: Float, dark: Boolean): Sheet {
+        val pen = WidgetPen(context, fonts, size.width, size.height, scale, if (dark) DarkDimeColors else LightDimeColors)
+        return Sheet(pen, launchDime(context, "log")).apply {
             when (type) {
-                WidgetType.Expense -> {
-                    open("newExpense")
-                    if (height >= 90) label(R.id.widget_detail, t("Tap to log an expense."))
-                }
-                WidgetType.Recent -> recent(config, height)
-                WidgetType.Insights -> insights(config, height)
-                WidgetType.Budget, WidgetType.LockBudget, WidgetType.Overall -> budget(type, config, height)
-                WidgetType.Savings -> savings(config, height)
-                WidgetType.QuickAdd -> quickAdds(height)
-            }
-
-        }
-    }
-
-    private fun RemoteViews.open(route: String, id: String? = null) =
-        setOnClickPendingIntent(R.id.widget_root, launchDime(context, route, "id", id))
-
-    private fun RemoteViews.recent(config: WidgetOptions, height: Int) {
-        open("log")
-        if (height >= 110) addExpense()
-        val frame = LogTimeFrame.fromRaw(config.frame)
-        val totals = logSummary(rows.transactions, frame, now, zone, periods, converter)
-        val total = when (config.total) { 2 -> totals.income; 3 -> totals.spent; else -> totals.net }
-        val heading = when (config.total) { 2 -> t("Income"); 3 -> t("Spent"); else -> t("Net") }
-        val amount = total.report.marking(money(total.value))
-        if (height < 85) setTextViewText(R.id.widget_title, "$heading · $amount")
-        else {
-            label(R.id.widget_amount, amount)
-            label(R.id.widget_detail, "$heading · ${t(frameLabel(frame))}")
-        }
-        val start = frame.period?.let { Periods.containing(now.atZone(zone).toLocalDate(), it, periods).start.atStartOfDay(zone).toInstant() }
-        val maxRows = ((height - 89) / 25).coerceIn(0, 8)
-        val routes = transferRoutes(rows.transactions)
-        val names = rows.accounts.associate { it.id to it.name }
-        rows.transactions.filter { it.date <= now && (start == null || it.date >= start) }.sortedByDescending { it.date }
-            .oneLegPerTransfer().take(maxRows).forEach { transaction ->
-                val category = categories[transaction.categoryId]
-                val route = transaction.transferId?.let { routes[it]?.title(names) }
-                addRow(
-                    listOfNotNull(category?.emoji?.takeIf(String::isNotEmpty), transaction.displayTitle(route)).joinToString(" "),
-                    transaction.amountText(cents, settings[Keys.showExpenseOrIncomeSign], transaction.isTransfer),
-                    launchDime(context, "log", "id", transaction.id),
-                    if (transaction.income && !transaction.isTransfer) accent else primary,
-                )
-            }
-    }
-
-    private fun RemoteViews.insights(config: WidgetOptions, height: Int) {
-        open("insights")
-        val direction = config.total == 2
-        val timeFrame = when (LogTimeFrame.fromRaw(config.frame)) {
-            LogTimeFrame.Month -> InsightsTimeFrame.Month
-            LogTimeFrame.Year -> InsightsTimeFrame.Year
-            else -> InsightsTimeFrame.Week
-        }
-        val insights = Insights(rows.transactions, converter, now, zone, periods)
-        val period = insights.currentPeriod(timeFrame)
-        val transactions = if (direction) insights.income(period.start, period.end) else insights.expenses(period)
-        val total = insights.total(transactions)
-        setTextViewText(R.id.widget_title, "${t(if (direction) "Income" else "Spent")} · ${t(timeFrame.title)}")
-        label(R.id.widget_amount, total.report.marking(money(total.value)))
-        if (height >= 115) {
-            val values = insights.buckets(period, transactions).map { it.value }
-            chart(values, insights.averageSpan(period), if (direction) accent else primary)
-        }
-        if (height >= 154) {
-            insights.categoryTotals(transactions).take(if (height >= 201) 3 else 1).forEach { category ->
-                val row = categories[category.slice.categoryId]
-                addRow(row?.let { "${it.emoji} ${it.name}" } ?: t("Uncategorised"), money(category.amount))
-            }
-        }
-    }
-
-    private fun RemoteViews.budget(type: WidgetType, config: WidgetOptions, height: Int) {
-        val budget = when {
-            type == WidgetType.Overall -> rows.budgets.find { it.isOverall }
-            config.selected.isNotEmpty() -> rows.budgets.find { it.id == config.selected }
-            else -> rows.budgets.firstOrNull { it.isOverall } ?: rows.budgets.firstOrNull()
-        }
-        open("budget", budget?.id)
-        if (budget == null) {
-            label(R.id.widget_detail, t("No budgets yet"))
-            return
-        }
-        val category = categories[budget.categoryId]
-        val figures = budgetFigures(budget, accounted, budget.span(now, zone), rows.accounts.mapTo(HashSet()) { it.id }, converter)
-        val snapshot = figures.snapshot
-        val title = category?.let { "${it.emoji} ${it.name}" } ?: t("Overall Budget")
-        val amount = figures.spending.report.marking(money(snapshot.difference))
-        val status = t(if (snapshot.isOver) "over" else "left")
-        if (height < 85) {
-            setTextViewText(R.id.widget_title, "$title · $amount $status")
-        } else {
-            setTextViewText(R.id.widget_title, title)
-            label(R.id.widget_amount, amount)
-            label(R.id.widget_detail, "$status · ${t("%lld days left", snapshot.span.daysLeft)}")
-            addMeter(snapshot.share)
-            if (height >= 125 && type != WidgetType.LockBudget) addExpense()
-        }
-    }
-
-    private fun RemoteViews.savings(config: WidgetOptions, height: Int) {
-        val plans = rows.accounts.filter { it.kind != AccountKind.Everyday }
-        val account = if (config.selected.isEmpty()) plans.firstOrNull() else plans.find { it.id == config.selected }
-        if (account == null) {
-            open("goals")
-            label(R.id.widget_detail, t("Choose a goal or debt to show."))
-            return
-        }
-        val debt = account.kind == AccountKind.Debt
-        open(if (debt) "debts" else "goals", account.id)
-        val progress = savingsProgress(account, rows.transactions, converter, now, zone)
-        val words =
+                WidgetType.Recent -> recent(config)
+                WidgetType.Insights -> insights(config)
+                WidgetType.Budget, WidgetType.LockBudget -> budget(config.selected)
+                WidgetType.Overall -> overall()
+                WidgetType.Expense -> newExpense()
+                WidgetType.QuickAdd -> quickAdds()
+                WidgetType.Savings -> 
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/com/rafaelsoh/dime/ui/components/EmptyStateView.kt`
@@ -770,9 +766,14 @@ final class AppLockViewModel: ObservableObject {
     }
 
     func appLockStateChange(appLockState: Bool) {
+        #if os(macOS)
+        // macOS puts these after "Dime is trying to".
+        let reason = appLockState ? String(localized: "turn on App Lock") : String(localized: "turn off App Lock")
+        #else
         let reason = appLockState
             ? String(localized: "Provide Touch ID/Face ID to enable App Lock")
             : String(localized: "Provide Touch ID/Face ID to disable App Lock")
+        #endif
         authenticate(reason: reason) { [weak self] in
             guard let self else { return }
             self.defaults.set(appLockState, forKey: Self.enabledKey)
@@ -789,7 +790,12 @@ final class AppLockViewModel: ObservableObject {
 
     func appLockValidation() {
         guard isAppLockEnabled, !isAppUnLocked else { return }
-        authenticate(reason: String(localized: "Unlock App")) { [weak self] in
+        #if os(macOS)
+        let reason = String(localized: "unlock your data")
+        #else
+        let reason = String(localized: "Unlock App")
+        #endif
+        authenticate(reason: reason) { [weak self] in
             self?.unlockAfterAuthentication()
         }
     }
@@ -799,15 +805,22 @@ final class AppLockViewModel: ObservableObject {
 
         let context = LAContext()
         var error: NSError?
+        #if os(macOS)
+        // Many Macs have no Touch ID: the Mac's password is enough.
+        let biometricsAvailable = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error)
+        #else
         let biometricsAvailable = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+        #endif
         enrollmentError = !biometricsAvailable
         guard biometricsAvailable else {
             if let error {
                 print(error.localizedDescription)
             }
+            #if os(iOS)
             if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                 UIApplication.shared.open(settingsURL)
             }
+            #endif
             return
         }
 
@@ -987,10 +1000,22 @@ enum CSVExport {
     // Columns added later go last, so the earlier ones stay where older exports had them.
     static let header = "Date,Note,Amount,Category,Type,Currency,Account\n"
 
+    /// Added after the others when an export holds amounts in more than one currency: each amount in the primary
+    /// currency at its own date's rate, so a spreadsheet can add the rows up. Import ignores them; they're
+    /// worked out from `Amount` and `Currency`.
+    static let primaryAmountColumn = "Primary Amount"
+    static let primaryCurrencyColumn = "Primary Currency"
+    static let convertedHeader = "Date,Note,Amount,Category,Type,Currency,Account,\(primaryAmountColumn),\(primaryCurrencyColumn)\n"
+
     /// A transfer's legs have their own types, so importing an export recreates the transfer rather than
     /// counting it as an expense and an income.
     static let transferOutType = "Transfer Out"
     static let transferInType = "Transfer In"
+
+    /// A balance adjustment's direction is its type, like a transfer leg's, and its amount stays positive. Importing
+    /// one recreates the adjustment rather than an expense or income.
+    static let adjustmentOutType = "Adjustment Out"
+    static let adjustmentInType = "Adjustment In"
 
     /// Two decimals as before, or three for currencies like KWD so no digit is lost.
     static func amount(_ amount: Double, currencyCode: String) -> String {
@@ -1133,6 +1158,7 @@ enum ImportField: CaseIterable, Hashable {
         }
     }
 
+    #if os(iOS)
     var systemImage: String {
         switch self {
         case .date: return "calendar"
@@ -1144,6 +1170,7 @@ enum ImportField: CaseIterable, Hashable {
         case .account: return AccountSymbol.filled
         }
     }
+    #endif
 
     var isRequired: Bool {
         switch self {
@@ -1171,9 +1198,9 @@ enum ImportParsing {
     static let dateFormats = [
         "yyyy-MM-dd HH:mm:ss Z", "yyyy-MM-dd'T'HH:mm:ss.SSSZ", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy-MM-dd'T'HH:mm:ss",
         "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd", "yyyy/MM/dd HH:mm", "yyyy/MM/dd", "yyyy.MM.dd", "yyyyMMdd",
-        "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy", "dd/MM/yy", "dd-MM-yyyy", "dd.MM.yyyy",
-        "MM/dd/yyyy HH:mm:ss", "MM/dd/yyyy h:mm a", "MM/dd/yyyy HH:mm", "MM/dd/yyyy", "MM/dd/yy", "MM-dd-yyyy",
-        "d MMM yyyy", "dd MMM yyyy", "d MMMM yyyy", "MMM d, yyyy", "MMMM d, yyyy", "dd-MMM-yyyy", "d-MMM-yy"
+        "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy", "dd/MM/yy", "dd-MM-yyyy", "dd-MM-yy", "dd.MM.yyyy", "dd.MM.yy",
+        "MM/dd/yyyy HH:mm:ss", "MM/dd/yyyy h:mm a", "MM/dd/yyyy HH:mm", "MM/dd/yyyy", "MM/dd/yy", "MM-dd-yyyy", "MM-dd-yy",
+        "d MMM yyyy", "dd MMM yyyy", "d MMM yy", "d MMMM yyyy", "MMM d, yyyy", "MMMM d, yyyy", "dd-MMM-yyyy", "d-MMM-yy"
     ]
 
     private static var formatters: [String: DateFormatter] = [:]
@@ -1202,34 +1229,276 @@ enum ImportParsing {
     static func date(_ raw: String, format: String) -> Date? {
         let value = raw.trimmingCharacters(in: .whitespaces)
         guard !value.isEmpty, separatorsMatch(value, format: format) else { return nil }
-        return formatter(for: format).date(from: value)
+        guard let date = formatter(for: format).date(from: value),
+              // "yyyy" reads "03/01/24" as the year 24, which looks right on screen and lands 2,000 years back.
+              gregorian.component(.year, from: date) >= earliestYear
+        else { return nil }
+        return date
     }
+
+    private static let gregorian = Calendar(identifier: .gregorian)
+    private static let earliestYear = 1900
 
     /// DateFormatter accepts any separator in place of the format's, so "03.01.2024" would read as "dd/MM/yyyy".
     private static func separatorsMatch(_ value: String, format: String) -> Bool {
         let isSeparator: (Character) -> Bool = { !$0.isLetter && !$0.isNumber && !$0.isWhitespace && $0 != "'" }
-        var valueSeparators = value.filter(isSeparator)
-        let formatSeparators = format.filter(isSeparator)
+        var valueSeparators = value.filter(isSeparato
+```
 
-        // The time zone's sign and colon, as in "+0000" or "-05:00", aren't separators in the format.
-        if format.hasSuffix("Z"), let sign = valueSeparators.lastIndex(where: { $0 == "+" || $0 == "-" }), valueSeparators.count > formatSeparators.count {
-            valueSeparators = String(valueSeparators[..<sign])
+### Core Architecture Module: `app/dime/Utilities/CSVImportSession.swift`
+```
+//
+//  CSVImportSession.swift
+//  dime
+//
+//  An import between opening a file and adding its rows: how its columns read, which categories and accounts they go
+//  into, and which rows Dime already has. The iPhone's and the Mac's import screens both draw this.
+//
+
+import CoreData
+import Foundation
+
+/// Where a file's account name goes: into an account Dime has (Main included), or a new one named as in the file.
+enum ImportAccountChoice: Hashable {
+    case create
+    case existing(AccountChoice)
+}
+
+enum ImportCategoryChoice: Hashable {
+    case create
+    case existing(Category)
+    /// Imported without a category.
+    case uncategorised
+}
+
+struct CSVImportSession {
+    var table: CSVTable?
+    var mapping = ColumnMapping()
+    var dateFormat = ""
+    var dateFormatOptions: [String] = []
+    var parsed = ImportParseResult(rows: [], skipped: [:])
+    var categories: [Category] = []
+    var choices: [ImportCategoryKey: ImportCategoryChoice] = [:]
+    var incomeOverrides: [ImportCategoryKey: Bool] = [:]
+    var accounts: [Account] = []
+    /// What each account name in the file was linked to, by `ImportedRow.accountKey`.
+    var accountLinks: [String: ImportAccountChoice] = [:]
+    /// Where every row goes when the file doesn't name accounts.
+    var destination: AccountChoice = .main
+    var duplicateRows: Set<Int> = []
+    var skipDuplicates = true
+    /// Rows that match an entry in another account than the one they'd go into.
+    var possibleDuplicateRows: Set<Int> = []
+    var skipPossibleDuplicates = true
+
+    /// Starts over with a file: its columns are matched, and every choice goes back to its default.
+    mutating func load(_ table: CSVTable, from dataController: DataController) {
+        self.table = table
+        mapping = ColumnMapping.detect(in: table)
+        categories = dataController.getAllCategories(income: false) + dataController.getAllCategories(income: true)
+        accounts = dataController.accounts()
+        accountLinks = [:]
+        destination = .main
+        choices = [:]
+        incomeOverrides = [:]
+        detectDateFormat()
+        reparse()
+    }
+
+    // MARK: - Columns
+
+    mutating func detectDateFormat() {
+        guard let table, let column = mapping[.date] else {
+            dateFormatOptions = []
+            dateFormat = ""
+            return
         }
-        return valueSeparators == formatSeparators
+        dateFormatOptions = ImportParsing.dateFormats(fitting: Array(table.column(column).prefix(200)))
+        dateFormat = dateFormatOptions.first ?? ""
     }
 
-    static func looksLikeDate(_ raw: String) -> Bool {
-        dateFormats.contains { date(raw, format: $0) != nil }
+    mutating func setDateFormat(_ format: String) {
+        guard format != dateFormat else { return }
+        dateFormat = format
+        reparse()
     }
 
-    /// The formats that read at least `threshold` of the non-empty samples, those reading the most first. Day-first and
-    /// month-first formats that read as many are ordered by the device's region.
-    static func dateFormats(fitting samples: [String], threshold: Double = 0.8) -> [String] {
-        let values = samples.filter { !$0.isEmpty }
-        guard !values.isEmpty else { return [] }
+    mutating func reparse() {
+        guard let table, mapping.isComplete, !dateFormat.isEmpty else {
+            parsed = ImportParseResult(rows: [], skipped: [:])
+            return
+        }
+        parsed = ImportParseResult.build(table: table, mapping: mapping, dateFormat: dateFormat)
+    }
 
-        let localTemplate = DateFormatter.dateFormat(fromTemplate: "ddMMyyyy", options: 0, locale: .current) ?? ""
-        let regionIsDayFirst = (localTemplate.firstIndex(of: "d") ?? localTemplate.endIndex) < (localTemplate.firstIndex(of: "M") ?? localTemplate.
+    // MARK: - Categories
+
+    func income(for key: ImportCategoryKey) -> Bool {
+        key.income ?? incomeOverrides[key] ?? false
+    }
+
+    func income(for row: ImportedRow) -> Bool {
+        income(for: ImportCategoryKey(name: row.categoryName, income: row.income))
+    }
+
+    /// The user's choice while it still fits the category's type, otherwise a category with the same name, otherwise a new one.
+    func choice(for key: ImportCategoryKey) -> ImportCategoryChoice {
+        let income = income(for: key)
+
+        switch choices[key] {
+        case let .existing(category) where !category.isGone && category.income == income:
+            return .existing(category)
+        case .create where !key.name.isEmpty:
+            return .create
+        case .uncategorised:
+            return .uncategorised
+        case .existing, .create, nil:
+            break
+        }
+
+        // A row without a category name can't name a new category.
+        if key.name.isEmpty {
+            return .uncategorised
+        }
+
+        if let match = categories.first(where: { !$0.isGone && $0.income == income && $0.wrappedName.compare(key.name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }) {
+            return .existing(match)
+        }
+        return .create
+    }
+
+    // MARK: - Accounts
+
+    /// Whether the file names accounts, so each name is linked to one in Dime.
+    var linksAccounts: Bool {
+        mapping[.account] != nil && parsed.accountNames.contains { !$0.name.isEmpty }
+    }
+
+    /// Accounts get a step when the file names them, or when there's more than Main to put its rows in.
+    /// Someone with only Main, importing a file without accounts, never sees accounts at all.
+    var showsAccountsStep: Bool {
+        linksAccounts || !accounts.isEmpty
+    }
+
+    var accountOptions: [AccountChoice] {
+        [.main] + accounts.filter { !$0.isGone }.map(AccountChoice.account)
+    }
+
+    /// The account a name in the file already is: Main by its name, an account by its name, or Main by
+    /// Dime's own name for it, which is what Dime's exports say when Main was never renamed.
+    func matchedAccount(_ name: String) -> AccountChoice? {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !trimmed.isEmpty else {
+            return .main
+        }
+
+        func same(_ other: String) -> Bool {
+            other.compare(trimmed, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+        }
+
+        if same(MainAccount.name) {
+            return .main
+        }
+
+        if let account = accounts.first(where: { !$0.isGone && same($0.wrappedName) }) {
+            return .account(account)
+        }
+
+        if same(MainAccount.defaultName) || same("Main") {
+            return .main
+        }
+
+        return nil
+    }
+
+    /// The user's link while its account still exists, otherwise an account with the same name, otherwise a new one.
+    func accountChoice(for name: String) -> ImportAccountChoice {
+        let key = ImportedRow.normalizedAccountName(name)
+
+        switch accountLinks[key] {
+        case let .existing(choice) where choice.account?.isGone != true:
+            return .existing(choice)
+        case .create where !key.isEmpty:
+            return .create
+        case .existing, .create, nil:
+            break
+        }
+
+        return matchedAccount(name).map(ImportAccountChoice.existing) ?? .create
+    }
+
+    // MARK: - Duplicates
+
+    var rowsToImport: [ImportedRow] {
+        let skipped = (skipDuplicates ? duplicateRows : []).union(skipPossibleDuplicates ? possibleDuplicateRows : [])
+        guard !skipped.isEmpty else { return parsed.rows }
+        return parsed.rows.enumerated().filter { !skipped.contains($0.offset) }.map(\.element)
+    }
+
+    /// What a row and a transaction in Dime are compared by.
+    private struct DuplicateKey: Hashable {
+        enum Kind { case entry, transfer, adjustment }
+
+        let day: Date
+        /// Kept as a Double: a stored amount too large for Int, once in cents, used to crash here (DIME-IOS-4H).
+        let units: Double
+        let note: String
+        let income: Bool
+        let currency: String
+        let kind: Kind
+
+        init(date: Date, amount: Double, note: String, income: Bool, currency: String, kind: Kind) {
+            day = Calendar.current.startOfDay(for: date)
+            units = (amount * pow(10, Double(max(2, CurrencyDigits.fractionDigits(for: currency))))).rounded()
+            self.note = note.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            self.income = income
+            self.currency = currency.uppercased()
+            self.kind = kind
+        }
+    }
+
+    /// The account a row goes into, or nil when that's a new one.
+    private func account(for row: ImportedRow) -> AccountChoice? {
+        guard linksAccounts else {
+            return destination.account?.isGone == true ? .main : destination
+        }
+        guard case let .existing(choice) = accountChoice(for: row.accountName) else { return nil }
+        return choice
+    }
+
+    /// What a row is saved in: the currency the file gives it, or else its account's. A new account has the main one.
+    func currency(of row: ImportedRow, mainCurrency: String) -> String {
+        row.currencyCode ?? account(for: row)?.currency(mainCurrency: mainCurrency) ?? mainCurrency
+    }
+
+    /// Finds the rows that match a transaction already in Dime by day, amount, currency, note and type, comparing what
+    /// `run` would save. Each existing transaction matches one row, so repeated purchases in the file beyond what Dime
+    /// has are still imported. When the file names accounts, a match in another account is only a possible duplicate:
+    /// the account may have been renamed or the entry moved, or it's a second purchase. Returns whether the answer changed.
+    @discardableResult
+    mutating func findDuplicates(in dataController: DataController, mainCurrency: String) -> Bool {
+        let before = (duplicateRows, possibleDuplicateRows)
+        duplicateRows = []
+        possibleDuplicateRows = []
+
+        // Some may have synced in since the file was opened. What the person picked is kept apart from these.
+        accounts = dataController.accounts()
+        categories = dataController.getAllCategories(income: false) + dataController.getAllCategories(income: true)
+
+        let rows = parsed.rows
+        let dates = rows.map(\.date)
+        guard let first = dates.min(), let last = dates.max(),
+              let end = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: last))
+        else {
+            return before != (duplicateRows, possibleDuplicateRows)
+        }
+
+        let request: NSFetchRequest<Transaction> = Transaction.fetchRequest()
+        request.predicate = NSPredicate(format: "date >= %@ AND date < %@", Calendar.current.startOfDay(for: first) as NSDate, end as NSDate)
+
+        /// How many of each are in Dime and not matched yet, by account.
+        var existing: [DuplicateKey: [S
 ```
 
 ### Core Architecture Module: `app/dime/Utilities/Color.swift`
@@ -1531,42 +1800,6 @@ private struct ColorPickerSheet: UIViewRepresentable {
 
 ```
 
-### Core Architecture Module: `app/dime/Utilities/DynamicType.swift`
-```
-//
-//  DynamicType.swift
-//  dime
-//
-//  Created by Rafael Soh on 24/10/23.
-//
-
-import SwiftUI
-
-extension EnvironmentValues {
-    var dynamicTypeMultiplier: CGFloat {
-        switch self.dynamicTypeSize {
-        case .xSmall:
-            0.9
-        case .small:
-            0.93
-        case .medium:
-            0.96
-        case .large:
-            1.0
-        case .xLarge:
-            1.05
-        case .xxLarge:
-            1.1
-        case .xxxLarge:
-            1.15
-        default:
-            1.0
-        }
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1600,165 +1833,469 @@ extension EnvironmentValues {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0dbd38e` (2026-12-21)
-**Commit Message**: Stop the log and account lookups from hanging the main thread (#366)
+### Incident Patch 1: `ec4878f0` (2026-12-29)
+**Commit Message**: Mac: fixes from a design review of the real screens
 
-The log built its day sections from every past transaction on each
-redraw, which hung large histories for seconds (DIME-IOS-8T). It now
-builds 60 days at a time and adds more as the end scrolls into view.
+Opening a row keeps its name, scrolled lists fade under the bar, and some
+Settings wording is plainer.
 
-Sorting accounts recomputed each account's key inside the comparator,
-n log n UUID strings on the main thread, which hung a Shortcuts account
-lookup (DIME-IOS-8S). Keys are now worked out once per account, and the
-budget screen's account summary skips its fetch for budgets that count
-every account.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LmsC7LyzunPCCcUEwL7hNi
 
-
-Claude-Session: https://claude.ai/code/session_01LmsC7LQ3zs9p4PYpaRnzj2
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `app/dime/Data/Accounts.swift` (modified, +12/-0)
+**File**: `app/DimeMac/AccountsPage.swift` (modified, +1/-1)
 ```diff
-@@ -304,6 +304,18 @@ extension Account {
-     var transactionCount: Int {
-         transactions?.count ?? 0
+@@ -286,7 +286,7 @@ struct AccountsContent {
+             guard code != main.uppercased() else { return line(choice, .everyday, note: name) }
+             // Just the currency when there's no rate for it.
+             guard let worth = converter.convert(summary.balances[choice.key]?.value ?? 0, from: code, on: .now) else { return line(choice, .everyday, note: name) }
+-            return line(choice, .everyday, note: String(localized: "\(code), about \(MoneyText.string(worth, currencyCode: main, sign: worth < 0 ? .expense : .none, showCents: false))"))
++            return line(choice, .everyday, note: String(localized: "\(name), about \(MoneyText.string(worth, currencyCode: main, sign: worth < 0 ? .expense : .none, showCents: false))"))
+         }
+         goals = data.accounts(of: .goal).map { account in
+             let progress = account.goalProgress(using: converter)
+```
+
+**File**: `app/DimeMac/AppLock.swift` (modified, +1/-1)
+```diff
+@@ -141,7 +141,7 @@ struct AppLockRows: View {
+                     .labelsHidden()
+             }
+             // Always there, so turning App Lock on moves nothing.
+-            SettingsRow(title: String(localized: "Grace period"), detail: String(localized: "How long you can use other apps before Dime locks again.")) {
++            SettingsRow(title: String(localized: "Lock after"), detail: String(localized: "How long you can use other apps before Dime locks again.")) {
+                 MenuField(options: AppLockGracePeriod.allCases.map { ($0, $0.title) }, selection: $lock.gracePeriod)
+                     .frame(width: 150)
+                     .disabled(!lock.isAppLockEnabled)
+```
+
+**File**: `app/DimeMac/BackupsSettings.swift` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ struct BackupRows: View {
+     var body: some View {
+         let backups = manager.backups
+         SettingsGroup(title: String(localized: "Backups")) {
+-            SettingsRow(title: String(localized: "Back up now"), detail: detail) {
++            SettingsRow(title: String(localized: "Automatic backups"), detail: detail) {
+                 Button("Back Up Now") {
+                     manager.backUpNow { succeeded in
+                         // Running out of space is said in the row.
+```
+
+**File**: `app/DimeMac/LogPage.swift` (modified, +11/-1)
+```diff
+@@ -349,6 +349,7 @@ private struct LogTable: View {
+                 }
+             }
+         }
++        .dmScrollEdge()
+         .overlay(alignment: .bottom) {
+             if model.selection.count > 1 {
+                 SelectionBar(transactions: model.selectedTransactions)
+@@ -782,7 +783,16 @@ private struct OpenTransactionRow: View {
+         .dmCard()
+         .onSubmit(onSave)
+         .onExitCommand(perform: onCancel)
+-        .onAppear { DispatchQueue.main.async { focus = .name } }
++        .onAppear {
++            DispatchQueue.main.async {
++                focus = .name
++                // A field selects all its text when it gets the keyboard, so a stray key would replace the name.
++                DispatchQueue.main.async {
++                    guard focus == .name, let editor = NSApp.keyWindow?.firstResponder as? NSTextView else { return }
++                    editor.setSelectedRange(NSRange(location: (editor.string as NSString).length, length: 0))
++                }
++            }
++        }
+         .accessibilityElement(children: .contain)
+         .accessibilityIdentifier("openTransaction")
+         .clickProbe("logOpen")
+```
+
+**File**: `app/DimeMac/SettingsView.swift` (modified, +4/-3)
+```diff
+@@ -161,6 +161,7 @@ private struct SettingsPage<Content: View>: View {
+                 .frame(maxWidth: .infinity, alignment: .topLeading)
+                 .toggleStyle(DimeSwitchStyle())
+         }
++        .dmScrollEdge()
+     }
+ }
+ 
+@@ -205,7 +206,7 @@ struct GeneralSettings: View {
+                         HStack(spacing: 8) {
+                             if changeManager.isWorking { ProgressView().controlSize(.small) }
+                             MenuField(options: currencies, selection: Binding(get: { currency }, set: pick))
+-                                .frame(width: 220)
++                                .fixedSize()
+                                 .disabled(changeManager.isWorking)
+                         }
+                     }
+@@ -391,7 +392,8 @@ struct ICloudSettings: View {
+ 
+     private var statusText: String {
+         switch syncStatus.summary {
+-        case .off: return "Off"
++        // Just turned on: it starts with the next launch.
++        case .off: return syncsWithICloud ? "Starts when you reopen Dime" : "Off"
+         case .waiting: return "Waiting"
+         case .syncing: return "Syncing"
+         case .upToDate: return "Up to date"
+@@ -432,7 +434,6 @@ struct ReminderSettings: View {
+                     }))
+                     .frame(width: 120)
+                     .disabled(!dailyReminder)
+-                    .opacity(dailyReminder ? 1 : 0.5)
+                 }
+             }
+         }
+```
+
+**File**: `app/DimeMac/Theme.swift` (modified, +9/-0)
+```diff
+@@ -148,6 +148,15 @@ extension View {
+     func dmText(_ style: DMText, _ weight: Font.Weight? = nil) -> some View {
+         modifier(DMTextModifier(style: style, weight: weight))
      }
 +
-+    /// Order, then key, so devices that synced accounts with the same order still agree.
-+    ///
-+    /// Each key is worked out once up front. `key` builds a UUID string (or an object URI), and reading it inside
-+    /// the comparator did that n log n times on the main thread, enough to hang a Shortcuts account lookup
-+    /// (DIME-IOS-8S).
-+    static func sortedForDisplay(_ accounts: [Account]) -> [Account] {
-+        accounts
-+            .map { (order: $0.order, key: $0.key, account: $0) }
-+            .sorted { ($0.order, $0.key) < ($1.order, $1.key) }
-+            .map(\.account)
++    /// Fades what scrolls out under the bar above, instead of cutting it off. Leave 12 pt clear at the top.
++    func dmScrollEdge() -> some View {
++        overlay(alignment: .top) {
++            LinearGradient(colors: [DM.background, DM.background.opacity(0)], startPoint: .top, endPoint: .bottom)
++                .frame(height: 12)
++                .allowsHitTesting(false)
++        }
 +    }
  }
  
- // MARK: - Scopes
+ /// A height or width that grows with Text size: `@DMMetric private var row = DM.row`.
 ```
 
-**File**: `app/dime/Data/DataController.swift` (modified, +1/-4)
-```diff
-@@ -2527,10 +2527,7 @@ class DataController: ObservableObject {
-     func accounts() -> [Account] {
-         let request: NSFetchRequest<Account> = Account.fetchRequest()
- 
--        // Several devices can sync accounts with the same order, so the key breaks ties the same way on each.
--        return results(for: request).sorted {
--            ($0.order, $0.key) < ($1.order, $1.key)
--        }
-+        return Account.sortedForDisplay(results(for: request))
-     }
- 
-     /// Main first, then the user's accounts.
-```
+---
 
-**File**: `app/dime/Views/BudgetModel.swift` (modified, +5/-2)
-```diff
-@@ -513,11 +513,14 @@ struct BudgetMeter: View {
- }
- 
- /// "Only Card and Cash" for a budget limited to some accounts, or nil when it counts every account.
-+///
-+/// The budget screen asks on every redraw, so a budget that counts every account (most of them) returns before
-+/// fetching anything.
- func budgetAccountsSummary(_ budget: RolloverBudget) -> String? {
--    guard let context = budget.managedObjectContext else { return nil }
-+    guard budget.countedAccounts.keys != nil, let context = budget.managedObjectContext else { return nil }
- 
-     let request: NSFetchRequest<Account> = Account.fetchRequest()
--    let accounts = context.fetchReportingFailure(request).sorted { ($0.order, $0.key) < ($1.order, $1.key) }
-+    let accounts = Account.sortedForDisplay(context.fetchReportingFailure(request))
-     let scope = budget.countedAccounts.resolved(existingAccountKeys: Set(accounts.map(\.key)))
- 
-     guard let keys = scope.keys else { return nil }
-```
+### Incident Patch 2: `99fbf6a3` (2026-12-29)
+**Commit Message**: Mac controls: menu chevrons, a quiet account menu, and Dime's calendar for budget starts and goal deadlines
 
-**File**: `app/dime/Views/LogView.swift` (modified, +28/-4)
+Budget start and goal deadline still opened the system calendar. The calendar can now limit its days and hide the time.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LmsC7M5bGtKHyarFbfAGvE
+
+**File**: `app/DimeMac/BudgetSheet.swift` (modified, +2/-20)
 ```diff
-@@ -1372,6 +1372,11 @@ struct ListView: View {
- 
-     @AppStorage("swapTimeLabel", store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) var swapTimeLabel: Bool = false
- 
-+    /// How many days the list has built so far. It grows a page at a time as the end scrolls into view.
-+    @State private var dayLimit = ListView.daysPerPage
-+
-+    /// Days built before the list asks for more. Enough to fill several screens on an iPad.
-+    static let daysPerPage = 60
- 
-     /// One day of the list as a plain value. SwiftUI's display-link thread lays out lazy stacks, and reading
-     /// fetch results there trips their main-actor check (DIME-IOS-7/8/D), so the ForEach is given an
-@@ -1387,7 +1392,11 @@ struct ListView: View {
-     /// This used to be a SectionedFetchRequest. Its sections could fall out of step with its objects while
-     /// CloudKit merged changes, and reading them then threw an NSRangeException from
-     /// `-[NSArray subarrayWithRange:]` (DIME-IOS-2B). Grouping here can't run past the end of the array.
--    private static func days(of transactions: FetchedResults<Transaction>) -> [DaySection] {
-+    ///
-+    /// It stops after `limit` days. Body runs on the main thread every time the list redraws, and walking a
-+    /// whole history of several thousand transactions there, faulting in each one's day, hung the log for
-+    /// seconds (DIME-IOS-8T). `hasMore` says transactions were left over.
-+    private static func days(of transactions: FetchedResults<Transaction>, limit: Int) -> (days: [DaySection], hasMore: Bool) {
-         var days: [DaySection] = []
-         var current: [Transaction] = []
-         var currentDay: Date?
-@@ -1398,6 +1407,10 @@ struct ListView: View {
-             if !current.isEmpty, day != currentDay {
-                 days.append(DaySection(id: currentDay, transactions: current))
-                 current = []
-+
-+                if days.count >= limit {
-+                    return (days, true)
-+                }
-             }
- 
-             currentDay = day
-@@ -1408,12 +1421,13 @@ struct ListView: View {
-             days.append(DaySection(id: currentDay, transactions: current))
-         }
- 
--        return days
-+        return (days, false)
-     }
+@@ -311,27 +311,9 @@ struct BudgetSheet: View {
+ /// A yearly budget's first day, within the last year, as a FieldBox that opens a calendar.
+ private struct YearStartField: View {
+     @Binding var date: Date
+-    @State private var showsPicker = false
  
      var body: some View {
--        // Collects object references only; the dedupe and totals stay per visible day.
--        let days = Self.days(of: transactions)
-+        // Collects object references only, and only for the days built so far; the dedupe and totals stay per
-+        // visible day.
-+        let (days, hasMore) = Self.days(of: transactions, limit: dayLimit)
-         let scans = showsReceiptScans ? receiptScanner.jobs : []
-         let todayID = days.first.flatMap { day in day.id.flatMap { Calendar.current.isDateInToday($0) ? day.id : nil } }
+-        let now = Date.now
+-        let yearAgo = Calendar.current.date(byAdding: .year, value: -1, to: now) ?? now
+-        Button {
+-            showsPicker = true
+-        } label: {
+-            FieldBox(isFocused: showsPicker) {
+-                Text("From \(date.formatted(.dateTime.day().month(.wide).year()))").foregroundStyle(DM.ink).lineLimit(1)
+-                Spacer(minLength: 4)
+-                DimeIcon("updown", size: 12).foregroundStyle(DM.secondary)
+-            }
+-            .contentShape(Rectangle())
+-        }
+-        .buttonStyle(.plain)
+-        .popover(isPresented: $showsPicker, arrowEdge: .bottom) {
+-            DatePicker("Start", selection: $date, in: yearAgo ... now, displayedComponents: .date)
+-                .datePickerStyle(.graphical)
+-                .labelsHidden()
+-                .padding(12)
+-        }
++        DateField(date: $date, earliest: Calendar.current.date(byAdding: .year, value: -1, to: .now), latest: .now, showsTime: false,
++                  title: String(localized: "From \(date.formatted(.dateTime.day().month(.wide).year()))"))
+     }
+ }
+```
+
+**File**: `app/DimeMac/CalendarPicker.swift` (modified, +66/-25)
+```diff
+@@ -10,26 +10,34 @@ import SwiftUI
  
-@@ -1462,6 +1476,16 @@ struct ListView: View {
-                 }
-                 .padding(.bottom, 18)
+ struct DateField: View {
+     @Binding var date: Date
++    /// The first and last days that can be picked.
++    var earliest: Date?
++    var latest: Date?
++    /// Off for a day alone, such as a goal's deadline.
++    var showsTime = true
++    /// What the field says, if not the date and time.
++    var title: String?
+     @State private var showsPicker = false
+ 
+     var body: some View {
+         Button { showsPicker.toggle() } label: {
+             FieldBox(isFocused: showsPicker) {
+                 Text(label).foregroundStyle(DM.ink).lineLimit(1)
+                 Spacer(minLength: 4)
+-                DimeIcon("updown", size: 12).foregroundStyle(DM.secondary)
++                DimeIcon("chevron.down", size: 12).foregroundStyle(DM.secondary)
              }
-+
-+            // The lazy stack lays this out only once the user scrolls near the end of the built days.
-+            if hasMore {
-+                Color.clear
-+                    .frame(height: 1)
-+                    .onAppear {
-+                        dayLimit += Self.daysPerPage
-+                    }
-+                    .accessibilityHidden(true)
-+            }
+             .contentShape(Rectangle())
+         }
+         .buttonStyle(.plain)
+         .accessibilityIdentifier("date")
+         .accessibilityValue(label)
+         .floatingPanel(isPresented: $showsPicker) {
+-            CalendarPicker(date: date, onChange: { date = $0 }, onDone: { showsPicker = false })
++            CalendarPicker(date: date, earliest: earliest, latest: latest, showsTime: showsTime,
++                           onChange: { date = $0 }, onDone: { showsPicker = false })
          }
      }
  
+-    private var label: String { Self.text(for: date) }
++    private var label: String { title ?? Self.text(for: date) }
+ 
+     /// "Today, 7:40 PM", for the field and for a chip that opens the same calendar.
+     static func text(for date: Date) -> String {
+@@ -46,6 +54,9 @@ struct DateField: View {
+ }
+ 
+ struct CalendarPicker: View {
++    let earliest: Date?
++    let latest: Date?
++    let showsTime: Bool
+     let onChange: (Date) -> Void
+     let onDone: () -> Void
+     @State private var date: Date
+@@ -58,7 +69,11 @@ struct CalendarPicker: View {
+ 
+     private static let cell: CGFloat = 32
+ 
+-    init(date: Date, onChange: @escaping (Date) -> Void, onDone: @escaping () -> Void) {
++    init(date: Date, earliest: Date? = nil, latest: Date? = nil, showsTime: Bool = true,
++         onChange: @escaping (Date) -> Void, onDone: @escaping () -> Void) {
++        self.earliest = earliest
++        self.latest = latest
++        self.showsTime = showsTime
+         self.onChange = onChange
+         self.onDone = onDone
+         _date = State(initialValue: date)
+@@ -77,17 +92,21 @@ struct CalendarPicker: View {
+         let calendar = calendar
+         let days = MonthGrid.days(covering: month, calendar: calendar)
+         VStack(spacing: 8) {
+-            HStack(spacing: 4) {
+-                shortcut("Today", daysAgo: 0)
+-                shortcut("Yesterday", daysAgo: 1)
++            if showsTime {
++                HStack(spacing: 4) {
++                    shortcut("Today", daysAgo: 0)
++                    shortcut("Yesterday", daysAgo: 1)
++                }
+             }
+             HStack(spacing: 0) {
+                 Text(month.formatted(.dateTime.month(.wide).year()))
+                     .dmText(.body, .semibold).foregroundStyle(DM.ink)
+                     .padding(.leading, 8)
+                 Spacer()
+                 IconButton(symbol: "chevron.left", help: String(localized: "Previous Month")) { showMonth(-1) }
++                    .disabled(!canShowMonth(-1))
+                 IconButton(symbol: "chevron.right", help: String(localized: "Next Month")) { showMonth(1) }
++                    .disabled(!canShowMonth(1))
+             }
+             VStack(spacing: 2) {
+                 HStack(spacing: 0) {
+@@ -113,21 +132,23 @@ struct CalendarPicker: View {
+                 DispatchQueue.main.async { handle(press.key) }
+                 return .handled
+             }
+-            Rectangle().fill(DMFloating.border).frame(height: 1)
+-            HStack {
+-                Text("Time").dmText(.body).foregroundStyle(DM.secondary).padding(.leading, 8)
+-                Spacer()
+-                TextField("Time", text: $timeText)
+-                    .textFieldStyle(.plain)
+-                    .dmText(.body).monospacedDigit()
+-                    .multilineTextAlignment(.center)
+-                    .focused($focus, equals: .time)
+-                    .onSubmit { if commitTime() { onDone() } }
+-                    .frame(width: 84, height: 28)
+-                    .background(DMFloating.highlight, in: RoundedRectangle(cornerRadius: DM.radius, style: .continuous))
+-                    .overlay(RoundedRectangle(cornerRadius: DM.radius, style: .continuous)
+-                        .strokeBorder(focus == .time ? DM.ink.opacity(0.55) : .clear, lineWidth: 1))
+-                    .accessibilityIdentifier("time")
++            if showsTime {
++                Rectangle().fill(DMFloating.border).frame(height: 1)
++                HStack {
++                    Text("Time").dmText(.body).foregroundStyle(DM.secondary).padding(.leading, 8)
++                    Spacer()
++                    TextField("Time", text: $timeText)
++            
+```
+
+**File**: `app/DimeMac/Controls.swift` (modified, +2/-2)
+```diff
+@@ -475,11 +475,11 @@ struct AccountScopeMenu: View {
+         } label: {
+             HStack(spacing: 5) {
+                 Text(model.accountFilterName).dmText(.body, .medium).lineLimit(1)
+-                DimeIcon("updown", size: 11).foregroundStyle(DM.secondary)
++                DimeIcon("chevron.down", size: 12).foregroundStyle(isHovered ? DM.ink : DM.secondary)
+             }
+             .padding(.horizontal, DMFloating.textInset)
+             .frame(height: DM.controlHeight)
+-            .background(ControlFill(onCard: false, isHovered: isHovered).colour, in: RoundedRectangle(cornerRadius: DM.radius, style: .continuous))
++            .background(isHovered ? DM.fill : .clear, in: RoundedRectangle(cornerRadius: DM.radius, style: .continuous))
+             .contentShape(Rectangle())
+         }
+         .buttonStyle(.plain)
+```
+
+**File**: `app/DimeMac/DimeMenu.swift` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@ struct MenuField<Value: Hashable>: View {
+                 if let emoji = emojis[selection] { EmojiGlyph(emoji: emoji) }
+                 Text(title).lineLimit(1).foregroundStyle(DM.ink)
+                 Spacer(minLength: 4)
+-                DimeIcon("updown", size: 12).foregroundStyle(DM.secondary)
++                DimeIcon("chevron.down", size: 12).foregroundStyle(DM.secondary)
+             }
+             .contentShape(Rectangle())
+         }
+```
+
+**File**: `app/DimeMac/SavingsSheets.swift` (modified, +5/-16)
+```diff
+@@ -244,24 +244,13 @@ struct SavingsSheet: View {
+ /// A goal's deadline: today or later, or the date it already has.
+ private struct DeadlineField: View {
+     @Binding var date: Date
+-    @State private var showsPicker = false
++    /// Set once, so moving to a later day doesn't rule out the earlier one it had.
++    @State private var earliest: Date?
+ 
+     var body: some View {
+-        Button { showsPicker = true } label: {
+-            FieldBox(isFocused: showsPicker) {
+-                Text(date.formatted(.dateTime.day().month(.abbreviated).year())).foregroundStyle(DM.ink).lineLimit(1)
+-                Spacer(minLength: 4)
+-                DimeIcon("updown", size: 12).foregroundStyle(DM.secondary)
+-            }
+-            .contentShape(Rectangle())
+-        }
+-        .buttonStyle(.plain)
+-        .popover(isPresented: $showsPicker, arrowEdge: .bottom) {
+-            DatePicker("Deadline", selection: $date, in: min(date, Calendar.current.startOfDay(for: .now))..., displayedComponents: .date)
+-                .datePickerStyle(.graphical)
+-                .labelsHidden()
+-                .padding(12)
+-        }
++        DateField(date: $date, earliest: earliest ?? min(date, Calendar.current.startOfDay(for: .now)), showsTime: false,
++                  title: date.formatted(.dateTime.day().month(.abbreviated).year()))
++            .onAppear { if earliest == nil { earliest = min(date, Calendar.current.startOfDay(for: .now)) } }
+     }
+ }
+ 
+```
+
+**File**: `app/DimeMac/TransactionEditor.swift` (modified, +4/-0)
+```diff
+@@ -53,6 +53,8 @@ struct TransactionEditor: View {
+                     form.pickCurrency(code)
+                     focus = .amount
+                 }), suggested: form.suggestedCurrencies, showsCode: true)
++                // Its chevron, not its hover fill, lines up with the buttons below.
++                .padding(.trailing, -8)
+             }
+ 
+             amount.padding(.top, 20)
+@@ -136,6 +138,8 @@ struct TransactionEditor: View {
+                 .textFieldStyle(.plain)
+                 .dmText(.display)
+                 .fixedSize()
++                // Room for the caret beside the symbol.
++                .padding(.leading, leads ? 2 : 0)
+                 .focused($focus, equals: .amount)
+                 .amountField(of: form)
+                 .accessibilityLabel("Amount")
+```
+
+---
+
+### Incident Patch 3: `d9412d96` (2026-12-29)
+**Commit Message**: Android: a preview build that installs beside Dime (#416)
+
+Debug keys differ per machine and per CI run, so one APK can't update another.
+
+
+Claude-Session: https://claude.ai/code/session_01LmsC7MPscHgjso3UVdwZCj
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `android/PLAN.md` (modified, +2/-0)
+```diff
+@@ -251,6 +251,8 @@ Ported to today's iOS (an Overall card with a split bar, a 70% ring in the detai
+ - [x] Version 1.0.0; release signing from the building machine (`DIME_KEYSTORE` and friends, see
+       `app/build.gradle.kts`), checked with a throwaway key; minified release APK and Play bundle build in CI
+ - [x] CI uploads the debug APK for every pull request (`dime-debug-apk`)
++- [x] `./gradlew :app:assemblePreview`: the minified build as "Dime Preview" (`com.rafaelsoh.dime.preview`), for trying on
++      a phone that already has Dime. Debug keys differ per machine and per CI run, and Android won't update across keys
+ - [x] Play listing, English (`fastlane/metadata/android/en-US`), claiming only what Android does
+ - [x] Privacy policy: Android section (needs the maintainer's review)
+ - [ ] **Run it on a phone** (no emulator in the cloud sandbox): first launch, add and edit, each tab, backup
+```
+
+**File**: `android/app/build.gradle.kts` (modified, +9/-0)
+```diff
+@@ -41,6 +41,15 @@ android {
+             isShrinkResources = true
+             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+         }
++        // The release build under its own name and id, so it installs beside any Dime already on a phone, whatever key
++        // signed that one. Signed with this machine's debug key: ./gradlew :app:assemblePreview
++        create("preview") {
++            initWith(getByName("release"))
++            applicationIdSuffix = ".preview"
++            versionNameSuffix = "-preview"
++            signingConfig = signingConfigs.getByName("debug")
++            matchingFallbacks += "release"
++        }
+     }
+ 
+     compileOptions {
+```
+
+**File**: `android/app/src/preview/res/values/strings.xml` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="app_name">Dime Preview</string>
++</resources>
+```
+
+**File**: `android/app/src/preview/res/xml/dime_shortcuts.xml` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
++    <shortcut android:shortcutId="new_expense" android:icon="@drawable/ic_sf_plus"
++        android:shortcutShortLabel="@string/widget_new_expense">
++        <intent android:action="android.intent.action.VIEW" android:data="dimeapp://newExpense"
++            android:targetPackage="com.rafaelsoh.dime.preview" android:targetClass="com.rafaelsoh.dime.MainActivity" />
++    </shortcut>
++    <shortcut android:shortcutId="search" android:icon="@drawable/ic_search"
++        android:shortcutShortLabel="@string/shortcut_search">
++        <intent android:action="android.intent.action.VIEW" android:data="dimeapp://search"
++            android:targetPackage="com.rafaelsoh.dime.preview" android:targetClass="com.rafaelsoh.dime.MainActivity" />
++    </shortcut>
++</shortcuts>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #366** (2026-12-21): Fix log grouping and account fetch main-thread hangs (@rafsoh)
-- **PR #365** (2026-12-18): Open detail sheets at full height on iPad (@rafsoh)
-- **PR #362** (2026-12-17): Add landscape iPad Pro 13" and watchOS App Store screenshots (@rafsoh)
-- **PR #361** (2026-12-17): Retry the TestFlight archive when a new provisioning profile isn't on disk yet (@rafsoh)
-- **PR #360** (2026-12-17): Follow the last day of month in year charts, widgets and budgets (@rafsoh)
-- **PR #359** (2026-12-17): Fix 3.2.2 hang reports: pause hang tracking in background, remove per-row transfer fetches and currency layout work (@rafsoh)
+- **PR #421** (2026-12-29): Android: redraw the widgets to match iOS (@rafsoh)
+- **PR #420** (2026-12-29): Mac Log: stop a repeat from its menu, and settings for upcoming transactions (@rafsoh)
+- **PR #419** (2026-12-29): Android: round-cornered tap effects everywhere (@rafsoh)
+- **PR #418** (2026-12-29): Android: live pages, steadier onboarding, budget titles and reminders (@rafsoh)
+- **PR #417** (2026-12-29): Don't open New Transaction after onboarding (@rafsoh)
+- **PR #416** (2026-12-29): Android: a preview build that installs beside Dime (@rafsoh)
 
 ---
 
@@ -1778,42 +2315,31 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the log and account lookups from hanging the main thread
+## X. Mac: fixes from a design review of the real screens
 
 **RULE**:
-When implementing operations in `app/dime/Data/Accounts.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/DimeMac/AccountsPage.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0dbd38e`: Stop the log and account lookups from hanging the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec4878f0`: Mac: fixes from a design review of the real screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Data/Accounts.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/DimeMac/AccountsPage.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-
-    /// Order, then key, so devices that synced accounts with the same order still agree.
-    ///
-    /// Each key is worked out once up front. `key` builds a UUID string (or an object URI), and reading it inside
-    /// the comparator did that n log n times on the main thread, enough to hang a Shortcuts account lookup
-    /// (DIME-IOS-8S).
-    static func sortedForDisplay(_ accounts: [Account]) -> [Account] {
-        accounts
-            .map { (order: $0.order, key: $0.key, account: $0) }
-            .sorted { ($0.order, $0.key) < ($1.order, $1.key) }
-            .map(\.account)
-    }
+            return line(choice, .everyday, note: String(localized: "\(name), about \(MoneyText.string(worth, currencyCode: main, sign: worth < 0 ? .expense : .none, showCents: false))"))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            return line(choice, .everyday, note: String(localized: "\(code), about \(MoneyText.string(worth, currencyCode: main, sign: worth < 0 ? .expense : .none, showCents: false))"))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0dbd38e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec4878f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

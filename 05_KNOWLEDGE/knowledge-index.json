@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T20:07:48.780Z",
-  "total_verified_learnings": 9447,
+  "last_updated": "2026-12-29T20:25:55.486Z",
+  "total_verified_learnings": 9448,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42536,
+  "total_items": 42549,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "6f7fa1c9",
-      "content_hash": "4cf1eb50274c13842c8cda1c82363b949db47f68761bb7f4d31da17b589e2bc9",
+      "source_version": "2b74db6f",
+      "content_hash": "6117247c0a67c9c23627fa6530c0b0a20b906e1ac924c614351d9eb3e667c82e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:01:11.352Z"
+      "persisted_at": "2026-12-29T20:25:41.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -224993,8 +224993,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "6f7fa1c9",
-      "content_hash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
+      "source_version": "2b74db6f",
+      "content_hash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225702,6 +225702,11 @@
           "number": 16455,
           "title": "keep a substituted value in one argument",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16475,
+          "title": "don't crash when the --timeseries interval is too large",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225709,7 +225714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T17:01:09.661Z",
+      "verified_at": "2026-12-29T20:25:39.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267431,9 +267436,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "512e47603b0b213cefffc0c1625bee43b4f8836338cd58394e9c45db2ce2fb4b",
+      "content_hash": "791ea60fcdba01646cca048797895ba56cdbf227163747ee0651114e975f18a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:49:26.777Z"
+      "persisted_at": "2026-12-29T20:25:55.486Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -293688,8 +293693,8 @@
       "slug": "tanstack-query",
       "platform": "github",
       "source_url": "https://github.com/TanStack/query",
-      "source_version": "40991b16",
-      "content_hash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
+      "source_version": "341cab7e",
+      "content_hash": "d383762a2cee7556fa3167a7b82a06bdf0b57ecfc85c609975e3f311e704d827",
       "dossier_path": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "promoted_rules": [
@@ -293732,6 +293737,11 @@
           "number": 15313,
           "title": "add render method to query controllers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16485,
+          "title": "avoid false autofix failures on main",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293739,7 +293749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:15:26.139Z",
+      "verified_at": "2026-12-29T20:25:27.219Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293793,10 +293803,10 @@
       "relative_path": "08_VERIFICATION/tanstack-query-verification-protocol-empirical-defect-shield-for-tanstack-query.md",
       "title": "Verification Protocol: Empirical Defect Shield for TanStack/query",
       "repository": "TanStack/query",
-      "source_version": "40991b16",
-      "content_hash": "928a3c2f9151ab1b9a02bb1425694cefa206ea3574e8f7b2205e0244f080dfc1",
+      "source_version": "341cab7e",
+      "content_hash": "e2b4d5b8bef92626ea02d17aad0ee9a6f7d8e321dfa9bf9f4a82f68a07c3666f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:28.224Z"
+      "persisted_at": "2026-12-29T20:25:29.515Z"
     },
     "learn-github-gauthierpiarrette-highball": {
       "learning_id": "learn-github-gauthierpiarrette-highball",
@@ -293943,9 +293953,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tanstack-query-learnings",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "754d73d861c498e3c48b2c02ca4b0b781703c1735dc58c1aa970fb070614661e",
+      "content_hash": "a99d69f7043e7015d9458ecf1efe02ba95d8635fcea921864a178bef9261c560",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:47.071Z"
+      "persisted_at": "2026-12-29T20:25:48.803Z"
     },
     "learn-github-preactjs-preact": {
       "learning_id": "learn-github-preactjs-preact",
@@ -338556,8 +338566,8 @@
       "slug": "rafsoh-dimeapp",
       "platform": "github",
       "source_url": "https://github.com/rafsoh/dimeApp",
-      "source_version": "b0dbd38e",
-      "content_hash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
+      "source_version": "17596119",
+      "content_hash": "10018a08c03b4e9a77ddbe9470ea1666596a8a44f507947ac883b1eca4351eb0",
       "dossier_path": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "promoted_rules": [
@@ -338615,6 +338625,11 @@
           "number": 15500,
           "title": "Stop the log and account lookups from hanging the main thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16486,
+          "title": "fixes from a design review of the real screens",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -338622,7 +338637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T20:28:17.319Z",
+      "verified_at": "2026-12-29T20:25:30.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -338728,10 +338743,10 @@
       "relative_path": "08_VERIFICATION/rafsoh-dimeapp-verification-protocol-empirical-defect-shield-for-rafsoh-dimeapp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh/dimeApp",
       "repository": "rafsoh/dimeApp",
-      "source_version": "b0dbd38e",
-      "content_hash": "2dc3fe921b5f87c51c445b6e51ab4a936cf5eb3aabae8c33da1bd5d720d3d55f",
+      "source_version": "17596119",
+      "content_hash": "99c07b19588f3784150a574ca2d2061d04beadfe7fa57f60cea9fa1cc428b763",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:28:19.355Z"
+      "persisted_at": "2026-12-29T20:25:32.914Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -338753,9 +338768,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh-dimeapp-learnings",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fd2ab070e53e60a64e129dd2734630106cd0566ddb630bd3e3457d8f5be9841",
+      "content_hash": "c009c458649ecd8dbe8a504e7216bb02ba6636f22b523154c17eee4901a18886",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:28:32.710Z"
+      "persisted_at": "2026-12-29T20:25:52.419Z"
     },
     "learn-github-parcel-bundler-parcel": {
       "learning_id": "learn-github-parcel-bundler-parcel",
@@ -359076,10 +359091,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "repository": "rafsoh/dimeApp",
-      "source_version": "b0dbd38e",
-      "content_hash": "ce2fbacaaa9742db89e159d4502e0d9b87bef51d57fd9753443300d219355505",
+      "source_version": "17596119",
+      "content_hash": "0557c8d62f36317dd33ef046ad4848e003f9ad0a6410204ba3883963596578fc",
       "domain_letter": "F",
-      "persisted_at": "2026-12-22T20:28:18.934Z"
+      "persisted_at": "2026-12-29T20:25:32.414Z"
     },
     "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun": {
       "item_id": "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun",
@@ -359101,9 +359116,9 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad1bbe783907e0c51cbf5ebe85ccda5b88efd9ac4a4f540571afc308fa7a07a6",
+      "content_hash": "b975f309ca7e26227530d6eca4e72eed4fd6ffc3b3d41ced95520beb95c6251b",
       "domain_letter": "F",
-      "persisted_at": "2026-12-22T20:28:32.307Z"
+      "persisted_at": "2026-12-29T20:25:51.943Z"
     },
     "rule-10138": {
       "learning_id": "rule-10138",
@@ -404567,10 +404582,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-quality-verification-intelligence-dathere-qsv-core-invariants.md",
       "title": "Quality & Verification Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "32c380f3",
-      "content_hash": "99347791a8cd68b8f71432b06ff2716e308afe553395acae67c306ca960f8aee",
+      "source_version": "2b74db6f",
+      "content_hash": "15f50eb10aba5a902fbd5470042a6a86d52ac8a51ed518a24c3fef98ab83637a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:41:48.826Z"
+      "persisted_at": "2026-12-29T20:25:40.751Z"
     },
     "candidate_directive-deps-bump-qsv-stats-from-0-57-1-to-0-58-0": {
       "item_id": "candidate_directive-deps-bump-qsv-stats-from-0-57-1-to-0-58-0",
@@ -546439,9 +546454,9 @@
       "title": "Content & Information Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f2135eade4e970deb827e7abb42d31b599176c84e9662d7b79e548a90cc46bd",
+      "content_hash": "7c55ad69e7e9e312e78dc021134a8d16a02222936da808715a6a4dcd4fca5c89",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T06:19:27.470Z"
+      "persisted_at": "2026-12-29T20:25:55.024Z"
     },
     "rule-15019": {
       "learning_id": "rule-15019",
@@ -600056,6 +600071,183 @@
       "content_hash": "537eb9f8c4967aa0ff28d510d5a230889861523805b0532498cd1c240561dbfb",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T20:07:42.988Z"
+    },
+    "learn-huggingface-openbmb-minicpm-o-5_5": {
+      "learning_id": "learn-huggingface-openbmb-minicpm-o-5_5",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "openbmb/MiniCPM-o-5_5",
+      "repository": "openbmb/MiniCPM-o-5_5",
+      "slug": "hf-openbmb-minicpm-o-5_5",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "source_version": "hf-openbmb-minicpm-o-5_5",
+      "content_hash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
+      "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-o-5_5-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-o-5_5-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T20:25:18.410Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-o-5_5-research-knowledge-intelligence-openbmb-minicpm-o-5_5-c.md",
+      "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-o-5_5 Core Invariants",
+      "repository": "openbmb/MiniCPM-o-5_5",
+      "source_version": "hf-openbmb-minicpm-o-5_5",
+      "content_hash": "aa9d80c8007b139f3cb5a49734162550c09fe4e927bb0ef77cfc5e66644327e9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T20:25:19.587Z"
+    },
+    "rule-16485": {
+      "learning_id": "rule-16485",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16485,
+      "title": "avoid false autofix failures on main",
+      "source_url": "https://github.com/TanStack/query",
+      "source_version": "341cab7e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T20:25:27.219Z"
+    },
+    "candidate_directive-avoid-false-autofix-failures-on-main": {
+      "item_id": "candidate_directive-avoid-false-autofix-failures-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O469-avoid-false-autofix-failures-on-main.md",
+      "title": "avoid false autofix failures on main",
+      "repository": "TanStack/query",
+      "source_version": "341cab7e",
+      "content_hash": "6e90bd70d51c2b6ff0b0d59324f173e2aadaf32ce2eb8b60c9f722de67a55855",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:25:28.354Z"
+    },
+    "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tanstack-query-architecture-intelligence-tanstack-query-core-invariants.md",
+      "title": "Architecture Intelligence: TanStack/query Core Invariants",
+      "repository": "TanStack/query",
+      "source_version": "341cab7e",
+      "content_hash": "935fde80de126f37bc39068d33775d2170e19d24fff3d476736d36926666737f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:25:28.887Z"
+    },
+    "rule-16486": {
+      "learning_id": "rule-16486",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16486,
+      "title": "fixes from a design review of the real screens",
+      "source_url": "https://github.com/rafsoh/dimeApp",
+      "source_version": "17596119",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T20:25:30.641Z"
+    },
+    "candidate_directive-fixes-from-a-design-review-of-the-real-screens": {
+      "item_id": "candidate_directive-fixes-from-a-design-review-of-the-real-screens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O6WK-fixes-from-a-design-review-of-the-real-screens.md",
+      "title": "fixes from a design review of the real screens",
+      "repository": "rafsoh/dimeApp",
+      "source_version": "17596119",
+      "content_hash": "b461f5aba6e946a9493b2bc1bddeb0ab06aeb2d9da5d9f5ee52f25440cefdf09",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-29T20:25:31.894Z"
+    },
+    "rule-16475": {
+      "learning_id": "rule-16475",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16475,
+      "title": "don't crash when the --timeseries interval is too large",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "2b74db6f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T20:25:39.000Z"
+    },
+    "candidate_directive-don-t-crash-when-the-timeseries-interval-is-too-large": {
+      "item_id": "candidate_directive-don-t-crash-when-the-timeseries-interval-is-too-large",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODBY-don-t-crash-when-the-timeseries-interval-is-too-large.md",
+      "title": "don't crash when the --timeseries interval is too large",
+      "repository": "dathere/qsv",
+      "source_version": "2b74db6f",
+      "content_hash": "928ffc6cad6b25501a9aabb1c2b93242feca9ba1b0b6630da1b2c58d4bbee280",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T20:25:40.224Z"
+    },
+    "candidate_directive-ci-avoid-false-autofix-failures-on-main": {
+      "item_id": "candidate_directive-ci-avoid-false-autofix-failures-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OJ7G-ci-avoid-false-autofix-failures-on-main.md",
+      "title": "ci: avoid false autofix failures on main",
+      "repository": "tanstack-query-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f471a296e33e6b9e77aaeb4ba5192fe85a23ae1bb1a364ccd41075d616c3d36",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:25:47.838Z"
+    },
+    "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tanstack-query-learnings-architecture-intelligence-tanstack-query-learnings-core.md",
+      "title": "Architecture Intelligence: tanstack-query-learnings Core Invariants",
+      "repository": "tanstack-query-learnings",
+      "source_version": "HEAD",
+      "content_hash": "422775da9aecfe52c4ff30a7d676b31be39793452f3a4c2afe2d33efbc7a0fca",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:25:48.347Z"
+    },
+    "candidate_directive-mac-fixes-from-a-design-review-of-the-real-screens": {
+      "item_id": "candidate_directive-mac-fixes-from-a-design-review-of-the-real-screens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OLYD-mac-fixes-from-a-design-review-of-the-real-screens.md",
+      "title": "Mac: fixes from a design review of the real screens",
+      "repository": "rafsoh-dimeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d626380680e2d38f7eb8d1f45767dc3cdbeff908f27ef9426f4c86ba14055a8",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-29T20:25:51.398Z"
+    },
+    "candidate_directive-query-keep-security-policies-and-access-limits-on-table-history": {
+      "item_id": "candidate_directive-query-keep-security-policies-and-access-limits-on-table-history",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OOD1-query-keep-security-policies-and-access-limits-on-table-history.md",
+      "title": "query): keep security policies and access limits on table history",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c52b437a7fd0ee32f7e0f49b5fed53e4237c9af1b10f719a026516ecd03bbf6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T20:25:54.518Z"
     }
   },
   "ai-builder-brain": {

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "6f7fa1c9",
+    "sourceVersion": "2b74db6f",
     "license": "NOASSERTION",
-    "contentHash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
-    "lastHarvestedAt": "2026-12-29T17:01:10.174Z",
+    "contentHash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
+    "lastHarvestedAt": "2026-12-29T20:25:39.583Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "68213981",
+    "sourceVersion": "04c93ad8",
     "license": "Apache-2.0",
-    "contentHash": "b82001a23ac3617588ad069d33a1aa2e77b93f6aa3fa027580ccb355dc19f9c1",
-    "lastHarvestedAt": "2026-12-28T06:49:14.290Z",
+    "contentHash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
+    "lastHarvestedAt": "2026-12-29T20:25:39.399Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "b0dbd38e",
+    "sourceVersion": "17596119",
     "license": "GPL-3.0",
-    "contentHash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
-    "lastHarvestedAt": "2026-12-22T20:28:17.891Z",
+    "contentHash": "10018a08c03b4e9a77ddbe9470ea1666596a8a44f507947ac883b1eca4351eb0",
+    "lastHarvestedAt": "2026-12-29T20:25:31.292Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {
@@ -10053,10 +10053,10 @@
     "repository": "TanStack/query",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/query",
-    "sourceVersion": "40991b16",
+    "sourceVersion": "341cab7e",
     "license": "MIT",
-    "contentHash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
-    "lastHarvestedAt": "2026-12-21T18:15:26.676Z",
+    "contentHash": "d383762a2cee7556fa3167a7b82a06bdf0b57ecfc85c609975e3f311e704d827",
+    "lastHarvestedAt": "2026-12-29T20:25:27.773Z",
     "learningId": "learn-github-tanstack-query"
   },
   "apple-sample-food-truck": {
@@ -15748,5 +15748,15 @@
     "contentHash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
     "lastHarvestedAt": "2026-12-29T19:41:39.976Z",
     "learningId": "learn-github-thom-heinrich-piratecontextprotocol"
+  },
+  "hf-openbmb-minicpm-o-5_5": {
+    "repository": "openbmb/MiniCPM-o-5_5",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "sourceVersion": "hf-openbmb-minicpm-o-5_5",
+    "license": "Open-Source",
+    "contentHash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
+    "lastHarvestedAt": "2026-12-29T20:25:18.994Z",
+    "learningId": "learn-huggingface-openbmb-minicpm-o-5_5"
   }
 }

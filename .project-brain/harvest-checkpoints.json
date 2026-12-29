@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T20:07:35.823Z",
+  "last_updated": "2026-12-29T20:25:39.600Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3678,17 +3678,17 @@
     "dathere/qsv": {
       "repository": "dathere/qsv",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "PROMOTED",
-      "status": "FAILED_PERSISTENCE",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2da2e3f91bd2cbe081df25151475a7ee9ac6a6d1e2ec308d9f794c60de53b4fb",
-      "verified_at": null,
+      "content_hash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
+      "verified_at": "2026-12-29T20:25:39.598Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": false,
-      "last_updated": "2026-12-29T19:24:08.423Z"
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T20:25:39.598Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "b82001a23ac3617588ad069d33a1aa2e77b93f6aa3fa027580ccb355dc19f9c1",
-      "verified_at": "2026-12-28T06:49:14.303Z",
+      "content_hash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
+      "verified_at": "2026-12-29T20:25:39.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T06:49:14.303Z"
+      "last_updated": "2026-12-29T20:25:39.415Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -15081,14 +15081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rafsoh-dimeapp",
-      "content_hash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
-      "verified_at": "2026-12-22T20:28:17.904Z",
+      "content_hash": "10018a08c03b4e9a77ddbe9470ea1666596a8a44f507947ac883b1eca4351eb0",
+      "verified_at": "2026-12-29T20:25:31.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:28:17.904Z"
+      "last_updated": "2026-12-29T20:25:31.306Z"
     },
     "exyte/Chat": {
       "repository": "exyte/Chat",
@@ -15126,14 +15126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tanstack-query",
-      "content_hash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
-      "verified_at": "2026-12-21T18:15:26.686Z",
+      "content_hash": "d383762a2cee7556fa3167a7b82a06bdf0b57ecfc85c609975e3f311e704d827",
+      "verified_at": "2026-12-29T20:25:27.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:15:26.686Z"
+      "last_updated": "2026-12-29T20:25:27.787Z"
     },
     "apple/sample-food-truck": {
       "repository": "apple/sample-food-truck",
@@ -23834,6 +23834,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T19:41:39.990Z"
+    },
+    "openbmb/MiniCPM-o-5_5": {
+      "repository": "openbmb/MiniCPM-o-5_5",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-openbmb-minicpm-o-5_5",
+      "content_hash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
+      "verified_at": "2026-12-29T20:25:19.008Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T20:25:19.008Z"
     }
   },
   "repos": {

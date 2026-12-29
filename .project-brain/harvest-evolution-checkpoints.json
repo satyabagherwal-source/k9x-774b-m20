@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T20:07:49.145Z",
+  "last_updated": "2026-12-29T20:25:55.892Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T14:18:46.180Z",
@@ -1153,7 +1153,7 @@
       "staged_for_review": 1
     },
     "tanstack-query-learnings.md": {
-      "processed_at": "2026-12-21T18:15:43.674Z",
+      "processed_at": "2026-12-29T20:25:44.629Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2953,7 +2953,7 @@
       "staged_for_review": 0
     },
     "databendlabs-databend-learnings.md": {
-      "processed_at": "2026-12-28T06:49:24.831Z",
+      "processed_at": "2026-12-29T20:25:52.943Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3643,7 +3643,7 @@
       "staged_for_review": 1
     },
     "rafsoh-dimeapp-learnings.md": {
-      "processed_at": "2026-12-22T20:28:30.744Z",
+      "processed_at": "2026-12-29T20:25:49.305Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5498,7 +5498,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14667,
+  "total_dossiers_evaluated": 14670,
   "total_canonical_promoted": 1280,
-  "total_staged_for_review": 10878
+  "total_staged_for_review": 10881
 }

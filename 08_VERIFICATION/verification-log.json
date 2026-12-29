@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-IQSD",
-    "timestamp": "2026-12-27T02:34:11.869Z",
-    "repository": "midudev/preguntas-entrevista-react",
-    "learningId": "learn-github-midudev-preguntas-entrevista-react",
-    "contentHash": "9e4dffb2608cef2e238bc3156b670c0c10c51a9b2780ffc294869ec623c8c5d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-XMP5",
-    "timestamp": "2026-12-27T02:45:46.409Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "833eceeb07bc67f40e46f5870dac2fa25736f2fbe1fad91f337ee83334ee9ac9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-XN0K",
-    "timestamp": "2026-12-27T02:45:46.820Z",
-    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16",
-    "contentHash": "1fccaf890d39aae2948b4d71c467b7a7b6f02f7d546a20bcb551958c81c43e77",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-XYGK",
-    "timestamp": "2026-12-27T02:46:01.652Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-H6VR",
-    "timestamp": "2026-12-27T03:00:59.031Z",
-    "repository": "openai/whisper-large-v3",
-    "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "079742c9d4bceb9d9a355ea8e879f5cec4d274d028e439a1620dbcb42ff94bef",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-H8GO",
     "timestamp": "2026-12-27T03:01:01.080Z",
     "repository": "pimalaya/himalaya",
@@ -7490,6 +7415,81 @@
     "repository": "TanStack/router",
     "learningId": "learn-github-tanstack-router",
     "contentHash": "c6d55149cb4358737973d42034d20fff63dba70f5b41a7604c707efe9c42455d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-NWY3",
+    "timestamp": "2026-12-29T20:25:18.987Z",
+    "repository": "openbmb/MiniCPM-o-5_5",
+    "learningId": "learn-huggingface-openbmb-minicpm-o-5_5",
+    "contentHash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-O3PY",
+    "timestamp": "2026-12-29T20:25:27.766Z",
+    "repository": "TanStack/query",
+    "learningId": "learn-github-tanstack-query",
+    "contentHash": "d383762a2cee7556fa3167a7b82a06bdf0b57ecfc85c609975e3f311e704d827",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-O6FQ",
+    "timestamp": "2026-12-29T20:25:31.286Z",
+    "repository": "rafsoh/dimeApp",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "10018a08c03b4e9a77ddbe9470ea1666596a8a44f507947ac883b1eca4351eb0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-OCOW",
+    "timestamp": "2026-12-29T20:25:39.392Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-OCU0",
+    "timestamp": "2026-12-29T20:25:39.576Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

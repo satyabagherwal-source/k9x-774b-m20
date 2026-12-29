@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T20:07:40.885Z",
-    "lastVerified": "2026-12-29T20:07:40.885Z",
+    "lastChecked": "2026-12-29T20:25:44.243Z",
+    "lastVerified": "2026-12-29T20:25:44.243Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -157,22 +157,21 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T19:23:57.552Z",
-    "lastVerified": "2026-12-29T19:23:57.552Z",
+    "lastChecked": "2026-12-29T20:25:37.723Z",
+    "lastVerified": "2026-12-29T20:25:37.723Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
+    "contentHash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6f7fa1c9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2078,14 +2077,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T06:49:12.235Z",
-    "lastVerified": "2026-12-28T06:49:12.235Z",
+    "lastChecked": "2026-12-29T20:25:36.924Z",
+    "lastVerified": "2026-12-29T20:25:36.924Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "b82001a23ac3617588ad069d33a1aa2e77b93f6aa3fa027580ccb355dc19f9c1",
+    "contentHash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2283,12 +2282,12 @@
     "lastVerified": "2026-12-29T14:18:38.117Z"
   },
   "authelia-authelia": {
-    "name": "authelia/authelia",
+    "name": "authelia",
     "officialUrl": "https://github.com/authelia/authelia",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T11:29:19.621Z",
-    "lastVerified": "2026-12-29T11:29:19.621Z",
+    "lastChecked": "2026-12-29T20:25:27.417Z",
+    "lastVerified": "2026-12-29T20:25:27.417Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authelia-authelia",
@@ -2297,7 +2296,8 @@
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a5d5536d"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -3533,9 +3533,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-28T11:44:35.894Z",
+    "lastChecked": "2026-12-29T20:25:24.813Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-28T11:44:35.894Z"
+    "lastVerified": "2026-12-29T20:25:24.813Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -11171,5 +11171,56 @@
     "lastChecked": "2026-12-29T20:07:30.871Z",
     "revisionIdentifier": "7e58c7d7",
     "lastVerified": "2026-12-29T20:07:30.871Z"
+  },
+  "hf-openbmb-minicpm-o-5_5": {
+    "name": "openbmb/MiniCPM-o-5_5",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-29T20:25:17.561Z",
+    "lastVerified": "2026-12-29T20:25:17.561Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-o-5_5",
+    "contentHash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tanstack-query": {
+    "name": "TanStack/query",
+    "officialUrl": "https://github.com/TanStack/query",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T20:25:25.313Z",
+    "lastVerified": "2026-12-29T20:25:25.313Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tanstack-query",
+    "contentHash": "d383762a2cee7556fa3167a7b82a06bdf0b57ecfc85c609975e3f311e704d827",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rafsoh-dimeapp": {
+    "name": "rafsoh/dimeApp",
+    "officialUrl": "https://github.com/rafsoh/dimeApp",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T20:25:28.466Z",
+    "lastVerified": "2026-12-29T20:25:28.466Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "10018a08c03b4e9a77ddbe9470ea1666596a8a44f507947ac883b1eca4351eb0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

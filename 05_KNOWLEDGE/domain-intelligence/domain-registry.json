@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T20:07:48.386Z",
-  "total_records": 5008,
+  "last_updated": "2026-12-29T20:25:55.024Z",
+  "total_records": 5011,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1595,
+      "total": 1596,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1749,7 +1749,8 @@
         "domain_intelligence-research-knowledge-intelligence-inclusionai-agent-venus-35ba3b-core-invariants",
         "DOM-D-3E4C95BE",
         "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-agent-venus-35ba3b-learnings-core",
-        "DOM-D-F0734C3B"
+        "DOM-D-F0734C3B",
+        "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants"
       ]
     },
     "E": {
@@ -2015,7 +2016,7 @@
       ]
     },
     "G": {
-      "total": 730,
+      "total": 732,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2746,7 +2747,9 @@
         "domain_intelligence-architecture-intelligence-ynqa-jnv-core-invariants",
         "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants",
-        "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv"
+        "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv",
+        "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants",
+        "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants"
       ]
     },
     "H": {
@@ -43788,8 +43791,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "ce2fbacaaa9742db89e159d4502e0d9b87bef51d57fd9753443300d219355505",
-      "created_at": "2026-12-22T20:28:18.934Z"
+      "content_hash": "0557c8d62f36317dd33ef046ad4848e003f9ad0a6410204ba3883963596578fc",
+      "created_at": "2026-12-29T20:25:32.414Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -43797,8 +43800,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "ad1bbe783907e0c51cbf5ebe85ccda5b88efd9ac4a4f540571afc308fa7a07a6",
-      "created_at": "2026-12-22T20:28:32.307Z"
+      "content_hash": "b975f309ca7e26227530d6eca4e72eed4fd6ffc3b3d41ced95520beb95c6251b",
+      "created_at": "2026-12-29T20:25:51.943Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",
@@ -47737,8 +47740,8 @@
       "title": "Content & Information Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-content-information-intelligence-databendlabs-databend-cor.md",
       "repository": "databendlabs/databend",
-      "content_hash": "09f9fbeb448bc3677b76c09d707c70aeedc01d5c0249b028ebdee3de80cb9765",
-      "created_at": "2026-12-25T06:19:21.252Z"
+      "content_hash": "afd71921123fe9f3a1f9f2c0c3a218e3609147c43d3811e86839d50fbb232c05",
+      "created_at": "2026-12-29T20:25:40.560Z"
     },
     "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants",
@@ -52827,8 +52830,8 @@
       "title": "Quality & Verification Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-quality-verification-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "99347791a8cd68b8f71432b06ff2716e308afe553395acae67c306ca960f8aee",
-      "created_at": "2026-11-29T22:41:48.826Z"
+      "content_hash": "15f50eb10aba5a902fbd5470042a6a86d52ac8a51ed518a24c3fef98ab83637a",
+      "created_at": "2026-12-29T20:25:40.751Z"
     },
     "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants",
@@ -80911,8 +80914,8 @@
       "title": "Content & Information Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-learnings-content-information-intelligence-databendlabs-da.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "9f2135eade4e970deb827e7abb42d31b599176c84e9662d7b79e548a90cc46bd",
-      "created_at": "2026-12-25T06:19:27.470Z"
+      "content_hash": "7c55ad69e7e9e312e78dc021134a8d16a02222936da808715a6a4dcd4fca5c89",
+      "created_at": "2026-12-29T20:25:55.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
@@ -91379,6 +91382,33 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T19:55:23.726Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-o-5_5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-o-5_5-research-knowledge-intelligence-openbmb-minicpm-o-5_5-c.md",
+      "repository": "openbmb/MiniCPM-o-5_5",
+      "content_hash": "aa9d80c8007b139f3cb5a49734162550c09fe4e927bb0ef77cfc5e66644327e9",
+      "created_at": "2026-12-29T20:25:19.587Z"
+    },
+    "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: TanStack/query Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tanstack-query-architecture-intelligence-tanstack-query-core-invariants.md",
+      "repository": "TanStack/query",
+      "content_hash": "935fde80de126f37bc39068d33775d2170e19d24fff3d476736d36926666737f",
+      "created_at": "2026-12-29T20:25:28.887Z"
+    },
+    "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: tanstack-query-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tanstack-query-learnings-architecture-intelligence-tanstack-query-learnings-core.md",
+      "repository": "tanstack-query-learnings",
+      "content_hash": "422775da9aecfe52c4ff30a7d676b31be39793452f3a4c2afe2d33efbc7a0fca",
+      "created_at": "2026-12-29T20:25:48.347Z"
     }
   }
 }

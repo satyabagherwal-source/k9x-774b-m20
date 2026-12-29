@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source**: github ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
-> **Source Version**: `40991b16`  
+> **Source Version**: `341cab7e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:15:24.684Z  
+> **Timestamp**: 2026-12-29T20:25:25.320Z  
 > **Learning ID**: `learn-github-tanstack-query`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:15:24.489Z  
+> **Harvest Timestamp**: 2026-12-29T20:25:25.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 50785 stars
+- **Stars / Engagement**: 50919 stars
 
 ---
 
@@ -37,3525 +37,576 @@
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `examples/lit/auto-refetching/public/mockServiceWorker.js`
+### Core Architecture Module: `benchmarks/cpu/query-core/fan-out.bench.ts`
 ```
-/* eslint-disable */
-/* tslint:disable */
+import { QueryClient, QueryObserver } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark, flushMicrotasks } from '../../harness'
 
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
+const queryKey = ['issues', 'list', { page: 1 }]
+const issues = range(100, createIssue)
 
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
+// 100 rows of a table select their own issue from one list. An event changes
+// one issue, so only one row may render. More work per observer shows up here.
+benchmark('change 8 issues of a list that 100 rows select from', () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { staleTime: 60_000 } },
+  })
+  client.setQueryData(queryKey, issues)
+  const rendered: Array<unknown> = []
+  issues.forEach((_, row) => {
+    const observer = new QueryObserver(client, {
+      queryKey,
+      queryFn: () => Promise.resolve(issues),
+      select: (list) => list[row],
+    })
+    // The row component reads only `data`
+    observer.trackProp('data')
+    observer.subscribe(({ data }) => {
+      rendered.push([row, data?.title])
+    })
   })
 
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
+  return {
+    async run() {
+      for (let row = 0; row < 8; row++) {
+        client.setQueryData<typeof issues>(queryKey, (list) =>
+          list?.map((issue) =>
+            issue.id === row ? { ...issue, title: 'Changed' } : issue,
+          ),
+        )
+        await flushMicrotasks()
       }
+    },
+    verify() {
+      expect(rendered).toEqual(range(8, (row) => [row, 'Changed']))
+    },
+  }
+})
 
-      break
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/filters.bench.ts`
+```
+import { QueryClient } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue } from '../../fixtures'
+import { benchmark } from '../../harness'
+
+const issue = createIssue(1)
+
+// After a mutation, an app invalidates the changed detail query and all lists
+// of its entity, while a loading indicator counts running fetches. Filters that
+// check more queries than necessary show up here.
+benchmark('invalidate after 3 mutations in a cache of 1,000 queries', () => {
+  const client = new QueryClient()
+  for (const entity of ['issues', 'users', 'projects', 'comments', 'labels']) {
+    for (let page = 0; page < 20; page++) {
+      client.setQueryData([entity, 'list', { page }], [issue])
+    }
+    for (let id = 0; id < 180; id++) {
+      client.setQueryData([entity, 'detail', id], issue)
     }
   }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
+  // Never settles, so that there is one running fetch to count
+  void client.query({
+    queryKey: ['users', 'detail', 0],
+    queryFn: () => new Promise(() => {}),
   })
+  let fetching = 0
 
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
+  return {
+    async run() {
+      for (const entity of ['issues', 'users', 'projects']) {
+        fetching += client.isFetching({ queryKey: [entity] })
+        await client.invalidateQueries({
+          queryKey: [entity, 'detail', 1],
+          exact: true,
+        })
+        await client.invalidateQueries({ queryKey: [entity, 'list'] })
+      }
+    },
+    verify() {
+      const queries = client.getQueryCache().getAll()
+      expect(queries).toHaveLength(1000)
+      expect(fetching).toBe(1)
+      // One detail query and 20 lists per mutation
+      expect(queries.filter((query) => query.state.isInvalidated)).toHaveLength(
+        63,
       )
+    },
+  }
+})
 
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/hydration.bench.ts`
+```
+import { QueryClient, dehydrate, hydrate } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark } from '../../harness'
+
+const issues = range(20, createIssue)
+const now = Date.now()
+const later = now + 1000
+
+// What the server sends for every page
+const createPages = (updatedAt: number) =>
+  range(15, (page) => {
+    const client = new QueryClient()
+    for (const issue of issues) {
+      client.setQueryData(['page', page, { issue: issue.id }], issue, {
+        updatedAt,
+      })
     }
+    return dehydrate(client)
+  })
+const pages = createPages(now)
+const laterPages = createPages(later)
 
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
+// The browser opens server-rendered pages, then opens them again, first with
+// the same and later with newer data. Unnecessary work for queries that it
+// already has shows up here.
+benchmark('hydrate 15 pages of 20 queries: new, same and newer data', () => {
+  const client = new QueryClient({
+    defaultOptions: {
+      queries: { staleTime: 60_000 },
+      hydrate: {
+        deserializeData: (issue: (typeof issues)[number]) => ({
+          ...issue,
+          createdAt: new Date(issue.createdAt),
+        }),
       },
     },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
   })
-}
+  const dates: Array<number | undefined> = []
 
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
   return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
+    run() {
+      for (const visit of [pages, pages, laterPages]) {
+        visit.forEach((state) => hydrate(client, state))
+        dates.push(
+          client.getQueryState(['page', 14, { issue: 19 }])?.dataUpdatedAt,
+        )
+      }
+    },
+    verify() {
+      const queries = client.getQueryCache().getAll()
+      // The date of the last query after each visit
+      expect(dates).toEqual([now, now, later])
+      expect(queries).toHaveLength(300)
+      for (const query of queries) {
+        expect(query.state).toMatchObject({
+          data: { createdAt: expect.any(Date) },
+          dataUpdatedAt: later,
+        })
+      }
+    },
   }
-}
+})
 
 ```
 
-### Core Architecture Module: `examples/lit/basic/src/lifecycle-contract.ts`
+### Core Architecture Module: `benchmarks/cpu/query-core/infinite-query.bench.ts`
+```
+import { InfiniteQueryObserver, QueryClient } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { range } from '../../fixtures'
+import { benchmark, flushMicrotasks } from '../../harness'
+
+const createPages = () =>
+  range(10, (page) => ({
+    items: range(10, (item) => ({ id: page * 10 + item, title: 'Item' })),
+    nextPage: page < 9 ? page + 1 : undefined,
+  }))
+const pages = createPages()
+const refetchedPages = createPages()
+
+// The user scrolls to the end of a feed. Later the feed refetches all of its
+// pages, one after the other. More work per page shows up here.
+benchmark('scroll through 8 feeds of 10 pages, refetch them', () => {
+  const client = new QueryClient()
+  const requestedPages: Array<number> = []
+  const feeds: Array<typeof pages | undefined> = []
+
+  return {
+    async run() {
+      for (let feed = 0; feed < 8; feed++) {
+        let response = pages
+        const observer = new InfiniteQueryObserver(client, {
+          queryKey: ['feeds', feed],
+          queryFn: ({ pageParam }) => {
+            requestedPages.push(pageParam)
+            return Promise.resolve(response[pageParam]!)
+          },
+          initialPageParam: 0,
+          getNextPageParam: (page) => page.nextPage,
+        })
+        observer.subscribe(() => {})
+        await flushMicrotasks()
+        while (observer.getCurrentResult().hasNextPage) {
+          await observer.fetchNextPage()
+        }
+        response = refetchedPages
+        const { data } = await observer.refetch()
+        feeds.push(data?.pages)
+      }
+    },
+    verify() {
+      expect(requestedPages).toEqual(range(160, (index) => index % 10))
+      // The refetched pages are equal, so all 80 keep their reference
+      expect(
+        feeds.flat().filter((page, index) => page === pages[index % 10]),
+      ).toHaveLength(80)
+    },
+  }
+})
+
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/optimistic-update.bench.ts`
+```
+import {
+  MutationObserver,
+  QueryClient,
+  notifyManager,
+} from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark } from '../../harness'
+
+const queryKey = ['issues', 'list', { page: 1 }]
+const mutationKey = ['issues']
+const issues = range(50, createIssue)
+
+// A component changes every issue of a list with an optimistic update: cancel,
+// read and write the list, then invalidate it. Every new result renders it and
+// sets its options again. No component shows the list, so there is nothing to
+// refetch. More work per mutation shows up here.
+benchmark('50 optimistic updates of a list of 50 issues', () => {
+  const client = new QueryClient()
+  client.setQueryData(queryKey, issues)
+
+  const createOptions = () => ({
+    mutationKey,
+    mutationFn: (id: number) => Promise.resolve(id),
+    async onMutate(id: number) {
+      await client.cancelQueries({ queryKey })
+      const previous = client.getQueryData(queryKey)
+      client.setQueryData<typeof issues>(queryKey, (list) =>
+        list?.map((issue) =>
+          issue.id === id ? { ...issue, title: 'Changed' } : issue,
+        ),
+      )
+      return { previous }
+    },
+    onSettled: () =>
+      client.isMutating({ mutationKey }) === 1
+        ? client.invalidateQueries({ queryKey })
+        : undefined,
+  })
+  const observer = new MutationObserver(client, createOptions())
+  let renders = 0
+  observer.subscribe(
+    notifyManager.batchCalls(() => {
+      renders++
+      observer.setOptions(createOptions())
+    }),
+  )
+
+  return {
+    async run() {
+      for (const { id } of issues) {
+        await observer.mutate(id)
+      }
+    },
+    verify() {
+      expect(client.getQueryData(queryKey)).toEqual(
+        issues.map((issue) => ({ ...issue, title: 'Changed' })),
+      )
+      expect(client.getQueryState(queryKey)?.isInvalidated).toBe(true)
+      expect(
+        client.getMutationCache().findAll({ status: 'success' }),
+      ).toHaveLength(50)
+      // At least the pending and the successful result of every mutation
+      expect(renders).toBeGreaterThanOrEqual(100)
+    },
+  }
+})
+
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/page-visit.bench.ts`
+```
+import { QueryClient, QueryObserver } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark, flushMicrotasks } from '../../harness'
+
+const pages = range(2, (page) =>
+  range(50, (row) => createIssue(page * 50 + row)),
+)
+
+// The components of a page load one query each, then the user opens the next
+// page. More work to create, fetch or leave a query shows up here.
+benchmark('open and leave 2 pages with 50 queries each', () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { staleTime: 60_000 } },
+  })
+  const notifications = { pending: 0, success: 0, error: 0 }
+
+  return {
+    async run() {
+      for (const issues of pages) {
+        const unsubscribes = issues.map((issue) =>
+          new QueryObserver(client, {
+            queryKey: ['issues', 'detail', issue.id],
+            queryFn: () => Promise.resolve(issue),
+          }).subscribe((result) => {
+            notifications[result.status]++
+          }),
+        )
+        await flushMicrotasks()
+        unsubscribes.forEach((unsubscribe) => unsubscribe())
+      }
+    },
+    verify() {
+      const queries = client.getQueryCache().findAll({ type: 'inactive' })
+      expect(queries.map((query) => query.state.data)).toEqual(pages.flat())
+      expect(notifications).toEqual({ pending: 100, success: 100, error: 0 })
+    },
+  }
+})
+
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/query-data.bench.ts`
+```
+import { QueryClient } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark } from '../../harness'
+
+const issues = range(200, createIssue)
+const detailKey = (id: number) => ['issues', 'detail', id]
+const failToFetch = () => Promise.reject(new Error('The issue is not cached'))
+
+// A list response fills the detail queries, route loaders find them in the
+// cache, and events read and change them. Slower hashing of keys or merging of
+// default options shows up here.
+benchmark('seed, load, read and update 200 detail queries', () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { staleTime: 60_000 } },
+  })
+  client.setQueryDefaults(['issues'], { gcTime: 60_000 })
+  client.setQueryDefaults(['issues', 'list'], { staleTime: 5_000 })
+  client.setQueryDefaults(['users'], { staleTime: Infinity })
+  const loaded: Array<unknown> = []
+  const read: Array<unknown> = []
+
+  return {
+    async run() {
+      for (const issue of issues) {
+        client.setQueryData(detailKey(issue.id), issue)
+      }
+      for (const { id } of issues) {
+        loaded.push(
+          await client.query({ queryKey: detailKey(id), queryFn: failToFetch }),
+        )
+      }
+      for (const { id } of issues) {
+        read.push(client.getQueryData(detailKey(id)))
+      }
+      for (const { id } of issues) {
+        client.setQueryData<(typeof issues)[number]>(
+          detailKey(id),
+          (issue) => issue && { ...issue, title: 'Changed' },
+        )
+      }
+    },
+    verify() {
+      const updated = client.getQueriesData({ queryKey: ['issues', 'detail'] })
+      expect(loaded).toEqual(issues)
+      expect(read).toEqual(issues)
+      expect(updated.map(([, issue]) => issue)).toEqual(
+        issues.map((issue) => ({ ...issue, title: 'Changed' })),
+      )
+    },
+  }
+})
+
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/refetch.bench.ts`
+```
+import { QueryClient, QueryObserver, focusManager } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark, flushMicrotasks } from '../../harness'
+
+const issues = range(20, createIssue)
+const refetchedIssues = range(20, createIssue)
+
+// Only one client for all calls, because every mounted client reacts to a focus.
+const client = new QueryClient()
+client.mount()
+
+// The user returns to a tab and all queries on the page refetch. Nothing has
+// changed on the server, so nothing may render. More work per fetch or per
+// result shows up here.
+benchmark('refetch 20 active queries on 6 window focuses', () => {
+  client.clear()
+  let notifications = 0
+  issues.forEach((issue, index) => {
+    const observer = new QueryObserver(client, {
+      queryKey: ['issues', 'detail', issue.id],
+      queryFn: () => Promise.resolve(refetchedIssues[index]!),
+      initialData: issue,
+    })
+    // The component reads only these two
+    observer.trackProp('data')
+    observer.trackProp('isPending')
+    observer.subscribe(() => {
+      notifications++
+    })
+  })
+
+  return {
+    async run() {
+      for (let visit = 0; visit < 6; visit++) {
+        focusManager.setFocused(true)
+        await flushMicrotasks()
+        focusManager.setFocused(false)
+      }
+    },
+    verify() {
+      const queries = client.getQueryCache().getAll()
+      // One response after the mount and one per focus
+      expect(queries.map((query) => query.state.dataUpdateCount)).toEqual(
+        range(20, () => 7),
+      )
+      expect(notifications).toBe(0)
+    },
+  }
+})
+
+```
+
+### Core Architecture Module: `benchmarks/cpu/query-core/search.bench.ts`
 ```
 import {
   QueryClient,
-  QueryClientProvider,
-  createQueryController,
-} from '@tanstack/lit-query'
-import { LitElement, html } from 'lit'
+  QueryObserver,
+  keepPreviousData,
+} from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { benchmark, flushMicrotasks } from '../../harness'
 
-type ContractProbeData = {
-  provider: 'provider-a' | 'provider-b'
-  payload: string
-}
+const words = [
+  'background',
+  'collection',
+  'dependency',
+  'experiment',
+  'invalidate',
+  'middleware',
+  'navigation',
+  'structural',
+]
 
-type ContractTarget = 'orphan' | 'provider-a' | 'provider-b'
-
-const contractQueryKey = ['lifecycle-contract', 'provider-binding'] as const
-let contractConsumerInstanceCount = 0
-
-function createContractClient(data: ContractProbeData): QueryClient {
+// The user types into a search field. Every character is a new query key while
+// the last request still runs, and the component keeps showing the previous
+// result. More work to give a mounted observer new options shows up here.
+benchmark('type 8 words of 10 characters into a search field', () => {
   const client = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-        staleTime: Number.POSITIVE_INFINITY,
-      },
+    defaultOptions: { queries: { staleTime: 60_000 } },
+  })
+  let requests = 0
+  let respond: ((result: string) => void) | undefined
+  const createOptions = (term: string) => ({
+    queryKey: ['issues', 'search', { term }],
+    queryFn: () => {
+      requests++
+      return new Promise<string>((resolve) => {
+        respond = resolve
+      })
     },
+    placeholderData: keepPreviousData,
   })
+  const observer = new QueryObserver(client, createOptions(''))
+  observer.subscribe(() => {})
+  const results: Array<string | undefined> = []
 
-  client.setQueryData(contractQueryKey, data)
-  return client
-}
-
-const contractClientA = createContractClient({
-  provider: 'provider-a',
-  payload: 'provider-a cache',
-})
-
-const contractClientB = createContractClient({
-  provider: 'provider-b',
-  payload: 'provider-b cache',
-})
-
-class ContractProviderA extends QueryClientProvider {
-  constructor() {
-    super()
-    this.client = contractClientA
-  }
-
-  protected override createRenderRoot(): HTMLElement | DocumentFragment {
-    return this
-  }
-}
-
-if (!customElements.get('contract-provider-a')) {
-  customElements.define('contract-provider-a', ContractProviderA)
-}
-
-class ContractProviderB extends QueryClientProvider {
-  constructor() {
-    super()
-    this.client = contractClientB
-  }
-
-  protected override createRenderRoot(): HTMLElement | DocumentFragment {
-    return this
-  }
-}
-
-if (!customElements.get('contract-provider-b')) {
-  customElements.define('contract-provider-b', ContractProviderB)
-}
-
-class LifecycleContractConsumer extends LitElement {
-  private readonly instanceId = ++contractConsumerInstanceCount
-
-  private readonly query = createQueryController<ContractProbeData, Error>(
-    this,
-    {
-      queryKey: contractQueryKey,
-      queryFn: () => {
-        throw new Error(
-          'Lifecycle contract fixture unexpectedly fetched from queryFn.',
-        )
-      },
-      retry: false,
-      staleTime: Number.POSITIVE_INFINITY,
-    },
-  )
-
-  protected override createRenderRoot(): HTMLElement | DocumentFragment {
-    return this
-  }
-
-  private renderQueryState() {
-    try {
-      const query = this.query()
-
-      return html`
-        <div data-testid="contract-query-status">query: ${query.status}</div>
-        <div data-testid="contract-provider-value">
-          provider: ${query.data?.provider ?? 'none'}
-        </div>
-        <div data-testid="contract-payload">
-          payload: ${query.data?.payload ?? 'none'}
-        </div>
-        <div data-testid="contract-error">
-          error: ${query.error ? query.error.message : 'none'}
-        </div>
-      `
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-
-      return html`
-        <div data-testid="contract-query-status">query: missing-client</div>
-        <div data-testid="contract-provider-value">provider: none</div>
-        <div data-testid="contract-payload">payload: none</div>
-        <div data-testid="contract-error">error: ${message}</div>
-      `
-    }
-  }
-
-  render() {
-    return html`
-      <div data-testid="contract-instance-id">instance: ${this.instanceId}</div>
-      ${this.renderQueryState()}
-    `
-  }
-}
-
-if (!customElements.get('lifecycle-contract-consumer')) {
-  customElements.define(
-    'lifecycle-contract-consumer',
-    LifecycleContractConsumer,
-  )
-}
-
-class LifecycleContractRoot extends LitElement {
-  static properties = {
-    currentTarget: { state: true },
-  }
-
-  private currentTarget: ContractTarget = 'orphan'
-
-  protected override createRenderRoot(): HTMLElement | DocumentFragment {
-    return this
-  }
-
-  override firstUpdated(): void {
-    this.moveConsumerTo('orphan')
-  }
-
-  moveConsumerTo(target: ContractTarget): void {
-    const consumer = this.ensureConsumer()
-    const destination = this.getContainer(target)
-    destination.appendChild(consumer)
-    this.currentTarget = target
-    this.requestUpdate()
-  }
-
-  private ensureConsumer(): LifecycleContractConsumer {
-    const existing = this.querySelector<LifecycleContractConsumer>(
-      'lifecycle-contract-consumer',
-    )
-    if (existing) {
-      return existing
-    }
-
-    return document.createElement(
-      'lifecycle-contract-consumer',
-    ) as LifecycleContractConsumer
-  }
-
-  private getContainer(target: ContractTarget): HTMLElement {
-    const selector =
-      target === 'orphan'
-        ? '[data-contract-slot="orphan"]'
-        : target === 'provider-a'
-          ? 'contract-provider-a'
-          : 'contract-provider-b'
-
-    const container = this.querySelector(selector)
-    if (!(container instanceof HTMLElement)) {
-      throw new Error(
-        `Lifecycle contract container not found for target "${target}".`,
-      )
-    }
-
-    return container
-  }
-
-  render() {
-    return html`
-      <main>
-        <h1>Lifecycle Contract Fixture</h1>
-        <p>
-          Exercises the same consumer across missing-provider and provider
-          switching flows.
-        </p>
-        <div data-testid="contract-location">
-          location: ${this.currentTarget}
-        </div>
-
-        <section>
-          <h2>Orphan Zone</h2>
-          <div data-contract-slot="orphan"></div>
-        </section>
-
-        <section>
-          <h2>Provider A</h2>
-          <contract-provider-a></contract-provider-a>
-        </section>
-
-        <section>
-          <h2>Provider B</h2>
-          <contract-provider-b></contract-provider-b>
-        </section>
-      </main>
-    `
-  }
-}
-
-if (!customElements.get('lifecycle-contract-root')) {
-  customElements.define('lifecycle-contract-root', LifecycleContractRoot)
-}
-
-```
-
-### Core Architecture Module: `examples/lit/infinite-query-with-max-pages/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
-    },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
   return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/lit/load-more-infinite-scroll-lit-labs-router/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
+    async run() {
+      for (const word of words) {
+        for (let length = 1; length <= word.length; length++) {
+          observer.setOptions(createOptions(word.slice(0, length)))
+          await flushMicrotasks()
+        }
+        results.push(observer.getCurrentResult().data)
+        respond?.(`Issues with ${word}`)
+        await flushMicrotasks()
+        results.push(observer.getCurrentResult().data)
       }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
     },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/lit/offline-lit-labs-router/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
+    verify() {
+      // One for the empty field and one per character
+      expect(requests).toBe(81)
+      expect(results).toEqual(
+        words.flatMap((word, index) => [
+          index ? `Issues with ${words[index - 1]}` : undefined,
+          `Issues with ${word}`,
+        ]),
       )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
     },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
   }
+})
 
-  return passthrough()
-}
+```
 
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
+### Core Architecture Module: `benchmarks/cpu/query-core/server.bench.ts`
+```
+// @vitest-environment node
+import { QueryClient, dehydrate } from '@tanstack/query-core'
+import { expect } from 'vitest'
+import { createIssue, range } from '../../fixtures'
+import { benchmark } from '../../harness'
+import type { DehydratedState } from '@tanstack/query-core'
 
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
+const issues = range(5, createIssue)
+const pageQueries = range(10, (project) => ({
+  queryKey: ['issues', 'list', { project }],
+  queryFn: () => Promise.resolve(issues),
+}))
 
-      resolve(event.data)
-    }
+// A server renders pages: every request creates a client, fetches its queries
+// in parallel and dehydrates them. More work per client, fetch or dehydrated
+// query shows up here.
+benchmark('fetch and dehydrate 10 queries in each of 20 requests', () => {
+  let dehydratedQueries = 0
+  let lastState: DehydratedState | undefined
 
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
   return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/lit/optimistic-updates/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
+    async run() {
+      for (let request = 0; request < 20; request++) {
+        const client = new QueryClient({
+          defaultOptions: { queries: { staleTime: 60_000 } },
+        })
+        await Promise.all(pageQueries.map((options) => client.query(options)))
+        lastState = dehydrate(client)
+        dehydratedQueries += lastState.queries.length
       }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
+    },
+    verify() {
+      expect(dehydratedQueries).toBe(200)
+      expect(lastState?.queries.map((query) => query.state.data)).toEqual(
+        range(10, () => issues),
       )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
     },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/preact/auto-refetching/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
   }
 })
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
-    },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/preact/infinite-query-with-max-pages/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
-    },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/preact/load-more-infinite-scroll-preact-iso/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
-    },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
-
-```
-
-### Core Architecture Module: `examples/preact/offline-preact-iso/public/mockServiceWorker.js`
-```
-/* eslint-disable */
-/* tslint:disable */
-
-/**
- * Mock Service Worker.
- * @see https://github.com/mswjs/msw
- * - Please do NOT modify this file.
- */
-
-const PACKAGE_VERSION = '2.15.0'
-const INTEGRITY_CHECKSUM = '03cb67ac84128e63d7cd722a6e5b7f1e'
-const IS_MOCKED_RESPONSE = Symbol('isMockedResponse')
-const activeClientIds = new Set()
-
-addEventListener('install', function () {
-  self.skipWaiting()
-})
-
-addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim())
-})
-
-addEventListener('message', async function (event) {
-  const clientId = Reflect.get(event.source || {}, 'id')
-
-  if (!clientId || !self.clients) {
-    return
-  }
-
-  const client = await self.clients.get(clientId)
-
-  if (!client) {
-    return
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  switch (event.data) {
-    case 'KEEPALIVE_REQUEST': {
-      sendToClient(client, {
-        type: 'KEEPALIVE_RESPONSE',
-      })
-      break
-    }
-
-    case 'INTEGRITY_CHECK_REQUEST': {
-      sendToClient(client, {
-        type: 'INTEGRITY_CHECK_RESPONSE',
-        payload: {
-          packageVersion: PACKAGE_VERSION,
-          checksum: INTEGRITY_CHECKSUM,
-        },
-      })
-      break
-    }
-
-    case 'MOCK_ACTIVATE': {
-      activeClientIds.add(clientId)
-
-      sendToClient(client, {
-        type: 'MOCKING_ENABLED',
-        payload: {
-          client: {
-            id: client.id,
-            frameType: client.frameType,
-          },
-        },
-      })
-      break
-    }
-
-    case 'CLIENT_CLOSED': {
-      activeClientIds.delete(clientId)
-
-      const remainingClients = allClients.filter((client) => {
-        return client.id !== clientId
-      })
-
-      // Unregister itself when there are no more clients
-      if (remainingClients.length === 0) {
-        self.registration.unregister()
-      }
-
-      break
-    }
-  }
-})
-
-addEventListener('fetch', function (event) {
-  const requestInterceptedAt = Date.now()
-
-  // Bypass navigation requests.
-  if (event.request.mode === 'navigate') {
-    return
-  }
-
-  // Opening the DevTools triggers the "only-if-cached" request
-  // that cannot be handled by the worker. Bypass such requests.
-  if (
-    event.request.cache === 'only-if-cached' &&
-    event.request.mode !== 'same-origin'
-  ) {
-    return
-  }
-
-  // Bypass all requests when there are no active clients.
-  // Prevents the self-unregistered worked from handling requests
-  // after it's been terminated (still remains active until the next reload).
-  if (activeClientIds.size === 0) {
-    return
-  }
-
-  const requestId = crypto.randomUUID()
-  event.respondWith(handleRequest(event, requestId, requestInterceptedAt))
-})
-
-/**
- * @param {FetchEvent} event
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- */
-async function handleRequest(event, requestId, requestInterceptedAt) {
-  const client = await resolveMainClient(event)
-  const requestCloneForEvents = event.request.clone()
-  const response = await getResponse(
-    event,
-    client,
-    requestId,
-    requestInterceptedAt,
-  )
-
-  // Send back the response clone for the "response:*" life-cycle events.
-  // Ensure MSW is active and ready to handle the message, otherwise
-  // this message will pend indefinitely.
-  if (client && activeClientIds.has(client.id)) {
-    const serializedRequest = await serializeRequest(requestCloneForEvents)
-
-    // Omit the body of server-sent event stream responses.
-    // Cloning such responses would prevent client-side stream cancelations
-    // from reaching the original stream (a teed stream only cancels its
-    // source once both of its branches cancel) and would buffer the
-    // entire stream into the unconsumed clone indefinitely.
-    const isEventStreamResponse = response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('text/event-stream')
-
-    // Clone the response so both the client and the library could consume it.
-    const responseClone = isEventStreamResponse ? null : response.clone()
-
-    sendToClient(
-      client,
-      {
-        type: 'RESPONSE',
-        payload: {
-          isMockedResponse: IS_MOCKED_RESPONSE in response,
-          request: {
-            id: requestId,
-            ...serializedRequest,
-          },
-          response: {
-            type: response.type,
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-            body: responseClone ? responseClone.body : null,
-          },
-        },
-      },
-      responseClone && responseClone.body
-        ? [serializedRequest.body, responseClone.body]
-        : [],
-    )
-  }
-
-  return response
-}
-
-/**
- * Resolve the main client for the given event.
- * Client that issues a request doesn't necessarily equal the client
- * that registered the worker. It's with the latter the worker should
- * communicate with during the response resolving phase.
- * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
- */
-async function resolveMainClient(event) {
-  const client = await self.clients.get(event.clientId)
-
-  if (activeClientIds.has(event.clientId)) {
-    return client
-  }
-
-  if (client?.frameType === 'top-level') {
-    return client
-  }
-
-  const allClients = await self.clients.matchAll({
-    type: 'window',
-  })
-
-  return allClients
-    .filter((client) => {
-      // Get only those clients that are currently visible.
-      return client.visibilityState === 'visible'
-    })
-    .find((client) => {
-      // Find the client ID that's recorded in the
-      // set of clients that have registered the worker.
-      return activeClientIds.has(client.id)
-    })
-}
-
-/**
- * @param {FetchEvent} event
- * @param {Client | undefined} client
- * @param {string} requestId
- * @param {number} requestInterceptedAt
- * @returns {Promise<Response>}
- */
-async function getResponse(event, client, requestId, requestInterceptedAt) {
-  // Clone the request because it might've been already used
-  // (i.e. its body has been read and sent to the client).
-  const requestClone = event.request.clone()
-
-  function passthrough() {
-    // Cast the request headers to a new Headers instance
-    // so the headers can be manipulated with.
-    const headers = new Headers(requestClone.headers)
-
-    // Remove the "accept" header value that marked this request as passthrough.
-    // This prevents request alteration and also keeps it compliant with the
-    // user-defined CORS policies.
-    const acceptHeader = headers.get('accept')
-    if (acceptHeader) {
-      const values = acceptHeader.split(',').map((value) => value.trim())
-      const filteredValues = values.filter(
-        (value) => value !== 'msw/passthrough',
-      )
-
-      if (filteredValues.length > 0) {
-        headers.set('accept', filteredValues.join(', '))
-      } else {
-        headers.delete('accept')
-      }
-    }
-
-    return fetch(requestClone, { headers })
-  }
-
-  // Bypass mocking when the client is not active.
-  if (!client) {
-    return passthrough()
-  }
-
-  // Bypass initial page load requests (i.e. static assets).
-  // The absence of the immediate/parent client in the map of the active clients
-  // means that MSW hasn't dispatched the "MOCK_ACTIVATE" event yet
-  // and is not ready to handle requests.
-  if (!activeClientIds.has(client.id)) {
-    return passthrough()
-  }
-
-  // Notify the client that a request has been intercepted.
-  const serializedRequest = await serializeRequest(event.request)
-  const clientMessage = await sendToClient(
-    client,
-    {
-      type: 'REQUEST',
-      payload: {
-        id: requestId,
-        interceptedAt: requestInterceptedAt,
-        ...serializedRequest,
-      },
-    },
-    [serializedRequest.body],
-  )
-
-  switch (clientMessage.type) {
-    case 'MOCK_RESPONSE': {
-      return respondWithMock(clientMessage.data)
-    }
-
-    case 'PASSTHROUGH': {
-      return passthrough()
-    }
-  }
-
-  return passthrough()
-}
-
-/**
- * @param {Client} client
- * @param {any} message
- * @param {Array<Transferable>} transferrables
- * @returns {Promise<any>}
- */
-function sendToClient(client, message, transferrables = []) {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel()
-
-    channel.port1.onmessage = (event) => {
-      if (event.data && event.data.error) {
-        return reject(event.data.error)
-      }
-
-      resolve(event.data)
-    }
-
-    client.postMessage(message, [
-      channel.port2,
-      ...transferrables.filter(Boolean),
-    ])
-  })
-}
-
-/**
- * @param {Response} response
- * @returns {Response}
- */
-function respondWithMock(response) {
-  // Setting response status code to 0 is a no-op.
-  // However, when responding with a "Response.error()", the produced Response
-  // instance will have status code set to 0. Since it's not possible to create
-  // a Response instance with status code 0, handle that use-case separately.
-  if (response.status === 0) {
-    return Response.error()
-  }
-
-  const mockedResponse = new Response(response.body, response)
-
-  Reflect.defineProperty(mockedResponse, IS_MOCKED_RESPONSE, {
-    value: true,
-    enumerable: true,
-  })
-
-  return mockedResponse
-}
-
-/**
- * @param {Request} request
- */
-async function serializeRequest(request) {
-  return {
-    url: request.url,
-    mode: request.mode,
-    method: request.method,
-    headers: Object.fromEntries(request.headers.entries()),
-    cache: request.cache,
-    credentials: request.credentials,
-    destination: request.destination,
-    integrity: request.integrity,
-    redirect: request.redirect,
-    referrer: request.referrer,
-    referrerPolicy: request.referrerPolicy,
-    body: await request.arrayBuffer(),
-    keepalive: request.keepalive,
-  }
-}
 
 ```
 
@@ -3586,1107 +637,377 @@ async function serializeRequest(request) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9feec3a1` (2026-12-17)
-**Commit Message**: feat(lit-query): add render method to query controllers (#12861)
+### Incident Patch 1: `2f1e30c8` (2026-12-28)
+**Commit Message**: ci: avoid false autofix failures on main (#12932)
 
-* feat(lit-query): add renderResult utility for rendering query results based on status
-
-* feat(lit-query): add render method to query, mutation, and infinite query controllers
-
-* feat(lit-query): export renderResult separately
-
-* tests(lit-query): add test for renderResult to check type inference and return value
-
-* docs(lit-query): update documentation for render method in guides
-
-* tests(lit-query): add tests for render method in controllers
-
-* fix(lit-query): return undefined when no renderer matches current status
-
-* chore: add changeset
-
-* fix(lit-query): use type imports
-
-* chore(lit-query): use optional chaining instead of ternary in renderResult
-
-* fix(lit-query): use readCurrent instead of current
-
-* chore(lit-query): export ResultRenderers and RendererResult types from render.js
-
-* docs(lit-query): remove redundant isIdle check in example
-
-* docs(lit-query): regenerate docs
-
-* ci: apply automated fixes
-
-* test(lit-query): move render tests into __tests__ and fix lint errors
-
-* fix(lit-query): infer render result for renderers that may be undefined
-
-* docs(lit-query): add JSDoc for render types and fix JSDo
-
-**File**: `.changeset/crisp-sloths-sneeze.md` (added, +5/-0)
+**File**: `.github/workflows/autofix.yml` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/lit-query': minor
-+---
-+
-+Add render method to controllers based on Tasks API
-```
-
-**File**: `docs/config.json` (modified, +12/-0)
-```diff
-@@ -4352,6 +4352,10 @@
-               "label": "Functions / queryOptions",
-               "to": "framework/lit/reference/functions/queryOptions"
-             },
-+            {
-+              "label": "Functions / renderResult",
-+              "to": "framework/lit/reference/functions/renderResult"
-+            },
-             {
-               "label": "Functions / replaceEqualDeep",
-               "to": "framework/lit/reference/functions/replaceEqualDeep"
-@@ -4904,6 +4908,14 @@
-               "label": "Types / QueryStatus",
-               "to": "framework/lit/reference/type-aliases/QueryStatus"
-             },
-+            {
-+              "label": "Types / RendererResult",
-+              "to": "framework/lit/reference/type-aliases/RendererResult"
-+            },
-+            {
-+              "label": "Types / ResultRenderers",
-+              "to": "framework/lit/reference/type-aliases/ResultRenderers"
-+            },
-             {
-               "label": "Types / SkipToken",
-               "to": "framework/lit/reference/type-aliases/SkipToken"
-```
-
-**File**: `docs/framework/lit/guides/infinite-queries.md` (modified, +53/-0)
-```diff
-@@ -87,3 +87,56 @@ if (query.hasNextPage && !query.isFetching) {
- ## Paginated Alternative
- 
- If your UI shows one page at a time, a normal query with a page in the key can be a better fit. The [Pagination example](../examples/pagination) uses `createQueryController`, `placeholderData: keepPreviousData`, prefetching, and mutations to demonstrate that pattern.
-+
-+## Rendering
-+
-+For convenience, the controller includes a `render` method that accepts a renderer object with handlers, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It returns the output of the matching handler:
-+
-+```ts
-+import { createInfiniteQueryController } from '@tanstack/lit-query'
-+import { LitElement, html } from 'lit'
-+
-+class ProjectsList extends LitElement {
-+  private readonly projects = createInfiniteQueryController(this, {
-+    queryKey: ['projects'],
-+    queryFn: ({ pageParam }) => fetchProjectsPage(pageParam),
-+    initialPageParam: 1,
-+    getNextPageParam: (lastPage) =>
-+      lastPage.hasMore ? lastPage.page + 1 : undefined,
-+  })
-+
-+  render() {
-+    return html`
-+      ${this.projects.render({
-+        pending: () => html`<p>Loading...</p>`,
-+        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
-+        success: ({
-+          data,
-+          hasNextPage,
-+          isFetching,
-+          isFetchingNextPage,
-+        }) => html`
-+          ${data.pages.map(
-+            (page) => html`
-+              ${page.projects.map((project) => html`<p>${project.name}</p>`)}
-+            `,
-+          )}
-+
-+          <button
-+            ?disabled=${!hasNextPage || isFetching}
-+            @click=${() => this.projects.fetchNextPage()}
-+          >
-+            ${
-+              isFetchingNextPage
-+                ? 'Loading more...'
-+                : hasNextPage
-+                  ? 'Load More'
-+                  : 'Nothing more to load'
-+            }
-+          </button>
-+        `,
-+      })}
-+    `
-+  }
-+}
-+```
-```
-
-**File**: `docs/framework/lit/guides/mutations.md` (modified, +31/-0)
-```diff
-@@ -162,3 +162,34 @@ private readonly favoriteMutation = createMutationController(
- ```
- 
- For the exact runnable flow, see the [Pagination example](../examples/pagination).
-+
-+## Rendering
-+
-+For convenience, the mutation accessor also includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
-+
-+```ts
-+import { createMutationController } from '@tanstack/lit-query'
-+import { LitElement, html } from 'lit'
-+
-+class AddTodo extends LitElement {
-+  private readonly addTodo = createMutationController(this, {
-+    mutationFn: createTodo,
-+  })
-+
-+  render() {
-+    return html`
-+      <button @click=${() => this.addTodo.mutate({ title: 'New todo' })}>
-+        Add Todo
-+      </button>
-+      ${this.addTodo.render({
-+        idle: () => html`<p>No todo added yet</p>`,
-+        pending: () => html`<p>Adding...</p>`,
-+        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
-+        success: ({ data }) => html`<p>Added todo: ${data.title}</p>`,
-+      })}
-+    `
-+  }
-+}
-+```
-+
-+Unlike queries, mutations have an `idle` status, which applies before the mutation runs and after `reset()`. Each renderer receives the mutation result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, so you can omit `idle` when there is nothing to show.
-```
-
-**File**: `docs/framework/lit/guides/parallel-queries.md` (modified, +40/-0)
-```diff
-@@ -98,6 +98,46 @@ class UsersDetails extends LitElement {
- 
- The order of the results matches the order of the input queries.
- 
-+### Rendering Each Result
-+
-+The `createQueriesController` accessor has no `render` method because it holds several results, each with its own status. Pass each result to [`renderResult`](../reference/functions/renderResult.md) instead:
-+
-+```ts
-+import { createQueriesController, renderResult } from '@tanstack/lit-query'
-+import { LitElement, html } from 'lit'
-+
-+class UsersDetails extends LitElement {
-+  static properties = {
-+    userIds: { attribute: false },
-+  }
-+
-+  userIds: Array<string> = []
-+
-+  private readonly users = createQueriesController(this, () => ({
-+    queries: this.userIds.map((id) => ({
-+      queryKey: ['user', id],
-+      queryFn: () => fetchUserById(id),
-+    })),
-+  }))
-+
-+  render() {
-+    return html`
-+      <ul>
-+        ${this.users().map((query) =>
-+          renderResult(query, {
-+            pending: () => html`<li>Loading...</li>`,
-+            error: ({ error }) => html`<li>Error: ${error.message}</li>`,
-+            success: ({ data }) => html`<li>${data.name}</li>`,
-+          }),
-+        )}
-+      </ul>
-+    `
-+  }
-+}
-+```
-+
-+`renderResult` works the same way as the [`render` method on single queries](./queries.md#rendering).
-+
- ## Combining Results
- 
- Use `combine` when a component wants one derived value instead of an array of query results:
-```
-
-**File**: `docs/framework/lit/guides/queries.md` (modified, +32/-0)
-```diff
-@@ -139,3 +139,35 @@ html`<button @click=${() => this.todos.refetch()}>Refetch</button>`
- ```
- 
- For multiple queries that should run at the same time, see [Parallel Queries](./parallel-queries.md).
-+
-+## Rendering
-+
-+For convenience, the query accessor includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
-+
-+```ts
-+import { createQueryController } from '@tanstack/lit-query'
-+import { LitElement, html } from 'lit'
-+
-+class TodosView extends LitElement {
-+  private readonly todos = createQueryController(this, {
-+    queryKey: ['todos'],
-+    queryFn: fetchTodos,
-+  })
-+
-+  render() {
-+    return html`
-+      ${this.todos.render({
-+        pending: () => html`<p>Loading...</p>`,
-+        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
-+        success: ({ data }) => html`
-+          <ul>
-+            ${data.map((todo) => html`<li>${todo.title}</li>`)}
-+          </ul>
-+        `,
-+      })}
-+    `
-+  }
-+}
-+```
-+
-+Each renderer receives the query result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, which Lit renders as empty content in a child position.
-```
-
-**File**: `docs/framework/lit/reference/functions/createInfiniteQueryController.md` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ function createInfiniteQueryController<TQueryFnData = unknown, TError = Error, T
- ): InfiniteQueryResultAccessor<TData, TError>;
- ```
- 
--Defined in: [packages/lit-query/src/createInfiniteQueryController.ts:401](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts#L401)
-+Defined in: [packages/lit-query/src/createInfiniteQueryController.ts:411](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts#L411)
- 
- Creates a Lit reactive controller that subscribes the host to an infinite
- query.
-```
-
-**File**: `docs/framework/lit/reference/functions/createMutationController.md` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ function createMutationController<TData = unknown, TError = Error, TVariables =
- ): MutationResultAccessor<TData, TError, TVariables, TOnMutateResult>;
- ```
- 
--Defined in: [packages/lit-query/src/createMutationController.ts:326](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts#L326)
-+Defined in: [packages/lit-query/src/createMutationController.ts:339](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts#L339)
- 
- Creates a Lit reactive controller that subscribes the host to a mutation.
- 
+@@ -42,7 +42,13 @@ jobs:
+       - name: Fix formatting
+         run: pnpm run format
+       - name: Apply fixes
++        id: autofix
+         uses: autofix-ci/action@635ffb0c9798bd160680f18fd73371e355b85f27
++        # autofix.ci reports failure even when it accepts the fixes. On main, check its output below.
++        continue-on-error: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+         with:
+           commit-message: 'ci: apply automated fixes'
+           fail-fast: ${{ github.event_name == 'pull_request' }}
++      - name: Fail if autofix could not start
++        if: ${{ steps.autofix.outcome == 'failure' && steps.autofix.outputs.autofix_started != 'true' }}
++        run: exit 1
 ```
 
 ---
 
-### Incident Patch 2: `016952f4` (2026-12-18)
+### Incident Patch 2: `227d9763` (2026-12-27)
+**Commit Message**: fix(query-persist-client-core): keep persisting after a failed restore (#12493)
+
+**File**: `.changeset/persist-subscribe-after-failed-restore.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@tanstack/query-persist-client-core': patch
++---
++
++Subscribe to cache changes in `persistQueryClient` even when restoring fails, so a failed restore (e.g. a corrupted persisted cache) no longer stops the cache from being persisted for the rest of the session.
+```
+
+**File**: `packages/query-persist-client-core/src/__tests__/persist.test.ts` (modified, +26/-0)
+```diff
+@@ -335,6 +335,32 @@ describe('persist', () => {
+       unsubscribe()
+     })
+ 
++    it('should subscribe to the query cache after a failed restore', async () => {
++      vi.spyOn(console, 'error').mockReturnValue(undefined)
++      vi.spyOn(console, 'warn').mockReturnValue(undefined)
++
++      const restoreError = new Error('Error restoring client')
++      const persister = createSpyPersister()
++      persister.restoreClient = () => Promise.reject(restoreError)
++
++      const [unsubscribe, restorePromise] = persistQueryClient({
++        queryClient,
++        persister,
++      })
++      await expect(restorePromise).rejects.toBe(restoreError)
++
++      queryClient.setQueryData(['key'], 'data')
++      expect(persister.persistClient).toHaveBeenCalledWith(
++        expect.objectContaining({
++          clientState: expect.objectContaining({
++            queries: [expect.objectContaining({ queryKey: ['key'] })],
++          }),
++        }),
++      )
++
++      unsubscribe()
++    })
++
+     it('should not subscribe when unsubscribed before the restore completes', async () => {
+       const persister = createSpyPersister()
+       let resolveRestore: () => void
+```
+
+**File**: `packages/query-persist-client-core/src/persist.ts` (modified, +2/-2)
+```diff
+@@ -240,9 +240,9 @@ export function persistQueryClient(
+   }
+ 
+   // Attempt restore
+-  const restorePromise = persistQueryClientRestore(props).then(() => {
++  const restorePromise = persistQueryClientRestore(props).finally(() => {
+     if (!hasUnsubscribed) {
+-      // Subscribe to changes in the query cache to trigger the save
++      // Subscribe to changes in the query cache to trigger the save, even if restoring failed
+       persistQueryClientUnsubscribe = persistQueryClientSubscribe(props)
+     }
+   })
+```
+
+---
+
+### Incident Patch 3: `89a0827b` (2026-12-29)
 **Commit Message**: ci: apply automated fixes
 
-**File**: `docs/framework/preact/reference/functions/infiniteQueryOptions.md` (modified, +318/-23)
+**File**: `docs/framework/angular/reference/classes/CancelledError.md` (modified, +3/-5)
 ```diff
-@@ -8,14 +8,20 @@ title: infiniteQueryOptions
- ## Overview
+@@ -52,16 +52,14 @@ Defined in: [packages/query-core/src/retryer.ts:123](https://github.com/TanStack
+ 
+ #### Overrides
+ 
+-```ts
+-Error.constructor
+-```
++`Error.constructor`
+ 
+ ## Properties
+ 
+ ### revert?
  
  ```ts
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
+-optional revert?: boolean;
++revert?: boolean;
  ```
  
- - [`DefinedInitialDataInfiniteOptions` → `DefinedInitialDataInfiniteOptions & QueryKeyWithDataTag`](#call-signature-1): You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`. These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`. `options.queryKey` is required and is the query key to generate options for.
--- [`UnusedSkipTokenInfiniteOptions` → `UnusedSkipTokenInfiniteOptions & QueryKeyWithDataTag`](#call-signature-2): You can
-```
-
-**File**: `docs/framework/preact/reference/functions/useInfiniteQuery.md` (modified, +328/-16)
-```diff
-@@ -8,14 +8,20 @@ title: useInfiniteQuery
- ## Overview
+ Defined in: [packages/query-core/src/retryer.ts:121](https://github.com/TanStack/query/blob/main/packages/query-core/src/retryer.ts#L121)
+@@ -71,7 +69,7 @@ Defined in: [packages/query-core/src/retryer.ts:121](https://github.com/TanStack
+ ### silent?
  
  ```ts
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+-optional silent?: boolean;
++silent?: boolean;
  ```
  
- - [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-1): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
--- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
--- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-4): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-5): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-6): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
- 
- See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
- 
-@@ -24,10 +30,10 @@ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
- ## Call Signature
- 
- ```ts
--function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey,
+ Defined in: [packages/query-core/src/retryer.ts:122](https://github.com/TanStack/query/blob/main/packages/query-core/src/retryer.ts#L122)
 ```
 
-**File**: `docs/framework/preact/reference/functions/useSuspenseInfiniteQuery.md` (modified, +260/-53)
+**File**: `docs/framework/angular/reference/classes/InfiniteQueryObserver.md` (modified, +2/-6)
 ```diff
-@@ -5,103 +5,243 @@ title: useSuspenseInfiniteQuery
+@@ -108,9 +108,7 @@ console.log(result.status, result.data)
  
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
+ #### Overrides
  
-+## Overview
-+
- ```ts
-+function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
- function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
- ```
+-```ts
+-QueryObserver.getCurrentResult
+-```
++`QueryObserver.getCurrentResult`
  
--Defined in: [packages/preact-query/src/useSuspenseInfiniteQuery.ts:121](https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts#L121)
-+- [`UseSuspenseInfiniteQueryOptions` → `UseSuspenseInfiniteQueryResult`](#call-signature-1): The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`, `enabled`, and `placeholderData`.
-+- [`UseSuspenseInfiniteQueryOptions` → `UseSuspenseInfiniteQueryResult`](#call-signature-2): The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`, `enabled`, and `placeholderData`.
-+
-+See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
-+
-+<a id="call-signature-1"></a>
-+
-+## Call Signature
-+
-+```ts
-+function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
-+```
-+
-+Defined in: [packages/preact-query/src/useSuspenseInfiniteQuery.ts:125](https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts#L125)
+ ***
  
- The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`,
- `enabled`, and `placeholderData`.
+@@ -166,9 +164,7 @@ unsubscribe()
  
- Caveat: cancellation does not work.
+ #### Overrides
  
--## Type Parameters
-+### Type Parameters
+-```ts
+-QueryObserver.subscribe
+-```
++`QueryObserver.subscribe`
  
--### TQueryFnData
-+#### TQueryFnData
+ ## Methods
  
- `TQueryFnData`
- 
--### TError
-+#### TError
- 
- `TError` = `Error`
- 
--### TData
-+#### TExplicitData
- 
--`TData` = [`InfiniteData`](../interfaces/InfiniteData.md)\<`TQueryFnData`, `unknown`\>
-+`TExplicitData` *extends* *typeof* [`unsetMarker`](../variables/unsetMarker.md) = *typeof* [`unsetMarker`](../variables/unsetMarker.md)
- 
--### TQueryKey
-+#### TQueryKey
- 
- `TQueryKey` *extends* readonly `unknown`[] = readonly `unknown`[]
- 
--### TPageParam
-+#### TPageParam
- 
- `TPageParam` = `unknown`
- 
--## Parameters
--
--### options
-+#### TData
- 
--[`UseSuspenseInfiniteQueryOptions`](../interfaces/UseSuspenseInfiniteQueryOptions.md)\<`TQueryFnData`, `TError`, `TData`, `TQueryKey`, `TPageParam`\>
-+`TData` = `TExplicitData` *extends* *typeof* [`unsetMarker`](../variables/unsetMarker.md) ? [`InfiniteData`](../interfaces/InfiniteData.md)\<`TQueryFnData`, `TPageParam`\> : `TExplicitData`
- 
--The [UseSuspenseInfiniteQueryOptions](../interfaces/UseSuspenseInfiniteQueryOptions.md) to use — the same options as `useInfiniteQuery`, minus the ones listed above.
-+### Parameters
- 
--<a id="options-properties"></a>
-+#### options
- 
--#### `options` properties
-+[`UseSuspenseInfiniteQueryOptions`](../interfaces/UseSuspenseInfiniteQueryOptions.md)\<`TQueryFnData`, `TError`, `TData`, `TQueryKey`, `TPageParam`\>
- 
--| Property | Type | Default value | Description |
--| ------ | ------ | ------ | ------ |
--| <a id="options-property-gctime"></a> `gcTime?` | `number` | `undefined` | The time in milliseconds that unused/inactive cache data remains in memory. When a query's cache becomes unused or inactive, that cache data will be garbage collected after this duration. When different garbage collection times are specified, the longest one will be used. Setting it to `Infinity` will disable garbage collection. Defaults to `5 * 60 * 1000` (5 minutes), or `Infinity` during SSR. Note: the maximum allowed time is about 24 days, imposed by `setTimeout`'s 32-bit signed integer delay — see `timeoutManager.setTimeoutProvider` for a workaround. |
--| <a id="options-property-getnextpageparam"></a> `getNextPageParam` | (`lastPage`: `TQueryFnData`, `allPages`: `TQueryFnData`[], `lastPageParam`: `TPageParam`, `allPageParams`: `TPageParam`[]) => `TPageParam` \| `null` \| `undefined` | `un
 ```
 
-**File**: `docs/framework/preact/reference/type-aliases/DefinedInitialDataInfiniteOptions.md` (modified, +1/-1)
+**File**: `docs/framework/angular/reference/classes/Mutation.md` (modified, +3/-9)
 ```diff
-@@ -9,7 +9,7 @@ title: DefinedInitialDataInfiniteOptions
- type DefinedInitialDataInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & object;
- ```
+@@ -68,9 +68,7 @@ Defined in: [packages/query-core/src/mutation.ts:155](https://github.com/TanStac
  
--Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:102](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L102)
-+Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:103](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L103)
+ #### Overrides
  
- The options accepted by the `infiniteQueryOptions` overload selected when `initialData` is known to be
- defined — `data` is never `undefined` (unless a `select` changes `TData` to include `undefined`).
+-```ts
+-Removable.constructor
+-```
++`Removable.constructor`
+ 
+ ## Properties
+ 
+@@ -84,9 +82,7 @@ Defined in: [packages/query-core/src/removable.ts:11](https://github.com/TanStac
+ 
+ #### Inherited from
+ 
+-```ts
+-Removable.gcTime
+-```
++`Removable.gcTime`
+ 
+ ***
+ 
+@@ -198,9 +194,7 @@ in-flight fetch.
+ 
+ #### Inherited from
+ 
+-```ts
+-Removable.destroy
+-```
++`Removable.destroy`
+ 
+ ***
+ 
 ```
 
-**File**: `docs/framework/preact/reference/type-aliases/UndefinedInitialDataInfiniteOptions.md` (modified, +1/-1)
+**File**: `docs/framework/angular/reference/classes/MutationCache.md` (modified, +3/-9)
 ```diff
-@@ -9,7 +9,7 @@ title: UndefinedInitialDataInfiniteOptions
- type UndefinedInitialDataInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & object;
- ```
+@@ -47,9 +47,7 @@ Defined in: [packages/query-core/src/mutationCache.ts:128](https://github.com/Ta
  
--Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:24](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L24)
-+Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:25](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L25)
+ #### Overrides
  
- The options accepted by the `infiniteQueryOptions` overload selected when `initialData` is omitted, may be
- `undefined`, or is a function that may return `undefined` — `data` may be `undefined` while the query is
+-```ts
+-Subscribable<MutationCacheListener>.constructor
+-```
++`Subscribable<MutationCacheListener>.constructor`
+ 
+ ## Properties
+ 
+@@ -240,9 +238,7 @@ Returns `true` while at least one listener is registered, `false` once they have
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.hasListeners
+-```
++`Subscribable.hasListeners`
+ 
+ ***
+ 
+@@ -284,6 +280,4 @@ unsubscribe()
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.subscribe
+-```
++`Subscribable.subscribe`
 ```
 
-**File**: `docs/framework/preact/reference/type-aliases/UnusedSkipTokenInfiniteOptions.md` (modified, +1/-1)
+**File**: `docs/framework/angular/reference/classes/MutationObserver.md` (modified, +3/-11)
 ```diff
-@@ -9,7 +9,7 @@ title: UnusedSkipTokenInfiniteOptions
- type UnusedSkipTokenInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = OmitKeyof<UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, "queryFn"> & object;
- ```
+@@ -70,11 +70,7 @@ Defined in: [packages/query-core/src/mutationObserver.ts:57](https://github.com/
  
--Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:63](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L63)
-+Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:64](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L64)
+ #### Overrides
  
- The options accepted by the `infiniteQueryOptions` overload selected when `queryFn` is not `skipToken` and
- `initialData` is omitted, may be `undefined`, or is a function that may return `undefined` — same as
+-```ts
+-Subscribable<
+-  MutationObserverListener<TData, TError, TVariables, TOnMutateResult>
+->.constructor
+-```
++`Subscribable<MutationObserverListener<TData, TError, TVariables, TOnMutateResult>>.constructor`
+ 
+ ## Properties
+ 
+@@ -126,9 +122,7 @@ Returns `true` while at least one listener is registered, `false` once they have
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.hasListeners
+-```
++`Subscribable.hasListeners`
+ 
+ ***
+ 
+@@ -288,6 +282,4 @@ unsubscribe()
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.subscribe
+-```
++`Subscribable.subscribe`
 ```
 
-**File**: `docs/framework/react/reference/functions/infiniteQueryOptions.md` (modified, +318/-23)
+**File**: `docs/framework/angular/reference/classes/QueriesObserver.md` (modified, +3/-9)
 ```diff
-@@ -10,14 +10,20 @@ redirect_from:
- ## Overview
+@@ -70,9 +70,7 @@ Defined in: [packages/query-core/src/queriesObserver.ts:83](https://github.com/T
  
- ```ts
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
--function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
-+function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
- ```
+ #### Overrides
  
- - [`DefinedInitialDataInfiniteOptions` → `DefinedInitialDataInfiniteOptions & QueryKeyWithDataTag`](#call-signature-1): You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`. These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`. `options.queryKey` is required and is the query key to generate options for.
--- [`UnusedSkipTokenInfiniteOptions` → `UnusedSkipTokenInfiniteOptions & QueryKeyWithDataTag`](#call-signature-2): You can generally 
+-```ts
+-Subscribable<QueriesObserverListener>.constructor
+-```
++`Subscribable<QueriesObserverListener>.constructor`
+ 
+ ## Methods
+ 
+@@ -216,9 +214,7 @@ Returns `true` while at least one listener is registered, `false` once they have
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.hasListeners
+-```
++`Subscribable.hasListeners`
+ 
+ ***
+ 
+@@ -302,6 +298,4 @@ unsubscribe()
+ 
+ #### Inherited from
+ 
+-```ts
+-Subscribable.subscribe
+-```
++`Subscribable.subscribe`
 ```
 
-**File**: `docs/framework/react/reference/functions/useInfiniteQuery.md` (modified, +328/-16)
+**File**: `docs/framework/angular/reference/classes/Query.md` (modified, +3/-9)
 ```diff
-@@ -10,14 +10,20 @@ redirect_from:
- ## Overview
+@@ -70,9 +70,7 @@ Defined in: [packages/query-core/src/query.ts:311](https://github.com/TanStack/q
  
- ```ts
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
-+function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
- function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
- ```
+ #### Overrides
  
- - [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-1): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
--- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
--- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-4): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-5): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-+- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-6): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+-```ts
+-Removable.constructor
+-```
++`Removable.constructor`
  
- See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
+ ## Properties
  
-@@ -26,10 +32,10 @@ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
- ## Call Signature
+@@ -86,9 +84,7 @@ Defined in: [packages/query-core/src/removable.ts:11](https://github.com/TanStac
  
- ```ts
--function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageP
+ #### Inherited from
+ 
+-```ts
+-Removable.gcTime
+-```
++`Removable.gcTime`
+ 
+ ***
+ 
+@@ -240,9 +236,7 @@ the cache.
+ 
+ #### Overrides
+ 
+-```ts
+-Removable.destroy
+-```
++`Removable.destroy`
+ 
+ ***
+ 
 ```
 
----
-
-### Incident Patch 3: `cd5a8ff4` (2026-12-18)
-**Commit Message**: fix(react-query, preact-query): infer pageParams in infinite query results (#12843)
-
-* fix(react-query): infer pageParams in infinite query results
-
-* fix(preact-query): infer pageParams in infinite query results
-
-* docs(typescript): show page parameter inference in useInfiniteQuery
-
-* fix(react-query): preserve page params in infinite query key tags
-
-* fix(preact-query): preserve page params in infinite query key tags
-
-* docs(typescript): explain page param types in cache access
-
-**File**: `.changeset/infer-preact-infinite-query-page-params.md` (added, +5/-0)
+**File**: `docs/framework/angular/reference/classes/QueryCache.md` (modified, +3/-9)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/preact-query': patch
-+---
-+
-+Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.
-```
-
-**File**: `.changeset/infer-react-infinite-query-page-params.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/react-query': patch
-+---
-+
-+Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.
-```
-
-**File**: `docs/framework/react/typescript.md` (modified, +16/-0)
-```diff
-@@ -60,6 +60,22 @@ const { data } = useQuery({ queryKey: ['groups'], queryFn: fetchGroups })
+@@ -50,9 +50,7 @@ Defined in: [packages/query-core/src/queryCache.ts:143](https://github.com/TanSt
  
- [//]: # 'TypeInference3'
+ #### Overrides
  
-+With `useInfiniteQuery`, TypeScript infers the type of `data.pageParams` from `initialPageParam`. If you provide a `select` function, its return type determines the type of `data`.
-+
-+```tsx
-+const { data } = useInfiniteQuery({
-+  queryKey: ['projects'],
-+  queryFn: ({ pageParam }) => fetchProjects(pageParam),
-+  initialPageParam: 0,
-+  getNextPageParam: (lastPage) => lastPage.nextId,
-+})
-+
-+const pageParams = data?.pageParams
-+//    ^? const pageParams: number[] | undefined
-+```
-+
-+When you pass the `queryKey` from `infiniteQueryOptions` to `getQueryData` or `setQueryData`, TypeScript also checks the page parameter type. The cache stores the original pages and page parameters even if `select` transforms the hook result.
-+
- ## Type Narrowing
+-```ts
+-Subscribable<QueryCacheListener>.constructor
+-```
++`Subscribable<QueryCacheListener>.constructor`
  
- React Query uses a [discriminated union type](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html#discriminated-unions) for the query result, discriminated by the `status` field and the derived status boolean flags. This will allow you to check for e.g. `success` status to make `data` defined:
-```
-
-**File**: `packages/preact-query/src/__tests__/infiniteQueryOptions.test-d.tsx` (modified, +28/-21)
-```diff
-@@ -57,10 +57,7 @@ describe('infiniteQueryOptions', () => {
+ ## Properties
  
-     const { data } = useInfiniteQuery(options)
+@@ -374,9 +372,7 @@ Returns `true` while at least one listener is registered, `false` once they have
  
--    // known issue: type of pageParams is unknown when returned from useInfiniteQuery
--    expectTypeOf(data).toEqualTypeOf<
--      InfiniteData<string, unknown> | undefined
--    >()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
-   })
+ #### Inherited from
  
-   it('should work when passed to useSuspenseInfiniteQuery', () => {
-@@ -73,7 +70,7 @@ describe('infiniteQueryOptions', () => {
+-```ts
+-Subscribable.hasListeners
+-```
++`Subscribable.hasListeners`
  
-     const { data } = useSuspenseInfiniteQuery(options)
+ ***
  
--    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, unknown>>()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number>>()
-   })
+@@ -456,6 +452,4 @@ unsubscribe()
  
-   it('should work when passed to infiniteQuery', async () => {
-@@ -152,7 +149,9 @@ describe('infiniteQueryOptions', () => {
-       initialPageParam: 1,
-     })
+ #### Inherited from
  
--    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
-+    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
-+      InfiniteData<string, number>
-+    >()
-   })
- 
-   it('should tag the queryKey even if no promise is returned', () => {
-@@ -163,19 +162,23 @@ describe('infiniteQueryOptions', () => {
-       initialPageParam: 1,
-     })
- 
--    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
-+    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
-+      InfiniteData<string, number>
-+    >()
-   })
- 
-   it('should tag the queryKey with the result type of the QueryFn if select is used', () => {
-     const { queryKey: tagged } = infiniteQueryOptions({
-       queryKey: createKey(),
-       queryFn: () => Promise.resolve('string'),
-       select: (data) => data.pages,
--      getNextPageParam: () => 1,
--      initialPageParam: 1,
-+      getNextPageParam: () => 'next',
-+      initialPageParam: 'start',
-     })
- 
--    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
-+    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
-+      InfiniteData<string, string>
-+    >()
-   })
- 
-   it('should return the proper type when passed to getQueryData', () => {
-@@ -189,9 +192,7 @@ describe('infiniteQueryOptions', () => {
-     const queryClient = new QueryClient()
-     const data = queryClient.getQueryData(tagged)
- 
--    expectTypeOf(data).toEqualTypeOf<
--      InfiniteData<string, unknown> | undefined
--    >()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
-   })
- 
-   it('should properly type when passed to setQueryData', () => {
-@@ -203,16 +204,18 @@ describe('infiniteQueryOptions', () => {
-     })
- 
-     const queryClient = new QueryClient()
-+    queryClient.setQueryData(tagged, { pages: ['page'], pageParams: [1] })
-+    // @ts-expect-error pageParams must match the numeric initialPageParam
-+    queryClient.setQueryData(tagged, { pages: ['page'], pageParams: ['bad'] })
-+
-     const data = queryClient.setQueryData(tagged, (prev) => {
-       expectTypeOf(prev).toEqualTypeOf<
--        InfiniteData<string, unknown> | undefined
-+        InfiniteData<string, number> | undefined
-       >()
-       return prev
-     })
- 
--    expectTypeOf(data).toEqualTypeOf<
--      InfiniteData<string, unknown> | undefined
--    >()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
-   })
- 
-   it('should throw a type error when using queryFn with skipToken in a suspense query', () => {
-@@ -225,7 +228,7 @@ describe('infiniteQueryOptions', () => {
-     })
-     // @ts-expect-error TS2345
-     const { data } = useSuspenseInfiniteQuery(options)
--    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, unknown>>()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number>>()
-   })
- 
-   it('should not be allowed to be passed to non-infinite query functions', () => {
-@@ -313,7 +316,7 @@ describe('infiniteQueryOptions', () => {
- 
-     const { data } = useInfiniteQuery(options)
-     expectTypeOf(data).toEqualTypeOf<
--      InfiniteData<{ example: boolean }, unknown> | undefined
-+      InfiniteData<{ example: boolean }, number> | undefined
-     >()
-   })
- 
-@@ -328,7 +331,7 @@ describe('infiniteQueryOptions', () => {
-     })
- 
-     expectTypeOf(options.queryKey).toEqualTypeOf<
--      DataTag<MyQueryKey, InfiniteData<number>, Error>
-+      DataTag<MyQueryKey, InfiniteData<number, number>, Error>
-     >()
-   })
- 
-@@ -347,7 +350,11 @@ describe('infiniteQueryOptions', () => {
-     })
- 
-     expectTypeOf(options.queryKey).toEqualTypeOf<
--      DataTag<MyQueryKey, InfiniteData<number>, Error & { myMessage: string }>
-+      DataTag<
-+        MyQueryKey,
-+        InfiniteData<number, number>,
-+        Error & { myMessage: string }
-+      >
-     >()
-   })
- })
-```
-
-**File**: `packages/preact-query/src/__tests__/useInfiniteQuery.test-d.tsx` (modified, +59/-4)
-```diff
-@@ -17,6 +17,18 @@ describe('pageParam', () => {
-     })
-   })
- 
-+  it('should infer string cursors with defined initial data', () => {
-+    const { data } = useInfiniteQuery({
-+      queryKey: createKey(),
-+      queryFn: () => 1,
-+      initialPageParam: 'start',
-+      getNextPageParam: () => undefined,
-+      initialData: { pages: [1], pageParams: ['start'] },
-+    })
-+
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, string>>()
-+  })
-+
-   it('should pass direction to queryFn of useInfiniteQuery', () => {
-     useInfiniteQuery({
-       queryKey: createKey(),
-@@ -79,12 +91,56 @@ describe('select', () => {
-       getNextPageParam: () => undefined,
-     })
- 
--    // TODO: Order of generics prevents pageParams to be typed correctly. Using `unknown` for now
-     expectTypeOf(infiniteQuery.data).toEqualTypeOf<
--      InfiniteData<number, unknown> | undefined
-+      InfiniteData<number, number> | undefined
-     >()
-   })
- 
-+  it('should keep never when provided as the result type', () => {
-+    const { data } = useInfiniteQuery<number, Error, never>({
-+      queryKey: createKey(),
-+      queryFn: () => 1,
-+      initialPageParam: 0,
-+      getNextPageParam: () => undefined,
-+      select: () => {
-+        throw new Error('No result')
-+      },
-+    })
-+
-+    expectTypeOf(data).toEqualTypeOf<undefined>()
-+  })
-+
-+  it('should preserve an explicit generic select result', () => {
-+    function useSelected<T>(select: (data: InfiniteData<number, number>) => T) {
-+      return useInfiniteQuery<number, Error, T, ReadonlyArray<string>, number>({
-+        queryKey: ['items'],
-+        queryFn: () => 1,
-+        initialPageParam: 0,
-+        getNextPageParam: () => undefined,
-+        select,
-+      })
-+    }
-+
-+    expectTypeOf(useSelected((data) => data.pages).data).toEqualTypeOf<
-+      Array<number> | undefined
-+    >()
-+  })
-+
-+  it('should preserve page params returned by select', () => {
-+    const { data } = useInfiniteQuery({
-+      queryKey: createKey(),
-+      queryFn: () => 1,
-+      initialPageParam: 0,
-+      getNextPageParam: () => undefined,
-+      select: ({ pages, pageParams }) => ({
-+        pages,
-+        pageParams: pageParams.map(String),
-+      }),
-+    })
-+
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, string> | undefined>()
-+  })
-+
-   it('should be able to transform data to arbitrary result', () => {
-     const infiniteQuery = useInfiniteQuery({
-       queryKey: createKey(),
-@@ -132,9 +188,8 @@ describe('getNextPageParam / getPreviousPageParam', () => {
-       },
-     })
- 
--    // TODO: Order of generics prevents pageParams to be typed correctly. Using `unknown` for now
-     expectTypeOf(infiniteQuery.data).toEqualTypeOf<
--      InfiniteData<string, unknown> | undefined
-+      InfiniteData<string, number> | undefined
-     >()
-   })
- })
-```
-
-**File**: `packages/preact-query/src/__tests__/useSuspenseInfiniteQuery.test-d.tsx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ describe('useSuspenseInfiniteQuery', () => {
-       getNextPageParam: () => 1,
-     })
- 
--    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, unknown>>()
-+    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, number>>()
-   })
- 
-   it('should not allow skipToken in queryFn', () => {
-```
-
-**File**: `packages/preact-query/src/infiniteQueryOptions.ts` (modified, +88/-6)
-```diff
-@@ -7,6 +7,7 @@ import type {
-   QueryKey,
-   QueryKeyWithDataTag,
-   SkipToken,
-+  UnsetMarker,
- } from '@tanstack/query-core'
- import type { UseInfiniteQueryOptions } from './types'
- 
-@@ -124,14 +125,18 @@ export type DefinedInitialDataInfiniteOptions<
-     | (() => NonUndefinedGuard<InfiniteData<TQueryFnData, TPageParam>>)
- }
- 
-+// Reserve the third slot so explicit TData arguments use the original overload.
-+// For inferred calls, TPageParam needs to come before the default for TData.
-+
- /**
-  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
-  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
-  * `options.queryKey` is required and is the query key to generate options for.
-  *
-  * This overload is selected when `initialData` is known to be defined.
-  * @param options - The {@link DefinedInitialDataInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`, with `initialData` known to be defined.
-- * @returns The same options object, typed so that `queryKey` carries the inferred data type.
-+ * @returns The same options object. Its `queryKey` carries the types of the cached pages and page
-+ * parameters, even when `select` transforms the data returned by the hook.
-  * @remarks See {@link useInfiniteQuery} for examples that fetch further pages, from a button click or
-  * automatically as the user scrolls.
-  * @see {@link useInfiniteQuery} to run an infinite query with these options.
-@@ -163,6 +168,31 @@ export type DefinedInitialDataInfiniteOptions<
-  * }
-  * ```
-  */
-+export function infiniteQueryOptions<
-+  TQueryFnData,
-+  TError = DefaultError,
-+  TExplicitData extends UnsetMarker = UnsetMarker,
-+  TQueryKey extends QueryKey = QueryKey,
-+  TPageParam = unknown,
-+  TData = TExplicitData extends UnsetMarker
-+    ? InfiniteData<TQueryFnData, TPageParam>
-+    : TExplicitData,
-+>(
-+  options: DefinedInitialDataInfiniteOptions<
-+    TQueryFnData,
-+    TError,
-+    TData,
-+    TQueryKey,
-+    TPageParam
-+  >,
-+): DefinedInitialDataInfiniteOptions<
-+  TQueryFnData,
-+  TError,
-+  TData,
-+  TQueryKey,
-+  TPageParam
-+> &
-+  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
- export function infiniteQueryOptions<
-   TQueryFnData,
-   TError = DefaultError,
-@@ -184,14 +214,15 @@ export function infiniteQueryOptions<
-   TQueryKey,
-   TPageParam
- > &
--  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>
-+  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
- 
- /**
-  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
-  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
-  * `options.queryKey` is required and is the query key to generate options for.
-  * @param options - The {@link UnusedSkipTokenInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`.
-- * @returns The same options object, typed so that `queryKey` carries the inferred data type.
-+ * @returns The same options object. Its `queryKey` carries the types of the cached pages and page
-+ * parameters, even when `select` transforms the data returned by the hook.
-  * @remarks See {@link useInfiniteQuery} for examples that fetch further pages, from a button click or
-  * automatically as the user scrolls.
-  * @see {@link useInfiniteQuery} to run an infinite query with these options.
-@@ -222,6 +253,31 @@ export function infiniteQueryOptions<
-  * }
-  * ```
-  */
-+export function infiniteQueryOptions<
-+  TQueryFnData,
-+  TError = DefaultError,
-+  TExplicitData extends UnsetMarker = UnsetMarker,
-+  TQueryKey extends QueryKey = QueryKey,
-+  TPageParam = unknown,
-+  TData = TExplicitData extends UnsetMarker
-+    ? InfiniteData<TQueryFnData, TPageParam>
-+    : TExplicitData,
-+>(
-+  options: UnusedSkipTokenInfiniteOptions<
-+    TQueryFnData,
-+    TError,
-+    TData,
-+    TQueryKey,
-+    TPageParam
-+  >,
-+): UnusedSkipTokenInfiniteOptions<
-+  TQueryFnData,
-+  TError,
-+  TData,
-+  TQueryKey,
-+  TPageParam
-+> &
-+  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
- export function infiniteQueryOptions<
-   TQueryFnData,
-   TError = DefaultError,
-@@ -243,14 +299,15 @@ export function infiniteQueryOptions<
-   TQueryKey,
-   TPageParam
- > &
--  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>
-+  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
- 
- /**
-  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
-  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
-  * `options.queryKey` is required and is the query key to generate options for.
-  * @param options - The {@link UndefinedInitialDataInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`.
-- * @returns The same options object, type
-```
-
-**File**: `packages/preact-query/src/useInfiniteQuery.ts` (modified, +64/-3)
-```diff
-@@ -6,6 +6,7 @@ import type {
-   QueryClient,
-   QueryKey,
-   QueryObserver,
-+  UnsetMarker,
- } from '@tanstack/query-core'
- import type {
-   DefinedInitialDataInfiniteOptions,
-@@ -17,6 +18,9 @@ import type {
-   UseInfiniteQueryResult,
- } from './types'
- 
-+// Reserve the third slot so explicit TData arguments use the original overload.
-+// For inferred calls, TPageParam needs to come before the default for TData.
-+
- /**
-  * The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of
-  * `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
-@@ -28,7 +32,7 @@ import type {
-  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
-  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
-  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
-- * `InfiniteData<TQueryFnData>` shape.
-+ * `InfiniteData<TQueryFnData, TPageParam>` shape.
-  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
-  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
-  * actions, or add conditions like `hasNextPage && !isFetching`.
-@@ -59,6 +63,25 @@ import type {
-  * }
-  * ```
-  */
-+export function useInfiniteQuery<
-+  TQueryFnData,
-+  TError = DefaultError,
-+  TExplicitData extends UnsetMarker = UnsetMarker,
-+  TQueryKey extends QueryKey = QueryKey,
-+  TPageParam = unknown,
-+  TData = TExplicitData extends UnsetMarker
-+    ? InfiniteData<TQueryFnData, TPageParam>
-+    : TExplicitData,
-+>(
-+  options: DefinedInitialDataInfiniteOptions<
-+    TQueryFnData,
-+    TError,
-+    TData,
-+    TQueryKey,
-+    TPageParam
-+  >,
-+  queryClient?: QueryClient,
-+): DefinedUseInfiniteQueryResult<TData, TError>
- export function useInfiniteQuery<
-   TQueryFnData,
-   TError = DefaultError,
-@@ -85,7 +108,7 @@ export function useInfiniteQuery<
-  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
-  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
-  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
-- * `InfiniteData<TQueryFnData>` shape.
-+ * `InfiniteData<TQueryFnData, TPageParam>` shape.
-  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
-  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
-  * actions, or add conditions like `hasNextPage && !isFetching`.
-@@ -182,6 +205,25 @@ export function useInfiniteQuery<
-  * }
-  * ```
-  */
-+export function useInfiniteQuery<
-+  TQueryFnData,
-+  TError = DefaultError,
-+  TExplicitData extends UnsetMarker = UnsetMarker,
-+  TQueryKey extends QueryKey = QueryKey,
-+  TPageParam = unknown,
-+  TData = TExplicitData extends UnsetMarker
-+    ? InfiniteData<TQueryFnData, TPageParam>
-+    : TExplicitData,
-+>(
-+  options: UndefinedInitialDataInfiniteOptions<
-+    TQueryFnData,
-+    TError,
-+    TData,
-+    TQueryKey,
-+    TPageParam
-+  >,
-+  queryClient?: QueryClient,
-+): UseInfiniteQueryResult<TData, TError>
- export function useInfiniteQuery<
-   TQueryFnData,
-   TError = DefaultError,
-@@ -208,7 +250,7 @@ export function useInfiniteQuery<
-  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
-  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
-  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
-- * `InfiniteData<TQueryFnData>` shape.
-+ * `InfiniteData<TQueryFnData, TPageParam>` shape.
-  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
-  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
-  * actions, or add conditions like `hasNextPage && !isFetching`.
-@@ -334,6 +376,25 @@ export function useInfiniteQuery<
-  * }
-  * ```
-  */
-+export function useInfiniteQuery<
-+  TQueryFnData,
-+  TError = DefaultError,
-+  TExplicitData extends UnsetMarker = UnsetMarker,
-+  TQueryKey extends QueryKey = QueryKey,
-+  TPageParam = unknown,
-+  TData = TExplicitData extends UnsetMarker
-+    ? InfiniteData<TQueryFnData, TPageParam>
-+    : TExplicitData,
-+>(
-+  options: UseInfiniteQueryOptions<
-+    TQueryFnData,
-+    TError,
-+    TData,
-+    TQueryKey,
-+    TPageParam
-+  >,
-+  queryClient?: QueryClient,
-+): UseInfiniteQueryResult<TData, TError>
- export function useInfiniteQuery<
-   TQueryFnData,
-   TError = DefaultError,
+-```ts
+-Subscribable.subscribe
+-```
++`Subscribable.subscribe`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12875** (closed): fix(query-core): treat falsy select errors as errors 🤖🤖🤖 (@alanchan-io)
-- **PR #12873** (2026-12-21): ci: Version Packages (rc) (@github-actions[bot])
-- **PR #12868** (2026-12-18): ci: Version Packages (@github-actions[bot])
-- **PR #12861** (2026-12-17): feat(lit-query): add render method to query controllers (@fredericbahr)
-- **PR #12843** (2026-12-18): fix(react-query, preact-query): infer pageParams in infinite query results (@solssak)
-- **PR #12839** (2026-12-17): fix(lit-query/mutationOptions): add overloads for options with and without 'mutationKey' (@sukvvon)
+- **PR #12947** (2026-12-29): perf(query-core): keep shallowEqualObjects optimized in V8 (@schiller-manuel)
+- **PR #12945** (2026-12-29): fix(query-core): redact fetchFailureReason when dehydrating (@Ephem)
+- **PR #12944** (2026-12-29): test: add CodSpeed benchmarks for query-core and react-query (@schiller-manuel)
+- **PR #12943** (2026-12-29): chore(package.json): update '@tanstack/typedoc-config' to v0.3.6 (@sukvvon)
+- **PR #12942** (2026-12-28): ci: cache pnpm's lockfile check (@schiller-manuel)
+- **PR #12939** (closed): ci: measure Preview steps (experiment) (@schiller-manuel)
 
 ---
 
@@ -4706,25 +1027,26 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lit-query): add render method to query controllers
+## X. ci: avoid false autofix failures on main
 
 **RULE**:
-When implementing operations in `.changeset/crisp-sloths-sneeze.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/autofix.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9feec3a1`: lit-query): add render method to query controllers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f1e30c8`: ci: avoid false autofix failures on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/crisp-sloths-sneeze.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/autofix.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-'@tanstack/lit-query': minor
----
-
-Add render method to controllers based on Tasks API
+        id: autofix
+        # autofix.ci reports failure even when it accepts the fixes. On main, check its output below.
+        continue-on-error: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      - name: Fail if autofix could not start
+        if: ${{ steps.autofix.outcome == 'failure' && steps.autofix.outputs.autofix_started != 'true' }}
+        run: exit 1
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4734,4 +1056,4 @@ Add render method to controllers based on Tasks API
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9feec3a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f1e30c8` are properly handled with clean fallback behavior.

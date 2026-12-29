@@ -22681,3 +22681,8 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6df335f` | Multi-dimensional audit evidence | 2026-12-29T19:54:50.106Z |
 | `learn-dom-f-efdf6eaa` | `project://restatedev-restate` | `61e187a2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-29T19:55:23.807Z |
 | `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `dd07ea8f` | Multi-dimensional audit evidence | 2026-12-29T20:07:35.814Z |
+| `learn-huggingface-openbmb-minicpm-o-5_5` | `https://huggingface.co/openbmb/MiniCPM-o-5_5` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-29T20:25:18.994Z |
+| `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `341cab7e` | Multi-dimensional audit evidence | 2026-12-29T20:25:27.773Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `17596119` | Multi-dimensional audit evidence | 2026-12-29T20:25:31.292Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `04c93ad8` | Multi-dimensional audit evidence | 2026-12-29T20:25:39.399Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2b74db6f` | Multi-dimensional audit evidence | 2026-12-29T20:25:39.583Z |

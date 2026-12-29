@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "32c380f3",
+  "source_version": "2b74db6f",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T22:41:48.603Z",
+  "timestamp": "2026-12-29T20:25:40.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `32c380f3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T22:41:48.603Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2b74db6f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T20:25:40.223Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:41:46.993Z  
+> **Harvest Timestamp**: 2026-12-29T20:25:37.723Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3892 stars
+- **Stars / Engagement**: 3941 stars
 
 ---
 
@@ -1594,6 +1594,7 @@ scoresql arguments:
 scoresql options:
     --json                    Output results as JSON instead of human-readable report.
     --duckdb                  Use DuckDB for query plan analysis instead of Polars.
+                              Requires DuckDB 1.2 or later.
                               Uses the QSV_DUCKDB_PATH environment variable if set,
                               otherwise looks for "duckdb" in PATH.
     --try-parsedates          Automatically try to parse dates/datetimes and time.
@@ -1787,9 +1788,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         }
         inputs.push(path);
     }
-    args.arg_input = inputs;
-
-    if args.arg_input.is_empty() 
+   
 ```
 
 ### Core Architecture Module: `src/llmutil.rs`
@@ -2018,8 +2017,6 @@ pub fn chat_completion(
 ### Core Architecture Module: `src/util.rs`
 ```
 use std::sync::OnceLock;
-#[cfg(feature = "self_update")]
-use std::time::Duration;
 
 use docopt::Docopt;
 use serde::de::DeserializeOwned;
@@ -2035,20 +2032,11 @@ macro_rules! regex_oncelock {
     }};
 }
 
-// leave at least 20% of the available memory free
-const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
-
 // safety margin for memory-aware chunking
 // (uses 80% of available memory to leave headroom for system operations & other processes)
 pub const SAFETY_MARGIN: f64 = 0.8;
 
-const DEFAULT_BATCH_SIZE: usize = 50_000;
-
-const DEFAULT_STATSCACHE_MODE: &str = "auto";
-
 static ROW_COUNT: OnceLock<Option<u64>> = OnceLock::new();
-
-static JOBS_TO_USE: OnceLock<usize> = OnceLock::new();
 
 pub static QUIET_FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -2113,8 +2101,6 @@ pub fn num_cpus() -> usize {
     num_cpus::get()
 }
 
-static QSV_PATH: OnceLock<String> = OnceLock::new();
-
 pub const CARGO_BIN_NAME: &str = env!("CARGO_BIN_NAME");
 pub const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -2126,40 +2112,6 @@ const QSV_KIND: &str = match option_env!("QSV_KIND") {
     Some(kind) => kind,
     None => "installed",
 };
-
-#[cfg(feature = "polars")]
-const QSV_POLARS_REV: &str = match option_env!("QSV_POLARS_REV") {
-    Some(rev) => rev,
-    None => "",
-};
-
-// Add constant for whitespace visualization
-// the whitespace markers as as defined in
-// https://doc.rust-lang.org/reference/whitespace.html
-const WHITESPACE_MARKERS: &[(char, &str)] = &[
-    // common whitespace markers other than space
-    ('\t', "《→》"), // tab
-    ('\n', "《¶》"), // newline
-    ('\r', "《⏎》"), // carriage return
-    // more obscure whitespace markers
-    ('\u{000B}', "《⋮》"), // vertical tab
-    ('\u{000C}', "《␌》"), // form feed
-    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
-    // so it is intentionally not repeated here (the '\t' entry already covers it).
-    ('\u{0085}', "《␤》"), // next line
-    ('\u{200E}', "《␎》"), // left-to-right mark
-    ('\u{200F}', "《␏》"), // right-to-left mark
-    ('\u{2028}', "《␊》"), // line separator
-    ('\u{2029}', "《␍》"), // paragraph separator
-    // additional common whitespace markers beyond
-    // https://doc.rust-lang.org/reference/whitespace.html
-    ('\u{00A0}', "《⍽》"),     // non-breaking space
-    ('\u{2003}', "《emsp》"),  // em space
-    ('\u{2007}', "《figsp》"), // figure space
-    ('\u{200B}', "《zwsp》"),  // zero width space
-];
-
-const OTHER_ENV_VARS: &[&str] = &["all_proxy", "no_proxy", "http_proxy", "https_proxy"];
 
 #[cfg(all(feature = "fetch", not(feature = "lite")))]
 macro_rules! update_cache_info {
@@ -2222,13 +2174,6 @@ where
 
 pub type Idx = Option<usize>;
 
-// how often a background (non-flag) update check is allowed to hit GitHub: ~twice a month
-#[cfg(feature = "self_update")]
-const UPDATE_CHECK_INTERVAL: Duration = Duration::from_hours(360);
-
-/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
-const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
-
 mod args;
 mod derived_file;
 mod envvars;
@@ -2272,11 +2217,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
-  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
+- **Issue #5222** (2026-12-22): **moarstats/pragmastat use a stale baseline when --stats-options stops stats from writing the stats CSV**
+  *Symptoms*: `moarstats` and `pragmastat` read their baseline from `<FILESTEM>.stats.csv`. When that file is stale they rerun `stats` with `--stats-options` and then read the file back. If the options make `stats` not write `<FILESTEM>.stats.csv`, the stale file can survive the rerun and be used as the baseline. The command exits 0 and reports success after its "Recomputing baseline stats..." message.  Reproduced on master at 58b1db936 (after #5218), debug build, macOS.  ### Case 1: `--weight` in `--stats-options` (any directory)  A weighted `stats` run writes `<FILESTEM>.stats.weighted.csv`, so the stale unweighted file is left in place.  ```console $ printf 'v,w\n1,1\n2,1\n3,1\n' > data.csv $ qsv stats --everything data.csv > /dev/null $ sleep 1; printf 'v,w\n100,1\n200,1\n300,1\n' > data.csv $ qsv pragmastat --stats-options "--weight w" --output out.csv data.csv Stats CSV file is older than the input: .../data.stats.csv Recomputing baseline stats... Ran stats command to generate baseline stats... (elapsed: 0.02s) Added 7 pragmastat columns to out.csv $ qsv select 1-7 out.csv field,type,is_ascii,sum,min,max,range v,Integer,,6,1,3,2 w,Integer,,3,1,1,0 ```  `sum`, `min`, `max` and `range` for `v` are those of the old data (6, 1, 3, 2 instead of 600, 100, 300, 200). `moarstats` behaves the same way.  ### Case 2: a cache-discarding threshold in a read-only directory  With `--stats-options "--cache-threshold 0"`, `stats` skips installing the stats CSV (#5217) and tries to remove the existing
 
-- **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
-  *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
+- **Issue #5214** (2026-12-20): **stats fails on inputs in read-only directories at the default cache threshold**
+  *Symptoms*: ## Summary  `qsv stats` fails when the input CSV is in a directory it can't write to. This happens even with `--cache-threshold 0`, which the help describes as "0 to suppress caching". `stats` always copies its result next to the input as `<stem>.stats.csv` first. With `0`, it then deletes that file.  ## Reproduce  ```console $ mkdir ro && printf 'a,b\n1,x\n2,y\n' > ro/t.csv && chmod 555 ro $ qsv stats --cache-threshold 0 ro/t.csv Could not create a temp file for ro/t.stats.csv in ro: Permission denied (os error 13) $ echo $? 1 ```  - The default threshold (`5000`) fails the same way, even though a run this short would never be cached. - Reading the same file from stdin works (`cat ro/t.csv | qsv stats -c 0`). - Reproduced with released 30.0.0 and with master 6b9099318.  ## Cause  In `run()` (`src/cmd/stats.rs`, master 6b9099318): 1. After every fresh computation, `stats` installs the result from its temp file as `<stem>.stats.csv` next to the input (`DerivedFile::create(&path, &stats_pathbuf, "statscache")`, line 2731). This happens whatever `--cache-threshold` is set to. 2. Only after that does it check `flag_cache_threshold == 0` (or a negative value ending in 5). In that case it removes the file it just installed (`remove_stats_cache_pair`, line 2790).  So "suppress caching" really means "write the cache, then delete it". The time threshold also only decides whether the `.stats.csv.json` sidecar gets written (`create_cache`, line 2816 onward). The stats CSV itself is inst
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2293,198 +2238,800 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32c380f3` (2026-11-29)
-**Commit Message**: deps: bump qsv-stats from 0.57.1 to 0.58.0 (#5138)
+### Incident Patch 1: `2b74db6f` (2026-12-29)
+**Commit Message**: fix(sample): don't crash when the --timeseries interval is too large (#5279)
 
-* deps: bump qsv-stats from 0.57.1 to 0.58.0
+* fix(sample): don't crash when the --timeseries interval is too large
 
-Also moves the csvs_convert fork (replace-streaming-stats-redux) to
-beff38e, which requires qsv-stats 0.58, so qsv builds a single copy.
+An interval larger than a TimeDelta can hold, such as a sample size of 1e30,
+panicked. Very large month and year intervals could also overflow when
+converted to days, which release builds turned into a short interval. Use
+checked conversions and return a usage error instead.
 
-Cargo.lock is the minimal change (fork commit, qsv-stats version and
-checksum): a plain `cargo update -p csvs_convert` re-resolved unrelated
-crates, downgrading windows-sys 0.61.2 -> 0.52.0 in 9 packages and
-zip's nix 0.32.0 -> 0.31.4.
+* docs: add the PR number to the CHANGELOG entry
 
-No output change: stats (default, --everything, serial and indexed
-parallel) and moarstats are byte-identical on the NYC 311 1M sample
-and fixtures.
+* test(sample): check the exit status and stderr of one run
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(sample): don't crash on a --ts-interval with a multibyte unit
 
-* docs(changelog): cite #5138 for the qsv-stats 0.58 bump [skip ci]
+`--ts-interval 5é` panicked because the unit was assumed to be one byte
+long. It is now the usual "Invalid time interval unit" usage error.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Also correct a comment in the too-large interval test: the last two
+intervals are the ones that overflow an i64.
 
-* test(moarstats): make the constant-column Gini test actually assert
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-moarstats_kurtosis_gini_constant_values looked for a stats row named
-"test", which is a cell value, not a field name, so its Gini assertion
-never ran. It now checks the `value` row of a constant fractional
-column with --round 9999: gini_coefficient must be exactly 0.0 (qsv-stats
-0.57.1 gave 2.220446049250313e-16) and kurtosis empty
+---------
+
+Co-authored-by: dayfarer <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -64,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - deps: `mlua` bumped from a git pin (`a0ad453`, Luau 0.745) to the released 0.12.3, with Luau 0.748 (`mlua-sys` 0.14.0, `luau0-src` 0.24.1); `luau` and `frequency --stats-filter` scripts now run on Luau 0.748, and every mlua crate comes from crates.io again. Upstream highlights: Luau 0.746–0.748 improve native code generation and tiered runtime recompilation, and fix inlined functions clobbering captured values; mlua 0.12.3 fixes several userdata, callback and Lua thread bugs. **Behavior change:** Luau removed its experimental 64-bit `integer` library, so the global `integer` that qsv 29.0.0 scripts could call (e.g. `integer.create`) is now `nil`; use plain numbers, which are exact up to 2^53. The new `while local` syntax and `buffer.readvectorf32x*` functions are still behind experimental Luau flags upstream, so qsv does not enable them. ([#5101](https://github.com/dathere/qsv/pull/5101))
- - deps: `polars-readstat-rs` bumped from 0.27.0 to 0.27.1 for `readstat` and `writestat`. Upstream highlights: SAS rows that are flagged, deleted or moved, or stored in META2 pages, are handled as SAS intends, and SPSS portable (`.por`) numbers are written and read exactly. qsv still builds it from our fork, now upstream 0.27.1 plus only the `slice` change needed for the pinned Polars rev ([dathere/polars_readstat@43b9b7b](https://github.com/dathere/polars_readstat/commit/43b9b7b9d8def3d4883af76409ac885be5873639)); the fork's own `.por` fix is no longer needed. ([#5121](https://github.com/dathere/qsv/pull/5121))
- - deps: `jsonschema` bumped from 0.61 to 0.63.1 for `validate`, `describegpt` and `profile`. Upstream highlights: `pattern` and `patternProperties` match common shapes (such as `^[a-z][a-z0-9-_]{1,63}$` or `^[1-5](?:[0-9]{2}|XX)$`) without a regex engine; a pattern with a large bounded count (e.g. `.{0,404600}`) no longer fails with a regex engine error after `--size-limit` was raised to compile it; named backreferences compile, and with `--fancy-regex`, `\d`, `\w`, `\s` and `.` follow ECMA 262 in patterns with a backreference or lookaround; `$ref` to another draft's meta-schema resolves, and a subschema's own `$schema` is honored; and several `$dynamicRef`/`$recursiveRef` cycle and error-location fixes. **Behavior change:** a Draft 4 schema with an empty `enum`, or one with equal members such as `[0, 0.0]`, now fails `validate schema`'s meta-schema check, and some error messages changed (an empty `enum` is now named, and `minContains`/`maxContains` messages no longer claim no item matched). ([#5100](https://github.com/dathere/qsv/pull/5100))
-+- deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reaches qsv); `Unsorted` skips `NaN` (qsv already filters it out first); soundness fixes in `to_f64` handling and in `MinMax` deserialization; and `quartiles_with_selection` is deprecated (qsv doesn't use it). ([#5138](https://github.com/dathere/qsv/pull/5138))
- - `synthesize`: `ordered` relationship members now keep their own blanks. Before, a chain was blank whole when its anchor was and filled whole otherwise, so a follower blank more often than its anchor (a `closed_date` left blank while a case is open) was never blank in the output. The fit now counts, in its existing pass over the source, how often each combination of blank members occurs, and each synthetic row draws one. Rows blank in every member stay blank whole, and the members left filled stay in order, a blank one between them included. A member's range is capped only by the later members left filled in that row, so a blank close date doesn't hold back the open dates of open cases. This applies to declared relationships too. A chain whose members are blank in the same rows writes the same bytes as before, while a seeded run of one whose blanks differ writes different rows. `--discover-relationships` no longer requires `ordered` dates to be blank in the same rows, so it can now find pairs like NYC 311's Created Date ≤ Due Date (Due Date blank in 66% of rows). Saved models hold the blank combinations, so the model format is version 5 and models saved before this change must be fitted again. ([#5090](https://github.com/dathere/qsv/pull/5090), [#5091](https://github.com/dathere/qsv/pull/5091))
- - **deps: Polars bumped to upstream rev [`93d31f0
+@@ -115,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+ - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+ - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
++- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+ - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
+ - `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
 ```
 
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `src/cmd/sample.rs` (modified, +14/-7)
 ```diff
-@@ -1994,7 +1994,7 @@ dependencies = [
- [[package]]
- name = "csvs_convert"
- version = "0.13.2"
--source = "git+https://github.com/jqnatividad/csvs_convert?branch=replace-streaming-stats-redux#b79a454214ce4f6bfb3f9f021f5eb4b164d207b2"
-+source = "git+https://github.com/jqnatividad/csvs_convert?branch=replace-streaming-stats-redux#beff38ed969892406c44bc96682d9570ccf84cf4"
- dependencies = [
-  "chrono",
-  "counter",
-@@ -7122,9 +7122,9 @@ dependencies = [
+@@ -619,7 +619,9 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+         );
+     }
  
- [[package]]
- name = "qsv-stats"
--version = "0.57.1"
-+version = "0.58.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "725b4c79f26b87f7e521d8ebe8a600c666c08453478ff93beb6fecbb4e836a11"
-+checksum = "42d17b151c7540171d5a67adda777b029fb3ac5612b38347ea678db0edba75c4"
- dependencies = [
-  "compact_bytes",
-  "hashbrown 0.17.1",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -433,7 +433,7 @@ pyo3 = { version = "0.30", features = ["auto-initialize"], optional = true }
- yaml_serde = { version = "0.10", optional = true }
- qsv-dateparser = "0.20"
- qsv_docopt = "1.10"
--qsv-stats = "0.57"
-+qsv-stats = "0.58"
- qsv_currency = "0.8"
- qsv-tabwriter = "2"
- qsv_vader_sentiment_analysis = { version = "0.2", optional = true }
-```
-
-**File**: `tests/test_moarstats.rs` (modified, +32/-41)
-```diff
-@@ -2097,68 +2097,59 @@ fn moarstats_kurtosis_gini_insufficient_data() {
- fn moarstats_kurtosis_gini_constant_values() {
-     let wrk = Workdir::new("moarstats_kurtosis_gini_constant");
+-    let (num_str, unit) = s.split_at(s.len() - 1);
++    // the unit is the last character, which may be more than one byte long
++    let unit_len = s.chars().next_back().map_or(0, char::len_utf8);
++    let (num_str, unit) = s.split_at(s.len() - unit_len);
+     let num: i64 = num_str.parse().map_err(|_| {
+         format!(
+             "Invalid time interval number: {num_str}. Expected format: <number><unit> (e.g., 1h, \
+@@ -632,11 +634,13 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+     }
  
--    // Create CSV with constant values
-+    // a constant fractional column: qsv-stats < 0.58 summed it into a Gini of ~2.2e-16
-+    // (float residue), which --round 9999 exposes; 0.58 returns exactly 0 for constant data
-     wrk.create(
-         "test.csv",
-         vec![
-             svec!["field", "value"],
--            svec!["test", "5"],
--            svec!["test", "5"],
--            svec!["test", "5"],
--            svec!["test", "5"],
--            svec!["test", "5"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-+            svec!["test", "0.1"],
-         ],
-     );
+     let duration = match unit {
+-        "h" => Duration::hours(num),
+-        "d" => Duration::days(num),
+-        "w" => Duration::weeks(num),
+-        "m" => Duration::days(num * 30), // Approximate month as 30 days
+-        "y" => Duration::days(num * 365), // Approximate year as 365 days
++        "h" => Duration::try_hours(num),
++        "d" => Duration::try_days(num),
++        "w" => Duration::try_weeks(num),
++        // Approximate month as 30 days
++        "m" => num.checked_mul(30).and_then(Duration::try_days),
++        // Approximate year as 365 days
++        "y" => num.checked_mul(365).and_then(Duration::try_days),
+         _ => {
+             return fail_incorrectusage_clierror!(
+                 "Invalid time interval unit: {unit}. Supported units: h (hour), d (day), w \
+@@ -645,7 +649,10 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+         },
+     };
  
--    // Generate stats
-     let mut stats_cmd = wrk.command("stats");
--    stats_cmd.arg("--everything").arg("test.csv");
-+    stats_cmd
-+        .args(["--everything", "--round", "9999"])
-+        .arg("test.csv");
-     wrk.assert_success(&mut stats_cmd);
- 
--    // Run moarstats
-     let mut cmd = wrk.command("moarstats");
--    cmd.arg("test.csv").arg("--advanced");
-+    cmd.args(["--advanced", "--round", "9999"]).arg("test.csv");
-     wrk.assert_success(&mut cmd);
- 
--    // Verify columns exist
-     let stats_content = wrk.read_to_string("test.stats.csv").unwrap();
-     let mut rdr = ReaderBuilder::new()
-         .has_headers(true)
-         .from_reader(stats_content.as_bytes());
--
-     let headers = rdr.headers().unwrap().clone();
-     let field_idx = get_column_index(&headers, "field").unwrap();
-+    let gini_idx = get_column_index(&headers, "gini_coefficient").unwrap();
-+    let kurtosis_idx = get_column_index(&headers, "kurtosis").unwrap();
- 
--    for result in rdr.records() {
--        let record = result.unwrap();
--        let field_name = get_field_value(&record, field_idx).unwrap();
--
--        if field_name == "test" {
--            // With constant values, Gini should be 0 (perfect equality)
--            if let Some(gini_idx) = get_column_index(&headers, "gini_coefficient") {
--                let gini_val = get_field_value(&record, gini_idx);
--                if let Some(val_str) = gini_val
--                    && !val_str.is_empty()
--                {
--                    let gini: f64 = val_str.parse().unwrap();
--                    // Gini should be 0 for constant values (perfect equality)
--                    assert!(
--                        gini.abs() < 0.001,
--                        "gini_coefficient should be approximately 0 for constant values, got: {}",
--                        gini
--                    );
--                }
--            }
--
--            // Kurtosis might be computed or might be empty depending on implementation
--            if let Some(kurtosis_idx) = get_column_index(&headers, "kurtosis") {
--                let _kurtosis_val = get_field_value(&record, kurtosis_idx);
--                // Value might be empty or computed - both are acceptable
--            }
-+    let record = rdr
-+        .records()
-+        .map(Result::unwrap)
-+        .find(|r| get_field_value(r, field_idx).as_deref() == Some("value"))
-+        .expect("no stats row for the `value` column");
- 
--            break;
--        }
--    }
-+    // perfect equality: exactly 0, not a float residue
-+    assert_eq!(
-+        get_field_value(&record, gini_idx).as_deref(),
-+        Some("0.0"),
-+        "gini_coefficient"
-+    );
-+    // zero variance: excess kurtosis is undefined, so it is left empty
-+    assert_eq!(
-+        get_field_value(&record, kurtosis_idx).as_deref(),
-+        Some(""),
-+        "kurtosis"
-+    );
+-    Ok(duration)
++    duration.map_or_else(
++        || fail_incorrectusage_clierror!("Time interval is too large"),
++        Ok,
++    )
  }
  
+ fn parse_timestamp(
+```
+
+**File**: `tests/test_sample.rs` (modified, +91/-0)
+```diff
+@@ -1748,6 +1748,97 @@ fn sample_timeseries_invalid_interval() {
+     wrk.assert_err(&mut cmd);
+ }
+ 
++#[test]
++fn sample_timeseries_interval_multibyte_unit() {
++    let wrk = Workdir::new("sample_timeseries_interval_multibyte_unit");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++        ],
++    );
++
++    for (interval, expected) in [
++        ("5é", "Invalid time interval unit: é"),
++        ("5日", "Invalid time interval unit: 日"),
++        ("é", "Invalid time interval number"),
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got_err = wrk.stderr_on_error(&mut cmd);
++        assert!(got_err.contains(expected), "{interval}: {got_err}");
++    }
++}
++
++#[test]
++fn sample_timeseries_interval_too_large() {
++    let wrk = Workdir::new("sample_timeseries_interval_too_large");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++            svec!["2025-01-01T00:00:00Z", "20"],
++        ],
++    );
++
++    // <sample-size> is treated as hours
++    let mut cmd = wrk.command("sample");
++    cmd.args(["--timeseries", "timestamp"])
++        .arg("1e30")
++        .arg("in.csv");
++    let got_err = wrk.stderr_on_error(&mut cmd);
++    assert!(got_err.contains("Time interval is too large"), "{got_err}");
++
++    // the last two overflow an i64 when converted to days,
++    // the others are just over the largest interval
++    for interval in [
++        "2562047788016h",
++        "106751991168d",
++        "15250284453w",
++        "3558399706m",
++        "292471209y",
++        "614891469123651721m",
++        "50539024859478224y",
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got_err = wrk.stderr_on_error(&mut cmd);
++        assert!(
++            got_err.contains("Time interval is too large"),
++            "{interval}: {got_err}"
++        );
++    }
++
++    // the largest intervals work, and all the records are in the first one
++    for interval in [
++        "2562047788015h",
++        "106751991167d",
++        "15250284452w",
++        "3558399705m",
++        "292471208y",
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        let expected = vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++        ];
++        assert_eq!(got, expected, "{interval}");
++    }
++}
++
  #[test]
+ fn sample_timeseries_adaptive_business_hours() {
+     let wrk = Workdir::new("sample_timeseries_adaptive_business_hours");
+```
+
+---
+
+### Incident Patch 2: `c4ca185d` (2026-12-29)
+**Commit Message**: fix(joinp): match keys typed differently in the two files with -i, -z and -N (#5276)
+
+* fix(joinp): match keys typed differently in the two files with -i, -z and -N
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): add PR number
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(joinp): keep the key types for filters and output
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(joinp): don't panic if a key column is listed twice
+
+Also note in the changelog which keys no longer match.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -101,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
+ 
+ - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
++- `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
+ - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
+ - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
+   - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
+```
+
+**File**: `src/cmd/joinp.rs` (modified, +159/-51)
+```diff
+@@ -670,20 +670,24 @@ impl JoinStruct {
+             .collect();
+ 
+         let equi_join = special_join == SpecialJoin::None && jointype != JoinType::Cross;
++        // The columns to compare: the keys, or for keys typed differently in the two files, the
++        // copies with their text in the file (see add_key_text)
++        let left_schema = self.left_lf.collect_schema()?;
++        let left_keys = key_sources(&left_col_names, &left_schema);
++        let right_schema = self.right_lf.collect_schema()?;
++        let right_keys = key_sources(&right_col_names, &right_schema);
+         let mut left_text_keys: Vec<&str> = Vec::new();
+         let mut right_text_keys: Vec<&str> = Vec::new();
+         if equi_join {
+-            let schema = self.left_lf.collect_schema()?;
+-            left_text_keys = left_col_names
++            left_text_keys = left_keys
+                 .iter()
+-                .copied()
+-                .filter(|n| schema.get(n) == Some(&DataType::String))
++                .map(String::as_str)
++                .filter(|n| left_schema.get(n) == Some(&DataType::String))
+                 .collect();
+-            let schema = self.right_lf.collect_schema()?;
+-            right_text_keys = right_col_names
++            right_text_keys = right_keys
+                 .iter()
+-                .copied()
+-                .filter(|n| schema.get(n) == Some(&DataType::String))
++                .map(String::as_str)
++                .filter(|n| right_schema.get(n) == Some(&DataType::String))
+                 .collect();
+         }
+ 
+@@ -711,52 +715,54 @@ impl JoinStruct {
+         }
+ 
+         // Handle ignore_case, ignore_leading_zeros, and unicode normalization transformations
+-        let keys_transformed =
+-            if self.ignore_case || self.ignore_leading_zeros || normalization_form.is_some() {
+-                let transform_col = |col: Expr| {
+-                    let mut transformed = col.cast(DataType::String);
+-                    if self.ignore_leading_zeros {
+-                        // keep the last zero, so "000" becomes "0", not an empty key
+-                        transformed =
+-                            transformed
+-                                .str()
+-                                .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
+-                    }
+-                    if self.ignore_case {
+-                        transformed = transformed.str().to_lowercase();
+-                    }
+-                    if let Some(form) = normalization_form {
+-                        transformed = transformed.str().normalize(form.clone());
+-                    }
+-                    transformed
+-                };
++        let keys_transformed = if self.ignore_case
++            || self.ignore_leading_zeros
++            || normalization_form.is_some()
++        {
++            let transform_col = |col: Expr| {
++                let mut transformed = col.cast(DataType::String);
++                if self.ignore_leading_zeros {
++                    // keep the last zero, so "000" becomes "0", not an empty key
++                    transformed =
++                        transformed
++                            .str()
++                            .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
++                }
++                if self.ignore_case {
++                    transformed = transformed.str().to_lowercase();
++                }
++                if let Some(form) = normalization_form {
++                    transformed = transformed.str().normalize(form.clone());
++                }
++                transformed
++            };
+ 
+-                // Apply transformations to one side: add `_qsv-<name>-transformed` columns
+-                // to the lazyframe in a single `with_columns` call (so we only clone the
+-                // LazyFrame once per side rather than once per join key) and return the
+-                // list of expressions pointing at those temp columns so the join runs
+-                // against them.
+-                let apply_side = |lf: &mut LazyFrame, names: &[&str]| -> Vec<Expr> {
+-                    let mut temp_columns = Vec::with_capacity(names.len());
+-                    let mut temp_exprs = Vec::with_capacity(names.len());
+-                    for name in names {
+-                        let temp_col_name = format!("_qsv-{name}-transformed");
+-                        temp_columns.push(
+-                            transform_col(polars::lazy::dsl::col(*name)).alias(&temp_col_name),
+-                        );
+-                        temp_exprs.push(polars::lazy::dsl::col(temp_col_name));
+-                    }
+-                    *lf = lf.clone().with_columns(temp_columns);
+-                    temp_exprs
+-                };
++            // Apply transformations to one side: add `_qsv-<name>-transformed` columns
++            // to the lazyframe in a single `with_columns` call (so we only clone the
++            // LazyFrame once per side rather than once 
+```
+
+**File**: `tests/test_joinp.rs` (modified, +170/-0)
+```diff
+@@ -4410,3 +4410,173 @@ fn joinp_asof_prefer_dmy_other_files_key_name() {
+     assert_eq!(got[1][..2], ["2024-03-05", "2024-03-02"]);
+     assert_eq!(got[1].last().unwrap(), "10");
+ }
++
++// -i, -z and -N compare keys as text. A key read as a number in one file and as text in the other
++// (here because of K1A 0B1) lost its leading zeros in one file only, so 00501 didn't match 00501.
++// The rows were silently missing, while the same join without these options fails.
++#[test]
++fn joinp_key_transform_with_different_key_types() {
++    let wrk = Workdir::new("joinp_key_transform_with_different_key_types");
++    wrk.create(
++        "left.csv",
++        vec![
++            svec!["zip", "name"],
++            svec!["00501", "Holtsville"],
++            svec!["02134", "Allston"],
++            svec!["10001", "NYC"],
++        ],
++    );
++    wrk.create(
++        "right.csv",
++        vec![
++            svec!["zip", "country"],
++            svec!["00501", "US"],
++            svec!["02134", "US"],
++            svec!["10001", "US"],
++            svec!["K1A 0B1", "CA"],
++        ],
++    );
++
++    // left.csv's zip is a number, output without its zeros, until a cached schema makes it text
++    for (cache_schema, zip1, zip2) in [("0", "501", "2134"), ("1", "00501", "02134")] {
++        let expected = vec![
++            svec!["zip", "name", "zip_right", "country"],
++            svec![zip1, "Holtsville", "00501", "US"],
++            svec![zip2, "Allston", "02134", "US"],
++            svec!["10001", "NYC", "10001", "US"],
++        ];
++        for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++            let mut cmd = wrk.command("joinp");
++            cmd.args(["--maintain-order", "left_right"])
++                .args(["--cache-schema", cache_schema])
++                .args(&option)
++                .args(["zip", "left.csv", "zip", "right.csv"]);
++            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++            assert_eq!(got, expected, "{option:?}, --cache-schema {cache_schema}");
++        }
++    }
++
++    // these rows all have a match
++    let mut cmd = wrk.command("joinp");
++    cmd.args(["-i", "--left-anti", "zip", "left.csv", "zip", "right.csv"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["zip", "name"]]);
++}
++
++// Keys matched by their text keep their type for the filters: `id > 2` on a number still works
++// when the other file's ids are text.
++#[test]
++fn joinp_key_transform_filters_see_key_types() {
++    let wrk = Workdir::new("joinp_key_transform_filters_see_key_types");
++    wrk.create(
++        "numbers.csv",
++        vec![
++            svec!["id", "x"],
++            svec!["01", "a"],
++            svec!["02", "b"],
++            svec!["03", "c"],
++        ],
++    );
++    wrk.create(
++        "text.csv",
++        vec![
++            svec!["id", "y"],
++            svec!["01", "r"],
++            svec!["02", "s"],
++            svec!["03", "t"],
++            svec!["K1", "u"],
++        ],
++    );
++    let numbers_left = ["id", "numbers.csv", "id", "text.csv"];
++    let numbers_right = ["id", "text.csv", "id", "numbers.csv"];
++    let sql = "SELECT * FROM join_result WHERE id + 1 > 3";
++
++    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++        for streaming in [&[][..], &["--streaming"]] {
++            for (filter, files, expected) in [
++                (
++                    ["--filter-left", "id + 1 > 3"],
++                    numbers_left,
++                    ["3", "c", "03", "t"],
++                ),
++                (
++                    ["--filter-right", "id + 1 > 3"],
++                    numbers_right,
++                    ["03", "t", "3", "c"],
++                ),
++                (["--sql-filter", sql], numbers_left, ["3", "c", "03", "t"]),
++            ] {
++                let mut cmd = wrk.command("joinp");
++                cmd.args(&option).args(streaming).args(filter).args(files);
++                let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++                assert_eq!(got[1..], [expected], "{option:?} {streaming:?} {filter:?}");
++            }
++        }
++    }
++}
++
++// An integer key against one with a decimal in any row: 3 became "3" in one file and "3.0" in
++// the other, so nothing matched.
++#[test]
++fn joinp_key_transform_integer_and_float_keys() {
++    let wrk = Workdir::new("joinp_key_transform_integer_and_float_keys");
++    wrk.create("left.csv", vec![svec!["id", "x"], svec!["3", "l"]]);
++    wrk.create(
++        "right.csv",
++        vec![svec!["id", "y"], svec!["3", "r"], svec!["2.5", "t"]],
++    );
++    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++        let mut cmd = wrk.command("joinp");
++        cmd.args(&option)
++            .args(["id", "left.csv", "id", "right.csv"]);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(got[1..], [["3", "l", "3.0", "r"]], "{option:?}");
++    }
++}
++
++// Listing a key
+```
+
+---
+
+### Incident Patch 3: `a48dcb7e` (2026-12-29)
+**Commit Message**: fix(fill): backfill each column with its own first valid value (#5277)
+
+* fix(fill): backfill each column with its own first valid value
+
+With several selected columns, --backfill buffered a row until every
+selected column had a value, then filled it with the latest value
+memorized for each column. So for a,b with rows (,), (a1,), (a2,b1),
+`qsv fill --backfill a,b` wrote a2 in the first row instead of a1. Rows
+still buffered at the end of the file had the same problem.
+
+Without --first, the backfill path now also keeps the first valid value
+of each column per group and fills the buffered rows' leading empty
+values from it. The fast path without --backfill is unchanged, and
+--first and --default behave as before.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5277 for the fill --backfill fix
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
+ - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
++- `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+```
+
+**File**: `src/cmd/fill.rs` (modified, +51/-6)
+```diff
+@@ -167,20 +167,25 @@ impl GroupKeyConstructor for GroupKeySelection {
+ #[derive(Debug)]
+ struct GroupValues {
+     map:     HashMap<usize, ByteString>,
++    // First valid value of each column, kept only by memorize_with_first
++    // (--backfill without --first) to fill the buffered leading empty values.
++    first:   HashMap<usize, ByteString>,
+     default: Option<ByteString>,
+ }
+ 
+ impl GroupValues {
+     fn new(default: Option<ByteString>) -> Self {
+         Self {
+             map: HashMap::new(),
++            first: HashMap::new(),
+             default,
+         }
+     }
+ }
+ 
+ trait GroupMemorizer {
+     fn fill(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
++    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
+     fn fill_into(
+         &self,
+         select_set: &HashSet<usize>,
+@@ -189,6 +194,7 @@ trait GroupMemorizer {
+     );
+     fn memorize(&mut self, selection: &Selection, record: &csv::ByteRecord);
+     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
++    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
+ }
+ 
+ impl GroupMemorizer for GroupValues {
+@@ -198,6 +204,16 @@ impl GroupMemorizer for GroupValues {
+         }
+     }
+ 
++    // Like memorize, but also keeps the first valid value of each column, which
++    // --backfill needs for the leading empty values of the buffered rows.
++    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
++        for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
++            if self.map.insert(col, record[col].to_vec()).is_none() {
++                self.first.insert(col, record[col].to_vec());
++            }
++        }
++    }
++
+     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
+         for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
+             self.map.entry(col).or_insert_with(|| record[col].to_vec());
+@@ -250,12 +266,39 @@ impl GroupMemorizer for GroupValues {
+             .map(|(_, field)| field)
+             .collect()
+     }
++
++    // Fill a buffered row. Its empty values in the selected columns are the
++    // leading ones (any later ones were filled when the row was buffered), so
++    // they get the first valid value of their column. With --first, `first` is
++    // empty and `map` already holds the first values.
++    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord {
++        record
++            .into_iter()
++            .enumerate()
++            .map_selected(selection, |(col, field)| {
++                (
++                    col,
++                    if field.is_empty() {
++                        self.first
++                            .get(&col)
++                            .or_else(|| self.map.get(&col))
++                            .cloned()
++                            .unwrap_or(field)
++                    } else {
++                        field
++                    },
++                )
++            })
++            .map(|(_, field)| field)
++            .collect()
++    }
+ }
+ 
+ enum MemorizeKind {
+     None,
+     First,
+     Latest,
++    LatestWithFirst,
+ }
+ 
+ struct Filler {
+@@ -302,10 +345,11 @@ impl Filler {
+ 
+         // Precompute O(1) selected-column membership lookup for the fast path.
+         let select_set: HashSet<usize> = self.select.iter().copied().collect();
+-        let memorize_kind = match (self.default_value.is_some(), self.first) {
+-            (true, _) => MemorizeKind::None,
+-            (false, true) => MemorizeKind::First,
+-            (false, false) => MemorizeKind::Latest,
++        let memorize_kind = match (self.default_value.is_some(), self.first, self.backfill) {
++            (true, ..) => MemorizeKind::None,
++            (false, true, _) => MemorizeKind::First,
++            (false, false, false) => MemorizeKind::Latest,
++            (false, false, true) => MemorizeKind::LatestWithFirst,
+         };
+ 
+         while rdr.read_byte_record(&mut record)? {
+@@ -326,6 +370,7 @@ impl Filler {
+                 MemorizeKind::None => {},
+                 MemorizeKind::First => group.memorize_first(&self.select, &record),
+                 MemorizeKind::Latest => group.memorize(&self.select, &record),
++                MemorizeKind::LatestWithFirst => group.memorize_with_first(&self.select, &record),
+             }
+ 
+             // Fast path: without --backfill we never buffer, so we can write the
+@@ -345,7 +390,7 @@ impl Filler {
+             } else {
+                 if let Some(rows) = self.buffer.remove(&key) {
+                     for buffered_row in rows {
+-                        wtr.write_record(group.fill(&self.select, buffered_row).iter())?;
++                        wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+                     }
+                 }
+                 wtr.write_record(row.iter())?;
+@@ -358,7 +403,7 @@ impl Filler {
+ 
+```
+
+**File**: `tests/test_fill.rs` (modified, +141/-0)
+```diff
+@@ -214,6 +214,147 @@ fn fill_default_overrides_first() {
+     compare_column(&got, &expected, 0, true);
+ }
+ 
++#[test]
++fn fill_backfill_multiple_columns() {
++    // Regression: with several selected columns, each leading empty value must
++    // get the first valid value of its own column, not the latest one memorized
++    // by the time the buffered row is flushed.
++    let wrk = Workdir::new("fill_backfill_multiple_columns");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", "b1"],
++            svec!["", ""],
++            svec!["a3", "b2"],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a2", "b1"],
++        svec!["a2", "b1"],
++        svec!["a3", "b2"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn fill_backfill_multiple_columns_end_of_file() {
++    // Rows still buffered at the end of the file (column b never has a value)
++    // must also get the first valid value of column a.
++    let wrk = Workdir::new("fill_backfill_multiple_columns_end_of_file");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", ""],
++        svec!["a1", ""],
++        svec!["a1", ""],
++        svec!["a2", ""],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn fill_backfill_multiple_columns_groupby() {
++    // Within each group, leading empty values get the first valid value of
++    // their own column in that group. The groups are contiguous here so the
++    // output order is the input order.
++    let wrk = Workdir::new("fill_backfill_multiple_columns_groupby");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "b"],
++            svec!["x", "", ""],
++            svec!["x", "a1", ""],
++            svec!["x", "a2", "b1"],
++            svec!["x", "", ""],
++            svec!["y", "", ""],
++            svec!["y", "c1", ""],
++            svec!["y", "c2", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g"])
++        .arg("--backfill")
++        .arg("--")
++        .arg("a,b")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "b"],
++        svec!["x", "a1", "b1"],
++        svec!["x", "a1", "b1"],
++        svec!["x", "a2", "b1"],
++        svec!["x", "a2", "b1"],
++        svec!["y", "c1", ""],
++        svec!["y", "c1", ""],
++        svec!["y", "c2", ""],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn fill_backfill_first_multiple_columns() {
++    // --first with --backfill was already right; keep it that way.
++    let wrk = Workdir::new("fill_backfill_first_multiple_columns");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", "b1"],
++            svec!["", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill")
++        .arg("--first")
++        .arg("--")
++        .arg("a,b")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a2", "b1"],
++        svec!["a1", "b1"],
++    ];
++    assert_eq!(got, expected);
++}
++
+ #[test]
+ fn fill_default() {
+     let wrk = Workdir::new("fill_default").flexible(true);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
-- **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
-- **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
-- **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
-- **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
-- **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
+- **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
+- **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
+- **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
+- **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
+- **PR #5275** (2026-12-29): fix(foreach): keep a substituted value in one argument (@prygw)
+- **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
 
 ---
 
@@ -2504,13 +3051,13 @@ column with --round 9999: gini_coefficient must be exactly 0.0 (qsv-stats
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump qsv-stats from 0.57.1 to 0.58.0
+## X. sample): don't crash when the --timeseries interval is too large
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32c380f3`: deps: bump qsv-stats from 0.57.1 to 0.58.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b74db6f`: sample): don't crash when the --timeseries interval is too large. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2518,7 +3065,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reaches qsv); `Unsorted` skips `NaN` (qsv already filters it out first); soundness fixes in `to_f64` handling and in `MinMax` deserialization; and `quartiles_with_selection` is deprecated (qsv doesn't use it). ([#5138](https://github.com/dathere/qsv/pull/5138))
+- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2528,7 +3075,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32c380f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b74db6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
