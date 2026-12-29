@@ -65,30 +65,29 @@
     "lastVerified": "2026-12-29T12:08:58.676Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T15:30:03.471Z",
-    "lastVerified": "2026-12-29T15:30:03.471Z",
+    "lastChecked": "2026-12-29T16:48:48.965Z",
+    "lastVerified": "2026-12-29T16:48:48.965Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "5988bde668d2759fc1d9160d2fa6a36f317b775f1fb5b9e353ca2b342f813c0e",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "57de772d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T16:31:14.102Z",
-    "lastVerified": "2026-12-29T16:31:14.102Z",
+    "lastChecked": "2026-12-29T16:48:54.019Z",
+    "lastVerified": "2026-12-29T16:48:54.019Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1142,22 +1141,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
-    "name": "turso",
+    "name": "tursodatabase/turso",
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T03:22:57.611Z",
-    "lastVerified": "2026-12-28T03:22:57.611Z",
+    "lastChecked": "2026-12-29T16:48:47.107Z",
+    "lastVerified": "2026-12-29T16:48:47.107Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
+    "contentHash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c1021adc"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1377,9 +1375,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-29T07:04:05.003Z",
+    "lastChecked": "2026-12-29T16:48:39.558Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-29T07:04:05.003Z"
+    "lastVerified": "2026-12-29T16:48:39.558Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2771,22 +2769,21 @@
     "lastVerified": "2026-12-26T21:20:39.365Z"
   },
   "beclab-olares": {
-    "name": "Olares",
+    "name": "beclab/Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T06:35:00.720Z",
-    "lastVerified": "2026-12-28T06:35:00.720Z",
+    "lastChecked": "2026-12-29T16:48:41.535Z",
+    "lastVerified": "2026-12-29T16:48:41.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
+    "contentHash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e33d3eec"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -6290,9 +6287,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-12-27T17:42:27.939Z",
+    "lastChecked": "2026-12-29T16:48:29.288Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-12-27T17:42:27.939Z"
+    "lastVerified": "2026-12-29T16:48:29.288Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -10754,5 +10751,29 @@
     "lastChecked": "2026-12-29T16:30:51.838Z",
     "revisionIdentifier": "0bc0ab05",
     "lastVerified": "2026-12-29T16:30:51.838Z"
+  },
+  "goose3-goose3": {
+    "name": "goose3/goose3",
+    "officialUrl": "https://github.com/goose3/goose3",
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-29T16:48:35.902Z",
+    "lastVerified": "2026-12-29T16:48:35.902Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-goose3-goose3",
+    "contentHash": "7ba31e9ae567f33c915bcdf1f4168b87f9eba064ae0f9c686626c50d18754903",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kartiklabhshetwar-better-shot": {
+    "name": "better-shot",
+    "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
+    "lastChecked": "2026-12-29T16:48:34.267Z",
+    "revisionIdentifier": "0e005e9c",
+    "lastVerified": "2026-12-29T16:48:34.267Z"
   }
 }

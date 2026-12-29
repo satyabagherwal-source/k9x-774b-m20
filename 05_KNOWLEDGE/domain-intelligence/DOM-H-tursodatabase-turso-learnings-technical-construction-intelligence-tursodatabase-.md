@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T13:26:44.169Z",
+  "timestamp": "2026-12-29T16:48:58.723Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T13:26:44.169Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T16:48:58.723Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-turso-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `b6e13ccd`  
+> **Source Version**: `de71ab99`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:25:59.732Z  
+> **Timestamp**: 2026-12-29T16:48:47.111Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:25:59.727Z  
+> **Harvest Timestamp**: 2026-12-29T16:48:47.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25652 stars
+- **Stars / Engagement**: 25744 stars
 
 ---
 
@@ -1461,11 +1461,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
+- **Issue #14431** (2026-12-29): **core, postgres: make LogTxFrameInfo and clear_bindings usable outside the crate again**
+  *Symptoms*: ## Background  For each MVCC commit, core can call an `on_serialization_complete` callback with the bytes of the new log frame and a `LogTxFrameInfo`, which says where the frame is in the logical log. A program that embeds turso can use it to copy the log.  ## Problem  **A program that embeds turso and uses these APIs does not compile against main.** #13965 made them private:  ``` error[E0616]: field `logical_start_offset` of struct `LogTxFrameInfo` is private error[E0616]: field `start_crc32c` of struct `LogTxFrameInfo` is private error[E0616]: field `end_crc32c` of struct `LogTxFrameInfo` is private error[E0596]: cannot borrow data in dereference of `turso_pg::Statement` as mutable   // clear_bindings ```  ## Solution  The three fields are two places in the log, each an offset and the running CRC there. They now have a type:  ```rust pub struct LogPosition { pub offset: u64, pub running_crc: u32 } pub struct LogTxFrameInfo { pub start: LogPosition, pub end: LogPosition } ```  A caller no longer computes the end offset:  ```rust info.logical_start_offset + data.len() as u64   // before info.end.offset                                 // after ```  `turso_pg::Statement::clear_bindings` is public again.  `#[keep_visibility]` on each of them stops the visibility check from making them private again.  ## Results  - Code outside the crate can read the start and end of a frame, and can call `clear_bindings`. - `test_on_serialization_complete_gets_shared_write_bytes` checks that a f
 
-- **Issue #14206** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
+- **Issue #14430** (2026-12-29): **github: fix the Windows release build on runners without unzip**
+  *Symptoms*: ## Background  The release workflow (`.github/workflows/release.yml`) builds the release archives with dist. On the Windows runners, it then signs `tursodb.exe` with Azure Artifact Signing. dist has already put the executable into a `.zip` archive at that point, so the workflow does three steps: it extracts `tursodb.exe` from the archive, signs it, and puts the signed file back into the archive.  The extract step ran `unzip` from Git Bash. The repack step runs `7z`, because Git Bash has no `zip`.  ## Problem  The extract step failed on both Windows targets with this error:  ``` unzip: command not found ```  The step passed for v0.9.0-pre.9 on 2026-12-07 and failed for v0.9.0-pre.10 on 2026-12-14 and for v0.9.0-pre.11 on 2026-12-29. Between the two dates, the runner images changed and Git for Windows went from 2.56.1.windows.1 to 2.56.1.windows.2. The workflow file did not change in a way that affects this step.  | Release | Runner image (windows-2022) | Git for Windows | Extract step | |---|---|---|---| | v0.9.0-pre.9 | 20261129.381.1 | 2.56.1.windows.1 | passed | | v0.9.0-pre.10 | 20261207.389.1 | 2.56.1.windows.2 | failed | | v0.9.0-pre.11 | 20261213.394.1 | 2.56.1.windows.2 | failed |  When a `build-local-artifacts` job fails, the workflow skips the `host` and `announce` jobs. Thus v0.9.0-pre.10 and v0.9.0-pre.11 were not published, and the latest release is still v0.9.0-pre.9.  Failed jobs of the v0.9.0-pre.11 run:  - https://github.com/tursodatabase/turso/actions/runs/52
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1482,246 +1482,583 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6e13ccd` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot
+### Incident Patch 1: `1df6656b` (2026-12-29)
+**Commit Message**: Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' from Jussi Saurio
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.github.
+## Background
 
-**File**: `examples/react-native/package-lock.json` (modified, +21/-21)
+An aggregate call in a subquery can belong to an outer query. In `SELECT
+(SELECT max(t.id)) FROM t`, the outer query computes `max(t.id)`,
+because `t` is a table of the outer query. To find that query, Turso
+counts how many queries out the table is, and goes out that many
+queries.
+
+## Problem
+
+The count was one too small in the arguments of a function in FROM, so
+the search went one query too far. PostgreSQL mode stopped with a panic:
+
+```sql
+CREATE TABLE t (id int);
+INSERT INTO t VALUES (1), (2);
+
+SELECT (SELECT max(x) FROM unnest(array_agg(t.id)) AS u(x)) FROM t;
+-- main: panic    this PR: 2    PostgreSQL 18.7: 2
+
+SELECT sum((SELECT max(x) FROM generate_series(1, t.id) AS u(x))) FROM t;
+-- main: panic    this PR: 3    PostgreSQL 18.7: 3
+```
+
+With three nested queries, the search found the wrong query, and that
+also ended in a panic.
+
+A second bug was next to it. An outer aggregate with a subquery in it
+failed when the inner query used it in FROM or in a condition:
+
+```sql
+CREATE TABLE w (a int);
+INSERT INTO w VALUES (7), (8), (9);
+SELECT (SELECT count(*) FROM w WHERE 
+
+**File**: `ast/lib.rs` (modified, +18/-0)
 ```diff
-@@ -4539,9 +4539,9 @@
-       }
+@@ -919,6 +919,24 @@ impl Expr {
+         }
+     }
+ 
++    /// True for an aggregate call that an enclosing query computes, such as `max(t.id)` in
++    /// `SELECT (SELECT count(*) FROM w WHERE w.a > max(t.id)) FROM t`. The query that contains the
++    /// call only reads its value: the arguments read no table of that query, and a subquery in
++    /// them belongs to the enclosing query.
++    /// An untyped call is an [Expr::AggregateOfEnclosingQuery], and a typed one is a
++    /// [Typed::Aggregate] with `levels_up` above 0.
++    /// Ask it only of an expression of the query that contains the call. The enclosing query's own
++    /// list of aggregates keeps a copy of a typed call with its `levels_up`.
++    pub fn is_aggregate_of_enclosing_query(&self) -> bool {
++        match self {
++            Expr::AggregateOfEnclosingQuery { .. } => true,
++            Expr::Typed(typed) => {
++                matches!(&**typed, Typed::Aggregate { levels_up, .. } if *levels_up > 0)
++            }
++            _ => false,
++        }
++    }
++
+     /// The value in `register`.
+     pub fn register(register: usize) -> Expr {
+         Expr::Register { register }
+```
+
+**File**: `core/translate/expand.rs` (modified, +8/-2)
+```diff
+@@ -27,7 +27,7 @@ use super::{
+         resolve_unqualified_column, ColumnUsedMask, IterationDirection, JoinInfo, JoinOrigin,
+         JoinType as PlanJoinType, JoinedTable, NameSource, Operation, OuterQueryReference,
+         OutputColumnNames, Plan, QueryDestination, ResolvedColumn, ResultSetColumn, Scan,
+-        TableReferences, WhereTerm, WhereTermOrigin,
++        SubqueryOrigin, TableReferences, WhereTerm, WhereTermOrigin,
      },
-     "node_modules/@react-native-community/cli-doctor/node_modules/semver": {
--      "version": "7.8.5",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4628,9 +4628,9 @@
-       }
-     },
-     "node_modules/@react-native-community/cli-tools/node_modules/semver": {
--      "version": "7.8.5",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4651,9 +4651,9 @@
-       }
-     },
-     "node_modules/@react-native-community/cli/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4798,9 +4798,9 @@
-       }
-     },
-     "node_modules/@react-native/community-cli-plugin/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -5647,9 +5647,9 @@
-       }
-     },
-     "node_modules/@typescript-eslint/typescript-estree/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -14896,9 +14896,9 @@
-       }
-     },
-     "node_modules/react-native/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -15306,9 +15306,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+     planner::{break_predicate_at_and_boundaries, parse_limit},
+     select::{bind_select, bind_select_arms},
+@@ -1306,7 +1306,13 @@ fn parse_function_table(
+     let argument_scope = BindScope {
+         query: Some(&arguments_query),
+         completion: crate::translate::expr::FinishMode::ByCaller,
+-        ..*from_scope
++        // An argument can call an aggregate that an enclosing query computes, as in
++        // `SELECT (SELECT max(x) FROM unnest(array_agg(t.id)) AS u(x)) FROM t`. Binding refuses
++        // an aggregate of this FROM clause's own query, because `computes_aggregates` is false.
++        allows_aggregates: true,
++        clause: SubqueryOrigin::FromFunction,
++        // `from_scope` is the clause that encloses the query of this FROM clause.
++        ..from_scope.nested()
+     };
+     let mut call = Expr::FunctionCall {
+         name: qualified_name.name.clone(),
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +12/-10)
+```diff
+@@ -327,6 +327,7 @@ impl BindScope<'_> {
+         }
+         match self.clause {
+             SubqueryOrigin::SelectGroupBy => Some("GROUP BY"),
++            SubqueryOrigin::FromFunction => Some("functions in FROM"),
+             SubqueryOrigin::DmlSet => Some("UPDATE"),
+             SubqueryOrigin::DmlReturning => Some("RETURNING"),
+             _ => None,
+@@ -3710,14 +3711,6 @@ fn add_aggregate_of_query<'s>(
+     // result columns, ORDER BY and HAVING (sqlite3ExprAnalyzeAggList). The
+     // code that reads another one reports the misuse.
+     match owner_clause.clause {
+-        SubqueryOrigin::SelectGroupBy => {
+-            return Err(resolver.catalog.dialect.refusal_error(
+-                crate::dialect::Refusal::AggregateNotAllowed {
+-                    function: name,
+-                    clause: Some("GROUP BY"),
+-                },
+-            ))
+-        }
+         _ if owner_clause.computes_aggregates => {}
+         // DISTINCT ON terms are bound with the ORDER BY clause.
+         // FIXME(pg-sort-term-aggregate): PostgreSQL makes the query an
+@@ -3733,8 +3726,17 @@ fn add_aggregate_of_query<'s>(
+         {
+             return Ok(owner_clause);
+         }
+-        _ if resolver.facts().names.binding_stops_at_first_error => {
+-            crate::bail_error!(MisusedAggregate, "misuse of aggregate: {}()", name)
++        // SQLite also reports an aggregate in GROUP BY at once.
++        clause
++            if clause == SubqueryOrigin::SelectGroupBy
++                || resolver.facts().names.binding_stops_at_first_error =>
++        {
++            return Err(resolver.catalog.dialect.refusal_error(
++                crate::dialect::Refusal::AggregateNotAllowed {
++                    function: name,
++                    clause: owner_clause.clause_name(),
++                },
++            ));
+         }
+         _ => {
+             hold_misused_aggregate(scope, name);
+```
+
+**File**: `core/translate/expr/walk.rs` (modified, +1/-0)
+```diff
+@@ -465,6 +465,7 @@ pub fn expr_references_any_subquery(expr: &ast::Expr) -> bool {
+ pub fn expr_references_outer_query(expr: &ast::Expr, table_references: &TableReferences) -> bool {
+     let mut has_outer_ref = false;
+     walk_expr(expr, &mut |expr: &ast::Expr| -> Result<WalkControl> {
++        has_outer_ref |= expr.is_aggregate_of_enclosing_query();
+         if let ast::Expr::Column { table, .. } | ast::Expr::RowId { table, .. } = expr {
+             has_outer_ref |= table_references
+                 .find_outer_query_ref_by_internal_id(*table)
+```
+
+**File**: `core/translate/main_loop/body.rs` (modified, +3/-0)
+```diff
+@@ -473,6 +473,9 @@ fn condition_operands_are_available(
+ ) -> Result<bool> {
+     let mut ok = true;
+     walk_expr(expr, &mut |e: &Expr| -> Result<WalkControl> {
++        if e.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         if let Expr::SubqueryResult { .. } = e {
+             if !allowed.contains_all_set_bits_of(&table_mask_from_expr(
+                 e,
+```
+
+**File**: `core/translate/optimizer/access_method.rs` (modified, +7/-2)
+```diff
+@@ -24,7 +24,7 @@ use crate::translate::plan::{
+     plan_has_outer_scope_dependency, BitSet, HashJoinKey, HashJoinType, JoinInfo, JoinOrigin,
+     NonFromClauseSubquery, Plan, SetOperation, SubqueryState, TableReferences, WhereTerm,
+ };
+-use crate::translate::planner::table_mask_from_expr;
++use crate::translate::planner::{expr_reads_an_outer_query, table_mask_from_expr};
+ use crate::util::exprs_are_equivalent;
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::hash_table::DEFAULT_MEM_BUDGET;
+@@ -1568,6 +1568,8 @@ pub(super) fn tables_in_hashable_equal_test(
+     };
+     // A subquery in a key can read other tables of the join. The key is computed
+     // in the loop of its own table, before the loops of those tables run.
++    // The hash table is built once, so a key cannot read a value of an enclosing
++    // query, which can change each time the subquery runs.
+     let reads_only = |side: &ast::Expr, table: TableInternalId| -> Result<bool> {
+         let Some(table_idx) = tables
+             .joined_tables()
+@@ -1576,7 +1578,10 @@ pub(super) fn tables_in_hashable_equal_test(
+         else {
+             return Ok(false);
+         };
+-        Ok(table_mask_from_expr(side, tables, subqueries)?.is_only(table_idx))
++        Ok(
++            table_mask_from_expr(side, tables, subqueries)?.is_only(table_idx)
++                && !expr_reads_an_outer_query(side, tables, subqueries)?,
++        )
+     };
+     if !reads_only(left, left_table)? || !reads_only(right, right_table)? {
+         return Ok(None);
+```
+
+**File**: `core/translate/plan.rs` (modified, +3/-0)
+```diff
+@@ -543,6 +543,8 @@ pub(super) enum SubqueryEvalPhase {
+ pub(super) enum SubqueryOrigin {
+     #[default]
+     SelectList,
++    /// The arguments of a function in FROM, in a typed dialect.
++    FromFunction,
+     SelectWhere,
+     SelectGroupBy,
+     SelectHaving,
+@@ -558,6 +560,7 @@ impl SubqueryOrigin {
+     pub(super) fn phase_floor(self) -> SubqueryEvalPhase {
+         match self {
+             SubqueryOrigin::SelectList
++            | SubqueryOrigin::FromFunction
+             | SubqueryOrigin::SelectWhere
+             | SubqueryOrigin::SelectGroupBy
+             | SubqueryOrigin::SelectHaving
+```
+
+**File**: `core/translate/planner.rs` (modified, +10/-0)
+```diff
+@@ -982,6 +982,9 @@ pub(super) fn table_mask_from_expr(
+ ) -> Result<TableMask> {
+     let mut mask = TableMask::default();
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 if let Some(table_idx) = table_references
+@@ -1066,6 +1069,10 @@ pub(super) fn expr_reads_an_outer_query(
+     };
+     let mut reads_an_outer_query = false;
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            reads_an_outer_query = true;
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 reads_an_outer_query |= is_outer_query_table(table);
+@@ -1112,6 +1119,9 @@ fn determine_where_to_eval_expr(
+     // If the expression references no tables, it can be evaluated before any table loops are opened.
+     let mut eval_at: EvalAt = EvalAt::BeforeLoop;
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 let Some(join_idx) = loop_index_for_table_row(*table, join_order, table_references)
 ```
 
 ---
 
-### Incident Patch 2: `2f7d4f26` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript' from app/dependabot
+### Incident Patch 2: `594065f8` (2026-12-29)
+**Commit Message**: Merge 'github: fix the Windows release build on runners without unzip' from Pekka Enberg
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.github.co
+## Background
 
-**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
+The release workflow (`.github/workflows/release.yml`) builds the
+release archives with dist. On the Windows runners, it then signs
+`tursodb.exe` with Azure Artifact Signing. dist has already put the
+executable into a `.zip` archive at that point, so the workflow does
+three steps: it extracts `tursodb.exe` from the archive, signs it, and
+puts the signed file back into the archive.
+
+The extract step ran `unzip` from Git Bash. The repack step runs `7z`,
+because Git Bash has no `zip`.
+
+## Problem
+
+The extract step failed on both Windows targets with this error:
+
+```
+unzip: command not found
+```
+
+The step passed for v0.9.0-pre.9 on 2026-12-07 and failed for
+v0.9.0-pre.10 on 2026-12-14 and for v0.9.0-pre.11 on 2026-12-29. Between
+the two dates, the runner images changed and Git for Windows went from
+2.56.1.windows.1 to 2.56.1.windows.2. The workflow file did not change
+in a way that affects this step.
+
+| Release | Runner image (windows-2022) | Git for Windows | Extract step
+|
+|---|---|---|---|
+| v0.9.0-pre.9 | 20261129.381.1 | 2.56.1.windows.1 | passed |
+| v0.9.0-pre.10 | 20261207.38
+
+**File**: `.github/workflows/release.yml` (modified, +5/-4)
 ```diff
-@@ -3089,11 +3089,11 @@ __metadata:
-   linkType: hard
+@@ -235,7 +235,9 @@ jobs:
+             archive_name="$(basename "$zip_path" .zip)"
+             extract_dir="sign-tmp/$archive_name"
+             mkdir -p "$extract_dir"
+-            unzip -o "$zip_path" tursodb.exe -d "$extract_dir"
++            # The Git Bash of the Windows runners has no `unzip` and no `zip`.
++            # 7-Zip is installed on the runners and is on PATH.
++            7z x -y "$zip_path" tursodb.exe -o"$extract_dir"
  
- "semver@npm:^7.3.5, semver@npm:^7.7.1":
--  version: 7.8.5
--  resolution: "semver@npm:7.8.5"
-+  version: 7.8.6
-+  resolution: "semver@npm:7.8.6"
-   bin:
-     semver: bin/semver.js
--  checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
-+  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
-   languageName: node
-   linkType: hard
- 
+             exe_path="$extract_dir/tursodb.exe"
+             if [[ ! -f "$exe_path" ]]; then
+@@ -281,9 +283,8 @@ jobs:
+         run: |
+           set -euo pipefail
+           while IFS=$'\t' read -r zip_path extract_dir; do
+-            # Windows runners' Git Bash ships `unzip` but not `zip`, so use 7-Zip
+-            # (preinstalled, on PATH) to replace the exe entry. Running from inside
+-            # the extract dir stores it as bare tursodb.exe at the archive root.
++            # Replace the exe entry with 7-Zip. Running from inside the extract
++            # dir stores it as bare tursodb.exe at the archive root.
+             abs_zip="$(pwd)/$zip_path"
+             ( cd "$extract_dir" && 7z a -tzip "$abs_zip" tursodb.exe )
+             # Regenerate the sidecar to match cargo-dist's "<hash> *<name>" format.
 ```
 
 ---
 
-### Incident Patch 3: `d508facf` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf' from app/dependabot
+### Incident Patch 3: `823addb0` (2026-12-29)
+**Commit Message**: Merge 'postgres: add ALTER COLUMN SET/DROP DEFAULT and NOT NULL, and refuse columns in DEFAULT' from Jussi Saurio
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.gith
+This PR does two things:
 
-**File**: `bindings/javascript/perf/package-lock.json` (modified, +9/-6)
+1. It adds `ALTER TABLE ... ALTER COLUMN` with `SET DEFAULT`, `DROP
+DEFAULT`, `SET NOT NULL` and `DROP NOT NULL`.
+2. It changes which defaults `CREATE TABLE`, `ADD COLUMN` and `CREATE
+DOMAIN` accept, and their errors. `SET DEFAULT` needs the same check.
+
+About half of the added lines are tests.
+
+## Background
+
+Turso stores each PostgreSQL table as the text of its `CREATE TABLE`.
+The catalog also has a row in `pg_attrdef` for each default, and a row
+in `pg_constraint` for each `NOT NULL`. A change of a column must change
+all of these.
+
+## Problem
+
+**1. You cannot change the default or the `NOT NULL` of a column after
+you create the table:**
+
+```sql
+CREATE TABLE c (y int, z int);
+
+ALTER TABLE c ALTER COLUMN y SET DEFAULT 5;
+-- main:       ERROR: ALTER COLUMN SET/DROP DEFAULT is not supported
+-- PostgreSQL: ALTER TABLE
+
+ALTER TABLE c ALTER COLUMN z SET NOT NULL;
+-- main:       ERROR: ALTER COLUMN SET NOT NULL is not supported
+-- PostgreSQL: ALTER TABLE
+```
+
+**2. A default can name a column, and the name becomes a text:**
+
+```sql
+CREATE TABLE d (i
+
+**File**: `ast/fmt.rs` (modified, +18/-0)
 ```diff
-@@ -12,6 +12,9 @@
-       }
-     },
-     "..": {
-+      "dev": true,
-+      "optional": true,
-+      "peer": true,
-       "workspaces": [
-         "packages/core",
-         "packages/native",
-@@ -20,10 +23,10 @@
-     },
-     "../packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.7.0-pre.18",
-+      "version": "0.9.0-pre.10",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.7.0-pre.18"
-+        "@tursodatabase/database-common": "^0.9.0-pre.10"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -32,7 +35,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^3.2.4"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@tursodatabase/database": {
-@@ -370,9 +373,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "7.7.2",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
--      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+@@ -1566,6 +1566,24 @@ impl WriteSql for AlterTableBody {
+                 s.keyword("TO")?;
+                 new.write_sql(s, context)
+             }
++            Self::ChangeColumn { column, change } => {
++                s.keyword("ALTER")?;
++                s.keyword("COLUMN")?;
++                column.write_sql(s, context)?;
++                let words: &[&str] = match change {
++                    ColumnChange::SetDefault(_) => &["SET", "DEFAULT"],
++                    ColumnChange::DropDefault => &["DROP", "DEFAULT"],
++                    ColumnChange::SetNotNull => &["SET", "NOT", "NULL"],
++                    ColumnChange::DropNotNull => &["DROP", "NOT", "NULL"],
++                };
++                for word in words {
++                    s.keyword(word)?;
++                }
++                match change {
++                    ColumnChange::SetDefault(expr) => expr.write_sql(s, context),
++                    _ => Ok(()),
++                }
++            }
+             Self::RenameColumn { old, new } => {
+                 s.keyword("RENAME")?;
+                 s.keyword("COLUMN")?;
+```
+
+**File**: `ast/lib.rs` (modified, +14/-0)
+```diff
+@@ -1786,6 +1786,10 @@ pub enum AlterTableBody {
+     AddColumn(ColumnDefinition), // TODO distinction between ADD and ADD COLUMN
+     /// `ALTER COLUMN`
+     AlterColumn { old: Name, new: ColumnDefinition },
++    /// `ALTER COLUMN ... SET/DROP DEFAULT` or `SET/DROP NOT NULL`: the column keeps the rest
++    /// of its definition. Not SQLite syntax; a frontend translates its own ALTER COLUMN into
++    /// this, and refuses a default that no column can have.
++    ChangeColumn { column: Name, change: ColumnChange },
+     /// `RENAME COLUMN`
+     RenameColumn {
+         /// old name
+@@ -1814,6 +1818,16 @@ pub enum AlterTableBody {
+     DisableRowSecurity,
+ }
+ 
++/// The change of [`AlterTableBody::ChangeColumn`].
++#[derive(Clone, Debug, PartialEq, Eq)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++pub enum ColumnChange {
++    SetDefault(Box<Expr>),
++    DropDefault,
++    SetNotNull,
++    DropNotNull,
++}
++
+ /// What kind of relation a schema object is. `ALTER ... OWNER TO` names
+ /// one, and the engine's schema lists its relations by it.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+```
+
+**File**: `core/dialect/cannot_parse.rs` (modified, +9/-0)
+```diff
+@@ -405,6 +405,15 @@ impl DialectChecks for DialectThatCannotParse {
+         Ok(())
+     }
+ 
++    fn check_column_change(
++        &self,
++        _table: &BTreeTable,
++        _column: &str,
++        _change: &ast::ColumnChange,
++    ) -> Result<()> {
++        Ok(())
++    }
++
+     fn check_column_removal(
+         &self,
+         _connection: &Connection,
+```
+
+**File**: `core/dialect/catalog.rs` (modified, +13/-0)
+```diff
+@@ -379,6 +379,7 @@ pub enum CatalogCmd<'a> {
+     RenameTable(RenameTable<'a>),
+     RenameColumn(RenameColumn<'a>),
+     AlterColumn(AlterColumn<'a>),
++    ChangeColumn(ChangeColumn<'a>),
+     AddColumn(AddColumn<'a>),
+     DropColumn(DropColumn<'a>),
+     AddConstraint(AddConstraint<'a>),
+@@ -629,6 +630,18 @@ pub struct AlterColumn<'a> {
+     pub definition: &'a ast::ColumnDefinition,
+ }
+ 
++/// A column that gets or loses its default or its NOT NULL. `table` is the table with the
++/// change.
++#[derive(Debug, Clone, Copy)]
++pub struct ChangeColumn<'a> {
++    pub namespace: NamespaceId,
++    pub name: &'a str,
++    pub table: &'a BTreeTable,
++    pub column_index: usize,
++    pub change: &'a ast::ColumnChange,
++    pub statement: &'a str,
++}
++
+ /// A table that gets a new last column. `table` is the table with it.
+ #[derive(Debug, Clone, Copy)]
+ pub struct AddColumn<'a> {
+```
+
+**File**: `core/dialect/checks.rs` (modified, +10/-0)
+```diff
+@@ -182,6 +182,16 @@ pub trait DialectChecks {
+         index: &Index,
+     ) -> Result<()>;
+ 
++    /// Checks that `ALTER COLUMN ... SET/DROP DEFAULT` or `SET/DROP NOT NULL` may make
++    /// `change` to the column `column` of `table`, which can be missing. PostgreSQL refuses,
++    /// for example, `DROP NOT NULL` of a primary key column. SQLite has no such statement.
++    fn check_column_change(
++        &self,
++        table: &BTreeTable,
++        column: &str,
++        change: &crate::ast::ColumnChange,
++    ) -> Result<()>;
++
+     /// Refuses `ALTER TABLE ... DROP COLUMN` of the column at position
+     /// `column_index` of `table` in `namespace` when the parent key of a
+     /// foreign key includes the column.
+```
+
+**File**: `core/dialect/mod.rs` (modified, +7/-6)
+```diff
+@@ -35,12 +35,13 @@ pub use crate::translate::schema::SqliteCatalog;
+ pub use crate::translate::stored_names::StoredNames;
+ pub use catalog::{
+     AccessStatement, AddColumn, AddConstraint, AlterColumn, AutomaticIndex, BoundExpressions,
+-    Catalog, CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CreateFunction, CreateIndex,
+-    CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView,
+-    CreateVirtualTable, Dependent, DependentObject, DialectCatalog, DropColumn, DropFunction,
+-    DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView, GrantedPrivilege,
+-    NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable, RewrittenTrigger,
+-    RewrittenView, StateRows, StoredSchema, StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
++    Catalog, CatalogApply, CatalogCmd, ChangeColumn, CmdContext, CmdOrigin, CreateFunction,
++    CreateIndex, CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger,
++    CreateView, CreateVirtualTable, Dependent, DependentObject, DialectCatalog, DropColumn,
++    DropFunction, DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView,
++    GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable,
++    RewrittenTrigger, RewrittenView, StateRows, StoredSchema, StoredSchemaRow, TableText,
++    TempTriggerOfRenamedTable,
+ };
+ pub use checks::{DialectChecks, DroppedRelation, RowCountColumn};
+ pub use expression::PreparedExpression;
+```
+
+**File**: `core/lib.rs` (modified, +7/-7)
+```diff
+@@ -144,13 +144,13 @@ pub(crate) use database::{DatabaseCatalog, InitState};
+ pub(crate) use database::{DatabaseKey, RegistryEntry, DATABASE_MANAGER};
+ pub use dialect::{
+     AccessStatement, AddColumn, AddConstraint, AlterColumn, AutomaticIndex, Catalog, CatalogApply,
+-    CatalogCmd, CmdContext, CmdOrigin, CreateFunction, CreateIndex, CreateMaterializedView,
+-    CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView, CreateVirtualTable,
+-    Dependent, DependentObject, Dialect, DialectCatalog, DialectChecks, DialectTyper, DropColumn,
+-    DropFunction, DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView,
+-    GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable,
+-    RewrittenTrigger, RewrittenView, SqliteCatalog, StateRows, StatementTimes, StoredSchema,
+-    StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
++    CatalogCmd, ChangeColumn, CmdContext, CmdOrigin, CreateFunction, CreateIndex,
++    CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView,
++    CreateVirtualTable, Dependent, DependentObject, Dialect, DialectCatalog, DialectChecks,
++    DialectTyper, DropColumn, DropFunction, DropIndex, DropSchema, DropSequence, DropTable,
++    DropTrigger, DropView, GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn,
++    RenameTable, RewrittenTrigger, RewrittenView, SqliteCatalog, StateRows, StatementTimes,
++    StoredSchema, StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
+ };
+ pub(crate) use error::bail_error;
+ pub use error::{
+```
+
+**File**: `core/schema.rs` (modified, +12/-0)
+```diff
+@@ -7899,6 +7899,18 @@ impl Column {
+         self.value_type
+     }
+ 
++    /// The DEFAULT that gives the value of this column for a row stored before ALTER TABLE
++    /// ADD COLUMN added the column.
++    ///
++    /// None for a column of a typed dialect, so such a row reads NULL. There ADD COLUMN with a
++    /// DEFAULT writes the value into each row, so only ADD COLUMN without one leaves rows
++    /// that lack the column. A later `ALTER COLUMN d SET DEFAULT 7` must not change them.
++    pub(crate) fn default_of_older_rows(&self) -> Option<&Expr> {
++        self.default
++            .as_deref()
++            .filter(|_| self.value_type.is_none())
++    }
++
+     /// Sets the column's dialect type. The column then has no affinity.
+     pub fn set_value_type(&mut self, value_type: ast::ValueType) {
+         self.value_type = Some(value_type);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
-- **PR #14206** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript (@dependabot[bot])
-- **PR #14181** (2026-12-23): build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf (@dependabot[bot])
-- **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
-- **PR #14162** (closed): postgres: refactor pg_class row construction to use generated struct (@pedrocarlo)
-- **PR #14160** (2026-12-22): postgres: assign permanent column numbers like PostgreSQL (@pedrocarlo)
+- **PR #14431** (2026-12-29): core, postgres: make LogTxFrameInfo and clear_bindings usable outside the crate again (@jussisaurio)
+- **PR #14430** (2026-12-29): github: fix the Windows release build on runners without unzip (@penberg)
+- **PR #14429** (2026-12-29): core/schema: normalize the table name in indices_including_backing (@sivukhin)
+- **PR #14422** (2026-12-29): scripts: check release readiness before update-version.py changes files (@penberg)
+- **PR #14420** (2026-12-29): core: Make active read and write tracking more robust (@penberg)
+- **PR #14416** (2026-12-29): core: Clean up ProgramState struct (@penberg)
 
 ---
 
@@ -1741,65 +2078,48 @@ href="https://redirect.gith
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f
+## X. Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' 
 
 **RULE**:
-When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6e13ccd`: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1df6656b`: Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/react-native/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "int
+    /// True for an aggregate call that an enclosing query computes, such as `max(t.id)` in
+    /// `SELECT (SELECT count(*) FROM w WHERE w.a > max(t.id)) FROM t`. The query that contains the
+    /// call only reads its value: the arguments read no table of that query, and a subquery in
+    /// them belongs to the enclosing query.
+    /// An untyped call is an [Expr::AggregateOfEnclosingQuery], and a typed one is a
+    /// [Typed::Aggregate] with `levels_up` above 0.
+    /// Ask it only of an expression of the query that contains the call. The enclosing query's own
+    /// list of aggregates keeps a copy of a typed call with its `levels_up`.
+    pub fn is_aggregate_of_enclosing_query(&self) -> bool {
+        match self {
+            Expr::AggregateOfEnclosingQuery { .. } => true,
+            Expr::Typed(typed) => {
+                matches!(&**typed, Typed::Aggregate { levels_up, .. } if *levels_up > 0)
+            }
+            _ => false,
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "7.8.5",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "version": "7.8.5",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "int
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6e13ccd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1df6656b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

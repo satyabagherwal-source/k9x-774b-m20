@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T16:31:09.081Z",
-  "total_cycles_completed": 21190,
-  "total_learnings_persisted": 21190,
-  "total_rules_promoted": 17790,
+  "last_updated": "2026-12-29T16:48:49.990Z",
+  "total_cycles_completed": 21194,
+  "total_learnings_persisted": 21194,
+  "total_rules_promoted": 17793,
   "history": [
-    {
-      "timestamp": "2026-12-28T12:50:29.025Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T12:50:31.123Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T13:20:17.352Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T13:20:23.252Z",
-      "repository": "vanniktech/Emoji",
-      "learningId": "learn-github-vanniktech-emoji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T13:20:27.276Z",
       "repository": "freenet/freenet-core",
@@ -1403,6 +1375,34 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T16:48:37.775Z",
+      "repository": "goose3/goose3",
+      "learningId": "learn-github-goose3-goose3",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T16:48:43.183Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T16:48:48.721Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T16:48:49.990Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

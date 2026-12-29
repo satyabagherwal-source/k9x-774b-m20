@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "c1021adc",
+  "source_version": "de71ab99",
   "license": "MIT",
-  "timestamp": "2026-12-26T12:54:13.794Z",
+  "timestamp": "2026-12-29T16:48:49.155Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `c1021adc`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T12:54:13.794Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `de71ab99`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T16:48:49.155Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `c1021adc`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `de71ab99`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:54:11.904Z  
+> **Harvest Timestamp**: 2026-12-29T16:48:47.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25706 stars
+- **Stars / Engagement**: 25744 stars
 
 ---
 
@@ -1444,11 +1444,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14279** (2026-12-24): **core: keep the encryption identity and the connection key in a OnceLock**
-  *Symptoms*: This PR is the first of four stacked PRs. Merge them one at a time, in this order:  1. This PR: keep the encryption identity and the connection key in a `OnceLock`. 2. #12565: `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. 3. #13266: refuse the two PRAGMAs in three more cases. 4. #13267: open an existing encrypted database without a key in a locked state, and unlock it with `PRAGMA hexkey`.  The three commits of this PR were the first commits of #12565. They change no behavior and do not need the PRAGMAs, so they can merge first, and #12565 is smaller to review. The branch starts at `9646038d1f` on main, as the other PRs of the stack do.  ## Background  Since #11874, encryption is a setting of the open. `SharedPagerState` keeps the cipher of the database and a key sample that is encrypted with its key, and each connection must authenticate against them. The connection keeps its key in `Connection::encryption_key`. All three are plain fields, so only the open options and the connect options set them. Two functions build page 1 of a new database, and each has its own copy of the code: `Pager::set_initial_page_size` and `default_page1_with_size`.  ## Problem  #12565 brings back `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. The PRAGMAs must set the cipher, the key sample and the connection key one time after the open, while other threads can read them. A plain field cannot be set after the open in that way. #12565 also builds page 1 of a new databas
+- **Issue #14431** (2026-12-29): **core, postgres: make LogTxFrameInfo and clear_bindings usable outside the crate again**
+  *Symptoms*: ## Background  For each MVCC commit, core can call an `on_serialization_complete` callback with the bytes of the new log frame and a `LogTxFrameInfo`, which says where the frame is in the logical log. A program that embeds turso can use it to copy the log.  ## Problem  **A program that embeds turso and uses these APIs does not compile against main.** #13965 made them private:  ``` error[E0616]: field `logical_start_offset` of struct `LogTxFrameInfo` is private error[E0616]: field `start_crc32c` of struct `LogTxFrameInfo` is private error[E0616]: field `end_crc32c` of struct `LogTxFrameInfo` is private error[E0596]: cannot borrow data in dereference of `turso_pg::Statement` as mutable   // clear_bindings ```  ## Solution  The three fields are two places in the log, each an offset and the running CRC there. They now have a type:  ```rust pub struct LogPosition { pub offset: u64, pub running_crc: u32 } pub struct LogTxFrameInfo { pub start: LogPosition, pub end: LogPosition } ```  A caller no longer computes the end offset:  ```rust info.logical_start_offset + data.len() as u64   // before info.end.offset                                 // after ```  `turso_pg::Statement::clear_bindings` is public again.  `#[keep_visibility]` on each of them stops the visibility check from making them private again.  ## Results  - Code outside the crate can read the start and end of a frame, and can call `clear_bindings`. - `test_on_serialization_complete_gets_shared_write_bytes` checks that a f
 
-- **Issue #14252** (2026-12-25): **postgres: add the system column ctid**
-  *Symptoms*: ## Background  In PostgreSQL, each row has a system column `ctid`. It names one row, also in a table without a primary key.  Turso gives each row an internal number, the row id. A search by row id finds the row directly.  ## Problem  On main, a PostgreSQL client cannot name one row of a table without a primary key.  ```sql CREATE TABLE t (a int); INSERT INTO t VALUES (1), (1); DELETE FROM t WHERE ctid = '(0,2)' RETURNING ctid, a; -- main:                     ERROR 42703: column "ctid" does not exist -- this PR and PostgreSQL:   (0,2) | 1 ```  A client that writes rows and then reads the same rows back needs this:  ```sql CREATE TABLE t (a int); INSERT INTO t VALUES (10), (20) RETURNING ctid;   -- this PR and PostgreSQL: (0,1) and (0,2)  SELECT t.a FROM t, unnest('{"(0,2)","(0,1)"}'::tid[]) WITH ORDINALITY AS ids(value, key) WHERE ids.value = t.ctid ORDER BY ids.key;      -- this PR and PostgreSQL: 20, then 10 ```  ## Solution  - **`ctid` shows the row id.** Row id 1 is `(0,1)`. The database file does not change. - **A search by `ctid` finds the row directly.** In `WHERE` and `ON`, `ctid = x` becomes a comparison of row ids. So do `ctid IN (...)` and a join on `ctid`. - **`ctid` is read-only.** `UPDATE t SET ctid = ...` fails with 0A000, as in PostgreSQL.  These differ from PostgreSQL:  | Case | This PR | PostgreSQL | | -- | -- | -- | | `UPDATE` of a row | keeps the `ctid`, unless a key of one integer column changes | always a new `ctid` | | `bigint` key above 140737488355327 
+- **Issue #14430** (2026-12-29): **github: fix the Windows release build on runners without unzip**
+  *Symptoms*: ## Background  The release workflow (`.github/workflows/release.yml`) builds the release archives with dist. On the Windows runners, it then signs `tursodb.exe` with Azure Artifact Signing. dist has already put the executable into a `.zip` archive at that point, so the workflow does three steps: it extracts `tursodb.exe` from the archive, signs it, and puts the signed file back into the archive.  The extract step ran `unzip` from Git Bash. The repack step runs `7z`, because Git Bash has no `zip`.  ## Problem  The extract step failed on both Windows targets with this error:  ``` unzip: command not found ```  The step passed for v0.9.0-pre.9 on 2026-12-07 and failed for v0.9.0-pre.10 on 2026-12-14 and for v0.9.0-pre.11 on 2026-12-29. Between the two dates, the runner images changed and Git for Windows went from 2.56.1.windows.1 to 2.56.1.windows.2. The workflow file did not change in a way that affects this step.  | Release | Runner image (windows-2022) | Git for Windows | Extract step | |---|---|---|---| | v0.9.0-pre.9 | 20261129.381.1 | 2.56.1.windows.1 | passed | | v0.9.0-pre.10 | 20261207.389.1 | 2.56.1.windows.2 | failed | | v0.9.0-pre.11 | 20261213.394.1 | 2.56.1.windows.2 | failed |  When a `build-local-artifacts` job fails, the workflow skips the `host` and `announce` jobs. Thus v0.9.0-pre.10 and v0.9.0-pre.11 were not published, and the latest release is still v0.9.0-pre.9.  Failed jobs of the v0.9.0-pre.11 run:  - https://github.com/tursodatabase/turso/actions/runs/52
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,369 +1465,583 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1021adc` (2026-12-25)
-**Commit Message**: Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio
+### Incident Patch 1: `1df6656b` (2026-12-29)
+**Commit Message**: Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' from Jussi Saurio
 
 ## Background
 
-In PostgreSQL, the name of a subquery or a table can be used as a value:
-it is the whole row. This is a common way to build JSON. #14059 added
-this for a stored table, as in `SELECT row_to_json(t) FROM t`.
+An aggregate call in a subquery can belong to an outer query. In `SELECT
+(SELECT max(t.id)) FROM t`, the outer query computes `max(t.id)`,
+because `t` is a table of the outer query. To find that query, Turso
+counts how many queries out the table is, and goes out that many
+queries.
 
 ## Problem
 
-The other forms have failed since #13887, which refuses what it cannot
-do like PostgreSQL yet.
+The count was one too small in the arguments of a function in FROM, so
+the search went one query too far. PostgreSQL mode stopped with a panic:
 
 ```sql
-SELECT row_to_json(s) FROM (SELECT 1 AS a, 'x' AS b) s;
--- main:            ERROR: a reference to the row of a FROM item that is not a table of a user is not supported
--- this PR:         {"a":1,"b":"x"}
--- PostgreSQL 18.7: {"a":1,"b":"x"}
+CREATE TABLE t (id int);
+INSERT INTO t VALUES (1), (2);
 
-CREATE TABLE t (a int, b text);
-INSERT INTO t VALUES (1, 'x');
-SELECT (t).a, (t).b FROM t;
--- main:            ERROR: the selection of a field of a composite value is not supported
--- this PR:         1 | x
--- PostgreSQL 18.7: 1 | x
+SELECT (SELECT max(x) FROM unnest(array_agg(t.id)) AS u(x)) FROM t;
+-- main: panic    this PR: 2    PostgreSQL 18.7: 2
+
+SELECT sum((SELECT max(x) FROM generate_series(1, t.id) AS u(x))) FROM t;
+-- main: panic    this PR: 3    PostgreSQL 18.7: 3
 ```
 
-## Solution
+With three nested queries, the search found the wrong query, and that
+also ended in a panic.
 
-This PR adds the other rows.
+A second bug was next to it. An outer aggregate with a subquery in it
+failed when the inner query used it in FROM or in a condition:
 
 ```sql
-WITH c AS (SELECT 1 AS a) SELECT to_jsonb(c) FROM c;       -- {"a": 1}
-SELECT to_json(v) FROM (VALUES (1, 'a')) v(n, m);          -- {"n":1,"m":"a"}
-SELECT to_json(e) FROM json_each('{"a":1}') e;             -- {"key":"a","value":1}
-SELECT to_json(g) FROM generat
+CREATE TABLE w (a int);
+INSERT INTO w VALUES (7), (8), (9);
+SELECT (SELECT count(*) FROM w WHERE 
 
-**File**: `ast/fmt.rs` (modified, +8/-1)
+**File**: `ast/lib.rs` (modified, +18/-0)
 ```diff
-@@ -2759,7 +2759,7 @@ impl WriteSql for crate::Unresolved {
-                 comma(elements, s, context)?;
-                 s.punct("]")
-             }
--            Unresolved::WholeRow { table, .. } => s.text(&format!("{table}.*")),
-+            Unresolved::WholeRow(row) => s.text(&format!("{}.*", row.table)),
-             Unresolved::BitString(text) => {
-                 let (prefix, digits) = text.split_at(text.len().min(1));
-                 s.text(&format!("{}'{digits}'", prefix.to_uppercase()))
-@@ -2794,6 +2794,13 @@ impl WriteSql for crate::Unresolved {
-                 query.write_sql(s, context)?;
-                 s.punct(")")
-             }
-+            Unresolved::FieldSelect { base, field } => {
-+                s.punct("(")?;
-+                base.write_sql(s, context)?;
-+                s.punct(")")?;
-+                s.punct(".")?;
-+                Name::exact(field.clone()).write_sql(s, context)
+@@ -919,6 +919,24 @@ impl Expr {
+         }
+     }
+ 
++    /// True for an aggregate call that an enclosing query computes, such as `max(t.id)` in
++    /// `SELECT (SELECT count(*) FROM w WHERE w.a > max(t.id)) FROM t`. The query that contains the
++    /// call only reads its value: the arguments read no table of that query, and a subquery in
++    /// them belongs to the enclosing query.
++    /// An untyped call is an [Expr::AggregateOfEnclosingQuery], and a typed one is a
++    /// [Typed::Aggregate] with `levels_up` above 0.
++    /// Ask it only of an expression of the query that contains the call. The enclosing query's own
++    /// list of aggregates keeps a copy of a typed call with its `levels_up`.
++    pub fn is_aggregate_of_enclosing_query(&self) -> bool {
++        match self {
++            Expr::AggregateOfEnclosingQuery { .. } => true,
++            Expr::Typed(typed) => {
++                matches!(&**typed, Typed::Aggregate { levels_up, .. } if *levels_up > 0)
 +            }
-             Unresolved::Subscript { base, indices } => {
-                 base.write_sql(s, context)?;
-                 for index in indices {
++            _ => false,
++        }
++    }
++
+     /// The value in `register`.
+     pub fn register(register: usize) -> Expr {
+         Expr::Register { register }
 ```
 
-**File**: `ast/lib.rs` (modified, +2/-2)
+**File**: `core/translate/expand.rs` (modified, +8/-2)
 ```diff
-@@ -6,8 +6,8 @@ pub mod typed;
- 
- pub use typed::{
-     BooleanTest, CoercionForm, CollationId, Datum, DialectType, FunctionId, InSubqueryColumnTest,
--    OperatorId, OperatorName, SqlValueFunction, StoredTable, SubscriptIndex, TypeId, TypeMod,
--    Typed, Unresolved, ValueType,
-+    OperatorId, OperatorName, RowSource, SqlValueFunction, StoredTable, SubscriptIndex, TypeId,
-+    TypeMod, Typed, Unresolved, ValueType, WholeRow,
- };
- 
- use std::{num::NonZeroU32, sync::Arc};
-```
-
-**File**: `ast/typed.rs` (modified, +71/-20)
-```diff
-@@ -383,18 +383,10 @@ pub enum Unresolved {
-     Row(Vec<Expr>),
-     /// `ARRAY[a, b]`. In `ARRAY[[1, 2], [3, 4]]` each inner array is an element.
-     Array(Vec<Expr>),
--    /// The row of table `table` of the query as one value: `t` or `t.*` in `SELECT to_json(t) FROM t`.
-+    /// The row of a table of the query as one value: `t` or `t.*` in `SELECT to_json(t) FROM t`.
-     /// No parser writes it. Name binding writes it when the dialect accepts the name
-     /// (`DialectChecks::check_whole_row_reference`).
--    /// - `stored`: the table that `table` reads. None for a subquery, a CTE or a virtual table.
--    /// - `row_id`: the bound row id of the table, when it has one.
--    /// - `fields`: the bound columns, in the order of `SELECT t.*`.
--    WholeRow {
--        table: TableInternalId,
--        stored: Option<StoredTable>,
--        row_id: Option<Expr>,
--        fields: Vec<Expr>,
--    },
-+    WholeRow(WholeRow),
-     /// A bit-string constant: `B'0101'` is `b0101` and `X'1F'` is `x1F`.
-     BitString(String),
-     /// `CURRENT_DATE` and the other keyword functions.
-@@ -407,13 +399,47 @@ pub enum Unresolved {
-         base: Expr,
-         indices: Vec<SubscriptIndex>,
+@@ -27,7 +27,7 @@ use super::{
+         resolve_unqualified_column, ColumnUsedMask, IterationDirection, JoinInfo, JoinOrigin,
+         JoinType as PlanJoinType, JoinedTable, NameSource, Operation, OuterQueryReference,
+         OutputColumnNames, Plan, QueryDestination, ResolvedColumn, ResultSetColumn, Scan,
+-        TableReferences, WhereTerm, WhereTermOrigin,
++        SubqueryOrigin, TableReferences, WhereTerm, WhereTermOrigin,
      },
-+    /// `(base).field`.
-+    FieldSelect { base: Expr, field: String },
-     /// `ARRAY(subquery)`.
-     ArraySubLink(Box<Select>),
-     /// A call in SQL's own syntax, such as `EXTRACT(f FROM x)`. It wraps the plain call. The typed
-     /// node gets [CoercionForm::SqlSyntax], so that a printer writes the syntax again.
-     SqlSyntaxCall(Expr),
+     planner::{break_predicate_at_and_boundaries, parse_limit},
+     select::{bind_select, bind_select_arms},
+@@ -1306,7 +1306,13 @@ fn parse_function_table(
+     let argument_scope = BindScope {
+         query: Some(&arguments_query),
+         completion: crate::translate::expr::FinishMode::ByCaller,
+-        ..*from_scope
++        // An argument can call an aggregate that an enclosing query computes, as in
++        // `SELECT (SELECT max(x) FROM unnest(array_agg(t.id)) AS u(x)) FROM t`. Binding refuses
++        // an aggregate of this FROM clause's own query, because `computes_aggregates` is false.
++        allows_aggregates: true,
++        clause: SubqueryOrigin::FromFunction,
++        // `from_scope` is the clause that encloses the query of this FROM clause.
++        ..from_scope.nested()
+     };
+     let mut call = Expr::FunctionCall {
+         name: qualified_name.name.clone(),
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +12/-10)
+```diff
+@@ -327,6 +327,7 @@ impl BindScope<'_> {
+         }
+         match self.clause {
+             SubqueryOrigin::SelectGroupBy => Some("GROUP BY"),
++            SubqueryOrigin::FromFunction => Some("functions in FROM"),
+             SubqueryOrigin::DmlSet => Some("UPDATE"),
+             SubqueryOrigin::DmlReturning => Some("RETURNING"),
+             _ => None,
+@@ -3710,14 +3711,6 @@ fn add_aggregate_of_query<'s>(
+     // result columns, ORDER BY and HAVING (sqlite3ExprAnalyzeAggList). The
+     // code that reads another one reports the misuse.
+     match owner_clause.clause {
+-        SubqueryOrigin::SelectGroupBy => {
+-            return Err(resolver.catalog.dialect.refusal_error(
+-                crate::dialect::Refusal::AggregateNotAllowed {
+-                    function: name,
+-                    clause: Some("GROUP BY"),
+-                },
+-            ))
+-        }
+         _ if owner_clause.computes_aggregates => {}
+         // DISTINCT ON terms are bound with the ORDER BY clause.
+         // FIXME(pg-sort-term-aggregate): PostgreSQL makes the query an
+@@ -3733,8 +3726,17 @@ fn add_aggregate_of_query<'s>(
+         {
+             return Ok(owner_clause);
+         }
+-        _ if resolver.facts().names.binding_stops_at_first_error => {
+-            crate::bail_error!(MisusedAggregate, "misuse of aggregate: {}()", name)
++        // SQLite also reports an aggregate in GROUP BY at once.
++        clause
++            if clause == SubqueryOrigin::SelectGroupBy
++                || resolver.facts().names.binding_stops_at_first_error =>
++        {
++            return Err(resolver.catalog.dialect.refusal_error(
++                crate::dialect::Refusal::AggregateNotAllowed {
++                    function: name,
++                    clause: owner_clause.clause_name(),
++                },
++            ));
+         }
+         _ => {
+             hold_misused_aggregate(scope, name);
+```
+
+**File**: `core/translate/expr/walk.rs` (modified, +1/-0)
+```diff
+@@ -465,6 +465,7 @@ pub fn expr_references_any_subquery(expr: &ast::Expr) -> bool {
+ pub fn expr_references_outer_query(expr: &ast::Expr, table_references: &TableReferences) -> bool {
+     let mut has_outer_ref = false;
+     walk_expr(expr, &mut |expr: &ast::Expr| -> Result<WalkControl> {
++        has_outer_ref |= expr.is_aggregate_of_enclosing_query();
+         if let ast::Expr::Column { table, .. } | ast::Expr::RowId { table, .. } = expr {
+             has_outer_ref |= table_references
+                 .find_outer_query_ref_by_internal_id(*table)
+```
+
+**File**: `core/translate/main_loop/body.rs` (modified, +3/-0)
+```diff
+@@ -473,6 +473,9 @@ fn condition_operands_are_available(
+ ) -> Result<bool> {
+     let mut ok = true;
+     walk_expr(expr, &mut |e: &Expr| -> Result<WalkControl> {
++        if e.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         if let Expr::SubqueryResult { .. } = e {
+             if !allowed.contains_all_set_bits_of(&table_mask_from_expr(
+                 e,
+```
+
+**File**: `core/translate/optimizer/access_method.rs` (modified, +7/-2)
+```diff
+@@ -24,7 +24,7 @@ use crate::translate::plan::{
+     plan_has_outer_scope_dependency, BitSet, HashJoinKey, HashJoinType, JoinInfo, JoinOrigin,
+     NonFromClauseSubquery, Plan, SetOperation, SubqueryState, TableReferences, WhereTerm,
+ };
+-use crate::translate::planner::table_mask_from_expr;
++use crate::translate::planner::{expr_reads_an_outer_query, table_mask_from_expr};
+ use crate::util::exprs_are_equivalent;
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::hash_table::DEFAULT_MEM_BUDGET;
+@@ -1568,6 +1568,8 @@ pub(super) fn tables_in_hashable_equal_test(
+     };
+     // A subquery in a key can read other tables of the join. The key is computed
+     // in the loop of its own table, before the loops of those tables run.
++    // The hash table is built once, so a key cannot read a value of an enclosing
++    // query, which can change each time the subquery runs.
+     let reads_only = |side: &ast::Expr, table: TableInternalId| -> Result<bool> {
+         let Some(table_idx) = tables
+             .joined_tables()
+@@ -1576,7 +1578,10 @@ pub(super) fn tables_in_hashable_equal_test(
+         else {
+             return Ok(false);
+         };
+-        Ok(table_mask_from_expr(side, tables, subqueries)?.is_only(table_idx))
++        Ok(
++            table_mask_from_expr(side, tables, subqueries)?.is_only(table_idx)
++                && !expr_reads_an_outer_query(side, tables, subqueries)?,
++        )
+     };
+     if !reads_only(left, left_table)? || !reads_only(right, right_table)? {
+         return Ok(None);
+```
+
+**File**: `core/translate/plan.rs` (modified, +3/-0)
+```diff
+@@ -543,6 +543,8 @@ pub(super) enum SubqueryEvalPhase {
+ pub(super) enum SubqueryOrigin {
+     #[default]
+     SelectList,
++    /// The arguments of a function in FROM, in a typed dialect.
++    FromFunction,
+     SelectWhere,
+     SelectGroupBy,
+     SelectHaving,
+@@ -558,6 +560,7 @@ impl SubqueryOrigin {
+     pub(super) fn phase_floor(self) -> SubqueryEvalPhase {
+         match self {
+             SubqueryOrigin::SelectList
++            | SubqueryOrigin::FromFunction
+             | SubqueryOrigin::SelectWhere
+             | SubqueryOrigin::SelectGroupBy
+             | SubqueryOrigin::SelectHaving
+```
+
+**File**: `core/translate/planner.rs` (modified, +10/-0)
+```diff
+@@ -982,6 +982,9 @@ pub(super) fn table_mask_from_expr(
+ ) -> Result<TableMask> {
+     let mut mask = TableMask::default();
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 if let Some(table_idx) = table_references
+@@ -1066,6 +1069,10 @@ pub(super) fn expr_reads_an_outer_query(
+     };
+     let mut reads_an_outer_query = false;
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            reads_an_outer_query = true;
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 reads_an_outer_query |= is_outer_query_table(table);
+@@ -1112,6 +1119,9 @@ fn determine_where_to_eval_expr(
+     // If the expression references no tables, it can be evaluated before any table loops are opened.
+     let mut eval_at: EvalAt = EvalAt::BeforeLoop;
+     walk_expr(top_level_expr, &mut |expr: &Expr| -> Result<WalkControl> {
++        if expr.is_aggregate_of_enclosing_query() {
++            return Ok(WalkControl::SkipChildren);
++        }
+         match expr {
+             Expr::Column { table, .. } | Expr::RowId { table, .. } => {
+                 let Some(join_idx) = loop_index_for_table_row(*table, join_order, table_references)
+```
+
+---
+
+### Incident Patch 2: `594065f8` (2026-12-29)
+**Commit Message**: Merge 'github: fix the Windows release build on runners without unzip' from Pekka Enberg
+
+## Background
+
+The release workflow (`.github/workflows/release.yml`) builds the
+release archives with dist. On the Windows runners, it then signs
+`tursodb.exe` with Azure Artifact Signing. dist has already put the
+executable into a `.zip` archive at that point, so the workflow does
+three steps: it extracts `tursodb.exe` from the archive, signs it, and
+puts the signed file back into the archive.
+
+The extract step ran `unzip` from Git Bash. The repack step runs `7z`,
+because Git Bash has no `zip`.
+
+## Problem
+
+The extract step failed on both Windows targets with this error:
+
+```
+unzip: command not found
+```
+
+The step passed for v0.9.0-pre.9 on 2026-12-07 and failed for
+v0.9.0-pre.10 on 2026-12-14 and for v0.9.0-pre.11 on 2026-12-29. Between
+the two dates, the runner images changed and Git for Windows went from
+2.56.1.windows.1 to 2.56.1.windows.2. The workflow file did not change
+in a way that affects this step.
+
+| Release | Runner image (windows-2022) | Git for Windows | Extract step
+|
+|---|---|---|---|
+| v0.9.0-pre.9 | 20261129.381.1 | 2.56.1.windows.1 | passed |
+| v0.9.0-pre.10 | 20261207.38
+
+**File**: `.github/workflows/release.yml` (modified, +5/-4)
+```diff
+@@ -235,7 +235,9 @@ jobs:
+             archive_name="$(basename "$zip_path" .zip)"
+             extract_dir="sign-tmp/$archive_name"
+             mkdir -p "$extract_dir"
+-            unzip -o "$zip_path" tursodb.exe -d "$extract_dir"
++            # The Git Bash of the Windows runners has no `unzip` and no `zip`.
++            # 7-Zip is installed on the runners and is on PATH.
++            7z x -y "$zip_path" tursodb.exe -o"$extract_dir"
+ 
+             exe_path="$extract_dir/tursodb.exe"
+             if [[ ! -f "$exe_path" ]]; then
+@@ -281,9 +283,8 @@ jobs:
+         run: |
+           set -euo pipefail
+           while IFS=$'\t' read -r zip_path extract_dir; do
+-            # Windows runners' Git Bash ships `unzip` but not `zip`, so use 7-Zip
+-            # (preinstalled, on PATH) to replace the exe entry. Running from inside
+-            # the extract dir stores it as bare tursodb.exe at the archive root.
++            # Replace the exe entry with 7-Zip. Running from inside the extract
++            # dir stores it as bare tursodb.exe at the archive root.
+             abs_zip="$(pwd)/$zip_path"
+             ( cd "$extract_dir" && 7z a -tzip "$abs_zip" tursodb.exe )
+             # Regenerate the sidecar to match cargo-dist's "<hash> *<name>" format.
+```
+
+---
+
+### Incident Patch 3: `823addb0` (2026-12-29)
+**Commit Message**: Merge 'postgres: add ALTER COLUMN SET/DROP DEFAULT and NOT NULL, and refuse columns in DEFAULT' from Jussi Saurio
+
+This PR does two things:
+
+1. It adds `ALTER TABLE ... ALTER COLUMN` with `SET DEFAULT`, `DROP
+DEFAULT`, `SET NOT NULL` and `DROP NOT NULL`.
+2. It changes which defaults `CREATE TABLE`, `ADD COLUMN` and `CREATE
+DOMAIN` accept, and their errors. `SET DEFAULT` needs the same check.
+
+About half of the added lines are tests.
+
+## Background
+
+Turso stores each PostgreSQL table as the text of its `CREATE TABLE`.
+The catalog also has a row in `pg_attrdef` for each default, and a row
+in `pg_constraint` for each `NOT NULL`. A change of a column must change
+all of these.
+
+## Problem
+
+**1. You cannot change the default or the `NOT NULL` of a column after
+you create the table:**
+
+```sql
+CREATE TABLE c (y int, z int);
+
+ALTER TABLE c ALTER COLUMN y SET DEFAULT 5;
+-- main:       ERROR: ALTER COLUMN SET/DROP DEFAULT is not supported
+-- PostgreSQL: ALTER TABLE
+
+ALTER TABLE c ALTER COLUMN z SET NOT NULL;
+-- main:       ERROR: ALTER COLUMN SET NOT NULL is not supported
+-- PostgreSQL: ALTER TABLE
+```
+
+**2. A default can name a column, and the name becomes a text:**
+
+```sql
+CREATE TABLE d (i
+
+**File**: `ast/fmt.rs` (modified, +18/-0)
+```diff
+@@ -1566,6 +1566,24 @@ impl WriteSql for AlterTableBody {
+                 s.keyword("TO")?;
+                 new.write_sql(s, context)
+             }
++            Self::ChangeColumn { column, change } => {
++                s.keyword("ALTER")?;
++                s.keyword("COLUMN")?;
++                column.write_sql(s, context)?;
++                let words: &[&str] = match change {
++                    ColumnChange::SetDefault(_) => &["SET", "DEFAULT"],
++                    ColumnChange::DropDefault => &["DROP", "DEFAULT"],
++                    ColumnChange::SetNotNull => &["SET", "NOT", "NULL"],
++                    ColumnChange::DropNotNull => &["DROP", "NOT", "NULL"],
++                };
++                for word in words {
++                    s.keyword(word)?;
++                }
++                match change {
++                    ColumnChange::SetDefault(expr) => expr.write_sql(s, context),
++                    _ => Ok(()),
++                }
++            }
+             Self::RenameColumn { old, new } => {
+                 s.keyword("RENAME")?;
+                 s.keyword("COLUMN")?;
+```
+
+**File**: `ast/lib.rs` (modified, +14/-0)
+```diff
+@@ -1786,6 +1786,10 @@ pub enum AlterTableBody {
+     AddColumn(ColumnDefinition), // TODO distinction between ADD and ADD COLUMN
+     /// `ALTER COLUMN`
+     AlterColumn { old: Name, new: ColumnDefinition },
++    /// `ALTER COLUMN ... SET/DROP DEFAULT` or `SET/DROP NOT NULL`: the column keeps the rest
++    /// of its definition. Not SQLite syntax; a frontend translates its own ALTER COLUMN into
++    /// this, and refuses a default that no column can have.
++    ChangeColumn { column: Name, change: ColumnChange },
+     /// `RENAME COLUMN`
+     RenameColumn {
+         /// old name
+@@ -1814,6 +1818,16 @@ pub enum AlterTableBody {
+     DisableRowSecurity,
  }
  
-+/// The row of a table of the query ([Unresolved::WholeRow]).
-+#[derive(Debug, Clone, PartialEq, Eq)]
++/// The change of [`AlterTableBody::ChangeColumn`].
++#[derive(Clone, Debug, PartialEq, Eq)]
 +#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-+pub struct WholeRow {
-+    pub table: TableInternalId,
-+    /// The name that the query gives the table.
-+    pub refname: String,
-+    pub source: RowSource,
-+    /// The bound row id of the table, when it has one.
-+    pub row_id: Option<Expr>,
-+    /// The bound columns, in the order of `SELECT t.*`.
-+    pub fields: Vec<Expr>,
-+    /// The name of each field in the query. Two fields can have one name, as in
-+    /// `SELECT to_json(s) FROM (SELECT 1 AS a, 2 AS a) s`.
-+    pub colnames: Vec<String>,
++pub enum ColumnChange {
++    SetDefault(Box<Expr>),
++    DropDefault,
++    SetNotNull,
++    DropNotNull,
 +}
 +
-+/// What a table of the query reads, for the row of the table ([WholeRow]).
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-+pub enum RowSource {
-+    Stored(StoredTable),
-+    /// One function call, with the type that the call returns. Example:
-+    /// `generate_series(1, 3) AS g(n)`.
-+    Function(TypeId),
-+    /// A subquery, a CTE, VALUES or a function WITH ORDINALITY: no catalog has a type of its rows.
-+    Query,
-+    /// A virtual table that is not a function call, by its name. Example: `pg_class` in the
-+    /// PostgreSQL frontend.
-+    Virtual(String),
-+}
-+
- /// A table that a database stores.
- #[derive(Debug, Clone, PartialEq, Eq)]
- #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-@@ -600,10 +626,13 @@ pub enum Typed {
-     /// The row of table `table` of the query as one value of type `ty` (a Var with attribute
-     /// number 0). The value is the row of `fields`. It is NULL when an outer join left the row
-     /// out, which the engine sees as a NULL `row_id`.
-+    /// - `colnames`: the names of the fields when `ty` does not have them, as PostgreSQL's
-+    ///   `record` does not.
-     WholeRow {
-         table: TableInternalId,
-         row_id: Option<Expr>,
-         fields: Vec<Expr>,
-+        colnames: Option<Vec<String>>,
-         ty: TypeId,
-     },
-     /// `COALESCE(args)` (CoalesceExpr). The arguments have type `ty`.
-@@ -1114,15 +1143,23 @@ impl Typed {
-                     table: r1,
-                     row_id: i1,
-                     fields: f1,
-+                    colnames: n1,
-                     ty: t1,
-                 },
-                 WholeRow {
-                     table: r2,
-                     row_id: i2,
-                     fields: f2,
-+                    colnames: n2,
-                     ty: t2,
-                 },
--            ) => r1 == r2 && i1.is_some() == i2.is_some() && f1.len() == f2.len() && t1 == t2,
-+            ) => {
-+                r1 == r2
-+                    && i1.is_some() == i2.is_some()
-+                    && f1.len() == f2.len()
-+                    && n1 == n2
-+                    && t1 == t2
-+            }
-             (
-                 Coalesce {
-                     ty: t1,
-@@ -1506,12 +1543,14 @@ impl Unresolved {
-                 visit(left);
-                 visit(right);
-             }
--            Unresolved::BooleanTest { arg, .. } | Unresolved::SqlSyntaxCall(arg) => visit(arg),
-+            Unresolved::BooleanTest { arg, .. }
-+            | Unresolved::FieldSelect { base: arg, .. }
-+            | Unresolved::SqlSyntaxCall(arg) => visit(arg),
-             Unresolved::Coalesce(args)
-             | Unresolved::MinMax { args, .. }
+ /// What kind of relation a schema object is. `ALTER ... OWNER TO` names
+ /// one, and the engine's schema lists its relations by it.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 ```
 
-**File**: `core/dialect/funcs.rs` (modified, +6/-2)
+**File**: `core/dialect/cannot_parse.rs` (modified, +9/-0)
 ```diff
-@@ -151,8 +151,12 @@ pub enum NodeOp {
-         upper: Vec<bool>,
-         lower: Vec<bool>,
-     },
--    /// [ast::Typed::Row] and [ast::Typed::WholeRow]: builds a row from its fields.
--    Row { ty: ast::TypeId },
-+    /// [ast::Typed::Row] and [ast::Typed::WholeRow]: builds a row from its fields. `colnames`
-+    /// has the names of the fields when `ty` does not have them ([ast::Typed::WholeRow]).
-+    Row {
-+        ty: ast::TypeId,
-+        colnames: Option<Vec<String>>,
-+    },
-     /// [ast::Typed::RowNullTest]: IS NULL or IS NOT NULL on a row.
-     RowNullTest { is_null: bool },
-     /// [ast::Typed::SqlValueFunction]. No arguments.
-```
-
-**File**: `core/dialect/typer.rs` (modified, +4/-1)
-```diff
-@@ -318,13 +318,16 @@ pub trait StatementTyper {
+@@ -405,6 +405,15 @@ impl DialectChecks for DialectThatCannotParse {
+         Ok(())
+     }
  
-     /// The table name and the columns of a function call in FROM.
-     /// Example: `FROM generate_series(1, 3) AS g(n)` is a table `g` with one int4 column `n`.
--    /// `call` is the typed call, after [Self::finish_expr].
-+    /// - `call`: the typed call, after [Self::finish_expr].
-+    /// - `clause`: [ExprClauseKind::FromFunction] for a call in FROM, or
-+    ///   [ExprClauseKind::Result] for a call that returns a set in a select list.
-     fn function_columns(
++    fn check_column_change(
++        &self,
++        _table: &BTreeTable,
++        _column: &str,
++        _change: &ast::ColumnChange,
++    ) -> Result<()> {
++        Ok(())
++    }
++
+     fn check_column_removal(
          &self,
-         call: &ast::Expr,
-         name: &str,
-         alias: Option<&str>,
-         columns: Option<&ast::TableCallColumns>,
-+        clause: ExprClauseKind,
-         context: &dyn ast::ColumnTypes,
-     ) -> Result<(String, Vec<(String, ast::ValueType)>)>;
- 
+         _connection: &Connection,
 ```
 
-**File**: `core/translate/aggregation.rs` (modified, +6/-23)
+**File**: `core/dialect/catalog.rs` (modified, +13/-0)
 ```diff
-@@ -6,7 +6,6 @@ use crate::translate::expr_context::ExprContext;
+@@ -379,6 +379,7 @@ pub enum CatalogCmd<'a> {
+     RenameTable(RenameTable<'a>),
+     RenameColumn(RenameColumn<'a>),
+     AlterColumn(AlterColumn<'a>),
++    ChangeColumn(ChangeColumn<'a>),
+     AddColumn(AddColumn<'a>),
+     DropColumn(DropColumn<'a>),
+     AddConstraint(AddConstraint<'a>),
+@@ -629,6 +630,18 @@ pub struct AlterColumn<'a> {
+     pub definition: &'a ast::ColumnDefinition,
+ }
  
- use crate::{
-     function::{AccumulatorFunc, AggFunc},
--    schema::Table,
-     sync::Arc,
-     translate::collate::CollationSeq,
-     util::exprs_are_equivalent,
-@@ -24,6 +23,7 @@ use super::{
-         walk_expr, ConditionMetadata, NoConstantOptReason, WalkControl,
-     },
-     expression_index::selected_expression_index,
-+    main_loop::emit_null_rows,
-     plan::{
-         Aggregate, Distinctness, EvalAt, NonFromClauseSubquery, SelectPlan, SubqueryEvalPhase,
-         SubqueryOrigin, SubqueryState, TableReferences,
-@@ -143,28 +143,11 @@ pub(super) fn emit_ungrouped_aggregation<'a>(
-         // Set all table cursors to NullRow so that Column instructions return NULL
-         // instead of leaking stale values from the last scanned (but non-matching) row.
-         // Also null out coroutine output registers for CTEs/subqueries.
--        for table_ref in plan.table_references.joined_tables() {
--            let (table_cursor_id, index_cursor_id) =
--                table_ref.resolve_cursors(program, OperationMode::SELECT)?;
--            for cursor_id in [table_cursor_id, index_cursor_id].into_iter().flatten() {
--                program.emit_insn(Insn::NullRow { cursor_id });
--            }
--            if let Table::FromClauseSubquery(subquery) = &table_ref.table {
--                if let Some(start_reg) = subquery.result_columns_start_reg {
--                    let num_cols = subquery.columns.len();
--                    if num_cols > 0 {
--                        program.emit_insn(Insn::Null {
--                            dest: start_reg,
--                            dest_end: if num_cols > 1 {
--                                Some(start_reg + num_cols - 1)
--                            } else {
--                                None
--                            },
--                        });
--                    }
--                }
--            }
--        }
-+        emit_null_rows(
-+            program,
-+            plan.table_references.joined_tables(),
-+            &OperationMode::SELECT,
-+        )?;
-         // A result column subquery that runs inside the loop last ran for a
-         // row that never reached the aggregate. Run it again so that it reads
-         // the NULL row too.
++/// A column that gets or loses its default or its NOT NULL. `table` is the table with the
++/// change.
++#[derive(Debug, Clone, Copy)]
++pub struct ChangeColumn<'a> {
++    pub namespace: NamespaceId,
++    pub name: &'a str,
++    pub table: &'a BTreeTable,
++    pub column_index: usize,
++    pub change: &'a ast::ColumnChange,
++    pub statement: &'a str,
++}
++
+ /// A table that gets a new last column. `table` is the table with it.
+ #[derive(Debug, Clone, Copy)]
+ pub struct AddColumn<'a> {
 ```
 
-**File**: `core/translate/delete.rs` (modified, +2/-0)
+**File**: `core/dialect/checks.rs` (modified, +10/-0)
 ```diff
-@@ -155,11 +155,13 @@ pub(super) fn bind_delete(
+@@ -182,6 +182,16 @@ pub trait DialectChecks {
+         index: &Index,
+     ) -> Result<()>;
  
-     let target = &bound.tables.joined_tables()[0];
-     let mut reads_target_columns = roles::columns_read_of(
-+        &resolver.typing,
-         target.internal_id,
-         bound.predicates.iter().map(|term| &term.expr),
-         &bound.where_subqueries,
-     )?;
-     reads_target_columns.add(&roles::columns_read_of(
-+        &resolver.typing,
-         target.internal_id,
-         bound.returning.columns.iter().map(|column| &column.expr),
-         &bound.returning.subqueries,
++    /// Checks that `ALTER COLUMN ... SET/DROP DEFAULT` or `SET/DROP NOT NULL` may make
++    /// `change` to the column `column` of `table`, which can be missing. PostgreSQL refuses,
++    /// for example, `DROP NOT NULL` of a primary key column. SQLite has no such statement.
++    fn check_column_change(
++        &self,
++        table: &BTreeTable,
++        column: &str,
++        change: &crate::ast::ColumnChange,
++    ) -> Result<()>;
++
+     /// Refuses `ALTER TABLE ... DROP COLUMN` of the column at position
+     /// `column_index` of `table` in `namespace` when the parent key of a
+     /// foreign key includes the column.
 ```
 
-**File**: `core/translate/emitter/select.rs` (modified, +14/-2)
+**File**: `core/dialect/mod.rs` (modified, +7/-6)
 ```diff
-@@ -536,7 +536,8 @@ pub(in crate::translate) fn emit_materialized_build_inputs(
-                 || build_read_is_in_seek
-                 || build_table.selected_index_stores_used_columns()
-             {
--                let payload_columns = collect_materialized_payload_columns(plan, &included_tables)?;
-+                let payload_columns =
-+                    collect_materialized_payload_columns(plan, &included_tables, resolver)?;
-                 // The table stores the hash table's keys.
-                 let context = ExprContext::new(Some(&plan.table_references), resolver);
-                 let key_exprs: Vec<Expr> = hash_join_op
-@@ -892,6 +893,7 @@ fn materialization_prefix(
- fn collect_materialized_payload_columns(
-     plan: &SelectPlan,
-     included_tables: &TableMask,
-+    resolver: &Resolver,
- ) -> Result<Vec<MaterializedColumnRef>> {
-     let mut payload_columns: Vec<MaterializedColumnRef> = Vec::new();
-     let mut seen: HashSet<MaterializedColumnRef> = HashSet::default();
-@@ -911,7 +913,17 @@ fn collect_materialized_payload_columns(
-                 payload_columns.push(col_ref);
-             }
-         }
--        if table.btree().is_some_and(|btree| btree.has_rowid) {
-+        let has_rowid = match &table.table {
-+            crate::schema::Table::BTree(btree) => btree.has_rowid,
-+            crate::schema::Table::Virtual(_) => true,
-+            // The row of a subquery as one value reads the mark that stands in for its rowid.
-+            crate::schema::Table::FromClauseSubquery(_) => resolver
-+                .typing
-+                .whole_row_columns(table.internal_id)
-+                .is_some(),
-+            crate::schema::Table::RecursiveCteInput(_) => false,
-+        };
-+        if has_rowid {
-             let rowid_ref = MaterializedColumnRef::RowId {
-                 table_id: table.internal_id,
-             };
+@@ -35,12 +35,13 @@ pub use crate::translate::schema::SqliteCatalog;
+ pub use crate::translate::stored_names::StoredNames;
+ pub use catalog::{
+     AccessStatement, AddColumn, AddConstraint, AlterColumn, AutomaticIndex, BoundExpressions,
+-    Catalog, CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CreateFunction, CreateIndex,
+-    CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView,
+-    CreateVirtualTable, Dependent, DependentObject, DialectCatalog, DropColumn, DropFunction,
+-    DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView, GrantedPrivilege,
+-    NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable, RewrittenTrigger,
+-    RewrittenView, StateRows, StoredSchema, StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
++    Catalog, CatalogApply, CatalogCmd, ChangeColumn, CmdContext, CmdOrigin, CreateFunction,
++    CreateIndex, CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger,
++    CreateView, CreateVirtualTable, Dependent, DependentObject, DialectCatalog, DropColumn,
++    DropFunction, DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView,
++    GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable,
++    RewrittenTrigger, RewrittenView, StateRows, StoredSchema, StoredSchemaRow, TableText,
++    TempTriggerOfRenamedTable,
+ };
+ pub use checks::{DialectChecks, DroppedRelation, RowCountColumn};
+ pub use expression::PreparedExpression;
+```
+
+**File**: `core/lib.rs` (modified, +7/-7)
+```diff
+@@ -144,13 +144,13 @@ pub(crate) use database::{DatabaseCatalog, InitState};
+ pub(crate) use database::{DatabaseKey, RegistryEntry, DATABASE_MANAGER};
+ pub use dialect::{
+     AccessStatement, AddColumn, AddConstraint, AlterColumn, AutomaticIndex, Catalog, CatalogApply,
+-    CatalogCmd, CmdContext, CmdOrigin, CreateFunction, CreateIndex, CreateMaterializedView,
+-    CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView, CreateVirtualTable,
+-    Dependent, DependentObject, Dialect, DialectCatalog, DialectChecks, DialectTyper, DropColumn,
+-    DropFunction, DropIndex, DropSchema, DropSequence, DropTable, DropTrigger, DropView,
+-    GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn, RenameTable,
+-    RewrittenTrigger, RewrittenView, SqliteCatalog, StateRows, StatementTimes, StoredSchema,
+-    StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
++    CatalogCmd, ChangeColumn, CmdContext, CmdOrigin, CreateFunction, CreateIndex,
++    CreateMaterializedView, CreateSchema, CreateSequence, CreateTable, CreateTrigger, CreateView,
++    CreateVirtualTable, Dependent, DependentObject, Dialect, DialectCatalog, DialectChecks,
++    DialectTyper, DropColumn, DropFunction, DropIndex, DropSchema, DropSequence, DropTable,
++    DropTrigger, DropView, GrantedPrivilege, NewOwner, OwnerColumn, RelationName, RenameColumn,
++    RenameTable, RewrittenTrigger, RewrittenView, SqliteCatalog, StateRows, StatementTimes,
++    StoredSchema, StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
+ };
+ pub(crate) use error::bail_error;
+ pub use error::{
+```
+
+**File**: `core/schema.rs` (modified, +12/-0)
+```diff
+@@ -7899,6 +7899,18 @@ impl Column {
+         self.value_type
+     }
+ 
++    /// The DEFAULT that gives the value of this column for a row stored before ALTER TABLE
++    /// ADD COLUMN added the column.
++    ///
++    /// None for a column of a typed dialect, so such a row reads NULL. There ADD COLUMN with a
++    /// DEFAULT writes the value into each row, so only ADD COLUMN without one leaves rows
++    /// that lack the column. A later `ALTER COLUMN d SET DEFAULT 7` must not change them.
++    pub(crate) fn default_of_older_rows(&self) -> Option<&Expr> {
++        self.default
++            .as_deref()
++            .filter(|_| self.value_type.is_none())
++    }
++
+     /// Sets the column's dialect type. The column then has no affinity.
+     pub fn set_value_type(&mut self, value_type: ast::ValueType) {
+         self.value_type = Some(value_type);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14279** (closed): core: keep the encryption identity and the connection key in a OnceLock (@avinassh)
-- **PR #14252** (closed): postgres: add the system column ctid (@jussisaurio)
-- **PR #14238** (2026-12-24): core/translate: copy and convert the values of an INSERT one time (@LeMikaelF)
-- **PR #14236** (2026-12-24): core/translate: do not seek again to a row that the cursor is on (@LeMikaelF)
-- **PR #14234** (2026-12-24): core/optimizer: skip the IN estimates of a table without an IN term (@LeMikaelF)
-- **PR #14214** (2026-12-23): postgres: look up the names in a built-in function's body in pg_catalog (@jussisaurio)
+- **PR #14431** (2026-12-29): core, postgres: make LogTxFrameInfo and clear_bindings usable outside the crate again (@jussisaurio)
+- **PR #14430** (2026-12-29): github: fix the Windows release build on runners without unzip (@penberg)
+- **PR #14429** (2026-12-29): core/schema: normalize the table name in indices_including_backing (@sivukhin)
+- **PR #14422** (2026-12-29): scripts: check release readiness before update-version.py changes files (@penberg)
+- **PR #14420** (2026-12-29): core: Make active read and write tracking more robust (@penberg)
+- **PR #14416** (2026-12-29): core: Clean up ProgramState struct (@penberg)
 
 ---
 
@@ -1847,38 +2061,48 @@ SELECT to_json(g) FROM generat
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio
+## X. Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' 
 
 **RULE**:
-When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1021adc`: Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1df6656b`: Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Unresolved::WholeRow(row) => s.text(&format!("{}.*", row.table)),
-            Unresolved::FieldSelect { base, field } => {
-                s.punct("(")?;
-                base.write_sql(s, context)?;
-                s.punct(")")?;
-                s.punct(".")?;
-                Name::exact(field.clone()).write_sql(s, context)
+    /// True for an aggregate call that an enclosing query computes, such as `max(t.id)` in
+    /// `SELECT (SELECT count(*) FROM w WHERE w.a > max(t.id)) FROM t`. The query that contains the
+    /// call only reads its value: the arguments read no table of that query, and a subquery in
+    /// them belongs to the enclosing query.
+    /// An untyped call is an [Expr::AggregateOfEnclosingQuery], and a typed one is a
+    /// [Typed::Aggregate] with `levels_up` above 0.
+    /// Ask it only of an expression of the query that contains the call. The enclosing query's own
+    /// list of aggregates keeps a copy of a typed call with its `levels_up`.
+    pub fn is_aggregate_of_enclosing_query(&self) -> bool {
+        match self {
+            Expr::AggregateOfEnclosingQuery { .. } => true,
+            Expr::Typed(typed) => {
+                matches!(&**typed, Typed::Aggregate { levels_up, .. } if *levels_up > 0)
             }
+            _ => false,
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Unresolved::WholeRow { table, .. } => s.text(&format!("{table}.*")),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1021adc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1df6656b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

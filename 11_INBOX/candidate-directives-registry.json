@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T16:32:11.579Z",
+  "last_updated": "2026-12-29T16:48:58.871Z",
   "directives": [
     {
       "id": "CD-001",
@@ -203185,6 +203185,77 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-13E1C1-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-XMN7",
+      "directive_title": "the sign of the NST, NDT and MART offsets",
+      "source_repo": "goose3-goose3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XMN7-the-sign-of-the-nst-ndt-and-mart-offsets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-XNZH",
+      "directive_title": "files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlin",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XNZH-files-fix-copy-and-move-work-on-fat-exfat-destinations-that-cannot-hold-symlin.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-XPFA",
+      "directive_title": "Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM'",
+      "source_repo": "tursodatabase-turso-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XPFA-merge-postgres-fix-an-outer-aggregate-in-the-arguments-of-a-function-in-from.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XIVH",
+      "directive_title": "Learn trust windows by default for configured decision evidence mirrors",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "57aec63c",
+      "staged_file": "11_INBOX/candidate-directives/CD-XIVH-learn-trust-windows-by-default-for-configured-decision-evidence-mirrors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-1442E7",
+      "directive_title": "the sign of the NST, NDT and MART offsets",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goose3-goose3",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1442E7-the-sign-of-the-nst-ndt-and-mart-offsets.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-E12E25",
+      "directive_title": "files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "beclab-olares",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E12E25-files-fix-copy-and-move-work-on-fat-exfa.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-96F2CA",
+      "directive_title": "Merge 'postgres: fix an outer aggregate in the arguments of a function in FROM'",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-96F2CA-merge-postgres-fix-an-outer-aggregate-in.md",
       "staged_date": "2026-12-29"
     }
   ]

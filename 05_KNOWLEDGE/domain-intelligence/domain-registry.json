@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T16:32:12.134Z",
+  "last_updated": "2026-12-29T16:48:59.254Z",
   "total_records": 4993,
   "domains": {
     "A": {
@@ -11202,10 +11202,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "23018a96f0e9819a2a19fd75ffdf43aca34b810cdcda6fb49cc4f84eacdabe74",
-      "created_at": "2026-12-29T07:43:25.659Z"
+      "content_hash": "a5f1e4b0cde5b643373c5432d2ac2f52bfbe489f265c26dcfc7c8a8c41e5fc2a",
+      "created_at": "2026-12-29T16:48:49.563Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -17377,8 +17377,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "e6301feb1052be83641606b9d0c36c67435a1b879046d43ae80e80d3988f7712",
-      "created_at": "2026-12-25T06:37:45.872Z"
+      "content_hash": "d30a78e6c7f904109050b6440651db1e526d812e1423160f0ab89b299ec4d340",
+      "created_at": "2026-12-29T16:48:43.994Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -17437,8 +17437,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "feff698ddac3876c7fa784310c580c72f3dac398374735ec90735c5e1c24aefd",
-      "created_at": "2026-12-25T06:37:56.898Z"
+      "content_hash": "38c20144f1d4f94dc12d928428f991aa9af7259cc9c9c93fc0223514d5e76bbd",
+      "created_at": "2026-12-29T16:48:57.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -21271,8 +21271,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "3aeeb37ad826dca5c8fd1a9a8da9389ac78b6e214eb905977a53d499e2b8e75e",
-      "created_at": "2026-12-29T01:46:03.278Z"
+      "content_hash": "ba81f6abd5f56e6814420d983308039e9fb94841f12a788ec001e36dad42ae71",
+      "created_at": "2026-12-29T16:48:50.768Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -27155,8 +27155,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "69fb63c9faf78e3c573c059f8f2c4b5f1709364aa7a4e4ca96d69aa0328f676f",
-      "created_at": "2026-12-23T13:26:44.734Z"
+      "content_hash": "8da72a267c75fc004830c24b1c645dcd53bf096e429a5a7e3a8eaf13eb440b9d",
+      "created_at": "2026-12-29T16:48:59.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -63587,8 +63587,8 @@
       "title": "Content & Information Intelligence: goose3/goose3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-goose3-goose3-content-information-intelligence-goose3-goose3-core-invariants.md",
       "repository": "goose3/goose3",
-      "content_hash": "2aede96b5e08bae8b42825a0f2387204f53ab2027e675985586d2d30d666d46d",
-      "created_at": "2026-12-07T14:18:48.132Z"
+      "content_hash": "fcff2b041e619f90d50d0b00709482de54796917c9d72813f6a3eb7a685aaed6",
+      "created_at": "2026-12-29T16:48:38.558Z"
     },
     "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants",
@@ -63596,8 +63596,8 @@
       "title": "Content & Information Intelligence: goose3-goose3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-goose3-goose3-learnings-content-information-intelligence-goose3-goose3-learnings.md",
       "repository": "goose3-goose3-learnings",
-      "content_hash": "fc2535eb87f44fc2c81b432bbbecece7c0dc6ba7582db93ee4cc00572383fe66",
-      "created_at": "2026-12-07T14:18:58.623Z"
+      "content_hash": "cd2dde21e96dca88685f692bd2ad30d606c21bc1f42101e3ea402da8edf17709",
+      "created_at": "2026-12-29T16:48:55.641Z"
     },
     "DOM-K-25AA92E0": {
       "record_id": "DOM-K-25AA92E0",

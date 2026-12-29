@@ -22633,3 +22633,7 @@ Every entry in this ledger must capture:
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `cd7e1e91` | Multi-dimensional audit evidence | 2026-12-29T16:31:06.116Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3264009b` | Multi-dimensional audit evidence | 2026-12-29T16:31:09.072Z |
 | `learn-dom-h-d5088733` | `project://clockworklabs-spacetimedb` | `cd7e1e91` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md` | 2026-12-29T16:31:59.106Z |
+| `learn-github-goose3-goose3` | `https://github.com/goose3/goose3` | `2d84b2b7` | Multi-dimensional audit evidence | 2026-12-29T16:48:37.769Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `ec2b8d17` | Multi-dimensional audit evidence | 2026-12-29T16:48:43.178Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `de71ab99` | Multi-dimensional audit evidence | 2026-12-29T16:48:48.716Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `57aec63c` | Multi-dimensional audit evidence | 2026-12-29T16:48:49.844Z |

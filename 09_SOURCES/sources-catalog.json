@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "57de772d",
+    "sourceVersion": "57aec63c",
     "license": "MIT",
-    "contentHash": "5988bde668d2759fc1d9160d2fa6a36f317b775f1fb5b9e353ca2b342f813c0e",
-    "lastHarvestedAt": "2026-12-29T01:46:02.054Z",
+    "contentHash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
+    "lastHarvestedAt": "2026-12-29T16:48:49.844Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "e33d3eec",
+    "sourceVersion": "ec2b8d17",
     "license": "AGPL-3.0",
-    "contentHash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
-    "lastHarvestedAt": "2026-12-26T21:20:47.444Z",
+    "contentHash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
+    "lastHarvestedAt": "2026-12-29T16:48:43.178Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "c1021adc",
+    "sourceVersion": "de71ab99",
     "license": "MIT",
-    "contentHash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
-    "lastHarvestedAt": "2026-12-26T12:54:13.376Z",
+    "contentHash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
+    "lastHarvestedAt": "2026-12-29T16:48:48.716Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -9853,10 +9853,10 @@
     "repository": "goose3/goose3",
     "platform": "github",
     "sourceUrl": "https://github.com/goose3/goose3",
-    "sourceVersion": "a5e0a466",
+    "sourceVersion": "2d84b2b7",
     "license": "Apache-2.0",
-    "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
-    "lastHarvestedAt": "2026-12-07T14:18:47.438Z",
+    "contentHash": "7ba31e9ae567f33c915bcdf1f4168b87f9eba064ae0f9c686626c50d18754903",
+    "lastHarvestedAt": "2026-12-29T16:48:37.769Z",
     "learningId": "learn-github-goose3-goose3"
   },
   "jaywcjlove-devhub": {

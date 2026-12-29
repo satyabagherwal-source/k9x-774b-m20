@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T16:31:09.086Z",
+  "last_updated": "2026-12-29T16:48:49.994Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "5988bde668d2759fc1d9160d2fa6a36f317b775f1fb5b9e353ca2b342f813c0e",
-      "verified_at": "2026-12-29T01:46:02.066Z",
+      "content_hash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
+      "verified_at": "2026-12-29T16:48:49.993Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T01:46:02.066Z"
+      "last_updated": "2026-12-29T16:48:49.993Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
-      "verified_at": "2026-12-26T21:20:47.457Z",
+      "content_hash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
+      "verified_at": "2026-12-29T16:48:43.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T21:20:47.457Z"
+      "last_updated": "2026-12-29T16:48:43.185Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
-      "verified_at": "2026-12-29T07:43:24.678Z",
+      "content_hash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
+      "verified_at": "2026-12-29T16:48:48.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:43:24.678Z"
+      "last_updated": "2026-12-29T16:48:48.723Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -14826,14 +14826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goose3-goose3",
-      "content_hash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
-      "verified_at": "2026-12-07T14:18:47.447Z",
+      "content_hash": "7ba31e9ae567f33c915bcdf1f4168b87f9eba064ae0f9c686626c50d18754903",
+      "verified_at": "2026-12-29T16:48:37.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:18:47.447Z"
+      "last_updated": "2026-12-29T16:48:37.778Z"
     },
     "jaywcjlove/DevHub": {
       "repository": "jaywcjlove/DevHub",

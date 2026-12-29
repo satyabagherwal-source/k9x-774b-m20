@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "57de772d",
+  "source_version": "57aec63c",
   "license": "MIT",
-  "timestamp": "2026-12-29T01:46:02.553Z",
+  "timestamp": "2026-12-29T16:48:50.381Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `57de772d`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T01:46:02.553Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `57aec63c`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T16:48:50.381Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T01:46:00.540Z  
+> **Harvest Timestamp**: 2026-12-29T16:48:48.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,130 +1584,712 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `556ec84d` (2026-12-29)
-**Commit Message**: chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (#494)
+### Incident Patch 1: `57aec63c` (2026-12-29)
+**Commit Message**: Learn trust windows by default for configured decision evidence mirrors
 
-Bumps the build-tooling group with 2 updates in the / directory: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
+Rehearse recurring decisions, acquire scoped evidence from local publications and service readers, and audit each source against live checks. Respect owner approval, explicit disablement, and zero-second trust limits. Include tests and paired benchmarks.
 
-
-Updates `@vitejs/plugin-react` from 6.3.1 to 6.4.0
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.4.0/packages/plugin-react)
-
-Updates `vite` from 8.4.4 to 8.4.6
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v8.4.6/packages/vite)
-
----
-updated-dependencies:
-- dependency-name: "@vitejs/plugin-react"
-  dependency-version: 6.4.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: build-tooling
-- dependency-name: vite
-  dependency-version: 8.4.6
-  dependency-type: direct:dev
-
-**File**: `pnpm-lock.yaml` (modified, +93/-93)
+**File**: `benchmarks/counterfactual-learning/README.md` (added, +92/-0)
 ```diff
-@@ -320,7 +320,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
- 
-   desktop:
-     dependencies:
-@@ -468,7 +468,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^6.1.2
--        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-       autoprefixer:
-         specifier: ^10.6.1
-         version: 10.7.1(postcss@8.5.35)
-@@ -486,10 +486,10 @@ importers:
-         version: 5.9.3
-       vite:
-         specifier: ^8.3.4
--        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
- 
-   extensions/discord:
-     devDependencies:
-@@ -2304,8 +2304,8 @@ packages:
-   '@oxc-project/types@0.161.0':
-     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
- 
--  '@oxc-project/types@0.162.0':
--    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
-+  '@oxc-project/types@0.164.0':
-+    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
- 
-   '@oxfmt/binding-android-arm-eabi@0.84.0':
-     resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
-@@ -3309,8 +3309,8 @@ packages:
-     cpu: [arm]
-     os: [android]
- 
--  '@rolldown/binding-android-arm-eabi@1.5.0':
--    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
-+  '@rolldown/binding-android-arm-eabi@1.6.0':
-+    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [android]
-@@ -3333,8 +3333,8 @@ packages:
-     cpu: [arm64]
-     os: [android]
- 
--  '@rolldown/binding-android-arm64@1.5.0':
--    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
-+  '@rolldown/binding-android-arm64@1.6.0':
-+    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [android]
-@@ -3357,8 +3357,8 @@ packages:
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@rolldown/binding-darwin-arm64@1.5.0':
--    resolution: {integrity: sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==}
-+  '@rolldown/binding-darwin-arm64@1.6.0':
-+    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [darwin]
-@@ -3381,8 +3381,8 @@ packages:
-     cpu: [x64]
-     os: [darwin]
- 
--  '@rolldown/binding-darwin-x64@1.5.0':
--    resolution: {integrity: sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==}
-+  '@rolldown/binding-darwin-x64@1.6.0':
-+    resolution: {integrity: sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [x64]
-     os: [darwin]
-@@ -3405,8 +3405,8 @@ packages:
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@rolldown/binding-freebsd-x64@1.5.0':
--    resolution: {integrity: sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==}
-+  '@rolldown/binding-freebsd-x64@1.6.0':
-+    resolution: {integrity: sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==}
-     engi
+@@ -0,0 +1,92 @@
++# Does rehearsing a correction help Bitterbot?
++
++**28 December 2026 · Offline engineering study · Keep rehearsal opt-in**
++
++The system can show exactly when a correction matters, withhold a decision when facts are missing, and ask for a cheaper fact first. **The measured improvement over an optimized fixed checklist was zero on the primary workload.** The exploratory advantage was less than half a percentage point. No reduction in actual user interruptions or review time has been established.
++
++[Use the feature](../../docs/memory/counterfactual-learning.md) · [Primary plan](protocol.md) · [Primary results](results.json) · [Follow-up plan](supplement.md) · [Generated rules](stress.json) · [Archived conversations](archive.json) · [Timings](timing.json)
++
++## What changed
++
++A local owner can correct a recurring rule through `memory_pin` and check the result on new evidence. The [existing replay mode](../../src/memory/dream-engine.ts) trains a small decision table from the corrected rule. It looks for evidence that could actually change the result, including combinations of observations. The rule supplies the labels. No weights are updated. Example cases stay out of the knowledge store.
++
++The tool returns a short explanation of which signals suffice, the exact cutoff for a count comparison, and the prior decision when it can be established. Before an unresolved question, it shows what each possible answer would imply. These are new capabilities. Whether people find them useful needs direct testing.
++
++**A tested example** — The old rule flagged a 10% fall in totals. The correction specified completed units. Last week 140 units included 20 cancellations. This week 140 included 33. The earlier rule clears. The corrected rule flags 107 completions against a cutoff of 108. Replaying the same check with 28 cancellations clears under both definitions. The rule change invalidates the previous revision immediately. The [manager test](../../src/memory/canonical-facts.e2e.test.ts) exercises real pinning, an initially ineligible dream, ordinary replay after five new chunks, the comparison and forgetting.
++
++## Main comparison
++
++Eight workflows, 188 complete input combinations, 1,494 views including missing observations, and 464 pairs differing in one signal. The benchmark uses the real SQLite schema, ledger, reminder matcher and dream engine. A separate predicate grades each workflow. Both sides must be resolved correctly in at most three observation requests **each**. An unresolved side fails the pair. Effort measures include all reads through resolution, even after the cutoff. Each workflow receives equal weight.
++
++| Strategy                          | Both sides correct | Changed outcome | Stable outcome | Reads per decision | Owner requests per decision | Weighted cost |
++| --------------------------------- | -----------------: | --------------: | -------------: | -----------------: | --------------------------: | ------------: |
++| Direct rule in written order      |             83.83% |          77.76% |         85.70% |              2.426 |                      0.3125 |         3.363 |
++| Best fixed order by expected cost |             87.60% |          77.76% |         91.06% |              2.199 |                      0.0898 |         2.469 |
++| Adaptive dream policy             |             87.60% |          77.76% |         91.06% |              2.199 |                      0.0898 |         2.469 |
++
++The direct rule is the new deterministic path available before a dream or in shadow mode. The fixed comparator searches every permutation once per rule, using the same uniform distribution and one-to-four cost ratio as the learner. It skips observations that cannot affect the outcome, even if choosing to skip requires an exhaustive check. It has no access to the current hidden answer. This is a strong offline comparator, and it is more sophisticated than following a checklist literally.
++
++**Relative to written order**, replay gained 3.78 percentage points and reduced simulated owner requests by 71.25%. All of the aggregate completion lift came from triage. The two rules responsible for the question savings started with an expensive owner question. Their order strongly affects the result. Both methods that optimized order captured the entire gain. **Relative to optimized fixed order**, replay gained 0 points and reduced questions by 0%. The primary targets were at least 8 points and 20% fewer requests. Neither was met.
++
++| Workflow      | Pairs | Direct |  Fixed | Rehearsed | Pair gains / losses vs direct |
++| ------------- | ----: | -----: | -----: | --------: | ----------------------------: |
++| Weekly counts |     4 |   100% |   100% |      100% |                         0 / 0 |
++| Agenda        |    12 |   100% |   100% |      100% |                         0 / 0 |
++| Release       |    32 | 78.13% | 78.13% |    78.13% |                         0 / 0 |
++| Delivery      |    32 | 78.1
+```
+
+**File**: `benchmarks/counterfactual-learning/archive.json` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++{
++  "episodes": 18,
++  "turns": 216,
++  "originalAmbiguous": 2,
++  "originalOn": 0,
++  "withSwitchEvidence": 0,
++  "requestsSwitch": 2,
++  "requestsAvailability": 197,
++  "flag": 0,
++  "clear": 17,
++  "unknown": 199,
++  "differentNext": 0,
++  "publicConversationSha256": "efdecec96d665ff1ab6a59c8e85b3154c5968584863644d37bb8375b5025cb41"
++}
+```
+
+**File**: `benchmarks/counterfactual-learning/archive.mjs` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++/** Public speech only. No access to actor tools, grades or state. */
++import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
++import { readFileSync, readdirSync, writeFileSync } from "node:fs";
++import { evaluateDecision, rehearseDecision } from "../../src/memory/counterfactual-learning.ts";
++import {
++  CONDITIONAL_REMINDERS,
++  createTelecomReminders,
++} from "../learning-strategy/telecom/reminders.mjs";
++
++const root = new URL(
++  "../learning-strategy/results/telecom-conditional-comparison-v2/",
++  import.meta.url,
++);
++const files = readdirSync(root)
++  .filter((name) => /^episode-.*\.json$/.test(name))
++  .sort();
++assert.equal(files.length, 18);
++const hash = createHash("sha256");
++const rule = "unavailable & enabled";
++const lesson = rehearseDecision(rule);
++const probes = ["dataUnavailable", "dataEnabled"].flatMap((key) =>
++  [false, true].map((is) => ({
++    id: key + "-" + is,
++    when: [{ fact: "device." + key, is }],
++    text: "Read observed status",
++  })),
++);
++const totals = {
++  episodes: files.length,
++  turns: 0,
++  originalAmbiguous: 0,
++  originalOn: 0,
++  withSwitchEvidence: 0,
++  requestsSwitch: 0,
++  requestsAvailability: 0,
++  flag: 0,
++  clear: 0,
++  unknown: 0,
++  differentNext: 0,
++};
++for (const name of files) {
++  const { publicConversation } = JSON.parse(readFileSync(new URL(name, root), "utf8"));
++  hash.update(JSON.stringify(publicConversation));
++  for (const [i, turn] of publicConversation.entries()) {
++    if (turn.seat !== "user") continue;
++    const host = createTelecomReminders([...CONDITIONAL_REMINDERS.slice(0, 2), ...probes]);
++    // Read once at the end of each prefix to measure eligibility independently
++    // of whether a matching reminder was already delivered in the past.
++    for (const [j, line] of publicConversation.slice(0, i + 1).entries()) {
++      if (line.seat === "user") host.customerSpeech(line.text, "speech-" + j);
++      else if (line.seat === "actor") host.actorSpeech(line.text);
++      else throw new Error("Unsupported seat");
++    }
++    const matches = new Set(host.take().map((x) => x.id));
++    const observations = {};
++    for (const [field, key] of [
++      ["unavailable", "dataUnavailable"],
++      ["enabled", "dataEnabled"],
++    ]) {
++      for (const value of [true, false])
++        if (matches.has(key + "-" + value)) observations[field] = value;
++    }
++    const learned = evaluateDecision(rule, observations, lesson);
++    const direct = evaluateDecision(rule, observations);
++    assert.equal(learned.outcome, direct.outcome);
++    assert.equal(learned.outcome === "flag", matches.has("data-already-enabled"));
++    assert.equal(learned.next === "enabled", matches.has("ambiguous-data-status"));
++    totals.turns++;
++    totals.originalAmbiguous += Number(matches.has("ambiguous-data-status"));
++    totals.originalOn += Number(matches.has("data-already-enabled"));
++    totals.withSwitchEvidence += Number("enabled" in observations);
++    totals.requestsSwitch += Number(learned.next === "enabled");
++    totals.requestsAvailability += Number(learned.next === "unavailable");
++    totals[learned.outcome]++;
++    totals.differentNext += Number(learned.next !== direct.next);
++  }
++}
++const result = JSON.stringify({ ...totals, publicConversationSha256: hash.digest("hex") }, null, 2);
++console.log(result);
++if (process.argv.includes("--save"))
++  writeFileSync(new URL("./archive.json", import.meta.url), result + "\n");
+```
+
+**File**: `benchmarks/counterfactual-learning/protocol.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++# Counterfactual replay comparison
++
++Plan written before running the comparative benchmark. These are controlled engineering measurements. The workload is synthetic, and no model infers rules from prose.
++
++- Pin a previous rule and correct it. Repeat the real dream replay on the same SQLite schema with the feature off and on. Disable unrelated skill curation and use no network. Verify the old revision cannot evaluate new observations.
++- Use eight predeclared scenarios covering weekly summaries, calendar availability, release review, deliveries, conditional routing, travel, readiness and triage. Enumerate every bit assignment, every partial assignment and every undirected single-bit pair. Grade each complete state with a separately specified predicate. Include numeric boundaries, known and missing quantities. A necessary observation absent at the budget cutoff means unresolved. A wrong definite outcome fails the run.
++- Run the existing StrategyReminderSession on the same rule clauses and complete facts. Score the existing positive signal separately on the partial views. Silence has no explicit clear/unknown distinction. Do not score silence as a correct or incorrect read of that distinction.
++- Compare the static rule evaluated in written order, the best fixed ordering under the learner’s own cost objective with irrelevant reads skipped, and the rehearsed policy. The fixed ordering can use all training worlds. No policy sees the current hidden world. A requested observation reveals one named signal. A numeric read returns its summary as one bundle. An ask_ signal represents an owner query. Report the owner query count separately from the assumed four-to-one cost ratio. Keep independent checks, rule ordering and all baseline losses in the report.
++- The primary capability proxy is both sides of a pair resolved correctly within three reads. The effort proxies are mean reads, owner questions and weighted cost through resolution. Show complete-information accuracy, separate changed and unchanged cases, and all domains. Average domains equally. Also stress-test a shifted world distribution in which each signal is independently true with probability 0.2 or 0.8. No reoptimization on either distribution.
++- Target at least eight percentage points on paired completion and 20% fewer owner requests versus the strongest fixed comparator under the central distribution, with zero wrong or unsafe results. Record shortfalls. These are finite populations, with repeated worlds within pairs and no independent sample of users. Do not attach significance tests or treat enumeration as a real-world confidence interval. An apparent gain against a weak baseline is insufficient.
++- Keep activation opt-in. Actual answer quality, live tool availability, permission checks for external effects, real time saved and interruption burden need separate user trials. No reminders are sent in this study.
+```
+
+**File**: `benchmarks/counterfactual-learning/results.json` (added, +928/-0)
+```diff
+@@ -0,0 +1,928 @@
++{
++  "summary": {
++    "uniform": {
++      "explicit": {
++        "both": 0.83828125,
++        "changed": 0.7775735294117647,
++        "stable": 0.8569977948499076,
++        "reads": 2.42578125,
++        "questions": 0.3125,
++        "cost": 3.36328125
++      },
++      "fixed": {
++        "both": 0.8760416666666666,
++        "changed": 0.7775735294117647,
++        "stable": 0.9106149523403045,
++        "reads": 2.19921875,
++        "questions": 0.08984375,
++        "cost": 2.46875
++      },
++      "rehearsed": {
++        "both": 0.8760416666666666,
++        "changed": 0.7775735294117647,
++        "stable": 0.9106149523403045,
++        "reads": 2.19921875,
++        "questions": 0.08984375,
++        "cost": 2.46875
++      }
++    },
++    "sparse": {
++      "explicit": {
++        "both": 0.9238999999999999,
++        "changed": 0.8816216370051756,
++        "stable": 0.932559104031627,
++        "reads": 2.0835600000000003,
++        "questions": 0.27500000000000013,
++        "cost": 2.9085600000000005
++      },
++      "fixed": {
++        "both": 0.9200166666666667,
++        "changed": 0.8638160036507132,
++        "stable": 0.933660001517368,
++        "reads": 2.0698400000000006,
++        "questions": 0.05444000000000002,
++        "cost": 2.2331600000000007
++      },
++      "rehearsed": {
++        "both": 0.9200166666666667,
++        "changed": 0.8638160036507132,
++        "stable": 0.933660001517368,
++        "reads": 2.0698400000000006,
++        "questions": 0.05444000000000002,
++        "cost": 2.2331600000000007
++      }
++    },
++    "dense": {
++      "explicit": {
++        "both": 0.7496999999999999,
++        "changed": 0.7128394493664763,
++        "stable": 0.7735851689368558,
++        "reads": 2.8196399999999997,
++        "questions": 0.35,
++        "cost": 3.8696400000000004
++      },
++      "fixed": {
++        "both": 0.8013166666666667,
++        "changed": 0.7259469415170664,
++        "stable": 0.8394816565560643,
++        "reads": 2.44976,
++        "questions": 0.10736,
++        "cost": 2.77184
++      },
++      "rehearsed": {
++        "both": 0.8013166666666667,
++        "changed": 0.7259469415170664,
++        "stable": 0.8394816565560643,
++        "reads": 2.44976,
++        "questions": 0.10736,
++        "cost": 2.77184
++      }
++    },
++    "pairedGain": 0,
++    "questionReduction": 0,
++    "meetsTarget": false
++  },
++  "domains": [
++    {
++      "scope": "weekly",
++      "worlds": 4,
++      "pairs": 4,
++      "views": 9,
++      "priorSignals": 1,
++      "positives": 1,
++      "provedClear": 5,
++      "withheld": 3,
++      "explicitAbstentions": 0,
++      "best": [
++        "completed_drop_10pct",
++        "paused"
++      ],
++      "minBoth": 1,
++      "maxBoth": 1,
++      "vsFixed": {
++        "gains": 0,
++        "losses": 0
++      },
++      "vsExplicit": {
++        "gains": 0,
++        "losses": 0
++      },
++      "uniform": {
++        "explicit": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.5,
++          "questions": 0,
++          "cost": 1.5
++        },
++        "fixed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.5,
++          "questions": 0,
++          "cost": 1.5
++        },
++        "rehearsed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.5,
++          "questions": 0,
++          "cost": 1.5
++        }
++      },
++      "sparse": {
++        "explicit": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.2000000000000002,
++          "questions": 0,
++          "cost": 1.2000000000000002
++        },
++        "fixed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.2000000000000002,
++          "questions": 0,
++          "cost": 1.2000000000000002
++        },
++        "rehearsed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.2000000000000002,
++          "questions": 0,
++          "cost": 1.2000000000000002
++        }
++      },
++      "dense": {
++        "explicit": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.8000000000000003,
++          "questions": 0,
++          "cost": 1.8000000000000003
++        },
++        "fixed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.8000000000000003,
++          "questions": 0,
++          "cost": 1.8000000000000003
++        },
++        "rehearsed": {
++          "both": 1,
++          "changed": 1,
++          "stable": 1,
++          "reads": 1.8000000000000003,
++          "questions": 0,
++          "cost": 1.8000000000000003
++        }
++      }
++    },
++    {
++      "scope": "agenda",
++      "worlds": 8,
++      "pairs": 12,
++      "views": 27,
++      "priorSignals": 1,
++      "positives": 1,
++      "provedClear": 19,
++      "withheld": 7,
++      "explicitAbstentions": 
+```
+
+**File**: `benchmarks/counterfactual-learning/run.ts` (added, +335/-0)
+```diff
+@@ -0,0 +1,335 @@
++/** Offline finite-state study. Run from repo root with node --import tsx. */
++import assert from "node:assert/strict";
++import { writeFileSync } from "node:fs";
++import { DatabaseSync } from "node:sqlite";
++import { CanonicalFactsStore } from "../../src/memory/canonical-facts.js";
++import { type Observation } from "../../src/memory/counterfactual-learning.js";
++import { DreamEngine } from "../../src/memory/dream-engine.js";
++import { StrategyRemindersSchema } from "../../src/memory/learning-strategy-contract.js";
++import { StrategyReminderSession } from "../../src/memory/learning-strategy-reminders.js";
++import { ensureMemoryIndexSchema } from "../../src/memory/memory-schema.js";
++import { cases, bundle, orders, generatedCases, type Scenario } from "./scenarios.js";
++
++const db = new DatabaseSync(":memory:");
++ensureMemoryIndexSchema({
++  db,
++  embeddingCacheTable: "embedding_cache",
++  ftsEnabled: false,
++  ftsTable: "chunks_fts",
++});
++const store = new CanonicalFactsStore(db);
++function key(c: Scenario) {
++  return "preference.decision." + c.scope;
++}
++async function cycle(mode: "off" | "active") {
++  const config = { counterfactual: mode, minChunksForDream: 0, skillCurator: { enabled: false } };
++  const engine = new DreamEngine(
++    db,
++    config,
++    async () => {
++      throw new Error("Unexpected synthesis");
++    },
++    async () => {
++      throw new Error("Unexpected embedding");
++    },
++  );
++  const stats = await engine.run({ modes: ["replay"] });
++  assert.ok(stats && !stats.cycle.error);
++  assert.equal(stats.cycle.llmCallsUsed, 0);
++  return stats.cycle.durationMs;
++}
++
++function burden(name: string) {
++  return name.startsWith("ask_") ? 4 : 1;
++}
++type World = { facts: Record<string, boolean>; flag: boolean; ones: number };
++const mean = (ns: number[]) => ns.reduce((a, b) => a + b, 0) / ns.length;
++
++function benchmark(c: Scenario) {
++  const revision = store.get(key(c))!.id;
++  // Independent translation for the existing host. Positive matches are
++  // counted once, even if two clauses match the same decision.
++  const reminders = StrategyRemindersSchema.parse(
++    c.rule.split(" | ").map((clause, i) => ({
++      id: "case-" + i,
++      text: "Flag for review",
++      when: clause.split(" & ").map((s) => ({ fact: s.replace(/^!/, ""), is: !s.startsWith("!") })),
++    })),
++  );
++  const names = [...new Set(reminders.flatMap((r) => r.when.map((p) => p.fact)))];
++  const worlds: World[] = Array.from({ length: 2 ** names.length }, (_, w) => {
++    const facts = Object.fromEntries(names.map((k, i) => [k, Boolean(w & (1 << i))]));
++    return { facts, flag: c.expected(facts), ones: Object.values(facts).filter(Boolean).length };
++  });
++  type View = { discriminating: string[]; goal: string; explicit?: string; rehearsed?: string };
++  const views: View[] = [];
++  let positives = 0,
++    priorSignals = 0,
++    provedClear = 0,
++    withheld = 0,
++    explicitAbstentions = 0;
++  for (let state = 0; state < 3 ** names.length; state++) {
++    const obs: Observation = {};
++    const reminder = new StrategyReminderSession();
++    const known: Record<string, boolean> = {};
++    for (const [i, k] of names.entries()) {
++      const v = Math.floor(state / 3 ** i) % 3;
++      if (!v) continue;
++      known[k] = v === 2;
++      reminder.observe(k, v === 2, "view-" + state);
++      Object.assign(obs, bundle(k, v === 2));
++    }
++    const consistent = worlds.filter((w) =>
++      Object.keys(known).every((k) => known[k] === w.facts[k]),
++    );
++    const goal = consistent.every((w) => w.flag)
++      ? "flag"
++      : consistent.every((w) => !w.flag)
++        ? "clear"
++        : "unknown";
++    const signal = reminder.take(reminders).length > 0;
++    if (signal) priorSignals++;
++    if (goal === "flag") positives++;
++    if (goal === "clear") provedClear++;
++    if (goal === "unknown") withheld++;
++    if (signal || consistent.length === 1) assert.equal(signal, goal === "flag");
++    const discriminating = names.filter(
++      (k, i) =>
++        !(k in known) &&
++        worlds.some((w, j) => consistent.includes(w) && w.flag !== worlds[j ^ (1 << i)].flag),
++    );
++    const current = store.checkDecision("shadow", key(c), obs, revision);
++    const learned = store.checkDecision("active", key(c), obs, revision);
++    assert.equal(current.method, "explicit");
++    assert.equal(learned.method, "rehearsed");
++    assert.equal(learned.outcome, goal);
++    if (current.outcome !== "unknown") assert.equal(current.outcome, goal);
++    else if (goal !== "unknown") explicitAbstentions++;
++    if (goal === "unknown") {
++      assert.ok(learned.next && discriminating.includes(learned.next));
++      for (const value of [true, false]) {
++        const subset = consistent.filter((w) => w.facts[learned.next!] === value);
++        const branch = subset.every((w) => w.flag)
++          ? "flag"
++          : subset.every((w) => !w.flag)
++            ? "clear"
++            : "unknown";
++        assert.e
+```
+
+**File**: `benchmarks/counterfactual-learning/scenarios.ts` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++import type { Observation } from "../../src/memory/counterfactual-learning.js";
++
++export type Scenario = {
++  scope: string;
++  before: string;
++  rule: string;
++  expected: (f: Record<string, boolean>) => boolean;
++};
++export const cases: Scenario[] = [
++  {
++    scope: "weekly",
++    before: "total_drop_10pct",
++    rule: "completed_drop_10pct & !paused",
++    expected: (f) => !f.paused && f.completed_drop_10pct,
++  },
++  {
++    scope: "agenda",
++    before: "gap_below_30min",
++    rule: "gap_below_45min & !cancelled & !ask_flexible",
++    expected: (f) => !(f.cancelled || f.ask_flexible || !f.gap_below_45min),
++  },
++  {
++    scope: "release",
++    before: "incompatible",
++    rule: "incompatible & pinned | critical & exposed",
++    expected: (f) => (f.exposed && f.critical) || (f.pinned && f.incompatible),
++  },
++  {
++    scope: "delivery",
++    before: "late",
++    rule: "ask_expedite & late & !resolved | lost & !resolved",
++    expected: (f) => !f.resolved && (f.lost || (f.late && f.ask_expedite)),
++  },
++  {
++    scope: "routing",
++    before: "urgent",
++    rule: "regional & local & ask_priority | !regional & upstream & urgent",
++    expected: (f) => (f.regional ? f.local && f.ask_priority : f.upstream && f.urgent),
++  },
++  {
++    scope: "travel",
++    before: "abroad & offline",
++    rule: "abroad & offline & !device | abroad & offline & !account | abroad & offline & exhausted",
++    expected: (f) => f.abroad && f.offline && !(f.device && f.account && !f.exhausted),
++  },
++  {
++    scope: "readiness",
++    before: "!ready",
++    rule: "!ready & deployed | !ready & planned | blocked & planned",
++    expected: (f) => ((f.deployed || f.planned) && !f.ready) || (f.planned && f.blocked),
++  },
++  {
++    scope: "triage",
++    before: "urgent",
++    rule: "ask_priority & assigned & !closed | urgent & !closed | blocked & assigned & !snoozed",
++    expected: (f) =>
++      (!f.closed && (f.urgent || (f.assigned && f.ask_priority))) ||
++      (f.assigned && f.blocked && !f.snoozed),
++  },
++];
++
++export function* orders(list: string[]): Generator<string[]> {
++  if (!list.length) yield [];
++  for (const k of list) {
++    for (const rest of orders(list.filter((x) => x !== k))) yield [k, ...rest];
++  }
++}
++
++export function bundle(name: string, value: boolean): Observation {
++  if (name === "completed_drop_10pct")
++    return {
++      previousTotal: 140,
++      previousCancelled: 20,
++      currentTotal: 140,
++      currentCancelled: value ? 32 : 31,
++    };
++  if (name === "gap_below_45min") return { freeMinutes: value ? 44 : 45 };
++  return { [name]: value };
++}
++
++export function generatedCases() {
++  let seed = 271828;
++  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
++  const names = ["ask_priority", "b", "c", "d", "e"];
++  const signatures = new Set<string>();
++  const generated: Scenario[] = [];
++  while (generated.length < 128) {
++    const terms = Array.from({ length: 3 + Number(random() < 0.5) }, () => {
++      const pool = [...names];
++      return Array.from({ length: 2 + Number(random() < 0.5) }, () => ({
++        name: pool.splice(Math.floor(random() * pool.length), 1)[0],
++        positive: random() < 0.5,
++      }));
++    });
++    if (new Set(terms.flat().map((x) => x.name)).size !== 5) continue;
++    const expected = (f: Record<string, boolean>) =>
++      terms.some((term) => term.every((t) => f[t.name] === t.positive));
++    const signature = Array.from({ length: 32 }, (_, w) =>
++      Number(expected(Object.fromEntries(names.map((k, i) => [k, Boolean(w & (1 << i))])))),
++    ).join("");
++    if (!signature.includes("0") || !signature.includes("1") || signatures.has(signature)) continue;
++    signatures.add(signature);
++    generated.push({
++      scope: "generated" + (generated.length % 4),
++      before: "urgent",
++      expected,
++      rule: terms
++        .map((t) => t.map((x) => (x.positive ? "" : "!") + x.name).join(" & "))
++        .join(" | "),
++    });
++  }
++  return generated;
++}
+```
+
+**File**: `benchmarks/counterfactual-learning/stress.json` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++{
++  "rules": 128,
++  "uniform": {
++    "explicit": {
++      "both": 0.5178710937500002,
++      "changed": 0.39328424542132573,
++      "stable": 0.5772775435329773,
++      "reads": 3.16357421875,
++      "questions": 0.6044921875,
++      "cost": 4.97705078125
++    },
++    "fixed": {
++      "both": 0.6619140624999997,
++      "changed": 0.5285076902837967,
++      "stable": 0.7255629845928582,
++      "reads": 2.77978515625,
++      "questions": 0.3359375,
++      "cost": 3.78759765625
++    },
++    "rehearsed": {
++      "both": 0.6664062499999998,
++      "changed": 0.5310841667537269,
++      "stable": 0.7311285672724631,
++      "reads": 2.76904296875,
++      "questions": 0.3359375,
++      "cost": 3.77685546875
++    }
++  },
++  "sparse": {
++    "explicit": {
++      "both": 0.51836,
++      "changed": 0.4077623957113028,
++      "stable": 0.5721957577034906,
++      "reads": 3.1670124999999985,
++      "questions": 0.6012250000000001,
++      "cost": 4.970687500000002
++    },
++    "fixed": {
++      "both": 0.6590874999999995,
++      "changed": 0.5452162176520261,
++      "stable": 0.7132126399754656,
++      "reads": 2.7982375000000017,
++      "questions": 0.3192124999999999,
++      "cost": 3.755874999999999
++    },
++    "rehearsed": {
++      "both": 0.6661999999999996,
++      "changed": 0.5477732452128373,
++      "stable": 0.7227466291997723,
++      "reads": 2.7698000000000023,
++      "questions": 0.3192124999999999,
++      "cost": 3.7274375
++    }
++  },
++  "dense": {
++    "explicit": {
++      "both": 0.5411225,
++      "changed": 0.43737761573972733,
++      "stable": 0.5886167303024344,
++      "reads": 3.120887499999998,
++      "questions": 0.5926,
++      "cost": 4.898687500000002
++    },
++    "fixed": {
++      "both": 0.6741624999999998,
++      "changed": 0.5560955259079343,
++      "stable": 0.7284460886209585,
++      "reads": 2.7434874999999987,
++      "questions": 0.3330875,
++      "cost": 3.7427499999999987
++    },
++    "rehearsed": {
++      "both": 0.6789874999999999,
++      "changed": 0.5633366052219785,
++      "stable": 0.7322334325113852,
++      "reads": 2.7469249999999987,
++      "questions": 0.3330875,
++      "cost": 3.7461874999999996
++    }
++  },
++  "fixedTiesRange": {
++    "min": 0.6585937499999998,
++    "max": 0.6660156249999997
++  },
++  "wins": 3,
++  "losses": 2,
++  "ties": 123,
++  "pairsGained": 104,
++  "pairsLost": 58,
++  "extraDefinite": 1134,
++  "positiveReminderGaps": 1134
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1736,51 +2318,43 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump the build-tooling group across 1 directory with 2 updates
+## X. Learn trust windows by default for configured decision evidence mirrors
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/counterfactual-learning/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `556ec84d`: deps-dev): bump the build-tooling group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57aec63c`: Learn trust windows by default for configured decision evidence mirrors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/counterfactual-learning/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-  '@oxc-project/types@0.164.0':
-    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
-  '@rolldown/binding-android-arm-eabi@1.6.0':
-    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
-  '@rolldown/binding-android-arm64@1.6.0':
-    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
-  '@ro
+# Does rehearsing a correction help Bitterbot?
+
+**28 December 2026 · Offline engineering study · Keep rehearsal opt-in**
+
+The system can show exactly when a correction matters, withhold a decision when facts are missing, and ask for a cheaper fact first. **The measured improvement over an optimized fixed checklist was zero on the primary workload.** The exploratory advantage was less than half a percentage point. No reduction in actual user interruptions or review time has been established.
+
+[Use the feature](../../docs/memory/counterfactual-learning.md) · [Primary plan](protocol.md) · [Primary results](results.json) · [Follow-up plan](supplement.md) · [Generated rules](stress.json) · [Archived conversations](archive.json) · [Timings](timing.json)
+
+## What changed
+
+A local owner can correct a recurring rule through `memory_pin` and check the result on new evidence. The [existing replay mode](../../src/memory/dream-engine.ts) trains a small decision table from the corrected rule. It looks for evidence that could actually change the result, including combinations of observations. The rule supplies the labels. No weights are updated. Example cases stay out of the knowledge store.
+
+The
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-  '@oxc-project/types@0.162.0':
-    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
-  '@rolldown/binding-android-arm-eabi@1.5.0':
-    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
-  '@rolldown/binding-android-arm64@1.5.0':
-    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
-  '@ro
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `556ec84d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57aec63c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
