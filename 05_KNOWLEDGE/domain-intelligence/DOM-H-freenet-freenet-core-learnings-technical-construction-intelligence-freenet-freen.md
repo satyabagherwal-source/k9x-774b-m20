@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T22:08:35.064Z",
+  "timestamp": "2026-12-29T06:12:38.053Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T22:08:35.064Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T06:12:38.053Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `d237a89c`  
+> **Source Version**: `86d7abd9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T22:08:17.533Z  
+> **Timestamp**: 2026-12-29T06:12:23.127Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T22:08:17.526Z  
+> **Harvest Timestamp**: 2026-12-29T06:12:23.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3303 stars
+- **Stars / Engagement**: 3307 stars
 
 ---
 
@@ -1766,11 +1766,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6984** (2026-12-28): **ci: give Windows Service Unit a warm Rust cache**
-  *Symptoms*: ## Problem  Windows Service Unit always builds cold. It saves its Rust cache only on main, where it never runs. It was the last job to finish in 74 of 90 successful CI runs (2026-12-22 to 12-28), with a median of 32 minutes and a maximum of 39. In five job logs, 17 to 27 of those minutes went to compiling dependencies.  ## Solution  `ci-cache-warm.yml` gets a `windows_unit` job that writes the cache entry from main, as it already does for macOS Service Unit, and `notify_failure` covers it. `ci.yml`'s `windows_unit` uses the matching cache key.  The parity linter skipped Windows until now. It now requires a warm twin on any runner, rejects any `save-if` other than main-only or `false`, and reads PowerShell `$env:VAR =` lines and backtick continuations, because Windows steps run in pwsh.  Why a warm cache instead of dropping the cache step: a hit should bring the job to about 8 to 11 minutes. That is an estimate from the logs. Windows finished a median of about 10 minutes after the next-slowest job, so that is roughly the most a PR's full set of checks can gain. The job is not a required check, so the merge queue itself does not get faster.  Cache space: main's entries total about 7 GB of GitHub's 10 GB. The Windows entry is estimated at 1.4 to 1.6 GB, based on the macOS one (1.38 GB).  ## Testing  - New linter self-test cases for the changed behaviour; they fail before the change and pass after it. - The parity check on both real workflow files, `cache_warm_parity_test.sh` and
+- **Issue #6993** (2026-12-29): **fix(installer): restart the user service install.sh stopped**
+  *Symptoms*: ## Problem  `install.sh` stops an active systemd user service before it replaces the binary, but only `setup_service` started it again. Re-running the installer with `FREENET_NO_SERVICE=1`, or answering `n` at the service prompt, left a node that had been running stopped, and the output said it was not running under a service manager. A failed `mv` or `--version` check, Ctrl-C at the prompt, or a closed terminal also left it down.  ## Solution  The script records that this run stopped the service, and starts it again on every path that does not do so already: both skip branches, a service setup that gives up, and the exit trap. Signals have their own traps because dash skips the `EXIT` trap when a signal kills it, and further signals are ignored during cleanup because closing a terminal sends `HUP` twice.  If the start fails, the script prints `systemctl --user start freenet` and does not claim success. A user service that was not running is not started.  Not covered here: macOS has a similar gap, but launchd behaves differently and the fix needs testing on a Mac, so it is tracked separately.  ## Testing  - `sh scripts/test-install-sh.sh`: 391 passed, 0 failed. The signal cases run in dash, bash, `bash --posix` and busybox sh. - With the first version of the new tests, 15 checks failed without the fix. Undoing six individual parts of the final fix each made tests fail. - `shellcheck -x` is clean on both scripts. - CI did not catch this because the installer tests had no case 
 
-- **Issue #6982** (2026-12-28): **ci: run the shell Playwright suite on PRs only**
-  *Symptoms*: ## Problem  The shell Playwright suite runs on a paid `ubicloud-standard-8` runner for PRs, then again on every push to main that touches the same paths. The second run has told us nothing new:  - From 2026-10-30 to 2026-12-27, all 123 main runs passed on the first attempt. - 125 of the 126 merged PRs that touched those paths had a passing run on their final commit. The other, #6094, changed only `server.rs`, which was not on the path list yet.  Part of the CI cost work in #6244. The estimated saving is $3 to $7 a month.  ## Solution  Drop the push trigger.  The main run did have one real job: it wrote the Rust cache that every PR run restores. Without it, each PR run would take 2 to 3 minutes longer and give back about half the saving. So the job now restores the entry `ci-cache-warm.yml` already writes for Unit & Integration, and selects packages the same way, because `-p freenet` resolves different features and rebuilds 37 dependencies. It still runs the same 6 tests.  **What it costs.** Two PRs that each pass but break the shell together would go unnoticed until the next PR that touches these paths. `browser-assets.md` now says to treat an unfinished Playwright run as blocking, as well as a red one.  **Also changed** - `check_cache_warm_parity.py` fails if this job drifts from the cache it borrows, since a lost cache is silent. - The browser cache is gone. It would have been saved once per PR, about 500 MB each, to save about 15 seconds. - The job timeout goes from 30 to 
+- **Issue #6992** (2026-12-29): **docs: name all four release-published workflows in the fallback**
+  *Symptoms*: ## Problem  When a release is published but its follow-up workflows do not start, `docs/RELEASING.md` tells the operator to dispatch two of them. Four workflows trigger on `release: published`, so `docker-publish.yml` and `release-sync.yml` were silently skipped: no Docker image, and `main` never synced to the released version.  A comment in `cross-compile.yml` also said a second run for the same tag cancels the first. Tag runs now queue instead.  ## Solution  - The manual fallback names all four workflows and gives a command for each. It says to renew `RELEASE_PAT` first and not to pass `--ref` to `docker-publish.yml`. - The `cross-compile.yml` comment now says that a second run for a tag queues. - The same incomplete list is completed elsewhere in `docs/RELEASING.md`, and in `AGENTS.md`, `scripts/RELEASE_RECOVERY.md` and two more `cross-compile.yml` comments. - `scripts/RELEASE_RECOVERY.md` called a second run for a tag safe. It now says that the run uploads rebuilt binaries over the first run's, even if the release is already published.  Only documentation and YAML comments change.  ## Testing  - `release_canary_wiring_test.sh`, `release_publish_steps_test.sh` and `release_sync_test.sh` pass. - `cross-compile.yml` parses to the same structure before and after, including every `run:` script. - No regression test, because no behaviour changes.  ## Fixes  No GitHub issue.  [AI-assisted - Claude] 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1787,587 +1787,670 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebdcced6` (2026-12-28)
-**Commit Message**: ci: run the shell Playwright suite on PRs only (#6982)
+### Incident Patch 1: `5a2fe7d8` (2026-12-29)
+**Commit Message**: fix: keep the PowerShell window open when install.ps1 fails (#6991)
 
-**File**: `.claude/rules/browser-assets.md` (modified, +5/-4)
+**File**: `.claude/rules/testing.md` (modified, +2/-1)
 ```diff
-@@ -62,13 +62,14 @@ engine.
- The suite lives in `crates/core/tests/playwright/`, is driven by
- `crates/core/tests/playwright_shell.rs` (which boots a node via
- `#[freenet_test]`, publishes a fixture webapp, and exports `FREENET_SHELL_URL`),
--and runs in `.github/workflows/playwright-shell.yml`, path-filtered to
--`crates/core/src/server/**`.
-+and runs in `.github/workflows/playwright-shell.yml`, on PRs only, path-filtered
-+to `crates/core/src/server/**` and the few other paths listed there.
+@@ -41,7 +41,8 @@ WHEN fixing a bug:
+   - It documents the failure mode (name describes the scenario)
+   - Example: test_loss_pause_allows_packet_through, not test_loss_pause
  
- Know its limit: that workflow is **not a required check**, so the strongest
- guard for these invariants cannot block a merge while the weaker substring pins
--can. Tracked in #5275. Until that is fixed, treat a red Playwright run as
--blocking by hand even though CI will not enforce it.
-+can. Tracked in #5275. Until that is fixed, treat a red or unfinished
-+Playwright run as blocking by hand even though CI will not enforce it: the suite
-+does not run again on main after the merge.
+-  CI will reject fix: PRs that don't add at least one new #[test] function.
++  CI will reject fix: PRs that don't add at least one new #[test] function, or an
++  assertion in a shell (*_test.sh), JavaScript or PowerShell (scripts/test-*.ps1) test.
+ ```
  
- Keep the Rust substring assertions — they are a fast local signal — but do not
- mistake them for the guard. State their scope in a comment where they live.
+ ### Edge cases and boundary conditions
 ```
 
-**File**: `.github/scripts/check_cache_warm_parity.py` (modified, +203/-9)
+**File**: `.github/workflows/ci.yml` (modified, +8/-1)
 ```diff
-@@ -53,11 +53,16 @@
- its rust-cache unconditionally: each PR and merge queue entry would upload its
- own copy, which no other ref can restore.
- 
-+A job in another workflow can also BORROW a warm entry: its rust-cache step names
-+the warm job's key through ``shared-key`` (playwright-shell.yml does, see
-+``check_borrower``). It never writes the entry, so only the key inputs, and what
-+keeps the restored dependencies usable, are compared.
-+
- Standard library only, like the other Rule Lint scripts: the subset of YAML
--these two files use is parsed by indentation.
-+these files use is parsed by indentation.
- 
- Usage:
--    check_cache_warm_parity.py <ci.yml> <ci-cache-warm.yml>
-+    check_cache_warm_parity.py <ci.yml> <ci-cache-warm.yml> <playwright-shell.yml>
-     check_cache_warm_parity.py --self-test
- """
- 
-@@ -71,6 +76,9 @@
- SAVE_IF_MAIN = "${{ github.ref == 'refs/heads/main' }}"
- WARM_NAME_PREFIX = "Warm cache:"
- 
-+# Env that rust-cache hashes into its key.
-+KEY_ENV_RE = re.compile(r"^(CARGO|CC|CFLAGS|CXX|CMAKE|RUST)")
-+
- # Step-level env that changes what cargo/rustc/cc/build scripts produce, so a
- # cached artifact built without it is not reused. CARGO_TERM_* only colours
- # output.
-@@ -626,6 +634,102 @@ def cache_inputs(job):
-     return errors
- 
- 
-+# Flags that only pick which of the selected packages' own targets to build, so
-+# they leave the dependencies alone. All others (package selection, profile,
-+# target, default features) change dependency features or fingerprints.
-+TARGET_CHOICE_FLAGS = {"--bin", "--bins", "--lib", "--test", "--tests", "--example",
-+                       "--examples", "--bench", "--benches", "--all-targets"}
-+
-+
-+def _dependency_builds(job: list[str]) -> set[tuple]:
-+    """(flags, features, compile env) of each cargo command in ``job``."""
-+    return {(tuple(f for f in sig[1]
-+                   if f[0] not in TARGET_CHOICE_FLAGS and f[0] != "--features"),
-+             frozenset(x for f, v in sig[1] if f == "--features" for x in v.split(",")),
-+             env)
-+            for sig, env in compile_signatures(job) if sig[0] != "make"}
-+
-+
-+def check_borrower(text: str, warm_text: str, name: str = "playwright-shell.yml",
-+                   warm_name: str = "ci-cache-warm.yml") -> list[str]:
-+    """Check each job in ``text`` that restores a warm job's entry.
-+
-+    Drift is as silent as it is for a ci.yml twin: the job stays green and
-+    builds its dependencies from scratch on every run.
-+    """
-+    errors = []
-+    # What `shared-key` must say to name each warm job's entry: rust-cache joins
-+    # `key` and the job id with a dash, and `shared-key` replaces both.
-+    entries = {}
-+    for job_id in job_ids(warm_text):
-+        job = extract_job(warm_text, job_id) or []
-+        for _, w, _ in _cache_steps(job):
-+            entries["-".join(p for p in (_norm(w.get("key", "")), job_id) if p)] = job
-+
-+    jobs = {j: extract_job(text, j) or [] for j in job_ids(text)}
-+    jobs = {j: job for j, job in jobs.items() if _cache_steps(job)}
-+    if not jobs:
-+        errors.append(f"{name}: no job uses Swatinem/rust-cache; the check would "
-+                      f"be vacuous. Drop this file from the linter's arguments if "
-+                      f"that is intended.")
-+    for job_id, job in jobs.items():
-+        where = f"{name}: job `{job_id}`"
-+        cache = _cache_steps(job)
-+        shared = _norm(cache[0][1].get("shared-key", ""))
-+        warm = entries.get(shared)
-+        if len(cache) != 1 or warm is None:
-+            errors.append(
-+                f"{where}: needs exactly one rust-cache step whose `shared-key` "
-+                f"names an entry {warm_name} writes, or every run builds from "
-+                f"scratch. Got `{shared}`; the entries are:\n{_fmt(set(entries))}")
-+            continue
-+        if _norm(cache[0][1].get("save-if", "")) != "false":
-+            errors.append(f"{where}: its rust-cache step must have `save-if: false`; "
-+                          f"the entry belongs to {warm_name}.")
-+
-+        def key_inputs(j, whole):
-+            _, inputs, env = _cache_steps(j)[0]
-+            return {
-+                "workflow-level env":
-+                    _mapping(_key_block(whole.splitlines(), "env", 0) or []),
-+                "job-level env":
-+                    {k: v for k, v in _job_env(j).items() if KEY_ENV_RE.match(k)},
-+                "writes to $GITHUB_ENV": _github_env_writes(j),
-+                "actions up to the rust-cache step": _actions_before_cache(j),
-+                "dtolnay/rust-toolchain inputs":
-+                    _uses_inputs(j, "dtolnay/rust-toolchain"),
-+                "other rust-cache inputs or step env":
-+                    ({k: v for k, v in inputs.items()
-+                      if k not in ("key", "shared-key", "save-if")}, env),
-+                "runner": (_label_suffixes(_runs_on(j)) if "ubicloud" in _runs_on(j)
-+                           else _norm(_runs_on(j))),
-+            }
-+        ours, theirs = key
+@@ -884,7 +884,13 @@ jobs:
+             NEW_JS_TESTS=$(git diff "$BASE"..."$HEAD" -- '**/*.test.mjs' '**/*.spec.ts' \
+               | grep -E '^\+' | grep -vF '+++' \
+               | grep -cE '^\+[[:space:]]*(await[[:space:]]+)?(check|expect|test|ok|eq)[[:space:]]*\(' || true)
+-            if [ "$NEW_TESTS" -eq 0 ] && [ "$NEW_SHELL_TESTS" -eq 0 ] && [ "$NEW_JS_TESTS" -eq 0 ]; then
++            # And the same again for scripts/install.ps1, whose tests are in
++            # scripts/test-install-ps1.ps1: `Assert-Eq`, `Assert-Succeeds` and
++            # `Assert-ErrContains` calls.
++            NEW_PS_TESTS=$(git diff "$BASE"..."$HEAD" -- 'scripts/test-*.ps1' \
++              | grep -E '^\+' | grep -vF '+++' \
++              | grep -cE '^\+[[:space:]]*Assert-[A-Za-z]+[[:space:]]' || true)
++            if [ "$NEW_TESTS" -eq 0 ] && [ "$NEW_SHELL_TESTS" -eq 0 ] && [ "$NEW_JS_TESTS" -eq 0 ] && [ "$NEW_PS_TESTS" -eq 0 ]; then
+               ERRORS="$ERRORS
+           ERROR: fix: PR must include at least one new regression test
+           Add a test that reproduces the bug (fails without fix, passes with fix).
+@@ -894,6 +900,7 @@ jobs:
+               'check(...)', 'expect(...)', 'test(...)', 'ok(...)' or 'eq(...)'.
+               Browser-asset fixes have no Rust test to add — the Rust suite
+               cannot execute the JavaScript it serves.
++            - an added 'Assert-...' call in scripts/test-*.ps1.
+             - an added assertion in a *_test.sh self-test, written with any of the
+               conventions those files use: 'check ...', 'ok ...', 'pass ...',
+               'expect ...', a 'check_'/'pin_'/'assert_'/'expect_'/'test_'-prefixed helper, a
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `scripts/install.ps1` (modified, +29/-10)
 ```diff
-@@ -661,7 +661,7 @@ jobs:
-         run: python3 .github/scripts/check_cache_warm_parity.py --self-test
+@@ -9,8 +9,6 @@
+ #   FREENET_NO_SERVICE   - Set to 1 to skip service installation prompt
+ #   FREENET_VERSION      - Specific version to install (default: latest)
  
-       - name: Check ci-cache-warm.yml mirrors the heavy jobs it warms
--        run: python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml .github/workflows/ci-cache-warm.yml
-+        run: python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml .github/workflows/ci-cache-warm.yml .github/workflows/playwright-shell.yml
- 
-       - name: Check for banned patterns in new code
-         env:
-```
-
-**File**: `.github/workflows/playwright-shell.yml` (modified, +37/-36)
-```diff
-@@ -17,16 +17,21 @@ name: Shell Playwright E2E
- # reliably produce a check context for branch protection, so do NOT mark this
- # required without first restructuring it into an always-green gate + a
- # conditional real job (see the note in macos-dmg-swap-e2e.yml). Until then it
--# runs as an informational gate on PRs that touch the relevant surface and on
--# main. If it IS ever promoted, add its context to REQUIRED_CONTEXTS in
-+# runs as an informational gate on PRs that touch the relevant surface. If it IS
-+# ever promoted, add its context to REQUIRED_CONTEXTS in
- # .github/scripts/check_required_check_path_filters.py in the same change —
- # that linter is what would otherwise catch this filter, and it only looks at
- # workflows providing a context it knows to be required. #5451 is what happens
- # when a required context comes from a path-filtered workflow.
-+#
-+# PRs only, NOT pushes to main. Until 2026-12 it also ran after every merge. All
-+# 123 of those runs from 2026-10-30 to 2026-12-27 passed on the first attempt,
-+# and the merged PRs they covered already had a passing run on their final
-+# commit (#6244). Without a main run, nothing here can write a main-scoped
-+# cache, so the Rust cache below is borrowed from ci-cache-warm.yml.
- 
- on:
--  push:
--    branches: [main]
-+  pull_request:
-     paths:
-       - 'crates/core/src/server/**'
-       # The WebSocket upgrade's Origin/Host gate and the Host allowlist it
-@@ -39,32 +44,24 @@ on:
-       # `fdev website publish` would break the harness, so run on fdev changes.
-       - 'crates/fdev/**'
-       - '.github/workflows/playwright-shell.yml'
--  pull_request:
--    paths:
--      - 'crates/core/src/server/**'
--      # The WebSocket upgrade's Origin/Host gate and the Host allowlist it
--      # reads live outside server/; websocket-origin.spec.ts exercises both.
--      - 'crates/core/src/server.rs'
--      - 'crates/core/src/client_events/websocket.rs'
--      - 'crates/core/tests/playwright/**'
--      - 'crates/core/tests/playwright_shell.rs'
--      - 'crates/fdev/**'
--      - '.github/workflows/playwright-shell.yml'
- 
- concurrency:
-   group: ${{ github.workflow }}-${{ github.ref }}
--  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-+  cancel-in-progress: true
- 
- jobs:
-   shell-e2e:
-     name: Shell Playwright E2E
-     runs-on: ubicloud-standard-8
--    timeout-minutes: 30
-+    # A normal run takes about 16 min and the slowest have taken 25. The margin is
-+    # for a slow restore of the ~1.7 GiB Rust cache, seen at 7 to 13 min (#6346).
-+    timeout-minutes: 45
- 
-     env:
--      # Quiet logs; the harness emits its own progress at INFO via tracing only
--      # when something is wrong. A full DEBUG run produces GBs for a node boot.
--      RUST_LOG: warn
-+      # rust-cache hashes RUST_* into its key, so RUST_LOG, CARGO_TARGET_DIR and
-+      # RUST_MIN_STACK must equal test_unit's in ci-cache-warm.yml. The test step
-+      # sets the log level this suite wants.
-+      RUST_LOG: error
-       CARGO_TARGET_DIR: ${{ github.workspace }}/target
-       RUST_MIN_STACK: 268435456
-       FREENET_PLAYWRIGHT: "1"
-@@ -86,8 +83,14 @@ jobs:
-           targets: wasm32-unknown-unknown
- 
-       - uses: Swatinem/rust-cache@v2
-+        # Reads the entry ci-cache-warm.yml's `test_unit` job writes on main
-+        # (`shared-key` replaces the `key` and job id parts of the cache key, so
-+        # this spells out both). Never saves: a PR's entry is readable only by
-+        # that PR. check_cache_warm_parity.py (Rule Lint) fails if this job
-+        # drifts from the job it borrows from.
-         with:
--          save-if: ${{ github.ref == 'refs/heads/main' }}
-+          shared-key: ci-${{ hashFiles('.github/workflows/ci-cache-warm.yml') }}-test_unit
-+          save-if: false
- 
-       - uses: actions/setup-node@v7
-         with:
-@@ -115,20 +118,9 @@ jobs:
-         working-directory: crates/core/tests/playwright
-         run: npm ci
- 
--      # Cache the downloaded browser binaries keyed on the pinned Playwright
--      # version so we only re-download when the version in package.json changes.
--      - name: Resolve Playwright version
--        id: pw
--        working-directory: crates/core/tests/playwright
--        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+-$ErrorActionPreference = "Stop"
 -
--      - name: Cache Playwright browsers
--        uses: actions/cache@v6
--        id: pw-cache
--        with:
--          path: ~/.cache/ms-playwright
--          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
--
-+      # Not cached: a cache would be saved once per PR (~500 MB each), and it
-+      # saves only about 15 s over downloading.
-+      #
-       # All three engines, because this suite's subject is per-engine
-       # behaviour. #5087 (a blank new tab) reproduces only in WebKit, #5106 (a
-       # dead click) only in Firefox, and the #3818 escape guard passes
-@@ -144,11 +136,20 @@ jobs:
-         run: rm -rf /tmp/freenet /tmp/freenet-* 2>/dev/nul
-```
-
-**File**: `scripts/cache_warm_parity_test.sh` (modified, +5/-4)
-```diff
-@@ -25,6 +25,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
- LINTER="$REPO_ROOT/.github/scripts/check_cache_warm_parity.py"
- CI_YML="$REPO_ROOT/.github/workflows/ci.yml"
- WARM_YML="$REPO_ROOT/.github/workflows/ci-cache-warm.yml"
-+PLAYWRIGHT_YML="$REPO_ROOT/.github/workflows/playwright-shell.yml"
- RELEASE_SH="$REPO_ROOT/scripts/release.sh"
- TEST_TMP=$(mktemp -d)
- trap 'rm -rf "$TEST_TMP"' EXIT
-@@ -48,8 +49,8 @@ python3 "$LINTER" --self-test >/dev/null 2>&1 || RC=$?
- check "linter self-test passes" "$RC" "0"
+ # Ed25519 public key that signs every release's SHA256SUMS.txt, as 64 lowercase
+ # hex characters (raw 32-byte key). MUST equal FREENET_RELEASE_PUBKEY in
+ # crates/core/src/bin/commands/update.rs, docker/freenet-node/release-signing-key.der,
+@@ -24,7 +22,10 @@ $releasePubkeyHex = "eb2986604e34a3f985279a7e70852f3764d3347fe82074d92b1e4bc6336
+ function Write-Info($msg) { Write-Host "info: $msg" -ForegroundColor Blue }
+ function Write-Success($msg) { Write-Host "success: $msg" -ForegroundColor Green }
+ function Write-Warn($msg) { Write-Host "warning: $msg" -ForegroundColor Yellow }
+-function Write-Err($msg) { Write-Host "error: $msg" -ForegroundColor Red; exit 1 }
++# Fail the install. Throws rather than exits: under `irm ... | iex`, `exit` would
++# close the user's window before the message can be read. The entry point at the
++# end of this file prints the message.
++function Write-Err($msg) { throw $msg }
  
- RC=0
--python3 "$LINTER" "$CI_YML" "$WARM_YML" >/dev/null 2>&1 || RC=$?
--check "the repo's ci.yml and ci-cache-warm.yml are in parity" "$RC" "0"
-+python3 "$LINTER" "$CI_YML" "$WARM_YML" "$PLAYWRIGHT_YML" >/dev/null 2>&1 || RC=$?
-+check "the repo's ci.yml, ci-cache-warm.yml and playwright-shell.yml are in parity" "$RC" "0"
- 
- # Re-create the pre-fix Simulation run step: drop the two linker lines that
- # follow its RUST_LOG override. The edit must actually apply, or this check
-@@ -73,7 +74,7 @@ PY
- )
- check "pre-fix Simulation run step re-created" "$APPLIED" "1"
- RC=0
--OUT=$(python3 "$LINTER" "$TEST_TMP/ci.yml" "$WARM_YML" 2>&1) || RC=$?
-+OUT=$(python3 "$LINTER" "$TEST_TMP/ci.yml" "$WARM_YML" "$PLAYWRIGHT_YML" 2>&1) || RC=$?
- check "flags the run step that recompiled Simulation" "$RC" "1"
- check "names test_simulation's compile commands" \
-     "$(grep -cF "job \`test_simulation\`: compile commands" <<<"$OUT")" "1"
-@@ -91,7 +92,7 @@ job = m.extract_job(open(sys.argv[2]).read(), "rule_lint") or []
- want = {
-     "python3 .github/scripts/check_cache_warm_parity.py --self-test": "self-test",
-     "python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml "
--    ".github/workflows/ci-cache-warm.yml": "real-files",
-+    ".github/workflows/ci-cache-warm.yml .github/workflows/playwright-shell.yml": "real-files",
+ # Run a native executable without PowerShell 5.1 converting benign stderr lines
+ # into terminating NativeCommandError exceptions under $ErrorActionPreference="Stop",
+@@ -331,8 +332,14 @@ function Invoke-DownloadFile {
  }
- live = set()
- for step in m._steps(job):
+ 
+ function Invoke-FreenetInstall {
+-# Suppress the PowerShell 5.1 progress bar for downloads and Expand-Archive
+-# within this function scope only (does not leak into the caller's session).
++# Set here, not at the top of the file, so that `irm ... | iex` does not change
++# the caller's session. The helpers above inherit it, but functions from script
++# modules (Expand-Archive, and Get-FileHash in PowerShell 5.1) do not, so those
++# calls need -ErrorAction Stop.
++$ErrorActionPreference = "Stop"
++
++# Suppress the PowerShell 5.1 progress bar for downloads within this function
++# scope only (does not leak into the caller's session).
+ $ProgressPreference = "SilentlyContinue"
+ 
+ # -- Platform check ---------------------------------------------------
+@@ -435,7 +442,7 @@ try {
+     Invoke-DownloadFile -Uri "$baseUrl/$freenetZip" -OutFile $freenetZipPath
+ 
+     Write-Info "Verifying freenet checksum..."
+-    $actual = (Get-FileHash -Path $freenetZipPath -Algorithm SHA256).Hash.ToLower()
++    $actual = (Get-FileHash -Path $freenetZipPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
+     $expected = $checksums[$freenetZip]
+     if ($actual -ne $expected) {
+         Write-Err "Checksum verification failed for $freenetZip`nExpected: $expected`nGot:      $actual"
+@@ -457,7 +464,7 @@ try {
+             Write-Err "No SHA256 checksum found for $fdevZip in SHA256SUMS.txt; refusing to install an unverified binary."
+         }
+         Write-Info "Verifying fdev checksum..."
+-        $actual = (Get-FileHash -Path $fdevZipPath -Algorithm SHA256).Hash.ToLower()
++        $actual = (Get-FileHash -Path $fdevZipPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
+         $expected = $checksums[$fdevZip]
+         if ($actual -ne $expected) {
+             Write-Err "Checksum verification failed for $fdevZip`nExpected: $expected`nGot:      $actual"
+@@ -471,7 +478,7 @@ try {
+ 
+     # Extract and verify freenet before copying into installDir
+     $freenetExtract = Join-Path $tempDir "freenet-extract"
+-    Expand-Archive -Path $freenetZipPath -DestinationPath $freenetExtract -Force
++    Expand-Archive -Path $freenetZipPath -DestinationPath $freenetExtract -Force -ErrorAction Stop
+     $freenetExe = Get-ChildItem -Path $freenetExtract -Filter "freenet.exe" -File -Recurse | Select-Object -First 1
+     if (-not $freenetExe) {
+         Write-Err "freenet.exe not found in archive"
+@@ -483,7 +490,7 @@ try {
+     # Extract and verify fdev before copying into installDir
+     if ($fdevZipPath -and (Test-Path $fdevZipPath)) {
+         $fdevExtract = Join-Path $tempDir "fdev-extract"
+-        Expand-Archive -Path $fdevZipPath -DestinationPath $fdevExtract -Force
++        Expand-Archive -Path $fdevZipPath -DestinationPath $fdevExtract -Force -ErrorAction Stop
+         $fdevExe = Get-ChildItem -Path $fdevExtract -Filter "fdev.exe" -File -Recurse | Select-Object -First 1
+         if ($fdevExe) {
+             Verify-AuthenticodeBinary -FilePath $fdevExe.FullName -Version $version -ExplicitVersionOverride $explicitVersionOverride -ManifestSigVerified $manifestSigVerified
+@@ -623,5 +630,17 @@ try {
+ # Run installer entrypoint unless dot-sourced by scripts/test-install-ps1.ps1
+ # with FREENET_INSTALL_PS1_LIB=1 to load helper functions for unit testing.
+ if ($env:FREENET_INSTALL_PS1_LIB -ne "1") {
+-    Invoke-FreenetInstall
++    try {
++        Invoke-FreenetInstall
++    } catch {
++        Write-Host "error: $_" -ForegroundColor Red
++        # `exit` is safe only when this script runs as a file: under iex it would
++        # end the caller's session. $PSCommandPath is empty under iex, even when a
++        # script file calls iex.
+
+```
+
+**File**: `scripts/test-install-ps1.ps1` (modified, +74/-5)
+```diff
+@@ -77,6 +77,15 @@ function Assert-ErrContains($name, $expectedSubstr, [scriptblock]$block) {
+ $psExe = if ($PSVersionTable.PSEdition -eq "Core") { "pwsh" } else { "powershell.exe" }
+ $escapedInstallPs1 = $installPs1 -replace "'", "''"
+ 
++# Run a child PowerShell and return its exit code and combined output. Windows
++# PowerShell 5.1 turns redirected stderr of a native command into a terminating
++# error under "Stop", so relax that here.
++function Invoke-PsChild([string[]]$ChildArgs) {
++    $ErrorActionPreference = "Continue"
++    $out = (& $psExe -NoProfile -ExecutionPolicy Bypass @ChildArgs 2>&1) | Out-String
++    return @{ ExitCode = $LASTEXITCODE; Output = $out }
++}
++
+ # -- 0. Library guard, no-BOM, and pure-ASCII check ------------------
+ 
+ $rawBytes = [System.IO.File]::ReadAllBytes($installPs1)
+@@ -103,8 +112,9 @@ try {
+         Fail "dot-sourcing install.ps1 with FREENET_INSTALL_PS1_LIB=1 does not run main" "exit=$LASTEXITCODE out='$($srcOut.Trim())'"
+     }
+ 
+-    $errChildOut = (& $psExe -NoProfile -ExecutionPolicy Bypass -Command ". '$escapedInstallPs1'; Resolve-ValidatedVersion 'bad/../ver'" 2>&1) | Out-String
+-    Assert-Eq "real Write-Err exits with code 1 in child process" 1 $LASTEXITCODE
++    $errChild = Invoke-PsChild @("-Command", ". '$escapedInstallPs1'; Resolve-ValidatedVersion 'bad/../ver'")
++    $errChildOut = $errChild.Output
++    Assert-Eq "real Write-Err fails a child process with exit code 1" 1 $errChild.ExitCode
+     if ($errChildOut -like "*Invalid version*") {
+         Pass "real Write-Err emits expected error message in child process"
+     } else {
+@@ -118,8 +128,47 @@ try {
+     }
+ }
+ 
+-# Dot-source install.ps1 into this test process and override Write-Err to throw
+-# so negative cases can be asserted cleanly without terminating the test runner.
++# -- 0b. A failed install must not end the caller's session ----------
++#
++# `irm ... | iex` runs the installer inside the user's own session, where `exit`
++# closes the window before the error can be read. An invalid FREENET_VERSION
++# makes the real entry point fail before it touches the network or the disk.
++
++$prevLibEnv = $env:FREENET_INSTALL_PS1_LIB
++$prevVersionEnv = $env:FREENET_VERSION
++$iexScript = Join-Path ([System.IO.Path]::GetTempPath()) "freenet-iex-$([Guid]::NewGuid().ToString('N')).ps1"
++try {
++    Remove-Item Env:FREENET_INSTALL_PS1_LIB -ErrorAction SilentlyContinue
++    $env:FREENET_VERSION = "bad"
++    $iex = "[System.IO.File]::ReadAllText('$escapedInstallPs1') | Invoke-Expression"
++    $iexCaught = "`$ErrorActionPreference = 'Continue'; try { $iex } catch { Write-Host ""CAUGHT <`$_>"" }; Write-Host ""SESSION_ALIVE EAP=`$ErrorActionPreference"""
++
++    # Through a file, so that quotes in the command need no escaping.
++    [System.IO.File]::WriteAllText($iexScript, $iexCaught)
++    $r = Invoke-PsChild @("-Command", "Invoke-Expression ([System.IO.File]::ReadAllText('$($iexScript -replace "'", "''")'))")
++    Assert-Eq "failed install under iex: prints the error" $true ($r.Output -like "*error: Invalid version 'bad'*")
++    Assert-Eq "failed install under iex: caller can catch it" $true ($r.Output -like "*CAUGHT <Invalid version 'bad'*")
++    Assert-Eq "failed install under iex: session goes on with its own ErrorActionPreference" $true ($r.Output -like "*SESSION_ALIVE EAP=Continue*")
++
++    # A script file that runs the documented command must keep running too.
++    $r = Invoke-PsChild @("-File", $iexScript)
++    Assert-Eq "failed install under iex in a script: the script goes on" $true ($r.Output -like "*SESSION_ALIVE EAP=Continue*")
++
++    # Automation that runs `powershell -Command "irm ... | iex"` must see a failure.
++    $r = Invoke-PsChild @("-Command", $iex)
++    Assert-Eq "failed install under -Command iex: exit code 1" 1 $r.ExitCode
++
++    $r = Invoke-PsChild @("-File", $installPs1)
++    Assert-Eq "failed install as a file: exit code 1" 1 $r.ExitCode
++    Assert-Eq "failed install as a file: prints only the error" "error: Invalid version 'bad': expected strict semver X.Y.Z." $r.Output.Trim()
++} finally {
++    Remove-Item -LiteralPath $iexScript -Force -ErrorAction SilentlyContinue
++    $env:FREENET_INSTALL_PS1_LIB = $prevLibEnv
++    $env:FREENET_VERSION = $prevVersionEnv
++}
++
++# Dot-source install.ps1 into this test process and override Write-Err to mark
++# its errors, so negative cases can tell them from unexpected exceptions.
+ $env:FREENET_INSTALL_PS1_LIB = "1"
+ . $installPs1
+ Remove-Item Env:FREENET_INSTALL_PS1_LIB -ErrorAction SilentlyContinue
+@@ -661,6 +710,26 @@ try {
+         Remove-Item Function:\Invoke-WebRequest -ErrorAction SilentlyContinue
+     }
+ 
++    # Invoke-FreenetInstall must stop on errors whatever the caller's preference.
++    $script:installEap = $null
++    & {
++        function Enable-Tls12IfLegacy { $script:installEap = $ErrorActionPreference; throw "end of test" }
++        $ErrorActionPreference = "Continue"
++        try { Invoke-FreenetInstall } catch { }
++    }
++    Assert-Eq "Invoke-
 ```
 
 ---
 
-### Incident Patch 2: `6e597778` (2026-12-28)
-**Commit Message**: fix(broadcast): keep a peer queued when a newer update's event was lost (#6978)
+### Incident Patch 2: `128e9e9c` (2026-12-28)
+**Commit Message**: ci: keep a Microsoft apt outage from failing required checks (#6983)
 
-**File**: `.claude/rules/operations.md` (modified, +6/-0)
+**File**: `.github/scripts/apt_update.sh` (added, +19/-0)
 ```diff
-@@ -996,6 +996,12 @@ Key invariants:
-   already-converged eager peers stay covered and are not relayed back; lazy
-   targets are excluded because they only receive a delayed `OfferState`
-   (`IHAVE`) rather than the payload.
-+  The simulation fan-out is given the same list; it must not rebuild one from
-+  the targets left after the filter.
-+- `filter_converged_eager_targets` may skip a peer only while the event's state
-+  is still the stored state. Broadcast events are best-effort, so a newer
-+  commit's event can be lost, and the older event's queued leg (which reads the
-+  store when it runs) is then what delivers the newer state.
- - Do not auto-promote a lazy peer inside `partition_targets` when
-   `eager_targets` is empty (normal for a leaf in a cycle once the inbound
-   sender is excluded). Enforce `MIN_EAGER_PEERS = 1` over the full connected
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +3/-1)
-```diff
-@@ -42,7 +42,9 @@ pub(crate) use executor::{
- };
- 
- // Re-export CRDT emulation functions for testing
--pub use executor::mock_runtime::{clear_crdt_contracts, is_crdt_contract, register_crdt_contract};
-+pub use executor::mock_runtime::{
-+    clear_crdt_contracts, disable_stale_state_echo, is_crdt_contract, register_crdt_contract,
-+};
- pub(crate) use handler::{
-     BundleKeyKind, ClientResponsesReceiver, ClientResponsesSender, ContractHandler,
-     ContractHandlerChannel, ContractHandlerEvent, ImportBundle, ImportTargetScope,
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +14/-0)
-```diff
-@@ -2435,6 +2435,20 @@ where
-         self.delta_cache = delta;
-     }
- 
-+    /// Let the `OpManager` read this executor's summary cache, as a
-+    /// `RuntimePool` does, so that a node running a single mock executor also
-+    /// filters converged broadcast targets before queueing them. The mock
-+    /// constructors used by simulations call it; without it the filter never
-+    /// fires there.
-+    pub(crate) fn share_summary_cache_with_op_manager(&self) {
-+        if let Some(op_manager) = &self.op_manager {
-+            op_manager.set_summary_cache(
-+                self.summary_cache.clone(),
-+                self.state_store.stored_state_hashes(),
-+            );
-+        }
-+    }
+@@ -0,0 +1,19 @@
++#!/usr/bin/env bash
++# `apt-get update` for CI, without Microsoft's package sources.
++#
++# The runner images list packages.microsoft.com, and when it answers 403 the
++# whole update fails, although nothing CI installs comes from there. That failed
++# 2 of 498 NAT Validation trial runs in Dec 2026.
++#
++# Used by the workflows with apt steps that gate a merge or a release.
++# scripts/ci_apt_update_test.sh lists them and keeps it that way.
++#
++# Usage: bash .github/scripts/apt_update.sh [sources dir]
 +
-     /// The summary cache this executor reads and writes (test introspection).
-     #[cfg(test)]
-     pub(crate) fn summary_cache_handle(&self) -> &SharedSummaryCache {
++set -euo pipefail
++
++SOURCES_DIR="${1:-/etc/apt/sources.list.d}"
++
++# No match and no such directory are both fine: there is nothing to remove.
++{ grep -rlZ packages.microsoft.com "$SOURCES_DIR" || true; } | xargs -0r sudo rm -f
++sudo apt-get update
 ```
 
-**File**: `crates/core/src/contract/executor/mock_runtime.rs` (modified, +64/-20)
+**File**: `.github/workflows/ci.yml` (modified, +14/-9)
 ```diff
-@@ -41,6 +41,22 @@ use std::sync::Arc;
- std::thread_local! {
-     static CRDT_CONTRACTS: std::cell::RefCell<HashSet<ContractInstanceId>> =
-         std::cell::RefCell::new(HashSet::new());
-+    static NO_STALE_ECHO: std::cell::RefCell<HashSet<ContractInstanceId>> =
-+        std::cell::RefCell::new(HashSet::new());
+@@ -486,17 +486,25 @@ jobs:
+       - name: Self-test release rollback
+         run: bash scripts/release_rollback_test.sh
+ 
++      # Apt steps that gate a merge or a release go through
++      # .github/scripts/apt_update.sh, so an outage of Microsoft's package server
++      # cannot fail them.
++      - name: Self-test apt_update.sh
++        run: bash scripts/ci_apt_update_test.sh
++
+       # install.sh now sets up a supervised service by default (issue #4073) so
+       # new nodes auto-update. The system-vs-user + lingering decision is the
+       # load-bearing new logic; these smoke tests pin it without needing real
+       # root/sudo. shellcheck guards the installer/uninstaller scripts too.
+       - name: Install shellcheck
+-        run: sudo apt-get update && sudo apt-get install -y shellcheck
++        run: |
++          bash .github/scripts/apt_update.sh
++          sudo apt-get install -y shellcheck
+       # The canary scripts are linted here too. They were claimed shellcheck
+       # clean when they landed but were not actually in this list, so nothing
+       # held them to it. `-x` because the two test scripts `source` the canary.
+       - name: Lint install/uninstall scripts (shellcheck)
+-        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
++        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_r
+```
+
+**File**: `.github/workflows/cross-compile.yml` (modified, +4/-2)
+```diff
+@@ -48,7 +48,9 @@ jobs:
+           prefix-key: v1-x86-64-baseline
+ 
+       - name: Install musl toolchain
+-        run: sudo apt-get update && sudo apt-get install -y musl-tools musl-dev
++        run: |
++          bash .github/scripts/apt_update.sh
++          sudo apt-get install -y musl-tools musl-dev
+ 
+       - name: Compile for x86_64-unknown-linux-musl
+         # Build `freenet` and `fdev` in SEPARATE cargo invocations. fdev depends
+@@ -123,7 +125,7 @@ jobs:
+ 
+       - name: Install musl toolchain
+         run: |
+-          sudo apt-get update
++          bash .github/scripts/apt_update.sh
+           sudo apt-get install -y musl-tools musl-dev
+ 
+       - name: Compile for aarch64-unknown-linux-musl
+```
+
+**File**: `.github/workflows/next-major-rehearsal.yml` (modified, +1/-1)
+```diff
+@@ -171,7 +171,7 @@ jobs:
+       - name: Install mold linker
+         if: ${{ steps.plan.outputs.run == 'true' }}
+         run: |
+-          sudo apt-get update
++          bash .github/scripts/apt_update.sh
+           sudo apt-get install -y mold
+ 
+       # Rationale for timeout-minutes and `fallback: none` at the first of
+```
+
+**File**: `.github/workflows/playwright-shell.yml` (modified, +1/-1)
+```diff
+@@ -74,7 +74,7 @@ jobs:
+ 
+       - name: Install mold linker
+         run: |
+-          sudo apt-get update
++          bash .github/scripts/apt_update.sh
+           sudo apt-get install -y mold
+ 
+       - uses: dtolnay/rust-toolchain@stable
+```
+
+**File**: `scripts/ci_apt_update_test.sh` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++#!/usr/bin/env bash
++# Tests for .github/scripts/apt_update.sh, and that the workflows with apt steps
++# that gate a merge or a release use it instead of a bare `apt-get update`.
++#
++# Run manually with: bash scripts/ci_apt_update_test.sh
++
++set -euo pipefail
++
++REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++APT_UPDATE="$REPO_ROOT/.github/scripts/apt_update.sh"
++TEST_TMP=$(mktemp -d)
++trap 'rm -rf "$TEST_TMP"' EXIT
++
++FAILURES=0
++check() {
++    # check <description> <actual> <expected>
++    if [[ "$2" == "$3" ]]; then
++        echo "ok   - $1"
++    else
++        echo "FAIL - $1 (got '$2', expected '$3')" >&2
++        FAILURES=$((FAILURES + 1))
++    fi
 +}
 +
-+/// Stop this mock from broadcasting its own state when an older one arrives for
-+/// `contract_id` (on the current thread, until [`clear_crdt_contracts`]).
-+///
-+/// The real executor treats such an update as no change and broadcasts nothing.
-+/// The mock's extra broadcast repairs a peer that production would leave to the
-+/// summary exchange, so a test of that exchange must turn it off.
-+pub fn disable_stale_state_echo(contract_id: ContractInstanceId) {
-+    NO_STALE_ECHO.with(|set| set.borrow_mut().insert(contract_id));
++# The sudo stub logs the program and runs it. The apt-get stub logs its arguments
++# and exits $APT_RC. One log, so it also shows the order.
++mkdir "$TEST_TMP/bin"
++cat > "$TEST_TMP/bin/sudo" <<'STUB'
++#!/bin/sh
++echo "sudo $1" >> "$CALL_LOG"
++exec "$@"
++STUB
++cat > "$TEST_TMP/bin/apt-get" <<'STUB'
++#!/bin/sh
++echo "apt-get $*" >> "$CALL_LOG"
++exit "${APT_RC:-0}"
++STUB
++chmod +x "$TEST_TMP/bin/sudo" "$TEST_TMP/bin/apt-get"
++export CALL_LOG="$TEST_TMP/calls.log"
++calls() { paste -sd'|' "$CALL_LOG"; }
++
++run_update() {
++    # run_update <sources dir>; prints the exit code
++    local rc=0
++    : > "$CALL_LOG"
++    PATH="$TEST_TMP/bin:$PATH" bash "$APT_UPDATE" "$1" >/dev/null 2>&1 || rc=$?
++    echo "$rc"
 +}
 +
-+fn echoes_stale_state(contract_id: &ContractInstanceId) -> bool {
-+    !NO_STALE_ECHO.with(|set| set.borrow().contains(contract_id))
- }
- 
- /// Register a contract to use CRDT emulation mode (on the current thread).
-@@ -57,12 +73,14 @@ pub fn is_crdt_contract(contract_id: &ContractInstanceId) -> bool {
-     CRDT_CONTRACTS.with(|set| set.borrow().contains(contract_id))
- }
- 
--/// Clear this thread's CRDT contract registrations (for test cleanup).
-+/// Clear this thread's CRDT contract registrations, and those made with
-+/// [`disable_stale_state_echo`] (for test cleanup).
- ///
- /// Only affects the calling thread; concurrent tests on other threads keep
- /// their own registrations.
- pub fn clear_crdt_contracts() {
-     CRDT_CONTRACTS.with(|set| set.borrow_mut().clear());
-+    NO_STALE_ECHO.with(|set| set.borrow_mut().clear());
- }
- 
- /// CRDT state encoding: [version: u64 LE][data]
-@@ -205,6 +223,7 @@ impl Executor<MockRuntime, Storage> {
-             op_manager,
-         )
-         .await?;
-+        executor.share_summary_cache_with_op_manager();
-         Ok(executor)
-     }
- }
-@@ -235,21 +254,14 @@ impl Executor<MockRuntime, MockStateStorage> {
-         // DETERMINISM NOTE (#4621): `new_uncached` still keeps the
-         // summarize/delta change-detector (`StateStore::state_hash_cache`, a
-         // moka cache) ON — it is the ONE moka cache `new_uncached` does not
--        // disable. That is determinism-SAFE here, on two independent grounds:
--        //   1. The detector only governs WHICH path (fast vs slow) a
--        //      summarize/delta takes; BOTH paths produce byte-identical
--        //      summaries/deltas, so it cannot perturb simulation output or the
--        //      event trace regardless of path selection.
--        //   2. Path selection itself is also stable at simulation scale: the
--        //      detector's only non-determinism source is TinyLFU EVICTION, but
--        //      its capacity (STATE_HASH_CACHE_CAPACITY = 100k) is never reached
--        //      by a sim's distinct-contract count, so no eviction happens and a
--        //      populated entry stays populated.
--        // No sim/conformance/turmoil test asserts on state-LOAD or WASM-CALL
--        // counts (only on output bytes), so even (1) alone suffices; (2) makes
--        // the optimization's load/WASM-skip behavior deterministic too. If a
--        // future test ever asserts on those counts at >100k distinct contracts,
--        // make the detector non-evicting in uncached mode instead.
-+        // disable. That is determinism-SAFE here because its only source of
-+        // non-determinism is TinyLFU EVICTION, and its capacity
-+        // (STATE_HASH_CACHE_CAPACITY = 100k) is never reached by a sim's
-+        // distinct-contract count, so a populated entry stays populated.
-+        // An eviction WOULD change the event trace: the broadcast fan-out reads
-+        // the detector to drop converged targets before queueing them. If a
-+        // simulation ever needs >100k distinct contracts, make the detector
-+        // non-evicting in uncached mode.
-         let contract_store = InMemoryContractStore::new();
-         let state_store = StateStore::new_uncached(shared_storage);
-         tracing::debug!("created fully in-memory uncached executor for deterministic simulation");
-@@ -262,6 +274,7 @@ impl Executor<MockRuntime, MockStateStorage> {
-             op_manager,
-         )
-         .await?;
-+        executor.share_summary_cache_with_op_manager();
-         Ok(executor)
-     }
- }
-@@ -281,6 +294,20 @@ where
-         unreachable!("MockRuntime does not handle client requests directly")
-     }
- 
-+    /// Record the summary just computed from the stored `state`, as the real
-+    /// executor's summarize does, so the pre-enqueue broadcast filter sees it.
-+    /// This executor itself never reads the cache.
-+    fn remember_summary(
-+        &self,
-+        key: ContractKey,
-+        state: &WrappedState,
-+        summary: &StateSummary<'static>,
-+    ) {
-+        let hash = crate::wasm_runtime::state_hash(state);
-+        self.state_store.cache_state_hash(key, hash);
-+        super::lo
-```
-
-**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +4/-2)
-```diff
-@@ -1723,14 +1723,16 @@ impl Executor<MockWasmRuntime, MockStateStorage> {
-             delegate_lane: None,
-         };
- 
--        Executor::new(
-+        let executor = Executor::new(
-             state_store,
-             || Ok(()),
-             OperationMode::Local,
-             runtime,
-             op_manager,
-         )
--        .await
-+        .await?;
-+        executor.share_summary_cache_with_op_manager();
-+        Ok(executor)
-     }
- 
-     /// Like [`new_mock_wasm`](Self::new_mock_wasm) but with an UNCACHED
-```
-
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +1/-1)
-```diff
-@@ -586,7 +586,7 @@ impl Executor<Runtime> {
-             summary_gauges,
-         );
-         if let Some(om) = op_manager.as_ref() {
--            om.set_summary_cache(summary_cache.clone());
-+            om.set_summary_cache(summary_cache.clone(), state_store.stored_state_hashes());
-         }
-         let mut executor = Executor::new(
-             state_store,
-```
-
-**File**: `crates/core/src/contract/executor/runtime/pool.rs` (modified, +36/-1)
-```diff
-@@ -884,7 +884,10 @@ impl RuntimePool {
-             super::summary_budget_for(effective_ram, pool_size_usize),
-             Some(exec_metrics.summary_cache_gauges().clone()),
-         );
--        op_manager.set_summary_cache(shared_summary_cache.clone());
-+        op_manager.set_summary_cache(
-+            shared_summary_cache.clone(),
-+            shared_state_store.stored_state_hashes(),
-+        );
-         let shared_delta_cache = super::new_delta_cache(
-             super::pool_delta_budget_for(effective_ram, pool_size_usize),
-             super::delta_budget_for(effective_ram, pool_size_usize),
-@@ -3058,6 +3061,38 @@ mod tests {
-             ),
-             "replacement executor lacks the pool's delegate notification sender"
-         );
++SOURCES="$TEST_TMP/sources.list.d"
++mkdir "$SOURCES"
++echo 'deb [arch=amd64] https://packages.microsoft.com/ubuntu/24.04/prod noble main' \
++    > "$SOURCES/microsoft-prod.list"
++printf 'Types: deb\nURIs: https://packages.microsoft.com/repos/azure-cli/\n' \
++    > "$SOURCES/azure cli.sources"
++printf 'Types: deb\nURIs: http://azure.archive.ubuntu.com/ubuntu/\n' > "$SOURCES/ubuntu.sources"
 +
-+        // `OpManager` must read the stored-state hashes of the store these
-+        // executors use. With any other store's hashes the pre-queue broadcast
-+        // filter would never find a match, and nothing else would fail.
-+        for (i, executor) in pool
-+            .runtimes
-+            .iter()
-+            .flatten()
-+            .chain(std::iter::once(&replacement))
-+            .enumerate()
-+        {
-+            let key = ContractKey::from_id_and_code(
-+                ContractInstanceId::new([i as u8 + 1; 32]),
-+                CodeHash::new([0x99; 32]),
-+            );
-+            let state = WrappedState::new(vec![i as u8; 8]);
-+            let hash = crate::wasm_runtime::state_hash(&state);
-+            let summary = StateSummary::from(vec![i as u8; 4]);
-+            super::super::lock_fast_path_cache(executor.summary_cache_handle())
-+                .put(key, (hash, summary.clone()));
-+            assert_eq!(
-+                op_manager.cached_summary_for_state(&key, &state),
-+                None,
-+                "the executor has not recorded a stored state yet"
-+            );
-+            executor.state_store.cache_state_hash(key, hash);
-+            assert_eq!(
-+                op_manager.cached_summary_for_state(&key, &state),
-+                Some(summary),
-+                "OpManager does not read executor {i}'s stored-state hashes"
-+            );
-+        }
-         drop(replacement);
- 
-         let summary_budget =
++check "succeeds when Microsoft sources are listed" "$(run_update "$SOURCES")" "0"
++check "removes only the Microsoft sources" "$(ls "$SOURCES")" "ubuntu.sources"
++check "removes them as root before the update" "$(calls)"     "sudo rm|sudo apt-get|apt-get update"
++check "succeeds when no Microsoft source is listed" "$(run_update "$SOURCES")" "0"
++check "keeps the other sources" "$(ls "$SOURCES")" "ubuntu.sources"
++check "succeeds when the sources directory is missing" "$(run_update "$TEST_TMP/none")" "0"
++check "still updates when the directory is missing" "$(calls)"     "sudo apt-get|apt-get update"
++check "reports a failed apt-get update" "$(APT_RC=100 run_update "$SOURCES")" "100"
++
++# ci.yml holds every required check that uses apt, and cross-compile.yml builds
++# the release binaries. The other two gate by hand: next-major-rehearsal.yml must
++# pass before a new major version (docs/RELEASING.md), and a red
++# playwright-shell.yml blocks a merge (.claude/rules/browser-assets.md).
++APT='^[^#]*apt(-get)?( +-[^ ]+)* +'
++for wf in ci.yml cross-compile.yml next-major-rehearsal.yml playwright-shell.yml; do
++    path="$REPO_ROOT/.github/workflows/$wf"
++    check "$wf has no bare apt-get update" \
++        "$(grep -nE "${APT}update" "$path" || true)" ""
++    # Without this the check above would pass on a file with no apt steps at all.
++    installs=$(grep -cE "${APT}install" "$path" || true)
++    updates=$(grep -cE '^[^#]*bash \.github/scripts/apt_update\.sh' "$path" || true)
++    check "$wf runs apt_update.sh for each of its installs" \
++        "$((installs > 0)) $updates" "1 $installs"
++done
++
++if [[ "$FAILURES" -gt 0 ]]; then
++    echo "$FAILURES check(s) failed" >&2
++    exit 1
++fi
++echo "All checks passed"
 ```
 
-**File**: `crates/core/src/lib.rs` (modified, +2/-2)
+---
+
+### Incident Patch 3: `86d7abd9` (2026-12-29)
+**Commit Message**: fix(installer): restart the user service install.sh stopped (#6993)
+
+**File**: `scripts/install.sh` (modified, +73/-2)
 ```diff
-@@ -330,8 +330,8 @@ pub mod dev_tool {
-         test::MemoryEventsGen, test::NetworkEventGenerator,
-     };
-     pub use contract::{
--        Executor, OperationMode, clear_crdt_contracts, is_crdt_contract, register_crdt_contract,
--        storages::Storage,
-+        Executor, OperationMode, clear_crdt_contracts, disable_stale_state_echo, is_crdt_contract,
-+        register_crdt_contract, storages::Storage,
-     };
-     pub use flatbuffers;
-     pub use message::Transaction;
+@@ -25,6 +25,7 @@
+ #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
+ #   FREENET_NO_SERVICE   - Set to 1 to install WITHOUT a service. The node
+ #                          will NOT auto-update until you set one up.
++#                          A service you already have is left in place.
+ #   FREENET_VERSION      - Specific version to install (default: latest)
+ #   FREENET_TELEMETRY_ENABLED - Set to true/false to skip the telemetry prompt
+ #
+@@ -955,8 +956,14 @@ resolve_service_action() {
+ # Loud warning printed whenever a node is left unsupervised. $2 = "warn-only"
+ # skips the `service install` commands, for callers where they cannot work.
+ # No command line carries a trailing `# ...` comment (see print_closing_hints).
++# If this run stopped a user service, the node need not end up unsupervised:
++# start that service again instead of warning.
+ warn_unsupervised() {
+     bin=$1
++    if [ "${user_service_stopped:-0}" = "1" ]; then
++        keep_existing_user_service
++        return 0
++    fi
+     echo ""
+     warn "Freenet is installed but NOT running under a service manager."
+     warn "An unsupervised node detects new releases, exits to update, and does"
+@@ -1692,6 +1699,48 @@ apply_linux_service_start() {
+     fi
+ }
+ 
++# Start the user service that main() stopped to replace the binary. Prints only
++# on failure; returns non-zero then.
++start_stopped_user_service() {
++    start_rc=0
++    systemctl --user start freenet || start_rc=$?
++    # Cleared only now, so that a signal which interrupts the start leaves the
++    # exit trap to do it, but a start that failed is not repeated.
++    user_service_stopped=0
++    if [ "$start_rc" -ne 0 ]; then
++        warn "The installer stopped your Freenet user service and could not start it again."
++        warn "Start it with: systemctl --user start freenet"
++    fi
++    return "$start_rc"
++}
++
++# Put back the user service this run stopped, when no other service took over.
++keep_existing_user_service() {
++    echo ""
++    info "Keeping your existing Freenet user service and starting it again..."
++    if start_stopped_user_service; then
++        print_service_running "user" "restart"
++    fi
++}
++
++# Cleanup for every way out of main(), run by its EXIT and signal traps. If the
++# script ends after stopping the user service and before starting it again, start
++# it here. The shell keeps the original exit status.
++main_exit_trap() {
++    # Closing a terminal sends HUP twice, and people press Ctrl-C twice. A
++    # second signal must not cut this short; systemctl inherits the setting.
++    trap '' HUP INT PIPE TERM
++    # Nor may a failure here skip the rest or replace the exit status.
++    set +e
++    rm -rf "$tmp_dir"
++    if [ "$user_service_stopped" = "1" ] && start_stopped_user_service; then
++        # Not print_service_running: the new binary may be what failed.
++        warn "This installer stops your Freenet user service while it replaces the"
++        warn "binary, and has now asked systemd to start it again. Check it with:"
++        warn "  systemctl --user status freenet"
++    fi
++}
++
+ # Main installation logic
+ main() {
+     info "Freenet Installer"
+@@ -1727,7 +1776,16 @@ main() {
+ 
+     # Create temp directory for download
+     tmp_dir=$(mktemp -d)
+-    trap 'rm -rf "$tmp_dir"' EXIT
++    # Set to 1 while a user service that this run stopped is still down.
++    user_service_stopped=0
++    trap main_exit_trap EXIT
++    # dash skips the EXIT trap when a signal kills it. Clean up here rather than
++    # only `exit`: a signal that lands as the EXIT trap begins would end that
++    # trap before it did anything.
++    trap 'main_exit_trap; exit 129' HUP
++    trap 'main_exit_trap; exit 130' INT
++    trap 'main_exit_trap; exit 141' PIPE
++    trap 'main_exit_trap; exit 143' TERM
+ 
+     # Download and authenticate checksum manifest before trusting any binary
+     info "Downloading checksums..."
+@@ -1841,6 +1899,9 @@ main() {
+         if pgrep -x freenet >/dev/null 2>&1; then
+             warn "Freenet is currently running. Stopping service..."
+             if has_cmd systemctl && systemctl --user is-active freenet >/dev/null 2>&1; then
++                # Set before the stop, so an interrupted stop is undone too.
++                user_service_stopped=1
++                user_service_was_active=1
+                 systemctl --user stop freenet
+             elif has_cmd launchctl; then
+                 launchctl stop org.freenet.node 2>/dev/null || true
+@@ -1942,7 +2003,7 @@ main() {
+         warn_no_systemd "$install_dir/freenet" "$(detect_init_system "")"
+         loop_hint_shown=1
+     elif [ "${FREENET_NO_SERVICE:-0}" = "1" ]; then
+-        info "FREENET_NO_SERVICE is set: installing without a service."
++        info "FREENET_NO_SERVICE is set: not setting up a service."
+         warn_unsupervised "$install_dir/freenet"
+     else
+         echo ""
+@@ -1970,6 +2031,16 @@ main() {
+             warn_unsupervised "$install_dir/freenet"
+         else
+      
+```
+
+**File**: `scripts/test-install-sh.sh` (modified, +232/-0)
+```diff
+@@ -2559,6 +2559,238 @@ else
+     esac
+ fi
+ 
++# ── main(): a user service the installer stopped is started again ──
++# main() stops an active systemd user service before replacing the binary. Every
++# way out of the script after that must start it again, not just setup_service.
++# Drives the real main() with the network, tar and systemctl stubbed.
++#   $1: stubs evaluated before main (shell code)
++#   $2: "active" or "inactive", the user service's state before the run
++#   $3: FREENET_NO_SERVICE value, $4: stdin (the answer to the service prompt)
++# Leaves the output in $svc_out, the exit status in $svc_rc, and the
++# state-changing systemctl calls, comma-separated, in $svc_calls.
++run_main_service() {
++    svc_dir="$MAINSVC_TMP/run"
++    rm -rf "$svc_dir"
++    mkdir -p "$svc_dir/home" "$svc_dir/inst"
++    printf '#!/bin/sh\necho "Freenet 0.2.176"\n' > "$svc_dir/inst/freenet"
++    chmod +x "$svc_dir/inst/freenet"
++    printf '%s\n' "$2" > "$svc_dir/state"
++    : > "$svc_dir/calls"
++    # shellcheck disable=SC2016  # the script is for the inner shell
++    svc_out=$(printf '%s\n' "$4" | FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" \
++        HOME="$svc_dir/home" FREENET_INSTALL_DIR="$svc_dir/inst" \
++        FREENET_VERSION=0.2.177 FREENET_NO_SERVICE="$3" SVC_DIR="$svc_dir" $MAINSVC_SHELL -c '
++        . "$INSTALL"
++        detect_os() { echo linux; }
++        download() { echo x > "$2"; }
++        try_download() { echo x > "$2"; }
++        verify_manifest_signature() { :; }
++        verify_checksum() { :; }
++        get_expected_checksum() { echo abc; }
++        restore_install_context() { :; }
++        configure_telemetry() { :; }
++        systemd_running() { return 0; }
++        pgrep() { return 0; }
++        tar() {
++            for b in freenet fdev; do
++                printf "#!/bin/sh\necho \"Freenet 0.2.177\"\n" > "$tmp_dir/$b"
++            done
++        }
++        systemctl() {
++            case "$*" in
++                "--user is-active"*) [ "$(cat "$SVC_DIR/state")" = active ] ;;
++                "--user stop freenet")
++                    echo stop >> "$SVC_DIR/calls"; echo inactive > "$SVC_DIR/state" ;;
++                "--user start freenet")
++                    echo start >> "$SVC_DIR/calls"; echo active > "$SVC_DIR/state" ;;
++                is-active*) return 3 ;;
++                *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
++            esac
++        }
++        eval "$1"
++        main
++    ' _ "$1" 2>&1)
++    svc_rc=$?
++    svc_calls=$(paste -sd, "$svc_dir/calls")
++}
++MAINSVC_TMP=$(mktemp -d)
++MAINSVC_SHELL="sh" # may hold an argument, so it is expanded unquoted
++# A start that fails, as when the user manager cannot start the unit.
++# shellcheck disable=SC2016
++START_FAILS='systemctl() {
++    case "$*" in
++        "--user is-active"*) [ "$(cat "$SVC_DIR/state")" = active ] ;;
++        "--user stop freenet") echo stop >> "$SVC_DIR/calls"; echo inactive > "$SVC_DIR/state" ;;
++        "--user start freenet") echo start >> "$SVC_DIR/calls"; return 1 ;;
++        *) return 3 ;;
++    esac
++}'
++
++for how in FREENET_NO_SERVICE=1 "answer n"; do
++    if [ "$how" = "answer n" ]; then no_service=0; else no_service=1; fi
++
++    run_main_service '' active "$no_service" n
++    check_eq "main ($how): an active user service is stopped, then started again" "stop,start rc=0" "$svc_calls rc=$svc_rc"
++    case "$svc_out" in
++        *"NOT running under a service manager"*|*"To run Freenet manually"*)
++            fail "main ($how): does not call the restarted service unsupervised" "got: $svc_out" ;;
++        *"Service restarted!"*"Freenet service started."*)
++            pass "main ($how): reports that the existing service was restarted" ;;
++        *) fail "main ($how): reports that the existing service was restarted" "got: $svc_out" ;;
++    esac
++
++    # One failed start: say how to start it, claim nothing, and do not fail the
++    # install or try again from the exit trap.
++    run_main_service "$START_FAILS" active "$no_service" n
++    check_eq "main ($how): a failed restart does not fail the install" "stop,start rc=0" "$svc_calls rc=$svc_rc"
++    case "$svc_out" in
++        *"Service restarted!"*|*"Freenet service started."*)
++            fail "main ($how): a failed restart is not reported as success" "got: $svc_out" ;;
++        *"systemctl --user start freenet"*) pass "main ($how): a failed restart prints the start command" ;;
++        *) fail "main ($how): a failed restart prints the start command" "got: $svc_out" ;;
++    esac
++
++    # Nothing was running as a user service: start nothing, keep the warning.
++    run_main_service '' inactive "$no_service" n
++    check_eq "main ($how): a service that was not active is not started" " rc=0" "$svc_calls rc=$svc_rc"
++    case "$svc_out" in
++        *"NOT running under a service manager"*) pass "main ($how): still warns when there is no active service" ;;
++        *) fail "main ($how): still warns when there is no active service" "got: $svc_out" ;;
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6984** (2026-12-28): ci: give Windows Service Unit a warm Rust cache (@sanity)
-- **PR #6982** (2026-12-28): ci: run the shell Playwright suite on PRs only (@sanity)
-- **PR #6981** (2026-12-28): ci: skip queue Unit & Integration when the PR passed on the same tree (@sanity)
-- **PR #6980** (2026-12-28): ci: stop Windows Check saving a cache no other PR can read (@sanity)
-- **PR #6979** (2026-12-28): ci: run NAT Validation on the free runner for PRs (@sanity)
-- **PR #6978** (2026-12-28): fix(broadcast): keep a peer queued when a newer update's event was lost (@sanity)
+- **PR #6993** (2026-12-29): fix(installer): restart the user service install.sh stopped (@sanity)
+- **PR #6992** (2026-12-29): docs: name all four release-published workflows in the fallback (@sanity)
+- **PR #6991** (2026-12-29): fix: keep the PowerShell window open when install.ps1 fails (@sanity)
+- **PR #6990** (2026-12-29): fix(server): keep custom-domain links while the node reconnects (@sanity)
+- **PR #6989** (2026-12-29): docs(transport): say QUIC defaults to prefer on Windows too (@sanity)
+- **PR #6988** (2026-12-29): fix(server): reuse the open tab for custom-domain notification clicks (@sanity)
 
 ---
 
@@ -2387,38 +2470,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run the shell Playwright suite on PRs only
+## X. keep the PowerShell window open when install.ps1 fails
 
 **RULE**:
-When implementing operations in `.claude/rules/browser-assets.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/testing.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebdcced6`: ci: run the shell Playwright suite on PRs only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a2fe7d8`: keep the PowerShell window open when install.ps1 fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/browser-assets.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/testing.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-and runs in `.github/workflows/playwright-shell.yml`, on PRs only, path-filtered
-to `crates/core/src/server/**` and the few other paths listed there.
-can. Tracked in #5275. Until that is fixed, treat a red or unfinished
-Playwright run as blocking by hand even though CI will not enforce it: the suite
-does not run again on main after the merge.
+  CI will reject fix: PRs that don't add at least one new #[test] function, or an
+  assertion in a shell (*_test.sh), JavaScript or PowerShell (scripts/test-*.ps1) test.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-and runs in `.github/workflows/playwright-shell.yml`, path-filtered to
-`crates/core/src/server/**`.
-can. Tracked in #5275. Until that is fixed, treat a red Playwright run as
-blocking by hand even though CI will not enforce it.
+  CI will reject fix: PRs that don't add at least one new #[test] function.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebdcced6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a2fe7d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

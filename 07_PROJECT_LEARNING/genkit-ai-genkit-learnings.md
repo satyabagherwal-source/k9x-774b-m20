@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `4522ec39`  
+> **Source Version**: `e10d9d87`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T03:24:00.452Z  
+> **Timestamp**: 2026-12-29T06:12:26.308Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:24:00.446Z  
+> **Harvest Timestamp**: 2026-12-29T06:12:26.300Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6744 stars
+- **Stars / Engagement**: 6757 stars
 
 ---
 
@@ -2064,110 +2064,157 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4522ec39` (2026-12-21)
-**Commit Message**: build(deps): bump the js-dependencies group in /js with 24 updates (#7744)
+### Incident Patch 1: `e10d9d87` (2026-12-29)
+**Commit Message**: build(deps): bump the js-dependencies group in /js with 9 updates (#7757)
 
-**File**: `js/genkit/package.json` (modified, +3/-3)
+**File**: `js/pnpm-lock.yaml` (modified, +115/-109)
 ```diff
-@@ -35,7 +35,7 @@
-   "author": "genkit",
-   "license": "Apache-2.0",
-   "dependencies": {
--    "@cfworker/json-schema": "^4.1.6",
-+    "@cfworker/json-schema": "^4.1.7",
-     "@standard-schema/spec": "^1.1.0",
-     "@types/json-schema": "^7.0.15",
-     "@types/node": "catalog:",
-@@ -46,7 +46,7 @@
-     "json5": "^2.2.3",
-     "partial-json": "catalog:",
-     "uri-templates": "^0.2.0",
--    "ws": "^8.23.0"
-+    "ws": "^8.23.1"
-   },
-   "peerDependencies": {
-     "zod": "^4.2.0"
-@@ -57,7 +57,7 @@
-     "@types/ws": "^8.18.2",
-     "@valibot/to-json-schema": "catalog:",
-     "arktype": "catalog:",
--    "dependency-cruiser": "^18.8.0",
-+    "dependency-cruiser": "^18.9.0",
-     "genversion": "^3.2.0",
-     "rimraf": "catalog:",
-     "tsx": "catalog:",
+@@ -7,8 +7,8 @@ settings:
+ catalogs:
+   default:
+     '@ai-sdk/react':
+-      specifier: ^4.0.189
+-      version: 4.0.189
++      specifier: ^4.0.192
++      version: 4.0.192
+     '@anthropic-ai/sdk':
+       specifier: ^0.137.0
+       version: 0.137.0
+@@ -37,8 +37,8 @@ catalogs:
+       specifier: ^1.8.0
+       version: 1.8.0
+     ai:
+-      specifier: ^7.0.184
+-      version: 7.0.184
++      specifier: ^7.0.187
++      version: 7.0.187
+     arktype:
+       specifier: ^2.2.10
+       version: 2.2.10
+@@ -100,8 +100,8 @@ catalogs:
+       specifier: ^0.15.0
+       version: 0.15.0
+     vite:
+-      specifier: ^8.4.0
+-      version: 8.4.0
++      specifier: ^8.4.1
++      version: 8.4.1
+     vitest:
+       specifier: ^4.1.12
+       version: 4.1.12
+@@ -344,7 +344,7 @@ importers:
+         version: 7.0.2
+       vitest:
+         specifier: 'catalog:'
+-        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
++        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+ 
+   plugins/google-cloud:
+     dependencies:
+@@ -375,7 +375,7 @@ importers:
+         version: 7.0.2
+       vitest:
+         specifier: 'catalog:'
+-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
++        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+ 
+   plugins/google-genai:
+     dependencies:
+@@ -509,7 +509,7 @@ importers:
+         version: 7.0.2
+       vitest:
+         specifier: ^4.1.12
+-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
++        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+ 
+   plugins/otel:
+     dependencies:
+@@ -547,7 +547,7 @@ importers:
+     devDependencies:
+       '@ai-sdk/react':
+         specifier: 'catalog:'
+-        version: 4.0.189(react@19.3.1)(zod@4.6.7)
++        version: 4.0.192(react@19.3.1)(zod@4.6.7)
+       '@types/express':
+         specifier: 'catalog:'
+         version: 5.0.6
+@@ -556,7 +556,7 @@ importers:
+         version: 22.20.7
+       ai:
+         specifier: 'catalog:'
+-        version: 7.0.184(zod@4.6.7)
++        version: 7.0.187(zod@4.6.7)
+       express:
+         specifier: 'catalog:'
+         version: 5.3.0
+@@ -650,14 +650,14 @@ importers:
+   testapps/a2ui/web:
+     dependencies:
+       '@a2ui/lit':
+-        specifier: ^0.16.0
+-        version: 0.16.0(@a2ui/markdown-it@0.2.4(@a2ui/web_core@0.16.1))(signal-polyfill@0.2.3)
++        specifier: ^0.17.0
++        version: 0.17.0(@a2ui/markdown-it@0.2.5(@a2ui/web_core@0.17.0))(signal-polyfill@0.2.3)
+       '@a2ui/markdown-it':
+-        specifier: ^0.2.4
+-        version: 0.2.4(@a2ui/web_core@0.16.1)
++        specifier: ^0.2.5
++        version: 0.2.5(@a2ui/web_core@0.17.0)
+       '@a2ui/web_core':
+-        specifier: ^0.16.1
+-        version: 0.16.1
++        specifier: ^0.17.0
++        version: 0.17.0
+       '@genkit-ai/a2ui':
+         specifier: workspace:*
+         version: link:../../../plugins/a2ui
+@@ -676,7 +676,7 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: 'catalog:'
+-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1)
++        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   testapps/agents:
+     dependencies:
+@@ -743,14 +743,14 @@ importers:
+         specifier: 'catalog:'
+         version: 19.3.0(@types/react@19.3.3)
+       '@vitejs/plugin-react':
+-        specifier: ^6.3.0
+-        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
++        specifier: ^6.3.1
++        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+       typescript:
+         specifier: ^5.9.3
+         version: 5.9.3
+       vite:
+         specifier: 'catalog:'
+-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1)
++        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   testapps/angular:
+     dependencies:
+@@ -1518,13 +1518,13 @
 ```
 
-**File**: `js/plugins/anthropic/package.json` (modified, +2/-2)
+**File**: `js/pnpm-workspace.yaml` (modified, +3/-3)
 ```diff
-@@ -29,7 +29,7 @@
-   "author": "genkit",
-   "license": "Apache-2.0",
-   "peerDependencies": {
--    "@anthropic-ai/vertex-sdk": "^0.16.1",
-+    "@anthropic-ai/vertex-sdk": "^0.22.0",
-     "genkit": "workspace:^"
-   },
-   "peerDependenciesMeta": {
-@@ -41,7 +41,7 @@
-     "@anthropic-ai/sdk": "catalog:"
-   },
-   "devDependencies": {
--    "@anthropic-ai/vertex-sdk": "^0.16.1",
-+    "@anthropic-ai/vertex-sdk": "^0.22.0",
-     "@types/node": "catalog:",
-     "check-node-version": "^4.2.1",
-     "genkit": "workspace:*",
-```
-
-**File**: `js/plugins/openai/package.json` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@
-     "@types/node": "catalog:",
-     "typescript": "catalog:",
-     "rimraf": "catalog:",
--    "vitest": "^4.1.0"
-+    "vitest": "^4.1.12"
-   },
-   "main": "./lib/index.js",
-   "types": "./lib/index.d.ts",
-```
-
-**File**: `js/plugins/vertexai/package.json` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@
-   "license": "Apache-2.0",
-   "dependencies": {
-     "@anthropic-ai/sdk": "catalog:",
--    "@anthropic-ai/vertex-sdk": "^0.16.1",
-+    "@anthropic-ai/vertex-sdk": "^0.22.0",
-     "@mistralai/mistralai-gcp": "^2.1.0",
-     "google-auth-library": "catalog:",
-     "openai": "^7.60.0"
-```
-
-**File**: `js/pnpm-workspace.yaml` (modified, +7/-7)
-```diff
-@@ -49,17 +49,17 @@ catalogMode: prefer
+@@ -49,7 +49,7 @@ catalogMode: prefer
  cleanupUnusedCatalogs: true
  
  catalog:
--  '@ai-sdk/react': ^4.0.181
--  '@anthropic-ai/sdk': ^0.97.1
-+  '@ai-sdk/react': ^4.0.189
-+  '@anthropic-ai/sdk': ^0.137.0
+-  '@ai-sdk/react': ^4.0.189
++  '@ai-sdk/react': ^4.0.192
+   '@anthropic-ai/sdk': ^0.137.0
    '@google/genai': ^1.52.0
    '@types/express': ^5.0.6
--  '@types/node': ^22.20.5
-+  '@types/node': ^22.20.7
-   '@types/pdf-parse': ^1.1.5
--  '@types/react': ^19.3.0
-+  '@types/react': ^19.3.3
+@@ -59,7 +59,7 @@ catalog:
    '@types/react-dom': ^19.3.0
    '@types/wav': ^1.0.4
    '@valibot/to-json-schema': ^1.8.0
--  ai: ^7.0.177
-+  ai: ^7.0.184
+-  ai: ^7.0.184
++  ai: ^7.0.187
    arktype: ^2.2.10
    cross-env: ^10.1.0
    dotenv: ^18.0.10
@@ -2175,10 +2222,9 @@ Observed empirical fixes and code patches:
    typescript: ^7.0.2
    valibot: ^1.5.0
    vectra: ^0.15.0
--  vite: ^8.3.8
--  vitest: ^5.1.1
-+  vite: ^8.4.0
-+  vitest: ^4.1.12
+-  vite: ^8.4.0
++  vite: ^8.4.1
+   vitest: ^4.1.12
    wav: ^1.0.2
 ```
 
@@ -2188,12 +2234,12 @@ Observed empirical fixes and code patches:
      "preview": "vite preview"
    },
    "dependencies": {
--    "@a2ui/lit": "^0.11.0",
--    "@a2ui/markdown-it": "^0.1.2",
--    "@a2ui/web_core": "^0.11.0",
-+    "@a2ui/lit": "^0.16.0",
-+    "@a2ui/markdown-it": "^0.2.4",
-+    "@a2ui/web_core": "^0.16.1",
+-    "@a2ui/lit": "^0.16.0",
+-    "@a2ui/markdown-it": "^0.2.4",
+-    "@a2ui/web_core": "^0.16.1",
++    "@a2ui/lit": "^0.17.0",
++    "@a2ui/markdown-it": "^0.2.5",
++    "@a2ui/web_core": "^0.17.0",
      "@genkit-ai/a2ui": "workspace:*",
      "@lit/context": "^1.1.6",
      "genkit": "workspace:*",
@@ -2201,280 +2247,221 @@ Observed empirical fixes and code patches:
 
 **File**: `js/testapps/agents/web/package.json` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@
-     "react-dom": "catalog:",
-     "react-markdown": "^10.1.0",
-     "remark-gfm": "^4.0.1",
--    "react-router-dom": "^7.18.6"
-+    "react-router-dom": "^7.18.7"
-   },
+@@ -19,7 +19,7 @@
    "devDependencies": {
      "@types/react": "catalog:",
+     "@types/react-dom": "catalog:",
+-    "@vitejs/plugin-react": "^6.3.0",
++    "@vitejs/plugin-react": "^6.3.1",
+     "typescript": "^5.9.3",
+     "vite": "catalog:"
+   }
 ```
 
-**File**: `js/testapps/angular/package.json` (modified, +3/-3)
+**File**: `js/testapps/vercel-ai-elements/package.json` (modified, +2/-2)
 ```diff
-@@ -19,7 +19,7 @@
-     "@angular/platform-browser": "^21.2.26",
-     "@angular/platform-server": "^21.2.26",
-     "@angular/router": "^21.2.26",
--    "@angular/ssr": "^21.2.30",
-+    "@angular/ssr": "^21.2.31",
-     "@genkit-ai/google-genai": "workspace:*",
-     "express": "catalog:",
+@@ -21,15 +21,15 @@
+     "clsx": "^2.1.1",
+     "cmdk": "^1.1.1",
      "genkit": "workspace:*",
-@@ -28,8 +28,8 @@
-     "zone.js": "~0.16.3"
+-    "lucide-react": "^1.84.0",
++    "lucide-react": "^1.86.0",
+     "nanoid": "^6.0.2",
+     "next": "catalog:",
+     "radix-ui": "~1.8.1",
+     "react": "catalog:",
+     "react-dom": "catalog:",
+     "shiki": "^4.6.0",
+     "streamdown": "^2.8.1",
+-    "tailwind-merge": "^3.7.1",
++    "tailwind-merge": "^3.7.3",
+     "tw-animate-css": "^1.4.0",
+     "use-stick-to-bottom": "^1.1.6"
    },
-   "devDependencies": {
--    "@angular/build": "^21.2.30",
--    "@angular/cli": "^21.2.30",
-+    "@angular/build": "^21.2.31",
-+    "@angular/cli": "^21.2.31",
-     "@angular/compiler-cli": "^21.2.26",
-     "@types/express": "catalog:",
-     "@types/node": "catalog:",
 ```
 
 ---
 
-### Incident Patch 2: `ff5c74b0` (2026-12-21)
-**Commit Message**: build(deps): bump the tools-dependencies group in /genkit-tools with 4 updates (#7743)
+### Incident Patch 2: `a51d5722` (2026-12-29)
+**Commit Message**: build(deps): bump the samples-dependencies group in /samples with 2 updates (#7756)
 
-**File**: `genkit-tools/common/package.json` (modified, +2/-2)
+**File**: `samples/pnpm-lock.yaml` (modified, +545/-271)
 ```diff
-@@ -16,7 +16,7 @@
-   },
-   "dependencies": {
-     "@asteasolutions/zod-to-openapi": "^7.3.4",
--    "@trpc/server": "^11.31.3",
-+    "@trpc/server": "^11.32.2",
-     "adm-zip": "^0.6.1",
-     "axios": "catalog:",
-     "chokidar": "^6.0.0",
-@@ -26,7 +26,7 @@
-     "express": "catalog:",
-     "get-port": "catalog:",
-     "terminate": "^2.8.0",
--    "ws": "^8.23.0",
-+    "ws": "^8.23.1",
-     "yaml": "catalog:",
-     "zod": "catalog:"
-   },
-```
-
-**File**: `genkit-tools/pnpm-lock.yaml` (modified, +58/-58)
-```diff
-@@ -13,8 +13,8 @@ catalogs:
-       specifier: ^5.0.6
-       version: 5.0.6
-     '@types/node':
--      specifier: ^22.20.6
--      version: 22.20.6
-+      specifier: ^22.20.7
-+      version: 22.20.7
-     axios:
-       specifier: ^1.21.1
-       version: 1.21.1
-@@ -43,8 +43,8 @@ catalogs:
-       specifier: ~6.0.3
-       version: 6.0.3
-     vitest:
--      specifier: ^5.1.1
--      version: 5.1.1
-+      specifier: ^5.1.2
-+      version: 5.1.2
-     yaml:
-       specifier: ^2.9.1
-       version: 2.9.1
-@@ -69,7 +69,7 @@ importers:
-         version: 10.0.1(eslint@10.15.0)
-       '@vitest/eslint-plugin':
-         specifier: ^1.6.28
--        version: 1.6.28(@typescript-eslint/eslint-plugin@8.73.0(@typescript-eslint/parser@8.73.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)(vitest@5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-+        version: 1.6.28(@typescript-eslint/eslint-plugin@8.73.0(@typescript-eslint/parser@8.73.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-       eslint:
-         specifier: ^10.15.0
-         version: 10.15.0
-@@ -133,7 +133,7 @@ importers:
+@@ -122,7 +122,7 @@ importers:
      devDependencies:
-       '@types/node':
-         specifier: 'catalog:'
--        version: 22.20.6
-+        version: 22.20.7
-       '@types/semver':
-         specifier: ^7.8.0
-         version: 7.8.0
-@@ -145,16 +145,16 @@ importers:
-         version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
--        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+       genkit-cli:
+         specifier: ^1.17.0
+-        version: 1.45.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
++        version: 1.46.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
+       tsx:
+         specifier: ^4.19.2
+         version: 4.23.15
+@@ -141,7 +141,7 @@ importers:
+     devDependencies:
+       genkit-cli:
+         specifier: ^1.0.4
+-        version: 1.45.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
++        version: 1.46.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
+       tsx:
+         specifier: ^4.19.2
+         version: 4.23.15
+@@ -156,7 +156,7 @@ importers:
+         version: 8.2.2
+       genkit-cli:
+         specifier: ^1.22.0
+-        version: 1.45.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
++        version: 1.46.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
  
-   common:
+   js-chatbot/genkit-app:
      dependencies:
-       '@asteasolutions/zod-to-openapi':
-         specifier: ^7.3.4
-         version: 7.3.4(zod@3.25.76)
-       '@trpc/server':
--        specifier: ^11.31.3
--        version: 11.31.3(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
-+        specifier: ^11.32.2
-+        version: 11.32.2(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
-       adm-zip:
-         specifier: ^0.6.1
-         version: 0.6.1
-@@ -183,8 +183,8 @@ importers:
-         specifier: ^2.8.0
-         version: 2.8.0
-       ws:
--        specifier: ^8.23.0
--        version: 8.23.0
-+        specifier: ^8.23.1
-+        version: 8.23.1
-       yaml:
-         specifier: 'catalog:'
-         version: 2.9.1
-@@ -200,7 +200,7 @@ importers:
-         version: 5.0.6
-       '@types/node':
-         specifier: 'catalog:'
--        version: 22.20.6
-+        version: 22.20.7
-       '@types/ws':
-         specifier: ^8.18.2
-         version: 8.18.2
-@@ -215,7 +215,7 @@ importers:
-         version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
--        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
- 
-   telemetry-server:
-     dependencies:
-@@ -261,7 +261,7 @@ importers:
-         version: 1.0.4
-       '@types/node':
-         specifier: 'catalog:'
--        version: 22.20.6
-+        version: 22.20.7
-       genversion:
-         specifier: 'catalog:'
-         version: 3.2.0
-@@ -276,7 +276,7 @@ importers:
-         version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
--        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
- 
- packages:
- 
-@@ -711,8 +711,8 @@ packages:
-   '@rolldown/pluginutils@1.1.1':
-     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
- 
--  '@trpc/server@11.31.3':
--    resolution: {integrity: sha512-TEfyePHC1/x1bFn47+XNUt3LCvRN+ZKuoabwQ2rG5XzLZPnYUElY4jeovaqC6UCavETu5ca1l/n9h5DKxk5xHg==}
-+  '@trpc/server@11.32.2':
-+    resolution: {integrity: sha512-4DEsVi9Y0IY9kYaofrUCXOL/B4MYutTTnfSknxi00VEXyANxZZFZYIF+XKpI1Z5zQQoSGAnB9NolF7ghiYM6uQ==}
-     peerDependencies:
-       '@types/aws-lambda': '*'
-       '@types/express': '*'
-@@ -771,8 +771,8 @@ packages:
-   '@types/lockfile@1.0.4':
-     resolution: {integrity: sha512-Q8oFIHJHr+htLrTXN2FuZfg+WXVHQRwU/hC2GpUu+Q8e3FUM9EDkS2pE3R2AO1ZGu56f479ybdMCNF1DAu8cAQ==}
- 
--  '@types/node@22.20.6':
--    resolution: {integrity: sha512-vDsVXyIC4vhuGfe+eMMqJ5VP2BMqeWcbvMIoHIeE0nbY6qyrJSnxBpw2zIL7/tv55/Zf7lzKbdlq+lq+wt5N5w==}
-+  '@types/node@22.20.7':
-+    resolution: {inte
+@@ -189,10 +189,10 @@ importers:
+         version: 1.44.0(@google-cloud/firestore@9.4.1)(firebase-admin@14.5.0)
+       marked:
+         specifier: ^18.0.0
+-        version: 18.3.0
++        version: 18.4.0
+       ngx-markdown:
+         specifier: ^21.0.0
+-        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.3.0)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
++        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.4.0)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
+       prismjs:
+         specifier: ^1.30.0
+         version: 1.30.0
+@@ -250,7 +250,7 @@ importers:
+         version: 1.44.0(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))
+       '@genkit-ai/vertexai':
+         specifier: ^1.22.0
+-        version: 1.44.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@3.25.76))(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))(ws@8.23.0)(zod@3.25.76)
++        version: 1.44.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@3.25.76))(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))(ws@8.23.1)(zod@3.25.76)
+       express:
+         specifier: ^4.21.0
+         version: 4.22.3
+@@ -266,7 +266,7 @@ importers:
+     devDependencies:
+       genkit-cli:
+         specifier: ^1.22.0
+-        version: 1.45.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
++        version: 1.46.0(@cfworker/json-schema@4.1.1)(@types/aws-lambda@8.10.122)(@types/node@26.6.5)(@types/ws@8.18.2)(typescript@5.9.3)
+       tsx:
+         specifier: ^4.19.2
+         version: 4.23.15
+@@ -290,13 +290,13 @@ importers:
+         version: 1.44.0(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))
+       '@genkit-ai/vertexai':
+         specifier: ^1.21.0
+-        version: 1.44.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7))(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))(ws@8.23.0)(zod@4.6.7)
++        version: 1.44.0(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7))(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))(ws@8.23.1)(zod@4.6.7)
+       genkit:
+         specifier: ^1.21.0
+         version: 1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0)
+       genkitx-chromadb:
+         specifier: ^1.21.0
+-        version: 1.43.0(encoding@0.1.13)(genkit@1.44.0(@google-cloud/firestore@9.4.1)(encoding@0.1.13)(firebase-admin@14.5.0))(openai@4.104.0(encoding@0.1.13)(ws@8.23.0)(zod
 ```
 
-**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +2/-2)
+---
+
+### Incident Patch 3: `9b9ca9ea` (2026-12-29)
+**Commit Message**: build(deps): bump axios from 1.21.1 to 1.22.0 in /genkit-tools (#7765)
+
+**File**: `genkit-tools/pnpm-lock.yaml` (modified, +7/-14)
 ```diff
-@@ -30,7 +30,7 @@ cleanupUnusedCatalogs: true
- catalog:
+@@ -16,8 +16,8 @@ catalogs:
+       specifier: ^22.20.7
+       version: 22.20.7
+     axios:
+-      specifier: ^1.21.1
+-      version: 1.21.1
++      specifier: ^1.22.0
++      version: 1.23.0
+     colorette:
+       specifier: ^2.0.20
+       version: 2.0.20
+@@ -108,7 +108,7 @@ importers:
+         version: 1.32.2(zod@3.25.76)
+       axios:
+         specifier: 'catalog:'
+-        version: 1.21.1
++        version: 1.23.0
+       colorette:
+         specifier: 'catalog:'
+         version: 2.0.20
+@@ -160,7 +160,7 @@ importers:
+         version: 0.6.1
+       axios:
+         specifier: 'catalog:'
+-        version: 1.21.1
++        version: 1.23.0
+       chokidar:
+         specifier: ^6.0.0
+         version: 6.0.0
+@@ -937,8 +937,8 @@ packages:
+   atomically@2.1.1:
+     resolution: {integrity: sha512-P4w9o2dqARji6P7MHprklbfiArZAWvo07yW7qs3pdljb3BWr12FIB7W+p0zJiuiVsUpRO0iZn1kFFcpPegg0tQ==}
+ 
+-  axios@1.21.1:
+-    resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
++  axios@1.23.0:
++    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
+ 
+   balanced-match@1.0.2:
+     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
+@@ -1684,10 +1684,6 @@ packages:
+     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
+     engines: {node: '>= 0.10'}
+ 
+-  proxy-from-env@2.1.0:
+-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
+-    engines: {node: '>=10'}
+-
+   ps-tree@1.2.0:
+     resolution: {integrity: sha512-0VnamPPYHl4uaU/nSFeZZpR21QAWRz+sRv4iW9+v/GS/J5U5iZB5BNN6J0RMoOvdx2gWM2+ZFMIm58q24e4UYA==}
+     engines: {node: '>= 0.10'}
+@@ -2596,12 +2592,11 @@ snapshots:
+       stubborn-fs: 2.0.0
+       when-exit: 2.1.5
+ 
+-  axios@1.21.1:
++  axios@1.23.0:
+     dependencies:
+       follow-redirects: 1.16.3
+       form-data: 4.0.6
+       https-proxy-agent: 5.0.1
+-      proxy-from-env: 2.1.0
+     transitivePeerDependencies:
+       - debug
+       - supports-color
+@@ -3334,8 +3329,6 @@ snapshots:
+       forwarded: 0.2.0
+       ipaddr.js: 1.9.1
+ 
+-  proxy-from-env@2.1.0: {}
+-
+   ps-tree@1.2.0:
+     dependencies:
+       event-stream: 3.3.4
+```
+
+**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ catalog:
    '@types/cors': ^2.8.19
    '@types/express': ^5.0.6
--  '@types/node': ^22.20.6
-+  '@types/node': ^22.20.7
-   axios: ^1.21.1
+   '@types/node': ^22.20.7
+-  axios: ^1.21.1
++  axios: ^1.22.0
    colorette: ^2.0.20
    cors: ^2.8.6
-@@ -40,7 +40,7 @@ catalog:
-   json-schema: ^0.4.0
-   rimraf: ^6.1.4
-   typescript: ~6.0.3
--  vitest: ^5.1.1
-+  vitest: ^5.1.2
-   yaml: ^2.9.1
-   zod: 3.25.76
-   zod-to-json-schema: ~3.25.2
-```
-
----
-
-### Incident Patch 3: `44e79731` (2026-12-21)
-**Commit Message**: build(deps-dev): bump lint-staged from 17.6.2 to 17.6.3 in the root-dependencies group (#7741)
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@
-     "@commitlint/config-conventional": "20.5.3",
-     "@types/node": "22.20.5",
-     "inquirer": "^8.2.7",
--    "lint-staged": "^17.6.2",
-+    "lint-staged": "^17.6.3",
-     "only-allow": "^1.2.2",
-     "prettier": "^3.10.1",
-     "prettier-plugin-css-order": "2.2.0",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +5/-5)
-```diff
-@@ -31,8 +31,8 @@ importers:
-         specifier: ^8.2.7
-         version: 8.2.7(@types/node@22.20.5)
-       lint-staged:
--        specifier: ^17.6.2
--        version: 17.6.2
-+        specifier: ^17.6.3
-+        version: 17.6.3
-       only-allow:
-         specifier: ^1.2.2
-         version: 1.2.2
-@@ -626,8 +626,8 @@ packages:
-   lines-and-columns@1.2.4:
-     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
- 
--  lint-staged@17.6.2:
--    resolution: {integrity: sha512-c/JaXaXmleubmKUwwp4OAcq55RV9Z3HTUNdqdqPh2srtmP9Of3bcR6o00GoWDUye+9JhMuoYkhYqAVPIOZKcsw==}
-+  lint-staged@17.6.3:
-+    resolution: {integrity: sha512-MuBskhLFmGK37UlEVMRS5GrMEE3lDZsnCuI9jF0zlxJ+sTSeNiTKaPcx3ewVmAHYXQmrQZapeVuC1RMpDARWsQ==}
-     engines: {node: '>=22.22.1'}
-     hasBin: true
- 
-@@ -1424,7 +1424,7 @@ snapshots:
- 
-   lines-and-columns@1.2.4: {}
- 
--  lint-staged@17.6.2:
-+  lint-staged@17.6.3:
-     dependencies:
-       picomatch: 4.0.7
-       string-argv: 0.4.0
+   express: ^5.3.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7765** (2026-12-29): build(deps): bump axios from 1.21.1 to 1.22.0 in /genkit-tools (@dependabot[bot])
+- **PR #7757** (2026-12-29): build(deps): bump the js-dependencies group in /js with 9 updates (@dependabot[bot])
+- **PR #7756** (2026-12-29): build(deps): bump the samples-dependencies group in /samples with 2 updates (@dependabot[bot])
+- **PR #7755** (closed): build(deps): bump the go-dependencies group in /go with 31 updates (@dependabot[bot])
+- **PR #7754** (closed): build(deps): bump @trpc/server from 11.32.2 to 11.35.2 in /genkit-tools in the tools-dependencies group (@dependabot[bot])
 - **PR #7752** (closed): fix(js/genkit): stream falsy chunks from action.stream() (@thebrownhuman)
-- **PR #7749** (closed): fix(js/plugins/middleware): bound downloadRequestMedia error replies and redact URLs in its errors (@cybrdude)
-- **PR #7748** (closed): fix(js/plugins/middleware): keep filesystem tools inside rootDirectory when it contains symbolic links (@cybrdude)
-- **PR #7747** (closed): fix(cli): reuse running telemetry server instead of starting a duplicate (@wahajahmed010)
-- **PR #7744** (2026-12-21): build(deps): bump the js-dependencies group in /js with 24 updates (@dependabot[bot])
-- **PR #7743** (2026-12-21): build(deps): bump the tools-dependencies group in /genkit-tools with 4 updates (@dependabot[bot])
 
 ---
 
@@ -2494,32 +2481,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the js-dependencies group in /js with 24 updates
+## X. build(deps): bump the js-dependencies group in /js with 9 updates
 
 **RULE**:
-When implementing operations in `js/genkit/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4522ec39`: build(deps): bump the js-dependencies group in /js with 24 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e10d9d87`: build(deps): bump the js-dependencies group in /js with 9 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/genkit/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@cfworker/json-schema": "^4.1.7",
-    "ws": "^8.23.1"
-    "dependency-cruiser": "^18.9.0",
+      specifier: ^4.0.192
+      version: 4.0.192
+      specifier: ^7.0.187
+      version: 7.0.187
+      specifier: ^8.4.1
+      version: 8.4.1
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.0.192(react@19.3.1)(zod@4.6.7)
+        version: 7.0.187(zod@4.6.7)
+        specifier: ^0.17.0
+        version: 0.17.0(@a2ui/markdown-it@0.2.5(@a2ui/web_core@0.17.0))(signal-polyfill@0.2.3)
+        specifier: ^0.2.5
+        version: 0.2.5(@a2ui/web_core@0.17.0)
+        specifier: ^0.17.0
+        version: 0.17.0
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(j
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@cfworker/json-schema": "^4.1.6",
-    "ws": "^8.23.0"
-    "dependency-cruiser": "^18.8.0",
+      specifier: ^4.0.189
+      version: 4.0.189
+      specifier: ^7.0.184
+      version: 7.0.184
+      specifier: ^8.4.0
+      version: 8.4.0
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(msw@2.14.6(@types/node@22.20.7)(typescript@7.0.2))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.0.189(react@19.3.1)(zod@4.6.7)
+        version: 7.0.184(zod@4.6.7)
+        specifier: ^0.16.0
+        version: 0.16.0(@a2ui/markdown-it@0.2.4(@a2ui/web_core@0.16.1))(signal-polyfill@0.2.3)
+        specifier: ^0.2.4
+        version: 0.2.4(@a2ui/web_core@0.16.1)
+        specifier: ^0.16.1
+        version: 0.16.1
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(j
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4522ec39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e10d9d87` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "actix/actix-web",
   "source_url": "https://github.com/actix/actix-web",
-  "source_version": "f5e1c513",
+  "source_version": "4c006288",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T04:37:33.928Z",
+  "timestamp": "2026-12-29T06:12:15.829Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actix-actix-web",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `f5e1c513`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T04:37:33.928Z`  
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `4c006288`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T06:12:15.829Z`  
 > **Learning ID**: `learn-github-actix-actix-web`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix/actix-web:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T04:37:31.725Z  
+> **Harvest Timestamp**: 2026-12-29T06:12:13.295Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -426,6 +426,9 @@ where
 
 use std::{borrow::Cow, fmt, str::FromStr};
 
+mod split_value;
+
+pub use self::split_value::split_value;
 use super::HeaderValue;
 use crate::{error::ParseError, header::HTTP_VALUE};
 
@@ -592,30 +595,36 @@ where
     Ok(result)
 }
 
-/// Yields trimmed, nonempty elements from one comma-separated field line.
+/// Splits a comma-separated header field value into trimmed, nonempty elements.
 ///
-/// Commas inside quoted strings do not split elements. The returned slices preserve quotes and
-/// backslash escapes.
-pub(crate) fn list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
-    let mut quoted = false;
-    let mut escaped = false;
-
-    value
-        .split(move |&byte| {
-            if escaped {
-                escaped = false;
-                return false;
-            }
-
-            match byte {
-                b'\\' if quoted => escaped = true,
-                b'"' => quoted = !quoted,
-                b',' if !quoted => return true,
-                _ => {}
-            }
-
-            false
-        })
+/// This is equivalent to calling [`header::split_value(value, ",")`](fn@split_value), trimming
+/// ASCII whitespace from both ends of each slice, and skipping empty elements.
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header;
+///
+/// let mut encodings = header::list_elements(b" gzip, , br ");
+///
+/// assert_eq!(encodings.next().unwrap(), b"gzip");
+/// assert_eq!(encodings.next().unwrap(), b"br");
+/// assert_eq!(encodings.next(), None);
+/// ```
+///
+/// ```
+/// use actix_http::header::{self, HeaderValue};
+///
+/// let value = HeaderValue::from_static(r#"private="Foo, Bar", no-cache"#);
+/// let mut directives = header::list_elements(value.as_bytes());
+///
+/// assert_eq!(directives.next().unwrap(), br#"private="Foo, Bar""#);
+/// assert_eq!(directives.next().unwrap(), b"no-cache");
+/// assert_eq!(directives.next(), None);
+/// ```
+#[inline]
+pub fn list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
+    split_value(value, ",")
         .map(|item| item.trim_ascii())
         .filter(|item| !item.is_empty())
 }
@@ -723,23 +732,140 @@ mod tests {
             (r#"a"b\"#, r#""a\"b\\""#),
         ] {
             assert_eq!(display_parameter_value(value).to_string(), encoded);
-            assert_eq!(parse_parameter_value(encoded).as_deref(), Some(value));
+            assert_eq!(parse_parameter_value(encoded).
+```
+
+### Core Architecture Module: `actix-http/src/header/utils/split_value.rs`
+```
+/// Splits a header field value at delimiter bytes outside [quoted strings].
+///
+/// Each byte in `delimiters` matches independently. Use ASCII delimiters to keep UTF-8 characters
+/// intact. A double quote (`"`) never acts as a delimiter, even if `delimiters` includes it.
+///
+/// A backslash escapes the next byte only inside quotes. An unclosed quote keeps the rest of the
+/// value in the same slice.
+///
+/// The iterator preserves whitespace, quotes, backslash escapes, and empty elements. Use
+/// [`parse_parameter_value()`](super::parse_parameter_value) to validate and decode a
+/// parameter value.
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header;
+///
+/// let value = br#"ext="a;b,c";proto=https, for=192.0.2.1"#;
+/// let mut parts = header::split_value(value, ";,");
+///
+/// assert_eq!(parts.next().unwrap(), br#"ext="a;b,c""#);
+/// assert_eq!(parts.next().unwrap(), b"proto=https");
+/// assert_eq!(parts.next().unwrap(), b" for=192.0.2.1");
+/// assert_eq!(parts.next(), None);
+/// ```
+///
+/// [quoted strings]: https://www.rfc-editor.org/info/rfc9110#section-5.6.4
+#[doc(
+    alias = "split_outside_quotes",
+    alias = "split_quoted",
+    alias = "quoted-string"
+)]
+#[inline]
+pub fn split_value(value: &[u8], delimiters: impl AsRef<[u8]>) -> impl Iterator<Item = &[u8]> {
+    let mut quoted = false;
+    let mut escaped = false;
+
+    value.split(move |&byte| {
+        if escaped {
+            escaped = false;
+            return false;
         }
 
-        assert!(matches!(
-            parse_parameter_value("token"),
-            Some(Cow::Borrowed("token"))
-        ));
-        assert_eq!(parse_parameter_value(r#""a\b""#).as_deref(), Some("ab"));
+        match byte {
+            b'\\' if quoted => escaped = true,
+            b'"' => quoted = !quoted,
+            _ if !quoted => return delimiters.as_ref().contains(&byte),
+            _ => {}
+        }
+
+        false
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::split_value;
+
+    #[test]
+    fn split_value_preserves_escapes_and_empty_elements() {
+        let mut parts = split_value(br#";a="x\";y,z\\";, b,"#, ";,");
+
+        assert_eq!(parts.next().unwrap(), b"");
+        assert_eq!(parts.next().unwrap(), br#"a="x\";y,z\\""#);
+        assert_eq!(parts.next().unwrap(), b"");
+        assert_eq!(parts.next().unwrap(), b" b");
+        assert_eq!(parts.next().unwrap(), b"");
+        assert_eq!(parts.next(), None);
     }
 
     #[test]
-    fn invalid_parameter_value() {
-        for value in [
-            "",
-            " token",
-            "café",
-            r
+    fn split_value_empty_input_and_delimiters() {
+        let mut parts = split_value(b"", ",");
+        assert_eq!(parts.next().unwrap(), b"");
+        assert_eq!(parts.next(), None);
+
+        let mut parts = split_value(b"a,b", "");
+        assert_eq!(parts.next().unwrap(), b"a,b");
+        assert_eq!(parts.next(), None);
+    }
+
+    #[test]
+    fn split_value_matches_individual_bytes() {
+        // The UTF-8 encodings of è and é share the first byte (0xC3).
+        let mut parts = split_value("è".as_bytes(), "é");
+
+        assert_eq!(parts.next().unwrap(), b"");
+        assert_eq!(parts.next().unwrap(), b"\xa8");
+        assert_eq!(parts.next(), None);
+    }
+
+    #[test]
+    fn split_value_backslash_as_delimiter() {
+        let mut parts = split_value(br#"a\"b\"c"\d"#, "\\");
+
+        assert_eq!(parts.next().unwrap(), b"a");
+        assert_eq!(parts.next().unwrap(), br#""b\"c""#);
+        assert_eq!(parts.next().unwrap(), b"d");
+        assert_eq!(parts.next(), None);
+    }
+
+    #[test]
+    fn split_value_unquoted_backslash_does_not_escape_delimiter() {
+        let mut parts = split_value(br"a\,b", ",,");
+
+        assert_eq!(parts.next().unwrap(), br"a\");
+        assert_eq!(parts.next().unwrap(), b"b");
+        assert_eq!(parts.next(), None);
+    }
+
+    #[test]
+    fn split_value_ignores_double_quote_as_delimiter() {
+        let mut parts = split_value(br#"a"b,c"d,e"#, "\",");
+
+        assert_eq!(parts.next().unwrap(), br#"a"b,c"d"#);
+        assert_eq!(parts.next().unwrap(), b"e");
+        assert_eq!(parts.next(), None);
+    }
+
+    #[test]
+    fn split_value_unclosed_quote() {
+        let mut parts = split_value(b"a|b=\"\xff|c|d\\", "|");
+
+        assert_eq!(parts.next().unwrap(), b"a");
+        assert_eq!(parts.next().unwrap(), b"b=\"\xff|c|d\\");
+        assert_eq!(parts.next(), None);
+    }
+}
+
 ```
 
 ### Core Architecture Module: `actix-web/examples/worker-cpu-pin.rs`
@@ -1298,348 +1424,19 @@ impl ResponseError for UriSegmentError {
 
 ```
 
-### Core Architecture Module: `actix-files/src/files.rs`
-```
-use std::{
-    borrow::Cow,
-    cell::RefCell,
-    ffi::{OsStr, OsString},
-    fmt, io,
-    path::{Path, PathBuf},
-    rc::Rc,
-};
-
-use actix_service::{boxed, IntoServiceFactory, ServiceFactory, ServiceFactoryExt};
-use actix_web::{
-    dev::{
-        AppService, HttpServiceFactory, RequestHead, ResourceDef, ServiceRequest, ServiceResponse,
-    },
-    error::Error,
-    guard::Guard,
-    http::header::DispositionType,
-    HttpRequest,
-};
-use futures_core::future::LocalBoxFuture;
-
-use crate::{
-    directory_listing, named,
-    service::{FilesService, FilesServiceInner},
-    Directory, DirectoryRenderer, HiddenFilesPolicy, HttpNewService, MimeOverride, PathFilter,
-};
-
-/// Static files handling service.
-///
-/// `Files` service must be registered with `App::service()` method.
-///
-/// # Examples
-/// ```
-/// use actix_web::App;
-/// use actix_files::Files;
-///
-/// let app = App::new()
-///     .service(Files::new("/static", "."));
-/// ```
-pub struct Files {
-    mount_path: String,
-    directories: Vec<PathBuf>,
-    index: Option<String>,
-    show_index: bool,
-    redirect_to_slash: bool,
-    with_permanent_redirect: bool,
-    default: Rc<RefCell<Option<Rc<HttpNewService>>>>,
-    renderer: Rc<DirectoryRenderer>,
-    mime_override: Option<Rc<MimeOverride>>,
-    path_filter: Option<Rc<PathFilter>>,
-    file_flags: named::Flags,
-    use_guards: Option<Rc<dyn Guard>>,
-    guards: Vec<Rc<dyn Guard>>,
-    follow_symlinks: bool,
-    hidden_files: HiddenFilesPolicy,
-    try_compressed: bool,
-    read_mode_threshold: u64,
-}
-
-impl fmt::Debug for Files {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Files")
-    }
-}
-
-impl Clone for Files {
-    fn clone(&self) -> Self {
-        Self {
-            directories: self.directories.clone(),
-            index: self.index.clone(),
-            show_index: self.show_index,
-            redirect_to_slash: self.redirect_to_slash,
-            with_permanent_redirect: self.with_permanent_redirect,
-            default: self.default.clone(),
-            renderer: self.renderer.clone(),
-            file_flags: self.file_flags,
-            mount_path: self.mount_path.clone(),
-            mime_override: self.mime_override.clone(),
-            path_filter: self.path_filter.clone(),
-            use_guards: self.use_guards.clone(),
-            guards: self.guards.clone(),
-            follow_symlinks: self.follow_symlinks,
-            hidden_files: self.hidden_files,
-            try_compressed: self.try_compressed,
-            read_mode_threshold: self.read_mode_threshold,
-        }
-    }
-}
-
-/// File serving root directories for [`Files`].
-///
-/// This type is used by [`Files::new`] to accept either one root directory or an ordered
-/// collection of root directories.
-#[derive(Debug)]
-pub struct FilesDirs(Vec<PathBuf>);
-
-impl From<&Path> for FilesDirs {
-    fn from(dir: &Path) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<&PathBuf> for FilesDirs {
-    fn from(dir: &PathBuf) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<PathBuf> for FilesDirs {
-    fn from(dir: PathBuf) -> Self {
-        Self(vec![dir])
-    }
-}
-
-impl From<&str> for FilesDirs {
-    fn from(dir: &str) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<&String> for FilesDirs {
-    fn from(dir: &String) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<String> for FilesDirs {
-    fn from(dir: String) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<&OsStr> for FilesDirs {
-    fn from(dir: &OsStr) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<OsString> for FilesDirs {
-    fn from(dir: OsString) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<&OsString> for FilesDirs {
-    fn from(dir: &OsString) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<Box<Path>> for FilesDirs {
-    fn from(dir: Box<Path>) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl From<Cow<'_, Path>> for FilesDirs {
-    fn from(dir: Cow<'_, Path>) -> Self {
-        Self(vec![dir.into()])
-    }
-}
-
-impl<P, const N: usize> From<[P; N]> for FilesDirs
-where
-    P: Into<PathBuf>,
-{
-    fn from(dirs: [P; N]) -> Self {
-        Self(dirs.into_iter().map(Into::into).collect())
-    }
-}
-
-impl<P, const N: usize> From<&[P; N]> for FilesDirs
-where
-    P: Clone + Into<PathBuf>,
-{
-    fn from(dirs: &[P; N]) -> Self {
-        Self(dirs.iter().cloned().map(Into::into).collect())
-    }
-}
-
-impl<P> From<&[P]> for FilesDirs
-where
-    P: Clone + Into<PathBuf>,
-{
-    fn from(dirs: &[P]) -> Self {
-        Self(dirs.iter().cloned().map(Into::into).collect())
-    }
-}
-
-impl<P> From<Vec<P>> for FilesDirs
-where
-    P: Into<PathBuf>,
-{
-    fn from(dirs: Vec<P>) -> Self {
-        Self(dirs.into_iter().map(Into::into).collect())
-    }
-}
-
-impl Files {
-    /// Create new `Files` instance for a specified base directory.
-    ///
-    /// # Argument Order
-    /// The first argument (`mount_path`) is the root URL at which the static files are served.
-    /// For example, `/assets` will serve files at `example.com/assets/...`.
-    ///
-    /// The second argument (`serve_from`) is the location on disk that files are served from. This
-    /// can be a single path or an ordered collection of paths. Relative paths are resolved from the
-    /// current working directory.
-    ///
-    /// When multiple directories are provided, they are checked in order. The first directory that
-    /// can serve the requested path is used.
-    ///
-    /// Directory listings are generated from the first matching directory and are not merged across
-    /// roots. When [`Files::index_file()`] is configured, later roots are searched if an earlier
-    /// matching directory does not contain the index file.
-    ///
-    /// Empty root collections never match files; requests fall through to the default handler, or
-    /// return `404 Not Found` if none is configured.
-    ///
-    /// # Implementation Notes
-    /// If the mount path is set as the root path `/`, services registered after this one will
-    /// be inaccessible. Register more specific handlers and services first.
-    ///
-    /// If a non-empty path cannot be canonicalized at startup, `Files` logs an error and keeps
-    /// the original path. This allows the directory to be created after startup.
-    ///
-    /// `Files` utilizes the existing Tokio thread-pool for blocking filesystem operations.
-    /// The number of running threads is adjusted over time as needed, up to a maximum of 512 times
-    /// the number of server [workers](actix_web::HttpServer::workers), by default.
-    ///
-    /// # Panics
-    /// Panics if `serve_from` is an empty path or contains an empty path.
-    /// Use `"."` to serve the current working directory.
-    pub fn new<T: Into<FilesDirs>>(mount_path: &str, serve_from: T) -> Files {
-        fn canonicalized(FilesDirs(roots): FilesDirs) -> Vec<PathBuf> {
-            roots
-                .into_iter()
-                .map(|orig_dir| {
-                    assert!(
-                        !orig_dir.as_os_str().is_empty(),
-                        "Files::new received an empty path in `serve_from`. \
-                         Use \".\" only if you intend to serve the current working directory."
-                    );
-
-                    orig_dir.canonicalize().unwrap_or_else(|_| {
-                        log::error!("Specified path is not a directory: {:?}", orig_dir);
-
-                        // The directory may be created after startup.
-                        orig_dir
-                    })
-                })
-                .collect()
-        }
-
-        Files {
-            mount_path: mount_path.trim_end_matches('/').to_owned(),
-            directories: canonicalized(serve_from.into()),
-            index: None,
-            show_index: false,
-            redirect_to_slash: false,
-            with_permanent_redirect: false,
-            default: Rc::new(RefCell::new(None)),
-            renderer: Rc::new(directory_listing),
-            mime_override: None,
-            path_filter: None,
-            file_flags: named::Flags::default(),
-            use_guards: None,
-            guards: Vec::new(),
-            follow_symlinks: true,
-            hidden_files: HiddenFilesPolicy::default(),
-            try_compressed: false,
-            read_mode_threshold: 0,
-        }
-    }
-
-    /// Show files listing for directories.
-    ///
-    /// By default show files listing is disabled.
-    ///
-    /// When used with [`Files::index_file()`], files listing is shown as a fallback
-    /// when the index file is not found.
-    pub fn show_files_listing(mut self) -> Self {
-        self.show_index = true;
-        self
-    }
-
-    /// Redirects to a slash-ended path when browsing a directory.
-    ///
-    /// By default never redirect.
-    ///
-    /// When multiple root directories are configured, a matching directory in an earlier root can
-    /// trigger a redirect before later roots are checked for a file at the same path.
-    pub fn redirect_to_slash_directory(mut self) -> Self {
-        self.redirect_to_slash = true;
-        self
-    }
-
-    /// Redirect with permanent redirect status code (308).
-    ///
-    /// By default redirect with temporary redirect status code (307).
-    pub fn with_permanent_redirect(mut self) -> Self {
-        self.with_permanent_redirect = true;
-        self
-    }
-
-    /// Set custom directory renderer.
-    pub fn files_listing_renderer<F>(mut self, f: F) -> Self
-    where
-        for<'r, 's> F:
-            Fn(&'r Directory, &'s HttpRequest) -> Result<ServiceResponse, io::Error> + 'static,
-    {
-        self.renderer = Rc::new(move |dir, req, _| f(dir, req));
-        self
-    }
-
-    /// Specifies MIME override callback.
-    pub fn mime_override<F>(mut self, f: F) -> Self
-    where
-        F: Fn(&mime::Name<'_>) -> DispositionType + 'static,
-    {
-        self.mime_override = Some(Rc::new(f));
-        self
-    }
-
-    /// Sets whether to follow symbolic links.
-    ///
-    /// When disabled, a symbolic link in any path component below
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4736** (2026-12-24): **fix(actix-web): reject host delimiters in HttpRequest::full_url()**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `HttpRequest::full_url()` builds a URL from the scheme, host, and request target. A delimiter in the host can change how the URL parser reads the request target. For example, with a host of `example.com#`, the parser treats `/api?id=4` as a fragment. The returned URL has path `/` and no query.  Reject `/`, `?`, `#`, and `@` in the host before parsing the URL. This makes `full_url()` panic for these malformed hosts, consistent with its existing behavior for other unparseable hosts. The regression test covers `Host`, `X-Forwarded-Host`, and `Forwarded`.  Thanks to @xd009642 for finding and reporting this bug.  ## Tests  - `cargo test --locked -p actix-web --lib -- request::tests:: info::tests::` - `cargo test --locked -p actix-web --doc request::HttpRequest::full_url`
+- **Issue #4743** (2026-12-28): **fix(web): parse quoted Forwarded values correctly**
+  *Symptoms*: ## PR Type  Bug Fix / Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `ConnectionInfo` now parses quoted `Forwarded` values without treating delimiters inside quoted strings as parameter separators. It also decodes escaped characters in quoted values and preserves unquoted addresses and hosts with ports.  `actix-http` now provides the public `header::split_value()` and `header::list_elements()` functions for splitting header field values while respecting quoted strings.
 
-- **Issue #4733** (2026-12-24): **fix(actix-web): split UTF-16 request bodies on complete newlines in Readlines**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `web::Readlines` split each line at the first `0x0A` byte before decoding it. In UTF-16LE, that left half of the newline in the next line. In UTF-16BE, the same byte can occur inside another character. Both cases could produce decoding errors or garbled text.  Check for a complete, aligned newline in the declared byte order, including when the two bytes arrive in separate payload chunks. Other encodings keep the existing byte search.  The regression tests cover both byte orders, a newline split across chunks, and a byte limit that falls inside a newline. All 10 tests passed with `cargo test --locked -p actix-web --lib readlines`.  Thanks to @xd009642 for finding and reporting this bug.
+- **Issue #4742** (2026-12-28): **docs(actix-web): document request URL security**
+  *Symptoms*: ## PR Type  Documentation  ## PR Checklist  - [ ] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add security guidance to `ConnectionInfo::host()` and `HttpRequest::full_url()`. The docs explain that host, scheme, and reconstructed URLs can contain client-controlled input, recommend validating allowed values and configuring reverse proxies to handle forwarded headers, and describe the panic risk in `full_url()`. Runtime behavior is unchanged.  Models: gpt-6.3-astra; harness: Codex.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/a95636f9690dc5a04eeb5d667f587bd7a6f0eb23">a95636f</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/document-security-advisory">t3/document-security...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/13c1035297e7201f3927f26cfd7dca2f9ae2590f">13c1035</a></th> <th scope="col">+/-</th> </tr> <tr> <td>90%</td> <td>90%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/a95636f9690dc5a04eeb5d667f587bd7a6f0eb23">a95636f</a></th> <th scope="col"><span id="cc-bra
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1656,164 +1453,83 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `652b3a25` (2026-12-24)
-**Commit Message**: fix(actix-http): release WebSocket dispatcher slots when service futures panic (#4729)
+### Incident Patch 1: `9cb1aa0d` (2026-12-28)
+**Commit Message**: docs(actix-web): document request URL security (#4742)
 
-Notify the dispatcher when a service task ends without a reply. Otherwise each panic leaks an in-flight slot until the connection stops accepting frames.
-
-Reported-by: @xd009642
-
-**File**: `actix-http/CHANGES.md` (modified, +1/-0)
+**File**: `actix-web/src/info.rs` (modified, +9/-0)
 ```diff
-@@ -2,6 +2,7 @@
- 
- ## Unreleased
- 
-+- Fix `ws::Dispatcher` stalling after repeated service future panics on one connection.
- - Fix `ws::Dispatcher` dropping replies to accepted frames when the peer closes its write side.
- - Preserve bytes after an HTTP/1 upgrade request when an earlier response is still pending.
- - Prevent `BoxBody` from panicking when a streaming body returns more than one error.
+@@ -189,6 +189,15 @@ impl ConnectionInfo {
+     /// - `Host` header
+     /// - request target / URI
+     /// - configured server hostname
++    ///
++    /// # Security
++    ///
++    /// Treat the host as untrusted input. Clients can set it through the request headers or URI.
++    /// Before you use the host to make security decisions or generate URLs, check that the entire
++    /// value, including any port, matches an entry in your list of allowed hosts.
++    ///
++    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
++    /// any client-supplied `Forwarded` and `X-Forwarded-Host` headers.
+     #[inline]
+     pub fn host(&self) -> &str {
+         &self.host
 ```
 
-**File**: `actix-http/src/ws/dispatcher.rs` (modified, +69/-6)
+**File**: `actix-web/src/request.rs` (modified, +21/-4)
 ```diff
-@@ -85,7 +85,7 @@ mod inner {
-     use crate::{body::BoxBody, Response};
- 
-     /// Limit active service calls and queued replies per connection.
--    const MAX_IN_FLIGHT: usize = 16;
-+    pub(super) const MAX_IN_FLIGHT: usize = 16;
- 
-     /// Framed transport errors
-     pub enum DispatcherError<E, U, I>
-@@ -166,10 +166,34 @@ mod inner {
-         /// Message item.
-         Item(T),
- 
-+        /// The service task ended without a reply.
-+        Cancelled,
-+
-         /// Signal from service to flush all messages and stop processing.
-         Close,
+@@ -105,14 +105,31 @@ impl HttpRequest {
+         &self.head().uri
      }
  
-+    struct ServiceCall<I, E> {
-+        tx: mpsc::Sender<Result<Message<I>, E>>,
-+        completed: bool,
-+    }
-+
-+    impl<I, E> ServiceCall<I, E> {
-+        fn complete(mut self, result: Result<I, E>) {
-+            self.completed = true;
-+            let _ = self.tx.send(result.map(Message::Item));
-+        }
-+    }
-+
-+    impl<I, E> Drop for ServiceCall<I, E> {
-+        fn drop(&mut self) {
-+            // Wake the dispatcher to release the slot if the service future panics or is dropped.
-+            if !self.completed {
-+                let _ = self.tx.send(Ok(Message::Cancelled));
-+            }
-+        }
-+    }
-+
-     pin_project! {
-         /// A future that reads frames from a [`Framed`] object and passes them to a [`Service`].
-         pub struct Dispatcher<S, T, U, I>
-@@ -339,12 +363,15 @@ mod inner {
-                             }
-                         };
- 
--                        let tx = this.tx.clone();
--                        *this.in_flight += 1;
-                         let fut = this.service.call(item);
-+                        let call = ServiceCall {
-+                            tx: this.tx.clone(),
-+                            completed: false,
-+                        };
-+
-+                        *this.in_flight += 1;
-                         spawn_local(async move {
--                            let item = fut.await;
--                            let _ = tx.send(item.map(Message::Item));
-+                            call.complete(fut.await);
-                         });
-                     }
-                     Poll::Pending => return false,
-@@ -385,6 +412,9 @@ mod inner {
- 
-                             *this.in_flight -= 1;
-                         }
-+                        Poll::Ready(Some(Ok(Message::Cancelled))) => {
-+                            *this.in_flight -= 1;
-+                        }
-                         Poll::Ready(Some(Ok(Message::Close))) => {
-                             *this.state = State::FlushAndStop;
-                             return true;
-@@ -495,12 +525,45 @@ mod tests {
-         time::Duration,
-     };
- 
-+    use actix_codec::Framed;
-     use actix_service::fn_service;
-     use bytes::Bytes;
-+    use futures_util::{SinkExt as _, StreamExt as _};
-     use tokio::io::{duplex, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, ReadBuf};
-     use tokio_util::future::FutureExt as _;
- 
--    use crate::ws::{Dispatcher, Message};
-+    use super::inner::MAX_IN_FLIGHT;
-+    use crate::ws::{Codec, Dispatcher, Frame, Message};
-+
-+    #[tokio::test(flavor = "local", start_paused = true)]
-+    async fn dispatcher_resumes_reading_after_service_panics() {
-+        let (server, client) = duplex(1024);
-+        let mut client = Framed::new(client, Codec::new().client_mode());
-+        let service = fn_service(|frame| async move {
-+            let Frame::Ping(payload) = frame else {
-+                panic!("expected a ping");
-+            };
-+
-+            assert!(!payload.is_empty(), "intentional service panic");
-+            Ok::<_, io::Error>(Message::Pong(payload))
-+        });
-+
-+        tokio::task::spawn_local(Dispatcher::new(server, service));
-+
-+        for _ in 0..MAX_IN_FLIGHT {
-+            client.send(Message::Ping(Bytes::new())).await.unwrap();
-+        }
-+
-+        client.send(Message::Ping("hello".into())).await.unwrap();
-+
-+        let reply = client
-+            .next()
-+            .timeout(Duration::from_secs(1))
-+            .await
-+            .expect("dispatcher stopped reading after service panics");
-+
-+        assert!(matches!(reply, Some(Ok(Frame::Pong(payload))) if payload == "hello"));
-+    }
- 
-     #[tokio::test(flavor = "local", start_paused = true)]
-     async fn dispatcher_writes_replies_before_finishing_on_eof() {
+-    /// Returns request's original full URL.
++    /// Reconstructs the full request URL on a best-effort basis.
+     ///
+-    /// Reconstructed URL is best-effort, using [`connection_info`](HttpRequest::connection_info())
+-    /// to get forwarded scheme & host.
++    /// Uses [`connection_info()`](Self::connection_info) to determine the scheme and host.
++    ///
++    /// # Security
++    ///
++    /// Treat the reconstructed URL as untrusted input. Clients can supply the scheme and host in
++    /// request headers or the request URI. Even if the host is allowed, a malformed scheme can
++    /// change the parsed host or path. Invalid input can also cause this method to panic.
++    ///
++    /// Check [`ConnectionInfo::scheme()`] and [`ConnectionInfo::host()`] against allowed values
++    /// before calling this method. Checking the scheme and host of the returned URL cannot tell
++    /// you whether its path matches the request path.
++    ///
++    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
++    /// any client-supplied `Forwarded`, `X-Forwarded-Proto`, and `X-Forwarded-Host` headers.
++    /// `Forwarded` takes precedence over the `X-Forwarded-*` headers.
++    ///
++    /// Use [`path()`](Self::path) to read the request path. Use a configured base URL to build
++    /// absolute links such as password reset links.
+     ///
+     /// # Panics
+     ///
+-    /// Panics if the host contains `/`, `?`, `#`, or `@`, or if the reconstructed URL cannot be parsed.
++    /// Panics if the host contains `/`, `?`, `#`, or `@`, or if the reconstructed URL cannot be
++    /// parsed.
+     ///
+     /// # Examples
+     ///
 ```
 
 ---
 
-### Incident Patch 2: `d51165b6` (2026-12-24)
-**Commit Message**: build(deps): bump taiki-e/cache-cargo-install-action from 3.0.8 to 3.0.9 (#4672)
+### Incident Patch 2: `495a789f` (2026-12-28)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.91.1 to 2.91.5 (#4678)
 
-Bumps [taiki-e/cache-cargo-install-action](https://github.com/taiki-e/cache-cargo-install-action) from 3.0.8 to 3.0.9.
-- [Release notes](https://github.com/taiki-e/cache-cargo-install-action/releases)
-- [Changelog](https://github.com/taiki-e/cache-cargo-install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.8...v3.0.9)
+Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.91.1 to 2.91.5.
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/v2.91.1...v2.91.5)
 
 ---
 updated-dependencies:
-- dependency-name: taiki-e/cache-cargo-install-action
-  dependency-version: 3.0.9
+- dependency-name: taiki-e/install-action
+  dependency-version: 2.91.5
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1821,152 +1537,347 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/actions.lock` (modified, +4/-4)
+**File**: `.github/workflows/actions.lock` (modified, +10/-10)
 ```diff
-@@ -39,7 +39,7 @@ workflows:
+@@ -9,28 +9,28 @@ workflows:
+         - 'actions/download-artifact@v8.0.2'
+         - 'actions/upload-artifact@v7.0.2'
+         - 'codspeedhq/action@v5.8.3'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci-post-merge.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/coverage.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
+         - 'actions/upload-code-coverage@v1.4.4'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/fuzz.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/labeler.yml':
+         - 'actions/labeler@v7.0.0'
+@@ -40,7 +40,7 @@ workflows:
          - 'embarkstudios/cargo-deny-action@v2.1.5'
          - 'giraffate/clippy-action@v1.0.1'
--        - 'taiki-e/cache-cargo-install-action@v3.0.8'
-+        - 'taiki-e/cache-cargo-install-action@v3.0.9'
-         - 'taiki-e/install-action@v2.91.1'
+         - 'taiki-e/cache-cargo-install-action@v3.0.9'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
          - 'useblacksmith/checkout@v1.8.3'
          - 'zizmorcore/zizmor-action@v0.9.2'
-@@ -168,9 +168,9 @@ dependencies:
-         commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
-         owner_id: 580492
-         repo_id: 298565987
--    'taiki-e/cache-cargo-install-action@v3.0.8':
--        ref: 'v3.0.8'
--        commit: 'sha1-9ee83daaa7b96a6fab930949ecf1122bba04a389'
-+    'taiki-e/cache-cargo-install-action@v3.0.9':
-+        ref: 'v3.0.9'
-+        commit: 'sha1-ff732f58f8cb7e73ed886cac63425e7da167a519'
+     '.github/workflows/release.yml':
+@@ -51,7 +51,7 @@ workflows:
+         - 'release-plz/action@v0.5.149'
+     '.github/workflows/semver-checks.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
+-        - 'taiki-e/install-action@v2.91.1'
++        - 'taiki-e/install-action@v2.91.5'
+         - 'useblacksmith/checkout@v1.8.3'
+ dependencies:
+     'actions-rust-lang/setup-rust-toolchain@v2.0.2':
+@@ -180,9 +180,9 @@ dependencies:
+         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
          owner_id: 43724913
-         repo_id: 588643148
-         uses:
+         repo_id: 442947557
+-    'taiki-e/install-action@v2.91.1':
+-        ref: 'v2.91.1'
+-        commit: 'sha1-062d82859d20a0f57c83c675991076a8024f2d02'
++    'taiki-e/install-action@v2.91.5':
++        ref: 'v2.91.5'
++        commit: 'sha1-8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112'
+         owner_id: 43724913
+         repo_id: 442947557
+     'useblacksmith/checkout@v1.8.3':
+```
+
+**File**: `.github/workflows/bench.yml` (modified, +2/-2)
+```diff
+@@ -75,7 +75,7 @@ jobs:
+           cache: true
+ 
+       - name: Install cargo-codspeed
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: cargo-codspeed
+ 
+@@ -117,7 +117,7 @@ jobs:
+           cache: false
+ 
+       - name: Install cargo-codspeed
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: cargo-codspeed
+ 
+```
+
+**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
+```diff
+@@ -57,7 +57,7 @@ jobs:
+           toolchain: ${{ matrix.version.version }}
+ 
+       - name: Install just, cargo-hack, cargo-nextest
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: just,cargo-hack,cargo-nextest
+ 
+@@ -94,7 +94,7 @@ jobs:
+           cache-key: feature-powerset-${{ matrix.partition }}
+ 
+       - name: Install just, cargo-hack
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: just,cargo-hack
+ 
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -63,7 +63,7 @@ jobs:
+           toolchain: ${{ env.TOOLCHAIN }}
+ 
+       - name: Install just, cargo-hack, cargo-nextest
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: just,cargo-hack,cargo-nextest
+ 
+@@ -135,7 +135,7 @@ jobs:
+           toolchain: nightly
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+           components: llvm-tools
+ 
+       - name: Install just, cargo-llvm-cov, cargo-nextest
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: just,cargo-llvm-cov,cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/fuzz.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           cache-workspaces: actix-http/fuzz
+ 
+       - name: Install cargo-fuzz
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
+           tool: cargo-fuzz
+ 
 ```
 
 **File**: `.github/workflows/lint.yml` (modified, +1/-1)
 ```diff
-@@ -148,7 +148,7 @@ jobs:
+@@ -143,7 +143,7 @@ jobs:
+           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
+         with:
            tool: just
  
-       - name: Install cargo-check-external-types
--        uses: taiki-e/cache-cargo-install-action@v3.0.8
-+        uses: taiki-e/cache-cargo-install-action@v3.0.9
+```
+
+**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           toolchain: stable
+ 
+       - name: Install cargo-semver-checks
+-        uses: taiki-e/install-action@v2.91.1
++        uses: taiki-e/install-action@v2.91.5
          with:
-           tool: cargo-check-external-types
+           tool: cargo-semver-checks
  
 ```
 
 ---
 
-### Incident Patch 3: `56f5397c` (2026-12-24)
-**Commit Message**: build(deps): bump rand from 0.10.4 to 0.10.5 (#4675)
+### Incident Patch 3: `4c006288` (2026-12-28)
+**Commit Message**: fix(web): support wildcard in AcceptEncoding::negotiate (#4586)
 
-Bumps [rand](https://github.com/rust-random/rand) from 0.10.4 to 0.10.5.
-- [Release notes](https://github.com/rust-random/rand/releases)
-- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-random/rand/compare/0.10.4...0.10.5)
+* fix(web): support wildcard in AcceptEncoding::negotiate
 
----
-updated-dependencies:
-- dependency-name: rand
-  dependency-version: 0.10.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+* refactor(web): keep tuple match in is_identity_acceptable
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+---------
 
-**File**: `Cargo.lock` (modified, +9/-9)
+Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
+
+**File**: `actix-web/CHANGES.md` (modified, +2/-0)
 ```diff
-@@ -93,7 +93,7 @@ dependencies = [
-  "openssl",
-  "percent-encoding",
-  "pin-project-lite",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rcgen",
-  "regex",
-  "rustls 0.23.46",
-@@ -171,7 +171,7 @@ dependencies = [
-  "memchr",
-  "mime",
-  "multer",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rustversion-msrv",
-  "serde",
-  "serde_json",
-@@ -366,7 +366,7 @@ dependencies = [
-  "once_cell",
-  "openssl",
-  "pin-project-lite",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rcgen",
-  "regex",
-  "regex-lite",
-@@ -610,7 +610,7 @@ dependencies = [
-  "openssl",
-  "percent-encoding",
-  "pin-project-lite",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rcgen",
-  "rustls 0.20.9",
-  "rustls 0.21.12",
-@@ -1579,7 +1579,7 @@ dependencies = [
-  "idna",
-  "ipnet",
-  "jni 0.22.4",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "thiserror 2.0.21",
-  "tinyvec",
-  "tokio",
-@@ -1599,7 +1599,7 @@ dependencies = [
-  "jni 0.22.4",
-  "once_cell",
-  "prefix-trie",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ring 0.17.14",
-  "thiserror 2.0.21",
-  "tinyvec",
-@@ -1624,7 +1624,7 @@ dependencies = [
-  "ndk-context",
-  "once_cell",
-  "parking_lot",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "resolv-conf",
-  "smallvec",
-  "system-configuration",
-@@ -2446,9 +2446,9 @@ dependencies = [
+@@ -2,6 +2,8 @@
  
- [[package]]
- name = "rand"
--version = "0.10.4"
-+version = "0.10.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
+ ## Unreleased
+ 
++- The `AcceptEncoding::negotiate()` method now evaluates wildcard `*` entries by quality against unlisted content encodings before falling back to `identity`, and honors explicit `identity` quality entries over `*`.
++
+ ## 4.25.1
+ 
+ - The `ConnectionInfo` struct now decodes escaped characters in quoted `Forwarded` values and no longer treats text inside them as separate parameters.
+```
+
+**File**: `actix-web/src/http/header/accept_encoding.rs` (modified, +50/-29)
+```diff
+@@ -111,38 +111,34 @@ impl AcceptEncoding {
+ 
+         let acceptable_items = self.ranked_items().collect::<Vec<_>>();
+ 
++        let identity = Encoding::identity();
+         let can_use_identity =
+-            supported.contains(&&Encoding::identity()) && is_identity_acceptable(&acceptable_items);
+-
+-        // Try named encodings in descending order of quality before using a fallback.
+-        let mut wildcard = false;
++            supported.contains(&&identity) && is_identity_acceptable(&acceptable_items);
+ 
+         for pref in acceptable_items {
+             if pref.quality == Quality::ZERO {
+-                // All remaining items also have q=0, so skip to the fallback checks.
++                // All remaining items also have q=0, so skip to the identity fallback.
+                 break;
+             }
+ 
+             match pref.item {
+                 Preference::Specific(enc) if supported.contains(&&enc) => return Some(enc),
+-                Preference::Any => wildcard = true,
+-                _ => {}
+-            }
+-        }
+ 
+-        if can_use_identity {
+-            return Some(Encoding::identity());
+-        }
++                // RFC 9110 §12.5.3: "*" matches any available content-coding not explicitly listed
++                // in the field; "identity" means no encoding and is handled by the fallback check.
++                Preference::Any => {
++                    if let Some(enc) = supported.iter().copied().find(|enc| {
++                        *enc != &identity && !self.0.iter().any(|q| q.item.item() == Some(*enc))
++                    }) {
++                        return Some(enc.clone());
++                    }
++                }
+ 
+-        if wildcard {
+-            // A wildcard only matches unlisted encodings, so it cannot override a q=0 rejection.
+-            return supported
+-                .into_iter()
+-                .find(|enc| !self.0.iter().any(|q| q.item.item() == Some(*enc)))
+-                .cloned();
++                _ => {}
++            }
+         }
+ 
+-        None
++        can_use_identity.then_some(identity)
+     }
+ 
+     /// Extracts the most preferable encoding, accounting for [q-factor weighting].
+@@ -257,28 +253,28 @@ fn encoding_rank(qv: &QualityItem<Preference<Encoding>>) -> u8 {
+ ///
+ /// Internal algorithm relies on item list being in descending order of quality.
+ fn is_identity_acceptable(items: &'_ [QualityItem<Preference<Encoding>>]) -> bool {
+-    if items.is_empty() {
+-        return true;
+-    }
++    let mut wildcard_acceptable = None;
+ 
+-    // Loop algorithm depends on items being sorted in descending order of quality. As such, it
+-    // is sufficient to return (q > 0) when reaching either an "identity" or "*" item.
++    // Items are sorted in descending order of quality, but an explicit "identity" entry always
++    // takes precedence over "*" per RFC 9110 §12.5.3.
+     for q in items {
+         match (q.quality, &q.item) {
+             // occurrence of "identity;q=n"; return true if quality is non-zero
+             (q, Preference::Specific(Encoding::Known(ContentEncoding::Identity))) => {
+                 return q > Quality::ZERO
+             }
+ 
+-            // occurrence of "*;q=n"; return true if quality is non-zero
+-            (q, Preference::Any) => return q > Quality::ZERO,
++            // occurrence of "*;q=n"; record highest-quality wildcard as fallback
++            (q, Preference::Any) if wildcard_acceptable.is_none() => {
++                wildcard_acceptable = Some(q > Quality::ZERO);
++            }
+ 
+             _ => {}
+         }
+     }
+ 
+-    // implicit acceptable identity
+-    true
++    // implicit acceptable identity unless excluded by "*;q=0"
++    wildcard_acceptable.unwrap_or(true)
+ }
+ 
+ #[cfg(test)]
+@@ -317,6 +313,11 @@ mod tests {
+         assert_identity_acceptable!(["gzip", "identity;q=0"] => false);
+         assert_identity_acceptable!(["gzip", "identity;q=0", "*;q=0"] => false);
+         assert_identity_acceptable!(["gzip", "*;q=0", "identity;q=0"] => false);
++
++        assert_identity_acceptable!(["*", "identity;q=0"] => false);
++        assert_identity_acceptable!(["*;q=0.8", "identity;q=0"] => false);
++        assert_identity_acceptable!(["*;q=0", "identity;q=0.5"] => true);
++        assert_identity_acceptable!(["*", "identity;q=0.5"] => true);
+     }
+ 
+     #[test]
+@@ -357,14 +358,25 @@ mod tests {
+         assert_negotiates!(accept, [BR, GZIP, IDENTITY] => Some(GZIP));
+ 
+         let accept = accept_encoding!("*");
++        assert_negotiates!(accept, [IDENTITY] => Some(IDENTITY));
+         assert_negotiates!(accept, [GZIP] => Some(GZIP));
+         assert_negotiates!(accept, [GZIP, BR] => Some(GZIP));
+         assert_negotiates!(accept, [BR, GZIP] => Some(BR));
+-        assert_negotiates!(accept, [GZIP, IDENTITY] => Some(IDENTITY));
++        assert_negotiates!(accept, [GZIP, IDENTITY] => Some(GZIP));
++        assert_negotiates!(accept, [BR, GZIP, IDENTITY] => Some(BR));
++
++        let accept = accept_encoding!("*", "i
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4743** (2026-12-28): fix(web): parse quoted Forwarded values correctly (@robjtede)
+- **PR #4742** (2026-12-28): docs(actix-web): document request URL security (@robjtede)
+- **PR #4741** (2026-12-28): fix(files): use strict RFC 9110 Range parsing via http-range 0.1.7 (@Sruhvx-jpg)
 - **PR #4736** (2026-12-24): fix(actix-web): reject host delimiters in HttpRequest::full_url() (@robjtede)
 - **PR #4733** (2026-12-24): fix(actix-web): split UTF-16 request bodies on complete newlines in Readlines (@robjtede)
 - **PR #4732** (2026-12-24): fix(actix-web): avoid false reachability warnings for duplicate scopes (@robjtede)
-- **PR #4731** (2026-12-24): fix(actix-web): preserve entity tags after a stray quote in a malformed list member (@robjtede)
-- **PR #4730** (2026-12-24): fix(actix-http): reset the client message type after a protocol upgrade (@robjtede)
-- **PR #4729** (2026-12-24): fix(actix-http): release WebSocket dispatcher slots when service futures panic (@robjtede)
 
 ---
 
@@ -1986,21 +1897,29 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. actix-http): release WebSocket dispatcher slots when service futures panic
+## X. docs(actix-web): document request URL security
 
 **RULE**:
-When implementing operations in `actix-http/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-web/src/info.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `652b3a25`: actix-http): release WebSocket dispatcher slots when service futures panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cb1aa0d`: docs(actix-web): document request URL security. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-http/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/src/info.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix `ws::Dispatcher` stalling after repeated service future panics on one connection.
+    ///
+    /// # Security
+    ///
+    /// Treat the host as untrusted input. Clients can set it through the request headers or URI.
+    /// Before you use the host to make security decisions or generate URLs, check that the entire
+    /// value, including any port, matches an entry in your list of allowed hosts.
+    ///
+    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
+    /// any client-supplied `Forwarded` and `X-Forwarded-Host` headers.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2010,7 +1929,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `652b3a25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cb1aa0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -22513,3 +22513,7 @@
 | `CYCLE-20261229-NVTE` | `2026-12-29T05:57:29.426Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`0d6fbb73...`) |
 | `CYCLE-20261229-NZSL` | `2026-12-29T05:57:34.581Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16378` | Yes (`6f5a7a9b...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T05:58:18.326Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-A225B03F` [Domain I] | Yes (`467f477f...`) |
+| `CYCLE-20261229-6VG4` | `2026-12-29T06:12:15.412Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16379` | Yes (`8f6ba1b4...`) |
+| `CYCLE-20261229-7105` | `2026-12-29T06:12:22.613Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16380` | Yes (`d61b3d4e...`) |
+| `CYCLE-20261229-72XW` | `2026-12-29T06:12:25.124Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16381` | Yes (`475728eb...`) |
+| `CYCLE-20261229-75DN` | `2026-12-29T06:12:28.283Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16382` | Yes (`0900fe7b...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T14:21:19.443Z",
+  "timestamp": "2026-12-29T06:12:35.950Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubernetes-sigs-aws-load-balancer-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T14:21:19.443Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T06:12:35.950Z`  
 > **Learning ID**: `LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source**: github ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
-> **Source Version**: `6915c742`  
+> **Source Version**: `33839516`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T14:21:07.409Z  
+> **Timestamp**: 2026-12-29T06:12:20.605Z  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T14:21:07.402Z  
+> **Harvest Timestamp**: 2026-12-29T06:12:20.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4350 stars
+- **Stars / Engagement**: 4349 stars
 
 ---
 
@@ -1636,320 +1636,42 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bfdeae3` (2026-12-15)
-**Commit Message**: Merge pull request #5016 from bobert-2/fix-arg-trust-store-e2e-test
+### Incident Patch 1: `33839516` (2026-12-28)
+**Commit Message**: Merge pull request #4959 from amalsaidov/fix-gateway-listener-nil-allowedroutes
 
-Update e2e test flag to accept trust store arn or name
+fix(gateway): avoid nil pointer panic in getSupportedKinds when AllowedRoutes is nil
 
-**File**: `scripts/run_trust_store_test.sh` (modified, +1/-1)
+**File**: `pkg/gateway/routeutils/listener_utils.go` (modified, +1/-0)
 ```diff
-@@ -177,7 +177,7 @@ ginkgo -v -r test/e2e/gateway -- \
-   --aws-region=$AWS_REGION \
-   --aws-vpc-id=$VPC_ID \
-   --certificate-arns=$SERVER_CERT_ARN \
--  --trust-store-arn=$TRUST_STORE_ARN \
-+  --trust-store=$TRUST_STORE_ARN \
-   --client-cert-path=$TEMP_DIR/client-cert.pem \
-   --client-key-path=$TEMP_DIR/client-key.pem \
-   --enable-gateway-tests \
-```
-
-**File**: `test/e2e/gateway/alb_tests/alb_trust_store.go` (modified, +3/-3)
-```diff
-@@ -35,7 +35,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
- 		if len(tf.Options.CertificateARNs) == 0 {
- 			Skip("Skipping tests, certificates not specified")
- 		}
--		if len(tf.Options.TrustStoreARN) == 0 {
-+		if len(tf.Options.TrustStoreArnOrName) == 0 {
- 			Skip("Skipping tests, trust store ARN not specified")
- 		}
- 		stack = ALBTestStack{}
-@@ -61,7 +61,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
- 				DefaultCertificate: &cert,
- 				MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
- 					Mode:                          elbv2gw.MutualAuthenticationVerifyMode,
--					TrustStore:                    awssdk.String(tf.Options.TrustStoreARN),
-+					TrustStore:                    awssdk.String(tf.Options.TrustStoreArnOrName),
- 					IgnoreClientCertificateExpiry: awssdk.Bool(false),
- 					AdvertiseTrustStoreCaNames:    (*elbv2gw.AdvertiseTrustStoreCaNamesEnum)(awssdk.String(string(elbv2gw.AdvertiseTrustStoreCaNamesEnumOn))),
- 				},
-@@ -115,7 +115,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
- 					DefaultCertificateARN: awssdk.ToString(lsConfig.DefaultCertificate),
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                       "verify",
--						TrustStoreARN:              tf.Options.TrustStoreARN,
-+						TrustStoreArnOrName:        tf.Options.TrustStoreArnOrName,
- 						AdvertiseTrustStoreCaNames: string(elbv2gw.AdvertiseTrustStoreCaNamesEnumOn),
- 					},
- 				})
-```
-
-**File**: `test/e2e/gateway/nlb_tests/nlb_instance_target.go` (modified, +4/-4)
-```diff
-@@ -942,12 +942,12 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
- 		var schemeInternetFacing elbv2gw.LoadBalancerScheme
- 
- 		BeforeEach(func() {
--			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreARN == "" {
-+			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, certificate ARNs and trust store ARN must be specified")
- 			}
- 
- 			certARN = strings.Split(tf.Options.CertificateARNs, ",")[0]
--			trustStoreARN = tf.Options.TrustStoreARN
-+			trustStoreARN = tf.Options.TrustStoreArnOrName
- 
- 			advertiseTrustStoreCaNamesOn = elbv2gw.AdvertiseTrustStoreCaNamesEnumOn
- 			schemeInternetFacing = elbv2gw.LoadBalancerSchemeInternetFacing
-@@ -1024,7 +1024,7 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
- 					DefaultCertificateARN: certARN,
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                             "verify",
--						TrustStoreARN:                    trustStoreARN,
-+						TrustStoreArnOrName:              trustStoreARN,
- 						AdvertiseTrustStoreCaNames:       "on",
- 						IgnoreClientCertificateExpiry:    true,
- 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
-@@ -1134,7 +1134,7 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
- 					DefaultCertificateARN: certARN,
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                          "verify",
--						TrustStoreARN:                 trustStoreARN,
-+						TrustStoreArnOrName:           trustStoreARN,
- 						AdvertiseTrustStoreCaNames:    "off",
- 						IgnoreClientCertificateExpiry: false,
- 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
-```
-
-**File**: `test/e2e/gateway/nlb_tests/nlb_ip_target.go` (modified, +7/-7)
-```diff
-@@ -1009,7 +1009,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 
- 	Context("with NLB mutual authentication", func() {
- 		var certARN string
--		var trustStoreARN string
-+		var trustStore string
- 		var advertiseTrustStoreCaNamesOn elbv2gw.AdvertiseTrustStoreCaNamesEnum
- 		var schemeInternetFacing elbv2gw.LoadBalancerScheme
- 
-@@ -1032,12 +1032,12 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 		}
- 
- 		BeforeEach(func() {
--			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreARN == "" {
-+			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, certificate ARNs and trust store ARN must be specified")
- 			}
- 
- 			certARN = strings.Split(tf.Options.CertificateARNs, ",")[0]
--			trustStoreARN = tf.Options.TrustStoreARN
-+			trustStore = tf.Options.TrustStoreArnOrName
- 
- 			advertiseTrustStoreCaNamesOn = elbv2gw.AdvertiseTrustStoreCaNamesEnumOn
- 			schemeInternetFacing = elbv2gw.LoadBalancerSchemeInternetFacing
-@@ -1055,7 +1055,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 						ProtocolPort:       "TLS:443",
- 						MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
- 							Mode:                          elbv2gw.MutualAuthenticationVerifyMode,
--							TrustStore:                    &trustStoreARN,
-+							TrustStore:                    &trustStore,
- 							AdvertiseTrustStoreCaNames:    &advertiseTrustStoreCaNamesOn,
- 							IgnoreClientCertificateExpiry: awssdk.Bool(true),
- 						},
-@@ -1098,7 +1098,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 					DefaultCertificateARN: certARN,
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                             "verify",
--						TrustStoreARN:                    trustStoreARN,
-+						TrustStoreArnOrName:              trustStore,
- 						AdvertiseTrustStoreCaNames:       "on",
- 						IgnoreClientCertificateExpiry:    true,
- 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
-@@ -1135,7 +1135,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 						ProtocolPort:       "TLS:443",
- 						MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
- 							Mode:       elbv2gw.MutualAuthenticationVerifyMode,
--							TrustStore: &trustStoreARN,
-+							TrustStore: &trustStore,
- 							ClientCertificateIdentityFilters: []elbv2gw.ClientCertificateIdentityFilter{
- 								{
- 									Action:    elbv2gw.ClientCertificateIdentityFilterActionAccept,
-@@ -1190,7 +1190,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
- 					DefaultCertificateARN: certARN,
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                          "verify",
--						TrustStoreARN:                 trustStoreARN,
-+						TrustStoreArnOrName:           trustStore,
- 						AdvertiseTrustStoreCaNames:    "off",
- 						IgnoreClientCertificateExpiry: false,
- 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
-```
-
-**File**: `test/e2e/ingress/vanilla_ingress_test.go` (modified, +5/-5)
-```diff
-@@ -1278,12 +1278,12 @@ var _ = Describe("vanilla ingress tests", func() {
- 		})
- 
- 		It("with mode 'verify' and a trust store, one ALB shall be created with mutual authentication verify", func() {
--			if tf.Options.TrustStoreARN == "" {
-+			if tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, trustStoreARN not set")
- 			}
- 			teardown, ing := deployMTLSIngress(fmt.Sprintf(
- 				`[{"port":443,"mode":"verify","trustStore":"%s","advertiseTrustStoreCaNames":"on","ignoreClientCertificateExpiry":true}]`,
--				tf.Options.TrustStoreARN))
-+				tf.Options.TrustStoreArnOrName))
- 			defer teardown()
- 
- 			lbARN, lbDNS := ExpectOneLBProvisionedForIngress(ctx, tf, ing)
-@@ -1294,7 +1294,7 @@ var _ = Describe("vanilla ingress tests", func() {
- 					DefaultCertificateARN: cert,
- 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
- 						Mode:                          "verify",
--						TrustStoreARN:                 tf.Options.TrustStoreARN,
-+						TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
- 						AdvertiseTrustStoreCaNames:    "on",
- 						IgnoreClientCertificateExpiry: true,
- 					},
-@@ -1308,11 +1308,11 @@ var _ = Describe("vanilla ingress tests", func() {
- 		})
- 
- 		It("changing the annotation from 'verify' to 'off' shall turn mutual authentication off on the existing ALB", func() {
--			if tf.Options.TrustStoreARN == "" {
-+			if tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, trust store ARN not set")
- 			}
- 			teardown, ing := deployMTLSIngress(fmt.Sprintf(
--				`[{"port":443,"mode":"verify","trustStore":"%s"}]`, tf.Options.TrustStoreARN))
-+				`[{"port":443,"mode":"verify","trustStore":"%s"}]`, tf.Options.TrustStoreArnOrName))
- 			defer teardown()
- 
- 			lbARN, _ := ExpectOneLBProvisionedForIngress(ctx, tf, ing)
-```
-
-**File**: `test/e2e/service/nlb_instance_target_test.go` (modified, +5/-5)
-```diff
-@@ -680,7 +680,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
- 			if strings.Contains(tf.Options.AWSRegion, "-iso-") || tf.Options.AWSRegion == "eusc-de-east-1" {
- 				Skip("Skipping test, NLB mutual authentication not supported in this region")
- 			}
--			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreARN == "" {
-+			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, certArns and trustStoreARN not set")
- 			}
- 
-@@ -694,7 +694,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
- 
- 		It("should provision TLS listener with mutual authentication verify mode", func() {
- 			By("deploying stack", func() {
--				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreARN)
-+				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreArnOrName)
- 				err := stack.Deploy(ctx, tf, annotations, nil, nil)
- 				Expect(err).NotTo(HaveOccurred())
+@@ -210,6 +210,7 @@ func getSupportedKinds(controllerName string, listener gwv1.Listener) ([]gwv1.Ro
+ 				Kind:  gwv1.Kind(routeKind),
  			})
-@@ -737,7 +737,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
- 
- 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
- 					Mode:                             "verify",
--					TrustStoreARN:                    tf.Options.TrustStoreARN,
-+					TrustStoreArnOrName:              tf.Options.TrustStoreArnOrName,
- 					IgnoreClientCertificateExpiry:    false,
- 					AdvertiseTrustStoreCaNames:       "off",
- 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
-@@ -753,7 +753,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
- 
- 		It("should provision TLS listener with mutual authentication verify mode and client certificate identity filters", func() {
- 			By("deploying stack", func() {
--				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreARN)
-+				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreArnOrName)
- 				err := stack.Deploy(ctx, tf, annotations, nil, nil)
- 				Expect(err).NotTo(HaveOccurred())
- 			})
-@@ -796,7 +796,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
- 
- 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
- 					Mode:                          "verify",
--					TrustStoreARN:                 tf.Options.TrustStoreARN,
-+					TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
- 					IgnoreClientCertificateExpiry: true,
- 					AdvertiseTrustStoreCaNames:    "on",
- 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
+ 		}
++		return supportedKinds, isKindSupported
+ 	}
+ 	for _, routeGroup := range listener.AllowedRoutes.Kinds {
+ 		if controllerName == gateway_constants.ALBGatewayController {
 ```
 
-**File**: `test/e2e/service/nlb_ip_target_test.go` (modified, +5/-5)
+**File**: `pkg/gateway/routeutils/listener_utils_test.go` (modified, +10/-0)
 ```diff
-@@ -843,7 +843,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
- 			if strings.Contains(tf.Options.AWSRegion, "-iso-") || tf.Options.AWSRegion == "eusc-de-east-1" {
- 				Skip("Skipping test, NLB mutual authentication not supported in this region")
- 			}
--			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreARN == "" {
-+			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreArnOrName == "" {
- 				Skip("Skipping test, certArns and trustStoreARN not set")
- 			}
- 			annotations = map[string]string{
-@@ -858,7 +858,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
- 
- 		It("should provision TLS listener with mutual authentication verify mode", func() {
- 			By("deploying stack", func() {
--				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreARN)
-+				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreArnOrName)
- 				svc = &corev1.Service{
- 					ObjectMeta: metav1.ObjectMeta{
- 						Name:        name,
-@@ -918,7 +918,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
- 
- 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
- 					Mode:                             "verify",
--					TrustStoreARN:                    tf.Options.TrustStoreARN,
-+					TrustStoreArnOrName:              tf.Options.TrustStoreArnOrName,
- 					IgnoreClientCertificateExpiry:    false,
- 					AdvertiseTrustStoreCaNames:       "off",
- 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
-@@ -935,7 +935,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
- 
- 		It("should provision TLS listener with mutual authentication verify mode and client certificate identity filters", func() {
- 			By("deploying stack", func() {
--				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreARN)
-+				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreArnOrName)
- 				svc = &corev1.Service{
- 					ObjectMeta: metav1.ObjectMeta{
- 						Name:        name,
-@@ -995,7 +995,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
- 
- 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
- 					Mode:                          "verify",
--					TrustStoreARN:                 tf.Options.TrustStoreARN,
-+					TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
- 					IgnoreClientCertificateExpiry: true,
- 					AdvertiseTrustStoreCaNames:    "on",
- 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
-```
-
-**File**: `test/framework/options.go` (modified, +4/-4)
-```diff
-@@ -79,9 +79,9 @@ type Options struct {
- 	CognitoUserPoolDomain   string
- 
- 	// mTLS configuration for e2e tests
--	TrustStoreARN  string
--	ClientCertPath string
--	ClientKeyPath  string
-+	TrustStoreArnOrName string
-+	ClientCertPath      string
-+	ClientKeyPath       string
- }
- 
- func (options *Options) BindFlags() {
-@@ -126,7 +126,7 @@ func (options *Options) BindFlags() {
- 	flag.StringVar(&options.CognitoUserPoolClientId, "cognito-user-pool-client-id", "", `Cognito User Pool Client ID for authenticate-cognito tests`)
- 	flag.StringVar(&options.CognitoUserPoolDomain, "cognito-user-pool-domain", "", `Cognito User Pool Domain for authenticate-cognito tests`)
- 
--	flag.StringVar(&options.TrustStoreARN, "trust-store-arn", "", `Trust Store ARN for mTLS tests`)
-+	flag.StringVar(&options.TrustStoreArnOrName, "trust-store", "", `Trust Store ARN or name for mTLS tests`)
- 	flag.StringVar(&options.ClientCertPath, "client-cert-path", "", `Path to client certificate for mTLS tests`)
- 	flag.StringVar(&options.ClientKeyPath, "client-key-path", "", `Path to client key for mTLS tests`)
- }
+@@ -293,6 +293,16 @@ func TestGetSupportedKinds(t *testing.T) {
+ 		expectedSupported bool
+ 		expectedCount     int
+ 	}{
++		{
++			name:           "ALB HTTP listener with nil AllowedRoutes falls back to default kinds",
++			controllerName: gateway_constants.ALBGatewayController,
++			listener: gwv1.Listener{
++				Protocol:      gwv1.HTTPProtocolType,
++				AllowedRoutes: nil,
++			},
++			expectedSupported: true,
++			expectedCount:     1,
++		},
+ 		{
+ 			name:           "ALB HTTP listener default kinds",
+ 			controllerName: gateway_constants.ALBGatewayController,
 ```
 
 #### Recent Merged Pull Requests:
@@ -1957,8 +1679,8 @@ Update e2e test flag to accept trust store arn or name
 - **PR #5015** (2026-12-16): set LeaderElectionReleaseOnCancel to true for faster lease cutover (@cdirubbio)
 - **PR #5012** (2026-12-15): fix(docs): bump docs-publish target to v3.8 (@shraddhabang)
 - **PR #5010** (2026-12-14): cut v3.8.0 release (@shraddhabang)
+- **PR #5008** (2026-12-22): fix: format LB SG and backend SG tokens as strings in structured logs (@Abhaysiri)
 - **PR #5007** (2026-12-14): fix: log tgb field as NamespacedName consistently (@ndmxjp)
-- **PR #5006** (2026-12-14): feat: Support NLB QUIC connection ID (CID) encryption with automated key delivery (@shraddhabang)
 
 ---
 
@@ -1978,31 +1700,31 @@ Update e2e test flag to accept trust store arn or name
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in run_trust_store_test.sh
+## X. Empirical Invariant Guard in listener_utils.go
 
 **RULE**:
-When implementing operations in `scripts/run_trust_store_test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/routeutils/listener_utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bfdeae3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33839516`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/run_trust_store_test.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/routeutils/listener_utils.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  --trust-store=$TRUST_STORE_ARN \
+		return supportedKinds, isKindSupported
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  --trust-store-arn=$TRUST_STORE_ARN \
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bfdeae3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33839516` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

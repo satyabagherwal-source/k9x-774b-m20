@@ -4,22 +4,22 @@
 {
   "source_repository": "kubernetes-sigs/aws-load-balancer-controller",
   "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-  "source_version": "a506c47a",
+  "source_version": "33839516",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T15:41:04.520Z",
+  "timestamp": "2026-12-29T06:12:23.042Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `a506c47a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T15:41:04.520Z`  
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `33839516`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T06:12:23.042Z`  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kubernetes-sigs/aws-load-balancer-controller` (Commit: `a506c47a`)
+- **Target Repository**: `kubernetes-sigs/aws-load-balancer-controller` (Commit: `33839516`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:41:02.308Z  
+> **Harvest Timestamp**: 2026-12-29T06:12:20.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4350 stars
+- **Stars / Engagement**: 4349 stars
 
 ---
 
@@ -1622,140 +1622,42 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a506c47a` (2026-12-22)
-**Commit Message**: fix: format LB SG and backend SG tokens as strings in logs (#5008)
+### Incident Patch 1: `33839516` (2026-12-28)
+**Commit Message**: Merge pull request #4959 from amalsaidov/fix-gateway-listener-nil-allowedroutes
 
-Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
+fix(gateway): avoid nil pointer panic in getSupportedKinds when AllowedRoutes is nil
 
-**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +2/-2)
+**File**: `pkg/gateway/routeutils/listener_utils.go` (modified, +1/-0)
 ```diff
-@@ -102,7 +102,7 @@ func (builder *securityGroupBuilderImpl) handleManagedSecurityGroup(ctx context.
- 		backendSGAllocated = true
- 		lbSGTokens = append(lbSGTokens, backendSecurityGroupToken)
- 	}
--	builder.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
-+	builder.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
- 	return securityGroupOutput{
- 		securityGroupTokens:           lbSGTokens,
- 		backendSecurityGroupToken:     backendSecurityGroupToken,
-@@ -134,7 +134,7 @@ func (builder *securityGroupBuilderImpl) handleExplicitSecurityGroups(ctx contex
- 		backendSGAllocated = true
- 		lbSGTokens = append(lbSGTokens, backendSecurityGroupToken)
- 	}
--	builder.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
-+	builder.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
- 	return securityGroupOutput{
- 		securityGroupTokens:           lbSGTokens,
- 		backendSecurityGroupToken:     backendSecurityGroupToken,
-```
-
-**File**: `pkg/ingress/model_build_load_balancer.go` (modified, +2/-2)
-```diff
-@@ -305,7 +305,7 @@ func (t *defaultModelBuildTask) buildLoadBalancerSecurityGroups(ctx context.Cont
- 			t.backendSGAllocated = true
- 			lbSGTokens = append(lbSGTokens, t.backendSGIDToken)
+@@ -210,6 +210,7 @@ func getSupportedKinds(controllerName string, listener gwv1.Listener) ([]gwv1.Ro
+ 				Kind:  gwv1.Kind(routeKind),
+ 			})
  		}
--		t.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", t.backendSGIDToken)
-+		t.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, t.backendSGIDToken))
- 	} else {
- 		manageBackendSGRules, err := t.buildManageSecurityGroupRulesFlag(ctx)
- 		if err != nil {
-@@ -331,7 +331,7 @@ func (t *defaultModelBuildTask) buildLoadBalancerSecurityGroups(ctx context.Cont
- 			t.backendSGAllocated = true
- 			lbSGTokens = append(lbSGTokens, t.backendSGIDToken)
- 		}
--		t.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", t.backendSGIDToken)
-+		t.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, t.backendSGIDToken))
++		return supportedKinds, isKindSupported
  	}
- 	return lbSGTokens, nil
- }
+ 	for _, routeGroup := range listener.AllowedRoutes.Kinds {
+ 		if controllerName == gateway_constants.ALBGatewayController {
 ```
 
-**File**: `pkg/model/core/token_log.go` (added, +40/-0)
+**File**: `pkg/gateway/routeutils/listener_utils_test.go` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,40 @@
-+package core
-+
-+import (
-+	"context"
-+	"encoding/json"
-+)
-+
-+// FormatStringTokenForLog formats a StringToken as a plain string for structured logging
-+// so unresolved resource references do not serialize as JSON objects alongside string literals.
-+func FormatStringTokenForLog(ctx context.Context, token StringToken) string {
-+	if token == nil {
-+		return ""
-+	}
-+	if resolved, err := token.Resolve(ctx); err == nil {
-+		return resolved
-+	}
-+	raw, err := json.Marshal(token)
-+	if err != nil {
-+		return ""
-+	}
-+	var ref struct {
-+		Ref string `json:"$ref"`
-+	}
-+	if err := json.Unmarshal(raw, &ref); err == nil && ref.Ref != "" {
-+		return ref.Ref
-+	}
-+	return string(raw)
-+}
-+
-+// FormatStringTokensForLog formats a slice of StringTokens into plain strings for structured logging.
-+func FormatStringTokensForLog(ctx context.Context, tokens []StringToken) []string {
-+	formatted := make([]string, 0, len(tokens))
-+	for _, token := range tokens {
-+		if token == nil {
-+			continue
-+		}
-+		formatted = append(formatted, FormatStringTokenForLog(ctx, token))
-+	}
-+	return formatted
-+}
-```
-
-**File**: `pkg/model/core/token_log_test.go` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+package core
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestFormatStringTokenForLog(t *testing.T) {
-+	stack := NewDefaultStack(StackID{Namespace: "namespace", Name: "name"})
-+	resWithStatus := NewFakeResource(stack, "Fake", "fulfilled", FakeResourceSpec{}, &FakeResourceStatus{FieldB: "sg-12345678"})
-+	resWithoutStatus := NewFakeResource(stack, "Fake", "pending", FakeResourceSpec{}, nil)
-+
-+	ctx := context.Background()
-+	assert.Equal(t, "", FormatStringTokenForLog(ctx, nil))
-+	assert.Equal(t, "sg-literal", FormatStringTokenForLog(ctx, LiteralStringToken("sg-literal")))
-+	assert.Equal(t, "sg-12345678", FormatStringTokenForLog(ctx, resWithStatus.FieldB()))
-+	assert.Equal(t, "#/resources/Fake/pending/status/fieldB", FormatStringTokenForLog(ctx, resWithoutStatus.FieldB()))
-+}
-+
-+func TestFormatStringTokensForLog(t *testing.T) {
-+	stack := NewDefaultStack(StackID{Namespace: "namespace", Name: "name"})
-+	resWithoutStatus := NewFakeResource(stack, "Fake", "pending", FakeResourceSpec{}, nil)
-+
-+	ctx := context.Background()
-+	assert.Equal(t, []string{}, FormatStringTokensForLog(ctx, nil))
-+	got := FormatStringTokensForLog(ctx, []StringToken{
-+		resWithoutStatus.FieldB(),
-+		nil,
-+		LiteralStringToken("sg-backend"),
-+	})
-+	assert.Equal(t, []string{
-+		"#/resources/Fake/pending/status/fieldB",
-+		"sg-backend",
-+	}, got)
-+}
+@@ -293,6 +293,16 @@ func TestGetSupportedKinds(t *testing.T) {
+ 		expectedSupported bool
+ 		expectedCount     int
+ 	}{
++		{
++			name:           "ALB HTTP listener with nil AllowedRoutes falls back to default kinds",
++			controllerName: gateway_constants.ALBGatewayController,
++			listener: gwv1.Listener{
++				Protocol:      gwv1.HTTPProtocolType,
++				AllowedRoutes: nil,
++			},
++			expectedSupported: true,
++			expectedCount:     1,
++		},
+ 		{
+ 			name:           "ALB HTTP listener default kinds",
+ 			controllerName: gateway_constants.ALBGatewayController,
 ```
 
 #### Recent Merged Pull Requests:
@@ -1784,33 +1686,31 @@ Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. format LB SG and backend SG tokens as strings in logs
+## X. Empirical Invariant Guard in listener_utils.go
 
 **RULE**:
-When implementing operations in `pkg/gateway/model/model_build_security_group.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/routeutils/listener_utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a506c47a`: format LB SG and backend SG tokens as strings in logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33839516`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/model/model_build_security_group.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/routeutils/listener_utils.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	builder.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
-	builder.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
+		return supportedKinds, isKindSupported
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	builder.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
-	builder.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a506c47a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33839516` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

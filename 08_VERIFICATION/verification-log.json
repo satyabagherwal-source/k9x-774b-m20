@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-HZFZ",
-    "timestamp": "2026-12-26T11:09:49.103Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-I72M",
-    "timestamp": "2026-12-26T11:09:58.990Z",
-    "repository": "deepseek-ai/DeepSeek-R1",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-    "contentHash": "a4890d77560b9db77b39237a42113ffe4bd653897d0d5fe16541d50db2eb37f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-G12B",
-    "timestamp": "2026-12-26T11:36:17.507Z",
-    "repository": "moonshotai/Kimi-K3",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "e05ef4517e66288c43703555e9f58e71322e2c9b073939d5a4393d58aef12e04",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-G17Y",
-    "timestamp": "2026-12-26T11:36:17.710Z",
-    "repository": "flohoeller/affectui",
-    "learningId": "learn-github-flohoeller-affectui",
-    "contentHash": "821330be545213b334587cd4a663df14a801e411847ff3bd1b880163d9f1ea57",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-G7IA",
     "timestamp": "2026-12-26T11:36:25.858Z",
     "repository": "mattermost/mattermost",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-6VG4",
+    "timestamp": "2026-12-29T06:12:15.412Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "8f6ba1b45262ba7745f737308ad5b6ea4c3a8d3dca07c0c24197a97e670f7f8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-7105",
+    "timestamp": "2026-12-29T06:12:22.613Z",
+    "repository": "kubernetes-sigs/aws-load-balancer-controller",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "d61b3d4ebcc243d93e7ae24a7720e9016766267556f97c2301df842dddc03084",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-72XW",
+    "timestamp": "2026-12-29T06:12:25.124Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "475728ebede4283f4cb6e04d2944c75a700f1ea2f563b442ab2f5849fd926364",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-75DN",
+    "timestamp": "2026-12-29T06:12:28.283Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "0900fe7b7bf4fa4266075d63f8724dfa04543e7438cdac8a31a8055b12a85406",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

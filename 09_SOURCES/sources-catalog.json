@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "d237a89c",
+    "sourceVersion": "86d7abd9",
     "license": "NOASSERTION",
-    "contentHash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
-    "lastHarvestedAt": "2026-12-28T22:08:20.020Z",
+    "contentHash": "475728ebede4283f4cb6e04d2944c75a700f1ea2f563b442ab2f5849fd926364",
+    "lastHarvestedAt": "2026-12-29T06:12:25.130Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "f5e1c513",
+    "sourceVersion": "4c006288",
     "license": "Apache-2.0",
-    "contentHash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
-    "lastHarvestedAt": "2026-12-27T04:37:33.548Z",
+    "contentHash": "8f6ba1b45262ba7745f737308ad5b6ea4c3a8d3dca07c0c24197a97e670f7f8a",
+    "lastHarvestedAt": "2026-12-29T06:12:15.419Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "4522ec39",
+    "sourceVersion": "e10d9d87",
     "license": "Apache-2.0",
-    "contentHash": "16ed2ba0568787db307805e777f339e73b38753c48fea3f8561f1bc05ca43b1f",
-    "lastHarvestedAt": "2026-12-23T03:24:02.402Z",
+    "contentHash": "0900fe7b7bf4fa4266075d63f8724dfa04543e7438cdac8a31a8055b12a85406",
+    "lastHarvestedAt": "2026-12-29T06:12:28.289Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "a506c47a",
+    "sourceVersion": "33839516",
     "license": "Apache-2.0",
-    "contentHash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
-    "lastHarvestedAt": "2026-12-23T15:41:04.137Z",
+    "contentHash": "d61b3d4ebcc243d93e7ae24a7720e9016766267556f97c2301df842dddc03084",
+    "lastHarvestedAt": "2026-12-29T06:12:22.620Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {

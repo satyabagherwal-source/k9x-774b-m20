@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T05:11:43.626Z",
-    "lastVerified": "2026-12-29T05:11:43.626Z",
+    "lastChecked": "2026-12-29T06:12:23.110Z",
+    "lastVerified": "2026-12-29T06:12:23.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T05:57:38.897Z",
-    "lastVerified": "2026-12-29T05:57:38.897Z",
+    "lastChecked": "2026-12-29T06:12:32.217Z",
+    "lastVerified": "2026-12-29T06:12:32.217Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -374,11 +374,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
-    "name": "aws-load-balancer-controller",
+    "name": "kubernetes-sigs/aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "lastChecked": "2026-12-27T21:55:02.302Z",
-    "revisionIdentifier": "a506c47a",
-    "lastVerified": "2026-12-27T21:55:02.302Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T06:12:20.600Z",
+    "lastVerified": "2026-12-29T06:12:20.600Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "d61b3d4ebcc243d93e7ae24a7720e9016766267556f97c2301df842dddc03084",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -1069,14 +1079,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T22:08:17.526Z",
-    "lastVerified": "2026-12-28T22:08:17.526Z",
+    "lastChecked": "2026-12-29T06:12:23.121Z",
+    "lastVerified": "2026-12-29T06:12:23.121Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
+    "contentHash": "475728ebede4283f4cb6e04d2944c75a700f1ea2f563b442ab2f5849fd926364",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4256,14 +4266,14 @@
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T04:37:31.725Z",
-    "lastVerified": "2026-12-27T04:37:31.725Z",
+    "lastChecked": "2026-12-29T06:12:13.295Z",
+    "lastVerified": "2026-12-29T06:12:13.295Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
-    "contentHash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
+    "contentHash": "8f6ba1b45262ba7745f737308ad5b6ea4c3a8d3dca07c0c24197a97e670f7f8a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6331,11 +6341,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "genkit-ai-genkit": {
-    "name": "genkit",
+    "name": "genkit-ai/genkit",
     "officialUrl": "https://github.com/genkit-ai/genkit",
-    "lastChecked": "2026-12-27T18:33:27.452Z",
-    "revisionIdentifier": "4522ec39",
-    "lastVerified": "2026-12-27T18:33:27.452Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T06:12:26.300Z",
+    "lastVerified": "2026-12-29T06:12:26.300Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "0900fe7b7bf4fa4266075d63f8724dfa04543e7438cdac8a31a8055b12a85406",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pauljuliusmartinez-jless": {
     "name": "jless",
@@ -9903,5 +9923,19 @@
     "lastChecked": "2026-12-29T05:57:19.115Z",
     "revisionIdentifier": "494a3635",
     "lastVerified": "2026-12-29T05:57:19.115Z"
+  },
+  "scrapy-plugins-scrapy-zyte-api": {
+    "name": "scrapy-zyte-api",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
+    "lastChecked": "2026-12-29T06:12:10.596Z",
+    "revisionIdentifier": "4ac4958b",
+    "lastVerified": "2026-12-29T06:12:10.596Z"
+  },
+  "krzysztofzablocki-inject": {
+    "name": "Inject",
+    "officialUrl": "https://github.com/krzysztofzablocki/Inject",
+    "lastChecked": "2026-12-29T06:12:12.874Z",
+    "revisionIdentifier": "67e3ee9a",
+    "lastVerified": "2026-12-29T06:12:12.874Z"
   }
 }

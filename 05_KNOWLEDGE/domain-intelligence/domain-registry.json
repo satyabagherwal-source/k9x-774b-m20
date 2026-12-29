@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T05:58:21.614Z",
+  "last_updated": "2026-12-29T06:12:38.634Z",
   "total_records": 4964,
   "domains": {
     "A": {
@@ -12330,8 +12330,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "0ed60188685406d8f9dc8e6694699e81c5218cb0755e01f3030a82c328ec1631",
-      "created_at": "2026-12-28T22:08:21.128Z"
+      "content_hash": "956a40093ca8c972153c4b89e5957257cb529b783831e9972668770877883293",
+      "created_at": "2026-12-29T06:12:25.915Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12408,8 +12408,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "9c70c02b1d8519061b54debc037d77ebc8a11bd9e0f5102a517635afcdbe115f",
-      "created_at": "2026-12-28T22:08:35.820Z"
+      "content_hash": "286d0eb479c8a4967ff5d836feae39f99939932b5f43cd899f1097c4aec97a4e",
+      "created_at": "2026-12-29T06:12:38.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12480,8 +12480,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "639f7e5fb289120e6bdf6677d8a571e2d68d0e9257bf959c25cd882cee120701",
-      "created_at": "2026-12-27T04:37:34.378Z"
+      "content_hash": "8d2e7e1b4439134b5342547e394a3b13ac421ca41dd503f808a60ec6ac30cc9e",
+      "created_at": "2026-12-29T06:12:16.197Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -12549,8 +12549,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "9888864e1c26e75185fc3ae79d3f2fdf0e2bc11d4102e71d5ab3d52320b886b2",
-      "created_at": "2026-12-27T04:37:46.623Z"
+      "content_hash": "d0e824bcf8d8adfaf5226b4146f836502468f54fcbd54cb9c5b2428ac010d004",
+      "created_at": "2026-12-29T06:12:34.421Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -20834,8 +20834,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "a77057ccb03546ed3f3645144bd8a98f896fd73c2a780ce99c6f8088590a88f6",
-      "created_at": "2026-12-23T03:24:03.162Z"
+      "content_hash": "5bc79567d0e352c8bae9c21b3a56fae3f99c806afd789dc5570bbcd1a792c4f8",
+      "created_at": "2026-12-29T06:12:29.057Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -33698,8 +33698,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "fea4a07e795f55feb3f800bf27f6b292c40dafab50754d5f9b0891fba97dd261",
-      "created_at": "2026-12-23T15:41:04.834Z"
+      "content_hash": "347788b72d44d85cf636ae44bea442cd38b128c4c2ff2e62ae94ab067b657ed9",
+      "created_at": "2026-12-29T06:12:23.431Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -33802,8 +33802,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-learnings-architecture-intelligence.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "b3f8cc50f2d18353612151088efc48b958a5587b2f06e1c8587b24e9d91cefe5",
-      "created_at": "2026-12-15T09:56:39.035Z"
+      "content_hash": "c2d13a8984c2a5ea11399acb860584044105d824a1e3f75971d3765d5b5371a6",
+      "created_at": "2026-12-29T06:12:36.517Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants",

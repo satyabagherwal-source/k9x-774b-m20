@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T05:58:23.909Z",
+  "last_updated": "2026-12-29T06:12:39.240Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T05:28:51.594Z",
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-28T22:08:34.635Z",
+      "processed_at": "2026-12-29T06:12:37.179Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -868,7 +868,7 @@
       "staged_for_review": 1
     },
     "actix-actix-web-learnings.md": {
-      "processed_at": "2026-12-27T04:37:44.022Z",
+      "processed_at": "2026-12-29T06:12:32.508Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1368,7 +1368,7 @@
       "staged_for_review": 1
     },
     "kubernetes-sigs-aws-load-balancer-controller-learnings.md": {
-      "processed_at": "2026-12-16T14:21:18.111Z",
+      "processed_at": "2026-12-29T06:12:35.097Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14532,
+  "total_dossiers_evaluated": 14535,
   "total_canonical_promoted": 1263,
-  "total_staged_for_review": 10759
+  "total_staged_for_review": 10762
 }

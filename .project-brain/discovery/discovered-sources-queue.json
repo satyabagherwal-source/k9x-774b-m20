@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T05:58:20.584Z",
+  "updated_at": "2026-12-29T06:12:37.767Z",
   "stats": {
-    "total_discovered": 23851,
-    "approved_pending_harvest": 22691,
+    "total_discovered": 23855,
+    "approved_pending_harvest": 22694,
     "harvested_count": 0,
-    "rejected_count": 1160,
+    "rejected_count": 1161,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22657,
+      "COMMUNITY_AND_EXPERT": 22661,
       "OFFICIAL_DOCUMENTATION": 698,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -516634,6 +516634,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-1A0E25E5B275": {
+      "id": "SRC-1A0E25E5B275",
+      "url": "https://github.com/taiki-e/install-action/compare/v2.91.1...v2.91.5",
+      "title": "https://github.com/taiki-e/install-action/compare/v2.91.1...v2.91.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T06:12:33.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-BC1DB80C6CD8": {
+      "id": "SRC-BC1DB80C6CD8",
+      "url": "https://packages.microsoft.com/ubuntu/24.04/prod",
+      "title": "https://packages.microsoft.com/ubuntu/24.04/prod",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T06:12:37.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-EDEF4431BEF1": {
+      "id": "SRC-EDEF4431BEF1",
+      "url": "https://packages.microsoft.com/repos/azure-cli//n",
+      "title": "https://packages.microsoft.com/repos/azure-cli//n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T06:12:37.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-65A2C2B0CCE5": {
+      "id": "SRC-65A2C2B0CCE5",
+      "url": "http://azure.archive.ubuntu.com/ubuntu//n",
+      "title": "http://azure.archive.ubuntu.com/ubuntu//n",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T06:12:37.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

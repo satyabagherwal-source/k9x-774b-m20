@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T05:58:23.571Z",
+  "last_updated": "2026-12-29T06:12:38.962Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42237,
+  "total_items": 42245,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "d237a89c",
-      "content_hash": "0ed60188685406d8f9dc8e6694699e81c5218cb0755e01f3030a82c328ec1631",
+      "source_version": "86d7abd9",
+      "content_hash": "956a40093ca8c972153c4b89e5957257cb529b783831e9972668770877883293",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:08:21.128Z"
+      "persisted_at": "2026-12-29T06:12:25.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "d237a89c",
-      "content_hash": "74d26221ad263e445bed513399de63a8da12ae7b562e4bbef5ac774c1b3d1d22",
+      "source_version": "86d7abd9",
+      "content_hash": "b40bd551a5ebec735edfa6f898ed9c4853d19058c8820cb5ac7adf1c8bf4fcd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:08:21.589Z"
+      "persisted_at": "2026-12-29T06:12:26.252Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c70c02b1d8519061b54debc037d77ebc8a11bd9e0f5102a517635afcdbe115f",
+      "content_hash": "286d0eb479c8a4967ff5d836feae39f99939932b5f43cd899f1097c4aec97a4e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:08:35.820Z"
+      "persisted_at": "2026-12-29T06:12:38.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "07fa74904dff322998b638eb20ce076b463921f27896538ba9437b8de1885335",
+      "content_hash": "0a63e083fe38d7688b90dbe956bc5d4069dd99b732f58152ef19dc115d9a4979",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:08:36.254Z"
+      "persisted_at": "2026-12-29T06:12:38.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "f5e1c513",
-      "content_hash": "639f7e5fb289120e6bdf6677d8a571e2d68d0e9257bf959c25cd882cee120701",
+      "source_version": "4c006288",
+      "content_hash": "8d2e7e1b4439134b5342547e394a3b13ac421ca41dd503f808a60ec6ac30cc9e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T04:37:34.378Z"
+      "persisted_at": "2026-12-29T06:12:16.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "f5e1c513",
-      "content_hash": "75d7defa03040a4b87605f0b79c2b9521d6c1c985df0cdc20b9a4ce8b928261e",
+      "source_version": "4c006288",
+      "content_hash": "f0b89f0ab9bda41476183d3bda1697b266e375d9f254ba7ade524729f1e3c60c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:37:34.776Z"
+      "persisted_at": "2026-12-29T06:12:16.539Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "9888864e1c26e75185fc3ae79d3f2fdf0e2bc11d4102e71d5ab3d52320b886b2",
+      "content_hash": "d0e824bcf8d8adfaf5226b4146f836502468f54fcbd54cb9c5b2428ac010d004",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T04:37:46.623Z"
+      "persisted_at": "2026-12-29T06:12:34.421Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2517ba201d817b73e73555c6ceb13d0e19a205a04adadc4b95a16ec4683889b",
+      "content_hash": "7b086ebd1b8705f2210aaa85c59a853732aea07a9e96d257a49d714bea94a0db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:37:47.005Z"
+      "persisted_at": "2026-12-29T06:12:34.739Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -226000,8 +226000,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "d237a89c",
-      "content_hash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
+      "source_version": "86d7abd9",
+      "content_hash": "475728ebede4283f4cb6e04d2944c75a700f1ea2f563b442ab2f5849fd926364",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226659,6 +226659,11 @@
           "number": 16327,
           "title": "run the shell Playwright suite on PRs only",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16381,
+          "title": "keep the PowerShell window open when install.ps1 fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226666,7 +226671,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:08:19.397Z",
+      "verified_at": "2026-12-29T06:12:24.646Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254670,8 +254675,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "4522ec39",
-      "content_hash": "16ed2ba0568787db307805e777f339e73b38753c48fea3f8561f1bc05ca43b1f",
+      "source_version": "e10d9d87",
+      "content_hash": "0900fe7b7bf4fa4266075d63f8724dfa04543e7438cdac8a31a8055b12a85406",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -254804,6 +254809,11 @@
           "number": 15552,
           "title": "build(deps): bump the js-dependencies group in /js with 24 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16382,
+          "title": "build(deps): bump the js-dependencies group in /js with 9 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254811,7 +254821,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:24:01.928Z",
+      "verified_at": "2026-12-29T06:12:27.806Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254853,10 +254863,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "4522ec39",
-      "content_hash": "a77057ccb03546ed3f3645144bd8a98f896fd73c2a780ce99c6f8088590a88f6",
+      "source_version": "e10d9d87",
+      "content_hash": "5bc79567d0e352c8bae9c21b3a56fae3f99c806afd789dc5570bbcd1a792c4f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T03:24:03.162Z"
+      "persisted_at": "2026-12-29T06:12:29.057Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -254865,10 +254875,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "4522ec39",
-      "content_hash": "24b03f38dac24133b2f6231b8090cfc047c2e577652ae42554b3b0825462fd55",
+      "source_version": "e10d9d87",
+      "content_hash": "09ac887e6f20b8e8a2505b17c8cf14cb9911e16ec8dbe09936c9b1699b77c16a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:24:03.491Z"
+      "persisted_at": "2026-12-29T06:12:29.391Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -269742,8 +269752,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "f5e1c513",
-      "content_hash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
+      "source_version": "4c006288",
+      "content_hash": "8f6ba1b45262ba7745f737308ad5b6ea4c3a8d3dca07c0c24197a97e670f7f8a",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -269856,6 +269866,11 @@
           "number": 16115,
           "title": "release WebSocket dispatcher slots when service futures panic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16379,
+          "title": "docs(actix-web): document request URL security",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269863,7 +269878,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T04:37:33.011Z",
+      "verified_at": "2026-12-29T06:12:14.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315452,8 +315467,8 @@
       "slug": "kubernetes-sigs-aws-load-balancer-controller",
       "platform": "github",
       "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "a506c47a",
-      "content_hash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
+      "source_version": "33839516",
+      "content_hash": "d61b3d4ebcc243d93e7ae24a7720e9016766267556f97c2301df842dddc03084",
       "dossier_path": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "promoted_rules": [
@@ -315506,6 +315521,11 @@
           "number": 15641,
           "title": "format LB SG and backend SG tokens as strings in logs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16380,
+          "title": "Empirical Invariant Guard in listener_utils.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -315513,7 +315533,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T15:41:03.732Z",
+      "verified_at": "2026-12-29T06:12:22.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315555,22 +315575,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "a506c47a",
-      "content_hash": "fea4a07e795f55feb3f800bf27f6b292c40dafab50754d5f9b0891fba97dd261",
+      "source_version": "33839516",
+      "content_hash": "347788b72d44d85cf636ae44bea442cd38b128c4c2ff2e62ae94ab067b657ed9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T15:41:04.834Z"
+      "persisted_at": "2026-12-29T06:12:23.431Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/kubernetes-sigs-aws-load-balancer-controller-verification-protocol-empirical-def.md",
-      "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs/aws-load-balancer-controller",
-      "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "a506c47a",
-      "content_hash": "9611388a59b806d4ae2de8fe4a4f9022435ccf87556f2bb4314fdfb52ea9d1c6",
+      "relative_path": "08_VERIFICATION/kubernetes-sigs-aws-load-balancer-controller-learnings-verification-protocol-emp.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7882367a18e769294676ed4494a9143a4d6f3f451ab335cce26e32672e0f30a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T15:41:05.136Z"
+      "persisted_at": "2026-12-29T06:12:36.840Z"
     },
     "rule-9194": {
       "learning_id": "rule-9194",
@@ -315744,9 +315764,9 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3f8cc50f2d18353612151088efc48b958a5587b2f06e1c8587b24e9d91cefe5",
+      "content_hash": "c2d13a8984c2a5ea11399acb860584044105d824a1e3f75971d3765d5b5371a6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:56:39.035Z"
+      "persisted_at": "2026-12-29T06:12:36.517Z"
     },
     "rule-9198": {
       "learning_id": "rule-9198",
@@ -595585,6 +595605,110 @@
       "content_hash": "d0cc8dfca7e5c3c113cc1d8b2ca219ac5a42ab7a06db079cd35f24f273956bbe",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T05:57:42.142Z"
+    },
+    "rule-16379": {
+      "learning_id": "rule-16379",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16379,
+      "title": "docs(actix-web): document request URL security",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "4c006288",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:12:14.920Z"
+    },
+    "candidate_directive-docs-actix-web-document-request-url-security": {
+      "item_id": "candidate_directive-docs-actix-web-document-request-url-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-79UJ-docs-actix-web-document-request-url-security.md",
+      "title": "docs(actix-web): document request URL security",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c08958d6706ffd6f8674df780fa8e6f991893525724493b1ef19edc87353236",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T06:12:34.076Z"
+    },
+    "rule-16380": {
+      "learning_id": "rule-16380",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16380,
+      "title": "Empirical Invariant Guard in listener_utils.go",
+      "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "33839516",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:12:22.110Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-listener_utils-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-listener_utils-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7BGC-empirical-invariant-guard-in-listener_utils-go.md",
+      "title": "Empirical Invariant Guard in listener_utils.go",
+      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d52e8b904d6490bd2b3dbcee267ea892cfa2de12bc1282614c846bb16960e2a6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T06:12:36.156Z"
+    },
+    "rule-16381": {
+      "learning_id": "rule-16381",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16381,
+      "title": "keep the PowerShell window open when install.ps1 fails",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "86d7abd9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:12:24.646Z"
+    },
+    "candidate_directive-keep-the-powershell-window-open-when-install-ps1-fails": {
+      "item_id": "candidate_directive-keep-the-powershell-window-open-when-install-ps1-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7D2X-keep-the-powershell-window-open-when-install-ps1-fails.md",
+      "title": "keep the PowerShell window open when install.ps1 fails",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "704000fdef6c2e308a836da953be77083861e357a2aebf792682df8b98d9b2f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T06:12:38.266Z"
+    },
+    "rule-16382": {
+      "learning_id": "rule-16382",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16382,
+      "title": "build(deps): bump the js-dependencies group in /js with 9 updates",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "e10d9d87",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:12:27.806Z"
+    },
+    "candidate_directive-build-deps-bump-the-js-dependencies-group-in-js-with-9-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-js-dependencies-group-in-js-with-9-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75OV-build-deps-bump-the-js-dependencies-group-in-js-with-9-updates.md",
+      "title": "build(deps): bump the js-dependencies group in /js with 9 updates",
+      "repository": "genkit-ai/genkit",
+      "source_version": "e10d9d87",
+      "content_hash": "7eb507e3a2360b6242a770df3887e086e5a3b7ce93fdfa2457c064add5b72075",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T06:12:28.688Z"
     }
   },
   "ai-builder-brain": {
