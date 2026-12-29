@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T14:38:08.087Z",
+  "last_updated": "2026-12-29T14:58:37.848Z",
   "total_records": 4986,
   "domains": {
     "A": {
@@ -17777,8 +17777,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e9d96cdd3a1264fe1422dc4e7e6189e791a7e79c8e1c40fbad0fddbee3b43fa5",
-      "created_at": "2026-12-29T14:38:08.087Z"
+      "content_hash": "c8e964f122d59b2b1fc152f1d3f9c0446db68987dced55f94b6345ce4234ad60",
+      "created_at": "2026-12-29T14:58:37.848Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26907,8 +26907,8 @@
       "title": "Architecture Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-architecture-intelligence-topoteretes-cognee-core-invariants.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "cf54bf9c579b6d5e1c0df516eebcd085e07a18d047861165325f7674b53e3197",
-      "created_at": "2026-12-15T17:56:13.823Z"
+      "content_hash": "f915044ec0e7222b64ffa50c05532d5c31bf81916dd595a9f9cc3173eef61ef7",
+      "created_at": "2026-12-29T14:58:22.604Z"
     },
     "domain_intelligence-architecture-intelligence-topoteretes-cognee-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topoteretes-cognee-learnings-core-invariants",
@@ -26916,8 +26916,8 @@
       "title": "Architecture Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-learnings-architecture-intelligence-topoteretes-cognee-learni.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "c76a2659b7fc17e12d5c32d7f5c5de6db7d350519d13598abf51cf5f465a949e",
-      "created_at": "2026-12-15T17:56:50.143Z"
+      "content_hash": "c61e79b9056723e6e286ffdc121d6524ee131caa774e8641ee290416363518a0",
+      "created_at": "2026-12-29T14:58:34.906Z"
     },
     "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-core-invariants",
@@ -45644,8 +45644,8 @@
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "repository": "RDFLib/rdflib",
-      "content_hash": "87327e3769b057cefaacfee99d1c2dc3a72ebf24cc6accdcb168051a0394d985",
-      "created_at": "2026-12-21T13:00:08.106Z"
+      "content_hash": "d29954c6e28da3887428326ab3b0017349499751d0cfdbcc88add3e2a0b1b9d3",
+      "created_at": "2026-12-29T14:58:09.505Z"
     },
     "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants",
@@ -45653,8 +45653,8 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-learnings-technical-construction-intelligence-rdflib-rdflib-learni.md",
       "repository": "rdflib-rdflib-learnings",
-      "content_hash": "9859b9ae8c30a0346ccf2762481befbad6218813bbfbe41242c9ddc566694d77",
-      "created_at": "2026-12-21T13:00:24.323Z"
+      "content_hash": "a19bf4d7c68c1e6608e1e07ab1821cc3ca14325bb66f8944983ce17b9f0d651a",
+      "created_at": "2026-12-29T14:58:32.188Z"
     },
     "DOM-D-BA194D6E": {
       "record_id": "DOM-D-BA194D6E",

@@ -4,22 +4,22 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "8cbd05c2",
+  "source_version": "847de5bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T02:06:39.146Z",
+  "timestamp": "2026-12-29T14:58:22.055Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `8cbd05c2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T02:06:39.146Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `847de5bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T14:58:22.055Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `topoteretes/cognee` (Commit: `8cbd05c2`)
+- **Target Repository**: `topoteretes/cognee` (Commit: `847de5bc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T02:06:36.884Z  
+> **Harvest Timestamp**: 2026-12-29T14:58:19.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cognee: AI Memory for Agents
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34164 stars
+- **Stars / Engagement**: 34284 stars
 
 ---
 
@@ -367,7 +367,7 @@ from cognee_connectors_core.registry import (
 from cognee_connectors_core.settings import ConnectorSettings, require
 from cognee_connectors_core.signatures import HmacVerifier, SignatureScheme
 
-__version__ = "0.1.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "AUTH_KINDS",
@@ -1515,11 +1515,11 @@ class DescriptorConnector(Connector):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7468** (2026-12-28): **[Bug]: A fresh install of cognee 1.6.20 fails pip-audit on orjson; the dlt<1.31 cap blocks the fix**
+  *Symptoms*: ### Bug Description  A fresh resolve of cognee 1.6.20 installs orjson 3.13.0, which has four open advisories (PYSEC-2026-4403, -4404, -4405, -4406) and no fixed release. pip-audit fails on it.  orjson comes in through dlt. dlt 1.34.0 (released 2026-12-22) replaced orjson with meteorjson, but cognee requires dlt[sqlalchemy]>=1.9.0,<1.31, so the resolver picks dlt 1.30.0 and there is no way to get orjson out of a Cognee environment.  ### Steps to Reproduce  1. echo "cognee==1.6.20" > req.in 2. uv pip compile req.in --python-version 3.12 -o resolved.txt 3. pip install pip-audit==2.10.1 4. pip-audit -r resolved.txt --no-deps --disable-pip  ### Expected Behavior  pip-audit reports no vulnerabilities that a fixed upstream release already resolves. With dlt 1.34.0 available, orjson should not be in the tree.  ### Actual Behavior  The resolve pins dlt==1.30.0 and orjson==3.13.0, and pip-audit reports 9 known vulnerabilities in 2 packages: the four orjson advisories (each listed twice) and one for pillow.  ### Environment  - OS: macOS (also reproduced on Ubuntu in GitHub Actions) - Python version: 3.12 - Cognee version: 1.6.20 (same on 1.6.13) - LLM Provider: not relevant, this is at dependency resolution - Database: not relevant  ### Logs/Error Messages  ```shell Found 9 known vulnerabilities in 2 packages Name   Version ID              Fix Versions ------ ------- --------------- ------------ orjson 3.13.0  PYSEC-2026-4404 orjson 3.13.0  PYSEC-2026-4405 orjson 3.13.0  PYSEC-2026-4403
+
 - **Issue #6791** (2026-11-23): **Deleting one document's graph reads the whole dataset into memory; table loads run out of memory on a large graph**
   *Symptoms*: ## Summary  `delete_by_document` finds the nodes and edges of one data item by fetching the source references of every node and every edge in the dataset and filtering them in Python. Its cost depends on the size of the dataset, not on the size of the document.  Cognify runs it once per table item through `purge_stale_dlt_source_artifacts`, also on a first load when nothing can be stale. Loading tables into a large dataset is therefore slow, and with several items in parallel the server runs out of memory.  ## Versions  - cognee 1.6.8, and the code path is unchanged in 1.6.9 (line numbers below are from 1.6.9) - Postgres graph store with pgvector, backend access control on  ## What happens  1. Cognify's table branch runs `purge_stale_dlt_source_artifacts` for every `DltSourceDocument` (`cognee/api/v1/cognify/cognify.py:815`). 2. That calls `delete_data_nodes_and_edges` → `try_delete_data_by_graph_provenance` → `unified.delete_by_document(dataset_id, data_id)`. 3. `delete_by_document` (`cognee/infrastructure/databases/unified/unified_store_engine.py:163`) calls `graph.find_node_source_refs_by_dataset(dataset_id)` and `graph.find_edge_source_refs_by_dataset(dataset_id)` (lines 192 and 197) and keeps the refs whose parsed data id equals `data_id`. 4. The Postgres adapter answers both with an unfiltered read of the dataset (`cognee/infrastructure/databases/graph/postgres_demo/adapter.py:1550` and `:1572`):  ```sql SELECT id, source_ref_keys FROM graph_node WHERE :dataset_id = ANY
-
-- **Issue #6692** (2026-12-14): **[Bug]: V1 API recall does not receive retriever_specific_config**
-  *Symptoms*: ### Bug Description  Even if the function recall in from cognee.api.v1.recall import recall would allow for retriever_specific_config, the pydantic datamodel ignores it and does not transfer to the function. There are multiple available functionalities missing in this way  ### Steps to Reproduce  Call client.recall with retriever_specific_config from any sample code to a remote server and check that the field is ignored  ### Expected Behavior  I would expect all the available features in from cognee.api.v1.recall import recall  to be available via the REST API and not ignored  ### Actual Behavior  Many options that one can see in from cognee.api.v1.recall import recall  are not exposed via API  ### Environment  - Cognee version: 1.6.7  ### Logs/Error Messages  ```shell  ```  ### Additional Context  _No response_  ### Pre-submission Checklist  - [x] I have searched existing issues to ensure this bug hasn't been reported already - [x] I have provided a clear and detailed description of the bug - [x] I have included steps to reproduce the issue - [x] I have included my environment details
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1536,518 +1536,321 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0d060be` (2026-12-24)
-**Commit Message**: fix(improve): Batch conflict review (CLO-2276) (#7391)
+### Incident Patch 1: `013f3a87` (2026-12-28)
+**Commit Message**: fix(telemetry): strip Unix socket paths from API errors (#7441)
 
-## Description
+Fixes #7309
 
-Linear: CLO-2276.
+### Summary
+- Build API exception telemetry endpoints from the ASGI `root_path` and
+`path`, preventing Unix socket paths in `request.url.path` from entering
+error reports.
+- Extend telemetry aggregate redaction and the export guard to block
+`/run/`, `/var/`, and `/tmp/` path prefixes.
+- Add focused regression tests for UDS path sanitization and all three
+path prefixes.
 
-`improve()` was killed for lack of memory on large datasets, and
-repeated the same work on the next run. This PR removes the two causes
-in conflict review and adds the first step towards reviewing in
-parallel. It is the first part of a larger plan, written out below so
-the rest of the work is visible.
+### Verification
+- `uv run pytest --noconftest -q
+cognee/tests/unit/api/test_exception_telemetry.py
+cognee/tests/unit/test_telemetry_aggregate_extract.py` — 46 passed.
+`--noconftest` avoids the repository's autouse migration fixture, which
+requires a local Ladybug/OpenSSL 3 runtime unavailable in this
+environment; these tests do not use that database fixture.
+- `uv run ruff check` on the four changed files — passed.
+- `uv run ruff format --check` on the four changed files — passed.
 
-### The problem
-
-Conflict review loaded far more of a dataset than it needs:
-
-- **One read for the whole run.** Every selected entity and its
-neighbours were read into one object and kept until the last write.
-Measured: 3.5 KiB of Python heap and 6.3 KiB of process memory per fact,
-so a 2 GB process fills at about 230,000 facts.
-- **Statement pairs.** Every matching pair of statements about an entity
-was stored, 214 bytes each. An entity mentioned in 4,000 chunks cost 1.7
-GB and 21 s on its own.
-- **Stored conflicts.** Every stored conflict and every chunk it cites
-was read with full text on each run, also when nothing had changed: 60
-MB for 2,470 conflicts.
-- **Writes slow down.** Every write scanned all facts of the run, so a
-write took 0.8 s at the start of a 60,000-fact run and 1.7 s by wri
-
-**File**: `.env.template` (modified, +5/-0)
+**File**: `.github/scripts/telemetry_aggregate_extract.py` (modified, +4/-3)
 ```diff
-@@ -1092,6 +1092,11 @@ WEB_SCRAPER_MAX_DELAY=10.0
- # Review fact conflicts using document source dates (skipped without an LLM or edge evidence).
- # An explicit improve(review_conflicts=...) argument overrides it.
- #IMPROVE_REVIEW_CONFLICTS=true
-+# Conflict review works through its entities in batches. This many batches are in flight
-+# at once: their LLM calls wait together, writes stay one at a time, and the result is
-+# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
-+# improve(review_concurrent_batches=...) argument overrides it.
-+#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
- # Build the global context index (LLM-free, one bucket per document plus a dataset
- # root); dataset routing reads it. An explicit improve(build_global_context_index=...)
- # argument overrides it.
+@@ -44,9 +44,10 @@
+     re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),  # email
+     re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"),  # uuid
+     re.compile(r"\bak_[0-9a-f]{16,}\b"),  # key hash
+-    # A filesystem path with an account directory or a drive letter: a model or
+-    # provider setting pointing at a local file names the OS account.
++    # A filesystem path with a system/account directory or a drive letter: a
++    # model, provider setting, or local socket path must not enter aggregates.
+     re.compile(r"(^|[^A-Za-z0-9])(/Users/|/home/|/root/|[A-Za-z]:\\)[^\s,;]*"),
++    re.compile(r":None/|(^|\s)(/run/|/var/|/tmp/|/private/)[^\s,;]*"),
+ )
+ # The SQL redaction runs on lower-cased values, so it also needs the lower-case
+ # macOS home directory; the post-write guard keeps the exact case, because route
+@@ -124,7 +125,7 @@ def _provider_dimension(property_path: str, *, max_length: int | None = None) ->
+ # id inside it), so ids are folded back into a placeholder before grouping; the
+ # guard would otherwise refuse the file, and the id is not a dimension anyway.
+ _ENDPOINT = (
+-    "regexp_replace(endpoint, "
++    "regexp_replace(regexp_replace(endpoint, '^(\\S+) /\\S*:None/', '\\1 /'), "
+     "'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}', '{id}', 'g')"
+ )
+ # Surface the event came from: 'sdk' (the default), 'api', 'cli', 'mcp' (set by each
 ```
 
-**File**: `cognee/api/v1/improve/improve.py` (modified, +8/-1)
+**File**: `cognee/api/exception_telemetry.py` (modified, +2/-1)
 ```diff
-@@ -98,7 +98,9 @@ class ImproveKwargs(TypedDict, total=False):
-     ``user`` runs the call as that user instead of the default user; it must be
-     allowed to write the dataset. ``feedback_alpha`` overrides
-     ``IMPROVE_FEEDBACK_ALPHA``, the learning rate of the ``feedback_weights``
--    stage, for this call.
-+    stage, for this call. ``review_concurrent_batches`` overrides
-+    ``IMPROVE_REVIEW_CONCURRENT_BATCHES``, how many conflict review batches are in
-+    flight at once, for this call; the stored result does not depend on it.
-     """
- 
-     user: object
-@@ -107,6 +109,7 @@ class ImproveKwargs(TypedDict, total=False):
-     # key left out takes its IMPROVE_INDEX_* setting; the index stored is the same.
-     global_context_index_config: GlobalContextIndexConfig
-     feedback_alpha: float
-+    review_concurrent_batches: int
-     # Deprecated, see LEGACY_TASK_OPTIONS / LEGACY_SCOPE_OPTIONS.
-     extraction_tasks: list
-     enrichment_tasks: list
-@@ -584,6 +587,9 @@ async def _resolve_inputs(
-     feedback_alpha = overrides.get("feedback_alpha")
-     if feedback_alpha is None:
-         feedback_alpha = config.feedback_alpha
-+    review_concurrent_batches = overrides.get("review_concurrent_batches")
-+    if review_concurrent_batches is None:
-+        review_concurrent_batches = config.review_concurrent_batches
-     if legacy_memify is not None:
-         from cognee.api.v1.memify.memify import resolve_memify_tasks
- 
-@@ -608,6 +614,7 @@ async def _resolve_inputs(
-         global_context_index_config=overrides.get("global_context_index_config", {}),
-         build_truth_subspace=build_truth_subspace,
-         review_conflicts=review_conflicts,
-+        review_concurrent_batches=review_concurrent_batches,
-         checkout=checkout,
-         legacy_memify=legacy_memify,
-     )
+@@ -41,7 +41,8 @@ def _endpoint(request) -> str:
+     if request is None:
+         return f"UNKNOWN {UNMATCHED_ROUTE}"
+     method = getattr(request, "method", None) or "UNKNOWN"
+-    path = getattr(getattr(request, "url", None), "path", None)
++    scope = getattr(request, "scope", None)
++    path = scope.get("path") if isinstance(scope, dict) else None
+     if not path:
+         return f"{method} {UNMATCHED_ROUTE}"
+     params = dict(getattr(request, "path_params", None) or {})
 ```
 
-**File**: `cognee/api/v1/improve/routers/get_improve_router.py` (modified, +9/-0)
+**File**: `cognee/tests/unit/api/test_exception_telemetry.py` (modified, +54/-0)
 ```diff
-@@ -54,6 +54,9 @@ class ImprovePayloadDTO(InDTO):
-     # server's IMPROVE_FEEDBACK_ALPHA applies; the stage's formula is fixed,
-     # only the rate is tunable.
-     feedback_alpha: float | None = Field(default=None, gt=0, le=1)
-+    # How many conflict review batches are in flight at once. Omitted (None)
-+    # means the server's IMPROVE_REVIEW_CONCURRENT_BATCHES applies.
-+    review_concurrent_batches: int | None = Field(default=None, ge=1)
-     # Session IDs to bridge into the permanent graph. Without them the
-     # session-kind stages (feedback weights, Q&A / trace persistence,
-     # distillation, preferences, truth subspace) are skipped with
-@@ -115,6 +118,10 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
-           backend with truth state).
-         - **feedback_alpha** (Optional[float]): Learning rate in (0, 1] for the
-           feedback-weight stage. Omitted means the server's `IMPROVE_FEEDBACK_ALPHA`.
-+        - **review_concurrent_batches** (Optional[int]): How many conflict review batches
-+          are in flight at once, at least 1. Their LLM calls wait together and the stored
-+          result is the same. Omitted means the server's
-+          `IMPROVE_REVIEW_CONCURRENT_BATCHES` (default 1).
-         - **sessionIds** (Optional[List[str]]): Session identifiers whose cached memory
-           is bridged into the permanent graph.
-         - **distillation_mode** (Optional[str]): Choose `coding` or `default` for this run.
-@@ -168,6 +175,8 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
-             improve_kwargs = {}
-             if payload.feedback_alpha is not None:
-                 improve_kwargs["feedback_alpha"] = payload.feedback_alpha
-+            if payload.review_concurrent_batches is not None:
-+                improve_kwargs["review_concurrent_batches"] = payload.review_concurrent_batches
-             if payload.distillation_mode is not None:
-                 improve_kwargs["distillation_mode"] = payload.distillation_mode
+@@ -194,16 +194,70 @@ def test_parameter_value_equal_to_a_static_segment_is_not_confused():
+     assert _endpoint(request) == "GET /api/v1/datasets/{dataset_id}/graph"
  
-```
-
-**File**: `cognee/api/v1/serve/cloud_client.py` (modified, +2/-0)
-```diff
-@@ -413,6 +413,8 @@ async def improve(self, dataset: Any = "main_dataset", **kwargs) -> dict:
-             payload["review_conflicts"] = kwargs["review_conflicts"]
-         if kwargs.get("feedback_alpha") is not None:
-             payload["feedback_alpha"] = kwargs["feedback_alpha"]
-+        if kwargs.get("review_concurrent_batches") is not None:
-+            payload["review_concurrent_batches"] = kwargs["review_concurrent_batches"]
-         if kwargs.get("distillation_mode") is not None:
-             payload["distillation_mode"] = kwargs["distillation_mode"]
-         if kwargs.get("checkout"):
-```
-
-**File**: `cognee/memify_pipelines/review_conflicts_pipeline.py` (modified, +13/-7)
-```diff
-@@ -13,8 +13,8 @@
- from cognee.modules.pipelines.tasks.task import Task
- from cognee.modules.users.models import User
- from cognee.shared.logging_utils import get_logger
--from cognee.tasks.memify.review_conflicts.read_facts import read_entity_facts
--from cognee.tasks.memify.review_conflicts.review_entities import review_entities
-+from cognee.tasks.memify.review_conflicts.plan_review import plan_review
-+from cognee.tasks.memify.review_conflicts.review_batches import review_batches
- from cognee.tasks.memify.review_conflicts.write_conflicts import write_conflicts
  
- logger = get_logger("review_conflicts")
-@@ -64,22 +64,28 @@ async def review_conflicts_pipeline(
-     *,
-     entity_ids: list[str] | None = None,
-     since: datetime | None = None,
-+    concurrent_batches: int,
- ) -> ConflictReviewResult:
--    """Read this dataset's facts, review them in bounded LLM calls, write the conflicts found."""
-+    """Plan the entities to review in batches, then read, review and write one batch at a time.
++def test_unix_socket_path_is_not_reported():
++    from cognee.api.exception_telemetry import _endpoint
 +
-+    ``entity_ids=None`` reviews every entity that can be a subject. Each batch's facts
-+    are read when its turn comes and let go once its conflicts are written, so a run's
-+    memory follows the batches in flight and not the size of the graph.
-+    ``concurrent_batches`` is how many are in flight at once.
-+    """
-     dataset_id = await _resolve_writable_dataset_id(dataset, user)
-     # The runner returns only the run's status, so the reviewer reports the subjects
-     # it could not review, and those too large for one call, by filling these lists.
-     failed_entity_ids: list[str] = []
-     skipped_entity_ids: list[str] = []
-     result = await run_memify_tasks(
--        extraction_tasks=[
--            Task(read_entity_facts, entity_ids=entity_ids, since=since, needs_llm=False)
--        ],
-+        extraction_tasks=[Task(plan_review, entity_ids=entity_ids, since=since, needs_llm=False)],
-         enrichment_tasks=[
-             Task(
--                review_entities,
-+                review_batches,
-                 failed_entity_ids=failed_entity_ids,
-                 skipped_entity_ids=skipped_entity_ids,
-+                concurrent_batches=concurrent_batches,
-             ),
-             Task(write_conflicts, batch_size=1, needs_llm=False),
-         ],
-```
-
-**File**: `cognee/modules/improve/config.py` (modified, +14/-0)
-```diff
-@@ -14,6 +14,7 @@
-     IMPROVE_STAGES_DISABLED=a,b        # csv of stage names to skip
-     IMPROVE_FEEDBACK_ALPHA=0.1         # learning rate for feedback weights, (0, 1]
-     IMPROVE_REVIEW_CONFLICTS=true      # review source facts and dated conflicts
-+    IMPROVE_REVIEW_CONCURRENT_BATCHES=1  # conflict review batches whose LLM calls wait together
-     IMPROVE_GLOBAL_CONTEXT_INDEX=true  # build the global context index (dataset routing reads it)
-     IMPROVE_INDEX_DOCUMENTS_PER_PAGE=50  # documents one read of the index build covers
-     IMPROVE_INDEX_ROWS_PER_WRITE=100   # index nodes or routing rows one write of it holds
-@@ -57,6 +58,12 @@ class ImproveConfig(BaseSettings):
-     index_documents_per_page: int = Field(default=50, ge=1)
-     index_rows_per_write: int = Field(default=100, ge=1)
-     effective_date_key: str = "effective_date"
-+    # Conflict review reads, reviews and writes its entities in batches. This many
-+    # batches are in flight at once: their reads and LLM calls wait together, their
-+    # writes stay one at a time, and a batch that shares a fact with an earlier one
-+    # still runs after it, so the result is that of 1. Each batch in flight holds its
-+    # own facts in memory. improve(review_concurrent_batches=...) overrides it per call.
-+    review_concurrent_batches: int = 1
-     # Debounce for automatic improves (plan item B6). The defaults mean "no
-     # debounce": every trigger runs, exactly as today. With debounce_seconds
-     # set and debounce_entries left at this default 1 — which fires on every
-@@ -119,6 +126,13 @@ def _alpha_in_unit_interval(cls, value: float) -> float:
-             raise ValueError("feedback_alpha must be in range (0, 1]")
-         return value
- 
-+    @field_validator("review_concurrent_batches")
-+    @classmethod
-+    def _at_least_one_batch(cls, value: int) -> int:
-+        if value < 1:
-+            raise ValueError("review_concurrent_batches must be >= 1")
-+        return value
++    request = _unix_socket_request("/api/v1/datasets/abc-123/graph", {"dataset_id": "abc-123"})
 +
-     @field_validator("trace_window_steps")
-     @classmethod
-     def _window_steps_non_negative(cls, value: int) -> int:
-```
-
-**File**: `cognee/modules/improve/inputs.py` (modified, +4/-0)
-```diff
-@@ -36,6 +36,8 @@ class ImproveRunInputs:
-     global_context_index_config: GlobalContextIndexConfig = field(default_factory=dict)
-     build_truth_subspace: bool = False
-     review_conflicts: bool = True
-+    # How many conflict review batches are in flight at once.
-+    review_concurrent_batches: int = 1
-     # The folder of the project's checkout on this machine, for the stages that hold
-     # coding lessons to the quality gate (``session_distillation.lesson_gate``).
-     checkout: str | None = None
-@@ -49,6 +51,8 @@ class ImproveRunInputs:
-     legacy_memify: Mapping[str, Any] | None = None
- 
-     def __post_init__(self) -> None:
-+        if self.review_concurrent_batches < 1:
-+            raise ValueError("review_concurrent_batches must be >= 1")
-         if self.legacy_memify is not None and not isinstance(self.legacy_memify, MappingProxyType):
-             object.__setattr__(self, "legacy_memify", MappingProxyType(dict(self.legacy_memify)))
-         if not isinstance(self.session_ids, tuple):
-```
-
-**File**: `cognee/modules/improve/review_conflicts.py` (modified, +11/-3)
-```diff
-@@ -68,15 +68,17 @@ async def _has_conflicts_to_repair(dataset: Dataset) -> bool:
- 
- 
- async def review_conflicts(
--    watermark: StageWatermark | None, *, dataset: Dataset, user: User
-+    watermark: StageWatermark | None, *, dataset: Dataset, user: User, concurrent_batches: int
- ) -> ConflictReviewResult | None:
-     """Review the entities changed since the last review, those it left to retry, and repairs.
- 
-     Returns None when nothing needed a review, so no run started.
-     """
-     if watermark is None:
-         # Nothing has been reviewed yet, so review every entity.
--        return await review_conflicts_pipeline(dataset.id, user)
-+        return await review_conflicts_pipeline(
-+            dataset.id, user, concurrent_batches=concurrent_batches
-+        )
-     retry_ids = _parse_retry_entity_ids(watermark)
-     # An entity the last review could not review is touched by no later write, so
-     # only its stamped id selects it again.
-@@ -87,4 +89,10 @@ async def review_conflicts(
-     # An entity to retry missed its last review, so its older facts were never
-     # judged: a run that retries one shows every subject whole.
-     since = None if retry_ids else watermark.started_at
--    return await review_conflicts_pipeline(dataset.id, user, entity_ids=entity_ids, since=since)
-+    return await review_conflicts_pipeline(
-+        dataset.id,
-+        user,
-+        entity_ids=entity_ids,
-+        since=since,
-+        concurrent_batches=concurrent_batches,
++    assert "/run/cognee/api.sock" in request.url.path
++    assert _endpoint(request) == "GET /api/v1/datasets/{dataset_id}/graph"
++
++
++def test_root_path_prefix_is_reported_once():
++    from cognee.api.exception_telemetry import _endpoint
++
++    request = _unix_socket_request(
++        "/gateway/api/v1/datasets/abc-123/graph",
++        {"dataset_id": "abc-123"},
++        root_path="/gateway",
 +    )
++
++    assert _endpoint(request) == "GET /gateway/api/v1/datasets/{dataset_id}/graph"
++
++
++def test_empty_scope_path_is_reported_as_unmatched_route():
++    from cognee.api.exception_telemetry import _endpoint
++
++    request = _fake_request("GET", "/api/v1/should-not-be-used")
++    request.scope["root_path"] = "/gateway"
++    request.scope["path"] = ""
++
++    assert _endpoint(request) == "GET unmatched"
++
++
+ def _fake_request(method: str, path: str, path_params: dict | None = None):
+     from unittest.mock import MagicMock
+ 
+     request = MagicMock()
+     request.method = method
+     request.url.path = path
++    request.scope = {"root_path": "", "path": path}
+     request.path_params = path_params or {}
+     return request
+ 
+ 
++def _unix_socket_request(path: str, path_params: dict, root_path: str = ""):
++    from starlette.requests import Request
++
++    return Request(
++        {
++            "type": "http",
++            "asgi": {"version": "3.0", "spec_version": "2.3"},
++            "http_version": "1.1",
++            "method": "GET",
++            "scheme": "http",
++            "path": path,
++            "raw_path": path.encode(),
++            "query_string": b"",
++            "root_path": root_path,
++            "headers": [],
++            "client": ("127.0.0.1", 1234),
++            "server": ("/run/cognee/api.sock", None),
++            "path_params": path_params,
++        }
++    )
++
++
+ class TestRealApplicationWiring:
+     """The tests above drive a replica of the wiring; these drive the real app.
+ 
+```
+
+**File**: `cognee/tests/unit/test_telemetry_aggregate_extract.py` (modified, +47/-1)
+```diff
+@@ -566,6 +566,43 @@ def test_api_exceptions_group_by_route_status_and_class(self):
+         )
+         self.assertEqual(rows[("POST /api/v1/recall", "redacted", "redacted")]["events"], 1)
+ 
++    def test_socket_path_in_a_stored_endpoint_is_dropped_and_the_route_kept(self):
++        for socket_path in (
++            "/run/cognee/api.sock",
++            "/opt/cognee/api.sock",
++            "/private/var/x/api.sock",
++        ):
++            self._insert_event(
++                "API Exception Raised",
++                "1.6.3",
++                {"status_code": 500, "exception_type": "RuntimeError"},
++                endpoint=f"POST {socket_path}:None/api/v1/cognify",
++            )
++
++        rows = self._rows("api_exceptions_daily")
++        self.assertEqual(len(rows), 1)
++        self.assertEqual(rows[0]["endpoint"], "POST /api/v1/cognify")
++        self.assertEqual(rows[0]["events"], 3)
++
++        unclean_path = self.out_dir / "unclean.csv"
++        with unclean_path.open("w", newline="") as handle:
++            csv.writer(handle).writerows(
++                [
++                    ["endpoint"],
++                    ["POST /run/cognee/api.sock:None/api/v1/cognify"],
++                    ["POST /opt/cognee/api.sock:None/api/v1/cognify"],
++                    ["POST /private/var/x/api.sock:None/api/v1/cognify"],
++                ]
++            )
++        with self.assertRaisesRegex(SystemExit, "PRIVACY GUARD"):
++            self.extract._guard(unclean_path)
++
++        route_path = self.out_dir / "route.csv"
++        route_path.write_text(
++            "endpoint\nPOST /api/v1/pipelines/{pipeline_id}/run/now\n", encoding="utf-8"
++        )
++        self.extract._guard(route_path)
++
+     def test_gliner_install_rows_keep_platform_names_only(self):
+         props = {
+             "os": "Darwin",
+@@ -670,7 +707,16 @@ def test_raw_ids_in_endpoints_are_folded_into_a_placeholder(self):
+         self.assertEqual(row["endpoint"], "GET /api/v1/datasets/{id}/graph")
+ 
+     def test_path_like_models_are_redacted_and_rejected_by_the_guard(self):
+-        for model in ("/Users/alice/models/x.gguf", "C:\\Users\\alice\\x.gguf", "/home/alice/m"):
++        for model in (
++            "/Users/alice/models/x.gguf",
++            "C:\\Users\\alice\\x.gguf",
++            "/home/alice/m",
++            "/run/cognee.sock/api/v1/health",
++            "/var/run/cognee.sock/api/v1/health",
++            "/tmp/cognee.sock/api/v1/health",
++            "/private/var/folders/xx/cognee.sock/api/v1/health",
++            "/private/tmp/cognee.sock/api/v1/health",
++        ):
+             with self.subTest(model=model):
+                 self.connection.execute("DELETE FROM analytics.main.pipeline_events")
+                 self._insert(model=model)
 ```
 
 ---
 
-### Incident Patch 2: `60be7f15` (2026-12-24)
-**Commit Message**: fix(improve): Free finished batch facts (CLO-2276) (#7417)
+### Incident Patch 2: `4e2bf017` (2026-12-27)
+**Commit Message**: fix(connectors): Drop the Type0-font PDF fixture that pypdf 6.21.4 reads
+
+#7427 moved cognee-connectors/uv.lock to pypdf 6.21.4. That release reads a
+PDF whose Type0 font has no descendants, so the 'font without descendants'
+entry in the Google Drive connector's copy of drive_pdfs.py stopped being a
+corrupt file and two parametrized tests fail on dev: the content test gets
+no exception, and the cursor test sees the file ingested. Core removed the
+same fixture in 775d86faf (SDK-1155); mirror that in the connector's copy so
+the two files match again.
+
+Signed-off-by: vasilije <[REDACTED_EMAIL]>
+
+**File**: `cognee-connectors/connectors/google-drive/tests/unit/drive_pdfs.py` (modified, +3/-4)
+```diff
+@@ -1,4 +1,4 @@
+-"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-10-26).
++"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-12-09).
+ 
+ Hand-built PDFs for the Drive connector tests: one valid, and corrupt ones on which pypdf
+ raises an exception that is not a ``PyPdfError`` (so a rule listing pypdf's own errors misses them).
+@@ -9,7 +9,6 @@
+ from pypdf import PdfReader, PdfWriter
+ 
+ TYPE1_FONT = b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"
+-TYPE0_FONT_WITHOUT_DESCENDANTS = b"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding/Identity-H>>"
+ 
+ 
+ def _pdf(objects: list[tuple[int, bytes]]) -> bytes:
+@@ -56,9 +55,9 @@ def text_pdf(
+ 
+ 
+ VALID = text_pdf()
+-# pypdf raises KeyError, NotImplementedError and AttributeError on these.
++# pypdf raises on each of these; the exception kind varies by pypdf release. A Type0 font
++# without descendants was a third case: pypdf 6.21.4 and later read that file.
+ CORRUPT_PDFS = {
+-    "font without descendants": text_pdf(font=TYPE0_FONT_WITHOUT_DESCENDANTS),
+     "unsupported filter": text_pdf(stream_filter=b"/Filter/Fl?teDecode"),
+     "catalog without pages": text_pdf(catalog=b"<</Type/Catalog/Pagez 2 0 R>>"),
+ }
+```
+
+---
+
+### Incident Patch 3: `2433bc68` (2026-12-27)
+**Commit Message**: fix(connectors): Drop the Type0-font PDF fixture that pypdf 6.21.4 reads (#7455)
 
 ## Description
 
-Linear: CLO-2276. Stacked on #7410, the tip of the conflict review
-stack.
+`test | connectors` has failed on every `dev` push since #7427 moved
+`cognee-connectors/uv.lock` to pypdf 6.21.4, and it fails the same way
+on every open PR against `dev` (#7449, #7453, #7454). Two parametrized
+cases in the Google Drive connector's unit tests break:
 
-`review_batches` says a run holds only the batches in flight. It held
-one more. After a lane finished, the loop's local names (`done`, `lane`,
-`review`, `read`) still pointed at it, and they were only overwritten
-when the next lane's first step was handled, which is after the next
-batch's read has returned. So with one batch at a time a run held two
-batches' facts. A batch put back to wait for an earlier one kept the
-facts of the read it has to repeat in the same way (`result`, and the
-read its lane holds).
+-
+`test_google_drive_content.py::test_corrupt_pdf_on_which_pypdf_raises_its_own_kind_of_error_is_unreadable[font
+without descendants]` — `DID NOT RAISE`
+-
+`test_google_drive_source.py::test_a_pdf_that_can_never_be_read_does_not_pin_the_cursor[font
+without descendants]` — the file is ingested, so the cursor assertion
+sees `['notes', 'locked']`
 
-The names are cleared at the end of each pass of the loop. Each of them
-is assigned again before its next use, and a batch still in flight stays
-referenced by `lanes`, so what runs when does not change.
+pypdf 6.21.4 and later read a PDF whose Type0 font has no descendants,
+so that fixture is no longer a corrupt file. Core already removed it
+from its own `cognee/tests/unit/tasks/connectors/drive_pdfs.py` in
+775d86faf (SDK-1155); the connector's copy of that module was never
+updated. This mirrors that change in the copy and refreshes its "Copied
+from" date. Apart from the provenance line the two files are identical
+again. No production code, lock file, workflow or other test changes; 
 
-### Measured
-
-Real `improve()` conflict review on SQLite, Ladybug and LanceDB: 500
-documents, 14,872 facts, a deterministic mock LLM. A watcher on
-`ReviewPlan.read_batch` records which earlier reads are still alive when
-a read starts.
-
-| Settings | Code | Earlier batches still held when a read starts, at
-most | Most facts held at
-
-**File**: `cognee/tasks/memify/review_conflicts/review_batches.py` (modified, +3/-0)
+**File**: `cognee-connectors/connectors/google-drive/tests/unit/drive_pdfs.py` (modified, +3/-4)
 ```diff
-@@ -131,6 +131,9 @@ async def review_batches(
-                     if isinstance(result, ConflictsToFinalize):
-                         plan.keep_conflict_changes(review[0], result)
-                 lane.step = asyncio.ensure_future(_next_item(review[1]))
-+            # These still name the lanes that finished or were put back in this pass, and
-+            # through them their batches' facts. Let go before the next read starts.
-+            done = lane = read = result = review = None
-     finally:
-         # Reached with lanes only when the run stops early: nothing may keep running.
-         for lane in lanes:
-```
-
-**File**: `cognee/tests/unit/tasks/memify/review_conflicts/test_review_batches.py` (modified, +57/-0)
-```diff
-@@ -8,8 +8,10 @@
+@@ -1,4 +1,4 @@
+-"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-10-26).
++"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-12-09).
  
- import asyncio
- import copy
-+import gc
- import importlib
- import random
-+import weakref
- from types import SimpleNamespace
- from unittest.mock import AsyncMock
- from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
-@@ -220,6 +222,61 @@ async def until_first_batch_finished():
-     assert script.position("written", "batch 0") < script.position("call", 1, 0)
+ Hand-built PDFs for the Drive connector tests: one valid, and corrupt ones on which pypdf
+ raises an exception that is not a ``PyPdfError`` (so a rule listing pypdf's own errors misses them).
+@@ -9,7 +9,6 @@
+ from pypdf import PdfReader, PdfWriter
+ 
+ TYPE1_FONT = b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"
+-TYPE0_FONT_WITHOUT_DESCENDANTS = b"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding/Identity-H>>"
  
  
-+def _watch_facts_held(script, monkeypatch):
-+    """Return a function that lists the batches whose read facts are still held."""
-+    scopes = []
-+    read = script.read
-+
-+    async def watched_read(entity_ids, **kwargs):
-+        scope = await read(entity_ids, **kwargs)
-+        scopes.append(weakref.ref(scope))
-+        return scope
-+
-+    def batches_held():
-+        gc.collect()
-+        return sorted(script.index_of(scope()) for scope in scopes if scope() is not None)
-+
-+    monkeypatch.setattr(plan_review, "read_batch_facts", watched_read)
-+    return batches_held
-+
-+
-+@pytest.mark.asyncio
-+async def test_a_finished_batchs_facts_are_let_go_before_the_next_read(monkeypatch):
-+    script = Script(monkeypatch, [["a"], ["b"], ["c"]], calls_per_batch=2)
-+    batches_held = _watch_facts_held(script, monkeypatch)
-+    held_at_read_start = []
-+
-+    async def note_what_is_held():
-+        held_at_read_start.append(batches_held())
-+
-+    script.before_read = {0: note_what_is_held, 1: note_what_is_held, 2: note_what_is_held}
-+
-+    await finish(script.run(concurrent_batches=1))
-+
-+    assert script.reads() == [0, 1, 2]
-+    assert held_at_read_start == [[], [], []]
-+
-+
-+@pytest.mark.asyncio
-+async def test_a_put_back_batchs_facts_are_let_go_while_it_waits(monkeypatch):
-+    script = Script(monkeypatch, [["a"], ["b"], ["c"]], claims=[("a", "b")])
-+    batches_held = _watch_facts_held(script, monkeypatch)
-+    held_during_first_call = []
-+
-+    async def after_second_was_read():
-+        while ("read done", 1, []) not in script.log:
-+            await asyncio.sleep(0)
-+        held_during_first_call.append(batches_held())
-+
-+    script.before_call = {(0, 0): after_second_was_read}  # batch 0 is still calling
-+
-+    await finish(script.run(concurrent_batches=3))
-+
-+    assert script.reads() == [0, 1, 2, 1]  # read, put back, read again
-+    # Batch 1 was put back to wait for batch 0, so the facts of its first read are gone.
-+    assert held_during_first_call == [[0, 2]]
-+
-+
- @pytest.mark.asyncio
- async def test_only_a_shared_entity_makes_a_batch_wait(monkeypatch):
-     """A date or a chunk two batches both name is reviewed by neither."""
-```
-
----
-
-### Incident Patch 3: `388adf97` (2026-12-24)
-**Commit Message**: ci: Use bundled Ladybug JSON in upgrade tests (CLO-2276) (#7410)
-
-**CI-only follow-up** · #7391 → #7392 → #7396 → #7403 → #7406 → #7407 →
-#7409 → this PR · CLO-2276
-[Legacy seed failure on
-#7391](https://github.com/topoteretes/cognee/actions/runs/51349765158/job/158885375466)
-· [Same HTTP 404 on
-#7394](https://github.com/topoteretes/cognee/actions/runs/51386263338/job/158768970492)
-
-| Verification | Result |
-| --- | --- |
-| Existing offline job’s pinned image | Includes the v0.19.0 Linux JSON
-binary required by the v1.6.3 seed |
-| Offline Linux AMD64 containers, Python 3.11 | Ladybug 0.19.0 selected
-v0.19.0, Ladybug 0.22.3 selected v0.22.0. Both ran `RETURN
-to_json([1,2,3])` successfully. |
-| Workflow comparison | Existing legacy checkout, seed, migration and
-verification steps unchanged |
-| Bundled extension unit suite | 15 passed |
-
-**CI scheduling** Both upgrade jobs wait for the existing offline
-extension job and download the same Linux files from that run. One
-pinned image pull across the three jobs.
-
-[Full Test Suites run for this
-commit](https://github.com/topoteretes/cognee/actions/runs/51424753381)
-includes both upgrade jobs that verify the artifact transfer.
-
-```bash
-pyth
-
-**File**: `.github/workflows/e2e_tests.yml` (modified, +28/-0)
-```diff
-@@ -228,6 +228,20 @@ jobs:
-       - name: Run offline bundled-extension e2e
-         run: ./cognee/tests/e2e/bundled_extension/run_offline_e2e.sh
+ def _pdf(objects: list[tuple[int, bytes]]) -> bytes:
+@@ -56,9 +55,9 @@ def text_pdf(
  
-+      # Reuse the pinned image already pulled above. The v1.6.3 seed needs
-+      # v0.19.0, which the public extension server intermittently returns 404 for.
-+      - name: Include the legacy Linux JSON extension for upgrade tests
-+        if: ${{ inputs.has-secrets }}
-+        run: ./scripts/fetch_ladybug_json_extension.sh v0.19.0 linux_amd64
-+
-+      - name: Share Linux JSON extensions with both upgrade jobs
-+        if: ${{ inputs.has-secrets }}
-+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-+        with:
-+          name: compatibility-ladybug-json
-+          path: cognee_db_workers/ladybug_extensions/*/linux_amd64/libjson.lbug_extension
-+          if-no-files-found: error
-+
-   run-keyless-e2e:
-     name: Keyless e2e — GLiNER + fastembed, no LLM key
-     # Bare runner on purpose: the ci-image carries pre-installed extras and
-@@ -2198,6 +2212,7 @@ jobs:
-         run: uv run pytest cognee/tests/api/test_agents_e2e.py -v
  
-   backwards-compatibility-sqlite:
-+    needs: run-bundled-extension-offline
-     name: Backwards compatibility — SQLite + LanceDB + Kuzu
-     if: ${{ inputs.has-secrets }}
-     runs-on: ubuntu-22.04
-@@ -2249,6 +2264,12 @@ jobs:
-       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
-         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
- 
-+      - name: Install Linux JSON extensions for both engine versions
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-+        with:
-+          name: compatibility-ladybug-json
-+          path: cognee_db_workers/ladybug_extensions
-+
-       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies
-         run: uv sync --extra api --extra docs --extra dev --extra dlt
- 
-@@ -2277,6 +2298,7 @@ jobs:
-         run: uv run python cognee/tests/backwards_compatibility/phase2_verify.py
- 
-   backwards-compatibility-postgres:
-+    needs: run-bundled-extension-offline
-     name: Backwards compatibility — PostgreSQL + PGVector + Kuzu
-     if: ${{ inputs.has-secrets }}
-     runs-on: ubuntu-22.04
-@@ -2361,6 +2383,12 @@ jobs:
-       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
-         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
- 
-+      - name: Install Linux JSON extensions for both engine versions
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-+        with:
-+          name: compatibility-ladybug-json
-+          path: cognee_db_workers/ladybug_extensions
-+
-       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies (with postgres extra)
-         run: uv sync --extra api --extra docs --extra dev --extra postgres --extra dlt
- 
+ VALID = text_pdf()
+-# pypdf raises KeyError, NotImplementedError and AttributeError on these.
++# pypdf raises on each of these; the exception kind varies by pypdf release. A Type0 font
++# without descendants was a third case: pypdf 6.21.4 and later read that file.
+ CORRUPT_PDFS = {
+-    "font without descendants": text_pdf(font=TYPE0_FONT_WITHOUT_DESCENDANTS),
+     "unsupported filter": text_pdf(stream_filter=b"/Filter/Fl?teDecode"),
+     "catalog without pages": text_pdf(catalog=b"<</Type/Catalog/Pagez 2 0 R>>"),
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7438** (2026-12-24): fix(deps): Apply npm audit fix to the frontend lock file (@Vasilije1990)
-- **PR #7437** (2026-12-24): fix(deps): Upgrade valibot to 1.6.0 in the frontend (@Vasilije1990)
-- **PR #7436** (2026-12-24): fix(deps): Upgrade uuid to 11.1.1 in the frontend (@Vasilije1990)
-- **PR #7435** (2026-12-24): fix(deps): Upgrade next to 16.4.5 in the frontend (@Vasilije1990)
-- **PR #7434** (2026-12-24): fix(deps): Upgrade pillow in the connectors lock file (@Vasilije1990)
-- **PR #7433** (2026-12-24): fix(deps): Upgrade dnspython in the connectors lock file (@Vasilije1990)
+- **PR #7476** (2026-12-28): fix(lessons): Answer a query on a dataset with no chunks as search does (COG-7711) (@dexters1)
+- **PR #7475** (2026-12-28): chore(ci): Remove the issue greeting bot (@Vasilije1990)
+- **PR #7474** (2026-12-28): chore(ci): Remove the issue greeting bot (@Vasilije1990)
+- **PR #7473** (2026-12-28): chore: Release v1.6.21 (@dexters1)
+- **PR #7472** (2026-12-28): Release v1.6.21 (@dexters1)
+- **PR #7470** (2026-12-28): chore(deps): bump dlt to 1.34 and update UTC conversion (SDK-1664) (@dexters1)
 
 ---
 
@@ -2067,35 +1870,36 @@ pyth
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. improve): Batch conflict review (CLO-2276)
+## X. telemetry): strip Unix socket paths from API errors
 
 **RULE**:
-When implementing operations in `.env.template`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/telemetry_aggregate_extract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0d060be`: improve): Batch conflict review (CLO-2276). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `013f3a87`: telemetry): strip Unix socket paths from API errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.template`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/telemetry_aggregate_extract.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# Conflict review works through its entities in batches. This many batches are in flight
-# at once: their LLM calls wait together, writes stay one at a time, and the result is
-# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
-# improve(review_concurrent_batches=...) argument overrides it.
-#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
+    # A filesystem path with a system/account directory or a drive letter: a
+    # model, provider setting, or local socket path must not enter aggregates.
+    re.compile(r":None/|(^|\s)(/run/|/var/|/tmp/|/private/)[^\s,;]*"),
+    "regexp_replace(regexp_replace(endpoint, '^(\\S+) /\\S*:None/', '\\1 /'), "
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # A filesystem path with an account directory or a drive letter: a model or
+    # provider setting pointing at a local file names the OS account.
+    "regexp_replace(endpoint, "
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0d060be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `013f3a87` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

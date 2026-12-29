@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T13:00:23.739Z",
+  "timestamp": "2026-12-29T14:58:31.423Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rdflib-rdflib-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rdflib-rdflib-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T13:00:23.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T14:58:31.423Z`  
 > **Learning ID**: `LEARN-EVO-rdflib-rdflib-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rdflib-rdflib-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source**: github ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
-> **Source Version**: `6786578f`  
+> **Source Version**: `7d93dfd8`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:00:05.095Z  
+> **Timestamp**: 2026-12-29T14:58:06.858Z  
 > **Learning ID**: `learn-github-rdflib-rdflib`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:00:05.090Z  
+> **Harvest Timestamp**: 2026-12-29T14:58:03.898Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: RDFLib is a Python library for working with RDF, a simple yet powerful language for representing information.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2582 stars
+- **Stars / Engagement**: 2591 stars
 
 ---
 
@@ -1762,581 +1762,890 @@ except Exception as e:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7514a9b` (2026-12-21)
-**Commit Message**: fix: use the N-Triples surrogate escape handler when serializing (#3670)
+### Incident Patch 1: `4ce8e9ad` (2026-12-21)
+**Commit Message**: fix!: raise a new exception for each JSON-LD error (#3871)
 
-* fix: use the N-Triples surrogate escape handler when serializing
+The JSON-LD error codes in rdflib.plugins.shared.jsonld.errors were
+module-level JSONLDException instances, raised with `raise X`. Raising
+an instance that was raised before puts the new frames in front of the
+traceback it already has, so the one shared object collected the
+traceback of every failed parse, and with it the frames that hold each
+parser, Graph and input. After N failed parses all N graphs stayed
+alive and the traceback held 7*N frames. The shared __context__ and
+__cause__ were overwritten in the same way.
 
-The fix for #2590 escaped surrogate code points in Literal.n3(), but the
-N-Triples serializer was missed and still raises UnicodeEncodeError:
+Each error code is now a JSONLDException subclass of the same name,
+with the code in its `code` attribute, so `raise X` creates a new
+exception each time and type checkers see X as a class. The message is
+the code, as before, unless a message is passed. `except errors.X`,
+which raised TypeError before, now catches the code, and
+`except JSONLDException` still catches all of them. The exceptions
+pickle as before. pyproject.toml lets errors.py name these classes in
+upper case (ruff N801).
 
-    UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800'
-    in position 48: surrogates not allowed
+Comparing a caught exception to a code with `is` or `==` no longer
+matches, and str() of a code is now "<class '...'>" ins
 
-nt.py already registers a codecs error handler, _rdflib_nt_escape, that
-renders an unencodable code point as \uXXXX - but nothing ever passed it
-to encode(), so it was dead code and the crash happened instead. Wire it
-up in NTSerializer.serialize, on both the default and the canon path, and
-in rdflib/tools/chunk_serializer.py, which reuses _nt_row.
-
-Adds tests for a lone high and low surrogate, the canon path, and a
-regression guard that ordinary literals are unchanged.
-
-* chore: apply ruff formatting to the new surrogate tests
-
-* fix: use the N-Triples surrogate escape handler when serializing N-Quads
-
-The N-Quads writer encoded with the replace error handler, so a literal with a lone surrogate was written as ?. Use the same registered handler the N-Triples writer now uses.
-
-* fix: sort ca
-
-**File**: `rdflib/plugins/serializers/nquads.py` (modified, +4/-2)
+**File**: `docs/upgrade7to8.md` (modified, +12/-0)
 ```diff
-@@ -45,11 +45,13 @@ def serialize(
-             for context in store.graphs():
-                 for triple in context:
-                     stream.write(
--                        _nq_row(triple, context.identifier).encode(encoding, "replace")
-+                        _nq_row(triple, context.identifier).encode(
-+                            encoding, "_rdflib_nt_escape"
-+                        )
-                     )
-         else:
-             for triple in self.store:
--                stream.write(_nt_row(triple).encode(encoding, "replace"))
-+                stream.write(_nt_row(triple).encode(encoding, "_rdflib_nt_escape"))
-         stream.write("\n".encode("latin-1"))
+@@ -172,6 +172,18 @@ RDF 1.1, pass.
+ `rdflib.paths.evalPath` is removed. Use `rdflib.paths.eval_path`, which takes the
+ same arguments.
  
++## JSON-LD error codes
++
++The JSON-LD error codes in `rdflib.plugins.shared.jsonld.errors`, such as
++`INVALID_CONTEXT_ENTRY`, are now subclasses of `JSONLDException` instead of
++shared instances of it, so each error raises a new exception. A caught
++exception is therefore never the same object as the code: replace
++`e is errors.INVALID_CONTEXT_ENTRY` or `e == errors.INVALID_CONTEXT_ENTRY` with
++`isinstance(e, errors.INVALID_CONTEXT_ENTRY)`, or catch the code with
++`except errors.INVALID_CONTEXT_ENTRY`. The message is the error code, as
++before, and the `code` attribute also holds it, so
++`str(errors.INVALID_CONTEXT_ENTRY)` becomes `errors.INVALID_CONTEXT_ENTRY.code`.
++
+ ## Turtle serialization
  
+ `format="turtle"`, and its aliases `ttl` and `text/turtle`, now select the
 ```
 
-**File**: `rdflib/plugins/serializers/nt.py` (modified, +9/-3)
+**File**: `pyproject.toml` (modified, +3/-0)
 ```diff
-@@ -67,12 +67,18 @@ def serialize(
-             # terms can have the same str(), which would leave their relative
-             # order down to the store's iteration order, whereas identical
-             # rows mean identical statements.
--            for row in sorted(_nt_row(t) for t in to_canonical_graph(triples)):
--                stream.write(row.encode())
-+            # The registered "_rdflib_nt_escape" handler renders surrogates
-+            # (unencodable in UTF-8) as \uXXXX escapes instead of raising.
-+            rows = (
-+                _nt_row(t).encode("utf-8", "_rdflib_nt_escape")
-+                for t in to_canonical_graph(triples)
-+            )
-+            for row in sorted(rows):
-+                stream.write(row)
-             return
- 
-         for triple in self.store:
--            stream.write(_nt_row(triple).encode())
-+            stream.write(_nt_row(triple).encode("utf-8", "_rdflib_nt_escape"))
- 
- 
- class NT11Serializer(NTSerializer):
+@@ -161,6 +161,9 @@ ignore = [
+     "N815", # Variable in class scope should not be mixedCase
+     "N999", # Invalid module name
+ ]
++"rdflib/plugins/shared/jsonld/errors.py" = [
++    "N801", # Class name should be UpperCamelCase: the JSON-LD error codes
++]
+ "rdflib/plugins/parsers/{trix,rdfxml,notation3}.py" = [
+     "N802", # Function name should be lowercase
+     "N803", # Argument name should be lowercase
 ```
 
-**File**: `rdflib/tools/chunk_serializer.py` (modified, +2/-2)
+**File**: `rdflib/plugins/shared/jsonld/errors.py` (modified, +20/-4)
 ```diff
-@@ -85,7 +85,7 @@ def _serialize_prefixes(g: Graph) -> str:
-             max_file_size = max_file_size_kb * 1000
-             file_no = 1 if write_prefixes else 0
-             for i, t in enumerate(g.triples((None, None, None))):
--                row_bytes = _nt_row(t).encode("utf-8")
-+                row_bytes = _nt_row(t).encode("utf-8", "_rdflib_nt_escape")
-                 if len(row_bytes) > max_file_size:
-                     raise ValueError(
-                         # type error: Unsupported operand types for / ("bytes" and "int")
-@@ -119,5 +119,5 @@ def _serialize_prefixes(g: Graph) -> str:
-                     if i % max_triples == 0:
-                         fp, fhb = xstack.enter_context(_start_new_file(file_no))
-                         file_no += 1
--                    fhb.write(_nt_row(t).encode("utf-8"))
-+                    fhb.write(_nt_row(t).encode("utf-8", "_rdflib_nt_escape"))
-             return
+@@ -1,9 +1,25 @@
+ # https://github.com/RDFLib/rdflib-jsonld/blob/feature/json-ld-1.1/rdflib_jsonld/errors.py
+ class JSONLDException(ValueError):  # noqa: N818
+-    pass
++    """A JSON-LD error. Each error code is a subclass with the code in `code`."""
++
++    code: str = ""
++
++    def __init__(self, *args: object) -> None:
++        if not args and self.code:
++            args = (self.code,)
++        super().__init__(*args)
+ 
+ 
+ # http://www.w3.org/TR/json-ld-api/#idl-def-JsonLdErrorCode.{code-message}
+-RECURSIVE_CONTEXT_INCLUSION = JSONLDException("recursive context inclusion")
+-INVALID_REMOTE_CONTEXT = JSONLDException("invalid remote context")
+-INVALID_CONTEXT_ENTRY = JSONLDException("invalid context entry")
++# Classes, not shared instances, so that each `raise` creates a new exception
++# with its own traceback.
++class RECURSIVE_CONTEXT_INCLUSION(JSONLDException):
++    code = "recursive context inclusion"
++
++
++class INVALID_REMOTE_CONTEXT(JSONLDException):
++    code = "invalid remote context"
++
++
++class INVALID_CONTEXT_ENTRY(JSONLDException):
++    code = "invalid context entry"
 ```
 
-**File**: `test/test_nt_misc.py` (modified, +40/-0)
+**File**: `test/jsonld/test_context.py` (modified, +2/-2)
 ```diff
-@@ -42,6 +42,46 @@ def test_issue78():
-     assert "R\u00e4ksm\u00f6rg\u00e5s" in s
- 
- 
-+def test_serialize_surrogate_is_escaped():
-+    # https://github.com/RDFLib/rdflib/issues/2590
-+    g = Graph()
-+    g.add((URIRef("foo"), URIRef("foo"), Literal("a\ud800b")))
-+    s = g.serialize(format="nt")
-+    assert "\\uD800" in s
-+    assert "\ud800" not in s
-+
-+
-+def test_serialize_low_surrogate_is_escaped():
-+    # https://github.com/RDFLib/rdflib/issues/2590
-+    g = Graph()
-+    g.add((URIRef("foo"), URIRef("foo"), Literal("\udc00")))
-+    s = g.serialize(format="nt")
-+    assert "\\uDC00" in s
-+    assert "\udc00" not in s
-+
-+
-+def test_serialize_canon_surrogate_is_escaped():
-+    # https://github.com/RDFLib/rdflib/issues/2590
-+    g = Graph()
-+    g.add((URIRef("foo"), URIRef("foo"), Literal("a\ud800b")))
-+    g.add((URIRef("foo"), URIRef("foo"), Literal("az")))
-+    s = g.serialize(format="nt", canon=True)
-+    assert s.splitlines() == sorted(s.splitlines())
-+    assert "\\uD800" in s
-+    assert "\ud800" not in s
-+
-+
-+def test_serialize_plain_literal_unchanged():
-+    # regression guard: ordinary literals are unchanged
-+    g = Graph()
-+    g.add((URIRef("foo"), URIRef("foo"), Literal("plain")))
-+    s = g.serialize(format="nt").strip()
-+    assert s == '<foo> <foo> "plain" .'
-+    g.add((URIRef("bar"), URIRef("bar"), Literal("a\nb")))
-+    s = g.serialize(format="nt")
-+    assert '"a\\nb"' in s
-+
-+
- def test_issue146():
-     g = Graph()
-     g.add((URIRef("foo"), URIRef("foo"), Literal("test\n", lang="en")))
+@@ -26,9 +26,9 @@ def _try_wrapper(f):
+         def _try():
+             try:
+                 f()
+-                assert e == expected_error  # noqa: F821
++                assert isinstance(e, expected_error)  # noqa: F821
+             except Exception as e:
+-                success = e == expected_error
++                success = isinstance(e, expected_error)
+             else:
+                 success = False
+             assert success, "Expected %r" % expected_error
 ```
 
-**File**: `test/test_serializers/test_nquads_default_graph.py` (modified, +27/-0)
+**File**: `test/jsonld/test_errors.py` (added, +65/-0)
 ```diff
-@@ -57,6 +57,33 @@ def test_nquads_serializes_plain_graph():
-     assert len(parsed) == 1
- 
- 
-+def test_nquads_serializes_lone_surrogate_escaped():
-+    """N-Quads must escape a lone surrogate instead of replacing it (issue #2590)."""
-+    g = Graph()
-+    g.add(
-+        (
-+            URIRef("foo"),
-+            URIRef("foo"),
-+            Literal("\ud800"),
-+        )
-+    )
-+    s = g.serialize(format="nquads")
-+    assert "\ud800" not in s
-+    assert "\\ud800" in s.lower()
-+    assert '"?"' not in s
+@@ -0,0 +1,65 @@
++"""
++JSON-LD error codes.
++"""
++
++from __future__ import annotations
++
++import gc
++import json
++import pickle
++import traceback
++import weakref
++from typing import assert_type
++
++import pytest
++
++from rdflib import Graph
++from rdflib.plugins.shared.jsonld import errors
 +
 +
-+def test_nquads_dataset_surrogate() -> None:
-+    ds = Dataset()
-+    triple = (URIRef("urn:s"), URIRef("urn:p"), Literal("\ud800"))
-+    ds.add(triple)
-+    ds.graph(URIRef("urn:g")).add(triple)
-+    assert set(ds.serialize(format="nquads").strip().splitlines()) == {
-+        '<urn:s> <urn:p> "\\uD800" .',
-+        '<urn:s> <urn:p> "\\uD800" <urn:g> .',
-+    }
++def test_failed_parses_keep_nothing_alive() -> None:
++    """
++    Each failed parse raises a new exception, so its traceback does not grow
++    with earlier failures and does not keep their graphs alive.
++    """
++    data = json.dumps({"@context": {"@import": 5}, "@id": "http://example.org/s"})
++    graphs: weakref.WeakSet[Graph] = weakref.WeakSet()
++    frames = []
++    for _ in range(3):
++        graph = Graph()
++        graphs.add(graph)
++        with pytest.raises(errors.JSONLDException) as exc_info:
++            graph.parse(data=data, format="json-ld")
++        frames.append(len(traceback.extract_tb(exc_info.tb)))
++        del graph, exc_info
++    gc.collect()
++    assert len(graphs) == 0
++    assert frames[0] == frames[-1]
 +
 +
- def test_trix_serializes_plain_graph():
-     """TriX must accept a non-context-aware Graph (issue #1892)."""
-     g = Graph()
-```
-
-**File**: `test/test_tools/test_chunk_serializer.py` (modified, +13/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- import pytest
- 
--from rdflib import Graph
-+from rdflib import Graph, Literal, URIRef
- from rdflib.tools.chunk_serializer import serialize_in_chunks
- from test.data import TEST_DATA_DIR
- from test.utils import GraphHelper
-@@ -22,6 +22,18 @@
- logger = logging.getLogger(__name__)
- 
- 
-+@pytest.mark.parametrize("max_file_size_kb", [None, 1])
-+def test_chunk_surrogate(tmp_path: Path, max_file_size_kb: int | None) -> None:
-+    g = Graph()
-+    for value in ("plain", "\ud800"):
-+        g.add((URIRef("urn:s"), URIRef("urn:p"), Literal(value)))
-+    serialize_in_chunks(
-+        g, max_triples=1, max_file_size_kb=max_file_size_kb, output_dir=tmp_path
-+    )
-+    rows = {row for f in tmp_path.glob("*.nt") for row in f.read_bytes().splitlines()}
-+    assert rows == {b'<urn:s> <urn:p> "plain" .', b'<urn:s> <urn:p> "\\uD800" .'}
++@pytest.mark.parametrize("name", [name for name in vars(errors) if name.isupper()])
++def test_error_code(name: str) -> None:
++    """
++    Each error code is a `JSONLDException` subclass that `except` can catch,
++    whose message is the code, whose repr names the class, and whose
++    exceptions survive pickling.
++    """
++    error = getattr(errors, name)
++    with pytest.raises(error, match=f"^{error.code}$") as exc_info:
++        raise error
++    assert isinstance(exc_info.value, errors.JSONLDException)
++    assert repr(exc_info.value) == f"{name}({error.code!r})"
++    assert repr(pickle.loads(pickle.dumps(exc_info.value))) == repr(exc_info.value)
 +
 +
- def test_chunk_by_triples(tmp_path: Path):
-     g = cached_graph((TEST_DATA_DIR / "suites/w3c/trig/manifest.ttl",))
-     # this graph has 2,848 triples
++def test_except_narrows_to_the_code() -> None:
++    """
++    Type checkers see an error code as a class, so `except` narrows to it. A
++    custom message replaces the code as message.
++    """
++    try:
++        raise errors.INVALID_CONTEXT_ENTRY("custom message")
++    except errors.INVALID_CONTEXT_ENTRY as error:
++        assert_type(error, errors.INVALID_CONTEXT_ENTRY)
++        assert str(error) == "custom message"
++        assert error.code == "invalid context entry"
 ```
 
 ---
 
-### Incident Patch 2: `f783215f` (2026-12-21)
-**Commit Message**: fix(sparql): keep the translated EXISTS graph pattern in the algebra tree (#3770)
+### Incident Patch 2: `30675b94` (2026-12-25)
+**Commit Message**: ci: add advisory performance regression benchmarks for RDFLib (#3943)
 
-* fix(sparql): keep the translated EXISTS graph pattern in the algebra tree
+* ci: compare RDFLib performance on the same runner
 
-translateExists set the translated pattern with `n.graph = ...`, which on a
-CompValue creates an instance attribute rather than replacing the "graph"
-item. Evaluation read the attribute, but repr, pprintAlgebra and traverse
-saw the untranslated parse tree (GroupGraphPatternSub/TriplesBlock with
-list triples) instead of a BGP with tuple triples.
+Run advisory paired pyperf benchmarks against both revisions of a pull request. Publish the raw samples and a summary, and use manual runs to check for noise.
 
-Move the pattern into the "graph" item after translateQuery's later passes
-(simplify, analyse, _addVars) and after translating an update's WHERE, so
-evaluation is unchanged; running those passes inside EXISTS, e.g. making
-its joins lazy, would change results.
+* fix(ci): validate workloads and stabilize paired performance comparisons
 
-Fixes #1329
+* fix(ci): check serializer output and handle the spread boundary consistently
 
-* fix(sparql): leave EXISTS in a SERVICE body as parsed
+* fix(ci): exercise value equality for every lookup term and clarify reproduction
 
-The SERVICE body stays a parse tree and is translated again when needed.
-Moving the graph of an EXISTS inside it to an item dropped the translated
-flag of its BGP, so translateAlgebra rendered it as EXISTS {} when the
-SERVICE was inside another EXISTS.
+* fix(ci): preserve literal spelling during serializer validation
 
-* fix(sparql): skip EXISTS storage for updates without WHERE
+* fix(ci): validate the timed serializer call and reserve time for diagnostics
+
+* fix(ci): surface large inconclusive changes in a single advisory notice
+
+* test(ci): assert the exact number of performance notices
+
+* refactor(ci): register modular benchmarks and document how to extend them
+
+* feat(ci): pair revisions within each benchmark area
+
+* ci: use ubuntu-latest for performance comparisons
+
+* fix(ci): benchmark the base used by the checked-out PR merge
+
+**File**: `.github/workflows/performance.yml` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++name: Performance
++
++on:
++  pull_request:
++    branches: [main]
++    paths:
++      - "rdflib/**"
++      - "benchmarks/**"
++      - "test/test_benchmarks/**"
++      - "pyproject.toml"
++      - "uv.lock"
++      - ".github/workflows/performance.yml"
++  # Compare the selected revision with itself to measure runner noise.
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: performance-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  compare:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    continue-on-error: true
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          # Pull requests check out the test merge commit and its parents.
++          fetch-depth: 2
++          persist-credentials: false
++      - uses: actions/setup-python@v7
++        with:
++          python-version: "3.12"
++      - uses: astral-sh/setup-uv@v7
++        with:
++          enable-cache: false
++      - name: Compare base and candidate on this runner
++        # Leave time to report failures and upload completed samples.
++        timeout-minutes: 8
++        run: |
++          base=HEAD
++          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
++            # The merge may use a newer base than the event's SHA.
++            base=HEAD^1
++          fi
++          uv run --locked --no-default-groups --group benchmark \
++            python -m benchmarks.compare "$base" HEAD --output "$RUNNER_TEMP/performance"
++          cat "$RUNNER_TEMP/performance/summary.md" >> "$GITHUB_STEP_SUMMARY"
++      - name: Explain missing results
++        if: failure()
++        run: echo "Performance comparison failed. Check the logs before drawing conclusions." >> "$GITHUB_STEP_SUMMARY"
++      - uses: actions/upload-artifact@v7
++        if: ${{ !cancelled() }}
++        with:
++          name: performance
++          path: |
++            ${{ runner.temp }}/performance/*.json
++            ${{ runner.temp }}/performance/summary.md
++          retention-days: 14
+```
+
+**File**: `MANIFEST.in` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@ include ez_setup.py
+ include skiptests.list
+ recursive-include rdflib *.py
+ recursive-include examples *.py
++recursive-include benchmarks *.py README.md
+ graft test
+ graft docs
+ prune docs/_build
+```
+
+**File**: `benchmarks/README.md` (added, +123/-0)
+```diff
+@@ -0,0 +1,123 @@
++# Performance comparisons
++
++The advisory Performance workflow runs on pull requests to main that change
++RDFLib, the benchmarks, dependencies or this workflow. It compares GitHub's test merge
++commit with its first parent on a single `ubuntu-latest` runner using Python 3.12.
++A manual run compares the selected revision with itself to estimate noise.
++The workflow is independent of the required CI passed check.
++
++## Run locally
++
++Run from the repository root. Only use a trusted checkout, dependencies and
++commits. The harness executes code from both revisions with your privileges.
++
++```sh
++uv run --locked --group benchmark python -m benchmarks.compare origin/main HEAD
++```
++
++This compares the commits as they stand, including any changes on main since
++your branch diverged. To reproduce a PR run, check out its trusted test merge
++commit and compare it with its first parent. Use a fresh Python 3.12
++environment with the CI dependency groups.
++
++```sh
++uv run --locked --isolated --python 3.12 --no-default-groups --group benchmark \
++  python -m benchmarks.compare HEAD^1 HEAD
++```
++
++The command exports only each commit's rdflib directory into temporary
++directories. Both sides run the current checkout's benchmarks with the same
++Python executable, installed package metadata and locked dependencies. Commit
++library changes before comparing them. If a revision requires incompatible
++dependencies, investigate the run failure before interpreting any timings.
++A dependency-only change therefore measures noise. The summary identifies
++identical RDFLib trees and suppresses GitHub warnings for these controls.
++
++The command prints the results and saves summary.md and raw pyperf JSON files
++in a fresh directory under .var/performance. Pass --output with a new directory
++to choose the location. In CI, download the performance artifact within 14 days.
++
++To exercise the current checkout, including uncommitted edits, run a single pass.
++
++```sh
++uv run --locked --group benchmark python -m benchmarks.run --in-process
++```
++
++Add `--area stores` or `--area serializers` to that command to run one area.
++The comparison command always runs all registered areas.
++
++To run the policy tests and the optional pyperf subprocess test together, use
++
++```sh
++uv run --locked --group benchmark pytest --earl-output-dir /tmp/rdflib-earl test/test_benchmarks
++```
++
++## Interpret the table
++
++Each round pairs the revisions within each area. On odd rounds the order is
++stores base, stores candidate, serializers base, serializers candidate. Even
++rounds reverse the two revisions within each area. Every step uses its own
++Python process. All steps run sequentially on one runner. This brings matching
++measurements closer in time at the cost of extra interpreter startups.
++
++Each raw file holds one area, revision and round. For example,
++`stores-base-1.json` pairs with `stores-candidate-1.json`. The summary combines
++all areas. A missing area, mismatched workload set or duplicate name across
++areas fails the comparison.
++
++For each workload, pyperf calibrates the loop count, warms up and collects
++five timed values. The comparison uses their median. The table shows median
++times across processes and
++the median of paired percentage changes. A positive change means slower code.
++Thresholds apply before display rounding. The workload fingerprint covers the
++relative paths and contents of the Python files under `benchmarks/` except
++`compare.py`. The policy and lockfile fingerprints cover `benchmarks/compare.py`
++and `uv.lock` separately. All three use the first 12 SHA-256 digits and include
++uncommitted changes in the working checkout.
++
++After six rounds, a median slowdown of at least 10% on any benchmark triggers
++two more rounds for all areas. The final report includes all pairs.
++
++* Changes within 5% are stable. Larger improvements are marked faster.
++* Slowdowns over 5% are marked watch, from 10% slower, and from 20% major slowdown.
++* A change outside the stable range must agree in direction in all six
++  pairs, or at least seven of eight after a retry. Otherwise the result is
++  inconclusive. Results are also inconclusive when
++  the median absolute deviation of paired time ratios exceeds 5% of their median.
++
++Only slower and major slowdown results generate GitHub warnings. If a median
++slowdown of at least 10% remains inconclusive, the summary suggests rerunning
++the comparison. GitHub displays one informational notice for these rows.
++Identical-tree controls suppress notices as well as warnings.
++
++Spread is the median absolute deviation of the ratios divided by their median,
++as a percentage.
++
++These thresholds are advisory heuristics. Multiple operations, adaptive retries
++and shared runner load mean the signals are not formal significance tests.
++Review the samples and rerun noisy comparisons before attributing a change
++to a PR. No timing blocks a merge.
++
++## Add a case
++
++See the [developer guide](../docs/d
+```
+
+**File**: `benchmarks/__init__.py` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++"""Advisory performance checks for RDFLib."""
++
++# Workload module names, in the order used by the runner and comparison.
++AREAS = ("stores", "serializers")
+```
+
+**File**: `benchmarks/compare.py` (added, +239/-0)
+```diff
+@@ -0,0 +1,239 @@
++"""Compare two Git revisions with one benchmark suite and one interpreter."""
++
++from __future__ import annotations
++
++import argparse
++import os
++import subprocess
++import sys
++from hashlib import sha256
++from io import BytesIO
++from pathlib import Path
++from statistics import median
++from tempfile import TemporaryDirectory, mkdtemp
++from zipfile import ZipFile
++
++from benchmarks import AREAS
++
++BENCHMARKS = Path(__file__).resolve().parent
++
++
++def export(ref: str, target: Path) -> tuple[str, str]:
++    """Extract only the code under test, never switching the working checkout."""
++    sha = subprocess.check_output(
++        ["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"],
++        text=True,
++    ).strip()
++    archive = subprocess.check_output(["git", "archive", "--format=zip", sha, "rdflib"])
++    with ZipFile(BytesIO(archive)) as source:
++        source.extractall(target)
++    tree = subprocess.check_output(["git", "rev-parse", f"{sha}:rdflib"], text=True)
++    return sha, tree.strip()
++
++
++def measure(source: Path, output: Path, area: str) -> dict[str, float]:
++    import pyperf
++
++    env = dict(
++        os.environ,
++        BENCHMARK_SOURCE=str(source),
++        # Import rdflib from the export and benchmarks from the working tree.
++        PYTHONPATH=os.pathsep.join((str(source), str(BENCHMARKS.parent))),
++        PYTHONHASHSEED="0",
++    )
++    # Each side of each pair already has its own fresh interpreter.
++    subprocess.run(
++        [
++            sys.executable,
++            "-m",
++            "benchmarks.run",
++            "--area",
++            area,
++            "--in-process",
++            "-q",
++            "-o",
++            str(output),
++        ],
++        env=env,
++        cwd=source,
++        check=True,
++        stdout=subprocess.DEVNULL,
++    )
++    suite = pyperf.BenchmarkSuite.load(str(output))
++    values = {}
++    for benchmark in suite:
++        samples = benchmark.get_values()
++        if len(samples) != 5:
++            raise ValueError(f"Expected five samples for {benchmark.get_name()}")
++        values[benchmark.get_name()] = median(samples)
++    return values
++
++
++Pair = tuple[dict[str, float], dict[str, float]]
++RETRY_PERCENT = 10
++
++
++def paired_changes(pairs: list[Pair], name: str) -> list[float]:
++    return [100 * (y[name] / x[name] - 1) for x, y in pairs]
++
++
++def median_change(changes: list[float]) -> float:
++    # Remove floating point noise at boundaries such as 11 / 10.
++    return round(median(changes), 8)
++
++
++def relative_mad(changes: list[float]) -> float:
++    change = median(changes)
++    return round(100 * median(abs(x - change) for x in changes) / (100 + change), 8)
++
++
++def verdict(changes: list[float]) -> str:
++    """Positive percentages mean more elapsed time."""
++    change = median_change(changes)
++    if relative_mad(changes) > 5:
++        return "Inconclusive"
++    if abs(change) <= 5:
++        return "Stable"
++    # Require six matching signs initially or at least seven after retry.
++    if sum(x * change > 0 for x in changes) < (7 if len(changes) == 8 else 6):
++        return "Inconclusive"
++    if change < 0:
++        return "Faster"
++    if change >= 20:
++        return "Major slowdown"
++    if change >= RETRY_PERCENT:
++        return "Slower"
++    return "Watch"
++
++
++def fingerprint(path: Path) -> str:
++    return sha256(path.read_bytes()).hexdigest()[:12] if path.is_file() else "absent"
++
++
++def workload_fingerprint(directory: Path) -> str:
++    """Identify the complete Python harness, excluding the separately hashed policy."""
++    digest = sha256()
++    for path in sorted(directory.rglob("*.py")):
++        if path == directory / "compare.py":
++            continue
++        digest.update(path.relative_to(directory).as_posix().encode())
++        digest.update(b"\0")
++        digest.update(sha256(path.read_bytes()).digest())
++    return digest.hexdigest()[:12]
++
++
++def measure_round(
++    paths: dict[str, Path],
++    output: Path,
++    number: int,
++    expected: dict[str, set[str]],
++) -> Pair:
++    """Run the two revisions back to back for each area, one process at a time."""
++    values: dict[str, dict[str, float]] = {side: {} for side in paths}
++    for area in AREAS:
++        for side in paths if number % 2 else reversed(paths):
++            print(f"Round {number} {area} {side}", flush=True)
++            samples = measure(
++                paths[side], output / f"{area}-{side}-{number}.json", area
++            )
++            if not samples or expected.setdefault(area, set(samples)) != samples.keys():
++                raise ValueError(f"Missing or mismatched benchmarks for {area}")
++            duplicates = values[side].keys() & samples.keys()
++            if duplicates:
++                raise ValueError(
++                    f"Duplicate benchmark names across areas: {sorted(duplicates)}"
++                )
++            values[side].update(samples)
++    return values["base"], values["candidate"
+```
+
+**File**: `benchmarks/run.py` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++"""Run deterministic benchmarks against the imported RDFLib checkout."""
++
++import os
++from importlib import import_module
++from pathlib import Path
++
++import rdflib
++from benchmarks import AREAS
++
++
++def register(runner, area=None):
++    """Load only the selected workload modules in each worker."""
++    for name in AREAS if area is None else (area,):
++        import_module(f"benchmarks.workloads.{name}").register(runner)
++
++
++def _worker_args(cmd, args):
++    if args.area:
++        cmd.extend(("--area", args.area))
++
++
++def main():
++    source = os.environ.get("BENCHMARK_SOURCE")
++    if source and Path(rdflib.__file__).resolve().parent != Path(source) / "rdflib":
++        raise RuntimeError(f"Loaded RDFLib from the wrong revision: {rdflib.__file__}")
++    import pyperf
++
++    runner = pyperf.Runner(
++        processes=1,
++        values=5,
++        min_time=0.02,
++        program_args=("-m", "benchmarks.run"),
++        add_cmdline_args=_worker_args,
++    )
++    runner.argparser.add_argument("--area", choices=AREAS, help="Run one workload area")
++    register(runner, runner.parse_args().area)
++
++
++if __name__ == "__main__":
++    main()
+```
+
+**File**: `benchmarks/workloads/__init__.py` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++"""Shared inputs and untimed validation for benchmark workloads."""
++
++from rdflib import URIRef
++
++P = URIRef("urn:p")
++
++
++def check_rows(name, rows, expected):
++    actual = list(rows)
++    if len(actual) != len(expected) or set(actual) != set(expected):
++        raise ValueError(f"Unexpected rows for {name}")
+```
+
+**File**: `benchmarks/workloads/serializers.py` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++"""N-Triples and Turtle serialization benchmarks."""
++
++from functools import partial
++from unittest.mock import patch
++
++import rdflib
++from rdflib import XSD, Graph, Literal, URIRef
++
++from . import P, check_rows
++
++
++class _CheckedGraph(Graph):
++    """Keep graph set semantics from hiding duplicate serialized statements."""
++
++    def add(self, triple):
++        if triple in self:
++            raise ValueError("Duplicate serialized statement")
++        return super().add(triple)
++
++
++def register(runner):
++    literals = {
++        "plain": lambda i: Literal("ordinary text"),
++        "unicode": lambda i: Literal(f"日本語 café 🌍 {i}"),
++        "escaped": lambda i: Literal(f'{i} a "quote"\tand a backslash \\\n'),
++        "long": lambda i: Literal(f"{i:04d}" + "abcdefgh" * 255 + "abcd"),
++        "typed": lambda i: Literal(i, datatype=XSD.integer),
++        "language": lambda i: Literal(f"bonjour {i}", lang="fr"),
++    }
++    for kind, value in literals.items():
++        graph = Graph()
++        triples = [(URIRef(f"urn:s{i}"), P, value(i)) for i in range(256)]
++        for triple in triples:
++            graph.add(triple)
++        check_rows(kind, graph, triples)
++        for fmt in ("nt", "turtle") if kind == "plain" else ("nt",):
++            name = f"{fmt}.{kind}"
++            serialize = partial(graph.serialize, None, fmt)
++            text = serialize()
++            if not isinstance(text, str):
++                raise TypeError(f"Expected text from {name}")
++            # Preserve lexical differences such as "017" vs "17" on readback.
++            with patch.object(rdflib, "NORMALIZE_LITERALS", False):
++                check_rows(name, _CheckedGraph().parse(data=text, format=fmt), triples)
++            runner.bench_func(name, serialize)
+```
+
+---
+
+### Incident Patch 3: `31ab4506` (2026-12-23)
+**Commit Message**: fix: propagate errors from Result equality and return NotImplemented for unsupported operands (#3754)
+
+* Fix Result equality operand handling
+
+(cherry picked from commit 9d361fd9c025ef9eeb8579653e1e38bb2a33b791)
+
+* Add Result equality regression coverage
+
+(cherry picked from commit 06a694f5e50615efae487ad1b56f6de78ebff13e)
+
+* Add a lazy-bindings error propagation test
+
+(cherry picked from commit a1ff6330b809abd3ba6d0a2c9ff0d0655e02fd3a)
+
+* docs: explain query result comparison changes in RDFLib 8
 
 ---------
 
-Co-authored-by: dante01yoon <[REDA
+Co-authored-by: Edmond Chuc <[REDACTED_EMAIL]>
 
-**File**: `rdflib/plugins/sparql/algebra.py` (modified, +30/-0)
+**File**: `docs/upgrade7to8.md` (modified, +13/-0)
 ```diff
-@@ -270,6 +270,34 @@ def _c(n):
-     return e
+@@ -253,3 +253,16 @@ A query with no solutions still yields no rows. Examples include
  
- 
-+def _store_exists_graphs(tree: Any) -> None:
-+    """
-+    Store the translated graph pattern of each EXISTS and NOT EXISTS in the
-+    algebra tree, in place of the parse tree it was translated from.
+ To retain the previous iteration behaviour, skip rows where every value
+ is `None`.
 +
-+    `translateExists` sets the pattern as an attribute, which hides it from
-+    the passes that run over the algebra afterwards. Those passes must not
-+    see it: lazy joins inside an EXISTS pattern, for one, give wrong results.
-+    So this runs after them, and only changes where the pattern is kept, not
-+    how it is evaluated.
-+    """
++## Query result comparisons
 +
-+    def _store(n: Any) -> Any:
-+        if not isinstance(n, CompValue):
-+            return None
-+        if n.name == "ServiceGraphPattern":
-+            # The body of a SERVICE pattern stays as it was parsed, and is
-+            # converted again when needed. Leave the EXISTS in it alone, or
-+            # that conversion would see an algebra where it expects a parse
-+            # tree.
-+            return n
-+        if n.name in ("Builtin_EXISTS", "Builtin_NOTEXISTS") and "graph" in vars(n):
-+            n["graph"] = vars(n).pop("graph")
-+        return None
++Comparing two `rdflib.query.Result` objects with `==` or `!=` now propagates
++errors raised during comparison. For example, if reading lazy `SELECT` bindings
++raises `ValueError`, `left == right` now raises that error. In RDFLib 7 it
++returned `False`. If your application needs to recover from an evaluation
++failure, catch the expected exception around the comparison.
 +
-+    traverse(tree, visitPre=_store)
-+
-+
- def collectAndRemoveFilters(parts: list[CompValue]) -> Expr | None:
-     """FILTER expressions apply to the whole group graph pattern in which
-     they appear.
-@@ -968,6 +996,7 @@ def translateUpdate1(u: CompValue, prologue: Prologue) -> CompValue:
-         if u.insert:
-             u.insert["triples"], u.insert["quads"] = translateQuads(u.insert.quads)
-         u["where"] = translateGroupGraphPattern(u.where)
-+        _store_exists_graphs(u.where)
-     else:
-         raise Exception("Unknown type of update operation: %s" % u)
- 
-@@ -1036,6 +1065,7 @@ def translateQuery(
-     res = traverse(res, visitPost=simplify)
-     _traverseAgg(res, visitor=analyse)
-     _traverseAgg(res, _addVars)
-+    _store_exists_graphs(res)
- 
-     return Query(prologue, res)
- 
++When the other operand is outside the `Result` class hierarchy,
++`Result.__eq__` now returns `NotImplemented`. Python can then try the other
++operand's equality method. Comparisons such as `result == None` still return
++`False`.
 ```
 
-**File**: `rdflib/plugins/sparql/operators.py` (modified, +7/-1)
+**File**: `rdflib/query.py` (modified, +17/-11)
 ```diff
-@@ -607,8 +607,14 @@ def Builtin_EXISTS(e: Expr, ctx: FrozenBindings) -> Literal:
+@@ -397,18 +397,24 @@ def __getattr__(self, name: str) -> Any:
+         else:
+             raise AttributeError("'%s' object has no attribute '%s'" % (self, name))
  
-     # type error: Incompatible types in assignment (expression has type "QueryContext", variable has type "FrozenBindings")
-     ctx = ctx.ctx.thaw(ctx)  # type: ignore[assignment] # hmm
-+    # translateQuery stores the translated graph pattern as the "graph" item,
-+    # while translateExists alone leaves it as an attribute. Read the item
-+    # with dict.__getitem__, as CompValue would try to evaluate it as a value.
-+    graph = vars(e).get("graph")
-+    if graph is None:
-+        graph = dict.__getitem__(e, "graph")
-     # type error: Argument 1 to "evalPart" has incompatible type "FrozenBindings"; expected "QueryContext"
--    for x in evalPart(ctx, e.graph):  # type: ignore[arg-type]
-+    for x in evalPart(ctx, graph):  # type: ignore[arg-type]
-         return Literal(exists)
-     return Literal(not exists)
+-    def __eq__(self, other: Any) -> bool:
+-        try:
+-            if self.type != other.type:
+-                return False
+-            if self.type == "ASK":
+-                return self.askAnswer == other.askAnswer
+-            elif self.type == "SELECT":
+-                return self.vars == other.vars and self.bindings == other.bindings
+-            else:
+-                return self.graph == other.graph
+-        except Exception:
++    def __eq__(self, other: object) -> bool:
++        """Compare results without hiding errors encountered during evaluation.
++
++        Return NotImplemented for objects that are not query results.
++
++        In particular, evaluating lazy SELECT bindings may raise an exception;
++        such a failure does not establish that two results are unequal.
++        """
++        if not isinstance(other, Result):
++            return NotImplemented
++        if self.type != other.type:
+             return False
++        if self.type == "ASK":
++            return self.askAnswer == other.askAnswer
++        elif self.type == "SELECT":
++            return self.vars == other.vars and self.bindings == other.bindings
++        else:
++            return self.graph == other.graph
  
+ 
+ class ResultParser:
 ```
 
-**File**: `test/test_sparql/test_sparql.py` (modified, +156/-0)
+**File**: `test/test_issues/test_issue2349.py` (added, +117/-0)
 ```diff
-@@ -1401,3 +1401,159 @@ def test_ordering_different_numeric_datatypes() -> None:
-     assert list(Graph().query(query, initNs={"xsd": XSD})) == [
-         (Literal(True), Literal(True), Literal(False))
-     ]
+@@ -0,0 +1,117 @@
++# Test for https://github.com/RDFLib/rdflib/issues/2349
++
++from collections.abc import Iterator, Mapping, MutableSequence
++from typing import Any
++
++import pytest
++
++import rdflib
++from rdflib.query import Result
++from rdflib.term import Literal, Variable
++
++SELECT_QUERY = "SELECT ?s WHERE { ?s ?p ?o }"
 +
 +
-+@pytest.mark.parametrize(
-+    "where",
-+    [
-+        "?a ?b ?c FILTER EXISTS { ?a <http://example.org/p> ?v }",
-+        "?a ?b ?c FILTER NOT EXISTS { ?a <http://example.org/p> ?v }",
-+        "?a ?b ?c BIND(EXISTS { ?a <http://example.org/p> ?v } AS ?e)",
-+    ],
-+)
-+def test_exists_graph_pattern_is_in_algebra(where: str) -> None:
-+    """The algebra holds the translated graph pattern of an EXISTS, so its
-+    triples are tuples in a BGP, as elsewhere in the algebra.
-+
-+    This is issue https://github.com/RDFLib/rdflib/issues/1329
-+    """
-+    query = translateQuery(parseQuery(f"SELECT * WHERE {{ {where} }}"))
-+
-+    exists_graphs: list[CompValue] = []
-+
-+    def find_exists(node: Any) -> None:
-+        if isinstance(node, CompValue) and node.name in (
-+            "Builtin_EXISTS",
-+            "Builtin_NOTEXISTS",
-+        ):
-+            exists_graphs.append(node["graph"])
-+
-+    rdflib.plugins.sparql.algebra.traverse(query.algebra, visitPost=find_exists)
-+    assert len(exists_graphs) == 1
-+
-+    names: list[str] = []
-+    triples: list[Any] = []
-+
-+    def collect(node: Any) -> None:
-+        if isinstance(node, CompValue):
-+            names.append(node.name)
-+            if node.name == "BGP":
-+                triples.extend(node.triples)
-+
-+    rdflib.plugins.sparql.algebra.traverse(exists_graphs[0], visitPost=collect)
-+
-+    assert "GroupGraphPatternSub" not in names
-+    assert "TriplesBlock" not in names
-+    assert triples == [(Variable("a"), URIRef("http://example.org/p"), Variable("v"))]
++def _select_result(
++    bindings: MutableSequence[Mapping[Variable, Any]],
++) -> Result:
++    result = Result("SELECT")
++    result.vars = [Variable("s")]
++    result.bindings = bindings
++    return result
 +
 +
-+@pytest.mark.parametrize(
-+    "translate",
-+    [
-+        pytest.param(
-+            lambda: translateQuery(
-+                parseQuery(
-+                    """
-+                    SELECT * WHERE {
-+                        ?a ?b ?c
-+                        FILTER EXISTS { ?a ?b ?d FILTER NOT EXISTS { ?d ?b ?e } }
-+                    }
-+                    """
-+                )
-+            ),
-+            id="nested-exists",
-+        ),
-+        pytest.param(
-+            lambda: translateQuery(
-+                parseQuery(
-+                    """
-+                    SELECT * WHERE {
-+                        ?a ?b ?c
-+                        FILTER EXISTS { SELECT ?a WHERE { ?a ?b ?d } }
-+                    }
-+                    """
-+                )
-+            ),
-+            id="subquery-in-exists",
-+        ),
-+        pytest.param(
-+            lambda: rdflib.plugins.sparql.algebra.translateUpdate(
-+                rdflib.plugins.sparql.parser.parseUpdate(
-+                    """
-+                    DELETE { ?a ?b ?c } WHERE {
-+                        ?a ?b ?c FILTER NOT EXISTS { ?c ?b ?d }
-+                    }
-+                    """
-+                )
-+            ),
-+            id="update",
-+        ),
-+    ],
-+)
-+def test_no_parse_tree_in_exists_graph_pattern(translate: Callable[[], Any]) -> None:
-+    """No EXISTS in the algebra keeps the parse tree of its graph pattern."""
-+    translated = translate()
-+    tree = getattr(translated, "algebra", None)
-+    names: list[str] = []
-+
-+    def collect(node: Any) -> None:
-+        if isinstance(node, CompValue):
-+            names.append(node.name)
-+
-+    rdflib.plugins.sparql.algebra.traverse(tree, visitPost=collect)
-+
-+    assert names.count("Builtin_EXISTS") + names.count("Builtin_NOTEXISTS") >= 1
-+    assert "GroupGraphPatternSub" not in names
-+    assert "TriplesBlock" not in names
-+    assert "SubSelect" not in names
++def _ask_result(answer: bool) -> Result:
++    result = Result("ASK")
++    result.askAnswer = answer
++    return result
 +
 +
-+@pytest.mark.parametrize(
-+    "query, expected",
-+    [
-+        pytest.param(
-+            """
-+            SELECT ?a WHERE {
-+                ?a :p ?x
-+                FILTER EXISTS { ?a :p ?v . { ?b :q ?w FILTER(!bound(?v)) } }
-+            }
-+            """,
-+            [{Variable("a"): EGDC.a}],
-+            id="filter-in-group-in-exists",
-+        ),
-+        pytest.param(
-+            """
-+            SELECT * WHERE {
-+                ?a :p ?x
-+                BIND(EXISTS { SELECT ?z WHERE { ?a ?y ?z } } AS ?e)
-+            }
-+            """,
-+            [
-+                {
-+                    Variable("a"): EGDC.a,
-+                    Variable("x"): EGDC.v,
-+                    Variable("e"): Literal(True),
-+                }
-+            ],
-+            id="select-star-with-subquery-in-exists",
-+        ),
-+    ],
-+)
-+def test_exists_graph_pattern_evaluation(
-+    query: str, expected: list[dict[Variable, Any]]
-+) -> None:
-+    """Keeping the EXISTS graph pattern in the algebra does not change how it
-+    is evaluated, or which variables SELECT * projects."""
-+    graph = Graph()
-+    graph.parse(
-+        format="turtle",
-+        data=f"""
-+        PREFIX : <{EGDC}>
-+        :a :p :v .
-+        :b :q :w .
-+        """,
++def test_equal_select_results() -> None:
++    graph = rdflib.Graph()
++    graph.parse(data="<http://a> <http://b> <http://c> .", format="turtle")
++    first = graph.query(SELECT_QUERY)
++    second = graph.query(SELECT_QUERY)
++    assert first == second
++    assert not first != second
++
++
++def test_unequal_select_results() -> None:
++    assert _select_result([{Variable("s"): Literal("a")}]) != _select_result(
++        [{Variable("s"): Literal("b")}]
 +    )
-+    result = graph.query(f"PREFIX : <{EGDC}> {qu
-```
-
-**File**: `test/test_sparql/test_translate_algebra.py` (modified, +25/-0)
-```diff
-@@ -1144,6 +1144,31 @@ def test_sparql_blank_node_comma():
-     assert s_count == 2, f"Found ?s as subject {s_count} times, expected 2"
- 
- 
++
++
++def test_equal_ask_results() -> None:
++    assert _ask_result(True) == _ask_result(True)
++    assert _ask_result(True) != _ask_result(False)
++
++
++def test_unsupported_operand_returns_notimplemented() -> None:
++    result = _ask_result(True)
++    assert Result.__eq__(result, None) is NotImplemented
++    # The reflected operation keeps ordinary container operations working.
++    assert result in [None, result]
++    assert (result == None) is False  # noqa: E711
++    assert (result != None) is True  # noqa: E711
++
++
++def test_comparison_errors_propagate() -> None:
++    class Exploding:
++        def __eq__(self, other: Any) -> bool:
++            raise ValueError("comparison failed")
++
++    first = _select_result([{Variable("s"): Exploding()}])
++    second = _select_result([{Variable("s"): Exploding()}])
++    with pytest.raises(ValueError, match="comparison failed"):
++        first == second
++
++
++def test_lazy_bindings_errors_propagate() -> None:
++    def exploding() -> Iterator[Mapping[Variable, Any]]:
++        yield {Variable("s"): Literal("a")}
++        raise ValueError("lazy evaluation failed")
++
++    first = _select_result([{Variable("s"): Literal("a")}])
++    second = _select_result([])
++    second.bindings = exploding()
++    with pytest.raises(ValueError, match="lazy evaluation failed"):
++        first == second
++
++
 +@pytest.mark.parametrize(
 +    "query",
 +    [
-+        "SELECT * WHERE { ?x ?y ?z FILTER EXISTS"
-+        " { SERVICE <http://example.org/sparql> { FILTER EXISTS { ?s ?p ?o } } } }",
-+        "SELECT * WHERE { ?x ?y ?z BIND(EXISTS"
-+        " { SERVICE <http://example.org/sparql> { ?a ?b ?c FILTER NOT EXISTS { ?a ?p ?o } } }"
-+        " AS ?e) }",
-+        "SELECT * WHERE { ?x ?y ?z FILTER EXISTS"
-+        " { SERVICE <http://example.org/sparql> { ?a ?b ?c"
-+        " FILTER EXISTS { SELECT ?a WHERE { ?a ?p ?o } } } } }",
++        "ASK {}",
++        "SELECT * WHERE {}",
++        "CONSTRUCT {} WHERE {}",
++        "DESCRIBE <urn:example>",
 +    ],
++    ids=["ASK", "SELECT", "CONSTRUCT", "DESCRIBE"],
 +)
-+def test_exists_in_service_in_exists_keeps_its_pattern(query: str) -> None:
-+    """An EXISTS in a SERVICE body inside another EXISTS keeps its graph
-+    pattern when translated back to a query."""
-+    translated = translateAlgebra(algebra.translateQuery(parser.parseQuery(query)))
-+    assert "EXISTS {}" not in translated
-+    assert "?a ?p ?o" in translated or "?s ?p ?o" in translated
-+    assert (
-+        translateAlgebra(algebra.translateQuery(parser.parseQuery(translated)))
-+        == translated
-+    )
++@pytest.mark.parametrize(
++    "other", [None, 1, "result", object()], ids=["none", "int", "str", "object"]
++)
++def test_result_equality_with_unrelated_objects(query: str, other: object) -> None:
++    result = rdflib.Graph().query(query)
++
++    assert not (result == other)
++    assert not (other == result)
++    assert result != other
++    assert other != result
++    assert result in [other, result]
++    assert other not in [result]
 +
 +
- def test_blank_node_before_triple_separator() -> None:
-     """A blank node at the end of a triple is separated from the "." that
-     ends the triple, so that its label does not run on into the next triple:
-```
-
----
-
-### Incident Patch 3: `12190202` (2026-12-19)
-**Commit Message**: build(deps): bump lxml from 6.1.3 to 6.2.1 (#3826)
-
-Bumps [lxml](https://github.com/lxml/lxml) from 6.1.3 to 6.2.1.
-- [Release notes](https://github.com/lxml/lxml/releases)
-- [Changelog](https://github.com/lxml/lxml/blob/master/CHANGES.txt)
-- [Commits](https://github.com/lxml/lxml/compare/lxml-6.1.3...lxml-6.2.1)
-
----
-updated-dependencies:
-- dependency-name: lxml
-  dependency-version: 6.2.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `uv.lock` (modified, +128/-128)
-```diff
-@@ -590,134 +590,134 @@ wheels = [
- 
- [[package]]
- name = "lxml"
--version = "6.1.3"
--source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz", hash = "sha256:45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21", size = 4211198, upload-time = "2026-09-02T14:48:02.287Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/96/f1/95133bde7af7afb1f5ba6090b674d826b7a518318bba54bbbb633b27865a/lxml-6.1.3-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:c66f858b82497173f73366795fc6ee8171620e75a338506d6b2e7bc16f5fca11", size = 8563141, upload-time = "2026-09-02T14:46:42.334Z" },
--    { url = "https://files.pythonhosted.org/packages/80/54/5a79ee2181ac773ee13e48205411845feec69e1c3d097e985c1343171712/lxml-6.1.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:032a0a97eed428bd143c75a11118238546424ceb2fa311cca5f073aa44658dc4", size = 4613690, upload-time = "2026-09-02T14:46:45.253Z" },
--    { url = "https://files.pythonhosted.org/packages/ab/29/8c24672f56807f119312f073f24204368574bd16b384ede861b5104b3a2b/lxml-6.1.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4a579dfb9c835f8ab47f4b8ed33440cbc75b806b73297208e6ec2a33e903740b", size = 4935630, upload-time = "2026-09-02T14:46:48.071Z" },
--    { url = "https://files.pythonhosted.org/packages/71/69/ce2436d854c848c19fc9287143991f3fc76b8b4e9a0dbba8452e51dff264/lxml-6.1.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:49fbc2682a9306135b7ec49e93f97f9c26689b9b7f96ed2742d8d6497e994d13", size = 5079033, upload-time = "2026-09-02T14:46:50.483Z" },
--    { url = "https://files.pythonhosted.org/packages/91/ec/b66f66f6499ad800265d57540b51e6632e3232d3526f42f2f8fd4b14e0ea/lxml-6.1.3-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ea2c01cdb16dc12156e455007c406dfaaece0c89aa4ba0e3b47586779f951d41", size = 5012298, upload-time = "2026-09-02T14:46:52.603Z" },
--    { url = "https://files.pythonhosted.org/packages/94/2a/25d128872f4d51753542bfc3feb482c2ea7c8a2d6d81a0bc5c6a00779ed4/lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:527195c188d7d0af748cd48d220ab8cdc5cb99be3d49ac4d9be7324d8abf9bc0", size = 5211431, upload-time = "2026-09-02T14:46:54.722Z" },
--    { url = "https://files.pythonhosted.org/packages/75/b2/0a41bbef074a556110f84fafb6d8c2998293c7d3bfbe1ce74515bc65393b/lxml-6.1.3-cp311-cp311-manylinux_2_28_i686.whl", hash = "sha256:20384c2bbcbf87180c8c61eb60869699c1ec0cd09b62cfd13804022d860b0867", size = 5343417, upload-time = "2026-09-02T14:46:57.46Z" },
--    { url = "https://files.pythonhosted.org/packages/7b/cd/16116c3f91791aeeeab1cbe6e7eb6e646f127be7b0158b262eb526a21a0c/lxml-6.1.3-cp311-cp311-manylinux_2_31_armv7l.whl", hash = "sha256:424aa5657141d306ba9ad1baab4b2c0a0719040075ee6c66aee9bb2dea2b5054", size = 4673219, upload-time = "2026-09-02T14:46:59.604Z" },
--    { url = "https://files.pythonhosted.org/packages/dd/bb/4dff849f443ef70221676aec938bc41e8bae6430aa2ca13b041319e14b98/lxml-6.1.3-cp311-cp311-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:4736e6c87e603146d8949d8501da621ad20c31015060d3fcf95ace2859f3e3e6", size = 5281246, upload-time = "2026-09-02T14:47:02.375Z" },
--    { url = "https://files.pythonhosted.org/packages/9f/ac/4aa7dd059420bfd35278c7fe819e9d319ee36a0453b7bbde1907a7832d91/lxml-6.1.3-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6374e9e382e5a98c9c5e66d41b357b470da1c54bce30f17f9dc4bcc58436cc1c", size = 5055451, upload-time = "2026-09-02T14:47:05.883Z" },
--    { url = "https://files.pythonhosted.org/packages/de/44/20d90cf6f4234de9cd9eeb4f519419885fdb087fa80d073c7b57be342021/lxml-6.1.3-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:22eec57e26c418cde02c051ce9914a365e52a7f135a565c6f0480242aeebab48", size = 4722694, upload-time = "2026-09-02T14:47:08.461Z" },
--    { url = "https://files.pythonhosted.org/packages/f0/0e/6bee12325e53dd6613fe1e107def07583b6182ade03e94bfef8976622e44/lxml-6.1.3-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:8753b8d51dbc86fd335ee31fcf7f3658e9f5c016d4edfb23f76ad295f4b8c9d0", size = 5269179, upload-time = "2026-09-02T14:47:10.647Z" },
--    { url = "https://files.pythonhosted.org/packages/e4/5d/54d269ce5cd0787c0424d9cef449ee794d4097725d13dd2acd6181c44e9c/lxml-6.1.3-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:207dfc3d47cf0e575e643bbc140dacc8863b39abaa1e5307cd64c7f2365b8a12", size = 5235559, upload-time = "2026-09-02T14:47:13.932Z" },
--    { url = "https://files.pythonhosted.org/packages/e4/f7/5a3095f187f1bec293591616a1677781acc265c5b313c009f8a19c471a09/lxml-6.1.3-cp311-cp311-win32.whl", hash = "sha256:18293f8a8d8b6a8e71ef37706b659e3846a4261232158167b1ddf35f6994f633", size = 3600377, upload-time = "2026-09-02T14:47:15.957Z" },
--    { url = "https://files.pythonhosted.org/packages/45/5a/15531a0d307c96282fe8
++def test_result_equality_defers_to_other_operand() -> None:
++    class Comparable:
++        def __eq__(self, other: object) -> bool:
++            return isinstance(other, Result)
++
++    result = Result("ASK")
++    other = Comparable()
++
++    assert result == other
++    assert other == result
++    assert not (result != other)
++    assert not (other != result)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3902** (2026-12-20): docs: guide contributors through regression checks and PR scope (@edmondchuc)
-- **PR #3893** (closed): fix(hext): emit default-graph triples once for a Dataset (@alxtikhonov)
-- **PR #3892** (2026-12-21): fix: serialize default graph triples once in Hextuples (@alanasung)
-- **PR #3890** (2026-12-21): fix(n3): raise BadSyntax for a trailing backslash or collection opener (@loaff123)
-- **PR #3885** (2026-12-19): ci: validate five Python versions on one macOS runner with parallel tox (@edmondchuc)
-- **PR #3884** (2026-12-19): ci: avoid restarting validation on pull request edits (@edmondchuc)
+- **PR #3954** (closed): fix(store): preserve empty string literals in REGEXMatching.triples() and remove() (@bdprk)
+- **PR #3952** (2026-12-26): perf(memory): speed up dataset quad scans and lookups (@edmondchuc)
+- **PR #3951** (2026-12-26): perf(serializers): speed up N-Triples and N-Quads literal escaping (@edmondchuc)
+- **PR #3948** (2026-12-25): perf(memory): skip membership lookups when scanning a single graph (@edmondchuc)
+- **PR #3947** (2026-12-25): perf(memory): defer context filtering when all triples share graph membership (@edmondchuc)
+- **PR #3946** (2026-12-25): test: use the local HTTP server for Turtle format inference (@edmondchuc)
 
 ---
 
@@ -2356,35 +2665,42 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use the N-Triples surrogate escape handler when serializing
+## X. fix!: raise a new exception for each JSON-LD error
 
 **RULE**:
-When implementing operations in `rdflib/plugins/serializers/nquads.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/upgrade7to8.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7514a9b`: use the N-Triples surrogate escape handler when serializing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ce8e9ad`: fix!: raise a new exception for each JSON-LD error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `rdflib/plugins/serializers/nquads.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upgrade7to8.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                        _nq_row(triple, context.identifier).encode(
-                            encoding, "_rdflib_nt_escape"
-                        )
-                stream.write(_nt_row(triple).encode(encoding, "_rdflib_nt_escape"))
+## JSON-LD error codes
+
+The JSON-LD error codes in `rdflib.plugins.shared.jsonld.errors`, such as
+`INVALID_CONTEXT_ENTRY`, are now subclasses of `JSONLDException` instead of
+shared instances of it, so each error raises a new exception. A caught
+exception is therefore never the same object as the code: replace
+`e is errors.INVALID_CONTEXT_ENTRY` or `e == errors.INVALID_CONTEXT_ENTRY` with
+`isinstance(e, errors.INVALID_CONTEXT_ENTRY)`, or catch the code with
+`except errors.INVALID_CONTEXT_ENTRY`. The message is the error code, as
+before, and the `code` attribute also holds it, so
+`str(errors.INVALID_CONTEXT_ENTRY)` becomes `errors.INVALID_CONTEXT_ENTRY.code`.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                        _nq_row(triple, context.identifier).encode(encoding, "replace")
-                stream.write(_nt_row(triple).encode(encoding, "replace"))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7514a9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ce8e9ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

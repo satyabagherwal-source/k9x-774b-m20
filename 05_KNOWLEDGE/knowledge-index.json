@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T14:38:08.498Z",
+  "last_updated": "2026-12-29T14:58:38.366Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42399,
+  "total_items": 42403,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "8cbd05c2",
-      "content_hash": "677c99119b058fae1af1fb09eb7b44261e739d4bdf2624891dd851af1cc9cba4",
+      "source_version": "847de5bc",
+      "content_hash": "0a86e9f107ad19ce32ca920cbdf619f6286e3640a0979c84486b21a9f6ff341e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:06:39.861Z"
+      "persisted_at": "2026-12-29T14:58:23.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -238612,9 +238612,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9d96cdd3a1264fe1422dc4e7e6189e791a7e79c8e1c40fbad0fddbee3b43fa5",
+      "content_hash": "c8e964f122d59b2b1fc152f1d3f9c0446db68987dced55f94b6345ce4234ad60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T14:38:08.087Z"
+      "persisted_at": "2026-12-29T14:58:37.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238624,9 +238624,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5b567d3194dbf80905c470dd4f25c5e5ed5a6d173bcd99dd5bdfdee62c065db",
+      "content_hash": "d521a655e7519b1128d2ab0bc8ecc40aa9e5ae733e05263c35256e151e334f30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T14:38:08.498Z"
+      "persisted_at": "2026-12-29T14:58:38.366Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -281442,8 +281442,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "8cbd05c2",
-      "content_hash": "3df379396b8e2397eff5cbed2baa32841a95e70d2e85171197c005e5043fcf01",
+      "source_version": "847de5bc",
+      "content_hash": "e78139b21b0b4992c1916bf98f851c54b477ea06e9e6200e2c05b031d3abe078",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -281526,6 +281526,11 @@
           "number": 15843,
           "title": "Batch conflict review (CLO-2276)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16441,
+          "title": "strip Unix socket paths from API errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281533,7 +281538,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:06:38.365Z",
+      "verified_at": "2026-12-29T14:58:20.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281575,10 +281580,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-architecture-intelligence-topoteretes-cognee-core-invariants.md",
       "title": "Architecture Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "7b4d0345",
-      "content_hash": "cf54bf9c579b6d5e1c0df516eebcd085e07a18d047861165325f7674b53e3197",
+      "source_version": "847de5bc",
+      "content_hash": "f915044ec0e7222b64ffa50c05532d5c31bf81916dd595a9f9cc3173eef61ef7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T17:56:13.823Z"
+      "persisted_at": "2026-12-29T14:58:22.604Z"
     },
     "candidate_directive-hermes-move-the-hermes-plugin-into-cognee-integrations-sdk-1489": {
       "item_id": "candidate_directive-hermes-move-the-hermes-plugin-into-cognee-integrations-sdk-1489",
@@ -281600,9 +281605,9 @@
       "title": "Architecture Intelligence: topoteretes-cognee-learnings Core Invariants",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "c76a2659b7fc17e12d5c32d7f5c5de6db7d350519d13598abf51cf5f465a949e",
+      "content_hash": "c61e79b9056723e6e286ffdc121d6524ee131caa774e8641ee290416363518a0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T17:56:50.143Z"
+      "persisted_at": "2026-12-29T14:58:34.906Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topoteretes-cognee-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topoteretes-cognee-learnings",
@@ -281612,9 +281617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes-cognee-learnings",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f52aabb399b07095e07b4989d8adcb9a4bafb61b2459e297412673e8c058277",
+      "content_hash": "e998ab85b83833c12881dad6cdcb7d4ade3d24fcfdc6058d3dc04f8d207aff85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:06:47.460Z"
+      "persisted_at": "2026-12-29T14:58:35.440Z"
     },
     "learn-github-nguyenphutrong-quotio": {
       "learning_id": "learn-github-nguyenphutrong-quotio",
@@ -337154,8 +337159,8 @@
       "slug": "rdflib-rdflib",
       "platform": "github",
       "source_url": "https://github.com/RDFLib/rdflib",
-      "source_version": "6786578f",
-      "content_hash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
+      "source_version": "7d93dfd8",
+      "content_hash": "cfdf2863a11720dfb45d8c3001aa1b66c5ac204c21b7222ee0073318e00a0ff9",
       "dossier_path": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "promoted_rules": [
@@ -337185,7 +337190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:00:06.628Z",
+      "verified_at": "2026-12-29T14:58:07.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337225,10 +337230,10 @@
       "relative_path": "08_VERIFICATION/rdflib-rdflib-verification-protocol-empirical-defect-shield-for-rdflib-rdflib.md",
       "title": "Verification Protocol: Empirical Defect Shield for RDFLib/rdflib",
       "repository": "RDFLib/rdflib",
-      "source_version": "6786578f",
-      "content_hash": "b06cfddf4a751a6c574a8c89af1f07637a4cc9efcaf5245aa18f2f17ae75d304",
+      "source_version": "7d93dfd8",
+      "content_hash": "9bf87e5c6dd728e9cffee4b2bc3c0ca5fff1f2cbeedc44176c8c4f4f9b5f1db8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:00:08.490Z"
+      "persisted_at": "2026-12-29T14:58:10.018Z"
     },
     "rule-9642": {
       "learning_id": "rule-9642",
@@ -337276,9 +337281,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rdflib-rdflib-learnings",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "697018cad487c83d7dd1d6e883f0ffacc413554a3ef7728987e260c4fbd6e44b",
+      "content_hash": "49e8ed60211fe3fed8956db24341de925d3b2a765d51cdec7216df8bac0732e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:00:24.703Z"
+      "persisted_at": "2026-12-29T14:58:32.705Z"
     },
     "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux": {
       "item_id": "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux",
@@ -367747,10 +367752,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "repository": "RDFLib/rdflib",
-      "source_version": "6786578f",
-      "content_hash": "87327e3769b057cefaacfee99d1c2dc3a72ebf24cc6accdcb168051a0394d985",
+      "source_version": "7d93dfd8",
+      "content_hash": "d29954c6e28da3887428326ab3b0017349499751d0cfdbcc88add3e2a0b1b9d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:00:08.106Z"
+      "persisted_at": "2026-12-29T14:58:09.505Z"
     },
     "rule-10355": {
       "learning_id": "rule-10355",
@@ -367824,9 +367829,9 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "9859b9ae8c30a0346ccf2762481befbad6218813bbfbe41242c9ddc566694d77",
+      "content_hash": "a19bf4d7c68c1e6608e1e07ab1821cc3ca14325bb66f8944983ce17b9f0d651a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:00:24.323Z"
+      "persisted_at": "2026-12-29T14:58:32.188Z"
     },
     "candidate_directive-tv-avoid-unused-home-backdrop-capture": {
       "item_id": "candidate_directive-tv-avoid-unused-home-backdrop-capture",
@@ -466159,13 +466164,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9FF9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZS77-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dedd4d82dfa1394b7b108e213a0ff4f32f5f916ed159908fe92325f8c707b851",
+      "content_hash": "e945d37fcf9a954363c2517798d8ec8051ee74aac88b64ff30fb624d31d19b9d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T14:38:07.701Z"
+      "persisted_at": "2026-12-29T14:58:37.315Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -597990,6 +597995,56 @@
       "content_hash": "2f677c8ac18a01ac784d5b79dad2765ccc86efa3f2a80d075c3d3e60cd5b68e6",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T14:38:05.679Z"
+    },
+    "candidate_directive-fix-raise-a-new-exception-for-each-json-ld-error": {
+      "item_id": "candidate_directive-fix-raise-a-new-exception-for-each-json-ld-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNTM-fix-raise-a-new-exception-for-each-json-ld-error.md",
+      "title": "fix!: raise a new exception for each JSON-LD error",
+      "repository": "rdflib-rdflib-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe8dc077c4061d7f45734935afa7694db8db712eac38a0b82b561ccc35a514f8",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-29T14:58:31.644Z"
+    },
+    "rule-16441": {
+      "learning_id": "rule-16441",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16441,
+      "title": "strip Unix socket paths from API errors",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "847de5bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T14:58:20.797Z"
+    },
+    "candidate_directive-strip-unix-socket-paths-from-api-errors": {
+      "item_id": "candidate_directive-strip-unix-socket-paths-from-api-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZGFB-strip-unix-socket-paths-from-api-errors.md",
+      "title": "strip Unix socket paths from API errors",
+      "repository": "topoteretes/cognee",
+      "source_version": "847de5bc",
+      "content_hash": "7ffe27f0375ea7319bcb54057df9dd34798b3e22fa974c3fb3feb8a98b6954c9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T14:58:22.056Z"
+    },
+    "candidate_directive-telemetry-strip-unix-socket-paths-from-api-errors": {
+      "item_id": "candidate_directive-telemetry-strip-unix-socket-paths-from-api-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPX6-telemetry-strip-unix-socket-paths-from-api-errors.md",
+      "title": "telemetry): strip Unix socket paths from API errors",
+      "repository": "topoteretes-cognee-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb1a8ec3512702b7e405750df0d925bcfad2d5103db0ab14f5354a387dac3ed2",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-29T14:58:34.363Z"
     }
   },
   "ai-builder-brain": {

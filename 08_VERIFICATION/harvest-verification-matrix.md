@@ -22587,3 +22587,5 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T13:55:04.582Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-616131B8` [Domain D] | Yes (`4f027017...`) |
 | `CYCLE-20261229-8UBF` | `2026-12-29T14:37:40.347Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`5dac58ea...`) |
 | `CYCLE-20261229-978S` | `2026-12-29T14:37:57.100Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16440` | Yes (`893b4d41...`) |
+| `CYCLE-20261229-Z5PE` | `2026-12-29T14:58:08.162Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md` | Yes (`cfdf2863...`) |
+| `CYCLE-20261229-ZFZ4` | `2026-12-29T14:58:21.472Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16441` | Yes (`e78139b2...`) |

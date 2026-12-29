@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T14:37:57.111Z",
-  "total_cycles_completed": 21178,
-  "total_learnings_persisted": 21178,
-  "total_rules_promoted": 17780,
+  "last_updated": "2026-12-29T14:58:21.487Z",
+  "total_cycles_completed": 21180,
+  "total_learnings_persisted": 21180,
+  "total_rules_promoted": 17781,
   "history": [
-    {
-      "timestamp": "2026-12-28T08:45:05.936Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T09:12:04.230Z",
-      "repository": "giancarloerra/SocratiCode",
-      "learningId": "learn-github-giancarloerra-socraticode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T09:14:27.804Z",
       "repository": "beautifulrem/tdl-next",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T14:37:57.111Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T14:58:08.339Z",
+      "repository": "RDFLib/rdflib",
+      "learningId": "learn-github-rdflib-rdflib",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T14:58:21.487Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

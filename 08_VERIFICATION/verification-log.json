@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-504J",
-    "timestamp": "2026-12-26T19:51:36.163Z",
-    "repository": "easegress-io/easegress",
-    "learningId": "learn-github-easegress-io-easegress",
-    "contentHash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-543A",
-    "timestamp": "2026-12-26T19:51:41.302Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-R1B5",
     "timestamp": "2026-12-26T20:08:44.129Z",
     "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-Z5PE",
+    "timestamp": "2026-12-29T14:58:08.162Z",
+    "repository": "RDFLib/rdflib",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "cfdf2863a11720dfb45d8c3001aa1b66c5ac204c21b7222ee0073318e00a0ff9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-ZFZ4",
+    "timestamp": "2026-12-29T14:58:21.472Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "e78139b21b0b4992c1916bf98f851c54b477ea06e9e6200e2c05b031d3abe078",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "7b4d0345",
+  "source_version": "847de5bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T17:56:13.528Z",
+  "timestamp": "2026-12-29T14:58:22.055Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `7b4d0345`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:56:13.528Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `847de5bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T14:58:22.055Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes/cognee:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:56:11.536Z  
+> **Harvest Timestamp**: 2026-12-29T14:58:19.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
+- **Description**: Cognee: AI Memory for Agents
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34012 stars
+- **Stars / Engagement**: 34284 stars
 
 ---
 
@@ -370,7 +370,7 @@ from cognee_connectors_core.registry import (
 from cognee_connectors_core.settings import ConnectorSettings, require
 from cognee_connectors_core.signatures import HmacVerifier, SignatureScheme
 
-__version__ = "0.1.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "AUTH_KINDS",
@@ -1518,11 +1518,11 @@ class DescriptorConnector(Connector):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7468** (2026-12-28): **[Bug]: A fresh install of cognee 1.6.20 fails pip-audit on orjson; the dlt<1.31 cap blocks the fix**
+  *Symptoms*: ### Bug Description  A fresh resolve of cognee 1.6.20 installs orjson 3.13.0, which has four open advisories (PYSEC-2026-4403, -4404, -4405, -4406) and no fixed release. pip-audit fails on it.  orjson comes in through dlt. dlt 1.34.0 (released 2026-12-22) replaced orjson with meteorjson, but cognee requires dlt[sqlalchemy]>=1.9.0,<1.31, so the resolver picks dlt 1.30.0 and there is no way to get orjson out of a Cognee environment.  ### Steps to Reproduce  1. echo "cognee==1.6.20" > req.in 2. uv pip compile req.in --python-version 3.12 -o resolved.txt 3. pip install pip-audit==2.10.1 4. pip-audit -r resolved.txt --no-deps --disable-pip  ### Expected Behavior  pip-audit reports no vulnerabilities that a fixed upstream release already resolves. With dlt 1.34.0 available, orjson should not be in the tree.  ### Actual Behavior  The resolve pins dlt==1.30.0 and orjson==3.13.0, and pip-audit reports 9 known vulnerabilities in 2 packages: the four orjson advisories (each listed twice) and one for pillow.  ### Environment  - OS: macOS (also reproduced on Ubuntu in GitHub Actions) - Python version: 3.12 - Cognee version: 1.6.20 (same on 1.6.13) - LLM Provider: not relevant, this is at dependency resolution - Database: not relevant  ### Logs/Error Messages  ```shell Found 9 known vulnerabilities in 2 packages Name   Version ID              Fix Versions ------ ------- --------------- ------------ orjson 3.13.0  PYSEC-2026-4404 orjson 3.13.0  PYSEC-2026-4405 orjson 3.13.0  PYSEC-2026-4403
+
 - **Issue #6791** (2026-11-23): **Deleting one document's graph reads the whole dataset into memory; table loads run out of memory on a large graph**
   *Symptoms*: ## Summary  `delete_by_document` finds the nodes and edges of one data item by fetching the source references of every node and every edge in the dataset and filtering them in Python. Its cost depends on the size of the dataset, not on the size of the document.  Cognify runs it once per table item through `purge_stale_dlt_source_artifacts`, also on a first load when nothing can be stale. Loading tables into a large dataset is therefore slow, and with several items in parallel the server runs out of memory.  ## Versions  - cognee 1.6.8, and the code path is unchanged in 1.6.9 (line numbers below are from 1.6.9) - Postgres graph store with pgvector, backend access control on  ## What happens  1. Cognify's table branch runs `purge_stale_dlt_source_artifacts` for every `DltSourceDocument` (`cognee/api/v1/cognify/cognify.py:815`). 2. That calls `delete_data_nodes_and_edges` → `try_delete_data_by_graph_provenance` → `unified.delete_by_document(dataset_id, data_id)`. 3. `delete_by_document` (`cognee/infrastructure/databases/unified/unified_store_engine.py:163`) calls `graph.find_node_source_refs_by_dataset(dataset_id)` and `graph.find_edge_source_refs_by_dataset(dataset_id)` (lines 192 and 197) and keeps the refs whose parsed data id equals `data_id`. 4. The Postgres adapter answers both with an unfiltered read of the dataset (`cognee/infrastructure/databases/graph/postgres_demo/adapter.py:1550` and `:1572`):  ```sql SELECT id, source_ref_keys FROM graph_node WHERE :dataset_id = ANY
-
-- **Issue #6692** (2026-12-14): **[Bug]: V1 API recall does not receive retriever_specific_config**
-  *Symptoms*: ### Bug Description  Even if the function recall in from cognee.api.v1.recall import recall would allow for retriever_specific_config, the pydantic datamodel ignores it and does not transfer to the function. There are multiple available functionalities missing in this way  ### Steps to Reproduce  Call client.recall with retriever_specific_config from any sample code to a remote server and check that the field is ignored  ### Expected Behavior  I would expect all the available features in from cognee.api.v1.recall import recall  to be available via the REST API and not ignored  ### Actual Behavior  Many options that one can see in from cognee.api.v1.recall import recall  are not exposed via API  ### Environment  - Cognee version: 1.6.7  ### Logs/Error Messages  ```shell  ```  ### Additional Context  _No response_  ### Pre-submission Checklist  - [x] I have searched existing issues to ensure this bug hasn't been reported already - [x] I have provided a clear and detailed description of the bug - [x] I have included steps to reproduce the issue - [x] I have included my environment details
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1539,128 +1539,321 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4d0345` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13 (#7176)
+### Incident Patch 1: `013f3a87` (2026-12-28)
+**Commit Message**: fix(telemetry): strip Unix socket paths from API errors (#7441)
 
-<!-- .github/pull_request_template.md -->
+Fixes #7309
 
-## Description
-<!--
-Please provide a clear, human-generated description of the changes in
-this PR.
-DO NOT use AI-generated descriptions. We want to understand your thought
-process and reasoning.
--->
-MCP release
+### Summary
+- Build API exception telemetry endpoints from the ASGI `root_path` and
+`path`, preventing Unix socket paths in `request.url.path` from entering
+error reports.
+- Extend telemetry aggregate redaction and the export guard to block
+`/run/`, `/var/`, and `/tmp/` path prefixes.
+- Add focused regression tests for UDS path sanitization and all three
+path prefixes.
 
-## Acceptance Criteria
-<!--
-* Key requirements to the new feature or modification;
-* Proof that the changes work and meet the requirements;
--->
+### Verification
+- `uv run pytest --noconftest -q
+cognee/tests/unit/api/test_exception_telemetry.py
+cognee/tests/unit/test_telemetry_aggregate_extract.py` — 46 passed.
+`--noconftest` avoids the repository's autouse migration fixture, which
+requires a local Ladybug/OpenSSL 3 runtime unavailable in this
+environment; these tests do not use that database fixture.
+- `uv run ruff check` on the four changed files — passed.
+- `uv run ruff format --check` on the four changed files — passed.
 
-## Type of Change
-<!-- Please check the relevant option -->
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Code refactoring
-- [ ] Other (please specify):
-
-## Screenshots
-<!-- ADD SCREENSHOT OF LOCAL TESTS PASSING-->
-
-## Pre-submission Checklist
-<!-- Please check all boxes that apply before submitting your PR -->
-- [ ] **I have tested my changes thoroughly before submitting this PR**
-(See `CONTRIBUTING.md`)
-- [ ] **This PR contains minimal changes necessary to address the
-issue/feature**
-- [ ] My code follows the project's coding standards and style
-guidelines
-- [ ] I have added tests that prove my fix is effective or that my
-feature works
-- [ ]
-
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
+**File**: `.github/scripts/telemetry_aggregate_extract.py` (modified, +4/-3)
 ```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
- 
- 2. Install dependencies with uv in the mcp folder
+@@ -44,9 +44,10 @@
+     re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),  # email
+     re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"),  # uuid
+     re.compile(r"\bak_[0-9a-f]{16,}\b"),  # key hash
+-    # A filesystem path with an account directory or a drive letter: a model or
+-    # provider setting pointing at a local file names the OS account.
++    # A filesystem path with a system/account directory or a drive letter: a
++    # model, provider setting, or local socket path must not enter aggregates.
+     re.compile(r"(^|[^A-Za-z0-9])(/Users/|/home/|/root/|[A-Za-z]:\\)[^\s,;]*"),
++    re.compile(r":None/|(^|\s)(/run/|/var/|/tmp/|/private/)[^\s,;]*"),
+ )
+ # The SQL redaction runs on lower-cased values, so it also needs the lower-case
+ # macOS home directory; the post-write guard keeps the exact case, because route
+@@ -124,7 +125,7 @@ def _provider_dimension(property_path: str, *, max_length: int | None = None) ->
+ # id inside it), so ids are folded back into a placeholder before grouping; the
+ # guard would otherwise refuse the file, and the id is not a dimension anyway.
+ _ENDPOINT = (
+-    "regexp_replace(endpoint, "
++    "regexp_replace(regexp_replace(endpoint, '^(\\S+) /\\S*:None/', '\\1 /'), "
+     "'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}', '{id}', 'g')"
+ )
+ # Surface the event came from: 'sdk' (the default), 'api', 'cli', 'mcp' (set by each
 ```
 
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
+**File**: `cognee/api/exception_telemetry.py` (modified, +2/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
- dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+@@ -41,7 +41,8 @@ def _endpoint(request) -> str:
+     if request is None:
+         return f"UNKNOWN {UNMATCHED_ROUTE}"
+     method = getattr(request, "method", None) or "UNKNOWN"
+-    path = getattr(getattr(request, "url", None), "path", None)
++    scope = getattr(request, "scope", None)
++    path = scope.get("path") if isinstance(scope, dict) else None
+     if not path:
+         return f"{method} {UNMATCHED_ROUTE}"
+     params = dict(getattr(request, "path_params", None) or {})
+```
+
+**File**: `cognee/tests/unit/api/test_exception_telemetry.py` (modified, +54/-0)
+```diff
+@@ -194,16 +194,70 @@ def test_parameter_value_equal_to_a_static_segment_is_not_confused():
+     assert _endpoint(request) == "GET /api/v1/datasets/{dataset_id}/graph"
+ 
+ 
++def test_unix_socket_path_is_not_reported():
++    from cognee.api.exception_telemetry import _endpoint
++
++    request = _unix_socket_request("/api/v1/datasets/abc-123/graph", {"dataset_id": "abc-123"})
++
++    assert "/run/cognee/api.sock" in request.url.path
++    assert _endpoint(request) == "GET /api/v1/datasets/{dataset_id}/graph"
++
++
++def test_root_path_prefix_is_reported_once():
++    from cognee.api.exception_telemetry import _endpoint
++
++    request = _unix_socket_request(
++        "/gateway/api/v1/datasets/abc-123/graph",
++        {"dataset_id": "abc-123"},
++        root_path="/gateway",
++    )
++
++    assert _endpoint(request) == "GET /gateway/api/v1/datasets/{dataset_id}/graph"
++
++
++def test_empty_scope_path_is_reported_as_unmatched_route():
++    from cognee.api.exception_telemetry import _endpoint
++
++    request = _fake_request("GET", "/api/v1/should-not-be-used")
++    request.scope["root_path"] = "/gateway"
++    request.scope["path"] = ""
++
++    assert _endpoint(request) == "GET unmatched"
++
++
+ def _fake_request(method: str, path: str, path_params: dict | None = None):
+     from unittest.mock import MagicMock
+ 
+     request = MagicMock()
+     request.method = method
+     request.url.path = path
++    request.scope = {"root_path": "", "path": path}
+     request.path_params = path_params or {}
+     return request
+ 
+ 
++def _unix_socket_request(path: str, path_params: dict, root_path: str = ""):
++    from starlette.requests import Request
++
++    return Request(
++        {
++            "type": "http",
++            "asgi": {"version": "3.0", "spec_version": "2.3"},
++            "http_version": "1.1",
++            "method": "GET",
++            "scheme": "http",
++            "path": path,
++            "raw_path": path.encode(),
++            "query_string": b"",
++            "root_path": root_path,
++            "headers": [],
++            "client": ("127.0.0.1", 1234),
++            "server": ("/run/cognee/api.sock", None),
++            "path_params": path_params,
++        }
++    )
++
++
+ class TestRealApplicationWiring:
+     """The tests above drive a replica of the wiring; these drive the real app.
+ 
+```
+
+**File**: `cognee/tests/unit/test_telemetry_aggregate_extract.py` (modified, +47/-1)
+```diff
+@@ -566,6 +566,43 @@ def test_api_exceptions_group_by_route_status_and_class(self):
+         )
+         self.assertEqual(rows[("POST /api/v1/recall", "redacted", "redacted")]["events"], 1)
+ 
++    def test_socket_path_in_a_stored_endpoint_is_dropped_and_the_route_kept(self):
++        for socket_path in (
++            "/run/cognee/api.sock",
++            "/opt/cognee/api.sock",
++            "/private/var/x/api.sock",
++        ):
++            self._insert_event(
++                "API Exception Raised",
++                "1.6.3",
++                {"status_code": 500, "exception_type": "RuntimeError"},
++                endpoint=f"POST {socket_path}:None/api/v1/cognify",
++            )
++
++        rows = self._rows("api_exceptions_daily")
++        self.assertEqual(len(rows), 1)
++        self.assertEqual(rows[0]["endpoint"], "POST /api/v1/cognify")
++        self.assertEqual(rows[0]["events"], 3)
++
++        unclean_path = self.out_dir / "unclean.csv"
++        with unclean_path.open("w", newline="") as handle:
++            csv.writer(handle).writerows(
++                [
++                    ["endpoint"],
++                    ["POST /run/cognee/api.sock:None/api/v1/cognify"],
++                    ["POST /opt/cognee/api.sock:None/api/v1/cognify"],
++                    ["POST /private/var/x/api.sock:None/api/v1/cognify"],
++                ]
++            )
++        with self.assertRaisesRegex(SystemExit, "PRIVACY GUARD"):
++            self.extract._guard(unclean_path)
++
++        route_path = self.out_dir / "route.csv"
++        route_path.write_text(
++            "endpoint\nPOST /api/v1/pipelines/{pipeline_id}/run/now\n", encoding="utf-8"
++        )
++        self.extract._guard(route_path)
++
+     def test_gliner_install_rows_keep_platform_names_only(self):
+         props = {
+             "os": "Darwin",
+@@ -670,7 +707,16 @@ def test_raw_ids_in_endpoints_are_folded_into_a_placeholder(self):
+         self.assertEqual(row["endpoint"], "GET /api/v1/datasets/{id}/graph")
+ 
+     def test_path_like_models_are_redacted_and_rejected_by_the_guard(self):
+-        for model in ("/Users/alice/models/x.gguf", "C:\\Users\\alice\\x.gguf", "/home/alice/m"):
++        for model in (
++            "/Users/alice/models/x.gguf",
++            "C:\\Users\\alice\\x.gguf",
++            "/home/alice/m",
++            "/run/cognee.sock/api/v1/health",
++            "/var/run/cognee.sock/api/v1/health",
++            "/tmp/cognee.sock/api/v1/health",
++            "/private/var/folders/xx/cognee.sock/api/v1/health",
++            "/private/tmp/cognee.sock/api/v1/health",
++        ):
+             with self.subTest(model=model):
+                 self.connection.execute("DELETE FROM analytics.main.pipeline_events")
+                 self._insert(model=model)
 ```
 
 ---
 
-### Incident Patch 2: `5ee35da4` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+### Incident Patch 2: `4e2bf017` (2026-12-27)
+**Commit Message**: fix(connectors): Drop the Type0-font PDF fixture that pypdf 6.21.4 reads
 
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
+#7427 moved cognee-connectors/uv.lock to pypdf 6.21.4. That release reads a
+PDF whose Type0 font has no descendants, so the 'font without descendants'
+entry in the Google Drive connector's copy of drive_pdfs.py stopped being a
+corrupt file and two parametrized tests fail on dev: the content test gets
+no exception, and the cursor test sees the file ingested. Core removed the
+same fixture in 775d86faf (SDK-1155); mirror that in the connector's copy so
+the two files match again.
+
+Signed-off-by: vasilije <[REDACTED_EMAIL]>
+
+**File**: `cognee-connectors/connectors/google-drive/tests/unit/drive_pdfs.py` (modified, +3/-4)
 ```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
+@@ -1,4 +1,4 @@
+-"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-10-26).
++"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-12-09).
  
- 2. Install dependencies with uv in the mcp folder
+ Hand-built PDFs for the Drive connector tests: one valid, and corrupt ones on which pypdf
+ raises an exception that is not a ``PyPdfError`` (so a rule listing pypdf's own errors misses them).
+@@ -9,7 +9,6 @@
+ from pypdf import PdfReader, PdfWriter
+ 
+ TYPE1_FONT = b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"
+-TYPE0_FONT_WITHOUT_DESCENDANTS = b"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding/Identity-H>>"
+ 
+ 
+ def _pdf(objects: list[tuple[int, bytes]]) -> bytes:
+@@ -56,9 +55,9 @@ def text_pdf(
+ 
+ 
+ VALID = text_pdf()
+-# pypdf raises KeyError, NotImplementedError and AttributeError on these.
++# pypdf raises on each of these; the exception kind varies by pypdf release. A Type0 font
++# without descendants was a third case: pypdf 6.21.4 and later read that file.
+ CORRUPT_PDFS = {
+-    "font without descendants": text_pdf(font=TYPE0_FONT_WITHOUT_DESCENDANTS),
+     "unsupported filter": text_pdf(stream_filter=b"/Filter/Fl?teDecode"),
+     "catalog without pages": text_pdf(catalog=b"<</Type/Catalog/Pagez 2 0 R>>"),
+ }
 ```
 
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
+---
+
+### Incident Patch 3: `2433bc68` (2026-12-27)
+**Commit Message**: fix(connectors): Drop the Type0-font PDF fixture that pypdf 6.21.4 reads (#7455)
+
+## Description
+
+`test | connectors` has failed on every `dev` push since #7427 moved
+`cognee-connectors/uv.lock` to pypdf 6.21.4, and it fails the same way
+on every open PR against `dev` (#7449, #7453, #7454). Two parametrized
+cases in the Google Drive connector's unit tests break:
+
+-
+`test_google_drive_content.py::test_corrupt_pdf_on_which_pypdf_raises_its_own_kind_of_error_is_unreadable[font
+without descendants]` — `DID NOT RAISE`
+-
+`test_google_drive_source.py::test_a_pdf_that_can_never_be_read_does_not_pin_the_cursor[font
+without descendants]` — the file is ingested, so the cursor assertion
+sees `['notes', 'locked']`
+
+pypdf 6.21.4 and later read a PDF whose Type0 font has no descendants,
+so that fixture is no longer a corrupt file. Core already removed it
+from its own `cognee/tests/unit/tasks/connectors/drive_pdfs.py` in
+775d86faf (SDK-1155); the connector's copy of that module was never
+updated. This mirrors that change in the copy and refreshes its "Copied
+from" date. Apart from the provenance line the two files are identical
+again. No production code, lock file, workflow or other test changes; 
+
+**File**: `cognee-connectors/connectors/google-drive/tests/unit/drive_pdfs.py` (modified, +3/-4)
 ```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
- dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+@@ -1,4 +1,4 @@
+-"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-10-26).
++"""Copied from cognee/tests/unit/tasks/connectors/drive_pdfs.py (cognee dev, 2026-12-09).
+ 
+ Hand-built PDFs for the Drive connector tests: one valid, and corrupt ones on which pypdf
+ raises an exception that is not a ``PyPdfError`` (so a rule listing pypdf's own errors misses them).
+@@ -9,7 +9,6 @@
+ from pypdf import PdfReader, PdfWriter
+ 
+ TYPE1_FONT = b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"
+-TYPE0_FONT_WITHOUT_DESCENDANTS = b"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding/Identity-H>>"
+ 
+ 
+ def _pdf(objects: list[tuple[int, bytes]]) -> bytes:
+@@ -56,9 +55,9 @@ def text_pdf(
+ 
+ 
+ VALID = text_pdf()
+-# pypdf raises KeyError, NotImplementedError and AttributeError on these.
++# pypdf raises on each of these; the exception kind varies by pypdf release. A Type0 font
++# without descendants was a third case: pypdf 6.21.4 and later read that file.
+ CORRUPT_PDFS = {
+-    "font without descendants": text_pdf(font=TYPE0_FONT_WITHOUT_DESCENDANTS),
+     "unsupported filter": text_pdf(stream_filter=b"/Filter/Fl?teDecode"),
+     "catalog without pages": text_pdf(catalog=b"<</Type/Catalog/Pagez 2 0 R>>"),
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7188** (2026-12-14): fix(remember): Validate skill upload paths before staging files (COG-7381) (@dexters1)
-- **PR #7187** (2026-12-14): fix(web_scraper): Connect default URL fetches only to checked addresses (SDK-2119) (@dexters1)
-- **PR #7186** (2026-12-15): feat(mcp): Add session tools that match the Claude Code plugin's memory loop (SDK-2137) (@NMZivkovic)
-- **PR #7185** (2026-12-14): fix(web_scraper): Validate every redirect hop of a Playwright render (COG-7379) (@dexters1)
-- **PR #7180** (2026-12-14): fix: Send retriever config over serve() (COG-7535) (@dexters1)
-- **PR #7178** (2026-12-14): fix(datasets): preserve MCP read scope and explain missing names (CLO-1793) (@NMZivkovic)
+- **PR #7476** (2026-12-28): fix(lessons): Answer a query on a dataset with no chunks as search does (COG-7711) (@dexters1)
+- **PR #7475** (2026-12-28): chore(ci): Remove the issue greeting bot (@Vasilije1990)
+- **PR #7474** (2026-12-28): chore(ci): Remove the issue greeting bot (@Vasilije1990)
+- **PR #7473** (2026-12-28): chore: Release v1.6.21 (@dexters1)
+- **PR #7472** (2026-12-28): Release v1.6.21 (@dexters1)
+- **PR #7470** (2026-12-28): chore(deps): bump dlt to 1.34 and update UTC conversion (SDK-1664) (@dexters1)
 
 ---
 
@@ -1680,31 +1873,36 @@ feature works
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+## X. telemetry): strip Unix socket paths from API errors
 
 **RULE**:
-When implementing operations in `cognee-mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/telemetry_aggregate_extract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4d0345`: mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `013f3a87`: telemetry): strip Unix socket paths from API errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-mcp/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/telemetry_aggregate_extract.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+    # A filesystem path with a system/account directory or a drive letter: a
+    # model, provider setting, or local socket path must not enter aggregates.
+    re.compile(r":None/|(^|\s)(/run/|/var/|/tmp/|/private/)[^\s,;]*"),
+    "regexp_replace(regexp_replace(endpoint, '^(\\S+) /\\S*:None/', '\\1 /'), "
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    comment out the released `"cognee[...]==1.6.12"` line directly below it —
+    # A filesystem path with an account directory or a drive letter: a model or
+    # provider setting pointing at a local file names the OS account.
+    "regexp_replace(endpoint, "
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4d0345` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `013f3a87` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

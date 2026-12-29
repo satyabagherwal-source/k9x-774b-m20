@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T14:38:07.701Z",
+  "last_updated": "2026-12-29T14:58:37.315Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-9FF9",
+      "id": "CD-ZS77",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9FF9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZS77-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202883,6 +202883,57 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D69DDE-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-ZNTM",
+      "directive_title": "fix!: raise a new exception for each JSON-LD error",
+      "source_repo": "rdflib-rdflib-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNTM-fix-raise-a-new-exception-for-each-json-ld-error.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-ZGFB",
+      "directive_title": "strip Unix socket paths from API errors",
+      "source_repo": "topoteretes/cognee",
+      "source_commit": "847de5bc",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZGFB-strip-unix-socket-paths-from-api-errors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CDFB55",
+      "directive_title": "fix!: raise a new exception for each JSON-LD error",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rdflib-rdflib",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CDFB55-fix-raise-a-new-exception-for-each-json-.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-ZPX6",
+      "directive_title": "telemetry): strip Unix socket paths from API errors",
+      "source_repo": "topoteretes-cognee-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPX6-telemetry-strip-unix-socket-paths-from-api-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-2E3F21",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E3F21-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-29"
     }
   ]

@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T14:38:01.166Z",
-    "lastVerified": "2026-12-29T14:38:01.166Z",
+    "lastChecked": "2026-12-29T14:58:26.137Z",
+    "lastVerified": "2026-12-29T14:58:26.137Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,9 +248,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T13:39:34.963Z",
+    "lastChecked": "2026-12-29T14:58:08.928Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T13:39:34.963Z"
+    "lastVerified": "2026-12-29T14:58:08.928Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -634,11 +634,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
-    "name": "cognee",
+    "name": "topoteretes/cognee",
     "officialUrl": "https://github.com/topoteretes/cognee",
-    "lastChecked": "2026-12-28T01:46:17.483Z",
-    "revisionIdentifier": "8cbd05c2",
-    "lastVerified": "2026-12-28T01:46:17.483Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T14:58:19.008Z",
+    "lastVerified": "2026-12-29T14:58:19.008Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "e78139b21b0b4992c1916bf98f851c54b477ea06e9e6200e2c05b031d3abe078",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -869,8 +879,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T05:28:31.977Z",
-    "lastVerified": "2026-12-29T05:28:31.977Z",
+    "lastChecked": "2026-12-29T14:58:03.682Z",
+    "lastVerified": "2026-12-29T14:58:03.682Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2389,9 +2399,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-28T05:05:55.360Z",
+    "lastChecked": "2026-12-29T14:58:01.191Z",
     "revisionIdentifier": "b2615316",
-    "lastVerified": "2026-12-28T05:05:55.360Z"
+    "lastVerified": "2026-12-29T14:58:01.191Z"
   },
   "crate-crate": {
     "name": "crate",
@@ -5887,9 +5897,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-27T14:12:26.976Z",
+    "lastChecked": "2026-12-29T14:57:53.665Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-27T14:12:26.976Z"
+    "lastVerified": "2026-12-29T14:57:53.665Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -10587,5 +10597,29 @@
     "lastChecked": "2026-12-29T14:37:39.739Z",
     "revisionIdentifier": "f4f68049",
     "lastVerified": "2026-12-29T14:37:39.739Z"
+  },
+  "rdflib-rdflib": {
+    "name": "RDFLib/rdflib",
+    "officialUrl": "https://github.com/RDFLib/rdflib",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T14:58:03.898Z",
+    "lastVerified": "2026-12-29T14:58:03.898Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "cfdf2863a11720dfb45d8c3001aa1b66c5ac204c21b7222ee0073318e00a0ff9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 17,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simibac-confettiswiftui": {
+    "name": "ConfettiSwiftUI",
+    "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
+    "lastChecked": "2026-12-29T14:57:58.625Z",
+    "revisionIdentifier": "9ae5bc2c",
+    "lastVerified": "2026-12-29T14:57:58.625Z"
   }
 }
