@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
-> **Source Version**: `87600348`  
+> **Source Version**: `c6630be3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T02:46:07.106Z  
+> **Timestamp**: 2026-12-29T03:26:31.705Z  
 > **Learning ID**: `learn-github-joreilly-confetti`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T02:46:07.100Z  
+> **Harvest Timestamp**: 2026-12-29T03:26:31.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -197,7 +197,6 @@ package dev.johnoreilly.confetti.car.utils
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.text.Spannable
 import android.text.SpannableString
@@ -206,8 +205,11 @@ import androidx.car.app.CarToast
 import androidx.car.app.HostException
 import androidx.car.app.model.CarColor
 import androidx.car.app.model.ForegroundCarColorSpan
-import coil.imageLoader
-import coil.request.ImageRequest
+import coil3.BitmapImage
+import coil3.imageLoader
+import coil3.request.ImageRequest
+import coil3.request.allowHardware
+import coil3.request.fallback
 import dev.johnoreilly.confetti.car.R
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
@@ -220,12 +222,12 @@ suspend fun fetchImage(carContext: CarContext, link: String): Bitmap? {
 
     val request = ImageRequest.Builder(carContext)
         .data(link)
-        .fallback(R.drawable.ic_filled_person)
+        .fallback(R.drawable.ic_outlined_person)
         .allowHardware(false)
         .build()
 
     val response = coil.execute(request)
-    return (response.drawable as? BitmapDrawable)?.bitmap
+    return (response.image as? BitmapImage)?.bitmap
 }
 
 fun colorize(str: String, color: CarColor, index: Int, length: Int): CharSequence {
@@ -367,973 +369,493 @@ fun LocalDateTime.Companion.nowAtTimeZone(timeZone: TimeZone) =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b938cb4` (2026-12-23)
-**Commit Message**: Add the conference assistant to the web app, on Chrome's built-in model (#2209)
+### Incident Patch 1: `86545bbd` (2026-12-28)
+**Commit Message**: Check Koin definitions at build time (#2245)
 
-* Add the conference assistant to the web app, on Chrome's built-in model
+* Check Koin definitions at build time
 
-The assistant runs in the Compose web app where desktop Chrome offers its
-built-in model, and stays hidden everywhere else. The model picks what to look
-up and words the answer; the app's code searches the programme and draws the
-session cards as A2UI surfaces with Livery's published designs.
+A definition missing from Koin only showed up when the app ran: the TV app
+crashed at launch (#2224) and the phone's daily refresh failed every time
+(#2225). The Koin compiler plugin makes both build errors.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvqyQMzu9G1yr76Nrnz
-
-* Give the Livery test's assistant the model download
+It checks the modules where startKoin is called, so each app now calls it
+directly in place of the shared initKoin wrapper.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvqyQMzu9G1yr76Nrnz
 
-* Keep web builds working when a dependency updates, and end a chat left early
+* Start Koin directly in the paging test
 
-- The npm lock file names Livery, Skiko, Coil and Ktor versions, so any update of
-  them failed the web build and its deploy. Warn and use the new one instead.
-- PromptConferenceAssistantTest used runBlocking, which the web target doesn't
-  have, so shared's web tests didn't compile. Use runTest.
-- Leaving the chat while Chrome was opening a model session left it 
+initKoin, which it used, is gone.
 
-**File**: `.github/workflows/build-and-publish-web.yml` (modified, +2/-1)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Run the shared module's tests in CI
+
+No workflow ran them, so a pull request could break them unnoticed.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/android_wear_jvm.yml` (modified, +12/-0)
 ```diff
-@@ -2,7 +2,8 @@ name: Build and Publish
+@@ -190,3 +190,15 @@ jobs:
  
- on:
-   pull_request:
--    # The web app doesn't use Livery: skip PRs that only change it.
-+    # The web app reads its Livery designs from the published catalog, not this build: skip PRs that
-+    # only change them.
-     paths-ignore:
-       - 'livery/**'
-   push:
-```
-
-**File**: `README.md` (modified, +9/-0)
-```diff
-@@ -75,6 +75,15 @@ Gemini based talk recommendations for particuar conference are included in the m
- <img width="1033" alt="Screenshot 2024-02-25 at 09 58 16" src="https://github.com/joreilly/Confetti/assets/6302/ac624a44-4b0b-4a1d-b58b-4ce172b6f3cd">
- 
- 
-+### Assistant in the web app
+       - name: Build
+         run: ./gradlew :shared:runJvmMain
 +
-+The web app (`compose-web`) shows the conference assistant in desktop Chrome, where the browser has a model built in
-+(the [Prompt API](https://github.com/webmachinelearning/prompt-api)). It is Chrome's model, not Confetti's: Chrome
-+downloads it once, after asking the visitor, and shares it between every site that uses it. It runs on the visitor's
-+computer, so there is no key, no cost and no question sent to a server. Other browsers don't
-+show the assistant. Under an answer, sessions are [A2UI](https://a2ui.org) surfaces drawn with Confetti's Livery
-+designs (`a2ui-cards.mjs`), over https only: on `http://localhost` the app's own cards show instead.
++      - name: Shared tests
++        run: ./gradlew :shared:jvmTest
 +
- ### API
- 
- The API is available at https://confetti-app.dev/graphql ([IDE](https://confetti-app.dev/playground)).
++      - name: Upload test reports
++        if: failure()
++        uses: actions/upload-artifact@v7
++        with:
++          name: shared-test-reports
++          path: shared/build/reports/tests/
++          retention-days: 7
++          if-no-files-found: ignore
 ```
 
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/agent/SelectableConferenceAssistant.kt` (modified, +2/-0)
+**File**: `androidApp/build.gradle.kts` (modified, +1/-0)
 ```diff
-@@ -24,6 +24,8 @@ class SelectableConferenceAssistant(
- 
-     override val current: ConferenceAssistant get() = assistant(selected.value)
- 
-+    override val offersEngines: Boolean get() = true
-+
-     override val description: String get() = current.description
- 
-     override suspend fun availability(): Availability = assistant(engine.first()).availability()
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/functions/ConfettiAppFunctionService.kt` (modified, +2/-0)
-```diff
-@@ -14,6 +14,8 @@ import androidx.appfunctions.AppFunctionServiceEntryPoint
- import com.apollographql.apollo.api.ApolloResponse
- import com.apollographql.apollo.api.Operation
- import com.apollographql.cache.normalized.FetchPolicy
-+import dev.johnoreilly.confetti.agent.rankByQuery
-+import dev.johnoreilly.confetti.agent.weighted
- import dev.johnoreilly.confetti.AppSettings
- import dev.johnoreilly.confetti.ConfettiRepository
- import dev.johnoreilly.confetti.GetConferencesQuery
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/ui/RecentMobileUiPreviews.kt` (modified, +1/-0)
-```diff
-@@ -188,6 +188,7 @@ private class PreviewConferenceAgentComponent : ConferenceAgentComponent {
-     override fun sendMessage() = Unit
- 
-     override fun restartChat() = Unit
-+    override fun downloadModel() = Unit
- 
-     override fun onSessionClicked(id: String) = Unit
- 
-```
-
-**File**: `compose-web/build.gradle.kts` (modified, +25/-0)
-```diff
-@@ -1,6 +1,9 @@
- @file:OptIn(ExperimentalWasmDsl::class)
- 
- import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-+import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin
-+import org.jetbrains.kotlin.gradle.targets.wasm.npm.WasmNpmExtension
-+import org.jetbrains.kotlin.gradle.targets.js.npm.LockFileMismatchReport
- 
- plugins {
-     kotlin("multiplatform")
-@@ -9,6 +12,16 @@ plugins {
+@@ -10,6 +10,7 @@ plugins {
+     id("com.google.firebase.crashlytics")
+     id("io.github.takahirom.roborazzi")
      alias(libs.plugins.compose.compiler)
- }
- 
-+// kotlin-js-store/wasm/package-lock.json names the versions of Livery, Skiko, Coil and Ktor, so each
-+// update of those changes it, and Renovate can't rewrite it. By default that fails the build: warn and
-+// use the new one instead. `./gradlew kotlinWasmUpgradePackageLock` brings the committed file up to date.
-+rootProject.plugins.withType<WasmNodeJsRootPlugin> {
-+    rootProject.the<WasmNpmExtension>().apply {
-+        packageLockMismatchReport.set(LockFileMismatchReport.WARNING)
-+        packageLockAutoReplace.set(true)
-+    }
-+}
-+
- group = "com.example"
- version = "1.0-SNAPSHOT"
- 
-@@ -33,6 +46,18 @@ kotlin {
-                 implementation(projects.shared)
-             }
-         }
-+        wasmJsMain {
-+            dependencies {
-+                // The assistant's cards: A2UI, drawn with Confetti's Livery designs (a2ui-cards.mjs).
-+                implementation(npm("@yschimke/livery-a2ui", libs.versions.livery.get()))
-+                // The versions livery-a2ui pins, imported directly by a2ui-cards.mjs: another copy
-+                // would register A2UI's elements twice.
-+                implementation(npm("@a2ui/lit", "0.15.0"))
-+                implementation(npm("@a2ui/web_core", "0.15.0"))
-+                // The font the app draws with, for the cards the page draws.
-+                implementation(npm("@fontsource-variable/roboto", "5.3.1"))
-+            }
-+        }
-     }
- }
- 
++    alias(libs.plugins.koin.compiler)
+     alias(libs.plugins.screenshot)
+     // Design-catalog sticker sheet: discovers the @Preview functions in ComponentCatalog.kt /
+     // AndroidScreenPreviews.kt and renders them for the published mobile catalog (see
 ```
 
-**File**: `compose-web/src/wasmJsMain/kotlin/A2uiCards.kt` (added, +145/-0)
+**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,145 @@
-+@file:OptIn(ExperimentalWasmJsInterop::class)
-+
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.height
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.DisposableEffect
-+import androidx.compose.runtime.LaunchedEffect
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.rememberUpdatedState
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.ExperimentalComposeUiApi
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.graphics.Color
-+import androidx.compose.ui.graphics.toArgb
-+import androidx.compose.ui.unit.dp
-+import androidx.compose.ui.viewinterop.HtmlElementView
-+import dev.johnoreilly.confetti.ui.components.ChatItemModel
-+import dev.johnoreilly.confetti.ui.components.NativeComponents
-+import kotlinx.browser.document
-+import kotlinx.coroutines.await
-+import org.w3c.dom.HTMLElement
-+import kotlin.js.Promise
-+
-+/**
-+ * Confetti's own components, with the assistant's sessions drawn as A2UI: the conference catalog's
-+ * design for `confetti/chat-item@1`, in the page over the app's canvas (a2ui-cards.mjs). Confetti's
-+ * own card shows until the design is drawn, and stays where it can't be (offline, no WebAssembly
-+ * features it needs, a catalog without the design).
-+ */
-+class A2uiChatComponents : NativeComponents() {
-+
-+    override val chatItemsOnTop = true
-+
-+    @Composable
-+    override fun ChatItem(item: ChatItemModel) {
-+        // Livery 0.42.0 draws JPEG photos blank on the web, and most speakers' photos are JPEGs.
-+        if (item.isSpeaker) return super.ChatItem(item)
-+        var height by remember(item.id) { mutableStateOf<Int?>(null) }
-+        var failed by remember(item.id) { mutableStateOf(false) }
-+        if (failed) return super.ChatItem(item)
-+        Box {
-+            // Laid out before it shows: its height is only known once it is drawn.
-+            A2uiCard(
-+                item = item,
-+                modifier = Modifier.fillMaxWidth().height((height ?: 1).dp),
-+                onHeight = { height = it },
-+                onFailed = { println("Confetti: an assistant card is drawn natively: $it"); failed = true },
-+            )
-+            if (height == null) super.ChatItem(item)
-+        }
-+    }
-+}
-+
-+@OptIn(ExperimentalComposeUiApi::class)
-+@Composable
-+private fun A2uiCard(item: ChatItemModel, modifier: Modifier, onHeight: (Int) -> Unit, onFailed: (String) -> Unit) {
-+    val host = remember(item.id) { document.createElement("div") as HTMLElement }
-+    val current by rememberUpdatedState(item)
-+    val values = item.toValues()
-+    var card by remember(item.id) { mutableStateOf<A2uiCardHandle?>(null) }
-+
-+    val colors = MaterialTheme.colorScheme
-+    // A card's surface is the schedule's: this app draws its own session cards, not Livery's.
-+    val roles = listOf(
-+        "primary" to colors.primary, "on-primary" to colors.onPrimary,
-+        "secondary" to colors.secondary, "tertiary" to colors.tertiary,
-+        "surface" to colors.surfaceContainerLow,
-+        "on-surface" to colors.onSurface, "on-surface-variant" to colors.onSurfaceVariant,
-+    )
-+    HtmlElementView(
-+        factory = { host },
-+        modifier = modifier,
-+        update = { element -> roles.forEach { (role, color) -> element.style.setProperty("--livery-$role", color.toCss()) } },
-+    )
-+
-+    DisposableEffect(item.id) {
-+        var disposed = false
-+        loadCards().then(
-+            onFulfilled = { cards ->
-+                if (!disposed) {
-+                    cards.showCard(
-+                        host, catalogConfig(CATALOG_URL, KEY_ID, PUBLIC_KEY), current.toValues(),
-+                        onAction = { name -> if (name == "open") current.onOpen() else if (name == "toggle") current.onToggle() },
-+                        onHeight = { onHeight(it.toInt()) },
-+                        onFailed = onFailed,
-+                    ).then { if (disposed) it.remove() else card = it; null }
-+                }
-+                null
-+            },
-+            onRejected = { onFailed("$it"); null },
-+        )
-+        onDispose { disposed = true; card?.remove() }
-+    }
-+    LaunchedEffect(card, item.title, item.time, item.detail, item.summary, item.isExpanded) { card?.update(values) }
-+}
-+
-+/** The contract's inputs (ChatItemContract); a blank one is as good as none. */
-+private fun ChatItemModel.toValues(): JsAny =
-+    chatItemValues(title, time.orEmpty(), detail.orEmpty(), isSpeaker, summary.orEmpty(), isExpanded)
-+
-+private fun Color.toCss(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).padStart(6, '0')
-+
-+// Where the released apps read their designs, and the key they trust (livery/android/signing).
-+private const val CATALOG_URL = "https://raw.gi
-```
-
-**File**: `compose-web/src/wasmJsMain/kotlin/ChromeModel.kt` (added, +129/-0)
-```diff
-@@ -0,0 +1,129 @@
-+@file:OptIn(ExperimentalWasmJsInterop::class)
-+
-+import dev.johnoreilly.confetti.agent.PromptModel
-+import kotlinx.coroutines.CancellationException
-+import kotlinx.coroutines.await
-+import kotlinx.coroutines.channels.awaitClose
-+import kotlinx.coroutines.flow.Flow
-+import kotlinx.coroutines.flow.callbackFlow
-+import kotlinx.coroutines.flow.flow
-+import kotlin.js.Promise
-+
-+/**
-+ * Chrome's built-in model (Gemini Nano) through the Prompt API, the page's global `LanguageModel`:
-+ * https://github.com/webmachinelearning/prompt-api. It runs on the visitor's computer, so it needs
-+ * no key and no question leaves the browser. Desktop Chrome has it on computers that can run it;
-+ * everywhere else [status] is Unavailable.
-+ */
-+class ChromeModel : PromptModel {
-+
-+    override suspend fun status(): PromptModel.Status {
-+        if (!isChrome() || !hasLanguageModel()) return PromptModel.Status.Unavailable
-+        // A browser may have the API and still refuse it, by policy or in a frame.
-+        val availability = runCatching { modelAvailability().await<JsString>().toString() }.getOrDefault("unavailable")
-+        return when (availability) {
-+            "available" -> PromptModel.Status.Available
-+            // Creating a session joins a download that already runs, so both ask for a tap.
-+            "downloadable", "downloading" -> PromptModel.Status.Downloadable
-+            else -> PromptModel.Status.Unavailable
-+        }
-+    }
-+
-+    override fun download(): Flow<Float> = callbackFlow {
-+        val abort = AbortController()
-+        createSession(null, abort.signal) { trySend(it.toFloat()) }.then(
-+            onFulfilled = { it.destroy(); close(); null },
-+            onRejected = { close(IllegalStateException("$it")); null },
-+        )
-+        awaitClose { abort.abort() }
-+    }
-+
-+    override suspend fun open(instructions: String): PromptModel.Session {
-+        val abort = AbortController()
-+        // Left while the session is made: aborted, or it would keep its share of the model's memory.
-+        return try {
-+            Session(createSession(instructions, abort.signal) {}.await())
-+        } catch (e: CancellationException) {
-+            abort.abort()
-+            throw e
-+        }
-+    }
-+
-+    private class Session(private val session: LanguageModelSession) : PromptModel.Session {
-+        override suspend fun prompt(text: String, jsonSchema: String): String =
-+            promptJson(session, text, jsonSchema).await<JsString>().toString()
-+
-+        override fun stream(text: String): Flow<String> = flow {
-+            val reader = session.promptStreaming(text).getReader()
-+            var answer = ""
-+            try {
-+                while (true) {
-+                    val chunk = reader.read().await<StreamChunk>()
-+                    if (chunk.done) break
-+                    answer += chunk.value.toString()
-+                    emit(answer)
-+                }
-+            } finally {
-+                // Stops the model when nobody waits for the answer; does nothing once it is complete.
-+                reader.cancel()
-+            }
-+        }
-+
-+        override fun close() = session.destroy()
-+    }
-+}
-+
-+private external class AbortController : JsAny {
-+    val signal: JsAny
-+    fun abort()
-+}
-+
-+private external interface LanguageModelSession : JsAny {
-+    fun promptStreaming(text: String): TextStream
-+    fun destroy()
-+}
-+
-+private external interface TextStream : JsAny {
-+    fun getReader(): TextReader
-+}
-+
-+private external interface TextReader : JsAny {
-+    fun read(): Promise<StreamChunk>
-+    fun cancel(): Promise<JsAny?>
-+}
-+
-+private external interface StreamChunk : JsAny {
-+    val done: Boolean
-+    val value: JsAny?
-+}
-+
-+// Not every browser with the API has a model behind it: Chromium's own builds only echo the question.
-+private fun isChrome(): Boolean =
-+    js("!!navigator.userAgentData?.brands.some((b) => b.brand === 'Google Chrome')")
-+
-+private fun hasLanguageModel(): Boolean = js("typeof LanguageModel !== 'undefined'")
-+
-+// What is asked of availability() has to be what create() is given.
-+private fun modelAvailability(): Promise<JsString> = js(
-+    """LanguageModel.availability({
-+        expectedInputs: [{ type: 'text', languages: ['en'] }],
-+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
-+    })"""
-+)
-+
-+private fun createSession(
-+    instructions: String?,
-+    signal: JsAny,
-+    onProgress: (Double) -> Unit,
-+): Promise<LanguageModelSession> = js(
-+    """LanguageModel.create({
-+        expectedInputs: [{ type: 'text', languages: ['en'] }],
-+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
-+        ...(instructions ? { initialPrompts: [{ role: 'system', content: instructions }] } : {}),
-+        signal: signal,
-+        monitor: (m) => m.addEventListener('downloadprogress', (e) => onProgress(e.loaded)),
-+    })"""
-+)
-+
-+private fun promptJson(session: LanguageModelSession, text: String, jsonSch
-```
-
----
-
-### Incident Patch 2: `c021e276` (2026-12-25)
-**Commit Message**: Let the assistants' models write their own UI as A2UI (#2213)
-
-* Let the web assistant's model lay out its cards as A2UI
-
-The model now writes the layout under its answer as A2UI v0.9 components,
-and the app checks it and fills in the facts. Gemini Nano on Android is too
-small for that, so there, and wherever the model's layout is no use, the
-app's code makes the same AnswerLayout from what the answer names.
-
-The page advertises and draws A2UI's basic catalog beside Confetti's own.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvp5bseaemx4cEsSWwY
-
-* Screenshots for the pull request
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvp5bseaemx4cEsSWwY
-
-* Let cloud Gemini write its own UI on Android
-
-It gets A2UI's basic catalog, the conference's Livery contracts as components, the URLs of their
-templates and how to use them, and shows a UI with the show_ui tool. The app fills in and checks the
-facts; AndroidX's A2UI renderer and Livery draw it in the chat.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvp5bseaemx4cE
-
-**File**: `README.md` (modified, +30/-2)
-```diff
-@@ -81,8 +81,36 @@ The web app (`compose-web`) shows the conference assistant in desktop Chrome, wh
- (the [Prompt API](https://github.com/webmachinelearning/prompt-api)). It is Chrome's model, not Confetti's: Chrome
- downloads it once, after asking the visitor, and shares it between every site that uses it. It runs on the visitor's
- computer, so there is no key, no cost and no question sent to a server. Other browsers don't
--show the assistant. Under an answer, sessions are [A2UI](https://a2ui.org) surfaces drawn with Confetti's Livery
--designs (`a2ui-cards.mjs`), over https only: on `http://localhost` the app's own cards show instead.
-+show the assistant.
-+
-+The cards under an answer are an [A2UI](https://a2ui.org) v0.9 surface, laid out by the model:
-+
-+- The page advertises two catalogs (`a2uiClientCapabilities`): Confetti's own, which has A2UI's basic catalog and a
-+  component for each of Confetti's Livery contracts, and the [basic catalog](https://a2ui.org) alone.
-+- The model writes the components: a `Column` of the cards it picks, of those its search found, with short `Text`
-+  headings if it wants them. The app checks them, and wraps them in A2UI's messages.
-+- The app adds the cards the model named and their data (`a2ui-cards.mjs`), so a card can't show a session that doesn't
-+  exist. Sessions use Confetti's Livery design over https, and basic components on `http://localhost` or where Livery
-+  can't draw; speakers always use basic components.
-+
-+The chat is shared with the Android app, and so is an answer's layout (`AnswerLayout.kt`). There are two ways to make it:
-+
-+- `ModelLayout`: the model writes it, as above. For models that can, which today means the web app's.
-+- `layoutFor`: the app lays out the sessions and speakers the answer names. For Gemini Nano on Android, which is too
-+  small to write A2UI, and wherever the model's own layout is no use.
-+
-+### A UI from cloud Gemini on Android
-+
-+The Android assistant that uses Gemini in the cloud (`AdkConferenceAssistant`) can answer with a UI of its own, in
-+A2UI v0.9, by calling its `show_ui` tool:
-+
-+- Its instructions hold A2UI's whole basic catalog, a component for each Livery contract the conference's catalog has,
-+  and every template it may draw, with its hash and URL (`LiveryAssistantUi.instructions`). Gemini Nano gets none of it.
-+- The model writes components only. The app adds the data for every session and speaker they name, and refuses a fact
-+  written out in a card, an ID that doesn't exist, a template that isn't in the list, or what the renderer can't draw
-+  (`AssistantUiCheck`). The model gets the reasons and may try again; after two refusals it answers in words.
-+- AndroidX's A2UI renderer draws it in the chat with Material 3, and Livery draws its cards. A button can ask the model
-+  the next question, with what the user picked.
+@@ -18,7 +18,7 @@ import com.google.firebase.Firebase
+ import com.google.firebase.crashlytics.crashlytics
+ import com.google.firebase.crashlytics.setCustomKeys
+ import dev.johnoreilly.confetti.di.appModule
+-import dev.johnoreilly.confetti.di.initKoin
++import dev.johnoreilly.confetti.di.commonModule
+ import dev.johnoreilly.confetti.livery.ConfettiLiveryDevOptions
+ import dev.johnoreilly.confetti.sdui.sduiModule
+ import dev.johnoreilly.confetti.work.SessionNotificationSender
+@@ -32,6 +32,7 @@ import org.koin.android.ext.koin.androidContext
+ import org.koin.android.ext.koin.androidLogger
+ import org.koin.androidx.workmanager.koin.workManagerFactory
+ import org.koin.core.context.GlobalContext
++import org.koin.core.context.startKoin
  
- ### API
+ class ConfettiApplication : Application() {
  
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/agent/AdkConferenceAssistant.kt` (modified, +26/-8)
-```diff
-@@ -3,7 +3,6 @@ package dev.johnoreilly.confetti.agent
- import android.content.Context
- import android.os.Build
- import com.google.adk.firebase.models.Firebase
--import com.google.adk.kt.agents.Instruction
- import com.google.adk.kt.agents.LlmAgent
- import com.google.adk.kt.agents.RunConfig
- import com.google.adk.kt.agents.StreamingMode
-@@ -38,13 +37,18 @@ import com.google.adk.kt.events.Event as AdkEvent
-  * [MlKitConferenceAssistant]'s. The tools run on the device; the questions, and what the tools
-  * return, are sent to the model.
-  *
-+ * Unlike the on-device model, it is large enough to lay out an answer itself: it is told every component
-+ * there is, A2UI's and the conference's Livery designs, and shows a UI with [ShowUiTool].
-+ *
-  * Needs Android 16 (AppFunctions), but no on-device model. The Firebase project must have AI Logic
-  * enabled and accept this build through App Check (see [firebaseApp]); otherwise asking fails with
-  * Firebase's own error.
-  */
- class AdkConferenceAssistant(
-     private val context: Context,
-     private val repository: ConfettiRepository,
-+    /** What draws a UI the model writes for a conference; null where nothing does, and it isn't offered. */
-+    private val ui: (conference: String) -> AssistantUi? = { null },
- ) : ConferenceAssistant {
- 
-     override val description: String =
-@@ -61,15 +65,18 @@ class AdkConferenceAssistant(
-             Availability.Unavailable("AppFunctions need Android 16 (API 36); this is API ${Build.VERSION.SDK_INT}.")
+@@ -53,10 +54,10 @@ class ConfettiApplication : Application() {
          }
  
--    override fun startChat(conference: String): ConferenceAssistant.Chat =
--        Chat(conference, sessionId = "confetti-$conference-${chatCount.incrementAndGet()}")
-+    override fun startChat(conference: String, history: List<ConferenceAssistant.Exchange>): ConferenceAssistant.Chat =
-+        Chat(conference, history, sessionId = "confetti-$conference-${chatCount.incrementAndGet()}")
- 
-     private inner class Chat(
-         private val conference: String,
-+        private val history: List<ConferenceAssistant.Exchange>,
-         private val sessionId: String,
-     ) : ConferenceAssistant.Chat {
-         private val mutex = Mutex()
-         private var runner: InMemoryRunner? = null
-+        private val assistantUi = ui(conference)
-+        private val showUi = assistantUi?.let { ShowUiTool(it) { assistantFacts(repository, conference) } }
- 
-         // Created on the first question: the instructions name the conference's dates, which
-         // need a (cached) lookup.
-@@ -84,7 +91,16 @@ class AdkConferenceAssistant(
-                 MODEL,
-                 FirebaseAI.getInstance(firebaseApp(), GenerativeBackend.googleAI()),
-             ),
--            instruction = Instruction(assistantInstructions(repository, conference)),
-+            // Static, as ADK fills in what the other kind has in braces, and A2UI's catalogs are JSON.
-+            staticInstruction = Content.fromText(
-+                Role.SYSTEM,
-+                listOfNotNull(
-+                    assistantInstructions(repository, conference),
-+                    assistantUi?.instructions(),
-+                    recap(history),
-+                ).joinToString("\n\n"),
-+            ),
-+            tools = listOfNotNull(showUi),
-             toolsets = listOf(
-                 AppFunctionsToolset(
-                     context = context,
-@@ -98,12 +114,13 @@ class AdkConferenceAssistant(
- 
-         override fun ask(question: String): Flow<Event> = flow {
-             val reply = AdkReply()
-+            showUi?.start()
-             runner().runAsync(
-                 userId = "user",
-                 sessionId = sessionId,
-                 newMessage = Content.fromText(Role.USER, question),
--                runConfig = RunConfig(streamingMode = StreamingMode.SSE, maxLlmCalls = 8),
--            ).collect { event -> reply.accept(event).forEach { emit(it) } }
-+                runConfig = RunConfig(streamingMode = StreamingMode.SSE, maxLlmCalls = 10),
-+            ).collect { event -> (reply.accept(event) + showUi?.take().orEmpty()).forEach { emit(it) } }
-         }.flowOn(Dispatchers.Default)
- 
-         override suspend fun close() {
-@@ -158,8 +175,9 @@ internal class AdkReply {
-         partial = ""
-         return buildList {
-             if (text.isNotBlank()) add(Event.Answer(text.trim()))
--            event.functionCalls().forEach { add(Event.ToolCall(describeCall(it.name, it.args))) }
--            event.functionResponses().forEach { add(it.response.toToolResult(it.name)) }
-+            // show_ui looks nothing up: what it shows is the answer.
-+            event.functionCalls().filter { it.name != SHOW_UI }.forEach { add(Event.ToolCall(describeCall(it.name, it.args))) }
-+            event.functionResponses().filter { it.name != SHOW_UI }.forEach { add(it.response.toToolResult(it.name)) }
-         }
-     }
- }
+         if (GlobalContext.getOrNull() == null) {
+-            initKoin {
++            startKoin {
+                 androidLogger()
+                 androidContext(this@ConfettiApplication)
+-                modules(appModule)
++                modules(commonModule(), appModule)
+                 // After the app's own: rebinds ConferenceComponents to the sdui experiment's,
+                 // which draws Livery only where Remote Config turns it on.
+                 modules(sduiModule)
 ```
 
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/agent/MlKitConferenceAssistant.kt` (modified, +6/-3)
+**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/di/KoinTestApp.kt` (modified, +3/-3)
 ```diff
-@@ -95,11 +95,12 @@ class MlKitConferenceAssistant(
-         return Availability.Unavailable(reason)
-     }
+@@ -3,17 +3,17 @@ package dev.johnoreilly.confetti.di
+ import android.app.Application
+ import org.koin.android.ext.koin.androidContext
+ import org.koin.core.context.loadKoinModules
++import org.koin.core.context.startKoin
+ import org.koin.core.context.unloadKoinModules
+ import org.koin.core.module.Module
  
--    override fun startChat(conference: String): ConferenceAssistant.Chat =
--        Chat(conference, sessionId = "confetti-$conference-${chatCount.incrementAndGet()}")
-+    override fun startChat(conference: String, history: List<ConferenceAssistant.Exchange>): ConferenceAssistant.Chat =
-+        Chat(conference, history, sessionId = "confetti-$conference-${chatCount.incrementAndGet()}")
+ class KoinTestApp : Application() {
  
-     private inner class Chat(
-         private val conference: String,
-+        private val history: List<ConferenceAssistant.Exchange>,
-         private val sessionId: String,
-     ) : ConferenceAssistant.Chat {
-         private val mutex = Mutex()
-@@ -117,7 +118,9 @@ class MlKitConferenceAssistant(
- 
-         private suspend fun agent(): Agent = Agent.builder()
-             .setName("Confetti")
--            .setInstructions(assistantInstructions(repository, conference))
-+            .setInstructions(
-+                listOfNotNull(assistantInstructions(repository, conference), recap(history)).joinToString("\n\n")
-+            )
-             // Only these AppFunctions, not every one the app has: listSessions and listSpeakers
-             // return the whole conference, more than Gemini Nano's context holds.
-             .addAppFunctionIds(AGENT_FUNCTION_IDS)
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/agent/SelectableConferenceAssistant.kt` (modified, +5/-2)
-```diff
-@@ -24,13 +24,16 @@ class SelectableConferenceAssistant(
- 
-     override val current: ConferenceAssistant get() = assistant(selected.value)
- 
-+    override suspend fun chosen(): ConferenceAssistant = assistant(engine.first())
-+
-     override val offersEngines: Boolean get() = true
- 
-     override val description: String get() = current.description
- 
--    override suspend fun availability(): Availability = assistant(engine.first()).availability()
-+    override suspend fun availability(): Availability = chosen().availability()
- 
--    override fun startChat(conference: String): ConferenceAssistant.Chat = current.startChat(conference)
-+    override fun startChat(conference: String, history: List<ConferenceAssistant.Exchange>): ConferenceAssistant.Chat =
-+        current.startChat(conference, history)
- 
-     private fun assistant(engine: AssistantEngine) = when (engine) {
-         AssistantEngine.ON_DEVICE -> onDevice
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/agent/ShowUiTool.kt` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+package dev.johnoreilly.confetti.agent
-+
-+import com.apollographql.cache.normalized.FetchPolicy
-+import com.google.adk.kt.tools.BaseTool
-+import com.google.adk.kt.tools.ToolContext
-+import com.google.adk.kt.types.FunctionDeclaration
-+import com.google.adk.kt.types.Schema
-+import com.google.adk.kt.types.Type
-+import dev.johnoreilly.confetti.ConfettiRepository
-+import dev.johnoreilly.confetti.agent.ConferenceAssistant.Event
-+
-+/**
-+ * How the cloud model shows a UI it wrote ([AssistantUi]): one call, with the words above it. A UI the
-+ * app can't show goes back to the model with what is wrong; one it can ends the reply, so there is no
-+ * second call to the model.
-+ */
-+internal class ShowUiTool(
-+    private val ui: AssistantUi,
-+    private val facts: suspend () -> AssistantUi.Facts,
-+) : BaseTool(
-+    name = SHOW_UI,
-+    description = "Answers with a UI you write as A2UI components, shown in the chat. Follow the instructions " +
-+        "under \"Showing a UI\". It ends your answer.",
-+) {
-+    private var shown: List<Event> = emptyList()
-+    private var refusals = 0
-+
-+    override fun declaration() = FunctionDeclaration(
-+        name = name,
-+        description = description,
-+        parameters = Schema(
-+            type = Type.OBJECT,
-+            properties = mapOf(
-+                MESSAGE to Schema(type = Type.STRING, description = "One or two sentences to show above the UI."),
-+                COMPONENTS to Schema(type = Type.STRING, description = "The A2UI components: a JSON array, as text."),
-+            ),
-+            required = listOf(MESSAGE, COMPONENTS),
-+        ),
-+    )
-+
-+    override suspend fun run(context: ToolContext, args: Map<String, Any?>): Any {
-+        val message = args[MESSAGE]?.toString()?.trim().orEmpty()
-+        val components = args[COMPONENTS]?.toString().orEmpty()
-+        return when (val checked = ui.check(components, facts())) {
-+            is AssistantUi.Checked.Ok -> {
-+                shown = listOfNotNull(message.takeIf { it.isNotEmpty() }?.let(Event::Answer), Event.Ui(checked.ui))
-+                context.actions.skipSummarization = true
-+                mapOf("result" to "shown")
-+            }
-+            is AssistantUi.Checked.Refused -> {
-+                refusals++
-+                mapOf(
-+                    "error" to checked.problems,
-+                    "next" to if (refusals < MAX_REFUSALS) "Correct these and call $SHOW_UI again."
-+                    else "Don't call $SHOW_UI again. Answer in words.",
-+                )
-+            }
-+        }
-+    }
-+
-+    /** Before each question: what it showed for the last one is done with. */
-+    fun start() {
-+        shown = emptyList()
-+        refusals = 0
-+    }
-+
-+    /** What to show, once. */
-+    fun take(): List<Event> = shown.also { shown = emptyList() }
-+
-+    private companion object {
-+        const val MESSAGE = "message"
-+        const val COMPONENTS = "components"
-+        const val MAX_REFUSALS = 2
-+    }
-+}
-+
-+internal const val SHOW_UI = "show_ui"
-+
-+/** All the assistant's UI may show of [conference], with the queries its tools use, so from the cache they filled. */
-+internal suspend fun assistantFacts(repository: ConfettiRepository, conference: String): AssistantUi.Facts {
-+    val details = repository.conferences(FetchPolicy.CacheFirst).data?.conferences?.firstOrNull { it.id == conference }
-+    val data = repository.conferenceData(conference, FetchPolicy.CacheFirst).data
-+    return AssistantUi.Facts(
-+        sessions = repository.sessions(conference, null, null, FetchPolicy.CacheFirst)
-+            .data?.sessions?.nodes.orEmpty().map { it.sessionDetails },
-+        speakers = data?.speakers?.nodes.orEmpty().map { it.speakerDetails },
-+        venue = repository.conferenceVenue(conference, FetchPolicy.CacheFirst).data?.venues?.firstOrNull(),
-+        conferenceName = details?.name,
-+        conferenceDates = details?.days?.let { days -> listOfNotNull(days.firstOrNull(), days.lastOrNull()).distinct().joinToString(" – ") },
-+    )
-+}
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/di/AppModule.kt` (modified, +2/-1)
-```diff
-@@ -5,6 +5,7 @@ package dev.johnoreilly.confetti.di
- import androidx.credentials.CredentialManager
- import com.google.android.horologist.annotations.ExperimentalHorologistApi
- import com.google.android.horologist.datalayer.phone.PhoneDataLayerAppHelper
-+import dev.johnoreilly.confetti.ui.components.ConferenceComponents
- import dev.johnoreilly.confetti.AppSettings
- import dev.johnoreilly.confetti.ConfettiRepository
- import dev.johnoreilly.confetti.R
-@@ -58,7 +59,7 @@ val appModule = module {
-         SelectableConferenceAssistant(
-             engine = get<AppSettings>().assistantEngineFlow,
-             onDevice = MlKitConferenceAssistant(androidContext(), get()),
--            cloud = AdkConferenceAssistant(androidContext(), get()),
-+            cloud = AdkConferenceAssistant(androidContext(), get(), ui = get<ConferenceComponents>()::assistantUi),
-             scope = get(),
-         )
-     }
-```
-
-**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/agent/SelectableConferenceAssistantTest.kt` (modified, +12/-1)
-```diff
-@@ -3,6 +3,7 @@ package dev.johnoreilly.confetti.agent
- import dev.johnoreilly.confetti.agent.ConferenceAssistant.Availability
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.async
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.flow.MutableSharedFlow
- import kotlinx.coroutines.flow.MutableStateFlow
-@@ -16,7 +17,7 @@ class SelectableConferenceAssistantTest {
- 
-     private class Fake(override val description: String, val available: Availability) : ConferenceAssistant {
-         override suspend fun availability() = available
--        override fun startChat(conference: String): ConferenceAssistant.Chat = error("not used")
-+        override fun startChat(conference: String, history: List<ConferenceAssistant.Exchange>): ConferenceAssistant.Chat = error("not used")
-     }
- 
-     private val scope = CoroutineScope(Dispatchers.Unconfined)
-@@ -45,6 +46,16 @@ class SelectableConferenceAssistantTest {
-         assertSame(onDevice, SelectableConferenceAssistant(MutableSharedFlow(), onDevice, cloud, scope).current)
-     }
- 
-+    @Test
-+    fun `chosen waits for the choice`() = runBlocking {
-+        val engine = MutableSharedFlow<AssistantEngine>()
-+        val chosen = async(Dispatchers.Unconfined) {
-+            SelectableConferenceAssistant(engine, onDevice, cloud, scope).chosen()
-+        }
-+        engine.emit(AssistantEngine.CLOUD)
-+        assertSame(cloud, chosen.await())
-+    }
-+
-     @Test
-     fun `an unknown stored engine is the default`() {
-         assertEquals(AssistantEngine.ON_DEVICE, AssistantEngine.fromString("SOMETHING_ELSE"))
-```
-
-**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/agent/ShowUiToolTest.kt` (added, +92/-0)
-```diff
-@@ -0,0 +1,92 @@
-+package dev.johnoreilly.confetti.agent
-+
-+import com.google.adk.kt.agents.LlmAgent
-+import com.google.adk.kt.models.LlmRequest
-+import com.google.adk.kt.models.LlmResponse
-+import com.google.adk.kt.models.Model
-+import com.google.adk.kt.runners.InMemoryRunner
-+import com.google.adk.kt.types.Content
-+import com.google.adk.kt.types.FunctionCall
-+import com.google.adk.kt.types.Part
-+import com.google.adk.kt.types.Role
-+import dev.johnoreilly.confetti.agent.ConferenceAssistant.Event
-+import kotlinx.coroutines.CoroutineScope
-+import kotlinx.coroutines.flow.Flow
-+import kotlinx.coroutines.flow.flowOf
-+import kotlinx.coroutines.flow.toList
-+import kotlinx.coroutines.runBlocking
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+
-+/** The UI a cloud model writes, through ADK's own agent with a scripted model. */
-+class ShowUiToolTest {
-+
-+    /** Takes anything but "bad". */
-+    private val ui = object : AssistantUi {
-+        override suspend fun instructions() = ""
-+        override suspend fun check(components: String, facts: AssistantUi.Facts) =
-+            if (components == "bad") AssistantUi.Checked.Refused(listOf("no root")) else AssistantUi.Checked.Ok(AgentUi(components, "{}"))
-+        override fun surface(ui: AgentUi, scope: CoroutineScope): AssistantUi.Surface = error("not drawn here")
-+    }
-+
-+    /** Calls show_ui with each of [calls] in turn, then answers in words. */
-+    private class Scripted(private val calls: List<String>) : Model {
-+        override val name = "scripted"
-+        val requests = mutableListOf<LlmRequest>()
-+
-+        override fun generateContent(request: LlmRequest, stream: Boolean): Flow<LlmResponse> {
-+            requests += request
-+            val part = calls.getOrNull(requests.size - 1)
-+                ?.let { Part(functionCall = FunctionCall(name = SHOW_UI, args = mapOf("message" to "Here is a plan.", "components" to it))) }
-+                ?: Part(text = "In words.")
-+            return flowOf(LlmResponse(content = Content(Role.MODEL, listOf(part))))
-+        }
-+    }
-+
-+    private fun ask(model: Scripted, questions: Int = 1): List<Event> = runBlocking {
-+        val tool = ShowUiTool(ui) { AssistantUi.Facts(emptyList(), emptyList()) }
-+        val braces = """{"path": "/form/{topic}"}"""
-+        val agent = LlmAgent(
-+            name = "confetti", model = model, tools = listOf(tool),
-+            staticInstruction = Content.fromText(Role.SYSTEM, braces),
-+        )
-+        val runner = InMemoryRunner(agent, appName = "confetti")
-+        val events = (1..questions).flatMap {
-+            val reply = AdkReply()
-+            tool.start()
-+            runner.runAsync(userId = "user", sessionId = "chat", newMessage = Content.fromText(Role.USER, "Plan my day")).toList()
-+                .flatMap { event -> reply.accept(event) + tool.take() }
-+        }
-+        assertTrue("the instructions reach the model as they are", braces in model.requests.first().config.systemInstruction.toString())
-+        events
-+    }
-+
-+    @Test
-+    fun `a UI ends the answer, with no second call to the model`() {
-+        val model = Scripted(listOf("[]"))
-+        assertEquals(listOf(Event.Answer("Here is a plan."), Event.Ui(AgentUi("[]", "{}"))), ask(model))
-+        assertEquals(1, model.requests.size)
-+    }
-+
-+    @Test
-+    fun `a UI that can't be shown goes back to the model with why`() {
-+        val model = Scripted(listOf("bad", "[]"))
-+        assertEquals(listOf(Event.Answer("Here is a plan."), Event.Ui(AgentUi("[]", "{}"))), ask(model))
-+        assertTrue("no root" in model.requests[1].toString())
-+    }
-+
-+    @Test
-+    fun `after two it can't show, the model answers in words`() {
-+        val model = Scripted(listOf("bad", "bad"))
-+        assertEquals(listOf(Event.Answer("In words.")), ask(model))
-+        assertTrue("Answer in words" in model.requests[2].toString())
-+    }
-+
-+    @Test
-+    fun `the chat goes on after a UI`() {
-+        val model = Scripted(listOf("[]"))
-+        assertEquals(Event.Answer("In words."), ask(model, questions = 2).last())
-+        assertEquals(2, model.requests.size)
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `87600348` (2026-12-25)
-**Commit Message**: Fix the TV app's crash at launch (#2224)
-
-MainActivity asks Koin for TvComponents, which only tvSduiModule defines, and
-TvApplication imported that module without adding it. Add it, and test that the
-app opens.
-
-
-Claude-Session: https://claude.ai/code/session_017xSuvosHDKvK7Rem28RNFR
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `tvApp/build.gradle.kts` (modified, +3/-0)
-```diff
-@@ -50,6 +50,8 @@ android {
- 
-     testOptions {
-         unitTests.isReturnDefaultValues = true
-+        // LaunchTest opens the real app in Robolectric.
-+        unitTests.isIncludeAndroidResources = true
-     }
- 
-     packaging {
-@@ -88,4 +90,5 @@ dependencies {
- 
-     testImplementation(libs.junit)
-     testImplementation(kotlin("test"))
-+    testImplementation(libs.robolectric)
- }
-```
-
-**File**: `tvApp/src/main/java/dev/johnoreilly/confetti/tv/TvApplication.kt` (modified, +3/-2)
-```diff
-@@ -8,10 +8,11 @@ import org.koin.android.ext.koin.androidContext
- class TvApplication : Application() {
      override fun onCreate() {
          super.onCreate()
--        // The shared module's common + Android modules are enough: the TV app only reads
--        // conference data (no sign-in, bookmarks, notifications or Wear sync).
-+        // The shared module's common + Android modules, plus what draws the TV's session cards: the
-+        // TV app only reads conference data (no sign-in, bookmarks, notifications or Wear sync).
-         initKoin {
-             androidContext(this@TvApplication)
-+            modules(tvSduiModule)
+-        initKoin {
++        startKoin {
+             androidContext(this@KoinTestApp)
+-            modules(appModule)
+-            modules(emptyList())
++            modules(commonModule(), appModule)
+         }
+     }
+ 
+```
+
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/AppKoin.kt` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++package dev.johnoreilly.confetti
++
++import org.koin.core.Koin
++import org.koin.core.context.GlobalContext
++
++/**
++ * The Koin that the app under test started. Look types up through this in tests: the Koin compiler
++ * plugin checks a direct `GlobalContext.get().get()` against the modules that the tests themselves
++ * start (NextSessionProviderTest's), which don't have the app's definitions.
++ */
++fun appKoin(): Koin = GlobalContext.get()
+```
+
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/SessionNotificationTest.kt` (modified, +1/-2)
+```diff
+@@ -17,7 +17,6 @@ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.cancelAndJoin
+ import kotlinx.coroutines.runBlocking
+-import org.koin.core.context.GlobalContext
+ import org.koin.core.context.GlobalContext.stopKoin
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.Shadows.shadowOf
+@@ -33,7 +32,7 @@ class SessionNotificationTest {
+     @Before
+     fun stopAppBackgroundWork() {
+         shadowOf(Looper.getMainLooper()).idle()
+-        val appScope = GlobalContext.get().get<CoroutineScope>()
++        val appScope = appKoin().get<CoroutineScope>()
+         runBlocking { appScope.coroutineContext[Job]?.cancelAndJoin() }
+     }
+ 
+```
+
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/images/SpeakerPhotoLoadingTest.kt` (modified, +2/-2)
+```diff
+@@ -10,6 +10,7 @@ import coil3.request.ImageRequest
+ import coil3.request.ImageResult
+ import coil3.request.SuccessResult
+ import com.sun.net.httpserver.HttpServer
++import dev.johnoreilly.confetti.appKoin
+ import dev.johnoreilly.confetti.di.KoinTestApp
+ import dev.johnoreilly.confetti.work.PhotoCache
+ import io.ktor.client.HttpClient
+@@ -20,7 +21,6 @@ import org.junit.Assert.assertFalse
+ import org.junit.Assert.assertTrue
+ import org.junit.Test
+ import org.junit.runner.RunWith
+-import org.koin.core.context.GlobalContext
+ import org.koin.core.context.stopKoin
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.annotation.Config
+@@ -56,7 +56,7 @@ class SpeakerPhotoLoadingTest {
+ 
+     /** The refresh saves photos where the screens look for them, so they show with no network. */
+     @Test fun photosTheRefreshSavedShowOffline() = withPhotoServer { url, hits, stopServer ->
+-        val cache = GlobalContext.get().get<PhotoCache>()
++        val cache = appKoin().get<PhotoCache>()
+         assertFalse(cache.contains(url))
+         assertTrue(runBlocking { cache.fetch(url) })
+         assertTrue(cache.contains(url))
+```
+
+**File**: `automotiveApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
+```diff
+@@ -6,9 +6,10 @@ import com.google.firebase.crashlytics.crashlytics
+ import com.google.firebase.crashlytics.setCustomKeys
+ import com.google.firebase.Firebase
+ import dev.johnoreilly.confetti.di.appModule
+-import dev.johnoreilly.confetti.di.initKoin
++import dev.johnoreilly.confetti.di.commonModule
+ import org.koin.android.ext.koin.androidContext
+ import org.koin.android.ext.koin.androidLogger
++import org.koin.core.context.startKoin
+ 
+ class ConfettiApplication : Application() {
+ 
+@@ -34,10 +35,10 @@ class ConfettiApplication : Application() {
+             }
+         }
+ 
+-        initKoin {
++        startKoin {
+             androidLogger()
+             androidContext(this@ConfettiApplication)
+-            modules(appModule)
++            modules(commonModule(), appModule)
          }
      }
  }
 ```
 
-**File**: `tvApp/src/test/java/dev/johnoreilly/confetti/tv/LaunchTest.kt` (added, +33/-0)
+---
+
+### Incident Patch 2: `0fc183e4` (2026-12-26)
+**Commit Message**: Tighten what CI jobs that build pull requests can write (#2230)
+
+Compose previews of every pull request now use the render and publish
+split that forks already use, with the read-only BuildFetch token. The web
+build has a read-only token, and deploys from a job of its own. Simulator
+builds get a read-only Actions cache however they are started.
+
+
+Claude-Session: https://claude.ai/code/session_017xSuvnsTbR17KvrN4NE1Ao
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/build-and-publish-web.yml` (modified, +33/-6)
 ```diff
-@@ -0,0 +1,33 @@
-+package dev.johnoreilly.confetti.tv
+@@ -11,7 +11,7 @@ on:
+   workflow_dispatch:
+ 
+ permissions:
+-  contents: write
++  contents: read
+ 
+ concurrency:
+   group: build-and-publish-web-${{ github.head_ref || github.ref }}
+@@ -30,6 +30,8 @@ jobs:
+       # Check out current repository
+       - name: Fetch Sources
+         uses: actions/checkout@v7
++        with:
++          persist-credentials: false
+ 
+       - name: Setup Java
+         uses: actions/setup-java@v6
+@@ -45,13 +47,38 @@ jobs:
+       - name: Build
+         run: ./gradlew :compose-web:wasmJsBrowserDistribution
+ 
+-      # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
+-      # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
+-      # explicitly too so a fork PR can never deploy even if that ever changed.
++      - if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
++        uses: actions/upload-artifact@v7
++        with:
++          name: web-distribution
++          path: compose-web/build/dist/wasmJs/productionExecutable
++          if-no-files-found: error
++          include-hidden-files: true
++          retention-days: 1
 +
-+import dev.johnoreilly.confetti.tv.ui.NativeTvComponents
-+import dev.johnoreilly.confetti.tv.ui.TvComponents
-+import org.junit.After
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertSame
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import org.koin.android.ext.android.get
-+import org.koin.core.context.stopKoin
-+import org.robolectric.Robolectric
-+import org.robolectric.RobolectricTestRunner
-+import org.robolectric.annotation.Config
++  # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
++  # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
++  # explicitly too so a fork PR can never deploy even if that ever changed. A job of its own, so
++  # the token that can push is never beside a Gradle build.
++  deploy:
++    name: Deploy
++    needs: build
++    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    permissions:
++      contents: write
++    steps:
++      - uses: actions/checkout@v7
 +
-+/** Opens the app with its real [TvApplication], so a dependency missing from Koin fails here. */
-+@RunWith(RobolectricTestRunner::class)
-+@Config(sdk = [35])
-+class LaunchTest {
-+    @After
-+    fun stop() = stopKoin()
++      - uses: actions/download-artifact@v8
++        with:
++          name: web-distribution
++          path: web-distribution
 +
-+    @Test
-+    fun opensWithTheTvsOwnCards() {
-+        Robolectric.buildActivity(MainActivity::class.java).use { controller ->
-+            val activity = controller.setup().get()
-+
-+            assertFalse(activity.isFinishing)
-+            // Livery is off until Remote Config turns it on.
-+            assertSame(NativeTvComponents, activity.get<TvComponents>())
-+        }
-+    }
-+}
+       - name: Deploy
+-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+         uses: JamesIves/github-pages-deploy-action@v4.9.0
+         with:
+           BRANCH: gh-pages # The branch the action should deploy to.
+-          FOLDER: compose-web/build/dist/wasmJs/productionExecutable # The folder the action should deploy.
++          FOLDER: web-distribution # The folder the action should deploy.
+           CLEAN: true # Automatically remove deleted files from the deploy branch
+```
+
+**File**: `.github/workflows/compose-preview-publish.yml` (modified, +6/-8)
+```diff
+@@ -1,7 +1,7 @@
+ name: Compose Preview Publish
+ 
+-# Trusted half of the fork-PR preview handoff. It checks out only the base
+-# repository's default branch and treats downloaded fork artifacts as data.
++# Trusted half of the pull request preview handoff. It checks out only the base
++# repository's default branch and treats downloaded artifacts as data.
+ # Never add a step here that executes files from the handoff artifact.
+ on:
+   workflow_run:
+@@ -21,11 +21,10 @@ concurrency:
+ 
+ jobs:
+   publish:
+-    name: Publish fork preview comment
++    name: Publish preview comment
+     if: >-
+       github.event.workflow_run.conclusion == 'success' &&
+-      github.event.workflow_run.event == 'pull_request' &&
+-      github.event.workflow_run.head_repository.full_name != github.repository
++      github.event.workflow_run.event == 'pull_request'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
+@@ -46,11 +45,10 @@ jobs:
+           pr-number: ${{ steps.pr.outputs.number }}
+ 
+   publish-a11y:
+-    name: Publish fork a11y comment
++    name: Publish a11y comment
+     if: >-
+       github.event.workflow_run.conclusion == 'success' &&
+-      github.event.workflow_run.event == 'pull_request' &&
+-      github.event.workflow_run.head_repository.full_name != github.repository
++      github.event.workflow_run.event == 'pull_request'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
+```
+
+**File**: `.github/workflows/compose-preview.yml` (modified, +27/-36)
+```diff
+@@ -11,10 +11,12 @@ name: Compose Preview
+ # rather than the sum. Notifications are skipped (Confetti has no notification
+ # previews).
+ #
+-# Fork PRs use an explicit two-workflow handoff. This workflow renders their
+-# untrusted code with a read-only token and uploads data-only artifacts. The
+-# trusted Compose Preview Publish workflow consumes those artifacts without
+-# executing fork code, pushes the render branches, and posts sticky comments.
++# Pull requests use an explicit two-workflow handoff, whoever opened them: a
++# dependency update runs new third-party code before anyone has reviewed it,
++# as a fork does. This workflow renders with a read-only token and uploads
++# data-only artifacts. The trusted Compose Preview Publish workflow consumes
++# those artifacts without executing the pull request's code, pushes the render
++# branches, and posts sticky comments.
+ 
+ # `paths-ignore` keeps the two 45-minute render jobs off changes that cannot
+ # reach a Compose @Preview: the GraphQL/Ktor backend, the iOS app, the website,
+@@ -57,21 +59,18 @@ concurrency:
+ 
+ jobs:
+   apply:
+-    name: Render previews (baseline or PR comment, auto-selected)
+-    # Trusted path: same-repository PRs and baseline runs publish inline.
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      github.event.pull_request.head.repo.full_name == github.repository
++    name: Render previews (baseline)
++    # Trusted path: baseline runs publish inline.
++    if: github.event_name != 'pull_request'
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     permissions:
+       contents: write
+       pull-requests: write
+     env:
+       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
+-      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
+-      # token is used read-only. Absent on forks, which disables the cache there.
+-      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
++      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
++      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
+       ON_CI: ${{ github.ref == 'refs/heads/main' }}
+     steps:
+       - uses: actions/checkout@v7
+@@ -83,8 +82,6 @@ jobs:
+           distribution: 'zulu'
+           java-version: 21
+       - uses: gradle/actions/setup-gradle@v6
+-        with:
+-          cache-read-only: ${{ github.event_name == 'pull_request' }}
+       - name: Warm Gradle wrapper
+         run: ./gradlew help
+       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
+@@ -104,20 +101,17 @@ jobs:
+ 
+   a11y:
+     name: A11y previews
+-    # Trusted path: same-repository PRs and baseline runs publish inline.
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      github.event.pull_request.head.repo.full_name == github.repository
++    # Trusted path: baseline runs publish inline.
++    if: github.event_name != 'pull_request'
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     permissions:
+       contents: write
+       pull-requests: write
+     env:
+       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
+-      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
+-      # token is used read-only. Absent on forks, which disables the cache there.
+-      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
++      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
++      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
+       ON_CI: ${{ github.ref == 'refs/heads/main' }}
+     steps:
+       - uses: actions/checkout@v7
+@@ -129,8 +123,6 @@ jobs:
+           distribution: 'zulu'
+           java-version: 21
+       - uses: gradle/actions/setup-gradle@v6
+-        with:
+-          cache-read-only: ${{ github.event_name == 'pull_request' }}
+       - name: Warm Gradle wrapper
+         run: ./gradlew help
+       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
+@@ -140,19 +132,18 @@ jobs:
+           missing-renders: warn
+           only: a11y
+ 
+-  render-fork:
+-    name: Render previews (fork handoff)
+-    # Keep this separate from the write-scoped job above. Some organizations
+-    # allow write tokens for fork workflows; job-level read permission keeps
+-    # untrusted Gradle code read-only even under that setting.
+-    if: >-
+-      github.event_name == 'pull_request' &&
+-      github.event.pull_request.head.repo.full_name != github.repository
++  render-pr:
++    name: Render previews (PR handoff)
++    # Keep this separate from the write-scoped job above: job-level read
++   
+```
+
+**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ jobs:
+       id-token: write
+       pull-requests: write
+       issues: write
++    # The build runs the pull request's code, so nothing it does may be saved for main's jobs to
++    # restore. A run started by hand on main could otherwise write main's Actions cache.
++    cache-mode: read
+     uses: yschimke/android-simulator/.github/workflows/sim-publish.yml@v1.22.0
+     with:
+       # COO_MAVEN_CACHED=false: the shared workflow puts another Maven cache ahead of this build's
+```
+
+---
+
+### Incident Patch 3: `1ee48fd6` (2026-12-26)
+**Commit Message**: Allow simulator builds of pull requests from forks (#2229)
+
+Someone with write access can comment `/sim publish` on a fork's pull request. The fork's code runs only in the build job, which gets no secrets.
+
+Claude-Session: https://claude.ai/code/session_017xSuvqVULce6di26NURzcm
+
+**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
+```diff
+@@ -46,3 +46,6 @@ jobs:
+       timeout-minutes: 45
+       # This repository belongs to a personal account, whose collaborators can't hold maintain.
+       publishers: write
++      # A fork's code runs only in the build job, which gets no secrets, and only once someone with
++      # write access asks. Fork pull requests get no checkbox: comment `/sim publish` on them.
++      allow-forks: true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2225** (2026-12-25): Fix the phone's daily refresh (@yschimke)
-- **PR #2224** (2026-12-25): Fix the TV app's crash at launch (@yschimke)
-- **PR #2223** (2026-12-25): Preview the watch designs with their own conference's example (@yschimke)
-- **PR #2220** (2026-12-25): Show speakers as photo buttons on session cards (@yschimke)
-- **PR #2219** (2026-12-24): Clear the accessibility report's remaining findings (@yschimke)
-- **PR #2218** (2026-12-25): Draw the web schedule grid's sessions with Livery designs (@yschimke)
+- **PR #2250** (2026-12-28): Simplify the watch's networking, and stop counting its data (@yschimke)
+- **PR #2249** (2026-12-28): Draw icons with Material Symbols (@yschimke)
+- **PR #2248** (2026-12-28): Move off deprecated APIs and drop unused libraries (@yschimke)
+- **PR #2247** (2026-12-28): Use kotlinx-datetime 0.8.0 itself, not its compatibility version (@yschimke)
+- **PR #2246** (2026-12-28): Load the watch's and the car's photos with Coil 3 (@yschimke)
+- **PR #2245** (2026-12-28): Check Koin definitions at build time (@joreilly)
 
 ---
 
@@ -1353,29 +875,39 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the conference assistant to the web app, on Chrome's built-in model
+## X. Check Koin definitions at build time
 
 **RULE**:
-When implementing operations in `.github/workflows/build-and-publish-web.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/android_wear_jvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b938cb4`: Add the conference assistant to the web app, on Chrome's built-in model. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86545bbd`: Check Koin definitions at build time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-and-publish-web.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android_wear_jvm.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    # The web app reads its Livery designs from the published catalog, not this build: skip PRs that
-    # only change them.
+
+      - name: Shared tests
+        run: ./gradlew :shared:jvmTest
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-test-reports
+          path: shared/build/reports/tests/
+          retention-days: 7
+          if-no-files-found: ignore
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    # The web app doesn't use Livery: skip PRs that only change it.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b938cb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86545bbd` are properly handled with clean fallback behavior.

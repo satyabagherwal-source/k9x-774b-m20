@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T03:12:44.275Z",
+  "last_updated": "2026-12-29T03:26:36.560Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
-      "verified_at": "2026-12-27T19:11:34.809Z",
+      "content_hash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
+      "verified_at": "2026-12-29T03:26:36.559Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:11:34.809Z"
+      "last_updated": "2026-12-29T03:26:36.559Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -13371,14 +13371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-confetti",
-      "content_hash": "35319feaed41268dc1a396a416a9c00bafa102b5050ccba4d215cb359cd2cebe",
-      "verified_at": "2026-12-26T02:46:09.478Z",
+      "content_hash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
+      "verified_at": "2026-12-29T03:26:33.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T02:46:09.478Z"
+      "last_updated": "2026-12-29T03:26:33.698Z"
     },
     "m0ntydad0n/pseo-engine-oss": {
       "repository": "m0ntydad0n/pseo-engine-oss",

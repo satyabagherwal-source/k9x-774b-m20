@@ -22495,3 +22495,5 @@
 | `CYCLE-20261229-9PT1` | `2026-12-29T02:58:30.757Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16362` | Yes (`0253e283...`) |
 | `CYCLE-20261229-RO6H` | `2026-12-29T03:12:28.457Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16363` | Yes (`2c4c94e4...`) |
 | `CYCLE-20261229-S0DE` | `2026-12-29T03:12:44.258Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16364` | Yes (`7d01d20a...`) |
+| `CYCLE-20261229-9SCW` | `2026-12-29T03:26:33.680Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16365` | Yes (`7975049e...`) |
+| `CYCLE-20261229-9UKE` | `2026-12-29T03:26:36.542Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16366` | Yes (`7295d98c...`) |

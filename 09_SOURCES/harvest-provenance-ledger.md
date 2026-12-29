@@ -22528,3 +22528,5 @@ Every entry in this ledger must capture:
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `bccaba56` | Multi-dimensional audit evidence | 2026-12-29T02:58:30.762Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `27ad94f8` | Multi-dimensional audit evidence | 2026-12-29T03:12:28.464Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `ac6f6044` | Multi-dimensional audit evidence | 2026-12-29T03:12:44.265Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `c6630be3` | Multi-dimensional audit evidence | 2026-12-29T03:26:33.688Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `b94485bc` | Multi-dimensional audit evidence | 2026-12-29T03:26:36.549Z |

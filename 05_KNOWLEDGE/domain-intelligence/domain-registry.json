@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T03:12:54.482Z",
+  "last_updated": "2026-12-29T03:26:57.077Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -13413,8 +13413,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "067e675c33e1627c723f33661526332669b2f79dacdc0b892d9cda097d974095",
-      "created_at": "2026-12-27T19:11:35.626Z"
+      "content_hash": "9bf633d22c292665b6e710defe79c460e3accfdf19e177f9f2623de336bda8e5",
+      "created_at": "2026-12-29T03:26:37.342Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13533,8 +13533,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "ec8ac00aac2ab1c5fd8f8e04c4a10a8db031ffee428965f2f8276cea96a80a6c",
-      "created_at": "2026-12-27T19:11:47.675Z"
+      "content_hash": "beed4b0daecd3553b74b465800488f57dd0cf6fd850a9056c72f902abc4f4e38",
+      "created_at": "2026-12-29T03:26:54.782Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -38463,8 +38463,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "7b6ad5fc8ba558950a204025d280e52f58209f93c7e6e6f49efdf9960200f7e9",
-      "created_at": "2026-12-22T03:50:07.295Z"
+      "content_hash": "c8d55a6b1a9d456ecee7ffb3ba07bb3b38bd0aff52dc960978f7585d67e1c083",
+      "created_at": "2026-12-29T03:26:34.480Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -38481,8 +38481,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "271e16c7e3af1437fa3b665be17e40677d63e0f55a7e4018043bb643876b4b7e",
-      "created_at": "2026-12-22T03:53:12.418Z"
+      "content_hash": "32bea93ef554848ddce4a9aab21e414cd28a013d1cc51bb1e83c21d9da552672",
+      "created_at": "2026-12-29T03:26:42.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",
@@ -86057,8 +86057,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5c13a368e180da21adb1b17346184ef79bf1df60afadd38adf68d7c6a3940352",
-      "created_at": "2026-12-29T03:12:54.482Z"
+      "content_hash": "7dd5e04d8def492ca4812579a2da54c21d9d918c6ecc23a79fa37416b9847ee8",
+      "created_at": "2026-12-29T03:26:57.077Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

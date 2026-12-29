@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "470908c2",
+    "sourceVersion": "b94485bc",
     "license": "Apache-2.0",
-    "contentHash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
-    "lastHarvestedAt": "2026-12-27T19:11:34.797Z",
+    "contentHash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
+    "lastHarvestedAt": "2026-12-29T03:26:36.549Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -8883,10 +8883,10 @@
     "repository": "joreilly/Confetti",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/Confetti",
-    "sourceVersion": "87600348",
+    "sourceVersion": "c6630be3",
     "license": "Apache-2.0",
-    "contentHash": "35319feaed41268dc1a396a416a9c00bafa102b5050ccba4d215cb359cd2cebe",
-    "lastHarvestedAt": "2026-12-26T02:46:09.465Z",
+    "contentHash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
+    "lastHarvestedAt": "2026-12-29T03:26:33.688Z",
     "learningId": "learn-github-joreilly-confetti"
   },
   "m0ntydad0n-pseo-engine-oss": {

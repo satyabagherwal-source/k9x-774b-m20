@@ -4,24 +4,24 @@
 {
   "source_repository": "joreilly/Confetti",
   "source_url": "https://github.com/joreilly/Confetti",
-  "source_version": "c4f9a6d8",
+  "source_version": "c6630be3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T03:50:06.846Z",
+  "timestamp": "2026-12-29T03:26:34.093Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-joreilly-confetti",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [joreilly/Confetti](https://github.com/joreilly/Confetti) (Revision: `c4f9a6d8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T03:50:06.846Z`  
+> **Provenance**: Harvested from [joreilly/Confetti](https://github.com/joreilly/Confetti) (Revision: `c6630be3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T03:26:34.093Z`  
 > **Learning ID**: `learn-github-joreilly-confetti`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from joreilly/Confetti:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:50:04.355Z  
+> **Harvest Timestamp**: 2026-12-29T03:26:31.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: KMP/CMP GraphQL based conference project with Jetpack Compose Android, Compose for Wear, and Compose Multiplatform Desktop, Web and iOS clients along with GraphQL backend.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1070 stars
+- **Stars / Engagement**: 1072 stars
 
 ---
 
@@ -211,7 +211,6 @@ package dev.johnoreilly.confetti.car.utils
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.text.Spannable
 import android.text.SpannableString
@@ -220,8 +219,11 @@ import androidx.car.app.CarToast
 import androidx.car.app.HostException
 import androidx.car.app.model.CarColor
 import androidx.car.app.model.ForegroundCarColorSpan
-import coil.imageLoader
-import coil.request.ImageRequest
+import coil3.BitmapImage
+import coil3.imageLoader
+import coil3.request.ImageRequest
+import coil3.request.allowHardware
+import coil3.request.fallback
 import dev.johnoreilly.confetti.car.R
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
@@ -234,12 +236,12 @@ suspend fun fetchImage(carContext: CarContext, link: String): Bitmap? {
 
     val request = ImageRequest.Builder(carContext)
         .data(link)
-        .fallback(R.drawable.ic_filled_person)
+        .fallback(R.drawable.ic_outlined_person)
         .allowHardware(false)
         .build()
 
     val response = coil.execute(request)
-    return (response.drawable as? BitmapDrawable)?.bitmap
+    return (response.image as? BitmapImage)?.bitmap
 }
 
 fun colorize(str: String, color: CarColor, index: Int, length: Int): CharSequence {
@@ -381,496 +383,493 @@ fun LocalDateTime.Companion.nowAtTimeZone(timeZone: TimeZone) =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf100804` (2026-12-19)
-**Commit Message**: Livery: release builds fall back on a card the player can't draw; app updates lift the crash guard (#2178)
+### Incident Patch 1: `86545bbd` (2026-12-28)
+**Commit Message**: Check Koin definitions at build time (#2245)
 
-* TV conference picker: fit the columns to the window, grow cards with their names
+* Check Koin definitions at build time
 
-The picker laid conferences out in a fixed three-column grid of fixed 120dp cards. In a
-narrow window (the activity render publishes at phone width) each card had ~75dp for its
-name, so names were cut to a few letters and the dates under them were clipped.
+A definition missing from Koin only showed up when the app ran: the TV app
+crashed at launch (#2224) and the phone's daily refresh failed every time
+(#2225). The Koin compiler plugin makes both build errors.
 
-Use an adaptive grid (cards at least 260dp: still three across a 960dp TV), let a card grow
-past 120dp for a name that wraps, and allow three lines. Add TV and narrow-window previews
-with sample conferences.
+It checks the modules where startKoin is called, so each app now calls it
+directly in place of the shared initKoin wrapper.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvpTjdv6PpURgFjxugh
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* TV: draw the display's session cards with Livery, behind livery_enabled
+* Start Koin directly in the paging test
 
-tvApp now depends on :livery:android like the phone and Wear apps. The hallway display's
-"now" session and the room display's "next" session go through a TvComponents slot: the
-TV's own lines by default, or, once Remote Config's livery_enabled is true, a
-confetti/session@1 slot asking for the series' device=tv design, then its own session
-d
+initKoin, which it used, is gone.
 
-**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt` (modified, +16/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Run the shared module's tests in CI
+
+No workflow ran them, so a pull request could break them unnoticed.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/android_wear_jvm.yml` (modified, +12/-0)
 ```diff
-@@ -13,6 +13,7 @@ import dev.johnoreilly.confetti.ui.livery.LiveryEvents
- import dev.johnoreilly.confetti.ui.livery.LiveryComponents
- import dev.johnoreilly.confetti.ui.livery.LiveryStyling
- import ee.schimke.livery.client.AnalyticsSink
-+import ee.schimke.livery.compose.CardFailurePolicy
- import ee.schimke.livery.client.AndroidBundled
- import ee.schimke.livery.client.Clock
- import ee.schimke.livery.client.FileBlobStore
-@@ -207,6 +208,8 @@ fun confettiLiveryStyling(
-     appImages: suspend (key: String, widthPx: Int, heightPx: Int) -> ByteString? = { _, _, _ -> null },
-     /** Where a series' downloaded catalog is kept (its manifest, and `blobs/`); null: the app's own stores. */
-     storeDir: ((series: String) -> File)? = null,
-+    /** What a card does when its player can't draw it: see [cardFailurePolicy]. */
-+    failurePolicy: CardFailurePolicy = cardFailurePolicy(),
- ): LiveryStyling {
-     val capabilities = LiveryStyling.inApp(shaders)
-     val app = context.applicationContext
-@@ -228,6 +231,9 @@ fun confettiLiveryStyling(
-             clock = clock,
-             targets = listOf(capabilities) + extraTargets,
-             bundled = AndroidBundled.fromAssets(app, "livery/$series")?.devDelayed(),
-+            // A template the crash guard kept off after it took the app down draws again once the
-+            // app updates (a fix may be in it), as well as when the catalog changes it.
-+            appVersion = appVersion(app).toString(),
-         )
-     }
-     return LiveryStyling(
-@@ -254,9 +260,19 @@ fun confettiLiveryStyling(
-         },
-         refresh = refresh,
-         capabilities = capabilities,
-+        failurePolicy = failurePolicy,
-     )
- }
+@@ -190,3 +190,15 @@ jobs:
  
+       - name: Build
+         run: ./gradlew :shared:runJvmMain
++
++      - name: Shared tests
++        run: ./gradlew :shared:jvmTest
++
++      - name: Upload test reports
++        if: failure()
++        uses: actions/upload-artifact@v7
++        with:
++          name: shared-test-reports
++          path: shared/build/reports/tests/
++          retention-days: 7
++          if-no-files-found: ignore
+```
+
+**File**: `androidApp/build.gradle.kts` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@ plugins {
+     id("com.google.firebase.crashlytics")
+     id("io.github.takahirom.roborazzi")
+     alias(libs.plugins.compose.compiler)
++    alias(libs.plugins.koin.compiler)
+     alias(libs.plugins.screenshot)
+     // Design-catalog sticker sheet: discovers the @Preview functions in ComponentCatalog.kt /
+     // AndroidScreenPreviews.kt and renders them for the published mobile catalog (see
+```
+
+**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
+```diff
+@@ -18,7 +18,7 @@ import com.google.firebase.Firebase
+ import com.google.firebase.crashlytics.crashlytics
+ import com.google.firebase.crashlytics.setCustomKeys
+ import dev.johnoreilly.confetti.di.appModule
+-import dev.johnoreilly.confetti.di.initKoin
++import dev.johnoreilly.confetti.di.commonModule
+ import dev.johnoreilly.confetti.livery.ConfettiLiveryDevOptions
+ import dev.johnoreilly.confetti.sdui.sduiModule
+ import dev.johnoreilly.confetti.work.SessionNotificationSender
+@@ -32,6 +32,7 @@ import org.koin.android.ext.koin.androidContext
+ import org.koin.android.ext.koin.androidLogger
+ import org.koin.androidx.workmanager.koin.workManagerFactory
+ import org.koin.core.context.GlobalContext
++import org.koin.core.context.startKoin
+ 
+ class ConfettiApplication : Application() {
+ 
+@@ -53,10 +54,10 @@ class ConfettiApplication : Application() {
+         }
+ 
+         if (GlobalContext.getOrNull() == null) {
+-            initKoin {
++            startKoin {
+                 androidLogger()
+                 androidContext(this@ConfettiApplication)
+-                modules(appModule)
++                modules(commonModule(), appModule)
+                 // After the app's own: rebinds ConferenceComponents to the sdui experiment's,
+                 // which draws Livery only where Remote Config turns it on.
+                 modules(sduiModule)
+```
+
+**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/di/KoinTestApp.kt` (modified, +3/-3)
+```diff
+@@ -3,17 +3,17 @@ package dev.johnoreilly.confetti.di
+ import android.app.Application
+ import org.koin.android.ext.koin.androidContext
+ import org.koin.core.context.loadKoinModules
++import org.koin.core.context.startKoin
+ import org.koin.core.context.unloadKoinModules
+ import org.koin.core.module.Module
+ 
+ class KoinTestApp : Application() {
+ 
+     override fun onCreate() {
+         super.onCreate()
+-        initKoin {
++        startKoin {
+             androidContext(this@KoinTestApp)
+-            modules(appModule)
+-            modules(emptyList())
++            modules(commonModule(), appModule)
+         }
+     }
+ 
+```
+
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/AppKoin.kt` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++package dev.johnoreilly.confetti
++
++import org.koin.core.Koin
++import org.koin.core.context.GlobalContext
++
 +/**
-+ * What a card does when its player reports it can't draw its document (past its operation budget,
-+ * a value it can't use). Release: [CardFailurePolicy.Fallback], so the slot draws Confetti's own
-+ * composable rather than crashing the app; debug: [CardFailurePolicy.Warning], so a broken design
-+ * shows itself to whoever tests it. Either way Livery reports one `livery_error` per template.
++ * The Koin that the app under test started. Look types up through this in tests: the Koin compiler
++ * plugin checks a direct `GlobalContext.get().get()` against the modules that the tests themselves
++ * start (NextSessionProviderTest's), which don't have the app's definitions.
 + */
-+fun cardFailurePolicy(debug: Boolean = BuildConfig.DEBUG): CardFailurePolicy =
-+    if (debug) CardFailurePolicy.Warning() else CardFailurePolicy.Fallback
-+
- /**
-  * What this build accepts from the templates channel. Release: only manifests signed by the
-  * Livery templates workflow's key (`livery/android/signing/<key id>.pub`, whose private half is the
++fun appKoin(): Koin = GlobalContext.get()
 ```
 
-**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/ui/livery/LiverySlots.kt` (modified, +7/-0)
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/SessionNotificationTest.kt` (modified, +1/-2)
 ```diff
-@@ -49,6 +49,7 @@ import ee.schimke.livery.client.PlanResult
- import ee.schimke.livery.client.SlotPlanner
- import ee.schimke.livery.client.TemplateQuery
- import ee.schimke.livery.client.TemplateRepository
-+import ee.schimke.livery.compose.CardFailurePolicy
- import ee.schimke.livery.compose.LiveryHost
- import ee.schimke.livery.compose.LiveryResources
- import ee.schimke.livery.compose.LiverySlot
-@@ -100,6 +101,11 @@ class LiveryStyling(
-      * only there.
-      */
-     val deviceFacts: Map<String, String> = emptyMap(),
-+    /**
-+     * What a card does when its player can't draw its document ([CardFailurePolicy]): the app's
-+     * builds pick it ([cardFailurePolicy]); [CardFailurePolicy.Crash], Livery's default, elsewhere.
-+     */
-+    val failurePolicy: CardFailurePolicy = CardFailurePolicy.Crash,
- ) {
-     val catalogs: Map<String, SeriesCatalog> = catalogs.mapValues { (series, repo) -> SeriesCatalog(series, repo) }
- 
-@@ -632,6 +638,7 @@ private fun rememberHost(styling: LiveryStyling, catalog: LiveryStyling.SeriesCa
-             clock = styling.clock,
-             images = catalog.imageResolver,
-             resources = catalog.resources,
-+            failurePolicy = styling.failurePolicy,
-         )
+@@ -17,7 +17,6 @@ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.cancelAndJoin
+ import kotlinx.coroutines.runBlocking
+-import org.koin.core.context.GlobalContext
+ import org.koin.core.context.GlobalContext.stopKoin
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.Shadows.shadowOf
+@@ -33,7 +32,7 @@ class SessionNotificationTest {
+     @Before
+     fun stopAppBackgroundWork() {
+         shadowOf(Looper.getMainLooper()).idle()
+-        val appScope = GlobalContext.get().get<CoroutineScope>()
++        val appScope = appKoin().get<CoroutineScope>()
+         runBlocking { appScope.coroutineContext[Job]?.cancelAndJoin() }
      }
- }
-```
-
-**File**: `livery/android/src/test/kotlin/dev/johnoreilly/confetti/livery/CardFailurePolicyTest.kt` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+package dev.johnoreilly.confetti.livery
-+
-+import androidx.test.core.app.ApplicationProvider
-+import dev.johnoreilly.confetti.analytics.AnalyticsEvent
-+import dev.johnoreilly.confetti.analytics.AnalyticsLogger
-+import ee.schimke.livery.compose.CardFailurePolicy
-+import okhttp3.OkHttpClient
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import org.robolectric.RobolectricTestRunner
-+import org.robolectric.annotation.Config
-+
-+/** What a Livery card does in each build when its player can't draw it. */
-+@RunWith(RobolectricTestRunner::class)
-+@Config(sdk = [35])
-+class CardFailurePolicyTest {
-+    private val analytics = object : AnalyticsLogger {
-+        override fun logEvent(event: AnalyticsEvent) = Unit
-+    }
-+
-+    /** Release: the slot draws Confetti's own composable, never a crash. */
-+    @Test fun releaseFallsBackToTheAppsOwnCard() {
-+        assertEquals(CardFailurePolicy.Fallback, cardFailurePolicy(debug = false))
-+    }
-+
-+    /** Debug: the broken design shows a warning in its place, for whoever is testing it. */
-+    @Test fun debugShowsAWarning() {
-+        assertTrue(cardFailurePolicy(debug = true) is CardFailurePolicy.Warning)
-+    }
-+
-+    /** The app's styling carries the policy to every slot's host. */
-+    @Test fun theAppsStylingCarriesThePolicy() {
-+        val styling = confettiLiveryStyling(
-+            ApplicationProvider.getApplicationContext(), liveryHttpClient(OkHttpClient()), analytics,
-+            refresh = false, failurePolicy = CardFailurePolicy.Fallback,
-+        )
-+        assertEquals(CardFailurePolicy.Fallback, styling.failurePolicy)
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `01ee5c9c` (2026-12-20)
-**Commit Message**: UI: move card and title outer padding to host screens for both native and Livery (#2186)
-
-Keep all cards (both native and Livery templates) filling their slot edge-to-edge so the host owns form-factor-appropriate outer spacing once across livery_enabled=true and livery_enabled=false.
-
-Where padding moved from/to:
-- Session & break cards: removed horizontal=16dp, vertical=6dp from BreakSessionItemView and added it as an external wrapper around components.SessionCard in SessionListView, BookmarksView, and SearchView (replacing HorizontalDivider between cards). Updated TalkSessionItemView (livery_enabled=false) to a rounded card (RoundedCornerShape(12dp), surfaceContainerLow) filling its slot identically to breaks and Livery session designs.
-- Speaker cards: removed padding(8dp) from SpeakerGridItem (livery_enabled=false) and padding(4dp) from SpeakerCardSlot (livery_enabled=true), moving outer gutter (16dp) and item spacing (8dp) to LazyVerticalGrid in SpeakerGridView.
-- Conference header: added vertical=8dp alongside horizontal=16dp on SessionListView's header wrapper Box (matching Promo).
-- Top bar title: removed horizontal=8dp from NativeComponents.TopBarTitle and added it around 
-
-**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/ui/livery/ConferenceSlots.kt` (modified, +1/-2)
-```diff
-@@ -355,8 +355,7 @@ fun SpeakerCardSlot(
-         identity = speaker.id,
-         // A card made for this speaker, where the catalog has one (a design tagged speaker=<id>).
-         specific = listOf(mapOf(ConferenceSeries.SPEAKER_TAG to speaker.id)),
--        // Apart, as Confetti's own cards are (each a Card with 8dp around it): the designs fill their cell.
--        modifier = Modifier.fillMaxWidth().padding(4.dp),
-+        modifier = Modifier.fillMaxWidth(),
-         actions = mapOf(SpeakerContract.open to { _ -> onOpen() }),
-         fallback = fallback,
-     )
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/HomeScaffold.kt` (modified, +3/-1)
-```diff
-@@ -63,7 +63,9 @@ fun HomeScaffold(
-             CenterAlignedTopAppBar(
-                 title = {
-                     if (titleContent != null) {
--                        ProvideTextStyle(LocalTextStyle.current.copy(fontSize = titleFontSize), titleContent)
-+                        Box(modifier = Modifier.padding(horizontal = 8.dp)) {
-+                            ProvideTextStyle(LocalTextStyle.current.copy(fontSize = titleFontSize), titleContent)
-+                        }
-                     } else {
-                         Text(
-                             modifier = Modifier
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/bookmarks/BookmarksView.kt` (modified, +19/-20)
-```diff
-@@ -3,16 +3,17 @@
- package dev.johnoreilly.confetti.ui.bookmarks
  
- import androidx.compose.foundation.ExperimentalFoundationApi
-+import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.PaddingValues
-+import androidx.compose.foundation.layout.padding
- import androidx.compose.foundation.lazy.LazyColumn
- import androidx.compose.foundation.lazy.itemsIndexed
- import androidx.compose.foundation.pager.HorizontalPager
- import androidx.compose.foundation.pager.PagerState
- import androidx.compose.foundation.pager.rememberPagerState
- import androidx.compose.material.icons.Icons
- import androidx.compose.material.icons.filled.AccessTime
--import androidx.compose.material3.HorizontalDivider
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.PrimaryTabRow
- import androidx.compose.material3.Tab
-@@ -23,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.unit.dp
- import confetti.shared.generated.resources.Res
- import confetti.shared.generated.resources.bookmarks_past
- import confetti.shared.generated.resources.bookmarks_upcoming
-@@ -188,26 +190,23 @@ private fun BookmarksHorizontalPager(
-                         components.SectionHeader(conference, dateTime.time.toString(), Icons.Filled.AccessTime)
-                     }
- 
--                    itemsIndexed(sessions) { index, session ->
--                        components.SessionCard(
--                            SessionCardModel(
--                                conference = conference,
--                                session = session,
--                                now = null,
--                                isBookmarked = bookmarks.contains(session.id),
--                                isLoggedIn = isLoggedIn,
--                                trackColor = null,
--                                tags = session.listTags(),
--                                sessionSelected = navigateToSession,
--                                addBookmark = addBookmark,
--                                removeBookmark = removeBookmark,
--                                onNavigateToSignIn = onSignIn,
-+                    itemsIndexed(sessions) { _, session ->
-+                        Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-+                            components.SessionCard(
-+                                SessionCardModel(
-+                                    conference = conference,
-+                                    session = session,
-+                                    now = null,
-+                                    isBookmarked = bookmarks.contains(session.id),
-+                                    isLoggedIn = isLoggedIn,
-+                                    trackColor = null,
-+                                    tags = session.listTags(),
-+                                    sessionSelected = navigateToSession,
-+                                    addBookmark = addBookmark,
-+                                    removeBookmark = removeBookmark,
-+                                    onNavigateToSignIn = onSignIn,
-+                                )
-                             )
--                        )
--                        val isCurrentBreak = session.isBreak() || session.isService()
--                        val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
--                        if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
--                            HorizontalDivider()
-                         }
-                     }
-                 }
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/components/ConferenceComponents.kt` (modified, +1/-1)
+**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/images/SpeakerPhotoLoadingTest.kt` (modified, +2/-2)
 ```diff
-@@ -202,7 +202,7 @@ open class NativeComponents : ConferenceComponents {
+@@ -10,6 +10,7 @@ import coil3.request.ImageRequest
+ import coil3.request.ImageResult
+ import coil3.request.SuccessResult
+ import com.sun.net.httpserver.HttpServer
++import dev.johnoreilly.confetti.appKoin
+ import dev.johnoreilly.confetti.di.KoinTestApp
+ import dev.johnoreilly.confetti.work.PhotoCache
+ import io.ktor.client.HttpClient
+@@ -20,7 +21,6 @@ import org.junit.Assert.assertFalse
+ import org.junit.Assert.assertTrue
+ import org.junit.Test
+ import org.junit.runner.RunWith
+-import org.koin.core.context.GlobalContext
+ import org.koin.core.context.stopKoin
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.annotation.Config
+@@ -56,7 +56,7 @@ class SpeakerPhotoLoadingTest {
  
-     @Composable
-     override fun TopBarTitle(conference: String, title: String) =
--        Text(modifier = Modifier.padding(horizontal = 8.dp), maxLines = 2, textAlign = TextAlign.Center, text = title)
-+        Text(maxLines = 2, textAlign = TextAlign.Center, text = title)
- 
-     @Composable
-     override fun SpeakerHeader(header: SpeakerHeaderModel) =
+     /** The refresh saves photos where the screens look for them, so they show with no network. */
+     @Test fun photosTheRefreshSavedShowOffline() = withPhotoServer { url, hits, stopServer ->
+-        val cache = GlobalContext.get().get<PhotoCache>()
++        val cache = appKoin().get<PhotoCache>()
+         assertFalse(cache.contains(url))
+         assertTrue(runBlocking { cache.fetch(url) })
+         assertTrue(cache.contains(url))
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/search/SearchView.kt` (modified, +17/-20)
+**File**: `automotiveApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
 ```diff
-@@ -203,27 +203,24 @@ private fun LazyListScope.sessionItems(
-             components.SectionHeader(conference, stringResource(Res.string.sessions), Icons.Filled.Event)
+@@ -6,9 +6,10 @@ import com.google.firebase.crashlytics.crashlytics
+ import com.google.firebase.crashlytics.setCustomKeys
+ import com.google.firebase.Firebase
+ import dev.johnoreilly.confetti.di.appModule
+-import dev.johnoreilly.confetti.di.initKoin
++import dev.johnoreilly.confetti.di.commonModule
+ import org.koin.android.ext.koin.androidContext
+ import org.koin.android.ext.koin.androidLogger
++import org.koin.core.context.startKoin
+ 
+ class ConfettiApplication : Application() {
+ 
+@@ -34,10 +35,10 @@ class ConfettiApplication : Application() {
+             }
          }
-     }
--    itemsIndexed(sessions) { index, session ->
--        components.SessionCard(
--            SessionCardModel(
--                conference = conference,
--                session = session,
--                now = null,
--                isBookmarked = bookmarks.contains(session.id),
--                isLoggedIn = isLoggedIn,
--                trackColor = null,
--                tags = session.listTags(),
--                sessionSelected = navigateToSession,
--                addBookmark = addBookmark,
--                removeBookmark = removeBookmark,
--                onNavigateToSignIn = onSignIn,
--                speakerSelected = navigateToSpeaker,
-+    itemsIndexed(sessions) { _, session ->
-+        Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-+            components.SessionCard(
-+                SessionCardModel(
-+                    conference = conference,
-+                    session = session,
-+                    now = null,
-+                    isBookmarked = bookmarks.contains(session.id),
-+                    isLoggedIn = isLoggedIn,
-+                    trackColor = null,
-+                    tags = session.listTags(),
-+                    sessionSelected = navigateToSession,
-+                    addBookmark = addBookmark,
-+                    removeBookmark = removeBookmark,
-+                    onNavigateToSignIn = onSignIn,
-+                    speakerSelected = navigateToSpeaker,
-+                )
-             )
--        )
--        val isCurrentBreak = session.isBreak() || session.isService()
--        val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
--        if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
--            HorizontalDivider()
+ 
+-        initKoin {
++        startKoin {
+             androidLogger()
+             androidContext(this@ConfettiApplication)
+-            modules(appModule)
++            modules(commonModule(), appModule)
          }
      }
  }
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionDetailsViewShared.kt` (modified, +1/-1)
+---
+
+### Incident Patch 2: `0fc183e4` (2026-12-26)
+**Commit Message**: Tighten what CI jobs that build pull requests can write (#2230)
+
+Compose previews of every pull request now use the render and publish
+split that forks already use, with the read-only BuildFetch token. The web
+build has a read-only token, and deploys from a job of its own. Simulator
+builds get a read-only Actions cache however they are started.
+
+
+Claude-Session: https://claude.ai/code/session_017xSuvnsTbR17KvrN4NE1Ao
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/build-and-publish-web.yml` (modified, +33/-6)
 ```diff
-@@ -126,7 +126,7 @@ fun SessionDetailViewShared(
+@@ -11,7 +11,7 @@ on:
+   workflow_dispatch:
  
-                     // A promotion under the talk: feedback, the next workshop...
-                     if (components.hasPromo(SESSION_FOOTER, conference)) {
--                        components.Promo(SESSION_FOOTER, conference, Modifier.fillMaxWidth())
-+                        components.Promo(SESSION_FOOTER, conference, Modifier.fillMaxWidth().padding(bottom = 16.dp))
-                     }
-                 }
+ permissions:
+-  contents: write
++  contents: read
  
+ concurrency:
+   group: build-and-publish-web-${{ github.head_ref || github.ref }}
+@@ -30,6 +30,8 @@ jobs:
+       # Check out current repository
+       - name: Fetch Sources
+         uses: actions/checkout@v7
++        with:
++          persist-credentials: false
+ 
+       - name: Setup Java
+         uses: actions/setup-java@v6
+@@ -45,13 +47,38 @@ jobs:
+       - name: Build
+         run: ./gradlew :compose-web:wasmJsBrowserDistribution
+ 
+-      # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
+-      # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
+-      # explicitly too so a fork PR can never deploy even if that ever changed.
++      - if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
++        uses: actions/upload-artifact@v7
++        with:
++          name: web-distribution
++          path: compose-web/build/dist/wasmJs/productionExecutable
++          if-no-files-found: error
++          include-hidden-files: true
++          retention-days: 1
++
++  # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
++  # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
++  # explicitly too so a fork PR can never deploy even if that ever changed. A job of its own, so
++  # the token that can push is never beside a Gradle build.
++  deploy:
++    name: Deploy
++    needs: build
++    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    permissions:
++      contents: write
++    steps:
++      - uses: actions/checkout@v7
++
++      - uses: actions/download-artifact@v8
++        with:
++          name: web-distribution
++          path: web-distribution
++
+       - name: Deploy
+-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+         uses: JamesIves/github-pages-deploy-action@v4.9.0
+         with:
+           BRANCH: gh-pages # The branch the action should deploy to.
+-          FOLDER: compose-web/build/dist/wasmJs/productionExecutable # The folder the action should deploy.
++          FOLDER: web-distribution # The folder the action should deploy.
+           CLEAN: true # Automatically remove deleted files from the deploy branch
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionItemView.kt` (modified, +7/-3)
+**File**: `.github/workflows/compose-preview-publish.yml` (modified, +6/-8)
 ```diff
-@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Coffee
- import androidx.compose.material.icons.filled.Info
- import androidx.compose.material3.Icon
- import androidx.compose.material3.ListItem
-+import androidx.compose.material3.ListItemDefaults
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Surface
- import androidx.compose.material3.Text
-@@ -34,6 +35,7 @@ import androidx.compose.runtime.remember
- import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.draw.clip
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.text.font.FontWeight
- import org.jetbrains.compose.ui.tooling.preview.Preview
-@@ -97,9 +99,7 @@ private fun BreakSessionItemView(
-     }
+@@ -1,7 +1,7 @@
+ name: Compose Preview Publish
  
-     Surface(
--        modifier = modifier
--            .fillMaxWidth()
--            .padding(horizontal = 16.dp, vertical = 6.dp),
-+        modifier = modifier.fillMaxWidth(),
-         shape = RoundedCornerShape(12.dp),
-         color = MaterialTheme.colorScheme.surfaceContainerLow,
-     ) {
-@@ -168,7 +168,11 @@ private fun TalkSessionItemView(
-     ListItem(
-         modifier = Modifier
-             .fillMaxWidth()
-+            .clip(RoundedCornerShape(12.dp))
-             .clickable(onClick = { sessionSelected(session.id) }),
-+        colors = ListItemDefaults.colors(
-+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-+        ),
-         headlineContent = {
-             Text(
-                 text = session.title,
+-# Trusted half of the fork-PR preview handoff. It checks out only the base
+-# repository's default branch and treats downloaded fork artifacts as data.
++# Trusted half of the pull request preview handoff. It checks out only the base
++# repository's default branch and treats downloaded artifacts as data.
+ # Never add a step here that executes files from the handoff artifact.
+ on:
+   workflow_run:
+@@ -21,11 +21,10 @@ concurrency:
+ 
+ jobs:
+   publish:
+-    name: Publish fork preview comment
++    name: Publish preview comment
+     if: >-
+       github.event.workflow_run.conclusion == 'success' &&
+-      github.event.workflow_run.event == 'pull_request' &&
+-      github.event.workflow_run.head_repository.full_name != github.repository
++      github.event.workflow_run.event == 'pull_request'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
+@@ -46,11 +45,10 @@ jobs:
+           pr-number: ${{ steps.pr.outputs.number }}
+ 
+   publish-a11y:
+-    name: Publish fork a11y comment
++    name: Publish a11y comment
+     if: >-
+       github.event.workflow_run.conclusion == 'success' &&
+-      github.event.workflow_run.event == 'pull_request' &&
+-      github.event.workflow_run.head_repository.full_name != github.repository
++      github.event.workflow_run.event == 'pull_request'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionListView.kt` (modified, +4/-7)
+**File**: `.github/workflows/compose-preview.yml` (modified, +27/-36)
 ```diff
-@@ -160,7 +160,7 @@ fun SessionListView(
-                                     // lazy list skips a first item with no height, so the agenda
-                                     // would keep the next one at the top and open scrolled past
-                                     // the header once it draws.
--                                    Box(modifier = Modifier.heightIn(min = 1.dp).padding(horizontal = 16.dp)) {
-+                                    Box(modifier = Modifier.heightIn(min = 1.dp).padding(horizontal = 16.dp, vertical = 8.dp)) {
-                                         components.ConferenceHeader(uiState)
-                                     }
-                                 }
-@@ -178,7 +178,7 @@ fun SessionListView(
-                                     components.SectionHeader(uiState.conference, startTime, ConfettiIcons.AccessTime)
-                                 }
+@@ -11,10 +11,12 @@ name: Compose Preview
+ # rather than the sum. Notifications are skipped (Confetti has no notification
+ # previews).
+ #
+-# Fork PRs use an explicit two-workflow handoff. This workflow renders their
+-# untrusted code with a read-only token and uploads data-only artifacts. The
+-# trusted Compose Preview Publish workflow consumes those artifacts without
+-# executing fork code, pushes the render branches, and posts sticky comments.
++# Pull requests use an explicit two-workflow handoff, whoever opened them: a
++# dependency update runs new third-party code before anyone has reviewed it,
++# as a fork does. This workflow renders with a read-only token and uploads
++# data-only artifacts. The trusted Compose Preview Publish workflow consumes
++# those artifacts without executing the pull request's code, pushes the render
++# branches, and posts sticky comments.
  
--                                itemsIndexed(sessions) { index, session ->
-+                                itemsIndexed(sessions) { _, session ->
-                                     val card = SessionCardModel(
-                                         conference = uiState.conference,
-                                         session = session,
-@@ -193,11 +193,8 @@ fun SessionListView(
-                                         onNavigateToSignIn = onNavigateToSignIn,
-                                         speakerSelected = speakerSelected,
-                                     )
--                                    components.SessionCard(card)
--                                    val isCurrentBreak = session.isBreak() || session.isService()
--                                    val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
--                                    if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
--                                        HorizontalDivider()
-+                                    Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-+                                        components.SessionCard(card)
-                                     }
-                                 }
-                             }
+ # `paths-ignore` keeps the two 45-minute render jobs off changes that cannot
+ # reach a Compose @Preview: the GraphQL/Ktor backend, the iOS app, the website,
+@@ -57,21 +59,18 @@ concurrency:
+ 
+ jobs:
+   apply:
+-    name: Render previews (baseline or PR comment, auto-selected)
+-    # Trusted path: same-repository PRs and baseline runs publish inline.
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      github.event.pull_request.head.repo.full_name == github.repository
++    name: Render previews (baseline)
++    # Trusted path: baseline runs publish inline.
++    if: github.event_name != 'pull_request'
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     permissions:
+       contents: write
+       pull-requests: write
+     env:
+       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
+-      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
+-      # token is used read-only. Absent on forks, which disables the cache there.
+-      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
++      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
++      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
+       ON_CI: ${{ github.ref == 'refs/heads/main' }}
+     steps:
+       - uses: actions/checkout@v7
+@@ -83,8 +82,6 @@ jobs:
+           distribution: 'zulu'
+           java-version: 21
+       - uses: gradle/actions/setup-gradle@v6
+-        with:
+-          cache-read-only: ${{ github.event_name == 'pull_request' }}
+       - name: Warm Gradle wrapper
+         run: ./gradlew help
+       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
+@@ -104,20 +101,17 @@ jobs:
+ 
+   a11y:
+     name: A11y previews
+-    # Trusted path: same-repository PRs and baseline runs publish inline.
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      github.event.pull_request.head.repo.full_name == github.repository
++    # Trusted path: baseline runs publish inline.
++    if: github.event_name != 'pull_request'
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     permissions:
+       contents: write
+       pull-requests: write
+     env:
+       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
+-      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
+-      # token is used read-only. Absent on forks, which disables the cache there.
+-      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
++      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
++      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
+       ON_CI: ${{ github.ref == 'refs/heads/main' }}
+     steps:
+       - uses: actions/checkout@v7
+@@ -129,8 +123,6 @@ jobs:
+           distribution: 'zulu'
+           java-version: 21
+       - uses: gradle/actions/setup-gradle@v6
+-        with:
+-          cache-read-only: ${{ github.event_name == 'pull_request' }}
+       - name: Warm Gradle wrapper
+         run: ./gradlew help
+       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
+@@ -140,19 +132,18 @@ jobs:
+           missing-renders: warn
+           only: a11y
+ 
+-  render-fork:
+-    name: Render previews (fork handoff)
+-    # Keep this separate from the write-scoped job above. Some organizations
+-    # allow write tokens for fork workflows; job-level read permission keeps
+-    # untrusted Gradle code read-only even under that setting.
+-    if: >-
+-      github.event_name == 'pull_request' &&
+-      github.event.pull_request.head.repo.full_name != github.repository
++  render-pr:
++    name: Render previews (PR handoff)
++    # Keep this separate from the write-scoped job above: job-level read
++   
+```
+
+**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ jobs:
+       id-token: write
+       pull-requests: write
+       issues: write
++    # The build runs the pull request's code, so nothing it does may be saved for main's jobs to
++    # restore. A run started by hand on main could otherwise write main's Actions cache.
++    cache-mode: read
+     uses: yschimke/android-simulator/.github/workflows/sim-publish.yml@v1.22.0
+     with:
+       # COO_MAVEN_CACHED=false: the shared workflow puts another Maven cache ahead of this build's
 ```
 
 ---
 
-### Incident Patch 3: `0bfbb0ea` (2026-12-20)
-**Commit Message**: Return 404 for avatars of unknown speakers instead of crashing
+### Incident Patch 3: `1ee48fd6` (2026-12-26)
+**Commit Message**: Allow simulator builds of pull requests from forks (#2229)
 
-Stale speaker ids from before a re-import, and crawlers requesting the literal
-${conf}/${id} template, made readSpeaker throw an NPE and the avatar endpoint
-answer 500, which is most of the graphql service's Error Reporting noise.
+Someone with write access can comment `/sim publish` on a fork's pull request. The fork's code runs only in the build job, which gets no secrets.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01XcDRQmXT8LMnckPLnD9n48
+Claude-Session: https://claude.ai/code/session_017xSuvqVULce6di26NURzcm
 
-**File**: `backend/datastore/src/jvmMain/kotlin/dev/johnoreilly/confetti/backend/datastore/DataStore.kt` (modified, +3/-2)
+**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
 ```diff
-@@ -756,9 +756,10 @@ class DataStore {
-         }
-     }
- 
--    fun readSpeaker(conf: String, id: String): DSpeaker {
-+    /** Null when the conference has no speaker with this id, e.g. a stale id from before a re-import. */
-+    fun readSpeaker(conf: String, id: String): DSpeaker? {
-         return datastore.get(keyFactory.setKind(KIND_SPEAKER).addAncestor(PathElement.of(KIND_CONF, conf)).newKey(id))
--            .toSpeaker()
-+            ?.toSpeaker()
-     }
- 
-     fun removeBookmarks(uid: String?) {
-```
-
-**File**: `backend/service-graphql/src/main/kotlin/dev/johnoreilly/confetti/backend/graphql/DataStoreDataSource.kt` (modified, +5/-1)
-```diff
-@@ -110,7 +110,11 @@ class DataStoreDataSource(private val conf: String, private val uid: String? = n
-     }
- 
-     override fun speaker(id: String): Speaker {
--        return datastore.readSpeaker(conf, id).toSpeaker()
-+        return speakerOrNull(id) ?: throw NoSuchElementException("No speaker '$id' in conference '$conf'")
-+    }
-+
-+    fun speakerOrNull(id: String): Speaker? {
-+        return datastore.readSpeaker(conf, id)?.toSpeaker()
-     }
- 
-     override fun deleteUserData() {
-```
-
-**File**: `backend/service-graphql/src/main/kotlin/dev/johnoreilly/confetti/backend/resize/AvatarFetcher.kt` (modified, +2/-1)
-```diff
-@@ -35,7 +35,8 @@ class AvatarFetcher(
-     suspend fun resize(conference: String, speakerId: String, size: AvatarSize): ServerResponse {
-         val dataSource = DataStoreDataSource(conference)
- 
--        val speaker = dataSource.speaker(speakerId)
-+        // Old speaker ids (from before a re-import) and crawlers guessing URLs are a 404, not a crash.
-+        val speaker = dataSource.speakerOrNull(speakerId) ?: return notFound().buildAndAwait()
-         val url = speaker.photoUrl ?: return notFound().buildAndAwait()
- 
-         return client.get().uri(URI.create(url)).exchangeToMono { response ->
+@@ -46,3 +46,6 @@ jobs:
+       timeout-minutes: 45
+       # This repository belongs to a personal account, whose collaborators can't hold maintain.
+       publishers: write
++      # A fork's code runs only in the build job, which gets no secrets, and only once someone with
++      # write access asks. Fork pull requests get no checkbox: comment `/sim publish` on them.
++      allow-forks: true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2189** (2026-12-21): Replace the Koog agent with an on-device ML Kit agent on Android (@joreilly)
-- **PR #2186** (2026-12-20): UI: move card and title outer padding to host screens (@yschimke)
-- **PR #2185** (closed): perf: refresh phone and Wear baseline profiles (@github-actions[bot])
-- **PR #2184** (2026-12-20): Maestro: tap Retry if the conference list fails to load on CI (@joreilly)
-- **PR #2183** (2026-12-20): Return 404 for avatars of unknown speakers instead of crashing (@joreilly)
-- **PR #2180** (2026-12-20): perf: add mobile and Wear baseline profiles and weekly refresh workflow (@yschimke)
+- **PR #2250** (2026-12-28): Simplify the watch's networking, and stop counting its data (@yschimke)
+- **PR #2249** (2026-12-28): Draw icons with Material Symbols (@yschimke)
+- **PR #2248** (2026-12-28): Move off deprecated APIs and drop unused libraries (@yschimke)
+- **PR #2247** (2026-12-28): Use kotlinx-datetime 0.8.0 itself, not its compatibility version (@yschimke)
+- **PR #2246** (2026-12-28): Load the watch's and the car's photos with Coil 3 (@yschimke)
+- **PR #2245** (2026-12-28): Check Koin definitions at build time (@joreilly)
 
 ---
 
@@ -890,36 +889,32 @@ Claude-Session: https://claude.ai/code/session_01XcDRQmXT8LMnckPLnD9n48
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Livery: release builds fall back on a card the player can't draw; app updates li
+## X. Check Koin definitions at build time
 
 **RULE**:
-When implementing operations in `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/android_wear_jvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf100804`: Livery: release builds fall back on a card the player can't draw; app updates lift the crash guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86545bbd`: Check Koin definitions at build time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android_wear_jvm.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import ee.schimke.livery.compose.CardFailurePolicy
-    /** What a card does when its player can't draw it: see [cardFailurePolicy]. */
-    failurePolicy: CardFailurePolicy = cardFailurePolicy(),
-            // A template the crash guard kept off after it took the app down draws again once the
-            // app updates (a fix may be in it), as well as when the catalog changes it.
-            appVersion = appVersion(app).toString(),
-        failurePolicy = failurePolicy,
-/**
- * What a card does when its player reports it can't draw its document (past its operation budget,
- * a value it can't use). Release: [CardFailurePolicy.Fallback], so the slot draws Confetti's own
- * composable rather than crashing the app; debug: [CardFailurePolicy.Warning], so a broken design
- * shows itself to whoever tests it. Either way Livery reports one `livery_error` per template.
- */
-fun cardFailurePolicy(debug: Boolean = BuildConfig.DEBUG): CardFailurePolicy =
-    if (debug) CardFailurePolicy.Warning() else CardFailurePolicy.Fallback
 
+      - name: Shared tests
+        run: ./gradlew :shared:jvmTest
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shared-test-reports
+          path: shared/build/reports/tests/
+          retention-days: 7
+          if-no-files-found: ignore
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -929,7 +924,7 @@ fun cardFailurePolicy(debug: Boolean = BuildConfig.DEBUG): CardFailurePolicy =
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf100804` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86545bbd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

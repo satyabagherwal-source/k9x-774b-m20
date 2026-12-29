@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `470908c2`  
+> **Source Version**: `b94485bc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T19:11:32.763Z  
+> **Timestamp**: 2026-12-29T03:26:34.483Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:11:32.758Z  
+> **Harvest Timestamp**: 2026-12-29T03:26:34.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29474 stars
+- **Stars / Engagement**: 29480 stars
 
 ---
 
@@ -1046,601 +1046,612 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `470908c2` (2026-12-27)
-**Commit Message**: dynamic_modules: destroy the HTTP filter config on the main thread (#50440)
+### Incident Patch 1: `544bed57` (2026-12-28)
+**Commit Message**: conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard (#50349)
 
-## Description
+Commit Message: conn_pool: remove
+skip_pending_overflow_count_on_active_rq runtime guard
+Additional Description:
+Removes the default-true runtime guard
+`envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`
+(added in #44164, 2026-04) and its legacy code path, along with the
+guard-disabled unit test and documentation references.
 
-A stream keeps its HTTP dynamic module filter configuration alive. When
-an ECDS update replaces the configuration, the last such stream releases
-it on a worker thread, and the destructor runs there. It calls the
-module's destroy hook and cancels the configuration's HTTP callouts and
-streams, which the main thread can be using at the same time.
+AI assistance disclosure: AI tooling was used to identify this eligible
+runtime guard and prepare the cleanup PR.
+Risk Level: Low
+Testing: Verified via `git grep` that no references remain outside
+`changelogs/`; relying on CI for build/test/format verification.
+Docs Changes: Updated
+`docs/root/intro/arch_overview/upstream/circuit_breaking.rst` and
+`docs/root/configuration/upstream/cluster_manager/cluster_stats.rst`.
+Release Notes: Added in
+`changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`.
+Runtime guard: Removed
+`envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`.
 
-The per-route configuration posts its destroy hook to the main
-dispatcher. If a worker releases it after the main loop has exited, the
-post never runs and the hook is skipped.
+Signed-off-by: wbpcode <[REDACTED_EMAIL]>
 
-When a worker releases either configuration last, its deleter now hands
-it to the main dispatcher with `deleteInDispatcherThread()`. The
-dispatcher also deletes what it was handed when it shuts down, so the
-hook runs then too. A release on the main thread still destroys the
-configuration at once.
-
-This PR was written with AI assistance.
-
----
-
-**Commit Message:** dynamic_modules: destroy the HTTP filter config on
-the main thread
-**Risk Level:** Low
-**Testing:** Unit tests that release each configuration on a worker,
-including before the main dispatcher shuts down, and the filte
-
-**File**: `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst` (added, +6/-0)
+**File**: `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst` (added, +2/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+Fixed an HTTP dynamic module filter configuration being destroyed on a worker thread when a stream
-+outlived an ECDS update and released the last reference to it. The worker then ran the module's
-+``envoy_dynamic_module_on_http_filter_config_destroy`` hook and cancelled the configuration's HTTP
-+callouts and streams, which belong to the main thread. The configuration is now always destroyed on
-+the main thread. Also fixed the ``envoy_dynamic_module_on_http_filter_per_route_config_destroy`` hook
-+being skipped when a worker released a per-route configuration while the server shut down.
+@@ -0,0 +1,2 @@
++Removed runtime flag ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` and
++legacy code paths.
 ```
 
-**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +11/-8)
+**File**: `docs/root/configuration/upstream/cluster_manager/cluster_stats.rst` (modified, +1/-1)
 ```diff
-@@ -1309,9 +1309,10 @@ envoy_dynamic_module_on_http_filter_config_new(
-     envoy_dynamic_module_type_envoy_buffer name, envoy_dynamic_module_type_envoy_buffer config);
- 
- /**
-- * envoy_dynamic_module_on_http_filter_config_destroy is called when the HTTP filter configuration
-- * is destroyed in Envoy. The module should release any resources associated with the corresponding
-- * in-module HTTP filter configuration.
-+ * envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
-+ * filter configuration is destroyed in Envoy. The module should release any resources associated
-+ * with the corresponding in-module HTTP filter configuration. The configuration may be released on
-+ * a worker thread, in which case Envoy defers this hook to the main thread.
-  * @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
-  * corresponding Envoy HTTP filter configuration is being destroyed.
-  */
-@@ -1334,11 +1335,13 @@ envoy_dynamic_module_on_http_filter_per_route_config_new(
-     envoy_dynamic_module_type_envoy_buffer name, envoy_dynamic_module_type_envoy_buffer config);
- 
- /**
-- * envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
-- * per-route filter configuration is destroyed in Envoy. The module should release any resources
-- * associated with the corresponding in-module HTTP filter configuration. A route configuration may
-- * be released on a worker thread, in which case Envoy defers this hook to the main thread, so the
-- * module may use callbacks that require the main thread from it.
-+ * envoy_dynamic_module_on_http_filter_per_route_config_destroy is called by the main thread when
-+ * the HTTP per-route filter configuration is destroyed in Envoy. The module should release any
-+ * resources associated with the corresponding in-module HTTP filter configuration. The
-+ * configuration may be released on a worker thread, in which case Envoy defers this hook to the
-+ * main thread, so the module may use callbacks that require the main thread from it. During
-+ * shutdown the hook can run after the server context is cleared, when callbacks that read it, such
-+ * as envoy_dynamic_module_callback_get_concurrency, fail.
-  * @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
-  * corresponding Envoy HTTP filter configuration is being destroyed.
-  */
+@@ -103,7 +103,7 @@ Every cluster has a statistics tree rooted at *cluster.<name>.* with the followi
+   upstream_rq_total, Counter, Total requests
+   upstream_rq_active, Gauge, Total active requests
+   upstream_rq_pending_total, Counter, Total requests pending a connection pool connection
+-  upstream_rq_active_overflow, Counter, Total requests rejected because the ``max_requests`` circuit breaker was exhausted while attaching to a ready upstream connection (see ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq``)
++  upstream_rq_active_overflow, Counter, Total requests rejected because the ``max_requests`` circuit breaker was exhausted while attaching to a ready upstream connection
+   upstream_rq_pending_overflow, Counter, Total requests that overflowed connection pool or requests (mainly for HTTP/2 and above) circuit breaking and were failed
+   upstream_rq_pending_failure_eject, Counter, Total requests that were failed due to a connection pool connection failure or remote connection termination
+   upstream_rq_pending_timeout, Counter, Total waits in a connection pool's queue that were failed because they lasted longer than the :ref:`pending request timeout <envoy_v3_api_field_config.cluster.v3.Cluster.QueuingPolicies.pending_rq_timeout>`
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/cpp/sdk.h` (modified, +3/-0)
+**File**: `docs/root/intro/arch_overview/upstream/circuit_breaking.rst` (modified, +2/-5)
 ```diff
-@@ -1501,6 +1501,9 @@ class HttpFilter {
- 
- class HttpFilterFactory {
- public:
-+  /**
-+   * Envoy destroys the factory on the main thread.
-+   */
-   virtual ~HttpFilterFactory();
- 
-   /**
+@@ -35,11 +35,8 @@ configure and code each application independently. Envoy supports various types
+ * **Cluster maximum requests**: The maximum number of requests that can be outstanding to all hosts
+   in a cluster at any given time. If this circuit breaker overflows the
+   :ref:`upstream_rq_active_overflow <config_cluster_manager_cluster_stats>` counter for the cluster
+-  will increment. By default, the legacy :ref:`upstream_rq_pending_overflow <config_cluster_manager_cluster_stats>`
+-  counter is no longer incremented for this path; set the runtime flag
+-  ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` to ``false`` to also
+-  increment ``upstream_rq_pending_overflow`` on this path, preserving backwards compatibility
+-  with existing dashboards and alerts.
++  will increment. The :ref:`upstream_rq_pending_overflow <config_cluster_manager_cluster_stats>`
++  counter is not incremented for this path.
+ * **Cluster maximum active retries**: The maximum number of retries that can be outstanding to all
+   hosts in a cluster at any given time. In general we recommend using :ref:`retry budgets <envoy_v3_api_field_config.cluster.v3.CircuitBreakers.Thresholds.retry_budget>`; however, if static circuit breaking is preferred it should aggressively circuit break
+   retries. This is so that retries for sporadic failures are allowed, but the overall retry volume cannot
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/http_api.go` (modified, +1/-1)
+**File**: `source/common/conn_pool/conn_pool_base.cc` (modified, +1/-6)
 ```diff
-@@ -180,7 +180,7 @@ type HttpFilterFactory interface {
- 
- 	// OnDestroy is called when the factory is being destroyed. This is a good place to clean up any
- 	// resources. This usually happens when the configuration is updated and all existing streams
--	// using this factory are closed.
-+	// using this factory are closed. It is called on the main thread.
- 	OnDestroy()
- }
- 
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +11/-8)
-```diff
-@@ -1341,9 +1341,10 @@ unsafe extern "C" {
- }
- #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
- unsafe extern "C" {
--    /** envoy_dynamic_module_on_http_filter_config_destroy is called when the HTTP filter configuration
-- is destroyed in Envoy. The module should release any resources associated with the corresponding
-- in-module HTTP filter configuration.
-+    /** envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
-+ filter configuration is destroyed in Envoy. The module should release any resources associated
-+ with the corresponding in-module HTTP filter configuration. The configuration may be released on
-+ a worker thread, in which case Envoy defers this hook to the main thread.
-  @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
-  corresponding Envoy HTTP filter configuration is being destroyed.*/
-     pub fn envoy_dynamic_module_on_http_filter_config_destroy(
-@@ -1368,11 +1369,13 @@ unsafe extern "C" {
- }
- #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
- unsafe extern "C" {
--    /** envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
-- per-route filter configuration is destroyed in Envoy. The module should release any resources
-- associated with the corresponding in-module HTTP filter configuration. A route configuration may
-- be released on a worker thread, in which case Envoy defers this hook to the main thread, so the
-- module may use callbacks that require the main thread from it.
-+    /** envoy_dynamic_module_on_http_filter_per_route_config_destroy is called by the main thread when
-+ the HTTP per-route filter configuration is destroyed in Envoy. The module should release any
-+ resources associated with the corresponding in-module HTTP filter configuration. The
-+ configuration may be released on a worker thread, in which case Envoy defers this hook to the
-+ main thread, so the module may use callbacks that require the main thread from it. During
-+ shutdown the hook can run after the server context is cleared, when callbacks that read it, such
-+ as envoy_dynamic_module_callback_get_concurrency, fail.
-  @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
-  corresponding Envoy HTTP filter configuration is being destroyed.*/
-     pub fn envoy_dynamic_module_on_http_filter_per_route_config_destroy(
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/http.rs` (modified, +1/-0)
-```diff
-@@ -102,6 +102,7 @@ fn metadata_path_to_abi(
- /// The object is created when the corresponding Envoy Http filter config is created, and it is
- /// dropped when the corresponding Envoy Http filter config is destroyed. Therefore, the
- /// implementation is recommended to implement the [`Drop`] trait to handle the necessary cleanup.
-+/// Envoy drops the object on the main thread.
- ///
- /// Implementations must also be `Sync` since they are accessed from worker threads.
- pub trait HttpFilterConfig<EHF: EnvoyHttpFilter>: Sync {
-```
-
-**File**: `source/extensions/filters/http/dynamic_modules/BUILD` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ envoy_cc_library(
-     srcs = ["filter_config.cc"],
-     hdrs = ["filter_config.h"],
-     deps = [
-+        "//envoy/event:dispatcher_thread_deletable",
-         "//envoy/secret:secret_manager_interface",
-         "//envoy/secret:secret_provider_interface",
-         "//envoy/server/overload:load_shed_point_interface",
-```
-
-**File**: `source/extensions/filters/http/dynamic_modules/filter_config.cc` (modified, +30/-23)
-```diff
-@@ -19,6 +19,22 @@ namespace Extensions {
- namespace DynamicModules {
- namespace HttpFilters {
- 
-+namespace {
-+
-+// Deletes a configuration on the main thread, where its destroy hook runs and its callouts and
-+// streams belong. A worker can release the last reference, for example when a stream outlives a
-+// configuration update. The main dispatcher outlives every worker, and unlike a posted callback,
-+// what it is handed for deletion is also deleted when it shuts down.
-+void deleteOnMainThread(const Event::DispatcherThreadDeletable* config,
-+                        Event::Dispatcher& main_dispatcher) {
-+  Event::DispatcherThreadDeletableConstPtr config_to_delete(config);
-+  if (!Thread::MainThread::isMainOrTestThread()) {
-+    main_dispatcher.deleteInDispatcherThread(std::move(config_to_delete));
-+  }
-+}
-+
-+} // namespace
-+
- absl::string_view
- ThreadLocalMetricVecCache::makeKey(size_t id,
-                                    const envoy_dynamic_module_type_module_buffer* label_values,
-@@ -260,24 +276,7 @@ DynamicModuleHttpFilterConfig::~DynamicModuleHttpFilterConfig() {
- }
- 
- DynamicModuleHttpPerRouteFilterConfig::~DynamicModuleHttpPerRouteFilterConfig() {
--  if (main_dispatcher_.isThreadSafe()) {
--    (*destroy_)(config_);
--    return;
--  }
--  // The module builds its per-route configuration on the main thread, and the destroy hook is
--  // documented to run there as well: a module is free to use configuration callbacks from it, and
--  // those require the main thread. A route configuration can be released on a worker thread when
--  // an RDS update replaces it, so hand the in-module configuration to the main dispatcher, along
--  // with the module handle that has to outlive the call.
--  //
--  // If the main dispatcher has already exited then the posted callback is destroyed together with
--  // the dispatcher and the hook runs at that point instead, still on the main thread.
--  main_dispatcher_.post(
--      [config = config_, destroy = destroy_, module = std::move(dynamic_module_)]() mutable {
--        (*destroy)(config);
--        // The module is unloaded only after its destroy hook has returned.
--        module.reset();
--      });
-+  (*destroy_)(config_);
- }
- 
- absl::StatusOr<DynamicModuleHttpPerRouteFilterConfigConstSharedPtr>
-@@ -301,8 +300,12 @@ newDynamicModuleHttpPerRouteConfig(const absl::string_view filter_name,
-     return absl::InvalidArgumentError("Failed to initialize per-route dynamic module");
+@@ -78,9 +78,7 @@ ConnPoolImplBase::ConnPoolImplBase(
+       pending_rq_timeout_(host_->cluster().pendingRqTimeout()),
+       upstream_ready_cb_(dispatcher_.createSchedulableCallback([this]() { onUpstreamReady(); })),
+       create_new_connection_load_shed_(overload_manager.getLoadShedPoint(
+-          Server::LoadShedPointName::get().ConnectionPoolNewConnection)),
+-      skip_pending_overflow_on_active_rq_(Runtime::runtimeFeatureEnabled(
+-          "envoy.reloadable_features.skip_pending_overflow_count_on_active_rq")) {
++          Server::LoadShedPointName::get().ConnectionPoolNewConnection)) {
+   ENVOY_LOG_ONCE_IF(trace, create_new_connection_load_shed_ == nullptr,
+                     "LoadShedPoint envoy.load_shed_points.connection_pool_new_connection is not "
+                     "found. Is it configured?");
+@@ -341,9 +339,6 @@ void ConnPoolImplBase::attachStreamToClient(Envoy::ConnectionPool::ActiveClient&
+     onPoolFailure(client.real_host_description_, absl::string_view(),
+                   ConnectionPool::PoolFailureReason::Overflow, context);
+     traffic_stats.upstream_rq_active_overflow_.inc();
+-    if (!skip_pending_overflow_on_active_rq_) {
+-      traffic_stats.upstream_rq_pending_overflow_.inc();
+-    }
+     return;
    }
- 
--  return std::make_shared<const DynamicModuleHttpPerRouteFilterConfig>(
--      filter_config_envoy_ptr, destroy.value(), std::move(dynamic_module), main_dispatcher);
-+  return DynamicModuleHttpPerRouteFilterConfigConstSharedPtr(
-+      new DynamicModuleHttpPerRouteFilterConfig(filter_config_envoy_ptr, destroy.value(),
-+                                                std::move(dynamic_module)),
-+      [&main_dispatcher](const DynamicModuleHttpPerRouteFilterConfig* config) {
-+        deleteOnMainThread(config, main_dispatcher);
-+      });
- }
- 
- absl::StatusOr<DynamicModuleHttpFilterConfigSharedPtr> newDynamicModuleHttpFilterConfig(
-@@ -424,9 +427,13 @@ absl::StatusOr<DynamicModuleHttpFilterConfigSharedPtr> newDynamicModuleHttpFilte
-   auto on_local_reply = dynamic_module->getFunctionPointer<OnHttpFilterLocalReplyType>(
-       "envoy_dynamic_module_on_http_filter_local_reply");
- 
--  auto config = std::make_shared<DynamicModuleHttpFilterConfig>(
--      filter_name, filter_config, metrics_namespace, std::move(dynamic_module), stats_scope,
--      context, init_manager, load_shed_point_provider);
-+  auto config = DynamicModuleHttpFilterConfigSharedPtr(
-+      new DynamicModuleHttpFilterConfig(filter_name, filter_config, metrics_namespace,
-+                                        std::move(dynamic_module), stats_scope, context,
-+                                        init_manager, load_shed_point_provider),
-+      [](DynamicModuleHttpFilterConfig* config) {
-+        deleteOnMainThread(config, config->main_thread_dispatcher_);
-+      });
-   config->scheduler_target_->initialize(config->main_thread_dispatcher_, config);
- 
-   const void* filter_config_envoy_ptr = (*constructor.value())(
+   ENVOY_CONN_LOG(debug, "creating stream", client);
 ```
 
----
-
-### Incident Patch 2: `6f699123` (2026-12-27)
-**Commit Message**: ratelimit: make default token bucket optional in per-route local ratelimit config (#50437)
-
-<!--
-!!!ATTENTION!!!
-
-If you are fixing **any** crash or **any** potential security issue,
-**do not
-open a pull request**.
-
-Instead, please
-[open a GitHub Security
-Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
-(preferred). Alternatively, you may email
-[REDACTED_EMAIL].
-
-Thank you in advance for helping to keep Envoy secure.
-
-!!!ATTENTION!!!
-
-For an explanation of how to fill out the fields, please see the
-relevant section
-in
-[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
-
-!!!ATTENTION!!!
-
-Please check the [use of generative AI
-policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md?plain=1#L41).
-
-You may use generative AI only if you fully understand the code. You
-need to disclose
-this usage in the PR description to ensure transparency.
--->
-
-Commit Message: ratelimit: make default token bucket optional in
-per-route local ratelimit config
-Additional Description: 
-* Per-route HTTP local rate limit configs were rejected unless they set
-`token_bucket`, so requests matching no descriptor always fell through
-to a default bu
-
-**File**: `api/envoy/extensions/filters/http/local_ratelimit/v3/local_rate_limit.proto` (modified, +7/-8)
+**File**: `source/common/conn_pool/conn_pool_base.h` (modified, +0/-3)
 ```diff
-@@ -37,15 +37,14 @@ message LocalRateLimit {
-   //   If this is set to < 400, 429 will be used instead.
-   type.v3.HttpStatus status = 2;
- 
--  // The token bucket configuration to use for rate limiting requests that are processed by this
--  // filter. Each request processed by the filter consumes a single token. If the token is available,
--  // the request will be allowed. If no tokens are available, the request will receive the configured
--  // rate limit status.
-+  // The default token bucket configuration to use for rate limiting requests that are processed by
-+  // this filter. Each request that uses this bucket consumes a single token. If the token is
-+  // available, the request will be allowed. If no tokens are available, the request will receive the
-+  // configured rate limit status.
-   //
-   // .. note::
--  //   It's fine for the token bucket to be unset for the global configuration since the rate limit
--  //   can be applied at a the virtual host or route level. Thus, the token bucket must be set
--  //   for the per route configuration otherwise the config will be rejected.
-+  //   If unset, requests that match none of the ``descriptors`` are allowed. It must be set in the
-+  //   per route configuration if ``local_rate_limit_per_downstream_connection`` is true.
-   //
-   // .. note::
-   //   When using per route configuration, the bucket becomes unique to that route.
-@@ -179,7 +178,7 @@ message LocalRateLimit {
-   // Specifies if default token bucket should be always consumed.
-   // If set to false, default token bucket will only be consumed when there is
-   // no matching descriptor. If set to true, default token bucket will always
--  // be consumed. Default is true.
-+  // be consumed. Default is true. This has no effect if ``token_bucket`` is unset.
-   google.protobuf.BoolValue always_consume_default_token_bucket = 14;
- 
-   // Specifies whether a ``RESOURCE_EXHAUSTED`` gRPC code must be returned instead
-```
-
-**File**: `changelogs/current/new_features/local_ratelimit__optional-default-token-bucket.rst` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+The default :ref:`token_bucket
-+<envoy_v3_api_field_extensions.filters.http.local_ratelimit.v3.LocalRateLimit.token_bucket>` of the HTTP local rate
-+limit filter is now optional in the per-route configuration, unless ``local_rate_limit_per_downstream_connection`` is
-+set to true. If it is unset, requests that match no descriptor are allowed. Previously, such a configuration was
-+rejected. Note that a per-route configuration with neither ``token_bucket`` nor ``descriptors`` is now accepted and
-+applies no rate limit. With ``ALL_LEVELS``, the ``X-RateLimit-*`` headers of an allowed request now reflect the most
-+specific level that used a token bucket.
-```
-
-**File**: `docs/root/configuration/http/http_filters/local_rate_limit_filter.rst` (modified, +3/-2)
-```diff
-@@ -104,7 +104,7 @@ The route specific configuration:
- 
- 
- Note that if this filter is configured as globally disabled and there are no virtual host or route level
--token buckets, no rate limiting will be applied.
-+token buckets or descriptors, no rate limiting will be applied.
- 
- .. _config_http_filters_local_rate_limit_descriptors:
- 
-@@ -120,7 +120,8 @@ the filter config descriptor list. The local descriptor's token bucket
- settings are then used to decide if the request should be rate limited or not
- depending on whether the local descriptor's entries match the rate limit
- actions descriptor entries. If there is no matching descriptor entries,
--the default token bucket is used. All the matched local descriptors will be
-+the default token bucket is used if it is configured, otherwise the request is allowed.
-+All the matched local descriptors will be
- sorted by tokens per second and try to consume tokens in order, in most cases
- if one of them is limited, the remaining descriptors will not consume their tokens.
- However, in some cases, it may not work, for example, we have two descriptors
-```
-
-**File**: `source/extensions/filters/http/local_ratelimit/config.cc` (modified, +11/-2)
-```diff
-@@ -31,10 +31,19 @@ absl::StatusOr<Router::RouteSpecificFilterConfigConstSharedPtr>
- LocalRateLimitFilterConfig::createRouteSpecificFilterConfigTyped(
-     const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& proto_config,
-     Server::Configuration::ServerFactoryContext& context, ProtobufMessage::ValidationVisitor&) {
-+  // Known limitation: the per connection limiter is not keyed by the config that creates it, so a
-+  // config without a default token bucket could disable the limits of other routes on the same
-+  // connection. See Filter::getPerConnectionRateLimiter().
-+  if (proto_config.local_rate_limit_per_downstream_connection() &&
-+      !proto_config.has_token_bucket()) {
-+    return absl::InvalidArgumentError("local rate limit token bucket must be set for per route "
-+                                      "configs when local_rate_limit_per_downstream_connection is "
-+                                      "set to true");
-+  }
-+
-   absl::Status creation_status = absl::OkStatus();
-   auto filter_config =
--      std::make_shared<const FilterConfig>(proto_config, context, context.scope(), creation_status,
--                                           /*per_route=*/true);
-+      std::make_shared<const FilterConfig>(proto_config, context, context.scope(), creation_status);
-   RETURN_IF_NOT_OK_REF(creation_status);
-   return filter_config;
- }
-```
-
-**File**: `source/extensions/filters/http/local_ratelimit/local_ratelimit.cc` (modified, +5/-14)
-```diff
-@@ -31,7 +31,7 @@ const std::string& PerConnectionRateLimiter::key() {
- FilterConfig::FilterConfig(
-     const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& config,
-     Server::Configuration::CommonFactoryContext& context, Stats::Scope& scope,
--    absl::Status& creation_status, const bool per_route)
-+    absl::Status& creation_status)
-     : dispatcher_(context.mainThreadDispatcher()), status_(toErrorCode(config.status().code())),
-       stats_(generateStats(config.stat_prefix(), scope)),
-       fill_interval_(std::chrono::milliseconds(
-@@ -83,17 +83,6 @@ FilterConfig::FilterConfig(
-   SET_AND_RETURN_IF_NOT_OK(request_headers_parser_or.status(), creation_status);
-   request_headers_parser_ = std::move(request_headers_parser_or.value());
- 
--  // Note: no token bucket is fine for the global config, which would be the case for enabling
--  //       the filter globally but disabled and then applying limits at the virtual host or
--  //       route level. At the virtual or route level, it makes no sense to have an no token
--  //       bucket so we return an error. If there's no token bucket configured globally or
--  //       at the vhost/route level, no rate limiting is applied.
--  if (per_route && !config.has_token_bucket()) {
--    creation_status = absl::InvalidArgumentError(
--        "local rate limit token bucket must be set for per filter configs");
--    return;
--  }
+@@ -443,9 +443,6 @@ class ConnPoolImplBase : protected Logger::Loggable<Logger::Id::pool> {
+   Event::SchedulableCallbackPtr upstream_ready_cb_;
+   Common::DebugRecursionChecker recursion_checker_;
+   Server::LoadShedPoint* create_new_connection_load_shed_{nullptr};
 -
-   // TODO(wbpcode): support the per connection rate limiting with the rate limits override option
-   // after the per connection limiter is fixed to be keyed by the config that creates it.
-   if (rate_limit_per_connection_ &&
-@@ -441,8 +430,10 @@ Filter::requestAllowedByConfigs(const Http::RequestHeaderMap& headers) {
-       return level_result;
-     }
- 
--    // Keep the result of the most specific level, or the first shadow mode rejection.
--    if (!result.has_value() || (result->allowed && !level_result.allowed)) {
-+    // Keep the result of the most specific level that used a token bucket, or the first shadow mode
-+    // rejection.
-+    if (!result.has_value() ||
-+        (result->allowed && (!level_result.allowed || result->token_bucket_context == nullptr))) {
-       result = std::move(level_result);
-     }
-   }
-```
-
-**File**: `source/extensions/filters/http/local_ratelimit/local_ratelimit.h` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
- public:
-   FilterConfig(const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& config,
-                Server::Configuration::CommonFactoryContext& context, Stats::Scope& scope,
--               absl::Status& creation_status, const bool per_route = false);
-+               absl::Status& creation_status);
-   ~FilterConfig() override {
-     // Ensure that the rate limiter and the share provider manager are destroyed on the main
-     // thread. The rate limiter owns a fill timer created on that thread. The share provider
-```
-
-**File**: `test/extensions/filters/http/local_ratelimit/config_test.cc` (modified, +22/-1)
-```diff
-@@ -107,11 +107,32 @@ stat_prefix: test
-   ProtobufTypes::MessagePtr proto_config = factory.createEmptyRouteConfigProto();
-   TestUtility::loadFromYaml(config_yaml, *proto_config);
- 
-+  NiceMock<Server::Configuration::MockServerFactoryContext> context;
-+  const auto route_config =
-+      factory
-+          .createRouteSpecificFilterConfig(*proto_config, context,
-+                                           ProtobufMessage::getNullValidationVisitor())
-+          .value();
-+  const auto* config = dynamic_cast<const FilterConfig*>(route_config.get());
-+  EXPECT_TRUE(config->requestAllowed({}).allowed);
-+}
-+
-+TEST(Factory, PerRouteConfigPerConnectionNoTokenBucket) {
-+  const std::string config_yaml = R"(
-+stat_prefix: test
-+local_rate_limit_per_downstream_connection: true
-+  )";
-+
-+  LocalRateLimitFilterConfig factory;
-+  ProtobufTypes::MessagePtr proto_config = factory.createEmptyRouteConfigProto();
-+  TestUtility::loadFromYaml(config_yaml, *proto_config);
-+
-   NiceMock<Server::Configuration::MockServerFactoryContext> context;
-   EXPECT_THAT(factory.createRouteSpecificFilterConfig(*proto_config, context,
-                                                       ProtobufMessage::getNullValidationVisitor()),
-               HasStatus(absl::StatusCode::kInvalidArgument,
--                        "local rate limit token bucket must be set for per filter configs"));
-+                        "local rate limit token bucket must be set for per route configs when "
-+                        "local_rate_limit_per_downstream_connection is set to true"));
- }
- 
- TEST(Factory, FillTimerTooLow) {
-```
-
-**File**: `test/extensions/filters/http/local_ratelimit/filter_test.cc` (modified, +41/-17)
-```diff
-@@ -100,9 +100,8 @@ class FilterTest : public testing::Test, public Event::TestUsingSimulatedTime {
- public:
-   FilterTest() = default;
- 
--  void setupPerRoute(const std::string& yaml, const bool enabled = true, const bool enforced = true,
--                     const bool per_route = false, const bool has_enabled = true,
--                     const bool has_enforced = true) {
-+  void setup(const std::string& yaml, const bool enabled = true, const bool enforced = true,
-+             const bool has_enabled = true, const bool has_enforced = true) {
-     if (has_enabled) {
-       EXPECT_CALL(
-           factory_context_.runtime_loader_.snapshot_,
-@@ -130,17 +129,14 @@ class FilterTest : public testing::Test, public Event::TestUsingSimulatedTime {
-     TestUtility::loadFromYaml(yaml, config);
-     absl::Status creation_status = absl::OkStatus();
-     config_ = std::make_shared<FilterConfig>(config, factory_context_, *stats_.rootScope(),
--                                             creation_status, per_route);
-+                                             creation_status);
-     ASSERT_TRUE(creation_status.ok()) << creation_status.message();
-     filter_ = std::make_shared<Filter>(config_);
-     filter_->setDecoderFilterCallbacks(decoder_callbacks_);
- 
-     filter_2_ = std::make_shared<Filter>(config_);
-     filter_2_->setDecoderFilterCallbacks(decoder_callbacks_2_);
-   }
--  void setup(const std::string& yaml, const bool enabled = true, const bool enforced = true) {
--    setupPerRoute(yaml, enabled, enforced);
--  }
- 
-   void expectRemaining(uint64_t remaining) {
-     ASSERT_NE(nullptr, filter_->token_bucket_context_);
-@@ -202,7 +198,7 @@ TEST_F(FilterTest, Disabled) {
- }
- 
- TEST_F(FilterTest, NoEnforced) {
--  setupPerRoute(std::string(simple_config_yaml_without_enforce), true, false, false, true, false);
-+  setup(std::string(simple_config_yaml_without_enforce), true, false, true, false);
-   auto headers = Http::TestRequestHeaderMapImpl();
-   EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(headers, false));
-   EXPECT_EQ(1U, findCounter("test.http_local_rate_limit.enabled"));
-@@ -630,7 +626,7 @@ class DescriptorFilterTest : public FilterTest {
-   DescriptorFilterTest() = default;
- 
-   void setUpTest(const std::string& yaml) {
--    setupPerRoute(yaml, true, true, true);
-+    setup(yaml);
-     decoder_callbacks_.route_->route_entry_.rate_limit_policy_.rate_limit_policy_entry_.clear();
-     decoder_callbacks_.route_->route_entry_.rate_limit_policy_.rate_limit_policy_entry_
-         .emplace_back(route_rate_limit_);
-@@ -653,7 +649,7 @@ class DescriptorFilterTest : public FilterTest {
+-protected:
+-  bool skip_pending_overflow_on_active_rq_;
  };
  
- TEST_F(DescriptorFilterTest, NoRouteEntry) {
--  setupPerRoute(fmt::format(descriptor_config_yaml, "1", "\"OFF\"", "1", "0"), true, true, true);
-+  setup(fmt::format(descriptor_config_yaml, "1", "\"OFF\"", "1", "0"));
+ } // namespace ConnectionPool
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +0/-1)
+```diff
+@@ -283,7 +283,6 @@ RUNTIME_GUARD(envoy_reloadable_features_sanitize_upstream_stream_duration_header
+ RUNTIME_GUARD(envoy_reloadable_features_scope_upstream_tls_session_cache_by_sni);
+ RUNTIME_GUARD(envoy_reloadable_features_shadow_policy_inherit_dynamic_metadata);
+ RUNTIME_GUARD(envoy_reloadable_features_skip_partition_original_dst_hosts);
+-RUNTIME_GUARD(envoy_reloadable_features_skip_pending_overflow_count_on_active_rq);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_disable_resumption_for_dynamic_trust);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_reject_empty_trust_bundle);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_use_upstream_subject_alt_names);
+```
+
+**File**: `test/common/conn_pool/conn_pool_base_test.cc` (modified, +1/-24)
+```diff
+@@ -188,7 +188,6 @@ class TestConnPoolImplBase : public ConnPoolImplBase {
+               (const Upstream::HostDescriptionConstSharedPtr& n, absl::string_view,
+                ConnectionPool::PoolFailureReason, AttachContext&));
+   MOCK_METHOD(void, onPoolReady, (ActiveClient&, AttachContext&));
+-  void setSkipPendingOverflowForTest(bool value) { skip_pending_overflow_on_active_rq_ = value; }
+ };
  
-   auto headers = Http::TestRequestHeaderMapImpl();
-   EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(headers, false));
-@@ -1725,6 +1721,7 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
-     bool per_connection{};
-     // Adds an apply_on_stream_done rate limit charging the x-cost response header.
-     bool stream_done{};
-+    bool default_token_bucket{true};
-   };
+ class ConnPoolImplBaseTest : public testing::Test {
+@@ -1138,8 +1137,7 @@ TEST_F(ConnPoolImplDispatcherBaseTest, PoolDrainsWithEarlyDataStreams) {
+ }
  
-   void setUpTest(const Level& filter_level, const Level& vh_level, const Level& route_level) {
-@@ -1741,9 +1738,9 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
-     ON_CALL(decoder_callbacks_, dispatcher()).WillByDefault(ReturnRef(dispatcher_));
-     ON_CALL(decoder_callbacks_2_, dispatcher()).WillByDefault(ReturnRef(dispatcher_));
+ // Test that when max_active_requests circuit breaker fires in attachStreamToClient(),
+-// upstream_rq_active_overflow is incremented and upstream_rq_pending_overflow is not
+-// (runtime flag enabled by default).
++// upstream_rq_active_overflow is incremented and upstream_rq_pending_overflow is not.
+ TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflow) {
+   // Allow 2 concurrent streams per connection so the client stays Ready after the first stream,
+   // and cap active requests at 1 so the second newStreamImpl() overflows the circuit breaker.
+@@ -1159,27 +1157,6 @@ TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflow) {
+   closeStreamAndDrainClient();
+ }
  
--    config_ = makeConfig("filter-key", filter_level, false);
--    vh_config_ = makeConfig("vh-key", vh_level, true);
--    route_config_ = makeConfig("route-key", route_level, true);
-+    config_ = makeConfig("filter-key", filter_level);
-+    vh_config_ = makeConfig("vh-key", vh_level);
-+    route_config_ = makeConfig("route-key", route_level);
-     filter_ = std::make_shared<Filter>(config_);
-     filter_->setDecoderFilterCallbacks(decoder_callbacks_);
-     filter_2_ = std::make_shared<Filter>(config_);
-@@ -1755,8 +1752,7 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
-     }
-   }
+-// Test legacy behavior: when the runtime flag is disabled, both upstream_rq_active_overflow
+-// and upstream_rq_pending_overflow are incremented for the max_active_requests path.
+-TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflowLegacy) {
+-  // Simulate the legacy behavior where skip_pending_overflow_count_on_active_rq is false.
+-  // We set the cached flag directly since the pool is constructed before the test body runs.
+-  pool_.setSkipPendingOverflowForTest(false);
+-
+-  concurrent_streams_ = 2;
+-  cluster_->resetResourceManager(1024, 1024, 1, 1, 1);
+-
+-  newActiveClientAndStream(ActiveClient::State::Ready);
+-
+-  EXPECT_CALL(pool_, onPoolFailure(_, _, ConnectionPool::PoolFailureReason::Overflow, _));
+-  pool_.newStreamImpl(context_, /*can_send_early_data=*/false);
+-
+-  EXPECT_EQ(1U, cluster_->traffic_stats_->upstream_rq_active_overflow_.value());
+-  EXPECT_EQ(1U, cluster_->traffic_stats_->upstream_rq_pending_overflow_.value());
+-
+-  closeStreamAndDrainClient();
+-}
+-
+ // A queue policy factory for the adaptive LIFO queue, so that a test drives its real ordering.
+ class AdaptiveLifoQueueTestFactory
+     : public Extensions::QueuePolicy::QueuePolicyFactory<PendingStream> {
+```
+
+---
+
+### Incident Patch 2: `bae91c52` (2026-12-28)
+**Commit Message**: deps: Update QUICHE to 27c170c (#50417)
+
+Update QUICHE from 0702d55 to 27c170c
+https://github.com/google/quiche/compare/0702d55..27c170c
+
+Registry:
+https://github.com/envoyproxy/bazel-registry/commit/13306028657a65552b19d81bbb4d57beaf2b249d
+
+```
+$ git log 0702d55..27c170c --date=short --no-merges --format="%ad %an %s"
+
+2026-12-15 QUICHE team Add SessionCache::GetStats for occupancy and memory telemetry.
+2026-12-15 QUICHE team Fix flaky resumption and AddressToken tests in QUIC end_to_end_test.
+2026-12-15 reubent Fix oghttp2_adapter_benchmark and add multi-stream benchmarks
+2026-12-15 ripere Add a class that merges TCP segments for a TUN device.
+2026-12-15 birenroy Deprecates --gfe2_reloadable_flag_hpack_huffman_encoder_64bit_accumulator.
+2026-12-15 reubent Wrap OgHttp2Session::stream_map_ in a StreamStateMap helper
+2026-12-16 reubent Avoid downcasting BlockHeader sentinel to Block* in StableBlockList::InsertToEnd
+2026-12-16 apaseltiner Remove deprecated structured_headers Dictionary vector constructor.
+2026-12-16 birenroy Masks unconsumed trailing bits in `HuffmanBitBuffer::AppendBytes`.
+2026-12-16 ianswett Pack QuicTransmissionInfo into 56 bytes and enable move construction.
+2026-
+
+**File**: `.bazelrc` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
+ common --legacy_external_runfiles
  
--  std::shared_ptr<FilterConfig> makeConfig(absl::string_view key, const Level& level,
--                                           bool per_route) {
-+  std::shared_ptr<FilterConfig> makeConfig(absl::string_view key, const Level& level) {
-     envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit config;
-     TestUtility::loadFromYaml(fmt::format(override_option_level_yaml, key), config);
-     config.set_rate_limits_override_option(level.option);
-@@ -1765,6 +1761,9 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
-     if (!level.rate_limits) {
-       config.clear_rate_limits();
-     }
-+    if (!level.default_token_bucket) {
-+      config.clear_token_bucket();
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
+ # common --registry=file:///bazel-registry
+ # this can be useful for dev
+ # common --lockfile_mode=off
+```
+
+**File**: `MODULE.bazel` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.7")
+ bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
+ bazel_dep(name = "qatlib", version = "26.02.0.envoy")
+ bazel_dep(name = "qatzip", version = "2.0.0.envoy")
+-bazel_dep(name = "quiche", version = "0.0.0-261214-0702d55.envoy")
++bazel_dep(name = "quiche", version = "0.0.0-261223-27c170c.envoy")
+ bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
+ bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
+ bazel_dep(name = "rules_apple", version = "5.5.0")
+```
+
+**File**: `MODULE.bazel.lock` (modified, +141/-141)
+```diff
+@@ -469,7 +469,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -795,146 +795,146 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel": "96b69682625e8bf6129e2b55f94f4dfe4010d9c39e88892a868e0a68d580bae4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json": "e31b5fe5eafd8bf03a2b8bf84d25609a29f3aed76434199191f74f9b7326fc54",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel": "e604619318d952fad01819484e138d4f5474827961d6d569bc0cee1a18abf9b8",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json": "2716fbd8efa446dc2ec50be1b17d340f489dd3e2622a2c7610e0877ca30bda27",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com/envoyproxy/baze
+```
+
+**File**: `api/.bazelrc` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ 
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
+ 
+ # Build settings
+ build --incompatible_strict_action_env
+```
+
+**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
+```diff
+@@ -536,25 +536,25 @@
+     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/MODULE.bazel": "5da3f3409c65b02000c6310e1c2d08d4e09294a8ff56b083f8f2a15aad6e90ed",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/source.json": "1e53bd813eb41ee143387519370a4c17fd4efc5453bbf6220e457d530ffeb398",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/MODULE.bazel": "6bb997a20304e8731f339c4045b15ddac1ad757e7503834cb2edf30290ae316a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/source.json": "1c80fd40eecdeccb7ed0d51413103ed64936cf8b9a56114fa9d889abb14b47b9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/MODULE.bazel": "8f88a36c73188faf7a277c2337fd2428908fde86d7431cb32245ab872a80e12b",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/source.json": "2afbd246c0124310f2bf89f9361e92f222760d035ad55b65c528042e57f581ad",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5
+```
+
+**File**: `bazel/deps.yaml` (modified, +1/-1)
+```diff
+@@ -936,7 +936,7 @@ quiche:
+   project_name: "QUICHE"
+   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
+   project_url: "https://github.com/google/quiche"
+-  release_date: "2026-12-14"
++  release_date: "2026-12-23"
+   use_category:
+   - controlplane
+   - dataplane_core
+```
+
+**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
+ 
+ common --noincompatible_disallow_empty_glob
+ common --noincompatible_disallow_ctx_resolve_tools
+```
+
+**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +143/-143)
+```diff
+@@ -484,7 +484,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -808,148 +808,148 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel": "96b69682625e8bf6129e2b55f94f4dfe4010d9c39e88892a868e0a68d580bae4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json": "e31b5fe5eafd8bf03a2b8bf84d25609a29f3aed76434199191f74f9b7326fc54",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel": "e604619318d952fad01819484e138d4f5474827961d6d569bc0cee1a18abf9b8",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json": "2716fbd8efa446dc2ec50be1b17d340f489dd3e2622a2c7610e0877ca30bda27",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com/envoyproxy/baze
+```
+
+---
+
+### Incident Patch 3: `ad910a2d` (2026-12-27)
+**Commit Message**: quic: apply cluster tls_params and max_session_keys 0 to upstream QUIC connections (#50378)
+
+Upstream HTTP/3 connections ignore the `ecdh_curves`,
+`signature_algorithms` and `compliance_policies` of the cluster's TLS
+context, so they use the TLS library's defaults, unlike TLS over TCP.
+`max_session_keys: 0` does not disable session resumption either.
+
+`QuicClientTransportSocketFactory` now applies these settings to the
+QUICHE client config, and creates no session cache if `max_session_keys`
+is 0. Other values do not limit the cache: it is per worker and counts
+servers, not sessions, and the default of 1 would shrink it from 1024
+entries to one. This is the upstream counterpart of #49859.
+
+HTTP/3 handshakes that only succeeded because the settings were ignored
+now fail, for example with `CNSA1_202603` and an Envoy upstream that has
+an RSA certificate, since QUIC listeners sign with SHA-256 for RSA keys.
+
+AI disclosure: This PR was written with AI assistance.
+
+Part of #25418
+
+Risk Level: Medium, previously ignored settings now apply.
+
+Testing: The new `quic_upstream_tls_params_integration_test` runs each
+setting over TCP and HTTP/3 and expects the same result. Without the
+change, the
+
+**File**: `api/envoy/extensions/transport_sockets/tls/v3/tls.proto` (modified, +3/-0)
+```diff
+@@ -71,6 +71,9 @@ message UpstreamTlsContext {
+   // for TLSv1.2 and older) to be stored for session resumption.
+   //
+   // Defaults to 1, setting this to 0 disables session resumption.
++  //
++  // Upstream QUIC (HTTP/3) connections only use this setting to disable session resumption. Other
++  // values do not limit the number of sessions they store.
+   google.protobuf.UInt32Value max_session_keys = 4;
+ 
+   // Controls enforcement of the ``keyUsage`` extension in peer certificates. If set to ``true``,
+```
+
+**File**: `changelogs/current/minor_behavior_changes/quic__upstream-tls-settings.rst` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++Upstream QUIC (HTTP/3) connections now apply the
++:ref:`ecdh_curves <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.ecdh_curves>`,
++:ref:`signature_algorithms <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.signature_algorithms>`
++and :ref:`compliance_policies <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.compliance_policies>`
++of the cluster's TLS context, and setting
++:ref:`max_session_keys <envoy_v3_api_field_extensions.transport_sockets.tls.v3.UpstreamTlsContext.max_session_keys>`
++to 0 disables session resumption on them, as on TLS connections over TCP. Previously they ignored
++these settings, used the TLS library's defaults and always allowed session resumption. With
++``ecdh_curves`` unset, they now use Envoy's default groups. These match the TLS library's defaults,
++except in FIPS builds, which no longer offer X25519, or when
++``envoy.reloadable_features.pqc_default_ecdh_curves`` or
++``envoy.reloadable_features.p384_default_ecdh_curves`` is set to ``false``.
++Upstream HTTP/3 handshakes that only succeeded because these settings were ignored now fail, for
++example with a CNSA compliance policy and a server that signs with SHA-256.
++This change can be reverted by setting runtime guard
++``envoy.reloadable_features.quic_upstream_apply_tls_settings`` to ``false``; the guard is evaluated
++when a cluster's transport socket factory is created, so flipping it does not affect existing
++clusters until the factory is rebuilt.
+```
+
+**File**: `source/common/quic/BUILD` (modified, +1/-0)
+```diff
+@@ -592,6 +592,7 @@ envoy_cc_library(
+         "//source/common/tls:client_ssl_socket_lib",
+         "//source/common/tls:context_config_lib",
+         "//source/common/tls:context_lib",
++        "//source/common/tls:utility_lib",
+         "@quiche//:quic_core_crypto_crypto_handshake_lib",
+         "@envoy_api//envoy/extensions/transport_sockets/quic/v3:pkg_cc_proto",
+     ]),
+```
+
+**File**: `source/common/quic/quic_client_transport_socket_factory.cc` (modified, +46/-2)
+```diff
+@@ -11,6 +11,7 @@
+ #include "source/common/tls/cert_compression.h"
+ #include "source/common/tls/context_config_impl.h"
+ #include "source/common/tls/context_impl.h"
++#include "source/common/tls/utility.h"
+ 
+ #include "absl/strings/str_cat.h"
+ #include "quiche/quic/core/crypto/quic_client_session_cache.h"
+@@ -85,6 +86,29 @@ absl::Status configureQuicClientCertChain(SSL_CTX* quic_ssl_ctx,
+   return absl::OkStatus();
+ }
+ 
++// Applies the configured key exchange groups, signature algorithms and compliance policy to the
++// QUICHE client config, which otherwise uses the TLS library's defaults. Cipher suites and protocol
++// versions are skipped, since QUIC is TLS 1.3 only.
++absl::Status applyTlsParamsForQuic(const Ssl::ClientContextConfig& config,
++                                   quic::QuicCryptoClientConfig& crypto_config) {
++  using Extensions::TransportSockets::Tls::Utility::compliancePolicyToSslPolicy;
++  using Extensions::TransportSockets::Tls::Utility::validateCipherCurveAndSigalgsOnSslCtx;
++
++  const Ssl::HandshakerCapabilities capabilities = config.capabilities();
++  RETURN_IF_NOT_OK(validateCipherCurveAndSigalgsOnSslCtx(
++      /*cipher_suites=*/"",
++      capabilities.provides_ciphers_and_curves ? absl::string_view() : config.ecdhCurves(),
++      capabilities.provides_sigalgs ? absl::string_view() : config.signatureAlgorithms(),
++      crypto_config.ssl_ctx()));
++  if (const auto policy = config.compliancePolicy(); policy.has_value()) {
++    const auto ssl_policy_or_error = compliancePolicyToSslPolicy(*policy);
++    RETURN_IF_NOT_OK(ssl_policy_or_error.status());
++    // QUICHE applies the policy to each connection last, as it overrides the settings above.
++    crypto_config.set_ssl_compliance_policy(*ssl_policy_or_error);
++  }
++  return absl::OkStatus();
++}
++
+ } // namespace
+ 
+ absl::StatusOr<std::unique_ptr<QuicClientTransportSocketFactory>>
+@@ -127,7 +151,9 @@ QuicClientTransportSocketFactory::QuicClientTransportSocketFactory(
+     : QuicTransportSocketFactoryBase(factory_context.statsScope(), "client"),
+       tls_slot_(factory_context.serverFactoryContext().threadLocal()),
+       client_certificates_enabled_(Runtime::runtimeFeatureEnabled(
+-          "envoy.reloadable_features.quic_upstream_client_certificates")) {
++          "envoy.reloadable_features.quic_upstream_client_certificates")),
++      apply_tls_settings_(Runtime::runtimeFeatureEnabled(
++          "envoy.reloadable_features.quic_upstream_apply_tls_settings")) {
+   auto factory_or_error = Extensions::TransportSockets::Tls::ClientSslSocketFactory::create(
+       std::move(config), factory_context.serverFactoryContext().sslContextManager(),
+       factory_context.statsScope());
+@@ -175,11 +201,29 @@ std::shared_ptr<quic::QuicCryptoClientConfig> QuicClientTransportSocketFactory::
+         clientContextConfig()->certificateValidationContext()->trustChainVerification() ==
+             envoy::extensions::transport_sockets::tls::v3::CertificateValidationContext::
+                 ACCEPT_UNTRUSTED;
++    // Without a session cache, QUICHE does not resume sessions.
++    std::unique_ptr<quic::QuicClientSessionCache> session_cache;
++    if (!apply_tls_settings_ || clientContextConfig()->maxSessionKeys() > 0) {
++      session_cache = std::make_unique<quic::QuicClientSessionCache>();
 +    }
-     config.set_local_rate_limit_per_downstream_
+     // If the context has been updated, update the crypto config.
+     tls_config.client_context_ = context;
+     tls_config.crypto_config_ = std::make_shared<quic::QuicCryptoClientConfig>(
+         std::make_unique<Quic::EnvoyQuicProofVerifier>(std::move(context), accept_untrusted),
+-        std::make_unique<quic::QuicClientSessionCache>());
++        std::move(session_cache));
++
++    if (apply_tls_settings_) {
++      absl::Status status =
++          applyTlsParamsForQuic(*clientContextConfig(), *tls_config.crypto_config_);
++      if (!status.ok()) {
++        // The TLS context for TCP has validated the same settings, so a failure here means a bug.
++        // Fail closed rather than connecting with the TLS library's defaults.
++        IS_ENVOY_BUG(absl::StrCat("Failed to apply TLS parameters for QUIC: ", status.message()));
++        tls_config.client_context_ = nullptr;
++        tls_config.crypto_config_ = nullptr;
++        return nullptr;
++      }
++    }
+ 
+     using Extensions::TransportSockets::Tls::CertCompression;
+     CertCompression::registerAlgorithms(
+```
+
+**File**: `source/common/quic/quic_client_transport_socket_factory.h` (modified, +3/-0)
+```diff
+@@ -73,6 +73,9 @@ class QuicClientTransportSocketFactory : public Network::CommonUpstreamTransport
+   // installation agree for the lifetime of this factory; a runtime flag flip only affects
+   // factories created afterwards.
+   const bool client_certificates_enabled_;
++  // The value of envoy.reloadable_features.quic_upstream_apply_tls_settings, latched at
++  // construction so that all workers agree for the lifetime of this factory.
++  const bool apply_tls_settings_;
+ };
+ 
+ class QuicClientTransportSocketConfigFactory
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
+```diff
+@@ -253,6 +253,7 @@ RUNTIME_GUARD(envoy_reloadable_features_quic_report_zero_stream_limit_before_han
+ RUNTIME_GUARD(envoy_reloadable_features_quic_send_server_preferred_address_to_all_clients);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_support_additional_ecdsa_curves);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_tls_handshake_stats);
++RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_apply_tls_settings);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_auto_host_sni);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_client_certificates);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_reads_fixed_number_packets);
+```
+
+**File**: `test/common/quic/quic_transport_socket_factory_test.cc` (modified, +16/-0)
+```diff
+@@ -847,6 +847,22 @@ TEST_F(QuicClientTransportSocketFactoryTest, FailClosedWhenCertificateCannotBeIn
+                    "Failed to install client certificate chain for QUIC");
+ }
+ 
++// Settings which cannot be applied to the QUICHE SSL context should be unreachable, because the TLS
++// context for TCP validates them, so it is an ENVOY_BUG; the factory fails closed.
++TEST_F(QuicClientTransportSocketFactoryTest, FailClosedWhenTlsParamsCannotBeApplied) {
++  initialize();
++  ON_CALL(*context_config_, capabilities()).WillByDefault(Return(Ssl::HandshakerCapabilities{}));
++  context_config_->curves_ = "not-a-curve";
++
++  Ssl::ClientContextSharedPtr ssl_context{new NiceMock<Ssl::MockClientContext>()};
++  EXPECT_CALL(context_.server_context_.ssl_context_manager_, createSslClientContext(_, _))
++      .WillOnce(Return(ssl_context));
++  ASSERT_TRUE(update_callback_().ok());
++
++  EXPECT_ENVOY_BUG(EXPECT_EQ(nullptr, factory_->getCryptoConfig()),
++                   "Failed to apply TLS parameters for QUIC: Failed to initialize ECDH curves");
++}
++
+ // A `trusted_ca` delivered over SDS is not resolved yet when the listener is configured, so a
+ // filter chain that requires a client certificate is accepted and the trust anchor is checked when
+ // the secret arrives and the SSL context is created. Handshakes are rejected in the meantime.
+```
+
+**File**: `test/integration/BUILD` (modified, +22/-0)
+```diff
+@@ -1543,6 +1543,28 @@ envoy_cc_test(
+     ]),
+ )
+ 
++envoy_cc_test(
++    name = "quic_upstream_tls_params_integration_test",
++    size = "large",
++    srcs = select({
++        "//bazel:disable_http3": [],
++        "//conditions:default": ["quic_upstream_tls_params_integration_test.cc"],
++    }),
++    data = ["//test/config/integration/certs"],
++    rbe_pool = {
++        "gcc": {"build": "linux_x64_small"},
++        "coverage": {"link": "linux_x64_large"},
++        "tsan": {"link": "linux_x64_small"},
++    },
++    tags = [
++        "cpu:3",
++    ],
++    deps = envoy_select_enable_http3([
++        ":http_protocol_integration_lib",
++        "@envoy_api//envoy/extensions/transport_sockets/tls/v3:pkg_cc_proto",
++    ]),
++)
++
+ envoy_cc_test(
+     name = "multiplexed_upstream_integration_test",
+     size = "large",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50444** (2026-12-28):  grpc: fix watermark callback UAF in AsyncStreamImpl (@yanjunxiang-google)
 - **PR #50440** (2026-12-27): dynamic_modules: destroy the HTTP filter config on the main thread (@agrawroh)
 - **PR #50437** (2026-12-27): ratelimit: make default token bucket optional in per-route local ratelimit config (@rudrakhp)
+- **PR #50434** (2026-12-28): matcher: add MatchTree and custom matcher benchmarks (@wbpcode)
 - **PR #50421** (2026-12-23): dynamic_modules: disable TLS session resumption for the cert validator (@agrawroh)
 - **PR #50420** (2026-12-23): dynamic_modules: do not keep the health checker alive from a queued report (@agrawroh)
-- **PR #50412** (2026-12-23): deps: Bump `bazel-registry` -> 03c8745 (@dependency-envoy[bot])
-- **PR #50408** (2026-12-23): Fix flake in cert selector test (@ravenblackx)
 
 ---
 
@@ -1660,26 +1671,22 @@ to a default bu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dynamic_modules: destroy the HTTP filter config on the main thread
+## X. conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard
 
 **RULE**:
-When implementing operations in `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `470908c2`: dynamic_modules: destroy the HTTP filter config on the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `544bed57`: conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Fixed an HTTP dynamic module filter configuration being destroyed on a worker thread when a stream
-outlived an ECDS update and released the last reference to it. The worker then ran the module's
-``envoy_dynamic_module_on_http_filter_config_destroy`` hook and cancelled the configuration's HTTP
-callouts and streams, which belong to the main thread. The configuration is now always destroyed on
-the main thread. Also fixed the ``envoy_dynamic_module_on_http_filter_per_route_config_destroy`` hook
-being skipped when a worker released a per-route configuration while the server shut down.
+Removed runtime flag ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` and
+legacy code paths.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1689,4 +1696,4 @@ being skipped when a worker released a per-route configuration while the server 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `470908c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `544bed57` are properly handled with clean fallback behavior.

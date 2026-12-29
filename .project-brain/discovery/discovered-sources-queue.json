@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T03:12:51.338Z",
+  "updated_at": "2026-12-29T03:26:53.778Z",
   "stats": {
-    "total_discovered": 23781,
-    "approved_pending_harvest": 22622,
+    "total_discovered": 23828,
+    "approved_pending_harvest": 22669,
     "harvested_count": 0,
     "rejected_count": 1159,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22589,
+      "COMMUNITY_AND_EXPERT": 22636,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -515101,6 +515101,1040 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
         "fileName": "ydb-platform-ydb-learnings.md"
+      }
+    },
+    "SRC-5F21FFA12FEB": {
+      "id": "SRC-5F21FFA12FEB",
+      "url": "https://claude.ai/code/session_017xSuvnsTbR17KvrN4NE1Ao",
+      "title": "https://claude.ai/code/session_017xSuvnsTbR17KvrN4NE1Ao",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:41.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-FA6FCEE4BD63": {
+      "id": "SRC-FA6FCEE4BD63",
+      "url": "https://claude.ai/code/session_017xSuvqVULce6di26NURzcm",
+      "title": "https://claude.ai/code/session_017xSuvqVULce6di26NURzcm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:41.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-40FB4713624C": {
+      "id": "SRC-40FB4713624C",
+      "url": "https://github.com/google/quiche/compare/0702d55..27c170c",
+      "title": "https://github.com/google/quiche/compare/0702d55..27c170c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:43.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-7EDFC7C31860": {
+      "id": "SRC-7EDFC7C31860",
+      "url": "https://github.com/envoyproxy/bazel-registry/commit/13306028657a65552b19d81bbb4d57beaf2b249d",
+      "title": "https://github.com/envoyproxy/bazel-registry/commit/13306028657a65552b19d81bbb4d57beaf2b249d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:43.539Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-C3AFBBBFA8BA": {
+      "id": "SRC-C3AFBBBFA8BA",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:43.863Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-21C2314C529A": {
+      "id": "SRC-21C2314C529A",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:44.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-C03BE9850419": {
+      "id": "SRC-C03BE9850419",
+      "url": "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel",
+      "title": "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:44.603Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-C7DBB8E87286": {
+      "id": "SRC-C7DBB8E87286",
+      "url": "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel",
+      "title": "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:44.812Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-271E1929FAE2": {
+      "id": "SRC-271E1929FAE2",
+      "url": "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel",
+      "title": "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:45.442Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-98FDA06A35FD": {
+      "id": "SRC-98FDA06A35FD",
+      "url": "https://bcr.bazel.build/modules/zstd/1.6.0/source.json",
+      "title": "https://bcr.bazel.build/modules/zstd/1.6.0/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:45.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-FD16F31EC097": {
+      "id": "SRC-FD16F31EC097",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:45.860Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-57C7F99F696E": {
+      "id": "SRC-57C7F99F696E",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:46.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-C3155EF1E2AD": {
+      "id": "SRC-C3155EF1E2AD",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:46.298Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-ECDCDDB2E10A": {
+      "id": "SRC-ECDCDDB2E10A",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:46.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-1FD76F68CEE2": {
+      "id": "SRC-1FD76F68CEE2",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:46.741Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-9EFA4DA45A3C": {
+      "id": "SRC-9EFA4DA45A3C",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:46.949Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-4EE30C459F36": {
+      "id": "SRC-4EE30C459F36",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:47.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-102B03D20D45": {
+      "id": "SRC-102B03D20D45",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:47.383Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-EF02EA3976DD": {
+      "id": "SRC-EF02EA3976DD",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:47.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-CDDCA6CC22CC": {
+      "id": "SRC-CDDCA6CC22CC",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:47.793Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-21B1B9C613A9": {
+      "id": "SRC-21B1B9C613A9",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:48.017Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-3975C6A2CCD5": {
+      "id": "SRC-3975C6A2CCD5",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:48.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-D414A9710BF1": {
+      "id": "SRC-D414A9710BF1",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:48.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-5463AC6DE495": {
+      "id": "SRC-5463AC6DE495",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:48.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-6E977CF355B8": {
+      "id": "SRC-6E977CF355B8",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:48.851Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-EF0BBDC306FF": {
+      "id": "SRC-EF0BBDC306FF",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:49.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-2403F4124A64": {
+      "id": "SRC-2403F4124A64",
+      "url": "https://raw.githubusercontent.com/envoyproxy/baze",
+      "title": "https://raw.githubusercontent.com/envoyproxy/baze",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:49.278Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-1715D1261A9A": {
+      "id": "SRC-1715D1261A9A",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:49.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-05DFFEB49E45": {
+      "id": "SRC-05DFFEB49E45",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:49.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-E2F9DD9C54DE": {
+      "id": "SRC-E2F9DD9C54DE",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:50.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-82DF2D108B97": {
+      "id": "SRC-82DF2D108B97",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:50.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-F3AA9F4A9343": {
+      "id": "SRC-F3AA9F4A9343",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:50.614Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-60D6526811B2": {
+      "id": "SRC-60D6526811B2",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:50.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-53BCCDCFC51D": {
+      "id": "SRC-53BCCDCFC51D",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:51.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-263F3101F352": {
+      "id": "SRC-263F3101F352",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:51.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-3B8D83CFDC17": {
+      "id": "SRC-3B8D83CFDC17",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/35.1.bcr.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/35.1.bcr.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:51.471Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-850C7E4A0642": {
+      "id": "SRC-850C7E4A0642",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:51.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-AAC394F786B6": {
+      "id": "SRC-AAC394F786B6",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:51.881Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-CD0AA3B44CBE": {
+      "id": "SRC-CD0AA3B44CBE",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:52.108Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-51072D5CD922": {
+      "id": "SRC-51072D5CD922",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:52.311Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-DA08AEECD10B": {
+      "id": "SRC-DA08AEECD10B",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:52.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-8D27CE07578D": {
+      "id": "SRC-8D27CE07578D",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:52.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-540EEA655BAB": {
+      "id": "SRC-540EEA655BAB",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:52.940Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-0C102E8EA737": {
+      "id": "SRC-0C102E8EA737",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/MODULE.bazel",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:53.144Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-0AD25BDE88C0": {
+      "id": "SRC-0AD25BDE88C0",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/source.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/source.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:53.370Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-C7B197690F31": {
+      "id": "SRC-C7B197690F31",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097/bazel_registry.json",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097/bazel_registry.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:53.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-A66B926F8017": {
+      "id": "SRC-A66B926F8017",
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5",
+      "title": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:26:53.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T03:12:54.814Z",
+  "last_updated": "2026-12-29T03:26:57.411Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42201,
+  "total_items": 42206,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8f6bcf80820fb0421df4d62181ae0cd387139ec35a6340620ea694280f43cf2",
+      "content_hash": "0b8db104bf4b7741f3a61dd05c4f583021978d62f7d1e372dfd25d49546660bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:12:54.814Z"
+      "persisted_at": "2026-12-29T03:26:57.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218300,8 +218300,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "470908c2",
-      "content_hash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
+      "source_version": "b94485bc",
+      "content_hash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -218489,6 +218489,11 @@
           "number": 16180,
           "title": "destroy the HTTP filter config on the main thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16366,
+          "title": "remove skip_pending_overflow_count_on_active_rq runtime guard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218496,7 +218501,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T19:11:34.269Z",
+      "verified_at": "2026-12-29T03:26:36.046Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218538,10 +218543,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "470908c2",
-      "content_hash": "067e675c33e1627c723f33661526332669b2f79dacdc0b892d9cda097d974095",
+      "source_version": "b94485bc",
+      "content_hash": "9bf633d22c292665b6e710defe79c460e3accfdf19e177f9f2623de336bda8e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T19:11:35.626Z"
+      "persisted_at": "2026-12-29T03:26:37.342Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -218550,10 +218555,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "470908c2",
-      "content_hash": "ebcab0b1d1f0b760b7b1631bb0e80add15047e326e1c1855b9180b17a8ff71f6",
+      "source_version": "b94485bc",
+      "content_hash": "8e35d9c354348f8186b08e6de272584d4b3faaa956e9a06d007b595b7b3bd09c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:11:35.973Z"
+      "persisted_at": "2026-12-29T03:26:37.692Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -219114,9 +219119,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec8ac00aac2ab1c5fd8f8e04c4a10a8db031ffee428965f2f8276cea96a80a6c",
+      "content_hash": "beed4b0daecd3553b74b465800488f57dd0cf6fd850a9056c72f902abc4f4e38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T19:11:47.675Z"
+      "persisted_at": "2026-12-29T03:26:54.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -219126,9 +219131,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "76bf113f263ad89314fd39c30c276416438b36128d81ffa5cc999acbf6949df0",
+      "content_hash": "709982c3ee270bea11f73e28de9484d821ac2bceb3dd0cb8f734def5f9bda1f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:11:48.014Z"
+      "persisted_at": "2026-12-29T03:26:55.117Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -279099,8 +279104,8 @@
       "slug": "joreilly-confetti",
       "platform": "github",
       "source_url": "https://github.com/joreilly/Confetti",
-      "source_version": "87600348",
-      "content_hash": "35319feaed41268dc1a396a416a9c00bafa102b5050ccba4d215cb359cd2cebe",
+      "source_version": "c6630be3",
+      "content_hash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "promoted_rules": [
@@ -279148,6 +279153,11 @@
           "number": 15995,
           "title": "Add the conference assistant to the web app, on Chrome's built-in model",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16365,
+          "title": "Check Koin definitions at build time",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279155,7 +279165,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T02:46:08.855Z",
+      "verified_at": "2026-12-29T03:26:33.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279209,10 +279219,10 @@
       "relative_path": "08_VERIFICATION/joreilly-confetti-verification-protocol-empirical-defect-shield-for-joreilly-con.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/Confetti",
       "repository": "joreilly/Confetti",
-      "source_version": "87600348",
-      "content_hash": "169c6d1078a5bafaf29d72172ec329940afa7c30d329cbb36910001a74197869",
+      "source_version": "c6630be3",
+      "content_hash": "6dde3beb9e33bf6fae77fe35731549945cdeab8061d0c66895b6316f06469ee9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T02:46:10.924Z"
+      "persisted_at": "2026-12-29T03:26:34.904Z"
     },
     "rule-8720": {
       "learning_id": "rule-8720",
@@ -279272,9 +279282,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-confetti-learnings",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a7ec6751dab064541e15965fec50297482b394fe0acfb6de86455e17f87ed5e",
+      "content_hash": "e091b6b7b85c629d94bfa09fb3e1d2652ab9972d94d5360353a3deeb9bc09bbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T02:46:20.022Z"
+      "persisted_at": "2026-12-29T03:26:42.558Z"
     },
     "candidate_directive-listpack-update-size-before-shrinking-allocation": {
       "item_id": "candidate_directive-listpack-update-size-before-shrinking-allocation",
@@ -332606,10 +332616,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "repository": "joreilly/Confetti",
-      "source_version": "c4f9a6d8",
-      "content_hash": "7b6ad5fc8ba558950a204025d280e52f58209f93c7e6e6f49efdf9960200f7e9",
+      "source_version": "c6630be3",
+      "content_hash": "c8d55a6b1a9d456ecee7ffb3ba07bb3b38bd0aff52dc960978f7585d67e1c083",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:50:07.295Z"
+      "persisted_at": "2026-12-29T03:26:34.480Z"
     },
     "rule-9557": {
       "learning_id": "rule-9557",
@@ -332707,9 +332717,9 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "271e16c7e3af1437fa3b665be17e40677d63e0f55a7e4018043bb643876b4b7e",
+      "content_hash": "32bea93ef554848ddce4a9aab21e414cd28a013d1cc51bb1e83c21d9da552672",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:53:12.418Z"
+      "persisted_at": "2026-12-29T03:26:42.226Z"
     },
     "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table": {
       "item_id": "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table",
@@ -571521,9 +571531,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c13a368e180da21adb1b17346184ef79bf1df60afadd38adf68d7c6a3940352",
+      "content_hash": "7dd5e04d8def492ca4812579a2da54c21d9d918c6ecc23a79fa37416b9847ee8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:12:54.482Z"
+      "persisted_at": "2026-12-29T03:26:57.077Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585913,13 +585923,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S7YJ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AA3X-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b0da2fc2d547cd53fa2ba3446ff3d8506f971695973174ff43cba4688507e0c",
+      "content_hash": "0c39a0adf402def29c12cce25aaa297216572b2b353c3f804589b5e1de06334f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:12:54.092Z"
+      "persisted_at": "2026-12-29T03:26:56.686Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -595050,6 +595060,70 @@
       "content_hash": "3e961ba35d61442164d15953e3fec857473a9761e555599c64a7b1ad5559ed51",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T03:12:51.831Z"
+    },
+    "rule-16365": {
+      "learning_id": "rule-16365",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16365,
+      "title": "Check Koin definitions at build time",
+      "source_url": "https://github.com/joreilly/Confetti",
+      "source_version": "c6630be3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:26:33.246Z"
+    },
+    "candidate_directive-check-koin-definitions-at-build-time": {
+      "item_id": "candidate_directive-check-koin-definitions-at-build-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9YNO-check-koin-definitions-at-build-time.md",
+      "title": "Check Koin definitions at build time",
+      "repository": "joreilly-confetti-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0ba79b0984f569c96e64d6eb5105b9b436e26e3afcee17ade47b93d0ace66ef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T03:26:41.845Z"
+    },
+    "rule-16366": {
+      "learning_id": "rule-16366",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16366,
+      "title": "remove skip_pending_overflow_count_on_active_rq runtime guard",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "b94485bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:26:36.046Z"
+    },
+    "candidate_directive-remove-skip_pending_overflow_count_on_active_rq-runtime-guard": {
+      "item_id": "candidate_directive-remove-skip_pending_overflow_count_on_active_rq-runtime-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9UW5-remove-skip_pending_overflow_count_on_active_rq-runtime-guard.md",
+      "title": "remove skip_pending_overflow_count_on_active_rq runtime guard",
+      "repository": "envoyproxy/envoy",
+      "source_version": "b94485bc",
+      "content_hash": "bdfdbd2919bb17f7436fe3100c9074c3e75dacac46dde7f68575d78f972a824c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T03:26:36.967Z"
+    },
+    "candidate_directive-conn_pool-remove-skip_pending_overflow_count_on_active_rq-runtime-guard": {
+      "item_id": "candidate_directive-conn_pool-remove-skip_pending_overflow_count_on_active_rq-runtime-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A8C5-conn_pool-remove-skip_pending_overflow_count_on_active_rq-runtime-guard.md",
+      "title": "conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64255f555a1e2fcae15d8d4607d96462322f80908b7e178fc64361283af6af75",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T03:26:54.390Z"
     }
   },
   "ai-builder-brain": {

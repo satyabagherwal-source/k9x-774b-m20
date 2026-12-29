@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T03:12:44.272Z",
-  "total_cycles_completed": 21097,
-  "total_learnings_persisted": 21097,
-  "total_rules_promoted": 17697,
+  "last_updated": "2026-12-29T03:26:36.556Z",
+  "total_cycles_completed": 21099,
+  "total_learnings_persisted": 21099,
+  "total_rules_promoted": 17699,
   "history": [
-    {
-      "timestamp": "2026-12-28T00:07:03.692Z",
-      "repository": "microsoft/FrogNano-4B-2609",
-      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T00:23:16.342Z",
-      "repository": "FrancisRing/Prism",
-      "learningId": "learn-huggingface-francisring-prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T00:23:26.430Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T03:12:44.272Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:26:33.695Z",
+      "repository": "joreilly/Confetti",
+      "learningId": "learn-github-joreilly-confetti",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:26:36.556Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

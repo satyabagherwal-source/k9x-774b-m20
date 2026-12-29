@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T03:12:48.280Z",
-    "lastVerified": "2026-12-29T03:12:48.280Z",
+    "lastChecked": "2026-12-29T03:26:40.538Z",
+    "lastVerified": "2026-12-29T03:26:40.538Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -239,9 +239,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T02:23:35.682Z",
+    "lastChecked": "2026-12-29T03:26:38.131Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T02:23:35.682Z"
+    "lastVerified": "2026-12-29T03:26:38.131Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -284,9 +284,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-28T19:34:02.940Z",
+    "lastChecked": "2026-12-29T03:26:32.948Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-28T19:34:02.940Z"
+    "lastVerified": "2026-12-29T03:26:32.948Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3604,9 +3604,9 @@
   "svenstaro-miniserve": {
     "name": "miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-27T01:50:32.023Z",
+    "lastChecked": "2026-12-29T03:26:22.955Z",
     "revisionIdentifier": "5a3544d0",
-    "lastVerified": "2026-12-27T01:50:32.023Z"
+    "lastVerified": "2026-12-29T03:26:22.955Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -5729,9 +5729,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-27T12:57:44.543Z",
+    "lastChecked": "2026-12-29T03:26:35.872Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-27T12:57:44.543Z"
+    "lastVerified": "2026-12-29T03:26:35.872Z"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -6394,14 +6394,14 @@
     "officialUrl": "https://github.com/envoyproxy/envoy",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-27T19:11:32.758Z",
-    "lastVerified": "2026-12-27T19:11:32.758Z",
+    "lastChecked": "2026-12-29T03:26:34.477Z",
+    "lastVerified": "2026-12-29T03:26:34.477Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
+    "contentHash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9695,6 +9695,30 @@
     "contentHash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "joshcarty-google-searchconsole": {
+    "name": "google-searchconsole",
+    "officialUrl": "https://github.com/joshcarty/google-searchconsole",
+    "lastChecked": "2026-12-29T03:26:25.470Z",
+    "revisionIdentifier": "9ab5a265",
+    "lastVerified": "2026-12-29T03:26:25.470Z"
+  },
+  "joreilly-confetti": {
+    "name": "joreilly/Confetti",
+    "officialUrl": "https://github.com/joreilly/Confetti",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-29T03:26:31.583Z",
+    "lastVerified": "2026-12-29T03:26:31.583Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-joreilly-confetti",
+    "contentHash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
