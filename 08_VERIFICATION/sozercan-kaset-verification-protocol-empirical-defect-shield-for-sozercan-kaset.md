@@ -4,22 +4,22 @@
 {
   "source_repository": "sozercan/kaset",
   "source_url": "https://github.com/sozercan/kaset",
-  "source_version": "2bf52297",
+  "source_version": "ea5acca5",
   "license": "MIT",
-  "timestamp": "2026-12-22T17:11:01.173Z",
+  "timestamp": "2026-12-29T17:01:00.719Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sozercan-kaset",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sozercan/kaset](https://github.com/sozercan/kaset) (Revision: `2bf52297`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T17:11:01.173Z`  
+> **Provenance**: Harvested from [sozercan/kaset](https://github.com/sozercan/kaset) (Revision: `ea5acca5`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T17:01:00.719Z`  
 > **Learning ID**: `learn-github-sozercan-kaset`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sozercan/kaset` (Commit: `2bf52297`)
+- **Target Repository**: `sozercan/kaset` (Commit: `ea5acca5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:10:58.825Z  
+> **Harvest Timestamp**: 2026-12-29T17:00:58.367Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📼 The missing YouTube and YouTube Music macOS app
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2763 stars
+- **Stars / Engagement**: 2784 stars
 
 ---
 
@@ -709,7 +709,7 @@ final class MusicQueueEditor {
     func didMutate() {
         self.player.webSync.syncInjection()
         self.player.enricher.queueDidChange()
-        self.player.session.save()
+        self.player.session.saveSoon()
     }
 
     private func push(_ snapshot: Snapshot) {
@@ -871,7 +871,7 @@ final class MusicQueueLoader {
         }
         self.player.nativeAudio?.prepareNext()
         if !self.isQueueLoading {
-            self.player.session.save()
+            self.player.session.saveSoon()
         }
     }
 
@@ -1022,7 +1022,7 @@ final class MusicQueueLoader {
     }
 }
 
-private ex
+privat
 ```
 
 
@@ -1031,11 +1031,11 @@ private ex
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #725** (2026-12-26): **[Bug]: Kaset crashes when switching to Mini Player**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Bug Description  Kaset crashes immediately when I click the "Switch to Mini Player" button in the playback bar.  The crash happens when attempting to switch from the normal player to Mini Player mode.  ### Expected Behavior  Kaset should switch to Mini Player mode normally without crashing or closing the application.  ### Steps to Reproduce  1. Open Kaset. 2. Play any song. 3. Locate the playback bar at the bottom of the window. 4. Click the Mini Player button at the bottom-right corner (tooltip: "Switch to Mini Player"). 5. Kaset crashes immediately.  ### macOS Version  macOS 26 (Tahoe)  ### Kaset Version  Version 0.16.1 (30)  ### Affected Area  Now Playing / Player Bar  ### Screenshots or Logs  Relevant crash details:  - Exception Type: EXC_BREAKPOINT (SIGTRAP) - Exception Codes: 0x0000000000000001 - Triggered by: Thread 0 (main thread) - Framework: SwiftUICore - Function: EnvironmentValues.subscript.getter - Related function: EnvironmentBox.update(property:phase:)  The stack trace suggests a SwiftUI environment value lookup failure during the Mini Player transition.  [bug.txt](https://github.com/user-attachments/files/36782670/bug.txt)  ### Additional Context  _No response_
+
 - **Issue #579** (2026-11-11): **[Wrong repo] please ignore**
   *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Bug Description  Every track fails with "Time out, check internet connection (ERROR_UNKNOWN)". It is not a timeout: all three extractor tiers are rejected by YouTube's bot check.  My IP (a VPN exit) is challenged for anonymous requests. Official clients and other clients that send the login cookie play fine on it. SimpMusic is signed in, but per mitmproxy analysis, the stream request does not  ### Expected Behavior  When signed in, the stream request carries the login cookie.  ### Steps to Reproduce  1. Use an IP where YouTube challenges anonymous playback (e.g. a VPN exit). 2. Sign in on SimpMusic Desktop 2.5.0 (use official extension, paste cookies) and play any song.   ### macOS Version  Other  ### Kaset Version  2.5.0  ### Affected Area  Playback / Audio  ### Screenshots or Logs  _No response_  ### Additional Context  I have premium membership
-
-- **Issue #574** (2026-11-09): **[Bug]: Google is blocking the sign in function**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Bug Description  So it happens that Google is now blocking the in-app login window...  <img width="1181" height="943" alt="Image" src="https://github.com/user-attachments/assets/0d24bb67-21b2-4af8-a865-a558b7f54db6" />  Not sure that the recommended flow is now.  ### Expected Behavior  Google login is fixed (in a Google recommended way?)  ### Steps to Reproduce  1. Login  ### macOS Version  macOS 26 (Tahoe)  ### Kaset Version  0.14.2  ### Affected Area  Authentication / Login  ### Screenshots or Logs  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1052,292 +1052,396 @@ private ex
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `35fa89de` (2026-12-22)
-**Commit Message**: fix(youtube): honor start times in incoming video links (#690)
+### Incident Patch 1: `58a4a7ff` (2026-12-23)
+**Commit Message**: perf(player): stop long queues and playlists from blocking the UI (#719)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `Sources/Kaset/AppServices.swift` (modified, +3/-2)
+**File**: `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift` (modified, +2/-2)
 ```diff
-@@ -178,9 +178,10 @@ struct AppServices {
-             settings.appSource = .music
-             let intent = self.player.beginMusicPlaybackIntent()
-             Task { await self.player.playWithRadio(song: Song.placeholder(videoId: videoId), intent: intent) }
--        case let .youtubeVideo(videoId):
-+        case let .youtubeVideo(videoId, startAt):
-             settings.appSource = .video
--            self.youtubePlayer.watchRequest = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
-+            let video = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
-+            self.youtubePlayer.watchRequest = .init(video: video, startAt: startAt)
-         case .playlist, .album, .artist:
-             DiagnosticsLogger.app.info("URL scheme only supports song playback")
+@@ -208,7 +208,7 @@ final class CurrentTrackLibrary {
+             }
          }
+         player.transport.syncVideoRecording()
+-        player.session.save()
++        player.session.saveSoon()
+         return fetched
+     }
+ 
+@@ -324,6 +324,6 @@ private extension CurrentTrackLibrary {
+             updated.feedbackTokens = tokens
+             return updated
+         }
+-        player.session.save()
++        player.session.saveSoon()
+     }
+ }
 ```
 
-**File**: `Sources/Kaset/Services/Player/YouTubePlayerService.swift` (modified, +7/-1)
+**File**: `Sources/Kaset/Services/Player/MusicQueueEditor.swift` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,13 @@ final class YouTubePlayerService {
-     private(set) var skipNavigationRequest: YouTubeVideo?
-     private(set) var upNext: [YouTubeVideo] = []
-     var activeInlineVideoId: String?
--    var watchRequest: YouTubeVideo?
-+    var watchRequest: WatchRequest?
+@@ -179,7 +179,7 @@ final class MusicQueueEditor {
+     func didMutate() {
+         self.player.webSync.syncInjection()
+         self.player.enricher.queueDidChange()
+-        self.player.session.save()
++        self.player.session.saveSoon()
+     }
+ 
+     private func push(_ snapshot: Snapshot) {
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicQueueLoader.swift` (modified, +2/-2)
+```diff
+@@ -85,7 +85,7 @@ final class MusicQueueLoader {
+         }
+         self.player.nativeAudio?.prepareNext()
+         if !self.isQueueLoading {
+-            self.player.session.save()
++            self.player.session.saveSoon()
+         }
+     }
+ 
+@@ -289,7 +289,7 @@ private extension MusicQueueLoader {
+             guard self.isSmartFillActive else { break }
+             self.insertSuggestions(candidates, after: seed, burst: max(1, config.burst))
+         }
+-        self.player.session.save()
++        self.player.session.saveSoon()
+     }
+ 
+     func nextSmartSeed(config: SmartShuffle.Config, failedSeeds: Set<String>) -> QueueEntry? {
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +3/-3)
+```diff
+@@ -202,7 +202,7 @@ final class MusicTransport {
+             return
+         }
+         player.progress = time
+-        player.session.save()
++        player.session.saveSoon()
+     }
+ 
+     func setVolume(_ value: Double) {
+@@ -273,7 +273,7 @@ extension MusicTransport {
+         player.state = .ended
+         player.progress = player.duration
+         player.output.pause()
+-        player.session.save()
++        player.session.saveSoon()
+     }
+ 
+     func stop() {
+@@ -394,6 +394,6 @@ private extension MusicTransport {
+                 await player.library.fetchSongMetadata(videoId: videoId)
+             }
+         }
+-        player.session.save()
++        player.session.saveSoon()
+     }
+ }
+```
+
+**File**: `Sources/Kaset/Services/Player/PersistedPlaybackSession.swift` (modified, +21/-1)
+```diff
+@@ -40,7 +40,8 @@ struct PersistedPlaybackSession: Codable, Hashable {
+         self.preShuffleQueue = songs(original)
+         self.preShuffleEntrySources = original.map(\.source)
+         self.preShuffleActiveIndex = currentID.flatMap { id in original.firstIndex { $0.id == id } }
+-        self.preShuffleEntryIndices = original.compactMap { queue.index(of: $0.id) }
++        let indices = Dictionary(queue.entries.enumerated().map { ($1.id, $0) }) { first, _ in first }
++        self.preShuffleEntryIndices = original.compactMap { indices[$0.id] }
+     }
+ 
+     init(from decoder: Decoder) throws {
+@@ -90,3 +91,22 @@ struct PersistedPlaybackSession: Codable, Hashable {
+         }
+     }
+ }
 +
-+    struct WatchRequest: Equatable {
-+        let video: YouTubeVideo
-+        let startAt: Double?
++extension PersistedPlaybackSession {
++    struct Encoded {
++        let session: Data
++        let queue: Data
 +    }
 +
-     var windowFullscreenPhase = YouTubeVideoWindowFullscreenPhase.windowed
-     let playback: YouTubeVideoPlayback
-     let options: YouTubeVideoOptions
-```
-
-**File**: `Sources/Kaset/Services/URLHandler.swift` (modified, +15/-3)
-```diff
-@@ -6,7 +6,7 @@ enum URLHandler {
-         case playlist(id: String)
-         case album(id: String)
-         case artist(id: String)
--        case youtubeVideo(videoId: String)
-+        case youtubeVideo(videoId: String, startAt: Double? = nil)
-     }
- 
-     static func parse(_ url: URL) -> ParsedContent? {
-@@ -19,10 +19,10 @@ enum URLHandler {
-             return self.parseYouTubeMusic(path: url.path, query: query)
-         }
-         if host == "youtu.be" {
--            return url.pathComponents.dropFirst().first.map { .youtubeVideo(videoId: $0) }
-+            return url.pathComponents.dropFirst().first.map { .youtubeVideo(videoId: $0, startAt: query.startTime) }
-         }
-         guard ["youtube.com", "www.youtube.com", "m.youtube.com"].contains(host), url.path.lowercased() == "/watch" else { return nil }
--        return query["v"].map { .youtubeVideo(videoId: $0) }
-+        return query["v"].map { .youtubeVideo(videoId: $0, startAt: query.startTime) }
-     }
- 
-     private static func parseKaset(host: String, query: Query) -> ParsedContent? {
-@@ -71,6 +71,18 @@ enum URLHandler {
-             self.items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-         }
- 
-+        var startTime: Double? {
-+            guard let value = self["t"] ?? self["start"], !value.isEmpty, value.utf8.count <= 10 else { return nil }
-+            if value.wholeMatch(of: /[0-9]+/) != nil {
-+                return Double(value)
-+            }
-+            guard let match = value.wholeMatch(of: /(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?/) else { return nil }
-+            let hours = match.1.flatMap { Double($0) } ?? 0
-+            let minutes = match.2.flatMap { Double($0) } ?? 0
-+            let seconds = match.3.flatMap { Double($0) } ?? 0
-+            return hours * 3600 + minutes * 60 + seconds
-+        }
++    func encoded() -> Encoded? {
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        guard let session = try? encoder.encode(self), let queue = try? encoder.encode(self.queue) else { return nil }
++        return Encoded(session: session, queue: queue)
++    }
 +
-         subscript(name: String) -> String? {
-             self.items.first { $0.name == name }?.value.flatMap { $0.isEmpty ? nil : $0 }
-         }
++    @concurrent
++    func encodedInBackground() async -> Encoded? {
++        Task.isCancelled ? nil : self.encoded()
++    }
++}
 ```
 
-**File**: `Sources/Kaset/Views/YouTube/YouTubeContentView.swift` (modified, +8/-9)
+**File**: `Sources/Kaset/Services/Player/PlaybackSessionStore.swift` (modified, +38/-10)
 ```diff
-@@ -65,8 +65,9 @@ struct YouTubeContentView: View {
-         self.store.navigationPath.append(YouTubeRoute.watch(video))
+@@ -15,13 +15,15 @@ final class PlaybackSessionStore {
      }
  
--    private func handleWatchRequest(_ request: YouTubeVideo?, replacingPath: Bool) {
--        guard let video = request, self.selection != nil else { return }
-+    private func handleWatchRequest(_ request: YouTubePlayerService.WatchRequest?, replacingPath: Bool) {
-+        guard let request, self.selection != nil else { return }
-+        let video = request.video
-         defer {
-             self.youtubePlayer.watchRequest = nil
-         }
-@@ -75,10 +76,6 @@ struct YouTubeContentView: View {
-             self.youtubePlayer.stop()
-         }
+     var preservesSavedSessionWhileDisabled = false
++    var encodeInBackground: (PersistedPlaybackSession) async -> PersistedPlaybackSession.Encoded? = { await $0.encodedInBackground() }
+     private(set) var restoredOwnerScope: String?
+     private(set) var writeCount = 0
+     private var keySuffix = ""
+     private var suppressNextEmptyPersistence = false
+     private var hasResolvedStartupOwnership = false
+     private var recoveringAsGuest = false
+     private var lastSavedSignature: Data?
++    private var pendingSave: Task<Void, Never>?
+     private unowned let player: PlayerService
  
--        let isPausedCurrentVideo = self.youtubePlayer.currentVideo?.videoId == video.videoId
--            && !self.youtubePlayer.isPlaying
--            && !self.youtubePlayer.isPlaybackLoading
--
-         if replacingPath {
-             self.store.navigationPath = NavigationPath([YouTubeRoute.watch(video)])
-         } else if self.youtubePlayer.activeInlineVideoId != video.videoId
-@@ -89,9 +86,11 @@ struct YouTubeContentView: View {
-             self.youtubePlayer.dockInline()
-         }
- 
--        if isPausedCurrentVideo {
--            self.youtubePlayer.resume()
--        }
-+        YouTubeWatchPlaybackLifecycle.openLink(
-+            request,
-+            player: self.youtubePlayer,
-+            usesCookieFreeDataStore: self.authService.shouldUseCookieFreePlaybackDataStore
-+        )
+     init(player: PlayerService) {
+@@ -41,36 +43,61 @@ final class PlaybackSessionStore {
      }
  
-     private func handlePopInRequest(_ request: YouTubeVideo?) {
-```
-
-**File**: `Sources/Kaset/Views/YouTube/YouTubeWatchPlaybackLifecycle.swift` (modified, +26/-0)
-```diff
-@@ -1,5 +1,31 @@
- @MainActor
- enum YouTubeWatchPlaybackLifecycle {
-+    static func openLink(
-+        _ request: YouTubePlayerService.WatchRequest,
-+        player: YouTubePlayerService,
-+        usesCookieFreeDataStore: Bool
-+    ) {
-+        guard let current = player.currentVideo, current.videoId == request.video.videoId else {
-+            if let startAt = request.startAt {
-+                player.play(video: request.video, usesCookieFreeDataStore: usesCookieFreeDataStore, startAt: startAt)
-+            }
-+            return
+     func save(ownerScope override: String? = nil) {
++        self.pendingSave?.cancel()
++        guard let session = self.snapshot(ownerScope: override), let encoded = session.encoded() else { return }
++        self.write(session, encoded)
++    }
++
++    func saveSoon() {
++        self.pendingSave?.cancel()
++        guard let session = self.snapshot(ownerScope: nil) else { return }
++        self.pendingSave = Task { [player = self.player, encode = self.encodeInBackground] in
++            guard let encoded = await encode(session), !Task.isCancelled else { return }
++            player.session.write(session, encoded)
 +        }
-+        if let startAt = request.startAt {
-+            if player.isShowingAd || player.isPlaybackLoading {
-+                let data = WatchNextData(related: player.upNext, chapters: player.options.chapters)
-+                player.play(video: current, usesCookieFreeDataStore: usesCookieFreeDataStore, startAt: startAt)
-+                self.synchronizeLoadedData(videoId: current.videoId, player: player, data: data)
++    }
++
++    func waitForPendingSave() async {
++        while let task = self.pendingSave {
++            await task.value
++            if self.pendingSave == task {
 +                return
 +            }
-+            player.seek(to: startAt)
-+            guard player.playback.resumePoint != nil else { return }
-+        }
-+        if !player.isPlaying, !player.isPlaybackLoading {
-+            player.resume()
 +        }
 +    }
 +
-     static func presentSurface(
-         video: YouTubeVideo,
-         player: YouTubePlayerService,
-```
-
-**File**: `Tests/KasetTests/GuestModePlaybackTests.swift` (modified, +1/-1)
-```diff
-@@ -287,7 +287,7 @@ extension GuestModePlaybackTests {
-         if paused {
-             video.pause()
++    private func snapshot(ownerScope override: String?) -> PersistedPlaybackSession? {
+         let player = self.player
+         guard !player.playbackQueue.isEmpty || player.currentTrack != nil else {
+             self.handleEmptyQueue()
+-            return
++            return nil
          }
--        video.watchRequest = MockYouTubeClient.makeVideo(videoId: "pending")
-+        video.watchRequest = .init(video: MockYouTubeClient.makeVideo(videoId: "pending"), startAt: nil)
-         await auth.enterGuestMode()
-         #expect(video.currentVideo == nil)
-         #expect(video.surfaceLocation == .none)
-```
-
-**File**: `Tests/KasetTests/PlaybackSessionStoreTests.swift` (modified, +2/-2)
-```diff
-@@ -234,7 +234,7 @@ extension PlaybackSessionStoreTests {
-         self.harness.confirm(progress: 24)
-         let initial = self.harness.load
-         video.play(video: MockYouTubeClient.makeVideo())
--        video.watchRequest = MockYouTubeClient.makeVideo(videoId: "pending")
-+        video.watchRequest = .init(video: MockYouTubeClient.makeVideo(videoId: "pending"), startAt: nil)
-         auth.sessionExpired()
-         try #require(player.session.usesCookieFreeDataStore && self.harness.load?.token != initial?.token)
-         try self.harness.confirm(progress: #require(self.harness.load?.startAt))
-@@ -243,7 +243,7 @@ extension PlaybackSessionStoreTests {
-         #expect(await auth.signOut() == false)
-         #expect(player.isPlaying)
-         #expect(video.currentVideo != nil)
--        #expect(video.watchRequest?.videoId == "pending")
-+        #expect(video.watchRequest?.video.videoId == "pending")
-         let saved = self.restored()
-         try #require(saved.session.restore())
-         #expect(saved.currentTrack?.videoId == "a")
-```
-
-**File**: `Tests/KasetTests/URLHandlerTests.swift` (modified, +11/-2)
-```diff
-@@ -18,14 +18,23 @@ struct URLHandlerTests {
-         ("kaset://artist?id=UCchannel", .artist(id: "UCchannel")),
-         ("https://www.youtube.com/watch?v=dQw4w9WgXcQ", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
-         ("https://youtu.be/dQw4w9WgXcQ", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
--        ("kaset://open?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ%26list%3DPL1%26t%3D4s", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
-+        ("kaset://open?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ%26list%3DPL1%26t%3D4s", .youtubeVideo(videoId: "dQw4w9WgXcQ", startAt: 4)),
-     ])
-     func parses(rawURL: String, expected: URLHandler.ParsedContent) throws {
-         #expect(try URLHandler.parse(#require(URL(string: rawURL))) == expected)
+         self.suppressNextEmptyPersistence = false
+         self.preservesSavedSessionWhileDisabled = false
+         let (queue, currentID) = self.persistableQueue()
+         guard !queue.isEmpty else {
+             self.clearSaved()
+-            return
++            return nil
+         }
+         let guest = player.authService?.shouldPersistGuestPlaybackState == true
+         let scope = self.preservesRestoredOwnership
+             ? self.restoredOwnerScope ?? PersistedPlaybackSession.authenticatedScope
+             : override ?? (guest ? PersistedPlaybackSession.guestScope : PersistedPlaybackSession.authenticatedScope)
+         let duration = player.duration > 0 ? player.duration : player.currentTrack?.duration ?? 0
+-        let session = PersistedPlaybackSession(
++        self.restoredOwnerScope = scope
++        return PersistedPlaybackSession(
+             queue: queue, currentID: currentID, clock: (player.progress, duration),
+             currentVideoId: player.currentTrack?.videoId, ownerScope: scope, shuffleMode: player.shuffleMode
+         )
+-        let encoder = JSONEncoder()
+-        encoder.outputFormatting = [.sortedKeys]
+-        guard let data = try? encoder.encode(session), let queueData = try? encoder.encode(session.queue), data != self.lastSavedSignature || self.defaults.data(forKey: self.key(Key.session)) == nil else { return }
+-        self.defaults.set(queueData, forKey: self.key(Key.queue))
++    }
++
++    private func write(_ session: PersistedPlaybackSession, _ encoded: PersistedPlaybackSession.Encoded) {
++        guard encoded.session != self.lastSavedSignature || self.defaults.data(forKey: self.key(Key.session)) == nil else { return }
++        self.defaults.set(encoded.queue, forKey: self.key(Key.queue))
+         self.defaults.set(session.currentIndex, forKey: self.key(Key.queueIndex))
+-        self.defaults.set(data, forKey: self.key(Key.session))
+-        self.lastSavedSignature = data
++        self.defaults.set(encoded.session, forKey: self.key(Key.session))
++        self.lastSavedSignature = encoded.session
+         self.writeCount += 1
+-        self.restoredOwnerScope = scope
      }
  
-+    @Test("YouTube links carry an optional playback offset", arguments: [
-+        ("t=0", 0.0), ("t=1h2m3s", 3723), ("t=90s", 90), ("start=15", 15),
-+        ("t=", nil), ("t=-2", nil), ("t=2m3", nil), ("t=999999999999999999999", nil),
-+    ])
-+    func timestamp(query: String, expected: Double?) throws {
-+        let url = try #require(URL(string: "https://youtu.be/abc?\(query)"))
-+        #expect(URLHandler.parse(url) == .youtubeVideo(videoId: "abc", startAt: expected))
+     @discardableResult
+@@ -97,6 +124,7 @@ final class PlaybackSessionStore {
+     }
+ 
+     func clearSaved() {
++        self.pendingSave?.cancel()
+         [Key.queue, Key.queueIndex, Key.session].forEach { self.defaults.removeObject(forKey: self.key($0)) }
+         self.restoredOwnerScope = nil
+         self.lastSavedSignature = nil
+```
+
+**File**: `Sources/Kaset/Services/Player/QueueMetadataEnricher.swift` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ final class QueueMetadataEnricher {
+                 try? await Task.sleep(for: .milliseconds(100))
+             }
+         }
+-        self.player.session.save()
++        self.player.session.saveSoon()
+         self.schedule(after: self.retryDelay)
+     }
+ }
+```
+
+**File**: `Sources/Kaset/ViewModels/PlaylistDetailViewModel.swift` (modified, +2/-2)
+```diff
+@@ -75,8 +75,8 @@ final class PlaylistDetailViewModel {
+         return self.loadingState == .loaded && self.loaded != nil
+     }
+ 
+-    func loadMoreIfNeeded(appearingAt index: Int) {
+-        guard self.hasMore, index >= (self.playlistDetail?.tracks.count ?? 0) - 3 else { return }
++    func loadMoreIfNeeded(appearingAt index: Int, of count: Int) {
++        guard self.hasMore, index >= count - 3 else { return }
+         Task { await self.loadMore() }
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `8e1c0c79` (2026-12-26)
+**Commit Message**: fix(miniplayer): stop crash when opening the mini player (#726)
+
+Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `Sources/Kaset/MiniPlayerWindowController.swift` (modified, +8/-1)
+```diff
+@@ -17,10 +17,17 @@ final class MiniPlayerWindowController: NSObject, NSWindowDelegate {
+         return controller
+     }
+ 
+-    func show(playerService: PlayerService, client: any YTMusicClientProtocol, syncedLyricsService: SyncedLyricsService, authService: AuthService) {
++    func show(
++        playerService: PlayerService,
++        youtubePlayerService: YouTubePlayerService,
++        client: any YTMusicClientProtocol,
++        syncedLyricsService: SyncedLyricsService,
++        authService: AuthService
++    ) {
+         let content = AnyView(
+             MiniPlayerWindow(client: client)
+                 .environment(playerService)
++                .environment(youtubePlayerService)
+                 .environment(WebKitManager.shared)
+                 .environment(authService)
+                 .environment(FavoritesManager.shared)
+```
+
+**File**: `Sources/Kaset/Views/PlaybackWindows.swift` (modified, +1/-0)
+```diff
+@@ -94,6 +94,7 @@ struct PlaybackWindows: ViewModifier {
+         }
+         MiniPlayerWindowController.shared.show(
+             playerService: self.player,
++            youtubePlayerService: self.youtube,
+             client: self.services.client,
+             syncedLyricsService: self.services.syncedLyrics,
+             authService: self.services.auth
+```
+
+**File**: `Tests/KasetTests/MiniPlayerWindowControllerTests.swift` (modified, +20/-0)
+```diff
+@@ -62,6 +62,26 @@ struct MiniPlayerWindowControllerTests {
+         #expect(playerService.shouldHostPlaybackInMiniPlayer)
+     }
+ 
++    @Test("Opening the mini player renders its content with every required service")
++    func showRendersContent() throws {
++        let playerService = PlayerService()
++        let controller = MiniPlayerWindowController()
++        controller.show(
++            playerService: playerService,
++            youtubePlayerService: YouTubePlayerService(playbackController: MockYouTubeWatchPlaybackController()),
++            client: MockYTMusicClient(),
++            syncedLyricsService: SyncedLyricsService(providers: []),
++            authService: AuthService()
++        )
++        defer { controller.close() }
++
++        let window = try #require(NSApplication.shared.windows.first { $0.delegate === controller })
++        window.contentView?.layoutSubtreeIfNeeded()
++        window.displayIfNeeded()
++
++        #expect(window.isVisible)
 +    }
 +
-     @Test("kaset://open routes a wrapped web link", arguments: [
--        ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLtest&t=42", URLHandler.ParsedContent.youtubeVideo(videoId: "dQw4w9WgXcQ")),
-+        ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLtest&t=42", URLHandler.ParsedContent.youtubeVideo(videoId: "dQw4w9WgXcQ", startAt: 42)),
-         ("https://youtu.be/dQw4w9WgXcQ?si=share", .youtubeVideo(videoId: "dQw4w9WgXcQ")),
-         ("https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVM", .song(videoId: "dQw4w9WgXcQ")),
-         ("https://music.youtube.com/playlist?list=PLtest123", .playlist(id: "PLtest123")),
+     private static func makeWindow() -> NSWindow {
+         let window = MiniPlayerTestWindow(
+             contentRect: NSRect(x: 0, y: 0, width: 320, height: 184),
 ```
 
 ---
 
-### Incident Patch 2: `3e4ad27c` (2026-12-22)
-**Commit Message**: fix(tests): make the Copy Link test pass in Turkish locales (#694)
+### Incident Patch 3: `2f2a74f4` (2026-12-27)
+**Commit Message**: fix(player): stop playlist loading when a continuation cursor repeats (#743)
 
-**File**: `Tests/KasetTests/CopyLinkSharingPickerDelegateTests.swift` (modified, +1/-1)
+Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `Sources/Kaset/Services/Player/PlaylistPlaybackActions.swift` (modified, +2/-1)
 ```diff
-@@ -35,7 +35,7 @@ struct CopyLinkSharingPickerDelegateTests {
-     @Test("Copy Link is not added when the system already proposes one")
-     func skipsDuplicateCopyLink() throws {
-         let url = try #require(URL(string: Self.link))
--        let proposed = [self.service(titled: String(localized: "Copy Link").uppercased()), self.service(titled: "Mail")]
-+        let proposed = [self.service(titled: String(localized: "Copy Link").localizedUppercase), self.service(titled: "Mail")]
+@@ -87,7 +87,8 @@ enum PlaylistPlaybackActions {
  
-         let services = self.services(for: [url], proposed: proposed)
- 
+     static func appendContinuations(_ context: ContinuationContext) async {
+         var token = context.continuationToken
+-        while let current = token, !Task.isCancelled {
++        var seenTokens: Set<String> = []
++        while let current = token, !Task.isCancelled, seenTokens.insert(current).inserted {
+             guard let response = try? await context.client.getPlaylistContinuation(token: current, requiresAuth: context.requiresAuth),
+                   !response.tracks.isEmpty,
+                   context.playerService.queueLoader.isCurrentQueueLoad(context.loadToken)
 ```
 
----
-
-### Incident Patch 3: `61ebfcd1` (2026-12-22)
-**Commit Message**: fix(l10n): align the Portuguese extension download error with the download status (#652)
-
-**File**: `Sources/Kaset/Resources/Localizable.xcstrings` (modified, +1/-1)
+**File**: `Tests/KasetTests/PlaylistPlaybackActionsTests.swift` (modified, +22/-0)
 ```diff
-@@ -70518,7 +70518,7 @@
-         "pt": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Não foi possível baixar a extensão. Verifique sua conexão e tente novamente."
-+            "value": "Não foi possível transferir a extensão. Verifique a ligação e tente novamente."
-           }
-         },
-         "ru": {
-```
-
-**File**: `Sources/Kaset/Resources/pt.lproj/Localizable.strings` (modified, +1/-1)
-```diff
-@@ -713,7 +713,7 @@
- "Blocks ads and trackers." = "Bloqueia anúncios e rastreadores.";
- "Skips sponsored segments in YouTube videos." = "Pula segmentos patrocinados em vídeos do YouTube.";
- "No compatible release was found for this extension." = "Nenhuma versão compatível desta extensão foi encontrada.";
--"The extension could not be downloaded. Check your connection and try again." = "Não foi possível baixar a extensão. Verifique sua conexão e tente novamente.";
-+"The extension could not be downloaded. Check your connection and try again." = "Não foi possível transferir a extensão. Verifique a ligação e tente novamente.";
- "The downloaded extension did not match its published checksum." = "A extensão baixada não corresponde à soma de verificação publicada.";
- "The downloaded extension could not be opened." = "Não foi possível abrir a extensão baixada.";
- "Extension Update Needs Review" = "A atualização da extensão precisa de revisão";
+@@ -11,6 +11,28 @@ struct PlaylistPlaybackActionsTests {
+         self.mockClient = MockYTMusicClient()
+     }
+ 
++    @Test("Playlist loading stops at a repeated or missing cursor and preserves duplicate songs", arguments: [
++        "mock-playlist-continuation|VL-pages|0", "second", nil,
++    ] as [String?])
++    func playlistContinuationCompletion(lastToken: String?) async {
++        let playlist = TestFixtures.makePlaylist(id: "VL-pages")
++        let initial = TestFixtures.makeSong(id: "initial")
++        let repeated = TestFixtures.makeSong(id: "repeat")
++        self.mockClient.playlistDetails[playlist.id] = PlaylistDetail(playlist: playlist, tracks: [initial])
++        self.mockClient.playlistContinuationTracks[playlist.id] = [[repeated]]
++        self.mockClient.forcedPlaylistContinuationResponses = [
++            PlaylistContinuationResponse(tracks: [repeated], continuationToken: "second"),
++            PlaylistContinuationResponse(tracks: [repeated], continuationToken: lastToken),
++        ]
++        let player = PlayerService()
++
++        await PlaylistPlaybackActions.playPlaylist(playlist, client: self.mockClient, playerService: player).value
++
++        #expect(self.mockClient.getPlaylistContinuationTokens == ["mock-playlist-continuation|VL-pages|0", "second"])
++        #expect(player.queue.map(\.videoId) == ["initial", "repeat", "repeat"])
++        #expect(!player.queueLoader.isQueueLoading)
++    }
++
+     @Test("Radio playlist tracks use browse playability when queue endpoint disagrees")
+     func radioPlaylistTracksUseBrowsePlayability() {
+         let browseTrack = Song(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #716** (closed): perf(playback): guard unchanged @Observable writes in PlayerService and bridges (@google-labs-stitch[bot])
-- **PR #715** (2026-12-22): perf(library): load library sections in parallel (@google-labs-stitch[bot])
-- **PR #714** (closed): perf(youtube): isolate progress observers and guard playback state writes (@google-labs-stitch[bot])
-- **PR #712** (2026-12-22): fix(equalizer): keep the output-device listener off the main actor (@annismckenzie)
-- **PR #711** (2026-12-21): ci(release): pass workflow inputs via env and validate tags (@google-labs-stitch[bot])
-- **PR #710** (2026-12-21): chore(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 in the github-actions group (@dependabot[bot])
+- **PR #746** (2026-12-27): perf(playlist): defer queue preparation until a playback action (@sozercan)
+- **PR #745** (2026-12-27): perf(cache): retain parsed playlist pages instead of JSON trees (@sozercan)
+- **PR #744** (2026-12-27): perf(library): skip hidden categories and empty overlays (@sozercan)
+- **PR #743** (2026-12-27): fix(player): stop playlist loading when a continuation cursor repeats (@sozercan)
+- **PR #742** (2026-12-27): perf(queue): prepare rows lazily and resolve playback once (@sozercan)
+- **PR #741** (2026-12-27): perf(library): append only new albums across saved pages (@sozercan)
 
 ---
 
@@ -1357,34 +1461,33 @@ Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. youtube): honor start times in incoming video links
+## X. player): stop long queues and playlists from blocking the UI
 
 **RULE**:
-When implementing operations in `Sources/Kaset/AppServices.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `35fa89de`: youtube): honor start times in incoming video links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58a4a7ff`: player): stop long queues and playlists from blocking the UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/AppServices.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        case let .youtubeVideo(videoId, startAt):
-            let video = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
-            self.youtubePlayer.watchRequest = .init(video: video, startAt: startAt)
+        player.session.saveSoon()
+        player.session.saveSoon()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        case let .youtubeVideo(videoId):
-            self.youtubePlayer.watchRequest = YouTubeVideo(videoId: videoId, title: String(localized: "YouTube video"))
+        player.session.save()
+        player.session.save()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `35fa89de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58a4a7ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

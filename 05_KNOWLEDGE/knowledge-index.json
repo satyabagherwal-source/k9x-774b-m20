@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T16:48:59.620Z",
+  "last_updated": "2026-12-29T17:01:21.684Z",
   "total_verified_learnings": 9442,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42444,
+  "total_items": 42450,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "a7d16a80",
-      "content_hash": "13154d7d8915fe181a817ff1558b378522f905c2cf561ef1a4c7f545fe00202b",
+      "source_version": "6f7fa1c9",
+      "content_hash": "4cf1eb50274c13842c8cda1c82363b949db47f68761bb7f4d31da17b589e2bc9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T14:37:58.268Z"
+      "persisted_at": "2026-12-29T17:01:11.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "d520b9cd1522acf623a9a232d8b8310a01855d2c565fd269cf073d2dff00e6d8",
+      "content_hash": "3527cdc008e5712158558e121ebabe38ea5a9d188d5fd5eb2950fba7f4204f1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T14:38:06.466Z"
+      "persisted_at": "2026-12-29T17:01:19.403Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224963,8 +224963,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "a7d16a80",
-      "content_hash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
+      "source_version": "6f7fa1c9",
+      "content_hash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225667,6 +225667,11 @@
           "number": 16440,
           "title": "bump MSRV to 1.101, set trim-paths and install.profile",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16455,
+          "title": "keep a substituted value in one argument",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225674,7 +225679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T14:37:56.600Z",
+      "verified_at": "2026-12-29T17:01:09.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227527,10 +227532,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "a7d16a80",
-      "content_hash": "5f0fbd2873379ef5f9592faf55a68bb6a71f9892d008a27f33a27c47bc849250",
+      "source_version": "6f7fa1c9",
+      "content_hash": "9fd07c833c0dc36aec6811ee25ff524a5787266ecc03ac9293792069de2cc5d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T14:37:57.876Z"
+      "persisted_at": "2026-12-29T17:01:10.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227600,9 +227605,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f388082df120dadd7e561d852a2abf11c213b60ea08be5416ce19c17cce17b0",
+      "content_hash": "f3ba257a7edc53965afd46ed7b1b18a66171d144a3de334300d226008d89ec93",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T14:38:06.092Z"
+      "persisted_at": "2026-12-29T17:01:19.006Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -287178,8 +287183,8 @@
       "slug": "sozercan-kaset",
       "platform": "github",
       "source_url": "https://github.com/sozercan/kaset",
-      "source_version": "2bf52297",
-      "content_hash": "9be0f358472beccc3326db03be93b9e5b93c381ce7b14705247084723300aba2",
+      "source_version": "ea5acca5",
+      "content_hash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
       "dossier_path": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "promoted_rules": [
@@ -287217,6 +287222,11 @@
           "number": 15473,
           "title": "honor start times in incoming video links",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16454,
+          "title": "stop long queues and playlists from blocking the UI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287224,7 +287234,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:11:00.289Z",
+      "verified_at": "2026-12-29T17:00:59.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287278,10 +287288,10 @@
       "relative_path": "08_VERIFICATION/sozercan-kaset-verification-protocol-empirical-defect-shield-for-sozercan-kaset.md",
       "title": "Verification Protocol: Empirical Defect Shield for sozercan/kaset",
       "repository": "sozercan/kaset",
-      "source_version": "2bf52297",
-      "content_hash": "8ce64be7b1b6743f8d5c7a1d51228b594f79c6e1a41433a0dc2a11950feeb0fe",
+      "source_version": "ea5acca5",
+      "content_hash": "713ab21fcb7844b1894e7bd0234b2970e4c4647ffb89557e88debf3dc33b4352",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:11:01.869Z"
+      "persisted_at": "2026-12-29T17:01:01.538Z"
     },
     "rule-8808": {
       "learning_id": "rule-8808",
@@ -287377,9 +287387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sozercan-kaset-learnings",
       "repository": "sozercan-kaset-learnings",
       "source_version": "HEAD",
-      "content_hash": "a904904d6e8124b312f271b133931fbfd75fb060269f9775379ce272b8e02b8b",
+      "content_hash": "b31d79f4a0665eb0a23553a60fff712fe6461fd27c2b380677fe72bc5dc30862",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:11:18.602Z"
+      "persisted_at": "2026-12-29T17:01:16.026Z"
     },
     "learn-github-urllib3-urllib3": {
       "learning_id": "learn-github-urllib3-urllib3",
@@ -378663,10 +378673,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sozercan-kaset-technical-construction-intelligence-sozercan-kaset-core-invariant.md",
       "title": "Technical Construction Intelligence: sozercan/kaset Core Invariants",
       "repository": "sozercan/kaset",
-      "source_version": "8d39ad05",
-      "content_hash": "7b098327366e32a09e0a4539b62e4029546df008abdf9456e9466d2fc50e1834",
+      "source_version": "ea5acca5",
+      "content_hash": "37888d0f9ec4c1bbabad75b3588eb4827aae2386ce166807d9032186a2290b81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T22:10:43.927Z"
+      "persisted_at": "2026-12-29T17:01:01.138Z"
     },
     "rule-10619": {
       "learning_id": "rule-10619",
@@ -378702,9 +378712,9 @@
       "title": "Technical Construction Intelligence: sozercan-kaset-learnings Core Invariants",
       "repository": "sozercan-kaset-learnings",
       "source_version": "HEAD",
-      "content_hash": "e850ed8701ddb88c5d1b33ea3b682dddb981bda7a9c6aaea91414b35c08aaff7",
+      "content_hash": "2ce53e5bb58a52c41cb72a60a5f0fb254f15830080bd81c6b05d21feac8b9287",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T22:11:34.902Z"
+      "persisted_at": "2026-12-29T17:01:15.638Z"
     },
     "candidate_directive-suggested-sessions-dashboard-settings-and-guide": {
       "item_id": "candidate_directive-suggested-sessions-dashboard-settings-and-guide",
@@ -548342,13 +548352,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L18U-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DLZ8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f53e157a4b331bd6eec408728305544ddc0ddb570e86911f3af06c2f273d2eb2",
+      "content_hash": "d24258ab2fa63dcc9207521b2a96b2720c47990a52b29a5a307eda73ed5e8aee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:03:12.271Z"
+      "persisted_at": "2026-12-29T17:01:20.900Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -548358,9 +548368,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "94d3f596335920358b7a47999f7edf4b985fe062430edc2c2bdc2997784b62ca",
+      "content_hash": "9547fdc8ec94e5a82491920d2aa6edce1e037384bcda34bbdaf78515985bd0df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:03:12.657Z"
+      "persisted_at": "2026-12-29T17:01:21.294Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -548370,9 +548380,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c41ca965b975fa845532b40d34cf856dac2edd35fedb2a120bb83a4a64fa2c80",
+      "content_hash": "487ab1eb5e00d0784b64e91a3259d3ca312d630cfcc2a473a797f5e7f36c8534",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:03:13.003Z"
+      "persisted_at": "2026-12-29T17:01:21.684Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -598653,6 +598663,82 @@
       "content_hash": "3cb2966d33f79a3b59cf3e58dfb1f72ed016959111eb77c39610c9664c1ecf1f",
       "domain_letter": "D",
       "persisted_at": "2026-12-29T16:48:50.382Z"
+    },
+    "rule-16454": {
+      "learning_id": "rule-16454",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16454,
+      "title": "stop long queues and playlists from blocking the UI",
+      "source_url": "https://github.com/sozercan/kaset",
+      "source_version": "ea5acca5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T17:00:59.801Z"
+    },
+    "candidate_directive-stop-long-queues-and-playlists-from-blocking-the-ui": {
+      "item_id": "candidate_directive-stop-long-queues-and-playlists-from-blocking-the-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6EM-stop-long-queues-and-playlists-from-blocking-the-ui.md",
+      "title": "stop long queues and playlists from blocking the UI",
+      "repository": "sozercan/kaset",
+      "source_version": "ea5acca5",
+      "content_hash": "61bc335a5106117e5140cf34f926de59d55e043fe2966664593050c5a86751be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T17:01:00.719Z"
+    },
+    "rule-16455": {
+      "learning_id": "rule-16455",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16455,
+      "title": "keep a substituted value in one argument",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "6f7fa1c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T17:01:09.661Z"
+    },
+    "candidate_directive-keep-a-substituted-value-in-one-argument": {
+      "item_id": "candidate_directive-keep-a-substituted-value-in-one-argument",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DDZW-keep-a-substituted-value-in-one-argument.md",
+      "title": "keep a substituted value in one argument",
+      "repository": "dathere/qsv",
+      "source_version": "6f7fa1c9",
+      "content_hash": "1850fb0af7f222470f035d9403d697f0c2d0c282b96876aa18ab3faeaa760aed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T17:01:10.558Z"
+    },
+    "candidate_directive-player-stop-long-queues-and-playlists-from-blocking-the-ui": {
+      "item_id": "candidate_directive-player-stop-long-queues-and-playlists-from-blocking-the-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DHMM-player-stop-long-queues-and-playlists-from-blocking-the-ui.md",
+      "title": "player): stop long queues and playlists from blocking the UI",
+      "repository": "sozercan-kaset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f0022f72eb723ad8fb131230abbe6d3ce41f5790718ae6b721736ca2bcd7cad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T17:01:15.263Z"
+    },
+    "candidate_directive-foreach-keep-a-substituted-value-in-one-argument": {
+      "item_id": "candidate_directive-foreach-keep-a-substituted-value-in-one-argument",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DK99-foreach-keep-a-substituted-value-in-one-argument.md",
+      "title": "foreach): keep a substituted value in one argument",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db20d217f4f67bbd7aae7fb6282b50b04de5cec587550b44f2c43caa10bec15f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T17:01:18.670Z"
     }
   },
   "ai-builder-brain": {

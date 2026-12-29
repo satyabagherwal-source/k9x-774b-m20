@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T16:48:59.254Z",
+  "last_updated": "2026-12-29T17:01:21.294Z",
   "total_records": 4993,
   "domains": {
     "A": {
@@ -15050,8 +15050,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "5f0fbd2873379ef5f9592faf55a68bb6a71f9892d008a27f33a27c47bc849250",
-      "created_at": "2026-12-29T14:37:57.876Z"
+      "content_hash": "9fd07c833c0dc36aec6811ee25ff524a5787266ecc03ac9293792069de2cc5d0",
+      "created_at": "2026-12-29T17:01:10.984Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15119,8 +15119,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "9f388082df120dadd7e561d852a2abf11c213b60ea08be5416ce19c17cce17b0",
-      "created_at": "2026-12-29T14:38:06.092Z"
+      "content_hash": "f3ba257a7edc53965afd46ed7b1b18a66171d144a3de334300d226008d89ec93",
+      "created_at": "2026-12-29T17:01:19.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -48217,8 +48217,8 @@
       "title": "Technical Construction Intelligence: sozercan/kaset Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sozercan-kaset-technical-construction-intelligence-sozercan-kaset-core-invariant.md",
       "repository": "sozercan/kaset",
-      "content_hash": "7b098327366e32a09e0a4539b62e4029546df008abdf9456e9466d2fc50e1834",
-      "created_at": "2026-12-08T22:10:43.927Z"
+      "content_hash": "37888d0f9ec4c1bbabad75b3588eb4827aae2386ce166807d9032186a2290b81",
+      "created_at": "2026-12-29T17:01:01.138Z"
     },
     "domain_intelligence-technical-construction-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -48226,8 +48226,8 @@
       "title": "Technical Construction Intelligence: sozercan-kaset-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sozercan-kaset-learnings-technical-construction-intelligence-sozercan-kaset-lear.md",
       "repository": "sozercan-kaset-learnings",
-      "content_hash": "e850ed8701ddb88c5d1b33ea3b682dddb981bda7a9c6aaea91414b35c08aaff7",
-      "created_at": "2026-12-08T22:11:34.902Z"
+      "content_hash": "2ce53e5bb58a52c41cb72a60a5f0fb254f15830080bd81c6b05d21feac8b9287",
+      "created_at": "2026-12-29T17:01:15.638Z"
     },
     "domain_intelligence-deployment-operations-intelligence-nginx-kubernetes-ingress-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-nginx-kubernetes-ingress-core-invariants",
@@ -81400,8 +81400,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "94d3f596335920358b7a47999f7edf4b985fe062430edc2c2bdc2997784b62ca",
-      "created_at": "2026-12-29T11:03:12.657Z"
+      "content_hash": "9547fdc8ec94e5a82491920d2aa6edce1e037384bcda34bbdaf78515985bd0df",
+      "created_at": "2026-12-29T17:01:21.294Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T16:48:49.990Z",
-  "total_cycles_completed": 21194,
-  "total_learnings_persisted": 21194,
-  "total_rules_promoted": 17793,
+  "last_updated": "2026-12-29T17:01:10.180Z",
+  "total_cycles_completed": 21196,
+  "total_learnings_persisted": 21196,
+  "total_rules_promoted": 17795,
   "history": [
-    {
-      "timestamp": "2026-12-28T13:20:27.276Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T13:36:45.169Z",
-      "repository": "vasu-devs/JustHireMe",
-      "learningId": "learn-github-vasu-devs-justhireme",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T13:36:47.627Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T17:01:00.314Z",
+      "repository": "sozercan/kaset",
+      "learningId": "learn-github-sozercan-kaset",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T17:01:10.180Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

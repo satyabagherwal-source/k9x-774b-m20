@@ -22604,3 +22604,5 @@
 | `CYCLE-20261229-XDBA` | `2026-12-29T16:48:43.174Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16452` | Yes (`0c9fca86...`) |
 | `CYCLE-20261229-XHL3` | `2026-12-29T16:48:48.711Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16453` | Yes (`6b3981a3...`) |
 | `CYCLE-20261229-XIGG` | `2026-12-29T16:48:49.840Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`2a738c0e...`) |
+| `CYCLE-20261229-D633` | `2026-12-29T17:01:00.304Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16454` | Yes (`823b8606...`) |
+| `CYCLE-20261229-DDP5` | `2026-12-29T17:01:10.169Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16455` | Yes (`a062f497...`) |

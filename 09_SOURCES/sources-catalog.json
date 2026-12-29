@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "a7d16a80",
+    "sourceVersion": "6f7fa1c9",
     "license": "NOASSERTION",
-    "contentHash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
-    "lastHarvestedAt": "2026-12-29T14:37:57.105Z",
+    "contentHash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
+    "lastHarvestedAt": "2026-12-29T17:01:10.174Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -9783,10 +9783,10 @@
     "repository": "sozercan/kaset",
     "platform": "github",
     "sourceUrl": "https://github.com/sozercan/kaset",
-    "sourceVersion": "2bf52297",
+    "sourceVersion": "ea5acca5",
     "license": "MIT",
-    "contentHash": "9be0f358472beccc3326db03be93b9e5b93c381ce7b14705247084723300aba2",
-    "lastHarvestedAt": "2026-12-22T17:11:00.756Z",
+    "contentHash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
+    "lastHarvestedAt": "2026-12-29T17:01:00.308Z",
     "learningId": "learn-github-sozercan-kaset"
   },
   "digitalbazaar-pyld": {

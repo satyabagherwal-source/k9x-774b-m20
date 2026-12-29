@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-1J9K",
-    "timestamp": "2026-12-26T22:08:52.424Z",
-    "repository": "RunanywhereAI/runanywhere-sdks",
-    "learningId": "learn-github-runanywhereai-runanywhere-sdks",
-    "contentHash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-1MX4",
-    "timestamp": "2026-12-26T22:08:57.160Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "5f9d424508f310bd94b48cf134cc2aa029b2b8814a40f162fa1f3f30fc34e0f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-1PSF",
     "timestamp": "2026-12-26T22:09:00.879Z",
     "repository": "lioensky/VCPToolBox",
@@ -7492,6 +7462,36 @@
     "contentHash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-D633",
+    "timestamp": "2026-12-29T17:01:00.304Z",
+    "repository": "sozercan/kaset",
+    "learningId": "learn-github-sozercan-kaset",
+    "contentHash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-DDP5",
+    "timestamp": "2026-12-29T17:01:10.169Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

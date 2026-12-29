@@ -22637,3 +22637,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `ec2b8d17` | Multi-dimensional audit evidence | 2026-12-29T16:48:43.178Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `de71ab99` | Multi-dimensional audit evidence | 2026-12-29T16:48:48.716Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `57aec63c` | Multi-dimensional audit evidence | 2026-12-29T16:48:49.844Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `ea5acca5` | Multi-dimensional audit evidence | 2026-12-29T17:01:00.308Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6f7fa1c9` | Multi-dimensional audit evidence | 2026-12-29T17:01:10.174Z |
