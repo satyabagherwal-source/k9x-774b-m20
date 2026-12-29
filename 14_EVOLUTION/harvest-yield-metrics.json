@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T22:05:35.511Z",
-  "total_cycles_completed": 21255,
-  "total_learnings_persisted": 21255,
-  "total_rules_promoted": 17843,
+  "last_updated": "2026-12-29T22:18:14.930Z",
+  "total_cycles_completed": 21256,
+  "total_learnings_persisted": 21256,
+  "total_rules_promoted": 17844,
   "history": [
-    {
-      "timestamp": "2026-12-28T22:25:21.950Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T22:39:20.727Z",
       "repository": "sand-ai/MAGI-2",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T22:18:14.930Z",
+      "repository": "giancarloerra/SocratiCode",
+      "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

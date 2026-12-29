@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-D796",
-    "timestamp": "2026-12-27T04:49:51.354Z",
-    "repository": "czy0729/Bangumi",
-    "learningId": "learn-github-czy0729-bangumi",
-    "contentHash": "9ac70eaaf0804d5893fd799d8420da18f42207e97c7676383e36fc5f512de6e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-W8LY",
     "timestamp": "2026-12-27T05:04:39.574Z",
     "repository": "zai-org/GLM-5.2",
@@ -7492,6 +7477,21 @@
     "contentHash": "166d55fa63a2a2061a7af2f1c2cd5018936254e95fa892cff91537fa4077faac",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-P5AE",
+    "timestamp": "2026-12-29T22:18:14.918Z",
+    "repository": "giancarloerra/SocratiCode",
+    "learningId": "learn-github-giancarloerra-socraticode",
+    "contentHash": "74131fcfb18e4dbea310237cbe16837cceb4d98b13b1a65c8717540f360d62e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

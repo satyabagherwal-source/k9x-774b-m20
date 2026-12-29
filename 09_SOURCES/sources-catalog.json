@@ -2413,10 +2413,10 @@
     "repository": "giancarloerra/SocratiCode",
     "platform": "github",
     "sourceUrl": "https://github.com/giancarloerra/SocratiCode",
-    "sourceVersion": "35abeea1",
+    "sourceVersion": "0041db34",
     "license": "AGPL-3.0",
-    "contentHash": "3d9697c91a90ef6fc25718e5b43636784bb2cad27e579e8dfc1f2aa2f08852b3",
-    "lastHarvestedAt": "2026-12-28T09:12:04.220Z",
+    "contentHash": "74131fcfb18e4dbea310237cbe16837cceb4d98b13b1a65c8717540f360d62e8",
+    "lastHarvestedAt": "2026-12-29T22:18:14.924Z",
     "learningId": "learn-github-giancarloerra-socraticode"
   },
   "jaredpalmer-formik": {

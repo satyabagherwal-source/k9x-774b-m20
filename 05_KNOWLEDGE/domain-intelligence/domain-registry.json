@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T22:05:51.945Z",
+  "last_updated": "2026-12-29T22:18:24.572Z",
   "total_records": 5014,
   "domains": {
     "A": {
@@ -10829,8 +10829,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "2029026d1e3208c027ef1ac3c8731381f2ebdf5c7255ca1e444bd4b2265470f4",
-      "created_at": "2026-12-29T21:01:41.438Z"
+      "content_hash": "ff61206fa2abe134f0f967e16bee7cf67765ea90a39947deeca51eef6df79419",
+      "created_at": "2026-12-29T22:18:24.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -41797,8 +41797,8 @@
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "repository": "giancarloerra/SocratiCode",
-      "content_hash": "9bc5bbfb6df5df123aac5aee3c7090c0799017829cfc211d433cc4653a71709e",
-      "created_at": "2026-12-28T09:12:05.273Z"
+      "content_hash": "0824ac2e2d3f6fc437f9248b5f7a323509cb16a0fe31d451847dfdcd6667cae8",
+      "created_at": "2026-12-29T22:18:15.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv",
@@ -41806,8 +41806,8 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-learnings-technical-construction-intelligence-giancarl.md",
       "repository": "giancarloerra-socraticode-learnings",
-      "content_hash": "0367a5edafdc720abcea918d2ed0df72c9689c92512dfdd40423209c794553a2",
-      "created_at": "2026-12-28T09:17:59.692Z"
+      "content_hash": "df28a3f28a76d3b0306ba482e62d19a7c967b3b2518c70303f661aeb73fffcdd",
+      "created_at": "2026-12-29T22:18:20.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants",
@@ -86110,8 +86110,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d0c9a605b93f1d1468e6ff5fdd17fb8e451d456282fde0d16475da1d7e1426c0",
-      "created_at": "2026-12-29T19:06:32.027Z"
+      "content_hash": "b5d52e6ba6ac5058a1db02f1668d936c1c8dcb373c89899382dd4d5c7098336c",
+      "created_at": "2026-12-29T22:18:22.624Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

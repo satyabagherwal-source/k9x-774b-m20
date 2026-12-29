@@ -4,22 +4,22 @@
 {
   "source_repository": "giancarloerra/SocratiCode",
   "source_url": "https://github.com/giancarloerra/SocratiCode",
-  "source_version": "35abeea1",
+  "source_version": "0041db34",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-28T09:12:04.792Z",
+  "timestamp": "2026-12-29T22:18:15.335Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-giancarloerra-socraticode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `35abeea1`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-28T09:12:04.792Z`  
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `0041db34`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T22:18:15.335Z`  
 > **Learning ID**: `learn-github-giancarloerra-socraticode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `giancarloerra/SocratiCode` (Commit: `35abeea1`)
+- **Target Repository**: `giancarloerra/SocratiCode` (Commit: `0041db34`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T09:12:01.652Z  
+> **Harvest Timestamp**: 2026-12-29T22:18:12.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid semantic search, polyglot dependency graphs, symbol-level impact analysis & call-flow, interactive HTML viewer, cross-project & branch-aware search, DB/API/infra knowledge. 61% less tokens, 84% fewer calls, 37x faster. Cloud in beta.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3403 stars
+- **Stars / Engagement**: 3402 stars
 
 ---
 
@@ -980,656 +980,755 @@ main().catch((err) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c78f5832` (2026-12-24)
-**Commit Message**: fix(qdrant): check the lock and collection before repeating a project write
+### Incident Patch 1: `cea7f41e` (2026-12-27)
+**Commit Message**: fix(watcher): release the original watch lock after a checkout change
 
-A removal can finish before the socket error arrives, and a second upsert
-would then restore the deleted checkpoint. Look up the project's collection
-before resending, and throw the write error if it is gone.
-
-Losing the lock after the first attempt failed now throws that error too.
-Returning normally let the indexer report a batch as checkpointed when its
-metadata may not have been saved.
-
-Refs #226
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/services/closed-socket-retry.ts` (modified, +8/-2)
+**File**: `src/services/watcher.ts` (modified, +10/-7)
 ```diff
-@@ -16,14 +16,20 @@ function closedSocketCode(err: unknown): string | undefined {
- /**
-  * Run a Qdrant request, and run it once more if it failed on a connection the
-  * server had already closed. Every other failure, and a second failure,
-- * propagate unchanged.
-+ * propagate unchanged. `beforeRetry` receives the first error ahead of the
-+ * second attempt; if it throws, its error propagates and nothing is resent.
-  */
--export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
-+export async function retryOnClosedSocket<T>(
-+  operation: string,
-+  request: () => Promise<T>,
-+  beforeRetry?: (err: unknown) => Promise<void>,
-+): Promise<T> {
+@@ -36,8 +36,8 @@ import {
+ } from "./qdrant.js";
+ import { assertNoReclamationBarrier } from "./reclamation-barrier.js";
+ 
+-/** Active subscriptions per project path */
+-const subscriptions = new Map<string, AsyncSubscription>();
++/** The checkout can change before stop. Release the identity locked at start. */
++const subscriptions = new Map<string, AsyncSubscription & { projectId: string }>();
+ 
+ /** Debounce timers per project */
+ const debounceTimers = new Map<string, NodeJS.Timeout>();
+@@ -247,8 +247,10 @@ export async function startWatching(
+     return true;
+   }
+ 
++  let projectId: string;
    try {
-     return await request();
+-    await assertNoReclamationBarrier(projectIdFromPath(resolvedPath));
++    projectId = projectIdFromPath(resolvedPath);
++    await assertNoReclamationBarrier(projectId);
    } catch (err) {
-     const code = closedSocketCode(err);
-     if (!code) throw err;
-+    await beforeRetry?.(err);
-     logger.warn("Qdrant request hit a connection the server had closed; retrying once", { operation, code });
-     return request();
-   }
-```
-
-**File**: `src/services/qdrant.ts` (modified, +18/-8)
-```diff
-@@ -1755,7 +1755,13 @@ function profileFromPayload(
-   return parseEffectiveIndexProfile(parsed, kind);
- }
+     const message = `Refusing to watch: ${err instanceof Error ? err.message : String(err)}`;
+     logger.info(message, { projectPath: resolvedPath });
+@@ -258,7 +260,7 @@ export async function startWatching(
  
--/** Save project metadata and file hashes while the calling writer still owns its lock. */
-+/**
-+ * Save project metadata and file hashes while `ownsLock` returns true. Returns
-+ * without writing if it returns false before the first attempt. A write that
-+ * failed on a closed connection is repeated once if `ownsLock` still returns
-+ * true and the project's collection exists; otherwise its error is thrown. An
-+ * error looking up the collection is thrown in its place.
-+ */
- export async function saveProjectMetadata(
-   collName: string,
-   projectPath: string,
-@@ -1768,7 +1774,8 @@ export async function saveProjectMetadata(
-   expectedLayouts?: ReadonlyMap<string, string>,
-   previousLayouts?: ReadonlyMap<string, string>,
- ): Promise<void> {
--  if (ownsLock && !ownsLock()) return;
-+  const mayWrite = () => !ownsLock || ownsLock();
-+  if (!mayWrite()) return;
-   await ensureMetadataCollection();
-   const id = metadataPointId(collName);
-   const ownership = await localOwnershipPayload("saveProjectMetadata", collName, projectPath);
-@@ -1814,12 +1821,15 @@ export async function saveProjectMetadata(
+   // Acquire cross-process lock for watching, non-reentrantly: a watch lock
+   // this process already holds is another watcher's or reclamation's.
+-  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false });
++  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false, projectId });
+   if (!lockAcquired) {
+     logger.info("Another process is already watching this project, skipping", { projectPath: resolvedPath });
+     onProgress?.(`Another process is already watching ${resolvedPath}, skipping`);
+@@ -486,7 +488,8 @@ export async function startWatching(
        },
-     ],
-   };
--  const saved = await retryOnClosedSocket("saveProjectMetadata", async () => {
--    if (ownsLock && !ownsLock()) return false;
--    await upsertMetadataPoint("saveProjectMetadata", collName, request);
--    return true;
--  });
--  if (!saved) return;
-+  // Ownership can change while the metadata and ownership records are read.
-+  if (!mayWrite()) return;
-+  await retryOnClosedSocket(
-+    "saveProjectMetadata",
-+    () => upsertMetadataPoint("saveProjectMetadata", collName, request),
-+    async (writeError) => {
-+      if (!mayWrite() || !(await getCollectionInfo(collName)) || !mayWrite()) throw writeError;
-+    },
-+  );
-   locallyCreatedCollections.delete(collName);
- 
-   logger.info("Saved project metadata", { collName, projectPath, filesTotal, filesIndexed, indexingStatus });
-```
-
-**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (modified, +30/-3)
-```diff
-@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- const client = vi.hoisted(() => ({
-   getCollections: vi.fn(),
-   createPayloadIndex: vi.fn(),
-+  getCollection: vi.fn(),
-   retrieve: vi.fn(),
-   upsert: vi.fn(),
- }));
-@@ -13,6 +14,7 @@ vi.mock("@qdrant/js-client-rest", () => ({
-   QdrantClient: class {
-     getCollections = client.getCollections;
-     createPayloadIndex = client.createPayloadIndex;
-+    getCollection = client.getCollection;
-     retrieve = client.retrieve;
-     upsert = client.upsert;
-   },
-@@ -47,6 +49,8 @@ function saveProject(ownsLock?: () => boolean): Promise<void> {
-   );
- }
- 
-+const PROJECT_WRITE_ERROR = "saveProjectMetadata(collName=codebase_x) failed: fetch failed: other side closed [UND_ERR_SOCKET]";
-+
- const SAVES: Array<[name: string, attempts: number, save: () => Promise<void>]> = [
-   ["saveProjectMetadata", 2, () => saveProject()],
-   ["saveGraphData", 1, () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
-@@ -65,6 +69,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-   beforeEach(() => {
-     client.getCollections.mockReset().mockResolvedValue({ collections: [{ name: "socraticode_metadata" }] });
-     client.createPayloadIndex.mockReset().mockResolvedValue(true);
-+    client.getCollection.mockReset().mockResolvedValue({ points_count: 0, status: "green" });
-     client.retrieve.mockReset().mockResolvedValue(STORED);
-     client.upsert.mockReset().mockResolvedValue({ status: "completed" });
-   });
-@@ -73,7 +78,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-     vi.unstubAllEnvs();
-   });
- 
--  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s", async (code) => {
-+  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s when the collection exists but is empty", async (code) => {
-     client.upsert.mockRejectedValueOnce(transportError(code));
-     await saveProject(() => true);
-     expect(client.upsert).toHaveBeenCalledTimes(2);
-@@ -86,13 +91,35 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-     expect(client.retrieve).toHaveBeenCalledTimes(2);
-   });
- 
--  it("does not repeat the project write once the lock is lost", async () => {
-+  it("fails without repeating the project write or looking up the collection when the lock is lost during the write", async () => {
-     let ownsLock = true;
-     client.upsert.mockImplementationOnce(async () => {
-       ownsLock = false;
-       throw transportError("UND_ERR_SOCKET");
-     });
--    await saveProject(() => ownsLock);
-+    await expect(saveProject(() => ownsLock)).rejects.toThrow(PROJECT_WRITE_ERROR);
-+    expect(client.getCollection).not.toHaveBeenCalled();
-+    expect(client.upsert).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it("fails without repeating the project write when the lock is lost during the collection lookup", async () => {
-+    let ownsLock = true;
-+    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
-+    client.getCollection.mockImplementationOnce(async () => {
-+      ownsLock = false;
-+      return { points_count: 1, status: "green" };
-+    });
-+    await expect(saveProject(() => ownsLock)).rejects.toThrow(PROJECT_WRITE_ERROR);
-+    expect(client.upsert).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it.each([
-+    ["is gone", 404, PROJECT_WRITE_ERROR],
-+    ["cannot be looked up", 500, "getCollectionInfo(collection=codebase_x) failed [status 500]: lookup failed"],
-+  ])("fails without repeating the project write when the collection %s", async (_case, status, message) => {
-+    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
-+    client.getCollection.mockRejectedValueOnce(Object.assign(new Error("lookup failed"), { status }));
-+    await expect(saveProject(() => true)).rejects.toThrow(message);
-     expect(client.upsert).toHaveBeenCalledTimes(1);
-   });
- 
-```
-
----
-
-### Incident Patch 2: `5bf764e0` (2026-12-24)
-**Commit Message**: fix(qdrant): send graph and context metadata writes once
-
-Another writer can replace the point, or a removal can delete it, before the
-socket error arrives, and a second upsert would then put the old data back.
-Only the project write is repeated, because it rechecks its lock first. A
-failed graph or context write still names the operation and its cause.
-
-Refs #226
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/services/qdrant.ts` (modified, +10/-15)
-```diff
-@@ -1670,24 +1670,14 @@ async function loadMetadataPayloadReadOnly(
-   }
- }
- 
--/**
-- * Write one metadata point, sending the identical request once more if Qdrant
-- * had already closed the connection. Returns false without sending when
-- * `ownsLock` reports, before either attempt, that the writer lost its lock.
-- * Throws an error naming `operation` and the underlying cause.
-- */
-+/** Write one metadata point in a single attempt. Throws an error naming `operation` and the underlying cause. */
- async function upsertMetadataPoint(
-   operation: string,
-   collName: string,
-   request: Parameters<QdrantClient["upsert"]>[1],
--  ownsLock?: () => boolean,
--): Promise<boolean> {
-+): Promise<void> {
-   try {
--    return await retryOnClosedSocket(operation, async () => {
--      if (ownsLock && !ownsLock()) return false;
--      await getClient().upsert(METADATA_COLLECTION, request);
--      return true;
--    });
-+    await getClient().upsert(METADATA_COLLECTION, request);
-   } catch (err) {
-     throw wrapQdrantError(operation, { collName }, err);
-   }
-@@ -1800,7 +1790,7 @@ export async function saveProjectMetadata(
-     }
-   }
- 
--  const saved = await upsertMetadataPoint("saveProjectMetadata", collName, {
-+  const request = {
-     wait: true,
-     points: [
-       {
-@@ -1823,7 +1813,12 @@ export async function saveProjectMetadata(
-         },
-       },
-     ],
--  }, ownsLock);
-+  };
-+  const saved = await retryOnClosedSocket("saveProjectMetadata", async () => {
-+    if (ownsLock && !ownsLock()) return false;
-+    await upsertMetadataPoint("saveProjectMetadata", collName, request);
-+    return true;
-+  });
-   if (!saved) return;
-   locallyCreatedCollections.delete(collName);
- 
-```
-
-**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (modified, +8/-14)
-```diff
-@@ -47,10 +47,10 @@ function saveProject(ownsLock?: () => boolean): Promise<void> {
-   );
- }
- 
--const SAVES: Array<[string, () => Promise<void>]> = [
--  ["saveProjectMetadata", () => saveProject()],
--  ["saveGraphData", () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
--  ["saveContextMetadata", () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
-+const SAVES: Array<[name: string, attempts: number, save: () => Promise<void>]> = [
-+  ["saveProjectMetadata", 2, () => saveProject()],
-+  ["saveGraphData", 1, () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
-+  ["saveContextMetadata", 1, () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
- ];
- 
- const STORED = [{ payload: { fileHashes: '{"a.ts":"hash"}', indexingStatus: "in-progress", graphInputs: "{}" } }];
-@@ -73,16 +73,10 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-     vi.unstubAllEnvs();
-   });
- 
--  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("sends the project write once more after %s", async (code) => {
-+  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s", async (code) => {
-     client.upsert.mockRejectedValueOnce(transportError(code));
-     await saveProject(() => true);
-     expect(client.upsert).toHaveBeenCalledTimes(2);
--  });
--
--  it.each(SAVES)("%s repeats the identical upsert", async (_name, save) => {
--    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
--    await save();
--    expect(client.upsert).toHaveBeenCalledTimes(2);
-     expect(client.upsert.mock.calls[1]).toEqual(client.upsert.mock.calls[0]);
-   });
- 
-@@ -102,12 +96,12 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-     expect(client.upsert).toHaveBeenCalledTimes(1);
-   });
- 
--  it.each(SAVES)("%s names itself and the socket error when the second attempt fails", async (name, save) => {
-+  it.each(SAVES)("%s names itself and the socket error after %i failed attempt(s)", async (name, attempts, save) => {
-     client.upsert.mockRejectedValue(transportError("UND_ERR_SOCKET"));
-     await expect(save()).rejects.toThrow(
-       new RegExp(`^${name}\\(.*\\) failed: fetch failed: other side closed \\[UND_ERR_SOCKET\\]$`),
      );
--    expect(client.upsert).toHaveBeenCalledTimes(2);
-+    expect(client.upsert).toHaveBeenCalledTimes(attempts);
-   });
  
-   it("loadIndexingStatus names itself and the socket error when the second attempt fails", async () => {
-@@ -118,7 +112,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
-     expect(client.retrieve).toHaveBeenCalledTimes(2);
-   });
+-    const subscription: AsyncSubscription = {
++    const subscription = {
++      projectId,
+       unsubscribe: async () => {
+         // Invalidate this closure before awaiting the native unsubscribe. An
+         // active update may finish during that await and must not schedule a
+@@ -503,7 +506,7 @@ export async function startWatching(
+     return true;
+   } catch (err) {
+     // Release lock if subscription failed
+-    await releaseProjectLock(resolvedPath, "watch");
++    await releaseProjectLock(resolvedPath, "watch", projectId);
+     const message = err instanceof Error ? err.message : String(err);
+     logger.error("Failed to start file watcher", { projectPath: resolvedPath, error: message });
+     onProgress?.(`Failed to start watching ${resolvedPath}: ${message}`);
+@@ -540,7 +543,7 @@ export async function stopWatching(projectPath: string): Promise<void> {
+       debounceTimers.delete(resolvedPath);
+     }
  
--  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, save) => {
-+  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, _attempts, save) => {
-     vi.stubEnv("SOCRATICODE_AUTO_CLEANUP", "local");
-     client.retrieve.mockRejectedValue(transportError("UND_ERR_SOCKET"));
-     await expect(save()).rejects.toThrow(
+-    await releaseProjectLock(resolvedPath, "watch");
++    await releaseProjectLock(resolvedPath, "watch", subscription.projectId);
+     logger.info("File watcher stopped", { projectPath: resolvedPath });
+   }
+ }
+```
+
+**File**: `tests/unit/watcher.test.ts` (modified, +9/-3)
+```diff
+@@ -163,7 +163,7 @@ describe("watcher (unit)", () => {
+ 
+     it("acquires a cross-process lock", async () => {
+       await startWatching(TEST_PROJECT);
+-      expect(mockAcquireProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", undefined, { reentrant: false });
++      expect(mockAcquireProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", undefined, { reentrant: false, projectId: "test-project-id" });
+     });
+ 
+     it("skips if already watching (idempotent)", async () => {
+@@ -197,7 +197,7 @@ describe("watcher (unit)", () => {
+ 
+       expect(result).toBe(false);
+       expect(isWatching(TEST_PROJECT)).toBe(false);
+-      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch");
++      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", "test-project-id");
+       expect(progress.some((m) => m.includes("Failed to start watching"))).toBe(true);
+     });
+ 
+@@ -317,7 +317,13 @@ describe("watcher (unit)", () => {
+       await stopWatching(TEST_PROJECT);
+       expect(isWatching(TEST_PROJECT)).toBe(false);
+       expect(mockUnsubscribe).toHaveBeenCalled();
+-      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch");
++      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", "test-project-id");
++    });
++
++    it("releases the original watch lock after switching branches", async () => {
++      await startWatching(TEST_PROJECT);
++      await mockProjectIdFromPath.withImplementation(() => "other-branch", () => stopWatching(TEST_PROJECT));
++      expect(mockReleaseProjectLock).toHaveBeenCalledExactlyOnceWith(RESOLVED_PROJECT, "watch", "test-project-id");
+     });
+ 
+     it("does nothing for a non-watched project", async () => {
 ```
 
 ---
 
-### Incident Patch 3: `00817aee` (2026-12-23)
-**Commit Message**: fix(qdrant): retry metadata requests on a closed connection
+### Incident Patch 2: `ce5cf823` (2026-12-28)
+**Commit Message**: Merge pull request #232 from giancarloerra/fix/index-removal-locks
 
-Metadata reads and writes went out once, so a keep-alive connection Qdrant
-had already closed failed the whole index update. Repeat the read or the
-identical upsert once on UND_ERR_SOCKET, EPIPE or ECONNRESET, through the
-check the symbol-graph store already uses. A project write rechecks the
-index lock before the second attempt.
+fix(index): protect direct index removal from concurrent local writers
 
-Failed metadata writes, their ownership reads, and the indexing-status and
-graph-input reads now report the underlying cause instead of a bare "fetch
-failed". The retry warning logs the calling operation and the error code.
-
-Refs #226
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `DEVELOPER.md` (modified, +1/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -198,6 +198,7 @@ src/
- │   ├── ollama.ts            # Ollama client — model availability, embedding calls
- │   ├── embeddings.ts        # Embedding generation with batching and task prefixes
- │   ├── qdrant.ts            # Qdrant client — collections, upsert, search, metadata
-+│   ├── closed-socket-retry.ts  # One retry for a Qdrant request sent on a closed connection
- │   ├── indexer.ts           # Core indexing — file discovery, chunking, full/incremental
- │   ├── watcher.ts           # File system watcher via @parcel/watcher with debouncing
- │   ├── lock.ts              # Cross-process file-based locking via proper-lockfile
+@@ -1221,7 +1221,7 @@ Once connected, the following tools are available to your AI assistant:
+ | `codebase_index` | Start indexing a codebase in the background (poll `codebase_status` for progress) |
+ | `codebase_stop` | Gracefully stop an in-progress indexing operation (current batch finishes and checkpoints; resume with `codebase_index`) |
+ | `codebase_update` | Incremental update — only re-indexes changed files |
+-| `codebase_remove` | Remove a project's index (safely stops watcher, cancels in-flight indexing/update, waits for graph build) |
++| `codebase_remove` | Stops the watcher, cancels indexing or updates and waits for graph builds before removing the index. If a lock is unavailable or lost, verify the current target before requesting removal again. |
+ | `codebase_prune` | Inventory every stored project identity with its collections and metadata; delete one only by exact identity, fresh confirmation token and shared-store acknowledgement (see [Reclaiming stored identities](#reclaiming-stored-identities)) |
+ | `codebase_watch` | Start/stop file watching — on start, catches up missed changes then watches for future ones |
+ 
 ```
 
-**File**: `src/services/closed-socket-retry.ts` (added, +30/-0)
+**File**: `skills/codebase-management/references/tool-reference.md` (modified, +9/-5)
 ```diff
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: AGPL-3.0-only
-+// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
-+import { logger } from "./logger.js";
-+
-+/** The closed-socket code undici or Node left in the error's cause chain, or undefined when there is none. */
-+function closedSocketCode(err: unknown): string | undefined {
-+  let current: unknown = err;
-+  for (let depth = 0; depth < 5 && current; depth++) {
-+    const code = (current as { code?: unknown }).code;
-+    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return code;
-+    current = (current as { cause?: unknown }).cause;
-+  }
-+  return undefined;
-+}
-+
-+/**
-+ * Run a Qdrant request, and run it once more if it failed on a connection the
-+ * server had already closed. Every other failure, and a second failure,
-+ * propagate unchanged.
-+ */
-+export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
-+  try {
-+    return await request();
-+  } catch (err) {
-+    const code = closedSocketCode(err);
-+    if (!code) throw err;
-+    logger.warn("Qdrant request hit a connection the server had closed; retrying once", { operation, code });
-+    return request();
-+  }
-+}
+@@ -37,7 +37,7 @@ Incrementally update an existing index. Only re-indexes changed files.
+ **Key behaviours:**
+ - Runs synchronously (blocking), unlike `codebase_index`
+ - Only processes files changed since last index (via content hash comparison)
+-- Auto-starts file watcher if not already active and `SOCRATICODE_WATCHER=auto`
++- After a successful update, starts the file watcher if inactive and `SOCRATICODE_WATCHER=auto`. If a lock blocks the update, check the target and retry after the operation finishes.
+ - Usually not needed if the file watcher is running
+ - In `git` mode, explicitly refreshes working-tree edits without waiting for a ref/HEAD change
+ 
+@@ -51,14 +51,18 @@ Remove a project's entire index from the vector database.
+ |-----------|------|----------|---------|-------------|
+ | `projectPath` | string | **yes** | — | Absolute path to the project directory |
+ 
+-**Returns:** Confirmation of removal.
++**Returns:** Confirmation of removal, or a refusal if the index cannot be removed safely.
+ 
+ **Key behaviours:**
+ - **Destructive** — cannot be undone
+ - Safely stops file watcher (same-process and cross-process)
+ - Cancels in-progress indexing and drains current batch
+ - Waits for in-flight graph builds to finish before deletion
+-- May refuse if indexing batch can't drain within 5 minutes (retry after)
++- May refuse if an indexing batch cannot drain within 5 minutes or another local operation still holds a writer lock.
++- Do not repeat an interrupted removal automatically. Use `codebase_prune` without `apply` to inspect the original project ID. Prune refuses to delete an in-progress checkpoint. Before requesting `codebase_remove` again, reselect the original checkout, verify its ID and get fresh confirmation. If you cannot verify the target, stop. The same path can select another branch, and the same ID can refer to a rebuilt index.
++- After an interruption, indexed context may still be searchable even if the code index is gone. Check the context collection in the prune inventory before treating removal as complete.
++- If removal is refused, refresh may already have stopped. To keep the index, wait for local operations to finish and run `codebase_update`. If its result or progress says the update was skipped, retry after the lock is released. Check `codebase_status` after a successful update. In manual mode, restart a previously running watcher with `codebase_watch` and `action: "start"`.
++- For a shared index, stop writes on the other hosts before removal. Locks apply only on the current host.
+ 
+ ---
+ 
+@@ -103,7 +107,7 @@ Gracefully stop an in-progress indexing operation.
+ - Current batch finishes and checkpoints — all progress preserved
+ - Re-run `codebase_index` to resume from where it left off
+ - Handles both same-process and cross-process (orphan) indexing
+-- Sends SIGTERM to orphan processes holding the lock
++- Sends SIGTERM to an identified orphan indexer. If removal holds the lock or the owner cannot safely be identified, wait and retry `codebase_stop`.
+ - Non-destructive — progress is never lost
+ - In `git` mode, cancellation leaves an automatic refresh pending for retry; it does not disable the configured Git refresh policy
+ 
+@@ -121,7 +125,7 @@ Start/stop/status of live file watching.
+ **Returns:** Action result or list of watched projects.
+ 
+ **Key behaviours:**
+-- `start`: Runs catch-up incremental update first, then starts debounced file watcher
++- `start`: Runs catch-up first. If a lock blocks the update, the tool reports the skip and does not start a new watcher. Retry after the operation finishes.
+ - `stop`: Stops same-process watcher (cross-process watchers unaffected)
+ - `status`: Lists all watched projects including cross-process watchers
+ - Detects if another process already watches the same project
 ```
 
-**File**: `src/services/qdrant.ts` (modified, +64/-29)
+**File**: `src/services/code-graph.ts` (modified, +22/-6)
 ```diff
-@@ -7,6 +7,7 @@ import { QdrantClient } from "@qdrant/js-client-rest";
- import { PENDING_CHUNK_REPAIR, QDRANT_API_KEY, QDRANT_COLLECTION_PREFIX, QDRANT_HOST, QDRANT_PORT, QDRANT_URL, resolveQdrantPort, SOCRATICODE_VERSION, STORED_ONLY_CHUNK_REPAIR } from "../constants.js";
- import type { ArtifactIndexState, CodeGraph, FileChunk, SearchResult } from "../types.js";
- import { toWellFormedText, truncateToCharCap } from "./chunk-split.js";
-+import { retryOnClosedSocket } from "./closed-socket-retry.js";
- import { getEmbeddingConfig } from "./embedding-config.js";
- import { generateEmbeddings, generateQueryEmbedding, prepareDocumentText } from "./embeddings.js";
- import type { GraphInputRecord } from "./graph-inputs.js";
-@@ -1653,13 +1654,14 @@ function metadataPointId(collName: string): string {
-  * A missing metadata collection or point is normal before the first metadata write.
+@@ -47,9 +47,11 @@ import { createIgnoreFilter } from "./ignore.js";
+ import { logger } from "./logger.js";
+ import { gdscriptParserAvailable, setGdscriptParserAvailable } from "./parser-availability.js";
+ import { deleteGraphData, describeQdrantError, getGraphMetadata, loadGraphData, loadGraphInputs, saveGraphData } from "./qdrant.js";
+-import { assertNoReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
++import { assertNoReclamationBarrier, type ReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
+ import {
++  cachedSymbolGraphGeneration,
+   dropSymbolGraphCache,
++  dropSymbolGraphCacheGeneration,
+   SymbolGraphCache,
+   setSymbolGraphCache,
+ } from "./symbol-graph-cache.js";
+@@ -677,14 +679,28 @@ export async function awaitGraphBuild(projectPath: string): Promise<void> {
+ }
+ 
+ /** Remove a persisted code graph from Qdrant and clear cache */
+-export async function removeGraph(projectPath: string): Promise<void> {
++export async function removeGraph(projectPath: string, barrier?: ReclamationBarrier): Promise<void> {
+   const resolved = path.resolve(projectPath);
+   graphCache.delete(resolved);
+-  const projectId = projectIdFromPath(resolved);
++  const projectId = barrier?.projectId ?? projectIdFromPath(resolved);
+   const graphCollName = graphCollectionName(projectId);
+-  await deleteGraphData(graphCollName);
+-  await deleteSymbolGraphData(projectId);
+-  dropSymbolGraphCache(projectId);
++  await deleteGraphData(graphCollName, barrier);
++  const removeSymbols = async () => {
++    barrier?.assertHeld();
++    const generation = cachedSymbolGraphGeneration(projectId);
++    try {
++      await deleteSymbolGraphData(projectId, barrier);
++      barrier?.assertHeld();
++    } catch (err) {
++      // A replacement may already have published a new graph after lock loss.
++      if (barrier?.isCompromised()) dropSymbolGraphCacheGeneration(projectId, generation);
++      throw err;
++    }
++    dropSymbolGraphCache(projectId);
++  };
++  // Standalone removal must not queue behind a rebuild that started during deletion.
++  if (barrier) await coordinateProject(projectId, removeSymbols);
++  else await removeSymbols();
+   logger.info("Removed code graph", { projectPath: resolved });
+ }
+ 
+```
+
+**File**: `src/services/context-artifacts.ts` (modified, +5/-4)
+```diff
+@@ -55,7 +55,7 @@ import {
+   searchChunksWithFilter,
+   upsertPreEmbeddedChunks,
+ } from "./qdrant.js";
+-import { assertNoReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
++import { assertNoReclamationBarrier, type ReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
+ 
+ /**
+  * Context tools historically provisioned Ollama but did not preflight external
+@@ -968,13 +968,14 @@ export async function searchArtifacts(
+ /**
+  * Remove all context artifacts for a project.
   */
- async function loadMetadataPayloadReadOnly(
-+  operation: string,
-   collName: string,
- ): Promise<Record<string, unknown> | null> {
+-export async function removeAllArtifacts(projectPath: string): Promise<void> {
++export async function removeAllArtifacts(projectPath: string, barrier?: ReclamationBarrier): Promise<void> {
+   const resolvedProject = path.resolve(projectPath);
+-  const projectId = projectIdFromPath(resolvedProject);
++  const projectId = barrier?.projectId ?? projectIdFromPath(resolvedProject);
+   const collection = contextCollectionName(projectId);
+ 
+   await deleteCollection(collection);
+-  await deleteContextMetadata(collection);
++  barrier?.assertHeld();
++  await deleteContextMetadata(collection, barrier);
+ 
+   logger.info("Removed all context artifacts", { projectPath: resolvedProject });
+ }
+```
+
+**File**: `src/services/indexer.ts` (modified, +56/-13)
+```diff
+@@ -71,7 +71,7 @@ import {
+   saveProjectMetadata,
+   upsertPreEmbeddedChunks,
+ } from "./qdrant.js";
+-import { assertNoReclamationBarrier } from "./reclamation-barrier.js";
++import { acquireReclamationBarrier, assertNoReclamationBarrier, ReclamationBarrierError } from "./reclamation-barrier.js";
+ 
+ export const FILE_SCAN_BATCH = 50; // Number of files to scan/chunk in parallel (I/O only, no network)
+ 
+@@ -1416,6 +1416,7 @@ export async function indexProject(
+   onProgress?: (message: string) => void,
+   extraExtensions?: Set<string>,
+   target?: GitRefreshTarget,
++  reportSkipped = false,
+ ): Promise<{ filesIndexed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
+   // Register dynamic AST grammars for AST-aware chunking
+   ensureDynamicLanguages();
+@@ -1426,7 +1427,7 @@ export async function indexProject(
+   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
+   if (reclaimed) {
+     onProgress?.(reclaimed);
+-    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
++    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
+   }
+ 
+   // Cross-process lock, taken non-reentrantly: a lock this process already
+@@ -1442,7 +1443,7 @@ export async function indexProject(
+     const msg = "Another process is already indexing this project, skipping";
+     logger.info(msg, { projectPath: resolvedPath });
+     onProgress?.(msg);
+-    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
++    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
+   }
+   const signal = beginIndexCancellation(resolvedPath);
    try {
--    const points = await getClient().retrieve(METADATA_COLLECTION, {
-+    const points = await retryOnClosedSocket(operation, () => getClient().retrieve(METADATA_COLLECTION, {
-       ids: [metadataPointId(collName)],
-       with_payload: true,
--    });
-+    }));
-     if (points.length === 0) return null;
-     return (points[0].payload as Record<string, unknown> | null | undefined) ?? null;
-   } catch (err) {
-@@ -1668,10 +1670,42 @@ async function loadMetadataPayloadReadOnly(
+@@ -1945,6 +1946,8 @@ export async function updateProjectIndex(
+   onProgress?: (message: string) => void,
+   extraExtensions?: Set<string>,
+   target?: GitRefreshTarget,
++  // Tool responses need the reason. Preserve the zero-count result for existing callers.
++  reportSkipped = false,
+ ): Promise<{ added: number; updated: number; removed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
+   ensureDynamicLanguages();
+ 
+@@ -1954,7 +1957,7 @@ export async function updateProjectIndex(
+   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
+   if (reclaimed) {
+     onProgress?.(reclaimed);
+-    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
++    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
+   }
+ 
+   // Cross-process lock, taken non-reentrantly; the full-index fallback below
+@@ -1970,7 +1973,7 @@ export async function updateProjectIndex(
+     const msg = "Another process is already indexing this project, skipping";
+     logger.info(msg, { projectPath: resolvedPath });
+     onProgress?.(msg);
+-    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
++    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
+   }
+ 
+   const signal = beginIndexCancellation(resolvedPath);
+@@ -2515,18 +2518,58 @@ export async function updateProjectIndex(
    }
  }
  
-+/**
-+ * Write one metadata point, sending the identical request once more if Qdrant
-+ * had already closed the connection. Returns false without sending when
-+ * `ownsLock` reports, before either attempt, that the writer lost its lock.
-+ * Throws an error naming `operation` and the underlying cause.
-+ */
-+async function upsertMetadataPoint(
-+  operation: string,
-+  collName: string,
-+  request: Parameters<QdrantClient["upsert"]>[1],
-+  ownsLock?: () => boolean,
-+): Promise<boolean> {
+-/** Remove an entire project index */
++const activeRemovals = new Set<Promise<void>>();
++let removalsStopped = false;
++
++/** Shutdown must not release the barrier while a delete is still in flight. */
++export async function drainProjectRemovals(): Promise<void> {
++  removalsStopped = true;
++  // The original callers receive any errors. Shutdown needs to wait for every finally block.
++  await Promise.allSettled(activeRemovals);
++}
++
++/** Remove an entire project index. */
+ export async function removeProjectIndex(projectPath: string): Promise<void> {
++  if (removalsStopped) throw new Error("Cannot remove an index while the server is shutting down.");
++  const removal = removeUnderBarrier(projectPath);
++  activeRemovals.add(removal);
 +  try {
-+    return await retryOnClosedSocket(operation, async () => {
-+      if (ownsLock && !ownsLock()) return false;
-+      await getClient().upsert(METADATA_COLLECTION, request);
-+      return true;
-+    });
-+  } catch (err) {
-+    throw wrapQdrantError(operation, { collName }, err);
++    await removal;
++  } finally {
++    activeRemovals.delete(removal);
 +  }
 +}
 +
-+/** The ownership fields `operation` stores with its metadata point. Throws an error naming `operation` and the underlying cause. */
-+async function localOwnershipPayload(operation: string, collName: string, projectPath: string): Promise<Record<string, unknown>> {
-+  try {
-+    return await resolveLocalOwnership(operation, collName, projectPath);
-+  } catch (err) {
-+    throw wrapQdrantError(operation, { collName }, err);
-+  }
-+}
-+
- /** Add proof only for genuinely new local resources; never retrofit legacy or orphaned resources. */
--async function localOwnershipPayload(collName: string, projectPath: string): Promise<Record<string, unknown>> {
-+async function resolveLocalOwnership(operation: string, collName: string, projectPath: string): Promise<Record<string, unknown>> {
-   if (!automaticCleanupEnabled()) return {};
--  const previous = await loadMetadataPayloadReadOnly(collName);
-+  const previous = await loadMetadataPayloadReadOnly(operation, collName);
-   if (previous && previous.localIndexOwnership === undefined) return {};
-   const priorOwnership = parseLocalIndexOwnership(previous?.localIndexOwnership);
-   if (previous && !priorOwnership) return { localIndexOwnership: previous.localIndexOwnership };
-@@ -1680,7 +1714,7 @@ async function localOwnershipPayload(collName: string, projectPath: string): Pro
-   let association = priorOwnership;
-   if (!previous) {
-     for (const resourceFamily of RESOURCE_FAMILIES) {
--      const payload = await loadMetadataPayloadReadOnly(`${QDRANT_COLLECTION_PREFIX}${resourceFamily}${family.identity}`);
-+      const payload = await loadMetadataPayloadReadOnly(operation, `${QDRANT_COLLECTION_PREFIX}${resourceFamily}${family.identity}`);
-       const recorded = parseLocalIndexOwnership(payload?.localIndexOwnership);
-       if (recorded) { association = recorded; break; }
-     }
-@@ -1746,9 +1780,8 @@ export async function saveProjectMetadata(
- ): Promise<void> {
-   if (ownsLock && !ownsLock()) return;
-   await ensureMetadataCollection();
--  const qdrant = getClient();
-   const id = metadataPointId(collName);
--  const ownership = await localOwnershipPayload(collName, projectPath);
-+  const ownership = await localOwnershipPayload("saveProjectMetadata", collName, projectPath);
++async function removeUnderBarrier(projectPath: string): Promise<void> {
+   const resolvedPath = path.resolve(projectPath);
+   const projectId = projectIdFromPath(resolvedPath);
+   const collection = collectionName(projectId);
+-  await deleteCollection(collection);
+-  await deleteProjectMetadata(collection);
+-  // Also remove the code graph
+-  await removeGraph(resolvedPath);
+-  // Also remove context artifacts (if any)
+-  await removeAllArtifacts(resolvedPath);
+-  invalidateProjectHashesForIdentity(projectId);
++  // A writer can outlive the stop timeout or start between the last check and deletion.
++  const barrier = await acquireReclamationBarrier(projectId);
++  if (!barrier) {
++    throw new ReclamationBarrierError(projectId, [
++  
+```
+
+**File**: `src/services/lock.ts` (modified, +22/-7)
+```diff
+@@ -89,15 +89,16 @@ export async function acquireIdentityLock(
+   onCompromised?: (err: Error) => void | Promise<void>,
+   projectPath: string = projectId,
+   reentrant = true,
++  publishPid = true,
+ ): Promise<boolean> {
+   ensureLockDir();
  
-   const hashObj: Record<string, string> = Object.create(null);
-   const layouts: Record<string, string> = Object.create(null);
-@@ -1767,9 +1800,7 @@ export async function saveProjectMetadata(
-     }
+   const key = identityLockKey(projectId, operation);
+   const filePath = lockFilePath(key);
+ 
+-  // Ensure the file to lock exists (proper-lockfile requires it)
++  // The lock file must exist before acquisition. Only the holder may publish a PID.
+   if (!fs.existsSync(filePath)) {
+-    fs.writeFileSync(filePath, `${process.pid}\n`, "utf-8");
++    fs.writeFileSync(filePath, "", { flag: "a" });
    }
  
--  // Ownership can change while the metadata and ownership records are read.
--  if (ownsLock && !ownsLock()) return;
--  await qdrant.upsert(METADATA_COLLECTION, {
-+  const saved = await upsertMetadataPoint("saveProjectMetadat
-```
-
-**File**: `src/services/symbol-graph-store.ts` (modified, +1/-26)
-```diff
-@@ -33,35 +33,10 @@ import type {
-   SymbolGraphMeta,
-   SymbolRef,
- } from "../types.js";
-+import { retryOnClosedSocket } from "./closed-socket-retry.js";
- import { logger } from "./logger.js";
- import { getClient, isAlreadyExistsError } from "./qdrant.js";
+   // A lock this process holds belongs to whoever took it; a non-reentrant caller must not adopt it.
+@@ -137,11 +138,22 @@ export async function acquireIdentityLock(
+       },
+     });
  
--/** True when the error's cause chain holds a closed-socket error from undici or Node. */
--function isClosedSocketError(err: unknown): boolean {
--  let current: unknown = err;
--  for (let depth = 0; depth < 5 && current; depth++) {
--    const code = (current as { code?: unknown }).code;
--    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return true;
--    current = (current as { cause?: unknown }).cause;
--  }
--  return false;
--}
--
--/**
-- * Run a Qdrant request, and run it once more if it failed on a connection the
-- * server had already closed. Every other failure, and a second failure,
-- * propagate unchanged.
-- */
--async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
--  try {
--    return await request();
--  } catch (err) {
--    if (!isClosedSocketError(err)) throw err;
--    logger.warn("Symbol-graph Qdrant request hit a connection the server had closed; retrying once", { operation });
--    return request();
--  }
--}
--
- type SymbolStoreClient = Pick<
-   QdrantClient,
-   "getCollections" | "createCollection" | "deleteCollection" | "upsert" | "retrieve" | "delete" | "scroll"
+-    // Always stamp our PID into the lock file after acquiring it — even if the file
+-    // already existed with a stale PID from a prior run. getLockHolderPid reads this
+-    // to identify which process currently owns the lock across process boundaries.
+-    fs.writeFileSync(filePath, `${process.pid}\n`, "utf-8");
++    try {
++      fs.writeFileSync(filePath, publishPid ? `${process.pid}\n` : "", "utf-8");
++    } catch (err) {
++      try {
++        await release();
++      } catch (releaseError) {
++        logger.warn("Failed to release project lock after PID write failure", {
++          projectPath,
++          operation,
++          error: releaseError instanceof Error ? releaseError.message : String(releaseError),
++        });
++      }
++      throw err;
++    }
+ 
++    // Only publish at acquisition. A stale holder releasing late must not clear a successor's PID.
+     heldLocks.set(key, release);
+     logger.debug("Acquired project lock", { projectPath, operation, key });
+     return true;
+@@ -262,7 +274,8 @@ export async function isProjectIdentityLocked(projectId: string, operation: stri
+ export async function getLockHolderPid(projectPath: string, operation: string): Promise<number | null> {
+   ensureLockDir();
+ 
+-  const key = lockKey(projectPath, operation);
++  const projectId = projectIdFromPath(path.resolve(projectPath));
++  const key = identityLockKey(projectId, operation);
+   const filePath = lockFilePath(key);
+ 
+   if (!fs.existsSync(filePath)) return null;
+@@ -271,6 +284,8 @@ export async function getLockHolderPid(projectPath: string, operation: string):
+   try {
+     const locked = await lockfile.check(filePath, { stale: STALE_MS, realpath: false });
+     if (!locked) return null;
++    // A deletion can hold these locks before it has cleared a previous writer's PID.
++    if ((operation === "index" || operation === "watch") && await isProjectIdentityLocked(projectId, "prune")) return null;
+   } catch {
+     return null;
+   }
 ```
 
-**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (added, +162/-0)
+**File**: `src/services/qdrant.ts` (modified, +10/-3)
 ```diff
-@@ -0,0 +1,162 @@
-+// SPDX-License-Identifier: AGPL-3.0-only
-+// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+
-+const client = vi.hoisted(() => ({
-+  getCollections: vi.fn(),
-+  createPayloadIndex: vi.fn(),
-+  retrieve: vi.fn(),
-+  upsert: vi.fn(),
-+}));
-+
-+vi.mock("@qdrant/js-client-rest", () => ({
-+  QdrantClient: class {
-+    getCollections = client.getCollections;
-+    createPayloadIndex = client.createPayloadIndex;
-+    retrieve = client.retrieve;
-+    upsert = client.upsert;
-+  },
-+}));
-+
-+vi.mock("../../src/services/qdrant-client-compat.js", () => ({
-+  ensureQdrantClientCompatibility: vi.fn(),
-+}));
-+
-+vi.mock("../../src/services/logger.js", () => ({
-+  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
-+}));
-+
-+import { requestedIndexProfile } from "../../src/services/index-profile.js";
-+import { logger } from "../../src/services/logger.js";
-+import {
-+  loadGraphInputs,
-+  loadIndexingStatus,
-+  loadProjectHashes,
-+  saveContextMetadata,
-+  saveGraphData,
-+  saveProjectMetadata,
-+} from "../../src/services/qdrant.js";
-+
-+function transportError(code: string): TypeError {
-+  return new TypeError("fetch failed", { cause: Object.assign(new Error("other side closed"), { code }) });
-+}
-+
-+function saveProject(ownsLock?: () => boolean): Promise<void> {
-+  return saveProjectMetadata(
-+    "codebase_x", "/project", 1, 1, new Map([["a.ts", "hash"]]), "in-progress", requestedIndexProfile("code"), ownsLock,
-+  );
-+}
-+
-+const SAVES: Array<[string, () => Promise<void>]> = [
-+  ["saveProjectMetadata", () => saveProject()],
-+  ["saveGraphData", () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
-+  ["saveContextMetadata", () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
-+];
-+
-+const STORED = [{ payload: { fileHashes: '{"a.ts":"hash"}', indexingStatus: "in-progress", graphInputs: "{}" } }];
-+
-+const LOADS: Array<[string, () => Promise<unknown>, unknown]> = [
-+  ["loadProjectHashes", () => loadProjectHashes("codebase_x"), new Map([["a.ts", "hash"]])],
-+  ["loadIndexingStatus", () => loadIndexingStatus("codebase_x"), "in-progress"],
-+  ["loadGraphInputs", () => loadGraphInputs("codegraph_x"), { status: "stored", value: "{}" }],
-+];
-+
-+describe("metadata requests on a connection Qdrant already closed", () => {
-+  beforeEach(() => {
-+    client.getCollections.mockReset().mockResolvedValue({ collections: [{ name: "socraticode_metadata" }] });
-+    client.createPayloadIndex.mockReset().mockResolvedValue(true);
-+    client.retrieve.mockReset().mockResolvedValue(STORED);
-+    client.upsert.mockReset().mockResolvedValue({ status: "completed" });
+@@ -23,6 +23,7 @@ import {
+ import { automaticCleanupEnabled, captureLocalIndexOwnership, parseLocalIndexOwnership } from "./local-index-ownership.js";
+ import { logger } from "./logger.js";
+ import { ensureQdrantClientCompatibility } from "./qdrant-client-compat.js";
++import type { ReclamationBarrier } from "./reclamation-barrier.js";
+ 
+ const MAX_RETRIES = 3;
+ const BASE_DELAY_MS = 500;
+@@ -1972,14 +1973,16 @@ function readLayoutFingerprints(files: unknown, destination: Map<string, string>
+ 
+ /** Delete project metadata.
+  * Errors are logged but not propagated (best-effort deletion). */
+-export async function deleteProjectMetadata(collName: string): Promise<void> {
++export async function deleteProjectMetadata(collName: string, barrier?: ReclamationBarrier): Promise<void> {
+   try {
+     await ensureMetadataCollection();
+     const qdrant = getClient();
+     const id = metadataPointId(collName);
+     logger.warn("Deleting project metadata", { collName });
++    barrier?.assertHeld();
+     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
+   } catch (err) {
++    if (barrier?.isCompromised()) throw err;
+     logger.warn("deleteProjectMetadata failed (ignored)", {
+       collName,
+       error: err instanceof Error ? err.message : String(err),
+@@ -2150,14 +2153,16 @@ export async function loadGraphInputs(graphCollName: string): Promise<GraphInput
+ 
+ /** Delete graph data from metadata.
+  * Errors are logged but not propagated (best-effort deletion). */
+-export async function deleteGraphData(graphCollName: string): Promise<void> {
++export async function deleteGraphData(graphCollName: string, barrier?: ReclamationBarrier): Promise<void> {
+   try {
+     await ensureMetadataCollection();
+     const qdrant = getClient();
+     const id = metadataPointId(graphCollName);
+     logger.warn("Deleting graph data", { graphCollName });
++    barrier?.assertHeld();
+     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
+   } catch (err) {
++    if (barrier?.isCompromised()) throw err;
+     logger.warn("deleteGraphData failed (ignored)", {
+       graphCollName,
+       error: err instanceof Error ? err.message : String(err),
+@@ -2279,14 +2284,16 @@ export async function getContextMetadata(contextCollName: string): Promise<{
+ 
+ /** Delete context artifact metadata.
+  * Errors are logged but not propagated (best-effort deletion). */
+-export async function deleteContextMetadata(contextCollName: string): Promise<void> {
++export async function deleteContextMetadata(contextCollName: string, barrier?: ReclamationBarrier): Promise<void> {
+   try {
+     await ensureMetadataCollection();
+     const qdrant = getClient();
+     const id = metadataPointId(contextCollName);
+     logger.warn("Deleting context metadata", { contextCollName });
++    barrier?.assertHeld();
+     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
+   } catch (err) {
++    if (barrier?.isCompromised()) throw err;
+     logger.warn("deleteContextMetadata failed (ignored)", {
+       contextCollName,
+       error: err instanceof Error ? err.message : String(err),
+```
+
+**File**: `src/services/reclamation-barrier.ts` (modified, +28/-6)
+```diff
+@@ -17,8 +17,10 @@ export class ReclamationBarrierError extends Error {
+   constructor(
+     readonly projectId: string,
+     detail: string,
++    cause?: unknown,
+   ) {
+-    super(`Project ${projectId} is being reclaimed: ${detail}`);
++    const reason = cause === undefined ? "" : ` Request failed: ${cause instanceof Error ? cause.message : String(cause)}`;
++    super(`Project ${projectId} is being reclaimed: ${detail}${reason}`, cause === undefined ? undefined : { cause });
+     this.name = "ReclamationBarrierError";
+   }
+ }
+@@ -50,6 +52,8 @@ export async function withWriterLock<T>(projectId: string, operation: WriterOper
+ }
+ 
+ export interface ReclamationBarrier {
++  readonly projectId: string;
++  assertHeld(cause?: unknown): void;
+   /** True once proper-lockfile reported any barrier lock lost; the delete must not proceed. */
+   isCompromised(): boolean;
+   release(): Promise<void>;
+@@ -64,11 +68,15 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
+   heldBarriers.add(projectId);
+ 
+   let compromised = false;
+-  const acquired: string[] = [];
++  const acquired = new Set<string>();
+   const undo = async () => {
+-    heldBarriers.delete(projectId);
+-    for (const operation of [...acquired].reverse()) {
+-      await releaseIdentityLock(projectId, operation);
++    try {
++      for (const operation of [...operations].reverse()) {
++        // Ownership can change while an earlier release is in flight.
++        if (acquired.delete(operation)) await releaseIdentityLock(projectId, operation);
++      }
++    } finally {
++      heldBarriers.delete(projectId);
+     }
+   };
+ 
+@@ -81,10 +89,13 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
+         operation,
+         (err) => {
+           compromised = true;
++          acquired.delete(operation);
+           logger.warn("Reclamation barrier lock compromised", { projectId, operation, error: err.message });
+         },
+         projectId,
+         false,
++        // Older clients signal the PID in an index or watch lock without checking for reclamation.
++        operation !== "index" && operation !== "watch",
+       );
+     } catch (err) {
+       logger.warn("Reclamation barrier lock acquisition threw", {
+@@ -97,10 +108,21 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
+       await undo();
+       return null;
+     }
+-    acquired.push(operation);
++    acquired.add(operation);
+   }
+ 
+   return {
++    projectId,
++    assertHeld(cause) {
++      if (compromised) {
++        throw new ReclamationBarrierError(projectId, [
++          "removal lock lost. Removal may be incomplete. Do not retry automatically.",
++          "Run codebase_prune without apply to inspect what remains for this project ID.",
++          "Prune refuses an in-progress checkpoint. Verify the original project ID on the selected checkout and get fresh confirmation before requesting codebase_remove again.",
++          "The branch may have changed or the index may have been rebuilt.",
++        ].join(" "), cause);
++      }
++    },
+     isCompromised: () => compromised,
+     release: undo,
+   };
+```
+
+---
+
+### Incident Patch 3: `43e424a4` (2026-12-27)
+**Commit Message**: fix(index): report blocked updates before starting a watcher
+
+**File**: `skills/codebase-management/references/tool-reference.md` (modified, +3/-2)
+```diff
+@@ -37,7 +37,7 @@ Incrementally update an existing index. Only re-indexes changed files.
+ **Key behaviours:**
+ - Runs synchronously (blocking), unlike `codebase_index`
+ - Only processes files changed since last index (via content hash comparison)
+-- Auto-starts file watcher if not already active and `SOCRATICODE_WATCHER=auto`
++- After a successful update, starts the file watcher if inactive and `SOCRATICODE_WATCHER=auto`. If a lock blocks the update, check the target and retry after the operation finishes.
+ - Usually not needed if the file watcher is running
+ - In `git` mode, explicitly refreshes working-tree edits without waiting for a ref/HEAD change
+ 
+@@ -60,6 +60,7 @@ Remove a project's entire index from the vector database.
+ - Waits for in-flight graph builds to finish before deletion
+ - May refuse if an indexing batch cannot drain within 5 minutes or another local operation still holds a writer lock.
+ - Do not repeat an interrupted removal automatically. Use `codebase_prune` without `apply` to inspect the original project ID. Prune refuses to delete an in-progress checkpoint. Before requesting `codebase_remove` again, reselect the original checkout, verify its ID and get fresh confirmation. If you cannot verify the target, stop. The same path can select another branch, and the same ID can refer to a rebuilt index.
++- After an interruption, indexed context may still be searchable even if the code index is gone. Check the context collection in the prune inventory before treating removal as complete.
+ - If removal is refused, refresh may already have stopped. To keep the index, wait for local operations to finish and run `codebase_update`. If its result or progress says the update was skipped, retry after the lock is released. Check `codebase_status` after a successful update. In manual mode, restart a previously running watcher with `codebase_watch` and `action: "start"`.
+ - For a shared index, stop writes on the other hosts before removal. Locks apply only on the current host.
+ 
+@@ -124,7 +125,7 @@ Start/stop/status of live file watching.
+ **Returns:** Action result or list of watched projects.
+ 
+ **Key behaviours:**
+-- `start`: Runs catch-up incremental update first, then starts debounced file watcher
++- `start`: Runs catch-up first. If a lock blocks the update, the tool reports the skip and does not start a new watcher. Retry after the operation finishes.
+ - `stop`: Stops same-process watcher (cross-process watchers unaffected)
+ - `status`: Lists all watched projects including cross-process watchers
+ - Detects if another process already watches the same project
+```
+
+**File**: `src/services/indexer.ts` (modified, +4/-2)
+```diff
+@@ -1945,6 +1945,8 @@ export async function updateProjectIndex(
+   onProgress?: (message: string) => void,
+   extraExtensions?: Set<string>,
+   target?: GitRefreshTarget,
++  // Tool responses need the reason. Preserve the zero-count result for existing callers.
++  reportSkipped = false,
+ ): Promise<{ added: number; updated: number; removed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
+   ensureDynamicLanguages();
+ 
+@@ -1954,7 +1956,7 @@ export async function updateProjectIndex(
+   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
+   if (reclaimed) {
+     onProgress?.(reclaimed);
+-    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
++    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
+   }
+ 
+   // Cross-process lock, taken non-reentrantly; the full-index fallback below
+@@ -1970,7 +1972,7 @@ export async function updateProjectIndex(
+     const msg = "Another process is already indexing this project, skipping";
+     logger.info(msg, { projectPath: resolvedPath });
+     onProgress?.(msg);
+-    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
++    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
+   }
+ 
+   const signal = beginIndexCancellation(resolvedPath);
+```
+
+**File**: `src/tools/index-tools.ts` (modified, +5/-4)
+```diff
+@@ -355,7 +355,7 @@ export async function handleIndexTool(
+       const gitOperation = await prepareGitIndex(resolved, updateExtraExts.size > 0 ? updateExtraExts : undefined);
+       let result: Awaited<ReturnType<typeof updateProjectIndex>>;
+       try {
+-        result = await updateProjectIndex(projectPath, onProgress, updateExtraExts.size > 0 ? updateExtraExts : undefined, gitOperation?.target);
++        result = await updateProjectIndex(projectPath, onProgress, updateExtraExts.size > 0 ? updateExtraExts : undefined, gitOperation?.target, true);
+         await finishGitIndex(resolved, gitOperation, result);
+       } catch (err) {
+         await finishGitIndex(resolved, gitOperation, { cancelled: false, skipped: err instanceof Error ? err.message : String(err) });
+@@ -373,8 +373,8 @@ export async function handleIndexTool(
+         ...progressMessages,
+       ];
+ 
+-      // Auto-start watcher after successful update (not cancelled)
+-      if (!result.cancelled && !isWatching(resolved)) {
++      // Auto-start only after the update actually ran.
++      if (!result.cancelled && !result.skipped && !isWatching(resolved)) {
+         const started = await startWatchingAutomatically(resolved);
+         if (started) {
+           logger.info("Auto-started file watcher after update", { projectPath: resolved });
+@@ -563,7 +563,8 @@ export async function handleIndexTool(
+         const resolved = path.resolve(projectPath);
+         let updateSummary = "";
+         try {
+-          const result = await updateProjectIndex(resolved, onProgress);
++          const result = await updateProjectIndex(resolved, onProgress, undefined, undefined, true);
++          if (result.skipped) return `Watcher catch-up skipped: ${result.skipped}. Retry codebase_watch start after the operation finishes.`;
+           const changed = result.added + result.updated + result.removed;
+           if (changed > 0) {
+             updateSummary = `\nCaught up ${changed} change(s) since last session: ${result.added} added, ${result.updated} updated, ${result.removed} removed.`;
+```
+
+**File**: `tests/unit/reclamation-lock-orderings.test.ts` (modified, +2/-0)
+```diff
+@@ -358,6 +358,8 @@ describe("reclamation holds the writer's lock before the writer asks", () => {
+     const result = await updateProjectIndex(project);
+ 
+     expect(result).toEqual({ added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false });
++    const reported = await updateProjectIndex(project, undefined, undefined, undefined, true);
++    expect(reported.skipped).toContain("Another process is already indexing");
+     expect(storeWrites).not.toHaveBeenCalled();
+     expect(holdsIdentityLock(identity, "index")).toBe(true);
+     await releaseIdentityLock(identity, "index");
+```
+
+**File**: `tests/unit/reclamation-writers.test.ts` (modified, +6/-0)
+```diff
+@@ -106,6 +106,12 @@ describe.each(refusals)("writers stop on %s", (_what, makeAnswer) => {
+     expect(mockAcquireProjectLock).not.toHaveBeenCalled();
+   });
+ 
++  it("reports the skip reason when a tool needs to distinguish refusal from a clean index", async () => {
++    const result = await updateProjectIndex(project, undefined, undefined, undefined, true);
++    expect(result.skipped).toContain(barrierAnswer?.message);
++    expect(mockAcquireProjectLock).not.toHaveBeenCalled();
 +  });
 +
-+  afterEach(() => {
-+    vi.unstubAllEnvs();
+   it("startWatching answers false and takes no lock", async () => {
+     const progress: string[] = [];
+     expect(await startWatching(project, (message) => progress.push(message))).toBe(false);
+```
+
+**File**: `tests/unit/remove-tools.test.ts` (modified, +17/-0)
+```diff
+@@ -303,6 +303,23 @@ describe("manual indexing mode", () => {
+     expect(mockGetExistingGraph).not.toHaveBeenCalled();
+   });
+ 
++  it.each(["codebase_update", "codebase_watch"])("%s reports a blocked catch-up without starting a watcher", async (name) => {
++    const skipped = "Refusing to index: project is being reclaimed";
++    const refusal = { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, skipped };
++    mockUpdateProjectIndex.mockResolvedValueOnce(refusal);
++    const result = await handleIndexTool(name, { projectPath: TEST_PATH, action: "start" });
++    expect(result).toContain(skipped);
++    expect(result).not.toMatch(/Updated project index|already up to date|Started watching/);
++    expect(mockStartWatchingAutomatically).not.toHaveBeenCalled();
++    expect(mockStartWatching).not.toHaveBeenCalled();
 +  });
 +
-+  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("sends the project write once more after %s", async (code) => {
-+    client.upsert.mockRejectedValueOnce(transportError(code));
-+    await saveProject(() => true);
-+    expect(client.upsert).toHaveBeenCalledTimes(2);
++  it("still starts the watcher after a successful catch-up with no changes", async () => {
++    const result = await handleIndexTool("codebase_watch", { projectPath: TEST_PATH, action: "start" });
++    expect(result).toContain("Index is already up to date.");
++    expect(mockStartWatching).toHaveBeenCalledWith(TEST_PATH);
 +  });
 +
-+  it.each(SAVES)("%s repeats the identical upsert", async (_name, save) => {
-+    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
-+    await save();
-+    expect(client.upsert).toHaveBeenCalledTimes(2);
-+    expect(client.upsert.mock.calls[1]).toEqual(client.upsert.mock.calls[0]);
-+  });
-+
-+  it.each(LOADS)("%s repeats the read", async (_name, load, expected) => {
-+    client.retrieve.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
-+    expect(await load()).toEqual(expected);
-+    expect(client.retrieve).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("does not repeat the project write once the lock is lost", async () => {
-+    let ownsLock = true;
-+    client.upsert.mockImplementationOnce(async () => {
-+      ownsLock = false;
-+      throw transportError("UND_ERR_SOCKET");
-+    });
-+    await saveProject(() => ownsLock);
-+    expect(client.upsert).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it.each(SAVES)("%s names itself and the socket error when the second attempt fails", async (name, save) => {
-+    client.upsert.mockRejectedValue(transportError("UND_ERR_SOCKET"));
-+    await expect(save()).rejects.toThrow(
-+      new RegExp(`^${name}\\(.*\\) failed: fetch failed: other side closed \\[UND_ERR_SOCKET\\]$`),
-+    );
-+    expect(client.upsert).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("loadIndexingStatus names itself and the socket error when the second attempt fails", async () => {
-+    client.retrieve.mockRejectedValue(transportError("UND_ERR_SOCKET"));
-+    await expect(loadIndexingStatus("codebase_x")).rejects.toThrow(
-+      "loadIndexingStatus(collName=codebase_x) failed: fetch failed: other side closed [UND_ERR_SOCKET]",
-+    );
-+    expect(client.retrieve).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, save) => {
-+    vi.stubEnv("SOCRATICODE_AUTO_CL
+   it("preserves post-update automatic watcher startup in the default mode", async () => {
+     const result = await handleIndexTool("codebase_update", {
+       projectPath: TEST_PATH,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #233** (2026-12-29): fix(index): report failed direct index deletions (@giancarloerra)
+- **PR #232** (2026-12-28): fix(index): protect direct index removal from concurrent local writers (@giancarloerra)
 - **PR #227** (2026-12-27): fix(qdrant): retry metadata requests on a closed connection (@shaitourchin)
 - **PR #225** (2026-12-12): docs: document symbol graph tools and built-in extensions (@giancarloerra)
 - **PR #223** (2026-12-06): fix(qdrant): never send a lone UTF-16 surrogate to Qdrant (@pcherkashin)
 - **PR #222** (2026-12-06): Fix stale chunks after incremental indexing (@giancarloerra)
-- **PR #220** (2026-11-27): fix(symbol-graph): retry Qdrant requests on EPIPE and ECONNRESET (@giancarloerra)
-- **PR #218** (2026-11-21): fix: restore CI for cargo 1.100 and for the Node 18.17 consumer install (@mgd43b)
 
 ---
 
@@ -1649,39 +1748,46 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. qdrant): check the lock and collection before repeating a project write
+## X. watcher): release the original watch lock after a checkout change
 
 **RULE**:
-When implementing operations in `src/services/closed-socket-retry.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/watcher.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c78f5832`: qdrant): check the lock and collection before repeating a project write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cea7f41e`: watcher): release the original watch lock after a checkout change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/closed-socket-retry.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/watcher.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- * propagate unchanged. `beforeRetry` receives the first error ahead of the
- * second attempt; if it throws, its error propagates and nothing is resent.
-export async function retryOnClosedSocket<T>(
-  operation: string,
-  request: () => Promise<T>,
-  beforeRetry?: (err: unknown) => Promise<void>,
-): Promise<T> {
-    await beforeRetry?.(err);
+/** The checkout can change before stop. Release the identity locked at start. */
+const subscriptions = new Map<string, AsyncSubscription & { projectId: string }>();
+  let projectId: string;
+    projectId = projectIdFromPath(resolvedPath);
+    await assertNoReclamationBarrier(projectId);
+  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false, projectId });
+    const subscription = {
+      projectId,
+    await releaseProjectLock(resolvedPath, "watch", projectId);
+    await releaseProjectLock(resolvedPath, "watch", subscription.projectId);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- * propagate unchanged.
-export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
+/** Active subscriptions per project path */
+const subscriptions = new Map<string, AsyncSubscription>();
+    await assertNoReclamationBarrier(projectIdFromPath(resolvedPath));
+  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false });
+    const subscription: AsyncSubscription = {
+    await releaseProjectLock(resolvedPath, "watch");
+    await releaseProjectLock(resolvedPath, "watch");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c78f5832` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cea7f41e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

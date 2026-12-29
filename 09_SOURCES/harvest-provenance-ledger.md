@@ -22705,3 +22705,4 @@ Every entry in this ledger must capture:
 | `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `c9cd2f55` | Multi-dimensional audit evidence | 2026-12-29T22:05:24.316Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `85078df7` | Multi-dimensional audit evidence | 2026-12-29T22:05:33.890Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b9578a20` | Multi-dimensional audit evidence | 2026-12-29T22:05:35.374Z |
+| `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `0041db34` | Multi-dimensional audit evidence | 2026-12-29T22:18:14.924Z |
