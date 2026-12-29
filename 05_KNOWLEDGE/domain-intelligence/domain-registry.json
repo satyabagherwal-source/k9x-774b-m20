@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T04:34:32.296Z",
+  "last_updated": "2026-12-29T04:51:52.218Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -26723,8 +26723,8 @@
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "repository": "scrapy/scrapy",
-      "content_hash": "819fd617290943ae3ca5616ae42425229f91567e6cf77b1272841cb6645df9c0",
-      "created_at": "2026-12-26T04:34:55.457Z"
+      "content_hash": "5aa50e884439f3af6672951350816469aca3ea32cb3373c92ce98ad2b5a92b61",
+      "created_at": "2026-12-29T04:51:32.071Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants",
@@ -26732,8 +26732,8 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-learnings-technical-construction-intelligence-scrapy-scrapy-learni.md",
       "repository": "scrapy-scrapy-learnings",
-      "content_hash": "41108b6e22c8ebb2371d689891df4b15957131859a1c32f8e9389944b53d1b0a",
-      "created_at": "2026-12-26T04:35:45.606Z"
+      "content_hash": "433992fb3c74651f9af3f6b8b9eb179d2dd8cfeb405cd5599a0559c03a5722fa",
+      "created_at": "2026-12-29T04:51:47.587Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants",
@@ -30380,8 +30380,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "1d708d8ab89453ccd42b88acd1801799f2e7f0cda9a1f0e4b66ab5eeb6a20709",
-      "created_at": "2026-12-27T16:26:54.541Z"
+      "content_hash": "566fc1477c4681c4ac52e71b982471df5fb9bf09812fc824968e8ab20a14a578",
+      "created_at": "2026-12-29T04:51:41.324Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -30389,8 +30389,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "53f6c79a5c3092e08cd0ddb18a44685c3b1c902ba2eaf444240a41a8749faada",
-      "created_at": "2026-12-27T16:30:39.680Z"
+      "content_hash": "e927528e90d40d1b660fc4699a91b45333fa20860dbd77f55f667a37f5ed4d9d",
+      "created_at": "2026-12-29T04:51:52.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",
@@ -61081,8 +61081,8 @@
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "64ccf963f54d077886eebea9aba431e1ba7b12082c413e0718f8491f77443009",
-      "created_at": "2026-12-12T10:30:35.459Z"
+      "content_hash": "5e58a5d655e058948800331ad36294c6e011e8dbb9e29f114caa26c3e36a4478",
+      "created_at": "2026-12-29T04:51:36.774Z"
     },
     "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -61090,8 +61090,8 @@
       "title": "Content & Information Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-learnings-content-information-intelligence-dosco-deeporg-learnings.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "73c753d069622b2529d396e5d5ff1531bd65fac652a90f35a9dcd3ab538845e1",
-      "created_at": "2026-12-12T10:30:48.041Z"
+      "content_hash": "bc588e0847a09dfde345f3f42c5338182a7b967e02b314c84b8e603f7e0c7c62",
+      "created_at": "2026-12-29T04:51:49.759Z"
     },
     "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant": {
       "record_id": "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",

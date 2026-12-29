@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T04:34:21.984Z",
+  "last_updated": "2026-12-29T04:51:40.258Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
-      "verified_at": "2026-12-27T16:26:53.566Z",
+      "content_hash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
+      "verified_at": "2026-12-29T04:51:40.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T16:26:53.566Z"
+      "last_updated": "2026-12-29T04:51:40.257Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -13671,14 +13671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-scrapy",
-      "content_hash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
-      "verified_at": "2026-12-26T04:34:54.906Z",
+      "content_hash": "32eb346366fef3f6828a48470632ddb5fe475ffac66689aa0fca96e8c268b238",
+      "verified_at": "2026-12-29T04:51:31.018Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T04:34:54.906Z"
+      "last_updated": "2026-12-29T04:51:31.018Z"
     },
     "krzysztofzablocki/Inject": {
       "repository": "krzysztofzablocki/Inject",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "a1e5128d1ed28a0c014a2365d5f891da4cccbf826f4e1e3d2f90bafc732f03d5",
-      "verified_at": "2026-12-28T10:40:42.684Z",
+      "content_hash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
+      "verified_at": "2026-12-29T04:51:35.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T10:40:42.684Z"
+      "last_updated": "2026-12-29T04:51:35.719Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

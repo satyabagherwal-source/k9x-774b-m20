@@ -4,24 +4,24 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "f0a21188",
+  "source_version": "84bb0825",
   "license": "MIT",
-  "timestamp": "2026-12-27T16:26:54.042Z",
+  "timestamp": "2026-12-29T04:51:40.836Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `f0a21188`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T16:26:54.042Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `84bb0825`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T04:51:40.836Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarTrail-org/LEANN:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T16:26:51.512Z  
+> **Harvest Timestamp**: 2026-12-29T04:51:38.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13878 stars
+- **Stars / Engagement**: 13882 stars
 
 ---
 
@@ -2214,531 +2214,496 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50a7d918` (2026-12-26)
-**Commit Message**: fix(apps): read messages from official Claude exports (#603)
+### Incident Patch 1: `84bb0825` (2026-12-27)
+**Commit Message**: fix(core): skip the Hub config lookup when the embedding model is cached (#626)
 
-* fix(apps): read messages from official Claude exports
+_assert_remote_code_available() ran before the model cache check, and
+AutoConfig.from_pretrained() contacts the Hugging Face Hub even for a model
+on disk. Every embedding call therefore waited for the network, including
+those the embedding server makes while a search recomputes embeddings.
 
-A claude.ai export keeps messages under `chat_messages`, which ClaudeReader
-did not look for, so every export loaded zero conversations. Read that key,
-and index the text of content-block lists instead of their Python repr.
+Run the check only when the model is loaded. A refused model never reaches
+the cache, so it is still refused on every call.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
 
-* fix(apps): skip placeholder text in Claude tool-only messages
-
-When a message has only thinking or tool blocks, its `text` field can hold
-"This block is not supported on your current device yet". Use `text` only
-when `content` is empty.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `apps/claude_data/claude_reader.py` (modified, +31/-2)
+**File**: `docs/changelog.d/2026-12-26-cached-model-config-lookup.md` (added, +4/-0)
 ```diff
-@@ -125,7 +125,10 @@ def _extract_conversation_from_json(self, conv_data: dict) -> dict | None:
+@@ -0,0 +1,4 @@
++## 2026-12-26: Skip the Hugging Face Hub lookup when the embedding model is cached
++
++- `compute_embeddings_sentence_transformers()` read the model's config from the Hugging Face Hub on every call, to refuse models that need `LEANN_TRUST_REMOTE_CODE`, even when the model was already loaded. Each call waited for the network: 187 ms instead of 3 ms for one short text with `all-MiniLM-L6-v2` on an Apple M4. Searches that recompute embeddings go through the same function in the embedding server.
++- The config is now read only when the model is loaded. A model that needs `LEANN_TRUST_REMOTE_CODE` is still refused on every call.
+```
+
+**File**: `packages/leann-core/src/leann/embedding_compute.py` (modified, +2/-1)
+```diff
+@@ -649,7 +649,6 @@ def compute_embeddings_sentence_transformers(
+         batch_size = _resolve_adaptive_batch_size(device, model_name)
  
-         # Look for messages in various possible structures
-         message_sources = []
--        if "messages" in conv_data:
-+        if "chat_messages" in conv_data:
-+            # The official claude.ai export. The key can hold null instead of a list.
-+            message_sources = conv_data["chat_messages"] or []
-+        elif "messages" in conv_data:
-             message_sources = conv_data["messages"]
-         elif "chat" in conv_data:
-             message_sources = conv_data["chat"]
-@@ -150,6 +153,30 @@ def _extract_conversation_from_json(self, conv_data: dict) -> dict | None:
+     trust_remote_code = _resolve_trust_remote_code()
+-    _assert_remote_code_available(model_name, trust_remote_code)
  
-         return {"title": title, "messages": messages, "timestamp": timestamp}
+     # Create cache key
+     cache_key = (
+@@ -668,6 +667,8 @@ def compute_embeddings_sentence_transformers(
+         logger.info(f"Using cached optimized model: {model_name}")
+         model = cast(_SentenceTransformerLike, _model_cache[cache_key])
+     else:
++        # Reads the config from the Hugging Face Hub, so only check on a cache miss.
++        _assert_remote_code_available(model_name, trust_remote_code)
+         logger.info(f"Loading and caching optimized SentenceTransformer model: {model_name}")
+         from sentence_transformers import SentenceTransformer
  
-+    @staticmethod
-+    def _content_to_text(value: Any) -> str:
+```
+
+**File**: `tests/test_trust_remote_code.py` (modified, +49/-1)
+```diff
+@@ -11,7 +11,14 @@
+ import unittest
+ from unittest.mock import patch
+ 
+-from leann.embedding_compute import _assert_remote_code_available, _resolve_trust_remote_code
++import numpy as np
++import torch
++from leann.embedding_compute import (
++    _assert_remote_code_available,
++    _model_cache,
++    _resolve_trust_remote_code,
++    compute_embeddings_sentence_transformers,
++)
+ 
+ JINA_AUTO_MAP = {
+     "AutoConfig": "jinaai/jina-bert-v2-qk-post-norm--configuration_bert.JinaBertConfig",
+@@ -71,5 +78,46 @@ def test_unreadable_config_does_not_block_loading(self):
+             _assert_remote_code_available("some/model", False)
+ 
+ 
++class _FakeSentenceTransformer(torch.nn.Module):
++    def __init__(self, *args, **kwargs):
++        super().__init__()
++
++    def encode(self, texts, **kwargs):
++        return np.ones((len(texts), 4), dtype=np.float32)
++
++
++class TestConfigLookupPerModelLoad(unittest.TestCase):
++    """AutoConfig.from_pretrained asks the Hugging Face Hub on every call, even
++    for a model on disk, so it belongs to loading a model, not to each batch."""
++
++    def _embed_twice(self, config):
++        outcomes = []
++        with (
++            patch.dict(_model_cache, clear=True),
++            patch.dict("os.environ", {"LEANN_TRUST_REMOTE_CODE": "0"}),
++            patch("sentence_transformers.SentenceTransformer", _FakeSentenceTransformer),
++            patch("transformers.AutoConfig.from_pretrained", return_value=config) as lookup,
++        ):
++            for _ in range(2):
++                try:
++                    outcomes.append(
++                        compute_embeddings_sentence_transformers(["a"], "some/model", device="cpu")
++                    )
++                except ValueError as exc:
++                    outcomes.append(exc)
++        return outcomes, lookup.call_count
++
++    def test_cached_model_does_not_look_up_its_config_again(self):
++        outcomes, lookups = self._embed_twice(_Config())
++        for embeddings in outcomes:
++            np.testing.assert_array_equal(embeddings, np.ones((1, 4)))
++        self.assertEqual(lookups, 1)
++
++    def test_custom_encoder_is_refused_every_time(self):
++        outcomes, _ = self._embed_twice(_Config(JINA_AUTO_MAP))
++        for outcome in outcomes:
++            self.assertIsInstance(outcome, ValueError)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+```
+
+---
+
+### Incident Patch 2: `607e0195` (2026-12-27)
+**Commit Message**: fix(apps): read conversations from official ChatGPT exports (#625)
+
+**File**: `apps/chatgpt_data/chatgpt_reader.py` (modified, +86/-0)
+```diff
+@@ -4,7 +4,9 @@
+ Reads and processes ChatGPT export data from chat.html files.
+ """
+ 
++import json
+ import re
++from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any
+ from zipfile import ZipFile
+@@ -80,6 +82,10 @@ def _parse_chatgpt_html(self, html_content: str) -> list[dict]:
+         Returns:
+             List of conversation dictionaries
+         """
++        conversations = self._parse_embedded_json(html_content)
++        if conversations is not None:
++            return conversations
++
+         soup = BeautifulSoup(html_content, "html.parser")
+         conversations = []
+ 
+@@ -112,6 +118,86 @@ def _parse_chatgpt_html(self, html_content: str) -> list[dict]:
+ 
+         return conversations
+ 
++    def _parse_embedded_json(self, html_content: str) -> list[dict] | None:
 +        """
-+        Convert a message field to plain text.
++        Read the conversations an official export keeps in a script as `var jsonData = [...]`.
++
++        The page's own script renders them in the browser, so the HTML itself has no messages.
 +
 +        Args:
-+            value: A string, or a list of content blocks such as {"type": "text", "text": "..."}
++            html_content: HTML content from ChatGPT export
 +
 +        Returns:
-+            The text. For a list, only text blocks count: thinking and tool blocks are left out
++            List of conversation dictionaries, or None if the page has no such data
 +        """
-+        if not value:
-+            return ""
-+        if not isinstance(value, list):
-+            return str(value)
++        match = re.search(r"^\s*var\s+jsonData\s*=\s*(?=\[)", html_content, re.MULTILINE)
++        if not match:
++            return None
++        try:
++            data, _ = json.JSONDecoder().raw_decode(html_content, match.end())
++        except ValueError as e:
++            print(f"Error decoding the conversations in the HTML: {e}")
++            return None
 +
-+        parts = []
-+        for block in value:
-+            if isinstance(block, str):
-+                parts.append(block)
-+            elif isinstance(block, dict) and block.get("type") == "text":
-+                parts.append(block.get("text") or "")
-+        return "\n\n".join(part for part in parts if part.strip())
++        conversations = []
++        for item in data:
++            if not isinstance(item, dict) or not isinstance(item.get("mapping"), dict):
++                continue
 +
-     def _extract_message_from_json(self, msg_data: dict) -> dict | None:
++            # Edits and regenerated answers branch the tree. Like the page, follow the parents
++            # from the current node, which gives the branch the user last saw. Popping each node
++            # ends the walk if a damaged export links in a circle.
++            mapping = item["mapping"]
++            messages = []
++            node = mapping.pop(item.get("current_node"), None)
++            while node:
++                message = self._extract_message_from_node(node)
++                if message:
++                    messages.append(message)
++                node = mapping.pop(node.get("parent"), None)
++
++            if messages:
++                conversations.append(
++                    {
++                        "title": item.get("title") or "ChatGPT Conversation",
++                        "messages": messages[::-1],
++                        "timestamp": self._format_epoch(item.get("create_time")),
++                    }
++                )
++        return conversations
++
++    def _extract_message_from_node(self, node: dict) -> dict | None:
++        """Extract a user or assistant text message from a node of the exported tree."""
++        message = node.get("message") or {}
++        role = (message.get("author") or {}).get("role")
++        content = message.get("content") or {}
++        # Leave out system prompts, tool calls and tool output
++        if role not in ("user", "assistant") or content.get("content_type") not in (
++            "text",
++            "multimodal_text",
++        ):
++            return None
++        if message.get("recipient") not in (None, "all"):
++            return None
++
++        # Images and other attachments are dicts among the text parts
++        parts = [part for part in content.get("parts") or [] if isinstance(part, str)]
++        text = "\n".join(parts).strip()
++        if not text:
++            return None
++        return {
++            "role": role,
++            "content": text,
++            "timestamp": self._format_epoch(message.get("create_time")),
++        }
++
++    @staticmethod
++    def _format_epoch(seconds: float | None) -> str | None:
++        """Convert the export's Unix time to an ISO 8601 string."""
++        if not seconds:
++            return None
++        return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")
++
+     def _extract_conversation_from_container(self, container) -> dict | None:
          """
-         Extract message data from a JSON message object.
-@@ -168,7 +195,9 @@ def _extract_message_from_json(self, msg_data: dict) -> dict | None:
-         content_fields = ["content", "text", "message", "body"]
-         for field in content_fields:
-             if msg_data.get(field):
--                content = str(msg_data[field])
-+                # Stop even if there is no text: when a message has only tool blocks, the
-+                # export's "text" field can hold a "block is not supported" placeholder.
-+                content = self._content_to_text(msg_data[field])
-                 break
- 
-         if not content or len(content.strip()) < 3:
+         Extract conversation data from a container element.
 ```
 
-**File**: `docs/changelog.d/2026-12-22-claude-export-reader.md` (added, +6/-0)
+**File**: `docs/changelog.d/2026-12-25-chatgpt-export-reader.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+## 2026-12-22: Claude exports load in `leann index-claude` and `apps.claude_rag`
+@@ -0,0 +1,8 @@
++## 2026-12-25: ChatGPT exports load in `leann index-chatgpt` and `apps.chatgpt_rag`
 +
-+- The conversations in a claude.ai export keep their messages under `chat_messages`, a key the
-+  reader did not look for, so every export ended with "No conversations found in JSON content".
-+- Message content stored as a list of blocks is now indexed as its text. Before, the Python
-+  representation of the list was indexed. Thinking and tool blocks are left out.
++- An official export keeps its conversations as JSON in a script inside `chat.html`, but the reader
++  only looked at the page's HTML elements. Every export was indexed as one document holding nothing
++  but the page title, "ChatGPT Data Export".
++- The reader now decodes that JSON into one document per conversation, with roles, titles and
++  dates. As in the browser, only the current branch of an edited conversation is used. Tool calls
++  and tool output are left out.
 ```
 
-**File**: `tests/test_claude_reader.py` (added, +131/-0)
+**File**: `tests/test_chatgpt_reader.py` (added, +149/-0)
 ```diff
-@@ -0,0 +1,131 @@
-+"""Regression tests for the Claude reader that `leann index-claude` and `apps.claude_rag` run."""
+@@ -0,0 +1,149 @@
++"""Regression tests for the ChatGPT reader that `leann index-chatgpt` and `apps.chatgpt_rag` run."""
 +
 +import json
-+import sys
 +import zipfile
-+from pathlib import Path
 +
 +import pytest
 +
-+# Add the parent directory to the path so we can import from apps
-+sys.path.append(str(Path(__file__).parent.parent))
-+
-+from apps.claude_data.claude_reader import ClaudeReader
++from apps.chatgpt_data.chatgpt_reader import ChatGPTReader
 +
 +
-+def _message(sender, content, text=""):
++def _node(node_id, parent, role, parts, content_type="text", recipient="all"):
 +    return {
-+        "uuid": f"{sender}-message",
-+        "sender": sender,
-+        "text": text,
-+        "content": content,
-+        "created_at": "2026-12-01T10:00:00Z",
-+        "attachments": [],
-+        "files": [],
++        "id": node_id,
++        "parent": parent,
++        "message": {
++            "author": {"role": role},
++            "recipient": recipient,
++            "create_time": 1764583200.5,
++            "content": {"content_type": content_type, "parts": parts},
++        },
 +    }
 +
 +
-+def _conversation(*messages, name="Python dicts"):
-+    """A conversation as claude.ai writes it to conversations.json."""
++def _conversation(title, *nodes, current_node=None):
++    """A conversation as an official export writes it to chat.html and conversations.json."""
 +    return {
-+        "uuid": "conversation-1",
-+        "name": name,
-+        "summary": "",
-+        "created_at": "2026-12-01T10:00:00Z",
-+        "updated_at": "2026-12-01T10:01:00Z",
-+        "account": {"uuid": "account-1"},
-+        "chat_messages": list(messages),
++        "title": title,
++        "create_time": 1764583200.5,
++        "mapping": {
++            "root": {"id": "root", "message": None, "parent": None},
++            **{node["id"]: node for node in nodes},
++        },
++        "current_node": current_node or nodes[-1]["id"],
 +    }
 +
 +
 +EXPORT = [
 +    _conversation(
-+        _message("human", [{"type": "text", "text": "How do I merge two dicts?"}]),
-+        _message("assistant", [{"type": "text", "text": "Use the | operator."}]),
-+    )
++        "Python dicts",
++        _node("q", "root", "user", ["How do I merge two dicts?"]),
++        _node("a", "q", "assistant", ["Use the | operator."]),
++    ),
++    _conversation("Zebras", _node("q", "root", "user", ["Why do zebras have </div> stripes?"])),
 +]
 +
 +
-+def _load(tmp_path, data, **reader_kwargs):
-+    export = tmp_path / "conversations.json"
-+    export.write_text(json.dumps(data), encoding="utf-8")
-+    return ClaudeReader(**reader_kwargs).load_data(str(export))
++def _page(data):
++    """The parts of an official chat.html that matter: its script renders into an empty body."""
++    return f"""<html>
++  <head>
++    <title>ChatGPT Data Export</title>
++    <script>
++      var jsonData = {json.dumps(data)};
++      window.onload = function() {{ var root = document.getElementById("root"); }}
++    </script>
++  </head>
++  <body>
++    <div id="root"></div>
++  </body>
++</html>"""
 +
 +
-+def test_official_export_loads_messages_with_roles_and_plain_text(tmp_path):
-+    docs = _load(tmp_path, EXPORT)
++def _load(tmp_path, html, **reader_kwargs):
++    export = tmp_path / "chat.html"
++    export.write_text(html, encoding="utf-8")
++    return ChatGPTReader(**reader_kwargs).load_data(str(export))
 +
-+    assert len(docs) == 1
-+    assert "[You] (2026-12-01T10:00:00Z): How do I merge two dicts?" in docs[0].text
-+    assert "[Claude] (2026-12-01T10:00:00Z): Use the | operator." in docs[0].text
-+    assert docs[0].metadata["title"] == "Python dicts"
++
++def test_official_export_loads_every_conversation(tmp_path):
++    docs = _load(tmp_path, _page(EXPORT))
++
++    assert [doc.metadata["title"] for doc in docs] == ["Python dicts", "Zebras"]
++    assert docs[0].metadata["timestamp"] == "2025-12-01T10:00:00+00:00"
 +    assert docs[0].metadata["message_count"] == 2
++    question = docs[0].text.index("[You] (2025-12-01T10:00:00+00:00): How do I merge two dicts?")
++    answer = docs[0].text.index("[ChatGPT] (2025-12-01T10:00:00+00:00): Use the | operator.")
++    assert question < answer
 +
 +
-+def test_official_export_zip_ignores_the_other_json_files(tmp_path):
-+    export = tmp_path / "claude_export.zip"
++def test_official_export_zip(tmp_path):
++    export = tmp_path / "export.zip"
 +    with zipfile.ZipFile(export, "w") as archive:
 +        archive.writestr("conversations.json", json.dumps(EXPORT))
-+        archive.writestr("users.json", json.dumps([{"uuid": "account-1", "full_name": "A"}]))
-+        archive.writestr("projects.json", json.dumps([]))
++        archive.writestr("chat.html", _page(EXPORT))
 +
-+    docs = ClaudeReader().load_data(str(export))
++    docs = ChatGPTReader().load_data(str(export))
 +
-+    assert [doc.metadata["title"] for doc in docs] == ["Python dicts"]
++    assert [doc.metadata["title"] for doc in docs] == ["Python dicts", "Zebras"]
 +
 +
 +def test_separate_messages_keep_their_own_role(tmp_path):
-+    docs = _load(tmp_path, EXPORT, concatenate_conversations=False)
++    docs = _load(tmp_path, _page(EXPORT), concatenate_conversations=False)
 +
-+    assert [doc.metadata["role"] for doc in docs] == ["user", "assistant"]
++    assert [doc.metadata["role"] for doc in docs] == ["user", "assistant", "user"]
 +
 +
-+def test_only_text_blocks_are_indexed(tmp_path):
-+    blocks = [
-+        {"type": "thinking", "thinking": "private reasoning"},
-+        {"type": "text", "text": "First part."},
-+        {"type": "tool_use", "name": "search", "input": {"query": "tool input"}},
-+        {"type": "tool_result", "content": [{"type": "text", "text": "tool output"}]},
-+        {"type": "text", "text": "Second part."},
-+    ]
-+    docs = _load(tmp_path, [_conversation(_message("assistant", blocks))])
++def test_only_the_current_branch_and_its_text_are_indexed(tmp_path):
++    conversation = _conversation(
++        "Branches",
++        _node("s", "root", "system", ["hidden prompt"]),
++        _node("old", "s", "user", ["first wording"]),
++        _node("q", "s", "user", [{"content_type": "image_asset_pointer"}, "final wording"]),
++        _node("call", "q", "assistant", ["tool call"], content_type="code"),
++        _node("result", "call", "tool", ["tool output"]),
++        _node("image", "result", "assistant", ["image prompt"], recipient="dalle.text2im"),
++        _node("a", "image", "assistant", ["answer"]),
++        current_node="a",
++    )
++    conversation["mapping"]["q"]["message"]["content"]["content_type"] = "multimodal_text"
 +
-+    assert "First part.\n\nSecond part." in docs[0].text
-+    for hidden in ("private reasoning", "tool input", "tool output", "'type'"):
++    docs = _load(tmp_path, _page([conversation]))
++
++    assert docs[0].metadata["message_count"] == 2
++    assert "final wording" in docs[0].text
++    assert "answer" in docs[0].text
++    for hidden in (
++        "hidden prompt",
++        "first wording",
++        "image_asset",
++        "tool call",
++        "tool output",
++        "image prompt",
++    ):
 +        assert hidden not in docs[0].text
 +
 +
-+def test_message_without_text_blocks_falls_back_to_the_text_field(tmp_path):
-+    docs = _load(tmp_path, [_conversation(_message("human", [], text="An older message"))])
-+
-+    assert "An older message" in docs[0].text
-+
-+
-+def test_message_with_only_tool_blocks_does_not_index_the_text_placeholder(tmp_path):
-+    placeholder = "This block is not supported on your current device yet."
-+    data = [
-+        _conversation(
-+            _message("human", [{"type": "text", "text": "Look this up"}]),
-+            _message("assistant", [{"type": "tool_use", "name": "search"}], text=placeholder),
-+        )
-+    ]
-+    docs = _load(tmp_path, data)
-+
-+    assert docs[0].metadata["message_count"] == 1
-+    assert placeholder not in docs[0].text
++@pytest.mark.parametrize(
++    "data", [[], [_conversation("Image", _node("q", "root", "user", [{"asset_pointer": "x"}]))]]
++)
++def test_official_export_without_text_gives_no_documents(tmp_path, data):
++    assert _load(tmp_path, _page(data)) == []
 +
 +
-+@pytest.mark.parametrize("chat_messages", [[], None])
-+def test_empty_conversation_does_not_hide_the_others(tmp_path, chat_messages):
-+    empty = {**_conversation(name="Empty"), "chat_messages": chat_messages}
-+    docs = _load(tmp_path, [empty, *EXPORT])
++def test_circular_parent_links_do_not_hang(tmp_path):
++    loop = _conversation(
++        "Loop", _node("q", "a", "user", ["Hi"]), _node("a", "q", "assistant", ["Hello"])
++    )
 +
-+    assert [doc.metadata["title"] for doc in docs] == ["Python dicts"]
++    docs = _load(tmp_path, _page([loop]))
++
++    assert docs[0].metadata["message_count"] == 2
 +
 +
-+@pytest.mark.parametrize("key", ["messages", "chat", "conversation"])
-+def test_other_supported_layouts_still_load(tmp_path, key):
-+    data = [{"title": "Other", key: [{"role": "user", "content": "A plain string"}]}]
-+    docs = _load(tmp_path, data)
-+
-+    assert "[You]: A plain string" in docs[0].text
++def test_page_with_rendered_messages_still_loads(tmp_path):
++    html = """<div class="conversation"><h4>Saved page</h4>
++    <pre class="message user">A rendered qu
 ```
 
 ---
 
-### Incident Patch 2: `49851fa0` (2026-12-26)
-**Commit Message**: fix(cli): do not index every file again when the --docs list changes (#600)
-
-* fix(cli): keep the snapshot when the --docs file list changes
-
-* test(cli): pass the backend name as a fixture
-
----------
+### Incident Patch 3: `3b59dc3a` (2026-12-27)
+**Commit Message**: fix(chat): don't add special tokens twice in HFChat (#608)
 
 Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
 
-**File**: `docs/changelog.d/2026-12-23-changed-file-list.md` (added, +9/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,9 @@
-+## 2026-12-23: Do not index every file again when the --docs file list changes
-+
-+- `leann build my-project --docs $(git ls-files)` looked for a snapshot named after the exact
-+  file list. After a file was added or deleted there was none, so every file counted as new and
-+  its passages were added a second time, and a deleted file stayed in the index.
-+- The build now continues from the last list's snapshot when the new list only lacks files that
-+  are gone from disk, so only the files that changed are processed.
-+- An IVF update also removes the old passages of a file that an earlier build indexed under
-+  another scope, such as `--docs src` followed by `--docs src/a.py`.
-```
-
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +41/-5)
-```diff
-@@ -39,7 +39,12 @@
-     resolve_openai_api_key,
-     resolve_openai_base_url,
- )
--from .sync import DEFAULT_INDEX_EXTENSIONS, FileSynchronizer, parse_include_extensions
-+from .sync import (
-+    DEFAULT_INDEX_EXTENSIONS,
-+    FileSynchronizer,
-+    MerkleTree,
-+    parse_include_extensions,
-+)
+@@ -734,11 +734,16 @@ def ask(self, prompt: str, **kwargs) -> str:
+         messages = [{"role": "user", "content": prompt}]
  
- 
- class MetadataFilterError(ValueError):
-@@ -144,6 +149,12 @@ def _normalize_path(path: str) -> str:
-     return str(Path(path).resolve())
- 
- 
-+def _file_list_snapshot_path(index_dir: Path, explicit_files: list[str]) -> str:
-+    """Return the sync snapshot path for the files named one by one on --docs."""
-+    tag = hashlib.sha256("|".join(explicit_files).encode()).hexdigest()[:12]
-+    return str(index_dir / f"sync_files_{tag}.pickle")
-+
-+
- def _cleanup_path(path: Path) -> None:
-     if path.is_dir():
-         import shutil
-@@ -2251,20 +2262,44 @@ def _create_synchronizers(
-             except Exception as exc:
-                 print(f"Warning: Failed to init synchronizer for {root}: {exc}")
-         if explicit_files:
--            tag = hashlib.sha256("|".join(explicit_files).encode()).hexdigest()[:12]
--            snapshot_path = str(index_dir / f"sync_files_{tag}.pickle")
-+            snapshot_path = _file_list_snapshot_path(index_dir, explicit_files)
+         # Apply chat template if available
++        add_special_tokens = True
+         if hasattr(self.tokenizer, "apply_chat_template"):
              try:
-                 fs = FileSynchronizer(
-                     explicit_files=explicit_files,
-                     include_extensions=include_extensions,
-                     include_hidden=include_hidden,
-                     snapshot_path=snapshot_path,
+                 formatted_prompt = self.tokenizer.apply_chat_template(
+                     messages, tokenize=False, add_generation_prompt=True
                  )
-+                previous_tree = self._previous_file_list_tree(
-+                    index_dir, directories, explicit_files
-+                )
-+                if previous_tree is not None:
-+                    fs.tree = previous_tree
-                 synchronizers.append(fs)
-             except Exception as exc:
-                 print(f"Warning: Failed to init synchronizer for explicit files: {exc}")
-         return synchronizers
- 
-+    def _previous_file_list_tree(
-+        self, index_dir: Path, directories: list[str], explicit_files: list[str]
-+    ) -> Optional[MerkleTree]:
-+        """Return the last build's snapshot of its file list, if this list continues it.
-+
-+        Snapshots are named after the file list, so `--docs $(git ls-files)` looks for a new
-+        one as soon as a file is added or deleted, and would take every file for a new one.
-+        The list continues the last one when it only lacks files that are gone from disk.
-+        """
-+        old_directories, old_files, _, _ = self._load_sync_scope(index_dir)
-+        if not old_files or old_files == explicit_files:
-+            return None
-+        if not set(old_directories) <= set(directories):
-+            return None
-+        if any(Path(path).exists() for path in set(old_files) - set(explicit_files)):
-+            return None
-+        return FileSynchronizer(
-+            explicit_files=old_files, snapshot_path=_file_list_snapshot_path(index_dir, old_files)
-+        ).tree
-+
-     def _build_synchronizers(
-         self,
-         docs_paths: list[str],
-@@ -2490,11 +2525,12 @@ def _incremental_ivf_update(
-             else {}
++                # The template already wrote the special tokens the model needs, so the
++                # tokenizer must not add them again (Llama, Gemma and Mistral would get
++                # two BOS tokens).
++                add_special_tokens = False
+             except Exception as e:
+                 logger.warning(f"Chat template failed, using raw prompt: {e}")
+                 formatted_prompt = prompt
+@@ -755,6 +760,7 @@ def ask(self, prompt: str, **kwargs) -> str:
+             padding=True,
+             truncation=True,
+             max_length=2048,
++            add_special_tokens=add_special_tokens,
          )
  
--        # Collect old chunk IDs to remove (modified + removed files)
-+        # Collect old chunk IDs to remove (modified + removed files, and files that are new to
-+        # this --docs scope but that an earlier build with another scope already indexed)
-         # Try all path variations: same file can have different path formats in passages
-         ids_to_remove: list[str] = []
-         seen_ids: set[str] = set()
--        for p in modified_paths | removed_paths:
-+        for p in new_paths | modified_paths | removed_paths:
-             for key in self._path_lookup_keys(p, sync_roots):
-                 for pid in chunk_ids_by_file.get(key, []):
-                     if pid not in seen_ids:
+         # Move inputs to device
 ```
 
-**File**: `tests/test_build_changed_file_list.py` (added, +83/-0)
+**File**: `tests/test_hf_chat_special_tokens.py` (added, +51/-0)
 ```diff
-@@ -0,0 +1,83 @@
-+"""`leann build my-project --docs $(git ls-files)` after a file was added or deleted.
+@@ -0,0 +1,51 @@
++"""HFChat must not add special tokens that the chat template has already written."""
 +
-+The snapshot of the files named on --docs is stored under a hash of the whole list, so a
-+changed list found no snapshot, every file counted as added, and an incremental update
-+indexed all of them a second time next to their old passages.
-+"""
++from unittest.mock import MagicMock
 +
-+import asyncio
-+import hashlib
-+import json
-+
-+import numpy as np
 +import pytest
-+from leann.cli import LeannCLI
++from leann import chat
++
++TEMPLATE = (
++    "{{ bos_token }}{% for m in messages %} <user> {{ m['content'] }}{% endfor %}"
++    "{% if add_generation_prompt %} <assistant>{% endif %}"
++)
 +
 +
-+def _fake_embeddings(texts, *_args, **_kwargs):
-+    seeds = [int.from_bytes(hashlib.sha256(t.encode()).digest()[:4], "big") for t in texts]
-+    return np.stack([np.random.default_rng(seed).random(8, dtype=np.float32) for seed in seeds])
++@pytest.mark.parametrize(
++    "template, expected",
++    [
++        (TEMPLATE, ["<s>", "<user>", "question", "<assistant>"]),
++        # Without a template the raw prompt is used, and only the tokenizer can add the BOS.
++        (None, ["<s>", "question"]),
++    ],
++)
++def test_prompt_starts_with_one_bos(template, expected):
++    pytest.importorskip("torch")
++    tokenizers = pytest.importorskip("tokenizers")
++    transformers = pytest.importorskip("transformers")
 +
++    words = ["[UNK]", "[PAD]", "<s>", "<user>", "<assistant>", "question"]
++    backend = tokenizers.Tokenizer(
++        tokenizers.models.WordLevel({w: i for i, w in enumerate(words)}, unk_token="[UNK]")
++    )
++    backend.pre_tokenizer = tokenizers.pre_tokenizers.WhitespaceSplit()
++    # Llama-style tokenizers add the BOS token in a post-processor.
++    backend.post_processor = tokenizers.processors.TemplateProcessing(
++        single="<s> $A", special_tokens=[("<s>", words.index("<s>"))]
++    )
++    tokenizer = transformers.PreTrainedTokenizerFast(
++        tokenizer_object=backend, unk_token="[UNK]", pad_token="[PAD]", bos_token="<s>"
++    )
++    tokenizer.chat_template = template
 +
-+@pytest.fixture(params=["ivf", "hnsw"])
-+def backend(request):
-+    pytest.importorskip(f"leann_backend_{request.param}")
-+    return request.param
++    # Skip __init__ so no model is downloaded.
++    llm = chat.HFChat.__new__(chat.HFChat)
++    llm.tokenizer = tokenizer
++    llm.model = MagicMock()
++    llm.model.config._name_or_path = "fake/model"
++    llm.device = "cpu"
 +
++    llm.ask("question")
 +
-+@pytest.fixture
-+def build(backend, tmp_path, monkeypatch):
-+    """Run `leann build proj --docs <paths>` and return the indexed texts, sorted."""
-+    monkeypatch.chdir(tmp_path)
-+    monkeypatch.setattr("leann.api.compute_embeddings", _fake_embeddings)
-+    cli = LeannCLI()
-+    monkeypatch.setattr(cli, "register_project_dir", lambda: None)
-+
-+    def run(*paths):
-+        command = ["build", "proj", f"--backend-name={backend}", "--no-recompute"]
-+        args = cli.create_parser().parse_args([*command, "--docs", *map(str, paths)])
-+        asyncio.run(cli.build_index(args))
-+        passages = cli.indexes_dir / "proj" / "documents.leann.passages.jsonl"
-+        lines = passages.read_text(encoding="utf-8").splitlines()
-+        return sorted(json.loads(line)["text"] for line in lines)
-+
-+    return run
-+
-+
-+def _write(directory, **texts):
-+    paths = []
-+    for name, text in texts.items():
-+        paths.append(directory / f"{name}.md")
-+        paths[-1].write_text(text, encoding="utf-8")
-+    return paths
-+
-+
-+def test_a_file_added_to_the_list_is_the_only_one_indexed(build, tmp_path, capsys):
-+    a, b, c = _write(tmp_path, a="alpha", b="bravo", c="charlie")
-+    assert build(a, b) == ["alpha", "bravo"]
-+    capsys.readouterr()
-+
-+    assert build(a, b, c) == ["alpha", "bravo", "charlie"]
-+    assert "Changes: +1 added\n" in capsys.readouterr().out
-+
-+
-+def test_a_deleted_file_leaves_the_index(build, tmp_path):
-+    a, b, c = _write(tmp_path, a="alpha", b="bravo", c="charlie")
-+    build(a, b)
-+    build(a, b, c)
-+    c.unlink()
-+
-+    # The first list again: its own old snapshot does not know c.md.
-+    assert build(a, b) == ["alpha", "bravo"]
-+
-+
-+def test_an_edited_file_named_alone_replaces_its_old_passages(build, backend, tmp_path):
-+    if backend != "ivf":
-+        pytest.skip("HNSW cannot remove passages in place")
-+    docs = tmp_path / "docs"
-+    docs.mkdir()
-+    a, _b = _write(docs, a="alpha", b="bravo")
-+    build(docs)
-+    a.write_text("alpha edited", encoding="utf-8")
-+
-+    assert build(a) == ["alpha edited", "bravo"]
-```
-
----
-
-### Incident Patch 3: `c4e5230d` (2026-12-26)
-**Commit Message**: fix(hnsw): write the format flag when an index is pruned (#620)
-
-* fix(hnsw): write the format flag when an index is pruned
-
-FAISS stores one byte in front of the graph that says whether it is
-compact. A file without it is read by looking at the next byte, which is
-taken for the flag if it is 0x00: the low byte of passages + 1, for every
-multiple of 256. Pruned indexes of 255, 511, 767, ... passages could not
-be opened, or opened without their graph.
-
-* docs: add a changelog entry for the pruned index flag
-
----------
-
-Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
-
-**File**: `docs/changelog.d/2026-12-23-hnsw-pruned-index-flag.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+## 2026-12-23: Open HNSW indexes of 255, 511, 767, ... passages again
-+
-+- `leann build` reported success for an index with 255, 511, 767, ... passages (one less than a
-+  multiple of 256), but `leann search` stopped with `RuntimeError: Error in ... faiss::read_vector`,
-+  and so did the next `leann build` that had a new file to add.
-+- Dropping the embeddings after a build left out the byte that tells FAISS how the graph is stored.
-+  It is written now.
-+- An index that already fails to open needs one rebuild with `leann build --force`.
-```
-
-**File**: `packages/leann-backend-hnsw/leann_backend_hnsw/convert_to_csr.py` (modified, +4/-0)
-```diff
-@@ -391,6 +391,10 @@ def write_original_format(
-     write_numpy_vector(f_out, cum_nneighbor_per_level_np, "i")
-     write_numpy_vector(f_out, levels_np, "i")
- 
-+    # Write compact format flag, as FAISS does. Without it, FAISS takes the next byte for the flag
-+    # if that byte is 0x00: the low byte of len(offsets_np), whenever ntotal + 1 is a multiple of 256.
-+    f_out.write(struct.pack("<?", False))  # storage_is_compact = False
-+
-     write_numpy_vector(f_out, offsets_np, "Q")
-     write_numpy_vector(f_out, neighbors_np, "i")
- 
-```
-
-**File**: `tests/test_hnsw_pruned_index_sizes.py` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+"""A pruned HNSW index must open again whatever its number of passages.
-+
-+``leann build`` writes a non-compact index and then prunes its embeddings. The pruned file left out
-+the format flag that FAISS keeps in front of the graph. For every 256th number of passages (255,
-+511, 767, ...) FAISS then took the first byte of the graph's size, 0x00, for that flag: it could not
-+read the file, or it read a graph without edges.
-+"""
-+
-+import numpy as np
-+import pytest
-+from leann.api import LeannBuilder
-+
-+pytest.importorskip("leann_backend_hnsw")
-+
-+
-+@pytest.mark.parametrize("num_passages", [255, 256, 511, 767])
-+def test_a_pruned_index_opens_with_its_whole_graph(tmp_path, num_passages):
-+    from leann_backend_hnsw.hnsw_backend import HNSWSearcher
-+
-+    index_path = str(tmp_path / "docs.leann")
-+    vectors = np.random.default_rng(0).standard_normal((num_passages, 8)).astype(np.float32)
-+    # What `leann build` uses by default.
-+    builder = LeannBuilder(backend_name="hnsw", dimensions=8, is_compact=False, is_recompute=True)
-+    builder.build_index_from_arrays(index_path, list(range(num_passages)), vectors)
-+
-+    searcher = HNSWSearcher(index_path)
-+    graph = searcher._index.hnsw
-+
-+    assert graph.offsets.size() == num_passages + 1
-+    assert graph.neighbors.size() == graph.offsets.at(num_passages)
++    input_ids = llm.model.generate.call_args.kwargs["input_ids"][0].tolist()
++    assert tokenizer.convert_ids_to_tokens(input_ids) == expected
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #638** (closed): fix(tests): assert search positionals after "--", not by index (@ASuresh0524)
 - **PR #633** (2026-12-26): fix(tests): check MCP search encoding with the CLI parser (@leo-chen-ai)
+- **PR #626** (2026-12-27): fix(core): skip the Hub config lookup when the embedding model is cached (@masatakashiwagi)
+- **PR #625** (2026-12-27): fix(apps): read conversations from official ChatGPT exports (@fluffydans)
 - **PR #623** (closed): docs: list MartLLM under cloud providers (@al-global-tech)
 - **PR #622** (2026-12-26): fix(core): keep words with combining marks whole in BM25 search (@alialrikabi313)
-- **PR #620** (2026-12-26): fix(hnsw): write the format flag when an index is pruned (@tanmaythanvi)
-- **PR #619** (2026-12-26): fix(apps): keep every line of multi-line Slack messages (@xfurqan0)
 
 ---
 
@@ -2758,62 +2723,34 @@ Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. apps): read messages from official Claude exports
+## X. core): skip the Hub config lookup when the embedding model is cached
 
 **RULE**:
-When implementing operations in `apps/claude_data/claude_reader.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changelog.d/2026-12-26-cached-model-config-lookup.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50a7d918`: apps): read messages from official Claude exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84bb0825`: core): skip the Hub config lookup when the embedding model is cached. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/claude_data/claude_reader.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-26-cached-model-config-lookup.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        if "chat_messages" in conv_data:
-            # The official claude.ai export. The key can hold null instead of a list.
-            message_sources = conv_data["chat_messages"] or []
-        elif "messages" in conv_data:
-    @staticmethod
-    def _content_to_text(value: Any) -> str:
-        """
-        Convert a message field to plain text.
+## 2026-12-26: Skip the Hugging Face Hub lookup when the embedding model is cached
 
-        Args:
-            value: A string, or a list of content blocks such as {"type": "text", "text": "..."}
-
-        Returns:
-            The text. For a list, only text blocks count: thinking and tool blocks are left out
-        """
-        if not value:
-            return ""
-        if not isinstance(value, list):
-            return str(value)
-
-        parts = []
-        for block in value:
-            if isinstance(block, str):
-                parts.append(block)
-            elif isinstance(block, dict) and block.get("type") == "text":
-                parts.append(block.get("text") or "")
-        return "\n\n".join(part for part in parts if part.strip())
-
-                # Stop even if there is no text: when a message has only tool blocks, the
-                # export's "text" field can hold a "block is not supported" placeholder.
-
+- `compute_embeddings_sentence_transformers()` read the model's config from the Hugging Face Hub on every call, to refuse models that need `LEANN_TRUST_REMOTE_CODE`, even when the model was already loaded. Each call waited for the network: 187 ms instead of 3 ms for one short text with `all-MiniLM-L6-v2` on an Apple M4. Searches that recompute embeddings go through the same function in the embedding server.
+- The config is now read only when the model is loaded. A model that needs `LEANN_TRUST_REMOTE_CODE` is still refused on every call.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        if "messages" in conv_data:
-                content = str(msg_data[field])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50a7d918` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84bb0825` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

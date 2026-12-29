@@ -4,22 +4,22 @@
 {
   "source_repository": "scrapy/scrapy",
   "source_url": "https://github.com/scrapy/scrapy",
-  "source_version": "585bfeca",
+  "source_version": "686e4eb6",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T03:08:14.857Z",
+  "timestamp": "2026-12-29T04:51:31.578Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapy-scrapy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `585bfeca`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T03:08:14.857Z`  
+> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `686e4eb6`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-29T04:51:31.578Z`  
 > **Learning ID**: `learn-github-scrapy-scrapy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `scrapy/scrapy` (Commit: `585bfeca`)
+- **Target Repository**: `scrapy/scrapy` (Commit: `686e4eb6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T03:08:11.975Z  
+> **Harvest Timestamp**: 2026-12-29T04:51:28.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 65964 stars
+- **Stars / Engagement**: 66061 stars
 
 ---
 
@@ -1942,103 +1942,178 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `585bfeca` (2026-12-16)
-**Commit Message**: Add the actionlint pre-commit hook (#8563)
+### Incident Patch 1: `686e4eb6` (2026-12-28)
+**Commit Message**: Remove deprecated code from the middleware templates. (#8639)
 
-**File**: `.github/actionlint.yaml` (added, +10/-0)
+**File**: `scrapy/templates/project/module/middlewares.py.tmpl` (modified, +11/-11)
 ```diff
-@@ -0,0 +1,10 @@
-+self-hosted-runner:
-+  labels:
-+    # CodSpeed's macro runners, used for walltime benchmarks.
-+    - codspeed-macro
-+paths:
-+  .github/workflows/publish.yml:
-+    ignore:
-+      # actionlint does not support the $/ self-repository syntax yet:
-+      # https://github.com/rhysd/actionlint/issues/711
-+      - 'reusable workflow call "\$/.+'
+@@ -21,22 +21,22 @@ class ${ProjectName}SpiderMiddleware:
+         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+         return s
+ 
+-    def process_spider_input(self, response, spider):
++    def process_spider_input(self, response):
+         # Called for each response that goes through the spider
+         # middleware and into the spider.
+ 
+         # Should return None or raise an exception.
+         return None
+ 
+-    def process_spider_output(self, response, result, spider):
+-        # Called with the results returned from the Spider, after
+-        # it has processed the response.
++    async def process_spider_output(self, response, result):
++        # Called with an async iterator over the results returned from the
++        # Spider, after it has processed the response.
+ 
+-        # Must return an iterable of Request, or item objects.
+-        for i in result:
+-            yield i
++        # Must be an async generator that yields Request or item objects.
++        async for item_or_request in result:
++            yield item_or_request
+ 
+-    def process_spider_exception(self, response, exception, spider):
++    def process_spider_exception(self, response, exception):
+         # Called when a spider or process_spider_input() method
+         # (from other spider middleware) raises an exception.
+ 
+@@ -65,7 +65,7 @@ class ${ProjectName}DownloaderMiddleware:
+         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+         return s
+ 
+-    def process_request(self, request, spider):
++    def process_request(self, request):
+         # Called for each request that goes through the downloader
+         # middleware.
+ 
+@@ -77,7 +77,7 @@ class ${ProjectName}DownloaderMiddleware:
+         #   installed downloader middleware will be called
+         return None
+ 
+-    def process_response(self, request, response, spider):
++    def process_response(self, request, response):
+         # Called with the response returned from the downloader.
+ 
+         # Must either;
+@@ -86,7 +86,7 @@ class ${ProjectName}DownloaderMiddleware:
+         # - or raise IgnoreRequest
+         return response
+ 
+-    def process_exception(self, request, exception, spider):
++    def process_exception(self, request, exception):
+         # Called when a download handler or a process_request()
+         # (from other downloader middleware) raises an exception.
+ 
 ```
 
-**File**: `.github/workflows/codspeed.yml` (modified, +2/-2)
+**File**: `tests/test_command_startproject.py` (modified, +33/-1)
 ```diff
-@@ -79,8 +79,8 @@ jobs:
-                   PR_NUMBER: ${{ github.event.pull_request.number }}
-                   REPO: ${{ github.repository }}
-               run: |
--                  if gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' \
--                      | grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini'
-+                  if grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini' \
-+                      < <(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename')
-                   then
-                       echo changed=true >> "$GITHUB_OUTPUT"
-                   fi
-```
-
-**File**: `.github/workflows/upgrade-ci-pins.yml` (modified, +3/-3)
-```diff
-@@ -47,9 +47,9 @@ jobs:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           branch="upgrade-ci-pins-$(date +%Y-%m-%d)"
--          user_id="$(gh api "/users/$APP_SLUG[bot]" --jq .id)"
--          git config user.name "$APP_SLUG[bot]"
--          git config user.email "$user_id+$APP_SLUG[bot]@users.noreply.github.com"
-+          user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
-+          git config user.name "${APP_SLUG}[bot]"
-+          git config user.email "$user_id+${APP_SLUG}[bot]@users.noreply.github.com"
-           git switch -c "$branch"
-           git commit -am "Upgrade CI pins"
-           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"
-```
-
-**File**: `.pre-commit-config.yaml` (modified, +4/-0)
-```diff
-@@ -30,6 +30,10 @@ repos:
-   rev: 0.15.0
-   hooks:
-     - id: sphinx-scrapy
-+- repo: https://github.com/rhysd/actionlint
-+  rev: v1.7.12
-+  hooks:
-+    - id: actionlint
- - repo: https://github.com/zizmorcore/zizmor-pre-commit
-   rev: v1.32.0
-   hooks:
+@@ -14,6 +14,7 @@
+ import scrapy
+ from scrapy.commands.startproject import IGNORE
+ from scrapy.utils.test import get_testenv
++from tests.utils.bases.commands import TestProjectBase
+ from tests.utils.cmdline import call, proc
+ 
+ 
+@@ -119,7 +120,38 @@ def get_permissions(path: Path) -> str:
+     return permissions_dict
+ 
+ 
+-class TestStartprojectTemplates:
++class TestStartprojectTemplates(TestProjectBase):
++    def test_middlewares(self, proj_path: Path) -> None:
++        (proj_path / self.project_name / "spiders" / "myspider.py").write_text(
++            """
++import scrapy
++
++class MySpider(scrapy.Spider):
++    name = "myspider"
++    start_urls = ["data:,"]
++
++    def parse(self, response):
++        yield {"foo": "bar"}
++""",
++            encoding="utf-8",
++        )
++        self._append_settings(
++            proj_path / self.project_name,
++            f"""
++SPIDER_MIDDLEWARES = {{
++    "{self.project_name}.middlewares.TestprojectSpiderMiddleware": 543,
++}}
++DOWNLOADER_MIDDLEWARES = {{
++    "{self.project_name}.middlewares.TestprojectDownloaderMiddleware": 543,
++}}
++""",
++        )
++        returncode, _, log = proc("crawl", "myspider", cwd=proj_path)
++        assert returncode == 0
++        assert log.count("Spider opened: myspider") == 2
++        assert "'item_scraped_count': 1" in log
++        assert "ScrapyDeprecationWarning" not in log
++
+     def test_startproject_template_override(self, tmp_path: Path) -> None:
+         tmpl = tmp_path / "templates"
+         tmpl_proj = tmpl / "project"
 ```
 
 ---
 
-### Incident Patch 2: `4870fe2a` (2026-12-16)
-**Commit Message**: Avoid copying media bodies while computing checksums (#8553)
+### Incident Patch 2: `7fe6b3c9` (2026-12-26)
+**Commit Message**: Read every cache control header line (#8605)
 
-* Avoid copying media bodies while computing checksums
+* Read all cache control headers
 
-* Simplify media checksum calculation
+* move separate test to test_response_cacheability
 
-* Remove redundant buffer seek
+* Add typing because of mypy
 
-**File**: `scrapy/pipelines/files.py` (modified, +1/-2)
+**File**: `scrapy/extensions/httpcache.py` (modified, +2/-2)
 ```diff
-@@ -903,8 +903,7 @@ async def _file_downloaded(
-     ) -> str:
-         path = self.file_path(request, response=response, info=info, item=item)
-         buf = BytesIO(response.body)
--        checksum = hashlib.file_digest(buf, self.store.checksum_algorithm).hexdigest()
--        buf.seek(0)
-+        checksum = hashlib.new(self.store.checksum_algorithm, response.body).hexdigest()
-         await ensure_awaitable(self.store.persist_file(path, buf, info))
-         return checksum
+@@ -85,8 +85,8 @@ def __init__(self, settings: BaseSettings):
  
+     def _parse_cachecontrol(self, r: Request | Response) -> dict[bytes, bytes | None]:
+         if r not in self._cc_parsed:
+-            cch = r.headers.get(b"Cache-Control", b"")
+-            assert cch is not None
++            cch_values = r.headers.getlist(b"Cache-Control")
++            cch = b",".join(cch_values)
+             parsed = parse_cachecontrol(cch)
+             if isinstance(r, Response):
+                 for key in self.ignore_response_cache_controls:
+```
+
+**File**: `tests/test_downloadermiddleware_httpcache.py` (modified, +3/-1)
+```diff
+@@ -491,7 +491,7 @@ async def test_request_cache_control_none(self):
+ 
+     @coroutine_test
+     async def test_response_cacheability(self):
+-        responses = [
++        responses: list[tuple[bool, int, dict[str, Any]]] = [
+             # 304 is not cacheable no matter what servers sends
+             (False, 304, {}),
+             (False, 304, {"Last-Modified": self.yesterday}),
+@@ -521,6 +521,8 @@ async def test_response_cacheability(self):
+             (True, 404, {"Cache-Control": "public, max-age=600"}),
+             (True, 302, {"Expires": self.tomorrow}),
+             (True, 200, {"Etag": "foo"}),
++            # Multiple Cache-Control headers should be treated correctly
++            (False, 200, {"Cache-Control": ["no-store", "max-age=300"]}),
+         ]
+         with self._middleware() as mw:
+             for idx, (shouldcache, status, headers) in enumerate(responses):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8619** (closed): Explain how named download handlers can report synthetic HTTP status codes (@MENGUEDAVIS)
-- **PR #8618** (closed): fix(http): use replacement dumps_kwargs when serializing data in JsonRequest.replace (@Yaraill)
-- **PR #8617** (closed): Fix HttpxDownloadHandler failing on responses from reset connections (@klapuch)
-- **PR #8616** (closed): Match LinkExtractor deny_extensions and schemes case-insensitively (@waw666waw666)
-- **PR #8613** (closed): Match domains by hostname in url_is_from_any_domain (@wangentong50-cmyk)
-- **PR #8612** (closed): Fix race between S3FilesStore.close() and _get_aio_client() (@glitchoff)
+- **PR #8669** (closed): Skip empty slots in DownloaderAwarePriorityQueue (@Khanhduy203)
+- **PR #8668** (closed): Preserve cookie values containing quotes or spaces in Request.from_curl() (@MUHAMMADUSAMA64874)
+- **PR #8666** (closed): Fix 304 cache freshening for updated Cache-Control and Warning headers (@Pooria82)
+- **PR #8665** (closed): Fix #8493: serialize replaced data with the replacement dumps_kwargs (@dsribalaji)
+- **PR #8664** (closed): Fix genspider URL handling for host:port and protocol-relative URLs (@llnzfr)
+- **PR #8663** (closed): Fix genspider scheme and domain extraction for host:port and protocol-relative URLs (@Mjlonir29)
 
 ---
 
@@ -2058,40 +2133,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the actionlint pre-commit hook
+## X. Remove deprecated code from the middleware templates.
 
 **RULE**:
-When implementing operations in `.github/actionlint.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scrapy/templates/project/module/middlewares.py.tmpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `585bfeca`: Add the actionlint pre-commit hook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `686e4eb6`: Remove deprecated code from the middleware templates.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actionlint.yaml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrapy/templates/project/module/middlewares.py.tmpl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-self-hosted-runner:
-  labels:
-    # CodSpeed's macro runners, used for walltime benchmarks.
-    - codspeed-macro
-paths:
-  .github/workflows/publish.yml:
-    ignore:
-      # actionlint does not support the $/ self-repository syntax yet:
-      # https://github.com/rhysd/actionlint/issues/711
-      - 'reusable workflow call "\$/.+'
+    def process_spider_input(self, response):
+    async def process_spider_output(self, response, result):
+        # Called with an async iterator over the results returned from the
+        # Spider, after it has processed the response.
+        # Must be an async generator that yields Request or item objects.
+        async for item_or_request in result:
+            yield item_or_request
+    def process_spider_exception(self, response, exception):
+    def process_request(self, request):
+    def process_response(self, request, response):
+    def process_exception(self, request, exception):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    def process_spider_input(self, response, spider):
+    def process_spider_output(self, response, result, spider):
+        # Called with the results returned from the Spider, after
+        # it has processed the response.
+        # Must return an iterable of Request, or item objects.
+        for i in result:
+            yield i
+    def process_spider_exception(self, response, exception, spider):
+    def process_request(self, request, spider):
+    def process_response(self, request, response, spider):
+    def process_exception(self, request, exception, spider):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `585bfeca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `686e4eb6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

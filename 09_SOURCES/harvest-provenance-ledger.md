@@ -22535,3 +22535,6 @@ Every entry in this ledger must capture:
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `2a9cc55f` | Multi-dimensional audit evidence | 2026-12-29T04:19:57.790Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `ec4d92fa` | Multi-dimensional audit evidence | 2026-12-29T04:20:04.681Z |
 | `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `5820e06a` | Multi-dimensional audit evidence | 2026-12-29T04:34:21.973Z |
+| `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `686e4eb6` | Multi-dimensional audit evidence | 2026-12-29T04:51:31.006Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `8faae1b3` | Multi-dimensional audit evidence | 2026-12-29T04:51:35.707Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `84bb0825` | Multi-dimensional audit evidence | 2026-12-29T04:51:40.082Z |

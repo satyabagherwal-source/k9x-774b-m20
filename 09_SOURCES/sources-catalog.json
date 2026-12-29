@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "f0a21188",
+    "sourceVersion": "84bb0825",
     "license": "MIT",
-    "contentHash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
-    "lastHarvestedAt": "2026-12-27T16:26:53.555Z",
+    "contentHash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
+    "lastHarvestedAt": "2026-12-29T04:51:40.082Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -9083,10 +9083,10 @@
     "repository": "scrapy/scrapy",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy/scrapy",
-    "sourceVersion": "5a327c21",
+    "sourceVersion": "686e4eb6",
     "license": "BSD-3-Clause",
-    "contentHash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
-    "lastHarvestedAt": "2026-12-26T04:34:54.894Z",
+    "contentHash": "32eb346366fef3f6828a48470632ddb5fe475ffac66689aa0fca96e8c268b238",
+    "lastHarvestedAt": "2026-12-29T04:51:31.006Z",
     "learningId": "learn-github-scrapy-scrapy"
   },
   "krzysztofzablocki-inject": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "f628a5ae",
+    "sourceVersion": "8faae1b3",
     "license": "Apache-2.0",
-    "contentHash": "808ab832779577e0e0daeb908ce8bc53d0bdd494940ae81974ed58372f018d72",
-    "lastHarvestedAt": "2026-12-27T20:35:33.414Z",
+    "contentHash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
+    "lastHarvestedAt": "2026-12-29T04:51:35.707Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

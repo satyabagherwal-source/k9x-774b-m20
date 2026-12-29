@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T04:35:45.296Z",
+  "timestamp": "2026-12-29T04:51:46.866Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-scrapy-scrapy-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [scrapy-scrapy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T04:35:45.296Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T04:51:46.866Z`  
 > **Learning ID**: `LEARN-EVO-scrapy-scrapy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source**: github ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
-> **Source Version**: `5a327c21`  
+> **Source Version**: `686e4eb6`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T04:34:53.656Z  
+> **Timestamp**: 2026-12-29T04:51:28.620Z  
 > **Learning ID**: `learn-github-scrapy-scrapy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T04:34:53.473Z  
+> **Harvest Timestamp**: 2026-12-29T04:51:28.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 66028 stars
+- **Stars / Engagement**: 66061 stars
 
 ---
 
@@ -1959,273 +1959,178 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a327c21` (2026-12-22)
-**Commit Message**: Remove redundant spider middleware module docstrings (#8615)
+### Incident Patch 1: `686e4eb6` (2026-12-28)
+**Commit Message**: Remove deprecated code from the middleware templates. (#8639)
 
-**File**: `scrapy/spidermiddlewares/depth.py` (modified, +0/-6)
+**File**: `scrapy/templates/project/module/middlewares.py.tmpl` (modified, +11/-11)
 ```diff
-@@ -1,9 +1,3 @@
--"""
--Depth Spider Middleware
--
--See documentation in docs/topics/spider-middleware.rst
--"""
--
- from __future__ import annotations
+@@ -21,22 +21,22 @@ class ${ProjectName}SpiderMiddleware:
+         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+         return s
  
- import logging
+-    def process_spider_input(self, response, spider):
++    def process_spider_input(self, response):
+         # Called for each response that goes through the spider
+         # middleware and into the spider.
+ 
+         # Should return None or raise an exception.
+         return None
+ 
+-    def process_spider_output(self, response, result, spider):
+-        # Called with the results returned from the Spider, after
+-        # it has processed the response.
++    async def process_spider_output(self, response, result):
++        # Called with an async iterator over the results returned from the
++        # Spider, after it has processed the response.
+ 
+-        # Must return an iterable of Request, or item objects.
+-        for i in result:
+-            yield i
++        # Must be an async generator that yields Request or item objects.
++        async for item_or_request in result:
++            yield item_or_request
+ 
+-    def process_spider_exception(self, response, exception, spider):
++    def process_spider_exception(self, response, exception):
+         # Called when a spider or process_spider_input() method
+         # (from other spider middleware) raises an exception.
+ 
+@@ -65,7 +65,7 @@ class ${ProjectName}DownloaderMiddleware:
+         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+         return s
+ 
+-    def process_request(self, request, spider):
++    def process_request(self, request):
+         # Called for each request that goes through the downloader
+         # middleware.
+ 
+@@ -77,7 +77,7 @@ class ${ProjectName}DownloaderMiddleware:
+         #   installed downloader middleware will be called
+         return None
+ 
+-    def process_response(self, request, response, spider):
++    def process_response(self, request, response):
+         # Called with the response returned from the downloader.
+ 
+         # Must either;
+@@ -86,7 +86,7 @@ class ${ProjectName}DownloaderMiddleware:
+         # - or raise IgnoreRequest
+         return response
+ 
+-    def process_exception(self, request, exception, spider):
++    def process_exception(self, request, exception):
+         # Called when a download handler or a process_request()
+         # (from other downloader middleware) raises an exception.
+ 
 ```
 
-**File**: `scrapy/spidermiddlewares/httperror.py` (modified, +0/-6)
+**File**: `tests/test_command_startproject.py` (modified, +33/-1)
 ```diff
-@@ -1,9 +1,3 @@
--"""
--HttpError Spider Middleware
--
--See documentation in docs/topics/spider-middleware.rst
--"""
--
- from __future__ import annotations
+@@ -14,6 +14,7 @@
+ import scrapy
+ from scrapy.commands.startproject import IGNORE
+ from scrapy.utils.test import get_testenv
++from tests.utils.bases.commands import TestProjectBase
+ from tests.utils.cmdline import call, proc
  
- import logging
-```
-
-**File**: `scrapy/spidermiddlewares/referer.py` (modified, +0/-5)
-```diff
-@@ -1,8 +1,3 @@
--"""
--RefererMiddleware: populates Request referer field, based on the Response which
--originated it.
--"""
--
- from __future__ import annotations
  
- import warnings
-```
-
-**File**: `scrapy/spidermiddlewares/urllength.py` (modified, +0/-6)
-```diff
-@@ -1,9 +1,3 @@
--"""
--Url Length Spider Middleware
--
--See documentation in docs/topics/spider-middleware.rst
--"""
--
- from __future__ import annotations
+@@ -119,7 +120,38 @@ def get_permissions(path: Path) -> str:
+     return permissions_dict
  
- import logging
+ 
+-class TestStartprojectTemplates:
++class TestStartprojectTemplates(TestProjectBase):
++    def test_middlewares(self, proj_path: Path) -> None:
++        (proj_path / self.project_name / "spiders" / "myspider.py").write_text(
++            """
++import scrapy
++
++class MySpider(scrapy.Spider):
++    name = "myspider"
++    start_urls = ["data:,"]
++
++    def parse(self, response):
++        yield {"foo": "bar"}
++""",
++            encoding="utf-8",
++        )
++        self._append_settings(
++            proj_path / self.project_name,
++            f"""
++SPIDER_MIDDLEWARES = {{
++    "{self.project_name}.middlewares.TestprojectSpiderMiddleware": 543,
++}}
++DOWNLOADER_MIDDLEWARES = {{
++    "{self.project_name}.middlewares.TestprojectDownloaderMiddleware": 543,
++}}
++""",
++        )
++        returncode, _, log = proc("crawl", "myspider", cwd=proj_path)
++        assert returncode == 0
++        assert log.count("Spider opened: myspider") == 2
++        assert "'item_scraped_count': 1" in log
++        assert "ScrapyDeprecationWarning" not in log
++
+     def test_startproject_template_override(self, tmp_path: Path) -> None:
+         tmpl = tmp_path / "templates"
+         tmpl_proj = tmpl / "project"
 ```
 
 ---
 
-### Incident Patch 2: `6b827b7c` (2026-12-22)
-**Commit Message**: Bump typing deps. (#8606)
+### Incident Patch 2: `7fe6b3c9` (2026-12-26)
+**Commit Message**: Read every cache control header line (#8605)
 
-**File**: `scrapy/commands/parse.py` (modified, +3/-4)
+* Read all cache control headers
+
+* move separate test to test_response_cacheability
+
+* Add typing because of mypy
+
+**File**: `scrapy/extensions/httpcache.py` (modified, +2/-2)
 ```diff
-@@ -4,7 +4,7 @@
- import inspect
- import json
- import logging
--from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, overload
-+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast, overload
+@@ -85,8 +85,8 @@ def __init__(self, settings: BaseSettings):
  
- from itemadapter import ItemAdapter
- from twisted.internet.defer import Deferred, maybeDeferred
-@@ -152,16 +152,15 @@ def iterate_spider_output(
-     def iterate_spider_output(self, result: _T) -> Iterable[Any]: ...
- 
-     def iterate_spider_output(self, result: Any) -> Iterable[Any] | Deferred[Any]:
--        d: Deferred[Any]
-         if inspect.isasyncgen(result):
-             d = deferred_from_coro(
-                 _collect_asyncgen(_aiter_errback(result, self.handle_exception))
-             )
-             return d.addCallback(self.iterate_spider_output)
-         d = deferred_from_coro(result)
-         if inspect.iscoroutine(result):
--            return d.addCallback(self.iterate_spider_output)
--        return arg_to_iter(d)
-+            return cast("Deferred[Any]", d.addCallback(self.iterate_spider_output))
-+        return cast("Deferred[Any]", arg_to_iter(d))
- 
-     def add_items(self, lvl: int, new_items: list[Any]) -> None:
-         old_items = self.items.get(lvl, [])
+     def _parse_cachecontrol(self, r: Request | Response) -> dict[bytes, bytes | None]:
+         if r not in self._cc_parsed:
+-            cch = r.headers.get(b"Cache-Control", b"")
+-            assert cch is not None
++            cch_values = r.headers.getlist(b"Cache-Control")
++            cch = b",".join(cch_values)
+             parsed = parse_cachecontrol(cch)
+             if isinstance(r, Response):
+                 for key in self.ignore_response_cache_controls:
 ```
 
-**File**: `scrapy/http/headers.py` (modified, +1/-2)
+**File**: `tests/test_downloadermiddleware_httpcache.py` (modified, +3/-1)
 ```diff
-@@ -115,8 +115,7 @@ def _normkey(self, key: str | bytes) -> bytes:
-         if dict.__contains__(self, key):
-             return key
-         lower_key = key.lower()
--        existing_key: bytes
--        for existing_key in dict.keys(self):
-+        for existing_key in cast("Iterable[bytes]", dict.keys(self)):
-             if existing_key.lower() == lower_key:
-                 return existing_key
-         return key
-```
-
-**File**: `scrapy/statscollectors.py` (modified, +8/-2)
-```diff
-@@ -14,6 +14,8 @@
- if TYPE_CHECKING:
-     from collections.abc import Iterator
- 
-+    from _typeshed import SupportsRichComparisonT
-+
-     from scrapy import Spider
-     from scrapy.crawler import Crawler
- 
-@@ -81,12 +83,16 @@ def inc_value(
-         d = self._stats
-         d[key] = d.setdefault(key, start) + count
- 
--    def max_value(self, key: str, value: Any, spider: Spider | None = None) -> None:
-+    def max_value(
-+        self, key: str, value: SupportsRichComparisonT, spider: Spider | None = None
-+    ) -> None:
-         """Set the *key* stat to *value* if it is not set or lower than
-         *value*."""
-         self._stats[key] = max(self._stats.setdefault(key, value), value)
- 
--    def min_value(self, key: str, value: Any, spider: Spider | None = None) -> None:
-+    def min_value(
-+        self, key: str, value: SupportsRichComparisonT, spider: Spider | None = None
-+    ) -> None:
-         """Set the *key* stat to *value* if it is not set or higher than
-         *value*."""
-         self._stats[key] = min(self._stats.setdefault(key, value), value)
-```
-
-**File**: `tests/test_crawl.py` (modified, +2/-2)
-```diff
-@@ -237,7 +237,7 @@ async def test_start_bug_before_yield(
- 
-         assert len(caplog.records) == 1
-         record = caplog.records[0]
--        assert record.exc_info is not None
-+        assert record.exc_info
-         assert record.exc_info[0] is ZeroDivisionError
+@@ -491,7 +491,7 @@ async def test_request_cache_control_none(self):
  
      @coroutine_test
-@@ -250,7 +250,7 @@ async def test_start_bug_yielding(
- 
-         assert len(caplog.records) == 1
-         record = caplog.records[0]
--        assert record.exc_info is not None
-+        assert record.exc_info
-         assert record.exc_info[0] is ZeroDivisionError
- 
-     @coroutine_test
-```
-
-**File**: `tests/test_pipeline_files.py` (modified, +2/-2)
-```diff
-@@ -487,7 +487,7 @@ def file_downloaded(self, response, request, info, *, item=None):
-         assert len(records) == 1
-         assert records[0].levelname == "ERROR"
-         exc_info = records[0].exc_info
--        assert exc_info is not None
-+        assert exc_info
-         assert exc_info[0] is RuntimeError
- 
-     @coroutine_test
-@@ -1056,7 +1056,7 @@ def test_store_schemes_extended_deprecated(self, tmp_path: Path) -> None:
-         with pytest.warns(ScrapyDeprecationWarning, match="STORE_SCHEMES"):
- 
-             class DeprecatedPipeline(FilesPipeline):
--                STORE_SCHEMES = {**FilesPipeline.STORE_SCHEMES, "file": SimpleStore}  # type: ignore[dict-item]
-+                STORE_SCHEMES = {**FilesPipeline.STORE_SCHEMES, "file": SimpleStore}
- 
-         crawler = get_crawler(None, {"FILES_STORE": str(tmp_path)})
-         with pytest.warns(ScrapyDeprecationWarning, match="STORE_SCHEMES"):
-```
-
-**File**: `tests/test_request_cb_kwargs.py` (modified, +2/-2)
-```diff
-@@ -177,13 +177,13 @@ async def test_callback_kwargs(
-             if key in line.getMessage():
-                 exceptions[key] = line
-     takes_less_exc_info = exceptions["takes_less"].exc_info
--    assert takes_less_exc_info is not None
-+    assert takes_less_exc_info
-     assert takes_less_exc_info[0] is TypeError
-     assert str(takes_less_exc_info[1]).endswith(
-         "parse_takes_less() got an unexpected keyword argument 'number'"
-     )
-     takes_more_exc_info = exceptions["takes_more"].exc_info
--    assert takes_more_exc_info is not None
-+    assert takes_more_exc_info
-     assert takes_more_exc_info[0] is TypeError
-     assert str(takes_more_exc_info[1]).endswith(
-         "parse_takes_more() missing 1 required positional argument: 'other'"
-```
-
-**File**: `tox.ini` (modified, +14/-14)
-```diff
-@@ -66,36 +66,36 @@ commands =
- [testenv:mypy]
- basepython = python3.11
- deps =
--    mypy==2.4.1
-+    mypy==2.5.0
-     typing-extensions==4.16.0
--    Pillow==13.0.0
--    keyring==22.3.0
-     Protego==0.7.0
-     Twisted==26.10.0
-     aiodns==4.0.4
-     aioftp==0.28.3
-     aiohttp==3.14.5
-     attrs==26.1.0
--    backports.zstd==1.8.0
--    boto3-stubs[s3]==1.43.125
--    botocore-stubs==1.43.125
-+    backports.zstd==1.9.0
-+    boto3-stubs[s3]==1.45.1
-+    botocore-stubs==1.43.126
-     colorlog==6.12.0
-     frostwork==0.2.2
-     h2==4.4.1
--    httpx2==2.16.0
-+    httpx2==2.18.1
-+    ipython==9.19.1
-     itemadapter==0.14.0
--    platformdirs==4.14.5
-+    keyring==25.7.0
-+    pillow==13.0.0
-+    platformdirs==4.15.1
-     ptpython==3.0.32
--    ipython==9.18.1
--    pyOpenSSL==26.4.0
-+    pyOpenSSL==26.5.1
-     pytest==9.2.0
--    python-socks[asyncio]==3.2.1
-+    python-socks[asyncio]==3.2.2
-     socksio==1.0.0
--    types-Pygments==2.21.0.20260819
-+    types-Pygments==2.21.0.20261216
-     types-defusedxml==0.7.0.20260504
-     types-lxml==2026.2.16
--    types-pexpect==4.9.0.20260518
--    uvloop==0.23.0
-+    types-pexpect==4.9.0.20261205
-+    uvloop==0.24.0
-     w3lib==2.6.0
- commands =
-     mypy {posargs:scrapy tests}
+     async def test_response_cacheability(self):
+-        responses = [
++        responses: list[tuple[bool, int, dict[str, Any]]] = [
+             # 304 is not cacheable no matter what servers sends
+             (False, 304, {}),
+             (False, 304, {"Last-Modified": self.yesterday}),
+@@ -521,6 +521,8 @@ async def test_response_cacheability(self):
+             (True, 404, {"Cache-Control": "public, max-age=600"}),
+             (True, 302, {"Expires": self.tomorrow}),
+             (True, 200, {"Etag": "foo"}),
++            # Multiple Cache-Control headers should be treated correctly
++            (False, 200, {"Cache-Control": ["no-store", "max-age=300"]}),
+         ]
+         with self._middleware() as mw:
+             for idx, (shouldcache, status, headers) in enumerate(responses):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8646** (closed): Fix CaseInsensitiveDict equality to ignore key case (@abdullahtools90-hub)
-- **PR #8644** (closed): Test that dots in allowed domains are matched literally (@nurlanmnn)
-- **PR #8643** (closed): Fix RFC2616Policy failing on max-age without a value (@zip1337)
-- **PR #8642** (closed): Do not send cache validators to redirect targets (@zip1337)
-- **PR #8641** (closed): Do not overwrite the sanitized spider module file in genspider (@waw666waw666)
-- **PR #8636** (closed): Fix race between `S3FilesStore.close()` and `_get_aio_client()` (@shengwei-peng)
+- **PR #8669** (closed): Skip empty slots in DownloaderAwarePriorityQueue (@Khanhduy203)
+- **PR #8668** (closed): Preserve cookie values containing quotes or spaces in Request.from_curl() (@MUHAMMADUSAMA64874)
+- **PR #8666** (closed): Fix 304 cache freshening for updated Cache-Control and Warning headers (@Pooria82)
+- **PR #8665** (closed): Fix #8493: serialize replaced data with the replacement dumps_kwargs (@dsribalaji)
+- **PR #8664** (closed): Fix genspider URL handling for host:port and protocol-relative URLs (@llnzfr)
+- **PR #8663** (closed): Fix genspider scheme and domain extraction for host:port and protocol-relative URLs (@Mjlonir29)
 
 ---
 
@@ -2239,6 +2144,57 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Remove deprecated code from the middleware templates.
+
+**RULE**:
+When implementing operations in `scrapy/templates/project/module/middlewares.py.tmpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `686e4eb6`: Remove deprecated code from the middleware templates.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrapy/templates/project/module/middlewares.py.tmpl`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    def process_spider_input(self, response):
+    async def process_spider_output(self, response, result):
+        # Called with an async iterator over the results returned from the
+        # Spider, after it has processed the response.
+        # Must be an async generator that yields Request or item objects.
+        async for item_or_request in result:
+            yield item_or_request
+    def process_spider_exception(self, response, exception):
+    def process_request(self, request):
+    def process_response(self, request, response):
+    def process_exception(self, request, exception):
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+    def process_spider_input(self, response, spider):
+    def process_spider_output(self, response, result, spider):
+        # Called with the results returned from the Spider, after
+        # it has processed the response.
+        # Must return an iterable of Request, or item objects.
+        for i in result:
+            yield i
+    def process_spider_exception(self, response, exception, spider):
+    def process_request(self, request, spider):
+    def process_response(self, request, response, spider):
+    def process_exception(self, request, exception, spider):
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `686e4eb6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

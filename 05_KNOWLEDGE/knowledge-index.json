@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T04:34:32.620Z",
+  "last_updated": "2026-12-29T04:51:52.642Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42217,
+  "total_items": 42223,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -280304,8 +280304,8 @@
       "slug": "scrapy-scrapy",
       "platform": "github",
       "source_url": "https://github.com/scrapy/scrapy",
-      "source_version": "5a327c21",
-      "content_hash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
+      "source_version": "686e4eb6",
+      "content_hash": "32eb346366fef3f6828a48470632ddb5fe475ffac66689aa0fca96e8c268b238",
       "dossier_path": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "promoted_rules": [
@@ -280338,6 +280338,11 @@
           "number": 15207,
           "title": "Add the actionlint pre-commit hook",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16372,
+          "title": "Remove deprecated code from the middleware templates.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280345,7 +280350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T04:34:54.323Z",
+      "verified_at": "2026-12-29T04:51:30.486Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280387,10 +280392,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "repository": "scrapy/scrapy",
-      "source_version": "5a327c21",
-      "content_hash": "819fd617290943ae3ca5616ae42425229f91567e6cf77b1272841cb6645df9c0",
+      "source_version": "686e4eb6",
+      "content_hash": "5aa50e884439f3af6672951350816469aca3ea32cb3373c92ce98ad2b5a92b61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:34:55.457Z"
+      "persisted_at": "2026-12-29T04:51:32.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy",
@@ -280399,10 +280404,10 @@
       "relative_path": "08_VERIFICATION/scrapy-scrapy-verification-protocol-empirical-defect-shield-for-scrapy-scrapy.md",
       "title": "Verification Protocol: Empirical Defect Shield for scrapy/scrapy",
       "repository": "scrapy/scrapy",
-      "source_version": "585bfeca",
-      "content_hash": "c8efa5afe0d99d7e9c2fc3dce76d830e5abfa80d39f969a38edc0244199a54e2",
+      "source_version": "686e4eb6",
+      "content_hash": "a651b66f5788dbf8f221ab316df3b31c7b2622ba9b1c0b3e6beac1acbad13488",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:08:15.895Z"
+      "persisted_at": "2026-12-29T04:51:32.672Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings",
@@ -280424,9 +280429,9 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "41108b6e22c8ebb2371d689891df4b15957131859a1c32f8e9389944b53d1b0a",
+      "content_hash": "433992fb3c74651f9af3f6b8b9eb179d2dd8cfeb405cd5599a0559c03a5722fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:35:45.606Z"
+      "persisted_at": "2026-12-29T04:51:47.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings",
@@ -280436,9 +280441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapy-scrapy-learnings",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c8ac7f41ee5d23205e29466d54271311a7b45e6d406b16117f4dff3aa429d85",
+      "content_hash": "f42ab2e3ca5de88985a6a689bbf6d53503aec84c044401dea6cc17f221cd4a4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:08:25.397Z"
+      "persisted_at": "2026-12-29T04:51:48.011Z"
     },
     "rule-8738": {
       "learning_id": "rule-8738",
@@ -300292,8 +300297,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "f0a21188",
-      "content_hash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
+      "source_version": "84bb0825",
+      "content_hash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -300353,7 +300358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T16:26:53.030Z",
+      "verified_at": "2026-12-29T04:51:39.566Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300381,10 +300386,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "f0a21188",
-      "content_hash": "1d708d8ab89453ccd42b88acd1801799f2e7f0cda9a1f0e4b66ab5eeb6a20709",
+      "source_version": "84bb0825",
+      "content_hash": "566fc1477c4681c4ac52e71b982471df5fb9bf09812fc824968e8ab20a14a578",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T16:26:54.541Z"
+      "persisted_at": "2026-12-29T04:51:41.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann",
@@ -300393,10 +300398,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "f0a21188",
-      "content_hash": "5c724d2d04826ccae55531b2b6ab21b09d94932d1e9a8906aeccdb76d3f8eb2b",
+      "source_version": "84bb0825",
+      "content_hash": "2a0ad22cef9e143390bf50bd8949a799128cb51f38064143e5ec7b10f8bb6c01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T16:26:55.099Z"
+      "persisted_at": "2026-12-29T04:51:41.759Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -300418,9 +300423,9 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "53f6c79a5c3092e08cd0ddb18a44685c3b1c902ba2eaf444240a41a8749faada",
+      "content_hash": "e927528e90d40d1b660fc4699a91b45333fa20860dbd77f55f667a37f5ed4d9d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T16:30:39.680Z"
+      "persisted_at": "2026-12-29T04:51:52.218Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings",
@@ -300430,9 +300435,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d68b124b3f84787942e129547b3851d89c55420d9b2596da64737558f5f15ec",
+      "content_hash": "57138a63997bca6ad904f0c6db78749f7155e323a31ef9016ca237aa93093adb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T16:30:40.162Z"
+      "persisted_at": "2026-12-29T04:51:52.642Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -339005,13 +339010,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "f628a5ae",
-      "content_hash": "a1e5128d1ed28a0c014a2365d5f891da4cccbf826f4e1e3d2f90bafc732f03d5",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "8faae1b3",
+      "content_hash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -339202,6 +339207,11 @@
           "number": 16188,
           "title": "Add shared bots with approved revisions, pinned skills and private memory",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16373,
+          "title": "Recover durable work after Redis loss and exercise replica crashes under load ac",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -339209,7 +339219,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T10:40:42.150Z",
+      "verified_at": "2026-12-29T04:51:35.167Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339234,13 +339244,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "f628a5ae",
-      "content_hash": "d7eea4aa4808e8ef5bec7c760f18e3ffdb427f5e9dc4b693d2395a0e5d5ecbe5",
+      "source_version": "8faae1b3",
+      "content_hash": "b62e9cf7a2933ff14dcfdf2fc1a1649bd54db32225f8e47dd11ff73a16df19cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T10:40:44.172Z"
+      "persisted_at": "2026-12-29T04:51:37.208Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -339314,9 +339324,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a8e8ca3926831958fa21ad542db04a0086a5f81623d7c55645fa433ead80e6e",
+      "content_hash": "f313b85e4b254fc6dc92791be36b6295c1bb1a57a5d042d70bbb53e340686c9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:35:44.732Z"
+      "persisted_at": "2026-12-29T04:51:50.189Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -448556,10 +448566,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "03665261",
-      "content_hash": "64ccf963f54d077886eebea9aba431e1ba7b12082c413e0718f8491f77443009",
+      "source_version": "8faae1b3",
+      "content_hash": "5e58a5d655e058948800331ad36294c6e011e8dbb9e29f114caa26c3e36a4478",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T10:30:35.459Z"
+      "persisted_at": "2026-12-29T04:51:36.774Z"
     },
     "rule-12458": {
       "learning_id": "rule-12458",
@@ -448607,9 +448617,9 @@
       "title": "Content & Information Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "73c753d069622b2529d396e5d5ff1531bd65fac652a90f35a9dcd3ab538845e1",
+      "content_hash": "bc588e0847a09dfde345f3f42c5338182a7b967e02b314c84b8e603f7e0c7c62",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T10:30:48.041Z"
+      "persisted_at": "2026-12-29T04:51:49.759Z"
     },
     "rule-12459": {
       "learning_id": "rule-12459",
@@ -595291,6 +595301,82 @@
       "content_hash": "d10de3a02b185ce388b87bf3861b17ac402ced47e9868b3bd2126d41e67ea8a1",
       "domain_letter": "I",
       "persisted_at": "2026-12-29T04:34:27.410Z"
+    },
+    "rule-16372": {
+      "learning_id": "rule-16372",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16372,
+      "title": "Remove deprecated code from the middleware templates.",
+      "source_url": "https://github.com/scrapy/scrapy",
+      "source_version": "686e4eb6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T04:51:30.487Z"
+    },
+    "candidate_directive-remove-deprecated-code-from-the-middleware-templates": {
+      "item_id": "candidate_directive-remove-deprecated-code-from-the-middleware-templates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BDWG-remove-deprecated-code-from-the-middleware-templates.md",
+      "title": "Remove deprecated code from the middleware templates.",
+      "repository": "scrapy-scrapy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec9bd3a05d1ed36da23a54ec83ecb66df3473323602b2b343ccfac69522a6331",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T04:51:47.106Z"
+    },
+    "rule-16373": {
+      "learning_id": "rule-16373",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16373,
+      "title": "Recover durable work after Redis loss and exercise replica crashes under load ac",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "8faae1b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T04:51:35.167Z"
+    },
+    "candidate_directive-recover-durable-work-after-redis-loss-and-exercise-replica-crashes-under-load-ac": {
+      "item_id": "candidate_directive-recover-durable-work-after-redis-loss-and-exercise-replica-crashes-under-load-ac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BFKW-recover-durable-work-after-redis-loss-and-exercise-replica-crashes-under-load-ac.md",
+      "title": "Recover durable work after Redis loss and exercise replica crashes under load ac",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ecf7a3fe8b927863faace40f47da3793fbd8261008d165f5c1dd71e224c47ddb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T04:51:49.282Z"
+    },
+    "candidate_directive-skip-the-hub-config-lookup-when-the-embedding-model-is-cached": {
+      "item_id": "candidate_directive-skip-the-hub-config-lookup-when-the-embedding-model-is-cached",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B92C-skip-the-hub-config-lookup-when-the-embedding-model-is-cached.md",
+      "title": "skip the Hub config lookup when the embedding model is cached",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "84bb0825",
+      "content_hash": "2e97a612e284c6f25c518f318c55580449cb4ab44f5d5ee2df58ca995dbb075a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T04:51:40.837Z"
+    },
+    "candidate_directive-core-skip-the-hub-config-lookup-when-the-embedding-model-is-cached": {
+      "item_id": "candidate_directive-core-skip-the-hub-config-lookup-when-the-embedding-model-is-cached",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BHGT-core-skip-the-hub-config-lookup-when-the-embedding-model-is-cached.md",
+      "title": "core): skip the Hub config lookup when the embedding model is cached",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3504819f74b167c80ba3247a5a0be780208c648434084a67dac6948cc26f5329",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T04:51:51.726Z"
     }
   },
   "ai-builder-brain": {
