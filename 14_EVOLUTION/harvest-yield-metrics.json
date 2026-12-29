@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T06:46:26.232Z",
-  "total_cycles_completed": 21122,
-  "total_learnings_persisted": 21122,
-  "total_rules_promoted": 17723,
+  "last_updated": "2026-12-29T07:04:15.491Z",
+  "total_cycles_completed": 21124,
+  "total_learnings_persisted": 21124,
+  "total_rules_promoted": 17725,
   "history": [
-    {
-      "timestamp": "2026-12-28T02:52:08.940Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T02:52:16.715Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T03:06:27.126Z",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T06:46:26.232Z",
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T07:04:02.074Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T07:04:15.491Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

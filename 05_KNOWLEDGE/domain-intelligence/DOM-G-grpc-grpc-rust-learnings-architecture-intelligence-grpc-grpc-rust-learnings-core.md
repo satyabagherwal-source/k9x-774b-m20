@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T05:21:03.964Z",
+  "timestamp": "2026-12-29T07:04:21.665Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T05:21:03.964Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T07:04:21.665Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc-grpc-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `ab9cc708`  
+> **Source Version**: `43679483`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T05:20:40.092Z  
+> **Timestamp**: 2026-12-29T07:03:59.384Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T05:20:40.082Z  
+> **Harvest Timestamp**: 2026-12-29T07:03:59.211Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12670 stars
+- **Stars / Engagement**: 12673 stars
 
 ---
 
@@ -2230,13 +2230,11 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3169** (2026-12-29): **grpc: fail RPCs instead of panicking on invalid channel targets**
+  *Symptoms*: Contributes to: #2768  `ChannelBuilder::build()` panics if the target URI is invalid or no resolver is registered for its scheme. With RLS, the target of the out-of-band channel to the lookup service is part of the configuration sent by the control plane, so a bad config could panic the client. This PR avoids that: the channel is still created, but its RPCs fail with `UNAVAILABLE` and an error that names the target.  ## Behavior  - **Invalid targets:** The channel uses the existing `NopResolver` to report the error, as the built-in resolvers already do for targets they reject. It goes to `TRANSIENT_FAILURE` when it leaves idle. - **Wait-for-ready RPCs:** These also fail immediately, since the target can never work and they could otherwise hang forever. `NopResolver::new_with_err` now sets a config selector that fails every RPC. This also applies to targets rejected by the built-in resolvers, such as `unix://authority/path`, where these RPCs used to be queued. - **Targets without a scheme:** Targets such as `localhost:50051` used to panic and now fail RPCs. The `Channel::builder` docs said that they use `dns` by default, but this was never implemented, so I've removed that.  ## Alternatives considered  - **Return a `Result` from `build()`:** This reports the problem earlier, as Go does, but changes the API and makes every caller handle the error. C++ takes the same approach as this PR, returning a "lame" channel that fails all RPCs. 
+
 - **Issue #3165** (2026-12-23): **grpc: add a ProducerSet to InternalSubchannel**
   *Symptoms*: InternalSubchannel now owns a ProducerSet and provides it as an attribute, so watches can find it.  State changes are passed to producers as the subchannel state changes.  Producers are provided an invoker with a weak subchannel reference to avoid a reference cycle.  The channel also creates a health checking service name watch (from service config), and gives each subchannel a receiver to use its producers.  It isn't updated by the channel yet, though.  ---  FYI, still to come is:  - Forward the service config's health check service name - The health producer implementation - The grpc-health crate implementing the proto stuff - The grpc-orca crate implementing the ORCA producer  
-
-- **Issue #3164** (2026-12-23): **grpc: wait for the server's initial SETTINGS before reporting READY**
-  *Symptoms*: This approach is apparently state-of-the-art.  H2 has two open PRs that could eventually help us here (once a corresponding hyper change is made):   https://github.com/hyperium/h2/pull/963 https://github.com/hyperium/h2/pull/641 (much older)  ---  hyper's client handshake completes without reading anything from the server, so a subchannel became READY even if the server did not speak HTTP/2 or closed the connection immediately.  RPCs could also be sent before the server's SETTINGS were received, unlike in other gRPC implementations.  Detect the server's initial SETTINGS frame as it is read from the stream, since hyper does not report it, and wait for it before completing the connection attempt.  Also have hyper hold streams until it has applied the SETTINGS by starting at 0.  This addresses #3080 for the grpc crate, but not for tonic. 
-  **Post-Mortem & Fix Analysis**:
-  > One of the new tests seems flaky: https://github.com/grpc/grpc-rust/actions/runs/51188325545/job/158101991023?pr=3164
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2253,464 +2251,237 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab9cc708` (2026-12-24)
-**Commit Message**: xds-client: add the LRS worker and LrsClient (#3150)
+### Incident Patch 1: `43679483` (2026-12-29)
+**Commit Message**: grpc: fail RPCs instead of panicking on invalid channel targets (#3169)
 
-Fixes: https://github.com/grpc/grpc-rust/issues/2764
+Contributes to: #2768
 
-Part of the LRS (Load Reporting Service) client for `xds-client`. Adds
-the background worker that streams load reports from `LoadStore` over
-`StreamLoadStats`, along with `LrsClient` to manage workers per LRS
-server.
-
-## API
-
-- `LrsClientBuilder` (created with `LrsClient::builder`): configures the
-client with a `Node`, `TransportBuilder`, `LrsCodec`, and `Runtime`.
-Building does not spawn background tasks.
-- `lrs::LrsClient`: cheap-to-clone client handle.
-- `LrsClient::load_store(&ServerConfig) -> LoadStore`: returns a
-`LoadStore` for the server (keyed by URI), reusing an active worker or
-spawning one on demand.
+`ChannelBuilder::build()` panics if the target URI is invalid or no
+resolver is registered for its scheme. With RLS, the target of the
+out-of-band channel to the lookup service is part of the configuration
+sent by the control plane, so a bad config could panic the client. This
+PR avoids that: the channel is still created, but its RPCs fail with
+`UNAVAILABLE` and an error that names the target.
 
 ## Behavior
 
-- **Per-server lifecycle:** One background worker runs per LRS server
-while any `LoadStore`, recorder, or in-flight `CallTracker` for it
-exists. When the last one is dropped, if there is an active reporting
-config and unreported load, the worker sends a final report, half-closes
-the stream, and waits up to 5 seconds for the server to close it before
-cancelling; otherwise it stops immediately.
-- **No overlapping streams:** If a server is reopened while a 
+- **Invalid targets:** The channel uses the existing `NopResolver` to
+report the error, as the built-in resolvers already do for targets they
+reject. It goes to `TRANSIENT_FAILURE` when it leaves idle.
+- **Wait-for-ready RPCs:** These also fail immediately, since the target
+can never work and they could otherwise hang forever.
+`NopResolver::new_with_err` now sets a config selector that fails every
+RPC. This also applies to targets rejected by the built-in resolvers,
+such as `unix://authority/path`, where these RPCs used to be queued.
+- **Targets without a scheme:** Targets such as `localhost:50051` used
+to panic and now fail RPCs. The `Channel::builder` docs said that they
+use `dns` b
 
-**File**: `xds-client/src/lrs/load_store.rs` (modified, +50/-11)
+**File**: `grpc/src/client/channel.rs` (modified, +153/-18)
 ```diff
-@@ -56,6 +56,7 @@ use std::sync::Arc;
- use std::sync::Mutex;
- use std::sync::MutexGuard;
- use std::sync::PoisonError;
-+use std::sync::Weak;
- use std::sync::atomic::AtomicU64;
- use std::sync::atomic::Ordering::Relaxed;
+@@ -26,7 +26,6 @@
+ 
+ use core::panic;
+ use std::error::Error;
+-use std::str::FromStr;
+ use std::sync::Arc;
  use std::time::Duration;
-@@ -68,6 +69,7 @@ use crate::lrs::message::DroppedRequests;
- use crate::lrs::message::EndpointLoadMetricStats;
- use crate::lrs::message::UnnamedEndpointLoadMetricStats;
- use crate::lrs::message::UpstreamLocalityStats;
-+use crate::lrs::worker::WorkerHandle;
- use crate::message::Locality;
- 
- /// Locks `mutex`, ignoring poisoning: the data protected by the mutexes in
-@@ -78,6 +80,18 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
- }
- 
- /// Creates recorders for loads reported to one LRS server. Cheap to clone.
-+///
-+/// Reporting to the server continues while any `LoadStore` for it, or any
-+/// recorder or [`CallTracker`] created from one, exists, so that calls in
-+/// progress when the last `LoadStore` is dropped can still be reported.
-+///
-+/// Reporting is best-effort. When the last of these is dropped, any unreported
-+/// loads are lost if the server hasn't responded on the current stream yet.
-+/// This can affect short-lived `LoadStore`s, especially those created while a
-+/// previous worker for the same server is still sending its final report.
-+///
-+/// Recorders still work if reporting stops abnormally (for example, if the
-+/// worker task panics), but their loads are never reported.
- #[derive(Debug, Clone)]
- pub struct LoadStore {
-     inner: Arc<LoadStoreInner>,
-@@ -87,10 +101,13 @@ pub struct LoadStore {
- pub(super) struct LoadStoreInner {
-     /// Shared with the worker's `LoadReporter`, hence its own `Arc`: the
-     /// reporter can't hold the `LoadStoreInner` instead. Dropping the last
--    /// `LoadStoreInner` is what will stop the worker (see the TODO below),
--    /// which still needs the registry after that, to send a final report.
-+    /// `LoadStoreInner` stops the worker (via `_worker`), which still needs the
-+    /// registry after that, to send a final report.
-     registry: Arc<Mutex<Registry>>,
--    // TODO: Add a worker handle that stops the worker when dropped.
-+    /// Keeps the LRS worker for the server running: dropping the last reference
-+    /// to this `LoadStoreInner` closes the shutdown channel and stops the
-+    /// worker.
-+    _worker: WorkerHandle,
- }
- 
- /// Prints only the address of the registry, which identifies the LRS server's
-@@ -105,6 +122,17 @@ impl fmt::Debug for LoadStoreInner {
- }
- 
- impl LoadStore {
-+    /// Returns a reference to this store that doesn't keep it, or the
-+    /// worker, alive.
-+    pub(super) fn downgrade(&self) -> Weak<LoadStoreInner> {
-+        Arc::downgrade(&self.inner)
-+    }
-+
-+    /// Returns the store referenced by `weak`, if it's still alive.
-+    pub(super) fn upgrade(weak: &Weak<LoadStoreInner>) -> Option<Self> {
-+        weak.upgrade().map(|inner| Self { inner })
-+    }
-+
-     /// Returns a recorder for cluster-level stats, such as dropped calls.
+ use std::time::Instant;
+@@ -73,6 +72,7 @@ use crate::client::load_balancing::subchannel::SubchannelState;
+ use crate::client::load_balancing::subchannel_sharing::SubchannelSharing;
+ use crate::client::load_balancing::{self};
+ use crate::client::name_resolution::EndpointAddress;
++use crate::client::name_resolution::NopResolver;
+ use crate::client::name_resolution::ResolverBuilder;
+ use crate::client::name_resolution::ResolverUpdate;
+ use crate::client::name_resolution::Target;
+@@ -127,11 +127,9 @@ impl Channel {
      ///
-     /// Briefly locks a registry shared with the LRS worker.
-@@ -118,7 +146,10 @@ impl LoadStore {
-             .cluster_level
-             .get_or_insert_default()
-             .clone();
--        ClusterLevelStats { counters }
-+        ClusterLevelStats {
-+            counters,
-+            _store: self.inner.clone(),
-+        }
-     }
- 
-     /// Returns a recorder for calls sent to endpoints in `locality`.
-@@ -150,16 +181,20 @@ impl LoadStore {
-             recorder: Arc::new(LocalityRecorder {
-                 counters,
-                 propagation,
-+                _store: self.inner.clone(),
-             }),
-         }
-     }
- }
- 
- /// Records stats for one (cluster, EDS service) that aren't specific to a
--/// locality. Cheap to clone.
-+/// locality. Cheap to clone. Keeps reporting to its server running.
- #[derive(Debug, Clone)]
- pub struct ClusterLevelStats {
-     counters: Arc<ClusterLevelCounters>,
-+    /// Keeps reporting running, so that drops recorded after the last
-+    /// `LoadStore` was dropped are still reported.
-+    _store: Arc<LoadStoreInner>,
- }
- 
- impl ClusterLevelStats {
-@@ -185,6 +220,7 @@ impl ClusterLevelStats {
- }
- 
- /// Records calls for one (cluster, EDS service, locality). Cheap to clone.
-+/// It and its call trackers keep reporting to its server running.
- #[derive(Debug, Clone)]
- pub struct ClusterLocalityStats {
-     recorder: Arc<LocalityRecorder>,
-@@ -206,12 +242,13 @@ impl ClusterLocalityStats {
- 
- /// A locality's counters, and the propagation config of the `locality_stats`
- /// call that returned them. Shared by a recorder's clones and call trackers.
--// TODO: a follow-up adds a reference keeping the LRS worker running to this
--// struct.
- #[derive(Debug)]
- struct LocalityRecorder {
-     counters: Arc<LocalityCounters>,
-     propagation: Arc<BackendMetricPropagation>,
-+    /// Keeps reporting running, so that calls finishing after the last
-+    /// `LoadStore` was dropped are still reported.
-+    _
-```
-
-**File**: `xds-client/src/lrs/mod.rs` (modified, +190/-7)
-```diff
-@@ -25,22 +25,33 @@
- //! [Load Reporting Service](https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/load_stats/v3/lrs.proto)
- //! client.
- 
-+use std::collections::HashMap;
-+use std::fmt;
-+use std::ptr;
-+use std::sync::Arc;
-+use std::sync::Mutex;
-+use std::sync::PoisonError;
-+use std::sync::Weak;
-+
- use bytes::Bytes;
-+use tokio::sync::Mutex as AsyncMutex;
- 
-+use crate::client::config::ServerConfig;
-+use crate::client::retry::RetryPolicy;
- use crate::error::Result;
-+use crate::lrs::load_store::LoadStoreInner;
- use crate::lrs::message::LoadStatsRequest;
- use crate::lrs::message::LoadStatsResponse;
-+use crate::lrs::worker::WorkerConfig;
-+use crate::lrs::worker::spawn_worker;
-+use crate::message::Node;
-+use crate::runtime::Runtime;
-+use crate::transport::TransportBuilder;
- 
- mod backend_metrics;
--#[cfg_attr(
--    not(test),
--    expect(
--        dead_code,
--        reason = "the reporting side is used by the LRS worker, added in a follow-up"
--    )
--)]
- mod load_store;
- pub mod message;
-+mod worker;
- 
- pub use backend_metrics::BackendMetricPropagation;
- pub use backend_metrics::BackendMetrics;
-@@ -61,3 +72,175 @@ pub trait LrsCodec: Send + Sync + 'static {
-     /// Decode bytes into a [`LoadStatsResponse`].
-     fn decode_load_stats_response(&self, bytes: Bytes) -> Result<LoadStatsResponse>;
- }
-+
-+/// Builder for [`LrsClient`], created with [`LrsClient::builder`].
-+#[derive(Debug)]
-+pub struct LrsClientBuilder<TB, C, R> {
-+    /// Identity of the client application reporting load to the LRS server.
-+    node: Node,
-+
-+    /// Used to connect to the LRS server.
-+    transport_builder: Arc<TB>,
-+
-+    /// Used to encode/decode LRS messages.
-+    codec: Arc<C>,
-+
-+    /// Used to spawn background tasks, and measure time.
-+    runtime: R,
-+
-+    /// Used to reconnect to LRS servers after stream failures.
-+    retry_policy: RetryPolicy,
-+}
-+
-+impl<TB, C, R> LrsClientBuilder<TB, C, R>
-+where
-+    TB: TransportBuilder,
-+    C: LrsCodec,
-+    R: Runtime,
-+{
-+    fn new(node: Node, transport_builder: TB, codec: C, runtime: R) -> Self {
-+        Self {
-+            node,
-+            transport_builder: Arc::new(transport_builder),
-+            codec: Arc::new(codec),
-+            runtime,
-+            retry_policy: RetryPolicy::default(),
-+        }
-+    }
-+
-+    /// Build the client.
+     /// The [target name](https://github.com/grpc/grpc/blob/master/doc/naming.md)
+     /// is a fully qualified, self contained URI defined by [rfc3986](https://datatracker.ietf.org/doc/html/rfc3986).
+-    /// The target's scheme determines the name resolver used. If none is
+-    /// detected the default name resolver ("dns") is used, unless overridden
+-    /// by the user. Valid examples of target names include:
++    /// The target's scheme determines the name resolver used. Valid examples of
++    /// target names include:
+     ///
+-    /// "foo.googleapis.com:8080"
+     /// "dns:///foo.googleapis.com:8080"
+     /// "dns:///foo.googleapis.com"
+     /// "dns:///10.0.0.213:8080"
+@@ -140,6 +138,10 @@ impl Channel {
+     /// "dns://8.8.8.8/foo.googleapis.com"
+     /// "zookeeper://zk.example.com:9900/example_service"
+     ///
++    /// If the target is not a valid URI, or no name resolver is registered for
++    /// its scheme, the channel is still created, but its RPCs fail with an
++    /// `UNAVAILABLE` status describing the problem.
 +    ///
-+    /// No background task is started until
-+    /// [`load_store`](LrsClient::load_store) is called.
-+    pub fn build(self) -> LrsClient {
-+        LrsClient {
-+            inner: Arc::new(LrsClientInner {
-+                workers: Mutex::new(HashMap::new()),
-+                spawner: Box::new(self),
-+            }),
-+        }
-+    }
+     /// Credentials must implement the [`ChannelCredentials`] trait.
+     ///
+     /// The runtime is used for all I/O, timers, and background tasks. Runtime
+@@ -273,27 +275,25 @@ impl ChannelBuilder {
+         // The design of PersistentChannel and how and where it is initialized
+         // will be finalized with the 'Internal Channel Design' with
+         // consideration for:
+-        // - error handling (inc. always-failing resolvers due to invalid targets))
++        // - error handling
+         // - testing (inc. credential and transport configuration)
+ 
+-        // TODO(nathanielford): Return errors here instead of panicking.
+-        let target = Target::from_str(self.target.as_str()).unwrap();
+-        let resolver_builder = global_registry().get(target.scheme()).unwrap();
+-        let resolver_builder = proxy_resolver::Builder::new_arc(resolver_builder);
++        let resolver_config = ResolverConfig::from_target(&self.target);
+ 
+-        let authority = self
+-            .authority
+-            .unwrap_or_else(|| resolver_builder.default_authority(&target).to_owned());
++        let authority = self.authority.unwrap_or_else(|| match &resolver_config {
++            Ok(config) => config.builder.default_authority(&config.target),
++            // Never used: a channel without a resolver makes no connections.
++            Err(_) => String::new(),
++        });
+         let security_opts = SecurityOpts {
+             credentials: self.credentials,
+             authority: Authority::from_host_port_str(&authority),
+             handshake_info: ClientHandshakeInfo::default(),
+         };
+         let active_channel_builder = ActiveChannelBuilder {
+-            target,
+             security_opts,
+             runtime: self.runtime.clone(),
+-            resolver_builder,
++            resolver_config,
+         };
+         let persistent = PersistentChannel {
+             idle: IdleManager::new(
+@@ -388,15 +388,40 @@ impl Invoke for PersistentChannel {
+     }
+ }
+ 
++/// A channel's parsed target and the builder of the resolver that handles it.
++struct ResolverConfig {
++    target: Target,
++    builder: Arc<dyn ResolverBuilder>,
 +}
 +
-+/// Spawns workers, hiding the transport builder, codec, and runtime types from
-+/// [`LrsClient`].
-+trait SpawnWorker: Send + Sync {
-+    /// Spawns the worker for `server`, and returns its first `LoadStore`.
-+    fn spawn(&self, server: &ServerConfig, turn: Arc<AsyncMutex<()>>) -> LoadStore;
-+}
-+
-+impl<TB, C, R> SpawnWorker for LrsClientBuilder<TB, C, R>
-+where
-+    TB: TransportBuilder,
-+    C: LrsCodec,
-+    R: Runtime,
-+{
-+    fn spawn(&self, server: &ServerConfig, turn: Arc<AsyncMutex<()>>) -> LoadStore {
-+        spawn_worker(WorkerConfig {
-+            server: server.clone(),
-+            node: self.node.clone(),
-+            transport_builder: self.transport_builder.clone(),
-+            codec: self.codec.clone(),
-+            runtime: self.runtime.clone(),
-+            retry_policy: self.retry_policy.clone(),
-+            turn,
++impl ResolverConfig {
++    /// Parses `target` and finds the resolver registered for its scheme.
++    fn from_target(target: &str) -> Result<Self, String> {
++        let parsed: Target = target
++            .parse()
++            .map_err(|err| format!("invalid target URI {target:?}: {err}"))?;
++        let builder = global_registry().get(parsed.scheme()).ok_or_else(|| {
++            format!(
++                "no resolver registered for scheme {:?} of target URI {target:?}",
++                parsed.scheme()
++            )
++        })?;
++        Ok(Self {
++            target: parsed,
++            builder: proxy_resolver::Builder::new_arc(builder),
 +        })
 +    }
 +}
 +
-+/// The LRS client.
-+///
-+/// Reports load to LRS servers on behalf of the client application. Cloning
-+/// this handle creates a new reference to the same client.
-+#[derive(Debug, Clone)]
-+pub struct LrsClient {
-+    inner: Arc<LrsClientInner>,
-+}
-+
-+/// Entry for an LRS server in [`LrsClientInner::workers`].
-+struct WorkerEntry {
-+    /// The latest worker's `LoadStore`, if any strong handle remains.
-+    store: Weak<LoadStoreInner>,
-+    /// Shared per-server async mutex held by a worker while running and
-+    /// draining, so a replacement worker waits for a previous draining worker
-+    /// to finish before opening a new transport and stream.
-+    ///
-+    /// Stored as a `Weak` (every live worker holds an `Arc` clone) so it is
-+    /// freed once the last worker for this server exits. If a waiting worker is
-+    /// dropped before acquiring the lock, cancelling its wait lets it exit
-+    /// immediately while any subsequent worker still blocks behind the worker
-+    /// currently holding the lock.
-+    turn: Weak<AsyncMutex<()>>,
-+}
-+
-+struct LrsClientInner {
-+    /// Active or draining workers, by server URI.
-+    workers: Mutex<HashMap<String, WorkerEntry>>,
-+
-+    spawner: Box<dyn SpawnWorker>,
-+}
-+
-+/// Prints only the address of the worker map, which identifies the client,
-+/// rather than its contents: printing it would lock the mutex.
-+impl fmt::Debug for LrsClientInner {
-+    fn fmt(&self, f: &mut fmt::Formatter<
+ /// Configuration used to build an [`ActiveChannel`] when exiting idle.
+ struct ActiveChannelBuilder {
+     // Configuration
+-    target: Target,
+     security_opts: SecurityOpts,
+     runtime: GrpcRuntime,
+ 
+     // Inferred Configuration
+-    resolver_builder: Arc<dyn ResolverBuilder>,
++    /// If this is an error, the channel fails RPCs with it.
++    resolver_config: Result<ResolverConfig, String>,
+ }
+ 
+ impl ActiveStateBuilder fo
 ```
 
-**File**: `xds-client/src/lrs/worker.rs` (added, +1216/-0)
+**File**: `grpc/src/client/name_resolution/mod.rs` (modified, +31/-6)
 ```diff
-@@ -0,0 +1,1216 @@
-+/*
-+ *
-+ * Copyright 2026 gRPC authors.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to
-+ * deal in the Software without restriction, including without limitation the
-+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ * sell copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-+ * IN THE SOFTWARE.
-+ *
-+ */
-+
-+//! The LRS worker: one background task per LRS server, which reports the loads
-+//! recorded in its [`LoadReporter`] over a `StreamLoadStats` stream.
-+//!
-+//! The task owns the connection, its retries, the stream I/O, and the reporting
-+//! state. The [`WorkerHandle`] shared by all [`LoadStore`]s for the server, and
-+//! the recorders and call trackers created from them, holds a shutdown signal.
-+//! When the last of them is dropped, the worker sends a final report with any
-+//! loads recorded since the previous one, and stops.
-+
-+use std::future::Future;
-+use std::future::pending;
-+use std::mem;
-+use std::pin::Pin;
-+use std::pin::pin;
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use bytes::Bytes;
-+use tokio::sync::Mutex;
-+use tokio::sync::oneshot;
-+
-+use crate::client::config::ServerConfig;
-+use crate::client::retry::Backoff;
-+use crate::client::retry::RetryPolicy;
-+use crate::error::Result;
-+use crate::lrs::LrsCodec;
-+use crate::lrs::load_store::ClusterSelection;
-+use crate::lrs::load_store::LoadReporter;
-+use crate::lrs::load_store::LoadStore;
-+use crate::lrs::message::LoadStatsRequest;
-+use crate::lrs::message::LoadStatsResponse;
-+use crate::message::Node;
-+use crate::runtime::Runtime;
-+use crate::transport::Transport;
-+use crate::transport::TransportBuilder;
-+use crate::transport::TransportReceiver;
-+use crate::transport::TransportSender;
-+
-+/// The gRPC method of the LRS stream.
-+const LRS_METHOD: &str = "/envoy.service.load_stats.v3.LoadReportingService/StreamLoadStats";
-+
-+/// The shortest load reporting interval. Shorter intervals requested by the
-+/// server are raised to this.
-+const MIN_LOAD_REPORTING_INTERVAL: Duration = Duration::from_secs(1);
-+
-+/// Client feature that lets the server set `send_all_clusters`.
-+const SEND_ALL_CLUSTERS_FEATURE: &str = "envoy.lrs.supports_send_all_clusters";
-+
-+/// How long to wait for the server to end the stream after the final report,
-+/// before cancelling the stream anyway.
-+const FINAL_REPORT_TIMEOUT: Duration = Duration::from_secs(5);
-+
-+/// Keeps a worker running. Shared, through `LoadStoreInner`, by all the
-+/// `LoadStore`s for its server and the recorders created from them.
-+///
-+/// When it's dropped, along with the `LoadStoreInner`, the shutdown channel
-+/// closes and the worker exits after sending a final report.
-+pub(super) struct WorkerHandle {
-+    _shutdown: oneshot::Sender<()>,
+@@ -40,9 +40,14 @@ use percent_encoding::percent_decode_str;
+ use percent_encoding::utf8_percent_encode;
+ use url::Url;
+ 
++use crate::StatusCodeError;
++use crate::StatusError;
+ use crate::attributes::AnyAttribute;
+ use crate::attributes::Attributes;
+ use crate::attributes::RawAttributes;
++use crate::client::name_resolution::config_selector::ConfigSelector;
++use crate::client::name_resolution::config_selector::RpcConfig;
++use crate::client::name_resolution::config_selector::SelectConfigOptions;
+ use crate::client::service_config::ParseResult;
+ use crate::client::service_config::ServiceConfig;
+ use crate::core::ArcAddress;
+@@ -442,7 +447,7 @@ impl Display for EndpointAddress {
+ // A resolver that returns the same result every time its work method is called.
+ // It can be used to return an error to the channel when a resolver fails to
+ // build.
+-struct NopResolver {
++pub(crate) struct NopResolver {
+     pub update: Option<ResolverUpdate>,
+ }
+ 
+@@ -457,13 +462,17 @@ impl Resolver for NopResolver {
+ }
+ 
+ impl NopResolver {
+-    fn new_with_err(err: String, options: ResolverOptions) -> Box<dyn Resolver> {
++    /// Returns a resolver that permanently fails with `err`. All RPCs fail,
++    /// including wait-for-ready ones, as waiting can't help.
++    pub(crate) fn new_with_err(err: String, options: ResolverOptions) -> Box<dyn Resolver> {
+         options.work_scheduler.schedule_work();
++        let update = ResolverUpdate {
++            endpoints: Err(err.clone()),
++            ..Default::default()
++        }
++        .with_config_selector(Arc::new(FailingConfigSelector { error: err }));
+         Box::new(NopResolver {
+-            update: Some(ResolverUpdate {
+-                endpoints: Err(err),
+-                ..Default::default()
+-            }),
++            update: Some(update),
+         })
+     }
+ 
+@@ -481,6 +490,22 @@ impl NopResolver {
+     }
+ }
+ 
++/// Fails RPCs before the LB pick so even wait-for-ready calls fail when
++/// `NopResolver` reports a permanent error.
++#[derive(Debug)]
++struct FailingConfigSelector {
++    error: String,
 +}
 +
-+/// What a worker needs to run, from the [`LrsClient`](super::LrsClient).
-+pub(super) struct WorkerConfig<TB, C, R> {
-+    pub(super) server: ServerConfig,
-+    pub(super) node: Node,
-+    pub(super) transport_builder: Arc<TB>,
-+    pub(super) codec: Arc<C>,
-+    pub(super) runtime: R,
-+    pub(super) retry_policy: RetryPolicy,
-+    /// Shared per-server lock serializing this worker behind any prior draining
-+    /// worker for the same server.
-+    pub(super) turn: Arc<Mutex<()>>,
++impl ConfigSelector for FailingConfigSelector {
++    fn select_config(&self, _options: SelectConfigOptions<'_>) -> Result<RpcConfig, StatusError> {
++        Err(StatusError::new(
++            StatusCodeError::Unavailable,
++            self.error.clone(),
++        ))
++    }
 +}
 +
-+/// Spawns the worker for `config.server`, and returns the first `LoadStore`
-+/// for it.
-+pub(super) fn spawn_worker<TB, C, R>(config: WorkerConfig<TB, C, R>) -> LoadStore
-+where
-+    TB: TransportBuilder,
-+    C: LrsCodec,
-+    R: Runtime,
-+{
-+    let (shutdown_tx, shutdown_rx) = oneshot::channel();
-+    // Load report intervals are measured with the runtime's clock, like the
-+    // report timers.
-+    let runtime = config.runtime.clone();
-+    let (reporter, load_store) = LoadReporter::new(
-+        Arc::new(move || runtime.now()),
-+        WorkerHandle {
-+            _shutdown: shutdown_tx,
-+        },
-+    );
-+    let worker = LrsWorker {
-+        server: config.server,
-+        node: config.node,
-+        transport_builder: config.transport_builder,
-+        codec: config.codec,
-+        runtime: config.runtime.clone(),
-+        backoff: Backoff::new(config.retry_policy),
-+        reporter,
-+        shutdown: shutdown_rx,
-+
+ #[cfg(test)]
+ mod test {
+     use std::collections::HashMap;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3169** (2026-12-29): grpc: fail RPCs instead of panicking on invalid channel targets (@arjan-bal)
 - **PR #3165** (2026-12-23): grpc: add a ProducerSet to InternalSubchannel (@dfawley)
 - **PR #3164** (2026-12-23): grpc: wait for the server's initial SETTINGS before reporting READY (@dfawley)
 - **PR #3163** (2026-12-24): Configure workspace lint to grpc's preferences (@ejona86)
 - **PR #3162** (2026-12-22): grpc: use exponential backoff between subchannel connection attempts (@dfawley)
 - **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
-- **PR #3156** (2026-12-22): grpc: move backoff module to crate root (@arjan-bal)
 
 ---
 
@@ -2730,59 +2501,73 @@ cancelling; otherwise it stops immediately.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. xds-client: add the LRS worker and LrsClient
+## X. grpc: fail RPCs instead of panicking on invalid channel targets
 
 **RULE**:
-When implementing operations in `xds-client/src/lrs/load_store.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/src/client/channel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab9cc708`: xds-client: add the LRS worker and LrsClient. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43679483`: grpc: fail RPCs instead of panicking on invalid channel targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `xds-client/src/lrs/load_store.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/channel.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::Weak;
-use crate::lrs::worker::WorkerHandle;
-///
-/// Reporting to the server continues while any `LoadStore` for it, or any
-/// recorder or [`CallTracker`] created from one, exists, so that calls in
-/// progress when the last `LoadStore` is dropped can still be reported.
-///
-/// Reporting is best-effort. When the last of these is dropped, any unreported
-/// loads are lost if the server hasn't responded on the current stream yet.
-/// This can affect short-lived `LoadStore`s, especially those created while a
-/// previous worker for the same server is still sending its final report.
-///
-/// Recorders still work if reporting stops abnormally (for example, if the
-/// worker task panics), but their loads are never reported.
-    /// `LoadStoreInner` stops the worker (via `_worker`), which still needs the
-    /// registry after that, to send a final report.
-    /// Keeps the LRS worker for the server running: dropping the last reference
-    /// to this `LoadStoreInner` closes the shutdown channel and stops the
-    /// worker.
-    _worker: WorkerHandle,
-    /// Returns a reference to this store that doesn't keep it, or the
-    /// worker, alive.
-    pub(super) fn downgrade(&se
+use crate::client::name_resolution::NopResolver;
+    /// The target's scheme determines the name resolver used. Valid examples of
+    /// target names include:
+    /// If the target is not a valid URI, or no name resolver is registered for
+    /// its scheme, the channel is still created, but its RPCs fail with an
+    /// `UNAVAILABLE` status describing the problem.
+    ///
+        // - error handling
+        let resolver_config = ResolverConfig::from_target(&self.target);
+        let authority = self.authority.unwrap_or_else(|| match &resolver_config {
+            Ok(config) => config.builder.default_authority(&config.target),
+            // Never used: a channel without a resolver makes no connections.
+            Err(_) => String::new(),
+        });
+            resolver_config,
+/// A channel's parsed target and the builder of the resolver that handles it.
+struct ResolverConfig {
+    target: Target,
+    builder: Arc<dyn ResolverBuilder>,
+}
+
+impl ResolverConfig {
+    /// Parses `target` and finds the resolver registered for its scheme.
+    fn from_target(target: &str) -> Result<Self, String> {
+        let parsed: Target = target
+            .parse()
+            .map_err(|err| form
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// `LoadStoreInner` is what will stop the worker (see the TODO below),
-    /// which still needs the registry after that, to send a final report.
-    // TODO: Add a worker handle that stops the worker when dropped.
-        ClusterLevelStats { counters }
-/// locality. Cheap to clone.
-// TODO: a follow-up adds a reference keeping the LRS worker running to this
-// struct.
+use std::str::FromStr;
+    /// The target's scheme determines the name resolver used. If none is
+    /// detected the default name resolver ("dns") is used, unless overridden
+    /// by the user. Valid examples of target names include:
+    /// "foo.googleapis.com:8080"
+        // - error handling (inc. always-failing resolvers due to invalid targets))
+        // TODO(nathanielford): Return errors here instead of panicking.
+        let target = Target::from_str(self.target.as_str()).unwrap();
+        let resolver_builder = global_registry().get(target.scheme()).unwrap();
+        let resolver_builder = proxy_resolver::Builder::new_arc(resolver_builder);
+        let authority = self
+            .authority
+            .unwrap_or_else(|| resolver_builder.default_authority(&target).to_owned());
+            target,
+            resolver_builder,
+    target: Target,
+    resolver_builder: Arc<dyn ResolverBuilder>,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab9cc708` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43679483` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

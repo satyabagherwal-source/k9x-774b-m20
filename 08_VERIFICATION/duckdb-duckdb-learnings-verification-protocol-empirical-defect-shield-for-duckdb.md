@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T20:43:29.176Z",
+  "timestamp": "2026-12-29T07:04:23.987Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T20:43:29.176Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T07:04:23.987Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `1855fd57`  
+> **Source Version**: `963fdefc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:43:22.309Z  
+> **Timestamp**: 2026-12-29T07:04:12.898Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:43:22.176Z  
+> **Harvest Timestamp**: 2026-12-29T07:04:12.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44216 stars
+- **Stars / Engagement**: 44596 stars
 
 ---
 
@@ -230,6 +230,10 @@ FINISH_BENCHMARK(ConcurrentCommits32Threads10ms)
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/avg.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
+#include "duckdb/common/types/interval.hpp"
+#include "duckdb/function/aggregate_state_layout.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/sum_helpers.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -510,15 +514,12 @@ struct TimestampNSAverageOperation : public DiscreteAverageOperation {
 		}
 	}
 
-	template <class STATE, class OP>
-	static void RepeatedCombine(const STATE &source, STATE &target, AggregateInputData &input, idx_t count) {
-		if (source.count == INFINITE_COUNT) {
-			if (count > 0) {
-				AddInfinit
+	te
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/corr.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/algebraic/covar.hpp"
 #include "core_functions/aggregate/algebraic/stddev.hpp"
@@ -540,6 +541,7 @@ AggregateFunction CorrFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/covar.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/algebraic/covar.hpp"
 
@@ -567,6 +569,7 @@ AggregateFunction CovarSampFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/stddev.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "duckdb/function/function_set.hpp"
 #include "core_functions/aggregate/algebraic/stddev.hpp"
@@ -614,6 +617,9 @@ AggregateFunction StandardErrorOfTheMeanFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approx_top_k.cpp`
 ```
+#include "duckdb/planner/expression.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/vector/flat_vector.hpp"
 #include "duckdb/common/vector/vector_iterator.hpp"
 #include "duckdb/common/vector/list_vector.hpp"
@@ -885,16 +891,15 @@ struct ApproxTopKOperation {
 			// the input is monitored - increment the count
 			state.IncrementCount(*entry);
 		} else if (!state.FilterInput(topk_string)) {
-			// the input is not monitored and passes the filter - start monitoring it
-			state.InsertOrReplaceEntry(topk_string, aggr_input);
-		}
-	}
 
-	template <cla
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approximate_quantile.cpp`
 ```
+#include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/common/types/interval.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/operator/add.hpp"
 #include "duckdb/common/types/bignum_decimal.hpp"
 #include "duckdb/common/types/decimal.hpp"
@@ -1143,14 +1148,15 @@ struct ApproxQuantileOperation {
 		D_ASSERT(source.h);
 		auto &allocator = aggr_input_data.allocator;
 		if (!target.h) {
-			target.h = allocator.Make<duckdb_tdigest::TDigest>(allocator, 100);
-		} else if (&target.h->getAllocator() != &allocator) {
-			// Copied states can share a sink arena across partitions being combined in parallel.
-			target.h = allocator.Make<duckdb_tdigest::TDige
+			target.h = allocator.Make<duckdb_tdigest::TDigest
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/lttb.cpp`
 ```
+#include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_state_layout.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "duckdb/common/exception.hpp"
 #include "duckdb/common/limits.hpp"
@@ -1410,17 +1416,13 @@ auto LTTBFinalize(Vector &vec, AggregateFinalizeInputData &data, Vector &result,
 			// n == 2: Keep only the first and the last point
 			sel[0] = 0;
 			sel[1] = v - 1;
-			ListVector::Append(result, points, sel, 2);
-			list_entries[rid] = list_entry_t(old_size, 2);
-			continue;
-		}
-
-		// Downsample the v points into n buckets: the first point, n - 2 "middle" buckets, and the last point
-		// Functors to normalize 
+			ListVector::Append(r
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mad.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/common/types/interval.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "core_functions/aggregate/quantile_state.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -1678,13 +1680,13 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 				deviations.reserve(n);
 
 				if (included.AllValid()) {
-					for (const auto &frame : frames) {
-						for (auto i = frame.start; i < frame.end; ++i) {
-							deviations.push_
+					for (const au
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mode.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/distributive_functions.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "duckdb/catalog/catalog.hpp"
@@ -1959,10 +1961,6 @@ struct ModeState {
 		count = 0;
 		valid = false;
 	}
-
-	void ModeAdd(idx_t row, AggregateInputData &aggr_input_data) {
-		const auto &key = GetCell(row);
-		auto &attr =
 ```
 
 
@@ -1971,14 +1969,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30599** (2026-12-21): **Fix vertex_extract example (issue #30598); add test including the example.**
-  *Symptoms*: - The example for `vertex_extract` in functions.json now tags the point with `Z`: `vertex_extract('POINT Z(1 2 3)', 'Z')`; the original example lacks the Z and fails because of that.  - A test is added with the example so future breakage can be caught from there. - `geometry_functions.hpp` is regenerated from `functions.json`.
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the review @duckdb-bot   - The explicit `::GEOMETRY` cast is gone: the example now reads `vertex_extract('POINT Z(1 2 3)', 'Z')`, as before apart from the `Z` tag. - The new test is in `test/sql/types/geo/geometry_vertex_extract.test`. That file has all the other tests of `vertex_extract`, and the geometry functions are tested in `test/sql/types/geo/`; there is no geometry folder under `test/sql/function/`.
-  > Both changes check out in a5b381f: `vertex_extract('POINT Z(1 2 3)', 'Z')` still binds to the `GEOMETRY` overload without the cast (an untyped string literal costs 20 for `GEOMETRY` versus 21 for `GEOGRAPHY` in `src/function/cast_rules.cpp:429`) and returns 3, and `test/sql/types/geo/geometry_vertex_extract.test` is the right test file. The remaining point is non-blocking: the new query tests its own copy, so it would still pass if the published example in `functions.json` broke again; the `duckdb_functions()` query in the [latest review](https://github.com/duckdb/duckdb/pull/30599#pullrequestreview-6430579401) would catch that. The PR description could also drop `::GEOMETRY` and the claim that it selects the overload to match.  <!-- duckdb-bot reply 7886375558-1 --> agent_version:c4c3e3a0b16b4501a80eab950c94aab499b766de 
+- **Issue #30979** (2026-12-28): **CSV: count the bytes of every chunk in the query progress**
+  *Symptoms*: The progress of a CSV scan stays at 0% until the file is finished when the rows of a buffer do not fill a chunk, and is too low whenever a file has several buffers:  ```sql SET threads = 1; COPY (SELECT i, 'text ' || i AS s FROM range(500000) t(i)) TO 'progress.csv';  SELECT max(i), max(s) FROM read_csv('progress.csv', buffer_size = 20000); -- progress after each step: 0 0 0 0 0 0 0 0 0 100 ```  `FinalizeChunkProcess` only added the bytes of a chunk to the progress when the chunk was full. The last chunk of a buffer usually is not, so its bytes were never counted: about half a chunk per buffer with a large file, and everything with small buffers or long lines. The bytes are now added after every call to `Process`. 
 
-- **Issue #30597** (2026-12-21): **Update Postgres, MySQL and SQLite**
-  *Symptoms*: This PR updates scanner extensions applying all patches.
+- **Issue #30978** (2026-12-28): **CSV sniffer: show the line in the line size error when the scan starts behind the first buffer**
+  *Symptoms*: The line size error of the sniffer has no line and a wrong size when `skip` goes past the first buffer:  ```sql COPY (SELECT CASE i WHEN 12 THEN '1,234567890123' ELSE '1,2' END FROM range(14) t(i)) TO 'line_size.csv' (HEADER false, QUOTE '', DELIMITER '|');  FROM read_csv('line_size.csv', skip = 11, buffer_size = 40, max_line_size = 10); -- Maximum line size of 10 bytes exceeded. Actual Size:0 bytes. -- Possible Solution: Change the maximum length size, e.g., max_line_size=2 ```  With `skip = 9` it reports the line and `Actual Size:15 bytes`. The scanner stored the buffer it starts in as buffer 0, whatever its index was, so the line was not found. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1995,931 +1990,361 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d5d26e3` (2026-12-21)
-**Commit Message**: Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing, open path resolution, top-key filter on dictionaries (#30539)
+### Incident Patch 1: `646d3491` (2026-12-28)
+**Commit Message**: Fix #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData (#30938)
 
-Five independent fixes that came out of updating DuckLake to main
-(duckdb/ducklake#2067).
+Fixes #30924
 
-### Partitioned COPY with VARIANT keys hangs
+### Root Cause
+In `PositionalJoinGlobalState::CopyData`, when the RHS chunk scanned
+from `ColumnDataCollection` was larger than the current LHS chunk
+(`source_count > count` with `source_offset == 0`), the fast path called
+`output.data[col_offset + i].Reference(source.data[i])` directly.
 
-```sql
-COPY (SELECT 1 AS id, 1::VARIANT AS v UNION ALL SELECT 2, '1'::VARIANT)
-TO 'dir' (FORMAT parquet, PARTITION_BY (v));
-```
+Since `321ded7e560` preserved dictionary vectors in
+`ColumnDataCollection`, `source.data[i]` can now be a
+`DICTIONARY_VECTOR` of size `source_count > count`. The subsequent
+`output.SetChildCardinality(count)` then fails with an
+`InternalException` because non-Flat/Constant vectors cannot be resized
+in place when their size differs from `count` (and for Flat/Constant
+vectors, sharing the reference also mutated the underlying `source`
+size).
 
-never finishes. `DelayedPartitionBuffers` keeps the drainable partitions
-as a set of keys next to the map of partitions. Two partitions whose
-keys compare equal are one element of the set, so one of them is never
-drained and `PartitionedCopyFinalizeTask` keeps rescheduling. The set
-now refers to the partitions and orders equal keys by when they were
-first buffered.
+### Fix
+Narrow the fast path in `PositionalJoinGlobalState::CopyData`
+(`src/execution/operator/join/physical_positional_join.cpp`) to avoid
+sharing partially consumed RHS chunks or shared NULL constants:
+- `exhausted`: fill output columns with `NULL` constants via
+`ConstantVector::SetNull(output.data[col_offset + i], count_t(count))`
+so each output
 
-`Value` comparison of VARIANT cast one side to the type of the other,
-which is not transitive (`2 < 10 < '1a' < 2`) and corrupted the set with
-mixed keys (crash). VARIANT values now compare by their
-`variant_comparator` keys, as they do in a vector.
-
-Without the hang, the two partitions of the example share the directory
-`v=1`. File offsets were counted per partition, so both wrote
-`data_0.parquet`: the second one ei
-
-**File**: `.github/config/extensions/postgres_scanner.cmake` (modified, +1/-0)
+**File**: `src/execution/operator/join/physical_positional_join.cpp` (modified, +7/-3)
 ```diff
-@@ -4,6 +4,7 @@ if (NOT MINGW AND NOT ${WASM_ENABLED})
-     duckdb_extension_load(postgres_scanner
-             GIT_URL https://github.com/duckdb/duckdb-postgres
-             GIT_TAG a179fcad0e5278b44ea314bcb298134f0541a393
-+            APPLY_PATCHES
-             SUBMODULES database-connector
-             )
-  endif()
-```
-
-**File**: `.github/config/extensions/sqlite_scanner.cmake` (modified, +1/-0)
-```diff
-@@ -3,5 +3,6 @@ duckdb_extension_load(sqlite_scanner
-         LOAD_TESTS
-         GIT_URL https://github.com/duckdb/duckdb-sqlite
-         GIT_TAG fe7d285096a101f0e2a57c1be5146460191aa6f9
-+        APPLY_PATCHES
-         SUBMODULES database-connector
-         )
-```
-
-**File**: `.github/patches/extensions/postgres_scanner/0010-simple-case-remote-pushdown.patch` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+diff --git a/src/postgres_sql_writer.cpp b/src/postgres_sql_writer.cpp
-+index c3f4b93..6752a2a 100644
-+--- a/src/postgres_sql_writer.cpp
-++++ b/src/postgres_sql_writer.cpp
-+@@ -2240,6 +2240,13 @@ string PostgresSQLWriter::WriteOperator(const OperatorExpression &op) {
-+ }
-+ 
-+ string PostgresSQLWriter::WriteCase(const CaseExpression &case_expr) {
-++	if (case_expr.CaseOperand()) {
-++		// a simple CASE is written as the searched CASE it stands for
-++		auto searched = case_expr.Copy();
-++		auto &searched_case = searched->Cast<CaseExpression>();
-++		searched_case.ConvertToSearched();
-++		return WriteCase(searched_case);
-++	}
-+ 	string result = "CASE";
-+ 	for (auto &check : case_expr.CaseChecks()) {
-+ 		result += " WHEN " + WriteExpression(*check.when_expr);
-+diff --git a/test/sql/remote_pushdown/remote_pushdown_case.test b/test/sql/remote_pushdown/remote_pushdown_case.test
-+new file mode 100644
-+index 0000000..86bdd0d
-+--- /dev/null
-++++ b/test/sql/remote_pushdown/remote_pushdown_case.test
-+@@ -0,0 +1,58 @@
-++# name: test/sql/remote_pushdown/remote_pushdown_case.test
-++# description: Test a simple CASE in a query that is pushed down into Postgres
-++# group: [remote_pushdown]
-++
-++require postgres_scanner
-++
-++require-env POSTGRES_TEST_DATABASE_AVAILABLE
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++CREATE SCHEMA d
-++
-++# the same table in DuckDB and in Postgres
-++foreach db d s
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_case (k INTEGER)
-++
-++statement ok
-++INSERT INTO {db}.rp_case VALUES (1), (2), (3), (NULL)
-++
-++endloop
-++
-++statement ok
-++SET pg_enable_remote_pushdown = false
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s_local (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++RESET pg_enable_remote_pushdown
-++
-++# the DuckDB table, the Postgres table with the remote pushdown and without it
-++foreach db d s s_local
-++
-++# two WHEN arms, because a simple CASE with one WHEN of one value is parsed as a searched CASE
-++query II
-++SELECT k, CASE k WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS c
-++FROM {db}.rp_case ORDER BY k NULLS LAST
-++----
-++1	one
-++2	two
-++3	other
-++NULL	other
-++
-++endloop
-++
-++# with the remote pushdown the CASE is executed by Postgres
-++query II
-++EXPLAIN SELECT k, CASE k WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS c
-++FROM s.rp_case ORDER BY k NULLS LAST
-++----
-++physical_plan	<REGEX>:(?s).*Postgres Query.*CASE.*WHEN.*'one'.*WHEN.*'two'.*ELSE.*'other'.*END.*
-++
-++statement ok
-++DROP TABLE s.rp_case
-```
-
-**File**: `.github/patches/extensions/postgres_scanner/0011-cte-reference-lookup-remote-pushdown.patch` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+diff --git a/src/include/postgres_sql_writer.hpp b/src/include/postgres_sql_writer.hpp
-+index f982a6e..ec8272c 100644
-+--- a/src/include/postgres_sql_writer.hpp
-++++ b/src/include/postgres_sql_writer.hpp
-+@@ -11,6 +11,7 @@
-+ #include "duckdb.hpp"
-+ #include "duckdb/common/case_insensitive_map.hpp"
-+ #include "duckdb/common/optional_ptr.hpp"
-++#include "duckdb/common/reference_map.hpp"
-+ #include "duckdb/main/client_context.hpp"
-+ #include "duckdb/parser/parsed_expression.hpp"
-+ #include "duckdb/parser/query_node.hpp"
-+@@ -231,6 +232,12 @@ private:
-+ 	case_insensitive_set_t ambiguous_identifiers;
-+ 	//! The CTE names visible at the current position in the query
-+ 	vector<reference<const CommonTableExpressionMap>> cte_scopes;
-++	//! The base table references of the statement that are not references to a CTE
-++	reference_set_t<const BaseTableRef> catalog_table_refs;
-++	//! The names of the CTEs of the statement
-++	identifier_set_t cte_names;
-++	//! The depth of the query node that CollectNames is collecting the names of
-++	idx_t collect_depth = 0;
-+ 	//! The tables in scope at the current position in the query (e.g. the FROM clause of the enclosing SELECT,
-+ 	//! or the target and FROM clause of an UPDATE)
-+ 	vector<vector<reference<const unique_ptr<TableRef>>>> table_scopes;
-+diff --git a/src/postgres_sql_writer.cpp b/src/postgres_sql_writer.cpp
-+index 6752a2a..ab4f9a7 100644
-+--- a/src/postgres_sql_writer.cpp
-++++ b/src/postgres_sql_writer.cpp
-+@@ -636,10 +636,14 @@ void PostgresSQLWriter::CollectNames(TableRef &ref) {
-+ 		table_function_aliases[ref.alias.GetIdentifierName()] = function_name.GetIdentifierName();
-+ 	}
-+ 	if (ref.type == TableReferenceType::BASE_TABLE) {
-+-		auto table = LookupTable(ref.Cast<BaseTableRef>());
-++		auto &base = ref.Cast<BaseTableRef>();
-++		// a reference to a CTE has no table to look up, Postgres would be queried for a table of its name
-++		bool is_cte = base.GetQualifiedName().Path().size() == 1 && cte_names.count(base.Table()) > 0 &&
-++		              catalog_table_refs.count(base) == 0;
-++		auto table = is_cte ? optional_ptr<TableCatalogEntry>() : LookupTable(base);
-+ 		if (table) {
-+ 			AddTableNames(*table);
-+-			auto binding = ref.alias.empty() ? ref.Cast<BaseTableRef>().Table() : ref.alias;
-++			auto binding = ref.alias.empty() ? base.Table() : ref.alias;
-+ 			binding_tables.emplace(binding.GetIdentifierName(), *table);
-+ 		}
-+ 	}
-+@@ -705,6 +709,16 @@ string PostgresSQLWriter::WriteColumnName(TableCatalogEntry &table, const Column
-+ }
-+ 
-+ void PostgresSQLWriter::CollectNames(QueryNode &node) {
-++	if (collect_depth == 0) {
-++		// classify the table references of the statement, with the CTEs that are visible at each of them
-++		EnumerateTables(node, [&](BaseTableRef &ref) { catalog_table_refs.insert(ref); });
-++		ParsedExpressionIterator::EnumerateQueryNodes(node, [&](QueryNode &child) {
-++			for (auto &cte : child.cte_map.map) {
-++				cte_names.insert(cte.first);
-++			}
-++		});
-++	}
-++	collect_depth++;
-+ 	if (node.type == QueryNodeType::INSERT_QUERY_NODE) {
-+ 		auto table = LookupTable(node.Cast<InsertQueryNode>().qualified_name);
-+ 		if (table) {
-+@@ -723,6 +737,7 @@ void PostgresSQLWriter::CollectNames(QueryNode &node) {
-+ 	ParsedExpressionIterator::EnumerateQueryNodeChildren(
-+ 	    node, [&](unique_ptr<ParsedExpression> &child) { CollectNames(*child); },
-+ 	    [&](TableRef &ref) { CollectNames(ref); });
-++	collect_depth--;
-+ }
-+ 
-+ string PostgresSQLWriter::WriteIdentifier(const string &identifier) {
-+diff --git a/test/sql/remote_pushdown/remote_pushdown_scope.test b/test/sql/remote_pushdown/remote_pushdown_scope.test
-+new file mode 100644
-+index 0000000..54ce410
-+--- /dev/null
-++++ b/test/sql/remote_pushdown/remote_pushdown_scope.test
-+@@ -0,0 +1,101 @@
-++# name: test/sql/remote_pushdown/remote_pushdown_scope.test
-++# description: Test the scope of a CTE with the name of a table in a query that is pushed down into Postgres
-++# group: [remote_pushdown]
-++
-++require postgres_scanner
-++
-++require-env POSTGRES_TEST_DATABASE_AVAILABLE
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++CREATE SCHEMA d
-++
-++# the same tables in DuckDB and in Postgres
-++foreach db d s
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_scope ("X" INTEGER)
-++
-++statement ok
-++INSERT INTO {db}.rp_scope VALUES (1), (2), (3)
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_scope2 AS SELECT 42 AS x
-++
-++endloop
-++
-++statement ok
-++SET pg_enable_remote_pushdown = false
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s_local (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++RESET pg_enable_remote_pushdown
-++
-++# the DuckDB tables, the Postgres tables with the remote pushdown and without it
-++foreach db d s s_local
-++
-++# a CTE shadows the table of its name
-++query I
-++WITH rp_scope AS (SELECT x FROM {db}.rp_scope2) SELECT x FROM rp_scope
-++----
-++42
-++
-++# the table outside the scope of a CTE of its name
-+
-```
-
-**File**: `.github/patches/extensions/sqlite_scanner/0007-quote-empty-identifier.patch` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+diff --git a/src/sqlite_utils.cpp b/src/sqlite_utils.cpp
-+index 6827800..d1560ee 100644
-+--- a/src/sqlite_utils.cpp
-++++ b/src/sqlite_utils.cpp
-+@@ -166,7 +166,7 @@ string SQLiteUtils::WriteQuotedAndEscaped(const string &text, char quote) {
-+ 
-+ string SQLiteUtils::WriteOptionallyQuoted(const string &text, char quote, bool allow_caps) {
-+ 	// SQLite has keywords that DuckDB does not, such as autoincrement
-+-	if (!KeywordHelper::RequiresQuotes(text, allow_caps) &&
-++	if (!text.empty() && !KeywordHelper::RequiresQuotes(text, allow_caps) &&
-+ 	    !sqlite3_keyword_check(text.c_str(), UnsafeNumericCast<int>(text.size()))) {
-+ 		return text;
-+ 	}
-+diff --git a/test/sql/storage/attach_empty_column_name.test b/test/sql/storage/attach_empty_column_name.test
-+new file mode 100644
-+index 0000000..513d2ed
-+--- /dev/null
-++++ b/test/sql/storage/attach_empty_column_name.test
-+@@ -0,0 +1,58 @@
-++# name: test/sql/storage/attach_empty_column_name.test
-++# description: A column with an empty name
-++# group: [storage]
-++
-++require sqlite_scanner
-++
-++statement ok
-++ATTACH '{TEST_DIR}/attach_empty_column_name.db' AS s (TYPE SQLITE)
-++
-++statement ok
-++CREATE TABLE s.t("" INTEGER, a INTEGER)
-++
-++statement ok
-++INSERT INTO s.t VALUES (1, 2)
-++
-++query II
-++SELECT "", a FROM s.t
-++----
-++1	2
-++
-++statement ok
-++UPDATE s.t SET "" = 3 WHERE a = 2
-++
-++statement ok
-++ALTER TABLE s.t RENAME COLUMN "" TO b
-++
-++statement ok
-++ALTER TABLE s.t RENAME COLUMN a TO ""
-++
-++statement ok
-++ALTER TABLE s.t ADD COLUMN c INTEGER
-++
-++query III
-++SELECT b, "", c FROM s.t
-++----
-++3	2	NULL
-++
-++statement ok
-++CREATE TABLE s.u AS SELECT 4 AS "", 5 AS d
-++
-++query II
-++SELECT "", d FROM s.u
-++----
-++4	5
-++
-++statement ok
-++CREATE TABLE s.v(a INTEGER)
-++
-++statement ok
-++ALTER TABLE s.v ADD COLUMN "" INTEGER
-++
-++statement ok
-++INSERT INTO s.v VALUES (1, 2)
-++
-++query II
-++SELECT a, "" FROM s.v
-++----
-++1	2
-```
-
-**File**: `.github/regression/micro.csv` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ benchmark/micro/logger/storage/file/log_message_size/huge_string.benchmark
- benchmark/micro/logger/storage/file/log_message_size/small_string.benchmark
- benchmark/micro/filter/choose_correct_filter_function.benchmark
- benchmark/micro/optimizer/topn_window_elimination.benchmark
-+benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark
- benchmark/micro/window/window_streamed_sum.benchmark
- benchmark/micro/optimizer/count_not_null_column_prune.benchmark
- benchmark/micro/optimizer/removed_filter_column_prune.benchmark
-```
-
-**File**: `benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+# name: benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark
-+# description: ORDER BY ... LIMIT on a group key of the build side of a join, which the top-key filter reads as a dictionary
-+# group: [optimizer]
-+
-+name Group By Top Key Join Dictionary
-+group micro
-+subgroup optimizer
-+
-+load
-+CREATE TABLE fact AS SELECT (i % 100)::INTEGER AS k, i % 1000 AS v FROM range(50000000) t(i);
-+COPY (SELECT i::INTEGER AS k, 'name' || i AS name FROM range(100) t(i)) TO '${BENCHMARK_DIR}/group_by_top_key_dim.parquet' (FORMAT parquet);
-+
-+run
-+SELECT d.name, count(*), sum(f.v)
-+FROM fact f
-+JOIN read_parquet('${BENCHMARK_DIR}/group_by_top_key_dim.parquet') d ON f.k = d.k
-+GROUP BY 1
-+ORDER BY 1
-+LIMIT 2;
-+
-+result III
-+name0	500000	225000000
-+name1	500000	225500000
-```
-
-**File**: `extension/icu/icu-strtime.cpp` (modified, +5/-2)
-```diff
-@@ -519,8 +519,12 @@ static bool TryParseUTCOffset(const char *str, idx_t &pos, idx_t len, int32_t &h
- 		curpos++;
- 	}
- 	if (curpos + 2 > len || !StringUtil::CharacterIsDigit(str[curpos])) {
-+		if (colons_used) {
-+			// a trailing colon is not an offset, so the position stays where it was for the caller
-+			return false;
+@@ -69,7 +69,6 @@ void PositionalJoinGlobalState::InitializeScan() {
+ }
+ 
+ idx_t PositionalJoinGlobalState::Refill() {
+-	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
+ 	if (source_offset >= source_count) {
+ 		if (!exhausted) {
+ 			source.Reset();
+@@ -96,8 +95,13 @@ idx_t PositionalJoinGlobalState::Refill() {
+ }
+ 
+ idx_t PositionalJoinGlobalState::CopyData(DataChunk &output, const idx_t count, const idx_t col_offset) {
+-	if (!source_offset && (source_count >= count || exhausted)) {
+-		//	Fast track: aligned and has enough data
++	if (exhausted) {
++		// Fast track: RHS exhausted, fill output with NULL constants
++		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
++			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
 +		}
- 		pos = curpos;
--		return !colons_used;
-+		return true;
- 	}
- 	if (!StringUtil::CharacterIsDigit(str[curpos + 1])) {
- 		return false;
-@@ -536,7 +540,6 @@ static bool TryParseUTCOffset(const char *str, idx_t &pos, idx_t len, int32_t &h
- 	}
- 	curpos++;
- 	if (curpos + 2 > len || !StringUtil::CharacterIsDigit(str[curpos])) {
--		pos = curpos;
- 		return false;
- 	}
- 	if (!StringUtil::CharacterIsDigit(str[curpos + 1])) {
-```
-
----
-
-### Incident Patch 2: `2ba68e22` (2026-12-21)
-**Commit Message**: Fix nextval corrupting memory once the sequence's undo entry is evicted (#29763)
-
-A transaction that writes undo data (for example an UPDATE) before its
-first `nextval` and keeps calling `nextval` under memory pressure can
-corrupt memory of other buffers. Depending on what reuses the memory,
-COMMIT crashes, committed rows get wrong values, or the sequence goes
-back to the value of the first `nextval` after the WAL is replayed and
-hands out duplicates. On v1.x the crash at COMMIT also leaves a WAL
-whose replay fails with "Corrupt WAL: column index for update out of
-bounds".
-
-`PushSequenceUsage` creates the `SEQUENCE_VALUE` undo entry on the first
-use of a sequence and keeps a raw reference to it in `sequence_usage`,
-but the pin on its undo block is released right away. Once the block is
-evicted and its memory handed to another buffer, every later `nextval`
-writes `usage_count` and `counter` through that stale reference, and at
-commit the WAL logs the value of the reloaded entry, which still holds
-the value of the first call.
-
-This PR keeps the value of each used sequence in `sequence_usage` and
-lets the undo entry point to it, so later `nextval` calls only update
-transaction memory 
-
-**File**: `src/include/duckdb/transaction/duck_transaction.hpp` (modified, +2/-2)
-```diff
-@@ -143,8 +143,8 @@ class DuckTransaction : public Transaction {
- 	StorageLockKey vacuum_lock;
- 	//! Lock for accessing sequence_usage
- 	mutex sequence_lock;
--	//! Map of all sequences that were used during the transaction and the value they had in this transaction
--	reference_map_t<SequenceCatalogEntry, reference<SequenceValue>> sequence_usage;
-+	//! The value of each sequence used in this transaction, which the sequence's undo entry points to
-+	reference_map_t<SequenceCatalogEntry, unique_ptr<SequenceValue>> sequence_usage;
- 	//! Flag to prevent auto-checkpointing inside a checkpoint transaction.
- 	atomic<bool> is_checkpoint_transaction {false};
- };
-```
-
-**File**: `src/transaction/duck_transaction.cpp` (modified, +10/-16)
-```diff
-@@ -146,25 +146,19 @@ UndoBufferReference DuckTransaction::CreateUpdateInfo(DuckTableEntry &table_entr
- }
- 
- void DuckTransaction::PushSequenceUsage(SequenceCatalogEntry &sequence, const SequenceData &data) {
-+	SequenceValue value {&sequence, data.usage_count, data.counter, data.last_value.has_value(),
-+	                     data.last_value.value_or(0)};
- 	lock_guard<mutex> l(sequence_lock);
- 	auto entry = sequence_usage.find(sequence);
--	if (entry == sequence_usage.end()) {
--		auto undo_entry = undo_buffer.CreateEntry(UndoFlags::SEQUENCE_VALUE, sizeof(SequenceValue));
--		auto sequence_info = reinterpret_cast<SequenceValue *>(undo_entry.GetDataMutable());
--		sequence_info->entry = &sequence;
--		sequence_info->usage_count = data.usage_count;
--		sequence_info->counter = data.counter;
--		sequence_info->has_last_value = data.last_value.has_value();
--		sequence_info->last_value = data.last_value.value_or(0);
--		sequence_usage.emplace(sequence, *sequence_info);
--	} else {
--		auto &sequence_info = entry->second.get();
--		D_ASSERT(RefersToSameObject(*sequence_info.entry, sequence));
--		sequence_info.usage_count = data.usage_count;
--		sequence_info.counter = data.counter;
--		sequence_info.has_last_value = data.last_value.has_value();
--		sequence_info.last_value = data.last_value.value_or(0);
-+	if (entry != sequence_usage.end()) {
-+		*entry->second = value;
-+		return;
- 	}
-+	// the undo block can be evicted, so the undo entry points to the value kept in sequence_usage
-+	auto undo_entry = undo_buffer.CreateEntry(UndoFlags::SEQUENCE_VALUE, sizeof(SequenceValue *));
-+	auto stored_value = make_uniq<SequenceValue>(value);
-+	Store<SequenceValue *>(stored_value.get(), undo_entry.GetDataMutable());
-+	sequence_usage.emplace(sequence, std::move(stored_value));
- }
- 
- bool DuckTransaction::ChangesMade() {
-```
-
-**File**: `src/transaction/wal_write_state.cpp` (modified, +1/-1)
-```diff
-@@ -311,7 +311,7 @@ void WALWriteState::CommitEntry(UndoFlags type, data_ptr_t data) {
- 	case UndoFlags::UPDATE_ROWS:
- 		break;
- 	case UndoFlags::SEQUENCE_VALUE: {
--		auto info = reinterpret_cast<SequenceValue *>(data);
-+		auto info = Load<SequenceValue *>(data);
- 		if (!SequenceIsDropped(transaction, *info->entry)) {
- 			log.WriteSequenceValue(*info);
++	} else if (!source_offset && source_count == count) {
++		// Fast track: aligned and exact size match
+ 		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
+ 			output.data[col_offset + i].Reference(source.data[i]);
  		}
 ```
 
-**File**: `test/sql/storage/wal/wal_sequence_evicted_undo_entry.test` (added, +71/-0)
+**File**: `test/sql/join/positional/positional_join_dictionary_rhs.test` (added, +103/-0)
 ```diff
-@@ -0,0 +1,71 @@
-+# name: test/sql/storage/wal/wal_sequence_evicted_undo_entry.test
-+# description: nextval after the undo block holding the sequence entry was evicted, and the WAL keeps the latest value
-+# group: [wal]
-+
-+require vector_size 2048
-+
-+require block_size 262144
-+
-+load {TEST_DIR}/sequence_evicted_undo_entry.db
+@@ -0,0 +1,103 @@
++# name: test/sql/join/positional/positional_join_dictionary_rhs.test
++# description: Issue #30924 - POSITIONAL JOIN with non-flat RHS vectors when RHS chunk is larger than LHS chunk
++# group: [positional]
 +
 +statement ok
-+PRAGMA disable_checkpoint_on_shutdown
++SET debug_verify_vector = 'DICTIONARY_EXPRESSION';
 +
 +statement ok
-+SET wal_autocheckpoint='1TB';
++CREATE TABLE a AS SELECT i AS k FROM range(10) t(i);
 +
 +statement ok
-+SET threads=1;
++CREATE TABLE b AS SELECT i AS k, i AS x, {'a': i, 'b': 's' || i} AS st, [i, i + 1] AS lst, [i, i + 1]::INT[2] AS arr FROM range(10) t(i);
 +
-+statement ok
-+SET memory_limit='16MB';
-+
-+statement ok
-+CREATE SEQUENCE seq
-+
-+statement ok
-+CREATE TABLE t AS SELECT i::BIGINT AS id, i::BIGINT AS v FROM range(1000000) r(i)
-+
-+statement ok
-+CHECKPOINT
-+
-+statement ok
-+BEGIN
-+
-+# the update entries do not fit the tiny first undo block, so the sequence entry lands in a regular, evictable one
-+statement ok
-+UPDATE t SET v = v + 1 WHERE id < 10000
-+
-+query I
-+SELECT nextval('seq')
++# Exact repro from #30924: LHS shorter than RHS with dictionary RHS vectors
++query II
++SELECT sum(t9.x), sum(t10.x)
++FROM range(3) t9(x)
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) t10;
 +----
-+1
++3	45
 +
-+# the undo blocks of this update evict the block that holds the sequence entry
++# Multiple LHS chunks slicing sequentially from a single RHS dictionary chunk + GetData tail
++query II
++SELECT sum(l.x), sum(r.x)
++FROM (
++    SELECT i AS x FROM range(3) t(i)
++    UNION ALL
++    SELECT i + 3 AS x FROM range(3) t(i)
++) l
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
++----
++15	45
++
++# LHS longer than RHS (triggers exhaustion and NULL constant padding)
++query IIII
++SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
++FROM range(15) l(x)
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
++----
++15	105	10	45
++
++# Nested types and strings on RHS with shorter LHS
++query IIIII
++SELECT sum(l.x), sum(r.x), count(r.st), count(r.lst), count(r.arr)
++FROM range(3) l(x)
++POSITIONAL JOIN (SELECT b.x, b.st, b.lst, b.arr FROM a JOIN b ON a.k = b.k) r;
++----
++3	45	10	10	10
++
++# Multi-chunk inputs exceeding STANDARD_VECTOR_SIZE
 +statement ok
-+UPDATE t SET v = v + 1 WHERE id >= 10000
-+
-+query I
-+SELECT temporary_storage_bytes > 0 FROM duckdb_memory() WHERE tag = 'TRANSACTION'
-+----
-+true
-+
-+query I
-+SELECT max(nextval('seq')) FROM range(1000)
-+----
-+1001
++CREATE TABLE big_a AS SELECT i AS k FROM range(5000) t(i);
 +
 +statement ok
-+COMMIT
++CREATE TABLE big_b AS SELECT i AS k, i AS x FROM range(5000) t(i);
 +
-+restart
-+
-+query I
-+SELECT nextval('seq')
++query IIII
++SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
++FROM range(2050) l(x)
++POSITIONAL JOIN (SELECT big_b.x FROM big_a JOIN big_b ON big_a.k = big_b.k) r;
 +----
-+1002
++2050	2100225	5000	12497500
 +
-+query I
-+SELECT count(*) FROM t WHERE v <> id + 1
++# Multi-chunk LHS exhausting RHS: verify exact row pairings including NULL and non-inlined strings (>12 bytes)
++query IT
++SELECT l.i, r.s
++FROM range(5000) l(i)
++POSITIONAL JOIN (
++    SELECT CASE WHEN i <> 3 THEN 'a string of row ' || i END AS s
++    FROM range(10) t(i)
++    WHERE i >= 0
++) r
++WHERE l.i IN (0, 3, 9, 10, 4999)
++ORDER BY l.i;
 +----
-+0
++0	a string of row 0
++3	NULL
++9	a string of row 9
++10	NULL
++4999	NULL
++
++# Concurrent left-side UNION ALL with selective filters under an aggregate (multiple RHS refills)
++statement ok
++SET threads = 4;
++
++# With small vector sizes, caching merges filtered rows into full chunks, which still share the RHS chunk
++statement ok
++SET enable_caching_operators = false;
++
++query III
++SELECT count(*) AS groups, min(c) AS smallest, max(c) AS largest
++FROM (
++    SELECT r.g, count(*) AS c
++    FROM (
++        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
++        UNION ALL
++        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
++    ) l
++    POSITIONAL JOIN (SELECT g FROM range(10) a(g), range(4096) b(j)) r
++    GROUP BY r.g
++);
++----
++10	4096	4096
 ```
 
 ---
 
-### Incident Patch 3: `1855fd57` (2026-12-21)
-**Commit Message**: count_if returns 0 instead of NULL for empty and all-NULL groups (#30283)
+### Incident Patch 2: `09a9484e` (2026-12-28)
+**Commit Message**: Preserve explicit offsets when casting date-prefixed strings to TIMETZ (#30831)
 
-count_if was registered as the boolean sum aggregate, so an empty or
-all-NULL group returned NULL:
-```
-SELECT count_if(x) FROM (VALUES (NULL::BOOLEAN)) t(x); -- NULL
-```
-A count of zero matching rows should be 0, consistent with count(*)
-FILTER (WHERE ...) and with COUNT_IF in other systems. count_if now uses
-its own finalize that returns 0 when no TRUE or FALSE value was seen,
-and is marked with the same special NULL handling as count so that
-decorrelated subqueries substitute the empty-input value for missing
-groups. The return type stays HUGEINT.
+Fixes #30817.
 
-This is a behaviour change for empty and all-NULL inputs; non-empty
-inputs are unaffected.
+The date-prefixed fallback already applies the timestamp's offset, then
+returns a UTC clock with `has_offset` unset. The ICU cast interprets
+that clock in the session time zone a second time. For example, under
+`Asia/Singapore`, `'2024-01-02 07:59:59+08'::TIMETZ` currently gives
+`23:59:59+08` instead of the same instant (`23:59:59+00`).
 
-**File**: `benchmark/micro/aggregate/count_if.benchmark` (added, +18/-0)
+This retains the offset flag from timestamp parsing, including explicit
+`Z` and `UTC`, while leaving ordinary time-only and offsetless inputs
+unchanged. The fallback still rejects unsupported named time zones.
+
+I replayed 56,731 USGS earthquake event timestamps as ISO `Z`,
+numeric-offset and explicit `UTC` strings in four non-UTC sessions. All
+680,772 previously incorrect instants matched the independent UTC-time
+oracle after the change, and the time-only and offsetless controls
+produced identical output streams. The new SQL regression passed all
+three query blocks (stock: one). I also replayed 218 existing time-cast
+SQLLogicTest blocks with the pinned main time/date/timestamp C++
+translation units linked into the released 2.0.1 SQL engine; all
+expected 
+
+**File**: `extension/icu/icu-strtime.cpp` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,18 @@
-+# name: benchmark/micro/aggregate/count_if.benchmark
-+# description: COUNT_IF(b) over a BOOLEAN column
-+# group: [aggregate]
-+
-+name Boolean COUNT_IF (Ungrouped)
-+group aggregate
-+
-+init
-+SET threads=8;
-+
-+load
-+CREATE TABLE bt AS SELECT (i % 7 = 0) AS b, CASE WHEN i % 5 = 0 THEN NULL ELSE i % 3 = 0 END AS bn FROM range(100_000_000) t(i);
-+
-+run
-+SELECT count_if(b) FROM bt
-+
-+result I
-+14285715
-```
-
-**File**: `extension/core_functions/aggregate/distributive/sum.cpp` (modified, +67/-1)
-```diff
-@@ -239,6 +239,51 @@ struct IntegerSumOperation
+@@ -1457,6 +1457,8 @@ bool ParseTimeTzText(std::string_view text, int64_t &micros, int32_t &offset, bo
+ 		if (!IsFinite(instant)) {
+ 			return false;
+ 		}
++		// Timestamp parsing already applied an explicit offset, including a named UTC suffix.
++		has_offset = timestamp.has_offset || !timestamp.tz_name.empty();
+ 		micros = Timestamp::GetTime(instant).micros;
+ 		return true;
  	}
- };
- 
-+//! Counts TRUE values with count semantics: a plain counter state, like count, so that an empty or
-+//! all-NULL group holds (and exports) a non-NULL zero state that finalizes to 0 rather than NULL
-+struct CountIfOperation : public ClusteredStateCopy {
-+	template <class INPUT_TYPE, class STATE>
-+	static void UpdateClusteredLocal(STATE &local, const INPUT_TYPE &input) {
-+		local += input;
-+	}
+```
+
+**File**: `test/sql/types/time/test_time_tz_icu.test` (modified, +35/-0)
+```diff
+@@ -96,3 +96,38 @@ query I
+ SELECT TRY_CAST(TIMESTAMPTZ 'infinity' AS TIMETZ);
+ ----
+ NULL
 +
-+	template <class INPUT_TYPE, class STATE>
-+	static void UpdateClusteredLocal(STATE &local, const INPUT_TYPE &input, idx_t count) {
-+		if (input) {
-+			local += UnsafeNumericCast<STATE>(count);
-+		}
-+	}
++# A date-prefixed explicit UTC offset is already applied by the timestamp parser.
++# The session offset must not be applied again (issue #30817).
++statement ok
++SET TimeZone='Asia/Singapore';
 +
-+	template <class INPUT_TYPE, class STATE, class OP>
-+	static void Operation(STATE &state, const INPUT_TYPE &input, AggregateUnaryInput &) {
-+		UpdateClusteredLocal<INPUT_TYPE, STATE>(state, input);
-+	}
++query III
++SELECT '2024-01-02 07:59:59+08'::TIMETZ,
++       '2024-01-02T07:59:59Z'::TIMETZ,
++       '2024-01-02 07:59:59 UTC'::TIMETZ;
++----
++23:59:59+00	07:59:59+00	07:59:59+00
 +
-+	template <class INPUT_TYPE, class STATE, class OP>
-+	static void ConstantOperation(STATE &state, const INPUT_TYPE &input, AggregateUnaryInput &, idx_t count) {
-+		UpdateClusteredLocal<INPUT_TYPE, STATE>(state, input, count);
-+	}
++query III
++SELECT '2024-01-02 07:59:59'::TIMETZ,
++       '2024-01-02'::TIMETZ,
++       '07:59:59+08'::TIMETZ;
++----
++07:59:59+08	00:00:00+08	07:59:59+08
 +
-+	template <class STATE, class OP>
-+	static void Combine(const STATE &source, STATE &target, AggregateInputData &) {
-+		target += source;
-+	}
++# Epoch is a fixed instant at midnight UTC.
++query I
++SELECT 'epoch'::TIMETZ;
++----
++00:00:00+00
 +
-+	template <class STATE, class OP>
-+	static void RepeatedCombine(const STATE &source, STATE &target, AggregateInputData &, idx_t count) {
-+		RepeatedStateValue::Add(target, RepeatedStateValue::Multiply(source, count));
-+	}
++statement ok
++SET TimeZone='America/Phoenix';
 +
-+	template <class T, class STATE>
-+	static void Finalize(STATE &state, T &target, AggregateFinalizeData &) {
-+		target = Hugeint::Convert(state);
-+	}
-+
-+	static bool IgnoreNull() {
-+		return true;
-+	}
-+};
-+
- //! Adds to an int64 accumulator, throwing instead of wrapping when the sum does not fit
- struct CheckedInt64Add {
- 	static void Add(int64_t &target, int64_t input) {
-@@ -577,6 +622,20 @@ unique_ptr<BaseStatistics> SumPropagateStats(ClientContext &context, BoundAggreg
- 	return result;
++query III
++SELECT '2024-01-02 23:30:00.123456-05:30'::TIMETZ,
++       '2024-01-02 00:00:00+00'::TIMETZ,
++       TRY_CAST('2024-01-02 07:59:59 GMT' AS TIMETZ);
++----
++05:00:00.123456+00	00:00:00+00	NULL
+```
+
+---
+
+### Incident Patch 3: `bcb828db` (2026-12-28)
+**Commit Message**: Fix an ADBC driver crash on EXECUTE and RETURNING results with a nested first column (#30769)
+
+The ADBC driver read a changed-rows count out of the first materialized
+batch of any
+non-streaming result, before checking what kind of result it was. That
+conflated two
+failure cases:
+
+- a STRUCT (or other nested) first column has no data buffer, so the
+read dereferenced a
+  null/absent buffer and crashed;
+- a first column narrower than 8 bytes (e.g. INTEGER) was read as a
+BIGINT, past the end
+  of its buffer.
+
+Both only occur on the materialized path — EXECUTE of a prepared
+statement, or DML with
+RETURNING — since a plain SELECT streams and never goes through the
+count read.
+
+The fix is to read the count only when the result type is actually
+changed-rows: such a
+result always consists of a single BIGINT column, so the read is then
+well-defined. Adds
+an ADBC test covering EXECUTE with a struct column, DELETE ... RETURNING
+with a struct
+column, and EXECUTE of a plain integer SELECT.
+
+**File**: `src/common/adbc/adbc.cpp` (modified, +4/-3)
+```diff
+@@ -572,9 +572,6 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
+ 					out.schema.Reset();
+ 					code = duckdb_v2_arrow_result_get_schema(result, &out.schema.schema, api_error.Out());
+ 				}
+-				if (!out.materialized.empty()) {
+-					rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
+-				}
+ 			} else {
+ 				code = duckdb_v2_arrow_result_drain(result, &rows_changed, api_error.Out());
+ 			}
+@@ -584,6 +581,10 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
+ 			}
+ 			if (code == DUCKDB_V2_ERROR_NONE) {
+ 				if (result_type == DUCKDB_V2_RESULT_TYPE_CHANGED_ROWS) {
++					// Only a changed-rows result carries a count, as its single BIGINT column
++					if (!out.materialized.empty()) {
++						rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
++					}
+ 					rows_affected = static_cast<int64_t>(rows_changed);
+ 				}
+ 				duckdb_v2_arrow_result_destroy(&result);
+```
+
+**File**: `test/api/adbc/test_adbc.cpp` (modified, +34/-0)
+```diff
+@@ -381,6 +381,40 @@ TEST_CASE("ADBC - Select 42", "[adbc]") {
+ 	REQUIRE(db.QueryAndCheck("SELECT 42"));
  }
  
-+unique_ptr<BaseStatistics> CountIfPropagateStats(ClientContext &context, BoundAggregateExpression &expr,
-+                                                 AggregateStatisticsInput &input) {
-+	auto bounds = SumAccumulatorBounds::TryGet(input);
-+	if (!bounds) {
-+		return nullptr;
++TEST_CASE("ADBC - EXECUTE and RETURNING results with a nested first column", "[adbc]") {
++	if (!duckdb_lib) {
++		return;
 +	}
-+	// a count: empty, all-NULL and all-FALSE groups count 0, so the lower bound is always 0
-+	auto result = NumericStats::CreateEmpty(expr.GetReturnType()).ToUnique();
-+	NumericStats::SetMin(*result, Value::HUGEINT(0));
-+	NumericStats::SetMax(*result, Value::HUGEINT(MaxValue(bounds->max, hugeint_t(0))));
-+	result->Set(StatsInfo::CAN_HAVE_NULL_AND_VALID_VALUES);
-+	return result;
++	ADBCTestDatabase db;
++
++	// EXECUTE of a prepared statement hands out a materialized result; its struct first column
++	// must not be read as a changed-rows count
++	db.QueryArrow("PREPARE v1 AS SELECT {'b': 42} AS a");
++	auto &executed = db.QueryArrow("EXECUTE v1");
++	REQUIRE(executed.private_data);
++	auto res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(executed)));
++	// The scan took the stream over
++	executed.release = nullptr;
++	REQUIRE(!res->HasError());
++	REQUIRE(res->RowCount() == 1);
++	REQUIRE(res->Collection().GetValue(0, 0).ToString() == "{'b': 42}");
++
++	// DML with RETURNING takes the same materialized path
++	db.QueryArrow("CREATE TABLE structs AS SELECT {'b': i} AS a FROM range(3) t(i)");
++	auto &returned = db.QueryArrow("DELETE FROM structs RETURNING a");
++	REQUIRE(returned.private_data);
++	res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(returned)));
++	returned.release = nullptr;
++	REQUIRE(!res->HasError());
++	REQUIRE(res->RowCount() == 3);
++	for (idx_t i = 0; i < 3; i++) {
++		REQUIRE(res->Collection().GetValue(0, i).ToString() == StringUtil::Format("{'b': %lld}", i));
++	}
++
++	// a first column narrower than the BIGINT a changed-rows count is must not be read past its buffer
++	REQUIRE(db.QueryAndCheck("PREPARE v1 AS SELECT 42; EXECUTE v1"));
 +}
 +
- AggregateFunction GetSumAggregate(PhysicalType type) {
- 	switch (type) {
- 	case PhysicalType::BOOL: {
-@@ -940,7 +999,14 @@ AggregateFunctionSet SumFun::GetFunctions() {
- }
- 
- AggregateFunction CountIfFun::GetFunction() {
--	return GetSumAggregate(PhysicalType::BOOL);
-+	auto function = AggregateFunction::UnaryAggregate<int64_t, bool, hugeint_t, CountIfOperation>(LogicalType::BOOLEAN,
-+	                                                                                              LogicalType::HUGEINT);
-+	function.GetSignature().GetParameter(0).SetName("arg");
-+	function.SetStatisticsCallback(CountIfPropagateStats);
-+	function.SetOrderDependent(AggregateOrderDependent::NOT_ORDER_DEPENDENT);
-+	// like count, the result on empty input is 0 rather than NULL
-+	function.SetNullHandling(FunctionNullHandling::SPECIAL_HANDLING);
-+	return function;
- }
- 
- AggregateFunctionSet SumNoOverflowFun::GetFunctions() {
-```
-
-**File**: `test/issues/general/test_24049.test` (modified, +2/-2)
-```diff
-@@ -17,7 +17,7 @@ ORDER BY id;
- 33	3	3	1.584963
- 44	0	0	0.0
- 
--# Existing NULL-on-empty and count semantics must remain unchanged.
-+# countif counts (0 on empty input) while sum keeps its NULL-on-empty semantics.
- query III
- WITH outer_t(k) AS (VALUES (1), (2)),
-      inner_t(k, v) AS (VALUES (1, 10))
-@@ -28,7 +28,7 @@ FROM outer_t
- ORDER BY k;
- ----
- 1	1	10
--2	NULL	NULL
-+2	0	NULL
- 
- # State-export aggregates retain their bound state type and empty result.
- query II
-```
-
-**File**: `test/sql/aggregate/aggregates/test_count_if.test` (added, +168/-0)
-```diff
-@@ -0,0 +1,168 @@
-+# name: test/sql/aggregate/aggregates/test_count_if.test
-+# description: count_if returns 0 for empty and all-NULL groups
-+# group: [aggregates]
-+
-+statement ok
-+CREATE TABLE bools(g INTEGER, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO bools VALUES (1, true), (1, false), (1, true), (2, NULL), (2, NULL), (3, false);
-+
-+# a count returns 0 on empty input, not NULL
-+query I
-+SELECT count_if(b) FROM bools WHERE false
-+----
-+0
-+
-+# all-NULL group
-+query I
-+SELECT count_if(b) FROM bools WHERE g = 2
-+----
-+0
-+
-+query I
-+SELECT countif(b) FROM bools WHERE g = 2
-+----
-+0
-+
-+# grouped: NULLs are ignored, empty groups count 0
-+query II
-+SELECT g, count_if(b) FROM bools GROUP BY g ORDER BY g
-+----
-+1	2
-+2	0
-+3	0
-+
-+# the result type stays HUGEINT
-+query I
-+SELECT typeof(count_if(b)) FROM bools
-+----
-+HUGEINT
-+
-+# matches count(*) FILTER semantics
-+query II
-+SELECT count_if(b), count(*) FILTER (WHERE b) FROM bools WHERE g = 2
-+----
-+0	0
-+
-+# FILTER that rejects every row
-+query I
-+SELECT count_if(b) FILTER (WHERE false) FROM bools
-+----
-+0
-+
-+# DISTINCT over an all-NULL group
-+query I
-+SELECT count_if(DISTINCT b) FROM bools WHERE g = 2
-+----
-+0
-+
-+query I
-+SELECT count_if(DISTINCT b) FROM bools WHERE g = 1
-+----
-+1
-+
-+# window: empty and all-NULL frames count 0
-+query II
-+SELECT g, count_if(b) OVER (PARTITION BY g) FROM bools WHERE g IN (2, 3) ORDER BY g, 2
-+----
-+2	0
-+2	0
-+3	0
-+
-+query I
-+SELECT count_if(b) OVER (ORDER BY g ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM bools WHERE g = 3
-+----
-+0
-+
-+# correlated scalar subquery over a missing group
-+query II
-+WITH outer_t(k) AS (VALUES (1), (2)),
-+     inner_t(k, v) AS (VALUES (1, 10))
-+SELECT k, (SELECT count_if(v > 0) FROM inner_t WHERE inner_t.k = outer_t.k)
-+FROM outer_t
-+ORDER BY k;
-+----
-+1	1
-+2	0
-+
-+# non-empty groups are unchanged
-+query III
-+SELECT count_if(true), count_if(false), count_if(NULL)
-+----
-+1	0	0
-+
-+# the exported state of an empty group is a non-NULL zero count, not a NULL state
-+query I
-+SELECT (count_if(b) EXPORT_STATE)::BIGINT FROM bools WHERE false
-+----
-+0
-+
-+# explicit EXPORT_STATE + finalize keeps the count semantics
-+query I
-+SELECT finalize(count_if(b) EXPORT_STATE) FROM bools
-+----
-+2
-+
-+query I
-+SELECT finalize(count_if(b) EXPORT_STATE) FROM bools WHERE false
-+----
-+0
-+
-+query II
-+SELECT g, finalize(count_if(b) EXPORT_STATE) FROM bools GROUP BY g ORDER BY g
-+----
-+1	2
-+2	0
-+3	0
-+
-+# combining exported states adds the counts
-+query I
-+SELECT finalize(combine_aggr(s)) FROM (SELECT count_if(b) EXPORT_STATE s FROM bools GROUP BY g)
-+----
-+2
-+
-+# combining a state with a multiplicity multiplies the count
-+query I
-+WITH states AS (SELECT count_if(true) EXPORT_STATE AS state FROM range(2))
-+SELECT finalize(combine_aggr(state, 3)) FROM states
-+----
-+6
-+
-+# a multiplicity that overflows the counter throws
-+statement error
-+WITH states AS (SELECT count_if(true) EXPORT_STATE AS state FROM range(2))
-+SELECT finalize(combine_aggr(state, 4611686018427387904)) FROM states
-+----
-+Overflow in repeated aggregate state combine
-+
-+# the propagated lower bound is 0 even when every non-NULL value is TRUE
-+statement ok
-+CREATE TABLE all_true(g INTEGER, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO all_true VALUES (1, true), (2, NULL);
-+
-+query I
-+SELECT g FROM all_true GROUP BY g HAVING count_if(b) = 0
-+----
-+2
-+
-+# the list aggregate of an empty list counts 0
-+query I
-+SELECT list_aggr([]::BOOLEAN[], 'count_if')
-+----
-+0
-+
-+# PIVOT cells without matching rows count 0
-+statement ok
-+CREATE TABLE pivot_t(k INTEGER, cat VARCHAR, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO pivot_t VALUES (1, 'x', true), (1, 'x', false), (2, 'y', true);
-+
-+query III
-+PIVOT pivot_t ON cat USING count_if(b) GROUP BY k ORDER BY k
-+----
-+1	1	0
-+2	0	1
+ TEST_CASE("ADBC - non-empty query without actual statements", "[adbc]") {
+ 	if (!duckdb_lib) {
+ 		return;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30599** (2026-12-21): Fix vertex_extract example (issue #30598); add test including the example. (@rpbouman)
-- **PR #30597** (2026-12-21): Update Postgres, MySQL and SQLite (@staticlibs)
-- **PR #30562** (2026-12-21): Fix CI: https://github.com/duckdb/duckdb/pull/30550's httpfs + avoid LOAD_TESTS in ducklake (@carlopi)
-- **PR #30555** (closed): [Created by mistake, sorry] (@DNikolaevAtRocket)
-- **PR #30550** (2026-12-21): httpfs: read a public S3 object that is not rotated in the connection caching test (@Robinho-MR)
-- **PR #30549** (closed): [probe, do not merge] MinGW DuckLake checksum failures: revert #29393 (@Robinho-MR)
+- **PR #30979** (closed): CSV: count the bytes of every chunk in the query progress (@pdet)
+- **PR #30978** (closed): CSV sniffer: show the line in the line size error when the scan starts behind the first buffer (@pdet)
+- **PR #30977** (closed): CSV: use the size of the buffer for the byte position of late cast errors (@pdet)
+- **PR #30976** (closed): CSV: only show the value in the cast error of a value that spans two buffers (@pdet)
+- **PR #30975** (closed): CSV: count lines that hold no row in the line number of late cast errors (@pdet)
+- **PR #30974** (closed): CSV sniffer: do not remove values from the sample when a DECIMAL with a comma does not cast (@pdet)
 
 ---
 
@@ -2939,31 +2364,39 @@ inputs are unaffected.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing
+## X. #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co
 
 **RULE**:
-When implementing operations in `.github/config/extensions/postgres_scanner.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/execution/operator/join/physical_positional_join.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d5d26e3`: Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing, open path resolution, top-key filter on dictionaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `646d3491`: #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/extensions/postgres_scanner.cmake`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/join/physical_positional_join.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            APPLY_PATCHES
+	if (exhausted) {
+		// Fast track: RHS exhausted, fill output with NULL constants
+		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
+			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
+		}
+	} else if (!source_offset && source_count == count) {
+		// Fast track: aligned and exact size match
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
+	if (!source_offset && (source_count >= count || exhausted)) {
+		//	Fast track: aligned and has enough data
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d5d26e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `646d3491` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

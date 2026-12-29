@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T06:46:37.784Z",
+  "last_updated": "2026-12-29T07:04:29.510Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42258,
+  "total_items": 42263,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "000024b3fce4d8c10bc874974d01d89b9fdf271c75bedea2b79ec94c91e0d028",
+      "content_hash": "ce452c1dc7d3d6269056676f1663c2b33e9926a0991b4dc43b18648bf18af4d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T06:29:34.505Z"
+      "persisted_at": "2026-12-29T07:04:28.594Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "318ee4c3b75f91c9b9d547c33acc918a56200b27e2a743c95bb652cfb91046b0",
+      "content_hash": "5a1cbbeffd67b5d25bf2147f5f593c328dc8cbf3d6746b8a21e3b18f95c9d0ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T06:29:34.938Z"
+      "persisted_at": "2026-12-29T07:04:29.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "442dbda43d523a32f440d99868cce08a981f5bcce0559a8398dccf19d63bf853",
+      "content_hash": "c9dfd4c212a81fdd34669ee8fb31a4edc7f06e9609ff3fc58c0b97ce8a414e91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:29:35.304Z"
+      "persisted_at": "2026-12-29T07:04:29.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "0a7e8df5",
-      "content_hash": "6ea5e0d7f2e80a405f3955ba26b2283c4147aab1311e1d4c49d7aec8949e720a",
+      "source_version": "963fdefc",
+      "content_hash": "da5fc33a0bf75b31cae84c461322e3e6793af92b6635738f61f7d84040768ea1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T20:13:40.693Z"
+      "persisted_at": "2026-12-29T07:04:16.547Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "0a7e8df5",
-      "content_hash": "86656e84e021eb8d63c1f7d272e43491b65992fa032a962715b82ec038bee8d1",
+      "source_version": "963fdefc",
+      "content_hash": "f7e7bb2fe0a6c2752a4c95d5679f9a61e22a622fac738b32cb45901f75ec5b11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:13:41.169Z"
+      "persisted_at": "2026-12-29T07:04:17.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -212730,8 +212730,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "ab9cc708",
-      "content_hash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
+      "source_version": "43679483",
+      "content_hash": "26cedc33c2d96797352322440c2352ae875c9c84905c688cb9c2625fccd291a4",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212839,6 +212839,11 @@
           "number": 16118,
           "title": "add the LRS worker and LrsClient",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16389,
+          "title": "fail RPCs instead of panicking on invalid channel targets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212846,7 +212851,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T05:20:41.987Z",
+      "verified_at": "2026-12-29T07:04:01.322Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212888,10 +212893,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "ab9cc708",
-      "content_hash": "cdac83e93a692d497bccb9c91aba25388609c95dd9889b2591b893b00ecb55b9",
+      "source_version": "43679483",
+      "content_hash": "eeb3d1ad84eca4fbac4326ae572d62c34eb6ba72ddc8c9f609b52842c7261d08",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:20:43.671Z"
+      "persisted_at": "2026-12-29T07:04:03.131Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212900,10 +212905,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "ab9cc708",
-      "content_hash": "d5369f8de392803731f003c408098e8719101a1d11dc6739f72bc32d7a5ddc7a",
+      "source_version": "43679483",
+      "content_hash": "0f13146d24b00988261692916e841b2d731c5bb46bf75696cd6c974cf9038175",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:20:44.084Z"
+      "persisted_at": "2026-12-29T07:04:03.667Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213544,9 +213549,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b95527374c1b9d47ea01b25b96d90db0fd6b99b369abaa4c67578e881af9ef2",
+      "content_hash": "780c717f35dd85eb74d45b9cda6c3f980bdb708c801e85d7d8a0a07518b703b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:21:04.681Z"
+      "persisted_at": "2026-12-29T07:04:22.424Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213556,9 +213561,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "bff18fb3f6681bf2752092643305b547301aba34e59195b133add422843c0dbd",
+      "content_hash": "9b6d3a456565621687fd1433c465631195c1e492201f6974428aeecc4219884d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:21:05.099Z"
+      "persisted_at": "2026-12-29T07:04:22.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -256083,8 +256088,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "0a7e8df5",
-      "content_hash": "efa858ff1313b9284d49d5b5d503077c9be3eb58241d4765e379a525d34bae32",
+      "source_version": "963fdefc",
+      "content_hash": "c3196802a07754bf81c1d6a81d1a533f830ba57108ae83dc2a410fea918e5bca",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -256247,6 +256252,11 @@
           "number": 15803,
           "title": "#28844: Allow concurrent reads of active log files on Windows in FileLogSink",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16390,
+          "title": "#30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256254,7 +256264,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:13:39.139Z",
+      "verified_at": "2026-12-29T07:04:14.793Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256345,9 +256355,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcd03fdb08dc80c18b0585bfa1f7e5806b695f7b0df80ba91101db41953fcf61",
+      "content_hash": "91047bda9d0aeb29e0e62f1086bba12bbf5a6ad92577b2662219408b0f593aec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T20:43:29.708Z"
+      "persisted_at": "2026-12-29T07:04:24.798Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -256357,9 +256367,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9575a2b07d113a1af9325ccf0fa289f9cd397ef482bbff78605cba19bd35e0bc",
+      "content_hash": "ed2db35ab01cae32314f1c6c9a046fcd2d530dca6c776389e8ac31b080692601",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:43:30.008Z"
+      "persisted_at": "2026-12-29T07:04:25.297Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -588882,13 +588892,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T4UP-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-20KL-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7232f725716808104646b74c21abd13f05cb0eeb70a14c6872eb2f36caba5ec6",
+      "content_hash": "e6cc22f55f9776654ac5190ffb35c9a7e0fd0cc47de7e9f214df7931cb71d3ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T06:29:34.034Z"
+      "persisted_at": "2026-12-29T07:04:28.006Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -595907,6 +595917,70 @@
       "content_hash": "0b809ac9098b7c96407c99b078811f41914729d6573bef99ee414105ed9e8217",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T06:46:34.503Z"
+    },
+    "rule-16389": {
+      "learning_id": "rule-16389",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16389,
+      "title": "fail RPCs instead of panicking on invalid channel targets",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "43679483",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:04:01.322Z"
+    },
+    "candidate_directive-fail-rpcs-instead-of-panicking-on-invalid-channel-targets": {
+      "item_id": "candidate_directive-fail-rpcs-instead-of-panicking-on-invalid-channel-targets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GZ6-fail-rpcs-instead-of-panicking-on-invalid-channel-targets.md",
+      "title": "fail RPCs instead of panicking on invalid channel targets",
+      "repository": "grpc/grpc-rust",
+      "source_version": "43679483",
+      "content_hash": "95e8007041530e3a9756517eb3053d36d35ef73bb771c1743a88e241c46d7de8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T07:04:02.612Z"
+    },
+    "rule-16390": {
+      "learning_id": "rule-16390",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16390,
+      "title": "#30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "963fdefc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:04:14.793Z"
+    },
+    "candidate_directive-30924-avoid-referencing-oversized-rhs-vectors-in-positionaljoinglobalstate-co": {
+      "item_id": "candidate_directive-30924-avoid-referencing-oversized-rhs-vectors-in-positionaljoinglobalstate-co",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XOB-30924-avoid-referencing-oversized-rhs-vectors-in-positionaljoinglobalstate-co.md",
+      "title": "#30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "572c18fb652923908dae422694e29deccbd70101e62bc3be765271012d08e953",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T07:04:24.252Z"
+    },
+    "candidate_directive-grpc-fail-rpcs-instead-of-panicking-on-invalid-channel-targets": {
+      "item_id": "candidate_directive-grpc-fail-rpcs-instead-of-panicking-on-invalid-channel-targets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VVK-grpc-fail-rpcs-instead-of-panicking-on-invalid-channel-targets.md",
+      "title": "grpc: fail RPCs instead of panicking on invalid channel targets",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42517c305d20635380cf91a50a767007c02abf2b495a399a9d64d1b238fbb014",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T07:04:21.922Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T06:46:37.352Z",
+  "last_updated": "2026-12-29T07:04:28.594Z",
   "total_records": 4966,
   "domains": {
     "A": {
@@ -10736,8 +10736,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "000024b3fce4d8c10bc874974d01d89b9fdf271c75bedea2b79ec94c91e0d028",
-      "created_at": "2026-12-29T06:29:34.505Z"
+      "content_hash": "ce452c1dc7d3d6269056676f1663c2b33e9926a0991b4dc43b18648bf18af4d0",
+      "created_at": "2026-12-29T07:04:28.594Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -10862,8 +10862,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "6ea5e0d7f2e80a405f3955ba26b2283c4147aab1311e1d4c49d7aec8949e720a",
-      "created_at": "2026-12-24T20:13:40.693Z"
+      "content_hash": "da5fc33a0bf75b31cae84c461322e3e6793af92b6635738f61f7d84040768ea1",
+      "created_at": "2026-12-29T07:04:16.547Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -12716,8 +12716,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "cdac83e93a692d497bccb9c91aba25388609c95dd9889b2591b893b00ecb55b9",
-      "created_at": "2026-12-27T05:20:43.671Z"
+      "content_hash": "eeb3d1ad84eca4fbac4326ae572d62c34eb6ba72ddc8c9f609b52842c7261d08",
+      "created_at": "2026-12-29T07:04:03.131Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12752,8 +12752,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "2b95527374c1b9d47ea01b25b96d90db0fd6b99b369abaa4c67578e881af9ef2",
-      "created_at": "2026-12-27T05:21:04.681Z"
+      "content_hash": "780c717f35dd85eb74d45b9cda6c3f980bdb708c801e85d7d8a0a07518b703b4",
+      "created_at": "2026-12-29T07:04:22.424Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -21139,8 +21139,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "bcd03fdb08dc80c18b0585bfa1f7e5806b695f7b0df80ba91101db41953fcf61",
-      "created_at": "2026-12-21T20:43:29.708Z"
+      "content_hash": "91047bda9d0aeb29e0e62f1086bba12bbf5a6ad92577b2662219408b0f593aec",
+      "created_at": "2026-12-29T07:04:24.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",

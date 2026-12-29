@@ -22523,3 +22523,5 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T06:29:23.479Z` | `open-policy-agent-gatekeeper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-FA393667` [Domain K] | Yes (`25531810...`) |
 | `CYCLE-20261229-EKN1` | `2026-12-29T06:46:14.269Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16387` | Yes (`db1de71d...`) |
 | `CYCLE-20261229-ETUX` | `2026-12-29T06:46:26.217Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16388` | Yes (`2315aff3...`) |
+| `CYCLE-20261229-1GJT` | `2026-12-29T07:04:02.057Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16389` | Yes (`26cedc33...`) |
+| `CYCLE-20261229-1QWD` | `2026-12-29T07:04:15.469Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16390` | Yes (`c3196802...`) |

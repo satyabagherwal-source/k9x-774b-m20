@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T06:29:27.123Z",
+  "updated_at": "2026-12-29T07:04:21.070Z",
   "stats": {
-    "total_discovered": 23856,
-    "approved_pending_harvest": 22695,
+    "total_discovered": 23858,
+    "approved_pending_harvest": 22697,
     "harvested_count": 0,
     "rejected_count": 1161,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22662,
+      "COMMUNITY_AND_EXPERT": 22664,
       "OFFICIAL_DOCUMENTATION": 698,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -516737,6 +516737,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
         "fileName": "redisearch-redisearch-learnings.md"
+      }
+    },
+    "SRC-DDB603C4DBA3": {
+      "id": "SRC-DDB603C4DBA3",
+      "url": "https://github.com/grpc/grpc/blob/master/doc/naming.md",
+      "title": "https://github.com/grpc/grpc/blob/master/doc/naming.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:04:20.733Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-82CB7609A113": {
+      "id": "SRC-82CB7609A113",
+      "url": "https://datatracker.ietf.org/doc/html/rfc3986",
+      "title": "https://datatracker.ietf.org/doc/html/rfc3986",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:04:21.070Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
       }
     }
   }

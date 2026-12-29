@@ -4,22 +4,22 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "0a7e8df5",
+  "source_version": "963fdefc",
   "license": "MIT",
-  "timestamp": "2026-12-24T20:13:40.188Z",
+  "timestamp": "2026-12-29T07:04:16.002Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `0a7e8df5`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T20:13:40.188Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `963fdefc`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T07:04:16.002Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `duckdb/duckdb` (Commit: `0a7e8df5`)
+- **Target Repository**: `duckdb/duckdb` (Commit: `963fdefc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:13:37.400Z  
+> **Harvest Timestamp**: 2026-12-29T07:04:12.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44388 stars
+- **Stars / Engagement**: 44596 stars
 
 ---
 
@@ -218,6 +218,8 @@ FINISH_BENCHMARK(ConcurrentCommits32Threads10ms)
 ```
 #include "duckdb/function/aggregate_function_input.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
+#include "duckdb/common/types/interval.hpp"
+#include "duckdb/function/aggregate_state_layout.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/sum_helpers.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -498,8 +500,7 @@ struct TimestampNSAverageOperation : public DiscreteAverageOperation {
 		}
 	}
 
-	template <class STATE, class OP>
-	static void RepeatedCombine(const STATE &source, STATE &target, Ag
+	te
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/corr.cpp`
@@ -883,6 +884,7 @@ struct ApproxTopKOperation {
 ```
 #include "duckdb/common/exception/binder_exception.hpp"
 #include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/common/types/interval.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/operator/add.hpp"
 #include "duckdb/common/types/bignum_decimal.hpp"
@@ -1132,14 +1134,14 @@ struct ApproxQuantileOperation {
 		D_ASSERT(source.h);
 		auto &allocator = aggr_input_data.allocator;
 		if (!target.h) {
-			target.h = allocator.Make<duckdb_tdigest::TDigest>(allocator, 100);
-		} else if (&target.h->g
+			target.h = allocator.Make<duckdb_tdigest::TDigest
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/lttb.cpp`
 ```
 #include "duckdb/common/exception/binder_exception.hpp"
 #include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_state_layout.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "duckdb/common/exception.hpp"
@@ -1400,13 +1402,13 @@ auto LTTBFinalize(Vector &vec, AggregateFinalizeInputData &data, Vector &result,
 			// n == 2: Keep only the first and the last point
 			sel[0] = 0;
 			sel[1] = v - 1;
-			ListVector::Append(result, points, sel, 2);
-			list_entries[rid] = list_en
+			ListVector::Append(r
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mad.cpp`
 ```
 #include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/common/types/interval.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "core_functions/aggregate/quantile_state.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -1664,8 +1666,7 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 				deviations.reserve(n);
 
 				if (included.AllValid()) {
-					for (const auto &frame : frames) {
-						for (auto i = fr
+					for (const au
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mode.cpp`
@@ -1954,11 +1955,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30799** (2026-12-24): **Fix release-build warnings for assertion-only values**
-  *Symptoms*: Release builds remove assertions, leaving assertion-only values unused. Add explicit unused-value annotations to resolve the 11 compiler warnings in the [optimized ARM64 release job](https://github.com/duckdb/duckdb/actions/runs/51549338346/job/159317981338), while preserving the existing operations and assertions.  Validation: built the DuckDB CLI on macOS ARM64 with Clang 23.1.3 in Release mode with `FORCE_ASSERT=OFF` and `FORCE_ASSERT=ON`. Both builds enable `FORCE_WARN_UNUSED=ON` and treat unused-variable and unused-private-field warnings as errors. Tests were not run. 
+- **Issue #30979** (2026-12-28): **CSV: count the bytes of every chunk in the query progress**
+  *Symptoms*: The progress of a CSV scan stays at 0% until the file is finished when the rows of a buffer do not fill a chunk, and is too low whenever a file has several buffers:  ```sql SET threads = 1; COPY (SELECT i, 'text ' || i AS s FROM range(500000) t(i)) TO 'progress.csv';  SELECT max(i), max(s) FROM read_csv('progress.csv', buffer_size = 20000); -- progress after each step: 0 0 0 0 0 0 0 0 0 100 ```  `FinalizeChunkProcess` only added the bytes of a chunk to the progress when the chunk was full. The last chunk of a buffer usually is not, so its bytes were never counted: about half a chunk per buffer with a large file, and everything with small buffers or long lines. The bytes are now added after every call to `Process`. 
 
-- **Issue #30794** (2026-12-24): **Preserve throwing input expressions when pruning disjoint joins**
-  *Symptoms*: Fix #30791  Disjoint join keys prove that no rows match, but a discarded input can still have a required projection or scan filter that raises an error. Check the expressions of each discarded child, including filters pushed into LogicalGet, before pruning the join. Harmless filters remain eligible for pruning.  The regression test covers a throwing EXCEPT key, a throwing pushed filter, and a safe filtered input.  A patched CLI on the reported revision bdceff3c1f matched the statistics-disabled reference for 26 queries and preserved pruning on the safe filtered control. The full suite has not been run on the fork branch. 
+- **Issue #30978** (2026-12-28): **CSV sniffer: show the line in the line size error when the scan starts behind the first buffer**
+  *Symptoms*: The line size error of the sniffer has no line and a wrong size when `skip` goes past the first buffer:  ```sql COPY (SELECT CASE i WHEN 12 THEN '1,234567890123' ELSE '1,2' END FROM range(14) t(i)) TO 'line_size.csv' (HEADER false, QUOTE '', DELIMITER '|');  FROM read_csv('line_size.csv', skip = 11, buffer_size = 40, max_line_size = 10); -- Maximum line size of 10 bytes exceeded. Actual Size:0 bytes. -- Possible Solution: Change the maximum length size, e.g., max_line_size=2 ```  With `skip = 9` it reports the line and `Actual Size:15 bytes`. The scanner stored the buffer it starts in as buffer 0, whatever its index was, so the line was not found. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,368 +1976,361 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39503885` (2026-12-24)
-**Commit Message**: Fix #28844: Allow concurrent reads of active log files on Windows in FileLogSink (#30385)
+### Incident Patch 1: `646d3491` (2026-12-28)
+**Commit Message**: Fix #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData (#30938)
 
-Fixes #28844 (rebased follow-up to #28853, which was closed by the stale
-bot).
+Fixes #30924
 
-### Problem
-When file-backed logging opens a log file
-(`FileLogSink::InitializeFileWriter`), `flags` is constructed without an
-explicit `FileLockType` (`NO_LOCK`), so `BufferedFileWriter` defaults
-the handle to `FileLockType::WRITE_LOCK` via `FileOpenFlags::MergeLock`.
+### Root Cause
+In `PositionalJoinGlobalState::CopyData`, when the RHS chunk scanned
+from `ColumnDataCollection` was larger than the current LHS chunk
+(`source_count > count` with `source_offset == 0`), the fast path called
+`output.data[col_offset + i].Reference(source.data[i])` directly.
 
-On Windows (`src/common/local_file_system.cpp`),
-`FileLockType::WRITE_LOCK` sets `share_mode = 0 | FILE_SHARE_DELETE`
-(omitting `FILE_SHARE_READ`). While file logging is active, querying
-`FROM duckdb_logs` (`read_csv_auto` on the active CSV log file) fails
-with an `IOException` sharing violation (`The process cannot access the
-file because it is being used by another process`).
+Since `321ded7e560` preserved dictionary vectors in
+`ColumnDataCollection`, `source.data[i]` can now be a
+`DICTIONARY_VECTOR` of size `source_count > count`. The subsequent
+`output.SetChildCardinality(count)` then fails with an
+`InternalException` because non-Flat/Constant vectors cannot be resized
+in place when their size differs from `count` (and for Flat/Constant
+vectors, sharing the reference also mutated the underlying `source`
+size).
 
-### Solution
-- Under `#ifdef _WIN32` in `FileLogSink::InitializeFileWriter`
-(`src/logging/log_sink.cpp`), set `flags |= FileLockType::READ_LOCK`
-(`FILE_SHARE_READ | FILE_SHARE_DELETE`, still blocking concurrent
-writers) while keeping `BufferedFileWriter` unchanged and preserving
-`WRITE_LOCK` on POSIX (`O_WRONLY` + `fcntl(F_WRLCK)`).
-- Re-enable the file-backed logging SQL t
+### Fix
+Narrow the fast path in `PositionalJoinGlobalState::CopyData`
+(`src/execution/operator/join/physical_positional_join.cpp`) to avoid
+sharing partially consumed RHS chunks or shared NULL constants:
+- `exhausted`: fill output columns with `NULL` constants via
+`ConstantVector::SetNull(output.data[col_offset + i], count_t(count))`
+so each output
 
-**File**: `src/logging/log_sink.cpp` (modified, +4/-0)
+**File**: `src/execution/operator/join/physical_positional_join.cpp` (modified, +7/-3)
 ```diff
-@@ -344,6 +344,10 @@ unique_ptr<BufferedFileWriter> FileLogSink::InitializeFileWriter(DatabaseInstanc
- 	} else {
- 		flags = FileFlags::FILE_FLAGS_DISABLE_LOGGING | FileFlags::FILE_FLAGS_WRITE | FileFlags::FILE_FLAGS_APPEND;
- 	}
-+#ifdef _WIN32
-+	// Let duckdb_logs read the file while it is written
-+	flags |= FileLockType::READ_LOCK;
-+#endif
- 
- 	return make_uniq<BufferedFileWriter>(fs, db.GetContext(), path, flags);
+@@ -69,7 +69,6 @@ void PositionalJoinGlobalState::InitializeScan() {
  }
+ 
+ idx_t PositionalJoinGlobalState::Refill() {
+-	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
+ 	if (source_offset >= source_count) {
+ 		if (!exhausted) {
+ 			source.Reset();
+@@ -96,8 +95,13 @@ idx_t PositionalJoinGlobalState::Refill() {
+ }
+ 
+ idx_t PositionalJoinGlobalState::CopyData(DataChunk &output, const idx_t count, const idx_t col_offset) {
+-	if (!source_offset && (source_count >= count || exhausted)) {
+-		//	Fast track: aligned and has enough data
++	if (exhausted) {
++		// Fast track: RHS exhausted, fill output with NULL constants
++		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
++			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
++		}
++	} else if (!source_offset && source_count == count) {
++		// Fast track: aligned and exact size match
+ 		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
+ 			output.data[col_offset + i].Reference(source.data[i]);
+ 		}
 ```
 
-**File**: `test/sql/logging/enable_logging_file_keeps_path.test` (modified, +0/-2)
+**File**: `test/sql/join/positional/positional_join_dictionary_rhs.test` (added, +103/-0)
 ```diff
-@@ -2,8 +2,6 @@
- # description: enable_logging keeps the path of file log storage after a failed switch, a late prepared call and an uppercase storage name
- # group: [logging]
- 
--require notwindows
--
- require skip_reload
- 
- load {TEMP_DIR}/enable_logging_file_keeps_path.db
-```
-
-**File**: `test/sql/logging/logging_call_functions.test` (modified, +0/-2)
-```diff
-@@ -107,8 +107,6 @@ logging_mode	[ENABLE_SELECTED]
- logging_sink	[memory]
- 
- 
--# Due to different file locking behaviour, this currently fails on windows
--require notwindows
- 
- #### 
- # Configuring a different log storage, using the config param to pass arbitrary (extensible!) options
-```
-
-**File**: `test/sql/logging/logging_csv.test` (modified, +10/-13)
-```diff
-@@ -4,9 +4,6 @@
- 
- require noforcestorage
- 
--# Due to different file locking behaviour, this currently fails on windows
--require notwindows
--
- # Enable FileSystem logging to single csv file  
- statement ok
- CALL enable_logging(['FileSystem'], storage='file', storage_config={'path': '{TEMP_DIR}/logging_csv_log.csv', 'normalize': false});
-@@ -33,14 +30,14 @@ message	VARCHAR	YES	NULL	NULL	NULL
- query III
- SELECT 
- 	scope, 
--	path: parse_duckdb_log_message('FileSystem', message)['path'],
-+	path: parse_filename(parse_duckdb_log_message('FileSystem', message)['path']),
- 	op: parse_duckdb_log_message('FileSystem', message)['op'],
- FROM "{TEMP_DIR}/logging_csv_log.csv"
--WHERE path = '{DATA_DIR}/csv/big_number.csv';
-+WHERE parse_filename(parse_duckdb_log_message('FileSystem', message)['path']) = 'big_number.csv';
- ----
--CONNECTION	{DATA_DIR}/csv/big_number.csv	OPEN
--CONNECTION	{DATA_DIR}/csv/big_number.csv	READ
--CONNECTION	{DATA_DIR}/csv/big_number.csv	CLOSE
-+CONNECTION	big_number.csv	OPEN
-+CONNECTION	big_number.csv	READ
-+CONNECTION	big_number.csv	CLOSE
- 
- statement ok
- CALL disable_logging()
-@@ -66,14 +63,14 @@ FROM "{DATA_DIR}/csv/big_number.csv"
- query III
- SELECT 
- 	context_id is not null, 
--	path: parse_duckdb_log_message('FileSystem', message)['path'],
-+	path: parse_filename(parse_duckdb_log_message('FileSystem', message)['path']),
- 	op: parse_duckdb_log_message('FileSystem', message)['op'],
- FROM "{TEMP_DIR}/logging_csv_logs_normalized/duckdb_log_entries.csv"
--WHERE path = '{DATA_DIR}/csv/big_number.csv';
-+WHERE parse_filename(parse_duckdb_log_message('FileSystem', message)['path']) = 'big_number.csv';
- ----
--1	{DATA_DIR}/csv/big_number.csv	OPEN
--1	{DATA_DIR}/csv/big_number.csv	READ
--1	{DATA_DIR}/csv/big_number.csv	CLOSE
-+1	big_number.csv	OPEN
-+1	big_number.csv	READ
-+1	big_number.csv	CLOSE
- 
- # Contexts are now in a separate csv file
- # TODO: is this correct?
-```
-
-**File**: `test/sql/logging/logging_denormalized_directory.test` (modified, +0/-3)
-```diff
-@@ -4,9 +4,6 @@
- 
- require noforcestorage
- 
--# Match the existing CSV logging tests' file-locking restriction.
--require notwindows
--
- statement ok
- CALL enable_logging('QueryLog', storage='file', storage_path='{TEMP_DIR}/denormalized_directory/', storage_normalize=false);
- 
-```
-
-**File**: `test/sql/logging/logging_file_bind_replace.test` (modified, +0/-3)
-```diff
-@@ -4,9 +4,6 @@
- 
- require noforcestorage
- 
--# Due to different file locking behaviour, this currently fails on windows
--require notwindows
--
- # Enable FileSystem logging to single csv file (note that normalize is implicit here)  
- statement ok
- CALL enable_logging(['QueryLog'], storage_path='{TEST_DIR}/logging_file_bind_replace_log.csv');
-```
-
-**File**: `test/sql/logging/logging_file_persistence.test` (modified, +0/-3)
-```diff
-@@ -2,9 +2,6 @@
- # description: Test file backed log storage persistence
- # group: [logging]
- 
--# Due to different file locking behaviour, this currently fails on windows
--require notwindows
--
- # load the DB from disk
- load {TEMP_DIR}/logging_file_persistence.test
- 
-```
-
-**File**: `test/sql/logging/logging_file_truncate_rewrite.test` (modified, +0/-3)
-```diff
-@@ -4,9 +4,6 @@
- 
- require noforcestorage
- 
--# Due to different file locking behaviour, this currently fails on windows
--require notwindows
--
- statement ok
- CALL enable_logging(['FileSystem'], storage='file', storage_config={'path': '{TEMP_DIR}/logging_truncate_rewrite.csv', 'normalize': false});
- 
-```
-
----
-
-### Incident Patch 2: `52cc769f` (2026-12-24)
-**Commit Message**: Add regression tests for fsum/favg with infinite inputs (#29539)
-
-Follow-up to #28346 (#27696)
-
-The bug was already fixed by #28346, but its tests only check infinite
-inputs in the ungrouped case. This PR adds `test_kahan_infinity.test`,
-which checks that `fsum`, `favg`, `kahan_sum` and `sumkahan` return
-`±inf` instead of NaN for grouped and parallel aggregation, a moving
-window frame (segment tree), and directly combined exported states, plus
-a few edge cases (`-inf`, `inf + inf`, NULLs).
-
-All queries return NaN with the #28346 changes reverted and pass on
-current main.
-
-**File**: `test/sql/aggregate/aggregates/test_kahan_infinity.test` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+# name: test/sql/aggregate/aggregates/test_kahan_infinity.test
-+# description: fsum/favg return +-inf instead of NaN for infinite inputs, including combined states
-+# group: [aggregates]
+@@ -0,0 +1,103 @@
++# name: test/sql/join/positional/positional_join_dictionary_rhs.test
++# description: Issue #30924 - POSITIONAL JOIN with non-flat RHS vectors when RHS chunk is larger than LHS chunk
++# group: [positional]
 +
-+# a single infinite value, all aliases
++statement ok
++SET debug_verify_vector = 'DICTIONARY_EXPRESSION';
++
++statement ok
++CREATE TABLE a AS SELECT i AS k FROM range(10) t(i);
++
++statement ok
++CREATE TABLE b AS SELECT i AS k, i AS x, {'a': i, 'b': 's' || i} AS st, [i, i + 1] AS lst, [i, i + 1]::INT[2] AS arr FROM range(10) t(i);
++
++# Exact repro from #30924: LHS shorter than RHS with dictionary RHS vectors
++query II
++SELECT sum(t9.x), sum(t10.x)
++FROM range(3) t9(x)
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) t10;
++----
++3	45
++
++# Multiple LHS chunks slicing sequentially from a single RHS dictionary chunk + GetData tail
++query II
++SELECT sum(l.x), sum(r.x)
++FROM (
++    SELECT i AS x FROM range(3) t(i)
++    UNION ALL
++    SELECT i + 3 AS x FROM range(3) t(i)
++) l
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
++----
++15	45
++
++# LHS longer than RHS (triggers exhaustion and NULL constant padding)
 +query IIII
-+SELECT fsum(v), favg(v), kahan_sum(v), sumkahan(v) FROM (VALUES ('-inf'::DOUBLE)) t(v);
++SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
++FROM range(15) l(x)
++POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
 +----
-+-inf	-inf	-inf	-inf
++15	105	10	45
 +
-+# infinities of the same sign do not cancel
-+query II
-+SELECT fsum(v), favg(v) FROM (VALUES ('inf'::DOUBLE), ('inf'::DOUBLE)) t(v);
++# Nested types and strings on RHS with shorter LHS
++query IIIII
++SELECT sum(l.x), sum(r.x), count(r.st), count(r.lst), count(r.arr)
++FROM range(3) l(x)
++POSITIONAL JOIN (SELECT b.x, b.st, b.lst, b.arr FROM a JOIN b ON a.k = b.k) r;
 +----
-+inf	inf
++3	45	10	10	10
 +
-+# NULLs are skipped, an infinite value stays infinite
-+query II
-+SELECT fsum(v), favg(v) FROM (VALUES (NULL::DOUBLE), ('-inf'::DOUBLE), (NULL)) t(v);
-+----
-+-inf	-inf
-+
-+# grouped aggregation: an infinite value in one group does not affect the others
-+query III
-+SELECT g, fsum(v), favg(v) FROM (
-+	VALUES (1, 'inf'::DOUBLE), (1, -5.0), (2, '-inf'::DOUBLE), (2, NULL), (2, '-inf'::DOUBLE), (3, 1.0), (3, 2.0)
-+) t(g, v)
-+GROUP BY g ORDER BY g;
-+----
-+1	inf	inf
-+2	-inf	-inf
-+3	3.0	1.5
-+
-+# combining states: window segment tree, only the frames that contain the infinity are infinite
-+query III
-+SELECT i, fsum(v) OVER w, favg(v) OVER w FROM (
-+	SELECT i, CASE WHEN i = 500 THEN '-inf'::DOUBLE ELSE 1.0 END AS v FROM range(1000) r(i)
-+) WINDOW w AS (ORDER BY i ROWS BETWEEN 99 PRECEDING AND CURRENT ROW)
-+QUALIFY i IN (499, 500, 550, 600)
-+ORDER BY i;
-+----
-+499	100.0	1.0
-+500	-inf	-inf
-+550	-inf	-inf
-+600	100.0	1.0
-+
-+# combining states: parallel aggregation over many row groups
++# Multi-chunk inputs exceeding STANDARD_VECTOR_SIZE
 +statement ok
-+SET threads=4;
++CREATE TABLE big_a AS SELECT i AS k FROM range(5000) t(i);
 +
 +statement ok
-+CREATE TABLE big AS
-+SELECT i, i % 3 AS g, CASE WHEN i = 299997 THEN '-inf'::DOUBLE WHEN i = 1 THEN 'inf'::DOUBLE ELSE 1.0 END AS v
-+FROM range(300000) r(i);
++CREATE TABLE big_b AS SELECT i AS k, i AS x FROM range(5000) t(i);
 +
-+# exclude the +inf group
-+query II
-+SELECT fsum(v), favg(v) FROM big WHERE g <> 1;
++query IIII
++SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
++FROM range(2050) l(x)
++POSITIONAL JOIN (SELECT big_b.x FROM big_a JOIN big_b ON big_a.k = big_b.k) r;
 +----
-+-inf	-inf
++2050	2100225	5000	12497500
++
++# Multi-chunk LHS exhausting RHS: verify exact row pairings including NULL and non-inlined strings (>12 bytes)
++query IT
++SELECT l.i, r.s
++FROM range(5000) l(i)
++POSITIONAL JOIN (
++    SELECT CASE WHEN i <> 3 THEN 'a string of row ' || i END AS s
++    FROM range(10) t(i)
++    WHERE i >= 0
++) r
++WHERE l.i IN (0, 3, 9, 10, 4999)
++ORDER BY l.i;
++----
++0	a string of row 0
++3	NULL
++9	a string of row 9
++10	NULL
++4999	NULL
++
++# Concurrent left-side UNION ALL with selective filters under an aggregate (multiple RHS refills)
++statement ok
++SET threads = 4;
++
++# With small vector sizes, caching merges filtered rows into full chunks, which still share the RHS chunk
++statement ok
++SET enable_caching_operators = false;
 +
 +query III
-+SELECT g, fsum(v), favg(v) FROM big GROUP BY g ORDER BY g;
++SELECT count(*) AS groups, min(c) AS smallest, max(c) AS largest
++FROM (
++    SELECT r.g, count(*) AS c
++    FROM (
++        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
++        UNION ALL
++        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
++    ) l
++    POSITIONAL JOIN (SELECT g FROM range(10) a(g), range(4096) b(j)) r
++    GROUP BY r.g
++);
 +----
-+0	-inf	-inf
-+1	inf	inf
-+2	100000.0	1.0
-+
-+# combining exported fsum/favg states: infinity combined with finite/infinite values
-+query II
-+SELECT
-+	finalize(combine(
-+		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
-+		(SELECT fsum(v) EXPORT_STATE FROM (VALUES (1.0::DOUBLE)) t(v))
-+	)),
-+	finalize(combine(
-+		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
-+		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v))
-+	));
-+----
-+inf	inf
-+
-+# combining exported states with opposite infinities produces NaN
-+query II
-+SELECT
-+	isnan(finalize(combine(
-+		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
-+		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('-inf'::DOUBLE)) t(v))
-+	))),
-+	isnan(finalize(combine(
-+		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
-+		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('-inf'::DOUBLE)) t(v))
-+	)));
-+----
-+true	true
++10	4096	4096
 ```
 
 ---
 
-### Incident Patch 3: `fcc7b905` (2026-12-24)
-**Commit Message**: Fix column names in duckdb_table_sample for tables with generated columns (#30782)
+### Incident Patch 2: `09a9484e` (2026-12-28)
+**Commit Message**: Preserve explicit offsets when casting date-prefixed strings to TIMETZ (#30831)
 
-Fixes #30749
+Fixes #30817.
 
-`duckdb_table_sample()` took column types from the physical columns but
-looked up column names by logical index, so names and types were
-misaligned from the generated column onwards.
+The date-prefixed fallback already applies the timestamp's offset, then
+returns a UTC clock with `has_offset` unset. The ICU cast interprets
+that clock in the session time zone a second time. For example, under
+`Asia/Singapore`, `'2024-01-02 07:59:59+08'::TIMETZ` currently gives
+`23:59:59+08` instead of the same instant (`23:59:59+00`).
 
-Changes:
-- Merge the two loops into one over `GetColumns().Physical()`, taking
-both the name and type of each physical column.
-- Add a regression test that checks the output schema with `DESCRIBE`;
-the second column was `g VARCHAR` before the fix and is `b VARCHAR` now.
+This retains the offset flag from timestamp parsing, including explicit
+`Z` and `UTC`, while leaving ordinary time-only and offsetless inputs
+unchanged. The fallback still rejects unsupported named time zones.
 
-I wrote this change and the regression test. AI tools gave suggestions
-and feedback, and helped revise this description. I reviewed every line
-and understand the change.
+I replayed 56,731 USGS earthquake event timestamps as ISO `Z`,
+numeric-offset and explicit `UTC` strings in four non-UTC sessions. All
+680,772 previously incorrect instants matched the independent UTC-time
+oracle after the change, and the time-only and offsetless controls
+produced identical output streams. The new SQL regression passed all
+three query blocks (stock: one). I also replayed 218 existing time-cast
+SQLLogicTest blocks with the pinned main time/date/timestamp C++
+translation units linked into the released 2.0.1 SQL engine; all
+expected 
 
-**File**: `src/function/table/system/pragma_table_sample.cpp` (modified, +3/-8)
+**File**: `extension/icu/icu-strtime.cpp` (modified, +2/-0)
 ```diff
-@@ -48,14 +48,9 @@ static unique_ptr<FunctionData> DuckDBTableSampleBind(ClientContext &context, Ta
- 		throw NotImplementedException("Invalid Catalog type passed to table_sample()");
+@@ -1457,6 +1457,8 @@ bool ParseTimeTzText(std::string_view text, int64_t &micros, int32_t &offset, bo
+ 		if (!IsFinite(instant)) {
+ 			return false;
+ 		}
++		// Timestamp parsing already applied an explicit offset, including a named UTC suffix.
++		has_offset = timestamp.has_offset || !timestamp.tz_name.empty();
+ 		micros = Timestamp::GetTime(instant).micros;
+ 		return true;
  	}
- 	auto &table_entry = entry.Cast<TableCatalogEntry>();
--	auto types = table_entry.GetTypes();
--	for (auto &type : types) {
--		return_types.push_back(type);
--	}
--	for (idx_t i = 0; i < types.size(); i++) {
--		auto logical_index = LogicalIndex(i);
--		auto &col = table_entry.GetColumn(logical_index);
--		names.push_back(col.GetName());
-+	for (auto &col : table_entry.GetColumns().Physical()) {
-+		return_types.push_back(col.Type());
-+		names.push_back(col.Name());
- 	}
- 
- 	Binder::RegisterEntryRead(input.binder, context, entry);
 ```
 
-**File**: `test/sql/sample/table_samples/test_table_sample_generated_columns.test` (added, +12/-0)
+**File**: `test/sql/types/time/test_time_tz_icu.test` (modified, +35/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+# name: test/sql/sample/table_samples/test_table_sample_generated_columns.test
-+# description: duckdb_table_sample returns physical column names and types when a generated column is present
-+# group: [table_samples]
+@@ -96,3 +96,38 @@ query I
+ SELECT TRY_CAST(TIMESTAMPTZ 'infinity' AS TIMETZ);
+ ----
+ NULL
++
++# A date-prefixed explicit UTC offset is already applied by the timestamp parser.
++# The session offset must not be applied again (issue #30817).
++statement ok
++SET TimeZone='Asia/Singapore';
++
++query III
++SELECT '2024-01-02 07:59:59+08'::TIMETZ,
++       '2024-01-02T07:59:59Z'::TIMETZ,
++       '2024-01-02 07:59:59 UTC'::TIMETZ;
++----
++23:59:59+00	07:59:59+00	07:59:59+00
++
++query III
++SELECT '2024-01-02 07:59:59'::TIMETZ,
++       '2024-01-02'::TIMETZ,
++       '07:59:59+08'::TIMETZ;
++----
++07:59:59+08	00:00:00+08	07:59:59+08
++
++# Epoch is a fixed instant at midnight UTC.
++query I
++SELECT 'epoch'::TIMETZ;
++----
++00:00:00+00
 +
 +statement ok
-+CREATE TABLE t(a INTEGER, g INTEGER GENERATED ALWAYS AS (a + 1), b VARCHAR);
++SET TimeZone='America/Phoenix';
 +
-+query TT
-+SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM duckdb_table_sample('t'));
++query III
++SELECT '2024-01-02 23:30:00.123456-05:30'::TIMETZ,
++       '2024-01-02 00:00:00+00'::TIMETZ,
++       TRY_CAST('2024-01-02 07:59:59 GMT' AS TIMETZ);
 +----
-+a	INTEGER
-+b	VARCHAR
++05:00:00.123456+00	00:00:00+00	NULL
+```
+
+---
+
+### Incident Patch 3: `bcb828db` (2026-12-28)
+**Commit Message**: Fix an ADBC driver crash on EXECUTE and RETURNING results with a nested first column (#30769)
+
+The ADBC driver read a changed-rows count out of the first materialized
+batch of any
+non-streaming result, before checking what kind of result it was. That
+conflated two
+failure cases:
+
+- a STRUCT (or other nested) first column has no data buffer, so the
+read dereferenced a
+  null/absent buffer and crashed;
+- a first column narrower than 8 bytes (e.g. INTEGER) was read as a
+BIGINT, past the end
+  of its buffer.
+
+Both only occur on the materialized path — EXECUTE of a prepared
+statement, or DML with
+RETURNING — since a plain SELECT streams and never goes through the
+count read.
+
+The fix is to read the count only when the result type is actually
+changed-rows: such a
+result always consists of a single BIGINT column, so the read is then
+well-defined. Adds
+an ADBC test covering EXECUTE with a struct column, DELETE ... RETURNING
+with a struct
+column, and EXECUTE of a plain integer SELECT.
+
+**File**: `src/common/adbc/adbc.cpp` (modified, +4/-3)
+```diff
+@@ -572,9 +572,6 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
+ 					out.schema.Reset();
+ 					code = duckdb_v2_arrow_result_get_schema(result, &out.schema.schema, api_error.Out());
+ 				}
+-				if (!out.materialized.empty()) {
+-					rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
+-				}
+ 			} else {
+ 				code = duckdb_v2_arrow_result_drain(result, &rows_changed, api_error.Out());
+ 			}
+@@ -584,6 +581,10 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
+ 			}
+ 			if (code == DUCKDB_V2_ERROR_NONE) {
+ 				if (result_type == DUCKDB_V2_RESULT_TYPE_CHANGED_ROWS) {
++					// Only a changed-rows result carries a count, as its single BIGINT column
++					if (!out.materialized.empty()) {
++						rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
++					}
+ 					rows_affected = static_cast<int64_t>(rows_changed);
+ 				}
+ 				duckdb_v2_arrow_result_destroy(&result);
+```
+
+**File**: `test/api/adbc/test_adbc.cpp` (modified, +34/-0)
+```diff
+@@ -381,6 +381,40 @@ TEST_CASE("ADBC - Select 42", "[adbc]") {
+ 	REQUIRE(db.QueryAndCheck("SELECT 42"));
+ }
+ 
++TEST_CASE("ADBC - EXECUTE and RETURNING results with a nested first column", "[adbc]") {
++	if (!duckdb_lib) {
++		return;
++	}
++	ADBCTestDatabase db;
++
++	// EXECUTE of a prepared statement hands out a materialized result; its struct first column
++	// must not be read as a changed-rows count
++	db.QueryArrow("PREPARE v1 AS SELECT {'b': 42} AS a");
++	auto &executed = db.QueryArrow("EXECUTE v1");
++	REQUIRE(executed.private_data);
++	auto res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(executed)));
++	// The scan took the stream over
++	executed.release = nullptr;
++	REQUIRE(!res->HasError());
++	REQUIRE(res->RowCount() == 1);
++	REQUIRE(res->Collection().GetValue(0, 0).ToString() == "{'b': 42}");
++
++	// DML with RETURNING takes the same materialized path
++	db.QueryArrow("CREATE TABLE structs AS SELECT {'b': i} AS a FROM range(3) t(i)");
++	auto &returned = db.QueryArrow("DELETE FROM structs RETURNING a");
++	REQUIRE(returned.private_data);
++	res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(returned)));
++	returned.release = nullptr;
++	REQUIRE(!res->HasError());
++	REQUIRE(res->RowCount() == 3);
++	for (idx_t i = 0; i < 3; i++) {
++		REQUIRE(res->Collection().GetValue(0, i).ToString() == StringUtil::Format("{'b': %lld}", i));
++	}
++
++	// a first column narrower than the BIGINT a changed-rows count is must not be read past its buffer
++	REQUIRE(db.QueryAndCheck("PREPARE v1 AS SELECT 42; EXECUTE v1"));
++}
++
+ TEST_CASE("ADBC - non-empty query without actual statements", "[adbc]") {
+ 	if (!duckdb_lib) {
+ 		return;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30799** (2026-12-24): Fix release-build warnings for assertion-only values (@smvv)
-- **PR #30794** (closed): Preserve throwing input expressions when pruning disjoint joins (@kevintruong)
-- **PR #30783** (2026-12-24): Remove dead code (@dentiny)
-- **PR #30782** (2026-12-24): Fix column names in duckdb_table_sample for tables with generated columns (@cloris-lin)
-- **PR #30777** (2026-12-24): Fix #30709: mark register_external_resource_type as volatile (@devansh1109)
-- **PR #30766** (2026-12-24): Accumulate string bounds of constant lists in one pass (@DinosL)
+- **PR #30979** (closed): CSV: count the bytes of every chunk in the query progress (@pdet)
+- **PR #30978** (closed): CSV sniffer: show the line in the line size error when the scan starts behind the first buffer (@pdet)
+- **PR #30977** (closed): CSV: use the size of the buffer for the byte position of late cast errors (@pdet)
+- **PR #30976** (closed): CSV: only show the value in the cast error of a value that spans two buffers (@pdet)
+- **PR #30975** (closed): CSV: count lines that hold no row in the line number of late cast errors (@pdet)
+- **PR #30974** (closed): CSV sniffer: do not remove values from the sample when a DECIMAL with a comma does not cast (@pdet)
 
 ---
 
@@ -2356,34 +2350,39 @@ and understand the change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #28844: Allow concurrent reads of active log files on Windows in FileLogSink
+## X. #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co
 
 **RULE**:
-When implementing operations in `src/logging/log_sink.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/execution/operator/join/physical_positional_join.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39503885`: #28844: Allow concurrent reads of active log files on Windows in FileLogSink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `646d3491`: #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/logging/log_sink.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/join/physical_positional_join.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#ifdef _WIN32
-	// Let duckdb_logs read the file while it is written
-	flags |= FileLockType::READ_LOCK;
-#endif
+	if (exhausted) {
+		// Fast track: RHS exhausted, fill output with NULL constants
+		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
+			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
+		}
+	} else if (!source_offset && source_count == count) {
+		// Fast track: aligned and exact size match
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
+	if (!source_offset && (source_count >= count || exhausted)) {
+		//	Fast track: aligned and has enough data
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39503885` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `646d3491` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
