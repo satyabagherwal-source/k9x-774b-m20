@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T23:18:43.147Z",
+  "last_updated": "2026-12-30T23:33:35.867Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -23228,8 +23228,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "0c56497d0b525994f73303f926ace2cedbd89a754d61f1e91cfcf6c746613307",
-      "created_at": "2026-12-26T00:50:28.676Z"
+      "content_hash": "c4598d126a72ef568d5d1cb094ba4e8b7aa6d095ba560d6054da4720f5958468",
+      "created_at": "2026-12-30T23:33:20.842Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -23237,8 +23237,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "5f1a50c5c69959693ad19bb525316f700a5732cd3e746cf9587e7afdac223e0a",
-      "created_at": "2026-12-26T00:50:49.948Z"
+      "content_hash": "8659c5ebc77c8422758941a8b322f897e8e71930afc49591defaaf60e25e22ab",
+      "created_at": "2026-12-30T23:33:31.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -24071,8 +24071,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-research-knowledge-intelligence-sensenova.md",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "content_hash": "f1cb9bed67512db1196eab32dbbc0c7abfcc178e6942a75d42446eee1ffe46d4",
-      "created_at": "2026-12-22T19:24:01.568Z"
+      "content_hash": "c28c8da061f23aa39378a095215ad345eae5a2be9314c1af4dc07684048b7e51",
+      "created_at": "2026-12-30T23:33:18.995Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -24131,8 +24131,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-learnings-research-knowledge-intelligence.md",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
-      "content_hash": "520e90d3cf002aaaa394b1056bca3b0b37ceb02a9f091feecd5e5128499e8cd2",
-      "created_at": "2026-12-22T19:24:20.673Z"
+      "content_hash": "8d7bd97558158fe60bb2a66183542aeabb5a5a9c6d32185926db5fb11adfb87a",
+      "created_at": "2026-12-30T23:33:33.433Z"
     },
     "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant",
@@ -30053,8 +30053,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d65e6f81461a6453f73a465724a356a2264dd3fd9a8b793255c73ad09ac2c3d1",
-      "created_at": "2026-12-30T19:05:25.757Z"
+      "content_hash": "80ed9ea82f59ba7859dc3083f84614b97f15147c8c4c981bbef8bc70ad3f0de7",
+      "created_at": "2026-12-30T23:33:35.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

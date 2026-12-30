@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T23:18:39.034Z",
+  "updated_at": "2026-12-30T23:33:30.672Z",
   "stats": {
-    "total_discovered": 24884,
-    "approved_pending_harvest": 23678,
+    "total_discovered": 24885,
+    "approved_pending_harvest": 23679,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23646,
+      "COMMUNITY_AND_EXPERT": 23647,
       "OFFICIAL_DOCUMENTATION": 715,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -539041,6 +539041,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
         "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-7ECD002979DF": {
+      "id": "SRC-7ECD002979DF",
+      "url": "https://github.com/ClementTsang/bottom/pull/2415",
+      "title": "https://github.com/ClementTsang/bottom/pull/2415",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:33:30.672Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
+        "fileName": "clementtsang-bottom-learnings.md"
       }
     }
   }

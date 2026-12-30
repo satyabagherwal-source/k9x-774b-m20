@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-ZITW",
-    "timestamp": "2026-12-28T19:50:40.916Z",
-    "repository": "smallstep/cli",
-    "learningId": "learn-github-smallstep-cli",
-    "contentHash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-F9BD",
-    "timestamp": "2026-12-28T20:02:55.081Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-FGGO",
     "timestamp": "2026-12-28T20:03:04.344Z",
     "repository": "meshery/meshery",
@@ -7490,6 +7460,36 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TIWJ",
+    "timestamp": "2026-12-30T23:33:18.451Z",
+    "repository": "sensenova/SenseNova-Loop-9B-Preview",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+    "contentHash": "204c2cff38dce0ad1afa571a617f30bd406ac8d2fe53d325393d8aefa2b3798c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TJZQ",
+    "timestamp": "2026-12-30T23:33:19.862Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "cf80d79e028382f2f2f7f9b28f0087b50eae559498c2be8f36e5e9bd7851fefb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T23:18:28.029Z",
+  "last_updated": "2026-12-30T23:33:19.881Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
-      "verified_at": "2026-12-26T00:50:27.756Z",
+      "content_hash": "cf80d79e028382f2f2f7f9b28f0087b50eae559498c2be8f36e5e9bd7851fefb",
+      "verified_at": "2026-12-30T23:33:19.880Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T00:50:27.756Z"
+      "last_updated": "2026-12-30T23:33:19.880Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -17676,14 +17676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "4cb82735ab47e3809584a7b0b142adb9fd2b412177f4e0c1b837e2c18865b4b6",
-      "verified_at": "2026-12-22T19:24:01.004Z",
+      "content_hash": "204c2cff38dce0ad1afa571a617f30bd406ac8d2fe53d325393d8aefa2b3798c",
+      "verified_at": "2026-12-30T23:33:18.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:24:01.004Z"
+      "last_updated": "2026-12-30T23:33:18.469Z"
     },
     "pyannote/speaker-diarization-3.1": {
       "repository": "pyannote/speaker-diarization-3.1",

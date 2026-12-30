@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T23:18:28.025Z",
-  "total_cycles_completed": 21530,
-  "total_learnings_persisted": 21530,
-  "total_rules_promoted": 18061,
+  "last_updated": "2026-12-30T23:33:19.877Z",
+  "total_cycles_completed": 21532,
+  "total_learnings_persisted": 21532,
+  "total_rules_promoted": 18062,
   "history": [
-    {
-      "timestamp": "2026-12-30T04:55:22.442Z",
-      "repository": "chocoford/ExcalidrawZ",
-      "learningId": "learn-github-chocoford-excalidrawz",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T04:55:24.711Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T04:55:30.179Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T23:18:28.025Z",
       "repository": "authelia/authelia",
       "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T23:33:18.465Z",
+      "repository": "sensenova/SenseNova-Loop-9B-Preview",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T23:33:19.877Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

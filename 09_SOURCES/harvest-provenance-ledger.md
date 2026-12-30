@@ -22998,3 +22998,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6c5488a5` | Multi-dimensional audit evidence | 2026-12-30T23:04:17.043Z |
 | `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-30T23:18:14.112Z |
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `ffc8a5ca` | Multi-dimensional audit evidence | 2026-12-30T23:18:28.018Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-30T23:33:18.457Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `b13defe7` | Multi-dimensional audit evidence | 2026-12-30T23:33:19.869Z |

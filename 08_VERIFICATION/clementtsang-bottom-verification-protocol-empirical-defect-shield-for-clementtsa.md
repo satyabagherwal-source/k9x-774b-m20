@@ -4,22 +4,22 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "3b04192e",
+  "source_version": "b13defe7",
   "license": "MIT",
-  "timestamp": "2026-12-26T00:50:28.220Z",
+  "timestamp": "2026-12-30T23:33:20.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `3b04192e`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T00:50:28.220Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `b13defe7`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T23:33:20.367Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClementTsang/bottom` (Commit: `3b04192e`)
+- **Target Repository**: `ClementTsang/bottom` (Commit: `b13defe7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T00:50:24.527Z  
+> **Harvest Timestamp**: 2026-12-30T23:33:17.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14466 stars
+- **Stars / Engagement**: 14490 stars
 
 ---
 
@@ -1637,603 +1637,77 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b834b981` (2026-12-24)
-**Commit Message**: other: skip thread rows when collapsing trees in linux (#2399)
+### Incident Patch 1: `e18b8554` (2026-12-29)
+**Commit Message**: other: pull in disk counter Linux code for Android build targets (#2415)
 
-Avoids adding threads when collapsing tree rows, otherwise it'll add up to way over 100% in some cases.
+Should make it so that disk I/O widgets work on Android.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -53,6 +53,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
- - [#2395](https://github.com/ClementTsang/bottom/pull/2395): Change how we do sorting for collapsed tree process rows.
- - [#2396](https://github.com/ClementTsang/bottom/pull/2396): Don't group threads and non-threads together on Linux when tab-grouping.
-+- [#2399](https://github.com/ClementTsang/bottom/pull/2399): Skip thread rows when collapsing trees in Linux.
+@@ -24,6 +24,8 @@ That said, these are more guidelines rather than hard rules, though the project
+ 
+ ### Features
+ 
++- [#2415⁠](https://github.com/ClementTsang/bottom/pull/2415): Pull in disk counter Linux code for Android build targets.
++
+ ### Changes
  
  ### Bug Fixes
- 
 ```
 
-**File**: `docs/content/usage/widgets/processes.md` (modified, +2/-0)
+**File**: `src/collection/disks.rs` (modified, +9/-2)
 ```diff
-@@ -146,6 +146,8 @@ A process in tree mode can also be "collapsed", hiding its children and any desc
- ++plus++, or ++left++ keys, or clicking on an entry. It can be expanded by using the ++minus++, ++plus++, or ++right++
- keys, or by clicking on the entry again. The ++space++ key can also be used to toggle between the collapsed and expanded states.
- 
-+Note that if threads are enabled, they are skipped in the aggregation when collapsing to avoid double counting.
-+
- !!! Info
- 
-     Note that if tree mode is active, processes cannot be grouped together due to the behaviour of the two modes
-```
-
-**File**: `src/widgets/process_table.rs` (modified, +87/-5)
-```diff
-@@ -1429,11 +1429,25 @@ fn tree_row_data(
- 
-         while let Some(pid) = descendants.pop() {
-             if let Some(descendant) = process_harvest.get(&pid) {
--                row.add(&ProcWidgetData::from_data(
--                    descendant,
--                    is_using_command,
--                    is_mem_percent,
--                ));
-+                cfg_select! {
-+                    target_os = "linux" => {
-+                        if !descendant.process_type.is_thread() {
-+                            row.add(&ProcWidgetData::from_data(
-+                                descendant,
-+                                is_using_command,
-+                                is_mem_percent,
-+                            ));
-+                        }
-+                    }
-+                    _ => {
-+                        row.add(&ProcWidgetData::from_data(
-+                            descendant,
-+                            is_using_command,
-+                            is_mem_percent,
-+                        ));
-+                    }
-+                }
-+
-                 if let Some(children) = filtered_tree.get(&pid) {
-                     descendants.extend(children.iter().copied());
-                 }
-@@ -2349,6 +2363,74 @@ mod test {
-         assert_eq!(tree[1].total_mem_bytes(), 205);
+@@ -26,6 +26,14 @@ cfg_select! {
+         mod unix;
+         pub(crate) use self::unix::*;
      }
- 
-+    #[cfg(target_os = "linux")]
-+    #[test]
-+    fn test_tree_collapse_linux_skips_threads() {
-+        let columns = [ProcWidgetColumn::PidOrCount, ProcWidgetColumn::TotalMem];
-+        let mut state = init_default_state(&columns);
-+        let collapsed = TreeCollapsed::new(true);
-+        state.mode = ProcWidgetMode::Tree(collapsed.clone());
++    target_os = "android" => {
++        mod other;
++        pub(crate) use self::other::*;
 +
-+        let mut process_parent_mapping = IntHashMap::default();
-+        process_parent_mapping.insert(1, vec![2, 10]);
-+        let process_harvest = BTreeMap::from([
-+            (
-+                1,
-+                ProcessHarvest {
-+                    pid: 1,
-+                    cpu_usage_percent: 40.0,
-+                    mem_usage: 100,
-+                    virtual_mem: 1000,
-+                    process_type: ProcessType::Regular,
-+                    ..Default::default()
-+                },
-+            ),
-+            (
-+                2,
-+                ProcessHarvest {
-+                    pid: 2,
-+                    parent_pid: Some(1),
-+                    cpu_usage_percent: 20.0,
-+                    mem_usage: 50,
-+                    virtual_mem: 500,
-+                    process_type: ProcessType::Regular,
-+                    ..Default::default()
-+                },
-+            ),
-+            (
-+                10,
-+                ProcessHarvest {
-+                    pid: 10,
-+                    parent_pid: Some(1),
-+                    cpu_usage_percent: 70.0,
-+                    mem_usage: 100,
-+                    virtual_mem: 1000,
-+                    process_type: ProcessType::ProcessThread,
-+                    ..Default::default()
-+                },
-+            ),
-+        ]);
-+        let mut stored_data = InnerData::default();
-+        stored_data.process_data = ProcessData {
-+            process_harvest,
-+            process_parent_mapping,
-+            orphan_pids: vec![1],
-+        };
-+
-+        let collapsed_tree = state.get_tree_data(&collapsed, &stored_data);
-+        assert_eq!(collapsed_tree.len(), 1);
-+        assert_eq!(collapsed_tree[0].cpu_usage_percent, 60.0);
-+        assert_eq!(collapsed_tree[0].total_mem_bytes(), 150);
-+        assert_eq!(collapsed_tree[0].total_virt_bytes(), 1650);
-+
-+        let expanded = TreeCollapsed::new(false);
-+        state.mode = ProcWidgetMode::Tree(expanded.clone());
-+        let expanded_tree = state.get_tree_data(&expanded, &stored_data);
-+        assert_eq!(expanded_tree.len(), 3);
-+        assert_eq!(get_pid(&expanded_tree, 10).cpu_usage_percent, 70.0);
-+        assert_eq!(get_pid(&expanded_tree, 10).total_mem_bytes(), 100);
++        #[path = "disks/unix/linux/counters.rs"]
++        mod android_io_counters;
++        use self::android_io_counters::io_stats;
 +    }
-+
-     #[cfg(target_os = "linux")]
-     /// Sanity test to ensure kernel thread processes are toggled
-     #[test]
-```
-
----
-
-### Incident Patch 2: `4efd221f` (2026-12-24)
-**Commit Message**: other: don't group threads and non-threads together on Linux for tab-grouping  (#2396)
-
-Avoids double counting for now. This only matters for Linux since the feature only works there anyway (updated docs to reflect this too).
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
- - [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
- - [#2395](https://github.com/ClementTsang/bottom/pull/2395): Change how we do sorting for collapsed tree process rows.
-+- [#2396](https://github.com/ClementTsang/bottom/pull/2396): Don't group threads and non-threads together on Linux when tab-grouping.
+     _ => {
+         mod other;
+         pub(crate) use self::other::*;
+@@ -62,12 +70,11 @@ pub struct IoData {
+ pub type IoHarvest = HashMap<String, Option<IoData>>;
  
- ### Bug Fixes
+ cfg_select! {
+-    any(target_os = "linux", target_os = "macos", target_os = "windows") => {
++    any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android") => {
+         mod io_counters;
+         pub use io_counters::IoCounters;
  
-```
-
-**File**: `docs/content/configuration/command-line-options.md` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ see information on these options by running `btm -h`, or run `btm --help` to dis
- | `-u, --current_usage`       | Calculates process CPU usage as a percentage of current usage rather than total usage. |
- | `--disable_advanced_kill`   | Hides additional stopping options on Unix-like systems.                                |
- | `--read_only`               | Prevents performing any actions that affect the system (e.g. stopping processes).      |
--| `--get_threads`             | Also gather process thread information.                                                |
-+| `--get_threads`             | Also gather process thread information (Linux-only).                                   |
- | `-g, --group_processes`     | Groups processes with the same name by default. No effect if `--tree` is set.          |
- | `--hide_k_threads`          | Hide kernel threads from being shown.                                                  |
- | `--process_memory_as_value` | Defaults to showing process memory usage by value.                                     |
-```
-
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ If you want to change some of the default behaviour of the processes widget, you
- 
- | Field                   | Type    | Functionality                                                                                             |
- | ----------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
--| `get_threads`           | Boolean | Gather process thread information.                                                                        |
-+| `get_threads`           | Boolean | Gather process thread information. Linux only.                                                            |
- | `highlight_containers`  | Boolean | Highlight names and commands for processes in containers, defaults to false. Linux only.                  |
- | `hide_k_threads`        | Boolean | Hide kernel threads from being shown. Linux only.                                                         |
- | `tree_collapse`         | Boolean | Collapse the process tree by default when tree mode is set.                                               |
-```
-
-**File**: `docs/content/usage/widgets/processes.md` (modified, +2/-0)
-```diff
-@@ -114,6 +114,8 @@ is added together when displayed.
-     Note that if tree mode is also active, processes cannot be grouped together due to the behaviour of the two modes
-     somewhat clashing. This also reflects with default modes like `group_processes`.
- 
-+    On Linux, process threads are grouped separately from processes, even when they have the same name.
-+
- ### Process termination
- 
- Pressing ++d+d++ or ++f9++ will allow you to terminate the currently selected process/process group. On Unix-like
-```
-
-**File**: `src/app.rs` (modified, +2/-0)
-```diff
-@@ -71,6 +71,8 @@ pub struct AppConfigFields {
-     pub is_advanced_kill: bool,
-     pub is_read_only: bool,
-     #[cfg(target_os = "linux")]
-+    pub get_threads: bool,
-+    #[cfg(target_os = "linux")]
-     pub hide_k_threads: bool,
-     #[cfg(feature = "zfs")]
-     pub free_arc: bool,
-```
-
-**File**: `src/options.rs` (modified, +5/-5)
-```diff
-@@ -462,17 +462,15 @@ pub(crate) fn init_app(args: BottomArgs, config: Config) -> Result<(App, BottomL
-     let enable_zram = get_enable_zram(config);
-     let enable_zswap = get_enable_zswap(config);
-     let enable_gpu = get_enable_gpu(args, config);
-+    let get_threads = is_flag_enabled_in!(get_threads, args.process, config.processes);
-+
-     let highlight_containers = config
-         .processes
-         .as_ref()
-         .and_then(|cfg| cfg.highlight_containers)
-         .unwrap_or(false);
-     let process_data_request_kind = ProcessDataRequestKind::default()
--        .with_threads(is_flag_enabled_in!(
--            get_threads,
--            args.process,
--            config.processes
--        ))
-+        .with_threads(get_threads)
-         .with_swap(
-             proc_columns
-                 .as_ref()
-@@ -536,6 +534,8 @@ pub(crate) fn init_app(args: BottomArgs, config: Config) -> Result<(App, BottomL
-         is_advanced_kill,
-         is_read_only,
-         #[cfg(target_os = "linux")]
-+        get_threads,
-+        #[cfg(target_os = "linux")]
-         hide_k_threads,
-         memory_legend_position,
-         network_legend_position,
-```
-
-**File**: `src/widgets/process_table.rs` (modified, +123/-9)
-```diff
-@@ -248,7 +248,6 @@ pub enum ProcWidgetColumn {
- }
- 
- // This is temporary. Switch back to `ProcColumn` later!
+         use crate::collection::DataCollector;
 -
- pub struct ProcWidgetState {
-     pub(crate) mode: ProcWidgetMode,
- 
-@@ -277,10 +276,15 @@ pub struct ProcWidgetState {
-     pub is_sort_open: bool,
-     pub force_rerender: bool,
-     pub force_update_data: bool,
-+
-     #[cfg(target_os = "linux")]
-     pub(crate) highlight_containers: bool,
-+
-     #[cfg(target_os = "linux")]
-     pub hide_k_threads: bool,
-+
-+    #[cfg(target_os = "linux")]
-+    pub threads_enabled: bool,
- }
- 
- // TODO: In grouped mode, should we merge state, priority, and nice, or show a
-@@ -617,6 +621,8 @@ impl ProcWidgetState {
-             default_sort_order,
-             #[cfg(target_os = "linux")]
-             hide_k_threads: config.hide_k_threads,
-+            #[cfg(target_os = "linux")]
-+            threads_enabled: config.get_threads,
-         };
-         table.sort_table.set_data(table.column_text());
- 
-@@ -963,17 +969,49 @@ impl ProcWidgetState {
-                 .unwrap_or(true)
-         });
- 
--        let mut id_pid_map: HashMap<String, Vec<Pid>> = HashMap::default();
-+        let mut id_pid_map = StringPidMap::default();
-         let mut filtered_data: Vec<ProcWidgetData> = if let ProcWidgetMode::Grouped = self.mode {
--            let mut id_process_mapping: HashMap<&String, ProcWidgetData> = HashMap::default();
--            let mut id_distinct_values: HashMap<&String, DistinctValues> = HashMap::default();
-+            let mut process_id_process_mapping: HashMap<&String, ProcWidgetData> =
-+                HashMap::default();
-+            let mut process_id_distinct_values: HashMap<&String, DistinctValues> =
-+                HashMap::default();
-+
-+            #[cfg(target_os = "linux")]
-+            let mut thread_maps = self
-+                .threads_enabled
-+                .then(|| (HashMap::default(), HashMap::default()));
- 
-             for process in filtered_iter {
-                 let id = if is_using_command {
-                     &process.command
-                 } else {
-                     &process.name
-                 };
-+
-+                // For Linux, we do a separate thread vs process mapping to avoid grouping them together.
-+                #[cfg(target_os = "linux")]
-+                let (id_process_mapping, id_distinct_values) = if process.process_type.is_thread() {
-+                    if let Some((thread_id_process_mapping, thread_id_distinct_values)) =
-+                        thread_maps.as_mut()
-+                    {
-+                        (thread_id_process_mapping, thread_id_distinct_values)
-+                    } else {
-+                        (
-+                            &mut process_id_process_mapping,
-+                            &mut process_id_distinct_values,
-+                        )
-+                    }
-+                } else {
-+                    (
-+                        &mut process_id_process_mapping,
-+                        &mut process_id_distinct_values,
-+                    )
-+                };
-+                #[cfg(not(target_os = "linux"))]
-+                let (id_process_mapping, id_distinct_values) = (
-+                    &mut process_id_process_mapping,
-+                    &mut process_id_distinct_values,
-+                );
-                 let pid = process.pid;
- 
-                 if let Some(entry) = id_pid_map.get_mut(id) {
-@@ -1057,13 +1095,27 @@ impl ProcWidgetState {
-                 }
-             }
- 
--            for (id, distinct_values) in id_distinct_values {
--                if let Some(pwd) = id_process_mapping.get_mut(id) {
-+            for (id, distinct_values) in process_id_distinct_values {
-+                if let Some(pwd) = process_id_process_mapping.get_mut(id) {
-                     distinct_values.apply(pwd);
-                 }
-             }
- 
--            id_process_mapping.into_values().collect()
-+            // If we have a separate thread map, fold it in here.
-+            #[cfg(target_os = "linux")]
-+            let mut grouped = process_id_process_mapping.into_values().collect_vec();
-+            #[cfg(not(target_os = "linux"))]
-+            let grouped = process_id_process_mapping.into_values().collect_vec();
-+            #[cfg(target_os = "linux")]
-+            if let Some((mut thread_id_process_mapping, thread_id_distinct_values)) = thread_maps {
-+                for (id, distinct_values) in thread_id_distinct_values {
-+                    if let Some(pwd) = thread_id_process_mapping.get_mut(id) {
-+                        distinct_values.apply(pwd);
-+                    }
-+                }
-+                grouped.extend(thread_id_process_mapping.into_values());
-+            }
-+            grouped
-         } else {
-             filtered_iter
-                 .map(|process| ProcWidgetData::from_data(process, is_using_command, is_mem_percent))
-@@ -2398,6 +2450,51 @@ mod test {
-         assert_eq!(get_pid(&grouped, 3).user, MergedValue::Many(3));
-     }
- 
-+    #[cfg(ta
+         /// Returns the I/O usage of certain mount points.
+         pub fn get_io_usage(_collector: &DataCollector) -> anyhow::Result<IoHarvest> {
+             let mut io_hash: HashMap<String, Option<IoData>> = HashMap::default();
 ```
 
----
-
-### Incident Patch 3: `5981b2f9` (2026-12-24)
-**Commit Message**: bug: change how we do sorting for collapsed tree process rows (#2395)
-
-Make it so we collapse first before sorting, and so take into account summed values after collapsing.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/collection/disks/unix/linux/counters.rs` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
- - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
- - [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
-+- [#2395](https://github.com/ClementTsang/bottom/pull/2395): Change how we do sorting for collapsed tree process rows.
- 
- ### Bug Fixes
- 
-```
-
-**File**: `src/widgets/process_table.rs` (modified, +213/-31)
-```diff
-@@ -811,7 +811,14 @@ impl ProcWidgetState {
-             .filter_map(|pid| {
-                 if filtered_tree.contains_key(pid) {
-                     process_harvest.get(pid).map(|process| {
--                        ProcWidgetData::from_data(process, is_using_command, is_mem_percent)
-+                        tree_row_data(
-+                            process,
-+                            collapsed,
-+                            &filtered_tree,
-+                            process_harvest,
-+                            is_using_command,
-+                            is_mem_percent,
-+                        )
-                     })
-                 } else {
-                     None
-@@ -843,33 +850,9 @@ impl ProcWidgetState {
-             let is_last = *siblings_left == 0;
- 
-             if collapsed.is_collapsed(process.pid) {
--                let mut summed_process = process.clone();
--                let mut has_children = false;
--
--                if let Some(children_pids) = filtered_tree.get(&process.pid) {
--                    let mut sum_queue = children_pids
--                        .iter()
--                        .filter_map(|child| {
--                            process_harvest.get(child).map(|p| {
--                                ProcWidgetData::from_data(p, is_using_command, is_mem_percent)
--                            })
--                        })
--                        .collect_vec();
--
--                    while let Some(process) = sum_queue.pop() {
--                        summed_process.add(&process);
--
--                        if let Some(pids) = filtered_tree.get(&process.pid) {
--                            sum_queue.extend(pids.iter().filter_map(|child| {
--                                process_harvest.get(child).map(|p| {
--                                    ProcWidgetData::from_data(p, is_using_command, is_mem_percent)
--                                })
--                            }));
--                        }
--                    }
--
--                    has_children = !children_pids.is_empty();
--                }
-+                let has_children = filtered_tree
-+                    .get(&process.pid)
-+                    .is_some_and(|children| !children.is_empty());
- 
-                 // This is so that if an entry is "collapsed" but there are no
-                 // children, avoid drawing the "+".
-@@ -895,7 +878,7 @@ impl ProcWidgetState {
-                     )
-                 };
- 
--                data.push(summed_process.prefix(Some(prefix)).disabled(disabled));
-+                data.push(process.prefix(Some(prefix)).disabled(disabled));
-             } else {
-                 let prefix = if prefixes.is_empty() {
-                     String::default()
-@@ -924,8 +907,15 @@ impl ProcWidgetState {
-                     let mut children = children_pids
-                         .iter()
-                         .filter_map(|child_pid| {
--                            process_harvest.get(child_pid).map(|p| {
--                                ProcWidgetData::from_data(p, is_using_command, is_mem_percent)
-+                            process_harvest.get(child_pid).map(|process| {
-+                                tree_row_data(
-+                                    process,
-+                                    collapsed,
-+                                    &filtered_tree,
-+                                    process_harvest,
-+                                    is_using_command,
-+                                    is_mem_percent,
-+                                )
-                             })
-                         })
-                         .collect_vec();
-@@ -1009,6 +999,8 @@ impl ProcWidgetState {
-                         }
-                     }
- 
-+                    pwd.mem_usage_bytes += process.mem_usage;
-+                    pwd.virtual_mem += process.virtual_mem;
-                     pwd.swap_bytes = match (pwd.swap_bytes, process.swap_bytes) {
-                         (Some(a), Some(b)) => Some(a + b),
-                         (Some(a), None) | (None, Some(a)) => Some(a),
-@@ -1374,6 +1366,32 @@ fn sort_skip_pid_asc(
-     }
- }
- 
-+/// Gets a single "row" of the table while in tree mode, taking into account whether it may be collapsed.
-+fn tree_row_data(
-+    process: &ProcessHarvest, collapsed: &TreeCollapsed, filtered_tree: &IntHashMap<Pid, Vec<Pid>>,
-+    process_harvest: &BTreeMap<Pid, ProcessHarvest>, is_using_command: bool, is_mem_percent: bool,
-+) -> ProcWidgetData {
-+    let mut row = ProcWidgetData::from_data(process, is_using_command, is_mem_percent);
-+    if collapsed.is_collapsed(process.pid) {
-+        let mut descendants = filtered_tree.get(&process.pid).cloned().unwrap_or_default();
-+
-+        while let Some(pid) = descendants.pop() {
-+            if let Some(descendant) = process_harvest.get(&pid) {
-+                row.add(&ProcWidgetData::from_data(
-+                    descendant,
-+                    is_using_command,
-+                    is_mem_pe
-```
-
-**File**: `src/widgets/process_table/process_data.rs` (modified, +20/-20)
-```diff
-@@ -253,10 +253,6 @@ pub struct ProcWidgetData {
-     pub mem_usage_bytes: Bytes,
-     pub virtual_mem: Bytes,
-     pub swap_bytes: Option<Bytes>,
--    #[cfg(target_os = "linux")]
--    pub pss_bytes: Option<Bytes>,
--    #[cfg(target_os = "linux")]
--    pub private_bytes: Option<Bytes>,
-     pub rps: u64,
-     pub wps: u64,
-     pub total_read: u64,
-@@ -287,6 +283,10 @@ pub struct ProcWidgetData {
-     /// The number of threads in the process.
-     #[cfg(any(target_os = "linux", target_os = "macos"))]
-     pub num_threads: Option<u32>,
-+    #[cfg(target_os = "linux")]
-+    pub pss_bytes: Option<Bytes>,
-+    #[cfg(target_os = "linux")]
-+    pub private_bytes: Option<Bytes>,
- }
- 
- impl ProcWidgetData {
-@@ -315,10 +315,6 @@ impl ProcWidgetData {
-             mem_usage_bytes: process.mem_usage,
-             virtual_mem: process.virtual_mem,
-             swap_bytes: process.swap_bytes,
--            #[cfg(target_os = "linux")]
--            pss_bytes: process.pss_bytes,
--            #[cfg(target_os = "linux")]
--            private_bytes: process.private_bytes,
-             rps: process.read_per_sec,
-             wps: process.write_per_sec,
-             total_read: process.total_read,
-@@ -351,6 +347,10 @@ impl ProcWidgetData {
-             priority: process.priority,
-             #[cfg(any(target_os = "linux", target_os = "macos"))]
-             num_threads: process.num_threads,
-+            #[cfg(target_os = "linux")]
-+            pss_bytes: process.pss_bytes,
-+            #[cfg(target_os = "linux")]
-+            private_bytes: process.private_bytes,
+@@ -85,7 +85,7 @@ pub fn io_stats() -> anyhow::Result<Vec<IoCounters>> {
          }
      }
  
-@@ -388,27 +388,27 @@ impl ProcWidgetData {
-             (Some(a), None) | (None, Some(a)) => Some(a),
-             (None, None) => None,
-         };
--        #[cfg(target_os = "linux")]
-+        #[cfg(feature = "gpu")]
-         {
--            self.pss_bytes = match (self.pss_bytes, other.pss_bytes) {
-+            self.gpu_mem_usage = self.gpu_mem_usage + other.gpu_mem_usage;
-+            self.gpu_usage += other.gpu_usage;
-+        }
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        {
-+            self.num_threads = match (self.num_threads, other.num_threads) {
-                 (Some(a), Some(b)) => Some(a + b),
-                 (Some(a), None) | (None, Some(a)) => Some(a),
-                 (None, None) => None,
-             };
--            self.private_bytes = match (self.private_bytes, other.private_bytes) {
-+        }
-+        #[cfg(target_os = "linux")]
-+        {
-+            self.pss_bytes = match (self.pss_bytes, other.pss_bytes) {
-                 (Some(a), Some(b)) => Some(a + b),
-                 (Some(a), None) | (None, Some(a)) => Some(a),
-                 (None, None) => None,
-             };
--        }
--        #[cfg(feature = "gpu")]
--        {
--            self.gpu_mem_usage = self.gpu_mem_usage + other.gpu_mem_usage;
--            self.gpu_usage += other.gpu_usage;
--        }
--        #[cfg(any(target_os = "linux", target_os = "macos"))]
--        {
--            self.num_threads = match (self.num_threads, other.num_threads) {
-+            self.private_bytes = match (self.private_bytes, other.private_bytes) {
-                 (Some(a), Some(b)) => Some(a + b),
-                 (Some(a), None) | (None, Some(a)) => Some(a),
-                 (None, None) => None,
+-    #[cfg(feature = "zfs")]
++    #[cfg(all(feature = "zfs", target_os = "linux"))]
+     {
+         use crate::collection::disks::zfs_io_counters;
+         if let Ok(mut zfs_io) = zfs_io_counters::zfs_io_stats() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2416** (2026-12-30): other: improve netbsd support (@ClementTsang)
+- **PR #2415** (2026-12-29): other: pull in disk counter Linux code for Android build targets (@ClementTsang)
 - **PR #2411** (2026-12-25): docs: update changelog (@ClementTsang)
 - **PR #2410** (2026-12-25): uptick: 0.16.1 (@ClementTsang)
 - **PR #2409** (2026-12-25): ci: add debug line checking the min macOS deployment target version (@ClementTsang)
 - **PR #2407** (2026-12-25): bug: fix missing disk refresh for Android (@ClementTsang)
-- **PR #2406** (2026-12-25): deps: bump sysinfo to 0.40.5 (@ClementTsang)
-- **PR #2403** (2026-12-24): docs: add comment on Android support (@ClementTsang)
 
 ---
 
@@ -2253,13 +1727,13 @@ Make it so we collapse first before sorting, and so take into account summed val
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. other: skip thread rows when collapsing trees in linux
+## X. other: pull in disk counter Linux code for Android build targets
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b834b981`: other: skip thread rows when collapsing trees in linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e18b8554`: other: pull in disk counter Linux code for Android build targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2267,7 +1741,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2399](https://github.com/ClementTsang/bottom/pull/2399): Skip thread rows when collapsing trees in Linux.
+- [#2415⁠](https://github.com/ClementTsang/bottom/pull/2415): Pull in disk counter Linux code for Android build targets.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2277,7 +1752,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b834b981` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e18b8554` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

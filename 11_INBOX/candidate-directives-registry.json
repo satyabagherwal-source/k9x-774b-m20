@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T23:18:42.650Z",
+  "last_updated": "2026-12-30T23:33:35.383Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207673,11 +207673,11 @@
       "staged_date": "2026-12-30"
     },
     {
-      "id": "CD-90UQ",
+      "id": "CD-TVYU",
       "directive_title": "triage-bot: Fix crash on inline comments without a user.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-90UQ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TVYU-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
@@ -208411,6 +208411,37 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-19443F-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-TKDR",
+      "directive_title": "pull in disk counter Linux code for Android build targets",
+      "source_repo": "ClementTsang/bottom",
+      "source_commit": "b13defe7",
+      "staged_file": "11_INBOX/candidate-directives/CD-TKDR-pull-in-disk-counter-linux-code-for-android-build-targets.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TSUW",
+      "directive_title": "other: pull in disk counter Linux code for Android build targets",
+      "source_repo": "clementtsang-bottom-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSUW-other-pull-in-disk-counter-linux-code-for-android-build-targets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DE9A45",
+      "directive_title": "triage-bot: Fix crash on inline comments without a user.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DE9A45-triage-bot-fix-crash-on-inline-comments-.md",
       "staged_date": "2026-12-30"
     }
   ]

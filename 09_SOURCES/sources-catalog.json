@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "3b04192e",
+    "sourceVersion": "b13defe7",
     "license": "MIT",
-    "contentHash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
-    "lastHarvestedAt": "2026-12-26T00:50:27.745Z",
+    "contentHash": "cf80d79e028382f2f2f7f9b28f0087b50eae559498c2be8f36e5e9bd7851fefb",
+    "lastHarvestedAt": "2026-12-30T23:33:19.869Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -11745,8 +11745,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b-preview",
     "license": "Open-Source",
-    "contentHash": "4cb82735ab47e3809584a7b0b142adb9fd2b412177f4e0c1b837e2c18865b4b6",
-    "lastHarvestedAt": "2026-12-22T19:24:00.991Z",
+    "contentHash": "204c2cff38dce0ad1afa571a617f30bd406ac8d2fe53d325393d8aefa2b3798c",
+    "lastHarvestedAt": "2026-12-30T23:33:18.457Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview"
   },
   "hf-pyannote-speaker-diarization-3.1": {

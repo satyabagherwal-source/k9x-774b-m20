@@ -22965,3 +22965,5 @@
 | `CYCLE-20261230-S77W` | `2026-12-30T23:04:17.036Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16701` | Yes (`b2ee73c6...`) |
 | `CYCLE-20261230-A53R` | `2026-12-30T23:18:14.103Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`c4dca590...`) |
 | `CYCLE-20261230-AFU4` | `2026-12-30T23:18:28.012Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16702` | Yes (`9a228a71...`) |
+| `CYCLE-20261230-TIWJ` | `2026-12-30T23:33:18.451Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`204c2cff...`) |
+| `CYCLE-20261230-TJZQ` | `2026-12-30T23:33:19.862Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16703` | Yes (`cf80d79e...`) |
