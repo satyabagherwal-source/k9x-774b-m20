@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T14:47:49.350Z",
+  "last_updated": "2026-12-30T15:08:15.279Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
-      "verified_at": "2026-12-28T15:05:32.369Z",
+      "content_hash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
+      "verified_at": "2026-12-30T15:08:00.531Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T15:05:32.369Z"
+      "last_updated": "2026-12-30T15:08:00.531Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "bc2cd465c8be7bb5841ec2603ef7fa1f9e5b80dec6594bf4c55cb96aeead907b",
-      "verified_at": "2026-12-29T02:43:45.350Z",
+      "content_hash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
+      "verified_at": "2026-12-30T15:08:15.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T02:43:45.350Z"
+      "last_updated": "2026-12-30T15:08:15.279Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -16401,14 +16401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
-      "content_hash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
-      "verified_at": "2026-12-22T09:35:46.580Z",
+      "content_hash": "dfce47403dad3dcb11cd8bc4f70ad23a250d9ab4e94f81fafced7a450a85f5e7",
+      "verified_at": "2026-12-30T15:07:57.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T09:35:46.580Z"
+      "last_updated": "2026-12-30T15:07:57.083Z"
     },
     "Joooook/12306-mcp": {
       "repository": "Joooook/12306-mcp",

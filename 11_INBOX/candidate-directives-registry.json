@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T14:47:58.476Z",
+  "last_updated": "2026-12-30T15:08:24.371Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207032,6 +207032,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-S4UJ",
+      "directive_title": "Reset wt list drain timeout on progress and render warning after table",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S4UJ-reset-wt-list-drain-timeout-on-progress-and-render-warning-after-table.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-S7UA",
+      "directive_title": "[DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S7UA-db-25760-ysql-enforce-idle_session_timeout-on-the-logical-client-in-connectio.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-6FBBFC",
+      "directive_title": "Reset wt list drain timeout on progress and render warning after table",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "max-sixty-worktrunk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6FBBFC-reset-wt-list-drain-timeout-on-progress-.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-C80697",
+      "directive_title": "[DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C80697--db-25760-ysql-enforce-idle-session-time.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

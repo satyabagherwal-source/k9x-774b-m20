@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T02:44:00.613Z",
+  "timestamp": "2026-12-30T15:08:24.154Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T02:44:00.613Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T15:08:24.154Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `51b50864`  
+> **Source Version**: `252eec47`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T02:43:42.891Z  
+> **Timestamp**: 2026-12-30T15:08:13.224Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:43:42.883Z  
+> **Harvest Timestamp**: 2026-12-30T15:08:13.218Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10713 stars
+- **Stars / Engagement**: 10712 stars
 
 ---
 
@@ -2270,11 +2270,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41989** (2026-12-28): **[YSQL] [Concurrent DDL] CREATE OR REPLACE FUNCTION silently undoes a concurrent ALTER FUNCTION ... RENAME**
-  *Symptoms*: Jira Link: [DB-28112](https://yugabyte.atlassian.net/browse/DB-28112) ### Description  #### Summary  A committed `ALTER FUNCTION ... RENAME` is silently undone when another session runs `CREATE OR REPLACE FUNCTION` on the same function at the same time. Both transactions commit without an error, and the function is left under its old name. PostgreSQL 19 fails the second statement instead.  #### Who hits this  - Two sessions running DDL on the same function, where the `CREATE OR REPLACE FUNCTION` starts before the `RENAME` commits. - Reproduced with table locks and transactional DDL on (flags under Repro), at READ COMMITTED and REPEATABLE READ. - Run one after the other instead, the same statements give the same result as PostgreSQL: both `f` and `f2` exist.  **Impact:** catalog corruption by lost update: a committed DDL disappears without an error.  **Where the fault is** (read from the source, not confirmed in a debugger): `ProcedureCreate()` in `src/postgres/src/backend/catalog/pg_proc.c` fetches the existing `pg_proc` row, then waits in `LockDatabaseObject()`. After the wait it builds the new row from the one it fetched before the wait, and writes it with `CatalogTupleUpdate()`. PostgreSQL has the same order, but there the update fails with `tuple concurrently updated`.  #### Repro  Flags, on yb-master and yb-tserver: `enable_object_locking_for_table_locks=true`, `ysql_yb_ddl_transaction_block_enabled=true`. Single node, RF1.  ```sql CREATE FUNCTION f(int) RETURNS int LAN
+- **Issue #42129** (2026-12-30): **[#42128] YSQL: ConnMgr - Don't clear a stats segment that is not attached**
+  *Symptoms*: ## Summary  With `enable_ysql_conn_mgr_stats=false`, Connection Manager gets no `YSQL_CONN_MGR_STATS_KEY` and attaches no stats segment, but `od_router_stat()` still cleared it. Connection Manager crashed on a NULL pointer at the first stats tick, dropping all its clients, and did so again after every restart.  `od_router_stat()` now clears the segment only when one is attached. The other users of the segment already check for it.  The same code is on 2024.2, 2025.1, 2025.2 and 2026.1, so this is meant to be backported. It was split out of #42041 for that reason.  --- _automated · Claude Code (claude-fable-5-2)_  ## Test plan  - [x] New `TestStatsDisabled#testConnMgrSurvivesStatsTicks` (stats off, 2 s stats interval, a connection held across three ticks): passes on fastdebug with the fix. - [x] The same test without the `router.c` change fails on fastdebug: the held connection gets an I/O error, and each of the three tservers logs `Ysql Connection Manager server returned with code 139, terminated with signal 11` about once a second. 
 
-- **Issue #41981** (2026-12-28): **[BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172)**
-  *Symptoms*: ## Summary  Problem:  A connection whose database is not yet in PgDbCache sends IsDatabaseColocated to its tserver, which looks the database up on the master with GetNamespaceInfo. PgDbCache::GetColocationInfo blocked its caller on a std::shared_future until that answer came back.  IsDatabaseColocated runs on a tserver RPC service thread, and the master's reply is delivered by that same thread pool. A burst of connections to an uncached database could therefore block every worker in GetColocationInfo, leaving no thread to deliver the reply they were all waiting for. The tserver then served nothing until those calls timed out.  Fix:  GetColocationInfo now takes a callback and never blocks its caller. IsDatabaseColocated moves to YB_PG_CLIENT_ASYNC_METHODS and responds from that callback. Concurrent misses for the same database still coalesce into a single master lookup, now issued through the new YBClient::GetNamespaceInfoAsync.  ManyYsqlConnections reaches this deadlock only occasionally. Its body is now shared with ManyYsqlConnectionsWithThrottledCatalogPrefetch, which runs it with ysql_catalog_preload_additional_tables on and master_max_concurrent_ysql_catalog_prefetches at 1: preloading gives each connection a large catalog read and the limit serializes those reads, so the connections reach the rest of startup together and the deadlock reproduces on the first run.  Original commit: 0ea580a59481cf64d9e04879b64a189023c8bfb8 / #36172  ## Test plan  ```bash ./yb_build.sh fastd
+- **Issue #42116** (2026-12-30): **[BACKPORT 2026.2][PLAT-23639,PLAT-24060] YBA: Persist YNP sysctl settings, in /etc/sysctl.d for Ubuntu 26.04**
+  *Symptoms*: Original commit: 3033a041f27 / #37042 Original commit: a14df56bcbb / #41899  Backport to 2026.2. Both commits cherry-picked cleanly, in order, to keep 2026.2 in sync with master.  - PLAT-23639 (#37042) adds the `persist_sysctl` helpers so YNP ConfigureOs persists `kernel.core_pattern` and the other sysctl keys. - PLAT-24060 (#41899) is built on it and saves the settings in `/etc/sysctl.d/99-yugabyte.conf` so they survive a reboot on Ubuntu 26.04.  Fixes PLAT-23639 Fixes PLAT-24060  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/42116) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2291,430 +2293,495 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb2ce5ae` (2026-12-28)
-**Commit Message**: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore (#41401)
+### Incident Patch 1: `241f4d8c` (2026-12-30)
+**Commit Message**: [DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connection Manager (#41260)
 
 ## Summary
 
-`binary_upgrade_create_empty_extension` inserted the `pg_extension` row in an ordinary transaction (allowed by `yb_non_ddl_txn_for_sys_tables_allowed`), and that does not increment the catalog version, so other backends never invalidated their cached entries for the extension.
-Under the YSQL connection manager, the test's expected-to-fail `CREATE EXTENSION pgrowlocks` leaves a negative cache entry in one pooled backend; when that backend later runs `ALTER EXTENSION` or `DROP EXTENSION`, it fails with `extension "pgrowlocks" does not exist`.
-The fix wraps the `InsertExtensionTuple` call in a version-incrementing DDL (`YBAddDdlTxnState`/`YBMergeDdlTxnState`, or `YBIncrementDdlNestingLevel`/`YBDecrementDdlNestingLevel` when transactional DDL is off), so the invalidation reaches every backend.
-It is skipped under `IsBinaryUpgrade` because the catalog version must stay constant during a YSQL major upgrade (see `YbGetDdlMode`).
+With Connection Manager, `idle_session_timeout` was applied to the
+pooled backend instead of the client that set it. Connection Manager
+resets a backend's session settings only when the next client attaches,
+so the backend sat in the pool still carrying the setting, its
+idle-session timer fired, and the backend exited. The next client of
+that database and user could be handed the dead backend and be
+disconnected, while the client that set the timeout was never timed out.
 
-With transactional DDL off, an error inside that wrapper would leave DDL state set in the backend, because only `YBTxnDdlProcessUtili
+- **Postgres:** `PostgresMain()` no longer arms the idle-session timer
+in a backend whose client is Connection Manager. At login,
+`BeginReportingGUCOptions()` reports `idle_session_timeout` to
+Connection Manager whatever its source; a value from `ALTER
+ROLE/DATABASE ... SET` or a server default carries no source flag.
+- **Odyssey:** the client's `idle_session_timeout` is taken from the
+parameter status at login (startup option, role, database or server
+default) and on a `SET`, `RESET` or rollback, and stored in a new
+`yb_idle_session_timeout_us` field on the client. The frontend loop
+closes a client that
 
-**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java` (modified, +5/-4)
+**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestIdleSessionTimeout.java` (added, +223/-0)
 ```diff
-@@ -82,10 +82,10 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
-       throw new RuntimeException("Failed to create directory " + outputDir);
-     }
- 
--    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
--    // files in outputDir before inputDir and post-process them in place before diffing (see
--    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
--    // the same files.
-+    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
-+    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
-+    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
-+    // --expecteddir, pg_isolation_regress through --outputdir.
-     try {
-       FileUtils.copyDirectory(new File(inputDir, "expected"), new File(outputDir, "expected"));
-     } catch (IOException ex) {
-@@ -127,6 +127,7 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
- 
-     args.add("--inputdir=" + inputDir);
-     args.add("--outputdir=" + outputDir);
-+    args.add("--expecteddir=" + outputDir);
-     return this;
-   }
- 
-```
-
-**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressContribPgrowlocksTxnDdl.java` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,223 @@
 +// Copyright (c) YugabyteDB, Inc.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
-+// in compliance with the License.  You may obtain a copy of the License at
++// in compliance with the License. You may obtain a copy of the License at
 +//
 +// http://www.apache.org/licenses/LICENSE-2.0
 +//
 +// Unless required by applicable law or agreed to in writing, software distributed under the License
 +// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
-+// or implied.  See the License for the specific language governing permissions and limitations
++// or implied. See the License for the specific language governing permissions and limitations
 +// under the License.
 +//
-+package org.yb.pgsql;
 +
++package org.yb.ysqlconnmgr;
++
++import static org.yb.AssertionWrappers.assertEquals;
++import static org.yb.AssertionWrappers.assertTrue;
++import static org.yb.AssertionWrappers.fail;
++
++import java.sql.Connection;
++import java.sql.ResultSet;
++import java.sql.SQLException;
++import java.sql.Statement;
++import org.junit.Before;
++import org.junit.Test;
 +import org.junit.runner.RunWith;
-+import org.yb.minicluster.MiniYBClusterBuilder;
 +import org.yb.YBTestRunner;
++import org.yb.minicluster.MiniYBClusterBuilder;
++import org.yb.pgsql.ConnectionBuilder;
++import org.yb.pgsql.ConnectionEndpoint;
++import org.yb.util.RequiresLinux;
 +
 +/**
-+ * Runs the pgrowlocks schedule with transactional DDL, which debug builds turn off by default.
++ * idle_session_timeout is a client setting: Connection Manager must close the idle logical client
++ * and must not let the setting reach the pooled backend, which would then exit while unused in the
++ * pool.
 + */
-+@RunWith(value=YBTestRunner.class)
-+public class TestPgRegressContribPgrowlocksTxnDdl extends TestPgRegressContribPgrowlocks {
++@RequiresLinux
++@RunWith(value = YBTestRunner.class)
++public class TestIdleSessionTimeout extends BaseYsqlConnMgr {
++
++  private static final String ROLE = "idle_timeout_user";
++
++  // A role with idle_session_timeout set by ALTER ROLE.
++  private static final String ROLE_WITH_DEFAULT = "idle_timeout_default_user";
++
++  // Conn mgr checks a client's idle time when its loop wakes, at least once a minute.
++  private static final long CHECK_INTERVAL_MS = 60_000L;
++
++  // Margin on top of the check interval, for a loaded machine.
++  private static final long CHECK_MARGIN_MS = 10_000L;
++
++  // Wait out the longest delay before conn mgr acts on a timeout. An assertion that a client was
++  // not closed means nothing before this has passed.
++  private static void waitForIdleSessionCheck() throws InterruptedException {
++    Thread.sleep(CHECK_INTERVAL_MS + CHECK_MARGIN_MS);
++  }
++
 +  @Override
 +  protected void customizeMiniClusterBuilder(MiniYBClusterBuilder builder) {
 +    super.customizeMiniClusterBuilder(builder);
-+    toggleDDLMode(builder, /* useLegacy */ false);
++    builder.replicationFactor(1);
++    builder.addCommonTServerFlags(SINGLE_BACKEND_FLAGS);
 +  }
-+}
++
++  // The tests share the cluster, so an earlier one may have created the roles.
++  @Before
++  public void createRoles() throws Exception {
++    try (Connection conn = getConnectionBuilder()
++             .withConnectionEndpoint(ConnectionEndpoint.POSTGRES).connect();
++         Statement stmt = conn.createStatement()) {
++      for (String role : new String[] {ROLE, ROLE_WITH_DEFAULT}) {
++        stmt.execute("DO $$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '"
++            + role + "') THEN CREATE ROLE " + role + " LOGIN; END IF; END $$");
++      }
++      stmt.execute("ALTER ROLE " + ROLE_WITH_DEFAULT + " SET idle_session_timeout = '1s'");
++    }
++  }
++
++  private Connection connectAs(String user, String options) throws Exception {
++    ConnectionBuilder builder = getConnectionBuilder()
++        .withConnectionEndpoint(ConnectionEndpoint.YSQL_CONN_MGR)
++        .withUser(user);
++    if (options != null) {
++      builder = builder.withOptions(options);
++    }
++    return builder.connect();
++  }
++
++  private Connection connectAsRole(String options) throws Exception {
++    return connectAs(ROLE, options);
++  }
++
++  private Connection connectAsRole() throws Exception {
++    return connectAsRole(null);
++  }
++
++  private static int selectOne(Connection conn) throws SQLException {
++    try (Statement stmt = conn.createStatement();
++         ResultSet rs = stmt.executeQuery("SELECT 1")) {
++      assertTrue(rs.next());
++      return rs.getInt(1);
++    }
++  }
++
++  private static int backendPid(Connection conn) throws SQLException {
++    try (Statement stmt = conn.createStatement();
++         ResultSet rs = stmt.executeQuery("SELECT pg_backend_pid()")) {
++      assertTrue(rs.next());
++      return rs.getInt(1);
++    }
++  }
++
++  private static void assertClosedByIdleSessionTimeout(Connection conn) {
++    try {
++      selectOne(conn);
++    } catch (SQLException e) {
++      LOG.info("The idle client got the expected error", e);
++      assertTrue("Expected the idle-session timeout error, got: " + e.getMessage(),
++          "57P05".equals(e.getSQLState()) || e.getMessage().contains("idle-session timeout"));
++      return;
++    }
++    fail("The idle client was not closed after its idle_session_timeout");
++  }
++
++  // The pooled backend must not exit because of a client's idle_session_timeout. The test compares
++  // backend PIDs: if the backend had exited, the second client would be given a new one and its
++  // 
 ```
 
-**File**: `src/postgres/src/backend/tcop/postgres.c` (modified, +2/-0)
+**File**: `src/odyssey/sources/backend.c` (modified, +25/-4)
 ```diff
-@@ -6414,6 +6414,8 @@ yb_prepare_transaction_for_retry(int attempt, bool is_read_restart, YbRetryKind
- {
- 	Assert(retry_kind != YB_RETRY_NONE);
- 
-+	YbClearDdlStateBeforeRetry();
+@@ -1162,6 +1162,15 @@ static inline int od_backend_startup(od_server_t *server,
+ 						value_len,
+ 				flags & YB_PARAM_STATUS_SKIP_CHECK_ON_REPLAY);
+ 				}
 +
- 	if (retry_kind == YB_RETRY_STATEMENT)
- 	{
- 		/*
-```
-
-**File**: `src/postgres/src/backend/utils/adt/pg_upgrade_support.c` (modified, +27/-0)
-```diff
-@@ -31,6 +31,9 @@
- #include "utils/memutils.h"
- #include "utils/pg_lsn.h"
++				/*
++				 * A startup value, or with no flags a default of the
++				 * role, database or server.
++				 */
++				if (strcmp("idle_session_timeout", name) == 0)
++					yb_client_set_idle_session_timeout(
++						client->yb_external_client,
++						value);
+ 			} else if ((name_len != sizeof("session_authorization") ||
+ 				strncmp(name, "session_authorization", name_len))) {
+ 				// set server parameters, ignore startup session_authorization
+@@ -1761,13 +1770,25 @@ int od_backend_update_parameter(od_server_t *server, char *context, char *data,
+ 					      name_len);
  
-+/* YB includes */
-+#include "pg_yb_utils.h"
+ 	if (!server_only) {
+-		if (flags & YB_PARAM_STATUS_USERSET_OR_SUSET_SOURCE_SESSION)
+-			yb_kiwi_vars_update_reported(&client->yb_vars_session, name,
+-					 name_len, value, value_len,
++		bool is_idle_session_timeout =
++			strcmp("idle_session_timeout", name) == 0;
 +
- 
- #define CHECK_IS_BINARY_UPGRADE									\
- do {															\
-@@ -260,6 +263,8 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
- 	Datum		extCondition;
- 	List	   *requiredExtensions;
- 
-+	bool		yb_bump_catalog_version = IsYugaByteEnabled() && !IsBinaryUpgrade;
-+
- 	CHECK_IS_BINARY_UPGRADE;
- 
- 	/* We must check these things before dereferencing the arguments */
-@@ -302,6 +307,20 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
- 		}
++		if (flags & YB_PARAM_STATUS_USERSET_OR_SUSET_SOURCE_SESSION) {
++			yb_kiwi_vars_update_reported(
++				&client->yb_vars_session, name, name_len, value,
++				value_len,
+ 				flags & YB_PARAM_STATUS_SKIP_CHECK_ON_REPLAY);
+-		else if (flags & YB_PARAM_STATUS_SESSION_VAL_RESET)
++			if (is_idle_session_timeout)
++				yb_client_set_idle_session_timeout(client,
++								   value);
++		} else if (flags & YB_PARAM_STATUS_SESSION_VAL_RESET) {
+ 			yb_kiwi_vars_remove_if_exists(&client->yb_vars_session,
+ 						      name, name_len);
++			/* The reported value is the one restored */
++			if (is_idle_session_timeout)
++				yb_client_set_idle_session_timeout(client,
++								   value);
++		}
  	}
  
-+	/*
-+	 * YB: Insert the pg_extension row in a DDL that increments the catalog
-+	 * version, so that other backends drop stale (e.g. negative) cache entries
-+	 * for the extension.  A major upgrade keeps the catalog version constant
-+	 * (see YbGetDdlMode).
-+	 */
-+	if (yb_bump_catalog_version)
-+	{
-+		if (YBIsDdlTransactionBlockEnabled())
-+			YBAddDdlTxnState(YB_DDL_MODE_VERSION_INCREMENT);
-+		else
-+			YBIncrementDdlNestingLevel(YB_DDL_MODE_VERSION_INCREMENT);
-+	}
-+
- 	InsertExtensionTuple(text_to_cstring(extName),
- 						 GetUserId(),
- 						 get_namespace_oid(text_to_cstring(schemaName), false),
-@@ -311,6 +330,14 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
- 						 extCondition,
- 						 requiredExtensions);
- 
-+	if (yb_bump_catalog_version)
-+	{
-+		if (YBIsDdlTransactionBlockEnabled())
-+			YBMergeDdlTxnState();
-+		else
-+			YBDecrementDdlNestingLevel();
-+	}
-+
- 	PG_RETURN_VOID();
- }
- 
+ 	return 0;
 ```
 
-**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +34/-4)
+**File**: `src/odyssey/sources/client.h` (modified, +34/-0)
 ```diff
-@@ -1534,6 +1534,7 @@ typedef struct
- static YbDdlTransactionState ddl_transaction_state = {0};
+@@ -42,6 +42,8 @@ struct od_client {
+ 	uint64_t time_accept;
+ 	uint64_t time_setup;
+ 	uint64_t time_last_active;
++	/* YB: the client's idle_session_timeout in microseconds, 0 if disabled */
++	uint64_t yb_idle_session_timeout_us;
  
- static void YBResetEnableSpecialDDLMode();
-+static void YBClearDdlTransactionState();
- static void YBResetDdlState();
- 
- void
-@@ -1590,6 +1591,17 @@ YBCAbortTransaction()
- 
- 	if (ddl_transaction_state.use_regular_txn_block)
- 		YBResetDdlState();
-+	/*
-+	 * An error after YBIncrementDdlNestingLevel outside YBTxnDdlProcessUtility,
-+	 * including one in the DDL commit (at nesting level 0), leaves the state
-+	 * set.  Its mem_context may already be freed, so do not use
-+	 * YBResetDdlState.
-+	 */
-+	else if (ddl_transaction_state.mem_context)
-+	{
-+		YBClearDdlTransactionState();
-+		YBResetEnableSpecialDDLMode();
-+	}
- 
- 	/*
- 	 * If a DDL operation during a DDL txn fails, the txn will be aborted before
-@@ -2846,6 +2858,26 @@ YBResetDdlState()
- 	HandleYBStatus(status);
+ 	bool physical_rep;
+ 	bool logical_rep;
+@@ -173,6 +175,8 @@ static inline void od_client_init(od_client_t *client)
+ 	client->global = NULL;
+ 	client->time_accept = 0;
+ 	client->time_setup = 0;
++	client->time_last_active = 0;
++	client->yb_idle_session_timeout_us = 0;
+ 	client->notify_io = NULL;
+ 	client->ctl.op = OD_CLIENT_OP_NONE;
+ 	client->physical_rep = false;
+@@ -297,6 +301,36 @@ static inline void yb_client_param_status_sent(od_client_t *client, char *name,
+ 					      name_len);
  }
  
 +/*
-+ * A query layer retry does not abort the transaction, so it must drop the DDL
-+ * state left by an error after YBIncrementDdlNestingLevel outside
-+ * YBTxnDdlProcessUtility.  As in YBCAbortTransaction, mem_context may already
-+ * be freed.  A failed commit RPC leaves only the pggate state.
++ * YB: Convert a millisecond GUC value as reported to Connection Manager to
++ * microseconds. Postgres reports it as a plain integer, without a unit (see
++ * ReportGUCOption()). Returns -1 if the value is malformed.
 + */
-+void
-+YbClearDdlStateBeforeRetry()
++static inline int64_t yb_parse_ms_guc_us(const char *value)
 +{
-+	if (YBIsDdlTransactionBlockEnabled())
-+		return;
-+
-+	if (ddl_transaction_state.mem_context)
-+	{
-+		YBClearDdlTransactionState();
-+		YBResetEnableSpecialDDLMode();
-+	}
-+	HandleYBStatus(YBCPgClearSeparateDdlTxnMode());
++	char *end;
++	errno = 0;
++	unsigned long long ms = strtoull(value, &end, 10);
++	if (*value == '\0' || *end != '\0' || errno != 0 || *value == '-' ||
++	    ms > INT64_MAX / 1000)
++		return -1;
++	return (int64_t)(ms * 1000);
 +}
 +
- bool
- YBIsDdlTransactionBlockEnabled()
- {
-@@ -3894,10 +3926,10 @@ YBCommitTransactionContainingDDL()
- 
- 	ddl_txn_block_commit_in_progress = use_regular_txn_block;
- 	YBClearDdlTransactionState();
-+	yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
- 
- 	if (use_regular_txn_block)
- 	{
--		yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
- 		HandleYBStatus(YBCPgCommitPlainTransactionContainingDDL(MyDatabaseId, is_silent_altering));
- 		ddl_txn_block_commit_in_progress = false;
- 		/*
-@@ -10922,9 +10954,7 @@ YbNewTruncateColocatedIgnoreNotFound(Relation rel, YbcPgTransactionSetting trans
-  * 0 = disabled, 1 = ERROR, 2 = FATAL, 3 = PANIC, 4 = crash, 5 = conflict,
-  * 6 = deadlock, all raised at the start of YBCommitTransactionContainingDDL.
-  * 7 = conflict and 8 = deadlock are raised just before the commit RPC
-- * (before_commit_rpc), standing in for an error from that RPC.  That point is
-- * reached only when a transaction with DDL transaction state commits through a
-- * regular transaction block (transactional DDL); until then they stay set.
-+ * (before_commit_rpc), standing in for an error from that RPC.
-  * Resets to 0 after triggering.
-  */
- static void
++/*
++ * YB: Set the client's idle_session_timeout from the value Postgres reported
++ * for it.
++ */
++static inline void yb_client_set_idle_session_timeout(od_client_t *client,
++						      const char *value)
++{
++	client->yb_idle_session_timeout_us = 0;
++
++	int64_t timeout_us = yb_parse_ms_guc_us(value);
++	if (timeout_us > 0)
++		client->yb_idle_session_timeout_us = (uint64_t)timeout_us;
++}
++
+ /*
+  * YB: machine_time_us() is cached per loop step, and time_accept comes from the
+  * acceptor thread's clock. A worker still on a step that began before the
 ```
 
-**File**: `src/postgres/src/include/pg_yb_utils.h` (modified, +1/-0)
+**File**: `src/odyssey/sources/frontend.c` (modified, +44/-0)
 ```diff
-@@ -1222,6 +1222,7 @@ typedef enum YbDdlMode
- 
- void		YBIncrementDdlNestingLevel(YbDdlMode mode);
- void		YBDecrementDdlNestingLevel();
-+extern void YbClearDdlStateBeforeRetry();
- 
- extern void YBAddDdlTxnState(YbDdlMode mode);
- extern void YBAddDdlTxnStateExtended(YbDdlMode mode, bool block_ddl_concurrency_in_db);
-```
-
-**File**: `src/yb/yql/pgwrapper/pg_catalog_version-test.cc` (modified, +60/-0)
-```diff
-@@ -4205,6 +4205,66 @@ TEST_F(PgCatalogVersionTest, RefreshMaterializedViewConcurrently) {
-   ASSERT_STR_CONTAINS(result, "Mouse");
+@@ -738,11 +738,52 @@ static inline bool od_eject_conn_with_timeout(od_client_t *client,
+ 	return false;
  }
  
-+class PgCatalogVersionLegacyDdlTest : public PgCatalogVersionTest {
-+ protected:
-+  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* options) override {
-+    PgCatalogVersionTest::UpdateMiniClusterOptions(options);
-+    ToggleDDLMode(options->extra_master_flags, /* use_legacy = */ true);
-+    ToggleDDLMode(options->extra_tserver_flags, /* use_legacy = */ true);
-+  }
-+};
++/* YB declarations */
++static bool yb_is_relay_paused(od_relay_t *relay);
 +
-+// An error between YBIncrementDdlNestingLevel and YBDecrementDdlNestingLevel outside a DDL
-+// statement must not leave the backend in DDL state, or its next DDL fails.
-+TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterErrorInCreateEmptyExtension) {
-+  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
-+  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
-+  ASSERT_NOK_STR_CONTAINS(
-+      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
-+                 "'pgrowlocks', 'no_such_schema', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
-+      "schema \"no_such_schema\" does not exist");
-+  ASSERT_OK(conn.Execute("RESET yb_binary_restore"));
++/*
++ * YB: Like Postgres, idle_session_timeout only applies to a client that is
++ * idle outside a transaction block. Unlike pool_client_idle_timeout, it also
++ * covers clients without a server attached, which is the usual idle state with
++ * transaction pooling.
++ */
++static bool yb_client_idle_session_timed_out(od_client_t *client)
++{
++	/* The currently attached server; a caller's pointer can be stale. */
++	od_server_t *server = client->server;
 +
-+  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
-+  ASSERT_OK(conn.Execute("CREATE VIEW v AS SELECT 1 AS a"));
-+  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
++	if (client->yb_idle_session_timeout_us == 0)
++		return false;
++
++	if (yb_is_relay_paused(&client->relay))
++		return false;
++
++	if (server != NULL &&
++	    (!server->is_allocated || server->is_transaction ||
++	     !od_server_synchronized(server)))
++		return false;
++
++	return client->time_last_active + client->yb_idle_session_timeout_us <
++	       machine_time_us();
 +}
 +
-+// An error while the DDL transaction commits must not leave its mode to the next DDL.
-+TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterCreateEmptyExtensionCommitError) {
-+  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
-+  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
-+  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
-+  ASSERT_OK(conn.Execute("SET yb_test_fail_next_ddl = 1"));
-+  ASSERT_NOK_STR_CONTAINS(
-+      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
-+                 "'pgrowlocks', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
-+      "Failed DDL operation as requested");
-+  // Not RESET: a non-DDL utility statement clears the DDL state.
-+  ASSERT_OK(conn.Fetch("SELECT set_config('yb_binary_restore', 'false', false)"));
-+  ASSERT_OK(conn.Execute("CREATE TEMP TABLE t (k INT)"));
-+  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version);
-+}
+ static inline bool od_should_drop_connection(od_client_t *client,
+ 					     od_server_t *server)
+ {
+ 	od_instance_t *instance = client->global->instance;
+ 
++	/* YB */
++	if (yb_client_idle_session_timed_out(client)) {
++		od_log(&instance->logger, "shutdown", client, client->server,
++		       "drop client connection on idle_session_timeout %" PRIu64
++		       " us",
++		       client->yb_idle_session_timeout_us);
++		od_frontend_fatal_forward(
++			client, KIWI_IDLE_SESSION_TIMEOUT,
++			"terminating connection due to idle-session timeout");
++		return true;
++	}
 +
-+// A query layer retry does not abort the transaction, so it must clear the DDL state itself.
-+TEST_F(PgCatalogVersionLegacyDdlTest, RetryCreateEmptyExtension) {
-+  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
-+  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
-+  // Fail the first attempt with a conflict at the start of the DDL commit (5) or at its RPC (7).
-+  for (const auto mode : {5, 7}) {
-+    SCOPED_TRACE(Format("yb_test_fail_next_ddl = $0", mode));
-+    const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
-+    ASSERT_OK(conn.ExecuteFormat("SET yb_test_fail_next_ddl = $0", mode));
-+    ASSERT_OK(conn.FetchFormat(
-+        "SELECT binary_upgrade_create_empty_extension("
-+        "'ext$0', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])", mode));
-+    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<PGUint64>(Format(
-+        "SELECT count(*) FROM pg_extension WHERE extname = 'ext$0'", mode))), 1);
-+    ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
-+    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<std::string>("SHOW yb_test_fail_next_ddl")), "0");
-+  }
-+}
-+
- // GHI 31309: reproduce the race condition where a new connection sees the master catalog
- // version (already incremented by a DDL commit) but the local tserver does not yet have
- // the corresponding invalidation messages (because YBCPgSetTserverCatalogMessageList has
+ 	switch (client->rule->pool->pool) {
+ 	case OD_RULE_POOL_SESSION: {
+ 		if (od_unlikely(client->rule->pool->client_idle_timeout)) {
+@@ -1213,6 +1254,8 @@ static od_frontend_status_t od_frontend_remote_server(od_relay_t *relay,
+ 	case KIWI_BE_READY_FOR_QUERY: {
+ 		is_ready_for_query = 1;
+ 		od_backend_ready(server, data, size);
++		/* YB: The client is idle from the end of its command. */
++		client->time_last_active = machine_time_us();
+ 
+ 		if (is_deploy)
+ 			server->deploy_sync--;
+@@ -2579,6 +2622,7 @@ static od_frontend_status_t od_frontend_remote(od_client_t *client)
+ 	od_instance_t *instance = client->global->instance;
+ 	/* YB */
+ 	uint64_t yb_last_poll_ms = 0;
++	client->time_last_active = machine_time_us();
+ 
+ 	for (;;) {
+ 		for (;;) {
 ```
 
----
-
-### Incident Patch 2: `28b32e7a` (2026-12-28)
-**Commit Message**: [#41547] DocDB: Fix PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock (#41548)
-
-## Summary
-
-In the commit variant of `TestStaleOpRejectedUnderConflictingLock`, the test runs `leader_stepdown` to move the status tablet leader off the origin tserver, then waits until `GetTabletLeaderIndex` returns a different index. While the new leader is being elected the tablet has no leader, so `GetTabletLeaderIndex` returns `NotFound`, and `VERIFY_RESULT` passed that error straight out of `WaitFor`, failing the test instead of retrying. The wait now treats `NotFound` as "not yet" and keeps polling within its existing `30 * kTimeMultiplier` second timeout, while any other error still fails the test.
-
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
-
-## Test plan
-
-./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock -n 180 --stop-at-failure -- -p 6
-Ran the above locally with no failures.
-Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-
-
-**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +6/-1)
+**File**: `src/odyssey/sources/yb_auth_passthrough.c` (modified, +8/-0)
 ```diff
-@@ -3627,7 +3627,12 @@ void PgObjectLocksTest::TestStaleOpRejectedUnderConflictingLock(StaleOpKind kind
-           Format("leader_stepdown $0 $1", status_tablet, locker_ts->uuid())));
-       ASSERT_OK(WaitFor(
-           [&]() -> Result<bool> {
--            return VERIFY_RESULT(cluster_->GetTabletLeaderIndex(status_tablet)) != origin_idx;
-+            auto status_leader_idx = cluster_->GetTabletLeaderIndex(status_tablet);
-+            // No leader is reported while the new one is being elected.
-+            if (!status_leader_idx.ok() && status_leader_idx.status().IsNotFound()) {
-+              return false;
-+            }
-+            return VERIFY_RESULT(std::move(status_leader_idx)) != origin_idx;
-           },
-           MonoDelta::FromSeconds(30 * kTimeMultiplier),
-           Format("Leader of status tablet $0 to move off the origin", status_tablet)));
+@@ -877,6 +877,14 @@ int yb_auth_frontend_passthrough(od_client_t *client, od_server_t *server)
+ 						name_len, value, value_len,
+ 				flags & YB_PARAM_STATUS_SKIP_CHECK_ON_REPLAY);
+ 				}
++
++				/*
++				 * A startup value, or with no flags a default of the
++				 * role, database or server.
++				 */
++				if (strcmp("idle_session_timeout", name) == 0)
++					yb_client_set_idle_session_timeout(
++						client, value);
+ 			}
+ 
+ 			machine_msg_free(msg);
+```
+
+**File**: `src/odyssey/third_party/kiwi/kiwi/error_codes.h` (modified, +1/-0)
+```diff
+@@ -284,6 +284,7 @@
+ #define KIWI_CRASH_SHUTDOWN "57P02"
+ #define KIWI_CANNOT_CONNECT_NOW "57P03"
+ #define KIWI_DATABASE_DROPPED "57P04"
++#define KIWI_IDLE_SESSION_TIMEOUT "57P05"
+ 
+ /* Class 58 - System Error "errors external to PostgreSQL itself" */
+ #define KIWI_SYSTEM_ERROR "58000"
+```
+
+**File**: `src/postgres/src/backend/tcop/postgres.c` (modified, +5/-1)
+```diff
+@@ -7356,8 +7356,12 @@ PostgresMain(const char *dbname, const char *username)
+ 				set_ps_display("idle");
+ 				pgstat_report_activity(STATE_IDLE, NULL);
+ 
++				/*
++				 * YB: Connection Manager handles the client's timeouts itself, so
++				 * its backends never arm this timer.
++				 */
+ 				/* Start the idle-session timer */
+-				if (IdleSessionTimeout > 0)
++				if (IdleSessionTimeout > 0 && !YbIsClientYsqlConnMgr())
+ 				{
+ 					idle_session_timeout_enabled = true;
+ 					enable_timeout_after(IDLE_SESSION_TIMEOUT,
+```
+
+**File**: `src/postgres/src/backend/utils/misc/guc.c` (modified, +8/-1)
+```diff
+@@ -2953,7 +2953,14 @@ BeginReportingGUCOptions(void)
+ 	{
+ 		struct config_generic *conf = hentry->gucvar;
+ 
+-		if (yb_should_report_guc(conf))
++		/*
++		 * YB: Connection Manager enforces idle_session_timeout on the logical
++		 * client, so tell it the value at login whatever its source. A default
++		 * of the role, database or server goes with no source flag.
++		 */
++		if (yb_should_report_guc(conf) ||
++			(YbIsClientYsqlConnMgr() &&
++			 strcmp(conf->name, "idle_session_timeout") == 0))
+ 		{
+ 			ReportGUCOption(conf);
+ 
 ```
 
 ---
 
-### Incident Patch 3: `03df98ae` (2026-12-28)
-**Commit Message**: [#41792] YSQL: Fix tserver crash reading `pg_stat_replication` when a replication slot was never streamed (#41793)
+### Incident Patch 2: `69665c3b` (2026-12-29)
+**Commit Message**: [#42019] DocDB: Skip FATAL backtrace in PgAdvisoryLockTest.SessionTerminatedOnSessionTxnHeartbeatFailures (#42042)
 
 ## Summary
 
-A replication slot has no `active_pid` until a walsender first streams it and `InitVirtualWALForCDC` writes the value, but `ListSlotEntries` treated a missing `active_pid` as an illegal state. With any walsender running, a single never-streamed slot therefore made a read of `pg_stat_replication` fail an `RSTATUS_DCHECK`, which crashes the tserver in debug builds. `ListSlotEntries` now reports a missing `active_pid` as `0` (no walsender), as `ListReplicationSlots` already does. Separately from the fix, the test was changed to reproduce the crash reliably: it creates an extra slot that is never streamed, and no longer waits for slots to become active, which never guaranteed an `active_pid` because a slot counts as active from its creation. This fixes the flaky test `PgBuiltinGlobalViewsTest.TestGvPgStatReplication`.
+The test requires `conn1`'s session to be terminated within the transaction timeout (45s in TSAN), and the tserver starts refusing the session only one heartbeat period (1.5s in TSAN) before that. The refused `INSERT` becomes a `FATAL`, and because `yb_log_min_backtraces` defaults to `FATAL`, the backend symbolizes a backtrace before reporting the error to the client; the gap between refusal and `FATAL` was about 1.45s in CSI and 1.7-1.8s locally, which pushed the measured time past the timeout (the backtrace as the source of the delay is inferred from log timing and the code path, not profiled). Set `yb_log_min_backtraces` to `panic` on `conn1` so that the error is reported right away, leaving the timing assertion unchanged.
+
+Introduced by 4e8186d8d2d ([#25566] DocDB: Terminate the PG session when its session level transaction is aborted (#39310)), which added this test: it has failed in CSI since its first run.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
+
+## Te
+
+**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +3/-0)
+```diff
+@@ -248,6 +248,9 @@ TEST_F(PgAdvisoryLockTest, SessionTerminatedOnSessionTxnHeartbeatFailures) {
+   auto conn1 = ASSERT_RESULT(Connect());
+   auto conn2 = ASSERT_RESULT(Connect());
+   ASSERT_OK(conn1.Execute("CREATE TABLE foo (k INT PRIMARY KEY)"));
++  // The backend symbolizes a FATAL's backtrace before reporting the error. In TSAN that can use up
++  // the heartbeat period between the session's termination and the txn timeout.
++  ASSERT_OK(conn1.Execute("SET yb_log_min_backtraces = 'panic'"));
+   ASSERT_OK(conn1.Fetch("select pg_advisory_lock(10)"));
+ 
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_simulate_failing_pg_session_txn_heartbeats) = true;
+```
+
+---
+
+### Incident Patch 3: `8498bb19` (2026-12-30)
+**Commit Message**: [#42099] DocDB: Fix AdvisoryLockTest.LeaderChange stepdown race with load balancer (#42100)
+
+## Summary
+
+The `pg_advisory_locks` table can be created once only 2 of the 3 tservers have registered, so its tablet may start with 2 replicas and the load balancer adds the third one later as a `PRE_VOTER`. If the test stepped the leader down during that addition, `RaftConsensus::StepDown` correctly refused with `LEADER_NOT_READY_TO_STEP_DOWN` and the test failed. The test now calls `WaitForLoadBalancerToStabilize` first, so the replica addition finishes before the stepdown. It then turns off `enable_load_balancing` for the rest of this test, so that the balancer does not start leader moves of its own around the explicit stepdown.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh fastdebug --gcc15 --cxx-test pg_global_views-test --gtest-filter PgBuiltinGlob
+./yb_build.sh tsan --clang21 --cxx-test advisory_lock-test --gtest-filter AdvisoryLockTest.LeaderChange -n 100 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashb
 
-**File**: `src/yb/tserver/pg_client_service.cc` (modified, +2/-4)
+**File**: `src/yb/client/advisory_lock-test.cc` (modified, +7/-0)
 ```diff
-@@ -1920,9 +1920,6 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
-       RSTATUS_DCHECK(
-           entry.last_pub_refresh_time.has_value(), IllegalState,
-           "Slot entry for stream $0 does not have last pub refresh time", entry.key.stream_id);
--      RSTATUS_DCHECK(
--          entry.active_pid.has_value(), IllegalState,
--          "Slot entry for stream $0 does not have active pid", entry.key.stream_id);
+@@ -43,6 +43,7 @@
+ #include "yb/util/std_util.h"
+ #include "yb/util/test_thread_holder.h"
  
-       auto slot_entry = resp->add_slot_entries();
-       slot_entry->set_stream_id(entry.key.stream_id.ToString());
-@@ -1931,7 +1928,8 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
-       slot_entry->set_xmin(entry.xmin.value());
-       slot_entry->set_record_id_commit_time_ht(entry.record_id_commit_time.value());
-       slot_entry->set_last_pub_refresh_time(entry.last_pub_refresh_time.value());
--      slot_entry->set_active_pid(entry.active_pid.value());
-+      // Unset until the slot is streamed for the first time.
-+      slot_entry->set_active_pid(entry.active_pid.value_or(0));
-     }
++DECLARE_bool(enable_load_balancing);
+ DECLARE_int32(catalog_manager_bg_task_wait_ms);
+ DECLARE_uint32(num_advisory_locks_tablets);
  
-     return Status::OK();
-```
-
-**File**: `src/yb/yql/pgwrapper/pg_global_views-test.cc` (modified, +2/-12)
-```diff
-@@ -1267,8 +1267,9 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
-   ASSERT_OK(conn_->Execute("CREATE TABLE gv_repl_tbl (k INT PRIMARY KEY)"));
-   ASSERT_OK(conn_->Execute("INSERT INTO gv_repl_tbl VALUES (1)"));
+@@ -286,6 +287,12 @@ TEST_F(AdvisoryLockTest, WaitOnConflict) {
+ }
  
-+  // The last slot is never streamed, so it has no active_pid. The view must tolerate that.
-   std::vector<std::string> slot_names;
--  for (int i = 0; i < num_tservers; ++i) {
-+  for (int i = 0; i <= num_tservers; ++i) {
-     slot_names.push_back(Format("gv_repl_slot_$0", i));
-     ASSERT_OK(conn_->FetchFormat(
-         "SELECT * FROM pg_create_logical_replication_slot('$0', 'test_decoding')",
-@@ -1300,17 +1301,6 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
-     recv_procs.push_back(std::move(proc));
-   }
- 
--  // pg_stat_replication reads every slot's active_pid, which is persisted only
--  // once a walsender attaches. Wait for all slots to go active first (via
--  // pg_replication_slots, which does not read active_pid) so the subsequent
--  // global-view query sees a fully populated active_pid for every slot.
--  ASSERT_OK(LoggedWaitFor([this, num_tservers]() -> Result<bool> {
--    auto active_slots = VERIFY_RESULT(conn_->FetchRow<int64_t>(
--        "SELECT count(*) FROM pg_replication_slots WHERE active"));
--    return active_slots == static_cast<int64_t>(num_tservers);
--  }, 30s * kTimeMultiplier,
--     "Waiting for all replication slots to become active"));
--
-   ASSERT_OK(LoggedWaitFor([this]() -> Result<bool> {
-     return VerifyTserverUuidsInView("pg_stat_replication").ok();
-   }, 30s * kTimeMultiplier,
+ TEST_F(AdvisoryLockTest, LeaderChange) {
++  // The tablet may be created before all tservers register, and its leader refuses to step down
++  // while the load balancer is adding the missing replica.
++  ASSERT_OK(cluster_->WaitForLoadBalancerToStabilize(60s * kTimeMultiplier));
++  // Only the stepdown below should move the leader.
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_load_balancing) = false;
++
+   // Acquired locks should be found after leader change.
+   auto session = NewSession();
+   session->SetTransaction(ASSERT_RESULT(StartTransaction()));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41981** (2026-12-28): [BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
-- **PR #41980** (2026-12-28): [BACKPORT 2026.1][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
-- **PR #41971** (2026-12-28): [2026.2][DEVOPS-4141] test-automation: mac regression tests (@svarnau)
-- **PR #41965** (closed): [#41963] CDC: Fix replication slots that get stuck or skip rows after DDL on the publisher (@suranjan)
-- **PR #41905** (2026-12-28): [#35978] CDC: Keep a slot's replica identity when TRUNCATE or a rewrite replaces the table (@suranjan)
-- **PR #41878** (closed): [#28346] YSQL: Send transaction events to the session once, in order (prototype) (@pao214)
+- **PR #42129** (2026-12-30): [#42128] YSQL: ConnMgr - Don't clear a stats segment that is not attached (@arpit-saxena)
+- **PR #42116** (2026-12-30): [BACKPORT 2026.2][PLAT-23639,PLAT-24060] YBA: Persist YNP sysctl settings, in /etc/sysctl.d for Ubuntu 26.04 (@shashwat-yb)
+- **PR #42115** (2026-12-30): [BACKPORT 2026.1][#33312] CDC: Test that a publication's drop time is after the commit under clock skew (#42015) (@devansh5398)
+- **PR #42114** (2026-12-30): [BACKPORT 2026.2][#33312] CDC: Test that a publication's drop time is after the commit under clock skew (#42015) (@devansh5398)
+- **PR #42103** (closed): [#38380] Agents: Limit the raw push block to yugabyte-db (@chidmuthu)
+- **PR #42100** (2026-12-30): [#42099] DocDB: Fix AdvisoryLockTest.LeaderChange stepdown race with load balancer (@csi-fix)
 
 ---
 
@@ -2734,38 +2801,64 @@ _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale ex
+## X. [DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio
 
 **RULE**:
-When implementing operations in `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestIdleSessionTimeout.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb2ce5ae`: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `241f4d8c`: [DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connection Manager. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestIdleSessionTimeout.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
-    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
-    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
-    // --expecteddir, pg_isolation_regress through --outputdir.
-    args.add("--expecteddir=" + outputDir);
+// Copyright (c) YugabyteDB, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License. You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software distributed under the License
+// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+// or implied. See the License for the specific language governing permissions and limitations
+// under the License.
+//
+
+package org.yb.ysqlconnmgr;
+
+import static org.yb.AssertionWrappers.assertEquals;
+import static org.yb.AssertionWrappers.assertTrue;
+import static org.yb.AssertionWrappers.fail;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.yb.YBTestRunner;
+import org.yb.minicluster.MiniYBClusterBuilder;
+import org.yb.pgsql.ConnectionBuilder;
+import org.yb.pgsql.ConnectionEndpoint;
+import org.yb.util.RequiresLinux;
+
+/**
+ * idle_session_timeout is a client setting: Con
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
-    // files in outputDir before inputDir and post-process them in place before diffing (see
-    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
-    // the same files.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb2ce5ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `241f4d8c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

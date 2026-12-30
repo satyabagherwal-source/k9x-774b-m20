@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T14:47:59.506Z",
+  "last_updated": "2026-12-30T15:08:25.082Z",
   "total_verified_learnings": 9453,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42929,
+  "total_items": 42933,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -249467,8 +249467,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "e0f0b4f3",
-      "content_hash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
+      "source_version": "252eec47",
+      "content_hash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -249641,6 +249641,11 @@
           "number": 16154,
           "title": "[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16635,
+          "title": "[DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249648,7 +249653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T11:39:40.063Z",
+      "verified_at": "2026-12-30T15:08:14.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249714,10 +249719,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "e0f0b4f3",
-      "content_hash": "17f42bc488bc8d3faf3b44f8a4dde9ea82d4ca973e4ce676688378d46769c27b",
+      "source_version": "252eec47",
+      "content_hash": "0b186ba755a48e6853740e351314cffaf2ebc7211b1fca220b700477af89ce09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T11:39:41.738Z"
+      "persisted_at": "2026-12-30T15:08:16.411Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -249787,9 +249792,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "6687240bf7fd4a9c83a6c7ea980483535c1b40b53139dfd2655d41f07c64d957",
+      "content_hash": "a2135ae1d5acbab2f8e5d25c3b331f57fb79fb2c2c7cd1d58b1b452c7f3a6c6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:44:01.774Z"
+      "persisted_at": "2026-12-30T15:08:25.082Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -255500,8 +255505,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "68e0e4af",
-      "content_hash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
+      "source_version": "14f42f3f",
+      "content_hash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -255694,6 +255699,11 @@
           "number": 16284,
           "title": "retry config.lock contention in Repository::write_config",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16634,
+          "title": "Reset wt list drain timeout on progress and render warning after table",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255701,7 +255711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T15:05:31.897Z",
+      "verified_at": "2026-12-30T15:08:00.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255743,10 +255753,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "164ab645",
-      "content_hash": "138fcdb4a2decdb455580d023a8831bdf7254e8a15fac5926cc69a9ac4c2689d",
+      "source_version": "14f42f3f",
+      "content_hash": "7f4d40ebca916f67fc96f16d1f4e4cdd7cb3a6fb5bee75011a94acbc667ff846",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T17:19:03.000Z"
+      "persisted_at": "2026-12-30T15:08:01.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -255755,10 +255765,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "68e0e4af",
-      "content_hash": "bc9ba04955423375274349c91b9becd17b5d96beebd8f41750cf92770c4353da",
+      "source_version": "14f42f3f",
+      "content_hash": "f58032028b194af177981874f536dc183de7e6beb939c8aff08857f8c9f43e3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:05:33.471Z"
+      "persisted_at": "2026-12-30T15:08:01.703Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -255780,9 +255790,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "92417c4db193f4077ea6d62aee2a7ca8d25911375d3d0d8d1d783b3b340a4586",
+      "content_hash": "8fbfdabf71ff152b6e5f2162ef211341ad195883b886e1ea6205d8567e6227e1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T17:19:23.395Z"
+      "persisted_at": "2026-12-30T15:08:20.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -255792,9 +255802,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d128c2ae8a485ff374046b9b4fd0b7627c7ab69ca475bf8dd82707632408be1",
+      "content_hash": "9fc79e23ad7dba926d3752869748d1660131ac272ec3cc46d92fac7ce237e94d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:05:50.973Z"
+      "persisted_at": "2026-12-30T15:08:21.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -299948,10 +299958,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "51b50864",
-      "content_hash": "9f70195734a300bec68ab0b45cf4659b8c105e3bca07a9782a42a26ffb5eba80",
+      "source_version": "252eec47",
+      "content_hash": "c5f47d47622fa36c838f88004477e6f926a6b4f388243b5188d2b462b76ced0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:43:46.431Z"
+      "persisted_at": "2026-12-30T15:08:16.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -306808,7 +306818,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR-2",
       "source_version": "hf-baidu-unlimited-ocr-2",
-      "content_hash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
+      "content_hash": "dfce47403dad3dcb11cd8bc4f70ad23a250d9ab4e94f81fafced7a450a85f5e7",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md",
       "promoted_rules": [],
@@ -306817,7 +306827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T09:35:46.135Z",
+      "verified_at": "2026-12-30T15:07:56.609Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306834,9 +306844,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "repository": "baidu/Unlimited-OCR-2",
       "source_version": "hf-baidu-unlimited-ocr-2",
-      "content_hash": "677b1778239ec314d3527424f7eaa1aa4436e71ed0c013359de7bfc83f6232d1",
+      "content_hash": "9744e9891fc43375896f242e6cb28904a28501f38db86772b810a4b303cdf367",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T09:35:47.035Z"
+      "persisted_at": "2026-12-30T15:07:57.502Z"
     },
     "rule-9037": {
       "learning_id": "rule-9037",
@@ -306936,9 +306946,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac7e2783e1a2b2a3eceb016836c6b4e6459b2b441109f68b21053b19cffc7119",
+      "content_hash": "11a709a0227ca0c4cebe21966ebb8ca17b498e9a222080bd5654abe0630766df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T09:36:38.003Z"
+      "persisted_at": "2026-12-30T15:08:22.024Z"
     },
     "learn-huggingface-ccore-qwen3-5-4b-3d-coder": {
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
@@ -315991,9 +316001,9 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "428d6264200f737dff0148ee2b31fadf4c7d251b159786a6ecc951eaaf7e0d37",
+      "content_hash": "3ee9607a09c3afb522dc39cccfa2f2aeee784e5a490dc432e704c6145a40be03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:44:01.335Z"
+      "persisted_at": "2026-12-30T15:08:24.740Z"
     },
     "rule-9183": {
       "learning_id": "rule-9183",
@@ -605811,6 +605821,58 @@
       "content_hash": "4d33e260976e89d968868b5a4ed5aa0982eb6d7085c43199a5ca6ff3b0c8d3a2",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T14:47:58.476Z"
+    },
+    "rule-16634": {
+      "learning_id": "rule-16634",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16634,
+      "title": "Reset wt list drain timeout on progress and render warning after table",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "14f42f3f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T15:08:00.012Z"
+    },
+    "candidate_directive-reset-wt-list-drain-timeout-on-progress-and-render-warning-after-table": {
+      "item_id": "candidate_directive-reset-wt-list-drain-timeout-on-progress-and-render-warning-after-table",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S4UJ-reset-wt-list-drain-timeout-on-progress-and-render-warning-after-table.md",
+      "title": "Reset wt list drain timeout on progress and render warning after table",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6095f137663ec4026de82fcd9421ec208fdce23368ff7a0f6622b6c5b696ca96",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T15:08:20.492Z"
+    },
+    "rule-16635": {
+      "learning_id": "rule-16635",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16635,
+      "title": "[DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "252eec47",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T15:08:14.763Z"
+    },
+    "candidate_directive-db-25760-ysql-enforce-idle_session_timeout-on-the-logical-client-in-connectio": {
+      "item_id": "candidate_directive-db-25760-ysql-enforce-idle_session_timeout-on-the-logical-client-in-connectio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7UA-db-25760-ysql-enforce-idle_session_timeout-on-the-logical-client-in-connectio.md",
+      "title": "[DB-25760] YSQL: Enforce idle_session_timeout on the logical client in Connectio",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c1a0adc73fc942ba7cfe78fa937665faddd7ee6ea29d418ec8d97fcf818af40",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T15:08:24.371Z"
     }
   },
   "ai-builder-brain": {

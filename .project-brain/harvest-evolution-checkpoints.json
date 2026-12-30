@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T14:47:59.831Z",
+  "last_updated": "2026-12-30T15:08:25.372Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T10:05:32.788Z",
@@ -293,7 +293,7 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-28T15:05:48.563Z",
+      "processed_at": "2026-12-30T15:08:19.547Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -823,7 +823,7 @@
       "staged_for_review": 1
     },
     "yugabyte-yugabyte-db-learnings.md": {
-      "processed_at": "2026-12-29T02:43:58.630Z",
+      "processed_at": "2026-12-30T15:08:22.431Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1668,7 +1668,7 @@
       "staged_for_review": 0
     },
     "hf-baidu-unlimited-ocr-2-learnings.md": {
-      "processed_at": "2026-12-22T09:36:37.484Z",
+      "processed_at": "2026-12-30T15:08:21.527Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5523,7 +5523,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14847,
+  "total_dossiers_evaluated": 14850,
   "total_canonical_promoted": 1294,
-  "total_staged_for_review": 11022
+  "total_staged_for_review": 11024
 }

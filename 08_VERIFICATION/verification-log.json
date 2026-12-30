@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-49IC",
-    "timestamp": "2026-12-28T03:06:35.940Z",
-    "repository": "thaw-app/Thaw",
-    "learningId": "learn-github-thaw-app-thaw",
-    "contentHash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-4BFK",
-    "timestamp": "2026-12-28T03:06:38.432Z",
-    "repository": "fission/fission",
-    "learningId": "learn-github-fission-fission",
-    "contentHash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-4DL9",
-    "timestamp": "2026-12-28T03:06:41.229Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-P4A7",
     "timestamp": "2026-12-28T03:22:48.943Z",
     "repository": "fishaudio/drama-3",
@@ -7490,6 +7445,51 @@
     "repository": "Automattic/harper",
     "learningId": "learn-github-automattic-harper",
     "contentHash": "8c447b36d758afae5a832d1654d66fad8442fb44c088f7c1f983c00b17c55926",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-RMRT",
+    "timestamp": "2026-12-30T15:07:57.065Z",
+    "repository": "baidu/Unlimited-OCR-2",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "dfce47403dad3dcb11cd8bc4f70ad23a250d9ab4e94f81fafced7a450a85f5e7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-RPFM",
+    "timestamp": "2026-12-30T15:08:00.514Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-S0T9",
+    "timestamp": "2026-12-30T15:08:15.261Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

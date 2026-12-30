@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T14:47:53.403Z",
-    "lastVerified": "2026-12-30T14:47:53.403Z",
+    "lastChecked": "2026-12-30T15:08:19.251Z",
+    "lastVerified": "2026-12-30T15:08:19.251Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,12 +159,12 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T13:08:08.079Z",
-    "lastVerified": "2026-12-30T13:08:08.079Z",
+    "lastChecked": "2026-12-30T15:08:08.161Z",
+    "lastVerified": "2026-12-30T15:08:08.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -173,7 +173,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5a19a175"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -246,9 +247,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-30T04:42:26.763Z",
+    "lastChecked": "2026-12-30T15:08:03.344Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-30T04:42:26.763Z"
+    "lastVerified": "2026-12-30T15:08:03.344Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -291,16 +292,16 @@
   "enaqx-awesome-react": {
     "name": "awesome-react",
     "officialUrl": "https://github.com/enaqx/awesome-react",
-    "lastChecked": "2026-12-26T08:10:37.687Z",
+    "lastChecked": "2026-12-30T15:07:58.576Z",
     "revisionIdentifier": "e6fd973e",
-    "lastVerified": "2026-12-26T08:10:37.687Z"
+    "lastVerified": "2026-12-30T15:07:58.576Z"
   },
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-29T05:57:21.778Z",
+    "lastChecked": "2026-12-30T15:08:00.687Z",
     "revisionIdentifier": "f1832325",
-    "lastVerified": "2026-12-29T05:57:21.778Z"
+    "lastVerified": "2026-12-30T15:08:00.687Z"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -761,14 +762,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T15:05:30.337Z",
-    "lastVerified": "2026-12-28T15:05:30.337Z",
+    "lastChecked": "2026-12-30T15:07:58.462Z",
+    "lastVerified": "2026-12-30T15:07:58.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
+    "contentHash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5766,14 +5767,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-29T02:43:42.883Z",
-    "lastVerified": "2026-12-29T02:43:42.883Z",
+    "lastChecked": "2026-12-30T15:08:13.218Z",
+    "lastVerified": "2026-12-30T15:08:13.218Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "bc2cd465c8be7bb5841ec2603ef7fa1f9e5b80dec6594bf4c55cb96aeead907b",
+    "contentHash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12944,6 +12945,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
     "contentHash": "9abbb8f437358d164d8ceaed52d08d208ac0da1c99488263cd5f504fe645e14d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-ocr-2": {
+    "name": "baidu/Unlimited-OCR-2",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T15:07:55.962Z",
+    "lastVerified": "2026-12-30T15:07:55.962Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "dfce47403dad3dcb11cd8bc4f70ad23a250d9ab4e94f81fafced7a450a85f5e7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

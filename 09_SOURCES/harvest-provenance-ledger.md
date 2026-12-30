@@ -22889,3 +22889,6 @@ Every entry in this ledger must capture:
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `75465c0b` | Multi-dimensional audit evidence | 2026-12-30T14:42:52.079Z |
 | `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-30T14:42:57.570Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `772961d0` | Multi-dimensional audit evidence | 2026-12-30T14:47:49.338Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-30T15:07:57.072Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `14f42f3f` | Multi-dimensional audit evidence | 2026-12-30T15:08:00.521Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `252eec47` | Multi-dimensional audit evidence | 2026-12-30T15:08:15.269Z |

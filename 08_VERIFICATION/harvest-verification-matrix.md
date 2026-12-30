@@ -22856,3 +22856,6 @@
 | `CYCLE-20261230-VDIG` | `2026-12-30T14:42:52.072Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16632` | Yes (`392335e1...`) |
 | `CYCLE-20261230-VHQZ` | `2026-12-30T14:42:57.563Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`9abbb8f4...`) |
 | `CYCLE-20261230-1QVM` | `2026-12-30T14:47:49.330Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16633` | Yes (`8c447b36...`) |
+| `CYCLE-20261230-RMRT` | `2026-12-30T15:07:57.065Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`dfce4740...`) |
+| `CYCLE-20261230-RPFM` | `2026-12-30T15:08:00.514Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16634` | Yes (`edda99ea...`) |
+| `CYCLE-20261230-S0T9` | `2026-12-30T15:08:15.261Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16635` | Yes (`361dd4a9...`) |

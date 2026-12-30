@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T14:47:58.882Z",
+  "last_updated": "2026-12-30T15:08:24.740Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -21010,8 +21010,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "138fcdb4a2decdb455580d023a8831bdf7254e8a15fac5926cc69a9ac4c2689d",
-      "created_at": "2026-12-25T17:19:03.000Z"
+      "content_hash": "7f4d40ebca916f67fc96f16d1f4e4cdd7cb3a6fb5bee75011a94acbc667ff846",
+      "created_at": "2026-12-30T15:08:01.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -21019,8 +21019,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "92417c4db193f4077ea6d62aee2a7ca8d25911375d3d0d8d1d783b3b340a4586",
-      "created_at": "2026-12-25T17:19:23.395Z"
+      "content_hash": "8fbfdabf71ff152b6e5f2162ef211341ad195883b886e1ea6205d8567e6227e1",
+      "created_at": "2026-12-30T15:08:20.868Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -30004,8 +30004,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "9f70195734a300bec68ab0b45cf4659b8c105e3bca07a9782a42a26ffb5eba80",
-      "created_at": "2026-12-29T02:43:46.431Z"
+      "content_hash": "c5f47d47622fa36c838f88004477e6f926a6b4f388243b5188d2b462b76ced0e",
+      "created_at": "2026-12-30T15:08:16.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -31622,8 +31622,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-research-knowledge-intelligence-baidu-unlimited-ocr-2-c.md",
       "repository": "baidu/Unlimited-OCR-2",
-      "content_hash": "677b1778239ec314d3527424f7eaa1aa4436e71ed0c013359de7bfc83f6232d1",
-      "created_at": "2026-12-22T09:35:47.035Z"
+      "content_hash": "9744e9891fc43375896f242e6cb28904a28501f38db86772b810a4b303cdf367",
+      "created_at": "2026-12-30T15:07:57.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian",
@@ -31631,8 +31631,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-learnings-research-knowledge-intelligence-hf-baidu-unli.md",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
-      "content_hash": "ac7e2783e1a2b2a3eceb016836c6b4e6459b2b441109f68b21053b19cffc7119",
-      "created_at": "2026-12-22T09:36:38.003Z"
+      "content_hash": "11a709a0227ca0c4cebe21966ebb8ca17b498e9a222080bd5654abe0630766df",
+      "created_at": "2026-12-30T15:08:22.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants",
@@ -33709,8 +33709,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "428d6264200f737dff0148ee2b31fadf4c7d251b159786a6ecc951eaaf7e0d37",
-      "created_at": "2026-12-29T02:44:01.335Z"
+      "content_hash": "3ee9607a09c3afb522dc39cccfa2f2aeee784e5a490dc432e704c6145a40be03",
+      "created_at": "2026-12-30T15:08:24.740Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",

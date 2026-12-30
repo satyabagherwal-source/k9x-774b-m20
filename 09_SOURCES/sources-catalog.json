@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "68e0e4af",
+    "sourceVersion": "14f42f3f",
     "license": "Apache-2.0",
-    "contentHash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
-    "lastHarvestedAt": "2026-12-28T15:05:32.359Z",
+    "contentHash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
+    "lastHarvestedAt": "2026-12-30T15:08:00.521Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "51b50864",
+    "sourceVersion": "252eec47",
     "license": "NOASSERTION",
-    "contentHash": "bc2cd465c8be7bb5841ec2603ef7fa1f9e5b80dec6594bf4c55cb96aeead907b",
-    "lastHarvestedAt": "2026-12-29T02:43:45.337Z",
+    "contentHash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
+    "lastHarvestedAt": "2026-12-30T15:08:15.269Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
-    "lastHarvestedAt": "2026-12-22T09:35:46.571Z",
+    "contentHash": "dfce47403dad3dcb11cd8bc4f70ad23a250d9ab4e94f81fafced7a450a85f5e7",
+    "lastHarvestedAt": "2026-12-30T15:07:57.072Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {
