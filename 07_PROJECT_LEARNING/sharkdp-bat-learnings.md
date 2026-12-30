@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `902b7eb3`  
+> **Source Version**: `8e3bc87e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T12:53:59.189Z  
+> **Timestamp**: 2026-12-30T16:05:19.123Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:53:59.184Z  
+> **Harvest Timestamp**: 2026-12-30T16:05:19.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61897 stars
+- **Stars / Engagement**: 61989 stars
 
 ---
 
@@ -612,265 +612,10 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `390393c1` (2026-12-26)
-**Commit Message**: Merge pull request #4344 from Anuz-bit/fix/markdown-yaml-fences
+### Incident Patch 1: `aa6f14c7` (2026-12-28)
+**Commit Message**: docs(changelog): add entry for LineRanges::none() fix
 
-Highlight YAML fenced code blocks in Markdown
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
- 
- ## Features
- 
-+- Syntax highlighting for YAML and YML fenced code blocks in Markdown files, see #4344 (@Anuz-bit)
- - Map F# and Visual C++ project files (`.fsproj`, `.vcxproj`, `.vcxproj.filters`) to XML syntax highlighting, see #4256 (@Majkey25)
- - Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
- - Map `.ignore` (read by ripgrep and fd) to Git Ignore syntax highlighting, see #4168 (@Harp404)
-```
-
-**File**: `assets/patches/Markdown.sublime-syntax.patch` (modified, +18/-3)
-```diff
-@@ -1,5 +1,5 @@
- diff --git syntaxes/01_Packages/Markdown/Markdown.sublime-syntax syntaxes/01_Packages/Markdown/Markdown.sublime-syntax
--index 19dc685d..57b433b1 100644
-+index 19dc685d..b333d559 100644
- --- syntaxes/01_Packages/Markdown/Markdown.sublime-syntax
- +++ syntaxes/01_Packages/Markdown/Markdown.sublime-syntax
- @@ -20,83 +20,74 @@ variables:
-@@ -402,7 +402,7 @@ index 19dc685d..57b433b1 100644
-            )
-          )
-        captures:
--@@ -1070,14 +1020,44 @@ contexts:
-+@@ -1070,14 +1020,59 @@ contexts:
-          5: constant.other.language-name.markdown
-        embed: scope:source.python
-        embed_scope: markup.raw.code-fence.python.markdown-gfm
-@@ -439,6 +439,21 @@ index 19dc685d..57b433b1 100644
- +      escape: '{{code_fence_escape}}'
- +      escape_captures:
- +        0: meta.code-fence.definition.end.typescript.markdown-gfm
-++        1: punctuation.definition.raw.code-fence.end.markdown
-++    - match: |-
-++         (?x)
-++          {{fenced_code_block_start}}
-++          ((?i:yaml|yml))
-++          {{fenced_code_block_trailing_infostring_characters}}
-++      captures:
-++        0: meta.code-fence.definition.begin.yaml.markdown-gfm
-++        2: punctuation.definition.raw.code-fence.begin.markdown
-++        5: constant.other.language-name.markdown
-++      embed: scope:source.yaml
-++      embed_scope: markup.raw.code-fence.yaml.markdown-gfm
-++      escape: '{{code_fence_escape}}'
-++      escape_captures:
-++        0: meta.code-fence.definition.end.yaml.markdown-gfm
- +        1: punctuation.definition.raw.code-fence.end.markdown
-      - match: |-
-           (?x)
-@@ -447,7 +462,7 @@ index 19dc685d..57b433b1 100644
-            {{fenced_code_block_trailing_infostring_characters}}
-        captures:
-          0: meta.code-fence.definition.begin.graphviz.markdown-gfm
--@@ -1148,15 +1128,15 @@ contexts:
-+@@ -1148,15 +1143,15 @@ contexts:
-        escape: '{{code_fence_escape}}'
-        escape_captures:
-          0: meta.code-fence.definition.end.csharp.markdown-gfm
-```
-
-**File**: `tests/syntax-tests/highlighted/Markdown/yaml.md` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+[38;2;253;151;31m#[0m[38;2;253;151;31m [0m[38;2;253;151;31mYAML fenced code blocks[0m
-+
-+[38;2;255;255;255m```[0m[38;2;190;132;255myaml[0m
-+[38;2;166;226;46m---[0m
-+[38;2;117;113;94m#[0m[38;2;117;113;94m Comment line[0m
-+[38;2;249;38;114mname[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;230;219;116m"[0m[38;2;230;219;116mbat[0m[38;2;230;219;116m"[0m
-+[38;2;249;38;114msingle[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;230;219;116m'[0m[38;2;230;219;116mvalue[0m[38;2;230;219;116m'[0m
-+[38;2;249;38;114menabled[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255mtrue[0m
-+[38;2;249;38;114mdisabled[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255mfalse[0m
-+[38;2;249;38;114mcount[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255m42[0m
-+[38;2;249;38;114mratio[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255m3[0m[38;2;190;132;255m.[0m[38;2;190;132;255m14[0m
-+[38;2;249;38;114mserver[0m[38;2;255;255;255m:[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mhost[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;230;219;116mlocalhost[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mports[0m[38;2;255;255;255m:[0m
-+[38;2;255;255;255m    [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;190;132;255m8080[0m
-+[38;2;255;255;255m    [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;190;132;255m8443[0m
-+[38;2;249;38;114mliteral[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;249;38;114m|[0m
-+[38;2;230;219;116m  first line[0m
-+[38;2;230;219;116m  second line[0m
-+[38;2;249;38;114mfolded[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;249;38;114m>[0m
-+[38;2;230;219;116m  folded text[0m
-+[38;2;230;219;116m  continues here[0m
-+[38;2;166;226;46m...[0m
-+[38;2;255;255;255m```[0m
-+
-+[38;2;255;255;255mParagraph with [0m[1;38;2;249;38;114m**[0m[1;38;2;249;38;114mbold[0m[1;38;2;249;38;114m**[0m[38;2;255;255;255m, [0m[3;38;2;228;46;112m*[0m[3;38;2;228;46;112mitalic[0m[3;38;2;228;46;112m*[0m[38;2;255;255;255m, and [0m[38;2;236;53;51m`[0m[38;2;236;53;51minline code[0m[38;2;236;53;51m`[0m[38;2;255;255;255m after yaml.[0m
-+
-+[38;2;255;255;255m```[0m[38;2;190;132;255myml[0m
-+[38;2;117;113;94m#[0m[38;2;117;113;94m Short alias[0m
-+[38;2;249;38;114mdebug[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255mno[0m
-+[38;2;249;38;114mretries[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255m3[0m
-+[38;2;249;38;114mitems[0m[38;2;255;255;255m:[0m
-+[38;2;255;255;255m  [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;230;219;116mone[0m
-+[38;2;255;255;255m  [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;230;219;116mtwo[0m
-+[38;2;255;255;255m```[0m
-+
-+[38;2;255;255;255mParagraph with [0m[38;2;255;255;255m[[0m[38;2;255;255;255ma link[0m[38;2;255;255;255m][0m[38;2;255;255;255m([0m[4;38;2;166;226;46mhttps://example.com[0m[38;2;255;255;255m)[0m[38;2;255;255;255m after yml.[0m
-+
-+[38;2;255;255;255m~~~[0m[38;2;190;132;255mYAML[0m
-+[38;2;117;113;94m#[0m[38;2;117;113;94m Uppercase alias with tilde fence[0m
-+[38;2;249;38;114mapp[0m[38;2;255;255;255m:[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mname[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;230;219;116mdemo[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mactive[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255myes[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mversion[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255m2[0m
-+[38;2;255;255;255m  [0m[38;2;249;38;114mnotes[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;249;38;114m|[0m
-+[38;2;230;219;116m    tilde fence block[0m
-+[38;2;255;255;255m~~~[0m
-+
-+[38;2;253;151;31m##[0m[38;2;253;151;31m [0m[38;2;253;151;31mAfter uppercase YAML[0m
-+
-+[38;2;255;255;255m```[0m[38;2;190;132;255mYML[0m
-+[38;2;117;113;94m#[0m[38;2;117;113;94m Uppercase short alias[0m
-+[38;2;249;38;114mflag[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;190;132;255mtrue[0m
-+[38;2;249;38;114mtags[0m[38;2;255;255;255m:[0m
-+[38;2;255;255;255m  [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;230;219;116malpha[0m
-+[38;2;255;255;255m  [0m[38;2;255;255;255m-[0m[38;2;255;255;255m [0m[38;2;230;219;116mbeta[0m
-+[38;2;249;38;114msummary[0m[38;2;255;255;255m:[0m[38;2;255;255;255m [0m[38;2;249;38;114m>[0m
-+[38;2;230;219;116m  multiline scalar[0m
-+[38;2;230;219;116m  in YML block[0m
-+[38;2;255;255;255m```[0m
-+
-+[38;2;255;255;255mFinal paragraph with [0m[1;38;2;249;38;114m**[0m[1;38;2;249;38;114mbold[0m[1;38;2;249;38;114m**[0m[38;2;255;255;255m and [0m[3;38;2;228;46;112m*[0m[3;38;2;228;46;112mitalic[0m[3;38;2;228;46;112m*[0m[38;2;255;255;255m text after closing fence.[0m
-```
-
-**File**: `tests/syntax-tests/source/Markdown/yaml.md` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+# YAML fenced code blocks
-+
-+```yaml
-+---
-+# Comment line
-+name: "bat"
-+single: 'value'
-+enabled: true
-+disabled: false
-+count: 42
-+ratio: 3.14
-+server:
-+  host: localhost
-+  ports:
-+    - 8080
-+    - 8443
-+literal: |
-+  first line
-+  second line
-+folded: >
-+  folded text
-+  continues here
-+...
-+```
-+
-+Paragraph with **bold**, *italic*, and `inline code` after yaml.
-+
-+```yml
-+# Short alias
-+debug: no
-+retries: 3
-+items:
-+  - one
-+  - two
-+```
-+
-+Paragraph with [a link](https://example.com) after yml.
-+
-+~~~YAML
-+# Uppercase alias with tilde fence
-+app:
-+  name: demo
-+  active: yes
-+  version: 2
-+  notes: |
-+    tilde fence block
-+~~~
-+
-+## After uppercase YAML
-+
-+```YML
-+# Uppercase short alias
-+flag: true
-+tags:
-+  - alpha
-+  - beta
-+summary: >
-+  multiline scalar
-+  in YML block
-+```
-+
-+Final paragraph with **bold** and *italic* text after closing fence.
-```
-
----
-
-### Incident Patch 2: `550a083c` (2026-12-26)
-**Commit Message**: Add regression test for go code fences in Markdown
-
-**File**: `tests/syntax-tests/highlighted/Markdown/go.md` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+[38;2;253;151;31m#[0m[38;2;253;151;31m [0m[38;2;253;151;31mGo fenced code blocks[0m
-+
-+[38;2;255;255;255m```[0m[38;2;190;132;255mgo[0m
-+[38;2;249;38;114mpackage[0m[38;2;255;255;255m [0m[38;2;255;255;255mmain[0m
-+
-+[38;2;249;38;114mimport[0m[38;2;255;255;255m [0m[38;2;230;219;116m"[0m[38;2;230;219;116mfmt[0m[38;2;230;219;116m"[0m
-+
-+[3;38;2;102;217;239mfunc[0m[38;2;255;255;255m [0m[38;2;166;226;46mmain[0m[38;2;255;255;255m([0m[38;2;255;255;255m)[0m[38;2;255;255;255m [0m[38;2;255;255;255m{[0m
-+[38;2;255;255;255m	[0m[38;2;255;255;255mfmt[0m[38;2;255;255;255m.[0m[38;2;255;255;255mPrintln[0m[38;2;255;255;255m([0m[38;2;230;219;116m"[0m[38;2;230;219;116mhello[0m[38;2;230;219;116m"[0m[38;2;255;255;255m)[0m
-+[38;2;255;255;255m}[0m
-+[38;2;255;255;255m```[0m
-+
-+[38;2;255;255;255mParagraph with [0m[1;38;2;249;38;114m**[0m[1;38;2;249;38;114mbold[0m[1;38;2;249;38;114m**[0m[38;2;255;255;255m, [0m[3;38;2;228;46;112m*[0m[3;38;2;228;46;112mitalic[0m[3;38;2;228;46;112m*[0m[38;2;255;255;255m, and [0m[38;2;236;53;51m`[0m[38;2;236;53;51minline code[0m[38;2;236;53;51m`[0m[38;2;255;255;255m after go.[0m
-+
-+[38;2;255;255;255m```[0m[38;2;190;132;255mgolang[0m
-+[38;2;117;113;94m//[0m[38;2;117;113;94m Long alias[0m
-+[3;38;2;102;217;239mvar[0m[38;2;255;255;255m [0m[38;2;255;255;255mcount[0m[38;2;255;255;255m [0m[3;38;2;166;226;46mint[0m[38;2;255;255;255m [0m[38;2;249;38;114m=[0m[38;2;255;255;255m [0m[38;2;190;132;255m42[0m
-+[38;2;255;255;255m```[0m
-```
-
-**File**: `tests/syntax-tests/source/Markdown/go.md` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+# Go fenced code blocks
-+
-+```go
-+package main
-+
-+import "fmt"
-+
-+func main() {
-+	fmt.Println("hello")
-+}
-+```
-+
-+Paragraph with **bold**, *italic*, and `inline code` after go.
-+
-+```golang
-+// Long alias
-+var count int = 42
-+```
-```
-
----
-
-### Incident Patch 3: `902b7eb3` (2026-12-26)
-**Commit Message**: Merge pull request #4346 from Andr1mon/fix/windows-pager-case-insensitive
-
-Match pager executable names case-insensitively on Windows
+Signed-off-by: Gianluca Morello <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -878,105 +623,367 @@ Match pager executable names case-insensitively on Windows
  
  ## Bugfixes
  
-+- Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
++- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
  - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
  - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
- - Reject a leading `+` in non-context `--line-range` bounds (e.g. `40:++10`, `:+5`, `:-+5`, `+5:`, `-+5:`), see #4326 (@LianSihan)
 ```
 
-**File**: `src/pager.rs` (modified, +49/-8)
+---
+
+### Incident Patch 2: `8e3bc87e` (2026-12-29)
+**Commit Message**: Merge pull request #4376 from prajithmalepati/fix/windows-io-circle
+
+Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -41,12 +41,22 @@ pub(crate) enum PagerKind {
+@@ -14,6 +14,7 @@
+ ## Bugfixes
  
- impl PagerKind {
-     fn from_bin(bin: &str) -> PagerKind {
-+        use std::ffi::OsStr;
-         use std::path::Path;
+ - Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
++- Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
+ - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+ - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
+```
+
+**File**: `src/controller.rs` (modified, +1/-1)
+```diff
+@@ -98,7 +98,7 @@ impl Controller<'_> {
+             (None, None) => false,
+         };
  
-         if bin == "builtin" {
-             return PagerKind::Builtin;
-         }
+-        let stdout_identifier = if cfg!(windows) || attached_to_pager {
++        let stdout_identifier = if attached_to_pager {
+             None
+         } else {
+             clircle::Identifier::stdout()
+```
+
+**File**: `src/input.rs` (modified, +45/-20)
+```diff
+@@ -1,16 +1,50 @@
+ use std::convert::TryFrom;
+ use std::fs;
+ use std::fs::File;
+-use std::io::{self, BufRead, BufReader, Read};
++use std::io::{self, BufRead, BufReader, Read, Seek};
+ use std::path::{Path, PathBuf};
  
-+        // Windows executable names are case-insensitive (e.g. `MORE.COM`, `BAT.EXE`).
-+        #[cfg(windows)]
-+        let stems_eq = |a: &OsStr, b: &OsStr| {
-+            a.to_string_lossy()
-+                .eq_ignore_ascii_case(&b.to_string_lossy())
-+        };
-+        #[cfg(not(windows))]
-+        let stems_eq = |a: &OsStr, b: &OsStr| a == b;
+-use clircle::{Clircle, Identifier};
++use clircle::Identifier;
+ use content_inspector::{self, ContentType};
+ 
+ use crate::error::*;
+ 
+ const CONTENT_INSPECTION_LIMIT: usize = 1024;
+ 
++/// Whether `input` is the file that stdout writes to and has content left to read. Reading it
++/// would then also read back the output, without end. This is the same check that `cat` does.
++///
++/// Pipes, terminals and devices such as `NUL` are never a circle.
++fn is_io_circle(stdout: &Identifier, input: io::Result<File>) -> bool {
++    let has_content_left = |file: &mut File| -> io::Result<bool> {
++        let metadata = file.metadata()?;
++        Ok(metadata.is_file() && file.stream_position()? < metadata.len())
++    };
++    input.is_ok_and(|mut file| {
++        has_content_left(&mut file).unwrap_or(false)
++            && Identifier::try_from(file).is_ok_and(|input| input == *stdout)
++    })
++}
 +
-         // Set to `less` by default on most Linux distros.
-         let pager_bin = Path::new(bin).file_stem();
- 
-@@ -55,14 +65,17 @@ impl PagerKind {
-         let current_bin = env::args_os().next();
- 
-         // Check if the current running binary is set to be our pager.
--        let is_current_bin_pager = current_bin
--            .map(|s| Path::new(&s).file_stem() == pager_bin)
--            .unwrap_or(false);
--
--        match pager_bin.map(|s| s.to_string_lossy()).as_deref() {
--            Some("less") => PagerKind::Less,
--            Some("more") => PagerKind::More,
--            Some("most") => PagerKind::Most,
-+        let is_current_bin_pager = match (pager_bin, current_bin.as_deref()) {
-+            (Some(pager), Some(current)) => Path::new(current)
-+                .file_stem()
-+                .is_some_and(|stem| stems_eq(stem, pager)),
-+            _ => false,
-+        };
-+
-+        match pager_bin {
-+            Some(s) if stems_eq(s, OsStr::new("less")) => PagerKind::Less,
-+            Some(s) if stems_eq(s, OsStr::new("more")) => PagerKind::More,
-+            Some(s) if stems_eq(s, OsStr::new("most")) => PagerKind::Most,
-             _ if is_current_bin_pager => PagerKind::Bat,
-             _ => PagerKind::Unknown,
-         }
-@@ -247,4 +260,32 @@ mod tests {
-         assert!(split_command_windows(r#""C:\tools\less.exe"#).is_err());
-         assert!(split_command_windows(r#""C:\Users\O'Neil\less.exe"#).is_err());
-     }
-+
++/// Returns an error if reading stdin would also read back what is written to stdout.
++pub(crate) fn check_stdin_for_io_circle(stdout: Option<&Identifier>) -> Result<()> {
++    #[cfg(unix)]
++    use std::os::fd::AsFd;
 +    #[cfg(windows)]
-+    #[test]
-+    fn pager_kind_is_case_insensitive_on_windows() {
-+        use super::PagerKind;
++    use std::os::windows::io::AsHandle;
 +
-+        assert_eq!(PagerKind::from_bin("LESS.EXE"), PagerKind::Less);
-+        assert_eq!(PagerKind::from_bin(r"C:\tools\Less.exe"), PagerKind::Less);
-+        assert_eq!(PagerKind::from_bin("MORE.COM"), PagerKind::More);
-+        assert_eq!(PagerKind::from_bin("MOST.EXE"), PagerKind::Most);
++    let Some(stdout) = stdout else { return Ok(()) };
++    #[cfg(unix)]
++    let stdin = io::stdin().as_fd().try_clone_to_owned();
++    #[cfg(windows)]
++    let stdin = io::stdin().as_handle().try_clone_to_owned();
 +
-+        let current_upper = std::env::args_os()
-+            .next()
-+            .unwrap()
-+            .to_string_lossy()
-+            .to_ascii_uppercase();
-+        assert_eq!(PagerKind::from_bin(&current_upper), PagerKind::Bat);
++    if is_io_circle(stdout, stdin.map(File::from)) {
++        return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
 +    }
++    Ok(())
++}
 +
-+    #[cfg(not(windows))]
-+    #[test]
-+    fn pager_kind_is_case_sensitive_on_non_windows() {
-+        use super::PagerKind;
+ /// A description of an Input source.
+ /// This tells bat how to refer to the input.
+ #[derive(Clone)]
+@@ -197,13 +231,7 @@ impl<'a> Input<'a> {
+         let description = self.description().clone();
+         match self.kind {
+             InputKind::StdIn => {
+-                if let Some(stdout) = stdout_identifier {
+-                    let input_identifier = Identifier::try_from(clircle::Stdio::Stdin)
+-                        .map_err(|e| format!("Stdin: Error identifying file: {e}"))?;
+-                    if stdout.surely_conflicts_with(&input_identifier) {
+-                        return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
+-                    }
+-                }
++                check_stdin_for_io_circle(stdout_identifier)?;
+ 
+                 Ok(OpenedInput {
+                     kind: OpenedInputKind::StdIn,
+@@ -221,7 +249,7 @@ impl<'a> Input<'a> {
+                     let path_display =
+                         crate::preprocessor::sanitize_for_terminal(&path.to_string_lossy());
+                     let is_directory_error = || format!("'{path_display}' is a directory.");
+-                    let mut file = File::open(&path).map_err(|e| {
++                    let file = File::open(&path).map_err(|e| {
+                         // On Windows, opening a directory already fails with "Access is denied".
+                         if cfg!(windows) && path.is_dir() {
+                             is_directory_error()
+@@ -233,16 +261,13 @@ impl<'a> Input<'a> {
+                         return Err(is_directory_error().into());
+                     }
+ 
+-                    if let Some(stdout) = stdout_identifier {
+-                        let input_identifier = Identifier::try_from(file)
+-                            .map_err(|e| format!("{path_display}: Error identifying file: {e}"))?;
+-                        if stdout.surely_conflicts_with(&input_identifier) {
+-                            return Err(format!(
+-                                "IO circle detected. The input from '{path_display}' is also an output. Aborting to avoid infinite loop.",
+-                            )
+-                            .into());
+-                        }
+-                        file = input_identifier.into_inner().expect("The file was lost in the clircle::Identifier, this should not have happened...");
++                    if stdout_identifier
++                        .is_some_and(|stdout| is_io_circle(stdout, file.try_clone()))
++                    {
++                        return Err(format!(
++                            "IO circle detected. The input from '{path_display}' is also an output. Aborting to avoid infinite loop.",
++                        )
++                        .into());
+                     }
+ 
+                     InputReader::try_new(BufReader::new(file))?
+```
+
+**File**: `src/lessopen.rs` (modified, +5/-10)
+```diff
+@@ -1,17 +1,18 @@
+-use std::convert::TryFrom;
+ use std::env;
+ use std::fs::File;
+ use std::io::{BufRead, BufReader, Cursor, Read};
+ use std::path::PathBuf;
+ use std::process::{ExitStatus, Stdio};
+ 
+-use clircle::{Clircle, Identifier};
++use clircle::Identifier;
+ use execute::{shell, Execute};
+ 
+ use crate::error::Result;
+ use crate::{
+     bat_warning,
+-    input::{Input, InputKind, InputReader, OpenedInput, OpenedInputKind},
++    input::{
++        check_stdin_for_io_circle, Input, InputKind, InputReader, OpenedInput, OpenedInputKind,
++    },
+ };
+ 
+ /// Wrap `s` in POSIX single quotes. An embedded `'` is encoded as `'\''`
+@@ -177,13 +178,7 @@ impl LessOpenPreprocessor {
+             }
+             InputKind::StdIn => {
+                 if self.preprocess_stdin {
+-                    if let Some(stdout) = stdout_identifier {
+-                        let input_identifier = Identifier::try_from(clircle::Stdio::Stdin)
+-                            .map_err(|e| format!("Stdin: Error identifying file: {e}"))?;
+-                        if stdout.surely_conflicts_with(&input_identifier) {
+-                            return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
+-                        }
+-                    }
++                    check_stdin_for_io_circle(stdout_identifier)?;
+ 
+                     // stdin isn't Clone or AsRef<[u8]>, so move it into a cloneable buffer
+                     // so the data can be used multiple times if necessary
+```
+
+**File**: `tests/integration_tests.rs` (modified, +29/-11)
+```diff
+@@ -1,26 +1,27 @@
++use assert_cmd::assert::OutputAssertExt;
+ use predicates::boolean::PredicateBooleanExt;
+ use predicates::{prelude::predicate, str::PredicateStrExt};
+ use serial_test::serial;
+-use std::path::Path;
++use std::fs::File;
++use std::io::{self, Write};
++use std::path::{Path, PathBuf};
++use std::process::Stdio;
+ use std::str::from_utf8;
+ use tempfile::tempdir;
+ 
+ #[cfg(unix)]
+ mod unix {
+-    pub use std::fs::File;
+-    pub use std::io::{self, Write};
+-    pub use std::path::PathBuf;
+-    pub use std::process::Stdio;
+     pub use std::thread;
+     pub use std::time::{Duration, Instant};
+ 
+-    pub use assert_cmd::assert::OutputAssertExt;
+     pub use nix::pty::{openpty, OpenptyResult};
+     pub use wait_timeout::ChildExt;
+ 
+     pub const SAFE_CHILD_PROCESS_CREATION_TIME: Duration = Duration::from_millis(100);
+     pub const CHILD_WAIT_TIMEOUT: Duration = Duration::from_secs(15);
+ 
++    use super::{io, File};
 +
-+        assert_eq!(PagerKind::from_bin("less"), PagerKind::Less);
-+        assert_eq!(PagerKind::from_bin("LESS"), PagerKind::Unknown);
-+        assert_eq!(PagerKind::from_bin("MORE"), PagerKind::Unknown);
+     /// Reads PTY output until it goes quiet, retrying on EINTR (seen on macOS CI).
+     pub fn read_pty_output(master: &mut File) -> Vec<u8> {
+         use nix::errno::Errno;
+@@ -1713,15 +1714,13 @@ fn help_respects_no_color_on_terminal() {
+     }
+ }
+ 
+-#[cfg(unix)]
+ fn setup_temp_file(content: &[u8]) -> io::Result<(PathBuf, tempfile::TempDir)> {
+     let dir = tempfile::tempdir().expect("Couldn't create tempdir");
+     let path = dir.path().join("temp_file");
+     File::create(&path)?.write_all(content)?;
+     Ok((path, dir))
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn basic_io_cycle() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1737,7 +1736,6 @@ fn basic_io_cycle() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn first_file_cyclic_is_ok() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1753,7 +1751,6 @@ fn first_file_cyclic_is_ok() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn empty_file_cycle_is_ok() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1769,7 +1766,6 @@ fn empty_file_cycle_is_ok() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn stdin_to_stdout_cycle() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1786,6 +1782,28 @@ fn stdin_to_stdout_cycle() -> io::Result<()> {
+     Ok(())
+ }
+ 
++#[test]
++fn append_to_input_is_io_cycle() -> io::Result<()> {
++    for from_stdin in [false, true] {
++        let (filename, _dir) = setup_temp_file(b"I am not empty")?;
++
++        let mut command = bat_raw_command();
++        if from_stdin {
++            command.stdin(File::open(&filename)?);
++        } else {
++            command.arg(&filename);
++        }
++        command
++            .stdout(File::options().append(true).open(&filename)?)
++            .assert()
++            .failure()
++            .stderr(predicate::str::contains("IO circle detected"));
++
++        assert_eq!(std::fs::read(&filename)?, b"I am not empty");
 +    }
++    Ok(())
++}
++
+ #[cfg(unix)]
+ #[test]
+ fn bat_error_to_stderr() {
+```
+
+---
+
+### Incident Patch 3: `553949b9` (2026-12-29)
+**Commit Message**: Merge branch 'master' into fix/windows-io-circle
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@
+ 
+ ## Bugfixes
+ 
++- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
+ - Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
+ - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+```
+
+**File**: `src/line_range.rs` (modified, +18/-10)
+```diff
+@@ -440,14 +440,18 @@ impl LineRanges {
+     }
+ 
+     pub fn from(ranges: Vec<LineRange>) -> LineRanges {
+-        let largest_absolute_upper_bound = ranges
+-            .iter()
+-            .filter_map(|r| match r.upper {
+-                RangeBound::Absolute(upper) => Some(upper),
+-                _ => None,
+-            })
+-            .max()
+-            .unwrap_or(usize::MAX);
++        let largest_absolute_upper_bound = if ranges.is_empty() {
++            0
++        } else {
++            ranges
++                .iter()
++                .filter_map(|r| match r.upper {
++                    RangeBound::Absolute(upper) => Some(upper),
++                    _ => None,
++                })
++                .max()
++                .unwrap_or(usize::MAX)
++        };
+ 
+         let offsets_min_max = ranges
+             .iter()
+@@ -806,8 +810,12 @@ fn test_ranges_all() {
+ fn test_ranges_none() {
+     let ranges = LineRanges::none();
+ 
+-    assert_ne!(
+-        RangeCheckResult::InRange,
++    assert_eq!(
++        RangeCheckResult::AfterLastRange,
+         ranges.check(1, MaxBufferedLineNumber::Tentative(1))
+     );
++    assert_eq!(
++        RangeCheckResult::AfterLastRange,
++        ranges.check(1, MaxBufferedLineNumber::Final(1))
++    );
  }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4386** (closed): Fix wrapped continuation line alignment for line numbers >= 100,000 (@wndi1130-dot)
+- **PR #4383** (2026-12-29): Treat empty BAT_CONFIG_DIR and BAT_CACHE_PATH as unset (@harmless-bot)
+- **PR #4376** (2026-12-29): Detect IO circles on Windows, so `bat a.txt >> a.txt` ends (@prajithmalepati)
+- **PR #4374** (2026-12-29): fix(line_range): return AfterLastRange for LineRanges::none() (@Gianlu1107)
 - **PR #4346** (2026-12-26): Match pager executable names case-insensitively on Windows (@Andr1mon)
 - **PR #4344** (2026-12-26): Highlight YAML fenced code blocks in Markdown (@Anuz-bit)
-- **PR #4342** (2026-12-25): Don't run --list-languages output through the file printer (@estevecastells)
-- **PR #4340** (2026-12-26): Report directories as such on Windows instead of "Access is denied" (@erendirek)
-- **PR #4339** (2026-12-26): Highlight `go` code fences in Markdown (@DarulQutni-Q)
-- **PR #4326** (2026-12-26): fix(line_range): reject leading '+' in line-range bounds (@LianSihan)
 
 ---
 
@@ -996,13 +1003,13 @@ Match pager executable names case-insensitively on Windows
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. docs(changelog): add entry for LineRanges::none() fix
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `390393c1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa6f14c7`: docs(changelog): add entry for LineRanges::none() fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1010,7 +1017,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Syntax highlighting for YAML and YML fenced code blocks in Markdown files, see #4344 (@Anuz-bit)
+- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1020,4 +1027,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `390393c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa6f14c7` are properly handled with clean fallback behavior.

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-JJWQ",
-    "timestamp": "2026-12-28T04:14:28.490Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-    "contentHash": "e8a5a7a61a3b311db41084605227b44f626f1a3661f5cdd07669e474c073fab5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-K37J",
-    "timestamp": "2026-12-28T04:14:53.503Z",
-    "repository": "nguyenphutrong/quotio",
-    "learningId": "learn-github-nguyenphutrong-quotio",
-    "contentHash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-8MJI",
-    "timestamp": "2026-12-28T04:33:58.302Z",
-    "repository": "black-forest-labs/flux-3-image-klein",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-    "contentHash": "317e351b9d50a92c7eb05b18ee5d0d6421ab612f6d6cc7b84aa0b8c46d07a604",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-8OKJ",
     "timestamp": "2026-12-28T04:34:00.931Z",
     "repository": "tw93/Pake",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "0fcb462f408cfe1c0362ec67e075a413d0bfc9a15a6af9589caee6537bffb117",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TDGH",
+    "timestamp": "2026-12-30T16:05:17.537Z",
+    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+    "contentHash": "cece38dcaa628deed2b7093df3ee92325eea60bb16725109a9edafa9a0d47967",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TG7E",
+    "timestamp": "2026-12-30T16:05:21.098Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TL3Y",
+    "timestamp": "2026-12-30T16:05:27.454Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "bb7c52a8687c32eceeb37d84f569e1e5bd8c5fd2041540eebe39cd7f8f34474e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

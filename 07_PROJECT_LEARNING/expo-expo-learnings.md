@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `097750f8`  
+> **Source Version**: `c28fe9e6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T09:49:16.818Z  
+> **Timestamp**: 2026-12-30T16:05:25.472Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T09:49:16.682Z  
+> **Harvest Timestamp**: 2026-12-30T16:05:25.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54298 stars
+- **Stars / Engagement**: 54344 stars
 
 ---
 
@@ -674,203 +674,1115 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01bd5f1a` (2026-12-24)
-**Commit Message**: [ui][iOS] Fix a crash when RNHostView changes size during an animation (#55942)
+### Incident Patch 1: `ba99e9a0` (2026-12-27)
+**Commit Message**: fix(cli): isolate dev server bundles in a replaceable worker thread (#56069)
 
-## Why
+Why
+===
 
-Our app closes when a `BottomSheet` that hosts React Native content
-animates to a new height. We see this on `@expo/ui` 58.2.0, on the
-simulator and in a TestFlight crash report from an iPhone on iOS 27.2.1.
-`main` has the same code.
+`expo start` fails in two ways for apps that use web server rendering, route loaders, API routes, or middleware:
 
-**I could not reproduce this in a small app without our code.** In our
-app, a local patch starts the animation: it changes the sheet's detent
-inside `UISheetPresentationController.animateChanges`. All 25 crash logs
-I have from the simulator, and the TestFlight report, pass through that
-patch. So I can show the crash only with our patch. The small app is
-described in the test plan.
+- **It runs out of memory.** Every request evaluates the whole server bundle again, and anything still open, such as a socket or a timer, keeps that copy in memory. Caching evaluated bundles in the CLI process would stop growth across repeated loads, but every edit would still leak a copy.
+- **It crashes after an edit with `Requiring unknown module`.** Saving a file clears modules that running requests still need (#52384 identified this cause).
 
-iOS logs `AttributeGraph precondition failure: setting value during
-update` and stops the app with `SIGABRT`.
+Closes #54308, closes #56010, closes #47938, and closes #51871.
 
-The path starts in the `animatableData` setter of
-`AnimatedSizeReporter`, added in #52402. SwiftUI calls this setter while
-its graph updates. The setter calls `setViewSize`, and in our crash logs
-React Native commits and mounts at once. If a mounted view resizes a
-nested `Host`, and that `Host` renders at once, it renders inside the
-first update.
+How
+===
 
-#52924 is related. Since `expo
+Server bundles now run in a `node:worker_threads` worker, which reuses each evaluated bundle until its code or source map changes. An edit or `.env` reload starts a new worker while the old one finishes its requests and background tasks, then terminates to free everything it held.
 
-**File**: `.changeset/expo-ui-rnhostview-animated-resize-crash.md` (added, +5/-0)
+Saving a loader's dependency no longer clears the module registry. An uncaught error in server code ends only its worker instead of `expo start`, and closing the dev server terminates workers 
+
+**File**: `.changeset/cli-isolate-dev-server-bundles.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++---
++'@expo/cli': patch
++---
++
++Fix `expo start` running out of memory as web server code is requested and edited, and fix requests failing when a file is saved while they run. Pages, loaders, API routes, and middleware now run in a worker thread that is replaced when their code changes.
++
++Module state now persists between requests, as it does in production. State on `globalThis` resets when server code changes or an `.env` file reloads. Node.js worker limits apply: `process.chdir()` and process signal handlers are unavailable, and native add-ons must support multiple threads.
+```
+
+**File**: `.changeset/expo-server-async-response-headers.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@expo/ui': patch
++'expo-server': patch
 +---
 +
-+[iOS] Report `RNHostView` sizes after SwiftUI's update instead of inside it, which could crash the app when the new size resized a nested `Host`.
++Await response header update callbacks internally in `createRequestScope` so development worker callbacks can update headers asynchronously, and destroy incomplete incoming request streams when the client socket closes after an early response.
 ```
 
-**File**: `packages/expo-ui/ios/RNHostView.swift` (modified, +5/-6)
+**File**: `.changeset/require-utils-worker-thread-sourcemap-path.md` (added, +5/-0)
 ```diff
-@@ -319,14 +319,13 @@ private struct AnimatedSizeReporter: ViewModifier, Animatable {
+@@ -0,0 +1,5 @@
++---
++'@expo/require-utils': patch
++---
++
++Include the Node.js worker `threadId` in temporary source map filenames so concurrent worker threads do not overwrite each other's source maps.
+```
+
+**File**: `packages/@expo/cli/e2e/__tests__/start/server-bundle-reload.test.ts` (added, +273/-0)
+```diff
+@@ -0,0 +1,273 @@
++/* eslint-env jest */
++import fs from 'node:fs';
++import http from 'node:http';
++import type { AddressInfo } from 'node:net';
++import path from 'node:path';
++
++import { createExpoStart } from '../../utils/expo';
++import { linkNodeModulesAsync } from '../../utils/path';
++import { getRouterE2ERoot, getTemporaryPath } from '../utils';
++
++async function pollUntil<T>(
++  attempt: () => Promise<T | undefined>,
++  timeoutMs = 10_000,
++  description = 'condition'
++): Promise<T> {
++  const deadline = Date.now() + timeoutMs;
++  while (Date.now() < deadline) {
++    const value = await attempt();
++    if (value !== undefined) {
++      return value;
++    }
++    await new Promise((resolve) => setTimeout(resolve, 100));
++  }
++  throw new Error(`Timed out waiting for ${description}.`);
++}
++
++describe('server bundle reuse and edits in expo start', () => {
++  let projectRoot = getTemporaryPath();
++  let expo: ReturnType<typeof createExpoStart>;
++
++  beforeAll(async () => {
++    await fs.promises.cp(
++      path.join(__dirname, '../../fixtures/with-server-artifacts'),
++      projectRoot,
++      {
++        recursive: true,
++      }
++    );
++    projectRoot = await fs.promises.realpath(projectRoot);
++    await linkNodeModulesAsync(path.join(getRouterE2ERoot(), 'node_modules'), projectRoot);
++
++    await fs.promises.writeFile(path.join(projectRoot, 'app/+html.tsx'), makeHtmlSource('doc-v1'));
++    await fs.promises.writeFile(
++      path.join(projectRoot, 'app/stateful+api.ts'),
++      makeStatefulApiSource('v1')
++    );
++    await fs.promises.writeFile(
++      path.join(projectRoot, 'delayed-helper.ts'),
++      `export const helperValue = 'delayed-helper-ok';\n`
++    );
++    await fs.promises.writeFile(
++      path.join(projectRoot, 'app/delayed-require+api.ts'),
++      `export async function GET(request: Request): Promise<Response> {
++  const gate = new URL(request.url).searchParams.get('gate');
++  if (gate) {
++    await fetch(gate);
++  }
++  const { helperValue } = require('../delayed-helper');
++  return Response.json({ helperValue });
++}
++`
++    );
++
++    expo = createExpoStart({
++      cwd: projectRoot,
++      env: {
++        NODE_ENV: 'development',
++        CI: '0',
++        EXPO_NO_TYPESCRIPT_SETUP: '1',
++      },
++    });
++    await expo.startAsync(['--host', 'localhost']);
++  });
++
++  afterAll(async () => {
++    await expo?.stopAsync(true);
++    await fs.promises.rm(projectRoot, { recursive: true, force: true });
++  });
++
++  function makeHtmlSource(marker: string): string {
++    return `
++import type { PropsWithChildren } from 'react';
++
++export default function Root({ children }: PropsWithChildren) {
++  return (
++    <html lang="en" data-doc=${JSON.stringify(marker)}>
++      <head>
++        <meta charSet="utf-8" />
++      </head>
++      <body>{children}</body>
++    </html>
++  );
++}
++`;
++  }
++
++  function makeStatefulApiSource(version: string): string {
++    return `
++const instanceId = Math.random().toString(36).slice(2);
++let calls = 0;
++const hooks = ((globalThis as any).__expoReloadTestHooks ??= []);
++hooks.push(instanceId);
++
++export async function GET(): Promise<Response> {
++  return Response.json({
++    version: ${JSON.stringify(version)},
++    instanceId,
++    calls: ++calls,
++    hookCount: hooks.length,
++  });
++}
++`;
++  }
++
++  it('reuses evaluated API routes across requests and resets globals on edits', async () => {
++    const first = await (await expo.fetchAsync('/stateful')).json();
++    expect(first.version).toBe('v1');
++    expect(first.calls).toBe(1);
++    expect(first.hookCount).toBe(1);
++
++    // Repeated requests without edits reuse the evaluated module rather than re-evaluating it
++    const second = await (await expo.fetchAsync('/stateful')).json();
++    expect(second.instanceId).toBe(first.instanceId);
++    expect(second.calls).toBe(2);
++    expect(second.hookCount).toBe(1);
++
++    await fs.promises.writeFile(
++      path.join(projectRoot, 'app/stateful+api.ts'),
++      makeStatefulApiSource('v2')
++    );
++
++    const v2 = await pollUntil(
++      async () => {
++        const res = await expo.fetchAsync('/stateful');
++        if (res.status !== 200) {
++          return undefined;
++        }
++        const json = await res.json();
++        return json.version === 'v2' ? json : undefined;
++      },
++      10_000,
++      'edited API route v2 to serve'
++    );
++    expect(v2.instanceId).not.toBe(first.instanceId);
++    expect(v2.calls).toBe(1);
++    // Rotating to a fresh worker resets globalThis so import-time hooks do not stack across edits
++    expect(v2.hookCount).toBe(1);
++  });
++
++  it('keeps an in-flight lazy require alive while a loader dependency is edited', async () => {
++    // Prime the loader graph so editing data.ts triggers the loader file-change listener
++    const beforeRes = await expo.fetchAsync('/');
++    expect(beforeRes.status).toBe(200);
++    await beforeRes.text();
++
++    // Listen on /message so we wait for loader-invalidate rather than polling / before it fir
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/MetroBundlerDevServer.ts` (modified, +72/-5)
+```diff
+@@ -50,7 +50,7 @@ import type {
+ import { Log } from '../../../log';
+ import { isPathInside } from '../../../utils/dir';
+ import { env } from '../../../utils/env';
+-import { CommandError } from '../../../utils/errors';
++import { CommandError, SilentError } from '../../../utils/errors';
+ import { toPosixPath } from '../../../utils/filePath';
+ import { getEnvFiles, reloadEnvFiles } from '../../../utils/nodeEnv';
+ import { AndroidAppIdResolver } from '../../platforms/android/AndroidAppIdResolver';
+@@ -84,6 +84,7 @@ import { createInfoHandler, createOpen } from '../middleware/openHandlers';
+ import type { ServerNext, ServerRequest, ServerResponse } from '../middleware/server.types';
+ import { startTypescriptTypeGenerationAsync } from '../type-generation/startTypescriptTypeGeneration';
+ import type { MetroTerminalReporter } from './MetroTerminalReporter';
++import { ServerBundleRunner } from './ServerBundleRunner';
+ import {
+   createServerComponentsMiddleware,
+   fileURLToFilePath,
+@@ -158,6 +159,7 @@ interface BundleDirectResult {
+   numModifiedFiles: number;
+   lastModifiedDate: Date;
+   nextRevId: string;
++  revisionOrder?: number;
+   bundle: string;
+   map: string;
+   /** Defined for single-bundle output; artifacts carry these references in their own metadata. */
+@@ -210,6 +212,9 @@ export class MetroBundlerDevServer extends BundlerDevServer {
+   private hmrServer: MetroHmrServer<MetroHmrClient> | null = null;
+   private ssrHmrClients: Map<string, MetroHmrClient> = new Map();
+   private loaderGraphs: Map<string, LoaderGraph> = new Map();
++  private serverBundleRunner: ServerBundleRunner | null = null;
++  private isClosingServer = false;
++  private nextRevisionOrder = 1;
+   isReactServerComponentsEnabled?: boolean;
+   isReactServerRoutesEnabled?: boolean;
  
-   var animatableData: CGSize.AnimatableData {
-     get { size.animatableData }
--    set {
--      size.animatableData = newValue
--      report(size)
--    }
-+    set { size.animatableData = newValue }
+@@ -850,6 +855,32 @@ export class MetroBundlerDevServer extends BundlerDevServer {
+   private instanceMetroOptions: Partial<ExpoMetroOptions> = {};
+   private serverOutputExtension: '.js' | '.cjs' = '.js';
+ 
++  private shouldRunBundleInWorker(
++    specificOptions: Partial<ExpoMetroOptions> = {},
++    extras: { hot?: boolean } = {}
++  ): boolean {
++    const isExporting = specificOptions.isExporting ?? this.instanceMetroOptions.isExporting;
++    if (isExporting || specificOptions.modulesOnly || extras.hot) {
++      return false;
++    }
++    const environment =
++      specificOptions.environment ??
++      (this.isReactServerComponentsEnabled ? 'react-server' : 'node');
++    return environment === 'node';
++  }
++
++  private getServerBundleRunner(): ServerBundleRunner {
++    if (this.isClosingServer) {
++      throw new Error('ServerBundleRunner has been closed.');
++    }
++    this.serverBundleRunner ??= new ServerBundleRunner({
++      projectRoot: this.projectRoot,
++      globalPrefix: this.metro?._config.transformer.globalPrefix ?? '',
++      requireCycleIgnorePatterns: this.metro?._config.resolver?.requireCycleIgnorePatterns,
++    });
++    return this.serverBundleRunner;
++  }
++
+   private ssrLoadModule: SSRLoadModuleFunc = async (
+     filePath,
+     specificOptions = {},
+@@ -867,6 +898,19 @@ export class MetroBundlerDevServer extends BundlerDevServer {
+       filePath ?? getEmptyModulePath(),
+       specificOptions
+     );
++    if (this.shouldRunBundleInWorker(specificOptions, extras)) {
++      const bundle = {
++        filename: contents.filename,
++        src: contents.src,
++        sourceMap: contents.map,
++        revisionOrder: contents.revisionOrder,
++      };
++      const runner = this.getServerBundleRunner();
++      if (specificOptions.isLoaderBundle) {
++        return (await runner.loadLoaderModule(bundle)) as any;
++      }
++      return (await runner.loadRenderModule(bundle)) as any;
++    }
+     return contents.evaluate(extras);
+   };
+ 
+@@ -1322,6 +1366,7 @@ export class MetroBundlerDevServer extends BundlerDevServer {
+         debugEvent('env_reload', {});
+         // Force reload the environment variables.
+         reloadEnvFiles(this.projectRoot, mode);
++        this.serverBundleRunner?.invalidateAll();
+       }
+     );
    }
+@@ -1672,16 +1717,26 @@ export class MetroBundlerDevServer extends BundlerDevServer {
+     }
+     // Extend the close method to ensure that we clean up the local info.
+     const originalClose = server.close.bind(server);
++    this.isClosingServer = false;
  
--  // SwiftUI sets `animatableData` only while it animates a change. The first layout and a change
--  // that is not animated reach Yoga from here instead.
-+  // Do not report from the `animatableData` setter. SwiftUI calls it while its graph updates, and
-+  // `setViewSize` can mount React Native views at once. A mounted view that resizes a nested `Host`
-+  // then sets a value inside that update, and AttributeGraph aborts the app. Each interpolated size
-+  // evaluates this body again, so `onChange` reports it after the update.
-   func body(content: Content) -> some View {
-     content
-       .onAppear { report(size) }
+     server.close = (callback?: (err?: Error) => void) => {
++      this.isClosingServer = true;
++      const runner = this.serverBundleRunner;
++      this.serverBundleRunner = null;
++      // Terminate workers right away so open response streams cannot deadlock `originalClose`.
++      const closeRunnerPromise = runner?.close();
+       return originalClose((err?: Error) => {
+         this.instance = null;
+         this.metro = null;
+         this.terminalReporter = null;
+         this.hmrServer = null;
+         this.ssrHmrClients = new Map();
+         this.loaderGraphs.clear();
+-        callback?.(err);
++        if (closeRunnerPromise) {
++          void closeRunnerPromis
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/ServerBundleRunner.ts` (added, +1474/-0)
+```diff
+@@ -0,0 +1,1474 @@
++/**
++ * Copyright © 2026 650 Industries.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ */
++import { StatusError } from 'expo-server';
++import { ImmutableRequest } from 'expo-server/private';
++import { AsyncLocalStorage } from 'node:async_hooks';
++import path from 'node:path';
++import process from 'node:process';
++import { inspect, types } from 'node:util';
++import { SHARE_ENV, Worker } from 'node:worker_threads';
++
++import { SilentError } from '../../../utils/errors';
++import { logServerConsoleCall, type ConsoleMethod } from '../serverLogLikeMetro';
++import { IS_METRO_BUNDLE_ERROR_SYMBOL, logMetroError } from './metroErrorInterface';
++
++export interface ServerBundleWorkerData {
++  projectRoot: string;
++  globalPrefix: string;
++  requireCycleIgnorePatterns?: readonly RegExp[];
++  consoleColors: boolean;
++}
++
++export interface ServerBundleInput {
++  filename: string;
++  src: string;
++  sourceMap?: string;
++  revisionOrder?: number;
++}
++
++export interface SerializedScope {
++  origin?: string | null;
++  environment?: string | null;
++  requestHeaders: [string, string][];
++}
++
++export interface SerializedRequest {
++  url: string;
++  method: string;
++  headers: [string, string][];
++  immutable: boolean;
++  hasBody: boolean;
++  aborted: boolean;
++}
++
++export interface SerializedResponse {
++  status: number;
++  statusText: string;
++  headers: [string, string][];
++  streamId?: number;
++}
++
++export interface SerializedError {
++  raw?: unknown;
++  name?: string;
++  message?: string;
++  stack?: string;
++  isStatusError?: boolean;
++  status?: number;
++  body?: string;
++  code?: string;
++}
++
++export type HeaderUpdate =
++  | { type: 'headers'; entries: [string, string][] }
++  | { type: 'record'; record: Record<string, string | string[]> }
++  | { type: 'callback'; callbackId: number };
++
++export interface ScopeEffects {
++  headerUpdates: HeaderUpdate[];
++  deferredGroupId?: number;
++}
++
++export type EvalResult =
++  | { kind: 'render'; exportFunctions: string[] }
++  | { kind: 'loader'; hasLoader: boolean }
++  | {
++      kind: 'route';
++      isNull: boolean;
++      exportFunctions: string[];
++      unstable_settings?: unknown;
++    };
++
++export type InvokeResult =
++  | { kind: 'metadata'; metadataId: number | null }
++  | { kind: 'string'; text: string }
++  | { kind: 'stream'; streamId: number }
++  | { kind: 'response'; response: SerializedResponse; thrown?: boolean }
++  | { kind: 'json'; json: string }
++  | { kind: 'void' }
++  | { kind: 'non-response' };
++
++export type ParentToWorkerMessage =
++  | {
++      type: 'eval';
++      id: number;
++      filename: string;
++      src: string;
++      sourceMap?: string;
++      kind: 'render' | 'loader' | 'route';
++    }
++  | {
++      type: 'invoke';
++      id: number;
++      filename: string;
++      kind: 'resolveMetadata' | 'getStreamingContent' | 'loader' | 'route';
++      exportName?: string;
++      scope?: SerializedScope;
++      request?: SerializedRequest;
++      route?: { file: string; page: string; generated?: boolean };
++      params?: Record<string, string | string[]>;
++      location?: string;
++      renderOptions?: {
++        loader?: { data?: unknown; key?: string };
++        metadataId?: number;
++        metadata?: unknown;
++        assets?: unknown;
++        output?: 'static' | 'server';
++        hydrate?: boolean;
++      };
++    }
++  | { type: 'release-metadata'; metadataId: number }
++  | {
++      type: 'run-header-callback';
++      id: number;
++      callbackId: number;
++      entries: [string, string][];
++    }
++  | { type: 'drop-header-callback'; callbackId: number }
++  | { type: 'run-deferred'; groupId: number }
++  | { type: 'drop-deferred'; groupId: number }
++  | { type: 'abort'; id: number }
++  | { type: 'stream-pull'; streamId: number }
++  | { type: 'stream-cancel'; streamId: number; reason?: string }
++  | { type: 'req-body-chunk'; streamId: number; chunk: unknown }
++  | { type: 'req-body-end'; streamId: number }
++  | { type: 'req-body-error'; streamId: number; message: string };
++
++export type WorkerToParentMessage =
++  | { type: 'eval-result'; id: number; result: EvalResult }
++  | { type: 'invoke-result'; id: number; result: InvokeResult; scopeEffects?: ScopeEffects }
++  | { type: 'header-callback-result'; id: number; entries: [string, string][] }
++  | { type: 'error'; id: number; error: SerializedError }
++  | { type: 'console'; level: ConsoleMethod; args: unknown[]; stack?: string }
++  | { type: 'task-start'; taskId: number; invokeId: number }
++  | { type: 'task-end'; taskId: number }
++  | { type: 'deferred-done'; groupId: number }
++  | { type: 'stream-chunk'; streamId: number; chunk: unknown }
++  | { type: 'stream-end'; streamId: number }
++  | { type: 'stream-canceled'; streamId: number }
++  | { type: 'stream-error'; streamId: number; error: SerializedError }
++  | { type: 'req-body-pull'; streamId: number }
++  | { type: 'req-body-cancel'; streamId: numb
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/__tests__/MetroBundlerDevServer-test.ts` (modified, +62/-0)
+```diff
+@@ -526,6 +526,47 @@ describe('startAsync', () => {
+       'http://127.0.0.1:3000'
+     );
+   });
++
++  it('closes any active server bundle runner immediately and rejects new ones on server.close()', async () => {
++    let finishOriginalClose: ((err?: Error) => void) | undefined;
++    let finishRunnerClose: (() => void) | undefined;
++    jest.mocked(instantiateMetroAsync).mockResolvedValueOnce({
++      metro: { _config: { transformer: {} }, _bundler: {} },
++      middleware: { use: jest.fn() },
++      server: {
++        listen: jest.fn(),
++        close: jest.fn((cb?: (err?: Error) => void) => {
++          finishOriginalClose = cb;
++        }),
++      },
++    } as any);
++
++    const devServer = await getStartedDevServer({ port: 3000 });
++    const mockClose = jest.fn(
++      () =>
++        new Promise<void>((resolve) => {
++          finishRunnerClose = resolve;
++        })
++    );
++    devServer['serverBundleRunner'] = { close: mockClose } as any;
++
++    const onClosed = jest.fn();
++    devServer.getInstance()!.server.close(onClosed);
++
++    // Runner close starts before `originalClose` finishes so open streams cannot deadlock shutdown.
++    expect(mockClose).toHaveBeenCalledTimes(1);
++    expect(() => devServer['getServerBundleRunner']()).toThrow(
++      'ServerBundleRunner has been closed.'
++    );
++
++    finishOriginalClose?.();
++    await Promise.resolve();
++    expect(onClosed).not.toHaveBeenCalled();
++
++    finishRunnerClose?.();
++    await new Promise((resolve) => setImmediate(resolve));
++    expect(onClosed).toHaveBeenCalledTimes(1);
++  });
+ });
+ 
+ describe('watchEnvironmentVariables', () => {
+@@ -1070,6 +1111,27 @@ describe('loader graph invalidation', () => {
+     expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
+   });
+ 
++  it('sends `loader-invalidate` without clearing the server module registry', async () => {
++    const { devServer, broadcastMessage, changeFiles } = await startDevServerWithFileWatcher();
++    recordLoaderGraph(devServer, '/app/index.tsx', { imports: ['/lib/data.ts'] });
++
++    const clearModules = jest.fn();
++    const globalObj = globalThis as Record<string, unknown>;
++    const previousClear = globalObj.__c;
++    globalObj.__c = clearModules;
++    try {
++      changeFiles({ modifiedFiles: [['lib/data.ts']] });
++      expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
++      expect(clearModules).not.toHaveBeenCalled();
++    } finally {
++      if (previousClear === undefined) {
++        delete globalObj.__c;
++      } else {
++        globalObj.__c = previousClear;
++      }
++    }
++  });
++
+   type FileChange = [canonicalPath: string, metadata?: { isSymlink: boolean }];
+   type FileChanges = { addedFiles?: FileChange[]; modifiedFiles?: FileChange[] };
+ 
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/__tests__/ServerBundleRunner-test.ts` (added, +1191/-0)
+```diff
+@@ -0,0 +1,1191 @@
++import { ImmutableRequest } from 'expo-server/private';
++import { createRequestScope } from 'expo-server/runtime/index';
++import { AsyncLocalStorage } from 'node:async_hooks';
++import http from 'node:http';
++import type { Socket } from 'node:net';
++import path from 'node:path';
++import { types } from 'node:util';
++import { SHARE_ENV, Worker } from 'node:worker_threads';
++
++import * as serverLogLikeMetro from '../../serverLogLikeMetro';
++import {
++  runWithServerRequestCleanup,
++  ServerBundleRunner,
++  type ServerBundleWorkerData,
++} from '../ServerBundleRunner';
++import * as metroErrorInterface from '../metroErrorInterface';
++
++// Use real fs/os in this suite since worker threads load real files on disk.
++jest.unmock('fs');
++jest.unmock('os');
++
++const projectRoot = path.resolve(__dirname, '../../../../..');
++const tsWorkerPath = path.join(__dirname, '../serverBundleWorker.ts');
++const requireUtilsPath = require.resolve('@expo/require-utils');
++
++function createTsWorker(workerData: ServerBundleWorkerData): Worker {
++  return new Worker(
++    `require(${JSON.stringify(requireUtilsPath)}).loadModuleSync(${JSON.stringify(tsWorkerPath)});`,
++    {
++      eval: true,
++      workerData,
++      env: SHARE_ENV,
++    }
++  );
++}
++
++async function waitForCondition(
++  predicate: () => boolean,
++  timeoutMs = 5000,
++  description = 'condition'
++): Promise<void> {
++  const deadline = Date.now() + timeoutMs;
++  while (Date.now() < deadline) {
++    if (predicate()) {
++      return;
++    }
++    await new Promise((resolve) => setTimeout(resolve, 25));
++  }
++  throw new Error(`Timed out waiting for ${description}.`);
++}
++
++function createKeepAliveServer(): Promise<{
++  url: string;
++  activeSockets: Set<Socket>;
++  holdNextResponse: () => { arrived: Promise<void>; release: () => void };
++  close: () => Promise<void>;
++}> {
++  const activeSockets = new Set<Socket>();
++  let hold: { resolveArrived: () => void; waitRelease: Promise<void> } | null = null;
++
++  const server = http.createServer(async (_req, res) => {
++    if (hold) {
++      const current = hold;
++      hold = null;
++      current.resolveArrived();
++      await current.waitRelease;
++    }
++    res.writeHead(200, {
++      'Content-Type': 'text/plain',
++      Connection: 'keep-alive',
++    });
++    res.end('ok');
++  });
++  server.keepAliveTimeout = 60_000;
++  server.on('connection', (socket) => {
++    activeSockets.add(socket);
++    socket.once('close', () => {
++      activeSockets.delete(socket);
++    });
++  });
++
++  return new Promise((resolve, reject) => {
++    server.once('error', reject);
++    server.listen(0, '127.0.0.1', () => {
++      const address = server.address();
++      if (!address || typeof address === 'string') {
++        reject(new Error('Expected TCP server address.'));
++        return;
++      }
++      resolve({
++        url: `http://127.0.0.1:${address.port}`,
++        activeSockets,
++        holdNextResponse() {
++          let resolveArrived!: () => void;
++          let release!: () => void;
++          const arrived = new Promise<void>((r) => {
++            resolveArrived = r;
++          });
++          const waitRelease = new Promise<void>((r) => {
++            release = r;
++          });
++          hold = { resolveArrived, waitRelease };
++          return { arrived, release };
++        },
++        close() {
++          for (const socket of activeSockets) {
++            socket.destroy();
++          }
++          return new Promise<void>((done) => server.close(() => done()));
++        },
++      });
++    });
++  });
++}
++
++function createTestScopeRunner() {
++  const store = new AsyncLocalStorage();
++  return createRequestScope(store, (request: Request) => ({
++    origin: new URL(request.url).origin,
++    environment: 'test-env',
++    requestHeaders: request.headers,
++  }));
++}
++
++describe('ServerBundleRunner', () => {
++  let runner: ServerBundleRunner;
++
++  beforeEach(() => {
++    runner = new ServerBundleRunner({ projectRoot, createWorker: createTsWorker });
++  });
++
++  afterEach(async () => {
++    jest.restoreAllMocks();
++    await runner.close();
++  });
++
++  it('reuses an evaluated bundle across repeated calls without rotating workers', async () => {
++    const filename = path.join(projectRoot, 'virtual-reuse+api.js');
++    const src = `
++      const instanceId = Math.random().toString(36).slice(2);
++      let calls = 0;
++      exports.GET = async () => Response.json({ instanceId, calls: ++calls });
++    `;
++
++    const firstMod = await runner.loadRouteModule({ filename, src, revisionOrder: 1 });
++    const first = await (await firstMod!.GET(new Request('http://localhost/reuse'))).json();
++
++    const secondMod = await runner.loadRouteModule({ filename, src, revisionOrder: 1 });
++    const second = await (await secondMod!.GET(new Request('http://localhost/reuse'))).json();
++
++    expect(second.instanceId).toBe(first.instanceId);
++    expect(second.calls).toBe(2);
++    expect(runner.getStats()).toEqual({
++      activeWorkerId: 1,
+
 ```
 
 ---
 
-### Incident Patch 2: `91528baa` (2026-12-24)
-**Commit Message**: [docs] Add the prefab_command.bat error to the Windows long paths guide (#55930)
+### Incident Patch 2: `8c06f702` (2026-12-30)
+**Commit Message**: [core][iOS] Fix `installOnUIRuntime` deadlock with synchronous events (#56127)
 
 ## Why
 
-Resolve #55929.
+An iOS app can hang at launch until the watchdog stops it
+(`0x8BADF00D`). This occurs when `react-native-worklets` is installed
+and JS loads `@expo/ui` while the main thread handles a synchronous
+event.
 
-On Windows, a new SDK 58 project that uses pnpm fails to build for
-Android when the project folder has a long path:
+The two threads wait for each other:
 
-```
-Execution failed for task ':react-native-worklets:configureCMakeDebug[arm64-v8a]'.
-> [CXX1428] exception while building Json A problem occurred starting process 'command '...\prefab_command.bat''
-  Caused by: java.io.IOException: Cannot run program "...\prefab_command.bat": CreateProcess error=2, The system cannot find the file specified
-```
+- The main thread handles the event in `EventBeat::induce` and waits for
+the JS thread.
+- The JS thread loads `@expo/ui`, which calls `installOnUIRuntime`. That
+function calls `DispatchQueue.main.sync` and waits for the main thread.
 
-The Android Gradle Plugin runs a `prefab_command.bat` file in each
-library's `android/build` folder. Windows cannot run a batch file when
-its full path is 260 characters or longer.
-
-The Windows long paths guide covers only the Ninja error. The build
-fails with this error before Ninja runs, and the fix in the guide (a
-newer CMake) does not help.
+Fixes #56125. #53871 fixed a different deadlock in the same function on
+Android.
 
 ## How
 
-This change adds a section to the guide with the error text, the cause,
-and two fixes: a shorter project path, or the hoisted installation
-strategy for pnpm. It also says that the Ninja limit still applies after
-the path is shorter.
+While React Native waits for JS on the main thread, it still runs UI
+work. It runs only the work that arrives through its own
+`unsafeExecuteOnMainThreadSync`. It does not run the blocks of the main
+dispatch queue.
 
-I considered a note in "Move the proj
+`performSynchronouslyOnMainThread` in `Utilities.swift` now uses
+`RCTUnsafeExecuteOnMainQueueSync`, which is the public function for that
+path. `installOnUIRuntime` and `performSynchronouslyOnMainActor` now
+call this helper. The JS thread still waits for one block on the main
+thread, as before.
 
-**File**: `docs/pages/troubleshooting/windows-long-paths.mdx` (modified, +21/-0)
+The helper keeps the `Thread.isMai
+
+**File**: `.changeset/ios-install-on-ui-runtime-sync-event-deadlock.md` (added, +5/-0)
 ```diff
-@@ -75,3 +75,24 @@ Expo Build runs `npx expo prebuild` on its Linux build server, so `cmakeVersion`
- To confirm that the path length is the cause, or as a workaround, move the project to a short folder such as **C:\dev\my-app** and build again.
+@@ -0,0 +1,5 @@
++---
++'expo-modules-core': patch
++---
++
++[iOS] Fix deadlocks in `installOnUIRuntime`, native constants and view lookups when the main thread waits for JavaScript in a synchronous event.
+```
+
+**File**: `packages/expo-modules-core/ios/ExpoModulesCore/Core/Modules/CoreModule.swift` (modified, +1/-7)
+```diff
+@@ -143,14 +143,8 @@ internal final class CoreModule: Module {
+     }
  
- > **info** The `git config core.longpaths true` setting doesn't affect the Android build. It only matters if Git fails to check out files with long paths.
+     // The runtime is created, prepared and stored on the main thread, which is the thread of the UI runtime.
+-    // `DispatchQueue.main.sync` doesn't escape its closure and rethrows, so the closure can borrow the
+-    // holder and the error reaches the caller directly.
+-    if Thread.isMainThread {
++    try performSynchronouslyOnMainThread {
+       try installUIRuntime(factory: factory, holder: uiRuntimeHolder, runtime: runtime, appContext: appContext)
+-    } else {
+-      try DispatchQueue.main.sync {
+-        try installUIRuntime(factory: factory, holder: uiRuntimeHolder, runtime: runtime, appContext: appContext)
+-      }
+     }
+   }
+ }
+```
+
+**File**: `packages/expo-modules-core/ios/ExpoModulesCore/Utilities/Utilities.swift` (modified, +18/-6)
+```diff
+@@ -1,5 +1,7 @@
+ // Copyright 2022-present 650 Industries. All rights reserved.
+ 
++internal import React
 +
-+## "Cannot run program ... prefab_command.bat" error
-+
-+With a long project path, the build can also fail earlier, before Ninja runs, with an error like this:
-+
-+```text
-+Execution failed for task ':react-native-worklets:configureCMakeDebug[arm64-v8a]'.
-+> [CXX1428] exception while building Json A problem occurred starting process 'command '...\my-project\node_modules\.pnpm\react-native-worklets@0.13._f9602d8f4058a59627ddd1b184299f2d\node_modules\react-native-worklets\android\build\intermediates\cxx\Debug\2d2y1l54\logs\arm64-v8a\prefab_command.bat''
-+  Caused by: java.io.IOException: Cannot run program "...\prefab_command.bat": CreateProcess error=2, The system cannot find the file specified
-+```
-+
-+For libraries that build C++ code with CMake, such as React Native Worklets and React Native Screens, the Android Gradle Plugin writes a **prefab_command.bat** file in the library's **android/build** directory and runs it. Windows can't run a batch file when its full path is 260 characters or longer. Enabling long paths in Windows and using a newer CMake version don't change this limit.
-+
-+The path is longest with [isolated dependencies](/guides/monorepos/#package-managers-with-isolated-dependencies), which pnpm uses by default. pnpm puts each library in its own directory in **node_modules/.pnpm**, which adds about 80 characters to the path. In a new SDK 58 project that uses pnpm, the build fails when the path of the project directory is longer than about 50 characters.
-+
-+To fix this error, use one of the following options:
-+
-+- [Move the project to a shorter path](#move-the-project-to-a-shorter-path).
-+- If you use pnpm, switch to the hoisted installation strategy. Set `nodeLinker: hoisted` in the **pnpm-workspace.yaml** file at the root of your project or monorepo. Create the file if it doesn't exist. Then delete the **node_modules** and **android/build** directories, run `pnpm install`, and build again.
-+
-+Neither option removes the Ninja limit. If the build then fails with a `ninja: error` message, such as "Filename longer than 260 characters", also [enable long paths in Windows](#enable-long-paths-in-windows) and [use a newer CMake version](#use-a-newer-cmake-version).
+ // MARK: - URLs
+ 
+ /**
+@@ -105,22 +107,32 @@ internal class NonisolatedUnsafeVar<VarType>: @unchecked Sendable {
+   }
+ }
+ 
+-internal func performSynchronouslyOnMainActor<Result: Sendable>(_ closure: @MainActor () throws -> Result) rethrows -> Result {
+-  if Thread.isMainThread {
+-    return try MainActor.assumeIsolated(closure)
++internal func performSynchronouslyOnMainActor<T: Sendable, E: Error>(_ closure: @MainActor () throws(E) -> T) throws(E) -> T {
++  return try performSynchronouslyOnMainThread { () throws(E) -> T in
++    return try MainActor.assumeIsolated { Result { () throws(E) -> T in try closure() } }.get()
+   }
+-  return try DispatchQueue.main.sync(execute: closure)
+ }
+ 
+ /**
+  Like `performSynchronouslyOnMainActor` but without the `Sendable` constraint on the result,
+  for cases where the returned value cannot satisfy `Sendable`.
+  */
+-internal func performSynchronouslyOnMainThread<Result>(_ closure: () throws -> Result) rethrows -> Result {
++internal func performSynchronouslyOnMainThread<T, E: Error>(_ closure: () throws(E) -> T) throws(E) -> T {
++  // React Native's function below checks the queue, not the thread, so it would deadlock in `otherQueue.sync`.
+   if Thread.isMainThread {
+     return try closure()
+   }
+-  return try DispatchQueue.main.sync(execute: closure)
++  var result: Result<T, E>?
++  withoutActuallyEscaping(closure) { closure in
++    // While the main thread waits for JavaScript in a synchronous event, it runs only the work that this function
++    // sends, so `DispatchQueue.main.sync` can deadlock.
++    RCTUnsafeExecuteOnMainQueueSync {
++      result = Result(catching: closure)
++    }
++  }
++  // The block runs before `RCTUnsafeExecuteOnMainQueueSync` returns.
++  // swiftlint:disable:next force_unwrapping
++  return try result!.get()
+ }
+ 
+ /**
 ```
 
 ---
 
-### Incident Patch 3: `c63d6e96` (2026-12-23)
-**Commit Message**: [internal-scripts] Stop expo-build from hiding type errors in CI (#55907)
+### Incident Patch 3: `55cd8205` (2026-12-27)
+**Commit Message**: [updates][android] Fix log clearing, directive errors, DB singleton, and filters (#55985)
 
-**File**: `packages/@expo/internal-scripts/bin/expo-build` (modified, +4/-0)
+## Why
+
+Several Android correctness issues can cause premature promise
+resolution, uncaught crashes, or rejected updates: clearing logs
+resolves before completion and throws on a background thread on I/O
+failure, unrecognized directives throw an uncaught `Error`, concurrent
+database initialization can build duplicate instances, parameterless
+`Content-Disposition` headers throw an out-of-bounds error, and numeric
+manifest filters fail due to mismatched numeric types between structured
+headers and JSON metadata.
+
+## How
+
+Suspend on log clearing and surface errors to the caller, throw a
+catchable JSON exception for unknown directives, complete the
+double-checked locking guard on database initialization, return null
+when no parameter delimiter is present in `Content-Disposition`, and
+compare numeric filter values numerically.
+
+## Test Plan
+
+Added and updated Android unit tests for log clearing, unknown
+directives, `Content-Disposition` parsing, and numeric manifest filters,
+and ran `et native-unit-tests -p android --packages expo-updates`.
+
+**File**: `.changeset/updates-android-logs-directives-filters.md` (added, +5/-0)
 ```diff
-@@ -68,6 +68,10 @@ function createBuildHost(baseDir, inputDir, outDir, typecheck) {
-       declaration: true,
-       declarationMap: false,
-       noCheck: !typecheck,
-+      // The build must not write `.tsbuildinfo`: `tsc -b` would treat the package as checked and skip it.
-+      composite: false,
-+      incremental: false,
-+      tsBuildInfoFile: undefined,
-       rootDir: path.resolve(baseDir, inputDir),
-       outDir: path.resolve(baseDir, outDir),
-     },
+@@ -0,0 +1,5 @@
++---
++'expo-updates': patch
++---
++
++[Android] Fix `clearLogEntriesAsync` resolving early and throwing on a background thread, throw `JSONException` instead of `Error` for unknown update directives, fix `UpdatesDatabase.getInstance` double-checked locking, guard `parseContentDispositionNameParameter` when no `;` is present, and compare numeric manifest filters across `Number` types.
 ```
 
-**File**: `packages/@expo/internal-scripts/utils/expoBuild.test.js` (added, +38/-0)
+**File**: `packages/expo-updates/android/src/main/java/expo/modules/updates/UpdatesModule.kt` (modified, +21/-11)
 ```diff
-@@ -0,0 +1,38 @@
-+import assert from 'node:assert/strict';
-+import { spawnSync } from 'node:child_process';
-+import fs from 'node:fs';
-+import { createRequire } from 'node:module';
-+import os from 'node:os';
-+import path from 'node:path';
-+import test from 'node:test';
+@@ -20,9 +20,12 @@ import expo.modules.updates.logging.UpdatesLogger
+ import expo.modules.updates.reloadscreen.ReloadScreenOptions
+ import expo.modules.updates.statemachine.UpdatesStateContext
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.suspendCancellableCoroutine
+ import kotlinx.coroutines.withContext
+ import java.io.File
+ import java.util.Date
++import kotlin.coroutines.resume
++import kotlin.coroutines.resumeWithException
+ import expo.modules.kotlin.types.OptimizedRecord
+ 
+ private const val UpdatesStateChangeEvent = "Expo.nativeUpdatesStateChangeEvent"
+@@ -156,15 +159,7 @@ class UpdatesModule : Module(), IUpdatesEventManagerObserver {
+     }
+ 
+     AsyncFunction("clearLogEntriesAsync") Coroutine { ->
+-      clearLogEntries(context.filesDir) { error ->
+-        if (error != null) {
+-          throw CodedException(
+-            "ERR_UPDATES_READ_LOGS",
+-            "There was an error when clearing the expo-updates log file",
+-            error
+-          )
+-        }
+-      }
++      clearLogEntries(context.filesDir)
+     }
+ 
+     Function("setUpdateURLAndRequestHeadersOverride") { configOverride: UpdatesConfigurationOverrideParam? ->
+@@ -230,8 +225,23 @@ class UpdatesModule : Module(), IUpdatesEventManagerObserver {
+           }
+       }
+ 
+-    internal suspend fun clearLogEntries(filesDirectory: File, completionHandler: (_: Exception?) -> Unit) {
+-      UpdatesLogReader(filesDirectory).clearLogEntries(completionHandler)
++    internal suspend fun clearLogEntries(filesDirectory: File) = suspendCancellableCoroutine { continuation ->
++      UpdatesLogReader(filesDirectory).clearLogEntries { error ->
++        if (!continuation.isActive) {
++          return@clearLogEntries
++        }
++        if (error != null) {
++          continuation.resumeWithException(
++            CodedException(
++              "ERR_UPDATES_READ_LOGS",
++              "There was an error when clearing the expo-updates log file",
++              error
++            )
++          )
++        } else {
++          continuation.resume(Unit)
++        }
++      }
+     }
+   }
+ 
+```
+
+**File**: `packages/expo-updates/android/src/main/java/expo/modules/updates/UpdatesUtils.kt` (modified, +3/-0)
+```diff
+@@ -269,6 +269,9 @@ object UpdatesUtils {
+     val parameterNamesAndValues = mutableMapOf<String, String?>()
+     val parameter = PARAMETER_PATTERN.matcher(this)
+     var s = this.indexOf(';')
++    if (s == -1) {
++      return null
++    }
+     while (s < length) {
+       parameter.region(s, length)
+       require(parameter.lookingAt()) {
+```
+
+**File**: `packages/expo-updates/android/src/main/java/expo/modules/updates/db/UpdatesDatabase.kt` (modified, +2/-4)
+```diff
+@@ -61,7 +61,7 @@ abstract class UpdatesDatabase : RoomDatabase() {
+ 
+     fun getInstance(context: Context, dispatcher: CoroutineDispatcher?): UpdatesDatabase {
+       return INSTANCE ?: synchronized(this) {
+-        val instance = Room.databaseBuilder(
++        INSTANCE ?: Room.databaseBuilder(
+           context.applicationContext,
+           UpdatesDatabase::class.java,
+           DB_NAME
+@@ -82,9 +82,7 @@ abstract class UpdatesDatabase : RoomDatabase() {
+         )
+           .fallbackToDestructiveMigration()
+           .build()
+-
+-        INSTANCE = instance
+-        instance
++          .also { INSTANCE = it }
+       }
+     }
+ 
+```
+
+**File**: `packages/expo-updates/android/src/main/java/expo/modules/updates/loader/RemoteUpdate.kt` (modified, +2/-1)
+```diff
+@@ -5,6 +5,7 @@ import expo.modules.jsonutils.require
+ import expo.modules.updates.UpdatesUtils.parseDateString
+ import expo.modules.updates.manifest.ResponseHeaderData
+ import expo.modules.updates.manifest.Update
++import org.json.JSONException
+ import org.json.JSONObject
+ import java.util.*
+ 
+@@ -26,7 +27,7 @@ sealed class UpdateDirective(val signingInfo: SigningInfo?) {
+           parseDateString(json.require<JSONObject>("parameters").require("commitTime")),
+           signingInfo
+         )
+-        else -> throw Error("Invalid message messageType: $messageType")
++        else -> throw JSONException("Invalid message messageType: $messageType")
+       }
+     }
+   }
+```
+
+**File**: `packages/expo-updates/android/src/main/java/expo/modules/updates/selectionpolicy/SelectionPolicies.kt` (modified, +23/-2)
+```diff
+@@ -5,6 +5,7 @@ import expo.modules.manifests.core.Manifest
+ import expo.modules.updates.db.entity.UpdateEntity
+ import org.json.JSONObject
+ import java.lang.Exception
++import java.math.BigDecimal
+ 
+ /**
+  * Utility methods used by multiple [SelectionPolicy] subclasses.
+@@ -22,7 +23,6 @@ object SelectionPolicies {
+     val metadata = manifest.getMetadata() ?: return true // empty matches all
+ 
+     try {
+-      // create lowercase copy for case-insensitive search
+       val metadataLCKeys = JSONObject()
+       val metadataKeySet = metadata.keys()
+       while (metadataKeySet.hasNext()) {
+@@ -32,8 +32,9 @@ object SelectionPolicies {
+       val filterKeySet = manifestFilters.keys()
+       while (filterKeySet.hasNext()) {
+         val key = filterKeySet.next()
++        val lowerKey = key.lowercase()
+         // once an update fails one filter, break early; we don't need to check the rest
+-        if (metadataLCKeys.has(key) && manifestFilters[key] != metadataLCKeys[key]) {
++        if (metadataLCKeys.has(lowerKey) && !filterValuesEqual(manifestFilters[key], metadataLCKeys[lowerKey])) {
+           return false
+         }
+       }
+@@ -44,4 +45,24 @@ object SelectionPolicies {
+     // as long as the update doesn't violate a filter, it passes
+     return true
+   }
 +
-+const packageRoot = path.resolve(import.meta.dirname, '..');
-+const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
++  private fun filterValuesEqual(filterValue: Any?, metadataValue: Any?): Boolean {
++    if (filterValue == metadataValue) {
++      return true
++    }
++    if (filterValue is Number && metadataValue is Number) {
++      val left = filterValue.toBigDecimalOrNull() ?: return false
++      val right = metadataValue.toBigDecimalOrNull() ?: return false
++      return left.compareTo(right) == 0
++    }
++    return false
++  }
 +
-+test('a build in Turbo does not hide type errors from `tsc -b`', (t) => {
-+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expo-build-'));
-+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-+  fs.mkdirSync(path.join(root, 'src'));
-+  fs.writeFileSync(path.join(root, 'package.json'), '{ "name": "fixture", "version": "1.0.0" }');
-+  fs.writeFileSync(path.join(root, 'src/index.ts'), `export const value: number = 'text';\n`);
-+  fs.writeFileSync(
-+    path.join(root, 'tsconfig.json'),
-+    JSON.stringify({
-+      extends: path.join(packageRoot, 'tsconfig.base.json'),
-+      compilerOptions: { composite: true, noEmit: true, rootDir: './src', types: [] },
-+      include: ['./src'],
-+    })
-+  );
++  private fun Number.toBigDecimalOrNull(): BigDecimal? = when (this) {
++    is BigDecimal -> this
++    is Byte, is Short, is Int, is Long -> BigDecimal.valueOf(this.toLong())
++    is Float -> this.toDouble().takeIf { it.isFinite() }?.let { BigDecimal.valueOf(it) }
++    is Double -> this.takeIf { it.isFinite() }?.let { BigDecimal.valueOf(it) }
++    else -> toString().toBigDecimalOrNull()
++  }
+ }
+```
+
+**File**: `packages/expo-updates/android/src/test/java/expo/modules/updates/UpdatesUtilsTest.kt` (modified, +3/-1)
+```diff
+@@ -125,7 +125,9 @@ class UpdatesUtilsTest : TestCase() {
+       " form-data; filename=\"file_name.html\"; name=\"field_value\"" to "field_value",
+       "text/plain;a=1;b=2;name=manifest-wat;c=3" to "manifest-wat",
+       "Message/Partial; number=2; total=3; name=\"oc=abc@example.com\"" to "oc=abc@example.com",
+-      "multipart/mixed; name=2; name=3" to "2"
++      "multipart/mixed; name=2; name=3" to "2",
++      "inline" to null,
++      "" to null
+     )
+ 
+     expected.forEach { (case, expectedName) ->
+```
+
+**File**: `packages/expo-updates/android/src/test/java/expo/modules/updates/loader/FileDownloaderManifestParsingTest.kt` (modified, +8/-0)
+```diff
+@@ -784,6 +784,14 @@ class FileDownloaderManifestParsingTest {
+     Assert.assertFalse(logs.any { it.contains(UpdatesLogMessage.SystemCodeSigningVerificationFailed.key) })
+   }
+ 
++  @Test
++  fun `unknown update directive throws Exception instead of Error`() {
++    val thrown = Assert.assertThrows(Throwable::class.java) {
++      UpdateDirective.fromJSONString("""{"type":"unknownDirective"}""")
++    }
++    Assert.assertTrue("Expected Exception, got ${thrown::class.java.name}", thrown is Exception)
++  }
 +
-+  const build = spawnSync(process.execPath, [path.join(packageRoot, 'bin/expo-build'), 'src'], {
-+    cwd: root,
-+    encoding: 'utf8',
-+    env: { ...process.env, TURBO_HASH: 'hash' },
-+  });
-+  assert.equal(build.status, 0, build.stderr);
-+  assert.ok(fs.existsSync(path.join(root, 'build/index.d.ts')));
-+
-+  const typecheck = spawnSync(process.execPath, [tsc, '-b'], { cwd: root, encoding: 'utf8' });
-+  assert.notEqual(typecheck.status, 0);
-+  assert.match(typecheck.stdout, /TS2322/);
-+});
+   private fun createFileDownloader(config: UpdatesConfiguration): FileDownloader {
+     val filesDirectory = temporaryFolder.newFolder()
+     val loggerDirectory = temporaryFolder.newFolder()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55957** (closed): pv fighterbhaihUpdate submit-to-app-stores.mdxp v fightet bhai (@sv5105791-code)
-- **PR #55942** (2026-12-24): [ui][iOS] Fix a crash when RNHostView changes size during an animation (@PhillipFraThailand)
-- **PR #55936** (closed): [sdk-58] Backport #55934 (@expo-bot)
-- **PR #55935** (2026-12-22): [expo-go] Bump the Expo Go version to 59.0.3 (@gabrieldonadel)
-- **PR #55934** (2026-12-22): [expo-go] Resolve the manifest's icon URL against the manifest URL (@brentvatne)
-- **PR #55933** (2026-12-22): [expo-go][iOS] Fix blank screen when "Try again" fails (@gabrieldonadel)
+- **PR #56133** (2026-12-30): Bump ua-parser-js from 1.0.41 to 1.0.42 in /docs (@dependabot[bot])
+- **PR #56129** (2026-12-30): [docs] Remove invalid job ids from the Fingerprint and Repack example (@hSATAC)
+- **PR #56127** (2026-12-30): [core][iOS] Fix `installOnUIRuntime` deadlock with synchronous events (@intergalacticspacehighway)
+- **PR #56121** (closed): Add Expo Build introduction section (@philipmulwa)
+- **PR #56106** (closed): [expo-router] Fix stack keyboard manager on web (@kasmanth)
+- **PR #56103** (2026-12-29): [font] Fix unloadAllAsync throwing NotFoundError on web (@irfanfandi)
 
 ---
 
@@ -890,25 +1802,27 @@ I considered a note in "Move the proj
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ui][iOS] Fix a crash when RNHostView changes size during an animation
+## X. cli): isolate dev server bundles in a replaceable worker thread
 
 **RULE**:
-When implementing operations in `.changeset/expo-ui-rnhostview-animated-resize-crash.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/cli-isolate-dev-server-bundles.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01bd5f1a`: [ui][iOS] Fix a crash when RNHostView changes size during an animation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba99e9a0`: cli): isolate dev server bundles in a replaceable worker thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/expo-ui-rnhostview-animated-resize-crash.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/cli-isolate-dev-server-bundles.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@expo/ui': patch
+'@expo/cli': patch
 ---
 
-[iOS] Report `RNHostView` sizes after SwiftUI's update instead of inside it, which could crash the app when the new size resized a nested `Host`.
+Fix `expo start` running out of memory as web server code is requested and edited, and fix requests failing when a file is saved while they run. Pages, loaders, API routes, and middleware now run in a worker thread that is replaced when their code changes.
+
+Module state now persists between requests, as it does in production. State on `globalThis` resets when server code changes or an `.env` file reloads. Node.js worker limits apply: `process.chdir()` and process signal handlers are unavailable, and native add-ons must support multiple threads.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -918,4 +1832,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01bd5f1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba99e9a0` are properly handled with clean fallback behavior.

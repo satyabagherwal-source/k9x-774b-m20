@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T15:44:53.001Z",
+  "last_updated": "2026-12-30T16:05:27.471Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
-      "verified_at": "2026-12-26T12:54:00.663Z",
+      "content_hash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
+      "verified_at": "2026-12-30T16:05:21.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T12:54:00.663Z"
+      "last_updated": "2026-12-30T16:05:21.115Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
-      "verified_at": "2026-12-26T09:49:19.267Z",
+      "content_hash": "bb7c52a8687c32eceeb37d84f569e1e5bd8c5fd2041540eebe39cd7f8f34474e",
+      "verified_at": "2026-12-30T16:05:27.470Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T09:49:19.267Z"
+      "last_updated": "2026-12-30T16:05:27.470Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",
@@ -17121,14 +17121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
-      "verified_at": "2026-12-22T10:42:39.667Z",
+      "content_hash": "cece38dcaa628deed2b7093df3ee92325eea60bb16725109a9edafa9a0d47967",
+      "verified_at": "2026-12-30T16:05:17.552Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T10:42:39.667Z"
+      "last_updated": "2026-12-30T16:05:17.552Z"
     },
     "prithivMLmods/Gender-Classifier-Mini": {
       "repository": "prithivMLmods/Gender-Classifier-Mini",

@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "902b7eb3",
+    "sourceVersion": "8e3bc87e",
     "license": "Apache-2.0",
-    "contentHash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
-    "lastHarvestedAt": "2026-12-26T12:54:00.654Z",
+    "contentHash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
+    "lastHarvestedAt": "2026-12-30T16:05:21.105Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "097750f8",
+    "sourceVersion": "c28fe9e6",
     "license": "MIT",
-    "contentHash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
-    "lastHarvestedAt": "2026-12-26T09:49:19.255Z",
+    "contentHash": "bb7c52a8687c32eceeb37d84f569e1e5bd8c5fd2041540eebe39cd7f8f34474e",
+    "lastHarvestedAt": "2026-12-30T16:05:27.461Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -11395,8 +11395,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
     "sourceVersion": "hf-tencent-hy-simulmt-30b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
-    "lastHarvestedAt": "2026-12-22T10:42:39.656Z",
+    "contentHash": "cece38dcaa628deed2b7093df3ee92325eea60bb16725109a9edafa9a0d47967",
+    "lastHarvestedAt": "2026-12-30T16:05:17.543Z",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8"
   },
   "hf-prithivmlmods-gender-classifier-mini": {

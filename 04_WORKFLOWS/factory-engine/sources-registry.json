@@ -70,8 +70,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T14:42:53.093Z",
-    "lastVerified": "2026-12-30T14:42:53.093Z",
+    "lastChecked": "2026-12-30T16:05:28.867Z",
+    "lastVerified": "2026-12-30T16:05:28.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T15:44:57.999Z",
-    "lastVerified": "2026-12-30T15:44:57.999Z",
+    "lastChecked": "2026-12-30T16:05:31.380Z",
+    "lastVerified": "2026-12-30T16:05:31.380Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -499,9 +499,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-30T05:23:48.279Z",
+    "lastChecked": "2026-12-30T16:05:23.855Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-30T05:23:48.279Z"
+    "lastVerified": "2026-12-30T16:05:23.855Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -539,14 +539,14 @@
     "officialUrl": "https://github.com/expo/expo",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-26T09:49:16.682Z",
-    "lastVerified": "2026-12-26T09:49:16.682Z",
+    "lastChecked": "2026-12-30T16:05:25.467Z",
+    "lastVerified": "2026-12-30T16:05:25.467Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-expo-expo",
-    "contentHash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
+    "contentHash": "bb7c52a8687c32eceeb37d84f569e1e5bd8c5fd2041540eebe39cd7f8f34474e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -554,9 +554,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-29T06:46:17.895Z",
+    "lastChecked": "2026-12-30T16:05:21.232Z",
     "revisionIdentifier": "bca22474",
-    "lastVerified": "2026-12-29T06:46:17.895Z"
+    "lastVerified": "2026-12-30T16:05:21.232Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1069,22 +1069,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-bat": {
-    "name": "bat",
+    "name": "sharkdp/bat",
     "officialUrl": "https://github.com/sharkdp/bat",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T15:53:25.345Z",
-    "lastVerified": "2026-12-28T15:53:25.345Z",
+    "lastChecked": "2026-12-30T16:05:19.118Z",
+    "lastVerified": "2026-12-30T16:05:19.118Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
+    "contentHash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "902b7eb3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-xingchen-agi-teleocr": {
     "name": "XingChen-AGI/TeleOCR",
@@ -5961,9 +5960,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-29T03:26:35.872Z",
+    "lastChecked": "2026-12-30T16:05:26.381Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-29T03:26:35.872Z"
+    "lastVerified": "2026-12-30T16:05:26.381Z"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -12997,6 +12996,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
     "contentHash": "0f2f230bfb898abdea9bfbb4ac2323fbbadbbd22b4ae3fc3c83dea84ae80b3be",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-simulmt-30b-a3b-fp8": {
+    "name": "tencent/Hy-SimulMT-30B-A3B-FP8",
+    "officialUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T16:05:16.489Z",
+    "lastVerified": "2026-12-30T16:05:16.489Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+    "contentHash": "cece38dcaa628deed2b7093df3ee92325eea60bb16725109a9edafa9a0d47967",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

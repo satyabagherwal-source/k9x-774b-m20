@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T15:27:29.599Z",
+  "updated_at": "2026-12-30T16:05:34.934Z",
   "stats": {
-    "total_discovered": 24662,
+    "total_discovered": 24664,
     "approved_pending_harvest": 23467,
     "harvested_count": 0,
-    "rejected_count": 1195,
+    "rejected_count": 1197,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23428,
+      "COMMUNITY_AND_EXPERT": 23430,
       "OFFICIAL_DOCUMENTATION": 711,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -534234,6 +534234,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
         "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-850286A2A504": {
+      "id": "SRC-850286A2A504",
+      "url": "http://127.0.0.1:${address.port",
+      "title": "http://127.0.0.1:${address.port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T16:05:34.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-0A8401E0C6BB": {
+      "id": "SRC-0A8401E0C6BB",
+      "url": "http://localhost/reuse",
+      "title": "http://localhost/reuse",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T16:05:34.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
       }
     }
   }

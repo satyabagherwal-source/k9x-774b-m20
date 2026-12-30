@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T15:45:02.828Z",
+  "last_updated": "2026-12-30T16:05:35.426Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207176,6 +207176,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F90DF2-bump-go-opentelemetry-io-otel-exporters-.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-TOTP",
+      "directive_title": "docs(changelog): add entry for LineRanges::none() fix",
+      "source_repo": "sharkdp-bat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TOTP-docs-changelog-add-entry-for-lineranges-none-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-TLF4",
+      "directive_title": "isolate dev server bundles in a replaceable worker thread",
+      "source_repo": "expo/expo",
+      "source_commit": "c28fe9e6",
+      "staged_file": "11_INBOX/candidate-directives/CD-TLF4-isolate-dev-server-bundles-in-a-replaceable-worker-thread.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-198E7D",
+      "directive_title": "docs(changelog): add entry for LineRanges::none() fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-198E7D-docs-changelog-add-entry-for-lineranges-.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-TR9D",
+      "directive_title": "cli): isolate dev server bundles in a replaceable worker thread",
+      "source_repo": "expo-expo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TR9D-cli-isolate-dev-server-bundles-in-a-replaceable-worker-thread.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
     }
   ]
 }

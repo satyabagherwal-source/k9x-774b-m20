@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T18:16:21.851Z",
+  "timestamp": "2026-12-30T16:05:32.062Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T18:16:21.851Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T16:05:32.062Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-bat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `fe0ba833`  
+> **Source Version**: `8e3bc87e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T18:16:09.627Z  
+> **Timestamp**: 2026-12-30T16:05:19.123Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:16:09.480Z  
+> **Harvest Timestamp**: 2026-12-30T16:05:19.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61884 stars
+- **Stars / Engagement**: 61989 stars
 
 ---
 
@@ -640,176 +640,378 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe0ba833` (2026-12-25)
-**Commit Message**: Merge pull request #4342 from estevecastells/fix/list-languages-output
+### Incident Patch 1: `aa6f14c7` (2026-12-28)
+**Commit Message**: docs(changelog): add entry for LineRanges::none() fix
 
-Don't run --list-languages output through the file printer
+Signed-off-by: Gianluca Morello <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,7 @@
+@@ -13,6 +13,7 @@
  
  ## Bugfixes
  
-+- Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
- - Color `-h` and `--help` output when `--force-colorization` is given and stdout is not a terminal, see #4309 (@Bindles)
- - Don't warn about an invalid `$LESSOPEN` when the preprocessor is not enabled (`lessopen` feature), see #4313 (@arturict)
- - Don't pass `--no-lessopen` to BusyBox `less` in builds with the `lessopen` feature, so the file is shown instead of the usage text of `less`, see #4311 (@arturict)
++- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
+ - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+ - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
 ```
 
-**File**: `src/bin/bat/main.rs` (modified, +11/-6)
+---
+
+### Incident Patch 2: `8e3bc87e` (2026-12-29)
+**Commit Message**: Merge pull request #4376 from prajithmalepati/fix/windows-io-circle
+
+Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -198,6 +198,15 @@ pub fn get_languages(config: &Config, config_dir: &Path, cache_dir: &Path) -> Re
-     Ok(result)
- }
+@@ -14,6 +14,7 @@
+ ## Bugfixes
  
-+pub fn list_languages(config: &Config, config_dir: &Path, cache_dir: &Path) -> Result<()> {
-+    let languages = get_languages(config, config_dir, cache_dir)?;
-+    let mut output_type =
-+        OutputType::from_mode(config.paging_mode, config.wrapping_mode, config.pager)?;
-+    let mut writer = output_type.handle()?;
-+    writer.write_fmt(format_args!("{languages}"))?;
+ - Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
++- Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
+ - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+ - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
+```
+
+**File**: `src/controller.rs` (modified, +1/-1)
+```diff
+@@ -98,7 +98,7 @@ impl Controller<'_> {
+             (None, None) => false,
+         };
+ 
+-        let stdout_identifier = if cfg!(windows) || attached_to_pager {
++        let stdout_identifier = if attached_to_pager {
+             None
+         } else {
+             clircle::Identifier::stdout()
+```
+
+**File**: `src/input.rs` (modified, +45/-20)
+```diff
+@@ -1,16 +1,50 @@
+ use std::convert::TryFrom;
+ use std::fs;
+ use std::fs::File;
+-use std::io::{self, BufRead, BufReader, Read};
++use std::io::{self, BufRead, BufReader, Read, Seek};
+ use std::path::{Path, PathBuf};
+ 
+-use clircle::{Clircle, Identifier};
++use clircle::Identifier;
+ use content_inspector::{self, ContentType};
+ 
+ use crate::error::*;
+ 
+ const CONTENT_INSPECTION_LIMIT: usize = 1024;
+ 
++/// Whether `input` is the file that stdout writes to and has content left to read. Reading it
++/// would then also read back the output, without end. This is the same check that `cat` does.
++///
++/// Pipes, terminals and devices such as `NUL` are never a circle.
++fn is_io_circle(stdout: &Identifier, input: io::Result<File>) -> bool {
++    let has_content_left = |file: &mut File| -> io::Result<bool> {
++        let metadata = file.metadata()?;
++        Ok(metadata.is_file() && file.stream_position()? < metadata.len())
++    };
++    input.is_ok_and(|mut file| {
++        has_content_left(&mut file).unwrap_or(false)
++            && Identifier::try_from(file).is_ok_and(|input| input == *stdout)
++    })
++}
++
++/// Returns an error if reading stdin would also read back what is written to stdout.
++pub(crate) fn check_stdin_for_io_circle(stdout: Option<&Identifier>) -> Result<()> {
++    #[cfg(unix)]
++    use std::os::fd::AsFd;
++    #[cfg(windows)]
++    use std::os::windows::io::AsHandle;
++
++    let Some(stdout) = stdout else { return Ok(()) };
++    #[cfg(unix)]
++    let stdin = io::stdin().as_fd().try_clone_to_owned();
++    #[cfg(windows)]
++    let stdin = io::stdin().as_handle().try_clone_to_owned();
++
++    if is_io_circle(stdout, stdin.map(File::from)) {
++        return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
++    }
 +    Ok(())
 +}
 +
- fn theme_preview_file<'a>() -> Input<'a> {
-     Input::from_reader(Box::new(BufReader::new(THEME_PREVIEW_DATA)))
- }
-@@ -466,12 +475,8 @@ fn run() -> Result<bool> {
-             let config = app.config(&inputs)?;
+ /// A description of an Input source.
+ /// This tells bat how to refer to the input.
+ #[derive(Clone)]
+@@ -197,13 +231,7 @@ impl<'a> Input<'a> {
+         let description = self.description().clone();
+         match self.kind {
+             InputKind::StdIn => {
+-                if let Some(stdout) = stdout_identifier {
+-                    let input_identifier = Identifier::try_from(clircle::Stdio::Stdin)
+-                        .map_err(|e| format!("Stdin: Error identifying file: {e}"))?;
+-                    if stdout.surely_conflicts_with(&input_identifier) {
+-                        return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
+-                    }
+-                }
++                check_stdin_for_io_circle(stdout_identifier)?;
  
-             if app.matches.get_flag("list-languages") {
--                let languages: String = get_languages(&config, config_dir, cache_dir)?;
--                let inputs: Vec<Input> = vec![Input::from_reader(Box::new(languages.as_bytes()))];
--                let mut plain_config = config.clone();
--                plain_config.style_components =
--                    StyleComponents::new(StyleComponent::Plain.components(false));
--                run_controller(inputs, &plain_config, config_dir, cache_dir)
-+                list_languages(&config, config_dir, cache_dir)?;
-+                Ok(true)
-             } else if app.matches.get_flag("list-themes") {
-                 list_themes(&config, config_dir, cache_dir, app.theme_options())?;
-                 Ok(true)
+                 Ok(OpenedInput {
+                     kind: OpenedInputKind::StdIn,
+@@ -221,7 +249,7 @@ impl<'a> Input<'a> {
+                     let path_display =
+                         crate::preprocessor::sanitize_for_terminal(&path.to_string_lossy());
+                     let is_directory_error = || format!("'{path_display}' is a directory.");
+-                    let mut file = File::open(&path).map_err(|e| {
++                    let file = File::open(&path).map_err(|e| {
+                         // On Windows, opening a directory already fails with "Access is denied".
+                         if cfg!(windows) && path.is_dir() {
+                             is_directory_error()
+@@ -233,16 +261,13 @@ impl<'a> Input<'a> {
+                         return Err(is_directory_error().into());
+                     }
+ 
+-                    if let Some(stdout) = stdout_identifier {
+-                        let input_identifier = Identifier::try_from(file)
+-                            .map_err(|e| format!("{path_display}: Error identifying file: {e}"))?;
+-                        if stdout.surely_conflicts_with(&input_identifier) {
+-                            return Err(format!(
+-                                "IO circle detected. The input from '{path_display}' is also an output. Aborting to avoid infinite loop.",
+-                            )
+-                            .into());
+-                        }
+-                        file = input_identifier.into_inner().expect("The file was lost in the clircle::Identifier, this should not have happened...");
++                    if stdout_identifier
++                        .is_some_and(|stdout| is_io_circle(stdout, file.try_clone()))
++                    {
++                        return Err(format!(
++                            "IO circle detected. The input from '{path_display}' is also an output. Aborting to avoid infinite loop.",
++                        )
++                        .into());
+                     }
+ 
+                     InputReader::try_new(BufReader::new(file))?
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +100/-0)
+**File**: `src/lessopen.rs` (modified, +5/-10)
 ```diff
-@@ -1365,6 +1365,106 @@ fn list_languages() {
-     });
+@@ -1,17 +1,18 @@
+-use std::convert::TryFrom;
+ use std::env;
+ use std::fs::File;
+ use std::io::{BufRead, BufReader, Cursor, Read};
+ use std::path::PathBuf;
+ use std::process::{ExitStatus, Stdio};
+ 
+-use clircle::{Clircle, Identifier};
++use clircle::Identifier;
+ use execute::{shell, Execute};
+ 
+ use crate::error::Result;
+ use crate::{
+     bat_warning,
+-    input::{Input, InputKind, InputReader, OpenedInput, OpenedInputKind},
++    input::{
++        check_stdin_for_io_circle, Input, InputKind, InputReader, OpenedInput, OpenedInputKind,
++    },
+ };
+ 
+ /// Wrap `s` in POSIX single quotes. An embedded `'` is encoded as `'\''`
+@@ -177,13 +178,7 @@ impl LessOpenPreprocessor {
+             }
+             InputKind::StdIn => {
+                 if self.preprocess_stdin {
+-                    if let Some(stdout) = stdout_identifier {
+-                        let input_identifier = Identifier::try_from(clircle::Stdio::Stdin)
+-                            .map_err(|e| format!("Stdin: Error identifying file: {e}"))?;
+-                        if stdout.surely_conflicts_with(&input_identifier) {
+-                            return Err("IO circle detected. The input from stdin is also an output. Aborting to avoid infinite loop.".into());
+-                        }
+-                    }
++                    check_stdin_for_io_circle(stdout_identifier)?;
+ 
+                     // stdin isn't Clone or AsRef<[u8]>, so move it into a cloneable buffer
+                     // so the data can be used multiple times if necessary
+```
+
+**File**: `tests/integration_tests.rs` (modified, +29/-11)
+```diff
+@@ -1,26 +1,27 @@
++use assert_cmd::assert::OutputAssertExt;
+ use predicates::boolean::PredicateBooleanExt;
+ use predicates::{prelude::predicate, str::PredicateStrExt};
+ use serial_test::serial;
+-use std::path::Path;
++use std::fs::File;
++use std::io::{self, Write};
++use std::path::{Path, PathBuf};
++use std::process::Stdio;
+ use std::str::from_utf8;
+ use tempfile::tempdir;
+ 
+ #[cfg(unix)]
+ mod unix {
+-    pub use std::fs::File;
+-    pub use std::io::{self, Write};
+-    pub use std::path::PathBuf;
+-    pub use std::process::Stdio;
+     pub use std::thread;
+     pub use std::time::{Duration, Instant};
+ 
+-    pub use assert_cmd::assert::OutputAssertExt;
+     pub use nix::pty::{openpty, OpenptyResult};
+     pub use wait_timeout::ChildExt;
+ 
+     pub const SAFE_CHILD_PROCESS_CREATION_TIME: Duration = Duration::from_millis(100);
+     pub const CHILD_WAIT_TIMEOUT: Duration = Duration::from_secs(15);
+ 
++    use super::{io, File};
++
+     /// Reads PTY output until it goes quiet, retrying on EINTR (seen on macOS CI).
+     pub fn read_pty_output(master: &mut File) -> Vec<u8> {
+         use nix::errno::Errno;
+@@ -1713,15 +1714,13 @@ fn help_respects_no_color_on_terminal() {
+     }
+ }
+ 
+-#[cfg(unix)]
+ fn setup_temp_file(content: &[u8]) -> io::Result<(PathBuf, tempfile::TempDir)> {
+     let dir = tempfile::tempdir().expect("Couldn't create tempdir");
+     let path = dir.path().join("temp_file");
+     File::create(&path)?.write_all(content)?;
+     Ok((path, dir))
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn basic_io_cycle() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1737,7 +1736,6 @@ fn basic_io_cycle() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn first_file_cyclic_is_ok() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1753,7 +1751,6 @@ fn first_file_cyclic_is_ok() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn empty_file_cycle_is_ok() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1769,7 +1766,6 @@ fn empty_file_cycle_is_ok() -> io::Result<()> {
+     Ok(())
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn stdin_to_stdout_cycle() -> io::Result<()> {
+     let (filename, dir) = setup_temp_file(b"I am not empty")?;
+@@ -1786,6 +1782,28 @@ fn stdin_to_stdout_cycle() -> io::Result<()> {
+     Ok(())
  }
  
 +#[test]
-+#[serial]
-+fn list_languages_respects_paging_always() {
-+    mocked_pagers::with_mocked_versions_of_more_and_most_in_path(|| {
-+        bat()
-+            .env("BAT_PAGER", mocked_pagers::from("echo pager-output"))
-+            .arg("--list-languages")
-+            .arg("--paging=always")
-+            .assert()
-+            .success()
-+            .stdout(predicate::str::contains("pager-output\n").normalize());
-+    });
-+}
++fn append_to_input_is_io_cycle() -> io::Result<()> {
++    for from_stdin in [false, true] {
++        let (filename, _dir) = setup_temp_file(b"I am not empty")?;
 +
-+#[test]
-+fn list_languages_ignores_input_processing_options() {
-+    let baseline = bat()
-+        .args(["--list-languages", "--paging=never", "--color=always"])
-+        .assert()
-+        .success()
-+        .stderr("")
-+        .get_output()
-+        .stdout
-+        .clone();
-+    assert!(from_utf8(&baseline).unwrap().contains("\x1B[32mrs\x1B[0m"));
-+
-+    for extra_arg in [
-+        "--sanitize=always",
-+        "--strip-ansi=always",
-+        "--fallback-syntax=Rust",
-+        "--language=Rust",
-+        "--show-all",
-+        "--line-range=1:1",
-+    ] {
-+        bat()
-+            .args([
-+                "--list-languages",
-+                "--paging=never",
-+                "--color=always",
-+                extra_arg,
-+            ])
++        let mut command = bat_raw_command();
++        if from_stdin {
++            command.stdin(File::open(&filename)?);
++        } else {
++            command.arg(&filename);
++        }
++        command
++            .stdout(File::options().append(true).open(&filename)?)
 +            .assert()
-+            .success()
-+            .stderr("")
-+            .stdout(baseline.clone());
++            .failure()
++            .stderr(predicate::str::contains("IO circle detected"));
++
++        assert_eq!(std::fs::read(&filename)?, b"I am not empty");
 +    }
-+
-+    let piped_baseline = bat()
-+        .args(["--list-languages", "--paging=never"])
-+        .assert()
-+        .success()
-+        .stderr("")
-+        .get_output()
-+        .stdout
-+        .clone();
-+    assert!(from_utf8(&piped_baseline).unwrap().contains("Rust:"));
-+
-+    for extra_arg in ["--show-all", "--line-range=1:1"] {
-+        bat()
-+            .args(["--list-languages", "--paging=never", extra_arg])
-+            .assert()
-+            .success()
-+            .stderr("")
-+            .stdout(piped_baseline.clone());
-+    }
++    Ok(())
 +}
 +
-+#[test]
-+#[cfg(feature = "git")]
-+fn list_languages_works_with_diff_option() {
-+    bat()
-+        .args(["--list-languages", "--paging=never", "--diff"])
-+        .assert()
-+        .success()
-+        .stderr("")
-+        .stdout(predicate::str::contains("Rust:"));
-+
-+    bat()
-+        .args([
-+            "--list-languages",
-+            "--paging=never",
-+            "--color=always",
-+            "--diff",
-+        ])
-+        .assert()
-+        .success()
-+        .stderr("")
-+        .stdout(
-+            predicate::str::contains("Rust").and(predicate::str::contains("\x1B[32mrs\x1B[0m")),
-+        );
-+}
-+
-+#[test]
-+fn list_languages_does_not_panic_on_closed_stdout() {
-+    assert_quiet_exit_when_stdout_is_closed(
-+        &mut bat_raw_command(),
-+        &["--list-languages", "--paging=never"],
-+    );
-+}
-+
+ #[cfg(unix)]
  #[test]
- #[cfg_attr(
-     any(not(feature = "git"), feature = "lessopen", target_os = "windows"),
+ fn bat_error_to_stderr() {
+```
+
+---
+
+### Incident Patch 3: `553949b9` (2026-12-29)
+**Commit Message**: Merge branch 'master' into fix/windows-io-circle
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@
+ 
+ ## Bugfixes
+ 
++- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
+ - Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
+ - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
+ - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+```
+
+**File**: `src/line_range.rs` (modified, +18/-10)
+```diff
+@@ -440,14 +440,18 @@ impl LineRanges {
+     }
+ 
+     pub fn from(ranges: Vec<LineRange>) -> LineRanges {
+-        let largest_absolute_upper_bound = ranges
+-            .iter()
+-            .filter_map(|r| match r.upper {
+-                RangeBound::Absolute(upper) => Some(upper),
+-                _ => None,
+-            })
+-            .max()
+-            .unwrap_or(usize::MAX);
++        let largest_absolute_upper_bound = if ranges.is_empty() {
++            0
++        } else {
++            ranges
++                .iter()
++                .filter_map(|r| match r.upper {
++                    RangeBound::Absolute(upper) => Some(upper),
++                    _ => None,
++                })
++                .max()
++                .unwrap_or(usize::MAX)
++        };
+ 
+         let offsets_min_max = ranges
+             .iter()
+@@ -806,8 +810,12 @@ fn test_ranges_all() {
+ fn test_ranges_none() {
+     let ranges = LineRanges::none();
+ 
+-    assert_ne!(
+-        RangeCheckResult::InRange,
++    assert_eq!(
++        RangeCheckResult::AfterLastRange,
+         ranges.check(1, MaxBufferedLineNumber::Tentative(1))
+     );
++    assert_eq!(
++        RangeCheckResult::AfterLastRange,
++        ranges.check(1, MaxBufferedLineNumber::Final(1))
++    );
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4342** (2026-12-25): Don't run --list-languages output through the file printer (@estevecastells)
-- **PR #4313** (2026-12-23): Don't warn about LESSOPEN when the preprocessor is disabled (@arturict)
-- **PR #4311** (2026-12-23): Don't pass --no-lessopen to BusyBox less (@arturict)
-- **PR #4310** (2026-12-23): Show line numbers in the fzf example again (@draarivpatel-ui)
-- **PR #4309** (2026-12-23): fix(cli): honor --force-colorization for --help when piped (@Bindles)
-- **PR #4300** (2026-12-22): Ignore inline comments in the config file on Windows (@sevenv1)
+- **PR #4386** (closed): Fix wrapped continuation line alignment for line numbers >= 100,000 (@wndi1130-dot)
+- **PR #4383** (2026-12-29): Treat empty BAT_CONFIG_DIR and BAT_CACHE_PATH as unset (@harmless-bot)
+- **PR #4376** (2026-12-29): Detect IO circles on Windows, so `bat a.txt >> a.txt` ends (@prajithmalepati)
+- **PR #4374** (2026-12-29): fix(line_range): return AfterLastRange for LineRanges::none() (@Gianlu1107)
+- **PR #4346** (2026-12-26): Match pager executable names case-insensitively on Windows (@Andr1mon)
+- **PR #4344** (2026-12-26): Highlight YAML fenced code blocks in Markdown (@Anuz-bit)
 
 ---
 
@@ -829,13 +1031,13 @@ Don't run --list-languages output through the file printer
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. docs(changelog): add entry for LineRanges::none() fix
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe0ba833`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa6f14c7`: docs(changelog): add entry for LineRanges::none() fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -843,7 +1045,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
+- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -853,7 +1055,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe0ba833` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa6f14c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

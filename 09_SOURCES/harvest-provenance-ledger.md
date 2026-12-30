@@ -22901,3 +22901,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `164d5547` | Multi-dimensional audit evidence | 2026-12-30T15:44:45.176Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `54282a91` | Multi-dimensional audit evidence | 2026-12-30T15:44:51.515Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `96df5862` | Multi-dimensional audit evidence | 2026-12-30T15:44:52.987Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-30T16:05:17.543Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `8e3bc87e` | Multi-dimensional audit evidence | 2026-12-30T16:05:21.105Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `c28fe9e6` | Multi-dimensional audit evidence | 2026-12-30T16:05:27.461Z |

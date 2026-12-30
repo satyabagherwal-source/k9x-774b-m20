@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T15:45:03.330Z",
+  "last_updated": "2026-12-30T16:05:35.788Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -12524,8 +12524,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "ca6f6fe46f24b15aac0801f3072d8d4f209f6b0467be109d221be052c53426b4",
-      "created_at": "2026-12-26T09:49:20.422Z"
+      "content_hash": "5cf9f862c41f81bbf893f783ad06708fa80d70ec6d880984de0369076a53bb80",
+      "created_at": "2026-12-30T16:05:28.211Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -12551,8 +12551,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "46de70cdc7772c96f93111092a914465008cda032b70c211869fb12c2bbbada4",
-      "created_at": "2026-12-26T09:52:10.809Z"
+      "content_hash": "293fa7c61fabd31aaf5149d5182fbb0d9604455075f5b0ba4a6992ab3f7a1481",
+      "created_at": "2026-12-30T16:05:35.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -27587,8 +27587,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "9696e81d4d9cb8438f02aaf95685f4052612574d8b9a2209037087973c5b61e0",
-      "created_at": "2026-12-25T18:16:12.424Z"
+      "content_hash": "03fb26e09a49a1da468cdaa3e3273f86e1f12875e1841406eaa7c176e7975fdc",
+      "created_at": "2026-12-30T16:05:21.869Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -27605,8 +27605,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "86eb036106ae193cf7d2b196eb50cfb2841aefe220138a878e74cb7a208da47a",
-      "created_at": "2026-12-25T18:16:22.590Z"
+      "content_hash": "f3db57fb4965e7f6aca279f01784f46abbe3be2c673ac0345ca03fb4f281fdde",
+      "created_at": "2026-12-30T16:05:32.638Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -31952,8 +31952,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-research-knowledge-intelligence-tencent-hy-sim.md",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "content_hash": "81d725f53483f93cfb74bfedbe4bdc1eeb9ef12a24f5d50772b4380474854f6f",
-      "created_at": "2026-12-22T10:42:40.055Z"
+      "content_hash": "d83bd6d55280c84f5e1a3db85cacf2f3e73f1af66cf140a85c3597baed476c73",
+      "created_at": "2026-12-30T16:05:17.957Z"
     },
     "DOM-D-E5720888": {
       "record_id": "DOM-D-E5720888",
@@ -32012,8 +32012,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
-      "content_hash": "f7abf2fb3c9253fdb0f2f36add96a0cfe2a87b2fa7c7e516572090d6c6b6f2b6",
-      "created_at": "2026-12-22T10:42:51.752Z"
+      "content_hash": "62d9567e0dde2d00e0b1ce56bb8808941d192b934475442471c63a2879c33794",
+      "created_at": "2026-12-30T16:05:33.771Z"
     },
     "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants",

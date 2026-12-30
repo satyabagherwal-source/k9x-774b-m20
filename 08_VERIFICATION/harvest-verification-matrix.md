@@ -22868,3 +22868,6 @@
 | `CYCLE-20261230-2YK0` | `2026-12-30T15:44:45.168Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16639` | Yes (`9b9dbd35...`) |
 | `CYCLE-20261230-33G4` | `2026-12-30T15:44:51.508Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16640` | Yes (`2a32d55d...`) |
 | `CYCLE-20261230-34KZ` | `2026-12-30T15:44:52.979Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16641` | Yes (`0fcb462f...`) |
+| `CYCLE-20261230-TDGH` | `2026-12-30T16:05:17.537Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`cece38dc...`) |
+| `CYCLE-20261230-TG7E` | `2026-12-30T16:05:21.098Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16642` | Yes (`5aa635af...`) |
+| `CYCLE-20261230-TL3Y` | `2026-12-30T16:05:27.454Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16643` | Yes (`bb7c52a8...`) |
