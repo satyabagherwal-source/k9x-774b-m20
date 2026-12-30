@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T03:01:40.659Z",
+  "updated_at": "2026-12-30T03:14:11.736Z",
   "stats": {
-    "total_discovered": 24450,
-    "approved_pending_harvest": 23259,
+    "total_discovered": 24453,
+    "approved_pending_harvest": 23261,
     "harvested_count": 0,
-    "rejected_count": 1191,
+    "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23234,
+      "COMMUNITY_AND_EXPERT": 23236,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 279,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 188,
+      "SECURITY_ADVISORIES": 189,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 18
     }
@@ -529598,6 +529598,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unjs-nitro-learnings.md",
         "fileName": "unjs-nitro-learnings.md"
+      }
+    },
+    "SRC-1AB720C4B4E9": {
+      "id": "SRC-1AB720C4B4E9",
+      "url": "http://other:4443/",
+      "title": "http://other:4443/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T03:14:09.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
+        "fileName": "pola-rs-polars-learnings.md"
+      }
+    },
+    "SRC-B480F4208652": {
+      "id": "SRC-B480F4208652",
+      "url": "https://example.com/precedence.json",
+      "title": "https://example.com/precedence.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:14:11.408Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
+        "fileName": "a2ui-project-a2ui-learnings.md"
+      }
+    },
+    "SRC-655816F32340": {
+      "id": "SRC-655816F32340",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144776",
+      "title": "Vulnerability Advisory CVE-2026-144776",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:14:11.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
+        "fileName": "a2ui-project-a2ui-learnings.md"
       }
     }
   }

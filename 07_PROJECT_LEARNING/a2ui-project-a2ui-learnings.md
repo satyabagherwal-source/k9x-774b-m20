@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `918498f2`  
+> **Source Version**: `93730e57`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:58:39.639Z  
+> **Timestamp**: 2026-12-30T03:13:52.548Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:58:39.633Z  
+> **Harvest Timestamp**: 2026-12-30T03:13:52.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 20037 stars
+- **Stars / Engagement**: 20602 stars
 
 ---
 
@@ -2087,11 +2087,11 @@ def get_git_diff(workspace_root: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4905** (2026-12-21): **chore(release): register @a2ui/catalog-foundation in release infrastructure**
-  *Symptoms*: **Problem:** `@a2ui/catalog-foundation` landed on `main` in #4852-#4857, but it is not yet registered in `.github/release_packages.json`, tracked by `.github/workflows/api_surface.yml`, listed in `docs/contributing/release/npm.md`, or covered by release-script tests.  ## Changes  1. Added the `catalog-foundation` (`@a2ui/catalog-foundation`) manifest entry to `.github/release_packages.json` with `paths` covering `typescript/catalogs/foundation/` and `catalogs/foundation/`, `exclude` filtering out `typescript/catalogs/foundation/demo/`, test harnesses, tests, and Markdown files, `internal_deps: ["web_core"]`, `tag: "npm/catalog-foundation/v{version}"`, `bootstrap_since` anchored immediately before #4852, `pre_1_0_feature_bump: "patch"`, and `auto_tag: true`. 2. Added the initial `typescript/catalogs/foundation/CHANGELOG.md` stub (`## Unreleased`) required by the release-notes manifest check so `release_notes.py write-section` strips it and generates the first `0.1.0` section cleanly at release time. 3. Added `"catalogs/foundation/**"` to the pull request path filters in `.github/workflows/api_surface.yml`. 4. Added `catalog-foundation` to the valid `--package` list in `docs/contributing/release/npm.md`. 5. Added test coverage in `.github/scripts/tests/test_release_notes.py`, `typescript/scripts/upload_manifest.test.mjs`, and `typescript/scripts/publish_npm.test.mjs` verifying manifest resolution and `@a2ui/web_core` -> `@a2ui/catalog-foundation` publish ordering.  ## Verificat
+- **Issue #5036** (2026-12-29): **docs(release): update release documentation**
+  *Symptoms*: Remove not-relevant details.
 
-- **Issue #4903** (2026-12-18): **docs: decision diagram composed step**
-  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
+- **Issue #5035** (2026-12-29): **fix(core): visit rootId first in allowMissingRoot cycle detection across SDKs**
+  *Symptoms*: **Problem:** When `allowMissingRoot` is enabled (`RELAXED_VALIDATION`) and the component graph contains a cycle involving `root` (such as `root <-> child1` in `test_error_response_update_components_circular_reference`), all four core SDKs iterate component IDs in sorted order (`['child1', 'root']`), visit `child1` first, and report `'child1'` instead of `'root'`—diverging from strict-mode cycle diagnostics even though `root` is present.  ## Changes  Visit `rootId` first when present before walking remaining unvisited component IDs in sorted order (preserving existing behavior when `rootId` is absent), with unit tests in each SDK:  1. Dart: `dart/a2ui_core/lib/src/validation/component_graph.dart` and `dart/a2ui_core/test/component_graph_test.dart`. 2. Python: `python/a2ui_core/src/a2ui/core/state/validation_helpers.py` and `python/a2ui_core/tests/test_state.py`. 3. TypeScript: `typescript/core/web_core/src/state/surface-components-model.ts` and `typescript/core/web_core/src/state/surface-components-model.test.ts`. 4. Swift: `swift/core/Sources/A2UICore/Validation/GraphTopologyValidator.swift` and `swift/core/Tests/A2UICoreTests/ComponentGraphBatchCheckTests.swift`.  ## Verification  - Dart: `dart format --output=none --set-exit-if-changed`, `flutter analyze --fatal-infos`, `flutter test --test-randomize-ordering-seed=random` in `dart/a2ui_core` - Python: `uv run pyink --check python/a2ui_core`, `uv run mypy python/a2ui_core`, `uv run --package a2ui-core pytest python/a2ui_core
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2108,632 +2108,147 @@ def get_git_diff(workspace_root: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ccd3106` (2026-12-22)
-**Commit Message**: feat(embed): render markdown in the app (#4334)
+### Incident Patch 1: `8a9b6594` (2026-12-23)
+**Commit Message**: fix(deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776) (#4969)
 
-### Summary
+## Problem
 
-The basic catalog renders every body `Text` as markdown, but the app
-built by `a2ui-embed build` had no markdown renderer. Every view logged
-a `[MarkdownDirective]` warning and showed markdown as raw characters,
-which hurts tool UIs that show content like GitHub issue bodies.
+`yarn.lock` currently resolves `es-toolkit` to `1.47.1` (pulled in
+transitively via `tools/composer` → `@copilotkit/react-core@1.59.5` →
+`streamdown@1.6.11` → `mermaid@11.15.0`). Versions `<= 1.53.0` are
+affected by `CVE-2026-144776` (code injection in
+`compat/string/template.ts`), fixed in `1.53.1`. The latest compatible
+`mermaid` `11.x` release (`11.17.2`) still specifies `"es-toolkit":
+"^1.45.1"`.
 
-The built app now renders markdown with `@a2ui/markdown-it` by default.
-`startEmbedApp` takes an optional `markdown` renderer and passes it to
-the basic catalog through its Lit context. The build config gets
-`markdown: boolean` (default `true`), and the generated entry passes
-`renderMarkdown` only when it is on. The choice lives at build time
-because only the build can leave the renderer out of the bundle: a
-runtime default would always import it. Without a renderer the app
-escapes the text, so `markdown: false` shows the text as typed without
-the warning.
+## Changes
 
-Tool results are untrusted. `renderMarkdown` keeps raw HTML as text,
-drops `javascript:` links and sanitizes with DOMPurify, and images still
-follow the host CSP. The app now intercepts link clicks, scrolls `#`
-fragment links in-page inside the link's root node, and opens absolute
-`http:`, `http
+- Added `"es-toolkit": "^1.53.1"` to `resolutions` in root
+`package.json`.
+- Regenerated `yarn.lock`, updating `es-toolkit` from `1.47.1` to
+`1.54.0` without changing unrelated dependencies.
+- Verified with `yarn install --immutable`, `yarn lint:deps` (syncpack),
+and `yarn workspace widget-builder exec vitest run` (32/32 tests
+passed).
 
-**File**: `typescript/embed/README.md` (modified, +11/-0)
+## Pre-launch Checklist
+
+One time:
+
+- [x] I signed the [CLA].
+- [x] I read the [Contributors Guide].
+- [x] I read the [Style Guide].
+- [x] I have built and run at least one [sample].
+
+For this PR:
+
+- [x] My PR title follows `<type>(<scope>): <subject>` (use `!` and add
+the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking),
+and does 
+
+**File**: `package.json` (modified, +2/-1)
 ```diff
-@@ -142,6 +142,8 @@ The app:
- - Sends every A2UI action to the server's `a2ui_action` tool as an `ActionCall`, with at most four calls in flight. The messages in the result update the surfaces in place. A `userMessage.text` is posted to the conversation as a user message when the host supports `ui/message`, or shown in an inline fallback notice when the host omits or declines `ui/message`. A failed action shows a dismissible notice and keeps the surfaces.
- - Reports its size to the host and follows the host theme: it applies the host's theme, style variables and fonts, and maps the standard MCP Apps variables onto the A2UI basic catalog theme.
- - Shares the data model of each surface created with `sendDataModel: true` with the model, as described below.
-+- Renders the markdown of the basic catalog's body `Text` with the `markdown` renderer, as described below.
-+- Opens links through the host's `ui/open-link` request instead of following them in its frame. It only opens `http:`, `https:` and `mailto:` links, and shows a notice when the host does not open links.
- - Runs under the default MCP Apps CSP (`default-src 'none'` with inline scripts and styles): it never evaluates code or makes network requests. Note that `basicCatalog`'s `openUrl` function calls `window.open` directly (blocked in sandboxed iframes without `allow-popups`) rather than routing through `ui/open-link`.
- 
- ### Model context
-@@ -156,6 +158,12 @@ When the user changes the data model of a surface created with `sendDataModel: t
- - A new tool result clears the shared context, and deleting a `sendDataModel` surface removes its data model from it.
- - Nothing is sent when the host does not support `ui/update-model-context`.
- 
-+### Markdown
-+
-+The basic catalog renders body `Text` as markdown with the `markdown` renderer, which receives the text and returns HTML. Without one, the app shows the text as typed. The app HTML built by `@a2ui/embed/build` passes `renderMarkdown` from `@a2ui/markdown-it` unless the config sets `markdown: false`.
-+
-+Tool results are untrusted, so the renderer must sanitize the HTML it returns. `renderMarkdown` does: it leaves raw HTML in the markdown as text, drops `javascript:` and other script links, and sanitizes the result with DOMPurify. Images still follow the host's content security policy, which by default only loads `data:` and `blob:` images.
-+
- ### Theming
- 
- The app maps these host variables onto the A2UI theme. Each mapping falls back to the A2UI default when the host omits the variable.
-@@ -203,6 +211,7 @@ export default defineConfig({
-   renderer: 'lit', // Optional (default: 'lit')
-   output: 'dist/a2ui-app.html',
-   title: 'Sales', // Optional (default: 'A2UI app')
-+  markdown: false, // Optional (default: true)
- });
- ```
- 
-@@ -226,6 +235,8 @@ file:
- 
- `catalogs` lists web_core `Catalog` objects for A2UI v1.x, with unique IDs. `basicCatalog` is the A2UI v1.0 basic catalog. Custom components can be Lit elements or plain Web Components.
- 
-+`markdown` decides whether body `Text` renders markdown with `@a2ui/markdown-it`, as described in [Markdown](#markdown). Set it to `false` to show the text as typed; the app is then about 150 KiB smaller.
-+
- The build evaluates the config file in Node to write the catalog schema file, and bundles the same config file into the app, so the schema and the app always come from the same catalogs. As a result, the config file and the catalog modules it imports must load both in Node and in the browser: keep browser-only code, such as `document` access, inside component methods that run on render, and Node-only code, such as `node:fs`, out of the config file.
- 
- The build fails if the app would load a script, stylesheet, or other resource
-```
-
-**File**: `typescript/embed/package.json` (modified, +4/-0)
-```diff
-@@ -71,6 +71,7 @@
-       "dependencies": [
-         "../core/web_core:build",
-         "../renderers/lit:build",
-+        "../renderers/markdown-it:build",
-         "copy-spec"
-       ],
-       "files": [
-@@ -149,6 +150,7 @@
-       "dependencies": [
-         "../core/web_core:build",
-         "../renderers/lit:build",
-+        "../renderers/markdown-it:build",
-         "copy-spec"
-       ],
-       "files": [
-@@ -170,6 +172,8 @@
-   },
-   "author": "Google",
-   "dependencies": {
-+    "@a2ui/markdown-it": "workspace:*",
-+    "@lit/context": "^1.1.6",
-     "@modelcontextprotocol/ext-apps": "^1.7.4",
-     "ajv": "^8.17.1",
-     "esbuild": "^0.28.1",
-```
-
-**File**: `typescript/embed/src/builder/build.test.ts` (modified, +30/-0)
-```diff
-@@ -190,6 +190,29 @@ export default {catalogs: [greetingCatalog], output: 'app.html'};
-     assert.match(warnings[0], /above 5\.00 MiB/);
-   });
- 
-+  it('passes the markdown renderer to the runtime, unless markdown is false', async () => {
-+    await project.write({
-+      'with.mjs': `
-+import {greetingCatalog} from './src/catalog.ts';
-+export default {catalogs: [greetingCatalog], output: 'with.html'};
-+`,
-+      'without.mjs': `
-+import {greetingCatalog} from './src/catalog.ts';
-+export default {catalogs: [greetingCatalog], output: 'without.html', markdown: false};
-+`,
-+    });
-+
-+    const withMarkdown = await build('with.mjs');
-+    const withoutMarkdown = await build('without.mjs');
-+
-+    // markdown-it names its token types in strings that survive minification.
-+    const bundlesMarkdownIt = async (htmlPath: string) =>
-+      (await readFile(htmlPath, 'utf8')).includes('heading_open');
-+    assert.equal(await bundlesMarkdownIt(withMarkdown.htmlPath), true);
-+    assert.equal(await bundlesMarkdownIt(withoutMarkdown.htmlPath), false);
-+    assert.ok(withMarkdown.htmlBytes > withoutMarkdown.htmlBytes);
-+  });
-+
-   describe('errors', () => {
-     const writeConfig = (body: string) =>
-       project.write({
-@@ -258,6 +281,13 @@ export default {catalogs: [greetingCatalog], output: 'app.html'};
-       await assert.rejects(build(), /unknown renderer "react"/);
-     });
- 
-+    it('reports a markdown option that is not a boolean', async () => {
-+      await writeConfig(
-+        "export default {catalogs: [greetingCatalog], output: 'app.html', markdown: 'yes'};",
-+      );
-+      await assert.rejects(build(), /`markdown` must be `true` or `false`/);
-+    });
-+
-     it('reports a config importing a module that does not exist', async () => {
-       await project.write({
-         'a2ui-embed.config.mjs': "import {x} from './missing.ts';\nexport default x;",
-```
-
-**File**: `typescript/embed/src/builder/build.ts` (modified, +14/-1)
-```diff
-@@ -93,7 +93,9 @@ export async function buildApp({
-   const catalogSchemaPath = htmlPath.replace(/\.html$/, '.catalog.json');
- 
-   const catalogSchemaFile = createCatalogSchemaFile(embedConfig.catalogs);
--  const {script, style} = await bundleApp(configPath, configApiPath, runtimeModule);
-+  const {script, style} = await bundleApp(configPath, configApiPath, runtimeModule, {
-+    markdown: embedConfig.markdown ?? true,
-+  });
-   const html = renderAppHtml({title: embedConfig.title ?? DEFAULT_TITLE, script, style});
- 
-   const externalReferences = findExternalReferences(html);
-@@ -124,13 +126,16 @@ async function bundleApp(
-   configPath: string,
-   configApiPath: string,
-   runtimeModule: string,
-+  {markdown}: {markdown: boolean},
- ): Promise<{script: string; style: string}> {
-   const entry = [
-     // Import the runtime first so zod_jitless runs before any catalog schema in the config.
-     `import {startEmbedApp} from ${JSON.stringify(runtimeModule)};`,
-     `import config from ${JSON.stringify(`./${basename(configPath)}`)};`,
-+    ...(markdown ? [`import {renderMarkdown} from ${JSON.stringify(markdownModule())};`] : []),
-     'startEmbedApp({',
-     '  catalogs: config.catalogs,',
-+    ...(markdown ? ['  markdown: renderMarkdown,'] : []),
-     `  root: document.getElementById(${JSON.stringify(ROOT_ELEMENT_ID)}),`,
-     '});',
-   ].join('\n');
-@@ -159,6 +164,14 @@ async function bundleApp(
-   return {script: output('.js'), style: output('.css')};
- }
- 
-+/**
-+ * The path of `@a2ui/markdown-it`, resolved from this package: it is a dependency of
-+ * `@a2ui/embed`, so projects that build an app need not install it.
-+ */
-+function markdownModule(): string {
-+  return fileURLToPath(import.meta.resolve('@a2ui/markdown-it'));
-+}
-+
- /** Resolves a module next to this one, in TypeScript when the tests run the sources. */
- function siblingModule(name: string): string {
-   const here = fileURLToPath(import.meta.url);
-```
-
-**File**: `typescript/embed/src/builder/built_app.test.ts` (modified, +35/-3)
-```diff
-@@ -108,6 +108,26 @@ function surfaceText(): string {
-   return text;
- }
- 
-+/**
-+ * The markdown the surface rendered: the text of its `<strong>` and of its list items. Like
-+ * {@link surfaceText}, it walks shadow roots and declares no nested functions.
-+ */
-+function renderedMarkdown(): {strong: string | undefined; items: string[]} {
-+  const result: {strong: string | undefined; items: string[]} = {strong: undefined, items: []};
-+  const surface = document.querySelector('a2ui-surface');
-+  const pending: Node[] = surface ? [surface] : [];
-+  while (pending.length > 0) {
-+    const node = pending.shift()!;
-+    if (node instanceof Element) {
-+      if (node.localName === 'strong') result.strong = node.textContent ?? '';
-+      if (node.localName === 'li') result.items.push(node.textContent ?? '');
-+      if (node.shadowRoot) pending.push(node.shadowRoot);
-+    }
-+    pending.push(...Array.from(node.childNodes));
-+  }
-+  return result;
-+}
-+
- /**
-  * Polls `read` in `frame` until `accept` holds. Playwright's `waitForFunction` evaluates strings,
-  * which the app's CSP blocks, while `evaluate` with a function is exempt.
-@@ -141,7 +161,7 @@ const PAYLOAD = {
-         components: [
-           {id: 'root', component: 'Column', children: ['title', 'body']},
-           {id: 'title', component: 'Text', text: 'Revenue'},
--          {id: 'body', component: 'Text', text: 'Grew 12% in March.'},
-+          {id: 'body', component: 'Text', text: 'Grew **12%** in March.\n\n- EMEA\n- APAC'},
-         ],
-       },
-     },
-@@ -184,10 +204,14 @@ export default defineConfig({catalogs: [basicCatalog], output: 'dist/app.html'})
-     await project.remove();
-   });
- 
--  it('renders a tool result under the default CSP and reports its size', async () => {
-+  it('renders a tool result with markdown under the default CSP and reports its size', async () => {
-     const {htmlPath, htmlBytes} = await build({cwd: project.dir});
-     const appHtml = await readFile(htmlPath, 'utf8');
-     console.log(`Built app: ${htmlBytes} bytes`);
-+    const warnings: string[] = [];
-+    page.on('console', message => {
-+      if (message.type() === 'warning') warnings.push(message.text());
-+    });
- 
-     await page.addInitScript({content: RECORD_VIOLATIONS});
-     await page.route(HOST_URL, route =>
-@@ -226,10 +250,18 @@ export default defineConfig({catalogs: [basicCatalog], output: 'dist/app.html'})
-     const text = await waitUntil(
-       app,
-       surfaceText,
--      value => value.includes('Grew 12% in March.'),
-+      value => value.includes('APAC'),
-       'the surface to render',
-     );
-     assert.match(text, /Revenue/);
-+    assert.deepEqual(await app.evaluate(renderedMarkdown), {
-+      strong: '12%',
-+      items: ['EMEA', 'APAC'],
-+    });
-+    assert.deepEqual(
-+      warnings.filter(warning => warning.includes('MarkdownDirective')),
-+      [],
-+    );
-     await waitUntil(
-       hostFrame,
-       () => (globalThis as unknown as PageGlobals).host!.sizes,
-```
-
-**File**: `typescript/embed/src/builder/config.ts` (modified, +6/-0)
-```diff
-@@ -35,4 +35,10 @@ export interface EmbedBuildConfig {
-   output: string;
-   /** The document title of the app. Optional (default: `'A2UI app'`). */
-   title?: string;
-+  /**
-+   * Whether the basic catalog's body Text renders markdown, with `@a2ui/markdown-it`. Set it to
-+   * `false` to show the text as typed and leave the markdown renderer out of the app. Optional
-+   * (default: `true`).
-+   */
-+  markdown?: boolean;
- }
-```
-
-**File**: `typescript/embed/src/builder/csp.test.ts` (modified, +1/-0)
-```diff
-@@ -103,6 +103,7 @@ export default defineConfig({catalogs: [basicCatalog], output: 'app.html'});
-     assert.equal(root.started, 'true');
-     assert.equal(root.catalogs, 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json');
-     assert.equal(root.marker, '</script><!-- end -->');
-+    assert.equal(root.markdown, 'function');
-   });
- 
-   it('reports a runtime that needs eval', async () => {
-```
-
-**File**: `typescript/embed/src/builder/load_config.ts` (modified, +3/-0)
-```diff
-@@ -143,6 +143,9 @@ export function validateConfig(value: unknown, source: string): EmbedBuildConfig
-   if (config.title !== undefined && typeof config.title !== 'string') {
-     fail('`title` must be a string.');
+@@ -93,6 +93,7 @@
+     "@anthropic-ai/sdk": "0.91.1",
+     "postcss": "8.5.10",
+     "fast-xml-parser": "5.7.0",
+-    "sharp": "0.35.4"
++    "sharp": "0.35.4",
++    "es-toolkit@npm:^1.45.1": "^1.53.1"
    }
-+  if (config.markdown !== undefined && typeof config.markdown !== 'boolean') {
-+    fail('`markdown` must be `true` or `false`.');
-+  }
-   return config as EmbedBuildConfig;
  }
+```
+
+**File**: `yarn.lock` (modified, +4/-8)
+```diff
+@@ -13448,17 +13448,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"es-toolkit@npm:^1.45.1":
+-  version: 1.47.1
+-  resolution: "es-toolkit@npm:1.47.1"
++"es-toolkit@npm:^1.53.1":
++  version: 1.54.0
++  resolution: "es-toolkit@npm:1.54.0"
+   dependenciesMeta:
+-    "@trivago/prettier-plugin-sort-imports@4.3.0":
+-      unplugged: true
+-    prettier-plugin-sort-re-exports@0.0.1:
+-      unplugged: true
+     vitepress-plugin-sandpack@1.1.4:
+       unplugged: true
+-  checksum: 10c0/d6dff140a71e15d22209f8482f1ce34bab433f449e569c28b9c535963b18b2c3b89b00d7cf7156b5c74cace4c5f96283f0a5fee3be8802dd2cf7481da90cfe0a
++  checksum: 10c0/9f286c21f58f74a1085dfe404999a3faa0795bfd21ccd8676131326e4b51d65831b652015f2a4a5e61154eab4a86b84e2d2a384167d68e869d21345044ee800b
+   languageName: node
+   linkType: hard
  
 ```
 
 ---
 
-### Incident Patch 2: `398837c2` (2026-12-22)
-**Commit Message**: feat(angular)!: support <a2ui-surface> selector on SurfaceComponent (#4861)
+### Incident Patch 2: `93730e57` (2026-12-29)
+**Commit Message**: feat(web_core,lit)!: render surface fallbacks for unresolved nodes (#4041)
 
-### Summary
+# Description
 
-`SurfaceComponent` now matches both `a2ui-surface` and
-`a2ui-v09-surface`, listing `a2ui-surface` first so
-`createComponent(SurfaceComponent)` without `hostElement` creates an
-`<a2ui-surface>` element while keeping `<a2ui-v09-surface>` as a
-deprecated alias with no runtime warning. Single-version templates can
-adopt `<a2ui-surface>` while keeping existing `<a2ui-v09-surface>`
-templates working.
+Adds the fallbacks API (#2013, framework adapter blueprint §4.4) to the
+shared web layer and the Lit renderer. A surface can now show the app's
+own UI for a component that hasn't arrived (`pending`) or can't render
+(`error`: unknown type, cycle), instead of nothing. Without fallbacks
+nothing changes.
 
-Components that import both `SurfaceComponent` and the deprecated v0.8
-`Surface` from `@a2ui/angular/v0_8` must wrap the v0.8 component in a
-standalone component so the two selectors do not collide, as done in the
-Angular explorer.
-
-BREAKING CHANGE: `SurfaceComponent` (`@a2ui/angular`,
-`@a2ui/angular/v0_9`) now matches `<a2ui-surface>` in addition to
-`<a2ui-v09-surface>`, sharing a selector with the deprecated v0.8
-`Surface` from `@a2ui/angular/v0_8`. A component importing both fails
-with `NG0300` in development mode when rendering `<a2ui-surface>`; move
-the v0.8 `Surface` into its own standalone wrapper component and import
-the wrapper instead. Calling `createComponent(SurfaceComponent)` without
-`host
-
-**File**: `blueprints/codebases/typescript/renderers/angular/codebase.blueprint.md` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ local_development:
- The Angular adapter (`@a2ui/angular`) rendering visual components and universal W3C Custom Elements dynamically, built on `@a2ui/web_core` and `@a2ui/web_core/universal` with root entry point `src/index.ts` (`ng-package.json`) and versioned subpaths for v0.9 (`src/v0_9`, including `src/v0_9/testing`) and legacy v0.8 (`src/v0_8`).
- 
- - **Native Signal Reactivity (`initializeAngularReactivity`, `ComponentBinder`)**: Internal `initializeAngularReactivity` (`src/core/reactivity.ts`, called by `provideA2Ui`, `A2uiRendererService`, and `ComponentBinder`) plugs Angular's `signal`, `computed`, and `effect` primitives into `@a2ui/web_core` via `setSignalImplementation`. `ComponentBinder` binds resolved `ComponentNode.props` (`binder.bindNode(node)`) into `BoundProperty<T>` signals; `binder.bind(context)` is retained as a `@deprecated` compatibility path per [a2ui_framework_adapter.blueprint.md](../../../../modules/a2ui_framework_adapter.blueprint.md) and reads `@checks` on v1.0+ versus `checks` below v1.0.
--- **Surface & Host Resolution (`SurfaceComponent`, `ComponentHostComponent`, `SurfaceNodeResolver`)**: `SurfaceComponent` (`a2ui-v09-surface`) provides a per-surface `SurfaceNodeResolver` owning a `NodeResolver` and mounts a root `ComponentHostComponent` (`a2ui-v09-component-host`). `ComponentHostComponent` mounts universal Web Component entries (`WebComponentImplementation` / `AngularWebComponentImplementation`) directly as custom elements, mounts custom Angular `CatalogComponent` entries (including `toWebComponent`-wrapped `<a2ui-ng-*>` entries) natively via `NgComponentOutlet`, scopes DI `MarkdownRenderer` to descendant universal elements via Lit `context-request` for `Context.markdown`, and hands `A2UI_ELEMENT_CONNECTED_EVENT` to each entry's optional `onElementConnected(element, context, injector)` callback.
-+- **Surface & Host Resolution (`SurfaceComponent`, `ComponentHostComponent`, `SurfaceNodeResolver`)**: `SurfaceComponent` (`a2ui-surface`) provides a per-surface `SurfaceNodeResolver` owning a `NodeResolver` and mounts a root `ComponentHostComponent` (`a2ui-v09-component-host`). `ComponentHostComponent` mounts universal Web Component entries (`WebComponentImplementation` / `AngularWebComponentImplementation`) directly as custom elements, mounts custom Angular `CatalogComponent` entries (including `toWebComponent`-wrapped `<a2ui-ng-*>` entries) natively via `NgComponentOutlet`, scopes DI `MarkdownRenderer` to descendant universal elements via Lit `context-request` for `Context.markdown`, and hands `A2UI_ELEMENT_CONNECTED_EVENT` to each entry's optional `onElementConnected(element, context, injector)` callback.
- - **Universal Custom Elements (`AngularWcHost`, `toWebComponent`, `AngularCatalog`)**: `toWebComponent` wraps Angular catalog components into lazy `a2ui-ng-<name>` `AngularWcHost` subclasses (and `AngularCatalog` auto-attaches lazy wrappers to plain `{...api, component}` entries) accepting `el.node` (`el.context` is `@deprecated` and retained per [a2ui_framework_adapter.blueprint.md](../../../../modules/a2ui_framework_adapter.blueprint.md)) so Angular components and Lit Web Components interleave. `AngularWcHost` resolves its `Injector` in order: explicit `el.injector`, nearest DOM ancestor in `hostInjectors`, owning `SurfaceGroupModel` in `surfaceGroupInjectors`, then the active fallback stack (`activeInjectors`).
- - **Host accessibility (`src/core/accessibility.ts`)**: `ComponentHostComponent` (for a native Angular component) and `AngularWcHost` call `bindHostAccessibility` from `@a2ui/web_core/universal`. Each provides its own `A2UI_ACCESSIBILITY_TARGETS`, which `AccessibilityTargetDirective` (`[a2uiAccessibilityTarget]`) and `ValidationErrorsDirective` (`[a2uiValidationErrors]`) fill with the elements the component marks.
- - **Basic Catalog & Conformance (`src/basic-catalog.ts`, `src/v0_9/`, `karma.conf.js`)**: Both root `BasicCatalog` (`protocolVersion: '1.0'`) and `src/v0_9` `BasicCatalog` (`protocolVersion: '0.9'`) expose `@a2ui/web_core` universal Web Component implementations directly via `BASIC_COMPONENTS: WebComponentImplementation[]` inside `AngularCatalog` (`Catalog<AngularCatalogComponent>`). Karma runs `src/adapter_conformance.spec.ts` (`conformance/core/accessibility.yaml`, `conformance/core/adapter_conformance.yaml`, `conformance/adapter/adapter_conformance_v0_9.yaml`) and `src/e2e_scenarios.spec.ts` (recursive `conformance/e2e/**/*.yaml`).
+```ts
+html`<a2ui-surface .surface=${surface} .fallbacks=${{
+  pending: info => info.parentComponentType === 'List' ? html`<div class="skeleton"></div>` : html`<my-spinner></my-spinner>`,
+  error: info => html`<div class="error">${info.error.type}</div>`,
+}}></a2ui-surface>`
 ```
 
-**File**: `blueprints/modules/a2ui_framework_adapter.blueprint.md` (modified, +7/-7)
-```diff
-@@ -374,13 +374,13 @@ interface A2uiFallbackError {
- 
- `V` is the platform's view type. The concept names (`fallbacks`, `pending`, `error`, and the `info` fields) are the same everywhere; only the delivery follows each framework:
- 
--| Platform | API                                                                                                                                                                        |
--| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
--| Flutter  | `A2uiSurface(surface: surface, fallbacks: A2uiFallbacks(pending: (context, info) => ..., error: (context, info) => ...))`                                                  |
--| React    | `<A2uiSurface surface={surface} fallbacks={{pending: info => ..., error: info => ...}} />`                                                                                 |
--| Lit      | ``<a2ui-surface .surface=${surface} .fallbacks=${{pending: info => html`...`, error: info => html`...`}}></a2ui-surface>``                                                 |
--| Angular  | `<a2ui-v09-surface [surfaceId]="surfaceId" [fallbacks]="{pending: pendingTpl, error: errorTpl}" />`, each a `TemplateRef` rendered with `{$implicit: info}` as its context |
--| SwiftUI  | `Surface(viewModel: viewModel, catalogs: catalogs, fallbacks: A2UIFallbacks(pending: { info in ... }, error: { info in ... }))`                                            |
-+| Platform | API                                                                                                                                                                    |
-+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| Flutter  | `A2uiSurface(surface: surface, fallbacks: A2uiFallbacks(pending: (context, info) => ..., error: (context, info) => ...))`                                              |
-+| React    | `<A2uiSurface surface={surface} fallbacks={{pending: info => ..., error: info => ...}} />`                                                                             |
-+| Lit      | ``<a2ui-surface .surface=${surface} .fallbacks=${{pending: info => html`...`, error: info => html`...`}}></a2ui-surface>``                                             |
-+| Angular  | `<a2ui-surface [surfaceId]="surfaceId" [fallbacks]="{pending: pendingTpl, error: errorTpl}" />`, each a `TemplateRef` rendered with `{$implicit: info}` as its context |
-+| SwiftUI  | `Surface(viewModel: viewModel, catalogs: catalogs, fallbacks: A2UIFallbacks(pending: { info in ... }, error: { info in ... }))`                                        |
- 
- Angular passes a `TemplateRef`, Angular's way to hand over a view factory, rendered with `{$implicit: info}` as its context so `<ng-template let-info>` works directly. A template opts out by rendering no element (for example a false `@if`). The host stays `display: contents`, so an empty view produces no layout item, which counts as nothing.
- 
-```
+This is the first of three web PRs. The React and Angular PRs build on
+it and will follow.
 
-**File**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` (modified, +1/-2)
+**What changes**
+- **web_core types and helpers**: `A2uiFallbacks<V>`, `A2uiPendingInfo`,
+`A2uiErrorInfo`, `A2uiFallbackError`, `A2uiFallbackRequest`,
+`fallbackRequestFor(node, parentComponentType)` (maps `pending` /
+`unknown-type` / `cyclic` to a category and `info`) and `buildFallback`
+(runs a builder; a throw is logged and renders nothing).
+- **Per-surface fallback renderer** (Lit-free, exported from
+`@a2ui/web_core/universal/h
+
+**File**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` (modified, +2/-0)
 ```diff
-@@ -261,8 +261,7 @@ export const appConfig: ApplicationConfig = {
-   selector: 'app-root',
-   standalone: true,
-   imports: [SurfaceComponent],
--  // SurfaceComponent from @a2ui/angular uses 'a2ui-v09-surface' in both v1.0 and v0.9.1.
--  template: `<a2ui-v09-surface surfaceId="main" />`,
-+  template: `<a2ui-surface surfaceId="main" />`,
- })
- export class AppComponent {}
+@@ -614,3 +614,5 @@ export const statBadgeComponent: WebComponentImplementation<typeof StatBadgeApi.
+   element: StatBadgeElement,
+ };
  ```
-```
-
-**File**: `docs/site/src/content/docs/guides/client-integration.mdx` (modified, +2/-9)
-```diff
-@@ -3,7 +3,7 @@ title: 'How to Integrate A2UI into a Client'
- description: 'Step-by-step guide to integrating A2UI client renderers into Flutter, React, Lit, Angular, SwiftUI, and Jetpack Compose apps.'
- ---
- 
--import {Aside, Tabs, TabItem} from '@astrojs/starlight/components';
-+import {Tabs, TabItem} from '@astrojs/starlight/components';
- import SchemaChips from '../../../components/docs/common/SchemaChips.astro';
- 
- Integrate an A2UI [renderer](../../concepts/glossary/#renderer) into a Flutter, React, Lit, Angular, SwiftUI, or Jetpack Compose application using the [Renderer SDKs](../../concepts/sdks/#renderer-sdk) to display interactive UIs from an AI agent and send user actions back.
-@@ -483,7 +483,7 @@ import {A2uiRendererService, SurfaceComponent} from '@a2ui/angular';
-   changeDetection: ChangeDetectionStrategy.OnPush,
-   template: `
-     @for (surfaceId of surfaceIds(); track surfaceId) {
--      <a2ui-v09-surface [surfaceId]="surfaceId" />
-+      <a2ui-surface [surfaceId]="surfaceId" />
-     }
-   `,
- })
-@@ -509,13 +509,6 @@ export class AgentSurfacesComponent {
- }
- ```
- 
--<Aside type="caution" title="Angular surface selector name">
--  In `@a2ui/angular`, `SurfaceComponent` currently uses the `<a2ui-v09-surface>` selector for A2UI
--  `v1.0` surfaces (tracked in [#4009](https://github.com/a2ui-project/a2ui/issues/4009)). The
--  unversioned `<a2ui-surface>` selector in `@a2ui/angular/v0_8` belongs only to the legacy `v0.8`
--  renderer.
--</Aside>
--
-   </TabItem>
-   <TabItem label="SwiftUI">
- 
-```
-
-**File**: `samples/simple_chat/a2ui/README.md` (modified, +1/-2)
-```diff
-@@ -55,5 +55,4 @@ Issues found during generation, per example.
- - [#4701](https://github.com/a2ui-project/a2ui/issues/4701): every Express
-   answer targets surface `main` unless the prompt says otherwise.
- - [#4706](https://github.com/a2ui-project/a2ui/issues/4706): Angular renderer
--  v1.0 entry keeps the `a2ui-v09-surface` selector, has no package `exports`,
--  and types action props as objects.
-+  v1.0 entry has no package `exports` and types action props as objects.
-```
-
-**File**: `samples/simple_chat/a2ui/python_angular/renderer/src/app/model-answer.component.ts` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@ import {AnswerUi} from './a2ui';
-           />
-         }
-         @case ('surface') {
--          <div class="surface"><a2ui-v09-surface [surfaceId]="part.surfaceId" /></div>
-+          <div class="surface"><a2ui-surface [surfaceId]="part.surfaceId" /></div>
-         }
-         @case ('error') {
-           <p class="error">Could not show a part of this answer: {{ part.message }}</p>
-```
-
-**File**: `typescript/renderers/angular/README.md` (modified, +7/-1)
-```diff
-@@ -125,11 +125,17 @@ import {SurfaceComponent} from '@a2ui/angular/v0_9';
-   selector: 'app-root',
-   standalone: true,
-   imports: [SurfaceComponent],
--  template: ` <a2ui-v09-surface surfaceId="main-surface" /> `,
-+  template: ` <a2ui-surface surfaceId="main-surface" /> `,
- })
- export class AppComponent {}
- ```
- 
-+The deprecated `<a2ui-v09-surface>` selector alias remains supported for
-+backwards compatibility. The deprecated v0.8 `Surface` from
-+`@a2ui/angular/v0_8` also uses `<a2ui-surface>`, so a single component cannot
-+import both; wrap the v0.8 `Surface` in its own standalone component to render
-+both side by side.
 +
- ### Dynamic Component Hosting
- 
- For more fine-grained control, use the `ComponentHostComponent` to render specific components within a surface:
++The example leaves out children that have not resolved. To show the surface's fallback for one instead (a spinner while it loads, an error for an unknown type), create an element of your own in the child's place and call `renderFallbackInto(child, this.node, host)` from `@a2ui/web_core/universal/host` on each render. The adapter mounts its fallback view into `host` (Lit renders its template there), and the call returns `false` when there is no fallback, so you can give that child no slot. When the child arrives, put its element where `host` was.
 ```
 
-**File**: `typescript/renderers/angular/a2ui_explorer/src/app/demo.component.ts` (modified, +20/-5)
+**File**: `typescript/core/web_core/src/index.ts` (modified, +8/-0)
 ```diff
-@@ -15,10 +15,12 @@
-  */
- 
- import {
-+  ChangeDetectionStrategy,
-   ChangeDetectorRef,
-   Component,
-   OnInit,
-   inject,
-+  input,
-   OnDestroy,
-   effect,
-   signal,
-@@ -47,6 +49,19 @@ import {ActionDispatcher} from './action-dispatcher.service';
- import {Catalog as CatalogV08, DEFAULT_CATALOG as DEFAULT_CATALOG_V08} from '@a2ui/angular/v0_8';
- import {observeMcpApps} from './mcp';
- 
-+/** Isolates the deprecated v0.8 Surface selector so it does not collide with SurfaceComponent. */
-+@Component({
-+  selector: 'a2ui-v08-surface-wrapper',
-+  standalone: true,
-+  imports: [SurfaceV08],
-+  host: {style: 'display: contents;'},
-+  template: `<a2ui-surface [surfaceId]="surfaceId()" />`,
-+  changeDetection: ChangeDetectionStrategy.OnPush,
-+})
-+class SurfaceV08Wrapper {
-+  readonly surfaceId = input.required<string>();
-+}
-+
- /**
-  * Main dashboard component for A2UI v0.8 / v0.9 / v1.0 Angular Renderer.
-  * It provides a sidebar of examples, a canvas for rendering,
-@@ -55,7 +70,7 @@ import {observeMcpApps} from './mcp';
- @Component({
-   selector: 'a2ui-v0-9-demo',
-   standalone: true,
--  imports: [CommonModule, SurfaceComponentV09, SurfaceV08],
-+  imports: [CommonModule, SurfaceComponentV09, SurfaceV08Wrapper],
-   template: `
-     <div class="dashboard">
-       <!-- Sidebar Navigation -->
-@@ -198,14 +213,14 @@ import {observeMcpApps} from './mcp';
-         <div class="canvas-frame">
-           <div class="rendered-content" [class.protocol-version-08]="version === Version.V0_8">
-             <ng-container *ngIf="surfaceId()">
--              <a2ui-v09-surface
-+              <a2ui-surface
-                 *ngIf="version === Version.V0_9 || version === Version.V1_0"
-                 [surfaceId]="surfaceId()"
--              ></a2ui-v09-surface>
--              <a2ui-surface
-+              ></a2ui-surface>
-+              <a2ui-v08-surface-wrapper
-                 *ngIf="version === Version.V0_8"
-                 [surfaceId]="surfaceId()"
--              ></a2ui-surface>
-+              ></a2ui-v08-surface-wrapper>
-             </ng-container>
-             <div *ngIf="!surfaceId()" class="empty-canvas">
-               Surface not initialized. Click '+1 Message' to begin.
+@@ -152,6 +152,14 @@ export {
+   type ResolveA2uiProps,
+   MAX_DYNAMIC_CHILD_LIST_SIZE,
+   GenericBinder,
++  buildFallback,
++  fallbackRequestFor,
++  rootPendingRequest,
++  type A2uiErrorInfo,
++  type A2uiFallbackError,
++  type A2uiFallbackRequest,
++  type A2uiFallbacks,
++  type A2uiPendingInfo,
+   NodeResolver,
+   type NodeResolverOptions,
+   extractRefFields,
 ```
 
----
-
-### Incident Patch 3: `918498f2` (2026-12-22)
-**Commit Message**: feat(embed): add Express tools to @a2ui/embed/mcp/server (#4504)
-
-### Summary
-
-Builds host-authored A2UI Express support directly into
-`@a2ui/embed/mcp/server` so an MCP server can let the host model author
-compact A2UI Express without running a server-side LLM or adding a
-separate entry point.
-
-`app.registerExpressTools(options)` registers two tools on top of
-`createA2uiApp`: a plain-text guide tool (`get_a2ui_guide`) that
-documents the app's catalogs, examples, and registered actions, and an
-MCP App render tool (`render_a2ui`) that compiles Express into validated
-v1.0 A2UI messages inside `structuredContent.a2ui`. It supports a
-built-in `submit` action via `allowSubmit: true` and pre-validation
-post-processing via `transformMessages` (such as server-side image
-hydration under strict CSP).
-
-### Changes
-
-- `typescript/embed/src/mcp/server/create_a2ui_app.ts`: Add
-`app.registerExpressTools(options)` to `A2uiApp` and pass the app's
-internal action routes map to `registerExpressToolsOnApp`.
-- `typescript/embed/src/mcp/server/register_express_tools.ts`: Implement
-`registerExpressToolsOnApp` with upfront tool-name and catalog
-validation, optional hardened `allowSubmit` (registered via
-`
-
-**File**: `typescript/embed/README.md` (modified, +14/-0)
+**File**: `typescript/core/web_core/src/resolution/fallbacks.test.ts` (added, +141/-0)
 ```diff
-@@ -131,6 +131,20 @@ app.action(
- 
- `@a2ui/embed` strips unsafe control and bidirectional formatting characters from `userMessage` and caps its UTF-8 byte length at 4 KiB by default (`maxUserMessageBytes` on `createA2uiApp` or per `app.action`, pass `null` to disable the cap). Constrain untrusted fields tightly in `argsSchema` (enums, regexes, length limits) when interpolating them into `userMessage`.
- 
-+### Host-authored Express
-+
-+Call `app.registerExpressTools(options)` when you want the host model to author A2UI Express directly without running a server-side LLM. It registers a plain-text guide tool (`get_a2ui_guide` by default) and an MCP App render tool (`render_a2ui` by default) that compiles Express into validated A2UI v1.0 messages:
-+
-+```ts
-+app.registerExpressTools({
-+  guideToolName: 'get_sales_ui_guide', // Optional (default: 'get_a2ui_guide')
-+  renderToolName: 'render_sales_view', // Optional (default: 'render_a2ui')
-+  allowSubmit: true, // Optional (default: false); registers built-in `submit` action
-+});
-+```
-+
-+`@a2ui/embed/mcp/server` also exports `loadCatalogsFromSchemaFile(source)` (accepting a file path, `file:` URL, or parsed catalog schema object) for server-authored `@a2ui/agent` handlers.
-+
- ## App runtime
- 
- The iframe runtime is bundled internally into the app HTML by `@a2ui/embed/build`. Inside the host's sandboxed iframe, it connects to the host with the [MCP Apps App SDK](https://github.com/modelcontextprotocol/ext-apps) and renders the A2UI payload of each tool result with the Lit renderer and the configured catalogs.
-```
-
-**File**: `typescript/embed/package.json` (modified, +3/-0)
-```diff
-@@ -69,6 +69,7 @@
-     "build": {
-       "command": "tsc -b --pretty",
-       "dependencies": [
-+        "../agents/a2ui_agent:build",
-         "../core/web_core:build",
-         "../renderers/lit:build",
-         "../renderers/markdown-it:build",
-@@ -148,6 +149,7 @@
-     "lint": {
-       "command": "eslint .",
-       "dependencies": [
-+        "../agents/a2ui_agent:build",
-         "../core/web_core:build",
-         "../renderers/lit:build",
-         "../renderers/markdown-it:build",
-@@ -172,6 +174,7 @@
-   },
-   "author": "Google",
-   "dependencies": {
-+    "@a2ui/agent": "workspace:*",
-     "@a2ui/markdown-it": "workspace:*",
-     "@lit/context": "^1.1.6",
-     "@modelcontextprotocol/ext-apps": "^1.7.4",
-```
-
-**File**: `typescript/embed/src/mcp/server/compile_express.ts` (added, +204/-0)
-```diff
-@@ -0,0 +1,204 @@
+@@ -0,0 +1,141 @@
 +/*
 + * Copyright 2024 Google LLC
 + *
@@ -2741,7 +2256,7 @@ validation, optional hardened `allowSubmit` (registered via
 + * you may not use this file except in compliance with the License.
 + * You may obtain a copy of the License at
 + *
-+ *     https://www.apache.org/licenses/LICENSE-2.0
++ *      https://www.apache.org/licenses/LICENSE-2.0
 + *
 + * Unless required by applicable law or agreed to in writing, software
 + * distributed under the License is distributed on an "AS IS" BASIS,
@@ -2750,340 +2265,123 @@ validation, optional hardened `allowSubmit` (registered via
 + * limitations under the License.
 + */
 +
-+import {A2uiError, ExpressParser, type CatalogApi} from '@a2ui/agent';
-+import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
-+
-+/** Input to {@link compileExpressToMessages}. */
-+export interface CompileExpressInput {
-+  readonly express: string;
-+  readonly catalogs: readonly CatalogApi[];
-+  readonly surfaceId?: string;
-+  readonly defaultSendDataModel: boolean;
-+}
-+
-+/** Result of compiling A2UI Express into v1.0 A2UI messages. */
-+export interface CompiledExpressResult {
-+  readonly messages: AgentToRendererMessage[];
-+  readonly surfaceId: string;
-+  readonly componentTypes: string[];
-+}
-+
-+/** A2UI v1.0 `agent_to_renderer` surface message kinds accepted by `@a2ui/embed` surfaces. */
-+export const SURFACE_MESSAGE_KINDS = [
-+  'createSurface',
-+  'updateComponents',
-+  'updateDataModel',
-+  'deleteSurface',
-+] as const;
-+
-+const FENCE_RE = /^```[a-zA-Z0-9_-]*\s*\n([\s\S]*?)\n```\s*$/;
-+const LEADING_A2UI_TAG_RE = /^<a2ui(?:\s|>)/i;
-+
-+/**
-+ * Extracts raw A2UI Express DSL blocks from input that may be bare, wrapped in one or more
-+ * `<a2ui>...</a2ui>` blocks, or accidentally wrapped in a markdown code fence.
-+ *
-+ * @throws {Error} If an `<a2ui>` block is unterminated.
-+ */
-+export function unwrapExpressSource(raw: string, parser: ExpressParser): string[] {
-+  let source = raw.trim();
-+  const fenceMatch = FENCE_RE.exec(source);
-+  if (fenceMatch) {
-+    source = fenceMatch[1].trim();
-+  }
-+  if (source.length === 0) {
-+    return [];
-+  }
-+  if (!LEADING_A2UI_TAG_RE.test(source)) {
-+    return [source];
-+  }
-+
-+  const blocks: string[] = [];
-+  let sawBlock = false;
-+  for (const part of parser.unwrap(source)) {
-+    if (part.type !== 'a2ui') {
-+      if (LEADING_A2UI_TAG_RE.test(part.text)) {
-+        throw new Error('Unterminated <a2ui> block in Express source.');
-+      }
-+      continue;
-+    }
-+    sawBlock = true;
-+    if (!part.isFinal) {
-+      throw new Error('Unterminated <a2ui> block in Express source.');
-+    }
-+    const trimmed = part.a2uiRaw.trim();
-+    if (trimmed.length > 0) {
-+      blocks.push(trimmed);
-+    }
-+  }
-+  if (!sawBlock) {
-+    throw new Error('Unterminated <a2ui> block in Express source.');
-+  }
-+  return blocks;
-+}
-+
-+/**
-+ * Compiles A2UI Express DSL into v1.0 `AgentToRendererMessage[]` and applies
-+ * `defaultSendDataModel`.
-+ */
-+export function compileExpressToMessages(input: CompileExpressInput): CompiledExpressResult {
-+  if (input.surfaceId !== undefined && input.surfaceId.length === 0) {
-+    throw new Error('surfaceId must not be empty.');
-+  }
-+  const fallbackSurfaceId = input.surfaceId ?? 'main';
-+  const parser = new ExpressParser([...input.catalogs], fallbackSurfaceId, '1.0');
-+  const blocks = unwrapExpressSource(input.express, parser);
-+  if (blocks.length === 0) {
-+    throw new Error('Express source is empty.');
-+  }
-+
-+  const compiled: AgentToRendererMessage[] = [];
-+  for (const block of blocks) {
-+    compiled.push(...(parser.compile(block, true) as AgentToRendererMessage[]));
-+  }
-+
-+  if (compiled.length === 0) {
-+    throw new Error('Compiled Express produced zero A2UI messages.');
-+  }
-+
-+  const messages = structuredClone(compiled) as Record<string, unknown>[];
-+  const components: Record<string, unknown>[] = [];
-+  let resolvedSurfaceId: string | undefined;
-+
-+  for (const msg of messages) {
-+    if (resolvedSurfaceId === undefined) {
-+      resolvedSurfaceId = findMessageSurfaceId(msg);
-+    }
-+    if (isPlainRecord(msg['createSurface'])) {
-+      const cs = msg['createSurface'];
-+      if (input.defaultSendDataModel && cs['sendDataModel'] === undefined) {
-+        cs['sendDataModel'] = true;
-+      }
-+      if (Array.isArray(cs['components'])) {
-+        for (const comp of cs['components']) {
-+          if (isPlainRecord(comp)) components.push(comp);
-+        }
-+      }
-+    }
-+    if (
-+      isPlainRecord(msg['updateComponents']) &&
-+      Array.isArray(msg['updateComponents']['components'])
-+    ) {
-+      for (const comp of msg['updateComponents']['components']) {
-+        if (isPlainRecord(comp)) components.push(comp);
-+      }
-+    }
-+  }
-+
-+  return {
-+    messages: messages as AgentToRendererMessage[],
-+    surfaceId: resolvedSurfaceId ?? fallbackSurfaceId,
-+    componentTypes: extractComponentTypes(components),
-+  };
-+}
-+
-+/** Formats compiler or validation errors with an actionable repair hint for 
-```
-
-**File**: `typescript/embed/src/mcp/server/create_a2ui_app.ts` (modified, +19/-2)
-```diff
-@@ -49,6 +49,11 @@ import {
- } from '../../contract/index.js';
- import {A2uiValidator, type A2uiValidationResult} from './a2ui_validator.js';
- import {loadCatalogSchemaFile} from './load_catalog_schema_file.js';
-+import {
-+  registerExpressToolsOnApp,
-+  type ExpressToolsHandle,
-+  type RegisterExpressToolsOptions,
-+} from './register_express_tools.js';
- import {
-   DEFAULT_MAX_USER_MESSAGE_BYTES,
-   sanitizeUserMessage,
-@@ -200,6 +205,12 @@ export interface A2uiApp {
- 
-   /** Validates A2UI messages against the A2UI specification and the app's catalogs. */
-   validate(messages: unknown): A2uiValidationResult;
-+
-+  /**
-+   * Registers a plain-text catalog guide tool (`get_a2ui_guide`) and an MCP App render tool
-+   * (`render_a2ui`) so the host model can author A2UI Express directly without a server-side LLM.
-+   */
-+  registerExpressTools(options?: RegisterExpressToolsOptions): ExpressToolsHandle;
- }
- 
- interface ActionRoute {
-@@ -224,7 +235,8 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
-       ? options.maxUserMessageBytes
-       : DEFAULT_MAX_USER_MESSAGE_BYTES;
-   const resourceUri = options.resourceUri ?? DEFAULT_RESOURCE_URI;
--  const validator = new A2uiValidator(loadCatalogSchemaFile(options.catalogSchema));
-+  const catalogSchemaFile = loadCatalogSchemaFile(options.catalogSchema);
-+  const validator = new A2uiValidator(catalogSchemaFile);
-   const routes = new Map<string, ActionRoute>();
-   let actionToolRegistered = false;
- 
-@@ -333,7 +345,7 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
-     routes.set(name, route);
-   }
- 
--  return {
-+  const app: A2uiApp = {
-     resourceUri,
- 
-     tool<Args extends ZodRawShapeCompat = Record<never, AnySchema>>(
-@@ -396,7 +408,12 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
-     validate(messages: unknown): A2uiValidationResult {
-       return validator.validate(messages);
-     },
-+
-+    registerExpressTools(expressOptions?: RegisterExpressToolsOptions): ExpressToolsHandle {
-+      return registerExpressToolsOnApp(app, server, catalogSchemaFile, routes, expressOptions);
-+    },
-   };
-+  return app;
- }
- 
- async function readHtml(html: A2uiAppOptions['html']): Promise<string> {
-```
-
-**File**: `typescript/embed/src/mcp/server/describe_actions.test.ts` (added, +214/-0)
-```diff
-@@ -0,0 +1,214 @@
-+/*
-+ * Copyright 2024 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     https://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import assert from 'node:assert/strict';
++import assert from 'node:assert';
 +import {describe, it} from 'node:test';
-+import type {AnySchema} from '@modelcontextprotocol/sdk/server/zod-compat.js';
 +import {z} from 'zod';
-+import {z as z4} from 'zod/v4';
-+import {describeActionRoutes, type DescribedActionRoute} from './describe_actions.js';
++import {Catalog} from '../catalog/types.js';
++import {ComponentModel} from '../state/component-model.js';
++import {SurfaceModel} from '../state/surface-model.js';
++import {ComponentIdSchema} from '../v0_9/schema/common-types.js';
++import {getValue, peekValue} from '../reactivity/signals.js';
++import type {ComponentNode} from './component-node.js';
++import {NodeResolver} from './node-resolver.js';
++import {buildFallback, fallbackRequestFor, rootPendingRequest} from './fallbacks.js';
 +
-+describe('describeActionRoutes', () => {
-+  it('returns an empty string when no routes are registered', () => {
-+    assert.equal(describeActionRoutes(new Map()), '');
-+  });
++const catalog = new Catalog('test', '0.9', [
++  {name: 'Card', schema: z.object({child: ComponentIdSchema.optional()})},
++]);
 +
-+  it('describes registered actions in registration order', () => {
-+    const routes = new Map<string, DescribedActionRoute>([
-+      [
-+        'filter_flights',
-+        {
-+          description: 'Filters and re-queries flights in place.',
-+          argsSchema: {
-+            date: z.string().describe('Departure date in YYYY-MM-DD format'),
-+            cabin: z.enum(['economy', 'business']).optional().describe('Cabin class'),
-+            maxStops: z.number().int().default(1),
-+            carriers: z.array(z.string()),
-+            bounds: z.object({maxPrice: z.number(), nonstopOnly: z.boolean().optional()}),
-+          },
-+        },
-+      ],
-+      ['reset_filters', {argsSchema: {}}],
-+      [
-+        'ask_layover',
-+        {
-+          description: 'Asks the assistant to plan transit during the layover.',
-+          argsSchema: {airport: z.string().describe('IATA airport code')},
-+        },
-+      ],
-+    ]);
-+
-+    assert.equal(
-+      describeActionRoutes(routes),
-+      [
-+        'Registered MCP server actions:',
-+        'Bind interactive component events ONLY to the registered event names listed below. Never invent unregistered event names such as `"click"`.',
-+        '',
-+        '- `filter_flights`: Filters and re-queries flights in place.',
-+        '  - `context`:',
-+        '    - `date` (`string`, required): Departure date in YYYY-MM-DD format',
-+        '    - `cabin` (`"economy" | "business"`, optional): Cabin class',
-+        '    - `maxStops` (`integer`, optional, default `1`)',
-+        '    - `carriers` (`string[]`, required)',
-+        '    - `bounds` (`{maxPrice: number; nonstopOnly?: boolean}`, required)',
-+        '- `reset_filters`',
-+        '  - `context`: `{}` (no parameters)',
-+        '- `ask_layover`: Asks the assistant to plan transit during the layover.',
-+        '  - `context`:',
-+        '    - `airport` (`string`, required): IATA airport code',
-+      ].join('\n'),
++function rootWithChild(childType?: string): {root: ComponentNode; resolver: NodeResolver} {
++  const surface = new SurfaceModel('s', catalog);
++  surface.componentsModel.addComponent(new ComponentModel('root', 'Card', {child: 'c'}, catalog));
++  if (childType) {
++    surface.componentsModel.addComponent(
++      new ComponentModel('c', childType, childType === 'Card' ? {child: 'root'} : {}, catalog),
 +    );
++  }
++  const resolver = new NodeResolver(surface, catalog);
++  return {root: getValue(resolver.rootNode)!, resolver};
++}
++
++function childOf(root: ComponentNode): ComponentNode {
++  return peekValue(root.props)['child'] as ComponentNode;
++}
++
++describe('fallbackRequestFor', () => {
++  it('maps a pending node to the pending category with its parent type', () => {
++    const {root, resolver} = rootWithChild();
++    assert.deepStrictEqual(fallbackRequestFor(childOf(root), 'Card'), {
++      category: 'pending',
++      info: {componentId: 'c', parentComponentType: 'Card'},
++    });
++    resolver.dispose();
 +  });
 +
-+  it('produces identical output for equivalent Zod v3 and Zod v4 shapes', () => {
-+    const v3Routes = new Map<string, DescribedActionRoute>([
-+      [
-+        'select_date',
-+        {
-+          description: 'Loads results for the chosen date.',
-+          argsSchema: {
-+            date: z.string().describe('ISO date'),
-+            cabin: z.enum(['economy', 'business']).optional().describe('Cabin class'),
-+            limit: z.number().default(10),
-+            tags: z.array(z.string()),
-+            filter: z.object({maxPrice: z.number(), nonstop: z.boolean().optional()}),
-+          },
-+        },
-+      ],
-+    ]);
-+
-+    const v4Routes = new Map<string, DescribedActionRoute>([
-+      [
-+        'select_date',
-+        {
-+          description: 'Loads results for the chosen date.',
-+          argsSchema: {
-+            date: z4.string().describe('ISO date'),
-+            cabin: z4.enum(['economy', 'business']).optional().describe('Cabin class'),
-+            limit: z4.number().default(10),
-+            tags: z4.array(z4.string()),
-+            filter: z4.object({maxPrice: z4.number(), nonstop: z4.boolean().optional()}),
-+          },
-+        },
-+      ],
-+    ]);
-+
-+    assert.equal(describeActionRoutes(v3Routes), describeActionRoutes(v4Routes));
++  it('maps an unknown type to an error with the declared type', () => {
++    const {root, resolver} = rootWithChild('StarRating');
++    assert.deepStrictEqual(fallbackRequestFor(childOf(root), 'Card'), {
++      category: 'error',
++      info: {
++        componentId: 'c',
++        parentComponentType: 'Card',
++        error: {type: 'unknown-type', componentType: 'StarRating'},
++      },
++    });
++    resolver.dispose();
 +  });
 +
-+  it('never throws on custom, async, or unrecognized schemas', () => {
-+    const routes = new Map<string, DescribedActionRoute>([
-+      [
-+        'custom_route',
-+        {
-+          argsSchema: {
-+            known: z4.string().describe('Known string'),
-+            custom: z4
-+              .custom<symbol>((val): val is symbol => typeof val === 'symbol')
-+              .describe('Custom token'),
-+            asyncField: z.string().refine(async () => true),
-+            broken: {} as unknown as AnySchema,
-+          },
-+        },
-+      ],
-+    ]);
++  it('maps a cycle to an error, and leaves out an absent parent type', () => {
++    const {root, resolver} = rootWithChild('Card');
++    const cyclic = childOf(childOf(root));
++    assert.strictEqual(cyclic.state, 'cyclic');
++    assert.deepStrictEqual(fallbackRequestFor(cyclic), {
++      category: 'error',
++      info: {componentId: 'root', error: {type: 'cyclic'}},
++    });
++    resolver.dispose();
++  });
 +
-+    const text = describeActionRoutes(routes);
-+    assert.match(t
++  it('returns undefined for a resolved or disposed node', () => {
++    const {root, resolver} = rootWithChild();
++    const pending = childOf(root);
++    assert.strictEqual(fallbackRequestFor(root), undefined);
++    resolver.dispose();
++    assert.strictEqual(fallbackRequestFor(pending, 'Card'), undefined);
++  });
++
++  it('builds the root request without a parent type', () => {
++    assert.deepStrictEqual(rootPendingRequest('main'), {
++      category: 'pending',
++      info: {componentId: 'main'},
++    });
++  });
++});
++
++describe('buildFallback', () => {
++  const pending = rootPendingRequest('root');
++  const error = {
++    category: 'error' as const,
++    info: {componentId: 'x', error: {type: 'cyclic'}},
++  };
++
++  it('runs the builder of the request category with its info', () => {
++    const fallbacks = {
++      pending: (info: {componentId: string}) => `pending ${info.componentId}`,
++      error: (info: {error: {type: string}}) => `error ${info.error.type}`,
++    };
++    assert.strictEqual(buildFallback(fallbacks, pending), 'pending root');
++    assert.strictEqual(buildFallback(fallbacks, error), 'error cyclic');
++  });
++
++  it('returns undefined for missing fallbacks, a missing category, or a null result', () => {
++    assert.strictEqual(buildFallback(undefined, pending), undefined);
++    assert.strictEqual(buildFallback({error: () => 'e'}, pending), undefined);
++    assert.strictEqual(buildFallback({pending: () => null}, pending), undefined);
++  });
++
++  it('logs a builder that throws and returns undefined', () => {
++    const originalError = console.error;
++    const logged: unknown[][] = [];
++    console.error = (...args: unknown[]) => void logged.push(args);
++    try {
++      const result = buildFallback(
++        {
++          pend
 ```
 
-**File**: `typescript/embed/src/mcp/server/describe_actions.ts` (added, +398/-0)
+**File**: `typescript/core/web_core/src/resolution/fallbacks.ts` (added, +113/-0)
 ```diff
-@@ -0,0 +1,398 @@
+@@ -0,0 +1,113 @@
 +/*
 + * Copyright 2024 Google LLC
 + *
@@ -3091,7 +2389,7 @@ validation, optional hardened `allowSubmit` (registered via
 + * you may not use this file except in compliance with the License.
 + * You may obtain a copy of the License at
 + *
-+ *     https://www.apache.org/licenses/LICENSE-2.0
++ *      https://www.apache.org/licenses/LICENSE-2.0
 + *
 + * Unless required by applicable law or agreed to in writing, software
 + * distributed under the License is distributed on an "AS IS" BASIS,
@@ -3100,254 +2398,902 @@ validation, optional hardened `allowSubmit` (registered via
 + * limitations under the License.
 + */
 +
-+import {
-+  getSchemaDescription,
-+  isSchemaOptional,
-+  objectFromShape,
-+  safeParse,
-+  type AnySchema,
-+  type ZodRawShapeCompat,
-+} from '@modelcontextprotocol/sdk/server/zod-compat.js';
-+import {toJsonSchemaCompat} from '@modelcontextprotocol/sdk/server/zod-json-schema-compat.js';
++import type {ComponentNode} from './component-node.js';
 +
-+/** Metadata of a registered action route summarized by {@link describeActionRoutes}. */
-+export interface DescribedActionRoute {
-+  description?: string;
-+  argsSchema: ZodRawShapeCompat;
++/** What a `pending` fallback gets: a component that may still arrive. */
++export interface A2uiPendingInfo {
++  /** The id of the component that has not arrived (the surface's root id before the root arrives). */
++  componentId: string;
++  /** The type of the component whose child this is. Absent for the root. */
++  parentComponentType?: string;
 +}
 +
-+const MAX_SCHEMA_DEPTH = 4;
++/** Why a node is in error. */
++export interface A2uiFallbackError {
++  /** Open-ended: `'unknown-type'` | `'cyclic'` | `'unresolved-reference'` | kinds added later. */
++  type: string;
++  /** The declared type, for `'unknown-type'`. */
++  componentType?: string;
++}
++
++/** What an `error` fallback gets: a component that will not render unless the agent changes it. */
++export interface A2uiErrorInfo {
++  componentId: string;
++  parentComponentType?: string;
++  error: A2uiFallbackError;
++}
 +
 +/**
-+ * Formats registered action routes into a deterministic Markdown contract for model instructions.
-+ * Returns `''` when `routes` is empty.
++ * The UI a surface shows for nodes that can't render yet (`pending`) or at all (`error`), in
++ * the framework's view type `V`. A missing category, or a builder that returns null or
++ * undefined, renders nothing and takes no layout space.
 + */
-+export function describeActionRoutes(routes: ReadonlyMap<string, DescribedActionRoute>): string {
-+  if (routes.size === 0) {
-+    return '';
-+  }
-+
-+  const lines = [
-+    'Registered MCP server actions:',
-+    'Bind interactive component events ONLY to the registered event names listed below. Never invent unregistered event names such as `"click"`.',
-+    '',
-+  ];
-+
-+  for (const [name, route] of routes) {
-+    const summary = routeSummary(route);
-+    lines.push(`- ${codeSpan(name)}${summary ? `: ${summary}` : ''}`);
-+
-+    const entries = Object.entries(route.argsSchema);
-+    if (entries.length === 0) {
-+      lines.push('  - `context`: `{}` (no parameters)');
-+      continue;
-+    }
-+
-+    lines.push('  - `context`:');
-+    const extracted = extractShapeSchemas(route.argsSchema);
-+    for (const [paramName, fieldSchema] of entries) {
-+      const fieldInfo = extracted.get(paramName);
-+      const propSchema = fieldInfo?.propSchema;
-+      const typeText = propSchema
-+        ? formatJsonSchemaType(propSchema, 0, fieldInfo?.rootSchema)
-+        : 'unknown';
-+      const optional = isFieldOptional(fieldSchema, fieldInfo?.inRequiredSet, propSchema);
-+      const hasDefault =
-+        propSchema !== undefined &&
-+        Object.hasOwn(propSchema, 'default') &&
-+        propSchema['default'] !== undefined;
-+      const requirementText = hasDefault
-+        ? `optional, default ${codeSpan(formatLiteral(propSchema['default']))}`
-+        : optional
-+          ? 'optional'
-+          : 'required';
-+      const description = fieldDescription(fieldSchema, propSchema);
-+      lines.push(
-+        `    - ${codeSpan(paramName)} (${codeSpan(typeText)}, ${requirementText})${description ? `: ${description}` : ''}`,
-+      );
-+    }
-+  }
-+
-+  return lines.join('\n');
++export interface A2uiFallbacks<V> {
++  /** Returns the view for a pending node, or null/undefined to render nothing. */
++  pending?: (info: A2uiPendingInfo) => V | null | undefined;
++  /** Returns the view for a node in error, or null/undefined to render nothing. */
++  error?: (info: A2uiErrorInfo) => V | null | undefined;
 +}
 +
-+interface ExtractedFieldInfo {
-+  propSchema?: Record<string, unknown>;
-+  rootSchema?: Record<string, unknown>;
-+  inRequiredSet?: boolean;
++/** A fallback category with the `info` its builder gets. */
++export type A2uiFallbackRequest =
++  | {category: 'pending'; info: A2uiPendingInfo}
++  | {category: 'error'; info: A2uiErrorInfo};
++
++/** The request for the surface's root before it arrives. */
++export function rootPendingRequest(rootId: string): A2uiFallbackRequest {
++  return {category: 'pending', info: {componentId: rootId}};
 +}
 +
-+function extractShapeSchemas(shape: ZodRawShapeCompat): Map<string, ExtractedFieldInfo> {
-+  const result = new Map<string, ExtractedFieldInfo>();
-+  const wholeJson = tryConvertShape(shape);
-+  if (wholeJson !== undefined) {
-+    const properties = isRecord(wholeJson['properties']) ? wholeJson['properties'] : {};
-+    const required = new Set(
-+      Array.isArray(wholeJson['required'])
-+        ? wholeJson['required'].filter((key): key is string => typeof key === 'string')
-+        : [],
-+    );
-+    for (const key of Object.keys(shape)) {
-+      const prop = properties[key];
-+      result.set(key, {
-+        propSchema: isRecord(prop) ? prop : undefined,
-+        rootSchema: wholeJson,
-+        inRequiredSet: required.has(key),
-+      });
-+    }
-+    return result;
++/**
++ * The fallback request for `node`, or `undefined` when it has resolved or was disposed.
++ *
++ * @param node The node that may need a fallback.
++ * @param parentComponentType The type of the component rendering `node`; omit for the root.
++ */
++export function fallbackRequestFor(
++  node: ComponentNode,
++  parentComponentType?: string,
++): A2uiFallbackRequest | undefined {
++  if (node.disposed) return undefined;
++  const base = {
++    componentId: node.componentId,
++    ...(parentComponentType !== undefined ? {parentComponentType} : {}),
++  };
++  switch (node.state) {
++    case 'pending':
++      return {category: 'pending', info: base};
++    case 'unknown-type':
++      return {
++        category: 'error',
++        info: {...base, error: {type: 'unknown-type', componentType: node.type}},
++      };
++    case 'cyclic':
++      return {category: 'error', info: {...base, error: {type: 'cyclic'}}};
++    default:
++      return undefined;
 +  }
-+
-+  for (const [key, fieldSchema] of Object.entries(shape)) {
-+    const singleJson = tryConvertShape({[key]: fieldSchema});
-+    if (singleJson !== undefined) {
-+      const properties = isRecord(singleJson['properties']) ? singleJson['properties'] : {};
-+      const required =
-+        Array.isArray(singleJson['required']) && singleJson['required'].includes(key);
-+      const prop = properties[key];
-+      result.set(key, {
-+        propSchema: isRecord(prop) ? prop : undefined,
-+        rootSchema: singleJson,
-+        inRequiredSet: required,
-+      });
-+    } else {
-+      result.set(key, {});
-+    }
-+  }
-+  return result;
 +}
 +
-+function tryConvertShape(shape: ZodRawShapeCompat): Record<string, unknown> | undefined {
++/**
++ * Runs the builder `fallbacks` has for `request`. Returns `undefined` when there is none, when
++ * it returns null or undefined, or when it throws: a throwing builder is logged and its node
++ * renders nothing. Builders don't report errors; the resolver or adapter already has.
++ */
++export function buildFallback<V>(
++  fallbacks: A2uiFallbacks<V> | undefined,
++  request: A2uiFallbackRequest,
++): V | undefined {
 +  try {
-+    const converted = toJsonSchemaCompat(objectFromShape(shape));
-+    return isRecord(converted) ? converted : undefined;
-+  } catch {
++    const view =
++      request.category === 'pending'
++        ? fallbacks?.pending?.(request.info)
++        : fallbacks?.error?.(request.info);
++    return view ?? undefined;
++  } catch (e) {
++    console.error(`A2UI ${request.category} fallback for '${request.info.componentId}' threw:`, e);
 +    return undefined;
 +  }
 +}
-+
-+function isFieldOptional(
-+  fieldSchema: AnySchema,
-+  inRequ
 ```
 
-**File**: `typescript/embed/src/mcp/server/index.ts` (modified, +10/-0)
+**File**: `typescript/core/web_core/src/resolution/index.ts` (modified, +10/-0)
 ```diff
-@@ -15,6 +15,7 @@
+@@ -59,6 +59,16 @@ export {
+   /** Resolution state of a component node in the rendered tree. */
+   type NodeState,
+ } from './component-node.js';
++export {
++  buildFallback,
++  fallbackRequestFor,
++  rootPendingRequest,
++  type A2uiErrorInfo,
++  type A2uiFallbackError,
++  type A2uiFallbackRequest,
++  type A2uiFallbacks,
++  type A2uiPendingInfo,
++} from './fallbacks.js';
+ export {NodeResolver, type NodeResolverOptions} from './node-resolver.js';
+ export {
+   extractRefFields,
+```
+
+**File**: `typescript/core/web_core/src/universal/a2ui-lit-element.test.ts` (modified, +5/-0)
+```diff
+@@ -422,6 +422,11 @@ describe('A2uiLitElement', () => {
+ 
+     // A child that is still a placeholder renders nothing.
+     assert.strictEqual((el as any).renderNode('missing'), nothing);
++    // The deprecated isChildResolved still reports whether the child itself has resolved.
++    assert.strictEqual(el.isChildResolved('child_id'), true);
++    assert.strictEqual(el.isChildResolved(childNode), true);
++    assert.strictEqual(el.isChildResolved('missing'), false);
++    assert.strictEqual(el.isChildResolved(missingNode), false);
+     // Passing a ComponentNode directly to renderNode renders that node.
+     const host = document.createElement('div');
+     render((el as any).renderNode(childNode), host);
+```
+
+**File**: `typescript/core/web_core/src/universal/a2ui-lit-element.ts` (modified, +73/-15)
+```diff
+@@ -44,7 +44,8 @@ import {
+   type ResolvedAccessibilityAttributes,
+   resolveAccessibilityProps,
+ } from './host_accessibility.js';
+-import {canRenderA2uiNode, renderA2uiNode} from './render-a2ui-node.js';
++import {canRenderA2uiNode, renderA2uiNode, renderA2uiNodeOrNull} from './render-a2ui-node.js';
++import {onFallbacksChanged} from './fallback_renderer.js';
+ import type {WebComponentImplementation} from './web_component_implementation.js';
+ 
+ export type {CheckableResolvedProps, ResolvedAccessibilityAttributes};
+@@ -118,6 +119,9 @@ export abstract class A2uiLitElement<
+   private _controllerContext?: ComponentContext;
+   private _controllerNode?: ComponentNode;
+   private fallbackDomId?: string;
++  /** The surface of an unresolved child in the last render, if there was one. */
++  private placeholderSurface?: object;
++  private fallbackListener?: {surface: object; stop: () => void};
+   private readonly _hostAccessibility = new HostAccessibility(this);
+ 
+   /**
+@@ -356,6 +360,7 @@ export abstract class A2uiLitElement<
+   override connectedCallback() {
+     super.connectedCallback();
+     this.adoptLightDomStyles();
++    this.listenForFallbackChanges();
+     dispatchA2uiElementConnected(this);
+   }
+ 
+@@ -402,31 +407,56 @@ export abstract class A2uiLitElement<
+    * Helper method to render a child A2UI node.
+    * Abstracts away the need to manually create a ComponentContext.
+    *
++   * A child that has not resolved (pending, unknown type or cyclic) renders the surface's
++   * fallback for it, with this element's type as `parentComponentType`, or nothing.
++   *
+    * @param childRef The reference to the child component to render. Either a string ID
+    *                 or a reference object containing `{id, basePath}`.
+    * @param customPath An explicit data model path to bind the child to. If provided,
+    *                   this overrides any path defined in the `childRef` object. If omitted,
+    *                   falls back to the `childRef`'s `basePath`, or the current component's path.
+    *
+-   * @return A Lit template result containing the rendered child component, or `nothing` if the reference is empty.
++   * @return The rendered child, or `nothing` if it renders nothing.
++   */
++  protected renderNode(childRef?: ComponentNode | A2uiChildRef, customPath?: string): unknown {
++    return this.renderNodeOrNull(childRef, customPath) ?? nothing;
++  }
++
++  /**
++   * What `renderNode(childRef, customPath)` renders, or `null` when it renders nothing: the
++   * child is unresolved and the surface has no fallback for it (or the fallback returns
++   * nothing), or the reference is empty.
++   *
++   * Containers that give each child a slot of their own (an `<li>`, an item `div`) lay out
++   * exactly the children for which this is not `null`, wrapper included, so a child that
++   * renders nothing takes no marker or gap while a fallback takes a slot like any child.
+    */
+-  protected renderNode(childRef?: ComponentNode | A2uiChildRef, customPath?: string) {
++  protected renderNodeOrNull(
++    childRef?: ComponentNode | A2uiChildRef,
++    customPath?: string,
++  ): unknown {
+     const child = this.resolveChild(childRef, customPath);
+-    if (!child) return nothing;
+-    if ('node' in child) return renderA2uiNode(child.node);
++    if (!child) return null;
++    if ('node' in child) {
++      if (child.node.isPlaceholder) this.placeholderSurface = child.surface;
++      return renderA2uiNodeOrNull(child.node, {
++        surface: child.surface,
++        parentComponentType: this.node?.type,
++      });
++    }
+     const childContext = new ComponentContext(child.surface, child.componentId, child.path);
+     const childCatalog: Catalog<WebComponentImplementation> = childContext.componentModel.catalog;
+-    return renderA2uiNode(childContext, childCatalog);
++    const rendered = renderA2uiNode(childContext, childCatalog);
++    return rendered === nothing ? null : rendered;
+   }
+ 
+   /**
+    * Whether the child `renderNode(childRef, customPath)` would render has resolved: its
+-   * component has arrived and its type has an implementation. An unresolved child (pending,
+-   * unknown type or cyclic) renders nothing.
++   * component has arrived and its type has an implementation.
+    *
+-   * Containers that give each child a slot of their own (an `<li>`, an item `div`) use this to
+-   * leave unresolved children out entirely, wrapper included, so they take no marker or gap.
+-   * It shares `renderNode`'s lookup, so the two always agree.
++   * @deprecated Use `renderNodeOrNull`, which also accounts for the surface's fallbacks: an
++   * unresolved child with a fallback renders it and takes a slot. This method still reports
++   * only whether the child itself has resolved.
+    */
+   protected isChildResolved(childRef?: ComponentNode | A2uiChildRef, customPath?: string): boolean {
+     const child = this.resolveChild(childRef, customPath);
+@@ -446,7 +476,7 @@ export abstract class A2uiLitElement<
+     childRef?: ComponentNo
+```
+
+**File**: `typescript/core/web_core/src/universal/basic_catalog/components/List.test.ts` (modified, +137/-0)
+```diff
+@@ -25,11 +25,16 @@ import {
+   SurfaceModel,
+   Subscription,
+ } from '../../../v0_9/index.js';
++import type {ProcessableMessagePayload} from '../../../processing/message-processor.js';
+ import {NodeResolver} from '../../../resolution/node-resolver.js';
+ import type {ComponentNode} from '../../../resolution/component-node.js';
+ import {getValue} from '../../../reactivity/signals.js';
++import {html} from 'lit';
++import type {A2uiFallbackRequest} from '../../../resolution/fallbacks.js';
+ import {
+   type A2uiWebComponentElement,
++  notifyFallbacksChanged,
++  registerFallbackRenderer,
+   registerUniversalElement,
+   type WebComponentImplementation,
+ } from '../../index.js';
+@@ -52,6 +57,7 @@ describe('List Component', () => {
+   let element: A2uiWebComponentElement | null = null;
+   let subscription: Subscription | null = null;
+   let resolver: NodeResolver | null = null;
++  let unregister: (() => void) | null = null;
+ 
+   beforeEach(() => {
+     processor = new MessageProcessor([basicCatalog]);
+@@ -96,6 +102,8 @@ describe('List Component', () => {
+     // Disposed here so that a failed assertion doesn't leave it subscribed to the surface.
+     resolver?.dispose();
+     resolver = null;
++    unregister?.();
++    unregister = null;
+     if (element) {
+       element.remove();
+       element = null;
+@@ -221,6 +229,135 @@ describe('List Component', () => {
+     );
+   });
+ 
++  /** A List over `a`, `late` and `b` where `late` has not arrived, with `sendLate` to send it. */
++  async function pendingList(version: 'v0.9' | '1.0') {
++    const catalog =
++      version === 'v0.9'
++        ? basicCatalog
++        : (await import('../../../catalogs/basic/v1/index.js')).basicCatalog;
++    const nodeProcessor = new MessageProcessor([catalog]);
++    nodeProcessor.processMessages([
++      {version, createSurface: {surfaceId: 'fb-surface', catalogId: catalog.id}},
++      {
++        version,
++        updateComponents: {
++          surfaceId: 'fb-surface',
++          components: [
++            {id: 'root', component: 'List', children: ['a', 'late', 'b']},
++            {id: 'a', component: 'Text', text: 'A'},
++            {id: 'b', component: 'Text', text: 'B'},
++          ],
++        },
++      },
++    ] as ProcessableMessagePayload);
++    const fbSurface = nodeProcessor.model.getSurface('fb-surface')!;
++    resolver = new NodeResolver(fbSurface, catalog);
++    const sendLate = () =>
++      nodeProcessor.processMessages([
++        {
++          version,
++          updateComponents: {
++            surfaceId: 'fb-surface',
++            components: [{id: 'late', component: 'Text', text: 'Late'}],
++          },
++        },
++      ] as ProcessableMessagePayload);
++    return {surface: fbSurface, root: getValue(resolver.rootNode)!, sendLate};
++  }
++
++  async function mountList(root: ComponentNode) {
++    const el = document.createElement('a2ui-list') as A2uiWebComponentElement;
++    element = el;
++    document.body.appendChild(el);
++    await asyncUpdate(el, e => {
++      e.node = root;
++    });
++    return el;
++  }
++
++  for (const version of ['v0.9', '1.0'] as const) {
++    it(`gives a child whose fallback renders something an item, replaced in place on arrival (${version})`, async () => {
++      const {surface: fbSurface, root, sendLate} = await pendingList(version);
++      const requests: A2uiFallbackRequest[] = [];
++      unregister = registerFallbackRenderer(fbSurface, request => {
++        requests.push(request);
++        return html`<span class="fb">loading ${request.info.componentId}</span>`;
++      });
++      const el = await mountList(root);
++      const items = () => [...el.querySelectorAll('.a2ui-list-item-none')];
++
++      assert.strictEqual(items().length, 3);
++      const lateItem = items()[1];
++      assert.strictEqual(lateItem.querySelector('.fb')?.textContent, 'loading late');
++      assert.deepStrictEqual(requests[0], {
++        category: 'pending',
++        info: {componentId: 'late', parentComponentType: 'List'},
++      });
++
++      sendLate();
++      await (el as unknown as {updateComplete: Promise<unknown>}).updateComplete;
++      assert.strictEqual(items().length, 3);
++      assert.strictEqual(items()[1], lateItem, 'the item stays; only its content changes');
++      assert.strictEqual(el.querySelector('.fb'), null);
++      assert.strictEqual(
++        (lateItem.querySelector('a2ui-basic-text') as A2uiWebComponentElement | null)?.node
++          ?.componentId,
++        'late',
++      );
++    });
++  }
++
++  it('runs the fallback renderer once per unresolved child per render', async () => {
++    const {surface: fbSurface, root} = await pendingList('v0.9');
++    let calls = 0;
++    unregister = registerFallbackRenderer(fbSurface, () => {
++      calls++;
++      return html`<span class="fb"></span>`;
++    });
++    const el = await mountList(root);
++    assert.strictEqual(calls, 1, 'deciding the item and rendering it share one call');
++    const lit = el as unknown as {requestUpdate(): void; updateComplete: Promise<unkn
+```
+
+---
+
+### Incident Patch 3: `6275ea36` (2026-12-29)
+**Commit Message**: fix(web_core)!: check v1.0 catalogs read from JSON against the v1.0 common types (#4349)
+
+## Problem
+
+In web_core, a v1.0 catalog loaded with `Catalog.fromJson` resolves its
+`common_types.json` references in the runtime superset of v0.9 and v1.0.
+So it accepts a check rule whose `condition` is a literal boolean, or
+that has a key `CheckRule` does not define, which the built-in v1.0
+basic catalog rejects. `@a2ui/agent` builds every catalog with
+`Catalog.fromJson`, so its `validatePayload` accepts these rules, while
+the Python agent SDK's `validate_payload` rejects them. #4348 has the
+mechanism.
+
+With this PR, a v1.0 catalog read from JSON is checked against the v1.0
+common types, as the built-in catalog is. A v1.0 producer that writes
+such a check rule, or a function call with a key other than `@call`,
+`catalogId` and `args`, now gets a validation error, so this is a
+breaking change.
+
+BREAKING CHANGE: (v1.0) `Catalog.fromJson` resolves a v1.0 catalog's
+`common_types.json` references, and the `ComponentCommon` its components
+compose, in the v1.0 common types instead of the runtime superset of
+v0.9 and v1.0, so a v1.0 catalog read from JSON validates as the
+built-in v1.0 basic catalog
+
+**File**: `typescript/agents/a2ui_agent/tests/unit/utils/renderer-function-call-validation.test.ts` (modified, +2/-6)
+```diff
+@@ -486,16 +486,12 @@ describe('callRendererFunction validation', () => {
+   });
+ 
+   it.each([
+-    [
+-      'missing @call',
+-      {call: 'scrollTo', catalogId: CUSTOM_ID},
+-      /is missing a string '@call' field/,
+-    ],
++    ['missing @call', {call: 'scrollTo', catalogId: CUSTOM_ID}, /'@call' is a required property/],
+     ['non-string @call', {'@call': 42, catalogId: CUSTOM_ID}, /callFunction\.@call/],
+     [
+       'extra field',
+       {'@call': 'scrollTo', catalogId: CUSTOM_ID, args: {id: 'x'}, bogus: 1},
+-      /has unrecognized field 'bogus' on callFunction/,
++      /Unrecognized key\(s\) in object: 'bogus' at 'callRendererFunction\.callFunction'/,
+     ],
+     [
+       'null args',
+```
+
+**File**: `typescript/catalogs/foundation/src/base/foundation-element.test.ts` (modified, +1/-1)
+```diff
+@@ -740,7 +740,7 @@ describe('A2uiFoundationElement & injectFoundationStyles', () => {
+             errorText: {'@path': '/err'},
+             '@checks': [
+               {
+-                condition: {call: 'required', args: {value: {'@path': '/val'}}},
++                condition: {'@call': 'required', args: {value: {'@path': '/val'}}},
+                 message: 'Value is required',
+               },
+             ],
+```
+
+**File**: `typescript/catalogs/mcp/src/functions/callMcpTool.test.ts` (modified, +23/-14)
+```diff
+@@ -173,9 +173,15 @@ function createFakeClient(options: FakeClientOptions = {}): FakeClient {
+   return client;
+ }
+ 
+-const createTestDataContext = (model: DataModel, catalog: Catalog<any>, path = '/') => {
++const createTestDataContext = (
++  model: DataModel,
++  catalog: Catalog<any>,
++  path = '/',
++  protocolVersion?: string,
++) => {
+   const mockSurface = {
+     dataModel: model,
++    protocolVersion,
+     defaultCatalog: {invoker: catalog.invoker},
+     availableCatalogs: new Map(),
+     dispatchError: () => {},
+@@ -245,12 +251,12 @@ describe('callMcpTool', () => {
+ 
+     it('parses dynamic data bindings in name and arguments', () => {
+       const parsed = CallMcpToolApi.schema.parse({
+-        name: {path: '/selectedTool'},
+-        arguments: {city: {path: '/user/city'}, count: 10},
++        name: {'@path': '/selectedTool'},
++        arguments: {city: {'@path': '/user/city'}, count: 10},
+       });
+       assert.deepStrictEqual(parsed, {
+-        name: {path: '/selectedTool'},
+-        arguments: {city: {path: '/user/city'}, count: 10},
++        name: {'@path': '/selectedTool'},
++        arguments: {city: {'@path': '/user/city'}, count: 10},
+       });
+     });
+ 
+@@ -985,16 +991,19 @@ describe('callMcpTool', () => {
+         location: 'Paris',
+         options: {days: 3},
+       });
+-      const context = createTestDataContext(dataModel, catalog);
+-
+-      await catalog.invoker(
+-        'callMcpTool',
+-        {
+-          name: {path: '/toolName'},
+-          arguments: {city: {path: '/location'}, days: {path: '/options/days'}, unit: 'metric'},
++      const context = createTestDataContext(dataModel, catalog, '/', '1.0');
++
++      await context.resolveDynamicValue({
++        '@call': 'callMcpTool',
++        'args': {
++          name: {'@path': '/toolName'},
++          arguments: {
++            city: {'@path': '/location'},
++            days: {'@path': '/options/days'},
++            unit: 'metric',
++          },
+         },
+-        context,
+-      );
++      });
+ 
+       assert.strictEqual(client.calls[0].toolName, 'get_forecast');
+       assert.deepStrictEqual(client.calls[0].args, {city: 'Paris', days: 3, unit: 'metric'});
+```
+
+**File**: `typescript/catalogs/mcp/src/functions/callMcpTool.ts` (modified, +3/-4)
+```diff
+@@ -124,10 +124,9 @@
+  * A failed call writes nothing to `targetDataPath`.
   */
  
- export {type A2uiValidationError, type A2uiValidationResult} from './a2ui_validator.js';
-+export {type CompiledExpressResult} from './compile_express.js';
- export {
-   createA2uiApp,
-   type A2uiActionConfig,
-@@ -29,4 +30,13 @@ export {
-   type A2uiToolHandler,
-   type A2uiToolOutput,
- } from './create_a2ui_app.js';
-+export {loadCatalogsFromSchemaFile} from './load_catalogs.js';
-+export {
-+  DEFAULT_GUIDE_TOOL_NAME,
-+  DEFAULT_RENDER_TOOL_NAME,
-+  DEFAULT_SUBMIT_ACTION_NAME,
-+  type ExpressRenderSummaryInfo,
-+  type ExpressToolsHandle,
-+  type RegisterExpressToolsOptions,
-+} from './register_express_tools.js';
- export {DEFAULT_MAX_USER_MESSAGE_BYTES} from '../../contract/sanitize_user_message.js';
+-// The argument schemas come from the v1.0 entry point: its `DynamicValue` accepts both the v1.0
+-// `@path`/`@call` directives and the v0.9 `path`/`call` ones, so a v1.0 payload binding a tool
+-// argument validates when the surface is processed. The message types stay the v0.9 ones, which
+-// describe every payload a tool result may carry.
++// The argument schemas come from the v1.0 entry point, so a v1.0 payload binding a tool argument
++// with `@path` or `@call` validates when the surface is processed. The message types stay the v0.9
++// ones, which describe every payload a tool result may carry.
+ import type {A2uiMessage, CreateSurfaceMessage} from '@a2ui/web_core/v0_9';
+ import {
+   A2uiExpressionError,
 ```
 
-**File**: `typescript/embed/src/mcp/server/load_catalogs.ts` (added, +79/-0)
+**File**: `typescript/core/web_core/src/catalog/schema_loader.test.ts` (modified, +44/-8)
 ```diff
-@@ -0,0 +1,79 @@
-+/*
-+ * Copyright 2024 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     https://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+/// <reference types="node" />
-+
-+import {InMemoryCatalogProvider, type CatalogApi} from '@a2ui/agent';
-+
-+import type {CatalogSchemaFile} from '../../contract/index.js';
-+import {loadCatalogSchemaFile} from './load_catalog_schema_file.js';
-+
-+/**
-+ * Loads all catalogs from an `@a2ui/embed` catalog schema file (a file path, `file:` URL, or
-+ * parsed {@link CatalogSchemaFile}) for use with `@a2ui/agent`.
-+ */
-+export function loadCatalogsFromSchemaFile(
-+  catalogSchema: string | URL | CatalogSchemaFile,
-+): CatalogApi[] {
-+  const parsed = loadCatalogSchemaFile(catalogSchema);
-+  return Object.entries(parsed.catalogs).map(([catalogId, rawSchema]) => {
-+    const protocolVersion =
-+      typeof rawSchema['protocolVersion'] === 'string' ? rawSchema['protocolVersion'] : '1.0';
-+    return new InMemoryCatalogProvider(rawSchema, protocolVersion, catalogId).load();
-+  });
-+}
-+
-+/**
-+ * Resolves a requested subset of catalog IDs against `allCatalogs`.
-+ *
-+ * When `requestedIds` is omitted or empty, returns all catalogs in registration order.
-+ *
-+ * @throws {Error} If any requested catalog ID is unknown.
-+ */
-+export function selectCatalogs(
-+  allCatalogs: readonly CatalogApi[],
-+  requestedIds?: readonly string[],
-+): CatalogApi[] {
-+  if (!requestedIds || requestedIds.length === 0) {
-+    return [...allCatalogs];
-+  }
-+
-+  const byId = new Map(allCatalogs.map(catalog => [catalog.id, catalog]));
-+  const selected: CatalogApi[] = [];
-+  const seen = new Set<string>();
-+  const unknown: string[] = [];
-+
-+  for (const id of requestedIds) {
-+    const catalog = byId.get(id);
-+    if (!catalog) {
-+      unknown.push(id);
-+      continue;
-+    }
-+    if (!seen.has(id)) {
-+      seen.add(id);
-+      selected.push(catalog);
-+    }
-+  }
-+
-+  if (unknown.length > 0) {
-+    const available = allCatalogs.map(c => `"${c.id}"`).join(', ');
-+    throw new Error(
-+      `Unknown catalog ID(s): ${unknown.map(id => `"${id}"`).join(', ')}. Available catalogs: ${available}.`,
+@@ -155,10 +155,46 @@ describe('Catalog.fromJson & schema_loader', () => {
+     const input = catalog.components.get('Input');
+     assert.ok(input);
+     const shape = (input.schema as z.ZodObject<any>).shape;
+-    assert.ok(shape.checks);
++    assert.ok(shape['@checks']);
+     assert.ok(shape.label);
+   });
+ 
++  it("checks a v1.0 catalog's check rules against the v1.0 common types", () => {
++    const v10BasicCatalogPath = resolve(process.cwd(), '../../../catalogs/basic/v1/catalog.json');
++    const v10Validator = new PayloadValidator(
++      Catalog.fromJson(JSON.parse(readFileSync(v10BasicCatalogPath, 'utf-8'))),
++      STRICT_VALIDATION,
 +    );
-+  }
++    const field = (rule: Record<string, unknown>) => ({
++      'id': 'name',
++      'component': 'TextField',
++      'label': 'Name',
++      'value': {'@path': '/name'},
++      '@checks': [rule],
++    });
++    // A v1.0 condition is a binding or a call, and a rule takes no other key.
++    for (const rule of [{condition: true}, {condition: {'@path': '/ok'}, foo: 1}]) {
++      assert.throws(
++        () => v10Validator.validateComponent(field(rule)),
++        A2uiValidationError,
++        `expected ${JSON.stringify(rule)} to be rejected`,
++      );
++    }
++    v10Validator.validateComponent(field({condition: {'@path': '/ok'}}));
 +
-+  return selected;
-+}
++    // A v0.9 condition is a DynamicBoolean, which a literal boolean is.
++    new PayloadValidator(
++      Catalog.fromJson(basicCatalogJson, '0.9'),
++      STRICT_VALIDATION,
++    ).validateComponent({
++      id: 'name',
++      component: 'TextField',
++      label: 'Name',
++      value: {path: '/name'},
++      checks: [{condition: true, message: 'Required'}],
++    });
++  });
++
+   it('resolves the Child reference from common_types.json', () => {
+     const v10BasicCatalogPath = resolve(process.cwd(), '../../../catalogs/basic/v1/catalog.json');
+     const v10BasicCatalogJson = JSON.parse(readFileSync(v10BasicCatalogPath, 'utf-8'));
+@@ -749,9 +785,10 @@ describe('Catalog.fromJson & schema_loader', () => {
+   });
+ 
+   /**
+-   * A v1.0 catalog whose Toggle narrows properties that a standard mixin
+-   * (`checks` from Checkable), a local definition (`label`, `size` from Base)
+-   * and an inline branch (`size`) also declare, with the mixins listed last.
++   * A v1.0 catalog whose Toggle narrows properties that a local definition
++   * (`label`, `size` from Base) and an inline branch (`size`) also declare,
++   * with the mixins listed last. Its `checks` is its own property, since the
++   * v1.0 Checkable declares `@checks`.
+    */
+   const precedenceCatalog = {
+     catalogId: 'https://example.com/precedence.json',
+@@ -788,13 +825,12 @@ describe('Catalog.fromJson & schema_loader', () => {
+     assert.ok(!schema.safeParse({size: 'large'}).success, 'top level beats the inline branch');
+     assert.ok(!schema.safeParse({size: true}).success, 'top level beats the local definition');
+     assert.deepStrictEqual(Object.keys(schema.shape), [
+-      'checks',
+       '@checks',
+-      'accessibility',
+       '@accessibility',
+       '@metadata',
+       'label',
+       'size',
++      'checks',
+     ]);
+   });
+ 
+@@ -1024,7 +1060,7 @@ describe('Catalog.fromJson & schema_loader', () => {
+         count: 5,
+         child: 'child_1',
+         tone: 'info',
+-        checks: [{condition: true, message: 'Valid'}],
++        checks: [{condition: {'@path': '/form/valid'}, message: 'Valid'}],
+         accessibility: {label: 'Field label'},
+       });
+ 
+@@ -1113,7 +1149,7 @@ describe('Catalog.fromJson & schema_loader', () => {
+       id: 'score_1',
+       component: 'ScoreInput',
+       checks: 3,
+-      '@checks': [{condition: true, message: 'Must pass'}],
++      '@checks': [{condition: {'@path': '/score/valid'}, message: 'Must pass'}],
+     });
+   });
+ 
+```
+
+**File**: `typescript/core/web_core/src/catalog/schema_loader.ts` (modified, +23/-8)
+```diff
+@@ -21,6 +21,7 @@ import {isAtLeastVersion} from '../common/semver.js';
+ import {assertUax31Identifier} from '../common/uax31.js';
+ import {A2uiCatalogError} from '../errors.js';
+ import {CommonSchemas, ComponentCommonSchema} from '../types/common-types.js';
++import * as V10CommonTypes from '../v1_0/schema/common-types.js';
+ import {AT_COMPONENT_MIXIN_KEYS, markStandardMixinSchema} from './component_envelope.js';
+ import {exclusiveUnion} from './exclusive_union.js';
+ import {JsonComponentApi, JsonFunctionApi} from './json_entries.js';
+@@ -91,17 +92,27 @@ function resolveJsonPointer(
+   return typeof curr === 'object' && curr !== null ? (curr as Record<string, unknown>) : undefined;
+ }
+ 
++/**
++ * The common types that the protocol references of a v1.0 catalog document
++ * resolve in, keyed by the document `parseCatalogSchema` parses. The
++ * references of any other document resolve in the runtime superset of v0.9
++ * and v1.0, `CommonSchemas` from `types/common-types.ts`.
++ */
++const commonSchemasByDocument = new WeakMap<object, Record<string, z.ZodTypeAny>>();
++
+ /**
+  * Resolves a standard protocol `$ref` to its corresponding common type schema.
+  *
+  * @param ref JSON Schema reference string.
++ * @param rootDoc Root schema document containing the reference. A v1.0
++ *     catalog's references resolve in the v1.0 common types.
+  * @return The matching Zod schema, or undefined if not a known protocol definition.
+  */
+-function resolveProtocolRef(ref: string): z.ZodTypeAny | undefined {
++function resolveProtocolRef(ref: string, rootDoc?: object): z.ZodTypeAny | undefined {
++  const schemas: Record<string, z.ZodTypeAny> =
++    (rootDoc && commonSchemasByDocument.get(rootDoc)) ?? CommonSchemas;
+   const defName = ref.split(/#\/(?:\$defs|definitions)\//)[1];
+-  return defName && Object.hasOwn(CommonSchemas, defName)
+-    ? (CommonSchemas as Record<string, z.ZodTypeAny>)[defName]
+-    : undefined;
++  return defName && Object.hasOwn(schemas, defName) ? schemas[defName] : undefined;
+ }
+ 
+ /**
+@@ -255,7 +266,7 @@ function convertRefToZod(
+   visitedPointers: Set<string>,
+   defCache: Map<string, z.ZodTypeAny>,
+ ): z.ZodTypeAny | undefined {
+-  const resolvedProtocol = resolveProtocolRef(ref);
++  const resolvedProtocol = resolveProtocolRef(ref, rootDoc);
+   if (resolvedProtocol) {
+     const defName = ref.split(/#\/(?:\$defs|definitions)\//)[1];
+     const desc =
+@@ -849,14 +860,17 @@ type ComponentSubSchema =
+  * mixin properties.
+  *
+  * The component's `id` and catalog are envelope fields rather than
+- * properties, and below v1.0 `metadata` is not part of the protocol.
++ * properties, and below v1.0 `metadata` is not part of the protocol. The
++ * components of a v1.0 catalog inherit the v1.0 `ComponentCommon`, and those
++ * of any other catalog the runtime superset's.
+  *
+  * @param isAtLeastV10 Whether the catalog targets protocol v1.0 or higher.
+  * @return The inherited property schemas, keyed by their wire names.
+  */
+ function componentCommonMixinProperties(isAtLeastV10: boolean): Record<string, z.ZodTypeAny> {
+   const properties: Record<string, z.ZodTypeAny> = {};
+-  for (const [key, schema] of Object.entries(ComponentCommonSchema.shape)) {
++  const common = isAtLeastV10 ? V10CommonTypes.ComponentCommonSchema : ComponentCommonSchema;
++  for (const [key, schema] of Object.entries(common.shape)) {
+     if (!isAtLeastV10 && key.startsWith('@')) continue;
+     const bareKey = key.replace(/^@/, '');
+     if (bareKey === 'id' || bareKey === 'catalogId') continue;
+@@ -923,7 +937,7 @@ function collectComponentSubSchemas(
+           // The referenced document is not loaded here, so fall back to the zod mirror of
+           // the canonical type. Without this the mixin is dropped with no error, which is
+           // how `checks` used to disappear from every Checkable component.
+-          const mirror = resolveProtocolRef(ref);
++          const mirror = resolveProtocolRef(ref, rootDoc);
+           if (mirror instanceof z.ZodObject) {
+             const properties: Record<string, z.ZodTypeAny> = {};
+             for (const [key, prop] of Object.entries(mirror.shape as z.ZodRawShape)) {
+@@ -1732,6 +1746,7 @@ export function parseCatalogSchema(
+     // Before anything reads the entries, so no unsupported reference is ever
+     // followed.
+     assertSupportedV10Refs(catalogSchema, '');
++    commonSchemasByDocument.set(catalogSchema, V10CommonTypes.CommonSchemas);
+   }
+ 
+   const componentsMap = (catalogSchema.components as Record<string, unknown>) ?? {};
+```
+
+**File**: `typescript/core/web_core/src/catalogs/basic/v1/basic_catalog_elements.test.ts` (modified, +34/-0)
+```diff
+@@ -25,6 +25,8 @@ import {
+   Catalog,
+   GenericBinder,
+   A2uiExpressionError,
++  A2uiValidationError,
++  DynamicValueSchema,
+   PayloadValidator,
+   getValue,
+ } from '../../../v1_0/index.js';
+@@ -129,6 +131,38 @@ describe('v1.0 Basic Catalog & Universal Custom Elements', () => {
+     });
+   });
+ 
++  it("PayloadValidator rejects v0.9's bare path and call keys as v1.0 dynamic values", () => {
++    const validator = new PayloadValidator(basicCatalog);
++    for (const text of [{path: '/name'}, {call: 'formatString', args: {value: 'Hi'}}]) {
++      assert.throws(
++        () => validator.validateComponent({id: 'txt1', component: 'Text', text}),
++        A2uiValidationError,
++        `expected ${JSON.stringify(text)} to be rejected`,
++      );
++    }
++    for (const text of [{'@path': '/name'}, {'@call': 'formatString', 'args': {value: 'Hi'}}]) {
++      assert.doesNotThrow(() => validator.validateComponent({id: 'txt1', component: 'Text', text}));
++    }
++    // A plain object with bare path and call keys is a literal DynamicValue in v1.0.
++    assert.ok(DynamicValueSchema.safeParse({path: '/var/log/system.log', call: 'audit'}).success);
++  });
++
++  it('PayloadValidator rejects a v1.0 function call holding a key no function declares', () => {
++    const validator = new PayloadValidator(basicCatalog);
++    const button = (functionCall: Record<string, unknown>) => ({
++      id: 'btn1',
++      component: 'Button',
++      child: 'txt1',
++      action: {functionCall},
++    });
++    const call = {'@call': 'openUrl', 'args': {url: 'https://example.com'}};
++    assert.throws(
++      () => validator.validateComponent(button({...call, bogus: 1})),
++      /Unrecognized key\(s\) in object: 'bogus'/,
++    );
++    assert.doesNotThrow(() => validator.validateComponent(button(call)));
++  });
++
+   it('applies accessibility attributes across BasicCatalogA2uiLitElement host and inner semantic element', async () => {
+     const processor = new MessageProcessor([basicCatalog]);
+     processor.processMessages([
+```
+
+**File**: `typescript/core/web_core/src/processing/message-processor.test.ts` (modified, +17/-16)
+```diff
+@@ -708,7 +708,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-1',
+           callFunction: {
+-            call: 'computeGreeting',
++            '@call': 'computeGreeting',
+             catalogId: 'cat-fn',
+             args: {user: 'Alice'},
+           },
+@@ -1167,7 +1167,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-call-1',
+           callFunction: {
+-            call: 'echoFunction',
++            '@call': 'echoFunction',
+             catalogId: 'rpc-cat',
+             args: {text: 'World'},
+           },
+@@ -1246,7 +1246,7 @@ describe('MessageProcessor', () => {
+           surfaceId: 's2',
+           functionCallId: 'rpc-surf-1',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@path': '/user/name'}},
+           },
+@@ -1261,7 +1261,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-surf-2',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@path': '/user/name'}},
+           },
+@@ -1277,7 +1277,7 @@ describe('MessageProcessor', () => {
+           surfaceId: 'non_existent_surface',
+           functionCallId: 'rpc-surf-3',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {},
+           },
+@@ -1299,7 +1299,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-surf-4',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@call': '@index'}},
+           },
+@@ -1318,7 +1318,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-surf-5',
+             callFunction: {
+-              call: 'readUserName',
++              '@call': 'readUserName',
+               args: {},
+             },
+           },
+@@ -1340,7 +1340,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-call-2',
+           callFunction: {
+-            call: 'secureAction',
++            '@call': 'secureAction',
+             catalogId: 'rpc-cat',
+             args: {},
+           },
+@@ -1360,7 +1360,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-call-3',
+             callFunction: {
+-              call: 'secureAction',
++              '@call': 'secureAction',
+               catalogId: 'rpc-cat',
+               args: {},
+             },
+@@ -1441,7 +1441,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-sync-1',
+           callFunction: {
+-            call: 'echoFunction',
++            '@call': 'echoFunction',
+             catalogId: 'rpc-cat',
+             args: {text: 'SyncTest'},
+           },
+@@ -1473,7 +1473,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-sync-2',
+             callFunction: {
+-              call: 'echoFunction',
++              '@call': 'echoFunction',
+               catalogId: 'rpc-cat',
+               args: {},
+             },
+@@ -3248,7 +3248,7 @@ describe('MessageProcessor component envelope mixins', () => {
+           '@catalogId': 'other',
+           '@metadata': {extensions: {com_example_trace: 't1'}},
+           '@accessibility': {label: 'Email address'},
+-          '@checks': [{condition: true, message: 'Required'}],
++          '@checks': [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+         },
+       ]);
+       const root = proc.getSurface('s')!.componentsModel.get('root')!;
+@@ -3257,7 +3257,7 @@ describe('MessageProcessor component envelope mixins', () => {
+       assert.deepStrictEqual(root.properties, {
+         'label': 'Email',
+         '@accessibility': {label: 'Email address'},
+-        '@checks': [{condition: true, message: 'Required'}],
++        '@checks': [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+       });
+       proc.dispose();
+     });
+@@ -3272,7 +3272,7 @@ describe('MessageProcessor component envelope mixins', () => {
+           catalogId: 'other',
+           metadata: {extensions: {com_example_trace: 't1'}},
+           accessibility: {label: 'Email address'},
+-          checks: [{condition: true, message: 'Required'}],
++          checks: [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+         },
+       ]);
+       const root = proc.getSurface('s')!.componentsModel.get('root')!;
+@@ -3281,7 +3281,7 @@ describe('MessageProcessor component envelope mixins', () => {
+       assert.deepStrictEqual(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4905** (2026-12-21): chore(release): register @a2ui/catalog-foundation in release infrastructure (@ditman)
-- **PR #4903** (2026-12-18): docs: decision diagram composed step (@vpm238)
-- **PR #4902** (2026-12-18): docs: move the decision models docs to gemini-decision-2 (@vpm238)
-- **PR #4901** (2026-12-18): fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (@gspencergoog)
-- **PR #4897** (2026-12-21): chore(release): prepare Dart, npm, Python, and Swift releases (@yjbanov)
-- **PR #4893** (closed): docs(ecosystem): add xds (@xds/a2ui-react) to catalogs and component libraries (@kjmin-dev)
+- **PR #5036** (2026-12-29): docs(release): update release documentation (@polina-c)
+- **PR #5035** (closed): fix(core): visit rootId first in allowMissingRoot cycle detection across SDKs (@jwren)
+- **PR #5034** (closed): fix(e2e): add inline favicon and register @a2ui/markdown-it in web shells (@jwren)
+- **PR #5033** (closed): feat(angular): expose capabilities, data model, and error-returning processing on A2uiRendererService (@jwren)
+- **PR #5032** (closed): fix(python/a2ui_core): emit /version path on unsupported version and format enum version (@jwren)
+- **PR #5031** (closed): fix(web_core): preserve error path and functionCallId on onError and align version errors (@jwren)
 
 ---
 
@@ -3367,37 +3313,29 @@ validation, optional hardened `allowSubmit` (registered via
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embed): render markdown in the app
+## X. deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)
 
 **RULE**:
-When implementing operations in `typescript/embed/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ccd3106`: embed): render markdown in the app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a9b6594`: deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `typescript/embed/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Renders the markdown of the basic catalog's body `Text` with the `markdown` renderer, as described below.
-- Opens links through the host's `ui/open-link` request instead of following them in its frame. It only opens `http:`, `https:` and `mailto:` links, and shows a notice when the host does not open links.
-### Markdown
-
-The basic catalog renders body `Text` as markdown with the `markdown` renderer, which receives the text and returns HTML. Without one, the app shows the text as typed. The app HTML built by `@a2ui/embed/build` passes `renderMarkdown` from `@a2ui/markdown-it` unless the config sets `markdown: false`.
-
-Tool results are untrusted, so the renderer must sanitize the HTML it returns. `renderMarkdown` does: it leaves raw HTML in the markdown as text, drops `javascript:` and other script links, and sanitizes the result with DOMPurify. Images still follow the host's content security policy, which by default only loads `data:` and `blob:` images.
-
-  markdown: false, // Optional (default: true)
-`markdown` decides whether body `Text` renders markdown with `@a2ui/markdown-it`, as described in [Markdown](#markdown). Set it to `false` to show the text as typed; the app is then 
+    "sharp": "0.35.4",
+    "es-toolkit@npm:^1.45.1": "^1.53.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "sharp": "0.35.4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ccd3106` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a9b6594` are properly handled with clean fallback behavior.

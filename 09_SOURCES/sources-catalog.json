@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "709b55b4",
+    "sourceVersion": "cfacc75d",
     "license": "Apache-2.0",
-    "contentHash": "19edea1a8ab2544066e0d35b5f87ea8709135f9560fb05b0cdfc1bf3cfad2cd1",
-    "lastHarvestedAt": "2026-12-30T02:00:14.622Z",
+    "contentHash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
+    "lastHarvestedAt": "2026-12-30T03:14:04.232Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "ec8d29d1",
+    "sourceVersion": "0a14e573",
     "license": "MIT",
-    "contentHash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
-    "lastHarvestedAt": "2026-12-28T03:06:30.661Z",
+    "contentHash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
+    "lastHarvestedAt": "2026-12-30T03:13:49.789Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "918498f2",
+    "sourceVersion": "93730e57",
     "license": "Apache-2.0",
-    "contentHash": "bf77a6037e15f5c2ed41895d6fedb52406d035bf9ccf684e21630b34c9315976",
-    "lastHarvestedAt": "2026-12-23T02:58:40.761Z",
+    "contentHash": "e72315fb95373f4c936913f35ef8a3b933bd9830bc972dfa323f66b5e6389e7b",
+    "lastHarvestedAt": "2026-12-30T03:13:54.359Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {

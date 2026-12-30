@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T03:01:49.432Z",
+  "last_updated": "2026-12-30T03:14:16.229Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42701,
+  "total_items": 42708,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113138,10 +113138,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "repository": "a2ui-project/a2ui",
-      "source_version": "1ff5fdaf",
-      "content_hash": "f084726548fc2975c6df040dbb72b40ace58bd6495ab617797383e96c5a9413f",
+      "source_version": "93730e57",
+      "content_hash": "3c0688de4f974792b1f9a926841b6580e7ce5c35d922adee365cdd1598c79e0f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T14:53:24.070Z"
+      "persisted_at": "2026-12-30T03:13:55.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui",
@@ -113150,10 +113150,10 @@
       "relative_path": "08_VERIFICATION/a2ui-project-a2ui-verification-protocol-empirical-defect-shield-for-a2ui-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for a2ui-project/a2ui",
       "repository": "a2ui-project/a2ui",
-      "source_version": "918498f2",
-      "content_hash": "118dce9be1853cad6d75d2529745507b146392434533f100345248d0bbc60c9c",
+      "source_version": "93730e57",
+      "content_hash": "ce8c317eb7243bb51beab6b6f267b0ae56db6e784afd2bbf64c11c518dbf017a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:58:42.808Z"
+      "persisted_at": "2026-12-30T03:13:55.534Z"
     },
     "candidate_directive-mcp-preserve-distinct-block-search-results-by-relationship-id-2414": {
       "item_id": "candidate_directive-mcp-preserve-distinct-block-search-results-by-relationship-id-2414",
@@ -113211,9 +113211,9 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "repository": "a2ui-project-a2ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "719bbdf8f928f932a3dc50616750d369fdbaba37c5a0c23955af796046482919",
+      "content_hash": "71261c6b1efa37aa55dbfd18583ba5fa859f0016848493bc6787b9c683a957ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T14:53:38.736Z"
+      "persisted_at": "2026-12-30T03:14:12.627Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui-learnings",
@@ -113223,9 +113223,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for a2ui-project-a2ui-learnings",
       "repository": "a2ui-project-a2ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d2c746965b59306fa4ea027a5a6dcb8f2ce0288f90cf8aeec661cd440f38baa",
+      "content_hash": "ca6d0a3afeb62ed7a7da6db5b369506cdd0d7d7c790d85caa2a49c28c2b8a1e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:58:57.522Z"
+      "persisted_at": "2026-12-30T03:14:13.052Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "item_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -240188,8 +240188,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "709b55b4",
-      "content_hash": "19edea1a8ab2544066e0d35b5f87ea8709135f9560fb05b0cdfc1bf3cfad2cd1",
+      "source_version": "cfacc75d",
+      "content_hash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241387,6 +241387,11 @@
           "number": 16535,
           "title": "Add ARC dataset for puzzle ea786f4a",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16544,
+          "title": "Add ARC dataset for puzzle aabf363d",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241394,7 +241399,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T02:00:14.188Z",
+      "verified_at": "2026-12-30T03:14:03.794Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241448,10 +241453,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "709b55b4",
-      "content_hash": "d39e8db36b3a3be43cb7b181ee51ef23f7f8d9b7c9cfd5a15e25b1694d723759",
+      "source_version": "cfacc75d",
+      "content_hash": "80308cf2ae36613dffcb3efb207ccbc69a9192ca886523df658953d07a3c793c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:00:16.115Z"
+      "persisted_at": "2026-12-30T03:14:05.842Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243192,9 +243197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "38d1e789fa2d95b6ad592526964790f4fab1e6661975eb89eff9fa6bc0d33ea2",
+      "content_hash": "045bce2cf713a0c6f22a8f4a2777a91cf221f2d436c8e6ad24d30b40040ecf30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:00:24.010Z"
+      "persisted_at": "2026-12-30T03:14:16.229Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243809,9 +243814,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f101b9710f112d00011a1a8578d3dc3c2e4eef05194401d4f26c6831c2ab69de",
+      "content_hash": "a7c7244de8235ba14be6c63302288a4527dc5bb6e2132ca4f77d1a18eae2ca40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:00:23.384Z"
+      "persisted_at": "2026-12-30T03:14:15.508Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -249124,8 +249129,8 @@
       "slug": "pola-rs-polars",
       "platform": "github",
       "source_url": "https://github.com/pola-rs/polars",
-      "source_version": "ec8d29d1",
-      "content_hash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
+      "source_version": "0a14e573",
+      "content_hash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
       "dossier_path": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "promoted_rules": [
@@ -249258,6 +249263,11 @@
           "number": 16223,
           "title": "Various fixes to parallel hashmap",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16542,
+          "title": "Raise in `collect_batches` if the engine panics instead of returning partial dat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249265,7 +249275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:06:30.111Z",
+      "verified_at": "2026-12-30T03:13:49.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249307,10 +249317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "repository": "pola-rs/polars",
-      "source_version": "ec8d29d1",
-      "content_hash": "f50e2674d2a57916812b9ee97bc74b11e4819e09de940069473d5cab3bb71a84",
+      "source_version": "0a14e573",
+      "content_hash": "d82f42a314e7ba19d6f66aab3f3db741941ddd7f479dcd21e2a914552879f1bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:06:31.658Z"
+      "persisted_at": "2026-12-30T03:13:50.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars",
@@ -249319,10 +249329,10 @@
       "relative_path": "08_VERIFICATION/pola-rs-polars-verification-protocol-empirical-defect-shield-for-pola-rs-polars.md",
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs/polars",
       "repository": "pola-rs/polars",
-      "source_version": "ec8d29d1",
-      "content_hash": "f51cfe9b5ccce9d0227f68d87b6fc3b0ad7cfd1078f1f22ac75742d147088827",
+      "source_version": "0a14e573",
+      "content_hash": "e622deac05b448586ff9b073edda94ef1433603eac5f2f11b07f4c75ca2c0e56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:06:32.195Z"
+      "persisted_at": "2026-12-30T03:13:51.080Z"
     },
     "learn-github-yugabyte-yugabyte-db": {
       "learning_id": "learn-github-yugabyte-yugabyte-db",
@@ -249592,9 +249602,9 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a01f595d4d3768e44fe202721febf019b387c3e0b96d9528aa6ec6601c9fe92",
+      "content_hash": "de88f66a7099f1e251a57e4aff5f40f8e9d41fde25fa3d45b39dd03ec7268c1b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:06:47.226Z"
+      "persisted_at": "2026-12-30T03:14:10.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings",
@@ -249604,9 +249614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs-polars-learnings",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "259022e265a8ba8f4eb0fea9d1f6de473e5ddf08f652161d23967819171d5f51",
+      "content_hash": "94ddb4e5852cd36e4edf4022425b4539ff279ff040a69b0b4842d3b6350058c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:06:47.671Z"
+      "persisted_at": "2026-12-30T03:14:10.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv",
@@ -293718,8 +293728,8 @@
       "slug": "a2ui-project-a2ui",
       "platform": "github",
       "source_url": "https://github.com/a2ui-project/a2ui",
-      "source_version": "918498f2",
-      "content_hash": "bf77a6037e15f5c2ed41895d6fedb52406d035bf9ccf684e21630b34c9315976",
+      "source_version": "93730e57",
+      "content_hash": "e72315fb95373f4c936913f35ef8a3b933bd9830bc972dfa323f66b5e6389e7b",
       "dossier_path": "07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
       "promoted_rules": [
@@ -293762,6 +293772,11 @@
           "number": 14997,
           "title": "spec,conformance): add URL security policy contract, basic catalog marks, and co",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16543,
+          "title": "pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293769,7 +293784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:58:40.214Z",
+      "verified_at": "2026-12-30T03:13:53.824Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364943,10 +364958,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c426e451",
-      "content_hash": "b0329952075a34d29213347e7ec8ef5d9f6e0fb03033afc490628ee698b66e57",
+      "source_version": "cfacc75d",
+      "content_hash": "d67b6e7a37daa7a570197ea8d8d86e4c8887eba1ad75a65bc1ea3a6b852b2111",
       "domain_letter": "F",
-      "persisted_at": "2026-12-27T05:20:58.520Z"
+      "persisted_at": "2026-12-30T03:14:05.018Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -378006,10 +378021,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "709b55b4",
-      "content_hash": "cded8790a97a7f262054ab0a2fc6d350eef173d2e282fc8d16603bd08a589ad1",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:00:15.824Z"
+      "source_version": "cfacc75d",
+      "content_hash": "8f19d1b92988b1751c35816bac21581125358adfcda82cb6b193259426cb6c76",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T03:14:05.502Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548600,9 +548615,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "754267c841d351f794fa0d1de4f590d064064128c4dda1ac0e33fdaa8dd377d6",
+      "content_hash": "f9dfad583ce47673ee21ea75c92e100c7abcde0f5176ead0d8ac7a3b2f2f91e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:00:23.721Z"
+      "persisted_at": "2026-12-30T03:14:15.879Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -602460,6 +602475,96 @@
       "content_hash": "3a0f680031b24a2a31deb962b7454eff9f97a97f5035e865078c21516b8e6375",
       "domain_letter": "F",
       "persisted_at": "2026-12-30T03:01:45.053Z"
+    },
+    "rule-16542": {
+      "learning_id": "rule-16542",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16542,
+      "title": "Raise in `collect_batches` if the engine panics instead of returning partial dat",
+      "source_url": "https://github.com/pola-rs/polars",
+      "source_version": "0a14e573",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:13:49.237Z"
+    },
+    "candidate_directive-raise-in-collect_batches-if-the-engine-panics-instead-of-returning-partial-dat": {
+      "item_id": "candidate_directive-raise-in-collect_batches-if-the-engine-panics-instead-of-returning-partial-dat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9P4L-raise-in-collect_batches-if-the-engine-panics-instead-of-returning-partial-dat.md",
+      "title": "Raise in `collect_batches` if the engine panics instead of returning partial dat",
+      "repository": "pola-rs-polars-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61f4dee9d24cd2b42ecd9f3fa23de733137d08b78cfa7091badea9a42b25e0d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T03:14:09.910Z"
+    },
+    "rule-16543": {
+      "learning_id": "rule-16543",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16543,
+      "title": "pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)",
+      "source_url": "https://github.com/a2ui-project/a2ui",
+      "source_version": "93730e57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:13:53.824Z"
+    },
+    "candidate_directive-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776": {
+      "item_id": "candidate_directive-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9DFD-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776.md",
+      "title": "pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)",
+      "repository": "a2ui-project/a2ui",
+      "source_version": "93730e57",
+      "content_hash": "d581e57479f3e98973f0807c800bdbabcc16e45f66f4391aef832ed91ba96d44",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T03:13:54.746Z"
+    },
+    "rule-16544": {
+      "learning_id": "rule-16544",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16544,
+      "title": "Add ARC dataset for puzzle aabf363d",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "cfacc75d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:14:03.794Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-aabf363d": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-aabf363d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9T3S-add-arc-dataset-for-puzzle-aabf363d.md",
+      "title": "Add ARC dataset for puzzle aabf363d",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea5110c7f7f851188e7247496036bbe3f2ace8431dd1830f04e7d8f888202834",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T03:14:15.065Z"
+    },
+    "candidate_directive-deps-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776": {
+      "item_id": "candidate_directive-deps-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QXD-deps-pin-es-toolkit-to-1-53-1-via-resolutions-cve-2026-144776.md",
+      "title": "deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)",
+      "repository": "a2ui-project-a2ui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f9370216510b404e4e505ca39f1f5cae400cada0c0d969c0051e0ff78a276f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T03:14:12.242Z"
     }
   },
   "ai-builder-brain": {

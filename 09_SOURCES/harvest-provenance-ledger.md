@@ -22761,3 +22761,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-14611ea3` | `project://oven-sh-bun` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | 2026-12-30T02:43:23.659Z |
 | `learn-github-nitrojs-nitro` | `https://github.com/unjs/nitro` | `f247103a` | Multi-dimensional audit evidence | 2026-12-30T03:01:28.321Z |
 | `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `7006ec0a` | Multi-dimensional audit evidence | 2026-12-30T03:01:31.133Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `0a14e573` | Multi-dimensional audit evidence | 2026-12-30T03:13:49.789Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `93730e57` | Multi-dimensional audit evidence | 2026-12-30T03:13:54.359Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cfacc75d` | Multi-dimensional audit evidence | 2026-12-30T03:14:04.232Z |

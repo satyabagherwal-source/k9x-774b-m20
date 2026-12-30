@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T14:53:38.002Z",
+  "timestamp": "2026-12-30T03:14:12.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-a2ui-project-a2ui-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [a2ui-project-a2ui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T14:53:38.002Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T03:14:12.066Z`  
 > **Learning ID**: `LEARN-EVO-a2ui-project-a2ui-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from a2ui-project-a2ui-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `1ff5fdaf`  
+> **Source Version**: `93730e57`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T14:53:20.753Z  
+> **Timestamp**: 2026-12-30T03:13:52.548Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:53:20.744Z  
+> **Harvest Timestamp**: 2026-12-30T03:13:52.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 19926 stars
+- **Stars / Engagement**: 20602 stars
 
 ---
 
@@ -2115,13 +2115,11 @@ def get_git_diff(workspace_root: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4903** (2026-12-18): **docs: decision diagram composed step**
-  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
+- **Issue #5036** (2026-12-29): **docs(release): update release documentation**
+  *Symptoms*: Remove not-relevant details.
 
-- **Issue #4902** (2026-12-18): **docs: move the decision models docs to gemini-decision-2**
-  *Symptoms*: Update decision model references from decision 1 to decision 2  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- a2ui-docs-site-preview --> ### 🧹 Docs Site Preview Removed  The preview for PR #4902 has been cleaned up because the pull request is closed.
+- **Issue #5035** (2026-12-29): **fix(core): visit rootId first in allowMissingRoot cycle detection across SDKs**
+  *Symptoms*: **Problem:** When `allowMissingRoot` is enabled (`RELAXED_VALIDATION`) and the component graph contains a cycle involving `root` (such as `root <-> child1` in `test_error_response_update_components_circular_reference`), all four core SDKs iterate component IDs in sorted order (`['child1', 'root']`), visit `child1` first, and report `'child1'` instead of `'root'`—diverging from strict-mode cycle diagnostics even though `root` is present.  ## Changes  Visit `rootId` first when present before walking remaining unvisited component IDs in sorted order (preserving existing behavior when `rootId` is absent), with unit tests in each SDK:  1. Dart: `dart/a2ui_core/lib/src/validation/component_graph.dart` and `dart/a2ui_core/test/component_graph_test.dart`. 2. Python: `python/a2ui_core/src/a2ui/core/state/validation_helpers.py` and `python/a2ui_core/tests/test_state.py`. 3. TypeScript: `typescript/core/web_core/src/state/surface-components-model.ts` and `typescript/core/web_core/src/state/surface-components-model.test.ts`. 4. Swift: `swift/core/Sources/A2UICore/Validation/GraphTopologyValidator.swift` and `swift/core/Tests/A2UICoreTests/ComponentGraphBatchCheckTests.swift`.  ## Verification  - Dart: `dart format --output=none --set-exit-if-changed`, `flutter analyze --fatal-infos`, `flutter test --test-randomize-ordering-seed=random` in `dart/a2ui_core` - Python: `uv run pyink --check python/a2ui_core`, `uv run mypy python/a2ui_core`, `uv run --package a2ui-core pytest python/a2ui_core
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2138,1797 +2136,1192 @@ def get_git_diff(workspace_root: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `38458be6` (2026-12-17)
-**Commit Message**: feat(spec,conformance): add URL security policy contract, basic catalog marks, and conformance suite (#4102)
-
-## Summary
-
-**Problem:** Each SDK checks only the scheme of agent-supplied URLs, so
-a prompt-injected agent can put data-model values into a URL on any host
-and the renderer sends them there (#4045).
-
-Adds the shared, language-agnostic contract for the URL security policy
-proposed in #4045: the proposal document, direct `x-a2ui-url-context`
-annotations on the published basic catalogs (`v1`, `v0_9`, `v0_9_1`) and
-built-in SDK catalog models, and the shared conformance suite
-(`F-CORE-47`) that every core SDK will run once its stacked PR lands.
-This PR does not implement the policy in any SDK.
-
-## Changes
-
-1. **`specification/proposals/url_security_policy.md`** defines:
-- the three URL contexts (`media`, `navigation`, `embed`) plus the
-`none` opt-out and deterministic tie-breaking (`embed` > `navigation` >
-`media` > `none`)
-- the `x-a2ui-url-context` catalog annotation with a closed allow-list
-of supported schema placements (`properties`, `items`,
-`additionalProperties`, `allOf`/`oneOf`/`anyOf`, local `#/$defs/`, and
-`theme` properties), the declared types a mark may sit on, a
-
-**File**: `.agents/skills/a2ui-generate-pydantic-models/SKILL.md` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@ When executed for a target version `<version>` (e.g. `v1.0` -> `v1_0`), the scri
-    - For versions with a common types schema (v0.9+), the models carry everything `Catalog.validation_schema` and `Catalog.to_json()` need to rebuild the specification's `catalog.json` shape from them:
-      - A component's `allOf` references to common types defs (for example `Checkable`) become base classes, and catalog defs (`CatalogComponentCommon`) become base models. A component with more than one base sets `extra="forbid"`, because Pydantic would otherwise inherit an open base's config. A component description becomes the class docstring and fails generation if it cannot be one.
-      - A function's description becomes the `FunctionApi.description` attribute. Keywords on the `args` object that fields cannot produce (`unevaluatedProperties`, `additionalProperties`, required-alternative `anyOf`) are declared with `SchemaKeywords` as the model's `json_schema_extra`, and an unknown keyword fails generation.
--     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format` and `default` are published through `json_schema_extra`. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
-+     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format`, `default`, and `x-a2ui-url-context` are published through `json_schema_extra`. Below the property level (a leaf `$defs` entry, `items`, `additionalProperties`, a union member, or the single member of a one-item `allOf`), `format` and `x-a2ui-url-context` are published through an `Annotated[..., SchemaKeywords(...)]` type instead. A keyword on the single member of a one-item `allOf` is written on the property itself rather than inside `allOf[0]`; the same URL context applies either way. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
-    - The conformance cases `test_v08_basic_catalog_to_json`, `test_v09_basic_catalog_to_json` and `test_v10_basic_catalog_to_json`, and `python/a2ui_core/tests/test_basic_catalog_documents.py`, compare `BasicCatalog().to_json()` with the published files, so any drift fails the tests.
- 
- 3. **`python/a2ui_core/src/a2ui/core/schema/__init__.py`**:
-```
-
-**File**: `.agents/skills/a2ui-generate-pydantic-models/scripts/catalog_generators.py` (modified, +21/-14)
-```diff
-@@ -154,7 +154,9 @@ def generate_basic_catalog_components(
-     for def_name in sorted_leaf_defs:
-         def_spec = custom_leaf_defs[def_name]
-         py_sym = codegen.local_def_symbols[def_name]
--        base_py_type = codegen.map_json_type_to_python(def_name, def_spec)
-+        base_py_type = codegen.with_published_keywords(
-+            codegen.map_json_type_to_python(def_name, def_spec), def_spec
-+        )
-         field_kwargs: list[str] = []
-         if "description" in def_spec:
-             field_kwargs.append(
-@@ -543,15 +545,7 @@ def generate_basic_catalog_styles(
-     codegen = PydanticCodegen(version)
-     codegen.schema_defaults = spec_fidelity
-     codegen.spec_fidelity = spec_fidelity
--    style_blocks = [
--        (
--            f"{FILE_HEADER}\n"
--            "from typing import Any\n"
--            "from pydantic import BaseModel, Field, ConfigDict\n"
--            "from ...schema.common_types import StrictBaseModel"
--        ),
--    ]
--
-+    body_blocks: list[str] = []
-     if styles_spec and isinstance(styles_spec, dict):
-         # v0.8 styles: map of style name to schema definition (e.g. font, primaryColor)
-         styles_props_schema = {
-@@ -563,16 +557,29 @@ def generate_basic_catalog_styles(
-                 else ""
-             ),
-         }
--        style_blocks.append(
-+        body_blocks.append(
-             codegen.compile_object_def(
-                 "Styles", styles_props_schema, base_class="BaseModel"
-             )
-         )
--        style_blocks.append("Theme = Styles")
-+        body_blocks.append("Theme = Styles")
-     elif style_theme_def is not None:
--        style_blocks.append(codegen.compile_object_def("Theme", defs[style_theme_def]))
-+        body_blocks.append(codegen.compile_object_def("Theme", defs[style_theme_def]))
-+
-+    body_text = "\n\n\n".join(b.strip() for b in body_blocks if b.strip())
-+    typing_imports = ["Any"]
-+    if "Annotated[" in body_text:
-+        typing_imports.insert(0, "Annotated")
-+    header_lines = [
-+        FILE_HEADER,
-+        f"from typing import {', '.join(typing_imports)}",
-+        "from pydantic import BaseModel, Field, ConfigDict",
-+        "from ...schema.common_types import StrictBaseModel",
-+    ]
-+    if codegen.used_helpers:
-+        header_lines.append(_helpers_import(codegen.used_helpers).strip())
- 
--    return "\n\n\n".join(b.strip() for b in style_blocks if b.strip()) + "\n"
-+    return "\n".join(header_lines) + "\n\n\n" + body_text + "\n"
- 
- 
- def _common_types_uris(node: Any) -> set[str]:
-```
-
-**File**: `.agents/skills/a2ui-generate-pydantic-models/scripts/engine.py` (modified, +48/-20)
-```diff
-@@ -45,11 +45,12 @@
-     "properties",
-     "required",
-     "type",
-+    "x-a2ui-url-context",
- })
- 
- # Keywords that only annotate a schema, which may sit next to a keyword that
- # determines the whole type (`$ref`, `const`, a union or a one-item `allOf`).
--_ANNOTATION_KEYWORDS = frozenset({"description", "default"})
-+_ANNOTATION_KEYWORDS = frozenset({"description", "default", "x-a2ui-url-context"})
- 
- # Keywords that only apply to a schema with an explicit `type`.
- _TYPED_KEYWORDS = frozenset({"properties", "required", "items", "additionalProperties"})
-@@ -72,7 +73,7 @@
- }
- 
- # Annotation keywords of a property that spec-faithful models only publish.
--_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format",)
-+_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format", "x-a2ui-url-context")
- 
- 
- def json_type_name(value: Any) -> str:
-@@ -220,6 +221,7 @@ def _check_strict_shape(self, prop_name: str, prop: dict[str, Any]) -> None:
-         keys = set(prop)
-         if (
-             keys - _STRICT_TYPE_KEYWORDS
-+            or (not self.spec_fidelity and "x-a2ui-url-context" in prop)
-             or ("oneOf" in prop and "anyOf" in prop)
-             or len(prop.get("allOf", [])) > 1
-             or isinstance(prop.get("type"), list)
-@@ -244,6 +246,25 @@ def _check_strict_shape(self, prop_name: str, prop: dict[str, Any]) -> None:
-         if "allOf" in prop and keys - {"allOf"} - _ANNOTATION_KEYWORDS:
-             raise self._unsupported(prop_name, prop)
- 
-+    def with_published_keywords(self, mapped: str, node: Any) -> str:
-+        """Wraps a mapped type in `Annotated[..., SchemaKeywords(...)]` when
-+        spec fidelity is enabled and `node` carries published keywords.
-+
-+        The keywords are published on the schema of the wrapped type. For the
-+        single member of a one-item `allOf`, that is the property itself: the
-+        generated model writes `{"x-a2ui-url-context": ...}` on the property
-+        rather than inside `allOf[0]`. The same context applies either way.
-+        """
-+        published = (
-+            {k: node[k] for k in _PUBLISHED_KEYWORDS if k in node}
-+            if self.spec_fidelity and isinstance(node, dict)
-+            else {}
-+        )
-+        if not published:
-+            return mapped
-+        self.used_helpers.add("SchemaKeywords")
-+        return f"Annotated[{mapped}, SchemaKeywords({python_literal(published)})]"
-+
-     def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
-         """Maps JSON Schema property type to Python typing string.
- 
-@@ -308,20 +329,9 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
-             if union_items is not None:
-                 mapped_items = []
-                 for item in union_items:
--                    mapped = self.map_json_type_to_python(prop_name, item)
--                    published = (
--                        {k: item[k] for k in _PUBLISHED_KEYWORDS if k in item}
--                        if self.spec_fidelity and isinstance(item, dict)
--                        else {}
-+                    mapped = self.with_published_keywords(
-+                        self.map_json_type_to_python(prop_name, item), item
-                     )
--                    if published:
--                        # A member has no field to carry the keyword, so the
--                        # member's type does.
--                        self.used_helpers.add("SchemaKeywords")
--                        mapped = (
--                            f"Annotated[{mapped},"
--                            f" SchemaKeywords({python_literal(published)})]"
--                        )
-                     if mapped not in mapped_items:
-                         mapped_items.append(mapped)
-                 if len(mapped_items) == 1:
-@@ -333,7 +343,10 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
-             if self.strict and not allOf_items:
-                 raise self._unsupported(prop_name, prop)
-             if allOf_items:
--                first = self.map_json_type_to_python(prop_name, allOf_items[0])
-+                first = self.with_published_keywords(
-+                    self.map_json_type_to_python(prop_name, allOf_items[0]),
-+                    allOf_items[0],
-+                )
-                 if (self.spec_fidelity or self.preserve_allof) and len(allOf_items) > 1:
-                     extra = allOf_items[1:]
-                     if "$ref" in json.dumps(extra):
-@@ -362,10 +375,15 @@ def map_json_type_to_python(self, prop_name: str, prop: dict[str, Any]) -> str:
-             items = prop.get("items", {})
-             if isinstance(items, list):
-                 item_types = [
--                    self.map_json_type_to_python(prop_name, it) for it in items
-+                    self.with_published_keywords(
-+                        self.map_json_type_to_python(prop_name, it), it
-+                    )
-+                    for it in items
-                 ]
-                 
-```
-
-**File**: `catalogs/basic/v0_9/basic_catalog_implementation_guide.md` (modified, +9/-9)
-```diff
-@@ -55,13 +55,13 @@ An audio player.
- ### Media URLs (`Image`, `Video`, `AudioPlayer`)
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
-+`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
- 
--1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
--2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
--3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
--4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
--5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
-+1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
-+2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
-+3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
-+4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
-+5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
- 
- ### Row
- 
-@@ -280,10 +280,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
- **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
-+To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
- 
--1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
--2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A2uiExpressionError`) and abort the act
-```
-
-**File**: `catalogs/basic/v0_9/catalog.json` (modified, +8/-4)
-```diff
-@@ -53,7 +53,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the image to display."
-+              "description": "The URL of the image to display.",
-+              "x-a2ui-url-context": "media"
-             },
-             "description": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
-@@ -197,7 +198,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the video to display."
-+              "description": "The URL of the video to display.",
-+              "x-a2ui-url-context": "media"
-             }
-           },
-           "required": ["component", "url"]
-@@ -222,7 +224,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the audio to be played."
-+              "description": "The URL of the audio to be played.",
-+              "x-a2ui-url-context": "media"
-             },
-             "description": {
-               "description": "A description of the audio, such as a title or summary.",
-@@ -1268,7 +1271,8 @@
-         "iconUrl": {
-           "type": "string",
-           "format": "uri",
--          "description": "A URL for an image that identifies the agent or tool associated with the surface."
-+          "description": "A URL for an image that identifies the agent or tool associated with the surface.",
-+          "x-a2ui-url-context": "media"
-         },
-         "agentDisplayName": {
-           "type": "string",
-```
-
-**File**: `catalogs/basic/v0_9_1/basic_catalog_implementation_guide.md` (modified, +9/-9)
-```diff
-@@ -55,13 +55,13 @@ An audio player.
- ### Media URLs (`Image`, `Video`, `AudioPlayer`)
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
-+`Image.url`, `Video.url` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
- 
--1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
--2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
--3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
--4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
--5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
-+1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
-+2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
-+3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
-+4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
-+5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
- 
- ### Row
- 
-@@ -280,10 +280,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
- **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
-+To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
- 
--1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
--2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A2uiExpressionError`) and abort the act
-```
-
-**File**: `catalogs/basic/v0_9_1/catalog.json` (modified, +8/-4)
-```diff
-@@ -53,7 +53,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the image to display."
-+              "description": "The URL of the image to display.",
-+              "x-a2ui-url-context": "media"
-             },
-             "description": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
-@@ -197,7 +198,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the video to display."
-+              "description": "The URL of the video to display.",
-+              "x-a2ui-url-context": "media"
-             }
-           },
-           "required": ["component", "url"]
-@@ -222,7 +224,8 @@
-             },
-             "url": {
-               "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
--              "description": "The URL of the audio to be played."
-+              "description": "The URL of the audio to be played.",
-+              "x-a2ui-url-context": "media"
-             },
-             "description": {
-               "description": "A description of the audio, such as a title or summary.",
-@@ -1268,7 +1271,8 @@
-         "iconUrl": {
-           "type": "string",
-           "format": "uri",
--          "description": "A URL for an image that identifies the agent or tool associated with the surface."
-+          "description": "A URL for an image that identifies the agent or tool associated with the surface.",
-+          "x-a2ui-url-context": "media"
-         },
-         "agentDisplayName": {
-           "type": "string",
-```
-
-**File**: `catalogs/basic/v1/basic_catalog_implementation_guide.md` (modified, +9/-9)
-```diff
-@@ -66,13 +66,13 @@ An audio player.
- ### Media URLs (`Image`, `Video`, `AudioPlayer`)
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--`Image.url`, `Video.url`, `Video.posterUrl` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform:
-+`Image.url`, `Video.url`, `Video.posterUrl` and `AudioPlayer.url` come from the agent. To keep them from running script (`javascript:` in a web renderer) or reading local and app-private resources (`file:`, `content:`, `blob:`, `ftp:`), every renderer validates them the same way, so a surface loads the same media on every platform. These rules summarize the `media` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source: it defines the full baseline, including host and port checks, and the host allowlists an app can add on top. _(Note: these rules describe target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045.)_
- 
--1. **Trim First:** Remove leading and trailing whitespace and control characters before validating. An empty result is rejected.
--2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Reject any other scheme by rendering nothing (or the platform's empty placeholder) for that media, rather than raising an error.
--3. **Require `scheme://` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`). Reject forms such as `https:host`, which browsers resolve against the page.
--4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), counting `\` as `/`, because it points at another host. Check the scheme and the leading slashes after dropping tab, newline and carriage-return characters, as browser URL parsers do, so `ht\ttps://host` and `/\t/host` are rejected too.
--5. **Validate Cheaply:** Validation can run on every render, and a `data:` URL can be megabytes long, so inspect only the scheme prefix and the first characters instead of copying the whole string.
-+1. **Block, Never Clean Up:** Reject an empty URL and any URL that contains whitespace, a control or format character, or a backslash anywhere, including at the start or end. Do not trim or strip these characters before validating: URL parsers drop them, so `ht\ttps://host` and `/\evil.example` would otherwise reach another scheme or host.
-+2. **Enforce Scheme Allowlist:** Accept only `http:`, `https:` and `data:` URLs, and relative paths. Accept a `data:` URL only when its media type is `image/*`, `audio/*` or `video/*`. Reject `image/svg+xml`, which can carry script, and every other media type unless the host app opts in to it through the policy's `allowedMediaDataTypes`.
-+3. **Require `scheme://host` for HTTP:** Accept an `http:` or `https:` URL only when it is written with `//` and a non-empty host (`https://host/...`) and has no userinfo. Reject forms such as `https:host`, which browsers resolve against the page, and `https://good.example@evil.example`.
-+4. **Keep Relative Paths on the Same Host:** Reject a relative path that starts with two slashes (`//host`), because it points at another host.
-+5. **Show the Empty State When Blocked:** A blocked URL resolves to no value. Render nothing (or the platform's empty placeholder) for that media without making a request, rather than raising an error, and report it locally as a `URL_BLOCKED` warning that carries only the redacted URL.
- 
- ### Row
- 
-@@ -309,10 +309,10 @@ Because `formatString` contains dynamic expressions embedded _within_ a string l
- **Logic:** Open `args.url` using the native platform's URL handler (e.g., opening in the system browser or deep-linking to an app). This function returns `void` and is executed as a side-effect.
- 
- **Security Constraints & Implementation Requirements (Mandatory):**
--To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other non-HTTP schemes:
-+To prevent DOM-Based Cross-Site Scripting (XSS) via `javascript:`, `data:`, or other unsafe schemes, `openUrl` checks its URL in the `navigation` context of the [URL security policy](../../../specification/proposals/url_security_policy.md), which is the normative source for these rules _(target behavior under the linked draft proposal while cross-SDK enforcement rolls out under #4045)_:
- 
--1. **Resolve Relative URLs:** Before validation, resolve relative paths against the current environment context (e.g., `window.location.href` in browsers) using standard URL parsing.
--2. **Enforce Scheme Allowlist:** Strictly validate that the resolved URL protocol/scheme is either `https:` or `http:`. Throw an execution or runtime error (such as `A
-```
-
----
-
-### Incident Patch 2: `9e5c539a` (2026-12-18)
-**Commit Message**: fix(core): align Dart, Python, and Swift expanded-node cap handling (#4885)
-
-### Why
-A post-review congruence audit across all four core SDKs surfaced
-edge-case bugs and behavioral drift in the expanded-node cap
-implementations that landed in
-[#4879](https://github.com/a2ui-project/a2ui/pull/4879) (Dart),
-[#4880](https://github.com/a2ui-project/a2ui/pull/4880) (Python), and
-[#4881](https://github.com/a2ui-project/a2ui/pull/4881) (Swift):
-- Recursive expanded-node counting in Dart and Swift could overflow the
-call stack on deep leaf-first chains under `allowMissingRoot: true` (and
-hit O(N^2) work in Swift when a small cycle suppressed memoization).
-- Dart `ComponentGraphBound` multiplied and summed expanded sizes
-without 64-bit signed integer overflow guards.
-- Dart and Swift lacked `truncatedParents` recovery, leaving omitted
-siblings (`rows + footer` shrink) and moved children (`A -> B` at cap)
-permanently missing and leaving `nodeLimitReported` stuck `true` when
-recovering to exactly `maxNodes`.
-- Python's lazy stale-edge retirement could emit a spurious
-`MAX_NODES_EXCEEDED` error when replacing stale children with a new
-container whose final subtree fit within `max_nodes`, and i
-
-**File**: `dart/a2ui_core/lib/src/core/component_graph_bound.dart` (modified, +57/-7)
-```diff
-@@ -19,6 +19,11 @@ import 'package:meta/meta.dart';
- import '../validation/component_graph.dart';
- import '../validation/component_refs.dart';
- 
-+/// Largest exact integer representable on both Dart VM (64-bit) and web
-+/// (IEEE-754 double). Exceeding this marks the bound as overflowed so
-+/// [ComponentGraphBound.admits] falls back to the full graph check.
-+const int _maxSafeExpandedSize = 9007199254740991;
-+
- /// What a check found about a surface's component graph, which had no
- /// self-reference and no cycle: the references each component holds, and an
- /// upper bound on the longest chain of references below each.
-@@ -65,7 +70,11 @@ class ComponentGraphBound {
-           final String child = children[childIndex];
-           childIndex++;
-           if (!graph.containsKey(child)) {
--            expandedSize += 1;
-+            if (expandedSize >= _maxSafeExpandedSize) {
-+              bound._expandedSizeOverflowed = true;
-+            } else {
-+              expandedSize += 1;
-+            }
-             continue;
-           }
-           final int? below = bound._heights[child];
-@@ -81,7 +90,13 @@ class ComponentGraphBound {
-             break;
-           }
-           if (below >= height) height = below + 1;
--          expandedSize += bound._expandedSizes[child] ?? 1;
-+          final int childSize = bound._expandedSizes[child] ?? 1;
-+          if (childSize > _maxSafeExpandedSize - expandedSize) {
-+            bound._expandedSizeOverflowed = true;
-+            expandedSize = _maxSafeExpandedSize;
-+          } else {
-+            expandedSize += childSize;
-+          }
-         }
-         if (!ready) continue;
-         bound._heights[frame.id] = height;
-@@ -118,6 +133,10 @@ class ComponentGraphBound {
-   /// At least the largest of [_expandedSizes].
-   int _maxExpandedSize = 0;
- 
-+  /// True when an expanded size exceeded [_maxSafeExpandedSize] during
-+  /// construction, forcing [admits] to fall back to the full graph check.
-+  bool _expandedSizeOverflowed = false;
-+
-   /// The reference fields each type's references were read through.
-   final Map<String, ComponentRefFields?> _fields = {};
- 
-@@ -205,6 +224,21 @@ class ComponentGraphBound {
-     return _admitsExpandedSizes(batch, holds, maxExpandedNodes);
-   }
- 
-+  bool _addPendingDelta(
-+    Map<String, int> pendingDelta,
-+    String parent,
-+    int delta,
-+    int mult,
-+    int maxExpandedNodes,
-+  ) {
-+    if (delta > maxExpandedNodes ~/ mult) return false;
-+    final int contribution = delta * mult;
-+    final int existing = pendingDelta[parent] ?? 0;
-+    if (contribution > maxExpandedNodes - existing) return false;
-+    pendingDelta[parent] = existing + contribution;
-+    return true;
-+  }
-+
-   /// Updates expanded subtree size upper bounds for [batch] and propagates only
-   /// positive deltas upward in ascending height order (O(1) per ancestor edge,
-   /// avoiding O(degree) sibling re-summation when streaming children one by
-@@ -215,7 +249,9 @@ class ComponentGraphBound {
-     int maxExpandedNodes,
-   ) {
-     if (maxExpandedNodes < 1) return false;
--    if (_maxExpandedSize > maxExpandedNodes) return false;
-+    if (_expandedSizeOverflowed || _maxExpandedSize > maxExpandedNodes) {
-+      return false;
-+    }
- 
-     final List<String> batchOrdered = batch.keys.toList()
-       ..sort((a, b) => (_heights[a] ?? 0).compareTo(_heights[b] ?? 0));
-@@ -229,7 +265,6 @@ class ComponentGraphBound {
-         if (childSize > maxExpandedNodes - size) return false;
-         size += childSize;
-       }
--      if (size > maxExpandedNodes) return false;
-       _expandedSizes[id] = size;
-       if (size > _maxExpandedSize) _maxExpandedSize = size;
- 
-@@ -239,8 +274,15 @@ class ComponentGraphBound {
-         if (parents != null) {
-           for (final MapEntry(key: String parent, value: int mult)
-               in parents.entries) {
--            if (!batch.containsKey(parent)) {
--              pendingDelta[parent] = (pendingDelta[parent] ?? 0) + delta * mult;
-+            if (!batch.containsKey(parent) &&
-+                !_addPendingDelta(
-+                  pendingDelta,
-+                  parent,
-+                  delta,
-+                  mult,
-+                  maxExpandedNodes,
-+                )) {
-+              return false;
-             }
-           }
-         }
-@@ -273,7 +315,15 @@ class ComponentGraphBound {
-       if (parents != null) {
-         for (final MapEntry(key: String parent, value: int mult)
-             in parents.entries) {
--          pendingDelta[parent] = (pendingDelta[parent] ?? 0) + delta * mult;
-+          if (!_addPendingDelta(
-+            pendingDelta,
-+            parent,
-+            delta,
-+            mult,
-+            maxExpandedNodes,
-+          )) {
-+            return false;
-+          }
-         }
-       }
-     }
-```
-
-**File**: `dart/a2ui_core/lib/src/resolution/node_resolver.dart` (modified, +230/-81)
-```diff
-@@ -135,12 +135,17 @@ class NodeResolver<T extends ComponentApi> {
-   /// Parents holding a placeholder for a component id, awaiting its arrival.
-   final Map<String, Set<MutableComponentNode<T>>> _pendingParents = {};
- 
-+  /// Parents that omitted at least one child due to [_maxNodes], in insertion
-+  /// order for deterministic partial-capacity recovery.
-+  final Set<MutableComponentNode<T>> _truncatedParents = {};
-+
-   late final Subscription _onCreatedSub;
-   late final Subscription _onDeletedSub;
-   _NodeRecord<T>? _rootRecord;
-   bool _disposed = false;
-   bool _disposeRequested = false;
-   bool _nodeLimitReported = false;
-+  bool _recoveringTruncated = false;
-   int _materializeDepth = 0;
-   int _updateDepth = 0;
-   final Map<_DiagnosticScope, Set<String>> _dispatchedErrors = {};
-@@ -255,11 +260,71 @@ class NodeResolver<T extends ComponentApi> {
-     );
-   }
- 
--  void _maybeResetNodeLimit() {
--    if (_materializeDepth == 0 &&
--        _nodeLimitReported &&
--        _records.length < _maxNodes) {
-+  void _finishMaterialize() {
-+    if (_materializeDepth != 0 ||
-+        _recoveringTruncated ||
-+        _disposed ||
-+        _disposeRequested) {
-+      return;
-+    }
-+    _recoverTruncatedParents();
-+    _syncNodeLimitState();
-+  }
-+
-+  void _recoverTruncatedParents() {
-+    if (_truncatedParents.isEmpty || _recoveringTruncated || _disposed) {
-+      return;
-+    }
-+    _recoveringTruncated = true;
-+    try {
-+      while (_truncatedParents.isNotEmpty &&
-+          _records.length < _maxNodes &&
-+          !_disposed &&
-+          !_disposeRequested) {
-+        final int prevCount = _records.length;
-+        final List<MutableComponentNode<T>> candidates = List.of(
-+          _truncatedParents,
-+        );
-+        var progressed = false;
-+        for (final parent in candidates) {
-+          if (_disposed || _disposeRequested) break;
-+          final _NodeRecord<T>? record = _records[parent];
-+          if (record == null || parent.disposed) {
-+            _truncatedParents.remove(parent);
-+            progressed = true;
-+            continue;
-+          }
-+          if (_records.length >= _maxNodes) break;
-+          final int beforeParent = _records.length;
-+          _materialize(record);
-+          if (!_truncatedParents.contains(parent) ||
-+              _records.length != beforeParent) {
-+            progressed = true;
-+          }
-+        }
-+        if (!progressed && _records.length == prevCount) {
-+          break;
-+        }
-+      }
-+    } finally {
-+      _recoveringTruncated = false;
-+    }
-+  }
-+
-+  void _syncNodeLimitState() {
-+    if (_materializeDepth != 0 ||
-+        _recoveringTruncated ||
-+        _disposed ||
-+        _disposeRequested) {
-+      return;
-+    }
-+    _truncatedParents.removeWhere(
-+      (node) => node.disposed || !_records.containsKey(node),
-+    );
-+    if (_truncatedParents.isEmpty) {
-       _nodeLimitReported = false;
-+    } else if (!_nodeLimitReported) {
-+      _reportNodeLimitExceeded();
-     }
-   }
- 
-@@ -304,6 +369,7 @@ class NodeResolver<T extends ComponentApi> {
-         _disposeNode(node);
-       }
-       _pendingParents.clear();
-+      _truncatedParents.clear();
-       _retiringNodes.clear();
-       _dispatchedErrors.clear();
-       _warnedReferencePaths.clear();
-@@ -338,21 +404,26 @@ class NodeResolver<T extends ComponentApi> {
-     if (_surface.componentsModel.get(component.id) == null) {
-       return;
-     }
--    if (component.id == _surface.rootId) {
--      _buildRoot();
--    }
--    final Set<MutableComponentNode<T>>? waiting = _pendingParents.remove(
--      component.id,
--    );
--    if (waiting != null) {
--      for (final MutableComponentNode<T> parent in waiting) {
--        final _NodeRecord<T>? record = _records[parent];
--        if (record != null && !parent.disposed) {
--          _materialize(record);
-+    _materializeDepth++;
-+    try {
-+      if (component.id == _surface.rootId) {
-+        _buildRoot();
-+      }
-+      final Set<MutableComponentNode<T>>? waiting = _pendingParents.remove(
-+        component.id,
-+      );
-+      if (waiting != null) {
-+        for (final MutableComponentNode<T> parent in waiting) {
-+          final _NodeRecord<T>? record = _records[parent];
-+          if (record != null && !parent.disposed) {
-+            _materialize(record);
-+          }
-         }
-       }
-+    } finally {
-+      _materializeDepth--;
-+      _finishMaterialize();
-     }
--    _maybeResetNodeLimit();
-   }
- 
-   void _onComponentDeleted(String id) {
-@@ -377,28 +448,33 @@ class NodeResolver<T extends ComponentApi> {
-         rootDeleted = true;
-       }
-     }
--    if (rootDeleted && _rootRecord != null) {
--      // An earlier deletion listener may already have replaced the model.
--      final ComponentModel? model = _surface.componentsModel.get(id);
--      if (model == null || !identical(_rootRecord!.componentModel, model)) {
--        final MutableComponentNode<T> oldRoot = _rootRecord!.node;
--        _rootRecord = null;
--        _rootNode.va
-```
-
-**File**: `dart/a2ui_core/lib/src/validation/component_graph.dart` (modified, +74/-33)
-```diff
-@@ -457,6 +457,15 @@ void checkComponentGraph(
-   ValidationConfig config, {
-   String defaultRootId = 'root',
- }) {
-+  final int expandedLimit =
-+      config.maxExpandedNodes ?? maxExpandedComponentNodes;
-+  if (expandedLimit < 1) {
-+    throw RangeError.value(
-+      expandedLimit,
-+      'maxExpandedNodes',
-+      'must be a positive integer',
-+    );
-+  }
-   if (ids.isEmpty) return;
-   final String rootId = config.rootId ?? defaultRootId;
- 
-@@ -503,52 +512,84 @@ void checkComponentGraph(
-     referencesOf,
-     rootId: rootId,
-     allowMissingRoot: config.allowMissingRoot,
--    maxExpandedNodes: config.maxExpandedNodes,
-+    maxExpandedNodes: expandedLimit,
-   );
- }
- 
--/// Computes memoized bottom-up expanded subtree node counts in O(V + E) and
--/// throws [A2uiRecursionError] as soon as the expanded count exceeds
--/// [maxExpandedNodes] (which defaults to [maxExpandedComponentNodes]).
-+/// Computes memoized bottom-up expanded subtree node counts iteratively in
-+/// O(V + E) and throws [A2uiRecursionError] as soon as the expanded count
-+/// exceeds [maxExpandedNodes].
- void _checkExpandedNodeLimit(
-   Set<String> ids,
-   Iterable<ComponentReference> Function(String id) referencesOf, {
-   required String rootId,
-   required bool allowMissingRoot,
--  int? maxExpandedNodes,
-+  required int maxExpandedNodes,
- }) {
--  final int limit = maxExpandedNodes ?? maxExpandedComponentNodes;
--  if (limit < 1) {
--    throw RangeError.value(
--      limit,
--      'maxExpandedNodes',
--      'must be a positive integer',
--    );
--  }
--
-+  final limit = maxExpandedNodes;
-   final memo = <String, int>{};
- 
--  int countSubtree(String nodeId) {
--    final int? cached = memo[nodeId];
--    if (cached != null) return cached;
--    var total = 1;
--    if (total > limit) {
--      throw A2uiRecursionError(
--        'Expanded component tree limit exceeded: node count > $limit',
--      );
--    }
--    for (final ComponentReference reference in referencesOf(nodeId)) {
--      final String childId = reference.id;
--      final int childCount = ids.contains(childId) ? countSubtree(childId) : 1;
--      if (childCount > limit - total) {
--        throw A2uiRecursionError(
--          'Expanded component tree limit exceeded: node count > $limit',
--        );
-+  void countSubtree(String startId) {
-+    if (memo.containsKey(startId)) return;
-+    final stack =
-+        <({String id, List<ComponentReference> refs, int index, int total})>[
-+          (
-+            id: startId,
-+            refs: referencesOf(startId).toList(),
-+            index: 0,
-+            total: 1,
-+          ),
-+        ];
-+    while (stack.isNotEmpty) {
-+      final ({String id, List<ComponentReference> refs, int index, int total})
-+      frame = stack.last;
-+      final List<ComponentReference> refs = frame.refs;
-+      int index = frame.index;
-+      int total = frame.total;
-+      var pushed = false;
-+      while (index < refs.length) {
-+        final String childId = refs[index].id;
-+        index++;
-+        final int childCount;
-+        if (ids.contains(childId)) {
-+          final int? cached = memo[childId];
-+          if (cached == null) {
-+            if (stack.length >= limit) {
-+              throw A2uiRecursionError(
-+                'Expanded component tree limit exceeded: node count > $limit',
-+              );
-+            }
-+            stack[stack.length - 1] = (
-+              id: frame.id,
-+              refs: refs,
-+              index: index - 1,
-+              total: total,
-+            );
-+            stack.add((
-+              id: childId,
-+              refs: referencesOf(childId).toList(),
-+              index: 0,
-+              total: 1,
-+            ));
-+            pushed = true;
-+            break;
-+          }
-+          childCount = cached;
-+        } else {
-+          childCount = 1;
-+        }
-+        if (childCount > limit - total) {
-+          throw A2uiRecursionError(
-+            'Expanded component tree limit exceeded: node count > $limit',
-+          );
-+        }
-+        total += childCount;
-+      }
-+      if (!pushed) {
-+        memo[frame.id] = total;
-+        stack.removeLast();
-       }
--      total += childCount;
-     }
--    memo[nodeId] = total;
--    return total;
-   }
- 
-   if (allowMissingRoot) {
-```
-
-**File**: `dart/a2ui_core/test/component_graph_bound_test.dart` (modified, +112/-0)
-```diff
-@@ -305,6 +305,118 @@ void main() {
-       ),
-     );
-   });
-+
-+  test('rejects a top-down streamed DAG bomb via ancestor delta '
-+      'propagation', () {
-+    const deferredConfig = ValidationConfig(
-+      allowOrphanComponents: true,
-+      allowDanglingReferences: true,
-+      allowMissingRoot: true,
-+      maxDepth: 12,
-+      maxExpandedNodes: 50,
-+    );
-+    final model = SurfaceComponentsModel(catalog: TestCatalog());
-+
-+    void streamBatch(List<Map<String, Object?>> batch) {
-+      model.checkComponentsUpdate(batch, deferredConfig, model.refFields);
-+      apply(model, batch);
-+    }
-+
-+    // Stream parents before children so pendingDelta and _parentMultiplicity
-+    // propagate upward when L1 arrives.
-+    streamBatch([
-+      column('L3', ['L2', 'L2', 'L2', 'L2']),
-+    ]);
-+    streamBatch([
-+      column('L2', ['L1', 'L1', 'L1', 'L1']),
-+    ]);
-+    // L3 is now 1 + 4 * (1 + 4) = 21 <= 50. Adding L1 -> [leaf x 4] expands
-+    // L1 from 1 to 5 (delta +4), L2 by +16 to 21, and L3 by +64 to 85 > 50.
-+    expect(
-+      () => streamBatch([
-+        column('L1', ['leaf', 'leaf', 'leaf', 'leaf']),
-+      ]),
-+      throwsA(
-+        isA<A2uiRecursionError>().having(
-+          (e) => e.message,
-+          'message',
-+          contains('Expanded component tree limit exceeded'),
-+        ),
-+      ),
-+    );
-+  });
-+
-+  test('guards against 64-bit signed integer overflow in deep binary DAGs', () {
-+    final model = SurfaceComponentsModel(catalog: TestCatalog());
-+
-+    // 65-level binary DAG: expanded size is 2^66 - 1, which wraps 64-bit
-+    // signed int without overflow guards.
-+    final graph = <String, (String, Map<String, Object?>)>{
-+      'L00': ('Text', <String, Object?>{}),
-+    };
-+    for (var i = 1; i <= 65; i++) {
-+      final prev = 'L${(i - 1).toString().padLeft(2, '0')}';
-+      graph['L${i.toString().padLeft(2, '0')}'] = (
-+        'Column',
-+        <String, Object?>{
-+          'children': [prev, prev],
-+        },
-+      );
-+    }
-+
-+    final bound = ComponentGraphBound.of(graph, model.refFields);
-+    expect(
-+      bound.admits(
-+        {'extra': ('Text', <String, Object?>{})},
-+        model.refFields,
-+        100,
-+        graph.containsKey,
-+      ),
-+      isFalse,
-+    );
-+
-+    // Top-down delta multiplication guard: delta * mult would wrap 64-bit
-+    // signed int when maxExpandedNodes is near the 64-bit limit.
-+    const int hugeCap = 1 << 61;
-+    final topDown = ComponentGraphBound.of({
-+      'parent': (
-+        'Column',
-+        <String, Object?>{
-+          'children': ['mid', 'mid', 'mid', 'mid'],
-+        },
-+      ),
-+      'mid': ('Text', <String, Object?>{}),
-+    }, model.refFields);
-+    // Replace mid with a chain whose expansion pushes parent past hugeCap;
-+    // build a 61-level chain so delta * 4 > hugeCap without overflowing.
-+    final bigBatch = <String, (String, Map<String, Object?>)>{
-+      'b0': ('Text', <String, Object?>{}),
-+    };
-+    for (var i = 1; i <= 60; i++) {
-+      bigBatch['b$i'] = (
-+        'Column',
-+        <String, Object?>{
-+          'children': ['b${i - 1}', 'b${i - 1}'],
-+        },
-+      );
-+    }
-+    bigBatch['mid'] = (
-+      'Column',
-+      <String, Object?>{
-+        'children': ['b60'],
-+      },
-+    );
-+    expect(
-+      topDown.admits(
-+        bigBatch,
-+        model.refFields,
-+        100,
-+        (id) => id == 'parent' || id == 'mid',
-+        maxExpandedNodes: hugeCap,
-+      ),
-+      isFalse,
-+    );
-+  });
- }
- 
- /// A map that counts its lookups.
-```
-
-**File**: `dart/a2ui_core/test/component_graph_test.dart` (modified, +65/-0)
-```diff
-@@ -14,6 +14,7 @@
- 
- import 'package:a2ui_core/a2ui_core.dart';
- import 'package:a2ui_core/src/validation/component_graph.dart';
-+import 'package:a2ui_core/src/validation/component_refs.dart';
- import 'package:test/test.dart';
- 
- void main() {
-@@ -370,4 +371,68 @@ void main() {
-       });
-     });
-   });
-+
-+  group('checkComponentGraph', () {
-+    test('rejects invalid maxExpandedNodes even on an empty surface', () {
-+      for (final bad in [0, -1]) {
-+        expect(
-+          () => checkComponentGraph(
-+            const <String>{},
-+            (_) => const [],
-+            ValidationConfig(maxExpandedNodes: bad),
-+          ),
-+          throwsRangeError,
-+        );
-+      }
-+    });
-+
-+    test('counts a deep 5,000-node leaf-first chain iteratively without '
-+        'StackOverflowError', () {
-+      const length = 5000;
-+      // Leaf is n0000, n0001 -> n0000, ..., n4999 -> n4998. Sorted order
-+      // visits n0000 first so detectComponentCycles finishes at depth 0 under
-+      // allowMissingRoot: true, exercising the iterative expanded-node walk.
-+      final ids = <String>{
-+        for (var i = length - 1; i >= 0; i--)
-+          'n${i.toString().padLeft(4, '0')}',
-+      };
-+      final refs = <String, List<ComponentReference>>{
-+        'n0000': const [],
-+        for (var i = 1; i < length; i++)
-+          'n${i.toString().padLeft(4, '0')}': [
-+            ComponentReference(
-+              'n${(i - 1).toString().padLeft(4, '0')}',
-+              'child',
-+            ),
-+          ],
-+      };
-+
-+      expect(
-+        () => checkComponentGraph(
-+          ids,
-+          (id) => refs[id] ?? const [],
-+          const ValidationConfig(allowMissingRoot: true, maxExpandedNodes: 100),
-+        ),
-+        throwsA(
-+          isA<A2uiRecursionError>().having(
-+            (e) => e.message,
-+            'message',
-+            contains('Expanded component tree limit exceeded'),
-+          ),
-+        ),
-+      );
-+
-+      expect(
-+        () => checkComponentGraph(
-+          ids,
-+          (id) => refs[id] ?? const [],
-+          const ValidationConfig(
-+            allowMissingRoot: true,
-+            maxExpandedNodes: 6000,
-+          ),
-+        ),
-+        returnsNormally,
-+      );
-+    });
-+  });
- }
-```
-
-**File**: `dart/a2ui_core/test/node_resolver_test.dart` (modified, +266/-0)
-```diff
-@@ -2726,6 +2726,205 @@ void main() {
-         ]);
-       });
- 
-+      test('recovers omitted sibling footer when dynamic rows '
-+          'shrink', () async {
-+        final TestSetup fixture = setup(maxNodes: 6);
-+        addTearDown(() {
-+          fixture.resolver.dispose();
-+          fixture.surface.dispose();
-+        });
-+        final errors = <String>[];
-+        fixture.surface.onError.subscribe((err) {
-+          errors.add(err.code);
-+        });
-+
-+        fixture.surface.dataModel.set('/items', [
-+          for (var i = 0; i < 10; i++) {'v': 'row-$i'},
-+        ]);
-+        add(fixture.surface, 'item', 'Text', {
-+          'text': {'path': 'v'},
-+        });
-+        add(fixture.surface, 'rows', 'Column', {
-+          'children': {'componentId': 'item', 'path': '/items'},
-+        });
-+        add(fixture.surface, 'footer', 'Text', {'text': 'Footer'});
-+        add(fixture.surface, 'root', 'Column', {
-+          'children': ['rows', 'footer'],
-+        });
-+        await flush();
-+
-+        // root (1) + rows (1) + 4 items = 6 active nodes; footer is omitted.
-+        expect(fixture.resolver.activeNodeCount, 6);
-+        final ComponentNode root = fixture.resolver.rootNode.value!;
-+        expect(
-+          (props(root)['children'] as List)
-+              .cast<ComponentNode>()
-+              .map((n) => n.componentId)
-+              .toList(),
-+          ['rows'],
-+        );
-+        expect(errors.where((code) => code == 'MAX_NODES_EXCEEDED'), [
-+          'MAX_NODES_EXCEEDED',
-+        ]);
-+
-+        // Shrink rows to 2 items -> frees 2 slots, footer recovers.
-+        fixture.surface.dataModel.set('/items', [
-+          {'v': 'row-0'},
-+          {'v': 'row-1'},
-+        ]);
-+        await flush();
-+
-+        expect(fixture.resolver.activeNodeCount, 5);
-+        expect(
-+          (props(root)['children'] as List)
-+              .cast<ComponentNode>()
-+              .map((n) => n.componentId)
-+              .toList(),
-+          ['rows', 'footer'],
-+        );
-+        expect(errors.where((code) => code == 'MAX_NODES_EXCEEDED'), [
-+          'MAX_NODES_EXCEEDED',
-+        ]);
-+      });
-+
-+      test('recovers child moved from A to B at maxNodes', () async {
-+        final TestSetup fixture = setup(maxNodes: 4);
-+        addTearDown(() {
-+          fixture.resolver.dispose();
-+          fixture.surface.dispose();
-+        });
-+
-+        add(fixture.surface, 'c', 'Text', {'text': 'C'});
-+        add(fixture.surface, 'A', 'Column', {
-+          'children': ['c'],
-+        });
-+        add(fixture.surface, 'B', 'Column', {'children': <String>[]});
-+        add(fixture.surface, 'root', 'Column', {
-+          'children': ['A', 'B'],
-+        });
-+        await flush();
-+
-+        expect(fixture.resolver.activeNodeCount, 4);
-+
-+        // Move c from A to B with B updated first while at cap.
-+        fixture.surface.componentsModel.get('B')!.properties = {
-+          'children': ['c'],
-+        };
-+        fixture.surface.componentsModel.get('A')!.properties = {
-+          'children': <String>[],
-+        };
-+        await flush();
-+
-+        expect(fixture.resolver.activeNodeCount, 4);
-+        final ComponentNode root = fixture.resolver.rootNode.value!;
-+        final List<ComponentNode> top = (props(root)['children'] as List)
-+            .cast<ComponentNode>();
-+        final ComponentNode nodeA = top[0];
-+        final ComponentNode nodeB = top[1];
-+        expect(props(nodeA)['children'] as List, isEmpty);
-+        expect(
-+          (props(nodeB)['children'] as List)
-+              .cast<ComponentNode>()
-+              .map((n) => n.componentId)
-+              .toList(),
-+          ['c'],
-+        );
-+      });
-+
-+      test('container swap below cap emits zero MAX_NODES_EXCEEDED '
-+          'errors', () async {
-+        final TestSetup fixture = setup(maxNodes: 4);
-+        addTearDown(() {
-+          fixture.resolver.dispose();
-+          fixture.surface.dispose();
-+        });
-+        final errors = <String>[];
-+        fixture.surface.onError.subscribe((err) {
-+          errors.add(err.code);
-+        });
-+
-+        add(fixture.surface, 'old_a', 'Text', {'text': 'A'});
-+        add(fixture.surface, 'old_b', 'Text', {'text': 'B'});
-+        add(fixture.surface, 'x1', 'Text', {'text': 'X1'});
-+        add(fixture.surface, 'x2', 'Text', {'text': 'X2'});
-+        add(fixture.surface, 'x', 'Column', {
-+          'children': ['x1', 'x2'],
-+        });
-+        add(fixture.surface, 'root', 'Column', {
-+          'children': ['old_a', 'old_b'],
-+        });
-+        await flush();
-+
-+        expect(fixture.resolver.activeNodeCount, 3);
-+        expect(errors, isEmpty);
-+
-+        // Replace [old_a, old_b] with [x] (which has [x1, x2]): final count
-+        // is 4 (at cap), so no MAX_NODES_EXCEEDED should be emitted.
-+        fixture.surface.componentsModel.get('root')!.properties = {
-+          'children': ['x'],
-+        };
-+        await flush();
-+
-+        expect(fixture.resolver.act
-```
-
-**File**: `python/a2ui_core/src/a2ui/core/resolution/node_resolver.py` (modified, +54/-35)
-```diff
-@@ -324,7 +324,7 @@ def __init__(
-         self._nodes_by_edge: dict[str, MutableComponentNode] = {}
-         self._nodes_by_component_id: dict[str, set[MutableComponentNode]] = {}
-         self._pending_parents: dict[str, set[MutableComponentNode]] = {}
--        self._truncated_parents: set[MutableComponentNode] = set()
-+        self._truncated_parents: dict[MutableComponentNode, None] = {}
-         self._dispatched_errors: dict[str, dict[str, set[str]]] = {}
-         self._model_subs: list[Subscription] = []
-         self._root_record: _NodeRecord | None = None
-@@ -389,13 +389,15 @@ def _report_node_limit_exceeded(self) -> None:
-             ),
-         })
- 
--    def _maybe_reset_node_limit(self) -> None:
--        if (
--            self._materialize_depth == 0
--            and not self._recovering_truncated
--            and self._node_limit_reported
--            and not self._truncated_parents
--        ):
-+    def _finalize_node_limit(self) -> None:
-+        if self._materialize_depth != 0 or self._recovering_truncated or self._disposed:
-+            return
-+        for parent in list(self._truncated_parents):
-+            if parent.disposed or parent not in self._records:
-+                self._truncated_parents.pop(parent, None)
-+        if self._truncated_parents:
-+            self._report_node_limit_exceeded()
-+        elif self._node_limit_reported:
-             self._node_limit_reported = False
- 
-     def _recover_truncated_parents(self) -> None:
-@@ -410,7 +412,7 @@ def _recover_truncated_parents(self) -> None:
-                         break
-                     rec = self._records.get(parent)
-                     if rec is None or parent.disposed:
--                        self._truncated_parents.discard(parent)
-+                        self._truncated_parents.pop(parent, None)
-                         continue
-                     if parent not in self._truncated_parents:
-                         continue
-@@ -435,16 +437,21 @@ def _build_root(self) -> None:
-     def _on_component_created(self, component: ComponentModel) -> None:
-         if self._disposed:
-             return
--        if component.id == self.root_id:
--            self._reconcile_root_on_created()
--        waiting = self._pending_parents.pop(component.id, None)
--        if waiting:
--            for parent in list(waiting):
--                rec = self._records.get(parent)
--                if rec is not None and not parent.disposed:
--                    self._materialize(rec)
--        self._recover_truncated_parents()
--        self._maybe_reset_node_limit()
-+        self._materialize_depth += 1
-+        try:
-+            if component.id == self.root_id:
-+                self._reconcile_root_on_created()
-+            waiting = self._pending_parents.pop(component.id, None)
-+            if waiting:
-+                for parent in list(waiting):
-+                    rec = self._records.get(parent)
-+                    if rec is not None and not parent.disposed:
-+                        self._materialize(rec)
-+        finally:
-+            self._materialize_depth -= 1
-+            if self._materialize_depth == 0:
-+                self._recover_truncated_parents()
-+                self._finalize_node_limit()
- 
-     def _reconcile_root_on_created(self) -> None:
-         current = self.surface.components_model.get(self.root_id)
-@@ -466,15 +473,20 @@ def _on_component_deleted(self, comp_id: str) -> None:
-         affected = self._nodes_by_component_id.get(comp_id)
-         if not affected:
-             return
--        parents_to_refresh, root_affected = self._collect_affected_parents(affected)
--        if root_affected and self._root_record is not None:
--            self._reconcile_root_on_deleted(comp_id)
--        for parent in parents_to_refresh:
--            rec = self._records.get(parent)
--            if rec is not None and not parent.disposed:
--                self._materialize(rec)
--        self._recover_truncated_parents()
--        self._maybe_reset_node_limit()
-+        self._materialize_depth += 1
-+        try:
-+            parents_to_refresh, root_affected = self._collect_affected_parents(affected)
-+            if root_affected and self._root_record is not None:
-+                self._reconcile_root_on_deleted(comp_id)
-+            for parent in parents_to_refresh:
-+                rec = self._records.get(parent)
-+                if rec is not None and not parent.disposed:
-+                    self._materialize(rec)
-+        finally:
-+            self._materialize_depth -= 1
-+            if self._materialize_depth == 0:
-+                self._recover_truncated_parents()
-+                self._finalize_node_limit()
- 
-     def _collect_affected_parents(
-         self, affected: set[MutableComponentNode]
-@@ -744,8 +756,8 @@ def _child_node(
-                 return existing
-             self._dispose_node(existing)
-         if len(self._records) >= self._max_nodes:
--            self._truncated_parents.add(parent)
--            self._report
-```
-
-**File**: `python/a2ui_core/tests/test_resolution.py` (modified, +126/-0)
-```diff
-@@ -2797,3 +2797,129 @@ def fail_if_called(*args: Any, **kwargs: Any) -> set[str]:
- 
-     resolver.dispose()
-     surface.dispose()
-+
-+
-+def test_node_resolver_replaces_stale_children_with_container_below_cap_without_spurious_error() -> (
-+    None
-+):
-+    from a2ui.core import NodeResolver
-+
-+    cat = BasicCatalog("1.0")
-+    surface = SurfaceModel("surf-container-swap", cat)
-+    errors: list[str] = []
-+    surface.on_error.subscribe(lambda err: errors.append(err.get("code", "")))
-+    resolver = NodeResolver(surface, cat, max_nodes=4)
-+    cm = surface.components_model
-+    cm.add_component(ComponentModel("old_a", "Text", cat, {"text": "old a"}))
-+    cm.add_component(ComponentModel("old_b", "Text", cat, {"text": "old b"}))
-+    cm.add_component(ComponentModel("x1", "Text", cat, {"text": "x1"}))
-+    cm.add_component(ComponentModel("x2", "Text", cat, {"text": "x2"}))
-+    cm.add_component(ComponentModel("x", "Column", cat, {"children": ["x1", "x2"]}))
-+    cm.add_component(
-+        ComponentModel("root", "Column", cat, {"children": ["old_a", "old_b"]})
-+    )
-+
-+    assert resolver.active_node_count == 3
-+    assert errors == []
-+
-+    # Replace [old_a, old_b] with [x] where x -> [x1, x2] (final active count == 4 == max_nodes).
-+    # While x materializes before old_a/old_b are cleaned up, it transiently hits max_nodes=4;
-+    # post-recovery resolves x1/x2 cleanly and must not emit a spurious MAX_NODES_EXCEEDED error.
-+    root_model = cm.get("root")
-+    assert root_model is not None
-+    root_model.properties = {"children": ["x"]}
-+
-+    assert resolver.active_node_count == 4
-+    assert resolver.root is not None
-+    root_children = resolver.root.props["children"]
-+    assert [c.component_id for c in root_children] == ["x"]
-+    assert [c.component_id for c in root_children[0].props["children"]] == ["x1", "x2"]
-+    assert [c for c in errors if c == "MAX_NODES_EXCEEDED"] == []
-+
-+    resolver.dispose()
-+    surface.dispose()
-+
-+
-+def test_node_resolver_defers_node_limit_until_all_pending_parents_materialize() -> (
-+    None
-+):
-+    from a2ui.core import NodeResolver
-+
-+    cat = BasicCatalog("1.0")
-+    surface = SurfaceModel("surf-pending-batch", cat)
-+    errors: list[tuple[str, int]] = []
-+    resolver = NodeResolver(surface, cat, max_nodes=6)
-+    cm = surface.components_model
-+    cm.add_component(ComponentModel("p1", "Column", cat, {"children": ["comp"]}))
-+    cm.add_component(ComponentModel("p2", "Column", cat, {"children": ["comp"]}))
-+    cm.add_component(ComponentModel("root", "Column", cat, {"children": ["p1", "p2"]}))
-+    cm.add_component(ComponentModel("leaf1", "Text", cat, {"text": "l1"}))
-+    cm.add_component(ComponentModel("leaf2", "Text", cat, {"text": "l2"}))
-+
-+    assert resolver.active_node_count == 5
-+
-+    def on_error(err: dict[str, Any]) -> None:
-+        if err.get("code") == "MAX_NODES_EXCEEDED":
-+            # Count how many of p1/p2 still hold pending placeholders when the error fires.
-+            assert resolver.root is not None
-+            p_nodes = resolver.root.props["children"]
-+            pending_count = sum(
-+                1
-+                for p in p_nodes
-+                for c in p.props.get("children", [])
-+                if c.state == "pending"
-+            )
-+            errors.append((err["code"], pending_count))
-+
-+    surface.on_error.subscribe(on_error)
-+    cm.add_component(
-+        ComponentModel("comp", "Column", cat, {"children": ["leaf1", "leaf2"]})
-+    )
-+
-+    assert len(errors) == 1
-+    assert errors[0] == ("MAX_NODES_EXCEEDED", 0)
-+    assert resolver.active_node_count == 6
-+
-+    resolver.dispose()
-+    surface.dispose()
-+
-+
-+def test_node_resolver_prunes_disposed_truncated_parent_in_finalize() -> None:
-+    from a2ui.core import NodeResolver
-+
-+    cat = BasicCatalog("1.0")
-+    surface = SurfaceModel("surf-prune-disposed", cat)
-+    errors: list[str] = []
-+    resolver = NodeResolver(surface, cat, max_nodes=3)
-+    cm = surface.components_model
-+    cm.add_component(ComponentModel("c1", "Text", cat, {"text": "1"}))
-+    cm.add_component(ComponentModel("c2", "Text", cat, {"text": "2"}))
-+    cm.add_component(ComponentModel("a", "Column", cat, {"children": ["c1"]}))
-+    cm.add_component(ComponentModel("root", "Column", cat, {"children": ["a"]}))
-+
-+    assert resolver.active_node_count == 3
-+
-+    def on_error(err: dict[str, Any]) -> None:
-+        code = err.get("code", "")
-+        errors.append(code)
-+        if code == "UNKNOWN_COMPONENT_TYPE":
-+            root_model = cm.get("root")
-+            assert root_model is not None
-+            root_model.properties = {"children": ["c1", "c2"]}
-+
-+    surface.on_error.subscribe(on_error)
-+    # Adding an unknown component followed by a second child in `a` triggers
-+    # UNKNOWN_COMPONENT_TYPE mid-loop, which disposes `a` and fills max_nodes=3
-+    # via `root -> [c1, c2]`. The remaining iteration of `a`'s loop must not
-+    # re-insert disposed `a` into _truncated_parents or em
-```
-
----
-
-### Incident Patch 3: `8358f35e` (2026-12-18)
-**Commit Message**: fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (#4901)
+### Incident Patch 1: `8a9b6594` (2026-12-23)
+**Commit Message**: fix(deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776) (#4969)
 
 ## Problem
 
-PR #4837 hardened the A2UI v1.0 `regex` dialect and static safety check
-in `specification/v1_0/docs/a2ui_protocol.md` and `@a2ui/web_core` to
-reject regex families that trigger exponential or cubic backtracking
-within the 4,096-code-point value limit. Swift `BasicCatalog` still
-missed nested lookahead rejection, zero-width repeat limits, bounded
-overlapping alternation budgets, adjacent large-bounded overlaps, and
-worst-case backtracking work estimation, and its earlier
-`boundedRunIsAmbiguous` check rejected small zero-width repeats allowed
-by the v1.0 spec.
+`yarn.lock` currently resolves `es-toolkit` to `1.47.1` (pulled in
+transitively via `tools/composer` → `@copilotkit/react-core@1.59.5` →
+`streamdown@1.6.11` → `mermaid@11.15.0`). Versions `<= 1.53.0` are
+affected by `CVE-2026-144776` (code injection in
+`compat/string/template.ts`), fixed in `1.53.1`. The latest compatible
+`mermaid` `11.x` release (`11.17.2`) still specifies `"es-toolkit":
+"^1.45.1"`.
 
-Part of #4842.
+## Changes
 
-## Summary of Changes
+- Added `"es-toolkit": "^1.53.1"` to `resolutions` in root
+`package.json`.
+- Regenerated `yarn.lock`, updating `es-toolkit` from `1.47.1` to
+`1.54.0` without changing unrelated dependencies.
+- Verified with `yarn install --immutable`, `yarn lint:deps` (syncpack),
+and `yarn workspace widget-builder exec vitest run` (32/32 tests
+passed).
 
-- **`swift/core/Sources/BasicCatalog/Functions/RegexSubset.swift`**:
-- Reject nested lookaheads with `RegexRejection.unsupportedSyntax` in
-`Parser.parseGroup` (tracking `lookaheadDepth` with `defer`) and in
-`hasNestedLookahead` inside `checkSafety`.
-- Replace `boundedRunIsAmbiguous` and `hasMatchShorterThanItsLongest`
-with `isUnsafeRepeat`, rejecting repeated nullable consuming bodies
-(bounded and unbounded) and unbounded or excessive (`> 16`) zero-width
-repeats while accepting small zero-width r
+## Pre-launch Checklist
 
-**File**: `swift/core/Sources/BasicCatalog/Functions/RegexSubset.swift` (modified, +867/-72)
+One time:
+
+- [x] I signed the [CLA].
+- [x] I read the [Contributors Guide].
+- [x] I read the [Style Guide].
+- [x] I have built and run at least one [sample].
+
+For this PR:
+
+- [x] My PR title follows `<type>(<scope>): <subject>` (use `!` and add
+the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking),
+and does 
+
+**File**: `package.json` (modified, +2/-1)
 ```diff
-@@ -95,6 +95,12 @@ public enum RegexSubset {
-   public static let maxValueCodePoints = 4096
- 
-   private static let maxQuantifierBound = 65535
-+  private static let maxZeroWidthRepeat = 16
-+  private static let unitLiteralRunChunk = 16
-+  private static let maxAdjacentBoundedSpan = 64
-+  private static let maxBoundedChoices = maxValueCodePoints
-+  private static let unboundedBoundedChoiceFactor = 16
-+  private static let maxBacktrackWork = 4 * maxValueCodePoints * maxValueCodePoints
-   private static let surrogateStart: UInt32 = 0xD800
-   private static let surrogateEnd: UInt32 = 0xDFFF
-   private static let maxCodePoint: UInt32 = 0x10FFFF
-@@ -229,6 +235,7 @@ public enum RegexSubset {
-   private struct Parser {
-     let cps: [UInt32]
-     var pos: Int = 0
-+    var lookaheadDepth: Int = 0
- 
-     init(_ cps: [UInt32]) {
-       self.cps = cps
-@@ -408,14 +415,24 @@ public enum RegexSubset {
-       guard let mod = peek(), mod == 0x3A || mod == 0x3D || mod == 0x21 else {
-         throw RegexSyntaxError("Unsupported group extension", offset: startOffset)
-       }
-+      if mod == 0x3A {
-+        _ = try next()
-+        let body = try parseDisjunction()
-+        guard eat(0x29) else {
-+          throw RegexSyntaxError("Unclosed group '('", offset: startOffset)
-+        }
-+        return .group(capturing: false, child: body)
-+      }
-+      guard lookaheadDepth == 0 else {
-+        throw RegexSyntaxError("Nested lookahead is not supported", offset: startOffset)
-+      }
-       _ = try next()
-+      lookaheadDepth += 1
-+      defer { lookaheadDepth -= 1 }
-       let body = try parseDisjunction()
-       guard eat(0x29) else {
-         throw RegexSyntaxError("Unclosed group '('", offset: startOffset)
-       }
--      if mod == 0x3A {
--        return .group(capturing: false, child: body)
--      }
-       return .lookahead(negated: mod == 0x21, child: body)
-     }
- 
-@@ -698,69 +715,176 @@ public enum RegexSubset {
-     }
+@@ -93,6 +93,7 @@
+     "@anthropic-ai/sdk": "0.91.1",
+     "postcss": "8.5.10",
+     "fast-xml-parser": "5.7.0",
+-    "sharp": "0.35.4"
++    "sharp": "0.35.4",
++    "es-toolkit@npm:^1.45.1": "^1.53.1"
    }
- 
--  private static func hasNestedQuantifier(_ node: RegexNode) -> Bool {
-+  private static func lastSet(_ node: RegexNode) -> [CodePointRange] {
-     switch node {
--    case .empty, .charSet, .anchor:
--      return false
--    case .group(_, let child), .lookahead(_, let child):
--      return hasNestedQuantifier(child)
-+    case .empty, .anchor, .lookahead:
-+      return []
-+    case .charSet(let ranges):
-+      return ranges
-+    case .group(_, let child):
-+      return lastSet(child)
-     case .repeatNode(let child, _, let max, _):
--      if let max, max <= 1 {
--        return hasNestedQuantifier(child)
-+      return max == 0 ? [] : lastSet(child)
-+    case .alt(let branches):
-+      return normalizeRanges(branches.flatMap(lastSet))
-+    case .concat(let items):
-+      return concatLastSet(items)
-+    }
-+  }
-+
-+  private static func concatLastSet(_ items: [RegexNode]) -> [CodePointRange] {
-+    var ranges: [CodePointRange] = []
-+    for item in items.reversed() {
-+      ranges.append(contentsOf: lastSet(item))
-+      if !isNullable(item) {
-+        break
-       }
--      // The repeat runs its child more than once, so every way the child can match is multiplied.
--      if hasUnbounded(child) || boundedRunIsAmbiguous(unwrap(child)) {
-+    }
-+    return normalizeRanges(ranges)
-+  }
-+
-+  private static func saturatingAdd(_ lhs: Int, _ rhs: Int, limit: Int) -> Int {
-+    if lhs > limit || rhs > limit || lhs > limit - rhs {
-+      return limit + 1
-+    }
-+    return lhs + rhs
-+  }
-+
-+  private static func saturatingMultiply(_ lhs: Int, _ rhs: Int, limit: Int) -> Int {
-+    if lhs == 0 || rhs == 0 {
-+      return 0
-+    }
-+    if lhs > limit || rhs > limit || lhs > limit / rhs {
-+      return limit + 1
-+    }
-+    return lhs * rhs
-+  }
-+
-+  private static func saturatingPower(_ base: Int, _ exponent: Int, limit: Int) -> Int {
-+    if base <= 1 || exponent <= 0 {
-+      return 1
-+    }
-+    var result = 1
-+    var factor = base
-+    var power = exponent
-+    while power > 0 {
-+      if (power & 1) != 0 {
-+        result = saturatingMultiply(result, factor, limit: limit)
-+        if result > limit {
-+          return result
-+        }
-+      }
-+      power >>= 1
-+      if power > 0 {
-+        factor = saturatingMultiply(factor, factor, limit: limit)
-+      }
-+    }
-+    return result
-+  }
-+
-+  private static func hasNestedLookahead(_ node: RegexNode, insideLookahead: Bool) -> Bool {
-+    switch node {
-+    case .empty, .charSet, .anchor:
-+      return false
-+    case .group(_, let child), .repeatNode(let child, _, _, _):
-+      return hasNestedLookahead(child, insideLookahead: insideLookahead)
-+    case .lookahead(_, let child):
-+      if insideLookahead {
-         return true
-       }
--      return hasNestedQuantifier(child)
-+      return hasNestedLookahead(child, insideLookahead: true)
-     case .concat(let items):
--      return items.contains(where: hasNestedQuantifier)
-+      return items.contains { hasNestedLookahead($0, insideLookahead: insideLookahead) }
-     case .alt(let branches):
--      return bra
+ }
 ```
 
-**File**: `swift/core/Tests/BasicCatalogTests/RegexSubsetTests.swift` (modified, +176/-30)
+**File**: `yarn.lock` (modified, +4/-8)
 ```diff
-@@ -110,6 +110,10 @@ struct RegexSubsetTests {
-       "\\u{D800}",
-       "\\u{110000}",
-       "\\u{}",
-+      "(?=a(?=b))",
-+      "(?=a(?!b))",
-+      "(?!a(?=b))",
-+      "^.*(?=a.*(?=a.*(?=a.*b)))$",
-     ]
-     for pattern in invalidPatterns {
-       let res = RegexSubset.analyze(pattern)
-@@ -145,57 +149,72 @@ struct RegexSubsetTests {
-       "(a|b+)+",
-       "((?:a+))+",
-       "(\\d+){2,}",
--    ]
--    for pattern in evil {
--      let res = RegexSubset.analyze(pattern)
--      #expect(!res.ok, "Expected nested quantifier rejection: \(pattern)")
--      #expect(res.reason == .nestedQuantifier)
--    }
--
--    let safe = [
--      "(?:ab+)?c",
--      "(a+){0,1}",
--      "(\\d{1,3}){1,4}",
--      "(a{1,2})+",
--    ]
--    for pattern in safe {
--      #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
--    }
--  }
--
--  @Test func rule2RejectsRepetitionOfAmbiguousNullableGroup() {
--    // A repeat that runs its child more than once multiplies every way the child can match. The
--    // ICU engine behind `NSRegularExpression` runs for seconds on each of these patterns with a
--    // value only a few characters long, with or without an upper bound on the repeat.
--    let evil = [
-+      // Repeated nullable bodies that can consume characters (bounded and unbounded).
-       "(a?){1000}a{1000}",
-       "(a?){500}a{500}",
-       "(?:a?){1000}a{1000}",
-       "((a?)){1000}a{1000}",
-       "(a?b?){100}a{1000}",
-       "(a|b?){1000}a{1000}",
-       "(a|){1000}a{1000}",
-+      "(a|){30}",
-       "(a{0,2}){2}",
-       "((?:a?){1}){2}",
-       "(a?){1000,}a{1000}",
-+      "(a?){500,}a{500}",
-       "(a|b?){300,}a{300}",
-+      "(a?){19,}b",
-+      "(a?a?)+c",
-       "(a{0,2})+b",
-+      "(a?)+",
-+      "(a?)*",
-       "(a?)*a{1000}",
-+      // Excessive or unbounded zero-width repeats (boundary at 16).
-+      "(?:){17}",
-+      "((?=a)){17}",
-+      "(?:){65535}",
-+      "(?:)+",
-+      // Variable-length bodies that overlap across iterations (exponential backtracking).
-+      "(a{1,2})+",
-+      "^(a{1,2}){30}$",
-+      "^(?:a?a)+$",
-+      "^(?:aa?)+$",
-+      "^(?:a?ba?)+$",
-+      "^(?:a?ba?){30}$",
-+      "^(?:a?a?b)+$",
-+      "^(?:a{1,2}|b)+$",
-+      "^(?:a{1,2}b?){30}$",
-+      "((?:a{1,2}b){1,4})+",
-+      "^(?:a{1,2}){11,12}a$",
-     ]
-     for pattern in evil {
--      let result = RegexSubset.analyze(pattern)
--      #expect(!result.ok, "Expected nested quantifier rejection: \(pattern)")
--      #expect(result.reason == .nestedQuantifier, "Unexpected reason for \(pattern)")
-+      let res = RegexSubset.analyze(pattern)
-+      #expect(!res.ok, "Expected nested quantifier rejection: \(pattern)")
-+      #expect(res.reason == .nestedQuantifier, "Unexpected reason for \(pattern)")
-     }
+@@ -13448,17 +13448,13 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-     let safe = [
-+      "(?:ab+)?c",
-+      "(a+){0,1}",
-+      "(\\d{1,3}){1,4}",
-+      "(?:\\d{2,4}){2}",
-       "(?:ab?){3}c",
-       "(?:ab?){0,2}",
-+      "(?:ab?)+c",
-+      "(?:a?b)+c",
-       "(a|b){2,4}",
--      "(?:\\d{2,4}){2}",
-       "(a?){1}",
-       "(a?){0,1}",
--      "(?:ab?)+c",
-+      "((?=a?)){2}",
-+      "(?:^^){2}",
-+      "(|){2}",
-+      "(a{0}){2}",
-+      "(?:){16}",
-+      "((?=a)){16}",
-+      "[^\\s\\S]+",
-+      "^(\\d{1,3}\\.){3}\\d{1,3}$",
-+      "^([0-9a-fA-F]{4}:){7}[0-9a-fA-F]{4}$",
-+      "^([a-z0-9]{1,63}\\.)+[a-z]{2,63}$",
-     ]
-     for pattern in safe {
-       #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
-@@ -227,19 +246,43 @@ struct RegexSubsetTests {
-       "(\\d|[0-5])+",
-       "(\\w|\\d)+",
-       "([a-m]|[g-z])*",
-+      "^(a|a){1,1000}$",
-+      "^(a|a){30}$",
-+      "(a|aa){1000}b",
-+      "(a|ab){13}",
-+      "^(x(a|a))+$",
-+      "^(a(b|b)){30}$",
-+      "^(?:a(?:b|bc)){30}$",
-+      "^(?:a|ab){11,12}a$",
-+      "^(?:a|ab|c){8}$",
-+      "(?:a|ab|ac|ad){6}a",
-+      "(?:a{1,5}b|a{1,5}c){11}",
-     ]
-     for pattern in evil {
-       let res = RegexSubset.analyze(pattern)
-       #expect(!res.ok, "Expected overlapping alternation rejection: \(pattern)")
--      #expect(res.reason == .overlappingAlternation)
-+      #expect(res.reason == .overlappingAlternation, "Unexpected reason for \(pattern)")
-     }
+-"es-toolkit@npm:^1.45.1":
+-  version: 1.47.1
+-  resolution: "es-toolkit@npm:1.47.1"
++"es-toolkit@npm:^1.53.1":
++  version: 1.54.0
++  resolution: "es-toolkit@npm:1.54.0"
+   dependenciesMeta:
+-    "@trivago/prettier-plugin-sort-imports@4.3.0":
+-      unplugged: true
+-    prettier-plugin-sort-re-exports@0.0.1:
+-      unplugged: true
+     vitepress-plugin-sandpack@1.1.4:
+       unplugged: true
+-  checksum: 10c0/d6dff140a71e15d22209f8482f1ce34bab433f449e569c28b9c535963b18b2c3b89b00d7cf7156b5c74cace4c5f96283f0a5fee3be8802dd2cf7481da90cfe0a
++  checksum: 10c0/9f286c21f58f74a1085dfe404999a3faa0795bfd21ccd8676131326e4b51d65831b652015f2a4a5e61154eab4a86b84e2d2a384167d68e869d21345044ee800b
+   languageName: node
+   linkType: hard
  
-+    let usStates =
-+      "^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|"
-+      + "MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|"
-+      + "VT|VA|WA|WV|WI|WY)$"
-+    let daysOfMonth =
-+      "^(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|"
-+      + "23|24|25|26|27|28|29|30|31)$"
-     let safe = [
-       "(a|b)*c",
-       "(cat|dog)+",
-       "(a|ab)",
-       "(a|ab)?",
-       "(\\d|[a-f])+",
-+      "^(?:foo|bar|baz){1,5}$",
-+      "^(?:ab|ac){1,2}$",
-+      "^(?:a|ab){11,12}$",
-+      "^(?:a|ab){11,12}c$",
-+      usStates,
-+      daysOfMonth,
-     ]
-     for pattern in safe {
-       #expect(RegexSubset.analyze(pattern).ok, "Expected safe: \(pattern)")
-@@ -257,24 +300,127 @@ struct RegexSubsetTests {
-       "\\s*.*",
-       "(\\d+)(\\d+)",
-       "\\d+\\b\\d+",
-+      // Gro
+```
+
+---
+
+### Incident Patch 2: `93730e57` (2026-12-29)
+**Commit Message**: feat(web_core,lit)!: render surface fallbacks for unresolved nodes (#4041)
+
+# Description
+
+Adds the fallbacks API (#2013, framework adapter blueprint §4.4) to the
+shared web layer and the Lit renderer. A surface can now show the app's
+own UI for a component that hasn't arrived (`pending`) or can't render
+(`error`: unknown type, cycle), instead of nothing. Without fallbacks
+nothing changes.
+
+```ts
+html`<a2ui-surface .surface=${surface} .fallbacks=${{
+  pending: info => info.parentComponentType === 'List' ? html`<div class="skeleton"></div>` : html`<my-spinner></my-spinner>`,
+  error: info => html`<div class="error">${info.error.type}</div>`,
+}}></a2ui-surface>`
+```
+
+This is the first of three web PRs. The React and Angular PRs build on
+it and will follow.
+
+**What changes**
+- **web_core types and helpers**: `A2uiFallbacks<V>`, `A2uiPendingInfo`,
+`A2uiErrorInfo`, `A2uiFallbackError`, `A2uiFallbackRequest`,
+`fallbackRequestFor(node, parentComponentType)` (maps `pending` /
+`unknown-type` / `cyclic` to a category and `info`) and `buildFallback`
+(runs a builder; a throw is logged and renders nothing).
+- **Per-surface fallback renderer** (Lit-free, exported from
+`@a2ui/web_core/universal/h
+
+**File**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` (modified, +2/-0)
+```diff
+@@ -614,3 +614,5 @@ export const statBadgeComponent: WebComponentImplementation<typeof StatBadgeApi.
+   element: StatBadgeElement,
+ };
+ ```
++
++The example leaves out children that have not resolved. To show the surface's fallback for one instead (a spinner while it loads, an error for an unknown type), create an element of your own in the child's place and call `renderFallbackInto(child, this.node, host)` from `@a2ui/web_core/universal/host` on each render. The adapter mounts its fallback view into `host` (Lit renders its template there), and the call returns `false` when there is no fallback, so you can give that child no slot. When the child arrives, put its element where `host` was.
+```
+
+**File**: `typescript/core/web_core/src/index.ts` (modified, +8/-0)
+```diff
+@@ -152,6 +152,14 @@ export {
+   type ResolveA2uiProps,
+   MAX_DYNAMIC_CHILD_LIST_SIZE,
+   GenericBinder,
++  buildFallback,
++  fallbackRequestFor,
++  rootPendingRequest,
++  type A2uiErrorInfo,
++  type A2uiFallbackError,
++  type A2uiFallbackRequest,
++  type A2uiFallbacks,
++  type A2uiPendingInfo,
+   NodeResolver,
+   type NodeResolverOptions,
+   extractRefFields,
+```
+
+**File**: `typescript/core/web_core/src/resolution/fallbacks.test.ts` (added, +141/-0)
+```diff
+@@ -0,0 +1,141 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import assert from 'node:assert';
++import {describe, it} from 'node:test';
++import {z} from 'zod';
++import {Catalog} from '../catalog/types.js';
++import {ComponentModel} from '../state/component-model.js';
++import {SurfaceModel} from '../state/surface-model.js';
++import {ComponentIdSchema} from '../v0_9/schema/common-types.js';
++import {getValue, peekValue} from '../reactivity/signals.js';
++import type {ComponentNode} from './component-node.js';
++import {NodeResolver} from './node-resolver.js';
++import {buildFallback, fallbackRequestFor, rootPendingRequest} from './fallbacks.js';
++
++const catalog = new Catalog('test', '0.9', [
++  {name: 'Card', schema: z.object({child: ComponentIdSchema.optional()})},
++]);
++
++function rootWithChild(childType?: string): {root: ComponentNode; resolver: NodeResolver} {
++  const surface = new SurfaceModel('s', catalog);
++  surface.componentsModel.addComponent(new ComponentModel('root', 'Card', {child: 'c'}, catalog));
++  if (childType) {
++    surface.componentsModel.addComponent(
++      new ComponentModel('c', childType, childType === 'Card' ? {child: 'root'} : {}, catalog),
++    );
++  }
++  const resolver = new NodeResolver(surface, catalog);
++  return {root: getValue(resolver.rootNode)!, resolver};
++}
++
++function childOf(root: ComponentNode): ComponentNode {
++  return peekValue(root.props)['child'] as ComponentNode;
++}
++
++describe('fallbackRequestFor', () => {
++  it('maps a pending node to the pending category with its parent type', () => {
++    const {root, resolver} = rootWithChild();
++    assert.deepStrictEqual(fallbackRequestFor(childOf(root), 'Card'), {
++      category: 'pending',
++      info: {componentId: 'c', parentComponentType: 'Card'},
++    });
++    resolver.dispose();
++  });
++
++  it('maps an unknown type to an error with the declared type', () => {
++    const {root, resolver} = rootWithChild('StarRating');
++    assert.deepStrictEqual(fallbackRequestFor(childOf(root), 'Card'), {
++      category: 'error',
++      info: {
++        componentId: 'c',
++        parentComponentType: 'Card',
++        error: {type: 'unknown-type', componentType: 'StarRating'},
++      },
++    });
++    resolver.dispose();
++  });
++
++  it('maps a cycle to an error, and leaves out an absent parent type', () => {
++    const {root, resolver} = rootWithChild('Card');
++    const cyclic = childOf(childOf(root));
++    assert.strictEqual(cyclic.state, 'cyclic');
++    assert.deepStrictEqual(fallbackRequestFor(cyclic), {
++      category: 'error',
++      info: {componentId: 'root', error: {type: 'cyclic'}},
++    });
++    resolver.dispose();
++  });
++
++  it('returns undefined for a resolved or disposed node', () => {
++    const {root, resolver} = rootWithChild();
++    const pending = childOf(root);
++    assert.strictEqual(fallbackRequestFor(root), undefined);
++    resolver.dispose();
++    assert.strictEqual(fallbackRequestFor(pending, 'Card'), undefined);
++  });
++
++  it('builds the root request without a parent type', () => {
++    assert.deepStrictEqual(rootPendingRequest('main'), {
++      category: 'pending',
++      info: {componentId: 'main'},
++    });
++  });
++});
++
++describe('buildFallback', () => {
++  const pending = rootPendingRequest('root');
++  const error = {
++    category: 'error' as const,
++    info: {componentId: 'x', error: {type: 'cyclic'}},
++  };
++
++  it('runs the builder of the request category with its info', () => {
++    const fallbacks = {
++      pending: (info: {componentId: string}) => `pending ${info.componentId}`,
++      error: (info: {error: {type: string}}) => `error ${info.error.type}`,
++    };
++    assert.strictEqual(buildFallback(fallbacks, pending), 'pending root');
++    assert.strictEqual(buildFallback(fallbacks, error), 'error cyclic');
++  });
++
++  it('returns undefined for missing fallbacks, a missing category, or a null result', () => {
++    assert.strictEqual(buildFallback(undefined, pending), undefined);
++    assert.strictEqual(buildFallback({error: () => 'e'}, pending), undefined);
++    assert.strictEqual(buildFallback({pending: () => null}, pending), undefined);
++  });
++
++  it('logs a builder that throws and returns undefined', () => {
++    const originalError = console.error;
++    const logged: unknown[][] = [];
++    console.error = (...args: unknown[]) => void logged.push(args);
++    try {
++      const result = buildFallback(
++        {
++          pend
+```
+
+**File**: `typescript/core/web_core/src/resolution/fallbacks.ts` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import type {ComponentNode} from './component-node.js';
++
++/** What a `pending` fallback gets: a component that may still arrive. */
++export interface A2uiPendingInfo {
++  /** The id of the component that has not arrived (the surface's root id before the root arrives). */
++  componentId: string;
++  /** The type of the component whose child this is. Absent for the root. */
++  parentComponentType?: string;
++}
++
++/** Why a node is in error. */
++export interface A2uiFallbackError {
++  /** Open-ended: `'unknown-type'` | `'cyclic'` | `'unresolved-reference'` | kinds added later. */
++  type: string;
++  /** The declared type, for `'unknown-type'`. */
++  componentType?: string;
++}
++
++/** What an `error` fallback gets: a component that will not render unless the agent changes it. */
++export interface A2uiErrorInfo {
++  componentId: string;
++  parentComponentType?: string;
++  error: A2uiFallbackError;
++}
++
++/**
++ * The UI a surface shows for nodes that can't render yet (`pending`) or at all (`error`), in
++ * the framework's view type `V`. A missing category, or a builder that returns null or
++ * undefined, renders nothing and takes no layout space.
++ */
++export interface A2uiFallbacks<V> {
++  /** Returns the view for a pending node, or null/undefined to render nothing. */
++  pending?: (info: A2uiPendingInfo) => V | null | undefined;
++  /** Returns the view for a node in error, or null/undefined to render nothing. */
++  error?: (info: A2uiErrorInfo) => V | null | undefined;
++}
++
++/** A fallback category with the `info` its builder gets. */
++export type A2uiFallbackRequest =
++  | {category: 'pending'; info: A2uiPendingInfo}
++  | {category: 'error'; info: A2uiErrorInfo};
++
++/** The request for the surface's root before it arrives. */
++export function rootPendingRequest(rootId: string): A2uiFallbackRequest {
++  return {category: 'pending', info: {componentId: rootId}};
++}
++
++/**
++ * The fallback request for `node`, or `undefined` when it has resolved or was disposed.
++ *
++ * @param node The node that may need a fallback.
++ * @param parentComponentType The type of the component rendering `node`; omit for the root.
++ */
++export function fallbackRequestFor(
++  node: ComponentNode,
++  parentComponentType?: string,
++): A2uiFallbackRequest | undefined {
++  if (node.disposed) return undefined;
++  const base = {
++    componentId: node.componentId,
++    ...(parentComponentType !== undefined ? {parentComponentType} : {}),
++  };
++  switch (node.state) {
++    case 'pending':
++      return {category: 'pending', info: base};
++    case 'unknown-type':
++      return {
++        category: 'error',
++        info: {...base, error: {type: 'unknown-type', componentType: node.type}},
++      };
++    case 'cyclic':
++      return {category: 'error', info: {...base, error: {type: 'cyclic'}}};
++    default:
++      return undefined;
++  }
++}
++
++/**
++ * Runs the builder `fallbacks` has for `request`. Returns `undefined` when there is none, when
++ * it returns null or undefined, or when it throws: a throwing builder is logged and its node
++ * renders nothing. Builders don't report errors; the resolver or adapter already has.
++ */
++export function buildFallback<V>(
++  fallbacks: A2uiFallbacks<V> | undefined,
++  request: A2uiFallbackRequest,
++): V | undefined {
++  try {
++    const view =
++      request.category === 'pending'
++        ? fallbacks?.pending?.(request.info)
++        : fallbacks?.error?.(request.info);
++    return view ?? undefined;
++  } catch (e) {
++    console.error(`A2UI ${request.category} fallback for '${request.info.componentId}' threw:`, e);
++    return undefined;
++  }
++}
+```
+
+**File**: `typescript/core/web_core/src/resolution/index.ts` (modified, +10/-0)
+```diff
+@@ -59,6 +59,16 @@ export {
+   /** Resolution state of a component node in the rendered tree. */
+   type NodeState,
+ } from './component-node.js';
++export {
++  buildFallback,
++  fallbackRequestFor,
++  rootPendingRequest,
++  type A2uiErrorInfo,
++  type A2uiFallbackError,
++  type A2uiFallbackRequest,
++  type A2uiFallbacks,
++  type A2uiPendingInfo,
++} from './fallbacks.js';
+ export {NodeResolver, type NodeResolverOptions} from './node-resolver.js';
+ export {
+   extractRefFields,
+```
+
+**File**: `typescript/core/web_core/src/universal/a2ui-lit-element.test.ts` (modified, +5/-0)
+```diff
+@@ -422,6 +422,11 @@ describe('A2uiLitElement', () => {
+ 
+     // A child that is still a placeholder renders nothing.
+     assert.strictEqual((el as any).renderNode('missing'), nothing);
++    // The deprecated isChildResolved still reports whether the child itself has resolved.
++    assert.strictEqual(el.isChildResolved('child_id'), true);
++    assert.strictEqual(el.isChildResolved(childNode), true);
++    assert.strictEqual(el.isChildResolved('missing'), false);
++    assert.strictEqual(el.isChildResolved(missingNode), false);
+     // Passing a ComponentNode directly to renderNode renders that node.
+     const host = document.createElement('div');
+     render((el as any).renderNode(childNode), host);
+```
+
+**File**: `typescript/core/web_core/src/universal/a2ui-lit-element.ts` (modified, +73/-15)
+```diff
+@@ -44,7 +44,8 @@ import {
+   type ResolvedAccessibilityAttributes,
+   resolveAccessibilityProps,
+ } from './host_accessibility.js';
+-import {canRenderA2uiNode, renderA2uiNode} from './render-a2ui-node.js';
++import {canRenderA2uiNode, renderA2uiNode, renderA2uiNodeOrNull} from './render-a2ui-node.js';
++import {onFallbacksChanged} from './fallback_renderer.js';
+ import type {WebComponentImplementation} from './web_component_implementation.js';
+ 
+ export type {CheckableResolvedProps, ResolvedAccessibilityAttributes};
+@@ -118,6 +119,9 @@ export abstract class A2uiLitElement<
+   private _controllerContext?: ComponentContext;
+   private _controllerNode?: ComponentNode;
+   private fallbackDomId?: string;
++  /** The surface of an unresolved child in the last render, if there was one. */
++  private placeholderSurface?: object;
++  private fallbackListener?: {surface: object; stop: () => void};
+   private readonly _hostAccessibility = new HostAccessibility(this);
+ 
+   /**
+@@ -356,6 +360,7 @@ export abstract class A2uiLitElement<
+   override connectedCallback() {
+     super.connectedCallback();
+     this.adoptLightDomStyles();
++    this.listenForFallbackChanges();
+     dispatchA2uiElementConnected(this);
+   }
+ 
+@@ -402,31 +407,56 @@ export abstract class A2uiLitElement<
+    * Helper method to render a child A2UI node.
+    * Abstracts away the need to manually create a ComponentContext.
+    *
++   * A child that has not resolved (pending, unknown type or cyclic) renders the surface's
++   * fallback for it, with this element's type as `parentComponentType`, or nothing.
++   *
+    * @param childRef The reference to the child component to render. Either a string ID
+    *                 or a reference object containing `{id, basePath}`.
+    * @param customPath An explicit data model path to bind the child to. If provided,
+    *                   this overrides any path defined in the `childRef` object. If omitted,
+    *                   falls back to the `childRef`'s `basePath`, or the current component's path.
+    *
+-   * @return A Lit template result containing the rendered child component, or `nothing` if the reference is empty.
++   * @return The rendered child, or `nothing` if it renders nothing.
++   */
++  protected renderNode(childRef?: ComponentNode | A2uiChildRef, customPath?: string): unknown {
++    return this.renderNodeOrNull(childRef, customPath) ?? nothing;
++  }
++
++  /**
++   * What `renderNode(childRef, customPath)` renders, or `null` when it renders nothing: the
++   * child is unresolved and the surface has no fallback for it (or the fallback returns
++   * nothing), or the reference is empty.
++   *
++   * Containers that give each child a slot of their own (an `<li>`, an item `div`) lay out
++   * exactly the children for which this is not `null`, wrapper included, so a child that
++   * renders nothing takes no marker or gap while a fallback takes a slot like any child.
+    */
+-  protected renderNode(childRef?: ComponentNode | A2uiChildRef, customPath?: string) {
++  protected renderNodeOrNull(
++    childRef?: ComponentNode | A2uiChildRef,
++    customPath?: string,
++  ): unknown {
+     const child = this.resolveChild(childRef, customPath);
+-    if (!child) return nothing;
+-    if ('node' in child) return renderA2uiNode(child.node);
++    if (!child) return null;
++    if ('node' in child) {
++      if (child.node.isPlaceholder) this.placeholderSurface = child.surface;
++      return renderA2uiNodeOrNull(child.node, {
++        surface: child.surface,
++        parentComponentType: this.node?.type,
++      });
++    }
+     const childContext = new ComponentContext(child.surface, child.componentId, child.path);
+     const childCatalog: Catalog<WebComponentImplementation> = childContext.componentModel.catalog;
+-    return renderA2uiNode(childContext, childCatalog);
++    const rendered = renderA2uiNode(childContext, childCatalog);
++    return rendered === nothing ? null : rendered;
+   }
+ 
+   /**
+    * Whether the child `renderNode(childRef, customPath)` would render has resolved: its
+-   * component has arrived and its type has an implementation. An unresolved child (pending,
+-   * unknown type or cyclic) renders nothing.
++   * component has arrived and its type has an implementation.
+    *
+-   * Containers that give each child a slot of their own (an `<li>`, an item `div`) use this to
+-   * leave unresolved children out entirely, wrapper included, so they take no marker or gap.
+-   * It shares `renderNode`'s lookup, so the two always agree.
++   * @deprecated Use `renderNodeOrNull`, which also accounts for the surface's fallbacks: an
++   * unresolved child with a fallback renders it and takes a slot. This method still reports
++   * only whether the child itself has resolved.
+    */
+   protected isChildResolved(childRef?: ComponentNode | A2uiChildRef, customPath?: string): boolean {
+     const child = this.resolveChild(childRef, customPath);
+@@ -446,7 +476,7 @@ export abstract class A2uiLitElement<
+     childRef?: ComponentNo
+```
+
+**File**: `typescript/core/web_core/src/universal/basic_catalog/components/List.test.ts` (modified, +137/-0)
+```diff
+@@ -25,11 +25,16 @@ import {
+   SurfaceModel,
+   Subscription,
+ } from '../../../v0_9/index.js';
++import type {ProcessableMessagePayload} from '../../../processing/message-processor.js';
+ import {NodeResolver} from '../../../resolution/node-resolver.js';
+ import type {ComponentNode} from '../../../resolution/component-node.js';
+ import {getValue} from '../../../reactivity/signals.js';
++import {html} from 'lit';
++import type {A2uiFallbackRequest} from '../../../resolution/fallbacks.js';
+ import {
+   type A2uiWebComponentElement,
++  notifyFallbacksChanged,
++  registerFallbackRenderer,
+   registerUniversalElement,
+   type WebComponentImplementation,
+ } from '../../index.js';
+@@ -52,6 +57,7 @@ describe('List Component', () => {
+   let element: A2uiWebComponentElement | null = null;
+   let subscription: Subscription | null = null;
+   let resolver: NodeResolver | null = null;
++  let unregister: (() => void) | null = null;
+ 
+   beforeEach(() => {
+     processor = new MessageProcessor([basicCatalog]);
+@@ -96,6 +102,8 @@ describe('List Component', () => {
+     // Disposed here so that a failed assertion doesn't leave it subscribed to the surface.
+     resolver?.dispose();
+     resolver = null;
++    unregister?.();
++    unregister = null;
+     if (element) {
+       element.remove();
+       element = null;
+@@ -221,6 +229,135 @@ describe('List Component', () => {
+     );
+   });
+ 
++  /** A List over `a`, `late` and `b` where `late` has not arrived, with `sendLate` to send it. */
++  async function pendingList(version: 'v0.9' | '1.0') {
++    const catalog =
++      version === 'v0.9'
++        ? basicCatalog
++        : (await import('../../../catalogs/basic/v1/index.js')).basicCatalog;
++    const nodeProcessor = new MessageProcessor([catalog]);
++    nodeProcessor.processMessages([
++      {version, createSurface: {surfaceId: 'fb-surface', catalogId: catalog.id}},
++      {
++        version,
++        updateComponents: {
++          surfaceId: 'fb-surface',
++          components: [
++            {id: 'root', component: 'List', children: ['a', 'late', 'b']},
++            {id: 'a', component: 'Text', text: 'A'},
++            {id: 'b', component: 'Text', text: 'B'},
++          ],
++        },
++      },
++    ] as ProcessableMessagePayload);
++    const fbSurface = nodeProcessor.model.getSurface('fb-surface')!;
++    resolver = new NodeResolver(fbSurface, catalog);
++    const sendLate = () =>
++      nodeProcessor.processMessages([
++        {
++          version,
++          updateComponents: {
++            surfaceId: 'fb-surface',
++            components: [{id: 'late', component: 'Text', text: 'Late'}],
++          },
++        },
++      ] as ProcessableMessagePayload);
++    return {surface: fbSurface, root: getValue(resolver.rootNode)!, sendLate};
++  }
++
++  async function mountList(root: ComponentNode) {
++    const el = document.createElement('a2ui-list') as A2uiWebComponentElement;
++    element = el;
++    document.body.appendChild(el);
++    await asyncUpdate(el, e => {
++      e.node = root;
++    });
++    return el;
++  }
++
++  for (const version of ['v0.9', '1.0'] as const) {
++    it(`gives a child whose fallback renders something an item, replaced in place on arrival (${version})`, async () => {
++      const {surface: fbSurface, root, sendLate} = await pendingList(version);
++      const requests: A2uiFallbackRequest[] = [];
++      unregister = registerFallbackRenderer(fbSurface, request => {
++        requests.push(request);
++        return html`<span class="fb">loading ${request.info.componentId}</span>`;
++      });
++      const el = await mountList(root);
++      const items = () => [...el.querySelectorAll('.a2ui-list-item-none')];
++
++      assert.strictEqual(items().length, 3);
++      const lateItem = items()[1];
++      assert.strictEqual(lateItem.querySelector('.fb')?.textContent, 'loading late');
++      assert.deepStrictEqual(requests[0], {
++        category: 'pending',
++        info: {componentId: 'late', parentComponentType: 'List'},
++      });
++
++      sendLate();
++      await (el as unknown as {updateComplete: Promise<unknown>}).updateComplete;
++      assert.strictEqual(items().length, 3);
++      assert.strictEqual(items()[1], lateItem, 'the item stays; only its content changes');
++      assert.strictEqual(el.querySelector('.fb'), null);
++      assert.strictEqual(
++        (lateItem.querySelector('a2ui-basic-text') as A2uiWebComponentElement | null)?.node
++          ?.componentId,
++        'late',
++      );
++    });
++  }
++
++  it('runs the fallback renderer once per unresolved child per render', async () => {
++    const {surface: fbSurface, root} = await pendingList('v0.9');
++    let calls = 0;
++    unregister = registerFallbackRenderer(fbSurface, () => {
++      calls++;
++      return html`<span class="fb"></span>`;
++    });
++    const el = await mountList(root);
++    assert.strictEqual(calls, 1, 'deciding the item and rendering it share one call');
++    const lit = el as unknown as {requestUpdate(): void; updateComplete: Promise<unkn
+```
+
+---
+
+### Incident Patch 3: `6275ea36` (2026-12-29)
+**Commit Message**: fix(web_core)!: check v1.0 catalogs read from JSON against the v1.0 common types (#4349)
+
+## Problem
+
+In web_core, a v1.0 catalog loaded with `Catalog.fromJson` resolves its
+`common_types.json` references in the runtime superset of v0.9 and v1.0.
+So it accepts a check rule whose `condition` is a literal boolean, or
+that has a key `CheckRule` does not define, which the built-in v1.0
+basic catalog rejects. `@a2ui/agent` builds every catalog with
+`Catalog.fromJson`, so its `validatePayload` accepts these rules, while
+the Python agent SDK's `validate_payload` rejects them. #4348 has the
+mechanism.
+
+With this PR, a v1.0 catalog read from JSON is checked against the v1.0
+common types, as the built-in catalog is. A v1.0 producer that writes
+such a check rule, or a function call with a key other than `@call`,
+`catalogId` and `args`, now gets a validation error, so this is a
+breaking change.
+
+BREAKING CHANGE: (v1.0) `Catalog.fromJson` resolves a v1.0 catalog's
+`common_types.json` references, and the `ComponentCommon` its components
+compose, in the v1.0 common types instead of the runtime superset of
+v0.9 and v1.0, so a v1.0 catalog read from JSON validates as the
+built-in v1.0 basic catalog
+
+**File**: `typescript/agents/a2ui_agent/tests/unit/utils/renderer-function-call-validation.test.ts` (modified, +2/-6)
+```diff
+@@ -486,16 +486,12 @@ describe('callRendererFunction validation', () => {
+   });
+ 
+   it.each([
+-    [
+-      'missing @call',
+-      {call: 'scrollTo', catalogId: CUSTOM_ID},
+-      /is missing a string '@call' field/,
+-    ],
++    ['missing @call', {call: 'scrollTo', catalogId: CUSTOM_ID}, /'@call' is a required property/],
+     ['non-string @call', {'@call': 42, catalogId: CUSTOM_ID}, /callFunction\.@call/],
+     [
+       'extra field',
+       {'@call': 'scrollTo', catalogId: CUSTOM_ID, args: {id: 'x'}, bogus: 1},
+-      /has unrecognized field 'bogus' on callFunction/,
++      /Unrecognized key\(s\) in object: 'bogus' at 'callRendererFunction\.callFunction'/,
+     ],
+     [
+       'null args',
+```
+
+**File**: `typescript/catalogs/foundation/src/base/foundation-element.test.ts` (modified, +1/-1)
+```diff
+@@ -740,7 +740,7 @@ describe('A2uiFoundationElement & injectFoundationStyles', () => {
+             errorText: {'@path': '/err'},
+             '@checks': [
+               {
+-                condition: {call: 'required', args: {value: {'@path': '/val'}}},
++                condition: {'@call': 'required', args: {value: {'@path': '/val'}}},
+                 message: 'Value is required',
+               },
+             ],
+```
+
+**File**: `typescript/catalogs/mcp/src/functions/callMcpTool.test.ts` (modified, +23/-14)
+```diff
+@@ -173,9 +173,15 @@ function createFakeClient(options: FakeClientOptions = {}): FakeClient {
+   return client;
+ }
+ 
+-const createTestDataContext = (model: DataModel, catalog: Catalog<any>, path = '/') => {
++const createTestDataContext = (
++  model: DataModel,
++  catalog: Catalog<any>,
++  path = '/',
++  protocolVersion?: string,
++) => {
+   const mockSurface = {
+     dataModel: model,
++    protocolVersion,
+     defaultCatalog: {invoker: catalog.invoker},
+     availableCatalogs: new Map(),
+     dispatchError: () => {},
+@@ -245,12 +251,12 @@ describe('callMcpTool', () => {
+ 
+     it('parses dynamic data bindings in name and arguments', () => {
+       const parsed = CallMcpToolApi.schema.parse({
+-        name: {path: '/selectedTool'},
+-        arguments: {city: {path: '/user/city'}, count: 10},
++        name: {'@path': '/selectedTool'},
++        arguments: {city: {'@path': '/user/city'}, count: 10},
+       });
+       assert.deepStrictEqual(parsed, {
+-        name: {path: '/selectedTool'},
+-        arguments: {city: {path: '/user/city'}, count: 10},
++        name: {'@path': '/selectedTool'},
++        arguments: {city: {'@path': '/user/city'}, count: 10},
+       });
+     });
+ 
+@@ -985,16 +991,19 @@ describe('callMcpTool', () => {
+         location: 'Paris',
+         options: {days: 3},
+       });
+-      const context = createTestDataContext(dataModel, catalog);
+-
+-      await catalog.invoker(
+-        'callMcpTool',
+-        {
+-          name: {path: '/toolName'},
+-          arguments: {city: {path: '/location'}, days: {path: '/options/days'}, unit: 'metric'},
++      const context = createTestDataContext(dataModel, catalog, '/', '1.0');
++
++      await context.resolveDynamicValue({
++        '@call': 'callMcpTool',
++        'args': {
++          name: {'@path': '/toolName'},
++          arguments: {
++            city: {'@path': '/location'},
++            days: {'@path': '/options/days'},
++            unit: 'metric',
++          },
+         },
+-        context,
+-      );
++      });
+ 
+       assert.strictEqual(client.calls[0].toolName, 'get_forecast');
+       assert.deepStrictEqual(client.calls[0].args, {city: 'Paris', days: 3, unit: 'metric'});
+```
+
+**File**: `typescript/catalogs/mcp/src/functions/callMcpTool.ts` (modified, +3/-4)
+```diff
+@@ -124,10 +124,9 @@
+  * A failed call writes nothing to `targetDataPath`.
+  */
+ 
+-// The argument schemas come from the v1.0 entry point: its `DynamicValue` accepts both the v1.0
+-// `@path`/`@call` directives and the v0.9 `path`/`call` ones, so a v1.0 payload binding a tool
+-// argument validates when the surface is processed. The message types stay the v0.9 ones, which
+-// describe every payload a tool result may carry.
++// The argument schemas come from the v1.0 entry point, so a v1.0 payload binding a tool argument
++// with `@path` or `@call` validates when the surface is processed. The message types stay the v0.9
++// ones, which describe every payload a tool result may carry.
+ import type {A2uiMessage, CreateSurfaceMessage} from '@a2ui/web_core/v0_9';
+ import {
+   A2uiExpressionError,
+```
+
+**File**: `typescript/core/web_core/src/catalog/schema_loader.test.ts` (modified, +44/-8)
+```diff
+@@ -155,10 +155,46 @@ describe('Catalog.fromJson & schema_loader', () => {
+     const input = catalog.components.get('Input');
+     assert.ok(input);
+     const shape = (input.schema as z.ZodObject<any>).shape;
+-    assert.ok(shape.checks);
++    assert.ok(shape['@checks']);
+     assert.ok(shape.label);
+   });
+ 
++  it("checks a v1.0 catalog's check rules against the v1.0 common types", () => {
++    const v10BasicCatalogPath = resolve(process.cwd(), '../../../catalogs/basic/v1/catalog.json');
++    const v10Validator = new PayloadValidator(
++      Catalog.fromJson(JSON.parse(readFileSync(v10BasicCatalogPath, 'utf-8'))),
++      STRICT_VALIDATION,
++    );
++    const field = (rule: Record<string, unknown>) => ({
++      'id': 'name',
++      'component': 'TextField',
++      'label': 'Name',
++      'value': {'@path': '/name'},
++      '@checks': [rule],
++    });
++    // A v1.0 condition is a binding or a call, and a rule takes no other key.
++    for (const rule of [{condition: true}, {condition: {'@path': '/ok'}, foo: 1}]) {
++      assert.throws(
++        () => v10Validator.validateComponent(field(rule)),
++        A2uiValidationError,
++        `expected ${JSON.stringify(rule)} to be rejected`,
++      );
++    }
++    v10Validator.validateComponent(field({condition: {'@path': '/ok'}}));
++
++    // A v0.9 condition is a DynamicBoolean, which a literal boolean is.
++    new PayloadValidator(
++      Catalog.fromJson(basicCatalogJson, '0.9'),
++      STRICT_VALIDATION,
++    ).validateComponent({
++      id: 'name',
++      component: 'TextField',
++      label: 'Name',
++      value: {path: '/name'},
++      checks: [{condition: true, message: 'Required'}],
++    });
++  });
++
+   it('resolves the Child reference from common_types.json', () => {
+     const v10BasicCatalogPath = resolve(process.cwd(), '../../../catalogs/basic/v1/catalog.json');
+     const v10BasicCatalogJson = JSON.parse(readFileSync(v10BasicCatalogPath, 'utf-8'));
+@@ -749,9 +785,10 @@ describe('Catalog.fromJson & schema_loader', () => {
+   });
+ 
+   /**
+-   * A v1.0 catalog whose Toggle narrows properties that a standard mixin
+-   * (`checks` from Checkable), a local definition (`label`, `size` from Base)
+-   * and an inline branch (`size`) also declare, with the mixins listed last.
++   * A v1.0 catalog whose Toggle narrows properties that a local definition
++   * (`label`, `size` from Base) and an inline branch (`size`) also declare,
++   * with the mixins listed last. Its `checks` is its own property, since the
++   * v1.0 Checkable declares `@checks`.
+    */
+   const precedenceCatalog = {
+     catalogId: 'https://example.com/precedence.json',
+@@ -788,13 +825,12 @@ describe('Catalog.fromJson & schema_loader', () => {
+     assert.ok(!schema.safeParse({size: 'large'}).success, 'top level beats the inline branch');
+     assert.ok(!schema.safeParse({size: true}).success, 'top level beats the local definition');
+     assert.deepStrictEqual(Object.keys(schema.shape), [
+-      'checks',
+       '@checks',
+-      'accessibility',
+       '@accessibility',
+       '@metadata',
+       'label',
+       'size',
++      'checks',
+     ]);
+   });
+ 
+@@ -1024,7 +1060,7 @@ describe('Catalog.fromJson & schema_loader', () => {
+         count: 5,
+         child: 'child_1',
+         tone: 'info',
+-        checks: [{condition: true, message: 'Valid'}],
++        checks: [{condition: {'@path': '/form/valid'}, message: 'Valid'}],
+         accessibility: {label: 'Field label'},
+       });
+ 
+@@ -1113,7 +1149,7 @@ describe('Catalog.fromJson & schema_loader', () => {
+       id: 'score_1',
+       component: 'ScoreInput',
+       checks: 3,
+-      '@checks': [{condition: true, message: 'Must pass'}],
++      '@checks': [{condition: {'@path': '/score/valid'}, message: 'Must pass'}],
+     });
+   });
+ 
+```
+
+**File**: `typescript/core/web_core/src/catalog/schema_loader.ts` (modified, +23/-8)
+```diff
+@@ -21,6 +21,7 @@ import {isAtLeastVersion} from '../common/semver.js';
+ import {assertUax31Identifier} from '../common/uax31.js';
+ import {A2uiCatalogError} from '../errors.js';
+ import {CommonSchemas, ComponentCommonSchema} from '../types/common-types.js';
++import * as V10CommonTypes from '../v1_0/schema/common-types.js';
+ import {AT_COMPONENT_MIXIN_KEYS, markStandardMixinSchema} from './component_envelope.js';
+ import {exclusiveUnion} from './exclusive_union.js';
+ import {JsonComponentApi, JsonFunctionApi} from './json_entries.js';
+@@ -91,17 +92,27 @@ function resolveJsonPointer(
+   return typeof curr === 'object' && curr !== null ? (curr as Record<string, unknown>) : undefined;
+ }
+ 
++/**
++ * The common types that the protocol references of a v1.0 catalog document
++ * resolve in, keyed by the document `parseCatalogSchema` parses. The
++ * references of any other document resolve in the runtime superset of v0.9
++ * and v1.0, `CommonSchemas` from `types/common-types.ts`.
++ */
++const commonSchemasByDocument = new WeakMap<object, Record<string, z.ZodTypeAny>>();
++
+ /**
+  * Resolves a standard protocol `$ref` to its corresponding common type schema.
+  *
+  * @param ref JSON Schema reference string.
++ * @param rootDoc Root schema document containing the reference. A v1.0
++ *     catalog's references resolve in the v1.0 common types.
+  * @return The matching Zod schema, or undefined if not a known protocol definition.
+  */
+-function resolveProtocolRef(ref: string): z.ZodTypeAny | undefined {
++function resolveProtocolRef(ref: string, rootDoc?: object): z.ZodTypeAny | undefined {
++  const schemas: Record<string, z.ZodTypeAny> =
++    (rootDoc && commonSchemasByDocument.get(rootDoc)) ?? CommonSchemas;
+   const defName = ref.split(/#\/(?:\$defs|definitions)\//)[1];
+-  return defName && Object.hasOwn(CommonSchemas, defName)
+-    ? (CommonSchemas as Record<string, z.ZodTypeAny>)[defName]
+-    : undefined;
++  return defName && Object.hasOwn(schemas, defName) ? schemas[defName] : undefined;
+ }
+ 
+ /**
+@@ -255,7 +266,7 @@ function convertRefToZod(
+   visitedPointers: Set<string>,
+   defCache: Map<string, z.ZodTypeAny>,
+ ): z.ZodTypeAny | undefined {
+-  const resolvedProtocol = resolveProtocolRef(ref);
++  const resolvedProtocol = resolveProtocolRef(ref, rootDoc);
+   if (resolvedProtocol) {
+     const defName = ref.split(/#\/(?:\$defs|definitions)\//)[1];
+     const desc =
+@@ -849,14 +860,17 @@ type ComponentSubSchema =
+  * mixin properties.
+  *
+  * The component's `id` and catalog are envelope fields rather than
+- * properties, and below v1.0 `metadata` is not part of the protocol.
++ * properties, and below v1.0 `metadata` is not part of the protocol. The
++ * components of a v1.0 catalog inherit the v1.0 `ComponentCommon`, and those
++ * of any other catalog the runtime superset's.
+  *
+  * @param isAtLeastV10 Whether the catalog targets protocol v1.0 or higher.
+  * @return The inherited property schemas, keyed by their wire names.
+  */
+ function componentCommonMixinProperties(isAtLeastV10: boolean): Record<string, z.ZodTypeAny> {
+   const properties: Record<string, z.ZodTypeAny> = {};
+-  for (const [key, schema] of Object.entries(ComponentCommonSchema.shape)) {
++  const common = isAtLeastV10 ? V10CommonTypes.ComponentCommonSchema : ComponentCommonSchema;
++  for (const [key, schema] of Object.entries(common.shape)) {
+     if (!isAtLeastV10 && key.startsWith('@')) continue;
+     const bareKey = key.replace(/^@/, '');
+     if (bareKey === 'id' || bareKey === 'catalogId') continue;
+@@ -923,7 +937,7 @@ function collectComponentSubSchemas(
+           // The referenced document is not loaded here, so fall back to the zod mirror of
+           // the canonical type. Without this the mixin is dropped with no error, which is
+           // how `checks` used to disappear from every Checkable component.
+-          const mirror = resolveProtocolRef(ref);
++          const mirror = resolveProtocolRef(ref, rootDoc);
+           if (mirror instanceof z.ZodObject) {
+             const properties: Record<string, z.ZodTypeAny> = {};
+             for (const [key, prop] of Object.entries(mirror.shape as z.ZodRawShape)) {
+@@ -1732,6 +1746,7 @@ export function parseCatalogSchema(
+     // Before anything reads the entries, so no unsupported reference is ever
+     // followed.
+     assertSupportedV10Refs(catalogSchema, '');
++    commonSchemasByDocument.set(catalogSchema, V10CommonTypes.CommonSchemas);
+   }
+ 
+   const componentsMap = (catalogSchema.components as Record<string, unknown>) ?? {};
+```
+
+**File**: `typescript/core/web_core/src/catalogs/basic/v1/basic_catalog_elements.test.ts` (modified, +34/-0)
+```diff
+@@ -25,6 +25,8 @@ import {
+   Catalog,
+   GenericBinder,
+   A2uiExpressionError,
++  A2uiValidationError,
++  DynamicValueSchema,
+   PayloadValidator,
+   getValue,
+ } from '../../../v1_0/index.js';
+@@ -129,6 +131,38 @@ describe('v1.0 Basic Catalog & Universal Custom Elements', () => {
+     });
+   });
+ 
++  it("PayloadValidator rejects v0.9's bare path and call keys as v1.0 dynamic values", () => {
++    const validator = new PayloadValidator(basicCatalog);
++    for (const text of [{path: '/name'}, {call: 'formatString', args: {value: 'Hi'}}]) {
++      assert.throws(
++        () => validator.validateComponent({id: 'txt1', component: 'Text', text}),
++        A2uiValidationError,
++        `expected ${JSON.stringify(text)} to be rejected`,
++      );
++    }
++    for (const text of [{'@path': '/name'}, {'@call': 'formatString', 'args': {value: 'Hi'}}]) {
++      assert.doesNotThrow(() => validator.validateComponent({id: 'txt1', component: 'Text', text}));
++    }
++    // A plain object with bare path and call keys is a literal DynamicValue in v1.0.
++    assert.ok(DynamicValueSchema.safeParse({path: '/var/log/system.log', call: 'audit'}).success);
++  });
++
++  it('PayloadValidator rejects a v1.0 function call holding a key no function declares', () => {
++    const validator = new PayloadValidator(basicCatalog);
++    const button = (functionCall: Record<string, unknown>) => ({
++      id: 'btn1',
++      component: 'Button',
++      child: 'txt1',
++      action: {functionCall},
++    });
++    const call = {'@call': 'openUrl', 'args': {url: 'https://example.com'}};
++    assert.throws(
++      () => validator.validateComponent(button({...call, bogus: 1})),
++      /Unrecognized key\(s\) in object: 'bogus'/,
++    );
++    assert.doesNotThrow(() => validator.validateComponent(button(call)));
++  });
++
+   it('applies accessibility attributes across BasicCatalogA2uiLitElement host and inner semantic element', async () => {
+     const processor = new MessageProcessor([basicCatalog]);
+     processor.processMessages([
+```
+
+**File**: `typescript/core/web_core/src/processing/message-processor.test.ts` (modified, +17/-16)
+```diff
+@@ -708,7 +708,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-1',
+           callFunction: {
+-            call: 'computeGreeting',
++            '@call': 'computeGreeting',
+             catalogId: 'cat-fn',
+             args: {user: 'Alice'},
+           },
+@@ -1167,7 +1167,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-call-1',
+           callFunction: {
+-            call: 'echoFunction',
++            '@call': 'echoFunction',
+             catalogId: 'rpc-cat',
+             args: {text: 'World'},
+           },
+@@ -1246,7 +1246,7 @@ describe('MessageProcessor', () => {
+           surfaceId: 's2',
+           functionCallId: 'rpc-surf-1',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@path': '/user/name'}},
+           },
+@@ -1261,7 +1261,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-surf-2',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@path': '/user/name'}},
+           },
+@@ -1277,7 +1277,7 @@ describe('MessageProcessor', () => {
+           surfaceId: 'non_existent_surface',
+           functionCallId: 'rpc-surf-3',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {},
+           },
+@@ -1299,7 +1299,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-surf-4',
+           callFunction: {
+-            call: 'readUserName',
++            '@call': 'readUserName',
+             catalogId: 'rpc-model-cat',
+             args: {text: {'@call': '@index'}},
+           },
+@@ -1318,7 +1318,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-surf-5',
+             callFunction: {
+-              call: 'readUserName',
++              '@call': 'readUserName',
+               args: {},
+             },
+           },
+@@ -1340,7 +1340,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-call-2',
+           callFunction: {
+-            call: 'secureAction',
++            '@call': 'secureAction',
+             catalogId: 'rpc-cat',
+             args: {},
+           },
+@@ -1360,7 +1360,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-call-3',
+             callFunction: {
+-              call: 'secureAction',
++              '@call': 'secureAction',
+               catalogId: 'rpc-cat',
+               args: {},
+             },
+@@ -1441,7 +1441,7 @@ describe('MessageProcessor', () => {
+         callRendererFunction: {
+           functionCallId: 'rpc-sync-1',
+           callFunction: {
+-            call: 'echoFunction',
++            '@call': 'echoFunction',
+             catalogId: 'rpc-cat',
+             args: {text: 'SyncTest'},
+           },
+@@ -1473,7 +1473,7 @@ describe('MessageProcessor', () => {
+           callRendererFunction: {
+             functionCallId: 'rpc-sync-2',
+             callFunction: {
+-              call: 'echoFunction',
++              '@call': 'echoFunction',
+               catalogId: 'rpc-cat',
+               args: {},
+             },
+@@ -3248,7 +3248,7 @@ describe('MessageProcessor component envelope mixins', () => {
+           '@catalogId': 'other',
+           '@metadata': {extensions: {com_example_trace: 't1'}},
+           '@accessibility': {label: 'Email address'},
+-          '@checks': [{condition: true, message: 'Required'}],
++          '@checks': [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+         },
+       ]);
+       const root = proc.getSurface('s')!.componentsModel.get('root')!;
+@@ -3257,7 +3257,7 @@ describe('MessageProcessor component envelope mixins', () => {
+       assert.deepStrictEqual(root.properties, {
+         'label': 'Email',
+         '@accessibility': {label: 'Email address'},
+-        '@checks': [{condition: true, message: 'Required'}],
++        '@checks': [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+       });
+       proc.dispose();
+     });
+@@ -3272,7 +3272,7 @@ describe('MessageProcessor component envelope mixins', () => {
+           catalogId: 'other',
+           metadata: {extensions: {com_example_trace: 't1'}},
+           accessibility: {label: 'Email address'},
+-          checks: [{condition: true, message: 'Required'}],
++          checks: [{condition: {'@path': '/form/valid'}, message: 'Required'}],
+         },
+       ]);
+       const root = proc.getSurface('s')!.componentsModel.get('root')!;
+@@ -3281,7 +3281,7 @@ describe('MessageProcessor component envelope mixins', () => {
+       assert.deepStrictEqual(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4903** (2026-12-18): docs: decision diagram composed step (@vpm238)
-- **PR #4902** (2026-12-18): docs: move the decision models docs to gemini-decision-2 (@vpm238)
-- **PR #4901** (2026-12-18): fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (@gspencergoog)
-- **PR #4893** (closed): docs(ecosystem): add xds (@xds/a2ui-react) to catalogs and component libraries (@kjmin-dev)
-- **PR #4890** (closed): docs(agent): document surrounding prose in agent-and-renderer READMEs (@gspencergoog)
-- **PR #4886** (2026-12-18): fix(python/core): keep ComponentId pattern inside $defs.ComponentId (@gspencergoog)
+- **PR #5036** (2026-12-29): docs(release): update release documentation (@polina-c)
+- **PR #5035** (closed): fix(core): visit rootId first in allowMissingRoot cycle detection across SDKs (@jwren)
+- **PR #5034** (closed): fix(e2e): add inline favicon and register @a2ui/markdown-it in web shells (@jwren)
+- **PR #5033** (closed): feat(angular): expose capabilities, data model, and error-returning processing on A2uiRendererService (@jwren)
+- **PR #5032** (closed): fix(python/a2ui_core): emit /version path on unsupported version and format enum version (@jwren)
+- **PR #5031** (closed): fix(web_core): preserve error path and functionCallId on onError and align version errors (@jwren)
 
 ---
 
@@ -3948,31 +3341,32 @@ repeats while accepting small zero-width r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. spec,conformance): add URL security policy contract, basic catalog marks, and co
+## X. deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776)
 
 **RULE**:
-When implementing operations in `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `38458be6`: spec,conformance): add URL security policy contract, basic catalog marks, and conformance suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a9b6594`: deps): pin es-toolkit to ^1.53.1 via resolutions (CVE-2026-144776). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/a2ui-generate-pydantic-models/SKILL.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format`, `default`, and `x-a2ui-url-context` are published through `json_schema_extra`. Below the property level (a leaf `$defs` entry, `items`, `additionalProperties`, a union member, or the single member of a one-item `allOf`), `format` and `x-a2ui-url-context` are published through an `Annotated[..., SchemaKeywords(...)]` type instead. A keyword on the single member of a one-item `allOf` is written on the property itself rather than inside `allOf[0]`; the same URL context applies either way. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
+    "sharp": "0.35.4",
+    "es-toolkit@npm:^1.45.1": "^1.53.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-     - Field constraints (`minItems`, `minimum`, ...) are emitted as `Field` arguments, so they are validated and published; `format` and `default` are published through `json_schema_extra`. An `allOf` member that only adds keywords becomes a `SpecAllOf` annotation.
+    "sharp": "0.35.4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `38458be6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a9b6594` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

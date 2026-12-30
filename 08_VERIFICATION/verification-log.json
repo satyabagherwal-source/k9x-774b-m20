@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-08FD",
-    "timestamp": "2026-12-27T11:39:40.585Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-2AGP",
-    "timestamp": "2026-12-27T11:41:16.537Z",
-    "repository": "FacebookAI/xlm-roberta-base",
-    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-79RK",
-    "timestamp": "2026-12-27T12:13:08.528Z",
-    "repository": "komi-store/komi-store",
-    "learningId": "learn-github-komi-store-komi-store",
-    "contentHash": "91652ac144cf8c9d772a7bf108c18cb3e1fcc9e804f138661acd423a3e779a64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-7GRT",
     "timestamp": "2026-12-27T12:13:17.609Z",
     "repository": "GreptimeTeam/greptimedb",
@@ -7490,6 +7445,51 @@
     "repository": "Jarvis322/macos-sysdata",
     "learningId": "learn-github-jarvis322-macos-sysdata",
     "contentHash": "591ea9a6dc4d84d353fba3ae0915f1cc5ce998342a1669bc506c01e096501d34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-99LK",
+    "timestamp": "2026-12-30T03:13:49.784Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-9D4I",
+    "timestamp": "2026-12-30T03:13:54.354Z",
+    "repository": "a2ui-project/a2ui",
+    "learningId": "learn-github-a2ui-project-a2ui",
+    "contentHash": "e72315fb95373f4c936913f35ef8a3b933bd9830bc972dfa323f66b5e6389e7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-9KQR",
+    "timestamp": "2026-12-30T03:14:04.227Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "ec8d29d1",
+  "source_version": "0a14e573",
   "license": "MIT",
-  "timestamp": "2026-12-28T03:06:31.137Z",
+  "timestamp": "2026-12-30T03:13:50.234Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `ec8d29d1`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T03:06:31.137Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `0a14e573`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T03:13:50.234Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pola-rs/polars` (Commit: `ec8d29d1`)
+- **Target Repository**: `pola-rs/polars` (Commit: `0a14e573`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:06:28.544Z  
+> **Harvest Timestamp**: 2026-12-30T03:13:47.790Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40933 stars
+- **Stars / Engagement**: 40947 stars
 
 ---
 
@@ -1708,11 +1708,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31818** (2026-12-29): **collect_batches hides an engine panic and returns partial data, which sink_delta commits**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  n = 100_003 # Only the last row makes the engine panic. width = pl.when(pl.col("i") == n - 1).then(2**63 - 1).otherwise(1) lf = pl.LazyFrame({"i": range(n)}).select("i", s=pl.col("i").cast(pl.String).str.zfill(width))  print(sum(df.height for df in lf.collect_batches(chunk_size=10_000)))  # no error, rows missing lf.collect(engine="streaming")  # PanicException ```  The first statement prints `0` or `10000`, depending on timing, instead of raising. The second one raises:  ``` pyo3_runtime.PanicException: Formatting argument out of range ```  ### Log output  ```shell polars-stream: running sink_batches in subgraph polars-stream: running select in subgraph polars-stream: running in-memory-source in subgraph  thread 'async-executor-12' (1307699) panicked at crates/polars-ops/src/chunked_array/strings/pad.rs:53:13: Formatting argument out of range ```  ### Issue description  If the streaming engine panics while `collect_batches` runs, the iterator ends as if the query were complete. The panic is printed to `stderr`, but the caller gets part of the rows and no exception.  **Delta:** `sink_delta` writes through `collect_batches` for `mode="merge"`, and when `delta_write_options` are given. It then commits the incomplete data and reports suc
+  **Post-Mortem & Fix Analysis**:
+  > Reproduced both behaviours. The root cause is that `collect_batches` runs the streaming engine inside a worker and the panic in the worker is only printed to stderr, never surfaced to the Python iterator. `sink_delta`'s `merge` and the `delta_write_options` path then commit whatever rows made it through before the panic.  Two concrete fixes, in order of impact:  1. In `collect_batches`, wrap the worker that drives the streaming pipeline so a panic is captured (e.g. via `std::panic::catch_unwind` or by checking the bridge's error channel on each `__next__`) and re-raised as a `ComputeError` from the iterator. This single change fixes `collect_batches`, `sink_delta` (both `merge` and `overwrite` with `delta_write_options`), and the disk-spill case in #31578 you mentioned — `collect` already raises, so `collect_batches` should be a strict superset.  2. Independently, `sink_delta` shouldn't commit until the iterator has signalled clean completion. Even with (1), a half-written commit could
+
 - **Issue #31762** (2026-12-24): **Streaming `over` uses quadratic memory with `implode(maintain_order=False)`**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import resource  import polars as pl  maintain_order = False  # with True, the peak memory increases by only ~15 MiB n, groups = 40_000, 10  lf = pl.LazyFrame({"x": pl.repeat(1.0, n, eager=True)}).with_columns(g=pl.int_range(n) % groups) query = lf.select(pl.col("x").implode(maintain_order=maintain_order).list.sum().over("g"))  before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss query.collect(engine="streaming") after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss print(pl.__version__, (after - before) // 1024, "MiB") ```   ### Log output  ```shell  ```  ### Issue description  Increase of the peak memory for a column of 40,000 `Float64` values (0.3 MB), on Linux with 16 threads:  | Polars | `maintain_order=True` | `maintain_order=False` | |---|---:|---:| | 1.39.3 | 13 MiB | 13 MiB | | 1.40.0 | 13 MiB | ~2,900 MiB | | 1.44.2 | 12 MiB | ~3,000 MiB | | 2.2.0 | 15 MiB | 1,242 MiB |  Doubling `n` in the example roughly quadruples the increase (Polars 2.2.0, `maintain_order=False`):  | `n` | 10,000 | 20,000 | 40,000 | 80,000 | |---|---:|---:|---:|---:| | Increase | 93 MiB | 324 MiB | 1,241 MiB | 4,908 MiB |  Parallelism is not the cause: on 2.2.0, the increase is practically the same with `POLARS_MAX_THREADS=1`.  Only the streaming engine is affec
-
-- **Issue #31713** (2026-12-22): **Float32/Float16 group_by sum loses a large part of the total in large groups**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import numpy as np import polars as pl  print("polars", pl.__version__, "threads", pl.thread_pool_size()) rng = np.random.default_rng(0) columns = {     "float32 ones": np.ones(20_000_000, np.float32),     "float32 prices": np.round(rng.uniform(1, 100, 10_000_000), 2).astype(np.float32),     "float16 ones": np.ones(5_000, np.float16), } for name, x in columns.items():     df = pl.DataFrame({"g": np.zeros(len(x), np.int32), "x": x})     print(         f"{name:14s}  exact {x.astype(np.float64).sum():.1f}"         f"  Series.sum() {df['x'].sum():.1f}"         f"  group_by sum {df.group_by('g').agg(pl.col('x').sum()).item(0, 'x'):.1f}"     ) ```  Run as `for t in 1 2 8; do POLARS_MAX_THREADS=$t python repro.py; done`:  ``` polars 2.2.0 threads 1 float32 ones    exact 20000000.0  Series.sum() 20000000.0  group_by sum 16777216.0 float32 prices  exact 504928879.5  Series.sum() 504928896.0  group_by sum 504284896.0 float16 ones    exact 5000.0  Series.sum() 5000.0  group_by sum 2048.0 polars 2.2.0 threads 2 float32 ones    exact 20000000.0  Series.sum() 20000000.0  group_by sum 20000000.0 float32 prices  exact 504928879.5  Series.sum() 504928896.0  group_by sum 504373696.0 float16 ones    exact 5000.0  Series.sum() 5000.0  group_by sum 4096.0 polars 2.2.0 threads
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1729,822 +1731,815 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d39290f0` (2026-12-26)
-**Commit Message**: fix: Various fixes to parallel hashmap (#31841)
+### Incident Patch 1: `4f8569f4` (2026-12-29)
+**Commit Message**: fix: Raise in `collect_batches` if the engine panics instead of returning partial data (#31825)
 
-**File**: `crates/polars-utils/src/parma/raw/mod.rs` (modified, +116/-88)
+**File**: `crates/polars-lazy/src/frame/mod.rs` (modified, +12/-5)
 ```diff
-@@ -1,6 +1,6 @@
- use std::alloc::Layout;
- use std::marker::PhantomData;
--use std::mem::MaybeUninit;
-+use std::mem::{DropGuard, MaybeUninit};
- use std::ptr::without_provenance_mut;
- use std::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
- use std::sync::{Condvar, Mutex, MutexGuard, RwLock};
-@@ -161,17 +161,17 @@ impl<K: ?Sized, V> AllocHeader<K, V> {
- 
- // A pointer to an entry in the table must be in one of three states:
- //     0               = unclaimed entry
--//     p               = claimed entry
--//     usize::MAX      = claimed entry, now deleted
-+//     p               = claimed entry, possibly deleted (see DELETE_BIT)
-+//     usize::MAX      = claimed entry, now removed
- // The only valid transitions are those which move down the above list.
- const UNCLAIMED: usize = 0;
- const DELETED: usize = usize::MAX;
- 
- // The state field inside an entry is determined by the bottom three bits.
--// If the DELETE_BIT is set then the entry is considered to be deleted and the
--// upper bits contain the next pointer in the freelist. For this reason entries
--// have to be aligned to at least 8 bytes. Otherwise, the top bits contain
--// the hash.
-+// If the DELETE_BIT is set then the entry is considered to be deleted and, once
-+// it is in the freelist, the upper bits contain the next pointer. For this
-+// reason entries have to be aligned to at least 8 bytes. Otherwise, the top bits
-+// contain the hash.
- const INIT_BIT: usize = 0b001;
- const WAIT_BIT: usize = 0b010;
- const DELETE_BIT: usize = 0b100;
-@@ -218,10 +218,11 @@ impl<K: Key + ?Sized, V> EntryHeader<K, V> {
-             if p.is_null() {
-                 std::alloc::handle_alloc_error(layout);
-             }
-+            let p = DropGuard::new(p, |p| std::alloc::dealloc(p.cast(), layout));
-             let state = without_provenance_mut(hash & !(INIT_BIT | WAIT_BIT | DELETE_BIT));
--            Self::state_ptr(p).write(AtomicPtr::new(state));
--            key.init(Self::key_ptr(p));
--            p
-+            Self::state_ptr(*p).write(AtomicPtr::new(state));
-+            key.init(Self::key_ptr(*p));
-+            DropGuard::dismiss(p)
-         }
-     }
- 
-@@ -377,6 +378,11 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
-                     if state.addr() & DELETE_BIT == 0 {
-                         Self::insert_uniq_entry_exclusive(alloc, state.addr(), entry_ptr);
-                         entries_reinserted += 1;
-+                    } else {
-+                        // Left behind by a failed insert.
-+                        let old_head = self.freelist_head.swap(entry_ptr, Ordering::AcqRel);
-+                        (*EntryHeader::state_ptr(entry_ptr))
-+                            .store(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
-                     }
+@@ -776,7 +776,7 @@ impl LazyFrame {
+         let ldf = self.sink_batches(
+             PlanCallback::new(move |df| {
+                 // Stop if receiver has closed.
+-                let send_result = send.send(Ok(df));
++                let send_result = send.send(Ok(Ok(df)));
+                 Ok(send_result.is_err())
+             }),
+             maintain_order,
+@@ -785,8 +785,11 @@ impl LazyFrame {
+         let runner = move || {
+             // We use spawn_blocking here as it has a high blocking thread pool limit.
+             polars_core::runtime::ASYNC.spawn_blocking(move || {
+-                if let Err(e) = ldf.collect_with_engine(engine) {
+-                    runner_send.send(Err(e)).ok();
++                let run = std::panic::AssertUnwindSafe(|| ldf.collect_with_engine(engine));
++                match std::panic::catch_unwind(run) {
++                    Ok(Ok(_)) => {},
++                    Ok(Err(e)) => drop(runner_send.send(Ok(Err(e)))),
++                    Err(panic) => drop(runner_send.send(Err(panic))),
                  }
-             }
-@@ -400,7 +406,6 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
-         &self,
-         hash: usize,
-         header: &AllocHeader<K, V>,
--        entry: &AtomicPtr<EntryHeader<K, V>>,
-         new_entry_ptr: *mut EntryHeader<K, V>,
-         val_f: impl FnOnce(&K) -> Result<V, E>,
-     ) -> Result<*mut EntryHeader<K, V>, E> {
-@@ -414,9 +419,9 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
-             let state = &*EntryHeader::state_ptr(new_entry_ptr);
-             let old_state;
-             if !matches!(r, Ok(Ok(_))) {
--                let old_head = self.freelist_head.swap(new_entry_ptr, Ordering::AcqRel);
--                old_state = state.swap(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
--                entry.store(without_provenance_mut(DELETED), Ordering::Relaxed);
-+                // The entry may have been rehashed into a newer table meanwhile, so leave it for
-+                // the next rehash to move to the freelist, or for `drop` to free.
-+                old_state = state.swap(without_provenance_mut(DELETE_BIT), Ordering::Release);
-                 header.num_deletions.fetch_add(1, Ordering::Release);
-             } else {
-                 old_state = state.swap(
-@@ -494,97 +499,114 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
+             });
+         };
+@@ -2457,7 +2460,8 @@ fn to_planned_query(node: Node, ir_arena: &Arena<IR>, expr_arena: &Arena<AExpr>)
+ }
  
-     fn try_find_or_insert_impl<E>(
-         &self,
--        orig_probe_alloc: *mut AllocHeader<K, V>,
-+        mut orig_probe_alloc: *mut AllocHeader<K, V>,
-         mut prober: Prober,
-         hash: usize,
-         key: &K,
-         val_f: impl FnOnce(&K) -> Result<V, E>,
-         mut eq: impl FnMut(&K) -> bool,
-     ) -> Result<*mut EntryHeader<K, V>, E> {
-         unsafe {
--            let new_entry_ptr = EntryHeader::<K, V>::new(hash, key);
--
--            let alloc = self.start_insert_attempt();
--            if alloc != orig_probe_alloc {
--                prober = Prober::new(hash);
--            }
--
--            let header = &*alloc;
--            let tags = header.tags(alloc);
--            let entries = header.entries(alloc);
--            let group_mask = TagGroup::idx_mask(header.num_entries);
--            let mut needle = TagGroup::all_occupied(hash);
-+            let new_entry = DropGuard::new(Entry
-```
-
-**File**: `crates/polars-utils/src/parma/raw/probe.rs` (modified, +3/-1)
-```diff
-@@ -81,7 +81,9 @@ impl TagGroup {
-     pub fn matches(&mut self, other: &mut TagGroup) -> TagMatches {
-         let self_tags = *self.0.get_mut();
-         let other_tags = *other.0.get_mut();
--        TagMatches(((self_tags ^ other_tags).wrapping_sub(repeat(1))) & !self_tags & repeat(0x80))
-+        // Masking out the top bits prevents borrows between tags, which would give false matches.
-+        let diff = (self_tags ^ other_tags) & repeat(0x7f);
-+        TagMatches((repeat(0x80) - diff) & !self_tags & repeat(0x80))
+ pub struct CollectBatches {
+-    recv: Receiver<PolarsResult<DataFrame>>,
++    /// Holds a panic of the query as `Err`. The query is complete only when it ends without one.
++    recv: Receiver<std::thread::Result<PolarsResult<DataFrame>>>,
+     runner: Option<Box<dyn FnOnce() + Send + 'static>>,
+ }
+ 
+@@ -2475,6 +2479,9 @@ impl Iterator for CollectBatches {
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         self.start();
+-        self.recv.recv().ok()
++        match self.recv.recv().ok()? {
++            Ok(batch) => Some(batch),
++            Err(panic) => std::panic::resume_unwind(panic),
++        }
      }
  }
- 
 ```
 
----
-
-### Incident Patch 2: `dd451077` (2026-12-25)
-**Commit Message**: fix: Keep the list of a SQL UNNEST join readable by its qualified name (#31836)
-
-**File**: `crates/polars-sql/src/binder.rs` (modified, +1/-1)
+**File**: `crates/polars-python/src/lazyframe/general.rs` (modified, +10/-2)
 ```diff
-@@ -60,7 +60,7 @@ use crate::{SQLContext, dyn_visit};
+@@ -22,7 +22,7 @@ use polars_plan::dsl::dsl_resolver::DslResolver;
+ use polars_plan::plans::{AExpr, HintIR, IR, Sorted};
+ use polars_utils::arena::{Arena, Node};
+ use polars_utils::python_function::PythonObject;
+-use pyo3::exceptions::{PyTypeError, PyValueError};
++use pyo3::exceptions::{PyKeyboardInterrupt, PyTypeError, PyValueError};
+ use pyo3::prelude::*;
+ use pyo3::pybacked::PyBackedStr;
+ use pyo3::types::{PyCapsule, PyDict, PyDictMethods, PyList, PyMapping};
+@@ -1771,7 +1771,15 @@ impl PyCollectBatches {
  
- /// `name` with a part that is random for each process, so that a statement can't have the same
- /// name.
--fn internal_name(name: &str) -> String {
-+pub(crate) fn internal_name(name: &str) -> String {
-     static TOKEN: LazyLock<u64> = LazyLock::new(|| RandomState::new().hash_one(0));
-     format!("{name}_{:016x}", *TOKEN)
- }
-```
-
-**File**: `crates/polars-sql/src/context.rs` (modified, +112/-43)
-```diff
-@@ -1,7 +1,7 @@
- use std::borrow::Cow;
- use std::ops::{ControlFlow, Deref};
- use std::sync::atomic::{AtomicU64, Ordering};
--use std::sync::{Arc, Mutex, OnceLock, RwLock};
-+use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
- 
- use chrono::{NaiveDateTime, SubsecRound};
- use polars_core::prelude::*;
-@@ -47,7 +47,7 @@ use crate::action::{
-     AddRows, CatalogAction, Change, ContextChange, ContextEdit, SqlAction, TableContents,
-     TableEdit, Target,
- };
--use crate::binder::{is_outer_name, join_suffix};
-+use crate::binder::{internal_name, is_outer_name, join_suffix};
- use crate::catalog::{
-     CallArg, CallParts, CatalogAlter, CatalogNamespace, CatalogRead, CatalogRegistry,
-     CatalogSpellings, CatalogStatement, CatalogTable, CurrentCatalog, MergeClausePlan, MergePlan,
-@@ -3509,9 +3509,13 @@ impl SQLContext {
- 
-     /// Process UNNEST as a lateral operation when it contains column references
-     /// (handles `CROSS JOIN UNNEST(col) AS name` by exploding the referenced col).
-+    ///
-+    /// The values take the place of the list for `*` and unqualified names; `left_relations`
-+    /// read their list under a hidden name.
-     fn process_unnest_lateral(
--        &self,
--        lf: LazyFrame,
-+        &mut self,
-+        mut lf: LazyFrame,
-+        left_relations: &[String],
-         alias: &Option<TableAlias>,
-         array_exprs: &[SQLExpr],
-         with_offset: bool,
-@@ -3522,18 +3526,25 @@ impl SQLContext {
-             .ok_or_else(|| polars_err!(SQLSyntax: "UNNEST table must have an alias"))?;
-         polars_ensure!(!with_offset, SQLInterface: "UNNEST tables do not support WITH OFFSET; use WITH ORDINALITY");
- 
--        let (mut explode_cols, mut rename_from, mut rename_to) = (
--            Vec::with_capacity(array_exprs.len()),
--            Vec::with_capacity(array_exprs.len()),
--            Vec::with_capacity(array_exprs.len()),
--        );
--        let is_single_col = array_exprs.len() == 1;
--
-+        let item_name = alias.name.value.as_str();
-+        let schema = self.get_frame_schema(&mut lf)?;
-+        // The columns of `lf` to explode, and the names of their values.
-+        let mut lists: Vec<PlSmallStr> = Vec::with_capacity(array_exprs.len() + 1);
-+        let mut names: Vec<PlSmallStr> = Vec::with_capacity(array_exprs.len() + 1);
-+        let mut new_columns = Vec::new();
-         for (i, arr_expr) in array_exprs.iter().enumerate() {
--            let col_name = match arr_expr {
--                SQLExpr::Identifier(ident) => PlSmallStr::from_str(&ident.value),
-+            let (mut list, name) = match arr_expr {
-+                SQLExpr::Identifier(ident) => (PlSmallStr::from_str(&ident.value), &ident.value),
-                 SQLExpr::CompoundIdentifier(parts) => {
--                    PlSmallStr::from_str(&parts.last().unwrap().value)
-+                    let exprs = resolve_compound_identifier(self, parts, Some(&schema))?;
-+                    match exprs.as_slice() {
-+                        [expr] if let Expr::Column(list) = strip_outer_alias(expr) => {
-+                            (list, &parts.last().unwrap().value)
-+                        },
-+                        _ => polars_bail!(
-+                            SQLInterface: "CROSS JOIN UNNEST of a struct field is not supported, found `{}`", arr_expr
-+                        ),
-+                    }
-                 },
-                 SQLExpr::Array(_) => polars_bail!(
-                     SQLInterface: "CROSS JOIN UNNEST with both literal arrays and column references is not supported"
-@@ -3543,54 +3554,104 @@ impl SQLContext {
-                 ),
-             };
-             // alias: column name from "AS t(col)", or table alias
--            if let Some(name) = alias
-+            let name = alias
-                 .columns
-                 .get(i)
-                 .map(|c| c.name.value.as_str())
--                .or_else(|| is_single_col.then_some(alias.name.value.as_str()))
--                .filter(|name| !name.is_empty() && *name != col_name.as_str())
--            {
--                rename_from.push(col_name.clone());
--                rename_to.push(PlSmallStr::from_str(name));
-+                .or_else(|| (array_exprs.len() == 1).then_some(item_name))
-+                .filter(|name| !name.is_empty())
-+                .unwrap_or(name);
-+            // Each value needs its own column to explode.
-+            if lists.contains(&list) {
-+                let repeated = unique_column_name();
-+                new_columns.push(col(list).alias(repeated.clone()));
-+                list = repeated;
-+            }
-+            lists.push(list);
-+            names.push(PlSmallStr::from_str(name));
+     fn __next__(slf: PyRef<'_, Self>, py: Python) -> PyResult<Option<PyDataFrame>> {
+         let inner = Arc::clone(&slf.inner);
+-        py.enter_polars(|| PolarsResult::Ok(inner.lock().next().transpose()?.map(PyDataFrame::new)))
++        let batch = py.enter_polars(|| {
++            PolarsResult::Ok(inner.lock().next().transpose()?.map(PyDataFrame::new))
++        });
++        if matches!(&batch, Err(e) if e.is_instance_of::<PyKeyboardInterrupt>(py)) {
++            // Consume the signal that Python still has pending, which would otherwise raise a
++            // second KeyboardInterrupt. This runs signal handlers, so no locks may be held here.
++            py.check_signals()?;
 +        }
-+
-+        for list in &lists {
-+            let mut hidden = None;
-+            for relation in left_relations {
-+                let Some(mut relation_lf) = self.get_relation_frame(relation)? else {
-+                    continue;
-+                };
-+                for column in self.get_frame_schema(&mut relation_lf)?.iter_
++        batch
+     }
+ 
+     #[allow(unused_variables)]
 ```
 
-**File**: `crates/polars-sql/src/functions.rs` (modified, +3/-3)
+**File**: `py-polars/tests/unit/io/test_collect_batches.py` (modified, +29/-0)
 ```diff
-@@ -38,7 +38,7 @@ use sqlparser::ast::{
- };
- use sqlparser::tokenizer::Span;
- 
--use crate::context::{is_correlated_result_col, is_using_left_key};
-+use crate::context::{is_correlated_result_col, is_hidden_from_column};
- use crate::datetime_template::{ParseFormat, format_with_template, parse_format};
- use crate::group_context::{
-     ValueOverNoRows, has_marked_aggregate, is_marked_aggregate, mark_aggregate,
-@@ -2637,7 +2637,7 @@ impl SQLFunctionVisitor<'_> {
-                                 .iter_names()
-                                 .filter(|name| {
-                                     rx.is_match(name)
--                                        && !is_using_left_key(name)
-+                                        && !is_hidden_from_column(name)
-                                         && !is_correlated_result_col(name)
-                                 })
-                                 .cloned()
-@@ -2656,7 +2656,7 @@ impl SQLFunctionVisitor<'_> {
-                         let hidden: Vec<PlSmallStr> = active_schema
-                             .iter()
-                             .flat_map(|schema| schema.iter_names())
--                            .filter(|name| is_using_left_key(name) || is_correlated_result_col(name))
-+                            .filter(|name| is_hidden_from_column(name) || is_correlated_result_col(name))
-                             .cloned()
-                             .collect();
-                         Ok(match hidden.is_empty() {
-```
-
-**File**: `crates/polars-sql/src/sql_visitors.rs` (modified, +4/-3)
-```diff
-@@ -14,7 +14,7 @@ use sqlparser::ast::{
- use sqlparser::keywords::ALL_KEYWORDS;
- 
- use crate::catalog::CatalogSpellings;
--use crate::context::{RelationName, is_using_left_key, match_qualifier, object_name_to_string};
-+use crate::context::{RelationName, is_hidden_from_column, match_qualifier, object_name_to_string};
- use crate::dyn_visit::{self, visit_expressions};
- use crate::subquery::is_correlated_subquery;
- use crate::subquery_pull_up::expr_subquery;
-@@ -277,8 +277,9 @@ pub(crate) fn check_ambiguous_column(
-     let mut tables: Vec<_> = joined_aliases
-         .iter()
-         .filter(|(t, cols)| {
--            // A hidden USING key is the relation's own column.
--            cols.get(col).is_some_and(|name| !is_using_left_key(name))
-+            // A hidden column is the relation's own.
-+            cols.get(col)
-+                .is_some_and(|name| !is_hidden_from_column(name))
-                 && !using_cols.iter().any(|(ut, uc)| ut == *t && uc == col)
-         })
-         .map(|(t, _)| t.as_str())
-```
-
-**File**: `crates/polars-sql/src/subquery_outer_select.rs` (modified, +3/-2)
-```diff
-@@ -33,7 +33,8 @@ use sqlparser::ast::{
- 
- use crate::SQLContext;
- use crate::context::{
--    RelationName, combine_conditions, is_correlated_result_col, is_using_left_key, match_qualifier,
-+    RelationName, combine_conditions, is_correlated_result_col, is_hidden_from_column,
-+    match_qualifier,
- };
- use crate::dyn_visit::{self, visit_expressions};
- use crate::functions::PolarsSQLFunctions;
-@@ -373,7 +374,7 @@ impl SQLContext {
-         let wildcard_items: Vec<(&str, SQLExpr)> = if is_wildcard {
-             schema
-                 .iter_names()
--                .filter(|name| !is_correlated_result_col(name) && !is_using_left_key(name))
-+                .filter(|name| !is_correlated_result_col(name) && !is_hidden_from_column(name))
-                 .map(|name| {
-                     (
-                         name.as_str(),
-```
-
-**File**: `py-polars/tests/unit/sql/test_unnest.py` (modified, +114/-1)
-```diff
-@@ -1,14 +1,18 @@
- from __future__ import annotations
- 
- from decimal import Decimal as D
-+from typing import TYPE_CHECKING, Any
- 
+@@ -7,6 +7,7 @@
  import pytest
  
  import polars as pl
--from polars.exceptions import SQLInterfaceError, SQLSyntaxError
-+from polars.exceptions import DuplicateError, SQLInterfaceError, SQLSyntaxError
++from polars.exceptions import PanicException
  from polars.testing import assert_frame_equal
- from tests.unit.sql.asserts import assert_sql_matches
  
-+if TYPE_CHECKING:
-+    from polars._typing import EngineType
+ if TYPE_CHECKING:
+@@ -48,6 +49,34 @@ def test_collect_batches() -> None:
+     assert_frame_equal(pl.concat(frames), df)
+ 
+ 
++def _panics_on_last_row(n_rows: int) -> pl.LazyFrame:
++    def f(s: pl.Series) -> pl.Series:
++        if s[-1] == n_rows - 1:
++            # Raising this from Python panics in Rust.
++            msg = "engine panic"
++            raise PanicException(msg)
++        return s
 +
- # ---------------------------------------------------------------------------------
- # NOTE: 'UNNEST' is available as both a table function and a select-level function
- # ---------------------------------------------------------------------------------
-@@ -230,3 +234,112 @@ def test_unnest_with_ordinality() -> None:
-     assert df.sql(query).rows() == [(1, 1), (2, 2)]
-     with pytest.raises(SQLInterfaceError, match="is a column already"):
-         df.sql("SELECT * FROM self CROSS JOIN UNNEST(xs) WITH ORDINALITY AS u(x)")
++    return pl.LazyFrame({"a": range(n_rows)}).select(
++        pl.col("a").map_batches(f, return_dtype=pl.Int64, is_elementwise=True)
++    )
 +
 +
-+@pytest.mark.parametrize(
-+    ("query", "expected"),
-+    [
-+        (
-+            "SELECT COUNT(DISTINCT k.a) FROM t k CROSS JOIN UNNEST(k.a) AS u(a)",
-+            [(2,)],
-+        ),
-+        (
-+            "SELECT k.a, u.a FROM t k CROSS JOIN UNNEST(k.a) AS u(a)",
-+            [([1, 2], 1), ([1, 2], 2), ([2, 3], 2), ([2, 3], 3)],
-+        ),
-+        (
-+            "SELECT k.a, u.x FROM t k CROSS JOIN UNNEST(k.a) AS u(x) WHERE u.x = k.id",
-+            [([1, 2], 1), ([2, 3], 2)],
-+        ),
-+        (
-+            "SELECT k.* FROM t k CROSS JOIN UNNEST(k.a) AS u(a) WHERE a = 1",
-+            [(1, [1, 2], [7])],
-+        ),
-+        (
-+            "SELECT k.a, SUM(u.a) FROM t k CROSS JOIN UNNEST(k.a) AS u(a) GROUP BY k.a",
-+            [([1, 2], 3), ([2, 3], 5)],
-+        ),
-+        # A name that another column has.
-+        (
-+            "SELECT k.id, u.id FROM t k CROSS JOIN UNNEST(k.a) AS u(id)",
-+            [(1, 1), (1, 2), (2, 2), (2, 3)],
-+        ),
-+        # The same list twice, and the list of another relation.
-+        (
-+            """
-+            SELECT k.a, u.a, w.a FROM t k CROSS JOIN UNNEST(k.a) AS u(a)
-+            CROSS JOIN UNNEST(k.a) AS w(a) WHERE u.a < w.a
-+            """,
-+            [([1, 2], 1, 2), ([2, 3], 2, 3)],
-+        ),
-+        (
-+            """
-+            SELECT k.a, p.a, u.a FROM t k JOIN p ON k.id = p.id
-+            CROSS JOIN UNNEST(p.a) AS u(a)
-+            """,
-+            [([1, 2], [4], 4), ([2, 3], [5, 6], 5), ([2, 3], [5, 6], 6)],
-+        ),
-+        (
-+            "SELECT k.a, p.a, u.a FROM t k JOIN p USING (id) CROSS JOIN UNNEST(k.b) AS u(a)",
-+            [([1, 2], [4], 7), ([2, 3], [5, 6], 8)],
-+        ),
-+        # The same list twice in one UNNEST.
-+        (
-+            "SELECT u.id, u.x, k.a FROM t k CROSS JOIN UNNEST(k.a, k.a) AS u(id, x)",
-+            [(1, 1, [1, 2]), (2, 2, [1, 2]), (2, 2, [2, 3]), (3, 3, [2, 3])],
-+        ),
-+        (
-+            """
-+            SELECT x, y, z, n FROM t k
-+            CROSS JOIN UNNEST(a, k.a, a) WITH ORDINALITY AS u(x, y, z, n)
-+            """,
-+            [(1, 1, 1, 1), (2, 2, 2, 1), (2, 2, 2, 2), (3, 3, 3, 2)],
-+        ),
-+        # Read by a subquery.
-+        (
-+            """
-+            SELECT k.id, (SELECT COUNT(*) FROM p WHERE p.id = u.a) AS n,
-+                   (SELECT COUNT(*) FROM t j WHERE j.a = k.a) AS m
-+            FROM t k CROSS JOIN UNNEST(k.a) AS u(a)
-+            """,
-+            [(1, 1, 1), (1, 1, 1), (2, 0, 1), (2, 1, 1)],
-+        ),
-+    ],
-+)
 +@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_unnest_qualified_columns(
-+    query: str, expected: list[tuple[Any, ...]], engine: EngineType
++@pytest.mark.parametrize("lazy", [True, False])
++def test_collect_batches_raises_panic_31818(engine: EngineType, lazy: bool) -> None:
++    lf = _panics_on_last_row(10_000)
++    with pytest.raises(PanicException, match="engine panic"):
++        for _ in lf.collect_batches(engine=engine, chunk_size=100, lazy=lazy):
++            pass
++
++
++def test_collect_batches_arrow_c_stream_raises_panic_31818() -> None:
++    pa = pytest.importorskip("pyarrow")
++    with pytest.raises(OSError, match="engine panic"):
++        pa.table(_panics_on_last_row(10_000).collect_batches(chunk_size=100))
++
++
+ def test_chunk_size() -> None:
+     df = pl.DataFrame({"a": range(113)})
+ 
+```
+
+**File**: `py-polars/tests/unit/io/test_delta.py` (modified, +46/-2)
+```diff
+@@ -9,7 +9,7 @@
+ from datetime import UTC, date, datetime
+ from decimal import Decimal
+ from pathlib import Path
+-from typing import TYPE_CHECKING, Any
++from typing import TYPE_CHECKING, Any, Literal
+ 
+ import pyarrow as pa
+ import pytest
+@@ -22,7 +22,7 @@
+ import polars as pl
+ from polars._plr import PyLazyFrame
+ from polars._utils.wrap import wrap_ldf
+-from polars.exceptions import ArgumentRemovedError, ComputeError
++from polars.exceptions import ArgumentRemovedError, ComputeError, PanicException
+ from polars.io.cloud._utils import NoPickleOption
+ from polars.io.cloud.credential_provider._builder import (
+     _init_credential_provider_builder,
+@@ -607,6 +607,50 @@ def test_write_delta_with_merge_and_no_table(tmp_path: Path) -> None:
+         )
+ 
+ 
++@pytest.mark.write_disk
++@pytest.mark.parametrize("mode", ["merge", "overwrite"])
++def test_sink_delta_does_not_commit_after_panic_31818(
++    tmp_path: Path, mode: Literal["merge", "overwrite"]
 +) -> None:
-+    frames = {
-+        "t": pl.LazyFrame({"id": [1, 2], "a": [[1, 2], [2, 3]], "b": [[7], [8]]}),
-+        "p": pl.LazyFrame({"id": [1, 2], "a": [[4], [5, 6]]}),
-+    }
-+    result = pl.SQLContext(frames).execute(query).collect(engine=engine)
-+    assert sorted(result.rows()) == expected
++    def f(s: pl.Series) -> pl.Series:
++        if s[-1] == 9_999:
++            # Raising this from Python panics in Rust.
++            msg = "engine panic"
++            raise PanicException(msg)
++        return s
++
++    lf = pl.LazyFrame({"a": range(10_000)}).select(
++        pl.col("a").map_batches(f, return_dtype=pl.Int64, is_elementwise=True)
++    )
++    df = pl.DataFrame({"a": [-1, -2]})
++    df.write_delta(tmp_path)
++
++    def write() -> None:
++        if mode == "merge":
++            lf.sink_delta(
++                tmp_path,
++                mode="merge",
++                delta_merge_options={
++                    "predicate": "s.a = t.a",
++                    "source_alias": "s",
++                    "target_alias": "t",
++                },
++            ).when_not_matched_insert_all().execute()
++        else:
++            # With `delta_write_options`, deltalake writes instead of the native sink.
++            lf.sink_delta(
++                tmp_path,
++                mode="overwrite",
++                delta_write_options={"commit_properties": None},
++            )
++
++    with pytest.raises(Exception, match="engine panic"):
++        write()
++
++    assert DeltaTable(tmp_path).version() == 0
++    assert_frame_equal(pl.read_delta(tmp_path), df)
 +
 +
-+def test_unnest_wildcard_and_struct_items() -> None:
-+    df = pl.DataFrame({"id": [1], "s": [[{"k": 5}, {"k": 6}]]})
-+    # The values take the place of the list in `*`.
-+    res = df.sql("SELECT * FROM self CROSS JOIN UNNEST(self.s) AS s ORDER BY s.k")
-+    assert res.rows() == [(1, {"k": 5}), (1, {"k": 6})]
-+    res = df.sql("SELECT self.s, s.k FROM self CROSS JOIN UNNEST(self.s) AS s")
-+    assert sorted(res["k"]) == [5, 6]
-+    assert res["s"].to_list() == [[{"k": 5}, {"k": 6}]] * 2
-+
-+
-+def test_unnest_repeated_list_without_column_names() -> None:
-+    df = pl.DataFrame({"a": [[1, 2]]})
-+    with pytest.raises(DuplicateError, match="column 'a' is duplicate"):
-+        df.sql("SELECT * FROM self CROSS JOIN UNNEST(self.a, self.a) AS u")
-+
-+
-+def test_wildcard_keeps_columns_named_like_hidden_ones() -> None:
-+    df = pl.DataFrame({"__POLARS_HIDDEN_FROM_id": [7], "b": [8]})
-+    assert df.sql("SELECT * FROM self").rows() == [(7, 8)]
-+
-+
-+def test_unnest_ambi
+ @pytest.mark.write_disk
+ def test_write_delta_with_merge(tmp_path: Path) -> None:
+     df = pl.DataFrame({"a": [1, 2, 3]})
+```
+
+**File**: `py-polars/tests/unit/ooc/test_ooc.py` (modified, +3/-0)
+```diff
+@@ -87,3 +87,6 @@ def test_ooc_min_free_disk_aborts_query(
+     q = pl.LazyFrame({"a": range(100_000)}).sort("a", descending=True)
+     with pytest.raises(pl.exceptions.ComputeError, match="out of disk space"):
+         q.collect(engine="streaming")
++    with pytest.raises(pl.exceptions.ComputeError, match="out of disk space"):
++        for _ in q.collect_batches(engine="streaming"):
++            pass
 ```
 
 ---
 
-### Incident Patch 3: `b10989c6` (2026-12-25)
-**Commit Message**: fix: Read NULL for the omitted keys of grouping sets in correlated SQL subqueries (#31835)
+### Incident Patch 2: `0a14e573` (2026-12-29)
+**Commit Message**: fix(python): Don't load Iceberg tables with PyIceberg on every scan (#31895)
 
-**File**: `crates/polars-sql/src/context.rs` (modified, +25/-8)
+**File**: `py-polars/src/polars/io/iceberg/_dataset.py` (modified, +3/-1)
 ```diff
-@@ -6568,6 +6568,7 @@ impl SQLContext {
-                 &query.order_by,
-                 grouping.as_ref(),
-                 &subquery_names,
-+                &bindings,
-             )?;
-             // The remaining clauses run on the aggregated frame.
-             self.group_scope.mark_whole_frame_windows = false;
-@@ -9254,6 +9255,7 @@ impl SQLContext {
-         order_by: &Option<OrderBy>,
-         grouping: Option<&GroupingSets>,
-         subquery_names: &PlHashSet<PlSmallStr>,
-+        bindings: &SubqueryBindings,
-     ) -> PolarsResult<(LazyFrame, Vec<PlSmallStr>, OutputAliases, Option<OrderBy>)> {
-         // Ordinary grouping stores each computed key in a hidden column. The other
-         // expressions read that column, as the key's output name can be taken by
-@@ -9344,9 +9346,14 @@ impl SQLContext {
-             projections
-         };
+@@ -688,7 +688,9 @@ def to_dataset_scan(
+         iceberg_filter: str | None = None,
+     ) -> tuple[LazyFrame, str] | None:
+         """Construct a LazyFrame scan."""
+-        _record_read(self.table.get().metadata.table_uuid)
++        # Loads the table with PyIceberg, so only if a statement asks for it.
++        if _TABLE_READS:
++            _record_read(self.table.get().metadata.table_uuid)
+         names = self._file_position_names() or ()
+         # Computed by the scan, not read from the table.
+         if names:
+```
+
+---
+
+### Incident Patch 3: `157999df` (2026-12-29)
+**Commit Message**: fix: Renew vended storage credentials during Iceberg table maintenance (#31629)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `py-polars/src/polars/io/iceberg/_credentials.py` (modified, +142/-10)
+```diff
+@@ -4,6 +4,7 @@
  
-+        let reduce_correlated_cols = |e| {
-+            reduce_correlated_cols_in_group_context(e, &|e| {
-+                grouping.is_some_and(|grouping| grouping.is_key(e))
-+            })
-+        };
-         let projections: Vec<Expr> = projections
-             .into_iter()
--            .map(reduce_correlated_cols_in_group_context)
-+            .map(reduce_correlated_cols)
-             .collect();
+ import hashlib
+ import pickle
++import threading
+ import time
+ from typing import TYPE_CHECKING, Any, Final, Literal
  
-         // Note: HAVING is evaluated in the group context (`group_by().having(...)` for
-@@ -9363,7 +9370,7 @@ impl SQLContext {
-                 Some(_) => having_expr,
-                 None => bind_stored_keys(having_expr, &stored_keys),
-             };
--            reduce_correlated_cols_in_group_context(having_expr)
-+            reduce_correlated_cols(having_expr)
-         });
+@@ -22,7 +23,10 @@
+     _reusable_catalog,
+ )
+ from polars.io.iceberg._plugin import (
++    _ADLS_SAS_TOKEN,
++    _AZURE_SCHEMES,
+     _PROPERTY_SCHEMES,
++    _S3_CLIENT_PROPERTIES,
+     _account_sas_properties,
+     _catalog_storage_options,
+     _is_credential_key,
+@@ -46,6 +50,10 @@
+ # The catalog is asked again this long after a failed renewal, or one that gave
+ # expired credentials.
+ _RETRY_SECONDS = 10
++# A renewing FileIO looks at most this often whether its credentials are expiring:
++# a catalog that cannot renew them is not asked at every use. Sooner if they expire
++# before that.
++_FILE_IO_CHECK_SECONDS = 10
  
-         // Resolve scalar subqueries in HAVING and the ORDER BY aggregates against the
-@@ -9393,8 +9400,7 @@ impl SQLContext {
-         let mut subquery_names = subquery_names.clone();
-         subquery_names.extend(new_subquery_names);
+ # Vended credentials that the catalog renews, by FileIO property prefix: object
+ # store key → the key the credential provider returns it under
+@@ -313,22 +321,29 @@ def _now() -> float:
+     return time.time()
  
--        extra_projections
--            .extend(qualify.map(|(name, e)| (name, reduce_correlated_cols_in_group_context(e))));
-+        extra_projections.extend(qualify.map(|(name, e)| (name, reduce_correlated_cols(e))));
  
-         // Note: remove the `group_by` keys as Polars adds those implicitly.
-         let mut aliased_aggregations: PlHashMap<PlSmallStr, PlSmallStr> = PlHashMap::new();
-@@ -9432,6 +9438,7 @@ impl SQLContext {
-             whole_frame_partition: whole_frame_partition.as_ref(),
-             subquery_names: &subquery_names,
-             subqueries_after_aggregation: grouping.is_none() && group_by_keys.is_empty(),
-+            correlated_after_aggregation: grouping.is_some_and(GroupingSets::omits_keys),
-             subqueries_read_after: PlIndexSet::new(),
-             aggregates: AggregateOutputs::with_capacity(projections.len()),
-         };
-@@ -9628,8 +9635,16 @@ impl SQLContext {
-                     aggregation_projection.iter_mut(),
-                     &schema_before,
-                 )?;
--                let aggregated =
-+                let mut aggregated =
-                     grouping.aggregate(lf, &key_schema, &aggregation_projection, &agg_names)?;
-+                if !splitter.subqueries_read_after.is_empty() {
-+                    aggregated = self.lower_on_grouped_rows(
-+                        aggregated,
-+                        grouping.column_keys(&key_schema),
-+                        &splitter.subqueries_read_after,
-+                        bindings,
-+                    )?;
-+                }
-                 match having {
-                     Some(having) => aggregated.filter(having.cast(DataType::Boolean)),
-                     None => aggregated,
-@@ -10714,14 +10729,16 @@ pub(crate) fn strip_outer_alias(expr: &Expr) -> Expr {
+-def refresh_file_io(
+-    tbl: pyiceberg.table.Table, current: pyiceberg.table.Table | None = None
++def renew_file_io(
++    tbl: pyiceberg.table.Table,
++    current: pyiceberg.table.Table | None = None,
++    *,
++    force: bool = False,
+ ) -> None:
+     """
+     Give `tbl` a FileIO with newly vended credentials, if its own are expiring.
+ 
+     For the PyIceberg side of a sink (manifests, cleanup), which may run long after
+     the table was loaded. Best effort: on failure, the FileIO is left as it is.
+-    `current` is the table as loaded just now, if the caller has it.
++    `current` is the table as loaded just now, if the caller has it. With `force`,
++    credentials that expire are renewed also if they are not expiring yet: before a
++    step that cannot renew them underway.
++
++    Only the credentials change: the FileIO is also left as it is if the new one is
++    of another type or reaches another object store. Files listed with the one may
++    be deleted with the other.
+     """
+     expires_at = _expires_at(tbl.io.properties, _table_location(tbl))
+-    if (
+-        not _reloadable(tbl)
+-        or expires_at is None
+-        or expires_at - _RENEW_BEFORE_EXPIRY_SECONDS > _now()
+-    ):
++    if not _reloadable(tbl) or expires_at is None:
++        return
++    if not force and expires_at - _RENEW_BEFORE_EXPIRY_SECONDS > _now():
+         return
+     if current is None:
+         try:
+@@ -340,5 +355,122 @@ def refresh_file_io(
+                 )
+             return
+     # Not those of a table dropped and created again.
+-    if current.metadata.table_uuid == tbl.metadata.table_uuid:
+-        tbl.io = current.io
++    if current.metadata.table_uuid != tbl.metadata.table_uuid:
++        return
++    if not _same_store(tbl.io, current.io, _table_location(tbl)):
++        if verbose():
++            eprint(
++                "iceberg: the table's storage credentials are not renewed: the "
++                "catalog now gives another FileIO or object store"
++            )
++        return
++    tbl.io = current.io
++
++
++def _same_store(old: Any, new: Any, location: str) -> bool:
++    """Whether FileIO `new` reaches the object store of `old`, at `location`."""
++    return type(new) is type(old) and _store_properties(
++        old.properties, location
++    ) == _store_properties(new.properties, location)
++
++
++def _store_properties(properties: Mapping[str, Any], location: str) -> dict[str, Any]:
++    """
++    The FileIO properties of `location`'s cloud, without those the catalog renews.
++
++    That is all that tells where a path of the table is: the endpoint, the storage
++    account. Not the properties of the catalog itself (e.g. its own token).
++    """
++    from polars.io.iceberg._dataset import ICEBERG_TO_OBJECT_STORE_CONFIG_KEY_MAP
++
++    scheme = _url_scheme(location)
++    prefixes = tuple(p for p, schemes in _PROPERTY_SCHEMES.items() if scheme in schemes)
++    renewable = _RENEWABLE_CREDENTIAL_KEYS.get(_credential_prefix(location), {})
++
++    def renewed(key: str) -> bool:
++        # Per-account SAS tokens and expiries are named after the account's host.
++        if key.startswith(f"{_ADLS_SAS_TOKEN}.") or "expires-at" in key:
++            return True
++        key = _S3_CLIENT_PROPERTIES.get(key, key)
++        return ICEBERG_TO_OBJECT_STORE_CONFIG_KEY_MAP.get(key) in renewable
++
++    if scheme in _AZURE_SCHEMES:
++        # PyIceberg sets it in the properties of a FileIO at its first use: a FileIO
++        # just loaded does not have it yet.
++        account = _default_adls_account_name(properties, location)
++        properties = {"adls.account-name": account, **properties}
++
++    # Empty values are unset, as in PyIceberg.
++    return {
++        k: v
++        for k, v in properties.items()
++        if k.startswith(prefixes) and v not in ("", None) and not renewed(k)
++    }
++
++
++def _default_adls_account_name(properties: Mapping[str, Any], location: str) -> str:
++    """
++    The account PyIceberg accesses if the properties have no `adls.account-name`.
++
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_maintenance.py` (modified, +25/-15)
+```diff
+@@ -109,6 +109,7 @@ def rewrite_manifests(
+     from pyiceberg.exceptions import CommitFailedException, CommitStateUnknownException
+     from pyiceberg.table import Table
+ 
++    from polars.io.iceberg._credentials import renewing_file_io
+     from polars.io.iceberg._sink import (
+         _SINK_UUID_PROPERTY,
+         _AlreadyCommitted,
+@@ -161,7 +162,8 @@ def rewrite_manifests(
+         table.name(),
+         table.metadata,
+         table.metadata_location,
+-        table.io,
++        # Vended credentials may expire while the manifests are read and written.
++        renewing_file_io(table),
+         catalog,  # type: ignore[arg-type]
+         table.config,
+     )
+@@ -721,7 +723,7 @@ def rewrite_data_files(
+     from pyiceberg.table import Table
+ 
+     from polars.io.iceberg._cache import commit_file_io, release_commit_file_io
+-    from polars.io.iceberg._credentials import refresh_file_io
++    from polars.io.iceberg._credentials import renewing_file_io
+     from polars.io.iceberg._delete import _candidate_tasks, _WriteBase
+     from polars.io.iceberg._planning import plan_files
+     from polars.io.iceberg._sink import (
+@@ -780,29 +782,27 @@ def rewrite_data_files(
+     state = IcebergSinkState.new(table, storage_options=storage_options)
+     sink_uuid = state.sink_uuid_str
+     catalog = _SinkCatalog(table.catalog, sink_uuid, verbose=False)
++    # Vended credentials may expire while the groups are written, and while the
++    # commit rewrites the manifests of the removed files.
++    commit_io = commit_file_io(renewing_file_io(table))
+     # the commit's base: the snapshot planned on, also if `table` is refreshed
+     wrapped = Table(
+         table.name(),
+         table.metadata,
+         table.metadata_location,
+-        table.io,
++        commit_io,
+         catalog,  # type: ignore[arg-type]
+         table.config,
+     )
+     written: list[tuple[list[_IcebergSinkedFile], int | None]] = []
+     producers: list[Any] = []
+     landed = False
+-    commit_io = table.io
+     try:
+         # one by one: a failed group keeps the earlier ones' files for the cleanup
+         written.extend(
+             _write_group(table, group, binpack, storage_options, sink_uuid)
+             for group in groups
+         )
+-        # vended credentials may have expired while the groups were written
+-        refresh_file_io(table)
+-        commit_io = commit_file_io(table.io)
+-        wrapped.io = commit_io
+         with _replace_transaction(wrapped, sink_uuid, replace, "main") as tx:
+             _assert_replace_base(tx, replace)
+             added = [
+@@ -1290,6 +1290,7 @@ def _delete_expired_files(
+     from pyiceberg.utils.properties import property_as_bool
+ 
+     from polars._warnings import issue_warning
++    from polars.io.iceberg._credentials import renewing_file_io
+ 
+     def keep_files(reason: str) -> ExpiredFiles:
+         issue_warning(
+@@ -1315,7 +1316,8 @@ def keep_files(reason: str) -> ExpiredFiles:
+     ]
+     if not removed:
+         return ExpiredFiles()
+-    io = table.io
++    # Vended credentials may expire while manifests are read and files are deleted.
++    io = renewing_file_io(table)
+     executor = ExecutorFactory.get_or_create()
+ 
+     # Kept: the names of kept manifest lists, manifests and statistics.
+@@ -1559,6 +1561,7 @@ def remove_orphan_files(
+     """
+     from polars._warnings import issue_warning
+     from polars.exceptions import InvalidOperationError
++    from polars.io.iceberg._credentials import renewing_file_io
+ 
+     _refuse_without_gc(table.metadata, name, _ORPHANS_REFUSED)
+     _refuse_refs_loading(table, name, _ORPHANS_REFUSED)
+@@ -1573,21 +1576,25 @@ def remove_orphan_files(
+         raise InvalidOperationError(msg)
+     table_location = table.location().rstrip("/")
+     root = table_location if location is None else location.rstrip("/")
+-    _check_location(table.io, root, table_location, name)
++    # Vended credentials may expire during the run. The listing and the deletes use
++    # the filesystem of the FileIO itself: `renewed()`.
++    io = renewing_file_io(table)
++    _check_location(io.renewed(), root, table_location, name)
+ 
+     before = table.metadata
+     # The files referenced before the listing must all be in it.
+     referenced = _readable_references(table, name)
+     referenced_location = table.metadata_location
+     try:
+-        listed = _list_files(table.io, root)
++        # The listing cannot renew them underway: it fails if it outlasts them.
++        listed = _list_files(io.renewed(force=True), root)
+     except NotImplementedError:
+         raise
+     except Exception as error:
+         msg = f"{_ORPHANS_REFUSED.format(name)}: listing '{root}' failed ({error})"
+         raise InvalidOperationError(msg) from error
+     _check_listing(
+-        table.io,
++        io.renewed(),
+         listed,
+         referenced,
+         table.metadata_location,
+@@ -1609,7 +1616,7 @@ def remove_orphan_files(
+             referenced = referenced | _readable_references(current_tab
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_sink.py` (modified, +4/-4)
+```diff
+@@ -2771,12 +2771,12 @@ def commit(self, sinked_files: list[_IcebergSinkedFile]) -> pl.DataFrame:
+         if verbose:
+             eprint(f"IcebergSinkState[commit]: mode: '{self.mode}'")
+ 
+-        from polars.io.iceberg._credentials import refresh_file_io
++        from polars.io.iceberg._credentials import renew_file_io
+ 
+         table = self.table()
+         # The manifests are written with the table's FileIO, whose vended credentials
+         # may have expired while the data was written.
+-        refresh_file_io(table)
++        renew_file_io(table)
+ 
+         try:
+             self._commit(table, sinked_files, verbose=verbose)
+@@ -3428,14 +3428,14 @@ def _may_have_landed(self, *, missing_table: bool = False) -> bool:
+         """
+         from pyiceberg.exceptions import NoSuchTableError
+ 
+-        from polars.io.iceberg._credentials import refresh_file_io
++        from polars.io.iceberg._credentials import renew_file_io
+ 
+         table = self.table()
+         try:
+             current = table.catalog.load_table(table.name())
+             if _landed(current, table, self.sink_uuid_str):
+                 return True
+-            refresh_file_io(table, current)
++            renew_file_io(table, current)
+         except NoSuchTableError:
+             return missing_table
+         except Exception:
+```
+
+**File**: `py-polars/tests/unit/io/test_iceberg.py` (modified, +185/-7)
+```diff
+@@ -6664,35 +6664,213 @@ def test_sink_iceberg_commit_renews_file_io(
+ 
+     # The table's FileIO is kept while its credentials are valid.
+     file_io = tbl.io
+-    credentials.refresh_file_io(tbl)
++    credentials.renew_file_io(tbl)
+     assert tbl.io is file_io
+ 
++    # Unless the caller cannot renew them underway.
++    credentials.renew_file_io(tbl, force=True)
++    assert tbl.io is not file_io
++    file_io = tbl.io
++
+     # A catalog that cannot be reached leaves it as it is.
+     clock.now = now + 3600
+     load_table = catalog.load_table
+     plmonkeypatch.setattr(catalog, "load_table", lambda identifier: 1 / 0)
+-    credentials.refresh_file_io(tbl)
++    credentials.renew_file_io(tbl)
+     assert tbl.io is file_io
+ 
+     # A table the caller loaded already is not loaded again.
+     catalog.properties.update(_gcs_vended_properties("t2", now + 7200))
+-    credentials.refresh_file_io(tbl, load_table(tbl.name()))
++    credentials.renew_file_io(tbl, load_table(tbl.name()))
+     assert tbl.io.properties["gcs.oauth2.token"] == "t2"
+ 
+     plmonkeypatch.setattr(catalog, "load_table", load_table)
+     clock.now = now + 7200
+     catalog.properties.update(_gcs_vended_properties("t3", now + 9000))
+-    credentials.refresh_file_io(tbl)
++    credentials.renew_file_io(tbl)
+     assert tbl.io.properties["gcs.oauth2.token"] == "t3"
+ 
++    # Only the credentials are renewed: a FileIO of another object store or type
++    # is not taken over. Files listed with the one may be deleted with the other.
++    file_io = tbl.io
++    clock.now = now + 9000
++    catalog.properties.update(_gcs_vended_properties("t4", now + 9900))
++    for key, value in (
++        ("gcs.service.host", "http://other:4443"),
++        ("py-io-impl", "pyiceberg.io.fsspec.FsspecFileIO"),
++    ):
++        catalog.properties[key] = value
++        assert load_table(tbl.name()).io.properties["gcs.oauth2.token"] == "t4"
++        credentials.renew_file_io(tbl)
++        assert tbl.io is file_io
++        del catalog.properties[key]
++    # Properties of the catalog itself may change.
++    catalog.properties.update(
++        {**_gcs_vended_properties("t5", now + 9900), "token": "new"}
++    )
++    credentials.renew_file_io(tbl)
++    assert tbl.io.properties["gcs.oauth2.token"] == "t5"
++
+     # The sink does so before it commits: manifests are written with the FileIO.
+-    refreshed: list[pyiceberg.table.Table] = []
+-    plmonkeypatch.setattr(credentials, "refresh_file_io", refreshed.append)
++    renewed: list[pyiceberg.table.Table] = []
++    plmonkeypatch.setattr(credentials, "renew_file_io", renewed.append)
+     tbl, _ = new_iceberg_table(
+         tmp_path / "b", schema=IcebergSchema(NestedField(1, "a", LongType()))
+     )
+     pl.LazyFrame({"a": [1]}).sink_iceberg(tbl, mode="append")
+-    assert [t is tbl for t in refreshed] == [True]
++    assert [t is tbl for t in renewed] == [True]
++
++
++@pytest.mark.write_disk
++def test_renewing_file_io(tmp_path: Path, plmonkeypatch: PlMonkeyPatch) -> None:
++    import polars.io.iceberg._credentials as credentials
++
++    now = int(datetime.now().timestamp())
++    clock = _fixed_clock(plmonkeypatch, now)
++    tbl, catalog = _vended_table(
++        tmp_path, _gcs_vended_properties("t1", now + 3600), "gs"
++    )
++    loaded = tbl.io
++    file_io = credentials.renewing_file_io(tbl)
++
++    def token() -> str:
++        return str(file_io.renewed().properties["gcs.oauth2.token"])
++
++    # The table's own FileIO, while its credentials are valid.
++    assert file_io.renewed() is loaded
++
++    # Renewed on use, before they expire.
++    catalog.properties.update(_gcs_vended_properties("t2", now + 7200))
++    clock.now = now + 3600 - 30
++    assert token() == "t2"
++    assert file_io.properties["gcs.oauth2.token"] == "t2"
++    assert file_io.renewed() is tbl.io
++
++    # A catalog that cannot be reached is asked again after a while, not at every use.
++    clock.now = now + 7200 - 30
++    loads: list[Any] = []
++    load_table = catalog.load_table
++
++    def unreachable(identifier: Any) -> Any:
++        loads.append(identifier)
++        raise ConnectionError
++
++    plmonkeypatch.setattr(catalog, "load_table", unreachable)
++    assert token() == "t2"
++    assert token() == "t2"
++    assert len(loads) == 1
++    clock.now += 10
++    assert token() == "t2"
++    assert len(loads) == 2
++
++    # But again once the credentials expire, if that is sooner: the catalog may be
++    # back by then.
++    clock.now = now + 7200 - 4
++    assert token() == "t2"
++    assert len(loads) == 3
++    clock.now = now + 7200 - 1
++    assert token() == "t2"
++    assert len(loads) == 3
++    clock.now = now + 7200
++    assert token() == "t2"
++    assert len(loads) == 4
++
++    # A failure that takes long is not repeated at every use: the wait starts after
++    # the attempt.
++    def slow(identifier: Any) -> Any:
++        clock.now += 30
++        return unreachable(identifier)
++
++    plmonkeypatch.setattr(catalog, "load_table", slow)
++    clock.now += 10
++    assert tok
+```
+
+**File**: `py-polars/tests/unit/sql/test_catalogs.py` (modified, +185/-0)
+```diff
+@@ -9835,6 +9835,41 @@ def unreferenced_avro_files(catalog: CountingCatalog, *identifier: str) -> set[s
  }
  
- /// Reduce decorrelated correlated-subquery columns, which hold one value per input row,
--/// to the single value they take within a group. An aggregate reads them per row.
--fn reduce_correlated_cols_in_group_context(expr: Expr) -> Expr {
-+/// to the single value they take within a group. An aggregate reads them per row, and a group
-+/// key has one value already.
-+fn reduce_correlated_cols_in_group_context(expr: Expr, is_key: &dyn Fn(&Expr) -> bool) -> Expr {
-     match expr {
-+        e if is_key(&e) => e,
-         Expr::Column(name) if is_correlated_result_col(&name) => Expr::Column(name).first(),
-         e if is_marked_aggregate(&e) => e,
-         e => e
-             .map_children(
--                &mut |c, _| Ok(reduce_correlated_cols_in_group_context(c)),
-+                &mut |c, _| Ok(reduce_correlated_cols_in_group_context(c, is_key)),
-                 &mut (),
-             )
-             .unwrap(),
-```
-
-**File**: `crates/polars-sql/src/group_context.rs` (modified, +13/-5)
-```diff
-@@ -67,6 +67,9 @@ pub(crate) struct GroupContextSplitter<'a> {
-     /// Without GROUP BY there is one aggregated row even when there is no input row, so
-     /// only that row can hold its value.
-     pub(crate) subqueries_after_aggregation: bool,
-+    /// Whether a correlated subquery outside the aggregates is read from the aggregated rows.
-+    /// The rows of a grouping set that omits a key it reads have NULL for that key.
-+    pub(crate) correlated_after_aggregation: bool,
-     /// The subqueries that are read from the aggregated rows.
-     pub(crate) subqueries_read_after: PlIndexSet<PlSmallStr>,
-     pub(crate) aggregates: AggregateOutputs,
-@@ -83,11 +86,16 @@ impl GroupContextSplitter<'_> {
-     /// The scalar subquery that `expr` reads from the aggregated rows.
-     fn subquery_read_after<'e>(&self, expr: &'e Expr) -> Option<&'e PlSmallStr> {
-         match expr {
--            Expr::Agg(AggExpr::First(inner)) if self.subqueries_after_aggregation => {
--                match inner.as_ref() {
--                    Expr::Column(name) if self.subquery_names.contains(name) => Some(name),
--                    _ => None,
--                }
-+            Expr::Agg(AggExpr::First(inner)) => match inner.as_ref() {
-+                Expr::Column(name)
-+                    if (self.subqueries_after_aggregation
-+                        && self.subquery_names.contains(name))
-+                        || (self.correlated_after_aggregation
-+                            && is_correlated_result_col(name)) =>
-+                {
-+                    Some(name)
-+                },
-+                _ => None,
-             },
-             _ => None,
-         }
-```
-
-**File**: `crates/polars-sql/src/grouping_sets.rs` (modified, +31/-0)
-```diff
-@@ -236,6 +236,37 @@ impl GroupingSets {
-             .collect()
-     }
  
-+    /// Whether a set omits a key, which is NULL in its rows.
-+    pub(crate) fn omits_keys(&self) -> bool {
-+        self.sets.iter().any(|set| set.len() < self.keys.len())
-+    }
++def renewed_at_every_use(monkeypatch: pytest.MonkeyPatch) -> list[tuple[Any, bool]]:
++    """
++    Give a table a new FileIO at every use of its renewing FileIO.
 +
-+    /// The keys that are input columns, each with the name of the column that holds its grouped
-+    /// values.
-+    pub(crate) fn column_keys<'a>(
-+        &'a self,
-+        key_schema: &'a Schema,
-+    ) -> impl Iterator<Item = (&'a PlSmallStr, &'a PlSmallStr)> {
-+        self.stripped_keys
-+            .iter()
-+            .zip(key_schema.iter_names())
-+            .filter_map(|(mut key, name)| {
-+                // A SELECT alias of a column that has the name of another one is a nested alias.
-+                while let Expr::Alias(inner, _) = key {
-+                    key = inner;
-+                }
-+                match key {
-+                    Expr::Column(column) => Some((column, name)),
-+                    _ => None,
-+                }
-+            })
-+    }
++    Returns the FileIOs given, each with whether its renewal was forced.
++    """
++    import polars.io.iceberg._credentials as credentials
 +
-+    /// Whether `expr` is a key.
-+    pub(crate) fn is_key(&self, expr: &Expr) -> bool {
-+        self.stripped_keys.contains(expr)
-+    }
++    renewals: list[tuple[Any, bool]] = []
++    monkeypatch.setattr(credentials, "_FILE_IO_CHECK_SECONDS", 0)
 +
-     /// The `GROUPING()` bits of a call within one set: an argument the set omits
-     /// contributes a set bit, the last argument being the least significant.
-     fn call_value(set: &[usize], args: &[usize]) -> i64 {
-```
-
-**File**: `crates/polars-sql/src/subquery.rs` (modified, +46/-0)
-```diff
-@@ -1188,6 +1188,52 @@ impl SQLContext {
-         Ok((lowering.lf, rewritten))
-     }
++    def renew_file_io(tbl: Any, current: Any = None, *, force: bool = False) -> None:
++        tbl.io = type(tbl.io)(tbl.io.properties)
++        renewals.append((tbl.io, force))
++
++    monkeypatch.setattr(credentials, "renew_file_io", renew_file_io)
++    return renewals
++
++
++def recorded_avro_reads(monkeypatch: pytest.MonkeyPatch) -> list[Any]:
++    """The FileIOs that manifest lists and manifests are read with, at each read."""
++    from pyiceberg.io.pyarrow import PyArrowFileIO
++
++    read_with: list[Any] = []
++    new_input = PyArrowFileIO.new_input
++
++    def recording_new_input(self: Any, location: str) -> Any:
++        if location.endswith(".avro"):
++            read_with.append(self)
++        return new_input(self, location)
++
++    monkeypatch.setattr(PyArrowFileIO, "new_input", recording_new_input)
++    return read_with
++
++
+ @pytest.mark.write_disk
+ @pytest.mark.parametrize(
+     "statement",
+@@ -9868,6 +9903,35 @@ def test_call_rewrite_manifests(lake: CountingCatalog, statement: str) -> None:
+     assert ctx.execute(query, eager=True).item() == 3
  
-+    /// `lf`, the rows of the grouping sets, with the correlated subqueries `names` of `bindings`
-+    /// evaluated for these rows. `keys` are the grouped columns, each with its name in `lf`.
-+    pub(crate) fn lower_on_grouped_rows<'a>(
-+        &mut self,
-+        mut lf: LazyFrame,
-+        keys: impl Iterator<Item = (&'a PlSmallStr, &'a PlSmallStr)>,
-+        names: &PlIndexSet<PlSmallStr>,
-+        bindings: &SubqueryBindings,
-+    ) -> PolarsResult<LazyFrame> {
-+        // The subqueries read the keys by their names in the FROM, which other columns may have.
-+        let hidden: Vec<(PlSmallStr, PlSmallStr)> = self
-+            .get_frame_schema(&mut lf)?
-+            .iter_names()
-+            .map(|name| (name.clone(), unique_column_name()))
-+            .collect();
-+        let columns: Vec<Expr> = hidden
-+            .iter()
-+            .map(|(name, hidden)| col(name.clone()).alias(hidden.clone()))
-+            .chain(keys.map(|(column, name)| col(name.clone()).alias(column.clone())))
-+            .collect();
-+        let mut lf = lf.select(columns);
-+        let schema = self.get_frame_schema(&mut lf)?;
-+        let mut columns: Vec<Expr> = hidden
-+            .into_iter()
-+            .map(|(name, hidden)| col(hidden).alias(name))
-+            .collect();
-+        let mut lowering = CorrelatedLowering {
-+            ctx: self,
-+            lf,
-+            outer_schema: &schema,
-+            scope: LowerScope::ScalarAndPredicates,
-+            bindings: &mut SubqueryBindings::new(),
-+            join_tree: None,
-+            query_depth: 0,
-+            skips: Vec::new(),
-+            changed: false,
-+        };
-+        for (subquery, kind, name) in bindings.iter().filter(|(_, _, name)| names.contains(name)) {
-+            let Some(lowered) = lowering.lower(subquery, kind.clone())? else {
-+                polars_bail!(SQLSyntax: "a subquery outside an aggregate can only read the GROUP BY keys of the query around it: {}", subquery);
-+            };
-+            columns.push(col(lowered).alias(name.clone()));
-+        }
-+        Ok(lowering.lf.select(columns))
-+    }
-+
-     // Lower the correlated subqueries of a `JOIN ... ON` condition against the
-     // input they read, one conjunct at a time, so that the condition reads
-     // plain columns of the inputs. A conjunct that `correlated_join_side`
-```
-
-**File**: `py-polars/tests/unit/sql/test_grouping_sets.py` (modified, +93/-0)
-```diff
-@@ -845,3 +845,96 @@ def test_window_over_selected_aggregate() -> None:
-         """,
-         expected={"a": [1, 2, None], "m": [10, 30, 10], "w": [30, 30, 30]},
-     )
-+
-+
-+@pytest.fixture
-+def outer_and_inner() -> dict[str, pl.LazyFrame]:
-+    return {
-+        "o": pl.LazyFrame({"v": [1, 1, 2, None], "w": [1, 2, 2, 5]}),
-+        "i": pl.LazyFrame({"k": [1, 1, 2, 4], "g": [5, 6, 2, 1]}),
-+    }
-+
-+
-+@pytest.mark.parametrize(
-+    ("item", "expected"),
-+    [
-+        # The rows for the keys 1, 2 and NULL, and the total row, whose key is NULL.
-+        ("(SELECT COUNT(*) FROM i WHERE i.k = o.v)", [2, 1, 0, 0]),
-+        ("(SELECT MAX(g) FROM i WHERE i.k = o.v)", [6, 2, None, None]),
-+        ("(SELECT COUNT(*) FROM i WHERE i.k = o.v OR o.v IS NULL)", [2, 1, 4, 4]),
-+        ("(SELECT g FROM i WHERE i.k >= o.v ORDER BY g LIMIT 1)", [1, 1, None, None]),
-+        ("EXISTS (SELECT 1 FROM i WHERE i.k = o.v)", [True, True, False, False]),
-+        ("NOT EXISTS (SELECT 1 FROM i WHERE i.k = o.v)", [False, False, True, True]),
-+        ("v IN (SELECT k FROM i WHERE i.g > o.v)", [True, False, False, False]),
-+        ("SUM(w) + (SELECT COUNT(*) FROM i WHERE i.k = o.v)", [5, 3, 5, 10]),
-+        ("GROUPING(v) + (SELECT COUNT(*) FROM i WHERE i.k = o.v)", [2, 1, 0, 1]),
-+        ("SUM((SELECT COUNT(*) FROM i WHERE i.k = o.v)) OVER ()", [3, 3, 3, 3]),
-+        # An aggregate reads the subquery for each input row.
-+        ("SUM((SELECT COUNT(*) FROM i WHERE i.k = o.v))", [4, 1, 0, 5]),
-+        ("MAX((SELECT MAX(g) FROM i WHERE i.k = o.w))", [6, 2, None, 6]),
-+    ],
-+)
-+def test_grouping_sets_correlated_subquery(
-+    outer_and_inner: dict[str, pl.LazyFrame], item: str, expected: list[Any]
+ 
++@pytest.mark.write_disk
++def test_call_rewrite_manifests_renews_storage_credentials(
++    lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch
 +) -> None:
-+    assert_grouping_sets_matches(
-+        outer_and_inner,
-+        f"SELECT v, {item} AS r FROM o GROUP BY ROLLUP(v) ORDER BY GROUPING(v), v NULLS LAST",
-+        expected={"v": [1, 2, None, None], "r": expected},
-+        compare_with_duckdb=False,
++    from pyiceberg.io.pyarrow import PyArrowFileIO
++
++    ctx = lake_ctx(lake)
++    ctx.execute("INSERT INTO lineitem VALUES (3, 'c')")
++    renewals = renewed_at_every_use(monkeypatch)
++    written_with: list[Any] = []
++    new_output = PyArrowFileIO.new_output
++
++    def recording_new_output(self: Any, location: str) -> Any:
++        if location.endswith(".avro"):
++            written_with.append(self)
++        return new_output(self, location)
++
++    monkeypatch.setattr(PyArrowFileIO, "new_output", recording_new_output)
++
++    res = ctx.execute("CALL lake.system.rewrite_manifests('lineitem')", eager=True)
++
++    assert_frame_equal(res, pl.DataFrame([[2], [1]], schema=MANIFEST_COUNTS))
++    # Vended credentials may expire while manifests are read and written: the new
++    # manifest is written with renewed ones, and so is the manifest list after it.
++    assert len(written_with) == 2
++    assert {id(io) for io in written_with} <= {id(io) for io, _ in renewals}
++    assert written_with[0] is not written_with[1]
++
++
+ @pytest.mark.write_disk
+ def test_call_rewrite_manifests_specs_and_partitions(lake: CountingCatalog) -> None:
+     ctx = lake_ctx(lake)
+@@ -9990,6 +10054,45 @@ def test_call_expire_snapshots(lake: CountingCatalog, tmp_path: Path) -> None:
+         ctx.execute(f"SELECT * FROM lineitem FOR VERSION AS OF {old[0]}", eager=True)
+ 
+ 
++@pytest.mark.write_disk
++def test_call_expire_snapshots_renews_storage_credentials(
++    lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    from pyiceberg.io.pyarrow import PyArrowFileIO
++
++    ctx = lake_ctx(lake)
++    ctx.execute("INSERT INTO lineitem VALUES (3, 'c')")
++    ctx.execute("DELETE FROM lineitem WHERE k = 1")
++    renewals = renewed_at_every_use(monkeypatch)
++    read_with = recorded_avro_reads(monkeypatch)
++    deleted_with: list[Any] = []
++    delete = PyArrowFileIO.delete
++
++    def recording_delete(self: Any, location: Any) -> None:
++        deleted_with.append(self)
++        delete(self, location)
++
++    monkeypatch.setattr(PyArrowFileIO, "delete", recording_delete)
++
++    res = ctx.execute(
++        f"CALL lake.system.expire_snapshots(table => 'lineitem', older_than => {LATER})",
++        eager=True,
 +    )
 +
-+
-+@pytest.mark.parametrize(
-+    ("query", "expected"),
-+    [
-+        (
-+            "SELECT v, w, (SELECT COUNT(*) FROM i WHERE k = o.v AND g > o.w) AS r FROM o GROUP BY CUBE(v, w)",
-+            [(1, 1, 2), (1, 2, 2), (1, None, 0), (2, 2, 0), (2, None, 0), (None, 1, 0), (None, 2, 0), (None, 5, 0), (None, 5, 0), (None, None, 0), (None, None, 0)],
-+        ),
-+        (
-+            "SELECT v, w, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o GROUP BY GROUPING SETS ((v), (w))",
-+            [(1, None, 2), (2, None, 1), (None, 1, 0), (None, 2, 0), (None, 5, 0), (None, None, 0)],
-+        ),
-+        (
-+            "SELECT v, COUNT(*) AS n FROM o GROUP BY ROLLUP(v) HAVING NOT EXISTS (SELECT 1 FROM i WHERE k = o.v)",
-+            [(None, 1), (None, 4)],
-+        ),
-+        # The total row of no input rows.
-+        (
-+            "SELECT v, COUNT(*) AS n, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o WHERE v > 9 GROUP BY ROLLUP(v)",
-+            [(None, 0, 0)],
-+        ),
-+        # The output names are those of other columns.
-+        (
-+            "SELECT v AS w, w AS v, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o GROUP BY ROLLUP(o.v, o.w)",
-+            [(1, 1, 2), (1, 2, 2), (1, None, 2), (2, 2, 1), (2, None, 1), (None, 5, 0), (None, None, 0), (None, None, 0)],
-+        ),
-+        (
-+            "SELECT p.v AS a, (SELECT COUNT(*) FROM i WHERE k = p.v) AS r FROM o JOIN o p ON o.w = p.w GROUP BY ROLLUP(a)",
-+            [(1, 2), (2, 1), (None, 0), (None, 0)],
-+        ),
-+        # The subquery is the key.
-+        (
-+            "SELECT (SELECT COUNT(*) FROM i WHERE k = o.v) AS r, COUNT(*) AS n FROM o GROUP BY ROLLUP(r)",
-+            [(0, 1), (1, 1), (2, 2), (None, 4)],
-+        ),
-+    ],
-+)  # fmt: skip
-+@pytest.mark.parametrize("engine", ENGINES)
-+def test_grouping_sets_correlated_subquery_rows(
-+    outer_and_inner: dict[str, pl.LazyFrame],
-+    query: str,
-+    expected: list[tuple[Any, ...]],
-+    engine: EngineType,
-+) -> None:
-+    result = pl.SQLContext(outer_and_inner).execute(query).collect(engine=engine)
-+    assert sorted(result.rows(), key=repr) == sorted(expected, key=repr)
++    # A data file, a manifest and two manifest lists.
++    assert sum(res.row(0)) == 4
++    # Vended credentials may expire during the cleanup, long after the table was
++    # loaded: each delete uses the table's FileIO as renewed by then.
++    renewed = {id(io) for io, _ in renewals}
++    assert len(deleted_with) == 4
++    assert len({id(io) for io in deleted_with}) == 4
++    assert {id(io) for io in deleted_with} <= renewed
++    # So does each read of a manifest list or manifest before them.
++    assert read_with
++    assert len({id(io) for io in read_with}) == len(read_with)
++    assert {id(io) for io in read_with} <= renewed
 +
 +
-+def test_grouping_sets_correlated_subquery_ungrouped_column(
-+    outer_and_inner: dict[str, pl.LazyFrame],
-+) -> None:
-+    query = "SELECT v, (SELECT COUNT(*) FROM i WHERE k = o.w) AS r FROM o GROUP BY ROLLUP(v)"
-+    with pytest.raises(SQLSyntaxError, match="can only read the GROUP BY keys"):
-+        pl.SQLContext(outer_and_inner).execute(query, eager=True)
+ @pytest.mark.write_disk
+ def test_call_expire_snapshots_retention(lake: CountingCatalog) -> None:
+     ctx = lake_ctx(lake)
+@@ -10752,6 +10855,54 @@ def test_call_remove_orphan_files_delete_fails(
+     assert stray.exists()
+ 
+ 
++@pytest.mark.write_disk
++def test_call_remove_orphan_files_renews_storage_credentials(
++    lake: CountingCatalog, monkeypatch: pytest.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31841** (2026-12-26): fix: Various fixes to parallel hashmap (@orlp)
-- **PR #31840** (closed): fix(rust): Validate logical dtypes of 'by' columns before physical conversion in join_asof (@Rushi873)
-- **PR #31836** (2026-12-25): fix: Keep the list of a SQL UNNEST join readable by its qualified name (@ritchie46)
-- **PR #31835** (2026-12-25): fix: Read NULL for the omitted keys of grouping sets in correlated SQL subqueries (@ritchie46)
-- **PR #31827** (2026-12-25): fix: Draw separate RANDOM() values per outer row in correlated SQL subqueries and per group in aggregates (@ritchie46)
-- **PR #31826** (2026-12-25): fix: Read a column in ORDER BY of nested SQL queries before an item that only Polars names after it (@ritchie46)
+- **PR #31895** (2026-12-29): fix(python): Don't load Iceberg tables with PyIceberg on every scan (@kdn36)
+- **PR #31892** (2026-12-29): docs: Add the polars CLI to the installation page (@kdn36)
+- **PR #31880** (2026-12-29): perf: Read Iceberg deletion vectors without a HEAD request (@kdn36)
+- **PR #31872** (2026-12-29): feat: Support TRANSLATE in SQL (@kdn36)
+- **PR #31863** (2026-12-28): feat: Read the SQL clock in UTC and return CURRENT_TIMESTAMP with time zone UTC (@ritchie46)
+- **PR #31862** (2026-12-28): feat: Support timestamps of different time zones in SQL operations (@ritchie46)
 
 ---
 
@@ -2564,74 +2559,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Various fixes to parallel hashmap
+## X. Raise in `collect_batches` if the engine panics instead of returning partial dat
 
 **RULE**:
-When implementing operations in `crates/polars-utils/src/parma/raw/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-lazy/src/frame/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d39290f0`: Various fixes to parallel hashmap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f8569f4`: Raise in `collect_batches` if the engine panics instead of returning partial data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-utils/src/parma/raw/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-lazy/src/frame/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::mem::{DropGuard, MaybeUninit};
-//     p               = claimed entry, possibly deleted (see DELETE_BIT)
-//     usize::MAX      = claimed entry, now removed
-// If the DELETE_BIT is set then the entry is considered to be deleted and, once
-// it is in the freelist, the upper bits contain the next pointer. For this
-// reason entries have to be aligned to at least 8 bytes. Otherwise, the top bits
-// contain the hash.
-            let p = DropGuard::new(p, |p| std::alloc::dealloc(p.cast(), layout));
-            Self::state_ptr(*p).write(AtomicPtr::new(state));
-            key.init(Self::key_ptr(*p));
-            DropGuard::dismiss(p)
-                    } else {
-                        // Left behind by a failed insert.
-                        let old_head = self.freelist_head.swap(entry_ptr, Ordering::AcqRel);
-                        (*EntryHeader::state_ptr(entry_ptr))
-                            .store(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
-                // The entry may have been rehashed into a newer table meanwhile, so leave it for
-                // the next rehash to move to the freelist, or for `drop` to free.
-                old_state = state.swap
+                let send_result = send.send(Ok(Ok(df)));
+                let run = std::panic::AssertUnwindSafe(|| ldf.collect_with_engine(engine));
+                match std::panic::catch_unwind(run) {
+                    Ok(Ok(_)) => {},
+                    Ok(Err(e)) => drop(runner_send.send(Ok(Err(e)))),
+                    Err(panic) => drop(runner_send.send(Err(panic))),
+    /// Holds a panic of the query as `Err`. The query is complete only when it ends without one.
+    recv: Receiver<std::thread::Result<PolarsResult<DataFrame>>>,
+        match self.recv.recv().ok()? {
+            Ok(batch) => Some(batch),
+            Err(panic) => std::panic::resume_unwind(panic),
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::mem::MaybeUninit;
-//     p               = claimed entry
-//     usize::MAX      = claimed entry, now deleted
-// If the DELETE_BIT is set then the entry is considered to be deleted and the
-// upper bits contain the next pointer in the freelist. For this reason entries
-// have to be aligned to at least 8 bytes. Otherwise, the top bits contain
-// the hash.
-            Self::state_ptr(p).write(AtomicPtr::new(state));
-            key.init(Self::key_ptr(p));
-            p
-        entry: &AtomicPtr<EntryHeader<K, V>>,
-                let old_head = self.freelist_head.swap(new_entry_ptr, Ordering::AcqRel);
-                old_state = state.swap(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
-                entry.store(without_provenance_mut(DELETED), Ordering::Relaxed);
-        orig_probe_alloc: *mut AllocHeader<K, V>,
-            let new_entry_ptr = EntryHeader::<K, V>::new(hash, key);
-
-            let alloc = self.start_insert_attempt();
-            if alloc != orig_probe_alloc {
-                prober = Prober::new(hash);
-            }
-
-            let header = &*alloc;
-            let tags = header.tags(alloc);
-            let entries = header.entries(alloc);
-     
+                let send_result = send.send(Ok(df));
+                if let Err(e) = ldf.collect_with_engine(engine) {
+                    runner_send.send(Err(e)).ok();
+    recv: Receiver<PolarsResult<DataFrame>>,
+        self.recv.recv().ok()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d39290f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f8569f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
