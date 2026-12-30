@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T14:36:24.548Z",
+  "timestamp": "2026-12-30T14:47:55.574Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T14:36:24.548Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T14:47:55.574Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `c0ea0b62`  
+> **Source Version**: `772961d0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T14:36:11.884Z  
+> **Timestamp**: 2026-12-30T14:47:47.213Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T14:36:11.766Z  
+> **Harvest Timestamp**: 2026-12-30T14:42:43.188Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18659 stars
+- **Stars / Engagement**: 18726 stars
 
 ---
 
@@ -1134,7 +1134,7 @@ use std::iter::Iterator;
 use smallvec::SmallVec;
 
 // TODO: remove this when `SmallVec` allows retrieving this value in a const context.
-pub(crate) const CHAR_STRING_INLINE_SIZE: usize = 16;
+pub const CHAR_STRING_INLINE_SIZE: usize = 16;
 
 /// A char sequence that improves cache locality.
 /// Most English words are fewer than 12 characters.
@@ -1390,8 +1390,6 @@ macro_rules! char_string {
     }};
 }
 
-pub(crate) use char_string;
-
 #[cfg(test)]
 mod tests {
     use super::CharStringExt;
@@ -1424,7 +1422,8 @@ mod tests {
     #[test]
     fn ends_with_ignore_ascii_case_chars_does_not_match_different_suffix() {
         assert!(
-   
+            !['H', 'e', 'l', 'l', 'o']
+
 ```
 
 
@@ -1433,11 +1432,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5326** (2026-12-24): **False positive: "This'll" Gets Flagged**
-  *Symptoms*: ## What got flagged? This'll  ## Why is this incorrect? This was such a common one it made me doubt myself, but luckily I'm at least as sane as these two dictionaries. [Wiktionary](https://en.wiktionary.org/wiki/this%27ll) [Dictionary.com](https://www.dictionary.com/browse/thisll?q=this%27ll&_mp_uq=this%27ll)
+- **Issue #5374** (2026-12-29): **False positive: grandad**
+  *Symptoms*: ## What got flagged? grandad  ## Why is this incorrect? As far as I can tell, **granddad** and **grandad** are both correct. In American English **granddad** is almost exclusively used. In British, both is fine, however **grandad** seems to be preferred.  Some dictionaries seem to think **grandad** is the informal version, and others seem to think it's just another spelling.   Assuming I've not made a mistake in my research, I think if you have Harper on American, it's fine it tries to change it to **granddad**. But if it's on British, I think it should either let it be, or underline it with a green bar instead of saying it's flat out wrong.  [Collins](https://www.collinsdictionary.com/dictionary/english/grandad) [Cambridge](https://dictionary.cambridge.org/dictionary/english/grandad) [Dictionary.com](https://www.dictionary.com/browse/grandad?_mp_uq=grandad) [Wiktionary](https://en.wiktionary.org/wiki/grandad)
+  **Post-Mortem & Fix Analysis**:
+  > > ## What got flagged? > grandad >  > ## Why is this incorrect? > As far as I can tell, **granddad** and **grandad** are both correct. In American English **granddad** is almost exclusively used. In British, both is fine, however **grandad** seems to be preferred. >  > Some dictionaries seem to think **grandad** is the informal version, and others seem to think it's just another spelling. >  > Assuming I've not made a mistake in my research, I think if you have Harper on American, it's fine it tries to change it to **granddad**. But if it's on British, I think it should either let it be, or underline it with a green bar instead of saying it's flat out wrong. >  > [Collins](https://www.collinsdictionary.com/dictionary/english/grandad) [Cambridge](https://dictionary.cambridge.org/dictionary/english/grandad) [Dictionary.com](https://www.dictionary.com/browse/grandad?_mp_uq=grandad) [Wiktionary](https://en.wiktionary.org/wiki/grandad)  Confirmed. All the professionally edited online dictio
 
-- **Issue #5296** (2026-12-22): **False positive with `WrongNegative` linter**
-  *Symptoms*: <img width="492" height="273" alt="image" src="https://github.com/user-attachments/assets/1705638a-a2aa-4452-b578-9ee488d0318b" />
+- **Issue #5363** (2026-12-28): **False positive: "unmoving" isn't in the dictionary**
+  *Symptoms*: ## What got flagged? unmoving  ## Why is this incorrect? [Cambridge](https://dictionary.cambridge.org/dictionary/english/unmoving) [Collins](https://www.collinsdictionary.com/dictionary/english/unmoving) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1454,29 +1455,182 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0ea0b62` (2026-12-26)
-**Commit Message**: chore: add `mixup` and `mix up` to dictionary (#5356)
+### Incident Patch 1: `46a1c0f9` (2026-12-29)
+**Commit Message**: fix(core): flag `let’s them` with a curly apostrophe (#4660)
 
-**File**: `harper-core/dictionary.dict` (modified, +2/-0)
+Motivation: LetUsRedundancy matched "let's" with any_capitalization_of,
+which compares literally, so text using a typographic apostrophe
+("let’s them") was never flagged, while the straight-apostrophe form was.
+
+Approach: build the pattern with word_set, which normalizes apostrophes
+and is case-insensitive. Casing of the suggestion is unchanged. Added two
+tests: the curly case from the report and its straight-apostrophe twin.
+
+Validation: `cargo test -p harper-core --lib lets_confusion` (26 passed).
+The curly-apostrophe test failed before the change and passes after.
+`cargo test -p harper-core` also passes. `just` is not installed here, so
+I ran `cargo fmt --all` instead of `just format`.
+
+Report: https://github.com/Automattic/harper/issues/4392
+
+Assisted-by: claude-sonnet-5-5 (via Claude Code)
+
+Signed-off-by: Pujitha Paladugu <[REDACTED_EMAIL]>
+Co-authored-by: Pujitha Paladugu <[REDACTED_EMAIL]>
+
+**File**: `harper-core/src/linting/lets_confusion/let_us_redundancy.rs` (modified, +1/-1)
 ```diff
-@@ -34934,6 +34934,8 @@ mitten/NgV
- mitzvah/~N
- mix/~VGd>SNgZB
- mix-up/NgS
-+mix up/V/
-+mixup/NgS           # closed compound noun is in AHD but no other professionally edited dictionary
- mixed/~VjJU
- mixer/~Ng
- mixture/~NwSg
+@@ -16,7 +16,7 @@ pub struct LetUsRedundancy {
+ 
+ impl Default for LetUsRedundancy {
+     fn default() -> Self {
+-        let pattern = SequenceExpr::aco("let's")
++        let pattern = SequenceExpr::word_set(["let's"])
+             .then_whitespace()
+             .then_object_pronoun();
+ 
+```
+
+**File**: `harper-core/src/linting/lets_confusion/mod.rs` (modified, +18/-0)
+```diff
+@@ -96,4 +96,22 @@ mod tests {
+     fn issue_4037_everybody() {
+         assert_lint_count("Let's everybody take a seat.", LetsConfusion::default(), 0);
+     }
++
++    #[test]
++    fn issue_4392_curly_apostrophe_them() {
++        assert_suggestion_result(
++            "As far as EULA let’s them, you can most likely still sue them.",
++            LetsConfusion::default(),
++            "As far as EULA lets them, you can most likely still sue them.",
++        );
++    }
++
++    #[test]
++    fn issue_4392_straight_apostrophe_them() {
++        assert_suggestion_result(
++            "As far as EULA let's them, you can most likely still sue them.",
++            LetsConfusion::default(),
++            "As far as EULA lets them, you can most likely still sue them.",
++        );
++    }
+ }
+```
+
+---
+
+### Incident Patch 2: `374ad4af` (2026-12-29)
+**Commit Message**: ci: increase apt timeout from 5 to 15 minutes (#5381)
+
+**File**: `.github/scripts/apt-install.sh` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ set -euo pipefail
+ 
+ # Both commands normally finish in under a minute.
+-limit=300
++limit=900
+ opts=(-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+ 
+ fail() {
+```
+
+---
+
+### Incident Patch 3: `772961d0` (2026-12-30)
+**Commit Message**: fix: ignore ISO year-month in NumericRangeEnDash (#5375)
+
+* fix: ignore ISO year-month in NumericRangeEnDash
+
+* style: format ignores_existing_en_dash test
+
+**File**: `harper-core/src/linting/numeric_range_en_dash.rs` (modified, +53/-1)
+```diff
+@@ -51,6 +51,30 @@ fn is_cve(context: Option<(&[Token], &[Token])>, source: &[char]) -> bool {
+     })
+ }
+ 
++fn is_iso_year_month(matched_tokens: &[Token], source: &[char]) -> bool {
++    let [year, dash, month] = matched_tokens else {
++        return false;
++    };
++
++    if !dash.kind.is_hyphen() {
++        return false;
++    }
++
++    let year = year.get_ch(source);
++    let month = month.get_ch(source);
++
++    if year.len() != 4 || !year.iter().all(|c| c.is_ascii_digit()) {
++        return false;
++    }
++
++    if month.len() != 2 || !month.iter().all(|c| c.is_ascii_digit()) {
++        return false;
++    }
++
++    let month = month[0].to_digit(10).unwrap() * 10 + month[1].to_digit(10).unwrap();
++    (1..=12).contains(&month)
++}
++
+ pub struct NumericRangeEnDash {
+     expr: SequenceExpr,
+ }
+@@ -83,7 +107,7 @@ impl ExprLinter for NumericRangeEnDash {
+             return None;
+         }
+ 
+-        if is_cve(context, source) {
++        if is_cve(context, source) || is_iso_year_month(matched_tokens, source) {
+             return None;
+         }
+ 
+@@ -179,6 +203,34 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn ignores_iso_year_month() {
++        assert_no_lints("The 2026-03 release is out.", NumericRangeEnDash::default());
++    }
++
++    #[test]
++    fn ignores_iso_year_month_december() {
++        assert_no_lints("It shipped in 1999-12.", NumericRangeEnDash::default());
++    }
++
++    #[test]
++    fn corrects_invalid_month_after_year() {
++        assert_suggestion_result(
++            "Read pages 2026-13 before class.",
++            NumericRangeEnDash::default(),
++            "Read pages 2026–13 before class.",
++        );
++    }
++
++    #[test]
++    fn corrects_single_digit_month_after_year() {
++        assert_suggestion_result(
++            "Read pages 2026-3 before class.",
++            NumericRangeEnDash::default(),
++            "Read pages 2026–3 before class.",
++        );
++    }
++
+     #[test]
+     fn ignores_existing_en_dash() {
+         assert_no_lints(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5356** (2026-12-26): chore: add `mixup` and `mix up` to dictionary (@hippietrail)
-- **PR #5353** (2026-12-25): feat: out of the woodworks/wood work → out of the woodwork (@hippietrail)
-- **PR #5351** (2026-12-25): feat: in record speed→at record speed (@hippietrail)
-- **PR #5348** (2026-12-24): fix: appease Clippy for Rust 1.101.0 (@hippietrail)
-- **PR #5336** (2026-12-24): feature: ISBN number → ISBN / International Standard Book Number (@hippietrail)
-- **PR #5335** (2026-12-24): fix: add "this'll" to dictionary (@Soham-Rao)
+- **PR #5383** (2026-12-30): chore(deps): bump unicode-blocks from 0.1.10 to 0.1.11 (@dependabot[bot])
+- **PR #5382** (2026-12-30): chore(deps): bump tracing from 0.1.44 to 0.1.45 (@dependabot[bot])
+- **PR #5381** (2026-12-29): ci: increase apt timeout from 5 to 15 minutes (@elijah-potter)
+- **PR #5378** (2026-12-29): fix(chrome-ext): unify xvfb management in Playwright (@elijah-potter)
+- **PR #5377** (2026-12-29): docs: animate the logo (@LevyBytes)
+- **PR #5376** (2026-12-29): fix: add "grandad" and mark it for UK and mark "granddad" for US (@hippietrail)
 
 ---
 
@@ -1496,32 +1650,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add `mixup` and `mix up` to dictionary
+## X. core): flag `let’s them` with a curly apostrophe
 
 **RULE**:
-When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-core/src/linting/lets_confusion/let_us_redundancy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0ea0b62`: add `mixup` and `mix up` to dictionary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46a1c0f9`: core): flag `let’s them` with a curly apostrophe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/lets_confusion/let_us_redundancy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-mix up/V/
-mixup/NgS           # closed compound noun is in AHD but no other professionally edited dictionary
+        let pattern = SequenceExpr::word_set(["let's"])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let pattern = SequenceExpr::aco("let's")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0ea0b62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46a1c0f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

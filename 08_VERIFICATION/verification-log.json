@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-LOIN",
-    "timestamp": "2026-12-28T02:52:08.927Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-    "contentHash": "f1845e120c3bc40ef5d028d8e02dc99d33811c8541296c4f4e15bf21ad82306a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-LUIK",
-    "timestamp": "2026-12-28T02:52:16.700Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-42P5",
-    "timestamp": "2026-12-28T03:06:27.113Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-    "contentHash": "10d02cabb7a296e3aa4b4691fd05d45350e56ccc3dc25762dc56bc30e02e4d9d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-45FH",
-    "timestamp": "2026-12-28T03:06:30.653Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-49IC",
     "timestamp": "2026-12-28T03:06:35.940Z",
     "repository": "thaw-app/Thaw",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-VC45",
+    "timestamp": "2026-12-30T14:42:50.261Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "c60ae32788d4108ebbc645e4169193a1d48b1373a0b855404d27c02ddae1991f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-VDIG",
+    "timestamp": "2026-12-30T14:42:52.072Z",
+    "repository": "actions/actions-runner-controller",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "392335e101a16f4a200635034cf53df3e0c8f68de62c80682e274844d289e3d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-VHQZ",
+    "timestamp": "2026-12-30T14:42:57.563Z",
+    "repository": "FastVideo/FastH3-Omni-Comfy",
+    "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
+    "contentHash": "9abbb8f437358d164d8ceaed52d08d208ac0da1c99488263cd5f504fe645e14d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-1QVM",
+    "timestamp": "2026-12-30T14:47:49.330Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "8c447b36d758afae5a832d1654d66fad8442fb44c088f7c1f983c00b17c55926",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

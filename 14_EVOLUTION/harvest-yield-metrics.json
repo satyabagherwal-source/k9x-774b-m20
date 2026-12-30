@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T14:15:51.633Z",
-  "total_cycles_completed": 21422,
-  "total_learnings_persisted": 21422,
-  "total_rules_promoted": 17982,
+  "last_updated": "2026-12-30T14:47:49.345Z",
+  "total_cycles_completed": 21426,
+  "total_learnings_persisted": 21426,
+  "total_rules_promoted": 17985,
   "history": [
-    {
-      "timestamp": "2026-12-29T19:41:39.986Z",
-      "repository": "thom-heinrich/piratecontextprotocol",
-      "learningId": "learn-github-thom-heinrich-piratecontextprotocol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T19:41:52.277Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T19:41:58.609Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T19:54:33.854Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T19:54:37.058Z",
       "repository": "parcel-bundler/parcel",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T14:15:51.633Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T14:42:50.275Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T14:42:52.085Z",
+      "repository": "actions/actions-runner-controller",
+      "learningId": "learn-github-actions-actions-runner-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T14:42:57.576Z",
+      "repository": "FastVideo/FastH3-Omni-Comfy",
+      "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T14:47:49.345Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

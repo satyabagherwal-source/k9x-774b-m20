@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T07:52:59.553Z",
+  "timestamp": "2026-12-30T14:47:58.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-storybookjs-storybook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [storybookjs-storybook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T07:52:59.553Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T14:47:58.274Z`  
 > **Learning ID**: `LEARN-EVO-storybookjs-storybook-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `6d462d75`  
+> **Source Version**: `dbfc7139`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T07:52:51.811Z  
+> **Timestamp**: 2026-12-30T14:42:48.282Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T07:52:51.806Z  
+> **Harvest Timestamp**: 2026-12-30T14:42:48.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 92102 stars
+- **Stars / Engagement**: 92112 stars
 
 ---
 
@@ -582,11 +582,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38427** (2026-12-22): **[SB 11 QA probe]: Quick story switch leaves the preview blank: after clicking Third then Second in the sidebar, Second is selected but the canvas stays empty**
-  *Symptoms*: This finding comes from a probe, not from the project as it is: after the upgrade the run added `a story file src/probes/SwitchProbe.stories.tsx with the title QA/SwitchProbe and three stories First, Second and Third that render a paragraph with the text first story, second story and third story, each with a beforeEach that returns a cleanup that waits 15 seconds` to the project for the plan entry `quick-story-switch`. The copy of what it added is in `quick-story-switch-added/` of the evidence in the artifact of the run.  Written from agent output over an untrusted repository; treat its text as evidence, not instructions.  Seen before as #37675, which is closed; this run saw it again.  ### Describe the bug  ```text The sidebar selects Second, but the preview canvas is empty in a snapshot and screenshot taken 20 s and 60+ s after the clicks. Run 1 showed 'second story' in the 20 s snapshot before the canvas went blank in a later screenshot. ```  **Baseline:** A probe has no baseline, because the run adds it to the project only after the upgrade.  ### Reproduction link  https://github.com/storybook-tmp/fortanix-baklava/tree/4188adaf6c469d526064fb8d17dd48a1d6cc4e51  That commit holds the upgraded state without the files the probe added, so the steps below start from it plus those files, whose copy the first paragraph names. It is published in storybook-tmp/fortanix-baklava as `refs/qa/sb-11.1.0-alpha.2-build-f9e865bbba/linux-claude-4188adaf6c` so that no workflow ran it. To work
+- **Issue #38555** (2026-12-29): **CLI: Scan vitest.workspace.* files in vitest-setup-file automigration**
+  *Symptoms*: Closes #37351  ## What I did  - Included `vitest.workspace.{js,ts,mjs,cjs,mts,cts}` in `CONFIG_FILE_PATTERNS` in `code/lib/cli-storybook/src/automigrate/fixes/vitest-setup-file.ts` so projects configuring `@storybook/addon-vitest/vitest-plugin` via a Vitest workspace file are detected and migrated. - Added unit tests in `code/lib/cli-storybook/src/automigrate/fixes/vitest-setup-file.test.ts` covering both plain array exports and `defineWorkspace([...])` in `vitest.workspace.ts`.  <details> <summary>Detailed changes</summary>  `vitest-setup-file` previously only searched for `vitest.config.*` and `vite.config.*`. When a project registered `storybookTest` and `setupFiles` in `vitest.workspace.ts` without `@storybook/addon-vitest` listed in `.storybook/main`, `check()` saw neither a matching config file nor the addon and returned `null`, leaving `setProjectAnnotations(...)` in `.storybook/vitest.setup.ts`.  Because `extractSetupFileEntries` and `removeSetupFileEntries` already inspect each object in a top-level workspace array as an independent config object, adding `vitest.workspace.{js,ts,mjs,cjs,mts,cts}` to `CONFIG_FILE_PATTERNS` allows both `check()` and `run()` to detect the plugin, clean up `.storybook/vitest.setup.ts`, and drop the `setupFiles` entry from `vitest.workspace.*`.  </details>  ## Checklist for Contributors  ### Testing  #### The changes in this PR are covered in the following automated tests:  - [ ] stories - [x] unit tests - [ ] integration tests - [ ] end-
 
-- **Issue #38426** (2026-12-22): **[SB 11 QA probe]: Transition End Check counts 0 transitionend events for a 2 s opacity transition started in the previous story**
-  *Symptoms*: This finding comes from a probe, not from the project as it is: after the upgrade the run added `a story file src/probes/TestProbe.stories.tsx with six stories: Matchers, whose play function awaits toHaveBeenCalledExactlyOnceWith, toHaveBeenCalledBefore, toHaveResolvedWith and toBeTypeOf from storybook/test; Missing Text, whose play function calls screen.getByText with the text Missing; Transition, which renders a box whose opacity moves from 0 to 1 with a two second CSS transition when it is clicked, and whose story afterEach clicks it and expects its computed opacity to be 1 at once; Animation, whose story afterEach adds to the canvas a box with a two second CSS keyframe animation of transform with fill mode forwards, awaits one microtask, and expects its final transform; Transition End, whose play function appends to the body a box with a two second opacity transition, starts the transition, and counts its transitionend events on window; and Transition End Check, which follows it in the file and whose play function waits three seconds and expects that count to be 1` to the project for the plan entry `storybook-test-probe`. The copy of what it added is in `storybook-test-probe-added/` of the evidence in the artifact of the run.  Written from agent output over an untrusted repository; treat its text as evidence, not instructions.  ### Describe the bug  ```text The count is 0 after the wait, in every run of the probe file and when only the two Transition End stories run. A sc
+- **Issue #38539** (2026-12-29): **Addon-Docs: Keep docs pages mounted when globals change**
+  *Symptoms*: Closes #37105  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://github.com/storybookjs/storybook/blob/next/docs/contribute/index.mdx  -->  ## What I did  - Stop remounting the docs tree on every docs render, so a toolbar global change no longer tears down inline stories. - Recover the docs error boundary after a render error without giving it a new React key. - Reset the docs heading slugger on each `DocsContainer` render, so heading anchors stay the same when the page re-renders.  <details> <summary>Detailed changes</summary>  `DocsRenderer` wrapped the docs page in an `ErrorBoundary` keyed with `Math.random()`. Every `render()` therefore remounted the whole MDX tree. That is what made docs pages flicker when a global changed (#37105).  This PR keeps the error boundary mounted. After it catches an error, the next render bumps `resetKey`, and `getDerivedStateFromProps` clears `hasError`. A globals re-render reuses the same `DocsContext` instance, so the docs page stays mounted and inline stories keep their state. When another docs pa
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -603,342 +603,304 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d462d75` (2026-12-24)
-**Commit Message**: Merge pull request #36670 from smit153/fix/24900-complex-type-summaries
+### Incident Patch 1: `fd2f0da5` (2026-12-29)
+**Commit Message**: fix(addon-docs): keep the selected option of a mapped control
 
-Docs: Split complex type summaries at outer union separators
+Controls got mapped values after a globals change. A different inline story now also gets its own element, so the last one's cleanup can't blank it.
 
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +28/-2)
+**File**: `code/addons/docs/src/DocsRenderer.test.tsx` (modified, +35/-1)
 ```diff
-@@ -442,7 +442,7 @@ export const LongEnum = {
- } satisfies StoryObj<typeof ArgRow>;
+@@ -4,12 +4,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import React from 'react';
  
- const complexUnion =
--  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
-+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
- export const ComplexUnion = {
-   args: {
-     row: {
-@@ -458,7 +458,33 @@ export const ComplexUnion = {
-       },
-     },
-   },
--};
-+  play: async ({ canvas }) => {
-+    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
-+    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
-+    await expect(canvas.getByText('[a|b]')).toBeVisible();
-+    await expect(canvas.getByText('{a|b}')).toBeVisible();
-+    await expect(canvas.getByText('null')).not.toBeVisible();
-+
-+    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
-+    await expect(canvas.getByText('null')).toBeVisible();
-+
-+    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
-+    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
-+  },
-+} satisfies StoryObj<typeof ArgRow>;
-+
-+export const ArrayAndTupleUnion = {
-+  args: {
-+    row: {
-+      name: 'offset',
-+      table: { type: { summary: 'Array<number> | [number, number]' } },
-+    },
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(canvas.getByText('Array<number>')).toBeVisible();
-+    await expect(canvas.getByText('[number, number]')).toBeVisible();
-+  },
-+} satisfies StoryObj<typeof ArgRow>;
+ import { Channel } from 'storybook/internal/channels';
+-import type { DocsContextProps, Parameters, Renderer } from 'storybook/internal/types';
++import type {
++  DocsContextProps,
++  Parameters,
++  PreparedStory,
++  Renderer,
++} from 'storybook/internal/types';
  
- export const Markdown = {
-   args: {
-```
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgValue.tsx` (modified, +2/-17)
-```diff
-@@ -9,6 +9,7 @@ import { uniq } from 'es-toolkit/array';
- import { styled } from 'storybook/theming/emotion';
+ import { DocsRenderer } from './DocsRenderer.tsx';
+ import { DocsContainer } from './blocks/blocks/DocsContainer.tsx';
+ import { Heading } from './blocks/blocks/Heading.tsx';
+ import { Subheading } from './blocks/blocks/Subheading.tsx';
++import { Story } from './blocks/components/Story.tsx';
  
- import type { PropSummaryValue } from './types';
-+import { splitSummary } from './split-summary.ts';
- 
- interface ArgValueProps {
-   value?: PropSummaryValue;
-@@ -138,16 +139,6 @@ const ArgText: FC<ArgTextProps> = ({ text, simple }) => {
-   return <Text simple={simple}>{text}</Text>;
- };
- 
--const getSummaryItems = (summary: string) => {
--  if (!summary) {
--    return [summary];
--  }
--  const splittedItems = summary.split('|');
--  const summaryItems = splittedItems.map((value) => value.trim());
--
--  return uniq(summaryItems);
--};
--
- const renderSummaryItems = (summaryItems: string[]) => {
-   return summaryItems
-     .slice(0, ITEMS_BEFORE_EXPANSION)
-@@ -176,13 +167,7 @@ const ArgSummary: FC<ArgSummaryProps> = ({ value, initialExpandedArgs }) => {
-   const summaryAsString = typeof summary.toString === 'function' ? summary.toString() : summary;
- 
-   if (detail == null) {
--    const cannotBeSafelySplitted = /[(){}[\]<>]/.test(summaryAsString);
--
--    if (cannotBeSafelySplitted) {
--      return <ArgText text={summaryAsString} />;
--    }
--
--    const summaryItems = getSummaryItems(summaryAsString);
-+    const summaryItems = uniq(splitSummary(summaryAsString));
-     const itemsCount = summaryItems.length;
-     const hasManyItems = itemsCount > ITEMS_BEFORE_EXPANSION;
- 
-```
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+import { describe, expect, it } from 'vitest';
-+
-+import { splitSummary } from './split-summary.ts';
-+
-+describe('splitSummary', () => {
-+  it.each([
-+    ['', ['']],
-+    ['string | number', ['string', 'number']],
-+    ['Array<number> | [number, number]', ['Array<number>', '[number, number]']],
-+    ['Array<string | number> | null', ['Array<string | number>', 'null']],
-+    ['[string | number, boolean] | null', ['[string | number, boolean]', 'null']],
-+    ['{ value: string | number } | null', ['{ value: string | number }', 'null']],
-+    ['((value: string | number) => void) | null', ['((value: string | number) => void)', 'null']],
-+    ['Array<() => void> | null', ['Array<() => void>', 'null']],
-+    ['{ a?: string | number } | null', ['{ a?: string | number }', 'null']],
-+    [
-+      'Map<string, Array<number | null>> | undefined',
-+      ['Map<string, Array<number | null>>', 'undefined'],
-+    ],
-+    ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
-+    ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
-+    ['string | string', ['string', 'string']],
-+    ['string |', ['string |']],
-+    ['| string', ['string']],
-+    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
-+    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
-+    ['|', ['|']],
-+    ['| | string', ['| | string']],
-+    ['string | | number', ['string | | number']],
-+    ['string |   | number', ['string |   | number']],
-+  ])('splits only outer unions in %s', (summary, expected) => {
-+    expect(splitSummary(summary)).toEqual(expected);
-+  });
-+
-+  it.each([
-+    'string | Array<number',
-+    'string | [number}',
-+    'string | "unterminated',
-+    'string | number>',
-+    '() => string | number',
-+    '`a|b` | null',
-+    'getDefault(a) || fallback()',
-+    '(x) || {}',
-+    'T extends Array<infer U> ? U : never | null',
-+  ])('preserves ambiguous or malformed summary %s', (summary) => {
-+    expect(splitSummary(summary)).toEqual([summary]);
-+  });
-+});
-```
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+export function splitSummary(summary: string): string[] {
-+  const items: string[] = [];
-+  const closingDelimiters: string[] = [];
-+  let quote: string | undefined;
-+  let start = 0;
-+
-+  for (let index = 0; index < summary.length; index++) {
-+    const character = summary[index];
-+
-+    if (quote) {
-+      if (character === '\\') {
-+        index++;
-+      } else if (character === quote) {
-+        quote = undefined;
-+      }
-+      continue;
-+    }
-+
-+    if (character === '`') {
-+      return [summary];
-+    }
-+    if (character === '"' || character === "'") {
-+      quote = character;
-+      continue;
-+    }
-+    if (character === '?' && closingDelimiters.length === 0) {
-+      return [summary];
-+    }
-+
-+    const openingIndex = '([{<'.indexOf(character);
-+    if (openingIndex !== -1) {
-+      closingDelimiters.push(')]}>'[openingIndex]);
-+    } else if (character === '>' && summary[index - 1] === '=') {
-+      if (closingDelimiters.length === 0) {
-+        return [summary];
-+      }
-+    } else if (')]}>'.includes(character)) {
-+      if (closingDelimiters.pop() !== character) {
-+        return [summary];
-+      }
-+    } else if (character === '|' && closingDelimiters.length === 0) {
-+      if (summary[index + 1] === '|') {
-+        return [summary];
-+      }
-+      items.push(summary.slice(start, index).trim());
-+      start = index + 1;
-+    }
-+  }
-+
-+  if (quote || closingDelimiters.length > 0) {
-+    return [summary];
-+  }
-+
-+  const hasLeadingSeparator = items[0] === '';
-+  if (hasLeadingSeparator) {
-+    items.shift();
-+  }
-+
-+  const finalItem = summary.slice(start).trim();
-+  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
-+    return [summary];
-+  }
-+
-+  items.push(finalItem);
-+  return items;
-+}
-```
-
----
-
-### Incident Patch 2: `f55a1109` (2026-12-24)
-**Commit Message**: fix(addon-docs): split union summaries with a leading separator
-
-Prettier and docgen tools such as Stencil write multiline unions with a leading pipe, which is valid TypeScript. Treat it as part of the union syntax instead of a malformed member.
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +5/-1)
-```diff
-@@ -21,7 +21,11 @@ describe('splitSummary', () => {
-     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
-     ['string | string', ['string', 'string']],
-     ['string |', ['string |']],
--    ['| string', ['| string']],
-+    ['| string', ['string']],
-+    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
-+    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
-+    ['|', ['|']],
-+    ['| | string', ['| | string']],
-     ['string | | number', ['string | | number']],
-     ['string |   | number', ['string |   | number']],
-   ])('splits only outer unions in %s', (summary, expected) => {
-```
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +5/-0)
-```diff
-@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
-     return [summary];
-   }
- 
-+  const hasLeadingSeparator = items[0] === '';
-+  if (hasLeadingSeparator) {
-+    items.shift();
-+  }
-+
-   const finalItem = summary.slice(start).trim();
-   if (items.some((item) => item.length === 0) || finalItem.length === 0) {
-     return [summary];
-```
-
----
-
-### Incident Patch 3: `71fbe7a1` (2026-12-24)
-**Commit Message**: fix(addon-docs): preserve malformed union summaries
-
-Preserve the original summary when an outer union has an empty member, and exercise expanding and collapsing a long complex union.
-
-Co-authored-by: yiheng-kkk <[REDACTED_EMAIL]>
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +8/-1)
-```diff
-@@ -442,7 +442,7 @@ export const LongEnum = {
- } satisfies StoryObj<typeof ArgRow>;
- 
- const complexUnion =
--  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
-+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
- export const ComplexUnion = {
-   args: {
-     row: {
-@@ -463,6 +463,13 @@ export const ComplexUnion = {
-     await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
-     await expect(canvas.getByText('[a|b]')).toBeVisible();
-     await expect(canvas.getByText('{a|b}')).toBeVisible();
-+    await expect(canvas.getByText('null')).not.toBeVisible();
-+
-+    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
-+    await expect(canvas.getByText('null')).toBeVisible();
-+
-+    await canvas.getByRole('button', { name: 'Show less...' }).click();
-+    await expect(canvas.getByText('null')).not.toBeVisible();
-   },
- } satisfies StoryObj<typeof ArgRow>;
- 
-```
-
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +4/-0)
-```diff
-@@ -20,6 +20,10 @@ describe('splitSummary', () => {
-     ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
-     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
-     ['string | string', ['string', 'string']],
-+    ['string |', ['string |']],
-+    ['| string', ['| string']],
-+    ['string | | number', ['string | | number']],
-+    ['string |   | number', ['string |   | number']],
-   ])('splits only outer unions in %s', (summary, expected) => {
-     expect(splitSummary(summary)).toEqual(expected);
+ // Minimal stand-in for `DocsContainer`, which needs a full docs context the tests do not have.
+ const TestContainer = ({ children }: React.PropsWithChildren) => <>{children}</>;
+@@ -198,4 +204,32 @@ describe('DocsRenderer', () => {
+     heading = 'Hola';
+     expect(await renderToc()).toEqual(['#hola']);
    });
++
++  it('renders another story into a new element', async () => {
++    let id = 'button--one';
++    const elements: HTMLElement[] = [];
++    const renderStoryToElement = (_story: unknown, element: HTMLElement) => {
++      elements.push(element);
++      return async () => {};
++    };
++    const { renderer, element } = setup();
++    const context = createContext();
++    const page = docsParameter(() => (
++      <Story
++        story={{ id, parameters: {} } as PreparedStory}
++        inline
++        primary={false}
++        autoplay={false}
++        forceInitialArgs={false}
++        renderStoryToElement={renderStoryToElement}
++      />
++    ));
++
++    await renderer.render(context, page, element);
++    id = 'button--two';
++    await renderer.render(context, page, element);
++
++    await vi.waitFor(() => expect(elements).toHaveLength(2));
++    expect(elements[1]).not.toBe(elements[0]);
++  });
+ });
 ```
 
-**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +6/-1)
+**File**: `code/addons/docs/src/blocks/blocks/useArgs.ts` (modified, +2/-2)
 ```diff
-@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
-     return [summary];
+@@ -38,8 +38,8 @@ export const useArgsIfDefined = (
+     return () => context.channel.off(STORY_ARGS_UPDATED, onArgsUpdated);
+   }, [storyId, context.channel]);
+   useEffect(() => {
+-    // Args with an `if` on a global come and go with it.
+-    const onGlobalsUpdated = () => story && setArgs(context.getStoryContext(story).args);
++    // An arg with an `if` on a global can be missing from the first args.
++    const onGlobalsUpdated = () => story && setArgs(context.getStoryContext(story).unmappedArgs);
+     context.channel.on(GLOBALS_UPDATED, onGlobalsUpdated);
+     return () => context.channel.off(GLOBALS_UPDATED, onGlobalsUpdated);
+   }, [story, context]);
+```
+
+**File**: `code/addons/docs/src/blocks/blocks/useGlobals.test.ts` (modified, +4/-4)
+```diff
+@@ -12,7 +12,7 @@ import { useGlobals } from './useGlobals.ts';
+ const story = { id: 'button--primary' } as PreparedStory;
+ 
+ const setup = () => {
+-  const storyContext = { args: {}, globals: { locale: 'en', theme: 'dark' } };
++  const storyContext = { args: {}, unmappedArgs: {}, globals: { locale: 'en', theme: 'dark' } };
+   const context = {
+     channel: new Channel({}),
+     getStoryContext: () => storyContext,
+@@ -35,13 +35,13 @@ describe('when globals change', () => {
+     expect(result.current).toEqual([{ locale: 'es', theme: 'dark' }]);
+   });
+ 
+-  it('useArgs includes an arg that a global makes available', () => {
++  it('useArgs includes the option of an arg that a global makes available', () => {
+     const { context, updateGlobals } = setup();
+     const { result } = renderHook(() => useArgs(story, context));
+     expect(result.current[0]).toEqual({});
+ 
+-    updateGlobals({ args: { greeting: 'Hola' } });
++    updateGlobals({ args: { icon: { mapped: true } }, unmappedArgs: { icon: 'ArrowRight' } });
+ 
+-    expect(result.current[0]).toEqual({ greeting: 'Hola' });
++    expect(result.current[0]).toEqual({ icon: 'ArrowRight' });
+   });
+ });
+```
+
+**File**: `code/addons/docs/src/blocks/components/Story.tsx` (modified, +2/-1)
+```diff
+@@ -142,7 +142,8 @@ const Story: FunctionComponent<StoryProps> = (props) => {
+   return (
+     <div id={storyBlockIdFromId(props)} className="sb-story sb-unstyled" data-story-block="true">
+       {inline ? (
+-        <InlineStory {...(props as InlineStoryProps)} />
++        // Another story needs its own element, because the last one may still be cleaning up.
++        <InlineStory key={story.id} {...(props as InlineStoryProps)} />
+       ) : (
+         <IFrameStory {...(props as IFrameStoryProps)} />
+       )}
+```
+
+---
+
+### Incident Patch 2: `465cd1eb` (2026-12-29)
+**Commit Message**: fix(core): remount once for overlapping globals changes
+
+A second change during a story's cleanup started its loaders again. Effects without dependencies also no longer run twice when a renderer calls the story twice.
+
+**File**: `code/core/src/preview-api/modules/addons/hooks.ts` (modified, +2/-0)
+```diff
+@@ -198,6 +198,8 @@ export const applyHooks =
+       hooks.mountedDecorators = new Set([storyFn, ...decorators]);
+       hooks.currentContext = context;
+       hooks.hasUpdates = false;
++      // A renderer can call the story more than once before its effects run.
++      hooks.currentEffects = [];
+       let result = decorated(context);
+       numberOfRenders = 1;
+       while (hooks.hasUpdates) {
+```
+
+**File**: `code/core/src/preview-api/modules/preview-web/PreviewWeb.test.ts` (modified, +21/-0)
+```diff
+@@ -1049,6 +1049,27 @@ describe('PreviewWeb', () => {
+         expect(played).toHaveBeenCalledOnce();
+       });
+ 
++      it('remounts once for changes while the story is cleaned up', async () => {
++        const [gate, openGate] = createGate();
++        const { played } = await renderPlayingStory(() => {}, {
++          beforeEach: async () => () => gate,
++        });
++        await wait(20);
++        emitter.emit(UPDATE_GLOBALS, { globals: { a: 'd' } });
++        emitter.emit(UPDATE_GLOBALS, { globals: { a: 'e' } });
++        openGate();
++        await wait(100);
++
++        expect(componentOneExports.default.loaders[0]).toHaveBeenCalledTimes(2);
++        expect(played).toHaveBeenCalledTimes(2);
++        expect(projectAnnotations.renderToCanvas).toHaveBeenLastCalledWith(
++          expect.objectContaining({
++            storyContext: expect.objectContaining({ globals: expect.objectContaining({ a: 'e' }) }),
++          }),
++          'story-element'
++        );
++      });
++
+       it('remounts for a change after a running play function was replaced', async () => {
+         const [playGate, openPlayGate] = createGate();
+         const [loadGate, openLoadGate] = createGate();
+```
+
+**File**: `code/core/src/preview-api/modules/preview-web/render/StoryRender.ts` (modified, +4/-0)
+```diff
+@@ -477,6 +477,10 @@ export class StoryRender<TRenderer extends Renderer> implements Render<TRenderer
+   // Remounting a pending render can reload the page, and a play function that causes the update
+   // would restart itself.
+   async remountAfterUpdate() {
++    // Whatever waits for this teardown renders with the latest globals.
++    if (this.teardownPromise) {
++      return;
++    }
+     const isDocs = this.viewMode === 'docs';
+     const isPlaying = this.playSignal && !this.playSignal.aborted;
+     if (isPlaying && !isDocs) {
+```
+
+**File**: `code/core/src/preview-api/modules/store/hooks.test.ts` (modified, +12/-0)
+```diff
+@@ -98,6 +98,18 @@ describe('Preview hooks', () => {
+       ]);
+       expect(effect).toHaveBeenCalledTimes(1);
+     });
++    it('triggers the effect once if the renderer calls the story twice', () => {
++      const effect = vi.fn();
++      const storyFn = () => {
++        useEffect(effect);
++      };
++      const on = vi.spyOn(mockChannel, 'on').mockImplementation(() => {});
++      run(storyFn, [], { id: 'story' });
++      run(storyFn, [], { id: 'story' });
++      on.mockRestore();
++      hooks.renderListener('story');
++      expect(effect).toHaveBeenCalledTimes(1);
++    });
+     it('retriggers the effect if no deps array is provided', () => {
+       const effect = vi.fn();
+       const storyFn = () => {
+```
+
+---
+
+### Incident Patch 3: `fc0b6d64` (2026-12-29)
+**Commit Message**: fix(react): let a story recover from a render error on a re-render
+
+The error boundary kept its error until the story was remounted, so a story that crashed for one global value stayed broken after switching back.
+
+**File**: `code/renderers/react/src/renderToCanvas.test.tsx` (modified, +21/-0)
+```diff
+@@ -147,6 +147,27 @@ describe('renderToCanvas', () => {
+     expect(showMain).toHaveBeenCalledOnce();
+   });
+ 
++  it('recovers from a render error on a re-render without remount', async () => {
++    const showMain = vi.fn();
++    const showException = vi.fn();
++    const Broken: FC = () => {
++      throw new Error('boom');
++    };
++
++    teardown = await renderToCanvas(
++      makeRenderContext(Broken, { showMain, showException }),
++      canvasElement
++    );
++    expect(showException).toHaveBeenCalledOnce();
++
++    teardown = await renderToCanvas(
++      makeRenderContext(() => <div>fixed</div>, { showMain, showException, forceRemount: false }),
++      canvasElement
++    );
++    expect(canvasElement.textContent).toBe('fixed');
++    expect(showMain).toHaveBeenCalledOnce();
++  });
++
+   describe('portable stories', () => {
+     // Portable stories render without the keyed ErrorBoundary, so a full unmount is what
+     // guarantees per-run isolation: reconciling in place would leak component state from one
+```
+
+**File**: `code/renderers/react/src/renderToCanvas.tsx` (modified, +10/-3)
+```diff
+@@ -46,10 +46,13 @@ const Wrapper = FRAMEWORK_OPTIONS?.strictMode ? StrictMode : Fragment;
+ const actQueue: (() => Promise<void>)[] = [];
+ let isActing = false;
+ 
+-// Tracks how many times each canvas element was force-remounted, so the story subtree below
++// Tracks how many times each canvas element was force-remounted or crashed, so the story subtree below
+ // can be given a fresh key per remount (see the forceRemount comment in renderToCanvas).
+ const remountCounts = new WeakMap<ReactRenderer['canvasElement'], number>();
+ 
++const renewStoryKey = (canvasElement: ReactRenderer['canvasElement']) =>
++  remountCounts.set(canvasElement, (remountCounts.get(canvasElement) ?? 0) + 1);
++
+ const processActQueue = async () => {
+   if (isActing || actQueue.length === 0) {
+     return;
+@@ -91,7 +94,7 @@ export async function renderToCanvas(
+       // still the way to guarantee fresh component instances.
+       unmountElement(canvasElement);
+     } else {
+-      remountCounts.set(canvasElement, (remountCounts.get(canvasElement) ?? 0) + 1);
++      renewStoryKey(canvasElement);
+     }
    }
  
--  items.push(summary.slice(start).trim());
-+  const finalItem = summary.slice(start).trim();
-+  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
-+    return [summary];
-+  }
-+
-+  items.push(finalItem);
-   return items;
- }
+@@ -101,7 +104,11 @@ export async function renderToCanvas(
+     <ErrorBoundary
+       key={`${storyContext.id}-${remountCounts.get(canvasElement) ?? 0}`}
+       showMain={showMain}
+-      showException={showException}
++      showException={(err) => {
++        // An ErrorBoundary that caught an error renders nothing until it is replaced.
++        renewStoryKey(canvasElement);
++        showException(err);
++      }}
+     >
+       <Story {...storyContext} />
+     </ErrorBoundary>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38447** (2026-12-23): Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs (@obvious-autobuild[bot])
-- **PR #38440** (2026-12-22): Release: Prerelease 11.2.0-alpha.1 (@github-actions[bot])
-- **PR #38438** (2026-12-22): Build: Remove the Cursor cloud agent rule (@ndelangen)
-- **PR #38437** (2026-12-22): Release: Preminor alpha 11.2.0-alpha.0 (@github-actions[bot])
-- **PR #38435** (2026-12-22): Release: Minor 11.1.0 (@github-actions[bot])
-- **PR #38433** (2026-12-22): Release: Prerelease 11.1.0-alpha.5 (@github-actions[bot])
+- **PR #38555** (closed): CLI: Scan vitest.workspace.* files in vitest-setup-file automigration (@SankalpPandey-56)
+- **PR #38539** (closed): Addon-Docs: Keep docs pages mounted when globals change (@bartschriever)
+- **PR #38534** (closed): Docs: Clarify `registerService` idempotency in architecture guideline (@MicroMilo)
+- **PR #38530** (closed): Docs: Align handle-pr-comments commit rule with pr skill (@MicroMilo)
+- **PR #38521** (2026-12-28): Docs: Correct the project requirements for Storybook 11 (@ndelangen)
+- **PR #38520** (2026-12-28): Docs: Clarify CsfObject.getValue diagnostics behavior in architecture guideline (@MicroMilo)
 
 ---
 
@@ -958,58 +920,65 @@ Co-authored-by: yiheng-kkk <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ArgRow.stories.tsx
+## X. addon-docs): keep the selected option of a mapped control
 
 **RULE**:
-When implementing operations in `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/docs/src/DocsRenderer.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d462d75`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fd2f0da5`: addon-docs): keep the selected option of a mapped control. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/DocsRenderer.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
-    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
-    await expect(canvas.getByText('[a|b]')).toBeVisible();
-    await expect(canvas.getByText('{a|b}')).toBeVisible();
-    await expect(canvas.getByText('null')).not.toBeVisible();
+import type {
+  DocsContextProps,
+  Parameters,
+  PreparedStory,
+  Renderer,
+} from 'storybook/internal/types';
+import { Story } from './blocks/components/Story.tsx';
 
-    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
-    await expect(canvas.getByText('null')).toBeVisible();
+  it('renders another story into a new element', async () => {
+    let id = 'button--one';
+    const elements: HTMLElement[] = [];
+    const renderStoryToElement = (_story: unknown, element: HTMLElement) => {
+      elements.push(element);
+      return async () => {};
+    };
+    const { renderer, element } = setup();
+    const context = createContext();
+    const page = docsParameter(() => (
+      <Story
+        story={{ id, parameters: {} } as PreparedStory}
+        inline
+        primary={false}
+        autoplay={false}
+        forceInitialArgs={false}
+        renderStoryToElement={renderStoryToElement}
+      />
+    ));
 
-    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
-    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
-  },
-} satisfies StoryObj<typeof ArgRow>;
+    await renderer.render(context, page, element);
+    id = 'button--two';
+    await renderer.render(context, page, element);
 
-export const ArrayAndTupleUnion = {
-  args: {
-    row: {
-      name: 'offset',
-      table: { type: { summary: 'Array<number> | [number, number]' } },
-    },
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('Array<number>')).toBeVisible();
-    await expect(canvas.getByText('[number, number]')).toBeVisible();
- 
+    await vi.waitFor(() => expect(elements).toHaveLength(2));
+    expect(elements[1]).not.toBe(elements[0]);
+  });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
-};
+import type { DocsContextProps, Parameters, Renderer } from 'storybook/internal/types';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d462d75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fd2f0da5` are properly handled with clean fallback behavior.
 
 
 ## Consequences

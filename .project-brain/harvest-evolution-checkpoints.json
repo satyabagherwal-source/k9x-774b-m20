@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T14:16:10.283Z",
+  "last_updated": "2026-12-30T14:47:59.831Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T10:05:32.788Z",
@@ -288,7 +288,7 @@
       "staged_for_review": 1
     },
     "automattic-harper-learnings.md": {
-      "processed_at": "2026-12-28T14:36:24.001Z",
+      "processed_at": "2026-12-30T14:47:53.723Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1663,8 +1663,8 @@
       "staged_for_review": 0
     },
     "hf-fastvideo-fasth3-omni-comfy-learnings.md": {
-      "processed_at": "2026-12-22T09:17:33.410Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-30T14:47:56.888Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-baidu-unlimited-ocr-2-learnings.md": {
@@ -2033,7 +2033,7 @@
       "staged_for_review": 0
     },
     "storybookjs-storybook-learnings.md": {
-      "processed_at": "2026-12-26T07:52:59.159Z",
+      "processed_at": "2026-12-30T14:47:57.788Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5523,7 +5523,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14844,
+  "total_dossiers_evaluated": 14847,
   "total_canonical_promoted": 1294,
-  "total_staged_for_review": 11020
+  "total_staged_for_review": 11022
 }

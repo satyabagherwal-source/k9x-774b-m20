@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T14:16:09.456Z",
+  "last_updated": "2026-12-30T14:47:58.882Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -12158,8 +12158,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "d15e99a272e412473d934783f74f43c59d723189a9eab7d4bdd7709922b1b807",
-      "created_at": "2026-12-26T07:52:54.613Z"
+      "content_hash": "2e79b3ab23073aaef61b9d097522d193d1095bf7aacd57fb3d4014a89beff4d5",
+      "created_at": "2026-12-30T14:42:51.104Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -12218,8 +12218,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "fde0264883b14050442ef8bff95e129df22376b6f1dd46d38990008607d28a98",
-      "created_at": "2026-12-26T07:53:00.134Z"
+      "content_hash": "17d8defcbd78950667864444624afb856970ddcaba2fb9d622f2422af86994dc",
+      "created_at": "2026-12-30T14:47:58.882Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -31604,8 +31604,8 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-research-knowledge-intelligence-fastvideo-fasth3-.md",
       "repository": "FastVideo/FastH3-Omni-Comfy",
-      "content_hash": "66d119846e3b14eb6fc01961797dc7445f4b4b201716d7ac4fab1bf3c7adca2b",
-      "created_at": "2026-12-16T14:07:06.073Z"
+      "content_hash": "157e00f9fa273124e7bc374841aed84bf1b2b2b89e362a39b56baa8c6633e4dd",
+      "created_at": "2026-12-30T14:42:57.958Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -31613,8 +31613,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-learnings-research-knowledge-intelligence-hf-fast.md",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
-      "content_hash": "2b7e0e6fd5235a4730e1a6df315c2c06334b971c740be301f24b676aa0b92979",
-      "created_at": "2026-12-16T14:07:23.184Z"
+      "content_hash": "23ca99a34fb8c0f0d8394efe2c9a9be665bf6c8723f981a9dc4ff30ea46d4507",
+      "created_at": "2026-12-30T14:47:57.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants",
@@ -33918,8 +33918,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "f67c5b597cb3158f15e7d2642b09daec740f7ad3a0f488377a813b038886a850",
-      "created_at": "2026-12-28T14:36:14.520Z"
+      "content_hash": "e55145511f8173d517964e92110c09c24f86503e41e5cec93535ad2c447c9146",
+      "created_at": "2026-12-30T14:47:50.176Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -33936,8 +33936,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "faecd814202799815a8338e318592cf0a36d96c907443ddcc9d3d63a3493f156",
-      "created_at": "2026-12-28T14:36:25.099Z"
+      "content_hash": "2c7041358764679fa074850d44c27b624ba08f3cc9f7e5c9dbf24f85ef31e067",
+      "created_at": "2026-12-30T14:47:56.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -38798,8 +38798,8 @@
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "8f33bda38595a4fd4f709f4c8aa7db000086ed95e5f1848981c424f42477707e",
-      "created_at": "2026-12-26T05:34:57.872Z"
+      "content_hash": "01c19ede98ad49f32c0373e223fd36177e701d79aa37b6c8dfc82823d9648ac8",
+      "created_at": "2026-12-30T14:42:52.867Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar",

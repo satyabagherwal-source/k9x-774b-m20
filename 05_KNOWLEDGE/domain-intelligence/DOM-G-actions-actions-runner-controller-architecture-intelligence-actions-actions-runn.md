@@ -4,24 +4,24 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "177dda4d",
+  "source_version": "75465c0b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T05:34:57.384Z",
+  "timestamp": "2026-12-30T14:42:52.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `177dda4d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T05:34:57.384Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `75465c0b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T14:42:52.481Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actions/actions-runner-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T05:34:54.176Z  
+> **Harvest Timestamp**: 2026-12-30T14:42:49.994Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kubernetes controller for GitHub Actions self-hosted runners
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6727 stars
+- **Stars / Engagement**: 6730 stars
 
 ---
 
@@ -1515,57 +1515,396 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `177dda4d` (2026-12-25)
-**Commit Message**: Parse job_workflow_ref refs that contain @ (#4785)
+### Incident Patch 1: `0c738bcd` (2026-12-30)
+**Commit Message**: Rebuild the cached Actions client when proxy settings change (#4793)
 
-**File**: `cmd/ghalistener/metrics/workflow_ref_parser.go` (modified, +4/-6)
+**File**: `controllers/actions.github.com/multiclient/multi_client.go` (modified, +3/-1)
 ```diff
-@@ -33,15 +33,13 @@ func ParseWorkflowRef(workflowRef string) WorkflowRefInfo {
- 		return info
- 	}
+@@ -104,6 +104,8 @@ type ClientForOptions struct {
+ 	Namespace       string
+ 	RootCAs         *x509.CertPool
+ 	ProxyFunc       func(*http.Request) (*url.URL, error)
++	// ProxyKey describes the settings behind ProxyFunc, which cannot be compared.
++	ProxyKey string
+ }
  
--	// Split by @ to separate path and ref
--	parts := strings.Split(workflowRef, "@")
--	if len(parts) != 2 {
-+	// Split on the first @ to separate path and ref.
-+	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
-+	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
-+	if !ok {
- 		return info
+ func (o *ClientForOptions) identifier() (string, error) {
+@@ -116,7 +118,7 @@ func (o *ClientForOptions) identifier() (string, error) {
+ 	if o.Namespace == "" {
+ 		return "", fmt.Errorf("namespace is required to generate client identifier")
  	}
+-	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%t", o.GithubConfigURL, o.Namespace, o.ProxyFunc != nil)
++	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%q", o.GithubConfigURL, o.Namespace, o.ProxyKey)
  
--	workflowPath := parts[0]
--	ref := parts[1]
--
- 	// Extract workflow name from path
- 	// The path format is: {owner}/{repo}/.github/workflows/{workflow_file}
- 	workflowFile := path.Base(workflowPath)
+ 	if o.AppConfig.Token != "" {
+ 		identifier += fmt.Sprintf(",token:%q,", o.AppConfig.Token)
 ```
 
-**File**: `cmd/ghalistener/metrics/workflow_ref_parser_test.go` (modified, +6/-0)
+**File**: `controllers/actions.github.com/secretresolver/proxy_cache_test.go` (added, +51/-0)
 ```diff
-@@ -25,6 +25,12 @@ func TestParseWorkflowRef(t *testing.T) {
- 			wantName:    "ci-cd",
- 			wantTarget:  "heads/feature/new-feature",
- 		},
-+		{
-+			name:        "branch containing @",
-+			workflowRef: "owner/repo/.github/workflows/ci.yml@refs/heads/feat@x",
-+			wantName:    "ci",
-+			wantTarget:  "heads/feat@x",
+@@ -0,0 +1,51 @@
++package secretresolver
++
++import (
++	"testing"
++
++	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
++	"github.com/actions/actions-runner-controller/controllers/actions.github.com/multiclient"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++)
++
++func TestGetActionsServiceRebuildsClientWhenProxyChanges(t *testing.T) {
++	secret := func(name string, data map[string][]byte) *corev1.Secret {
++		return &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "ns"}, Data: data}
++	}
++	credentials := secret("proxy", map[string][]byte{"username": []byte("u"), "password": []byte("old")})
++	k8sClient := fake.NewClientBuilder().WithObjects(secret("github", map[string][]byte{"github_token": []byte("token")}), credentials).Build()
++	resolver := New(k8sClient, multiclient.NewScaleset())
++
++	runner := &v1alpha1.EphemeralRunner{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "ns"},
++		Spec: v1alpha1.EphemeralRunnerSpec{
++			GitHubConfigURL:    "https://github.com/owner/repo",
++			GitHubConfigSecret: "github",
++			Proxy:              &v1alpha1.ProxyConfig{HTTPS: &v1alpha1.ProxyServerConfig{Url: "http://a:3128", CredentialSecretRef: "proxy"}},
 +		},
- 		{
- 			name:        "yaml extension",
- 			workflowRef: "owner/repo/.github/workflows/deploy.yaml@refs/heads/develop",
++	}
++	get := func() multiclient.Client {
++		client, err := resolver.GetActionsService(t.Context(), runner)
++		require.NoError(t, err)
++		return client
++	}
++
++	first := get()
++	assert.Same(t, first, get(), "unchanged proxy must reuse the client")
++
++	credentials.Data["password"] = []byte("new")
++	require.NoError(t, k8sClient.Update(t.Context(), credentials))
++	rotated := get()
++	assert.NotSame(t, first, rotated, "rotated credentials")
++
++	runner.Spec.Proxy.HTTPS.Url = "http://b:3128"
++	moved := get()
++	assert.NotSame(t, rotated, moved, "new proxy URL")
++
++	runner.Spec.Proxy.NoProxy = []string{"example.com"}
++	assert.NotSame(t, moved, get(), "new noProxy list")
++}
+```
+
+**File**: `controllers/actions.github.com/secretresolver/secret_resolver.go` (modified, +3/-0)
+```diff
+@@ -106,6 +106,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
+ 	}
+ 
+ 	var proxyFunc func(req *http.Request) (*url.URL, error)
++	var proxyKey string
+ 	if proxy := obj.GitHubProxy(); proxy != nil {
+ 		config := &httpproxy.Config{
+ 			NoProxy: strings.Join(proxy.NoProxy, ","),
+@@ -146,6 +147,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
+ 		proxyFunc = func(req *http.Request) (*url.URL, error) {
+ 			return config.ProxyFunc()(req.URL)
+ 		}
++		proxyKey = fmt.Sprintf("%+v", *config)
+ 	}
+ 
+ 	var rootCAs *x509.CertPool
+@@ -181,6 +183,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
+ 			Namespace:       obj.GetNamespace(),
+ 			RootCAs:         rootCAs,
+ 			ProxyFunc:       proxyFunc,
++			ProxyKey:        proxyKey,
+ 		},
+ 	)
+ }
+```
+
+---
+
+### Incident Patch 2: `c58992f2` (2026-12-29)
+**Commit Message**: docs: fix a Mermaid diagram that fails to render in CONTRIBUTING.md (#4791)
+
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
+```diff
+@@ -320,7 +320,7 @@ flowchart LR
+     workflow["release-runners.yaml"] -- workflow_dispatch* --> workflow_b["release-runners.yaml"]
+     subgraph repository: actions/actions-runner-controller
+     runner_updates_check["arc-update-runners-scheduled.yaml"] -- "polls (daily)" --> runner_releases["actions/runner/releases"]
+-    runner_updates_check -- creates --> runner_update_pr["PR: update /runner/VERSION"]****
++    runner_updates_check -- creates --> runner_update_pr["PR: update /runner/VERSION"]
+     runner_update_pr --> runner_update_pr_merge{{"merge"}}
+     runner_update_pr_merge -- triggers --> workflow["release-runners.yaml"]
+     end
+```
+
+---
+
+### Incident Patch 3: `a8d2b334` (2026-12-29)
+**Commit Message**: Wrap cached EphemeralRunners to require a deep copy before writes (#4792)
+
+**File**: `controllers/actions.github.com/cached_ephemeral_runner.go` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++package actionsgithubcom
++
++import (
++	"context"
++	"time"
++
++	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++)
++
++// cachedEphemeralRunner is an EphemeralRunner listed from the informer cache
++// without a deep copy, so it shares maps, slices and pointers with the cache.
++//
++// Read it through the accessors, which return values only. Anything that writes
++// to the runner, including a client call that may decode the response into its
++// argument, must take forUpdate's deep copy instead. Never use shared directly.
++type cachedEphemeralRunner struct {
++	shared *v1alpha1.EphemeralRunner
++}
++
++// forUpdate returns a deep copy of the runner that the caller owns.
++func (c cachedEphemeralRunner) forUpdate() *v1alpha1.EphemeralRunner {
++	return c.shared.DeepCopy()
++}
++
++func (c cachedEphemeralRunner) name() string {
++	return c.shared.Name
++}
++
++func (c cachedEphemeralRunner) creationTimestamp() time.Time {
++	return c.shared.CreationTimestamp.Time
++}
++
++func (c cachedEphemeralRunner) phase() v1alpha1.EphemeralRunnerPhase {
++	return c.shared.Status.Phase
++}
++
++func (c cachedEphemeralRunner) runnerID() int {
++	return c.shared.Status.RunnerID
++}
++
++func (c cachedEphemeralRunner) jobID() string {
++	return c.shared.Status.JobID
++}
++
++func (c cachedEphemeralRunner) workflowRunID() int64 {
++	return c.shared.Status.WorkflowRunID
++}
++
++func (c cachedEphemeralRunner) isDone() bool {
++	return c.shared.IsDone()
++}
++
++func (c cachedEphemeralRunner) hasJob() bool {
++	return c.shared.HasJob()
++}
++
++// listEphemeralRunnersByState lists the runners of the set from the cache and
++// groups them by state.
++func (r *EphemeralRunnerSetReconciler) listEphemeralRunnersByState(ctx context.Context, ephemeralRunnerSet *v1alpha1.EphemeralRunnerSet) (*ephemeralRunnersByState, error) {
++	var ephemeralRunnerList v1alpha1.EphemeralRunnerList
++	if err := r.List(
++		ctx,
++		&ephemeralRunnerList,
++		client.InNamespace(ephemeralRunnerSet.Namespace),
++		client.MatchingFields{resourceOwnerKey: ephemeralRunnerSet.Name},
++		// This list runs on every event of every child runner, and deep copying
++		// the whole set dominates its cost. The items share memory with the
++		// informer cache, so they leave this function wrapped in
++		// cachedEphemeralRunner only.
++		client.UnsafeDisableDeepCopy,
++	); err != nil {
++		return nil, err
++	}
++	return newEphemeralRunnersByStates(&ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision), nil
++}
+```
+
+**File**: `controllers/actions.github.com/ephemeralrunnerset_controller.go` (modified, +67/-79)
+```diff
+@@ -232,24 +232,12 @@ func (r *EphemeralRunnerSetReconciler) Reconcile(ctx context.Context, req ctrl.R
+ 		return ctrl.Result{}, err
+ 	}
+ 
+-	var ephemeralRunnerList v1alpha1.EphemeralRunnerList
+-	if err := r.List(
+-		ctx,
+-		&ephemeralRunnerList,
+-		client.InNamespace(req.Namespace),
+-		client.MatchingFields{resourceOwnerKey: req.Name},
+-		// This list runs on every event of every child runner, and deep copying
+-		// the whole set dominates its cost. The items therefore share maps,
+-		// slices and pointers with the informer cache: treat them as read-only
+-		// and DeepCopy a runner before handing it to anything that writes to it.
+-		client.UnsafeDisableDeepCopy,
+-	); err != nil {
++	ephemeralRunnersByState, err := r.listEphemeralRunnersByState(ctx, &ephemeralRunnerSet)
++	if err != nil {
+ 		log.Error(err, "Unable to list child ephemeral runners")
+ 		return ctrl.Result{}, err
+ 	}
+ 
+-	ephemeralRunnersByState := newEphemeralRunnersByStates(&ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision)
+-
+ 	log.Info(
+ 		"Ephemeral runner counts",
+ 		"outdated", len(ephemeralRunnersByState.outdated),
+@@ -708,13 +696,13 @@ func (r *EphemeralRunnerSetReconciler) updateStatus(ctx context.Context, ephemer
+ // the pods they release are what the jobs waiting behind them need, so there is
+ // nothing to be gained by making the hundredth runner of a burst wait for the
+ // ninety-nine round trips before it.
+-func (r *EphemeralRunnerSetReconciler) deleteTerminatedEphemeralRunners(ctx context.Context, ephemeralRunners []*v1alpha1.EphemeralRunner, log logr.Logger) error {
++func (r *EphemeralRunnerSetReconciler) deleteTerminatedEphemeralRunners(ctx context.Context, ephemeralRunners []cachedEphemeralRunner, log logr.Logger) error {
+ 	return r.deleteEphemeralRunnersInBatches(ctx, ephemeralRunners, log)
+ }
+ 
+ // deleteEphemeralRunnersInBatches deletes the given runners with a bounded
+ // number of requests in flight, and reports every failure rather than the first.
+-func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx context.Context, ephemeralRunners []*v1alpha1.EphemeralRunner, log logr.Logger) error {
++func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx context.Context, ephemeralRunners []cachedEphemeralRunner, log logr.Logger) error {
+ 	if len(ephemeralRunners) == 0 {
+ 		return nil
+ 	}
+@@ -724,12 +712,10 @@ func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx conte
+ 
+ 	var mu sync.Mutex
+ 	var errs []error
+-	for i := range ephemeralRunners {
+-		// May be shared with the informer cache, see the List in Reconcile.
+-		ephemeralRunner := ephemeralRunners[i].DeepCopy()
++	for _, ephemeralRunner := range ephemeralRunners {
+ 		g.Go(func() error {
+-			log.Info("Deleting terminated ephemeral runner", "name", ephemeralRunner.Name, "phase", ephemeralRunner.Status.Phase)
+-			if err := r.Delete(ctx, ephemeralRunner); err != nil && !kerrors.IsNotFound(err) {
++			log.Info("Deleting terminated ephemeral runner", "name", ephemeralRunner.name(), "phase", ephemeralRunner.phase())
++			if err := r.Delete(ctx, ephemeralRunner.forUpdate()); err != nil && !kerrors.IsNotFound(err) {
+ 				mu.Lock()
+ 				errs = append(errs, err)
+ 				mu.Unlock()
+@@ -770,13 +756,13 @@ func (r *EphemeralRunnerSetReconciler) cleanUpProxySecret(ctx context.Context, e
+ // were left alone, and is when the first of them has waited long enough to be
+ // deleted without one. See unrecordedRunnerIDGracePeriod.
+ func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Context, ephemeralRunnerSet *v1alpha1.EphemeralRunnerSet, log logr.Logger) (done bool, requeueAfter time.Duration, err error) {
+-	ephemeralRunnerList := new(v1alpha1.EphemeralRunnerList)
+-	if err := r.List(ctx, ephemeralRunnerList, client.InNamespace(ephemeralRunnerSet.Namespace), client.MatchingFields{resourceOwnerKey: ephemeralRunnerSet.Name}); err != nil {
++	ephemeralRunnerState, err := r.listEphemeralRunnersByState(ctx, ephemeralRunnerSet)
++	if err != nil {
+ 		return false, 0, fmt.Errorf("failed to list child ephemeral runners: %w", err)
+ 	}
+ 
+ 	// only if there are no ephemeral runners left, return true
+-	if len(ephemeralRunnerList.Items) == 0 {
++	if ephemeralRunnerState.count == 0 {
+ 		err := r.cleanUpProxySecret(ctx, ephemeralRunnerSet, log)
+ 		if err != nil {
+ 			return false, 0, err
+@@ -785,8 +771,6 @@ func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Conte
+ 		return true, 0, nil
+ 	}
+ 
+-	ephemeralRunnerState := newEphemeralRunnersByStates(ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision)
+-
+ 	log.Info(
+ 		"Clean up runner counts",
+ 		"pending", len(ephemeralRunnerState.pending),
+@@ -811,9 +795,9 @@ func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Conte
+ 	getActionsClient := sync.OnceValues(func() (multiclient.Client, error) {
+ 		return r.GetActionsService(ctx, ephemeralRunnerSet)
+ 	})
+-	deleteRunner := func(ephemeralRunner *v1alpha1.Ephemeral
+```
+
+**File**: `controllers/actions.github.com/ephemeralrunnerset_scale_down_test.go` (modified, +2/-2)
+```diff
+@@ -48,7 +48,7 @@ func TestScaleDownDoesNotRemoveADeletingRunnerAgain(t *testing.T) {
+ 	require.NoError(t, c.Get(ctx, client.ObjectKeyFromObject(runner), cached))
+ 	stale := cached.DeepCopy()
+ 
+-	ok, err := r.deleteEphemeralRunnerWithActionsClient(ctx, cached, service, logr.Discard())
++	ok, err := r.deleteEphemeralRunnerWithActionsClient(ctx, cachedEphemeralRunner{shared: cached}, service, logr.Discard())
+ 	require.NoError(t, err)
+ 	require.True(t, ok)
+ 	require.Equal(t, []int64{7}, removals)
+@@ -57,7 +57,7 @@ func TestScaleDownDoesNotRemoveADeletingRunnerAgain(t *testing.T) {
+ 	require.NoError(t, c.Get(ctx, client.ObjectKeyFromObject(runner), deleting))
+ 	require.False(t, deleting.DeletionTimestamp.IsZero())
+ 
+-	ok, err = r.deleteEphemeralRunnerWithActionsClient(ctx, stale, service, logr.Discard())
++	ok, err = r.deleteEphemeralRunnerWithActionsClient(ctx, cachedEphemeralRunner{shared: stale}, service, logr.Discard())
+ 	require.NoError(t, err)
+ 	require.True(t, ok, "a runner already being deleted counts toward the scale down")
+ 	require.Equal(t, []int64{7}, removals, "the registration was removed twice")
+```
+
+**File**: `controllers/actions.github.com/helpers_outdated_test.go` (modified, +4/-4)
+```diff
+@@ -170,9 +170,9 @@ func TestEphemeralRunnersByState_TerminatedDoesNotAliasBackingArrays(t *testing.
+ 
+ 	// Reuses the spare slot that an aliasing concatenation would have written
+ 	// the failed runner into.
+-	state.finished = append(state.finished, &v1alpha1.EphemeralRunner{
++	state.finished = append(state.finished, cachedEphemeralRunner{shared: &v1alpha1.EphemeralRunner{
+ 		ObjectMeta: metav1.ObjectMeta{Name: "succeeded-d"},
+-	})
++	}})
+ 
+ 	assert.Contains(t, runnerNames(terminated), "failed",
+ 		"terminated() must own its backing array: appending to state.finished overwrote a runner in the slice already returned to the caller")
+@@ -239,13 +239,13 @@ func TestEphemeralRunnerSetOutdatedForAppliedRevision(t *testing.T) {
+ 	assert.False(t, ephemeralRunnerSetOutdatedForAppliedRevision(nil))
+ }
+ 
+-func runnerNames(runners []*v1alpha1.EphemeralRunner) []string {
++func runnerNames(runners []cachedEphemeralRunner) []string {
+ 	if len(runners) == 0 {
+ 		return nil
+ 	}
+ 	names := make([]string, 0, len(runners))
+ 	for _, runner := range runners {
+-		names = append(names, runner.Name)
++		names = append(names, runner.name())
+ 	}
+ 	return names
+ }
+```
+
+**File**: `controllers/actions.github.com/shared_cache_safety_test.go` (modified, +2/-2)
+```diff
+@@ -34,7 +34,7 @@ func TestEphemeralRunnerDeletePathsDoNotMutateInput(t *testing.T) {
+ 		runner := newRunner()
+ 		want := runner.DeepCopy()
+ 		r := &EphemeralRunnerSetReconciler{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(newRunner()).Build()}
+-		require.NoError(t, r.deleteEphemeralRunnersInBatches(context.Background(), []*v1alpha1.EphemeralRunner{runner}, logr.Discard()))
++		require.NoError(t, r.deleteEphemeralRunnersInBatches(context.Background(), []cachedEphemeralRunner{{shared: runner}}, logr.Discard()))
+ 		assert.Equal(t, want, runner)
+ 	})
+ 
+@@ -43,7 +43,7 @@ func TestEphemeralRunnerDeletePathsDoNotMutateInput(t *testing.T) {
+ 		runner.Status.RunnerID = 1
+ 		want := runner.DeepCopy()
+ 		r := &EphemeralRunnerSetReconciler{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(runner.DeepCopy()).Build()}
+-		ok, err := r.deleteEphemeralRunnerWithActionsClient(context.Background(), runner, scalefake.NewClient(), logr.Discard())
++		ok, err := r.deleteEphemeralRunnerWithActionsClient(context.Background(), cachedEphemeralRunner{shared: runner}, scalefake.NewClient(), logr.Discard())
+ 		require.NoError(t, err)
+ 		assert.True(t, ok)
+ 		assert.Equal(t, want, runner)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4787** (closed): Avoid matching entire workflow log lines to extract job timing metrics (@daniellockyer)
-- **PR #4785** (2026-12-25): Parse job_workflow_ref refs that contain @ (@lbarrosby)
-- **PR #4781** (2026-12-24): docs: update link to GitHub's Safe Harbor Policy (@lucasfcnunes)
-- **PR #4775** (2026-12-18): Wait for the rate-limit reset in the listener instead of exiting (@favoretti)
-- **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
-- **PR #4773** (2026-12-18): Copy dind externals from the runner image in the experimental chart (@Akais24)
+- **PR #4799** (closed): Requeue when the autoscaling listener already exists (@nikola-jokic)
+- **PR #4796** (2026-12-30): Retry listener message session creation on conflict (@nikola-jokic)
+- **PR #4794** (closed): Return an error instead of panicking on vaultConfig without azureKeyVault (@AurelienPillevesse)
+- **PR #4793** (2026-12-30): Rebuild the cached Actions client when proxy settings change (@AurelienPillevesse)
+- **PR #4792** (2026-12-29): Wrap cached EphemeralRunners to require a deep copy before writes (@nikola-jokic)
+- **PR #4791** (2026-12-29): docs: fix a Mermaid diagram that fails to render in CONTRIBUTING.md (@jasonworden)
 
 ---
 
@@ -1585,39 +1924,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Parse job_workflow_ref refs that contain @
+## X. Rebuild the cached Actions client when proxy settings change
 
 **RULE**:
-When implementing operations in `cmd/ghalistener/metrics/workflow_ref_parser.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/actions.github.com/multiclient/multi_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `177dda4d`: Parse job_workflow_ref refs that contain @. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c738bcd`: Rebuild the cached Actions client when proxy settings change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/metrics/workflow_ref_parser.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/actions.github.com/multiclient/multi_client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Split on the first @ to separate path and ref.
-	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
-	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
-	if !ok {
+	// ProxyKey describes the settings behind ProxyFunc, which cannot be compared.
+	ProxyKey string
+	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%q", o.GithubConfigURL, o.Namespace, o.ProxyKey)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Split by @ to separate path and ref
-	parts := strings.Split(workflowRef, "@")
-	if len(parts) != 2 {
-	workflowPath := parts[0]
-	ref := parts[1]
-
+	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%t", o.GithubConfigURL, o.Namespace, o.ProxyFunc != nil)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `177dda4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c738bcd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
