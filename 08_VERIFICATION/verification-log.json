@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-O8BG",
-    "timestamp": "2026-12-28T18:45:54.844Z",
-    "repository": "jellyfin/Swiftfin",
-    "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-ODPY",
-    "timestamp": "2026-12-28T18:46:01.846Z",
-    "repository": "authelia/authelia",
-    "learningId": "learn-github-authelia-authelia",
-    "contentHash": "3358adeeed007d60ed8520e568bbf444c99dd2c7d1956936796362c028ce4506",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-A39V",
-    "timestamp": "2026-12-28T19:02:54.739Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-A9O4",
     "timestamp": "2026-12-28T19:03:03.028Z",
     "repository": "aws/aws-cdk",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-6FAT",
+    "timestamp": "2026-12-30T22:47:21.077Z",
+    "repository": "LiquidAI/d1-2B",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "f06cde58e7a70304ee944a4b23ecd2b3d0cb77205a43bd9dbfce5ba954b2a6c1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-6H8D",
+    "timestamp": "2026-12-30T22:47:23.581Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-6OQ7",
+    "timestamp": "2026-12-30T22:47:33.295Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

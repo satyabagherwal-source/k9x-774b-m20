@@ -22989,3 +22989,6 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `1ca80db9` | Multi-dimensional audit evidence | 2026-12-30T22:33:02.230Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `d1d09dc5` | Multi-dimensional audit evidence | 2026-12-30T22:33:07.187Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1fda35be` | Multi-dimensional audit evidence | 2026-12-30T22:33:09.246Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T22:47:21.084Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `f0982c0a` | Multi-dimensional audit evidence | 2026-12-30T22:47:23.588Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1342c3d6` | Multi-dimensional audit evidence | 2026-12-30T22:47:33.302Z |

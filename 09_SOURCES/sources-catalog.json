@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "43f9744a",
+    "sourceVersion": "1342c3d6",
     "license": "Apache-2.0",
-    "contentHash": "cc1e1c2b8f6869477e275dc3ca3f599feb0939d2d4a51dbf24d1647027980c4b",
-    "lastHarvestedAt": "2026-12-30T13:08:04.969Z",
+    "contentHash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
+    "lastHarvestedAt": "2026-12-30T22:47:33.302Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "1ad9d8ec",
+    "sourceVersion": "f0982c0a",
     "license": "Apache-2.0",
-    "contentHash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
-    "lastHarvestedAt": "2026-12-28T22:54:27.793Z",
+    "contentHash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
+    "lastHarvestedAt": "2026-12-30T22:47:23.588Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -11735,8 +11735,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceVersion": "hf-liquidai-d1-2b",
     "license": "Open-Source",
-    "contentHash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
-    "lastHarvestedAt": "2026-12-22T18:36:55.796Z",
+    "contentHash": "f06cde58e7a70304ee944a4b23ecd2b3d0cb77205a43bd9dbfce5ba954b2a6c1",
+    "lastHarvestedAt": "2026-12-30T22:47:21.084Z",
     "learningId": "learn-huggingface-liquidai-d1-2b"
   },
   "hf-sensenova-sensenova-loop-9b-preview": {

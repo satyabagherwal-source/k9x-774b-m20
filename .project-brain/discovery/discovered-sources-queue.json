@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T22:33:19.343Z",
+  "updated_at": "2026-12-30T22:47:42.424Z",
   "stats": {
-    "total_discovered": 24837,
-    "approved_pending_harvest": 23632,
+    "total_discovered": 24840,
+    "approved_pending_harvest": 23635,
     "harvested_count": 0,
     "rejected_count": 1205,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23599,
+      "COMMUNITY_AND_EXPERT": 23602,
       "OFFICIAL_DOCUMENTATION": 715,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -538014,6 +538014,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-721FA9C13208": {
+      "id": "SRC-721FA9C13208",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/actions/runs/52719731824",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/actions/runs/52719731824",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T22:47:41.992Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-B2F47DEA1493": {
+      "id": "SRC-B2F47DEA1493",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/blob/43f9744a49c470c6e3327a69f7145d09999f16af/node/src/lib.rs",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/blob/43f9744a49c470c6e3327a69f7145d09999f16af/node/src/lib.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T22:47:42.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-E8984DC0853D": {
+      "id": "SRC-E8984DC0853D",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/blob/0ecc48569d22f47dcfb5c1b4bc01c050b8532b99/node/src/lib.rs",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/blob/0ecc48569d22f47dcfb5c1b4bc01c050b8532b99/node/src/lib.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T22:47:42.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
       }
     }
   }

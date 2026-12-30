@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T22:33:20.896Z",
+  "last_updated": "2026-12-30T22:47:43.718Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -109509,13 +109509,13 @@
       "rule_number": 7098,
       "title": "Update crates",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "1ad9d8ec",
+      "source_version": "f0982c0a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-28T22:54:27.238Z"
+      "verified_at": "2026-12-30T22:47:23.152Z"
     },
     "rule-7099": {
       "learning_id": "rule-7099",
@@ -112826,22 +112826,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "43f9744a",
-      "content_hash": "f91339aeb27a2cbf0bf7787cf7ba4aed3b44efa3ab51b841f1d909dc8fd3ca0a",
+      "source_version": "1342c3d6",
+      "content_hash": "adb3332af647ee7d4aac41b5baf367cddf01539b057e8a1efe462a0232aa4ff8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T13:08:05.807Z"
+      "persisted_at": "2026-12-30T22:47:34.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "ea08c37e",
-      "content_hash": "722670656d0f67c2b28ce7545fae35107c4d7f08df408f1327c3b4c928757eda",
+      "source_version": "1342c3d6",
+      "content_hash": "d3147eb12fe57753295186bd580e782e0f8eef7d8c0e79ce192fd572d2d55a86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:30:20.094Z"
+      "persisted_at": "2026-12-30T22:47:34.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218665,13 +218665,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "ea08c37e",
-      "content_hash": "6513a5b28b127a2989a8eab06e8347f5510fd5bd11d7ecc09a0354d518c50131",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "1342c3d6",
+      "content_hash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218939,7 +218939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T18:30:17.781Z",
+      "verified_at": "2026-12-30T22:47:32.853Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264588,8 +264588,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "1ad9d8ec",
-      "content_hash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
+      "source_version": "f0982c0a",
+      "content_hash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -264714,7 +264714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:54:27.238Z",
+      "verified_at": "2026-12-30T22:47:23.152Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264768,10 +264768,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "1ad9d8ec",
-      "content_hash": "182f9f622f3697cb5fc1be8b15802bfe41143fe4c506f32e91d96e7f965df0dc",
+      "source_version": "f0982c0a",
+      "content_hash": "c12f8da5a2e0f3e369e825326d8522e07d39fe80b83a666d9bb2fd421f013750",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:54:29.284Z"
+      "persisted_at": "2026-12-30T22:47:24.781Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -264793,9 +264793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "473bd8ff9c2d1687e722ab92585a3761647721920b5c8941182d65e929c25aed",
+      "content_hash": "a97a0d1276371429fa4aae164ef66484e16157fbb6e4de5b443c4227e649fbde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:54:48.017Z"
+      "persisted_at": "2026-12-30T22:47:40.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -267613,7 +267613,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
+      "content_hash": "f06cde58e7a70304ee944a4b23ecd2b3d0cb77205a43bd9dbfce5ba954b2a6c1",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "promoted_rules": [],
@@ -267622,7 +267622,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:36:55.349Z",
+      "verified_at": "2026-12-30T22:47:20.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267639,9 +267639,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "repository": "LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "8ae64da04ee843b1e4c15cbb752b250acc399b097f98de206be830e12c50d3d4",
+      "content_hash": "33b3a3341c182550a6d4fa0390cf5cf8555ec6ef769ac04735b287492c44fb03",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:36:56.268Z"
+      "persisted_at": "2026-12-30T22:47:21.525Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants",
@@ -267651,9 +267651,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "885d709322f90ffd50ec8598c048e53a30244e5307a50c7437b2244e26ec54a6",
+      "content_hash": "6298161fc9cb6cd56d5c0f586ff2e33422f33e7bad689ac7c16ad4925e641487",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:37:13.950Z"
+      "persisted_at": "2026-12-30T22:47:41.269Z"
     },
     "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on": {
       "item_id": "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on",
@@ -279303,9 +279303,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a4dd4a51b0ce1a948faa851115ee958b6d471c40fdf00ca1b5a18e44e6d838",
+      "content_hash": "dd6a545e72ee6460102eb209c2d6ae6b91705d06a188b39df8655793b260b18d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T13:08:47.054Z"
+      "persisted_at": "2026-12-30T22:47:43.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -279315,9 +279315,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a2fb1c3cb3cdacb7183051c992b3678217704303e7a5f264ea375f31fd07d0f",
+      "content_hash": "bf8880c47a2b8dc64793b4159416342c972f8b46ee7fb49174b3efc48db123d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T13:08:47.491Z"
+      "persisted_at": "2026-12-30T22:47:43.718Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -284131,26 +284131,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8765,
       "title": "Empirical Invariant Guard in mock.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "9419be28",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "1342c3d6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-16T21:40:00.826Z"
+      "verified_at": "2026-12-30T22:47:32.853Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mock-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mock-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EF9G-empirical-invariant-guard-in-mock-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6W75-empirical-invariant-guard-in-mock-rs.md",
       "title": "Empirical Invariant Guard in mock.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "07702f765acdee93ac31b4d1541afe68da800c63bceddd33d5b0a9cb41f98a02",
+      "content_hash": "1fe4b14a1de378596d5c2c04824ac150887183e1bd0fc18eb614836ccd8c8a5f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-16T21:40:04.423Z"
+      "persisted_at": "2026-12-30T22:47:42.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-n4ze3m-tiny-voca-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-n4ze3m-tiny-voca-learnings-core-invariants",
@@ -314427,10 +314427,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "1ad9d8ec",
-      "content_hash": "3da2adf566217d5e70e30c19630afff8110fc47ed3e51a5c6afe759e968a9887",
+      "source_version": "f0982c0a",
+      "content_hash": "9c0c794ce2b0cd7f6c0b030ffe382692f573e59277f6a9d9ac5629eff5cf9b47",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T22:54:28.808Z"
+      "persisted_at": "2026-12-30T22:47:24.415Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -314478,9 +314478,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f3b5ec55f72ef271c873f94f7bac20b3dd430a8938cd1fffe20f7ac105ba274",
+      "content_hash": "f88f6c82de856472ae24c4c4f1de317966f8f96e00301ef463b506fb98d0147e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T22:54:47.552Z"
+      "persisted_at": "2026-12-30T22:47:40.097Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -345740,13 +345740,13 @@
       "item_id": "candidate_directive-update-crates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KA1T-update-crates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6TOK-update-crates.md",
       "title": "Update crates",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "a64777127d1092e369072ba56bb7ca54df2d336fa776aa8148c6c8e7ca378e4b",
+      "content_hash": "0accb73c7d11fb5ab256528cc93ff74faad613e2aba607b0cd51e2f7880d05a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T22:54:47.012Z"
+      "persisted_at": "2026-12-30T22:47:39.717Z"
     },
     "rule-9820": {
       "learning_id": "rule-9820",

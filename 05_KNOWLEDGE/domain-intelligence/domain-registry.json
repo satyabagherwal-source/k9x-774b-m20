@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T22:33:20.431Z",
+  "last_updated": "2026-12-30T22:47:43.372Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -11170,10 +11170,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "46a9985f8a0b41ffd95c37595b5bbb290424dcdb3cdae872ed199a6811b32cb6",
-      "created_at": "2026-12-30T18:30:19.487Z"
+      "content_hash": "adb3332af647ee7d4aac41b5baf367cddf01539b057e8a1efe462a0232aa4ff8",
+      "created_at": "2026-12-30T22:47:34.118Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -23648,8 +23648,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "8ae64da04ee843b1e4c15cbb752b250acc399b097f98de206be830e12c50d3d4",
-      "created_at": "2026-12-22T18:36:56.268Z"
+      "content_hash": "33b3a3341c182550a6d4fa0390cf5cf8555ec6ef769ac04735b287492c44fb03",
+      "created_at": "2026-12-30T22:47:21.525Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -23699,8 +23699,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "885d709322f90ffd50ec8598c048e53a30244e5307a50c7437b2244e26ec54a6",
-      "created_at": "2026-12-22T18:37:13.950Z"
+      "content_hash": "6298161fc9cb6cd56d5c0f586ff2e33422f33e7bad689ac7c16ad4925e641487",
+      "created_at": "2026-12-30T22:47:41.269Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",
@@ -26588,8 +26588,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "43a4dd4a51b0ce1a948faa851115ee958b6d471c40fdf00ca1b5a18e44e6d838",
-      "created_at": "2026-12-30T13:08:47.054Z"
+      "content_hash": "dd6a545e72ee6460102eb209c2d6ae6b91705d06a188b39df8655793b260b18d",
+      "created_at": "2026-12-30T22:47:43.372Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -33025,8 +33025,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "3da2adf566217d5e70e30c19630afff8110fc47ed3e51a5c6afe759e968a9887",
-      "created_at": "2026-12-28T22:54:28.808Z"
+      "content_hash": "9c0c794ce2b0cd7f6c0b030ffe382692f573e59277f6a9d9ac5629eff5cf9b47",
+      "created_at": "2026-12-30T22:47:24.415Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -33043,8 +33043,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "7f3b5ec55f72ef271c873f94f7bac20b3dd430a8938cd1fffe20f7ac105ba274",
-      "created_at": "2026-12-28T22:54:47.552Z"
+      "content_hash": "f88f6c82de856472ae24c4c4f1de317966f8f96e00301ef463b506fb98d0147e",
+      "created_at": "2026-12-30T22:47:40.097Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

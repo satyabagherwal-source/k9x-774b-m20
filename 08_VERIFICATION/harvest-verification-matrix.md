@@ -22956,3 +22956,6 @@
 | `CYCLE-20261230-O0LR` | `2026-12-30T22:33:02.223Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16696` | Yes (`95dc1ed1...`) |
 | `CYCLE-20261230-O4FH` | `2026-12-30T22:33:07.181Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16697` | Yes (`ddd7639d...`) |
 | `CYCLE-20261230-O60O` | `2026-12-30T22:33:09.240Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16698` | Yes (`3d9e5f35...`) |
+| `CYCLE-20261230-6FAT` | `2026-12-30T22:47:21.077Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`f06cde58...`) |
+| `CYCLE-20261230-6H8D` | `2026-12-30T22:47:23.581Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`98972586...`) |
+| `CYCLE-20261230-6OQ7` | `2026-12-30T22:47:33.295Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8765` | Yes (`8321a27a...`) |

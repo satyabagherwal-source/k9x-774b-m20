@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T22:33:13.691Z",
-    "lastVerified": "2026-12-30T22:33:13.691Z",
+    "lastChecked": "2026-12-30T22:47:37.316Z",
+    "lastVerified": "2026-12-30T22:47:37.316Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -260,9 +260,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T21:35:40.577Z",
+    "lastChecked": "2026-12-30T22:47:32.119Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T21:35:40.577Z"
+    "lastVerified": "2026-12-30T22:47:32.119Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2223,12 +2223,12 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T13:08:03.459Z",
-    "lastVerified": "2026-12-30T13:08:03.459Z",
+    "lastChecked": "2026-12-30T22:47:31.849Z",
+    "lastVerified": "2026-12-30T22:47:31.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "cc1e1c2b8f6869477e275dc3ca3f599feb0939d2d4a51dbf24d1647027980c4b",
+    "contentHash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -2362,16 +2362,16 @@
   "alibaba-formily": {
     "name": "formily",
     "officialUrl": "https://github.com/alibaba/formily",
-    "lastChecked": "2026-12-26T18:55:27.132Z",
+    "lastChecked": "2026-12-30T22:47:22.760Z",
     "revisionIdentifier": "d9a46442",
-    "lastVerified": "2026-12-26T18:55:27.132Z"
+    "lastVerified": "2026-12-30T22:47:22.760Z"
   },
   "nats-io-nats.go": {
     "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2026-12-29T14:18:38.117Z",
+    "lastChecked": "2026-12-30T22:47:25.005Z",
     "revisionIdentifier": "bb9a25c9",
-    "lastVerified": "2026-12-29T14:18:38.117Z"
+    "lastVerified": "2026-12-30T22:47:25.005Z"
   },
   "authelia-authelia": {
     "name": "authelia/authelia",
@@ -2906,12 +2906,12 @@
     "officialUrl": "https://github.com/Orange-OpenSource/hurl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T22:54:26.078Z",
-    "lastVerified": "2026-12-28T22:54:26.078Z",
+    "lastChecked": "2026-12-30T22:47:22.184Z",
+    "lastVerified": "2026-12-30T22:47:22.184Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
+    "contentHash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7400,9 +7400,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-29T10:01:55.292Z",
+    "lastChecked": "2026-12-30T22:47:29.605Z",
     "revisionIdentifier": "2feb1f59",
-    "lastVerified": "2026-12-29T10:01:55.292Z"
+    "lastVerified": "2026-12-30T22:47:29.605Z"
   },
   "str4d-rage": {
     "name": "rage",
@@ -13468,6 +13468,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
     "contentHash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-d1-2b": {
+    "name": "LiquidAI/d1-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T22:47:19.966Z",
+    "lastVerified": "2026-12-30T22:47:19.966Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "f06cde58e7a70304ee944a4b23ecd2b3d0cb77205a43bd9dbfce5ba954b2a6c1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

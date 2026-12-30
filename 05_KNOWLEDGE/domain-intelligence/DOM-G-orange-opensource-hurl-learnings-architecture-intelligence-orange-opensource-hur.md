@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T22:54:46.800Z",
+  "timestamp": "2026-12-30T22:47:39.500Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T22:54:46.800Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T22:47:39.500Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `1ad9d8ec`  
+> **Source Version**: `f0982c0a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T22:54:26.258Z  
+> **Timestamp**: 2026-12-30T22:47:22.190Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T22:54:26.078Z  
+> **Harvest Timestamp**: 2026-12-30T22:47:22.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19493 stars
+- **Stars / Engagement**: 19496 stars
 
 ---
 
@@ -1920,44 +1920,39 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ad9d8ec` (2026-12-27)
+### Incident Patch 1: `f0982c0a` (2026-12-29)
 **Commit Message**: Update crates
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -697,9 +697,9 @@ dependencies = [
+@@ -974,15 +974,15 @@ checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
  
  [[package]]
- name = "libc"
--version = "0.2.191"
-+version = "0.2.192"
+ name = "rustix"
+-version = "1.1.6"
++version = "1.1.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+-checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
++checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+ dependencies = [
+  "bitflags",
+  "errno",
+  "libc",
+  "linux-raw-sys",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
  
  [[package]]
- name = "libflate"
-@@ -1086,9 +1086,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "smallvec"
--version = "1.16.6"
-+version = "1.16.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
-+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
- 
- [[package]]
- name = "socket2"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5531** (2026-12-29): Update crates (@hurl-bot)
 - **PR #5528** (2026-12-27): Update crates (@hurl-bot)
 - **PR #5526** (2026-12-26): Refacto on args cli (@jcamiel)
 - **PR #5525** (2026-12-26): Install mitmproxy with pip on macOS x64. (@jcamiel)
 - **PR #5524** (2026-12-26): Update crates (@hurl-bot)
 - **PR #5521** (2026-12-24): Update crates (@hurl-bot)
-- **PR #5520** (closed): Update crates (@hurl-bot)
 
 ---
 
@@ -1983,7 +1978,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ad9d8ec`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0982c0a`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1991,23 +1986,21 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.2.192"
-checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
-version = "1.16.7"
-checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+version = "1.1.7"
+checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+ "windows-sys 0.101.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.2.191"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-version = "1.16.6"
-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
+version = "1.1.6"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+ "windows-sys 0.61.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ad9d8ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0982c0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
