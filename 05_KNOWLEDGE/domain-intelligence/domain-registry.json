@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T22:15:37.696Z",
+  "last_updated": "2026-12-30T22:33:20.431Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -15123,8 +15123,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "0cc5fbf0439619a33f44a7d9ffd162c923c8b22d0946dca2915ec8a28e92091d",
-      "created_at": "2026-12-30T13:08:10.679Z"
+      "content_hash": "2bef89162e40093e47f155ac4e43687f0b0576b698812b055895eece91edd4f4",
+      "created_at": "2026-12-30T22:33:10.218Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -27978,8 +27978,8 @@
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "repository": "authzed/spicedb",
-      "content_hash": "ce073d7d627cffb7a0bc0ccf18376b89aff782ac51e1bd9527b0d5afad7228c6",
-      "created_at": "2026-12-23T23:08:06.407Z"
+      "content_hash": "7ce62a857378177181acd000aa2d7f766f1b370912ab54cec2efa9b51a9b1d4a",
+      "created_at": "2026-12-30T22:33:03.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-",
@@ -28014,8 +28014,8 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-learnings-technical-construction-intelligence-authzed-spicedb-le.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "94e3dce7a60526aa0396dcf4ce9e3394b66c6e1ed772dcfc40f6b74fb34bb740",
-      "created_at": "2026-12-11T08:59:38.321Z"
+      "content_hash": "afdfbc3ef20317dc08f5101ab6f96b0eb12fb3bebeaa4ccbb8cb5be568205f66",
+      "created_at": "2026-12-30T22:33:17.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants",
@@ -41548,8 +41548,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "2b2867283ab240b461dd1dd48b82a5dc3d42518a0f12ebc3827fbb84977008d3",
-      "created_at": "2026-12-22T18:18:39.846Z"
+      "content_hash": "cc45a4c611cb0ea33ab537bf76ecfc227f09983bb58cc1090690473331209de8",
+      "created_at": "2026-12-30T22:32:52.343Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -41557,8 +41557,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "9be8b4560168638fa801b9980a8444ef2bb70cd8ad830618faab400692947da2",
-      "created_at": "2026-12-22T18:19:06.223Z"
+      "content_hash": "f53e78abd703e8126d509bd5dd6b7083fcdaa893924d114d9019af35df1d32da",
+      "created_at": "2026-12-30T22:33:14.629Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",
@@ -43828,8 +43828,8 @@
       "title": "Quality & Verification Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-quality-verification-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "b14228b6ac26b8d274244796bd933807a39029dd47702a961942c351b86c4731",
-      "created_at": "2026-11-30T20:45:05.197Z"
+      "content_hash": "cb4957a975b259dfb998dbae66dccd98aebdb8b7e14aa39a7c8a47b753a5f329",
+      "created_at": "2026-12-30T22:33:08.242Z"
     },
     "domain_intelligence-quality-verification-intelligence-apache-pinot-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apache-pinot-learnings-core-invariants",
@@ -43837,8 +43837,8 @@
       "title": "Quality & Verification Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-learnings-quality-verification-intelligence-apache-pinot-learnings-.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "fe31e7888b132ccc31db9ed1e3ec572ae676e618613736947aa560b1a6fbf5ac",
-      "created_at": "2026-11-30T20:45:11.530Z"
+      "content_hash": "d4d7041d437bf3cc26a3dfb6bc6a55f5a2ddca774965a02547bfeab9232c1dd2",
+      "created_at": "2026-12-30T22:33:20.431Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-core-invariants",

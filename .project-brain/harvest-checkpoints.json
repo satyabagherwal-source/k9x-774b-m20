@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T22:15:25.822Z",
+  "last_updated": "2026-12-30T22:33:09.259Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
-      "verified_at": "2026-12-30T20:15:18.085Z",
+      "content_hash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
+      "verified_at": "2026-12-30T22:33:09.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T20:15:18.085Z"
+      "last_updated": "2026-12-30T22:33:09.258Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "e59b16f4d42f9a9bfb745f5058fb88b1fa27c4b3d2507bb6e0d06b5d7f02627c",
-      "verified_at": "2026-12-23T23:08:05.415Z",
+      "content_hash": "95dc1ed1efa853cc13129155b9d5d2ecd95ea7b440151b19cd6cdf97415f3322",
+      "verified_at": "2026-12-30T22:33:02.244Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T23:08:05.415Z"
+      "last_updated": "2026-12-30T22:33:02.244Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -17601,14 +17601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "content_hash": "a6d46930670d96f96e17ba7bf08dea4eebff81f121d461040f20b0ca42737dab",
-      "verified_at": "2026-12-22T18:18:39.389Z",
+      "content_hash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
+      "verified_at": "2026-12-30T22:32:51.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:18:39.389Z"
+      "last_updated": "2026-12-30T22:32:51.817Z"
     },
     "burner22/numbat": {
       "repository": "burner22/numbat",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
-      "verified_at": "2026-12-29T09:41:49.415Z",
+      "content_hash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
+      "verified_at": "2026-12-30T22:33:07.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T09:41:49.415Z"
+      "last_updated": "2026-12-30T22:33:07.199Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

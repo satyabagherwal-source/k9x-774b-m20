@@ -22985,3 +22985,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-30T22:15:11.141Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `029c31f8` | Multi-dimensional audit evidence | 2026-12-30T22:15:12.636Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f58306d4` | Multi-dimensional audit evidence | 2026-12-30T22:15:25.809Z |
+| `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-30T22:32:51.805Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `1ca80db9` | Multi-dimensional audit evidence | 2026-12-30T22:33:02.230Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `d1d09dc5` | Multi-dimensional audit evidence | 2026-12-30T22:33:07.187Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1fda35be` | Multi-dimensional audit evidence | 2026-12-30T22:33:09.246Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T22:15:38.190Z",
+  "last_updated": "2026-12-30T22:33:20.896Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43079,
+  "total_items": 43085,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "6ce1349c",
-      "content_hash": "17e37d9bf29077df0cf1bd5889fa6a79dd93dbcc413e5b5f10007ddc6e8b7a4b",
+      "source_version": "1fda35be",
+      "content_hash": "bb004a90635225bdcff87e4f63f34dc3218d6450738e4e7edd5a98ceb1d47de2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T20:15:19.230Z"
+      "persisted_at": "2026-12-30T22:33:10.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -227692,10 +227692,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "5a19a175",
-      "content_hash": "0cc5fbf0439619a33f44a7d9ffd162c923c8b22d0946dca2915ec8a28e92091d",
+      "source_version": "1fda35be",
+      "content_hash": "2bef89162e40093e47f155ac4e43687f0b0576b698812b055895eece91edd4f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T13:08:10.679Z"
+      "persisted_at": "2026-12-30T22:33:10.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -233817,8 +233817,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "d39a18ff",
-      "content_hash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
+      "source_version": "1ca80db9",
+      "content_hash": "95dc1ed1efa853cc13129155b9d5d2ecd95ea7b440151b19cd6cdf97415f3322",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -233946,6 +233946,11 @@
           "number": 15469,
           "title": "validate remaining graph cursor offsets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16696,
+          "title": "read the unique ID directly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233953,7 +233958,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:55:51.073Z",
+      "verified_at": "2026-12-30T22:33:01.598Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234071,10 +234076,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "66f8a10e",
-      "content_hash": "72f9e2f655e9a6170ae58874aaec4cb42f11f468e746b2116970712789cf7753",
+      "source_version": "1ca80db9",
+      "content_hash": "66d1015be088da45aca31ec79d9afa8a53304bb332363c8661135cbd127d6b57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:08:06.802Z"
+      "persisted_at": "2026-12-30T22:33:03.750Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -248967,8 +248972,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "145a597d",
-      "content_hash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
+      "source_version": "d1d09dc5",
+      "content_hash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -249131,6 +249136,11 @@
           "number": 16414,
           "title": "Distributed Hierarchy Aggregate Metric Equivalence Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16697,
+          "title": "Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249138,7 +249148,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T09:41:48.968Z",
+      "verified_at": "2026-12-30T22:33:06.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249192,10 +249202,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "145a597d",
-      "content_hash": "096acbcb55fb1e8e04c4c806e7c6e18c49ce7b9285d65c64b2743ee63c24a1e3",
+      "source_version": "d1d09dc5",
+      "content_hash": "ada1f3c91fe599d647e739974622901eabdbba03a799c7af456f12e19d14d176",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:41:51.643Z"
+      "persisted_at": "2026-12-30T22:33:08.824Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -266022,7 +266032,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "a6d46930670d96f96e17ba7bf08dea4eebff81f121d461040f20b0ca42737dab",
+      "content_hash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "promoted_rules": [
@@ -266047,7 +266057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:18:38.728Z",
+      "verified_at": "2026-12-30T22:32:51.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289434,10 +289444,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "66f8a10e",
-      "content_hash": "ce073d7d627cffb7a0bc0ccf18376b89aff782ac51e1bd9527b0d5afad7228c6",
+      "source_version": "1ca80db9",
+      "content_hash": "7ce62a857378177181acd000aa2d7f766f1b370912ab54cec2efa9b51a9b1d4a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T23:08:06.407Z"
+      "persisted_at": "2026-12-30T22:33:03.281Z"
     },
     "rule-8822": {
       "learning_id": "rule-8822",
@@ -289548,9 +289558,9 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "94e3dce7a60526aa0396dcf4ce9e3394b66c6e1ed772dcfc40f6b74fb34bb740",
+      "content_hash": "afdfbc3ef20317dc08f5101ab6f96b0eb12fb3bebeaa4ccbb8cb5be568205f66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T08:59:38.321Z"
+      "persisted_at": "2026-12-30T22:33:17.309Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings",
@@ -289560,9 +289570,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3908361523138b5d2259e12df31ef3d44933fdbf6a988463bf56cac966776df",
+      "content_hash": "9988e63f2b3bf68389d1332b8fcc9418fa44766d1941f131d1feac0c06acb310",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:56:11.740Z"
+      "persisted_at": "2026-12-30T22:33:17.792Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -300018,9 +300028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb5fad905781394519320fc839fc4f3dbe91586d046d6432ed71cd0dd3d2c177",
+      "content_hash": "19e2e5d50b026231f886a22199c13fe6c84e92632bb5ff638e9edc4ce8eac10d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:42:36.309Z"
+      "persisted_at": "2026-12-30T22:33:20.896Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -347685,9 +347695,9 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "2b2867283ab240b461dd1dd48b82a5dc3d42518a0f12ebc3827fbb84977008d3",
+      "content_hash": "cc45a4c611cb0ea33ab537bf76ecfc227f09983bb58cc1090690473331209de8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:18:39.846Z"
+      "persisted_at": "2026-12-30T22:32:52.343Z"
     },
     "rule-9869": {
       "learning_id": "rule-9869",
@@ -347723,9 +347733,9 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
       "source_version": "HEAD",
-      "content_hash": "9be8b4560168638fa801b9980a8444ef2bb70cd8ad830618faab400692947da2",
+      "content_hash": "f53e78abd703e8126d509bd5dd6b7083fcdaa893924d114d9019af35df1d32da",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:19:06.223Z"
+      "persisted_at": "2026-12-30T22:33:14.629Z"
     },
     "rule-9870": {
       "learning_id": "rule-9870",
@@ -359722,10 +359732,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-quality-verification-intelligence-apache-pinot-core-invariants.md",
       "title": "Quality & Verification Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "ae59fc21",
-      "content_hash": "b14228b6ac26b8d274244796bd933807a39029dd47702a961942c351b86c4731",
+      "source_version": "d1d09dc5",
+      "content_hash": "cb4957a975b259dfb998dbae66dccd98aebdb8b7e14aa39a7c8a47b753a5f329",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:45:05.197Z"
+      "persisted_at": "2026-12-30T22:33:08.242Z"
     },
     "candidate_directive-lookupsubjects-stop-combining-found-subjects-into-a-shared-slice": {
       "item_id": "candidate_directive-lookupsubjects-stop-combining-found-subjects-into-a-shared-slice",
@@ -359747,9 +359757,9 @@
       "title": "Quality & Verification Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe31e7888b132ccc31db9ed1e3ec572ae676e618613736947aa560b1a6fbf5ac",
+      "content_hash": "d4d7041d437bf3cc26a3dfb6bc6a55f5a2ddca774965a02547bfeab9232c1dd2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:45:11.530Z"
+      "persisted_at": "2026-12-30T22:33:20.431Z"
     },
     "rule-10135": {
       "learning_id": "rule-10135",
@@ -608010,6 +608020,82 @@
       "content_hash": "6e5fb3e34c5c4e7ba6ae350a3d53df6765b773ef78d7f133ea4748a3c6d51a53",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T22:15:37.205Z"
+    },
+    "rule-16696": {
+      "learning_id": "rule-16696",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16696,
+      "title": "read the unique ID directly",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "1ca80db9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:33:01.598Z"
+    },
+    "candidate_directive-read-the-unique-id-directly": {
+      "item_id": "candidate_directive-read-the-unique-id-directly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O10C-read-the-unique-id-directly.md",
+      "title": "read the unique ID directly",
+      "repository": "authzed/spicedb",
+      "source_version": "1ca80db9",
+      "content_hash": "beadf52ed85c9d89f6de9a95c12ec5f49baac854937cc271d57920abb3642936",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T22:33:02.749Z"
+    },
+    "rule-16697": {
+      "learning_id": "rule-16697",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16697,
+      "title": "Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "d1d09dc5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:33:06.622Z"
+    },
+    "candidate_directive-bump-org-roaringbitmap-roaringbitmap-from-1-7-2-to-1-8-0": {
+      "item_id": "candidate_directive-bump-org-roaringbitmap-roaringbitmap-from-1-7-2-to-1-8-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OEAJ-bump-org-roaringbitmap-roaringbitmap-from-1-7-2-to-1-8-0.md",
+      "title": "Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d0af1e76bc342b325a9b5b7fc7384043c515e1deeab2b8cda575f5fd69fbad6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T22:33:19.964Z"
+    },
+    "candidate_directive-bump-actix-syn-reqwest-hyper-jaq-serde_json-lock-file": {
+      "item_id": "candidate_directive-bump-actix-syn-reqwest-hyper-jaq-serde_json-lock-file",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O6EO-bump-actix-syn-reqwest-hyper-jaq-serde_json-lock-file.md",
+      "title": "bump actix; syn; reqwest; hyper; jaq; serde_json; lock file",
+      "repository": "dathere/qsv",
+      "source_version": "1fda35be",
+      "content_hash": "465a89b8c7a0e29e7f7e773e877cabcccedf3a7300986fd5b5aa2e30da044fd1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T22:33:09.745Z"
+    },
+    "candidate_directive-telemetry-read-the-unique-id-directly": {
+      "item_id": "candidate_directive-telemetry-read-the-unique-id-directly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OBUB-telemetry-read-the-unique-id-directly.md",
+      "title": "telemetry: read the unique ID directly",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0dfd8cd502dc683b1c539112c50ebb6cdab4e15e302b5a8248365216f196a67f",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-30T22:33:16.788Z"
     }
   },
   "ai-builder-brain": {

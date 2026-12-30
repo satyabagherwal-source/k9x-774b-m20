@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T22:15:37.205Z",
+  "last_updated": "2026-12-30T22:33:19.964Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208248,6 +208248,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-O10C",
+      "directive_title": "read the unique ID directly",
+      "source_repo": "authzed/spicedb",
+      "source_commit": "1ca80db9",
+      "staged_file": "11_INBOX/candidate-directives/CD-O10C-read-the-unique-id-directly.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OEAJ",
+      "directive_title": "Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0",
+      "source_repo": "apache-pinot-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OEAJ-bump-org-roaringbitmap-roaringbitmap-from-1-7-2-to-1-8-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O6EO",
+      "directive_title": "bump actix; syn; reqwest; hyper; jaq; serde_json; lock file",
+      "source_repo": "dathere/qsv",
+      "source_commit": "1fda35be",
+      "staged_file": "11_INBOX/candidate-directives/CD-O6EO-bump-actix-syn-reqwest-hyper-jaq-serde_json-lock-file.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2094BC",
+      "directive_title": "Forensic Learning Record (Deep Inspection): OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2094BC-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-OBUB",
+      "directive_title": "telemetry: read the unique ID directly",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OBUB-telemetry-read-the-unique-id-directly.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-09773E",
+      "directive_title": "Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-pinot",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-09773E-bump-org-roaringbitmap-roaringbitmap-fro.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

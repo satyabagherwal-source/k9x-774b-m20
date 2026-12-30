@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-HUI9",
-    "timestamp": "2026-12-28T18:12:57.393Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-HWWY",
-    "timestamp": "2026-12-28T18:13:00.514Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-6CPB",
-    "timestamp": "2026-12-28T18:32:00.719Z",
-    "repository": "FujiwaraChoki/supoclip",
-    "learningId": "learn-github-fujiwarachoki-supoclip",
-    "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-O4Q6",
-    "timestamp": "2026-12-28T18:45:50.190Z",
-    "repository": "watchexec/watchexec",
-    "learningId": "learn-github-watchexec-watchexec",
-    "contentHash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-O8BG",
     "timestamp": "2026-12-28T18:45:54.844Z",
     "repository": "jellyfin/Swiftfin",
@@ -7490,6 +7430,66 @@
     "repository": "volcengine/OpenViking",
     "learningId": "learn-github-volcengine-openviking",
     "contentHash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-NSK8",
+    "timestamp": "2026-12-30T22:32:51.800Z",
+    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+    "contentHash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-O0LR",
+    "timestamp": "2026-12-30T22:33:02.223Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "95dc1ed1efa853cc13129155b9d5d2ecd95ea7b440151b19cd6cdf97415f3322",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-O4FH",
+    "timestamp": "2026-12-30T22:33:07.181Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-O60O",
+    "timestamp": "2026-12-30T22:33:09.240Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

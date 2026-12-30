@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "6ce1349c",
+    "sourceVersion": "1fda35be",
     "license": "NOASSERTION",
-    "contentHash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
-    "lastHarvestedAt": "2026-12-30T20:15:18.075Z",
+    "contentHash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
+    "lastHarvestedAt": "2026-12-30T22:33:09.246Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "66f8a10e",
+    "sourceVersion": "1ca80db9",
     "license": "Apache-2.0",
-    "contentHash": "e59b16f4d42f9a9bfb745f5058fb88b1fa27c4b3d2507bb6e0d06b5d7f02627c",
-    "lastHarvestedAt": "2026-12-23T23:08:05.402Z",
+    "contentHash": "95dc1ed1efa853cc13129155b9d5d2ecd95ea7b440151b19cd6cdf97415f3322",
+    "lastHarvestedAt": "2026-12-30T22:33:02.230Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -11695,8 +11695,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
     "sourceVersion": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
     "license": "Open-Source",
-    "contentHash": "a6d46930670d96f96e17ba7bf08dea4eebff81f121d461040f20b0ca42737dab",
-    "lastHarvestedAt": "2026-12-22T18:18:39.378Z",
+    "contentHash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
+    "lastHarvestedAt": "2026-12-30T22:32:51.805Z",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated"
   },
   "hf-burner22-numbat": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "145a597d",
+    "sourceVersion": "d1d09dc5",
     "license": "Apache-2.0",
-    "contentHash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
-    "lastHarvestedAt": "2026-12-29T09:41:49.404Z",
+    "contentHash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
+    "lastHarvestedAt": "2026-12-30T22:33:07.187Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

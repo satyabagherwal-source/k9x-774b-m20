@@ -4,22 +4,22 @@
 {
   "source_repository": "authzed/spicedb",
   "source_url": "https://github.com/authzed/spicedb",
-  "source_version": "66f8a10e",
+  "source_version": "1ca80db9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T23:08:05.896Z",
+  "timestamp": "2026-12-30T22:33:02.749Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authzed-spicedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `66f8a10e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:08:05.896Z`  
+> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `1ca80db9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T22:33:02.749Z`  
 > **Learning ID**: `learn-github-authzed-spicedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `authzed/spicedb` (Commit: `66f8a10e`)
+- **Target Repository**: `authzed/spicedb` (Commit: `1ca80db9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:08:03.112Z  
+> **Harvest Timestamp**: 2026-12-30T22:32:59.954Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7296 stars
+- **Stars / Engagement**: 7309 stars
 
 ---
 
@@ -1156,11 +1156,13 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3610** (2026-12-30): **refactor(telemetry): read the unique ID directly**
+  *Symptoms*: Setting up the telemetry collectors only needs the datastore's unique ID, but it called `Statistics` and used one field of the result. `UniqueID` is already part of the `Datastore` interface, so call that instead.  - The `cluster_id` label keeps the same value. - The object definition and relationship gauges still read `Statistics` on each scrape. - A new test checks that setup does not call `Statistics`. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3610?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :x: Patch coverage is `50.00000%` with `2 lines` in your changes missing coverage. Please review. | [Files with missing lines](https://app.codecov.io/gh/authzed/spicedb/pull/3610?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) | Patch % | Lines | |---|---|---| | [internal/telemetry/metrics.go](https://app.codecov.io/gh/authzed/spicedb/pull/3610?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed#diff-aW50ZXJuYWwvdGVsZW1ldHJ5L21ldHJpY3MuZ28=) | 50.00% | [2 Missing :warning: ](https://app.codecov.io/gh/authzed/spicedb/pull/3610?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed)
+
 - **Issue #3607** (2026-12-23): **fix(delete): report COMPLETE when the last partial-delete batch hits the limit exactly**
   *Symptoms*: Fixes #3585.  `DeleteRelationships` with `optional_allow_partial_deletions=true` maps the datastore's `LimitReached` straight to `DELETION_PROGRESS_PARTIAL`. `LimitReached` only means the delete consumed exactly `limit` rows — not that anything matching the filter remains. When the filter matches an exact multiple of the limit, the last batch reports PARTIAL even though nothing is left, forcing one extra client call and (cursored) a cursor for a finished deletion.  ## Fix  After a limit-reached partial delete, run one small `QueryRelationships(filter, limit=1)` in the same transaction (resuming after the delete cursor for cursored deletes) and only report PARTIAL if something still matches.  ## Testing  - New test `TestDeleteRelationshipsExactLimitIsComplete` (cursored +   non-cursored); fails without the fix, passes with it. - `go build ./...`, `go vet`, `gofmt -l` — clean. - Full `internal/services/v1` and `internal/datastore/memdb` suites   pass, no regressions. 
-
-- **Issue #3605** (2026-12-23): **fix(memdb): bound revision-history memory growth**
-  *Symptoms*: Fixes #2048.  Every committed write in the `memdb` datastore appends a full `*memdb.MemDB` snapshot to `mdb.revisions` (see the `Snapshot()` call in `ReadWriteTx`), and nothing ever trimmed that slice. Each entry pins an entire generation of the underlying radix tree in memory. In long-running test suites using `serve-testing`'s per-token memdb instances, or any other long-lived memdb-backed process, this means memory grows monotonically with every write for the life of the process -- exactly the "deleting won't really reduce memory usage because of the revisioning system" behavior described in the issue, except it isn't specific to deletes: it happens on every write, delete or not.  **Fix:** the datastore already tracks a GC window (`negativeGCWindow`) used to reject reads at revisions older than it (`revisionOutsideGCWindow`). This reuses that same boundary to prune `mdb.revisions` after each commit: `trimExpiredRevisionsNoLock` walks forward from the start of the slice, drops every full snapshot older than the GC window, and keeps exactly one entry just below the cutoff as the floor for `SnapshotReader`'s binary search (a lookup for a revision between that floor and the next retained entry must still resolve to a snapshot). The head revision is always implicitly retained regardless of window, matching `revisionOutsideGCWindow`'s own head-revision exception.  This only affects revision-history *retention*; it does not change GC-window *read* semantics -- `TestInvalidReads/r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1177,204 +1179,98 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15a80ffb` (2026-12-21)
-**Commit Message**: fix(memdb): bound revision-history memory growth
+### Incident Patch 1: `1ca80db9` (2026-12-21)
+**Commit Message**: telemetry: read the unique ID directly
 
-Fixes #2048.
+Setting up the telemetry collectors only needs the datastore's unique
+ID. Call UniqueID for it, instead of Statistics and then using one
+field of the result.
 
-Every committed write in the memdb datastore appends a full
-*memdb.MemDB snapshot to mdb.revisions (see the Snapshot() call in
-ReadWriteTx), and nothing ever trimmed that slice. Each entry pins
-an entire generation of the underlying radix tree in memory. In
-long-running test suites using serve-testing's per-token memdb
-instances, or any other long-lived memdb-backed process, this means
-memory grows monotonically with every write for the life of the
-process -- exactly the 'deleting won't really reduce memory usage
-because of the revisioning system' behavior described in the issue,
-except it isn't specific to deletes: it happens on every write,
-delete or not.
-
-The datastore already tracks a GC window (negativeGCWindow) used to
-reject reads at revisions older than it (revisionOutsideGCWindow).
-This change reuses that same boundary to prune mdb.revisions after
-each commit: trimExpiredRevisionsNoLock walks forward from the start
-of the slice, drops every full snapshot older than the GC window,
-and keeps exactly one entry just below the cutoff as the floor for
-SnapshotReader's binary search (a lookup for a revision between t
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `internal/telemetry/metrics.go` (modified, +4/-6)
 ```diff
-@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- 
- ## [Unreleased]
- ### Fixed
-+- `memdb`: the in-memory datastore's revision history (used by `serve-testing` and anywhere else the memdb engine is selected) no longer grows without bound. Every committed write retained a full in-memory snapshot forever; snapshots older than the datastore's GC window are now pruned after each write, so memory usage stops growing once writes fall outside that window instead of climbing for the life of the process. Reads at the current head revision, and at any revision still inside the GC window, are unaffected. (https://github.com/authzed/spicedb/issues/2048)
- - Permissions using `self` now respect the requested subject type and relation in lookups. Schema diffs and subject type discovery also handle `self` correctly.
- - LookupResources no longer considers wildcard relationships when looking up a subject set of the same type.
- - LookupResources no longer fails with `cannot call HintForEntrypoint for kind SELF_ENTRYPOINT` when `self` appears under an intersection or exclusion, for example `self & settings->can` reached through an arrow, or `self - blocked`. CheckPermission was not affected. (https://github.com/authzed/spicedb/issues/3581)
-```
-
-**File**: `internal/datastore/memdb/memdb.go` (modified, +1/-0)
-```diff
-@@ -408,6 +408,7 @@ func (mdb *memdbDatastore) ReadWriteTx(
- 		schemaHash := mdb.getCurrentSchemaHashNoLock()
- 		snap := mdb.db.Snapshot()
- 		mdb.revisions = append(mdb.revisions, snapshot{newRevision, schemaHash, snap})
-+		mdb.trimExpiredRevisionsNoLock(nowRevision())
- 		return newRevision, nil
+@@ -35,12 +35,11 @@ func SpiceDBClusterInfoCollector(ctx context.Context, subsystem, dsEngine string
+ 		return nil, fmt.Errorf("unable to get hostname: %w", err)
  	}
  
+-	dbStats, err := ds.Statistics(ctx)
++	clusterID, err := ds.UniqueID(ctx)
+ 	if err != nil {
+-		return nil, fmt.Errorf("unable to query DB stats: %w", err)
++		return nil, fmt.Errorf("unable to query datastore unique ID: %w", err)
+ 	}
+ 
+-	clusterID := dbStats.UniqueID
+ 	buildInfo, ok := debug.ReadBuildInfo()
+ 	if !ok {
+ 		return nil, errors.New("failed to read BuildInfo")
+@@ -92,11 +91,10 @@ func registerTelemetryCollector(datastoreEngine string, ds datastore.Datastore)
+ 		return nil, nil, fmt.Errorf("unable to get hostname: %w", err)
+ 	}
+ 
+-	dbStats, err := ds.Statistics(ctx)
++	clusterID, err := ds.UniqueID(ctx)
+ 	if err != nil {
+-		return nil, nil, fmt.Errorf("unable to query DB stats: %w", err)
++		return nil, nil, fmt.Errorf("unable to query datastore unique ID: %w", err)
+ 	}
+-	clusterID := dbStats.UniqueID
+ 
+ 	collector := &collector{
+ 		ds: ds,
 ```
 
-**File**: `internal/datastore/memdb/memdb_test.go` (modified, +69/-0)
+**File**: `internal/telemetry/metrics_test.go` (modified, +23/-0)
 ```diff
-@@ -213,3 +213,72 @@ func requireAllReaderMethodsFail(t *testing.T, reader datastore.Reader, expected
- 		})
- 	}
+@@ -1,13 +1,16 @@
+ package telemetry
+ 
+ import (
++	"context"
++	"errors"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/authzed/spicedb/internal/datastore/dsfortesting"
++	"github.com/authzed/spicedb/pkg/datastore"
+ )
+ 
+ func TestCollect(t *testing.T) {
+@@ -103,3 +106,23 @@ outer:
+ 
+ 	require.Equal(t, 4, descCount, "Expected four metric descriptions")
  }
 +
-+// TestRevisionsPrunedOutsideGCWindow is a direct regression test for
-+// https://github.com/authzed/spicedb/issues/2048: every committed write
-+// appends a full MemDB snapshot to mdb.revisions, and without trimming that
-+// slice -- and the snapshots it pins -- grows without bound for the life of
-+// the datastore, even though nothing outside the GC window is ever read
-+// again. It writes well past the GC window and asserts the retained
-+// snapshot count stops growing, instead of asserting an exact count (which
-+// would make the test brittle to off-by-one changes in the trim boundary).
-+func TestRevisionsPrunedOutsideGCWindow(t *testing.T) {
-+	require := require.New(t)
-+
-+	const gcWindow = 50 * time.Millisecond
-+	ds, err := NewMemdbDatastore(0, 1*time.Nanosecond, gcWindow)
-+	require.NoError(err)
-+	t.Cleanup(func() { _ = ds.Close() })
-+
-+	mdb, ok := ds.(*memdbDatastore)
-+	require.True(ok)
-+
-+	writeOne := func(i int) {
-+		_, err := ds.ReadWriteTx(t.Context(), func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
-+			return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
-+				tuple.Touch(tuple.MustParse(fmt.Sprintf("document:doc-%d#viewer@user:tom", i))),
-+			})
-+		})
-+		require.NoError(err)
-+	}
-+
-+	// Write enough revisions to cross the GC window several times over,
-+	// pausing partway through so some of the writes age out while others
-+	// are still being added -- this exercises the trim running repeatedly
-+	// against a live, growing slice, not just a one-shot cleanup.
-+	for i := range 20 {
-+		writeOne(i)
-+	}
-+	time.Sleep(3 * gcWindow)
-+	for i := 20; i < 40; i++ {
-+		writeOne(i)
-+	}
-+
-+	mdb.RLock()
-+	prunedCount := len(mdb.revisions)
-+	mdb.RUnlock()
-+
-+	// 40 writes with no trimming would retain 40 snapshots (plus the initial
-+	// one, i.e. 41). After sleeping 3x the GC window, every one of the first
-+	// 20 writes should have aged out except the single floor entry kept for
-+	// SnapshotReader lookups just below the cutoff -- so the retained count
-+	// should be close to (but not exceed) the 20 writes made after the
-+	// sleep, plus that one floor entry.
-+	require.LessOrEqual(prunedCount, 21, "expected roughly the post-sleep writes plus one floor entry, got %d retained entries", prunedCount)
-+	require.Less(prunedCount, 41, "revisions slice must not grow unbounded with every write")
-+
-+	// The datastore must still be fully usable after pruning: HeadRevision
-+	// and a read at it must succeed, confirming the trim never removes the
-+	// one entry every read ultimately depends on.
-+	head, err := ds.HeadRevision(t.Context())
-+	require.NoError(err)
-+
-+	reader := ds.SnapshotReader(head.Revision)
-+	it, err := reader.QueryRelationships(t.Context(), datastore.RelationshipsFilter{OptionalResourceType: "document"})
-+	require.NoError(err)
-+	count := 0
-+	for range it {
-+		count++
-+	}
-+	require.Equal(40, count)
-+}
-```
-
-**File**: `internal/datastore/memdb/revisions.go` (modified, +32/-0)
-```diff
-@@ -156,6 +156,38 @@ func (mdb *memdbDatastore) revisionOutsideGCWindow(now revisions.TimestampRevisi
- 	return revisionRaw.LessThan(oldest)
- }
- 
-+// trimExpiredRevisionsNoLock drops snapshots older than the GC window from
-+// mdb.revisions, releasing their *memdb.MemDB references so the underlying
-+// radix tree generations they pin become collectible. Each entry in
-+// mdb.revisions holds its own full MemDB snapshot (see the Snapshot() call in
-+// ReadWriteTx): with no trimming, every write permanently grows this slice
-+// and keeps every historical snapshot reachable, which is why serve-testing's
-+// memory usage climbs monotonically even though old relationships are never
-+// read again (see the "deleting won't really reduce memory usage because of
-+// the revisioning system" comment this addresses).
-+//
-+// One entry older than the cutoff is deliberately kept (the one immediately
-+// before the first retained entry) as the floor for SnapshotReader lookups:
-+// a request for a revision between it and the next retained entry must still
-+// resolve to *some* snapshot, exactly matching revisionOutsideGCWindow's own
-+// current-vs-cutoff comparison. The caller must hold the write lock.
-+func (mdb *memdbDatastore) trimExpiredRevisionsNoLock(now revisions.TimestampRevision) {
-+	oldest := revisions.NewForTimestamp(now.TimestampNanoSec() + mdb.negativeGCWindow)
-+
-+	// Keep at least one entry (the newest) at all times, and never trim past
-+	// an index we haven't confirmed has a strictly newer in-window sibling.
-+	cut := 0
-+	for cut < len(mdb.revisions)-1 && mdb.revisions[cut+1].revision.LessThan(oldest) {
-+		cut++
-+	}
-+
-+	if cut == 0 {
-+		return
-+	}
-+
-+	mdb.revisions = mdb.revisions[cut:]
++// noStatsDatastore returns an error from Statistics.
++type noStatsDatastore struct {
++	datastore.Datastore
 +}
 +
- func (mdb *memdbDatastore) RevisionQuantization() datastore.RevisionQuantization {
- 	// NewMemdbDatastore stores a disabled quantization as 1ns, so 1ns means disabled.
- 	if mdb.quantizationPeriod <= 1 {
-```
-
----
-
-### Incident Patch 2: `66f8a10e` (2026-12-22)
-**Commit Message**: fix(memdb): check iterator error in revision-prune test
-
-errcheck flagged 'for range it' dropping the per-item error from
-QueryRelationships. Check it like every other caller in this repo does.
-
-**File**: `internal/datastore/memdb/memdb_test.go` (modified, +2/-1)
-```diff
-@@ -277,7 +277,8 @@ func TestRevisionsPrunedOutsideGCWindow(t *testing.T) {
- 	it, err := reader.QueryRelationships(t.Context(), datastore.RelationshipsFilter{OptionalResourceType: "document"})
- 	require.NoError(err)
- 	count := 0
--	for range it {
-+	for _, err := range it {
-+		require.NoError(err)
- 		count++
- 	}
- 	require.Equal(40, count)
++func (noStatsDatastore) Statistics(context.Context) (datastore.Stats, error) {
++	return datastore.Stats{}, errors.New("statistics should not be called while registering telemetry")
++}
++
++func TestRegisterTelemetryCollectorDoesNotReadStatistics(t *testing.T) {
++	ds, err := dsfortesting.NewMemDBDatastoreForTesting(t, 100, 10*time.Hour, 10*time.Hour)
++	require.NoError(t, err)
++
++	_, err = SpiceDBClusterInfoCollector(t.Context(), "test", "memdb", noStatsDatastore{ds})
++	require.NoError(t, err)
++
++	_, err = RegisterTelemetryCollector("memdb", noStatsDatastore{ds})
++	require.NoError(t, err)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3610** (2026-12-30): refactor(telemetry): read the unique ID directly (@ecordell)
 - **PR #3607** (closed): fix(delete): report COMPLETE when the last partial-delete batch hits the limit exactly (@Prithvi1994)
 - **PR #3605** (2026-12-23): fix(memdb): bound revision-history memory growth (@Prithvi1994)
 - **PR #3604** (2026-12-21): fix: harden cursor offset handling in lookup resources (@josephschorr)
 - **PR #3600** (closed): docs(fdw): fix has_permission = true examples (@Prithvi1994)
 - **PR #3598** (closed): fix(check): scope intersection-arrow edge caveats per resource (@Prithvi1994)
-- **PR #3596** (closed): fix: use standard OTel service.name resource attribute (@Prithvi1994)
 
 ---
 
@@ -1394,31 +1290,39 @@ QueryRelationships. Check it like every other caller in this repo does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memdb): bound revision-history memory growth
+## X. telemetry: read the unique ID directly
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/telemetry/metrics.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15a80ffb`: memdb): bound revision-history memory growth. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ca80db9`: telemetry: read the unique ID directly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/telemetry/metrics.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- `memdb`: the in-memory datastore's revision history (used by `serve-testing` and anywhere else the memdb engine is selected) no longer grows without bound. Every committed write retained a full in-memory snapshot forever; snapshots older than the datastore's GC window are now pruned after each write, so memory usage stops growing once writes fall outside that window instead of climbing for the life of the process. Reads at the current head revision, and at any revision still inside the GC window, are unaffected. (https://github.com/authzed/spicedb/issues/2048)
+	clusterID, err := ds.UniqueID(ctx)
+		return nil, fmt.Errorf("unable to query datastore unique ID: %w", err)
+	clusterID, err := ds.UniqueID(ctx)
+		return nil, nil, fmt.Errorf("unable to query datastore unique ID: %w", err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	dbStats, err := ds.Statistics(ctx)
+		return nil, fmt.Errorf("unable to query DB stats: %w", err)
+	clusterID := dbStats.UniqueID
+	dbStats, err := ds.Statistics(ctx)
+		return nil, nil, fmt.Errorf("unable to query DB stats: %w", err)
+	clusterID := dbStats.UniqueID
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15a80ffb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ca80db9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

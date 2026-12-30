@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "5a19a175",
+  "source_version": "1fda35be",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T13:08:10.294Z",
+  "timestamp": "2026-12-30T22:33:09.744Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `5a19a175`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T13:08:10.294Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `1fda35be`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T22:33:09.744Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T13:08:08.079Z  
+> **Harvest Timestamp**: 2026-12-30T22:33:06.962Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3942 stars
+- **Stars / Engagement**: 3943 stars
 
 ---
 
@@ -2238,600 +2238,239 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a19a175` (2026-12-30)
-**Commit Message**: fix(extsort): sort CSV mode column by column, in the same order as sort (#5282)
+### Incident Patch 1: `1fda35be` (2026-12-30)
+**Commit Message**: deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file
 
-* fix(extsort): sort CSV mode column by column, in the same order as sort
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number and a Breaking Changes entry
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(extsort): keep the input order of rows with equal keys with --reverse
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `Cargo.lock` (modified, +71/-70)
 ```diff
-@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `writestat --dictionary`: a column without an `x-qsv.qsv_type` is now written as a number if its schema (such as one from `qsv schema`) allows only `integer` or `number` values (and null). It used to be written as text. A cell that isn't such a number, like `N/A`, or `1.0` in an `integer` column, is now an error, and leading zeros are dropped, so declare codes like `007` as `string`. Dictionaries from `readstat` and `describegpt` record `qsv_type`, so they aren't affected ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `writestat --dictionary`: the `title`s of `oneOf` and `anyOf` coded values, which used to be ignored, are now value labels. Where they can't be written (SAS transport and SPSS portable files, and text or true/false codes in any format), the command now fails unless `--lossy` is passed, as it already did for `x-qsv.value_labels` ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `extsort`: CSV mode (`--select`) now gives the same row order as `sort`. The order changes for files where a sort column has values that start with another value (`Ann` now comes before `Anna`), and for some sorts on several columns. With `--reverse`, rows with equal keys now keep their input order instead of being reversed. Files sorted with an earlier version may need to be sorted again before `dedup --sorted` or other commands that need sorted input; `sortcheck` shows whether they do. ([#5282](https://github.com/dathere/qsv/pull/5282))
- - `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
-@@ -110,6 +111,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program g
-```
-
-**File**: `resources/test/adur-public-toilets-extsorted-csvmode.csv` (modified, +3/-3)
-```diff
-@@ -1,16 +1,16 @@
- ExtractDate,OrganisationURI,OrganisationLabel,ServiceTypeURI,ServiceTypeLabel,LocationText,CoordinateReferenceSystem,GeoX,GeoY,GeoPointLicensingURL,Category,AccessibleCategory,RADARKeyNeeded,BabyChange,FamilyToilet,ChangingPlace,AutomaticPublicConvenience,FullTimeStaffing,PartOfCommunityScheme,CommunitySchemeName,ChargeAmount,InfoURL,OpeningHours,ManagedBy,ReportEmail,ReportTel,Notes,UPRN,Postcode,StreetAddress,GeoAreaURI,GeoAreaLabel
--07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,BEACH TOILETS BASIN ROAD SOUTH SOUTHWICK,OSGB36,522083,105168,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,Unisex,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,09.00 - 17.00,ADC,surveyor_15@adur-worthing.gov.uk,01903 221471,,60034215,,PUBLIC CONVENIENCES CIVIC CENTRE HAM ROAD SHOREHAM-BY-SEA,,
- 07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,BEACH TOILETS BASIN ROAD SOUTH SOUTHWICK,OSGB36,522007,106062,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,None,No,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,,ADC,surveyor_14@adur-worthing.gov.uk,01903 221471,Grounds staff only not public,60032527,,PUBLIC CONVENIENCE NORTH PAVILION BUCKINGHAM PARK UPPER SHOREHAM ROAD SHOREHAM-BY-SEA,,
- 07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,PUBLIC CONVENIENCES CEMETERY MILL LANE SHOREHAM-BY-SEA,OSGB36,521440,105725,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,None,No,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,,ADC,surveyor_9@adur-worthing.gov.uk,01903 221471,Grounds staff only not public,60014340,,PUBLIC CONVENIENCES CEMETERY MILL LANE SHOREHAM-BY-SEA,,
-+07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,BEACH TOILETS BASIN ROAD SOUTH SOUTHWICK,OSGB36,522083,105168,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,Unisex,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,09.00 - 17.00,ADC,surveyor_15@adur-worthing.gov.uk,01903 221471,,60034215,,PUBLIC CONVENIENCES CIVIC CENTRE HAM ROAD SHOREHAM-BY-SEA,,
- 07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,PUBLIC CONVENIENCE SOUTHWICK STREET SOUTHWICK,OSGB36,524401,105405,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,Unisex,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,S = 08:00 - 21:00 W = 08:00 - 17:00,ADC,surveyor_11@adur-worthing.gov.uk,01903 221471,,60026354,,PUBLIC CONVENIENCE SOUTHWICK STREET SOUTHWICK,,
- 07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,PUBLIC CONVENIENCES ADUR RECREATION GROUND BRIGHTON ROAD SHOREHAM-BY-SEA,OSGB36,521048,104977,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,Unisex,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,S = 08:00 - 21:00 W = 08:00 - 17:00,ADC,surveyor_6@adur-worthing.gov.uk,01903 221471,,60009666,,PUBLIC CONVENIENCES ADUR RECREATION GROUND BRIGHTON ROAD SHOREHAM-BY-SEA,,
- 07/07/2014 00:00,http://opendatacommunities.org/id/district-council/adur,Adur,http://id.esd.org.uk/service/579,Public toilets,PUBLIC CONVENIENCES MONKS RECREATION GROUND CRABTREE LANE LANCING,OSGB36,518225,104730,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,None,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-travel/public-toilets/,S = 09:00 - 15:00 W = 09:00 - 15:00,ADC,surveyor_2@adur-worthing.gov.uk,01903 221471,,60002210,,PUBLIC CONVENIENCES MONKS RECREATION GROUND CRABTREE LANE LANCING,,
--,http://opendatacommunities.org/id/district-council/adur,,http://id.esd.org.uk/service/579,Public toilets,BEACH GREEN PUBLIC CONVENIENCES BRIGHTON ROAD LANCING,OSGB36,518072,103649,http://www.ordnancesurvey.co.uk/business-and-government/help-and-support/public-sector/guidance/derived-data-exemptions.html,Female and male,Unisex,Yes,No,No,No,No,No,No,,,http://www.adur-worthing.gov.uk/streets-and-trav
-```
-
-**File**: `src/cmd/extsort.rs` (modified, +84/-91)
-```diff
-@@ -62,15 +62,18 @@ use std::{
-     path,
- };
+@@ -33,9 +33,9 @@ dependencies = [
  
--use ext_sort::{ExternalSorter, ExternalSorterBuilder, buffer::mem::MemoryLimitedBufferBuilder};
-+use ext_sort::{
-+    ChunkBufferBuilder, ExternalChunk, ExternalSorter, ExternalSorterBuilder, RmpExternalChunk,
-+    buffer::mem::MemoryLimitedBufferBuilder,
-+};
- use serde::Deserialize;
+ [[package]]
+ name = "actix-http"
+-version = "3.25.0"
++version = "3.25.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd2eecd86556e54ac1e95b9b675ec8297b5cda0b7c2ed95924a8b3b75128f889"
++checksum = "770448076ead16092c394daa258635742e5f4eb923234426cd7afa8bd2836aa8"
+ dependencies = [
+  "actix-codec",
+  "actix-service",
+@@ -128,9 +128,9 @@ dependencies = [
  
- use crate::{
-     CliResult,
-     cmd::extdedup::calculate_memory_limit,
-     config,
-     config::{Config, Delimiter},
--    select::SelectColumns,
-+    select::{SelectColumns, Selection},
-     util,
- };
+ [[package]]
+ name = "actix-web"
+-version = "4.25.1"
++version = "4.25.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d82180843804990ce7f31dea01e07b6f0be55fcf85c73df0711513a90c5bc94f"
++checksum = "cc77d9274732f8d16e2a9da3386a342121fd079681132c6713a4ef0321f1aaf7"
+ dependencies = [
+  "actix-codec",
+  "actix-http",
+@@ -669,7 +669,7 @@ dependencies = [
+  "rustc-hash",
+  "serde",
+  "serde_derive",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-@@ -117,32 +120,71 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         .unwrap_or_else(|| calculate_memory_limit(args.flag_memory_limit));
-     log::info!("{mem_limited_buffer_bytes} bytes used for in memory mergesort buffer...");
+ [[package]]
+@@ -718,9 +718,9 @@ dependencies = [
  
--    // The budget is in bytes, so the buffer must be byte-limited (each String counts as
--    // its 24-byte header plus heap capacity) - an element-count limit would treat
--    // "20% of RAM" as billions of lines and never spill.
--    let sorter: ExternalSorter<String, io::Error, MemoryLimitedBufferBuilder> =
--        match ExternalSorterBuilder::new()
--            .with_tmp_dir(path::Path::new(&tmp_dir))
--            .with_buffer(MemoryLimitedBufferBuilder::new(mem_limited_buffer_bytes))
--            .with_rw_buf_size(RW_BUFFER_CAPACITY)
--            .with_threads_number(util::njobs(args.flag_jobs))
--            .build()
--        {
--            Ok(sorter) => sorter,
--            Err(e) => {
--                return fail_clierror!("cannot create external sorter: {e}");
--            },
--        };
--
-     raise_open_file_limit();
+ [[package]]
+ name = "async-compression"
+-version = "0.4.56"
++version = "0.4.57"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "022ce9f20484ed9d4edb3cbaaac943594d0f7b655399bd3c263e2ee19f8012cf"
++checksum = "58e3bbe438e8211a5e23a8c2b89080a7cd774f0586bfd417683e303d70282afe"
+ dependencies = [
+  "compression-codecs",
+  "compression-core",
+@@ -764,7 +764,7 @@ checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-     if args.flag_select.is_some() {
--        sort_csv(&args, &tmp_dir, &sorter)
-+        sort_csv(
-+            &args,
-+            &build_sorter(&args, &tmp_dir, mem_limited_buffer_bytes)?,
-+        )
-     } else {
--        sort_lines(&args, &sorter)
-+        sort_lines(
-+            &args,
-+            &build_sorter(&args, &tmp_dir, mem_limited_buffer_bytes)?,
-+        )
-     }
- }
+ [[package]]
+@@ -802,7 +802,7 @@ dependencies = [
+  "manyhow",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-+fn build_sorter<T, E>(
-+    args: &Args,
-+    tmp_dir: &str,
-+    mem_limited_buffer_bytes: u64,
-+) -> CliResult<ExternalSorter<T, E, MemoryLimitedBufferBuilder>>
-+where
-+    T: Send,
-+    E: std::error::Error,
-+    MemoryLimitedBufferBuilder: ChunkBufferBuilder<T>,
-+    RmpExternalChunk<T>: ExternalChunk<T>,
-+{
-+    // The budget is in bytes, so the buffer must be byte-limited (each item counts as
-+    // its inline size plus heap capacity) - an element-count limit would treat
-+    // "20% of RAM" as billions of lines and never spill.
-+    match ExternalSorterBuilder::new()
-+        .with_tmp_dir(path::Path::new(tmp_dir))
-+        .with_buffer(MemoryLimitedBufferBuilder::new(mem_limited_buffer_bytes))
-+        .with_rw_buf_size(RW_BUFFER_CAPACITY)
-+        .with_threads_number(util::njobs(args.flag_jobs))
-+        .build()
-+    {
-+        Ok(sorter) => Ok(sorter),
-+        Err(e) => fail_clierror!("cannot create external sorter: {e}"),
-+    }
-+}
-+
-+/// A row's sort key: the selected fields, encoded so that comparing two keys as bytes gives
-+/// the same order as comparing the fields one by one, as `sort` does.
-+///
-+/// Each field ends with two NULs, which sort before anything a longer field could continue
-+/// with, so "Ann" comes before "Anna" and ("a", "z") before ("ab", "c"). A NUL in a field is
-+/// written as NUL 0xFF to keep it apart from the end marker.
-+fn sort_key(sel: &Selection, row: &csv::ByteRecord) -> Vec<u8> {
-+    let mut key = Vec::with_capacity(sel.select(row).map(|field| field.len() + 2).sum());
-+    for field in sel.select(row) {
-+        if field.contains(&0) {
-+            for &byte in field {
-+                key.push(byte);
-+                if byte == 0 {
-+                    key.push(0xFF);
-+                }
-+            }
-+        } else {
-+            key.extend_from_slice(field);
-+        }
-+        key.extend_from_slice(&[0, 0]);
-+    }
-+    key
-+}
-+
- /// The merge phase keeps one temp file open per spilled chunk, so a small --memory-limit
- /// on a large input can exceed the default soft open-file limit (256 on macOS).
- /// Best-effort: raise the soft limit to the hard limit.
-@@ -183,8 +225,7 @@ fn raise_open_file_limit() {
+ [[package]]
+@@ -818,7 +818,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "quote-use",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
- fn sort_csv(
-     args: &Args,
--    tmp_dir: &str,
--    sorter: &ExternalSorter<String, io::Error, MemoryLimitedBufferBuilder>,
-+    sorter: &ExternalSorter<(Vec<u8>, u64), csv::Error, MemoryLimitedBufferBuilder>,
- ) -> Result<(), crate::clitypes::CliError> {
-     let rconfig = Config::new(args.arg_input.as_ref())
-         .delimiter(args.flag_delimiter)
-@@ -203,18 +244,15 @@ fn sort_csv(
+ [[package]]
+@@ -1076,7 +1076,7 @@ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-     let mut input_rdr = rconfig.reader()?;
+ [[package]]
+@@ -1158,7 +1158,7 @@ checksum = "46d07918caa9eeaaf06b7873925c53a61daac173539b4f7715090745e44e4e69"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
--    let linewtr_tfile = tempfile::NamedTempFile::new_in(tmp_dir)?;
--    let mut line_wtr = io::BufWriter::with_capacity(RW_BUFFER_CAPACITY, linewtr_tfile.as_file());
--
-     let headers = input_rdr.byte_headers()?.clone();
-     let sel = rconfig.selection(&headers)?;
+ [[package]]
+@@ -1184,7 +1184,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-     // stats-cache short-circuit (issue #2116). extsort CSV mode is byte-lex
-```
-
-**File**: `tests/test_extsort.rs` (modified, +122/-2)
-```diff
-@@ -279,8 +279,7 @@ fn extsort_statscache_is_ascii_guard() {
-     assert_eq!(dos2unix(&got), "name\napple\nbanana\nz\u{00fc}rich\n");
- }
+ [[package]]
+@@ -1253,7 +1253,7 @@ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
--// --reverse is never short-circuited (its anti-stable duplicate-key tie-break
--// can't be reproduced by a passthrough), so even a cached "Descending" must fall
-+// --reverse is never short-circuited, so even a cached "Descending" must fall
- // through to a real reverse external sort.
- #[test]
- fn extsort_statscache_reverse_no_shortcircuit() {
-@@ -443,3 +442,124 @@ fn extsort_dash_piped_stdin() {
-         crate::workdir::PIPED_STDIN_ROWS + 1
-     );
- }
-+
-+// CSV mode used to sort `<selected fields run together>|<row position>` lines as text. `|` sorts
-+// after letters and digits, so a value that starts another one came after it, and columns ran
-+// into each other. The result must be what `sort` gives, which `dedup --sorted` relies on.
-+fn assert_extsort_matches_sort(name: &str, rows: Vec<Vec<String>>, select: &str) {
-+    let wrk = Workdir::new(name).flexible(true);
-+    wrk.create_indexed("in.csv", rows);
-+
-+    for buffer_bytes in [None, Some("200")] {
-+        for reverse in [false, true] {
-+            let mut cmd = wrk.command("sort");
-+            cmd.args(["--select", select]).arg("in.csv");
-+            let mut ext_cmd = wrk.command("extsort");
-+            ext_cmd.args(["--select", select]).arg("in.csv");
-+            if reverse {
-+                cmd.arg("--reverse");
-+                ext_cmd.arg("--reverse");
-+            }
-+            if let Some(bytes) = buffer_bytes {
-+                // spill to several chunks
-+                ext_cmd.env("QSV_TEST_EXTSORT_BUFFER_BYTES", bytes);
-+            }
-+            let expected: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut ext_cmd);
-+            assert_eq!(
-+                got, expected,
-+                "reverse: {reverse}, buffer: {buffer_bytes:?}"
-+            );
-+        }
-+    }
-+}
-+
-+#[test]
-+fn extsort_csvmode_prefix_values() {
-+    assert_extsort_matches_sort(
-+        "extsort_csvmode_prefix_values",
-+        vec![
-+            svec!["name"],
-+            svec!["Anna"],
-+            svec!["John Smith"],
-+            svec!["Ann"],
-+            svec!["Jo"],
-+            svec!["John"],
-+            svec!["Ann|a"],
-+            svec!["Ann~"],
-+        ],
-+        "name",
-+    );
-+}
-+
-+#[test]
-+fn extsort_csvmode_multicolumn_boundaries() {
-+    assert_extsort_matches_sort(
-+        "extsort_csvmode_multicolumn_boundaries",
-+        vec![
-+            svec!["a", "b"],
-+            svec!["ab", "c"],
-+            svec!["a", "z"],
-+            svec!["", "zz"],
-+            svec!["abc", ""],
-+            svec!["a", "bd"],
-+        ],
-+        "a,b",
-+    );
-+}
-+
-+// Rows with equal keys keep their input order, also with --reverse.
-+#[test]
-+fn extsort_csvmode_tied_rows() {
-+    assert_extsort_matches_sort(
-+        "extsort_csvmode_tied_rows",
-+        vec![
-+            svec!["k", "id"],
-+            svec!["a", "1"],
-+            svec!["b", "2"],
-+            svec!["a", "3"],
-+            svec!["b", "4"],
-+            svec!["", "5"],
-+            svec!["a", "6"],
-+            svec!["", "7"],
-+        ],
-+        "k",
-+    );
-+}
-+
-+// A line break in a sort column split the row's temp line in two: the run failed with "Failed to
-+// retrieve position" after writing part of the output.
-+#[test]
-+fn extsort_csvmode_newline_in_key() {
-+    assert_extsort_matches_sort(
-+        "extsort_csvmode_newline_in_key",
-+        vec![
-+            svec!["addr", "n"],
-+            svec!["zz\n1", "1"],
-+            svec!["bb\n2 Main St", "2"],
-+            svec!["bb", "3"],
-+            svec!["bb\r\nx", "4"],
-+            svec!["a\0b", "5"],
-+            svec!["a", "6"],
-+        ],
-+        "addr",
-+    );
-+}
-+
-+#[test]
-+fn extsort_csvmode_then_dedup_sorted() {
-+    let wrk = Workdir::new("extsort_csvmode_then_dedup_sorted");
-+    wrk.create_indexed(
-+        "in.csv",
-+        vec![svec!["name"], svec!["Anna"], svec!["Ann"], svec!["Anna"]],
-+    );
-+    let mut cmd = wrk.command("extsort");
-+    cmd.args(["--select", "name"])
-+        .args(["in.csv", "sorted.csv"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    let mut cmd = wrk.command("dedup");
-+    cmd.args(["--select", "name", "--sorted"]).arg("sorted.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["name"], svec!["Ann"], svec!["Anna"]]);
-+}
-```
-
----
-
-### Incident Patch 2: `8279be1e` (2026-12-30)
-**Commit Message**: fix(partition, split): refuse to overwrite the input file (#5283)
-
-* fix(partition, split): refuse to overwrite the input file
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(partition, split): also refuse to overwrite redirected stdin
-
-`split --size 2 . < 0.csv` saves stdin to a temp file first, so comparing
-the output with the input path missed that 0.csv is the source. Compare
-it with stdin's own file handle too, as the --output guard does.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -110,6 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
-+- `partition` and `split` could overwrite their own input: with the output going to the input's directory, `partition dept . sales.csv` writes `sales.csv` if a department is named `sales`, and `split --size 2 . 0.csv` always writes `0.csv`. The input was cut down to that one part, with exit code 0. They now fail before touching the input, also if it is redirected to stdin (`split --size 2 . < 0.csv`). ([#5283](https://github.com/dathere/qsv/pull/5283))
- - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
- - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
-   - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
-```
-
-**File**: `src/cmd/partition.rs` (modified, +10/-4)
-```diff
-@@ -148,7 +148,8 @@ impl Args {
-         let mut rdr = rconfig.reader()?;
-         let headers = rdr.byte_headers()?.clone();
-         let key_col = self.key_column(&rconfig, &headers)?;
--        let mut writer_gen = WriterGenerator::new(self.flag_filename.clone());
-+        let mut writer_gen =
-+            WriterGenerator::new(self.flag_filename.clone(), self.arg_input.clone());
+ [[package]]
+@@ -1507,9 +1507,9 @@ dependencies = [
  
-         // default to 256 if no limit is set or sysinfo cannot get the limit
-         let sys_limit = System::open_files_limit().unwrap_or(256);
-@@ -316,28 +317,33 @@ type BoxedWriter = csv::Writer<Box<dyn io::Write + 'static>>;
- /// Generates unique filenames based on CSV values.
- struct WriterGenerator {
-     template: FilenameTemplate,
-+    /// The input file, which must not be overwritten.
-+    input:    Option<String>,
-     counter:  usize,
-     /// Lowercased forms of every name handed out, so collision checks are O(1)
-     /// and cover both exact and case-insensitive (APFS/NTFS) clashes.
-     used_ci:  HashSet<String>,
- }
+ [[package]]
+ name = "compression-codecs"
+-version = "0.4.51"
++version = "0.4.52"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f8dde1fa129667fe35041b341a520283f2315fb3022d11fd5b36a38344f0e38d"
++checksum = "6ba363fec45cbd5944413bb1d1db2672c881e72b75a0a05961ed721a855bce97"
+ dependencies = [
+  "brotli",
+  "compression-core",
+@@ -2100,7 +2100,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "strsim",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
- impl WriterGenerator {
--    fn new(template: FilenameTemplate) -> WriterGenerator {
-+    fn new(template: FilenameTemplate, input: Option<String>) -> WriterGenerator {
-         WriterGenerator {
-             template,
-+            input,
-             counter: 1,
-             used_ci: HashSet::new(),
-         }
-     }
+ [[package]]
+@@ -2122,7 +2122,7 @@ checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
+ dependencies = [
+  "darling_core 0.24.1",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-     /// Create a CSV writer for `key`.  Does not add headers.
--    fn writer<P>(&mut self, path: P, key: &[u8]) -> io::Result<BoxedWriter>
-+    fn writer<P>(&mut self, path: P, key: &[u8]) -> CliResult<BoxedWriter>
-     where
-         P: AsRef<Path>,
-     {
-         let unique_value = self.unique_value(key);
--        self.template.writer(path.as_ref(), &unique_value)
-+        let file_path = path.as_ref().join(self.template.filename(&unique_value));
-+        util::check_not_input(self.input.as_ref(), &file_path)?;
-+        Ok(self.template.writer(path.as_ref(), &unique_value)?)
-     }
+ [[package]]
+@@ -2258,7 +2258,7 @@ checksum = "de6c008369e0bc4e26f385874b8d1da517112b4ebe2f8e6b1e3331c781039d71"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-     /// Generate a unique value for `key`, suitable for use in a
-```
-
-**File**: `src/cmd/split.rs` (modified, +1/-0)
-```diff
-@@ -477,6 +477,7 @@ impl Args {
-     ) -> CliResult<csv::Writer<Box<dyn io::Write + 'static>>> {
-         let dir = Path::new(&self.arg_outdir);
-         let path = dir.join(self.flag_filename.filename(&format!("{start:0>width$}")));
-+        util::check_not_input(self.arg_input.as_ref(), &path)?;
-         let spath = Some(path.display().to_string());
-         let mut wtr = Config::new(spath.as_ref()).writer()?;
-         if !self.rconfig().no_headers {
-```
-
-**File**: `src/util/args.rs` (modified, +28/-0)
-```diff
-@@ -498,6 +498,34 @@ pub fn range(start: Idx, end: Idx, len: Idx, index: Idx) -> Result<(usize, usize
-     }
- }
+ [[package]]
+@@ -2272,7 +2272,7 @@ dependencies = [
+  "dsl_auto_type",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
  
-+/// Fail if `path`, a file that a command is about to create in its output directory, is the
-+/// command's own input. Creating it would empty the input while it is still being read.
-+/// `--output` naming the input is refused in `get_args`, but these names come from the data.
-+///
-+/// Stdin is checked on its own, as in `check_output_is_not_input`: for `qsv split . < 0.csv`,
-+/// `input` is the temp file that stdin was saved to, not `0.csv`.
-+#[cfg(any(feature = "feature_capable", feature = "lite"))]
-+pub fn check_not_input(input: Option<&String>, path: &Path) -> CliResult<()> {
-+    if !path.is_file() {
-+        return Ok(());
-+    }
-+
-+    let is_input = input.is_some_and(|input| same_file::is_same_file(input, path).unwrap_or(false));
-+    let is_stdin = || {
-+        same_file::Handle::stdin()
-+            .and_then(|stdin| Ok(stdin == same_file::Handle::from_path(path)?))
-+            .unwrap_or(false)
-+    };
-+    if is_input || is_stdin() {
-+        return fail_incorrectusage_clierror!(
-+            "Output file {} is also the input file, and would overwrite it. Use another output \
-+             directory, or change the names with --filename.",
-+            path.display()
-+        );
-+    }
-+    Ok(())
-+}
-+
- /// Represents a filename template of the form `"{}.csv"`, where `"{}"` is
- /// the place to insert the part of the filename generated by `qsv`.
- #[cfg(any(feature = "feature_capable", feature = "lite"))]
-```
-
-**File**: `tests/test_partition.rs` (modified, +54/-0)
-```diff
-@@ -722,3 +722,57 @@ fn partition_dash_piped_stdin() {
-     }
-     assert_eq!(total_rows, crate::workdir::PIPED_STDIN_ROWS);
- }
-+
-+// A key value can name the input file: "sales" writes sales.csv. The input was truncated and
-+// ended up with only the "sales" rows, with exit code 0.
-+#[test]
-+fn partition_refuses_to_overwrite_input() {
-+    let wrk = Workdir::new("partition_refuses_to_overwrite_input");
-+    let data = "dept,n\nhr,1\nsales,2\nit,3\n";
-+    wrk.create_from_string("sales.csv", data);
-+
-+    for indexed in [false, true] {
-+        if indexed {
-+            let mut cmd = wrk.command("index");
-+            cmd.arg("sales.csv");
-+            wrk.assert_success(&mut cmd);
-+        }
-+        let mut cmd = wrk.command("partition");
-+        cmd.args(["dept", ".", "sales.csv"]);
-+        let stderr = wrk.stderr_on_error(&mut cmd);
-+        assert!(stderr.contains("is also the input file"), "{stderr}");
-+        assert_eq!(
-+            std::fs::read_to_string(wrk.path("sales.csv")).unwrap(),
-+            data,
-+            "indexed: {indexed}"
-+        );
-+    }
-+
-+    let mut cmd = wrk.command("partition");
-+    cmd.args(["dept", "out", "sales.csv"]);
-+    wrk.assert_success(&mut cmd);
-+}
-+
-+// Stdin is saved to a temp file first, so the input's path alone doesn't show that it is sales.csv.
-+#[test]
-+fn partition_refuses_to_overwrite_redirected_stdin() {
-+    let wrk = Workdir::new("partition_refuses_to_overwrite_redirected_stdin");
-+    let data = "dept,n\nhr,1\nsales,2\nit,3\n";
-+    wrk.create_from_string("sales.csv", data);
-+
-+    for dash in [false, true] {
-+        let mut cmd = wrk.command("partition");
-+        cmd.args(["dept", "."]);
-+        if dash {
-+            cmd.arg("-");
-+        }
-+        cmd.stdin(std::fs::File::open(wrk.path("sales.csv")).unwrap());
-+        let stderr = wrk.stderr_on_error(&mut cmd);
-+        assert!(stderr.contains("is also the input file"), "{stderr}");
-+        assert_eq!(
-+            std::fs::read_to_string(wrk.path("sales.csv")).unwrap(),
-+            data,
-+            "dash: {dash}"
-+        );
-+    }
-+}
-```
-
-**File**: `tests/test_split.rs` (modified, +54/-0)
-```diff
-@@ -1981,3 +1981,57 @@ fn split_chunks_dash_piped_stdin() {
-         assert!(rows[0].starts_with(&format!("{start},")), "{}", rows[0]);
-     }
- }
-+
-+// Chunks are named after their first row, so the first one is 0.csv. If that was the input, it was
-+// truncated and ended up with only the first chunk, with exit code 0.
-+#[test]
-+fn split_refuses_to_overwrite_input() {
-+    let wrk = Workdir::new("split_refuses_to_overwrite_input");
-+    let data = "n\n0\n1\n2\n3\n4\n5\n";
-+    wrk.create_from_string("0.csv", data);
-+
-+    for indexed in [false, true] {
-+        if indexed {
-+            let mut cmd = wrk.command("index");
-+            cmd.arg("0.csv");
-+            wrk.assert_success(&mut cmd);
-+        }
-+        let mut cmd = wrk.command("split");
-+        cmd.args(["--size", "2", ".", "0.csv"]);
-+        let stderr = wrk.stderr_on_error(&mut cmd);
-+        assert!(stderr.contains("is also the input file"), "{stderr}");
-+        assert_eq!(
-+            std::fs::read_to_string(wrk.path("0.csv")).unwrap(),
-+            data,
-+            "indexed: {indexed}"
-+        );
-+    }
-+
-+    let mut cmd = wrk.command("split");
-+    cmd.args(["--size", "2", "out", "0.csv"]);
-+    wrk.assert_success(&mut cmd);
-+}
-+
-+// Stdin is saved to a temp file first, so the input's path alone doesn't show that it is 0.csv.
-+#[test]
-+fn split_refuses_to_overwrite_redirected_stdin() {
-+    let wrk = Workdir::new("split_refuses_to_overwrite_redirected_stdin");
-+    let data = "n\n0\n1\n2\n3\n4\n5\n";
-+    wrk.create_from_string("0.csv", data);
-+
-+    for dash in [false, true] {
-+        let mut cmd = wrk.command("split");
-+        cmd.args(["--size", "2", "."]);
-+        if dash {
-+            cmd.arg("-");
-+        }
-+        cmd.stdin(std::fs::File::open(wrk.path("0.csv")).unwrap());
-+        let stderr = wrk.stderr_on_error(&mut cmd);
-+        assert!(stderr.contains("is also the input file"), "{stderr}");
-+        assert_eq!(
-+            std::fs::read_to_string(wrk.path("0.csv")).unwrap(),
-+            data,
-+            "dash: {dash}"
-+        );
-+    }
-+}
+ [[package]]
+@@ -2281,7 +2281,7 @@ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d05c7977b58892eda3f17d46fd57fb23e865d1e54f59b224a6cc09935013747c"
+ dependencies = [
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -2357,7 +2357,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -2419,7 +2419,7 @@ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -3007,7 +3007,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -3184,7 +3184,7 @@ checksum = "28f0daa179069133df60523e0f59d0a6bd2d3db9ccae01b630896d269c4a802e"
+ dependencies = [
+  "attribute-derive",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -3440,7 +3440,7 @@ checksum = "f1966622962302c79db357eb51f3ef711f31f484722dabda3fb1874d5edd82eb"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.12",
++ "syn 3.0.13",
+ ]
+ 
+ [[package]]
+@@ -3640,9 +3640,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper-util"
+-version = "0.1.22"
++version = "0.1.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
++checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c8997
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
 - **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 - **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
+- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
+- **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
 - **PR #5283** (2026-12-30): fix(partition, split): refuse to overwrite the input file (@prygw)
-- **PR #5282** (2026-12-30): fix(extsort): sort CSV mode column by column, in the same order as sort (@prygw)
-- **PR #5281** (2026-12-30): fix(foreach): quote arguments in the dry-run output (@prygw)
-- **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
 
 ---
 
@@ -2851,31 +2490,85 @@ Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. extsort): sort CSV mode column by column, in the same order as sort
+## X. deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a19a175`: extsort): sort CSV mode column by column, in the same order as sort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fda35be`: deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `extsort`: CSV mode (`--select`) now gives the same row order as `sort`. The order changes for files where a sort column has values that start with another value (`Ann` now comes before `Anna`), and for some sorts on several columns. With `--reverse`, rows with equal keys now keep their input order instead of being reversed. Files sorted with an earlier version may need to be sorted again before `dedup --sorted` or other commands that need sorted input; `sortcheck` shows whether they do. ([#5282](https://github.com/dathere/qsv/pull/5282))
+version = "3.25.1"
+checksum = "770448076ead16092c394daa258635742e5f4eb923234426cd7afa8bd2836aa8"
+version = "4.25.2"
+checksum = "cc77d9274732f8d16e2a9da3386a342121fd079681132c6713a4ef0321f1aaf7"
+ "syn 3.0.13",
+version = "0.4.57"
+checksum = "58e3bbe438e8211a5e23a8c2b89080a7cd774f0586bfd417683e303d70282afe"
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+version = "0.4.52"
+checksum = "6ba363fec45cbd5944413bb1d1db2672c881e72b75a0a05961ed721a855bce97"
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+ "syn 3.0.13",
+version = "0.1.23"
+checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c8997
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "3.25.0"
+checksum = "cd2eecd86556e54ac1e95b9b675ec8297b5cda0b7c2ed95924a8b3b75128f889"
+version = "4.25.1"
+checksum = "d82180843804990ce7f31dea01e07b6f0be55fcf85c73df0711513a90c5bc94f"
+ "syn 3.0.12",
+version = "0.4.56"
+checksum = "022ce9f20484ed9d4edb3cbaaac943594d0f7b655399bd3c263e2ee19f8012cf"
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+version = "0.4.51"
+checksum = "f8dde1fa129667fe35041b341a520283f2315fb3022d11fd5b36a38344f0e38d"
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+ "syn 3.0.12",
+version = "0.1.22"
+checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a19a175` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fda35be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

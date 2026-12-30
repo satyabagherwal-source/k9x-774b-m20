@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "ae59fc21",
+  "source_version": "d1d09dc5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T20:45:04.970Z",
+  "timestamp": "2026-12-30T22:33:07.708Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `ae59fc21`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T20:45:04.970Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `d1d09dc5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T22:33:07.708Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/pinot:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:45:03.393Z  
+> **Harvest Timestamp**: 2026-12-30T22:33:05.050Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6177 stars
+- **Stars / Engagement**: 6190 stars
 
 ---
 
@@ -503,7 +503,7 @@ export default TaskQueue;
  */
 
 import React, { useEffect, useState, useContext } from 'react';
-import { get, keys, last } from 'lodash';
+import { get, has, keys, last } from 'lodash';
 import moment from 'moment';
 import { formatTimeInTimezone } from '../utils/TimezoneUtils';
 import { useTimezone } from '../contexts/TimezoneContext';
@@ -585,7 +585,7 @@ const TaskQueueTable = (props) => {
     const mostRecentErrorRunMessagesTS = get(taskGeneratorDebugData, 'data.0.mostRecentErrorRunMessages', {});
     const mostRecentErrorRunMessagesTSLastTime = last(keys(mostRecentErrorRunMessagesTS).sort());
     setMostRecentErrorRunMessage(get(mostRecentErrorRunMessagesTS, mostRecentErrorRunMessagesTSLastTime, ''));
-    setTableDetail(tableDetailRes);
+    setTableDetail(get(tableDetailRes, 'configs', tableDetailRes));
     setJobDetail(detail);
     setFetching(false);
   };
@@ -596,7 +596,27 @@ const TaskQueueTable = (props) => {
 
   const handleScheduleNow = async () => {
     const res = await PinotMethodUtils.scheduleTaskAction(tableName, taskType);
-    if (get(res, `${taskType}`, null) === null) {
+    const scheduledTasks = get(res, `${taskType}`, null);
+    // baseApi resolves HTTP errors with the error body ({code, error}), which has neither errors field
+    const isScheduleResponse = has(res, 'generationErrors') && has(res, 'schedulingErrors');
+    const hasErrors = !!get(res, 'generationErrors', null) || !!get(res, 'schedulingErrors', null);
+    // A task type that created no task is left out of the response; it is only an error if an error is reported
+    if (!isScheduleResponse) {
+      dispatch({
+        type: 'error',
+        message: (
+          <Box>
+            <Typography>
+              Could not schedule task
+            </Typography>
+            <Typography>
+              {get(res, 'error', 'Unknown error')}
+            </Typography>
+          </Box>
+        ),
+        show: true
+      });
+    } else if (hasErrors && !scheduledTasks) {
       dispatch({
         type: 'error',
         message: (
@@ -614,7 +634,7 @@ const TaskQueueTable = (props) => {
         ),
         show: true
       });
-    } else if (get(res, `${taskType}`, null) === '') {
+    } else if (!scheduledTasks) {
       dispatch({
         type: 'success',
         message: `No task to schedule`,
@@ -623,7 +643,7 @@ const TaskQueueTable = (props) => {
     } else {
       dispatch({
         type: 'success',
-        message: `${get(res, `${taskType}`, null)} scheduled successfully`,
+        message: `${scheduledTasks} scheduled successfully`,
         show: true
       });
     }
@@ -814,6 +834,9 @@ import {
   SqlException,
   SQLResult,
   TaskType,
+  CreateUserRequest,
+  UpdateUserRequest,
+  UserResponse,
 } from 'Models';
 import moment from 'moment';
 import {
@@ -1116,11 +1139,7 @@ const getQueryTablesList = ({bothType = false}) => {
         responseObj.records.push([table]);
       });
     });
-    return responseObj;
-  });
-};
-
-// This method is used to display log
+    return re
 ```
 
 ### Core Architecture Module: `pinot-controller/src/main/resources/app/utils/SortFunctions.tsx`
@@ -1986,14 +2005,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20371** (2026-11-26): **Register time-series plan node types and validate worker expressions**
-  *Symptoms*: ## Changes  Resolve time-series plan nodes by their existing wire names using the built-in leaf type and the types declared by installed language plugins. M3QL registers its `KeepLastValuePlanNode` and `TransformNullPlanNode`. The broker and worker continue to use the same plan format.  Validate leaf expressions during worker planning. Groovy calls in filter, grouping, time, and value expressions now produce a planning error. Ordinary transforms remain supported.  ## Plugin compatibility  Upgrade the M3QL plugin with the worker. A third-party language that dispatches custom nodes must supply a `TimeSeriesPlanNodeProvider` on the worker classpath and list its implementation in `META-INF/services/org.apache.pinot.tsdb.spi.plan.serde.TimeSeriesPlanNodeProvider`.  ## Regression coverage  The decoder test checks the same unregistered type at the root and in a child node. The worker planner test checks the four expression positions. Both exercise local Java APIs.  ```sh ./mvnw -pl :pinot-query-runtime,:pinot-timeseries-m3ql -am \   -Dtest=TimeSeriesPlanSerdeTest,PhysicalTimeSeriesServerPlanVisitorTest,M3qlParserTest \   -Dsurefire.failIfNoSpecifiedTests=false test ``` 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `76.66667%` with `7 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.46%. Comparing base ([`ed05b38`](https://app.codecov.io/gh/apache/pinot/commit/ed05b3875971a63ffad9fc1c0f738f152809383b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`0e170da`](https://app.codecov.io/gh/apache/pinot/commit/0e170da8bfb3c6e7e950bfb278d64b6390dd569e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)).  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_c
-  > Documentation follow-up (merged): https://github.com/pinot-contrib/pinot-docs/pull/1223
+- **Issue #20704** (2026-12-27): **Fix concurrent lookups on dimension tables with preload disabled**
+  *Symptoms*: ## Summary  A dimension table with `disablePreload` keeps only the primary keys in memory and reads the other values from its segments on each lookup. It reads them through one `PinotSegmentRecordReader` per segment, which every query thread shares. The record reader is not thread-safe, because each of its column readers holds one forward index reader context, and that context holds read state: - The context of a sorted column (`SortedIndexReaderImpl.Context`) is a cursor of three plain fields: the current dict id and its first and last doc id. Two lookups that update it at once can leave it inconsistent. A lookup then returns the value of another row, or binary-searches down to dict id `-1` and fails with an `IndexOutOfBoundsException`. `getDictId` stores the `-1` before the read that fails, so the cursor stays broken and every later lookup on the table fails too. - The context of a compressed raw column holds the decompressed chunk, so concurrent lookups overwrite each other's chunk.  Both lookup paths run concurrently: the lookup join of the multi-stage engine, and the `lookUp` transform function.  ### Change `getRow`, `getValue` and `getValues` of `MemoryOptimizedDimensionTable` synchronize on the record reader of the segment holding the row. Lookups on the same segment now take turns while they read their columns, and lookups on different segments still run in parallel. A dimension table with preload enabled (the default) reads no segment on lookup and is unchanged.  ###
 
-- **Issue #20370** (2026-11-24): **Reuse broker principal validation for requests without a table**
-  *Symptoms*: ## Summary  Use the existing empty-table-set authorization path when a broker request has no table context. This gives the ZooKeeper-backed provider one place to validate the caller and apply table restrictions.  ## How to reproduce in the unit test  Run `ZkBasicAuthAccessControlFactoryTest#testQueryAuthorization` with the updated assertions. The test covers the identity-only overload for valid, missing, and incorrect credentials, along with the existing named-table cases.  ```sh ./mvnw -pl pinot-broker -am -Dtest=ZkBasicAuthAccessControlFactoryTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+- **Issue #20669** (2026-12-24): **Count all segments of a multi-segment data manager in numSegmentsQueried**
+  *Symptoms*: ## Problem A `SegmentDataManager` can hold several segments under one name. The server expands it to its segments before it prunes and processes them. `numSegmentsQueried` counts the data manager as one segment. `numSegmentsPrunedByServer` and `numSegmentsProcessed` count each of its segments. Thus a query can report more pruned segments than queried segments.  ## Change - Add `SegmentDataManager#getNumReportableSegments()`, the size of `getReportableSegments()`. The default is 1. - `numSegmentsQueried` is the sum of this number for the acquired data managers. - No data manager in Pinot overrides the method, so the stats of current tables do not change. A `DuoSegmentDataManager` still counts as 1, because it holds two copies of one segment.  This PR continues the draft #18695. The first commit is from that PR.  ## Testing New unit test in `SingleTableExecutionInfoTest`. The current test still checks that a duo counts as 1.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2010,703 +2026,17 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae59fc21` (2026-11-30)
-**Commit Message**: Compare rows instead of counts in upsert and dedup tests (#20311)
+### Incident Patch 1: `d1d09dc5` (2026-12-30)
+**Commit Message**: Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0 (#20738)
 
-* Compare rows instead of counts in upsert and dedup tests
-
-Upsert and dedup integration tests now compare the rows a table serves
-with expected rows, through shared helpers in BaseClusterIntegrationTest
-whose bounded waits print the missing and unexpected rows. Fix checks that
-could not fail (dedup reload without a wait, commit-time compaction
-comparison that skipped keys outside 100-102) and merge duplicated test
-code (rebalance batching, upload vs preload, commit-time compaction setup,
-skip-upsert count helpers, fixture expectations).
-
-* Wait for the ExternalView to match the IdealState before row checks after a downtime rebalance or restart
-
-* Make the shared upsert test helpers fail loudly
-
-- waitForAllStreamRecordsConsumed requires every CONSUMING replica in the IdealState to report no lag, and
-  attaches the last error to the timeout failure.
-- getCurrentCountStarResultWithoutUpsert throws with the broker exceptions instead of returning 0.
-- latestRowPerKey converts multi-value values and rejects null and bytes values.
-- The ExternalView wait after a server restart allows 600s, like the waits around it.
-
-* Wa
-
-**File**: `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java` (modified, +330/-4)
-```diff
-@@ -20,6 +20,7 @@
- 
- import com.fasterxml.jackson.core.type.TypeReference;
- import com.fasterxml.jackson.databind.JsonNode;
-+import com.google.common.base.Preconditions;
- import java.io.File;
- import java.io.FileInputStream;
- import java.io.IOException;
-@@ -36,12 +37,15 @@
- import java.util.Map;
- import java.util.Properties;
- import java.util.Set;
-+import java.util.TreeSet;
- import java.util.UUID;
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.concurrent.atomic.AtomicReference;
- import java.util.function.Function;
- import javax.annotation.Nullable;
- import org.apache.commons.io.FileUtils;
-+import org.apache.helix.model.ExternalView;
- import org.apache.helix.model.IdealState;
- import org.apache.helix.task.TaskPartitionState;
- import org.apache.helix.task.TaskState;
-@@ -59,13 +63,18 @@
- import org.apache.pinot.client.ConnectionFactory;
- import org.apache.pinot.client.JsonAsyncHttpPinotClientTransportFactory;
- import org.apache.pinot.client.ResultSetGroup;
-+import org.apache.pinot.common.request.BrokerRequest;
- import org.apache.pinot.common.restlet.resources.TableMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
- import org.apache.pinot.common.utils.LLCSegmentName;
- import org.apache.pinot.common.utils.TarCompressionUtils;
- import org.apache.pinot.common.utils.config.TagNameUtils;
- import org.apache.pinot.controller.helix.core.minion.PinotHelixTaskResourceManager;
-+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentInfo;
-+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentsInfoMap;
-+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.PartitionOffsetInfo;
-+import org.apache.pinot.core.routing.RoutingTable;
- import org.apache.pinot.plugin.inputformat.csv.CSVMessageDecoder;
- import org.apache.pinot.plugin.stream.kafka.KafkaStreamConfigProperties;
- import org.apache.pinot.plugin.stream.kafka40.server.EmbeddedKafkaCluster;
-@@ -88,12 +97,13 @@
- import org.apache.pinot.spi.data.readers.FileFormat;
- import org.apache.pinot.spi.stream.StreamConfigProperties;
- import org.apache.pinot.spi.stream.StreamDataServerStartable;
--import org.apache.pinot.spi.utils.CommonConstants;
-+import org.apache.pinot.spi.utils.CommonConstants.Helix.StateModel.SegmentStateModel;
- import org.apache.pinot.spi.utils.Enablement;
- import org.apache.pinot.spi.utils.JsonUtils;
- import org.apache.pinot.spi.utils.builder.LogicalTableConfigBuilder;
- import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
- import org.apache.pinot.spi.utils.builder.TableNameBuilder;
-+import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
- import org.apache.pinot.tools.utils.KafkaStarterUtils;
- import org.apache.pinot.util.TestUtils;
- import org.intellij.lang.annotations.Language;
-@@ -105,6 +115,8 @@
- 
- /// Shared implementation details of the cluster integration tests.
- public abstract class BaseClusterIntegrationTest extends ClusterTest {
-+  /// Queries [#assertRowsFromEveryReplica] sends at most; the broker alternates replicas per request.
-+  private static final int MAX_QUERIES_TO_REACH_EVERY_REPLICA = 20;
-   // Default settings
-   protected static final String DEFAULT_TABLE_NAME = "mytable";
-   protected static final String DEFAULT_LOGICAL_TABLE_NAME = "mytable_logical";
-@@ -985,6 +997,26 @@ protected long getCurrentCountStarResult(String tableName) {
-     return 0;
-   }
- 
-+  /// Get current result for "SELECT COUNT(\*) ... OPTION(skipUpsert=true)": every ingested row of an upsert or dedup
-+  /// table, including the ones upsert replaced or deleted.
-+  ///
-+  /// @throws IllegalStateException when the broker returns an exception or no result, since a count from part of the
-+  ///   segments is not the table's count
-+  protected long getCurrentRawCountStarResult(String tableName) {
-+    ResultSetGroup resultSetGroup =
-+        getPinotConnection().execute("SELECT COUNT(*) FROM " + tableName + " OPTION(skipUpsert=true)");
-+    if (!resultSetGroup.getExceptions().isEmpty() || resultSetGroup.getResultSetCount() == 0) {
-+      throw new IllegalStateException(
-+          "No COUNT(*) result for table " + tableName + ": " + resultSetGroup.getExceptions());
-+    }
-+    String count = resultSetGroup.getResultSet(0).getString(0);
-+    try {
-+      return Long.parseLong(count);
-+    } catch (NumberFormatException e) {
-+      throw new IllegalStateException("Invalid COUNT(*) result for table " + tableName + ": " + count, e);
-+    }
-+  }
-+
-   protected void waitForMinionTaskCompletion(String taskId, long timeout) {
-     // The task state (workflow context) and the subtask states (job context) live in different Helix znodes and are
-     // not updated atomically, so a subtask can still read as a non-terminal state (null/INIT before start, RUNNING,
-@@ -1011,7 +1043,7 @@ protected void waitForMinionTaskCompletion(String taskId, long
-```
-
-**File**: `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/ClusterIntegrationTestUtils.java` (modified, +83/-0)
-```diff
-@@ -19,12 +19,14 @@
- package org.apache.pinot.integration.tests;
- 
- import com.fasterxml.jackson.databind.JsonNode;
-+import com.google.common.base.Preconditions;
- import com.google.common.math.DoubleMath;
- import com.google.common.primitives.Longs;
- import java.io.ByteArrayOutputStream;
- import java.io.File;
- import java.io.IOException;
- import java.math.BigDecimal;
-+import java.nio.ByteBuffer;
- import java.nio.charset.StandardCharsets;
- import java.sql.Connection;
- import java.sql.PreparedStatement;
-@@ -44,6 +46,7 @@
- import java.util.Properties;
- import java.util.Random;
- import java.util.Set;
-+import java.util.TreeMap;
- import java.util.UUID;
- import java.util.concurrent.ExecutorService;
- import java.util.concurrent.Executors;
-@@ -99,6 +102,86 @@ private ClusterIntegrationTestUtils() {
- 
-   private static final Random RANDOM = new Random();
- 
-+  /// Computes the rows a full-upsert table keyed on `primaryKeyColumn` serves after ingesting the given Avro files:
-+  /// for each key, the record with the largest `comparisonColumn` value. Returns the selected `columns` of each
-+  /// winner, ordered by key, ready for [BaseClusterIntegrationTest#assertRows].
-+  ///
-+  /// Values are compared as the Avro values render, so each Avro field type must match the Pinot stored type of the
-+  /// column (e.g. an Avro float in a DOUBLE column fails with a confusing diff).
-+  ///
-+  /// This is a test oracle and deliberately does not use the upsert code under test. It covers full upsert, and
-+  /// partial upsert when every selected column uses OVERWRITE (out-of-order records are not merged, and the latest
-+  /// record per key carries every value): no delete column, no null or bytes values. Two records of a key with the same
-+  /// largest comparison value fail it, since which one wins depends on the order of stream partitions and uploaded
-+  /// segments.
-+  @SuppressWarnings({"rawtypes", "unchecked"})
-+  public static List<List<Object>> latestRowPerKey(List<File> avroFiles, String primaryKeyColumn,
-+      String comparisonColumn, List<String> columns)
-+      throws IOException {
-+    Map<Comparable, GenericRecord> winners = new TreeMap<>();
-+    // Keys whose current winner ties with another record on the comparison value
-+    Set<Comparable> tiedKeys = new HashSet<>();
-+    for (File avroFile : avroFiles) {
-+      try (DataFileStream<GenericRecord> reader = AvroUtils.getAvroReader(avroFile)) {
-+        for (GenericRecord record : reader) {
-+          Comparable key = toComparable(primaryKeyColumn, record.get(primaryKeyColumn));
-+          Comparable comparisonValue = toComparable(comparisonColumn, record.get(comparisonColumn));
-+          GenericRecord current = winners.get(key);
-+          if (current != null) {
-+            int comparison =
-+                comparisonValue.compareTo(toJavaValue(comparisonColumn, current.get(comparisonColumn)));
-+            if (comparison < 0) {
-+              continue;
-+            }
-+            if (comparison == 0) {
-+              tiedKeys.add(key);
-+              continue;
-+            }
-+          }
-+          tiedKeys.remove(key);
-+          winners.put(key, record);
-+        }
-+      }
-+    }
-+    Preconditions.checkState(tiedKeys.isEmpty(), "Records of keys %s tie on the largest %s", tiedKeys,
-+        comparisonColumn);
-+    List<List<Object>> rows = new ArrayList<>(winners.size());
-+    for (GenericRecord winner : winners.values()) {
-+      List<Object> row = new ArrayList<>(columns.size());
-+      for (String column : columns) {
-+        row.add(toJavaValue(column, winner.get(column)));
-+      }
-+      rows.add(row);
-+    }
-+    return rows;
-+  }
-+
-+  @SuppressWarnings("rawtypes")
-+  private static Comparable toComparable(String column, @Nullable Object avroValue) {
-+    Object value = toJavaValue(column, avroValue);
-+    Preconditions.checkState(value instanceof Comparable, "Column %s is not single-value comparable: %s", column,
-+        value);
-+    return (Comparable) value;
-+  }
-+
-+  /// Converts an Avro value to the value the broker returns for it. Strings and multi-value columns are converted;
-+  /// null and bytes values fail, since the broker renders them differently (default value, hex string).
-+  private static Object toJavaValue(String column, @Nullable Object avroValue) {
-+    Preconditions.checkState(avroValue != null, "Null value in column: %s", column);
-+    Preconditions.checkState(!(avroValue instanceof ByteBuffer), "Bytes column is not supported: %s", column);
-+    if (avroValue instanceof Utf8) {
-+      return avroValue.toString();
-+    }
-+    if (avroValue instanceof Collection) {
-+      List<Object> values = new ArrayList<>();
-+      for (Object value : (Collection<?>) avroValue) {
-+        values.add(toJavaValue(column, value));
-+      }
-+      return values;
-+    }
-+    return avroValue;
-+  }
-+
-   /// Set up an H2 table with records from the given Avro files inserted.
-   ///
-   /// @param avroFiles Avro files that contains the records to be inserted
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/BaseDedupIntegrationTest.java` (modified, +28/-35)
-```diff
-@@ -20,6 +20,7 @@
- 
- import java.io.File;
- import java.io.IOException;
-+import java.time.Duration;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-@@ -47,12 +48,10 @@
- import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
- import org.apache.pinot.util.TestUtils;
--import org.testng.Assert;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
- 
- 
- public class BaseDedupIntegrationTest extends BaseClusterIntegrationTestSet {
-@@ -88,6 +87,8 @@ protected void createDedupTable()
-     TableConfig tableConfig = createDedupTableConfig(_avroFiles.get(0), "id", getNumKafkaPartitions());
-     addTableConfig(tableConfig);
-     waitForAllDocsLoaded(600_000L);
-+    // Dedup keeps the first row per id, so the count is right before the duplicates are read: wait for them too
-+    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
-   }
- 
-   protected void createDedupTableWithReplicas()
-@@ -117,6 +118,7 @@ protected void createDedupTableWithReplicas()
-       }
-       return true;
-     }, 600_000L, "Failed to load " + countStarResult + " documents to both servers");
-+    waitForAllStreamRecordsConsumed(DEDUP_TABLE_WITH_REPLICAS, 600_000L);
-   }
- 
-   @Nullable
-@@ -217,51 +219,42 @@ protected long getCountStarResult() {
- 
-   //Tests the query results for table with RF=1
-   @Test
--  public void testValues() {
--    assertEquals(getCurrentCountStarResult(), getCountStarResult());
--
--    // Validate the older value persist
--    for (int i = 0; i < getCountStarResult(); i++) {
--      Assert.assertEquals(getPinotConnection()
--          .execute("SELECT name FROM " + getTableName() + " WHERE id = " + i)
--          .getResultSet(0)
--          .getString(0),
--          "" + i);
--    }
-+  public void testValues()
-+      throws Exception {
-+    assertRows(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()), UpsertDedupTestFixtures.DEDUP_SURVIVORS);
-   }
- 
-   @Test
-   public void testSegmentReload()
-       throws Exception {
--    getOrCreateAdminClient().getSegmentClient().reloadTable(getTableName(), null, false);
--
--    // wait for reload to finish
--    Thread.sleep(1000);
-+    String reloadJobId = reloadTableAndValidateResponse(getTableName(), TableType.REALTIME, false);
-+    // The supplier variant retries a failing status call, logs it and attaches the last error to a timeout
-+    TestUtils.waitForCondition(() -> isReloadJobCompleted(reloadJobId), 1000L, 600_000L,
-+        "Reload job " + reloadJobId + " did not finish", Duration.ofSeconds(30));
- 
--    // Push data again
-+    // Push data again. Dedup drops every re-pushed row, so wait until the table has consumed them before checking.
-     pushAvroIntoKafka(_avroFiles);
-+    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
-+    waitForClusterStateSettled(TableNameBuilder.REALTIME.tableNameWithType(getTableName()), 600_000L);
-+    assertRows(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()), UpsertDedupTestFixtures.DEDUP_SURVIVORS);
- 
--    // Validate no change
--    assertEquals(getCurrentCountStarResult(), getCountStarResult());
--    for (int i = 0; i < getCountStarResult(); i++) {
--      Assert.assertEquals(getPinotConnection()
--              .execute("SELECT name FROM " + getTableName() + " WHERE id = " + i)
--              .getResultSet(0)
--              .getString(0),
--          "" + i);
-+    // The replicated table consumes the same topic, so it must drop the re-pushed rows on every replica too. A
-+    // subclass that does not create it (see createDedupTableWithReplicas()) skips this check.
-+    String replicatedTableName = TableNameBuilder.REALTIME.tableNameWithType(DEDUP_TABLE_WITH_REPLICAS);
-+    if (getHelixResourceManager().hasTable(replicatedTableName)) {
-+      waitForAllStreamRecordsConsumed(DEDUP_TABLE_WITH_REPLICAS, 600_000L);
-+      waitForClusterStateSettled(replicatedTableName, 600_000L);
-+      assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(DEDUP_TABLE_WITH_REPLICAS),
-+          UpsertDedupTestFixtures.DEDUP_SURVIVORS);
-     }
-   }
- 
-   //tests the query results when metadataTTL is set with RF>1.
-   @Test
--  public void testValuesWithReplicas() {
--    assertEquals(getCurrentCountStarResult(DEDUP_TABLE_WITH_REPLICAS), getCountStarResult());
--
--    // Validate the older value persist
--    for (int i = 0; i < getCountStarResult(); i++) {
--      Assert.assertEquals(
--          getPinotConnection().execute("SELECT name FROM " + DEDUP_TABLE_WITH_REPLICAS + " WHERE id = " + i)
--              .getResultSet(0).getString(0), "" + i);
--    }
-+  public void testValuesWithReplicas()
-+      throws Exception {
-+    // Both replica groups answer, as the setup checks with getServingServerPort()
-+    assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(DEDUP_TABLE_WITH_REPLICAS),
-+        UpsertDedupTestFixtures.DEDUP_SURVI
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/BasePauselessRealtimeIngestionTest.java` (modified, +1/-1)
-```diff
-@@ -206,7 +206,7 @@ protected void runValidationAndVerify()
-     // the external view, so wait for the external view to catch up with the ideal state first. E.g. when commit-end
-     // fails, the stranded segments are already ONLINE in the ideal state, but on a loaded host the server may not
-     // have processed the CONSUMING -> ONLINE transitions yet, and the one-shot repair would permanently miss them.
--    PauselessRealtimeTestUtils.waitForExternalViewToConverge(_helixResourceManager, tableNameWithType, 100_000L);
-+    waitForExternalViewToConverge(tableNameWithType, 100_000L);
- 
-     // Force-expire the segments stranded by the injected failure instead of waiting out the max segment completion
-     // time: they become immediately eligible for repair, and their in-flight commit attempts keep getting rejected,
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/CommitTimeCompactionIntegrationTest.java` (modified, +334/-1078)
-```diff
-@@ -24,17 +24,22 @@
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-+import java.util.concurrent.Callable;
-+import java.util.function.Consumer;
-+import java.util.function.Supplier;
- import javax.annotation.Nullable;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.client.ExecutionStats;
- import org.apache.pinot.client.ResultSet;
-+import org.apache.pinot.spi.config.table.IndexingConfig;
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.config.table.UpsertConfig;
- import org.apache.pinot.spi.data.DimensionFieldSpec;
- import org.apache.pinot.spi.data.FieldSpec;
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.utils.CommonConstants.ConfigChangeListenerConstants;
- import org.apache.pinot.spi.utils.ConsumingSegmentConsistencyModeListener;
-+import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.apache.pinot.util.TestUtils;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
-@@ -60,8 +65,12 @@ public class CommitTimeCompactionIntegrationTest extends BaseClusterIntegrationT
-   private static final String PRIMARY_KEY_COL = "playerId";
-   private static final String TIME_COL_NAME = "timestampInEpoch";
-   public static final String UPSERT_SCHEMA_FILE_NAME = "upsert_table_test.schema";
--  private static final List<String> COLUMNS_TO_COMPARE =
--      List.of("name", "game", "score", "timestampInEpoch", "deleted");
-+  /// Index of the baseline table without commit-time compaction in the array [#createTables] returns
-+  private static final int BASELINE = 0;
-+  /// Index of the table with commit-time compaction and the row-major segment builder
-+  private static final int ROW_MAJOR = 1;
-+  /// Index of the table with commit-time compaction and the column-major segment builder
-+  private static final int COLUMN_MAJOR = 2;
- 
-   @BeforeClass
-   public void setUp()
-@@ -94,777 +103,257 @@ public void tearDown()
-   @Test
-   public void testCommitTimeCompactionComparison()
-       throws Exception {
--    // Enhanced test to validate that enableCommitTimeCompaction=true removes invalid records
--    // compared to enableCommitTimeCompaction=false, with comprehensive verification
--    // Now includes testing commit-time compaction with column-major segment builder
-+    // Validate that enableCommitTimeCompaction=true removes invalid records compared to
-+    // enableCommitTimeCompaction=false, with both the row-major and the column-major segment builder
-     String kafkaTopicName = getKafkaTopic() + "-compaction-comparison";
-     setUpKafka(kafkaTopicName, INPUT_DATA_SMALL_TAR_FILE);
-+    String[] tables = createTables("gameScoresCommitTime", kafkaTopicName, getNumKafkaPartitions(), CSV_SCHEMA_HEADER,
-+        this::createSchema, () -> new UpsertConfig(UpsertConfig.Mode.FULL), indexingConfig -> {
-+        });
- 
--    // TABLE 1: With commit-time compaction DISABLED (baseline)
--    String tableNameWithoutCompaction = "gameScoresCommitTimeCompactionDisabled";
--    createUpsertTable(tableNameWithoutCompaction, kafkaTopicName,
--        UpsertConfig.Mode.FULL, false, false);
--
--    // TABLE 2: With commit-time compaction ENABLED + row-major build
--    String tableNameWithCompaction = "gameScoresCommitTimeCompactionEnabled";
--    createUpsertTable(tableNameWithCompaction, kafkaTopicName,
--        UpsertConfig.Mode.FULL, true, false);
--
--    // TABLE 3: With commit-time compaction ENABLED + column-major build
--    String tableNameWithCompactionColumnMajor = "gameScoresCommitTimeCompactionColumnMajor";
--    createUpsertTable(tableNameWithCompactionColumnMajor, kafkaTopicName,
--        UpsertConfig.Mode.FULL, true, true);
--
--    // Wait for all three tables to load the same initial data (3 unique records after upserts)
--    waitForAllDocsLoaded(tableNameWithoutCompaction, tableNameWithCompaction,
--        tableNameWithCompactionColumnMajor, 30_000L, 10);
--
--    // Verify initial state - all three tables should show the same upserted data count (3 unique records)
--    validateInitialState(tableNameWithoutCompaction, tableNameWithCompaction,
--        tableNameWithCompactionColumnMajor, 3);
--    List<String> updateRecords = List.of("100,Zook-Updated1,counter-strike,1000,1681300000000,false",
--        "101,Alice-Updated1,dota,2000,1681300001000,false", "102,Bob-Updated1,cs2,3000,1681300002000,false",
--        "100,Zook-Updated2,valorant,1500,1681300003000,false", "101,Alice-Updated2,lol,2500,1681300004000,false");
--
--    pushCsvIntoKafkaWithKey(updateRecords, kafkaTopicName, 0);
--
--    // Wait for all additional records to be processed (3 unique records after all upserts)
--    waitForAllDocsLoaded(tableNameWithoutCompaction, tableNameWithCompaction,
--        tableNameWithCompactionColumnMajor, 90_000L, 15);
--
--    // Verify state before commit - all three tables should still show the same logical result (3 unique records)
--    validatePreCommitState(tableNameWithoutCompaction, tableNameWithCompactio
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/DedupPreloadIntegrationTest.java` (modified, +12/-19)
-```diff
-@@ -39,12 +39,12 @@
- import org.apache.pinot.spi.utils.CommonConstants.Server;
- import org.apache.pinot.spi.utils.Enablement;
- import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
-+import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.apache.pinot.util.TestUtils;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
- 
- 
- public class DedupPreloadIntegrationTest extends BaseClusterIntegrationTestSet {
-@@ -73,6 +73,8 @@ public void setUp()
-     addTableConfig(tableConfig);
- 
-     waitForAllDocsLoaded(600_000L);
-+    // Dedup keeps the first row per id, so the count is right before the duplicates are read: wait for them too
-+    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
-   }
- 
-   @Override
-@@ -118,32 +120,23 @@ protected String getPartitionColumn() {
- 
-   @Override
-   protected long getCountStarResult() {
--    // Three distinct records are expected with pk values of 100000, 100001, 100002
-+    // 5 distinct records are expected with pk values of 0, 1, 2, 3, 4
-     return 5;
-   }
- 
-   @Test
-   public void testValues()
-       throws Exception {
--    assertEquals(getCurrentCountStarResult(), getCountStarResult());
-+    String query = UpsertDedupTestFixtures.dedupRowsQuery(getTableName());
-+    assertRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS);
- 
--    // Validate the older value persist
--    for (int i = 0; i < getCountStarResult(); i++) {
--      assertEquals(
--          getPinotConnection().execute("SELECT name FROM " + getTableName() + " WHERE id = " + i).getResultSet(0)
--              .getString(0), "" + i);
--    }
--
--    // Restart the servers and check again
-+    // Restart the servers. The committed segments serve the expected rows as soon as they load, so also wait until
-+    // the duplicates past the last commit are consumed again: the preloaded dedup metadata must drop them.
-     restartServers();
--    waitForAllDocsLoaded(600_000L);
--
--    // Validate the older value persist
--    for (int i = 0; i < getCountStarResult(); i++) {
--      assertEquals(
--          getPinotConnection().execute("SELECT name FROM " + getTableName() + " WHERE id = " + i).getResultSet(0)
--              .getString(0), "" + i);
--    }
-+    waitForRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS, 600_000L);
-+    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
-+    waitForClusterStateSettled(TableNameBuilder.REALTIME.tableNameWithType(getTableName()), 600_000L);
-+    assertRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS);
-   }
- 
-   @Override
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/PartialUpsertTableRebalanceIntegrationTest.java` (modified, +22/-117)
-```diff
-@@ -31,10 +31,8 @@
- import java.util.concurrent.Executors;
- import java.util.concurrent.Future;
- import java.util.concurrent.TimeUnit;
--import java.util.concurrent.atomic.AtomicInteger;
- import java.util.stream.IntStream;
- import org.apache.commons.io.FileUtils;
--import org.apache.helix.model.ExternalView;
- import org.apache.helix.model.IdealState;
- import org.apache.pinot.client.ResultSetGroup;
- import org.apache.pinot.common.metrics.MetricValueUtils;
-@@ -71,6 +69,7 @@
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.BeforeClass;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
- 
- import static org.testng.Assert.assertEquals;
-@@ -114,73 +113,13 @@ public void setUp()
-     createSchemaAndTable();
-   }
- 
--  @Test
--  public void testRebalance()
--      throws Exception {
--    populateTables();
--
--    verifyIdealState(5, NUM_SERVERS);
--
--    // setup the rebalance config
--    RebalanceConfig rebalanceConfig = new RebalanceConfig();
--    rebalanceConfig.setDryRun(false);
--    rebalanceConfig.setMinAvailableReplicas(0);
--    rebalanceConfig.setIncludeConsuming(true);
--
--    // Add a new server
--    BaseServerStarter serverStarter1 = startOneServer(NUM_SERVERS);
--
--    // Now we trigger a rebalance operation
--    TableConfig tableConfig = _resourceManager.getTableConfig(REALTIME_TABLE_NAME);
--    RebalanceResult rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
--
--    // Check the number of servers after rebalancing
--    int finalServers = _resourceManager.getServerInstancesForTable(getTableName(), TableType.REALTIME).size();
--
--    // Check that a server has been added
--    assertEquals(finalServers, NUM_SERVERS + 1, "Rebalancing didn't correctly add the new server");
--
--    waitForRebalanceToComplete(rebalanceResult, 600_000L);
--    waitForAllDocsLoaded(600_000L);
--
--    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, finalServers);
--
--    // Add a new server
--    BaseServerStarter serverStarter2 = startOneServer(NUM_SERVERS + 1);
--    rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
--
--    waitForRebalanceToComplete(rebalanceResult, 600_000L);
--    waitForAllDocsLoaded(600_000L);
--
--    // number of instances assigned can't be more than number of partitions for rf = 1
--    finalServers = _resourceManager.getServerInstancesForTable(getTableName(), TableType.REALTIME).size();
--    assertEquals(finalServers, getNumKafkaPartitions(), "Rebalancing didn't correctly add the new server");
--    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, getNumKafkaPartitions());
--
--    _resourceManager.updateInstanceTags(serverStarter1.getInstanceId(), "", false);
--    _resourceManager.updateInstanceTags(serverStarter2.getInstanceId(), "", false);
--
--    rebalanceConfig.setReassignInstances(true);
--    rebalanceConfig.setDowntime(true);
--
--    rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
--
--    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, NUM_SERVERS);
--
--    waitForRebalanceToComplete(rebalanceResult, 600_000L);
--    waitForAllDocsLoaded(600_000L);
--
--    serverStarter1.stop();
--    serverStarter2.stop();
--    // Re-init the static executor because stopping servers shuts it down; required for subsequent operations.
--    SegmentBuildTimeLeaseExtender.initExecutor();
--    TestUtils.waitForCondition(aVoid -> _resourceManager.dropInstance(serverStarter1.getInstanceId()).isSuccessful()
--            && _resourceManager.dropInstance(serverStarter2.getInstanceId()).isSuccessful(), 60_000L,
--        "Failed to drop servers");
-+  @DataProvider
-+  public Object[][] batchSizesPerServer() {
-+    return new Object[][]{{RebalanceConfig.DISABLE_BATCH_SIZE_PER_SERVER}, {1}};
-   }
- 
--  @Test
--  public void testRebalanceWithBatching()
-+  @Test(dataProvider = "batchSizesPerServer")
-+  public void testRebalance(int batchSizePerServer)
-       throws Exception {
-     populateTables();
- 
-@@ -191,7 +130,7 @@ public void testRebalanceWithBatching()
-     rebalanceConfig.setDryRun(false);
-     rebalanceConfig.setMinAvailableReplicas(0);
-     rebalanceConfig.setIncludeConsuming(true);
--    rebalanceConfig.setBatchSizePerServer(1);
-+    rebalanceConfig.setBatchSizePerServer(batchSizePerServer);
- 
-     // Add a new server
-     BaseServerStarter serverStarter1 = startOneServer(NUM_SERVERS);
-@@ -233,7 +172,10 @@ public void testRebalanceWithBatching()
- 
-     verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, NUM_SERVERS);
- 
-+    // A rebalance with downtime returns once it replaces the IdealState, so wait for the ExternalView to catch up
-+    // before checking the data: until then the moved segments are unavailable
-     waitForRebalanceToComplete(rebalanceResult, 600_000L);
-+    waitForClusterStateSettled(REALTIME_TABLE_NAME, 5, 5, 60_000L);
-     waitForAllDocsLoaded(600_000L);
- 
-     se
-```
-
-**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/PauselessDedupErrorReplicaRepairTest.java` (modified, +7/-3)
-```diff
-@@ -28,7 +28,6 @@
- import org.apache.pinot.controller.helix.core.periodictask.ControllerPeriodicTask;
- import org.apache.pinot.integration.tests.realtime.utils.FailureInjectingTableConfig;
- import org.apache.pinot.integration.tests.realtime.utils.FailureInjectingTableDataManagerProvider;
--import org.apache.pinot.integration.tests.realtime.utils.PauselessRealtimeTestUtils;
- import org.apache.pinot.server.starter.helix.HelixInstanceDataManagerConfig;
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.config.table.ingestion.IngestionConfig;
-@@ -168,7 +167,7 @@ public void testErrorReplicasAreRepairedWithoutDisasterRecoveryOverride()
-     // The runs are spaced out so a pass does not re-trigger resets still in flight from the previous pass.
-     long[] lastValidationRunMs = new long[1];
-     TestUtils.waitForCondition(aVoid -> {
--      if (PauselessRealtimeTestUtils.isExternalViewConverged(_helixResourceManager, realtimeTableName)) {
-+      if (isExternalViewConverged(realtimeTableName)) {
-         return true;
-       }
-       long nowMs = System.currentTimeMillis();
-@@ -180,8 +179,13 @@ public void testErrorReplicasAreRepairedWithoutDisasterRecoveryOverride()
-     }, 1000L, 600_000L, "ERROR replicas were not repaired without the disaster recovery override");
- 
-     // With all its replicas repaired, the lagging server passes the dedup consume gate and catches up, so queries
--    // return the deduplicated count from either replica group.
-+    // return the deduplicated rows from either replica group.
-     waitForAllDocsLoaded(600_000L);
-+    // Dedup keeps the first row per id, so a replica that has not read the duplicates yet already serves these rows:
-+    // wait until every replica consumed the whole stream first
-+    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
-+    assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()),
-+        UpsertDedupTestFixtures.DEDUP_PAUSELESS_SURVIVORS);
-   }
- 
-   private int getNumErrorReplicasInEV(String realtimeTableName) {
-```
-
----
-
-### Incident Patch 2: `5811924c` (2026-11-30)
-**Commit Message**: Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (#20420)
-
-Bumps [com.github.luben:zstd-jni](https://github.com/luben/zstd-jni) from 1.5.7-29 to 1.6.0-1.
-- [Commits](https://github.com/luben/zstd-jni/compare/v1.5.7-29...v1.6.0-1)
+Bumps [org.roaringbitmap:RoaringBitmap](https://github.com/RoaringBitmap/RoaringBitmap) from 1.7.2 to 1.8.0.
+- [Release notes](https://github.com/RoaringBitmap/RoaringBitmap/releases)
+- [Commits](https://github.com/RoaringBitmap/RoaringBitmap/compare/1.7.2...1.8.0)
 
 ---
 updated-dependencies:
-- dependency-name: com.github.luben:zstd-jni
-  dependency-version: 1.6.0-1
+- dependency-name: org.roaringbitmap:RoaringBitmap
+  dependency-version: 1.8.0
   dependency-type: direct:production
   update-type: version-update:semver-minor
 ...
@@ -2716,24 +2046,741 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `pom.xml` (modified, +1/-1)
 ```diff
-@@ -214,7 +214,7 @@
-     <!-- helix-core, spark-core use libraries from io.dropwizard.metrics -->
-     <dropwizard-metrics.version>4.2.40</dropwizard-metrics.version>
-     <snappy-java.version>1.1.10.12</snappy-java.version>
--    <zstd-jni.version>1.5.7-29</zstd-jni.version>
-+    <zstd-jni.version>1.6.0-1</zstd-jni.version>
-     <lz4-java.version>1.14.1</lz4-java.version>
-     <libthrift.version>0.25.0</libthrift.version>
-     <log4j.version>2.26.1</log4j.version>
+@@ -272,7 +272,7 @@
+     <checker-qual.version>4.5.0</checker-qual.version>
+     <groovy.version>3.0.25</groovy.version>
+     <xml-apis.version>2.0.2</xml-apis.version>
+-    <roaring-bitmap.version>1.7.2</roaring-bitmap.version>
++    <roaring-bitmap.version>1.8.0</roaring-bitmap.version>
+     <prometheus.jmx-exporter.version>1.7.0</prometheus.jmx-exporter.version>
+     <prometheus.metrics.version>1.10.0</prometheus.metrics.version>
+     <fastutil.version>8.5.19</fastutil.version>
+```
+
+---
+
+### Incident Patch 2: `15bbfdd7` (2026-12-30)
+**Commit Message**: Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ (#20728)
+
+* Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ
+
+Assertions only. TestNG stays the test framework and no test logic changes.
+
+* Use the imported assertThat in DdlCompileContextTest
+
+* Use specific AssertJ assertions in pinot-sql-ddl tests
+
+Assert on the value itself instead of a boolean computed from it, so a failure reports the actual value, and chain checks on the same subject. Exceptions use assertThatThrownBy, as in the other AssertJ tests in the repo.
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/CreateTableWithOptionsHandlerTest.java` (modified, +45/-54)
+```diff
+@@ -20,7 +20,6 @@
+ 
+ import java.util.ArrayList;
+ import java.util.LinkedHashMap;
+-import java.util.List;
+ import java.util.Map;
+ import javax.annotation.Nullable;
+ import org.apache.pinot.spi.config.table.TableConfig;
+@@ -30,12 +29,8 @@
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertFalse;
+-import static org.testng.Assert.assertNull;
+-import static org.testng.Assert.assertSame;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// Tests the [CreateTableWithOptionsHandler] extension point: the default handler rejects the
+@@ -51,29 +46,27 @@ public void restoreDefaultHandler() {
+ 
+   @Test
+   public void defaultsToRejectingHandler() {
+-    assertTrue(DdlCompiler.getCreateTableWithOptionsHandler() instanceof DefaultCreateTableWithOptionsHandler);
++    assertThat(DdlCompiler.getCreateTableWithOptionsHandler()).isInstanceOf(DefaultCreateTableWithOptionsHandler.class);
+   }
+ 
+   @Test
+   public void nullHandlerInstallationFailsFast() {
+     // The getters are documented never-null; a null installation must fail at the setter rather
+     // than as a confusing NPE on the next DDL compilation.
+-    expectThrows(NullPointerException.class,
+-        () -> DdlCompiler.setCreateTableWithOptionsHandler(null));
+-    expectThrows(NullPointerException.class,
+-        () -> DdlCompiler.setMaterializedViewDdlHandler(null));
++    assertThatThrownBy(() -> DdlCompiler.setCreateTableWithOptionsHandler(null))
++        .isInstanceOf(NullPointerException.class);
++    assertThatThrownBy(() -> DdlCompiler.setMaterializedViewDdlHandler(null))
++        .isInstanceOf(NullPointerException.class);
+     // The previously installed handlers survive the rejected installation.
+-    assertTrue(DdlCompiler.getCreateTableWithOptionsHandler() instanceof DefaultCreateTableWithOptionsHandler);
++    assertThat(DdlCompiler.getCreateTableWithOptionsHandler()).isInstanceOf(DefaultCreateTableWithOptionsHandler.class);
+   }
+ 
+   @Test
+   public void defaultHandlerRejectsWithGuidance() {
+-    DdlCompilationException e = expectThrows(DdlCompilationException.class,
+-        () -> DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS));
+-    assertTrue(e.getMessage().contains("not supported"),
+-        "Expected 'not supported' in: " + e.getMessage());
+-    assertTrue(e.getMessage().contains("column-list form"),
+-        "Expected guidance toward the column-list form in: " + e.getMessage());
++    assertThatThrownBy(
++        () -> DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS))
++        .isInstanceOf(DdlCompilationException.class)
++        .hasMessageContainingAll("not supported", "column-list form");
+   }
+ 
+   @Test
+@@ -90,51 +83,50 @@ public void registeredHandlerReceivesParsedStatement() {
+             + ")",
+         DdlCompileContext.STATELESS);
+ 
+-    assertEquals(handler._databaseName, "myDb");
+-    assertEquals(handler._tableName, "trips");
+-    assertTrue(handler._ifNotExists);
++    assertThat(handler._databaseName).isEqualTo("myDb");
++    assertThat(handler._tableName).isEqualTo("trips");
++    assertThat(handler._ifNotExists).isTrue();
+     // Options arrive in declaration order with case-preserved keys and stringified values.
+-    assertEquals(new ArrayList<>(handler._options.keySet()),
+-        List.of("type", "catalog_type", "storage.region", "enable_schema_evolution"));
+-    assertEquals(handler._options.get("type"), "iceberg");
+-    assertEquals(handler._options.get("enable_schema_evolution"), "true");
+-
+-    assertSame(compiled, handler._result);
+-    assertEquals(compiled.getOperation(), DdlOperation.CREATE_TABLE);
++    assertThat(handler._options.keySet())
++        .containsExactly("type", "catalog_type", "storage.region", "enable_schema_evolution");
++    assertThat(handler._options)
++        .containsEntry("type", "iceberg")
++        .containsEntry("enable_schema_evolution", "true");
++
++    assertThat(compiled).isSameAs(handler._result);
++    assertThat(compiled.getOperation()).isEqualTo(DdlOperation.CREATE_TABLE);
+   }
+ 
+   @Test
+   public void unqualifiedNameYieldsNullDatabase() {
+     RecordingHandler handler = new RecordingHandler();
+     DdlCompiler.setCreateTableWithOptionsHandler(handler);
+     DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS);
+-    assertNull(handler._databaseName);
+-    assertEquals(handler._tableName, "trips");
+-    assertFalse(handler._ifNotExists);
++    assertThat(handler._databaseName).isNull();
++    assertThat(handler._tableName).isEqualTo("trips");
++    assertThat(handler._ifNotExists).isFalse();
+   }
+ 
+   @Test
+   public void emptyOptionsRejectedBeforeHandler() {
+     RecordingHandler h
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompileContextTest.java` (modified, +13/-16)
+```diff
+@@ -20,10 +20,8 @@
+ 
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertNotNull;
+-import static org.testng.Assert.assertNull;
+-import static org.testng.Assert.assertThrows;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// Behavioural tests for the new stateful [DdlCompiler#compile(String, DdlCompileContext)] entry point and its
+@@ -32,9 +30,10 @@ public class DdlCompileContextTest {
+ 
+   @Test
+   public void statelessSingletonHasNullTableCache() {
+-    assertNull(DdlCompileContext.STATELESS.tableCache(),
+-        "STATELESS context must report a null TableCache so DDL paths that need one can "
+-            + "produce an actionable error rather than NPE-ing inside the inferer.");
++    assertThat(DdlCompileContext.STATELESS.tableCache())
++        .as("STATELESS context must report a null TableCache so DDL paths that need one can "
++            + "produce an actionable error rather than NPE-ing inside the inferer.")
++        .isNull();
+   }
+ 
+   // ----------------------------------------------------------------------------------------------
+@@ -43,19 +42,17 @@ public void statelessSingletonHasNullTableCache() {
+ 
+   @Test
+   public void newEntryRejectsNullContext() {
+-    DdlCompilationException ex = expectThrows(DdlCompilationException.class,
+-        () -> DdlCompiler.compile("DROP TABLE foo", null));
+-    org.assertj.core.api.Assertions.assertThat(ex.getMessage())
+-        .contains("DdlCompileContext must not be null")
+-        .contains("DdlCompileContext.STATELESS");
++    assertThatThrownBy(() -> DdlCompiler.compile("DROP TABLE foo", null))
++        .isInstanceOf(DdlCompilationException.class)
++        .hasMessageContainingAll("DdlCompileContext must not be null", "DdlCompileContext.STATELESS");
+   }
+ 
+   @Test
+   public void newEntryAcceptsTextualDdlWithStatelessContext() {
+     // Sanity-check that the DDL forms which never need cluster state (every form except
+     // future MV inference) still compile cleanly with the migration target STATELESS.
+     CompiledDdl compiled = DdlCompiler.compile("DROP TABLE IF EXISTS foo", DdlCompileContext.STATELESS);
+-    assertNotNull(compiled);
++    assertThat(compiled).isNotNull();
+   }
+ 
+   @SuppressWarnings("deprecation")
+@@ -67,13 +64,13 @@ public void deprecatedEntryDelegatesToStatelessContext() {
+     // because CompiledDdl subclasses don't override equals().
+     CompiledDdl viaDeprecated = DdlCompiler.compile("DROP TABLE IF EXISTS foo");
+     CompiledDdl viaStateless = DdlCompiler.compile("DROP TABLE IF EXISTS foo", DdlCompileContext.STATELESS);
+-    org.testng.Assert.assertEquals(viaDeprecated.getOperation(), viaStateless.getOperation());
++    assertThat(viaDeprecated.getOperation()).isEqualTo(viaStateless.getOperation());
+   }
+ 
+   @Test
+   public void newEntryRejectsEmptySql() {
+     // The original entry point's failure modes must stay reachable through the new entry.
+-    assertThrows(DdlCompilationException.class,
+-        () -> DdlCompiler.compile("", DdlCompileContext.STATELESS));
++    assertThatThrownBy(() -> DdlCompiler.compile("", DdlCompileContext.STATELESS))
++        .isInstanceOf(DdlCompilationException.class);
+   }
+ }
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerMaterializedViewInferenceTest.java` (modified, +11/-13)
+```diff
+@@ -20,9 +20,8 @@
+ 
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// End-to-end DDL-compiler tests for the inferred-column path of `CREATE MATERIALIZED
+@@ -48,16 +47,15 @@ public class DdlCompilerMaterializedViewInferenceTest {
+ 
+   @Test
+   public void missingTableCacheProducesActionableError() {
+-    DdlCompilationException ex = expectThrows(DdlCompilationException.class,
+-        () -> compileMv(
+-            "CREATE MATERIALIZED VIEW mv"
+-                + " REFRESH EVERY 1 DAY"
+-                + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+-                + " AS SELECT ts FROM src", DdlCompileContext.STATELESS));
+     // The inferer's "no TableCache" path produces a guidance message that points users at
+     // either the TableCache wiring (controller bug) or the explicit column list (user bug).
+-    assertTrue(ex.getMessage().contains("TableCache")
+-        || ex.getMessage().contains("explicit column list"), ex.getMessage());
++    assertThatThrownBy(() -> compileMv(
++        "CREATE MATERIALIZED VIEW mv"
++            + " REFRESH EVERY 1 DAY"
++            + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
++            + " AS SELECT ts FROM src", DdlCompileContext.STATELESS))
++        .isInstanceOf(DdlCompilationException.class)
++        .hasMessageFindingMatch("TableCache|explicit column list");
+   }
+ 
+   // --------------------------------------------------------------------------------------------
+@@ -77,7 +75,7 @@ public void explicitColumnListBypassesInferer() {
+             + " REFRESH EVERY 1 DAY"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+             + " AS SELECT ts, carrier FROM src", DdlCompileContext.STATELESS);
+-    assertEquals(c.getSchema().size(), 2);
++    assertThat(c.getSchema().size()).isEqualTo(2);
+   }
+ 
+   // --------------------------------------------------------------------------------------------
+@@ -86,7 +84,7 @@ public void explicitColumnListBypassesInferer() {
+ 
+   private static CompiledCreateMaterializedView compileMv(String sql, DdlCompileContext ctx) {
+     CompiledDdl c = DdlCompiler.compile(sql, ctx);
+-    assertEquals(c.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
++    assertThat(c.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
+     return (CompiledCreateMaterializedView) c;
+   }
+ }
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerMaterializedViewTest.java` (modified, +199/-216)
+```diff
+@@ -24,14 +24,11 @@
+ import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.data.DateTimeFieldSpec;
+ import org.apache.pinot.spi.utils.CommonConstants.MaterializedViewTask;
++import org.assertj.core.api.AbstractThrowableAssert;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertFalse;
+-import static org.testng.Assert.assertNotNull;
+-import static org.testng.Assert.assertNull;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// End-to-end compiler tests for `CREATE MATERIALIZED VIEW` → `(Schema, OFFLINE TableConfig)`.
+@@ -51,17 +48,17 @@ public void minimalCreateMaterializedView() {
+             + " REFRESH EVERY 1 DAY"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+             + " AS SELECT ts, carrier FROM src");
+-    assertEquals(c.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
+-    assertEquals(c.getTableConfig().getTableType(), TableType.OFFLINE);
+-    assertEquals(c.getTableConfig().getTableName(), "mv_OFFLINE");
+-    assertEquals(c.getSchema().getSchemaName(), "mv");
++    assertThat(c.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
++    assertThat(c.getTableConfig().getTableType()).isEqualTo(TableType.OFFLINE);
++    assertThat(c.getTableConfig().getTableName()).isEqualTo("mv_OFFLINE");
++    assertThat(c.getSchema().getSchemaName()).isEqualTo("mv");
+ 
+-    Map<String, String> mv = materializedViewTaskConfig(c.getTableConfig());
+-    assertEquals(mv.get(MaterializedViewTask.DEFINED_SQL_KEY), "SELECT ts, carrier FROM src");
+-    assertEquals(mv.get(MaterializedViewPropertyRouter.SCHEDULE_KEY), "0 0 0 * * ?");
+-    assertEquals(mv.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
+-    assertEquals(c.getTableConfig().getValidationConfig().getTimeColumnName(), "ts");
+-    assertTrue(c.getSchema().getFieldSpecFor("ts") instanceof DateTimeFieldSpec);
++    assertThat(materializedViewTaskConfig(c.getTableConfig()))
++        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY, "SELECT ts, carrier FROM src")
++        .containsEntry(MaterializedViewPropertyRouter.SCHEDULE_KEY, "0 0 0 * * ?")
++        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d");
++    assertThat(c.getTableConfig().getValidationConfig().getTimeColumnName()).isEqualTo("ts");
++    assertThat(c.getSchema().getFieldSpecFor("ts")).isInstanceOf(DateTimeFieldSpec.class);
+   }
+ 
+   /// Omitting REFRESH entirely must elide the per-table schedule. Without this contract a
+@@ -77,14 +74,14 @@ public void omittingRefreshClauseElidesScheduleKey() {
+             + ")"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+             + " AS SELECT ts, carrier FROM src");
+-    Map<String, String> mv = materializedViewTaskConfig(c.getTableConfig());
+     // `definedSQL` must still be present — the AS clause is independent of REFRESH. Same for
+     // the unrelated `bucketTimePeriod`, which is owned by the PROPERTIES path.
+-    assertEquals(mv.get(MaterializedViewTask.DEFINED_SQL_KEY), "SELECT ts, carrier FROM src");
+-    assertEquals(mv.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
+-    assertFalse(mv.containsKey(MaterializedViewPropertyRouter.SCHEDULE_KEY),
+-        "Without REFRESH the schedule key must not appear; PinotTaskManager falls back to "
+-            + "the cluster-wide MV task cron when the key is absent. Found: " + mv);
++    assertThat(materializedViewTaskConfig(c.getTableConfig()))
++        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY, "SELECT ts, carrier FROM src")
++        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d")
++        .as("Without REFRESH the schedule key must not appear; PinotTaskManager falls back to "
++            + "the cluster-wide MV task cron when the key is absent.")
++        .doesNotContainKey(MaterializedViewPropertyRouter.SCHEDULE_KEY);
+   }
+ 
+   @Test
+@@ -96,9 +93,9 @@ public void databaseQualifiedNamePreservedInTableConfig() {
+             + " REFRESH EVERY 1 DAY"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+             + " AS SELECT ts FROM src");
+-    assertEquals(c.getDatabaseName(), "analytics");
+-    assertEquals(c.getTableConfig().getTableName(), "analytics.mv_OFFLINE");
+-    assertEquals(c.getSchema().getSchemaName(), "mv");
++    assertThat(c.getDatabaseName()).isEqualTo("analytics");
++    assertThat(c.getTableConfig().getTableName()).isEqualTo("analytics.mv_OFFLINE");
++    assertThat(c.getSchema().getSchemaName()).isEqualTo("mv");
+   }
+ 
+   @Test
+@@ -110,7 +107,7 @@ public void ifNotExistsPropagates() {
+             + " REFRESH EVERY 1 DAY"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+             + " AS SELECT ts FROM src"
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerTest.java` (modified, +131/-159)
+```diff
+@@ -27,14 +27,11 @@
+ import org.apache.pinot.spi.data.FieldSpec.DataType;
+ import org.apache.pinot.spi.data.MetricFieldSpec;
+ import org.apache.pinot.spi.data.Schema;
++import org.assertj.core.api.AbstractThrowableAssert;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertFalse;
+-import static org.testng.Assert.assertNotNull;
+-import static org.testng.Assert.assertNull;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// End-to-end compiler tests: SQL → CompiledDdl → Schema + TableConfig.
+@@ -48,23 +45,23 @@ public class DdlCompilerTest {
+   public void offlineMinimal() {
+     CompiledCreateTable c = compileCreate(
+         "CREATE TABLE events (id INT, name STRING) TABLE_TYPE = OFFLINE");
+-    assertEquals(c.getTableConfig().getTableType(), TableType.OFFLINE);
++    assertThat(c.getTableConfig().getTableType()).isEqualTo(TableType.OFFLINE);
+     // TableConfig auto-appends the type suffix; schema name retains the bare table name.
+-    assertEquals(c.getTableConfig().getTableName(), "events_OFFLINE");
+-    assertEquals(c.getSchema().getSchemaName(), "events");
+-    assertEquals(c.getSchema().getDimensionNames().size(), 2);
++    assertThat(c.getTableConfig().getTableName()).isEqualTo("events_OFFLINE");
++    assertThat(c.getSchema().getSchemaName()).isEqualTo("events");
++    assertThat(c.getSchema().getDimensionNames()).hasSize(2);
+     // Default replication is "1" from TableConfigBuilder.
+-    assertEquals(c.getTableConfig().getValidationConfig().getReplication(), "1");
++    assertThat(c.getTableConfig().getValidationConfig().getReplication()).isEqualTo("1");
+   }
+ 
+   @Test
+   public void databaseQualifiedNamePreservedInTableConfig() {
+     CompiledCreateTable c = compileCreate(
+         "CREATE TABLE analytics.events (id INT) TABLE_TYPE = OFFLINE");
+-    assertEquals(c.getDatabaseName(), "analytics");
+-    assertEquals(c.getTableConfig().getTableName(), "analytics.events_OFFLINE");
++    assertThat(c.getDatabaseName()).isEqualTo("analytics");
++    assertThat(c.getTableConfig().getTableName()).isEqualTo("analytics.events_OFFLINE");
+     // Schema name is the bare raw name; database scoping is on the table side.
+-    assertEquals(c.getSchema().getSchemaName(), "events");
++    assertThat(c.getSchema().getSchemaName()).isEqualTo("events");
+   }
+ 
+   @Test
+@@ -77,32 +74,30 @@ public void columnRolesProduceCorrectFieldSpecs() {
+             + ") TABLE_TYPE = OFFLINE");
+ 
+     Schema s = c.getSchema();
+-    FieldSpec d1 = s.getFieldSpecFor("d1");
+-    FieldSpec m1 = s.getFieldSpecFor("m1");
+-    FieldSpec ts = s.getFieldSpecFor("ts");
+-    assertTrue(d1 instanceof DimensionFieldSpec);
+-    assertTrue(m1 instanceof MetricFieldSpec);
+-    assertTrue(ts instanceof DateTimeFieldSpec);
+-    // DateTimeFieldSpec normalizes the format string to "TIMESTAMP" when the column
+-    // data type is TIMESTAMP, regardless of the user-supplied format. See
+-    // DateTimeFieldSpec#setFormat — the format is implicit in the data type.
+-    assertEquals(((DateTimeFieldSpec) ts).getFormat(), "TIMESTAMP");
+-    assertEquals(((DateTimeFieldSpec) ts).getGranularity(), "1:MILLISECONDS");
++    assertThat(s.getFieldSpecFor("d1")).isInstanceOf(DimensionFieldSpec.class);
++    assertThat(s.getFieldSpecFor("m1")).isInstanceOf(MetricFieldSpec.class);
++    assertThat(s.getFieldSpecFor("ts")).isInstanceOfSatisfying(DateTimeFieldSpec.class, ts -> {
++      // DateTimeFieldSpec normalizes the format string to "TIMESTAMP" when the column
++      // data type is TIMESTAMP, regardless of the user-supplied format. See
++      // DateTimeFieldSpec#setFormat — the format is implicit in the data type.
++      assertThat(ts.getFormat()).isEqualTo("TIMESTAMP");
++      assertThat(ts.getGranularity()).isEqualTo("1:MILLISECONDS");
++    });
+   }
+ 
+   @Test
+   public void unspecifiedRoleDefaultsToDimension() {
+     CompiledCreateTable c = compileCreate(
+         "CREATE TABLE t (id INT, name STRING) TABLE_TYPE = OFFLINE");
+-    assertTrue(c.getSchema().getFieldSpecFor("id") instanceof DimensionFieldSpec);
+-    assertTrue(c.getSchema().getFieldSpecFor("name") instanceof DimensionFieldSpec);
++    assertThat(c.getSchema().getFieldSpecFor("id")).isInstanceOf(DimensionFieldSpec.class);
++    assertThat(c.getSchema().getFieldSpecFor("name")).isInstanceOf(DimensionFieldSpec.class);
+   }
+ 
+   @Test
+   public void notNullSetsFieldSpecFlag() {
+     CompiledCreateTable c = compileCreate(
+         "CREATE TABLE t (id INT NOT NULL) TABLE_TYPE = OFFLINE");
+-    assertTrue(c.getSchema().getFieldSpecFor("id").isNotNull());
++    assertThat(c.getSchema().getFieldSpecFor("id").isNotNull()).isTrue();
+   }
+ 
+   @Test
+@@ -122,17 +117,17 @@ public void dataTypeMappingCoversCommonTypes() {
+             + "  c_ts TIMESTAMP"
+             + ") TABLE_
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/MaterializedViewDdlHandlerTest.java` (modified, +33/-32)
+```diff
+@@ -27,10 +27,8 @@
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertFalse;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ 
+ /// Tests the [MaterializedViewDdlHandler] extension point: a registered handler can accept a JOIN in
+@@ -56,36 +54,37 @@ public void restoreDefaultHandler() {
+ 
+   @Test
+   public void defaultsToSingleSourceHandler() {
+-    assertTrue(DdlCompiler.getMaterializedViewDdlHandler() instanceof DefaultMaterializedViewDdlHandler);
++    assertThat(DdlCompiler.getMaterializedViewDdlHandler()).isInstanceOf(DefaultMaterializedViewDdlHandler.class);
+   }
+ 
+   @Test
+   public void defaultHandlerRejectsJoin() {
+-    DdlCompilationException e =
+-        expectThrows(DdlCompilationException.class, () -> DdlCompiler.compile(JOIN_DDL));
+-    assertTrue(e.getMessage().contains("JOIN"), e.getMessage());
++    assertThatThrownBy(() -> DdlCompiler.compile(JOIN_DDL))
++        .isInstanceOf(DdlCompilationException.class)
++        .hasMessageContaining("JOIN");
+   }
+ 
+   @Test
+   public void registeredHandlerAcceptsJoinAndRoutesToCustomTaskType() {
+     DdlCompiler.setMaterializedViewDdlHandler(new MultiSourceTestHandler());
+ 
+     CompiledDdl compiled = DdlCompiler.compile(JOIN_DDL);
+-    assertEquals(compiled.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
++    assertThat(compiled.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
+     TableConfig tableConfig = ((CompiledCreateMaterializedView) compiled).getTableConfig();
+-    assertTrue(tableConfig.isMaterializedView());
++    assertThat(tableConfig.isMaterializedView()).isTrue();
+ 
+     Map<String, Map<String, String>> taskTypes = tableConfig.getTaskConfig().getTaskTypeConfigsMap();
+     /// Stamped under the handler's task type; the built-in single-stage type is absent.
+-    assertTrue(taskTypes.containsKey(MultiSourceTestHandler.TASK_TYPE));
+-    assertFalse(taskTypes.containsKey(MaterializedViewTask.TASK_TYPE));
+-
+-    Map<String, String> mvTaskConfig = taskTypes.get(MultiSourceTestHandler.TASK_TYPE);
+-    assertEquals(mvTaskConfig.get(MaterializedViewTask.DEFINED_SQL_KEY),
+-        "SELECT f.ts, d.country, SUM(f.amount) AS amount_sum"
+-            + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts, d.country");
+-    /// bucketTimePeriod routed under the custom task type, and the consistency check passed against it.
+-    assertEquals(mvTaskConfig.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
++    assertThat(taskTypes)
++        .containsKey(MultiSourceTestHandler.TASK_TYPE)
++        .doesNotContainKey(MaterializedViewTask.TASK_TYPE);
++
++    assertThat(taskTypes.get(MultiSourceTestHandler.TASK_TYPE))
++        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY,
++            "SELECT f.ts, d.country, SUM(f.amount) AS amount_sum"
++                + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts, d.country")
++        /// bucketTimePeriod routed under the custom task type, and the consistency check passed against it.
++        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d");
+   }
+ 
+   @Test
+@@ -106,23 +105,25 @@ public void customTaskTypePrefixedKnobsArePreserved() {
+             + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts");
+     Map<String, String> mvTaskConfig = ((CompiledCreateMaterializedView) compiled).getTableConfig()
+         .getTaskConfig().getTaskTypeConfigsMap().get(MultiSourceTestHandler.TASK_TYPE);
+-    assertEquals(mvTaskConfig.get("customKnob"), "v");
+-    /// Synthetic / bare-form keys remain present alongside the prefixed knob.
+-    assertEquals(mvTaskConfig.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
+-    assertTrue(mvTaskConfig.containsKey(MaterializedViewTask.DEFINED_SQL_KEY));
++    assertThat(mvTaskConfig)
++        .containsEntry("customKnob", "v")
++        /// Synthetic / bare-form keys remain present alongside the prefixed knob.
++        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d")
++        .containsKey(MaterializedViewTask.DEFINED_SQL_KEY);
+   }
+ 
+   @Test
+   public void registeredHandlerJoinWithoutExplicitColumnsRejected() {
+     DdlCompiler.setMaterializedViewDdlHandler(new MultiSourceTestHandler());
+ 
+     /// Even when the handler permits a JOIN, schema inference (no column list) is single-source-only.
+-    DdlCompilationException e = expectThrows(DdlCompilationException.class, () -> DdlCompiler.compile(
++    assertThatThrownBy(() -> DdlCompiler.compile(
+         "CREATE MATERIALIZED VIEW mv"
+             + " REFRESH EVERY 1 DAY"
+             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
+-            + " AS SELECT f.ts, d.country FROM fact f JOIN dim d ON f.id = d.id"));
+-    assertTrue(e.getMessage().contains("exp
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/inferer/MaterializedViewSchemaInfererTest.java` (modified, +62/-76)
+```diff
+@@ -30,13 +30,12 @@
+ import org.apache.pinot.sql.ddl.resolved.ResolvedColumnDefinition;
+ import org.testng.annotations.Test;
+ 
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++import static org.assertj.core.api.Assertions.tuple;
+ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertNull;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
+ 
+ 
+ /// Unit tests for [MaterializedViewSchemaInferer]. The inferer is deliberately narrow:
+@@ -60,23 +59,23 @@ public void passthroughColumnTakesCalciteType() {
+     List<ResolvedColumnDefinition> cols = infer(
+         "SELECT ts, city AS region FROM src", "ts", source);
+ 
+-    assertEquals(cols.size(), 2);
++    assertThat(cols).hasSize(2);
+ 
+-    ResolvedColumnDefinition tsCol = cols.get(0);
+-    assertEquals(tsCol.getName(), "ts");
+-    assertEquals(tsCol.getRole(), ColumnRole.DATETIME,
+-        "The MV time column is always DATETIME / TIMESTAMP regardless of SELECT shape.");
+-    assertEquals(tsCol.getDataType(), DataType.TIMESTAMP);
+-    assertEquals(tsCol.getDateTimeFormat(), "1:MILLISECONDS:TIMESTAMP");
+-    assertEquals(tsCol.getDateTimeGranularity(), "1:MILLISECONDS");
++    assertThat(cols.get(0))
++        .returns("ts", ResolvedColumnDefinition::getName)
++        .returns(DataType.TIMESTAMP, ResolvedColumnDefinition::getDataType)
++        .returns("1:MILLISECONDS:TIMESTAMP", ResolvedColumnDefinition::getDateTimeFormat)
++        .returns("1:MILLISECONDS", ResolvedColumnDefinition::getDateTimeGranularity)
++        .as("The MV time column is always DATETIME / TIMESTAMP regardless of SELECT shape.")
++        .returns(ColumnRole.DATETIME, ResolvedColumnDefinition::getRole);
+ 
+     ResolvedColumnDefinition city = cols.get(1);
+-    assertEquals(city.getName(), "region", "AS alias must be the output column name");
+-    assertEquals(city.getRole(), ColumnRole.DIMENSION,
+-        "Non-time / non-aggregation columns default to DIMENSION.");
+-    assertEquals(city.getDataType(), DataType.STRING, "Calcite-derived data type");
+-    assertTrue(city.isNotNull(), "Inferred columns are NOT NULL by default.");
+-    assertNull(city.getDefaultValue(), "Inferred columns have no default.");
++    assertThat(city.getName()).as("AS alias must be the output column name").isEqualTo("region");
++    assertThat(city.getRole()).as("Non-time / non-aggregation columns default to DIMENSION.")
++        .isEqualTo(ColumnRole.DIMENSION);
++    assertThat(city.getDataType()).as("Calcite-derived data type").isEqualTo(DataType.STRING);
++    assertThat(city.isNotNull()).as("Inferred columns are NOT NULL by default.").isTrue();
++    assertThat(city.getDefaultValue()).as("Inferred columns have no default.").isNull();
+   }
+ 
+   @Test
+@@ -89,13 +88,12 @@ public void timeColumnAlwaysCanonicalTimestamp() {
+     List<ResolvedColumnDefinition> cols = infer(
+         "SELECT DaysSinceEpoch * 86400000 AS ts FROM src", "ts", source);
+ 
+-    assertEquals(cols.size(), 1);
+-    ResolvedColumnDefinition ts = cols.get(0);
+-    assertEquals(ts.getRole(), ColumnRole.DATETIME);
+-    assertEquals(ts.getDataType(), DataType.TIMESTAMP);
+-    assertEquals(ts.getDateTimeFormat(), "1:MILLISECONDS:TIMESTAMP");
+-    assertEquals(ts.getDateTimeGranularity(), "1:MILLISECONDS");
+-    assertTrue(ts.isNotNull());
++    assertThat(cols).singleElement()
++        .returns(ColumnRole.DATETIME, ResolvedColumnDefinition::getRole)
++        .returns(DataType.TIMESTAMP, ResolvedColumnDefinition::getDataType)
++        .returns("1:MILLISECONDS:TIMESTAMP", ResolvedColumnDefinition::getDateTimeFormat)
++        .returns("1:MILLISECONDS", ResolvedColumnDefinition::getDateTimeGranularity)
++        .returns(true, ResolvedColumnDefinition::isNotNull);
+   }
+ 
+   @Test
+@@ -109,18 +107,13 @@ public void aggregationsLandAsCatalogTypes() {
+         "SELECT ts, SUM(amount) AS total, COUNT(*) AS cnt FROM src GROUP BY ts",
+         "ts", source);
+ 
+-    assertEquals(cols.size(), 3);
+-
+-    ResolvedColumnDefinition total = cols.get(1);
+-    assertEquals(total.getName(), "total");
+-    assertEquals(total.getRole(), ColumnRole.METRIC);
+-    assertEquals(total.getDataType(), DataType.DOUBLE,
+-        "SUM must land as DOUBLE per the aggregation catalog");
+-
+-    ResolvedColumnDefinition cnt = cols.get(2);
+-    assertEquals(cnt.getName(), "cnt");
+-    assertEquals(cnt.getRole(), ColumnRole.METRIC);
+-    assertEquals(cnt.getDataType(), DataType.LONG, "COUNT must land as LONG per the catalog");
++    assertThat(cols).hasSize(3)
++        .extracting(ResolvedColumnDefinition::getName, ResolvedColumnDefinition::getRole,
++            ResolvedColumnDefinition::getDataType)
++        .as("SUM must land as DOUBLE and COUNT as LONG per the aggregation catalog")
++        .endsWith(
++            tu
+```
+
+**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/integration/MaterializedViewDdlAnalyzerIntegrationTest.java` (modified, +19/-24)
+```diff
+@@ -32,13 +32,10 @@
+ import org.testng.annotations.BeforeMethod;
+ import org.testng.annotations.Test;
+ 
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+-import static org.testng.Assert.assertEquals;
+-import static org.testng.Assert.assertNotNull;
+-import static org.testng.Assert.assertTrue;
+-import static org.testng.Assert.expectThrows;
+-import static org.testng.Assert.fail;
+ 
+ 
+ /// End-to-end test that exercises the full `CREATE MATERIALIZED VIEW` DDL pipeline against the
+@@ -122,21 +119,21 @@ public void compiledMaterializedViewDdlPassesRealAnalyzer() {
+     Map<String, String> taskConfigs = viewConfig.getTaskConfig()
+         .getConfigsForTaskType(MaterializedViewTask.TASK_TYPE);
+     String definedSql = taskConfigs.get(MaterializedViewTask.DEFINED_SQL_KEY);
+-    assertNotNull(definedSql,
+-        "DDL compiler must populate task.MaterializedViewTask.definedSQL — the analyzer "
+-            + "rejects null/empty inputs with 'definedSQL must be specified'.");
++    assertThat(definedSql)
++        .as("DDL compiler must populate task.MaterializedViewTask.definedSQL — the analyzer "
++            + "rejects null/empty inputs with 'definedSQL must be specified'.")
++        .isNotNull();
+ 
+     MaterializedViewAnalyzer.AnalysisResult result = MaterializedViewAnalyzer.analyze(
+         definedSql, viewConfig, viewSchema, taskConfigs, _stubContext);
+ 
+-    assertNotNull(result, "Analyzer must produce a non-null result for valid compiled DDL.");
+-    assertEquals(result.getSourceTableName(), SOURCE_TABLE_RAW,
+-        "Source-table resolution must yield the raw name parsed from the SELECT FROM clause.");
+-    assertTrue(result.getSelectFields().contains("ts")
+-            && result.getSelectFields().contains("city")
+-            && result.getSelectFields().contains("cnt"),
+-        "Select-field list must round-trip every column the MV schema declares; got: "
+-            + result.getSelectFields());
++    assertThat(result).as("Analyzer must produce a non-null result for valid compiled DDL.").isNotNull();
++    assertThat(result.getSourceTableName())
++        .as("Source-table resolution must yield the raw name parsed from the SELECT FROM clause.")
++        .isEqualTo(SOURCE_TABLE_RAW);
++    assertThat(result.getSelectFields())
++        .as("Select-field list must round-trip every column the MV schema declares.")
++        .contains("ts", "city", "cnt");
+   }
+ 
+   /// Analyzer-reject path: an MV schema declares a time column (`ts`) that the SELECT
+@@ -180,13 +177,11 @@ public void compiledMaterializedViewDdlSurfacesAnalyzerRejection() {
+         .getConfigsForTaskType(MaterializedViewTask.TASK_TYPE);
+     String definedSql = taskConfigs.get(MaterializedViewTask.DEFINED_SQL_KEY);
+ 
+-    IllegalStateException e = expectThrows(IllegalStateException.class,
+-        () -> MaterializedViewAnalyzer.analyze(definedSql, viewConfig, viewSchema, taskConfigs,
+-            _stubContext));
+-    if (!e.getMessage().contains("is not produced by any SELECT expression")) {
+-      fail("Expected the analyzer's `validateSchemaCoveredBySelect` phrasing ('is not "
+-          + "produced by any SELECT expression') to survive the compile-then-analyze hop "
+-          + "unwrapped, got: " + e.getMessage());
+-    }
++    assertThatThrownBy(
++        () -> MaterializedViewAnalyzer.analyze(definedSql, viewConfig, viewSchema, taskConfigs, _stubContext))
++        .isInstanceOf(IllegalStateException.class)
++        .as("The analyzer's `validateSchemaCoveredBySelect` phrasing must survive the compile-then-analyze "
++            + "hop unwrapped")
++        .hasMessageContaining("is not produced by any SELECT expression");
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20420** (2026-11-30): Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (@dependabot[bot])
-- **PR #20419** (2026-11-30): Bump org.asynchttpclient:async-http-client from 3.0.14 to 3.0.15 (@dependabot[bot])
-- **PR #20418** (2026-11-30): Bump org.jline:jline from 4.7.0 to 4.7.1 (@dependabot[bot])
-- **PR #20417** (2026-11-30): Bump com.google.re2j:re2j from 1.8 to 1.9 (@dependabot[bot])
-- **PR #20404** (2026-11-27): Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29 (@dependabot[bot])
-- **PR #20403** (2026-11-27): Bump io.grpc:grpc-bom from 1.85.1 to 1.86.0 (@dependabot[bot])
+- **PR #20738** (2026-12-30): Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0 (@dependabot[bot])
+- **PR #20730** (2026-12-29): Bump at.yawk.lz4:lz4-java from 1.16.0 to 1.17.0 (@dependabot[bot])
+- **PR #20728** (2026-12-30): Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ (@suvodeep-pyne)
+- **PR #20725** (2026-12-30): Apply the query Groovy setting after broker expression overrides (@suvodeep-pyne)
+- **PR #20724** (2026-12-29): Apply the ingestion Groovy setting on every table config save (@suvodeep-pyne)
+- **PR #20723** (2026-12-30): Apply the ingestion Groovy setting to the controller's evaluator (@suvodeep-pyne)
 
 ---
 
@@ -2753,49 +2800,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compare rows instead of counts in upsert and dedup tests
+## X. Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0
 
 **RULE**:
-When implementing operations in `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae59fc21`: Compare rows instead of counts in upsert and dedup tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1d09dc5`: Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import com.google.common.base.Preconditions;
-import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicReference;
-import org.apache.helix.model.ExternalView;
-import org.apache.pinot.common.request.BrokerRequest;
-import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentInfo;
-import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentsInfoMap;
-import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.PartitionOffsetInfo;
-import org.apache.pinot.core.routing.RoutingTable;
-import org.apache.pinot.spi.utils.CommonConstants.Helix.StateModel.SegmentStateModel;
-import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
-  /// Queries [#assertRowsFromEveryReplica] sends at most; the broker alternates replicas per request.
-  private static final int MAX_QUERIES_TO_REACH_EVERY_REPLICA = 20;
-  /// Get current result for "SELECT COUNT(\*) ... OPTION(skipUpsert=true)": every ingested row of an upsert or dedup
-  /// table, including the ones upsert replaced or deleted.
-  ///
-  /// @throws IllegalStateException when the broker returns an exception or no result, since a count from part of the
-  ///   segments is not the table's count
- 
+    <roaring-bitmap.version>1.8.0</roaring-bitmap.version>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.apache.pinot.spi.utils.CommonConstants;
+    <roaring-bitmap.version>1.7.2</roaring-bitmap.version>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae59fc21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1d09dc5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

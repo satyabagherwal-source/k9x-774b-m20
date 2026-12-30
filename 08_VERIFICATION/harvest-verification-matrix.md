@@ -22952,3 +22952,7 @@
 | `CYCLE-20261230-125B` | `2026-12-30T22:15:11.135Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md` | Yes (`c1c769c0...`) |
 | `CYCLE-20261230-13AT` | `2026-12-30T22:15:12.629Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16694` | Yes (`d79ca881...`) |
 | `CYCLE-20261230-1DGR` | `2026-12-30T22:15:25.803Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16695` | Yes (`74bf8e04...`) |
+| `CYCLE-20261230-NSK8` | `2026-12-30T22:32:51.800Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`7d20c23f...`) |
+| `CYCLE-20261230-O0LR` | `2026-12-30T22:33:02.223Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16696` | Yes (`95dc1ed1...`) |
+| `CYCLE-20261230-O4FH` | `2026-12-30T22:33:07.181Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16697` | Yes (`ddd7639d...`) |
+| `CYCLE-20261230-O60O` | `2026-12-30T22:33:09.240Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16698` | Yes (`3d9e5f35...`) |
