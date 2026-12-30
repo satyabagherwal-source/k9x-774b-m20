@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T19:41:47.747Z",
+  "last_updated": "2026-12-30T19:58:48.477Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43016,
+  "total_items": 43023,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "c7657ad4",
-      "content_hash": "04d89414c28859f720c176048343a59c34c4d856bc99304badddd3ddc8e0f324",
+      "source_version": "3f1c6dab",
+      "content_hash": "fa5a5aa4a63078ebc5f1fafa9aa27a6d22925312ea92c95c60b9901dd5312296",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T06:46:27.294Z"
+      "persisted_at": "2026-12-30T19:58:01.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "c7657ad4",
-      "content_hash": "294a50234cccb5282e03335625ed702a63bc5d7fcc06dd11f6f74e8ae50491a5",
+      "source_version": "3f1c6dab",
+      "content_hash": "22fb82ede5568c94cfe17b1596a219ca076486e7eac56c673aae39191cd085ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:46:27.843Z"
+      "persisted_at": "2026-12-30T19:58:02.282Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112287,9 +112287,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "05b0b99a0fa726a4e62ac39a80530ffcd7335d9cc5448a3e90af25d980aa7a62",
+      "content_hash": "e6c679f9d4fda9d726bdce34a78f3829af8a53c2cd9ee23cce9faf4de90efb69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T06:46:34.995Z"
+      "persisted_at": "2026-12-30T19:58:48.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112299,9 +112299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "95496fa6264c3da145efeda5e51e24f609f181b3a43a9e78fa221bb5e1c527c1",
+      "content_hash": "73e8efd10500c6c48886063591db577c69749a866655cbba07a5642033cb3cec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:46:35.428Z"
+      "persisted_at": "2026-12-30T19:58:48.477Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -219287,8 +219287,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "90d2816c",
-      "content_hash": "432e9fda3f3d2e259dfecffb1a9a51cb35727d4795ed87226df1ed3440c32d62",
+      "source_version": "d1ec8789",
+      "content_hash": "90f452ffc72cf3b3c79172b94425151e54fd23ee40a24f75c143274489baceac",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -219376,6 +219376,11 @@
           "number": 16063,
           "title": "Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16672,
+          "title": "Update dependency deno to v2.9.10",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219383,7 +219388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T15:02:49.399Z",
+      "verified_at": "2026-12-30T19:57:52.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219425,10 +219430,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "90d2816c",
-      "content_hash": "8a46a461e0cc87fc129f65771e0c8c973daa980fb02b360245453398060942de",
+      "source_version": "d1ec8789",
+      "content_hash": "20e446a56911c5dd851e259d09508e5744235a73672dd1cb8d7b96e6d856ef46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:02:50.942Z"
+      "persisted_at": "2026-12-30T19:57:53.821Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -219437,10 +219442,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "90d2816c",
-      "content_hash": "40c90837a98a655daa76c2fba162f0324a7eac284efbf03ecdad5f4ebee91770",
+      "source_version": "d1ec8789",
+      "content_hash": "adfb294708e01ace3d3b292371d1e044aa1ff618593552d8a36366055d36b99b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:02:51.404Z"
+      "persisted_at": "2026-12-30T19:57:54.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -219449,10 +219454,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "90d2816c",
-      "content_hash": "32326b2ed2835a8140634ca4acbdf9908ec7b4b0577376fe157950a3f8b4c948",
+      "source_version": "d1ec8789",
+      "content_hash": "82dede040369dd46cfd9cafe84aeb20c3b7f2edabc805f6b92d7dd6aa5c6b0a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:02:51.843Z"
+      "persisted_at": "2026-12-30T19:57:54.473Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -219649,9 +219654,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f674a1948e0925fd4f3bdf603b1f53dabbe54efe78a62a13bdfa77f6217cab1",
+      "content_hash": "dab0828881fffb61a3deb19f2864fb92472fef18d1bc0de7d46fbff5335464e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:03:38.550Z"
+      "persisted_at": "2026-12-30T19:58:45.707Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -219661,9 +219666,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "aec44d76bf59b36ac19e717b29a858ab5ad4f2ff8346b591afda2eca6e50c9b8",
+      "content_hash": "223596a71f339b1655dea1e14340fe56b3d890f82952cec6aa1cfa8a81f4f151",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:03:39.029Z"
+      "persisted_at": "2026-12-30T19:58:46.079Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -219673,9 +219678,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa9cf533b213184b10cec39d74ad7c0bf3401300378ea71c968843979e8309fd",
+      "content_hash": "6e5e283005193718fc9b4514205fe02bd0470bba18adbea35b21d8465b04ebf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:03:39.469Z"
+      "persisted_at": "2026-12-30T19:58:46.401Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -256205,8 +256210,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "c7657ad4",
-      "content_hash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
+      "source_version": "3f1c6dab",
+      "content_hash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -256359,6 +256364,11 @@
           "number": 16388,
           "title": "keep recently read values and cool entries in memory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16673,
+          "title": "clamp unsigned bitfield underflow to zero",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256366,7 +256376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T06:46:25.707Z",
+      "verified_at": "2026-12-30T19:58:00.672Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261171,8 +261181,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "e417bba6",
-      "content_hash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
+      "source_version": "12227e39",
+      "content_hash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -261282,7 +261292,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T20:02:54.552Z",
+      "verified_at": "2026-12-30T19:57:47.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261322,10 +261332,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "e417bba6",
-      "content_hash": "88e9c737838c722a8d297ecacf111e340161669c7cbacf8ca941ac6fb7cf6d48",
+      "source_version": "12227e39",
+      "content_hash": "0f91ae7330d74aadbebeec61c9ef1315649bdf5b83bda1752b440709fbcbf3fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:02:56.421Z"
+      "persisted_at": "2026-12-30T19:57:48.951Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -261459,9 +261469,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb45797bf6a0c952e88e95c2554397f68abf65f152eee454b23266d4bde94297",
+      "content_hash": "a67f609f4c237a335bec19ffa3fd7eb193ac11fdcef0cb873db7970a9b019218",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:03:17.328Z"
+      "persisted_at": "2026-12-30T19:58:38.289Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -287690,10 +287700,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "e417bba6",
-      "content_hash": "a423303aaf1e24fe78a3662112cc5c72afb0814df05cf4467f095f1175a52b40",
+      "source_version": "12227e39",
+      "content_hash": "5a837a100674c38af6a9c922aaaf432115fd0438dd504c5056c6f2fbd036fa96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:02:55.960Z"
+      "persisted_at": "2026-12-30T19:57:48.572Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -287859,9 +287869,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e505055006399573bd49a78a765eb45f9cbebc9f724436c5636b3325142debdd",
+      "content_hash": "c6621f4392e06de5899d75cf0f02166209fcc8e1c98858e0d86e0a2a544baf88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:03:16.943Z"
+      "persisted_at": "2026-12-30T19:58:37.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -290614,7 +290624,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "871eedcac1274ecd136fc60d3fac48a689cdedb4ebaa051cffd326d4df771172",
+      "content_hash": "147d1f9967420e4466791549700fd03f05b6211eff6ab2177d61de524d8c0d8b",
       "dossier_path": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "promoted_rules": [],
@@ -290623,7 +290633,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T15:25:51.724Z",
+      "verified_at": "2026-12-30T19:57:44.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290640,9 +290650,9 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "7065c4435a076b94640f3dd6eac88aa2e3c6b6b2037b02dea50545d2f1687b97",
+      "content_hash": "42c5b7a946a5c9807094773580842375b4cbb86291f02cf82040f50f4ab87b1d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T15:25:52.516Z"
+      "persisted_at": "2026-12-30T19:57:45.462Z"
     },
     "learn-github-keyboardkit-keyboardkit": {
       "learning_id": "learn-github-keyboardkit-keyboardkit",
@@ -607093,6 +607103,94 @@
       "content_hash": "bbd9baf48dee40c08055bfd84309df0c1d63dd26db6a0f5e7e5b99b5eb743670",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T19:41:46.763Z"
+    },
+    "candidate_directive-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch": {
+      "item_id": "candidate_directive-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DTY-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch.md",
+      "title": "disable git filters, config hooks, diff drivers, pagers, and lazy fetch",
+      "repository": "fallow-rs/fallow",
+      "source_version": "12227e39",
+      "content_hash": "b9ca91a38c450911dc0ba10204521d17dc116ed5d2d12b22830af680f9284ab9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T19:57:48.167Z"
+    },
+    "rule-16672": {
+      "learning_id": "rule-16672",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16672,
+      "title": "Update dependency deno to v2.9.10",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "d1ec8789",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:57:52.541Z"
+    },
+    "candidate_directive-update-dependency-deno-to-v2-9-10": {
+      "item_id": "candidate_directive-update-dependency-deno-to-v2-9-10",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5LX4-update-dependency-deno-to-v2-9-10.md",
+      "title": "Update dependency deno to v2.9.10",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aca0d4d73d14017db5a2409d97949f2a746a09c519d1a23dd4028284e9cb819f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T19:58:45.304Z"
+    },
+    "rule-16673": {
+      "learning_id": "rule-16673",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16673,
+      "title": "clamp unsigned bitfield underflow to zero",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "3f1c6dab",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:58:00.672Z"
+    },
+    "candidate_directive-clamp-unsigned-bitfield-underflow-to-zero": {
+      "item_id": "candidate_directive-clamp-unsigned-bitfield-underflow-to-zero",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4O6I-clamp-unsigned-bitfield-underflow-to-zero.md",
+      "title": "clamp unsigned bitfield underflow to zero",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "3f1c6dab",
+      "content_hash": "8e197acbeec0da2dc82e4022c519cb3819732e695a8c258d65775a9332fdca51",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T19:58:01.579Z"
+    },
+    "candidate_directive-engine-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch": {
+      "item_id": "candidate_directive-engine-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5FVS-engine-disable-git-filters-config-hooks-diff-drivers-pagers-and-lazy-fetch.md",
+      "title": "engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41b79a39e4e6b021b890aca90e6fc886f7632fa81bb40d649e46e971ebd38303",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T19:58:37.481Z"
+    },
+    "candidate_directive-server-clamp-unsigned-bitfield-underflow-to-zero": {
+      "item_id": "candidate_directive-server-clamp-unsigned-bitfield-underflow-to-zero",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NRF-server-clamp-unsigned-bitfield-underflow-to-zero.md",
+      "title": "server): clamp unsigned bitfield underflow to zero",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96e43dce733b2bc5451bd9fa6c210f3ceddba25ea50e969af899db63b634ae30",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T19:58:47.692Z"
     }
   },
   "ai-builder-brain": {

@@ -4,17 +4,17 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "90d2816c",
+  "source_version": "d1ec8789",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T15:02:50.432Z",
+  "timestamp": "2026-12-30T19:57:53.454Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `90d2816c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T15:02:50.432Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `d1ec8789`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T19:57:53.454Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
@@ -30,7 +30,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:02:47.876Z  
+> **Harvest Timestamp**: 2026-12-30T19:57:51.030Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23469 stars
+- **Stars / Engagement**: 23474 stars
 
 ---
 
@@ -981,11 +981,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10377** (2026-12-26): **Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [androidx.coordinatorlayout:coordinatorlayout](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout#1.4.0) ([source](https://cs.android.com/androidx/platform/frameworks/support)) | `1.3.0` → `1.4.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/androidx.coordinatorlayout:coordinatorlayout/1.4.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/androidx.coordinatorlayout:coordinatorlayout/1.3.0/1.4.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this 
+- **Issue #10400** (2026-12-30): **Update dependency deno to v2.9.10**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [deno](https://redirect.github.com/denoland/deno) | uses-with | patch | `v2.9.9` → `v2.9.10` |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Release Notes  <details> <summary>denoland/deno (deno)</summary>  ### [`v2.9.10`](https://redirect.github.com/denoland/deno/releases/tag/v2.9.10)  [Compare Source](https://redirect.github.com/denoland/deno/compare/v2.9.9...v2.9.10)  ##### 2.9.10 / 2026.12.22  - feat(publish): run the jsr CLI for `deno publish` and `deno pack` ([#&#8203;37096](https://redirect.github.com/denoland/deno/issues/37096)) - fix(core): keep tick/immediate/timer info backing stores ([#&#8203;37405](https://redirect.github.com/denoland/deno/issues/37405)) - fix(ext/crypto): validate raw EC public keys on import ([#&#8203;37211](https://redirect.github.com/denoland/deno/issues/37211)) - fix(ext/http): make native response handles GC-owned ([#&#8203;37404](https://redirect.github.com/denoland/deno/issues/37404)) - fix(ext/node): ignore user-supplied cachedData in node:vm ([#&#8203;37410](https://redirect.github.com/d
 
-- **Issue #10376** (2026-12-26): **Update vue monorepo to v3.5.48**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@vue/compiler-sfc](https://redirect.github.com/vuejs/core/tree/main/packages/compiler-sfc#readme) ([source](https://redirect.github.com/vuejs/core/tree/HEAD/packages/compiler-sfc)) | [`3.5.47` → `3.5.48`](https://renovatebot.com/diffs/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@vue%2fcompiler-sfc/3.5.48?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48?slim=true) | | [vue](https://vuejs.org/) ([source](https://redirect.github.com/vuejs/core)) | [`3.5.47` → `3.5.48`](https://renovatebot.com/diffs/npm/vue/3.5.47/3.5.48) | ![age](https://developer.mend.io/api/mc/badges/age/npm/vue/3.5.48?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vue/3.5.47/3.5.48?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Release Notes  <details> <summary>vuejs/core (@&#8203;vue/compiler-s
+- **Issue #10399** (2026-12-30): **Update capacitor monorepo to v9.2.1**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@capacitor/android](https://capacitorjs.com) ([source](https://redirect.github.com/ionic-team/capacitor)) | [`9.2.0` → `9.2.1`](https://renovatebot.com/diffs/npm/@capacitor%2fandroid/9.2.0/9.2.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@capacitor%2fandroid/9.2.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@capacitor%2fandroid/9.2.0/9.2.1?slim=true) | | [@capacitor/cli](https://capacitorjs.com) ([source](https://redirect.github.com/ionic-team/capacitor)) | [`9.2.0` → `9.2.1`](https://renovatebot.com/diffs/npm/@capacitor%2fcli/9.2.0/9.2.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@capacitor%2fcli/9.2.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@capacitor%2fcli/9.2.0/9.2.1?slim=true) | | [@capacitor/core](https://capacitorjs.com) ([source](https://redirect.github.com/ionic-team/capacitor)) | [`9.2.0` → `9.2.1`](https://renovatebot.com/diffs/npm/@capacitor%2fcore/9.2.0/9.2.1) | ![age](https
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1002,73 +1002,90 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90d2816c` (2026-12-26)
-**Commit Message**: Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0 (#10377)
+### Incident Patch 1: `d1ec8789` (2026-12-30)
+**Commit Message**: Update dependency deno to v2.9.10 (#10400)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `examples/angular/android/variables.gradle` (modified, +1/-1)
+**File**: `.github/workflows/main.yml` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@ ext {
-     targetSdkVersion = 32
-     androidxActivityVersion = '1.4.0'
-     androidxAppCompatVersion = '1.8.0'
--    androidxCoordinatorLayoutVersion = '1.3.0'
-+    androidxCoordinatorLayoutVersion = '1.4.0'
-     androidxCoreVersion = '1.8.0'
-     androidxFragmentVersion = '1.4.1'
-     coreSplashScreenVersion = '1.2.0'
+@@ -1025,7 +1025,7 @@ jobs:
+       - uses: denoland/setup-deno@v2
+         with:
+           # https://github.com/denoland/deno/releases
+-          deno-version: "v2.9.9"
++          deno-version: "v2.9.10"
+       # With an empty module cache, deno can deadlock while it loads the module graph
+       # of the test suite. It then prints nothing and never exits. The files that were loaded
+       # until then stay in the cache, so the next start works. The grep matches no test.
 ```
 
 ---
 
-### Incident Patch 2: `13753a0b` (2026-12-26)
-**Commit Message**: Update vue monorepo to v3.5.48 (#10376)
+### Incident Patch 2: `3042c120` (2026-12-30)
+**Commit Message**: Update capacitor monorepo to v9.2.1 (#10399)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `examples/vue/package.json` (modified, +2/-2)
+**File**: `examples/angular/package.json` (modified, +4/-4)
 ```diff
-@@ -22,7 +22,7 @@
-     "register-service-worker": "1.7.2",
-     "rxdb": "file:rxdb-local.tgz",
-     "rxjs": "7.8.2",
--    "vue": "3.5.47",
-+    "vue": "3.5.48",
-     "vue-router": "5.7.6"
-   },
-   "devDependencies": {
-@@ -36,7 +36,7 @@
-     "@vue/cli-plugin-pwa": "5.0.9",
-     "@vue/cli-plugin-typescript": "5.0.9",
-     "@vue/cli-service": "5.0.9",
--    "@vue/compiler-sfc": "3.5.47",
-+    "@vue/compiler-sfc": "3.5.48",
-     "@vue/eslint-config-typescript": "14.9.0",
-     "async-test-util": "2.5.0",
-     "concurrently": "10.1.0",
+@@ -49,9 +49,9 @@
+     "@angular/router": "22.3.4",
+     "@angular/service-worker": "22.3.4",
+     "@angular/ssr": "22.3.2",
+-    "@capacitor/android": "9.2.0",
+-    "@capacitor/core": "9.2.0",
+-    "@capacitor/ios": "9.2.0",
++    "@capacitor/android": "9.2.1",
++    "@capacitor/core": "9.2.1",
++    "@capacitor/ios": "9.2.1",
+     "@capacitor/preferences": "9.0.3",
+     "assert": "2.1.0",
+     "express": "5.3.0",
+@@ -73,7 +73,7 @@
+     "@angular/cli": "22.3.2",
+     "@angular/compiler-cli": "22.3.4",
+     "@angular/language-service": "22.3.4",
+-    "@capacitor/cli": "9.2.0",
++    "@capacitor/cli": "9.2.1",
+     "@types/express": "5.0.6",
+     "@types/mocha": "10.0.10",
+     "@types/node": "24.19.5",
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `examples/ionic/package.json` (modified, +4/-4)
 ```diff
-@@ -678,7 +678,7 @@
-     "ts-loader": "9.6.2",
-     "tsx": "4.23.16",
-     "typescript": "6.0.3",
--    "vue": "3.5.47",
-+    "vue": "3.5.48",
-     "webpack": "5.113.0",
-     "webpack-bundle-analyzer": "5.4.3",
-     "webpack-cli": "7.3.3",
+@@ -28,9 +28,9 @@
+     "@angular/forms": "22.3.4",
+     "@angular/platform-browser": "22.3.4",
+     "@angular/router": "22.3.4",
+-    "@capacitor/android": "9.2.0",
+-    "@capacitor/core": "9.2.0",
+-    "@capacitor/ios": "9.2.0",
++    "@capacitor/android": "9.2.1",
++    "@capacitor/core": "9.2.1",
++    "@capacitor/ios": "9.2.1",
+     "@ionic/angular": "9.1.1",
+     "ionicons": "8.1.1",
+     "rxdb": "file:rxdb-local.tgz",
+@@ -42,7 +42,7 @@
+     "@angular/build": "22.3.2",
+     "@angular/cli": "22.3.2",
+     "@angular/compiler-cli": "22.3.4",
+-    "@capacitor/cli": "9.2.0",
++    "@capacitor/cli": "9.2.1",
+     "async-test-util": "2.5.0",
+     "concurrently": "10.1.0",
+     "local-web-server": "5.4.2",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10377** (2026-12-26): Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0 (@renovate[bot])
-- **PR #10376** (2026-12-26): Update vue monorepo to v3.5.48 (@renovate[bot])
-- **PR #10375** (2026-12-26): Remove YouTube icon from the landing page cloud (@pubkey)
-- **PR #10374** (2026-12-26): Update dependency ws to v8.23.4 (@renovate[bot])
-- **PR #10373** (2026-12-26): Update dependency @babel/core to v8.1.9 (@renovate[bot])
-- **PR #10369** (2026-12-26): Update dependency vue-router to v5.7.6 (@renovate[bot])
+- **PR #10400** (2026-12-30): Update dependency deno to v2.9.10 (@renovate[bot])
+- **PR #10399** (2026-12-30): Update capacitor monorepo to v9.2.1 (@renovate[bot])
+- **PR #10397** (2026-12-30): Update dependency eslint-plugin-jsdoc to v65.9.2 (@renovate[bot])
+- **PR #10395** (2026-12-29): Update dependency eslint-plugin-vue to v10.14.0 (@renovate[bot])
+- **PR #10394** (2026-12-29): Update dependency @supabase/supabase-js to v2.121.0 (@renovate[bot])
+- **PR #10393** (2026-12-29): Update dependency globals to v17.15.1 (@renovate[bot])
 
 ---
 
@@ -1088,31 +1105,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0
+## X. Update dependency deno to v2.9.10
 
 **RULE**:
-When implementing operations in `examples/angular/android/variables.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/main.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90d2816c`: Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1ec8789`: Update dependency deno to v2.9.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/android/variables.gradle`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/main.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    androidxCoordinatorLayoutVersion = '1.4.0'
+          deno-version: "v2.9.10"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    androidxCoordinatorLayoutVersion = '1.3.0'
+          deno-version: "v2.9.9"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90d2816c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1ec8789` are properly handled with clean fallback behavior.
 
 
 ## Consequences

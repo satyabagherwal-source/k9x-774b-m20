@@ -22916,3 +22916,8 @@
 | `CYCLE-20261230-J737` | `2026-12-30T19:41:19.651Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`bd6959e8...`) |
 | `CYCLE-20261230-JJB5` | `2026-12-30T19:41:35.489Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16670` | Yes (`1c3d7fde...`) |
 | `CYCLE-20261230-JL2X` | `2026-12-30T19:41:37.785Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16671` | Yes (`33ef1e6f...`) |
+| `CYCLE-20261230-4BES` | `2026-12-30T19:57:45.028Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`147d1f99...`) |
+| `CYCLE-20261230-4DEW` | `2026-12-30T19:57:47.624Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`e01d8a7f...`) |
+| `CYCLE-20261230-4HKV` | `2026-12-30T19:57:53.023Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16672` | Yes (`90f452ff...`) |
+| `CYCLE-20261230-4NUM` | `2026-12-30T19:58:01.150Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16673` | Yes (`80137318...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T19:58:35.591Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-5F4A0BB3` [Domain F] | Yes (`7a108c45...`) |

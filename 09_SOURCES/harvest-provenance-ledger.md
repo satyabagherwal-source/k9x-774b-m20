@@ -22949,3 +22949,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T19:41:19.658Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `6e0151a6` | Multi-dimensional audit evidence | 2026-12-30T19:41:35.497Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `12f02fbb` | Multi-dimensional audit evidence | 2026-12-30T19:41:37.792Z |
+| `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-30T19:57:45.035Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `12227e39` | Multi-dimensional audit evidence | 2026-12-30T19:57:47.631Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d1ec8789` | Multi-dimensional audit evidence | 2026-12-30T19:57:53.030Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `3f1c6dab` | Multi-dimensional audit evidence | 2026-12-30T19:58:01.157Z |
+| `learn-dom-f-5f4a0bb3` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-30T19:58:35.591Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T19:41:47.135Z",
-  "total_records": 5060,
+  "last_updated": "2026-12-30T19:58:48.098Z",
+  "total_records": 5061,
   "domains": {
     "A": {
       "total": 64,
@@ -1774,7 +1774,7 @@
       ]
     },
     "F": {
-      "total": 251,
+      "total": 252,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2026,7 +2026,8 @@
         "DOM-F-EFDF6EAA",
         "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
         "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants",
-        "DOM-F-B98451C3"
+        "DOM-F-B98451C3",
+        "DOM-F-5F4A0BB3"
       ]
     },
     "G": {
@@ -10893,8 +10894,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "04d89414c28859f720c176048343a59c34c4d856bc99304badddd3ddc8e0f324",
-      "created_at": "2026-12-29T06:46:27.294Z"
+      "content_hash": "fa5a5aa4a63078ebc5f1fafa9aa27a6d22925312ea92c95c60b9901dd5312296",
+      "created_at": "2026-12-30T19:58:01.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -10911,8 +10912,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "05b0b99a0fa726a4e62ac39a80530ffcd7335d9cc5448a3e90af25d980aa7a62",
-      "created_at": "2026-12-29T06:46:34.995Z"
+      "content_hash": "e6c679f9d4fda9d726bdce34a78f3829af8a53c2cd9ee23cce9faf4de90efb69",
+      "created_at": "2026-12-30T19:58:48.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -13650,8 +13651,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "8a46a461e0cc87fc129f65771e0c8c973daa980fb02b360245453398060942de",
-      "created_at": "2026-12-26T15:02:50.942Z"
+      "content_hash": "20e446a56911c5dd851e259d09508e5744235a73672dd1cb8d7b96e6d856ef46",
+      "created_at": "2026-12-30T19:57:53.821Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -13761,8 +13762,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "6f674a1948e0925fd4f3bdf603b1f53dabbe54efe78a62a13bdfa77f6217cab1",
-      "created_at": "2026-12-26T15:03:38.550Z"
+      "content_hash": "dab0828881fffb61a3deb19f2864fb92472fef18d1bc0de7d46fbff5335464e5",
+      "created_at": "2026-12-30T19:58:45.707Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -27792,8 +27793,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "a423303aaf1e24fe78a3662112cc5c72afb0814df05cf4467f095f1175a52b40",
-      "created_at": "2026-12-28T20:02:55.960Z"
+      "content_hash": "5a837a100674c38af6a9c922aaaf432115fd0438dd504c5056c6f2fbd036fa96",
+      "created_at": "2026-12-30T19:57:48.572Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27810,8 +27811,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "e505055006399573bd49a78a765eb45f9cbebc9f724436c5636b3325142debdd",
-      "created_at": "2026-12-28T20:03:16.943Z"
+      "content_hash": "c6621f4392e06de5899d75cf0f02166209fcc8e1c98858e0d86e0a2a544baf88",
+      "created_at": "2026-12-30T19:58:37.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -28203,8 +28204,8 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-research-knowledge-inte.md",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "content_hash": "7065c4435a076b94640f3dd6eac88aa2e3c6b6b2037b02dea50545d2f1687b97",
-      "created_at": "2026-12-22T15:25:52.516Z"
+      "content_hash": "42c5b7a946a5c9807094773580842375b4cbb86291f02cf82040f50f4ab87b1d",
+      "created_at": "2026-12-30T19:57:45.462Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants",
@@ -92412,6 +92413,48 @@
       "repository": "wiltodelta-remove-ai-watermarks-learnings",
       "content_hash": "3acbb43e8c270d5bc7e3bf247291ec54d970347ea7d73fc426e723587afd08fe",
       "created_at": "2026-12-30T19:05:22.194Z"
+    },
+    "DOM-F-5F4A0BB3": {
+      "record_id": "DOM-F-5F4A0BB3",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "`false`: Disable styling analytics in audit",
+      "content": "Disable styling analytics in `audit`",
+      "content_hash": "7a108c4528379f35f1a98d95dc63e8db37d17083bdb00ea3117c21975e9d243a",
+      "summary": "Disable styling analytics in `audit` -> Disable styling analytics in `audit`",
+      "provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--no-css`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fallow-rs-fallow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T19:58:35.520Z"
     }
   }
 }

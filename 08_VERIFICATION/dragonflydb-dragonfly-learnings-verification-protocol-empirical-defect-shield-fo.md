@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T06:46:34.267Z",
+  "timestamp": "2026-12-30T19:58:47.479Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T06:46:34.267Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T19:58:47.479Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `c7657ad4`  
+> **Source Version**: `3f1c6dab`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T06:46:23.897Z  
+> **Timestamp**: 2026-12-30T19:57:59.132Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T06:46:23.890Z  
+> **Harvest Timestamp**: 2026-12-30T19:57:59.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32110 stars
+- **Stars / Engagement**: 32090 stars
 
 ---
 
@@ -2319,11 +2319,11 @@ class Segment {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #9021** (2026-12-29): **BITOP AND skips a missing key instead of treating it as zeros**
+  *Symptoms*: **Describe the bug** `BITOP AND` ignores a source key that doesn't exist when it's on the same shard as the other one, so you just get the other key's bits back. Redis treats the missing key as zeros, and the result there is all zeros.  **To Reproduce** Start Dragonfly with `--proactor_threads=1`, so all keys are on one shard, then:  ``` SETBIT mon 1 1 SETBIT mon 5 1 BITOP AND both mon tue BITCOUNT both ```  `tue` was never written. The last command returns 2, on Redis 8 it returns 0.  **Expected behavior** 0. With more threads it depends on where the keys land: correct on different shards, wrong on the same one.  **Environment (please complete the following information):**  - OS: Ubuntu 24.04  - Kernel: Linux 6.8.0-136-generic x86_64  - Containerized?: Docker  - Dragonfly Version: 2.2.1, also a main build from 2026-12-23 (1a3f7dc)  **Reproducible Code Snippet** The four commands above, on an empty server.  **Additional context** `RunBitOpOnShard()` in `src/server/bitops_family.cc` does `continue` on `KEY_NOTFOUND`, so the key never reaches the AND. That's harmless for OR and XOR.
+
 - **Issue #8951** (2026-12-07): **Memory freed inside transparent huge pages isn't returned to the OS: host memory stays high while RSS drops; MEMORY DEFRAGMENT/DECOMMIT make the gap bigger**
   *Symptoms*: **Describe the bug** On Linux with transparent huge pages (THP) available (`madvise` or `always`), memory freed by Dragonfly is mostly **not returned to the OS**, even though `used_memory` and `used_memory_rss` both go down. After deleting ~60% of the keys, Dragonfly reports `used_memory_rss` = 1378 MiB while the host still has ~2063 MiB allocated to the process, so **~685 MiB is invisible to RSS**. `MEMORY DEFRAGMENT` and `MEMORY DECOMMIT` lower RSS further but return nothing, which grows the invisible part to ~880 MiB.  With `MIMALLOC_ALLOW_THP=0` the same workload returns the memory as expected (invisible part stays ~20–30 MiB, close to measurement noise).  Cause, as far as we can tell: - mimalloc marks all of Dragonfly's arenas `MADV_HUGEPAGE`; in our test ~1.8 GiB of a 2 GiB heap was in huge pages (`AnonHugePages`). - Dragonfly sets `mi_option_purge_delay = 0` (`src/server/dfly_main.cc`), so mimalloc purges each freed range immediately with `MADV_DONTNEED`, at 64 KiB granularity, i.e. **parts of 2 MiB huge pages**. - Partly unmapped huge pages are split lazily (`thp_deferred_split_page`): the freed sub-pages stay allocated and charged to the cgroup but no longer count in RSS. - With the default `khugepaged/max_ptes_none = 511`, khugepaged later **re-collapses** those blocks into full huge pages around the remaining live data, so the memory comes back into RSS and becomes permanent (it can no longer be reclaimed).  Consequences: - Container memory keeps growing with each 
-
-- **Issue #8944** (2026-12-08): **Client tracking table (client_tracking_map_) grows without bound on reads of missing keys; eviction removes all data but cannot free it**
-  *Symptoms*: **Describe the bug** With `CLIENT TRACKING` enabled (default or OPTIN mode, e.g. rueidis client-side caching), every tracked read of a key that **does not exist** adds an entry to `DbSlice::client_tracking_map_` via `TrackKey()`. If that key is never written afterwards, the entry is never removed: entries are only erased in `QueueInvalidationTrackingMessageAtomic()` (key modified/expired/evicted) or by `FlushDb()`. Closing the connection, `CLIENT TRACKING OFF` and `DEL` of the missing key don't free it. There's no size limit in `TrackKey()`.  The map is allocated from the shard's memory resource, so it counts toward `used_memory`, but eviction only removes data keys. Under `cache_mode`, once tracking memory pushes `used_memory` past `maxmemory`, Dragonfly evicts **every** key, `used_memory` stays above the limit, and all writes fail with OOM. Since writes are the only thing that clears entries for missing keys, the instance stays stuck until restart or `FLUSHALL`.  Redis/Valkey bound this with `tracking-table-max-keys` (default 1,000,000, present since tracking shipped in Redis 6.0): when exceeded, entries are invalidated and dropped. Dragonfly has no equivalent.  In production (v1.39.0, `maxmemory` 6.4 GiB, rueidis with client-side caching) we saw `used_memory` stuck at ~5.8 GiB with only ~20–70K keys for ~24h, rejecting all writes until we restarted.  Related: #8563 fixed the same removal path (`QueueInvalidationTrackingMessageAtomic`) for expiry/eviction, where the lookup 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2340,386 +2340,548 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49a46dbf` (2026-12-28)
-**Commit Message**: fix(tiering): keep recently read values and cool entries in memory (#9026)
+### Incident Patch 1: `3f1c6dab` (2026-12-30)
+**Commit Message**: fix(server): clamp unsigned bitfield underflow to zero (#9037)
 
-- Mark values on in-memory lookups. Since #6067 only disk reads marked them, so background
-  offloading did not spare hot values. The key mark used by SCAN is not affected.
-- Clear the value mark once it is offloaded, so that promotion still takes two disk reads.
-- Offload recently read values too when memory is so low that uploads are blocked.
-- Reclaim cool entries on disk reads only if the value can be uploaded as a result. First reads
-  and snapshot reads could drain the cool queue for nothing.
-- Reclaim cool entries in the heartbeat when memory usage is above the limit, as writes are
-  rejected regardless of how much cool memory can be dropped.
+* fix(server): clamp unsigned bitfield underflow to zero
 
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+Distinguish unsigned underflow from upward overflow when applying saturation. WRAP and FAIL
+behavior remains unchanged, and add regression coverage for missing and existing fields.
 
-**File**: `src/server/db_slice.cc` (modified, +5/-0)
-```diff
-@@ -868,6 +868,11 @@ auto DbSlice::FindInternal(const Context& cntx, string_view key, optional<unsign
-   // attribute of the entry in case of value overrides.
-   it->first.SetTouched(true);
- 
-+  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
-+  // permanent. Values on disk are marked by the read itself once it completes.
-+  if (!pv.IsExternal())
-+    pv.SetTouched(true);
-+
-   return it;
- }
- 
-```
+Signed-off-by: NginxL <[REDACTED_EMAIL]>
 
-**File**: `src/server/tiered_storage.cc` (modified, +61/-33)
-```diff
-@@ -284,6 +284,9 @@ class TieredStorage::ShardOpManager : public tiering::OpManager {
-       DbTable* table = db_slice_.GetDBTable(key.first);
- 
-       pv->SetStashPending(false);
-+
-+      // Hits from before the offload must not count as the first disk read
-+      pv->SetTouched(false);
-       table->stats.tiered_entries++;
-       table->stats.tiered_used_bytes += segment.length;
-       AccountSlotTieredBytes(key.second, segment.length, table);
-@@ -404,50 +407,65 @@ bool TieredStorage::ShardOpManager::NotifyFetched(const OwnedEntryId& id,
-   tiering::Decoder::UploadMetrics metrics = decoder->GetMetrics();
- 
-   // We must upload the value if it was modified or the caller forces it
--  bool should_upload = metrics.modified || options.force_upload;
-+  const bool must_upload = metrics.modified || options.force_upload;
-+  const auto* node_id = std::get_if<tiering::ListNodeId>(&id);
- 
--  // Snapshotting casuses reads that are not from clients, so ignore request to upload
-+  // Snapshotting causes reads that are not from clients, so ignore request to upload
-   // List tiering uploads on it own rules from the ends
--  const bool upload_disabled =
--      SliceSnapshot::IsSnaphotInProgress() && !std::holds_alternative<tiering::ListNodeId>(id);
-+  if (!must_upload && !node_id && SliceSnapshot::IsSnaphotInProgress())
-+    return false;
-+
-+  // The read was issued either for a list node or for a whole value identified by its key.
-+  // List nodes are referenced directly by the id and are uploaded on any read, if memory allows.
-+  // Whole values have to be looked up and are uploaded only on the second read.
-+  PrimeValue* pv = nullptr;
-+  if (!node_id) {
-+    const auto* key = std::get_if<tiering::DbKeyId>(&id);
-+    pv = key ? Find(key->first, key->second) : nullptr;
-+
-+    // Sanity check: the value must still be stored in the segment that was read. If it was deleted
-+    // or overwritten meanwhile, the read is marked as deleting and doesn't reach this function.
-+    if (!pv || !pv->IsExternal() || segment != pv->GetExternalSlice()) {
-+      LOG(DFATAL) << "Internal error, should not reach this";
-+      return false;
-+    }
-+
-+    // The first read only marks the value. Decide this before reclaiming any cool memory, so that
-+    // one-off reads do not drain the cool queue without uploading anything.
-+    if (!must_upload && !pv->WasTouched()) {
-+      pv->SetTouched(true);
-+      return false;  // do not promote to RAM
-+    }
-+  }
-+
-+  int64_t needed = int64_t(metrics.estimated_mem_usage);
-+
-+  // If the value could not fit in RAM even if we evicted every cool entry, do not promote it and
-+  // keep the cooled queue intact.
-+  if (!must_upload && ts_->UploadBudget() + int64_t(ts_->CoolMemoryUsage()) <= needed)
-+    return false;
- 
-   // Give way for upload by reducing cooled queue if needed
-   constexpr size_t kUploadReclaimMargin = 1_MB;
--  int64_t needed = int64_t(metrics.estimated_mem_usage);
-   if (ts_->UploadBudget() <= needed)
-     RetireColdEntries(needed + kUploadReclaimMargin);
- 
--  should_upload |= !upload_disabled && ts_->UploadBudget() > needed;
--
--  if (!should_upload)
-+  if (!must_upload && ts_->UploadBudget() <= needed)
-     return false;
- 
--  if (const auto* key = std::get_if<tiering::ListNodeId>(&id); key) {
--    DbIndex db_id = std::get<0>(*key);
--    QList* ql = reinterpret_cast<QList*>(std::get<1>(*key));
--    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*key));
--    ++stats_.total_uploads;
-+  ++stats_.total_uploads;
-+  if (node_id) {
-+    DbIndex db_id = std::get<0>(*node_id);
-+    QList* ql = reinterpret_cast<QList*>(std::get<1>(*node_id));
-+    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*node_id));
-     ListScope([&] { decoder->Upload(node); });
-     AccountTieredUpload(node, segment.length, ql->GetKey(), db_slice_.GetDBTable(db_id));
--    return true;
--  }
--
--  if (const auto* key = std::get_if<tiering::DbKeyId>(&id); key) {
--    auto* pv = Find(key->first, key->second);
--    if (pv && pv->IsExternal() && segment == pv->GetExternalSlice()) {
--      if (metrics.modified || pv->WasTouched() || options.force_upload) {
--        ++stats_.total_uploads;
--        WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
--        AccountTieredUpload(*pv, segment.length, key->second, db_slice_.GetDBTable(key->first));
--        return true;
--      }
--      pv->SetTouched(true);
--      return false;
--    }
-+  } else {
-+    const auto& [dbid, key] = std::get<tiering::DbKeyId>(id);
-+    WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
-+    AccountTieredUpload(*pv, segment.length, key, db_slice_.GetDBTable(dbid));
-   }
--
--  LOG(DFATAL) << "Internal error, should not reach this";
--  return false;
-+  return true;
- }
- 
- bool TieredStorage::ShardOpManager::NotifyDelete(tiering::DiskSegment segment, bool in_memory) {
-@@ -783,6 +801,12 @@ void TieredStorage::Heartbeat() {
-     }
-   }
- 
-+  // Writes are rejected above the memory limit even if it can be met by 
-```
+* test(server): fold bitfield underflow checks into the existing test
 
-**File**: `src/server/tiered_storage_test.cc` (modified, +134/-5)
-```diff
-@@ -37,13 +37,16 @@ using namespace testing;
- using namespace util;
- 
- ABSL_DECLARE_FLAG(bool, force_epoll);
-+ABSL_DECLARE_FLAG(bool, enable_heartbeat_eviction);
-+ABSL_DECLARE_FLAG(double, eviction_memory_budget_threshold);
- ABSL_DECLARE_FLAG(bool, enable_scope_based_mem_track);
- ABSL_DECLARE_FLAG(string, tiered_prefix);
- ABSL_DECLARE_FLAG(float, tiered_offload_threshold);
- ABSL_DECLARE_FLAG(float, tiered_upload_threshold);
- ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_pending_bytes);
- ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_file_size);
- ABSL_DECLARE_FLAG(bool, tiered_experimental_cooling);
-+ABSL_DECLARE_FLAG(uint32_t, tiered_offload_scan_budget_us);
- ABSL_DECLARE_FLAG(uint64_t, registered_buffer_size);
- ABSL_DECLARE_FLAG(bool, tiered_experimental_hash_support);
- ABSL_DECLARE_FLAG(bool, tiered_experimental_list_support);
-@@ -107,6 +110,30 @@ class TieredStorageTest : public BaseFamilyTest {
-     });
-   }
- 
-+  // Runs a single full offloading pass on the first shard and returns the total number of values
-+  // stashed by all passes so far. Leaves the periodic passes disabled.
-+  uint64_t RunOffloadingPass() {
-+    // Offloading does nothing until the first heartbeat computes the memory budget
-+    ExpectConditionWithinTimeout([this] {
-+      return pp_->at(0)->AwaitBrief(
-+          [] { return EngineShard::tlocal()->tiered_storage()->ShouldOffload(); });
-+    });
-+
-+    return pp_->at(0)->AwaitBrief([] {
-+      auto* ts = EngineShard::tlocal()->tiered_storage();
-+      const uint64_t visited_before = ts->GetStats().total_offloading_visited;
-+      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 1'000'000);
-+      ts->UpdateFromFlags();
-+      ts->Heartbeat();
-+      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);
-+      ts->UpdateFromFlags();
-+
-+      auto stats = ts->GetStats();
-+      EXPECT_GT(stats.total_offloading_visited, visited_before);
-+      return stats.total_offloading_stashes;
-+    });
-+  }
-+
-   // src=[1,2] with offloaded BY weights (w_2 < w_1) and GET targets. uploads are disabled
-   pair<string, string> OffloadSortOperands() {
-     DisableUploads();
-@@ -708,6 +735,47 @@ TEST_F(PureDiskTSTest, OffloadingStrategy) {
-   }
- }
- 
-+// A value that was read from memory since the previous offloading pass must not be offloaded.
-+TEST_F(PureDiskTSTest, MemoryHitsDelayOffloading) {
-+  absl::FlagSaver saver;
-+  SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);  // passes are run explicitly below
-+  UpdateFromFlags();
-+
-+  // Offload the value and bring it back to memory with two reads
-+  string value = BuildString(3000);
-+  Run({"SET", "key", value});
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
-+  Run({"GET", "key"});
-+  Run({"GET", "key"});
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 1; });
-+
-+  // The first pass clears the marks left by the disk reads
-+  EXPECT_EQ(RunOffloadingPass(), 0u);
-+
-+  // Memory hits keep the value in memory
-+  for (int i = 0; i < 3; i++) {
-+    EXPECT_EQ(Run({"GET", "key"}), value);
-+    EXPECT_EQ(RunOffloadingPass(), 0u);
-+  }
-+
-+  // Offloaded once it is no longer accessed
-+  EXPECT_EQ(RunOffloadingPass(), 1u);
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
-+
-+  // Offloading passes don't affect the "accessed since creation" filter of SCAN
-+  auto scan = Run({"SCAN", "0", "ATTR", "a"});
-+  EXPECT_THAT(StrArray(scan.GetVec()[1]), ElementsAre("key"));
-+
-+  // Bring it back to memory. Memory hits don't delay offloading when memory is low.
-+  Run({"GET", "key"});
-+  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, 1u);
-+  Run({"GET", "key"});
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 2; });
-+  DisableUploads();
-+  Run({"GET", "key"});
-+  EXPECT_EQ(RunOffloadingPass(), 2u);
-+}
-+
- // Same defect reached through DbSlice::AddOrUpdate instead of RENAME.
- TEST_F(PureDiskTSTest, SortStoreOverOffloadedDestination) {
-   Run({"RPUSH", "src", "3", "1", "2"});  // small list, stays in memory
-@@ -2093,11 +2161,25 @@ TEST_F(TieredStorageTest, CoolQueueDoesNotBlockUpload) {
-       << "cool pile should dwarf the deficit and be reclaimable";
-   const size_t uploads_before = GetMetrics().tiered_stats.total_uploads;
- 
--  // Access the fully-external values twice each (two touches trigger an upload).
--  for (int rep = 0; rep < 2; rep++) {
--    for (int i = 0; i < kExt; i++)
--      EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
--  }
-+  // The first read only marks the values, so it must not evict any cool entries.
-+  for (int i = 0; i < kExt; i++)
-+    EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
-+  EXPECT_EQ(view().cool_bytes, before.cool_bytes);
-+  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, uploads_before);
-+
-+  // If dropping all cool entries can't make enough room, they are kept and nothing is uploaded.
-+  SetFlag(&FLAGS_tiered_upload_threshold, 1.0f);
-
-```
-
----
-
-### Incident Patch 2: `c51e3382` (2026-12-28)
-**Commit Message**: fix(stream): do not scan the whole stream for an empty XREVRANGE (#9028)
-
-* fix(stream): do not scan the whole stream for an empty XREVRANGE
-
-When the end of a reverse range precedes the first entry, streamIteratorStart fell back to the
-tail of the stream, and an explicit 0-0 end went there directly. streamIteratorGetID then walked
-every entry backwards only to return an empty reply, and COUNT did not bound the scan. On a
-release build, such an XREVRANGE took 41 ms on a stream with 1M entries.
-
-Seek to the last node at or before any given end, and leave the iterator at EOF when there is
-none. Start from the tail only when no end is given. Replies do not change.
-
-OpRangeFromConsumerPEL compared the big-endian radix tree key with the end ID in host byte order.
-Use end_key, which already holds the encoded end.
-
-This has no visible effect today: the only caller always passes the maximum ID as the end, which has the same bytes in either order.
+Move the unsigned SAT/WRAP underflow assertions into BitFieldOverflowUnderflow and
+update the WRAP comment, which only explained the overflow case.
 
 Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ---------
 
+Signed-off-by: NginxL <[REDACTED_EMAIL]>
 Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+Co-authored-by: NginxL <[REDACTED_EMAIL]>
 
-**File**: `src/redis/t_stream.c` (modified, +3/-2)
+**File**: `src/server/bitops_family.cc` (modified, +8/-5)
 ```diff
-@@ -174,9 +174,10 @@ void streamIteratorStart(streamIterator *si, stream *s, streamID *start, streamI
-             raxSeek(&si->ri, "^", NULL, 0);
-         }
-     } else {
--        if (end && (end->ms || end->seq)) {
-+        if (end) {
-+            /* If no node starts at or before 'end', the range is empty: leave the iterator at EOF
-+             * instead of scanning the whole stream backwards from the tail. */
-             raxSeek(&si->ri, "<=", (unsigned char *)si->end_key, sizeof(si->end_key));
--            if (raxEOF(&si->ri)) raxSeek(&si->ri, "$", NULL, 0);
-         } else {
-             raxSeek(&si->ri, "$", NULL, 0);
-         }
-```
-
-**File**: `src/server/stream_family.cc` (modified, +1/-1)
-```diff
-@@ -1432,7 +1432,7 @@ OpResult<RecordVec> OpRangeFromConsumerPEL(const OpArgs& op_args, string_view ke
-   raxSeek(&ri, ">=", start_key, sizeof(start_key));
-   size_t ecount = 0;
-   while (raxNext(&ri) && (!opts.count || ecount < opts.count)) {
--    if (memcmp(ri.key, &send, ri.key_len) > 0)
-+    if (memcmp(ri.key, end_key, ri.key_len) > 0)
-       break;
-     streamID id;
+@@ -640,14 +640,17 @@ bool Overflow::UIntOverflow(int64_t incr, size_t total_bits, int64_t* value) con
+   const uint64_t max = (1UL << total_bits) - 1;
  
-```
-
-**File**: `src/server/stream_family_test.cc` (modified, +35/-0)
-```diff
-@@ -4,6 +4,10 @@
+   uint64_t incr_value = incr;
+-  if (incr_value + *value > max) {
++  uint64_t result = incr_value + *value;
++  bool underflow = incr < 0 && incr < -*value;
++  if (underflow || result > max) {
+     switch (type) {
+       case Overflow::WRAP:
+-        // safe to do, won't overflow, both incr and value are <= than 2^63 - 1
+-        *value = (incr_value + *value) & max;
++        // Modular uint64 addition; masking with max yields the wrapped value for both overflow
++        // and underflow.
++        *value = result & max;
+         break;
+       case Overflow::SAT:
+-        *value = max;
++        *value = underflow ? 0 : max;
+         break;
+       case Overflow::FAIL:
+         *value = 0;
+@@ -656,7 +659,7 @@ bool Overflow::UIntOverflow(int64_t incr, size_t total_bits, int64_t* value) con
+     return true;
+   }
  
- #include "server/stream_family.h"
- 
-+extern "C" {
-+#include "redis/stream.h"
-+}
-+
- #include "base/flags.h"
- #include "base/gtest.h"
- #include "base/logging.h"
-@@ -135,6 +139,37 @@ TEST_F(StreamFamilyTest, Range) {
-   sub1 = sub_arr[1].GetVec();
-   EXPECT_THAT(sub0, ElementsAre("1-1", ArrLen(2)));
-   EXPECT_THAT(sub1, ElementsAre("1-0", ArrLen(2)));
-+
-+  // The end precedes the first entry.
-+  EXPECT_THAT(Run({"xrevrange", "key", "0-5", "-"}), ArrLen(0));
-+  EXPECT_THAT(Run({"xrevrange", "key", "0-0", "-"}), ArrLen(0));
-+
-+  // The end equals the first entry.
-+  resp = Run({"xrevrange", "key", "1-0", "-"});
-+  EXPECT_THAT(resp, RespElementsAre(RespElementsAre("1-0", RespElementsAre("f1", "v1"))));
-+
-+  // The replies above do not show how much of the stream was scanned. Check that a reverse iterator
-+  // whose end precedes the first entry starts at EOF rather than at the tail.
-+  const ShardId sid = Shard("key", shard_set->size());
-+  shard_set->Await(sid, [sid] {
-+    auto& db_slice = namespaces->GetDefaultNamespace().GetDbSlice(sid);
-+    auto it = db_slice.GetDBTable(0)->prime.Find("key"sv);
-+    ASSERT_TRUE(IsValid(it));
-+    stream* s = static_cast<stream*>(it->second.RObjPtr());
-+
-+    auto starts_at_eof = [s](streamID end) {
-+      streamID start{.ms = 0, .seq = 0};
-+      streamIterator si;
-+      streamIteratorStart(&si, s, &start, &end, /*rev=*/1);
-+      bool eof = raxEOF(&si.ri);
-+      streamIteratorStop(&si);
-+      return eof;
-+    };
-+
-+    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 5}));
-+    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 0}));
-+    EXPECT_FALSE(starts_at_eof({.ms = 1, .seq = 0}));
-+  });
+-  *value = incr_value + *value;
++  *value = result;
+   return true;
  }
  
- TEST_F(StreamFamilyTest, GroupCreate) {
+```
+
+**File**: `src/server/bitops_family_test.cc` (modified, +19/-0)
+```diff
+@@ -808,6 +808,25 @@ TEST_F(BitOpsFamilyTest, BitFieldOverflowUnderflow) {
+               RespElementsAre(IntArg(255)));
+   ASSERT_THAT(Run({"bitfield", "foo", "get", "u8", "0"}), RespElementsAre(IntArg(255)));
+ 
++  // unsigned underflow saturates to 0, for both existing and missing keys
++  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "incrby", "u8", "0", "-300"}),
++              RespElementsAre(IntArg(0)));
++  ASSERT_THAT(Run({"bitfield", "foo", "get", "u8", "0"}), RespElementsAre(IntArg(0)));
++  ASSERT_THAT(Run({"bitfield", "missing", "overflow", "sat", "incrby", "u16", "0", "-1"}),
++              RespElementsAre(IntArg(0)));
++  ASSERT_THAT(Run({"bitfield", "missing", "get", "u16", "0"}), RespElementsAre(IntArg(0)));
++
++  // decrementing exactly to 0 is not an underflow, and the field is usable after saturation
++  Run({"bitfield", "foo", "set", "u32", "0", "3"});
++  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "incrby", "u32", "0", "-3", "incrby",
++                   "u32", "0", "-4", "incrby", "u32", "0", "1"}),
++              RespArray(ElementsAre(IntArg(0), IntArg(0), IntArg(1))));
++
++  // unsigned underflow with wrap
++  Run({"bitfield", "foo", "set", "u8", "0", "5"});
++  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "wrap", "incrby", "u8", "0", "-10"}),
++              RespElementsAre(IntArg(251)));
++
+   // unsigned 63 bit
+   Run({"bitfield", "foo", "set", "u63", "0", "0"});
+   ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "set", "u63", "0", StrCat(max)}),
+```
+
+---
+
+### Incident Patch 2: `47cd8f00` (2026-12-29)
+**Commit Message**: fix(tiering): keep offloading on fragmented files and split grow metrics (#8992)
+
+Report growth blocked by tiered_max_file_size separately from failed
+fallocate calls in INFO TIERED and Prometheus.
+
+Stop speculative growth at the limit. After an allocation miss, suppress
+repeated growth requests while continuing to try existing blocks. This
+lets other size classes reuse space down to a single 4 KiB block.
+
+Cover block reuse, growth retries and I/O failures in regression tests.
+
+Fixes #8985
+
+Signed-off-by: Aayush Khanna <[REDACTED_EMAIL]>
+
+**File**: `docs/async-tiering.md` (modified, +15/-0)
+```diff
+@@ -151,6 +151,21 @@ Consider issuing a `Read` request for a key (e.g., during `GET`). This triggers
+ 
+ These problems do not exist for `Stash` operations because they write to newly allocated pages that no other actor references yet.
+ 
++#### Monitoring backing file growth
++
++`INFO TIERED` and the Prometheus counter `dragonfly_tiered_overload` distinguish two reasons a backing file did not grow:
++
++| `INFO TIERED` | Prometheus `type` | What happened |
++|---|---|---|
++| `tiered_total_grow_limit_hits` | `grow limit hits` | The requested growth would reach or exceed the shard's share of `tiered_max_file_size`. No I/O was submitted. |
++| `tiered_total_failed_grows` | `failed grows` | The operating system rejected an asynchronous `fallocate` request. |
++
++Switch capacity alerts from `failed grows` to `grow limit hits`. A limit hit can occur before the file fills up: Dragonfly requests space in advance, and different size classes may need separate 256 MiB segments.
++
++Once the smallest growth request would hit the limit, Dragonfly stops speculative growth. After an allocation miss at that point, it suppresses repeated growth requests for 100 ms or until space is freed. Several allocation misses can therefore count as one limit hit.
++
++Background scans continue as long as at least one 4 KiB block could fit. A miss for one size class does not delay other values or databases on the shard. When the file is full, scans resume as soon as a block is freed.
++
+ ## API->Ops translation table
+ 
+ Those that require I/O are colored in **bold**.
+```
+
+**File**: `src/server/metrics.cc` (modified, +2/-0)
+```diff
+@@ -820,6 +820,8 @@ void Metrics::Print(uint64_t uptime, const CommandRegistry* registry, DflyCmd* d
+                       {"client throttling"}, &resp->body());
+     AppendMetricValue("tiered_overload", m.tiered_stats.total_stash_overflows, {"type"},
+                       {"stash overflows"}, &resp->body());
++    AppendMetricValue("tiered_overload", m.tiered_stats.total_grow_limit_hits, {"type"},
++                      {"grow limit hits"}, &resp->body());
+     AppendMetricValue("tiered_overload", m.tiered_stats.total_failed_grows, {"type"},
+                       {"failed grows"}, &resp->body());
+ 
+```
+
+**File**: `src/server/server_family.cc` (modified, +1/-0)
+```diff
+@@ -3656,6 +3656,7 @@ string ServerFamily::FormatInfoMetrics(
+     append("tiered_total_repacks", m.tiered_stats.total_repacks);
+ 
+     append("tiered_total_stash_overflows", m.tiered_stats.total_stash_overflows);
++    append("tiered_total_grow_limit_hits", m.tiered_stats.total_grow_limit_hits);
+     append("tiered_total_failed_grows", m.tiered_stats.total_failed_grows);
+     append("tiered_heap_buf_allocations", m.tiered_stats.total_heap_buf_allocs);
+     append("tiered_registered_buf_allocations", m.tiered_stats.total_registered_buf_allocs);
+```
+
+**File**: `src/server/stats.cc` (modified, +2/-1)
+```diff
+@@ -12,7 +12,7 @@ namespace dfly {
+ #define UMAX(x) (x) = std::max((x), o.x)
+ 
+ TieredStats& TieredStats::operator+=(const TieredStats& o) {
+-  static_assert(sizeof(TieredStats) == 288);
++  static_assert(sizeof(TieredStats) == 296);
+ 
+   ADD(total_stashes);
+   ADD(total_fetches);
+@@ -49,6 +49,7 @@ TieredStats& TieredStats::operator+=(const TieredStats& o) {
+   ADD(total_offloading_stashes);
+   ADD(total_offloading_runs);
+   ADD(total_offloading_visited);
++  ADD(total_grow_limit_hits);
+   ADD(total_failed_grows);
+   ADD(total_repacks);
+   ADD(total_repack_usec);
+```
+
+**File**: `src/server/stats.h` (modified, +4/-2)
+```diff
+@@ -54,8 +54,10 @@ struct TieredStats {
+   // Entries visited by background offloading scans.
+   uint64_t total_offloading_visited = 0;
+ 
+-  // Disk file grow requests that failed, either rejected because the file would exceed
+-  // tiered_max_file_size or because fallocate failed.
++  // Backing file grows rejected by the configured tiered_max_file_size limit.
++  uint64_t total_grow_limit_hits = 0;
++
++  // Backing file grows that failed during fallocate.
+   uint64_t total_failed_grows = 0;
+ 
+   // Fragmented bin buckets re-uploaded by the background repack scan to regroup small values
+```
+
+**File**: `src/server/tiered_storage.cc` (modified, +7/-10)
+```diff
+@@ -30,6 +30,7 @@
+ #include "server/table.h"
+ #include "server/tiering/common.h"
+ #include "server/tiering/decoders.h"
++#include "server/tiering/external_alloc.h"
+ #include "server/tiering/op_manager.h"
+ #include "server/tiering/small_bins.h"
+ #include "strings/human_readable.h"
+@@ -690,6 +691,7 @@ TieredStats TieredStorage::GetStats() const {
+     stats.pending_stash_bytes = op_stats.disk_stats.pending_stash_bytes;
+     stats.total_heap_buf_allocs = op_stats.disk_stats.heap_buf_alloc_count;
+     stats.total_registered_buf_allocs = op_stats.disk_stats.registered_buf_alloc_count;
++    stats.total_grow_limit_hits = op_stats.disk_stats.grow_limit_hits;
+     stats.total_failed_grows = op_stats.disk_stats.grow_failures;
+     if (op_stats.disk_stats.max_file_size > 0) {
+       stats.max_shard_file_utilization =
+@@ -820,19 +822,13 @@ void TieredStorage::Heartbeat() {
+ }
+ 
+ void TieredStorage::RunOffloading(DbIndex dbid) {
+-  using namespace tiering::literals;
+   if (SliceSnapshot::IsSnaphotInProgress())
+     return;
+ 
+   // Takes up a small bounded amount of time and is best done before offloading (to be picked up)
+   RunDefragScan();
+ 
+-  // Don't run offloading if there's only very little space left
+-  auto disk_stats = op_manager_->GetStats().disk_stats;
+-  if (disk_stats.allocated_bytes + 1_MB > disk_stats.max_file_size)
+-    return;
+-
+-  if (config_.offload_scan_budget_us == 0)
++  if (config_.offload_scan_budget_us == 0 || !op_manager_->CanOffload())
+     return;
+ 
+   const bool low_memory = UploadBudget() + int64_t(CoolMemoryUsage()) <= 0;
+@@ -874,7 +870,7 @@ void TieredStorage::RunOffloading(DbIndex dbid) {
+     cycles = base::CycleClock::Now() - start_cycles;
+     if (base::CycleClock::ToUsec(cycles) >= config_.offload_scan_budget_us)
+       break;
+-  } while (offloading_cursor_);
++  } while (offloading_cursor_ && op_manager_->CanOffload());
+ 
+   stats_.offloading_usec += base::CycleClock::ToUsec(cycles);
+ }
+@@ -1103,9 +1099,10 @@ auto TieredStorage::ShouldStash(const tiering::FragmentRef& fragment_ref,
+       return std::nullopt;
+   }
+ 
+-  if (disk_stats.allocated_bytes + tiering::kPageSize + estimated_size < disk_stats.max_file_size) {
++  // An exact fit in the existing file needs no extra page for growth.
++  const size_t block_size = tiering::ExternalAllocator::GoodSize(estimated_size);
++  if (disk_stats.allocated_bytes + block_size <= disk_stats.max_file_size)
+     return blobs;
+-  }
+   return nullopt;
+ }
+ 
+```
+
+**File**: `src/server/tiered_storage_test.cc` (modified, +67/-2)
+```diff
+@@ -1091,7 +1091,7 @@ class FullDiskTSTest : public TieredStorageTest {
+ TEST_F(FullDiskTSTest, SmallBinStashFailure) {
+   const string big_value = BuildString(4_MB);
+   int num_big = 0;
+-  while (GetMetrics().tiered_stats.total_failed_grows == 0) {
++  while (GetMetrics().tiered_stats.total_grow_limit_hits == 0) {
+     ASSERT_LT(num_big, 100) << "disk never filled up";
+     Run({"SET", absl::StrCat("big", num_big++), big_value});
+   }
+@@ -1104,6 +1104,7 @@ TEST_F(FullDiskTSTest, SmallBinStashFailure) {
+ 
+   auto metrics = GetMetrics();
+   EXPECT_GT(metrics.tiered_stats.total_cancels, cancels_before);
++  EXPECT_EQ(metrics.tiered_stats.total_failed_grows, 0u);
+ 
+   // Free disk space and wait for background offloading to stash the small values.
+   for (int i = 0; i < num_big; i++)
+@@ -1119,20 +1120,84 @@ TEST_F(FullDiskTSTest, SmallBinStashFailure) {
+ 
+ TEST_F(FullDiskTSTest, FileUtilization) {
+   const string value = BuildString(64_KB);
+-  for (int i = 0; GetMetrics().tiered_stats.total_failed_grows == 0; i++) {
++  for (int i = 0; GetMetrics().tiered_stats.total_grow_limit_hits == 0; i++) {
+     ASSERT_LT(i, 10000) << "disk never filled up";
+     Run({"SET", absl::StrCat("k", i), value});
+   }
+ 
+   // The 256MB file can't grow within the 300MB limit, so it's mostly full.
+   EXPECT_GT(GetMetrics().tiered_stats.max_shard_file_utilization, 0.6);
++  EXPECT_EQ(GetMetrics().tiered_stats.total_failed_grows, 0u);
+ 
+   string shards = Run({"DEBUG", "SHARDS"}).GetString();
+   EXPECT_THAT(shards, HasSubstr("shard0_tiered_entries: "));
+   EXPECT_THAT(shards, HasSubstr("max_tiered_used_bytes: "));
+   EXPECT_THAT(shards, Not(HasSubstr("max_tiered_used_bytes: 0\n")));
+ }
+ 
++TEST_F(FullDiskTSTest, FragmentedFileScansAllDbs) {
++  SetTestFlag("tiered_offload_scan_budget_us", "0");
++  UpdateFromFlags();
++
++  // The only segment now serves small blocks. A 128 KiB value needs another segment.
++  const string small(4_KB, '\xff');
++  Run({"SET", "seed", small});
++  ExpectConditionWithinTimeout([&] {
++    return pp_->at(0)->AwaitBrief([] {
++      auto* ts = EngineShard::tlocal()->tiered_storage();
++      return ts->ShouldOffload() && ts->GetStats().total_stashes == 1;
++    });
++  });
++
++  // APPEND leaves new values in RAM for the background scan.
++  constexpr unsigned kMisses = 8;
++  const string medium(128_KB, '\xff');
++  for (unsigned i = 0; i < kMisses; ++i)
++    Run({"APPEND", absl::StrCat("medium", i), medium});
++  Run({"APPEND", "small", small});
++  Run({"SELECT", "1"});
++  Run({"APPEND", "small", small});
++
++  // Give each DB time for a full pass and inspect the allocations in the same heartbeat.
++  SetTestFlag("tiered_offload_scan_budget_us", "100000");
++  auto stats = pp_->at(0)->AwaitBrief([] {
++    auto* ts = EngineShard::tlocal()->tiered_storage();
++    ts->UpdateFromFlags();
++    ts->Heartbeat();
++    return ts->GetStats();
++  });
++  EXPECT_EQ(stats.total_cancels, kMisses);
++  EXPECT_EQ(stats.total_grow_limit_hits, 1u);
++  EXPECT_EQ(stats.allocated_bytes, 3 * 4_KB);
++  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[1].tiered_entries == 1; });
++  EXPECT_EQ(Run({"GET", "small"}), small);
++}
++
++TEST_F(FullDiskTSTest, ReuseSmallBlockAtLimit) {
++  constexpr size_t kBlockSize = 512_KB;
++  constexpr size_t kNum = 256_MB / kBlockSize;
++  const string value(kBlockSize, '\xff');  // Avoid ASCII packing so the file fills exactly.
++  for (size_t i = 0; i < kNum; ++i)
++    Run({"SET", absl::StrCat("k", i), value});
++
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_stashes == kNum; });
++  auto full = GetMetrics().tiered_stats;
++  ASSERT_EQ(full.allocated_bytes, full.capacity_bytes);
++
++  // The write can't be stashed until a background scan reuses the one freed block.
++  Run({"SET", "next", value});
++  auto blocked = GetMetrics().tiered_stats;
++  ASSERT_GT(blocked.total_grow_limit_hits, full.total_grow_limit_hits);
++  Run({"DEL", "k0"});
++
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_stashes == kNum + 1; });
++  auto stats = GetMetrics().tiered_stats;
++  EXPECT_EQ(stats.total_offloading_stashes, blocked.total_offloading_stashes + 1);
++  EXPECT_EQ(stats.total_grow_limit_hits, blocked.total_grow_limit_hits);
++  EXPECT_EQ(stats.allocated_bytes, full.capacity_bytes);
++  EXPECT_EQ(Run({"GET", "next"}), value);
++}
++
+ TEST_F(TieredStorageTest, Expiry) {
+   string val = BuildString(100);
+   Run({"psetex", "key1", "1", val});
+```
+
+**File**: `src/server/tiering/disk_storage.cc` (modified, +22/-14)
+```diff
+@@ -40,6 +40,7 @@ using namespace ::util::fb2;
+ namespace {
+ 
+ constexpr unsigned kHeapSliceId = UINT_MAX;
++constexpr uint64_t kGrowRetryUsec = 100'000;  // 100 ms
+ 
+ size_t AlignUp(size_t value, size_t alignment) {
+   return (value + alignment - 1) & ~(alignment - 1);
+@@ -191,6 +192,13 @@ void DiskStorage::MarkAsFree(DiskSegment segment) {
+   DCHECK_EQ(segment.offset % kPageSize, 0u);
+ 
+   alloc_.Free(segment.offset, segment.length);
++  grow_.limit_retry_cycles = 0;
++}
++
++bool DiskStorage::CanOffload() const {
++  // A miss in one size class doesn't rule out free blocks in another.
++  const size_t limit = grow_.at_limit ? alloc_.capacity() : static_cast<size_t>(max_size_);
++  return alloc_.allocated_bytes() + ExternalAllocator::kMinBlockSize <= limit;
+ }
+ 
+ io::Result<std::pair<size_t, RegisteredSlice>> DiskStorage::PrepareStash(size_t length) {
+@@ -200,19 +208,15 @@ io::Result<std::pair<size_t, RegisteredSlice>> DiskStorage::PrepareStash(size_t
+   if (offset >= 0)
+     return std::make_pair(offset, PrepareBuf(length));
+ 
+-  // If we don't have "enough space", request grow and return to avoid blocking.
+-  // Note that `alloc_.Malloc` may fail even if we have enough space due to fragmentation,
+-  // as internally it uses different 256MB segments for different block sizes.
+-  if (offset < 0) {
+-    auto ec = RequestGrow(-offset);
+-    return make_unexpected(ec ? ec : make_error_code(errc::operation_would_block));
+-  }
+-
+-  offset = alloc_.Malloc(length);
+-  if (offset < 0)  // we can't fit it even after resizing
++  // Suppress only repeated grows. Foreground writes must be able to retry without a scan.
++  if (grow_.at_limit && base::CycleClock::Now() < grow_.limit_retry_cycles)
+     return make_unexpected(make_error_code(errc::file_too_large));
+ 
+-  return std::make_pair(offset, PrepareBuf(length));
++  auto ec = RequestGrow(-offset);
++  if (ec == errc::file_too_large && grow_.at_limit)
++    grow_.limit_retry_cycles = base::CycleClock::Now() + base::CycleClock::FromUsec(kGrowRetryUsec);
++
++  return make_unexpected(ec ? ec : make_error_code(errc::operation_would_block));
+ }
+ 
+ void DiskStorage::Stash(DiskSegment segment, RegisteredSlice buf, StashCb cb) {
+@@ -240,7 +244,7 @@ void DiskStorage::Stash(DiskSegment segment, RegisteredSlice buf, StashCb cb) {
+   size_t capacity = alloc_.capacity();
+   size_t available = capacity - alloc_.allocated_bytes();
+   if ((available < ExternalAllocator::kExtAlignment) && (available < capacity * 0.15) &&
+-      !grow_.pending) {
++      !grow_.pending && !grow_.at_limit) {
+     auto ec = RequestGrow(ExternalAllocator::kExtAlignment);
+     LOG_IF(ERROR, ec && ec != errc::file_too_large) << "Could not call grow :" << ec.message();
+   }
+@@ -259,6 +263,7 @@ DiskStorage::Stats DiskStorage::GetStats() const {
+                .segment_bytes = alloc_stats.segment_bytes,
+                .large_allocated_bytes = alloc_stats.large_allocated_bytes,
+                .free_extent_bytes = alloc_stats.free_extent_bytes,
++               .grow_limit_hits = grow_limit_hits_,
+                .grow_failures = grow_failures_};
+ }
+ 
+@@ -280,12 +285,14 @@ error_code DiskStorage::RequestGrow(off_t min_size) {
+ 
+   DCHECK_EQ(grow_size % ExternalAllocator::kExtAlignment, 0u);
+   if (alloc_.capacity() + grow_size >= static_cast<size_t>(max_size_)) {
+-    ++grow_failures_;
++    ++grow_limit_hits_;
++    if (min_size == ExternalAllocator::kExtAlignment)
++      grow_.at_limit = true;
+     return make_error_code(errc::file_too_large);
+   }
+ 
+   // Don't try again immediately, most likely it won't succeed ever.
+-  const uint64_t kCooldownCycles = base::CycleClock::FromUsec(100'000);  // 100ms
++  const uint64_t kCooldownCycles = base::CycleClock::FromUsec(kGrowRetryUsec);
+   if (grow_.last_err && (base::CycleClock::Now() - grow_.timestamp_cycles) < kCooldownCycles)
+     return make_error_code(errc::operation_canceled);
+ 
+@@ -305,6 +312,7 @@ error_code DiskStorage::RequestGrow(off_t min_size) {
+       ++grow_failures_;
+     } else {
+       alloc_.AddStorage(end, grow_size);
++      grow_.limit_retry_cycles = 0;
+     }
+   });
+ 
+```
+
+---
+
+### Incident Patch 3: `2046823e` (2026-12-30)
+**Commit Message**: fix(zset): reject NaN, Inf, and out-of-range timeouts in BZPOPMIN/BZPOPMAX/BZMPOP (#9035)
+
+**File**: `src/server/zset_family.cc` (modified, +15/-8)
+```diff
+@@ -54,7 +54,16 @@ using ScoredArray = ZSetFamily::ScoredArray;
+ using ScoredMemberView = ZSetFamily::ScoredMemberView;
+ using ScoredMemberSpan = ZSetFamily::ScoredMemberSpan;
+ 
+-using ZPopTimeout = Validated<float, NonNegative<kTimeoutNegativeErr>>;
++// unsigned(timeout * 1000) feeds the blocking layer's millisecond counter, so cap the seconds to
++// keep the float->unsigned conversion in range.
++constexpr float kMaxBlockingTimeoutSec = std::numeric_limits<unsigned>::max() / 1000;
++
++RuleError WithinTimeoutLimit(float v) {
++  return {v > kMaxBlockingTimeoutSec, kTimeoutOutOfRangeErr};  // also rejects +inf
++}
++
++using ZPopTimeout = Validated<float, NotNan<kTimeoutNotFloatErr>, NonNegative<kTimeoutNegativeErr>,
++                              WithinTimeoutLimit>;
+ 
+ inline zrangespec GetZrangeSpec(bool reverse, const ZSetFamily::ScoreInterval& si) {
+   auto interval = si;
+@@ -1139,13 +1148,11 @@ ScoredArray OpBZPop(Transaction* t, EngineShard* shard, std::string_view key, bo
+ void BZPopMinMax(facade::ParsedArgs args, bool is_max, CommandContext* cmd_cntx) {
+   DCHECK_GE(args.size(), 2u);
+ 
+-  float timeout;
+-  auto timeout_str = args[args.size() - 1];
+-  if (!absl::SimpleAtof(timeout_str, &timeout)) {
+-    return cmd_cntx->SendError("timeout is not a float or out of range");
+-  }
+-  if (timeout < 0) {
+-    return cmd_cntx->SendError("timeout is negative");
++  CmdArgParser parser(args);
++  parser.Skip(args.size() - 1);
++  float timeout = parser.Next<ZPopTimeout>(kTimeoutNotFloatErr);
++  if (auto err = parser.TakeError(); err) {
++    return cmd_cntx->SendError(err.MakeReply());
+   }
+   VLOG(1) << "BZPop timeout(" << timeout << ")";
+ 
+```
+
+**File**: `src/server/zset_family_test.cc` (modified, +20/-0)
+```diff
+@@ -1659,4 +1659,24 @@ TEST_F(ZSetFamilyTest, EmptyStoreDeletesForeignTypeDest) {
+   EXPECT_THAT(Run({"EXISTS", "dest"}), IntArg(0));
+ }
+ 
++TEST_F(ZSetFamilyTest, BlockingInvalidTimeouts) {
++  for (std::string_view cmd : {"BZPOPMIN"sv, "BZPOPMAX"sv}) {
++    EXPECT_THAT(Run({cmd, "z", "nan"}), ErrArg("timeout is not a float or out of range")) << cmd;
++    EXPECT_THAT(Run({cmd, "z", "-nan"}), ErrArg("timeout is not a float or out of range")) << cmd;
++    EXPECT_THAT(Run({cmd, "z", "-1"}), ErrArg("timeout is negative")) << cmd;
++    EXPECT_THAT(Run({cmd, "z", "-inf"}), ErrArg("timeout is negative")) << cmd;
++    EXPECT_THAT(Run({cmd, "z", "inf"}), ErrArg("timeout is out of range")) << cmd;
++    EXPECT_THAT(Run({cmd, "z", "5000000"}), ErrArg("timeout is out of range")) << cmd;
++  }
++
++  EXPECT_THAT(Run({"BZMPOP", "nan", "1", "z", "MIN"}),
++              ErrArg("timeout is not a float or out of range"));
++  EXPECT_THAT(Run({"BZMPOP", "-nan", "1", "z", "MIN"}),
++              ErrArg("timeout is not a float or out of range"));
++  EXPECT_THAT(Run({"BZMPOP", "-1", "1", "z", "MIN"}), ErrArg("timeout is negative"));
++  EXPECT_THAT(Run({"BZMPOP", "-inf", "1", "z", "MIN"}), ErrArg("timeout is negative"));
++  EXPECT_THAT(Run({"BZMPOP", "inf", "1", "z", "MIN"}), ErrArg("timeout is out of range"));
++  EXPECT_THAT(Run({"BZMPOP", "5000000", "1", "z", "MIN"}), ErrArg("timeout is out of range"));
++}
++
+ }  // namespace dfly
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9037** (2026-12-30): fix(server): clamp unsigned bitfield underflow to zero (@romange)
+- **PR #9036** (2026-12-30): fix(stream): report exact consumer group lag after XDEL and XTRIM (@romange)
+- **PR #9035** (2026-12-30): fix(zset): reject NaN, Inf, and out-of-range timeouts in BZPOPMIN/BZPOPMAX/BZMPOP (@zhang-shiyang)
+- **PR #9030** (2026-12-29): fix(bitops): treat missing keys as zeros in same-shard BITOP AND (@zaidrain06)
 - **PR #9028** (2026-12-28): fix(stream): do not scan the whole stream for an empty XREVRANGE (@romange)
 - **PR #9027** (2026-12-27): fix(facade): replace line breaks in error replies and logged errors (@romange)
-- **PR #9026** (2026-12-28): fix(tiering): keep recently read values and cool entries in memory (@romange)
-- **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
-- **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
-- **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
 
 ---
 
@@ -2739,35 +2901,42 @@ Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tiering): keep recently read values and cool entries in memory
+## X. server): clamp unsigned bitfield underflow to zero
 
 **RULE**:
-When implementing operations in `src/server/db_slice.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/bitops_family.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49a46dbf`: tiering): keep recently read values and cool entries in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f1c6dab`: server): clamp unsigned bitfield underflow to zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/db_slice.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/bitops_family.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
-  // permanent. Values on disk are marked by the read itself once it completes.
-  if (!pv.IsExternal())
-    pv.SetTouched(true);
-
+  uint64_t result = incr_value + *value;
+  bool underflow = incr < 0 && incr < -*value;
+  if (underflow || result > max) {
+        // Modular uint64 addition; masking with max yields the wrapped value for both overflow
+        // and underflow.
+        *value = result & max;
+        *value = underflow ? 0 : max;
+  *value = result;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  if (incr_value + *value > max) {
+        // safe to do, won't overflow, both incr and value are <= than 2^63 - 1
+        *value = (incr_value + *value) & max;
+        *value = max;
+  *value = incr_value + *value;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49a46dbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f1c6dab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

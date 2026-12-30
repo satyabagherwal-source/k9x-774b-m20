@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T18:49:48.697Z",
+  "updated_at": "2026-12-30T19:58:35.585Z",
   "statistics": {
-    "total_nodes": 1314,
-    "total_edges": 453,
+    "total_nodes": 1315,
+    "total_edges": 454,
     "domain_distribution": {
       "D": 612,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 122,
       "L": 40,
       "G": 1,
-      "F": 83,
+      "F": 84,
       "B": 20,
       "E": 3,
       "I": 29,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 437,
+      "CONSTRAINED_BY_ARCHITECTURE": 438,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 6
     }
@@ -29280,6 +29280,29 @@
       ],
       "created_at": "2026-12-30T18:49:48.696Z",
       "updated_at": "2026-12-30T18:49:48.696Z"
+    },
+    "DOM-F-5F4A0BB3": {
+      "id": "DOM-F-5F4A0BB3",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`false`: Disable styling analytics in audit",
+      "summary": "Disable styling analytics in `audit` -> Disable styling analytics in `audit`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--no-css`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-30T19:58:35.584Z",
+      "updated_at": "2026-12-30T19:58:35.584Z"
     }
   },
   "edges": [
@@ -33812,6 +33835,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-8B28748F [H] with Domain G",
       "created_at": "2026-12-30T13:58:02.457Z"
+    },
+    {
+      "id": "EDGE-14B5EB79B006",
+      "sourceId": "DOM-F-5F4A0BB3",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-5F4A0BB3 [F] with Domain K",
+      "created_at": "2026-12-30T19:58:35.584Z"
     }
   ]
 }

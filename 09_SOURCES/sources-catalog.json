@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "90d2816c",
+    "sourceVersion": "d1ec8789",
     "license": "Apache-2.0",
-    "contentHash": "432e9fda3f3d2e259dfecffb1a9a51cb35727d4795ed87226df1ed3440c32d62",
-    "lastHarvestedAt": "2026-12-26T15:02:49.967Z",
+    "contentHash": "90f452ffc72cf3b3c79172b94425151e54fd23ee40a24f75c143274489baceac",
+    "lastHarvestedAt": "2026-12-30T19:57:53.030Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "e417bba6",
+    "sourceVersion": "12227e39",
     "license": "MIT",
-    "contentHash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
-    "lastHarvestedAt": "2026-12-28T20:02:55.087Z",
+    "contentHash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
+    "lastHarvestedAt": "2026-12-30T19:57:47.631Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "c7657ad4",
+    "sourceVersion": "3f1c6dab",
     "license": "NOASSERTION",
-    "contentHash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
-    "lastHarvestedAt": "2026-12-29T06:46:26.223Z",
+    "contentHash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
+    "lastHarvestedAt": "2026-12-30T19:58:01.157Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -11585,8 +11585,8 @@
     "sourceUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceVersion": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "license": "Open-Source",
-    "contentHash": "871eedcac1274ecd136fc60d3fac48a689cdedb4ebaa051cffd326d4df771172",
-    "lastHarvestedAt": "2026-12-22T15:25:52.155Z",
+    "contentHash": "147d1f9967420e4466791549700fd03f05b6211eff6ab2177d61de524d8c0d8b",
+    "lastHarvestedAt": "2026-12-30T19:57:45.035Z",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism"
   },
   "hf-liquidai-lfm3-1.7b-gguf": {

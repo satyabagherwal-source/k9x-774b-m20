@@ -4,23 +4,23 @@
 {
   "source_repository": "fallow-rs/fallow",
   "source_url": "https://github.com/fallow-rs/fallow",
-  "source_version": "e417bba6",
+  "source_version": "12227e39",
   "license": "MIT",
-  "timestamp": "2026-12-28T20:02:55.576Z",
+  "timestamp": "2026-12-30T19:57:48.166Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fallow-rs-fallow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `e417bba6`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T20:02:55.576Z`  
+> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `12227e39`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T19:57:48.166Z`  
 > **Learning ID**: `learn-github-fallow-rs-fallow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:02:53.926Z  
+> **Harvest Timestamp**: 2026-12-30T19:57:46.665Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5606 stars
+- **Stars / Engagement**: 5613 stars
 
 ---
 
@@ -2008,11 +2008,11 @@ struct CodexTargets {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7861** (2026-12-28): **test(mcp): read the feedback body in the GitHub CLI stub**
-  *Symptoms*: [CI on main](https://github.com/fallow-rs/fallow/actions/runs/52342785732/job/161890469765) failed in `feedback_confirmation::feedback_submit_asks_the_person`. The client received a manual report with `Broken pipe (os error 32)` after it accepted the form.  ## Cause  `install_stub_gh` records the arguments and prints a URL. It can exit before the caller writes the issue body to stdin. The real command reads stdin for `--body-file -`.  ## Reproduction  Run `cargo test -p fallow-mcp --test integration feedback_confirmation::feedback_submit_asks_the_person -- --exact` repeatedly. The failure depends on process timing.  A local probe used the same Rust writer and a body larger than the pipe buffer. The stub that exited early caused the same broken pipe. The stub that read stdin reached the expected result.  ## Expected result  Make the stub consume stdin before it prints the URL. Keep the checks for confirmation, the issue URL and the invocation count. 
+- **Issue #8015** (2026-12-30): **Coverage extension: a slow exit after a complete response can fail the analysis**
+  *Symptoms*: `streamed_exchange` in `crates/engine/src/programmatic/extensions.rs` reads the complete response of the coverage extension and then stops the process. When the stop is forced or the exit status is not zero, it returns `Coverage extension did not exit cleanly` instead of the response. The process gets `CANCEL_GRACE` (250 ms, `crates/process/src/extension/client.rs`) to exit.  ## Observed  One run of `cargo test -p fallow-mcp` on a Linux machine with a very high CPU load failed in `signed_extensions::runtime_views_use_the_signed_provider`:  ```text audit: {"error":true,"message":"Coverage extension did not exit cleanly","exit_code":2,"code":"FALLOW_EXTENSION", ...} ```  The test expected the refusal that the extension puts in its response. The `analyze` call in the same run got that refusal.  The same test binary then passed 8 of 8 runs without added load, and 6 of 6 runs on two cores with 24 busy loops.  ## Probable cause  The error text does not show if the stop was forced or if the exit status was not zero. The probable cause is that the extension did not exit in 250 ms on the loaded machine. To confirm it, use an extension that sends a complete response and then waits longer than 250 ms before it exits.  If this is the cause, the same load makes a runtime coverage analysis of a user fail after the result is complete.  ## Expected  - A slow exit after a complete response does not discard the response. - The error message shows if the stop was forced, or shows the exit statu
 
-- **Issue #7860** (2026-12-28): **test(mcp): wait for the timeout worker to release its slot before the next case**
-  *Symptoms*: The [CI test shard](https://github.com/fallow-rs/fallow/actions/runs/52337206401/job/161871326123) failed in `a_timeout_says_whether_the_file_writes_started` with `the worker reports: RecvError`. Repeated local runs of the same test reproduced the failure.  ## Reproduction  Run this test repeatedly.  ```sh cargo test -p fallow-mcp --lib tools::api_runtime::tests::a_timeout_says_whether_the_file_writes_started -- --exact ```  ## Cause  Both cases share one `AbandonedApiCalls` counter. The first worker can send its observation before it drops `ApiCallCompletion`. The next call can then see a full queue and return before it starts a worker. The receiver has no sender and panics.  ## Expected result  Each case must exercise its own write gate. Wait for the counter to drain between cases and assert that it drained. Keep the assertions for both timeout messages and the write gate. 
+- **Issue #8012** (2026-12-30): **npm lockfiles for benchmarks and publishers resolve a vulnerable minimatch**
+  *Symptoms*: Three npm lockfiles resolve `minimatch` to 11.0.10. The advisory https://github.com/advisories/GHSA-p9q2-3w37-w9wr (moderate) affects `minimatch >=11.0.0 <11.0.25`. `npm audit --omit=dev --package-lock-only` fails in each of these folders:  - `benchmarks` - `.github/publishers/marketplace` - `.github/publishers/open-vsx`  The weekly `npm Audit` workflow checks `benchmarks`, so its next scheduled run fails. No workflow audits the two publisher folders, but the release installs from their lockfiles.  Cause: each `package.json` has an exact override, `"minimatch@10": "11.0.10"`. Dependabot cannot change a version that an exact override holds.  ## Expected  The overrides and the lockfiles of the three folders resolve `minimatch` to 11.0.25 or later, and `npm audit --omit=dev --package-lock-only` finds no `minimatch` advisory.  The VS Code extension has the same advisory in its own lockfile. #8009 tracks that part. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2029,1470 +2029,844 @@ struct CodexTargets {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99bf226f` (2026-12-28)
-**Commit Message**: fix(low-signal-test): leave out tests that are not weak (#7831)
+### Incident Patch 1: `c9e5619c` (2026-12-29)
+**Commit Message**: fix(engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch (#7996)
 
-* fix(low-signal-test): leave out tests that are not weak
+Harden git_command and engine git callers so untrusted repository configuration cannot execute programs or overwrite user files:
 
-Independent reviews of the findings on public projects named five causes
-of noise:
+- Set GIT_NO_LAZY_FETCH=1, GIT_ALLOW_PROTOCOL=none, --no-pager, log.showSignature=false, and diff.submodule=short in git_command_base, while preserving caller GIT_CONFIG_COUNT and GIT_CONFIG_PARAMETERS.
+- Probe effective config once per canonicalized gitdir via git config -z --list --show-scope --show-origin --name-only and override filter.*.{clean,process,smudge,required} and hook.*.command keys (including empty driver names and '=' in names) through GIT_CONFIG_COUNT/KEY_N/VALUE_N, failing closed when caps are exceeded.
+- Pass --no-ext-diff, --no-textconv, --submodule=short, and --ignore-submodules=dirty on diff, log, show, and status callers so submodule filters and diff drivers cannot run.
+- Gate explicit partial-clone blob prefetch (git_command_for_fetch) with --no-auto-maintenance, pinned standard protocols, and a strict allowlist of repository-local config keys, and reuse it in changed_files, repo_refs, audit base_files, and baseline_growth so legitimate b
 
-- a Chai `should` assertion inside `expect()` counted as an `expect()`
-  without a matcher;
-- a bare Playwright `test.skip()` or `test.fixme()` skips its suite or
-  file, but the rule still reported the tests in it;
-- a type test for a compiler declares its own `test` function and calls
-  it without a title;
-- an empty test that is the only content of an `if` or `else` branch
-  stands in for a suite that the condition leaves out;
-- an `expect().resolves` or `expect().rejects` assertion without `await`
-  cannot fail unseen in Vitest. Vitest 4 awaits it at the end of the test,
-  and Vitest 5 fails the test.
-
-The rule no longer reports these tests. `CACHE_VERSION` moves to 4071,
-because the stored facts change.
-
-Refs #7814
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(low-signal-test): narrow the exceptions for tests that are not weak
-
-Some exceptions also left out weak tests:
-
-- An unawaited Vitest assertion in a nested callback can run after the
-  end of the test, s
-
-**File**: `changelog.d/fix-low-signal-test-noise.md` (added, +15/-0)
+**File**: `changelog.d/fix-harden-git-env-filters-promisor.md` (added, +9/-0)
 ```diff
-@@ -0,0 +1,15 @@
-+### Fixed
+@@ -0,0 +1,9 @@
++### Security
 +
-+- **`low-signal-test` reports fewer tests that are not weak.** The rule no
-+  longer reports these tests:
-+  - a Chai `should` assertion inside `expect()`, such as
-+    `expect(value.should.be.eql(1))`;
-+  - a test in a Playwright suite or file that a bare `test.skip()` or
-+    `test.fixme()` skips;
-+  - a call without a title of a `test` function that the file declares;
-+  - an empty test that is the only content of an `if` or `else` branch, such as
-+    `if (isDev) { it("is skipped", () => {}); return }`;
-+  - an async `expect` assertion without `await` (`resolves`, `rejects`, `poll`
-+    or `element`) in the body of a Vitest test. Vitest 4 awaits it or fails the
-+    test, and Vitest 5 fails the test. The file must import a value from
-+    `vitest`, and no other module can give it its `expect`.
++- **Engine Git subprocesses disable repository filters, config hooks, external diff drivers, pagers, and promisor lazy fetches.**
++  - `git_command` sets `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=none`, `--no-pager`, `log.showSignature=false`, and `diff.submodule=short`.
++  - It clears `GIT_CONFIG` and `GIT_EXTERNAL_DIFF` while preserving caller-supplied `GIT_CONFIG_COUNT` and `GIT_CONFIG_PARAMETERS` (such as `safe.directory=*`).
++  - It overrides configured `filter.*.{clean,process,smudge,required}` and `hook.*.command` keys (including empty driver names) through `GIT_CONFIG_COUNT` / `GIT_CONFIG_KEY_N` / `GIT_CONFIG_VALUE_N`, and fails closed when an adversarial config exceeds override caps.
++  - Diff, log, show, and status callers also pass `--no-ext-diff`, `--no-textconv`, `--submodule=short`, and `--ignore-submodules=dirty` so submodule filters and diff drivers cannot run.
++  - Partial-clone blob prefetch pins `GIT_ALLOW_PROTOCOL` to standard transports (`file:git:http:https:ssh`), passes `--no-auto-maintenance`, and enforces a strict allowlist on repository-local config keys so `core.sshCommand`, `remote.*.uploadpack`, `http.cookieFile`, `http.saveCookies`, `gc.*`, `maintenance.*`, `credential.*`, and unknown local keys refuse the fetch.
++  - Known limit: in repositories with content-transforming clean filters such as Git LFS, stat-dirty files can appear changed until the Git index stat cache is refreshed.
 ```
 
-**File**: `crates/extract/src/cache/types.rs` (modified, +3/-1)
+**File**: `crates/coverage-runner/src/coverage/upload_common.rs` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,9 @@ use crate::MemberKind;
- /// 4068: record whether the header of a file marks it as generated code.
- /// 4069: retain the class of each guarded or local member read.
- /// 4070: store the low-signal test facts of a file.
--pub const CACHE_VERSION: u32 = 4070;
-+/// 4071: leave out placeholder, skipped and non-runner tests, and assertions that Vitest awaits,
-+/// from the low-signal test facts.
-+pub const CACHE_VERSION: u32 = 4071;
+@@ -267,7 +267,7 @@ enum WorktreeState {
  
- /// Duplication token cache version. Bump it when duplicate tokenization,
- /// normalization, or the on-disk token cache schema changes, and give the
+ fn worktree_state(root: &Path) -> WorktreeState {
+     let mut command = fallow_engine::changed_files::git_command_in(root);
+-    command.args(["status", "--porcelain"]);
++    command.args(["status", "--porcelain", "--ignore-submodules=dirty"]);
+     let Ok(output) = command.output() else {
+         return WorktreeState::Unknown;
+     };
 ```
 
-**File**: `crates/extract/src/test_signals/inactive.rs` (added, +99/-0)
+**File**: `crates/engine/src/audit/audit_run/base_files.rs` (modified, +56/-0)
 ```diff
-@@ -0,0 +1,99 @@
-+//! Calls that look like a weak test to `low-signal-test`, but that do not run
-+//! as a test or only stand in for one.
-+
-+use crate::JsText;
-+use oxc_ast::ast::{Argument, Declaration, Expression, Program, Statement};
-+use rustc_hash::FxHashSet;
-+
-+use super::integrity::is_empty_callback_body;
-+use super::{TestOrSuiteKind, classify_call_kind, collect_member_chain, extract_callback};
-+
-+/// Runners in which a bare `test.skip()` does not skip the other tests:
-+/// `node:test` registers one skipped test, and the others need a title.
-+const OTHER_RUNNERS: &[&str] = &["node:test", "vitest", "@jest/globals", "bun:test"];
-+
-+/// Whether the file imports from a runner of [`OTHER_RUNNERS`].
-+pub(super) fn uses_other_runner(program: &Program<'_>) -> bool {
-+    program.body.iter().any(|statement| {
-+        matches!(
-+            statement,
-+            Statement::ImportDeclaration(import)
-+                if OTHER_RUNNERS.contains(&&*import.source.value.text())
-+        )
-+    })
-+}
-+
-+/// Whether a suite or file body skips all its tests with a bare Playwright
-+/// `test.skip()` or `test.fixme()`. A call with a condition does not count, and
-+/// neither does a call after an `if` or a `return`, which can leave it out.
-+pub(super) fn skips_its_tests(statements: &[Statement<'_>]) -> bool {
-+    statements
-+        .iter()
-+        .take_while(|statement| {
-+            !matches!(
-+                statement,
-+                Statement::IfStatement(_) | Statement::ReturnStatement(_)
-+            )
-+        })
-+        .any(is_bare_skip)
-+}
-+
-+fn is_bare_skip(statement: &Statement<'_>) -> bool {
-+    let Statement::ExpressionStatement(statement) = statement else {
-+        return false;
-+    };
-+    let Expression::CallExpression(call) = statement.expression.without_parentheses() else {
-+        return false;
-+    };
-+    let is_unconditional = match call.arguments.first() {
-+        None => true,
-+        Some(Argument::BooleanLiteral(literal)) => literal.value,
-+        Some(_) => false,
-+    };
-+    is_unconditional
-+        && collect_member_chain(&call.callee)
-+            .is_some_and(|chain| matches!(chain.as_slice(), ["test", "skip" | "fixme"]))
-+}
-+
-+/// The functions named `it`, `test` or `specify` that the file declares, as a
-+/// type test for a compiler does.
-+pub(super) fn declared_test_functions(program: &Program<'_>) -> FxHashSet<String> {
-+    program
-+        .body
-+        .iter()
-+        .filter_map(|statement| match statement {
-+            Statement::FunctionDeclaration(function) => function.id.as_ref(),
-+            Statement::ExportDeclaration(export) => match &export.declaration {
-+                Declaration::FunctionDeclaration(function) => function.id.as_ref(),
-+                _ => None,
-+            },
-+            _ => None,
-+        })
-+        .map(|id| id.name.as_str())
-+        .filter(|name| matches!(*name, "it" | "test" | "specify"))
-+        .map(str::to_owned)
-+        .collect()
-+}
-+
-+/// The start offset of the empty test that is the only content of a branch,
-+/// apart from a `return`. Such a test keeps a runner from a failure on a
-+/// file without tests, when a condition leaves out the suite:
-+/// `if (isDev) { it("is skipped", () => {}); return }`.
-+pub(super) fn branch_placeholder(branch: &Statement<'_>) -> Option<u32> {
-+    let statements = match branch {
-+        Statement::BlockStatement(block) => block.body.as_slice(),
-+        other => std::slice::from_ref(other),
-+    };
-+    let (Statement::ExpressionStatement(statement), rest) = statements.split_first()? else {
-+        return None;
-+    };
-+    let Expression::CallExpression(call) = statement.expression.without_parentheses() else {
-+        return None;
-+    };
-+    let is_only_test = rest
-+        .iter()
-+        .all(|statement| matches!(statement, Statement::ReturnStatement(_)));
-+    let is_test = matches!(classify_call_kind(call), Some(TestOrSuiteKind::Test { .. }));
-+    (is_only_test && is_test && extract_callback(call).is_some_and(is_empty_callback_body))
-+        .then_some(call.span.start)
-+}
-```
-
-**File**: `crates/extract/src/test_signals/integrity.rs` (modified, +99/-5)
-```diff
-@@ -5,7 +5,7 @@ use crate::JsText;
- use oxc_ast::ast::{
-     Argument, ArrayExpressionElement, ArrowFunctionBody, BinaryOperator, BindingPattern,
-     CallExpression, Expression, ForStatement, ForStatementInit, FormalParameters, IfStatement,
--    Program, Statement, UnaryOperator,
-+    ImportDeclaration, ImportDeclarationSpecifier, Program, Statement, UnaryOperator,
- };
- use rustc_hash::{FxHashMap, FxHashSet};
- 
-@@ -36,7 +36,7 @@ pub(super) fn assertion_import_names(
-         }
-         for specifier in import.specifiers.iter().flatten() {
-             let local = specifier.local().name.to_string();
--            if let oxc_ast::ast::ImportDeclarationSpecifier::ImportSpecifier(named) = specifier {
-+            if let ImportDeclarationSpecifier::ImportSpecifier(named) = specifier {
-                 let imported = named.imported.name().as_str();
-                 if matches!(imported, "rejects" | "doesNotReject") {
-                     async_names.insert(local.clone(), imported.to_string());
-@@ -48,6 +48,43 @@ pub(super) fn assertion_import_names(
-     (names, async_names)
+@@ -176,6 +176,9 @@ pub fn inspect_base_files_for_in_memory(
+         git_root,
+         compare_line_counts,
+     };
++    if !changed_files.is_empty() && crate::churn::prefetch::repo_has_promisor_pack(&ctx.git_root) {
++        prefetch_base_blobs_for_partial_clone(&ctx, changed_files);
++    }
+     let mut state = BaseInspectState::default();
+     for path in changed_files {
+         if !inspect_one_base_file(&ctx, path, &mut state) {
+@@ -322,6 +325,59 @@ fn read_base_content(
+     }
  }
  
-+/// Whether the `expect` of the file is the one of Vitest: the file imports a
-+/// value from `vitest`, and no other module gives it a binding named `expect`.
-+/// A type import does not show which runner runs the file.
-+///
-+/// Vitest tracks the promise of each async assertion that the test body makes.
-+/// When the test does not await one, Vitest 4 awaits it at the end of the test,
-+/// and Vitest 5 fails the test. So such an assertion cannot fail unseen.
-+pub(super) fn uses_vitest_expect(program: &Program<'_>) -> bool {
-+    let mut imports_vitest = false;
-+    for statement in &program.body {
-+        let Statement::ImportDeclaration(import) = statement else {
++fn prefetch_base_blobs_for_partial_clone(
++    ctx: &BaseInspectContext<'_>,
++    changed_files: &FxHashSet<PathBuf>,
++) {
++    let mut relatives: Vec<String> = changed_files
++        .iter()
++        .filter_map(|path| {
++            let rel = strip_git_root(path, &ctx.canonical_git_root, &ctx.git_root)?;
++            Some(rel.to_string_lossy().replace('\\', "/"))
++        })
++        .collect();
++    if relatives.is_empty() {
++        return;
++    }
++    relatives.sort_unstable();
++    relatives.dedup();
++    let mut ids = Vec::new();
++    for chunk in relatives.chunks(128) {
++        let mut cmd = crate::changed_files::git_command_in(&ctx.git_root);
++        cmd.args(["ls-tree", "-z", ctx.base_ref, "--"])
++            .args(chunk)
++            .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::null());
++        let Ok(output) = cmd.output() else {
 +            continue;
 +        };
-+        if import.source.value == "vitest" {
-+            imports_vitest |= imports_a_value(import);
-+        } else if import
-+            .specifiers
-+            .iter()
-+            .flatten()
-+            .any(|specifier| specifier.local().name == "expect")
-+        {
-+            return false;
++        if !output.status.success() {
++            continue;
 +        }
-+    }
-+    imports_vitest
-+}
-+
-+fn imports_a_value(import: &ImportDeclaration<'_>) -> bool {
-+    !import.import_kind.is_type()
-+        && import.specifiers.iter().flatten().any(|specifier| {
-+            !matches!(
-+                specifier,
-+                ImportDeclarationSpecifier::ImportSpecifier(named) if named.import_kind.is_type()
-+            )
-+        })
-+}
-+
- pub(super) fn is_expect_root_callee(callee: &Expression<'_>) -> bool {
-     match callee.without_parentheses() {
-         Expression::Identifier(id) => id.name == "expect",
-@@ -253,12 +290,14 @@ pub(super) fn is_empty_callback_body(body: CallbackBody<'_, '_>) -> bool {
- }
- 
- /// Detect a discarded assertion or unawaited async assertion in a statement
--/// expression inside a test body.
-+/// expression inside a test body. `expect_tracks_promises` leaves out the
-+/// unawaited `expect` promises, see [`uses_vitest_expect`].
- pub(super) fn detect_discarded_statement_result(
-     expr: &Expression<'_>,
-     assert_imports: &FxHashSet<String>,
-     async_assert_imports: &FxHashMap<String, String>,
-     expect_shadowed: bool,
-+    expect_tracks_promises: bool,
- ) -> Option<String> {
-     let inner = expr.without_parentheses();
-     if let Expression::AwaitExpression(await_expr) = inner {
-@@ -271,7 +310,10 @@ pub(super) fn detect_discarded_statement_result(
-         return Some(evidence);
-     }
-     if let Expression::CallExpression(call) = inner {
--        if !expect_shadowed && let Some(evidence) = detect_unawaited_async_expect(call) {
-+        if !expect_shadowed
-+            && !expect_tracks_promises
-+            && let Some(evidence) = detect_unawaited_async_expect(call)
-+        {
-             return Some(evidence);
-         }
-         if let Some(evidence) =
-@@ -310,10 +352,62 @@ fn is_uncalled_matcher_property(prop: &str) -> bool {
-         .is_some_and(u8::is_ascii_uppercase)
- }
- 
-+/// Whether an argument is a Chai `should` assertion, such as
-+/// `expect(value.should.be.eql(1))`. It throws before `expect` runs, so the
-+/// call needs no matcher.
-+fn has_should_argument(call: &CallExpression<'_>) -> bool {
-+    call.arguments
-+        .iter()
-+        .filter_map(Argument::as_expression)
-+        .any(is_should_assertion)
-+}
-+
-+/// Whether `expr` is a complete Chai `should` assertion: a chain through
-+/// `should` that ends in a call, or in a property that asserts when it is read.
-+fn is_should_assertion(expr: &Expression<'_>) -> bool {
-+    let mut current = match expr.without_parentheses() {
-+        Expression::CallExpression(call) => call.callee.without_parentheses(),
-+        Expression::StaticMemberExpression(member)
-+            if CHAI_PROPERTY_ASSERTIONS.contains(&member.property.name.as_str()) =>
-+        {
-+            member.object.without_parentheses()
-+        }
-+        _ => return false,
-+    };
-+    loop {
-+        current = match current {
-+  
-```
-
-**File**: `crates/extract/src/test_signals/mod.rs` (modified, +92/-6)
-```diff
-@@ -6,7 +6,7 @@ use fallow_types::results::LowSignalTestCategory;
- use oxc_ast::ast::{
-     Argument, ArrayExpressionElement, ArrowFunctionBody, AwaitExpression, BinaryOperator,
-     BindingPattern, CallExpression, Expression, FunctionBody, NewExpression, ObjectPropertyKind,
--    Program, UnaryOperator, VariableDeclaration,
-+    Program, Statement, UnaryOperator, VariableDeclaration,
- };
- use oxc_ast_visit::{Visit, walk};
- use oxc_span::GetSpan;
-@@ -23,12 +23,13 @@ use integrity::{
-     is_potentially_empty_for_each, is_property_assertion, is_same_file_helper_call, is_should_call,
-     length_assignment_target, member_chain_has_should, mutated_collection_target,
-     non_empty_guard_target, parse_expect_call, program_shadows_expect,
--    top_level_non_empty_array_vars,
-+    top_level_non_empty_array_vars, uses_vitest_expect,
- };
- use queries::{
-     QueryBindings, TestingLibraryImports, collect_file_query_bindings, is_throwing_query_call,
- };
- 
-+use inactive::{branch_placeholder, declared_test_functions, skips_its_tests, uses_other_runner};
- use names::{NameTree, Rows, TitleText};
- 
- /// One match, before the names of all tests in the file are known.
-@@ -100,7 +101,9 @@ pub fn collect(
-         names: NameTree::new(),
-         skipped_depth: 0,
-         uncertain_depth: 0,
-+        placeholders: FxHashSet::default(),
-     };
-+    collector.skipped_depth = u32::from(collector.skips_its_tests(&program.body));
-     collector.visit_program(program);
-     if collector.pending.is_empty() && collector.first_active_test.is_none() {
-         return None;
-@@ -142,6 +145,10 @@ fallow_types::flag_set! {
-         HAS_OPAQUE_LOAD,
-         HAS_TYPE_ASSERTIONS,
-         SHADOWS_EXPECT,
-+        /// The file imports from a runner in which a bare `test.skip()` does
-+        /// not skip the other tests.
-+        USES_OTHER_RUNNER,
-+        USES_VITEST_EXPECT,
-     }
- }
- 
-@@ -150,11 +157,14 @@ fallow_types::flag_set! {
-         HAS_SUBTESTS,
-         ADVANCES_TIMERS,
-         EXPECT_SHADOWED,
-+        EXPECT_TRACKS_PROMISES,
-     }
- }
- 
- struct FileFacts {
-     flags: FileFactFlags,
-+    /// Functions with the name of a test function that the file declares.
-+    own_test_functions: FxHashSet<String>,
-     assertion_helpers: FxHashSet<String>,
-     /// Names that the file binds to a function double of its own, see
-     /// [`is_function_double`].
-@@ -222,8 +232,15 @@ fn collect_file_facts(program: &Program<'_>) -> FileFacts {
-     if file_shadows_expect {
-         flags.insert(FileFactFlags::SHADOWS_EXPECT);
-     }
-+    if uses_vitest_expect(program) {
-+        flags.insert(FileFactFlags::USES_VITEST_EXPECT);
-+    }
-+    if uses_other_runner(program) {
-+        flags.insert(FileFactFlags::USES_OTHER_RUNNER);
-+    }
-     FileFacts {
-         flags,
-+        own_test_functions: declared_test_functions(program),
-         assertion_helpers: scanner.assertion_helpers,
-         callback_doubles: scanner.callback_doubles,
-         double_factories,
-@@ -338,6 +355,18 @@ enum CallbackBody<'b, 'a> {
-     Arrow(&'b ArrowFunctionBody<'a>),
- }
- 
-+impl<'b, 'a> CallbackBody<'b, 'a> {
-+    /// The statements of the body. Empty for an arrow function that returns
-+    /// an expression.
-+    fn statements(self) -> &'b [Statement<'a>] {
-+        match self {
-+            Self::Function(body) => &body.statements,
-+            Self::Arrow(ArrowFunctionBody::FunctionBody(body)) => &body.statements,
-+            Self::Arrow(_) => &[],
-+        }
-+    }
-+}
-+
- fn expr_function_has_direct_assertion(
-     expr: &Expression<'_>,
-     assert_imports: &FxHashSet<String>,
-@@ -787,6 +816,9 @@ struct FileCollector<'a> {
-     /// around the current call. A test in them can register zero times,
-     /// more than once, or out of source order.
-     uncertain_depth: u32,
-+    /// Start offsets of the empty tests that stand in for a suite, see
-+    /// [`branch_placeholder`].
-+    placeholders: FxHashSet<u32>,
- }
- 
- impl<'a> FileCollector<'a> {
-@@ -858,12 +890,21 @@ impl<'a> FileCollector<'a> {
-             return;
-         };
-         let (line, col) = byte_offset_to_line_col(self.line_offsets, call.span.start);
--        self.first_active_test.get_or_insert((line, col));
-+        let is_placeholder = self.placeholders.contains(&call.span.start);
-+        if !is_placeholder {
-+            self.first_active_test.get_or_insert((line, col));
-+        }
- 
-         let title = extract_title(call);
-         let mut title_path = self.suite_titles.clone();
-         title_path.push(title);
- 
-+        if is_placeholder {
-+            if let Some(table) = each.table() {
-+                self.check_duplicate_table_rows(table, &title_path, call.span.start, false);
++        for record in output.stdout.split(|&b| b == 0) {
++            if record.is_empty() {
++                continue;
 +            }
-+            return;
++            let Some(meta) = record.split(|&b| b == b'\t').next() else {
++                continue;
++            };
++            let mut parts = meta.split(|&b| b == b' ');
++            let _mode = parts.next();
++            let kind = parts.next();
++            let oid = parts.next();
++            if kind == Some(b"blob")
++                && let Some(oid_bytes) = oid
++                && let Ok(oid_str) = std::str::from_utf8(oid_bytes)
++            {
++                ids.push(oid_str.to_owned());
++            }
 +        }
-         let is_empty_body = is_empty_callback_body(body);
-         let mut analyzer = self.build_body_analyzer(body, params, context_param);
-         match body {
-@@ -937,6 +978,13 @@ impl<'a> FileCollector<'a> {
-         {
-             body_flags.insert(BodyFlags::EXP
++    }
++    ids.sort_unstable();
++    ids.dedup();
++    let _ = crate::churn::prefetch::prefetch_missing_blobs(&ctx.git_root, &ids);
++}
++
+ fn all_base_paths_are_regular_files(root: &Path, base_ref: &str, relatives: &[PathBuf]) -> bool {
+     let mut unique: Vec<String> = relatives
+         .iter()
 ```
 
-**File**: `crates/extract/src/test_signals/tests.rs` (modified, +135/-0)
+**File**: `crates/engine/src/baseline_growth/mod.rs` (modified, +15/-3)
 ```diff
-@@ -1380,3 +1380,138 @@ it('loop-assign', () => {
-         "nested helper return must pass while mutated and conditional arrays must warn: {findings:?}"
-     );
+@@ -377,11 +377,23 @@ pub fn read_baseline_at_ref(
+         return Err(BaseBaselineError::RefUnavailable);
+     }
+     let object = format!("{git_ref}:./{name}");
+-    let exists = run_git(dir, &["cat-file", "-e", &object])?;
+-    if !exists.status.success() {
++    // Use `rev-parse --verify` rather than `cat-file -e` so a missing blob in
++    // a blobless partial clone is recognized as existing and prefetched.
++    let resolved_blob = run_git(dir, &["rev-parse", "--verify", "--quiet", &object])?;
++    if !resolved_blob.status.success() {
+         return Ok(None);
+     }
+-    let shown = run_git(dir, &["show", &object])?;
++    let oid = String::from_utf8_lossy(&resolved_blob.stdout)
++        .trim()
++        .to_owned();
++    let mut shown = run_git(dir, &["show", "--no-ext-diff", "--no-textconv", &object])?;
++    if !shown.status.success()
++        && !oid.is_empty()
++        && crate::churn::prefetch::repo_has_promisor_pack(dir)
++        && crate::churn::prefetch::prefetch_missing_blobs(dir, &[oid])
++    {
++        shown = run_git(dir, &["show", "--no-ext-diff", "--no-textconv", &object])?;
++    }
+     if !shown.status.success() {
+         return Err(BaseBaselineError::GitFailed(
+             String::from_utf8_lossy(&shown.stderr).trim().to_owned(),
+```
+
+**File**: `crates/engine/src/changed_files.rs` (modified, +43/-12)
+```diff
+@@ -426,9 +426,21 @@ impl<'a> ChangedFilesBatch<'a> {
+     }
  }
-+
-+fn first_active_test(source: &str) -> Option<(u32, u32)> {
-+    let file_id = fallow_types::discover::FileId(0);
-+    crate::parse_source_to_module(file_id, Path::new("a.test.ts"), source, 0, false)
-+        .test_signals
-+        .and_then(|facts| facts.first_active_test)
-+}
-+
-+/// The categories that a run with every category reports, in source order.
-+fn reported(source: &str) -> Vec<LowSignalTestCategory> {
-+    classify(source, Path::new("a.test.ts"), LowSignalTestCategory::ALL)
-+        .iter()
-+        .map(|signal| signal.category)
-+        .collect()
-+}
-+
-+#[test]
-+fn a_should_assertion_inside_expect_is_not_discarded() {
-+    let source = "it('a', () => { expect(user.name.should.be.eql('x')); });";
-+    assert_eq!(reported(source), []);
-+    for complete in [
-+        "user.should.have.property('name').equal('x')",
-+        "user.active.should.be.true",
-+    ] {
-+        let source = format!("it('a', () => {{ expect({complete}); }});");
-+        assert_eq!(reported(&source), [], "{complete}");
-+    }
-+    for control in ["user.name.eql('x')", "user.name.should.be.eql"] {
-+        let source = format!("it('a', () => {{ expect({control}); }});");
-+        assert!(
-+            reported(&source).contains(&LowSignalTestCategory::DiscardedTestResult),
-+            "{control}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn a_bare_playwright_skip_leaves_out_the_tests_of_its_suite() {
-+    let suite = |skip: &str| {
-+        format!("test.describe('s', () => {{ {skip}; test('a', async () => {{}}); }});")
+ 
+-const WORKING_TREE_DIFF_ARGS: &[&str] = &["diff", "--name-only", "-z", "HEAD", "--"];
++const WORKING_TREE_DIFF_ARGS: &[&str] = &[
++    "diff",
++    "--no-ext-diff",
++    "--no-textconv",
++    "--ignore-submodules=dirty",
++    "--name-only",
++    "-z",
++    "HEAD",
++    "--",
++];
+ const WORKING_TREE_RENAMES_ARGS: &[&str] = &[
+     "diff",
++    "--no-ext-diff",
++    "--no-textconv",
++    "--ignore-submodules=dirty",
+     "--name-status",
+     "-z",
+     "--find-renames",
+@@ -482,6 +494,8 @@ fn committed_changed_files_validated(
+         toplevel,
+         &[
+             "diff",
++            "--no-ext-diff",
++            "--no-textconv",
+             "--name-only",
+             "-z",
+             "--end-of-options",
+@@ -630,6 +644,9 @@ fn merge_renames_against_tree(
+         toplevel,
+         &[
+             "diff",
++            "--no-ext-diff",
++            "--no-textconv",
++            "--ignore-submodules=dirty",
+             "--name-status",
+             "-z",
+             "--find-renames",
+@@ -684,8 +701,7 @@ fn collect_git_name_status(
+     toplevel: &Path,
+     args: &[&str],
+ ) -> Result<NameStatus, ChangedFilesError> {
+-    let output = spawn_output(&mut git_command(cwd, args))
+-        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
++    let output = committed::spawn_diff_with_promisor_retry(cwd, args)?;
+ 
+     if !output.status.success() {
+         return Err(changed_files_error_from_output(&output));
+@@ -757,7 +773,7 @@ pub fn try_read_merge_base_files(
+         // `<commit>:./<path>` resolves the path from the working directory,
+         // which is the project root, also below the repository root.
+         let object = format!("{merge_base}:./{path}");
+-        let output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
++        let mut output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
+             .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
+         if !output.status.success() {
+             // A path that is not in the merge-base tree is a new file. A path
+@@ -770,9 +786,20 @@ pub fn try_read_merge_base_files(
+             ))
+             .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
+             if listed.status.success() {
+-                return Err(changed_files_error_from_output(&output));
++                let oid = String::from_utf8_lossy(&listed.stdout).trim().to_owned();
++                if !oid.is_empty()
++                    && crate::churn::prefetch::repo_has_promisor_pack(root)
++                    && crate::churn::prefetch::prefetch_missing_blobs(root, &[oid])
++                {
++                    output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
++                        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
++                }
++                if !output.status.success() {
++                    return Err(changed_files_error_from_output(&output));
++                }
++            } else {
++                continue;
+             }
+-            continue;
+         }
+         if let Ok(text) = String::from_utf8(output.stdout) {
+             texts.insert(path.clone(), text);
+@@ -787,9 +814,10 @@ pub fn try_read_merge_base_files(
+ /// `diff.dstPrefix` in a user config otherwise change them. A changed head
+ /// prefix drops each file of the diff, and a changed base prefix drops the
+ /// base path of a deleted file (#5983).
+-const PATCH_DIFF_ARGS: [&str; 4] = [
++const PATCH_DIFF_ARGS: [&str; 5] = [
+     "--no-ext-diff",
+     "--no-textconv",
++    "--submodule=short",
+     "--src-prefix=a/",
+     "--dst-prefix=b/",
+ ];
+@@ -805,13 +833,12 @@ fn changed_diff(
+ 
+     let mut args = vec!["diff"];
+     args.extend(PATCH_DIFF_ARGS);
+-    args.extend(["--relative", "--unified=0"]);
++    args.extend(["--ignore-submodules=dirty", "--relative", "--unified=0"]);
+     if detect_copies {
+         args.extend(["-M", "-C"]);
+     }
+     args.extend(["--end-of-options", &merge_base, "--"]);
+-    let output = spawn_output(&mut git_command(root, &args))
+-        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
++    let output = committed::spawn_diff_with_promisor_retry(root, &args)?;
+ 
+     if !output.status.success() {
+         return Err(changed_files_error_from_output(&output));
+@@ -906,8 +933,12 @@ fn collect_git_paths(
+     toplevel: &Path,
+     args: &[&str],
+ ) -> Result<FxHashSet<PathBuf>, ChangedFilesError> {
+-    let output = spawn_output(&mut git_command(cwd, args))
+-        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
++    let output = if args.first() == Some(&"diff") {
++        committed::spawn_diff_with_promisor_retry(cwd, args)?
++    } else {
++        spawn_output(&mut git_command(cwd, args))
++            .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?
 +    };
-+    for skip in ["test.fixme()", "test.skip()", "test.skip(true, 'later')"] {
-+        assert_eq!(reported(&suite(skip)), [], "{skip}");
-+        let file = format!("{skip};\ntest('a', async () => {{}});");
-+        assert_eq!(reported(&file), [], "{skip} at the top of the file");
-+    }
-+    for control in ["test.skip(isMobile, 'later')", "test.slow()"] {
-+        assert_eq!(
-+            reported(&suite(control)),
-+            [LowSignalTestCategory::EmptyTestBody],
-+            "{control}"
-+        );
-+    }
-+    for control in [
-+        "test.describe('s', () => { test.fixme(); });\ntest('a', async () => {});",
-+        "test.describe('s', () => { if (isCi) return; test.skip(); test('a', () => {}); });",
-+        "import { test } from 'node:test';\ntest.skip();\ntest('a', () => {});",
-+    ] {
-+        assert_eq!(
-+            reported(control),
-+            [LowSignalTestCategory::EmptyTestBody],
-+            "{control}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn a_call_of_a_declared_function_without_a_title_is_not_a_test() {
-+    for declaration in ["declare function", "export function"] {
-+        let source =
-+            format!("{declaration} test<T>(callback: (value: T) => void): T;\ntest(() => {{}});");
-+        assert_eq!(reported(&source), [], "{declaration}");
-+    }
-+    let titled =
-+        "declare function test(title: string, run: () => void): void;\ntest('a', () => {});";
-+    assert_eq!(reported(titled), [LowSignalTestCategory::EmptyTestBody]);
-+    let imported = "import { test } from 'node:test';\nfunction it() {}\ntest(() => {});";
-+    assert_eq!(reported(imported), [LowSignalTestCategory::EmptyTestBody]);
-+}
-+
-+#[test]
-+fn an_empty_test_that_stands_in_for_a_suite_is_not_reported() {
-+    for source in [
-+        "describe('s', () => { if (isDev) { it('is skipped', () => {}); return } });",
-+        "if (!hasDb) it('is skipped', () => {}); else { describe('s', suite); }",
-+        "if (hasDb) { suite(); } else { it('is skipped', () => {}); }",
-+    ] {
-+        assert_eq!(reported(source), [], "{source}");
-+        assert_eq!(first_active_test(source), None, "{source}");
-+    }
-+    let table = "if (isDev) { it.each([1, 1])('a %i', () => {}); }";
-+    assert_eq!(reported(table), [LowSignalTestCategory::DuplicateTableCase]);
-+    for control in [
-+        "if (isDev) { it('a', () => {}); it('b', () => { expect(run()).toBe(1); }); }",
-+        "if (isDev) { it('a', () => { run(); }); return }",
-+        "for (const x of xs) { it('a', () => {}); }",
-+    ] {
-+        assert_eq!(reported(control).len(), 1, "{control}");
-+    }
-+}
-+
-+#[test]
-+fn an_unawaited_vitest_assertion_is_not_discarded() {
-+    let test = "it('a', () => { expect(load()).rejects.toThrow(); });";
-+    assert_eq!(
-+        reported(&format!("import {{ expect, it }} from 'vitest';\n{test}")),
-+        []
-+    );
-+    for other in [
-+        "import { expect, it } from '@jest/globals';",
-+        "import { vi } from 'vitest';\nimport { expect } from '@playwright/test';",
-+        "import type { Mock } from 'vitest';",
-+        "import { type Mock } from 'vitest';",
-+        "",
-+    ] {
-+        assert_eq!(
-+            reported(&format!("{other}\n{test}")),
-+            [LowSignalTestCategory::DiscardedTestResult],
-+            "{other}"
-+        );
-+    }
-+ 
+ 
+     if !output.status.success() {
+         let stderr = String::from_utf8_lossy(&
 ```
 
----
-
-### Incident Patch 2: `1d83d496` (2026-12-28)
-**Commit Message**: fix(mcp): confirm feedback submits, bound concurrency and gate remote extends (#7850)
-
-* fix(mcp): confirm feedback submits, bound concurrency and gate remote extends
-
-Require MCP form elicitation before feedback runs gh issue create, returning the prefilled new_issue_url with zero gh starts when the client does not support form elicitation.
-
-Enforce the abandoned-call queue limit in run_api_call (FALLOW_MCP_QUEUE_FULL) and share a 4-slot concurrency semaphore between direct typed calls and code_execute.
-
-Gate allow_remote_extends: true on the MCP server behind FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1 (or true), refusing disallowed calls with FALLOW_MCP_REMOTE_EXTENDS_DISABLED before any network request.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(mcp): tighten feedback replay, deadline and content checks
-
-Reject non-object elicitation content instead of treating it as an omitted checkbox, issue single-use confirmation tokens for feedback on protocol 2026-07-28, carry one shared wall-clock deadline across semaphore wait and Code Mode execution, enforce the server output cap on unsubmitted feedback replies, and align tests and docs.
-
-Signed-off-by: Bart Waardenburg <[REDACTE
-
-**File**: `.agents/skills/fallow/references/mcp.md` (modified, +3/-1)
+**File**: `crates/engine/src/changed_files_committed.rs` (modified, +58/-1)
 ```diff
-@@ -38,6 +38,8 @@ Read `cli_commands` in `fallow schema` for each operation. Read `structuredConte
+@@ -7,7 +7,8 @@ use rustc_hash::FxHashSet;
  
- If the client supports form elicitation, `fix_apply` asks the user to confirm the plan before it writes. Read `confirmation` when `applied` is false. If the plan changed, run `fix_preview` again and get approval for the new plan. If the user declined or cancelled, or the request timed out or failed, stop and tell the user which fixes still need approval.
- 
-+`feedback` with `submit: true` asks the user to confirm the issue title and body through form elicitation before creating a public GitHub issue. When the client does not support form elicitation, the server starts no `gh` process and returns `submitted: false` with the prefilled `new_issue_url` for the user to open.
-+
- ## Resource catalogue
- 
- Resources contain read-only, compile-time reference documents. Use your client's resource tool to list them (`resources/list`, `resources/templates/list`) and read them (`resources/read`). These reads start no subprocess or analysis. The catalogue is static (no `subscribe`, no `listChanged`).
-@@ -169,7 +171,7 @@ For `inspect`, only `kind: "target"` accepts `workspace`. It scopes analysis evi
- 
- MCP subprocesses default to 120 seconds, except similar-code discovery and inspection which default to 15 minutes for cold local inference. A request that declares the MCP tasks extension (`io.modelcontextprotocol/tasks`) in its `_meta` client capabilities gets a task handle from `audit`, `mutation` with `kind = plan`, `similar_code` with `kind = find`, and `analyze` with type-aware analysis (from a parameter, `FALLOW_TYPE_AWARE` or `typeAware.enabled`). Poll `tasks/get` for the result and stop the run with `tasks/cancel`. A task run defaults to 30 minutes. `FALLOW_TIMEOUT_SECS` overrides each default. A tool response over 1,000,000 bytes is refused with `isError: true` and `code: FALLOW_MCP_SUBPROCESS_OUTPUT_LIMIT`; call again with the parameters in its `narrow` list. `FALLOW_MCP_MAX_OUTPUT_BYTES` sets that cap for the server, up to 16 MiB. Code Mode does not expose similar-code because its 30-second cap cannot satisfy that contract.
- 
--The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`.
-+The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`. To permit `allow_remote_extends: true` on MCP calls, start the server with `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1`; without it, those calls fail with `code: FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request.
- 
- Every dead-code, health, and duplication finding in JSON responses includes a structured `actions` array for programmatic fixes or suppression.
- 
-```
-
-**File**: `.claude/skills/fallow/references/mcp.md` (modified, +3/-1)
-```diff
-@@ -38,6 +38,8 @@ Read `cli_commands` in `fallow schema` for each operation. Read `structuredConte
- 
- If the client supports form elicitation, `fix_apply` asks the user to confirm the plan before it writes. Read `confirmation` when `applied` is false. If the plan changed, run `fix_preview` again and get approval for the new plan. If the user declined or cancelled, or the request timed out or failed, stop and tell the user which fixes still need approval.
- 
-+`feedback` with `submit: true` asks the user to confirm the issue title and body through form elicitation before creating a public GitHub issue. When the client does not support form elicitation, the server starts no `gh` process and returns `submitted: false` with the prefilled `new_issue_url` for the user to open.
-+
- ## Resource catalogue
- 
- Resources contain read-only, compile-time reference documents. Use your client's resource tool to list them (`resources/list`, `resources/templates/list`) and read them (`resources/read`). These reads start no subprocess or analysis. The catalogue is static (no `subscribe`, no `listChanged`).
-@@ -169,7 +171,7 @@ For `inspect`, only `kind: "target"` accepts `workspace`. It scopes analysis evi
- 
- MCP subprocesses default to 120 seconds, except similar-code discovery and inspection which default to 15 minutes for cold local inference. A request that declares the MCP tasks extension (`io.modelcontextprotocol/tasks`) in its `_meta` client capabilities gets a task handle from `audit`, `mutation` with `kind = plan`, `similar_code` with `kind = find`, and `analyze` with type-aware analysis (from a parameter, `FALLOW_TYPE_AWARE` or `typeAware.enabled`). Poll `tasks/get` for the result and stop the run with `tasks/cancel`. A task run defaults to 30 minutes. `FALLOW_TIMEOUT_SECS` overrides each default. A tool response over 1,000,000 bytes is refused with `isError: true` and `code: FALLOW_MCP_SUBPROCESS_OUTPUT_LIMIT`; call again with the parameters in its `narrow` list. `FALLOW_MCP_MAX_OUTPUT_BYTES` sets that cap for the server, up to 16 MiB. Code Mode does not expose similar-code because its 30-second cap cannot satisfy that contract.
- 
--The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`.
-+The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`. To permit `allow_remote_extends: true` on MCP calls, start the server with `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1`; without it, those calls fail with `code: FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request.
- 
- Every dead-code, health, and duplication finding in JSON responses includes a structured `actions` array for programmatic fixes or suppression.
- 
-```
-
-**File**: `changelog.d/fix-mcp-feedback-elicitation-concurrency-and-remote-extends.md` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+### Fixed
-+
-+- **MCP `feedback` confirms submissions through form elicitation.** When a
-+  client declares form elicitation, `feedback` with `submit: true` shows the
-+  repository, issue title, and full body in a confirmation form before calling
-+  `gh issue create`. When a client does not support form elicitation, the
-+  server starts no `gh` process and returns `submitted: false` with the
-+  prefilled `new_issue_url`.
-+- **Direct MCP tools and `code_execute` share concurrency limits.** Direct
-+  typed calls now check the abandoned-call queue limit (`FALLOW_MCP_QUEUE_FULL`
-+  with retry guidance), and direct typed calls and `code_execute` share one
-+  active concurrency semaphore of 4 slots.
-+- **MCP `allow_remote_extends` requires server environment opt-in.** Direct
-+  tool calls and Code Mode host calls that pass `allow_remote_extends: true`
-+  fail with `FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request
-+  unless the server environment sets `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1` (or
-+  `true`).
-```
-
-**File**: `crates/cli/src/schema/environment.rs` (modified, +6/-0)
-```diff
-@@ -404,6 +404,12 @@ pub(super) const ENVIRONMENT_VARIABLES: &[EnvironmentVariable] = &[
-         None,
-         "MCP server: set to 1 or true to accept a tool-call root outside the roots that the MCP client declares (or outside the server working directory when the client declares no roots). Use it only to analyze a sibling directory on purpose.",
-     ),
-+    var(
-+        "FALLOW_MCP_ALLOW_REMOTE_EXTENDS",
-+        MCP,
-+        None,
-+        "MCP server: set to 1 or true to permit tool calls and Code Mode host calls that pass allow_remote_extends: true. Without it, the server refuses allow_remote_extends: true with FALLOW_MCP_REMOTE_EXTENDS_DISABLED before any network request.",
-+    ),
-     var(
-         "FALLOW_DIFF_FILE",
-         MCP,
-```
-
-**File**: `crates/mcp/src/lib.rs` (modified, +1/-3)
-```diff
-@@ -186,9 +186,7 @@ async fn serve_stdio(scope: scope::ServerScope) -> Result<(), Box<dyn std::error
-     let server = server::FallowMcp::with_scope(scope);
-     let tasks = server.task_store();
-     let (stdin, stdout) = rmcp::transport::stdio();
--    let service = server
--        .serve(stdio::StdioTransport::new(stdin, stdout))
--        .await?;
-+    let service = Box::pin(server.serve(stdio::StdioTransport::new(stdin, stdout))).await?;
-     let waited = service.waiting().await;
-     tasks.shutdown().await;
-     drop(warm_sessions);
-```
-
-**File**: `crates/mcp/src/root_scope.rs` (modified, +53/-0)
-```diff
-@@ -35,13 +35,19 @@ use tokio::sync::Mutex;
- 
- /// The environment variable that turns the root check off.
- pub const ALLOW_ANY_ROOT_ENV: &str = "FALLOW_MCP_ALLOW_ANY_ROOT";
-+/// The environment variable that permits MCP tool calls to enable
-+/// `allow_remote_extends`.
-+pub const ALLOW_REMOTE_EXTENDS_ENV: &str = "FALLOW_MCP_ALLOW_REMOTE_EXTENDS";
- 
- /// The `code` of a refused `root`.
- pub const ROOT_OUTSIDE_SCOPE_CODE: &str = "FALLOW_MCP_ROOT_OUTSIDE_SCOPE";
- /// The `code` of a call refused because the client roots cannot be read.
- pub const ROOTS_UNAVAILABLE_CODE: &str = "FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE";
- /// The `code` for an input that does not resolve to a regular file.
- pub const INPUT_NOT_A_FILE_CODE: &str = "FALLOW_MCP_INPUT_NOT_A_FILE";
-+/// The `code` of a call refused because `allow_remote_extends` is disabled by
-+/// the server environment.
-+pub const REMOTE_EXTENDS_DISABLED_CODE: &str = "FALLOW_MCP_REMOTE_EXTENDS_DISABLED";
- 
- /// The key of the roots request in `inputRequests` and `inputResponses`.
- pub const ROOTS_INPUT_KEY: &str = "fallow_client_roots";
-@@ -173,6 +179,29 @@ pub fn allows_any_root(value: Option<&str>) -> bool {
-     value.is_some_and(|value| matches!(value.trim(), "1" | "true"))
- }
- 
-+/// Whether the value of [`ALLOW_REMOTE_EXTENDS_ENV`] permits MCP tool calls to
-+/// enable `allow_remote_extends`.
-+pub fn allows_remote_extends(value: Option<&str>) -> bool {
-+    value.is_some_and(|value| matches!(value.trim(), "1" | "true"))
-+}
-+
-+/// Refuse `allow_remote_extends: true` unless the MCP server environment opted
-+/// in with [`ALLOW_REMOTE_EXTENDS_ENV`].
-+pub fn check_remote_extends(
-+    arguments: &Map<String, Value>,
-+    allow_remote_extends: bool,
-+) -> Result<(), Refusal> {
-+    if arguments.get("allow_remote_extends") == Some(&Value::Bool(true)) && !allow_remote_extends {
-+        return Err(Refusal {
-+            code: REMOTE_EXTENDS_DISABLED_CODE,
-+            message: "allow_remote_extends is disabled on this MCP server.".to_string(),
-+            help: "Start the MCP server with FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1 to permit HTTPS \
-+                   config extends, or omit allow_remote_extends.",
-+        });
-+    }
-+    Ok(())
-+}
-+
- /// The path of a `file://` root of the client. Other schemes give `None`.
- pub fn root_uri_path(uri: &str) -> Option<PathBuf> {
-     let url = url::Url::parse(uri).ok()?;
-@@ -864,4 +893,28 @@ mod tests {
-             check(&link);
-         }
-     }
-+
-+    #[test]
-+    fn remote_extends_requires_server_env_opt_in() {
-+        assert!(allows_remote_extends(Some("1")));
-+        assert!(allows_remote_extends(Some(" 1 ")));
-+        assert!(allows_remote_extends(Some("true")));
-+        assert!(!allows_remote_extends(None));
-+        assert!(!allows_remote_extends(Some("")));
-+        assert!(!allows_remote_extends(Some("0")));
-+        assert!(!allows_remote_extends(Some("false")));
-+        assert!(!allows_remote_extends(Some("yes")));
-+
-+        let enabled = args(json!({ "allow_remote_extends": true }));
-+        let disabled = args(json!({ "allow_remote_extends": false }));
-+        let omitted = args(json!({}));
-+
-+        let refusal = check_remote_extends(&enabled, false).unwrap_err();
-+        assert_eq!(refusal.code, REMOTE_EXTENDS_DISABLED_CODE);
-+        assert!(refusal.help.contains(ALLOW_REMOTE_EXTENDS_ENV));
-+
-+        assert!(check_remote_extends(&enabled, true).is_ok());
-+        assert!(check_remote_extends(&disabled, false).is_ok());
-+        assert!(check_remote_extends(&omitted, false).is_ok());
-+    }
- }
-```
-
-**File**: `crates/mcp/src/server/mod.rs` (modified, +127/-80)
-```diff
-@@ -25,19 +25,20 @@ use crate::params::{
- };
- use crate::routes::{Arguments, GROUPS, group};
- use crate::tools::{
--    analyze_call, architecture_call, duplication_call, execute_code_mode_isolated, health_call,
--    inspect_target, mutation_inspect_call, mutation_plan_call, request_cancellation,
--    resolve_cargo_fallow, run_analyze, run_architecture, run_audit, run_check_runtime_coverage,
--    run_decision_surface, run_explain, run_feature_flags, run_find_duplication,
--    run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
-+    ANALYSIS_CONCURRENCY, CodeModeRun, FeedbackConfirmContext, PendingFeedbackConfirmations,
-+    analyze_call, architecture_call, duplication_call, health_call, inspect_target,
-+    mutation_inspect_call, mutation_plan_call, request_cancellation, resolve_cargo_fallow,
-+    run_analyze, run_architecture, run_audit, run_check_runtime_coverage,
-+    run_code_mode_isolated_limited, run_decision_surface, run_explain, run_feature_flags,
-+    run_find_duplication, run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
-     run_get_cloud_deployment_changes, run_get_cloud_review_packet, run_get_cloud_runtime_context,
-     run_graph_query, run_guard, run_health, run_impact_closure, run_inspect_similar_code,
-     run_list_boundaries, run_list_suppressions, run_mutation_inspect, run_mutation_plan,
-     run_mutation_tasks, run_project_info, run_rust_call, run_security_candidates,
--    run_submit_feedback, run_symbol_impact, run_symbol_trace, run_trace_clone_tool,
-+    run_submit_feedback_confirmed, run_symbol_impact, run_symbol_trace, run_trace_clone_tool,
-     run_trace_dependency_tool, run_trace_error_tool, run_trace_export_tool, run_trace_file_tool,
-     run_trace_import_path_tool, rust_manifest, track_call, unsupported_tool_body,
--    with_mixed_root_warning, with_request_cancellation,
-+    with_call_concurrency, with_mixed_root_warning, with_request_cancellation,
+ use super::{
+     ChangedFilesError, NameStatus, RenamedFile, collect_git_name_status,
+-    committed_changed_files_validated, resolve_git_toplevel, validate_git_ref,
++    committed_changed_files_validated, git_command, resolve_git_toplevel, spawn_output,
++    validate_git_ref,
  };
  
- mod rust_dispatch;
-@@ -87,6 +88,12 @@ pub struct FallowMcp {
-     roots: crate::root_scope::RootGuard,
-     /// The tools that the server configuration enables.
-     scope: crate::scope::ServerScope,
-+    /// Shared concurrency limiter across direct typed calls and `code_execute`.
-+    concurrency: std::sync::Arc<tokio::sync::Semaphore>,
-+    /// Single-use confirmation tokens for `feedback` on protocol `2026-07-28`.
-+    feedback_confirmations: PendingFeedbackConfirmations,
-+    /// Whether the server environment permits `allow_remote_extends: true`.
-+    allow_remote_extends: bool,
+ /// Get the files that the commits from the merge base of `git_ref` to `HEAD`
+@@ -51,6 +52,8 @@ pub(super) fn committed_name_status(
+         toplevel,
+         &[
+             "diff",
++            "--no-ext-diff",
++            "--no-textconv",
+             "--name-status",
+             "-z",
+             "--find-renames",
+@@ -60,3 +63,57 @@ pub(super) fn committed_name_status(
+         ],
+     )
  }
- 
- fn operation(request: &CallToolRequestParams) -> &'static str {
-@@ -124,6 +131,13 @@ impl FallowMcp {
-             code_mode_worker: crate::tools::CodeModeWorker::current(),
-             roots: crate::root_scope::RootGuard::from_env(),
-             scope,
-+            concurrency: std::sync::Arc::clone(&ANALYSIS_CONCURRENCY),
-+            feedback_confirmations: PendingFeedbackConfirmations::new(),
-+            allow_remote_extends: crate::root_scope::allows_remote_extends(
-+                std::env::var(crate::root_scope::ALLOW_REMOTE_EXTENDS_ENV)
-+                    .ok()
-+                    .as_deref(),
-+            ),
-         }
-     }
- 
-@@ -148,12 +162,15 @@ impl FallowMcp {
-             Box::pin(async move {
-                 let config = config_argument(&request);
-                 let call = ToolCallContext::new(&server, request, context);
--                let work =
--                    with_request_cancellation(cancellation.clone(), server.tool_router.call(call));
-+                let work = Box::pin(with_request_cancellation(
-+                    cancellation.clone(),
-+                    server.tool_router.call(call),
-+                ));
-+                let work = with_call_concurrency(std::sync::Arc::clone(&server.concurrency), work);
-                 let work = crate::root_scope::with_call_scope(scope.clone(), work);
-                 let work = crate::outside_config::with_redacted_config(config, &scope, work);
-                 let work = track_call(&server.binary, &tool, operation, work);
--                crate::tasks::drive_task(task, &tool, cancellation, work).await
-+                Box::pin(crate::tasks::drive_task(task, &tool, cancellation, work)).await
-             })
-         });
-         CallToolResponse::Task(CreateTaskResult::new(task))
-@@ -268,55 +285,57 @@ impl FallowMcp {
-             args.remove("summary");
-         }
-         crate::tools::PRESENTATION
--            .scope(presentation, async move {
--                match (name, kind) {
--                    ("analyze", "combined") => with_mixed_root_warning(
--                        root.as_deref(),
--                        crate::tools::run_combined_tool(args).await,
--                    ),
--                    ("analyze", "dead-code") => invoke!(run_analyze),
--                    ("analyze", "architecture") => invoke!(check_architecture),
--                    ("analyze", "duplication") => invoke!(find_duplication),
--                    (
++
++/// True when Git stderr indicates a missing promisor object under
++/// `GIT_NO_LAZY_FETCH=1`.
++fn is_lazy_fetch_disabled_error(stderr: &[u8]) -> bool {
++    let text = String::from_utf8_lossy(stderr);
++    text.contains("lazy fetching disabled") || text.contains("promisor remote")
++}
++
++/// Run a `git diff` command and, if it fails because lazy fetching is disabled
++/// in a partial clone, safely prefetch the diff's missing blobs once and retry.
++pub(super) fn spawn_diff_with_promisor_retry(
++    cwd: &Path,
++    args: &[&str],
++) -> Result<std::process::Output, ChangedFilesError> {
++    let output = spawn_output(&mut git_command(cwd, args))
++        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
++    if output.status.success() || !is_lazy_fetch_disabled_error(&output.stderr) {
++        return Ok(output);
++    }
++    let Some(rev) = diff_revision_arg(args) else {
++        return Ok(output);
++    };
++    let raw_args = [
++        "diff",
++        "--no-ext-diff",
++        "--no-textconv",
++        "--ignore-submodules=dirty",
++        "--raw",
++        "--no-renames",
++        "--no-abbrev",
++        "--end-of-options",
++        rev,
++        "--",
++    ];
++    let Ok(raw) = spawn_output(&mut git_command(cwd, &raw_args)) else {
++        return Ok(output);
++    };
++    if !raw.status.success() || !crate::churn::prefetch::prefetch_raw_diff_blobs(cwd, &raw.stdout) {
++        return Ok(output);
++    }
++    spawn_output(&mut git_command(cwd, args))
++        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))
++}
++
++/// Extract the revision or revision range passed to a `git diff` helper call.
++fn diff_revision_arg<'a>(args: &[&'a str]) -> Option<&'a str> {
++    if let Some(pos) = args.iter().position(|arg| *arg == "--end-of-options") {
++        return args.get(pos + 1).copied().filter(|arg| *arg != "--");
++    }
++    let sep = args.iter().position(|arg| *arg == "--")?;
++    sep.checked_sub(1)
++        .and_then(|idx| args.get(idx).copied())
++        .filter(|arg| !arg.starts_with('-'))
++}
 ```
 
-**File**: `crates/mcp/src/server/tests/cancellation.rs` (modified, +3/-0)
+**File**: `crates/engine/src/churn.rs` (modified, +1/-1)
 ```diff
-@@ -113,6 +113,9 @@ async fn cancel_tool_call(name: &str, arguments: serde_json::Value) -> (u32, boo
-         code_mode_worker: Some(code_mode_worker()),
-         roots: crate::root_scope::RootGuard::with_allow_any(true),
-         scope: crate::scope::ServerScope::all(),
-+        concurrency: std::sync::Arc::new(tokio::sync::Semaphore::new(4)),
-+        feedback_confirmations: crate::tools::PendingFeedbackConfirmations::new(),
-+        allow_remote_extends: false,
-     };
-     let (client, server_io) = tokio::io::duplex(64 * 1024);
-     let (server_read, server_write) = tokio::io::split(server_io);
+@@ -21,9 +21,9 @@ mod cache_path;
+ use cache_path::{path_from_cache_bytes, path_to_cache_bytes};
+ #[path = "churn_walk.rs"]
+ mod walk;
+-pub(crate) use walk::analyze_health_churn;
+ pub use walk::{ChurnSpawnHook, set_spawn_hook};
+ use walk::{WalkRepo, analyze_churn_events, try_reuse_churn_cache};
++pub(crate) use walk::{analyze_health_churn, prefetch};
+ 
+ /// Number of seconds in one day.
+ const SECS_PER_DAY: f64 = 86_400.0;
 ```
 
----
-
-### Incident Patch 3: `458c7a5f` (2026-12-28)
-**Commit Message**: fix(hooks): find more git writes and keep the script after a failed uninstall (#7836)
-
-* refactor(hooks): move the settings merge and the target tests to own files
-
-`setup_hooks.rs` and `setup_hooks_gate_tests.rs` have more than 2000 lines, so
-they must not grow.
-
-- `setup_hooks_settings.rs` holds the code that adds the fallow handler to the
-  `PreToolUse` groups and removes it.
-- `setup_hooks_gate_target_tests.rs` holds the tests for the trees that a git
-  write outside the strict form audits.
-
-The code does not change.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(hooks): find git writes in nested commands and in here-document bodies
-
-The agent gate did not audit some commands that write to git:
-
-- a quoted command that git runs, for example `git submodule foreach 'git push'`
-  or `git rebase --exec 'git commit --amend'`;
-- a quoted here-document body that a program of the same command runs, for
-  example `python3 - <<'EOF'`, `ssh host <<'EOF'`, or a script that the command
-  writes and then starts;
-- a `case` pattern with parentheses, and the output of a group or a loop that a
-  shell reads;
-- `git subtree push`.
-
-The gate now reads these forms. It removes a here-do
-
-**File**: `.agents/skills/fallow/references/patterns.md` (modified, +9/-8)
+**File**: `crates/engine/src/churn_prefetch.rs` (modified, +49/-17)
 ```diff
-@@ -753,15 +753,15 @@ Manual files:
- 
- ### `.claude/settings.json`
- 
--This is the handler that the install writes for a project. When your file holds another handler, run the install again.
-+This is the handler that the install writes for a project. When your file holds another handler, run the install again. The matcher names the two Claude Code tools that run a shell command. The install replaces the fallow handler in each matcher group with one handler. It keeps a wider matcher on the fallow group (for example `Bash|Monitor|PowerShell`), and it does not change your own handlers or their matcher.
- 
- ```json
- {
-   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-   "hooks": {
-     "PreToolUse": [
-       {
--        "matcher": "Bash",
-+        "matcher": "Bash|Monitor",
-         "hooks": [
-           {
-             "type": "command",
-@@ -780,9 +780,10 @@ Prefer `fallow setup hooks install --target agent` to install this file. The scr
- 
- Behavior you can rely on:
- - The handler runs only the script under `$CLAUDE_PROJECT_DIR`, never a `.claude/hooks/fallow-gate.sh` that a nested repository, submodule or package supplies. It walks up from the session directory and checks for a `.git` entry before it reaches `$CLAUDE_PROJECT_DIR`. When it reaches that directory, it runs the script there, so a session in a package directory audits the install root. When a nested worktree or repository comes first, it runs the same script from the session directory.
--- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
-+- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. The walk accepts only a `fallow-gate.sh` with the marker line of a generated script. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
- - A `git commit` or `git push` can name another work tree. The script audits only that target when the command has the strict form `[cd <dir> &&] git [-C <dir>]... commit|push [<option or name>]...` and git reports another work tree for the target (`git rev-parse --show-toplevel --absolute-git-dir` gives a different top level and a different git directory than for the session directory). For a push, the common git directory must differ too: linked worktrees share refs, so a push from another linked worktree of the session repository audits the session tree and the target. The one exception is a push that cannot send the session branch: the options are only `-u`, `-q`, `--set-upstream`, `--force-with-lease` and `--force-if-includes`, `git rev-parse --symbolic-full-name` gives the checked-out branch of the target for each refspec source, that branch is not the session branch, and a push without a refspec has `push.default` unset or `simple`, `current`, `upstream` or `nothing` and no remote `push` or `mirror` setting. That push audits only the target. A git error during this check keeps the session audit. A target in the same work tree keeps the session audit, because `git commit` commits the whole index. Each word in the strict form must be inert: a `-C` directory resolves physically as in git, a `cd` directory starts with `/`, `./` or `../`, a double-quoted word holds no `$`, backquote or backslash, and only a short list of options such as `-m`, `--amend`, `-S` and `-u` is allowed. Any other command audits the session tree as before, plus each directory that it names in another work tree. The gate blocks when one audit fails.
--- Runs only when the intercepted command is a `git commit` or `git push`, including invocations that pass git-level options before the subcommand (`git -c user.name=x commit`, `git --no-pager commit`, `git 
-```
-
-**File**: `.claude/skills/fallow/references/patterns.md` (modified, +9/-8)
-```diff
-@@ -753,15 +753,15 @@ Manual files:
- 
- ### `.claude/settings.json`
- 
--This is the handler that the install writes for a project. When your file holds another handler, run the install again.
-+This is the handler that the install writes for a project. When your file holds another handler, run the install again. The matcher names the two Claude Code tools that run a shell command. The install replaces the fallow handler in each matcher group with one handler. It keeps a wider matcher on the fallow group (for example `Bash|Monitor|PowerShell`), and it does not change your own handlers or their matcher.
- 
- ```json
- {
-   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-   "hooks": {
-     "PreToolUse": [
-       {
--        "matcher": "Bash",
-+        "matcher": "Bash|Monitor",
-         "hooks": [
-           {
-             "type": "command",
-@@ -780,9 +780,10 @@ Prefer `fallow setup hooks install --target agent` to install this file. The scr
- 
- Behavior you can rely on:
- - The handler runs only the script under `$CLAUDE_PROJECT_DIR`, never a `.claude/hooks/fallow-gate.sh` that a nested repository, submodule or package supplies. It walks up from the session directory and checks for a `.git` entry before it reaches `$CLAUDE_PROJECT_DIR`. When it reaches that directory, it runs the script there, so a session in a package directory audits the install root. When a nested worktree or repository comes first, it runs the same script from the session directory.
--- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
-+- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. The walk accepts only a `fallow-gate.sh` with the marker line of a generated script. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
- - A `git commit` or `git push` can name another work tree. The script audits only that target when the command has the strict form `[cd <dir> &&] git [-C <dir>]... commit|push [<option or name>]...` and git reports another work tree for the target (`git rev-parse --show-toplevel --absolute-git-dir` gives a different top level and a different git directory than for the session directory). For a push, the common git directory must differ too: linked worktrees share refs, so a push from another linked worktree of the session repository audits the session tree and the target. The one exception is a push that cannot send the session branch: the options are only `-u`, `-q`, `--set-upstream`, `--force-with-lease` and `--force-if-includes`, `git rev-parse --symbolic-full-name` gives the checked-out branch of the target for each refspec source, that branch is not the session branch, and a push without a refspec has `push.default` unset or `simple`, `current`, `upstream` or `nothing` and no remote `push` or `mirror` setting. That push audits only the target. A git error during this check keeps the session audit. A target in the same work tree keeps the session audit, because `git commit` commits the whole index. Each word in the strict form must be inert: a `-C` directory resolves physically as in git, a `cd` directory starts with `/`, `./` or `../`, a double-quoted word holds no `$`, backquote or backslash, and only a short list of options such as `-m`, `--amend`, `-S` and `-u` is allowed. Any other command audits the session tree as before, plus each directory that it names in another work tree. The gate blocks when one audit fails.
--- Runs only when the intercepted command is a `git commit` or `git push`, including invocations that pass git-level options before the subcommand (`git -c user.name=x commit`, `git --no-pager commit`, `git 
-```
-
-**File**: `changelog.d/fix-hooks-parser-and-installer-hardening.md` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+### Changed
-+
-+- **The Claude Code gate also covers the `Monitor` tool.** The installed handler
-+  now has the matcher `Bash|Monitor`. Claude Code versions before 2.1.314 do not
-+  run a `Bash` hook for a `Monitor` command. Run
-+  `fallow setup hooks install --target agent` again to get the new matcher. Your
-+  own handlers keep their matcher, and a wider matcher on the fallow group stays.
-+
-+### Fixed
-+
-+- **The agent gate finds more git writes.** It now audits these commands:
-+  - a quoted command that git runs, for example
-+    `git submodule foreach 'git push'` or `git rebase --exec='git commit --amend'`;
-+  - a quoted here-document that a program of the same command runs, for example
-+    `python3 - <<'EOF' && echo done`, `ssh host <<'EOF'`, or a script that the
-+    command writes and then starts;
-+  - a write in a `case` pattern with parentheses, and the output of a group or a
-+    loop that a shell reads;
-+  - `git subtree push`.
-+- **The agent gate audits the tree that a quoted, wrapped or nested command
-+  names.** `git -C ../other -c user.name="A B" commit`,
-+  `env -C ../other git commit` and `bash -c 'git -C ../other commit'` now audit
-+  `../other` too.
-+- **The agent gate no longer audits a command because of a `[ ... ]` test.** A
-+  command such as `[ "$x" = 1 ] && echo "commit"` started an audit.
-+- **A file with the name of the gate script no longer changes the audit root.**
-+  The gate now accepts only a `fallow-gate.sh` with the marker line of a
-+  generated script.
-+- **`fallow setup hooks uninstall` no longer leaves a handler without its
-+  script.** It removes the fallow handler from each matcher group. When the
-+  settings file is not valid JSON and can hold the handler, the command stops
-+  and keeps the script.
-+- **Install and uninstall keep a handler that only names the gate script as an
-+  argument**, for example `/usr/bin/wc -l ./.claude/hooks/fallow-gate.sh`.
-+
-+### Performance
-+
-+- **The agent gate reads a long command faster in bash 3.2.** The scan time now
-+  grows with the length of the command, not with its square.
-```
-
-**File**: `crates/cli/src/setup_hooks.rs` (modified, +34/-341)
-```diff
-@@ -78,9 +78,9 @@ const HOOK_SCRIPT_MARKER: &str = "# Generated by fallow setup-hooks.";
- /// from the cwd, so the gate audits that tree.
- const PROJECT_FALLOW_HANDLER_COMMAND: &str = "r=\"$(cd -P \"$CLAUDE_PROJECT_DIR\" 2>/dev/null && pwd -P)\" || exit 0; d=\"$(pwd -P)\"; until [ \"$d\" = \"$r\" ] || [ -e \"$d/.git\" ] || [ \"$d\" = / ]; do d=\"$(dirname \"$d\")\"; done; if [ \"$d\" = \"$r\" ]; then cd -P \"$r\"; fi; exec \"$r/.claude/hooks/fallow-gate.sh\"";
- const USER_FALLOW_HANDLER_COMMAND: &str = "\"$HOME\"/.claude/hooks/fallow-gate.sh";
--const FALLOW_GATE_POSIX_SUFFIX: &str = "/.claude/hooks/fallow-gate.sh";
--const FALLOW_GATE_WINDOWS_SUFFIX: &str = "\\.claude\\hooks\\fallow-gate.sh";
--const CLAUDE_HOOK_MATCHER: &str = "Bash";
-+/// The Claude Code tools that take a shell command. Claude Code versions before
-+/// 2.1.314 do not run a `Bash` hook for a command of the `Monitor` tool.
-+const CLAUDE_HOOK_MATCHER: &str = "Bash|Monitor";
- 
- /// Codex runs hook commands from the session cwd and sets no project-dir variable. The
- /// project handler finds the install root at run time: the git top level of the cwd, from
-@@ -117,8 +117,6 @@ const CODEX_USER_HANDLER_COMMAND: &str = "cd -P \"./$(git -c safe.bareRepository
- /// The user-scope handler of earlier fallow versions.
- const LEGACY_CODEX_USER_HANDLER_COMMAND: &str =
-     "cd \"./$(git rev-parse --show-cdup 2>/dev/null)\" && \"$HOME\"/.codex/hooks/fallow-gate.sh";
--const CODEX_GATE_POSIX_SUFFIX: &str = "/.codex/hooks/fallow-gate.sh";
--const CODEX_GATE_WINDOWS_SUFFIX: &str = "\\.codex\\hooks\\fallow-gate.sh";
- /// Codex matchers are regular expressions; anchor so only the Bash tool runs
- /// the gate.
- const CODEX_HOOK_MATCHER: &str = "^Bash$";
-@@ -484,6 +482,12 @@ mod files;
- use files::GateTargets;
- pub use files::gate_script_refusal;
- 
-+#[path = "setup_hooks_settings.rs"]
-+mod settings;
-+#[cfg(test)]
-+use settings::is_owned_fallow_command;
-+use settings::{is_fallow_handler, strip_fallow_handlers};
-+
- #[derive(Debug, Default)]
- pub struct Report {
-     pub claude: Option<GateReport>,
-@@ -642,7 +646,6 @@ fn desired_codex_hooks(user: bool, root: &Path) -> serde_json::Value {
- /// deleted instead of rewritten.
- fn uninstall_hook_settings(
-     path: &Path,
--    matcher: &str,
-     delete_when_empty: bool,
-     dry_run: bool,
- ) -> Result<SettingsOutcome, String> {
-@@ -656,14 +659,23 @@ fn uninstall_hook_settings(
-     }
-     let current: serde_json::Value = match serde_json::from_str(&raw) {
-         Ok(v) => v,
-+        // The caller removes the script after this step. A handler that stays
-+        // in the file would then run a script that does not exist. A JSON
-+        // escape can hide the name of the script.
-+        Err(err) if raw.contains("fallow-gate.sh") || raw.contains("\\u") => {
-+            return Err(format!(
-+                "{} is not valid JSON ({err}) and can hold the fallow handler. Correct the file, then run the uninstall again.",
-+                path.display()
-+            ));
-+        }
-         Err(_) => {
-             return Ok(SettingsOutcome::Unchanged {
-                 handlers_preserved: 0,
-             });
-         }
-     };
- 
--    let (next, removed, preserved) = strip_fallow_handlers(&current, matcher)?;
-+    let (next, removed, preserved) = strip_fallow_handlers(&current)?;
-     if removed == 0 {
-         return Ok(SettingsOutcome::Unchanged {
-             handlers_preserved: preserved,
-@@ -692,306 +704,6 @@ fn uninstall_hook_settings(
+@@ -21,7 +21,7 @@ const SUBMODULE_MODE: &str = "160000";
+ /// True when `pack_dir` holds a promisor pack. Git writes a `.promisor`
+ /// file next to each pack that it fetches from a promisor remote, so only a
+ /// partial clone has one.
+-pub(super) fn has_promisor_pack(pack_dir: &Path) -> bool {
++pub fn has_promisor_pack(pack_dir: &Path) -> bool {
+     std::fs::read_dir(pack_dir).is_ok_and(|entries| {
+         entries.flatten().any(|entry| {
+             entry
+@@ -32,26 +32,54 @@ pub(super) fn has_promisor_pack(pack_dir: &Path) -> bool {
      })
  }
  
--/// Merge desired hook handlers into an existing settings `serde_json::Value`.
--///
--/// Ensures `$schema` sits at position 0, `hooks.PreToolUse` exists as an
--/// array, and the `{"matcher": <matcher>}` group is present. Any pre-existing
--/// fallow handlers (identified by command path ending in `/fallow-gate.sh`)
--/// are replaced by the desired handler so upgrades from earlier fallow
--/// versions do not leave stale or duplicate entries.
--///
--/// Returns the merged value and the tuple `(added, removed, preserved)`
--/// where `preserved` counts handlers in the matcher group that are
--/// NOT owned by fallow (the existing typecheck/lint / user's own handlers).
--fn merge_settings_value(
--    current: &serde_json::Value,
--    desired: &serde_json::Value,
--    matcher: &str,
--) -> Result<(serde_json::Value, usize, usize, usize), String> {
--    let current_obj = current
--        .as_object()
--        .ok_or_else(|| "hook config must be a JSON object".to_string())?
--        .clone();
--    let mut out = rebuild_settings_object(current_obj, desired);
--    let pretool_arr = settings_pretool_array(&mut out)?;
--    let desired_handlers = desired_pretool_handlers(desired);
--    let (removed_existing, preserved, first_bash_idx) =
--        clean_bash_pretool_groups(pretool_arr, matcher)?;
--    let added_now = desired_handlers.len();
--    merge_desired_bash_handlers(pretool_arr, first_bash_idx, desired_handlers, matcher)?;
--
--    Ok((out, added_now, removed_existing, preserved))
--}
--
--f
-```
-
-**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +936/-139)
-```diff
-@@ -64,6 +64,9 @@ GATE_CD_OVERFLOW=0
- # square of the word length.
- GATE_CD_WORD_LIMIT=1024
- GATE_CD_READ_BUDGET=4096
-+# The most words that a quoted path can span. Each word takes one character
-+# and one blank or more of GATE_CD_WORD_LIMIT.
-+GATE_PATH_SPAN=512
- # The longest command, in characters, that the scan reads a second time with
- # its continued lines joined. The second reading doubles the time of the
- # scan, and a replacement in bash 3.2 takes time that grows with the square
-@@ -75,7 +78,18 @@ GATE_CD_PATH_LIMIT=4096
- # The most command-line characters outside here-document bodies that
- # gate_strip_quoted_heredocs scans. A command past this limit stays unstripped.
- GATE_HEREDOC_SCAN_LIMIT=8192
-+# The most characters of here-document bodies that gate_quoted_write reads as
-+# shell commands. A body can hold more here-documents, so the scan of one
-+# command can read the same text many times.
-+GATE_BODY_SCAN_BUDGET=16384
-+# The longest here-document body, in characters, that the gate reads as the text
-+# of another language, for example Python. A longer body counts as a write when
-+# it has the words of one.
-+GATE_BODY_TEXT_LIMIT=65536
- GATE_NL=$'\n'
-+# Starts the line that stands for a removed here-document body.
-+GATE_BODY_MARK=$'\003'
-+GATE_BODIES=()
- GATE_TMP_FIX="check that TMPDIR names a directory that the gate can write."
- # Becomes 1 when the gate knows that the command is a git commit or push.
- GIT_WRITE=0
-@@ -257,13 +271,16 @@ gate_invalid_input() {
-   exit 0
- }
- 
--# Returns 0 when the hook input names no tool or the `Bash` tool. A hook group
--# that also selects other tools sends inputs that hold no shell command, for
--# example an edit of a file with the text `git push`.
-+# Returns 0 when the hook input names no tool, or the `Bash` or `Monitor` tool.
-+# A hook group that also selects other tools sends inputs that hold no shell
-+# command, for example an edit of a file with the text `git push`.
- GATE_TOOL_RE='[{,][[:space:]]*"tool_name"[[:space:]]*:[[:space:]]*"([^"\\]*)"'
- gate_input_is_shell() {
-   [[ "$INPUT" =~ $GATE_TOOL_RE ]] || return 0
--  [ "${BASH_REMATCH[1]}" = Bash ]
-+  case "${BASH_REMATCH[1]}" in
-+    Bash | Monitor) return 0 ;;
-+  esac
-+  return 1
- }
- 
- gate_skip_not_git_write() {
-@@ -1397,17 +1414,50 @@ gate_join() {
-   fi
- }
- 
-+# Returns 0 when the quote at index $2 of the text $1 starts the value of a
-+# `git -c` option, for example `-c user.name="A B"` or `-c "user.name=A B"`.
-+gate_quotes_config_value() {
-+  local from=$(($2 > 128 ? $2 - 128 : 0)) before key
-+  before="${1:from:$2-from}"
-+  key="${before##*[[:blank:]]}"
-+  case "${before%"$key"}" in
-+    *[[:blank:]]-c[[:blank:]]) ;;
-+    *) return 1 ;;
-+  esac
-+  if [ -z "$key" ]; then
-+    key="${1:$2+1:128}"
-+    case "$key" in
-+      *=*) key="${key%%=*}=" ;;
-+    esac
-+  fi
-+  case "$key" in
-+    *[!A-Za-z0-9.=-]*) return 1 ;;
-+    *.*=) return 0 ;;
-+  esac
-+  return 1
++/// True when the repository at `root` has a promisor pack file.
++pub fn repo_has_promisor_pack(root: &Path) -> bool {
++    crate::git_process::repo_common_dir(root)
++        .is_some_and(|common_dir| has_promisor_pack(&common_dir.join("objects").join("pack")))
 +}
 +
- # Sets GATE_OUT to $1 with each `(` and `)` of a subshell or a command substitution on
- # its own line as $2 or $3. A parenthesis inside single or double quotes, or
- # after a backslash, stays text. A `$(` inside double quotes starts a command
--# substitution, and its `)` returns to the double quotes.
-+# substitution, and its `)` returns to the double quotes. A control operator in
-+# a quoted value of `git -c`, for example `-c user.name="R&D Bot"`, does not end
-+# the command, so it becomes `_`. A quote in a comment stays text.
- gate_mark_subshells() {
-   local LC_ALL=C
--  local s="$1" open="$2" close="$3" nl=$'\n' quote="" stack="" c
-+  local s="$1" open="$2" close="$3" nl=$'\n' quote="" stack="" c config=0
-   local i=0 start=0 n=${#1}
-   local -a parts=()
-   while [ "$i" -lt "$n" ]; do
-     c="${s:i:1}"
-+    if [ "$config" -eq 1 ] && [ -n "$quote" ]; then
-+      case "$c" in
-+        ';' | '|' | '&')
-+          parts+=("${s:start:i-start}" _)
-+          start=$((i + 1))
-+          ;;
-+      esac
-+    fi
-     if [ "$quote" = "'" ]; then
-       [ "$c" != "'" ] || quote=""
-     elif [ "$quote" = '"' ]; then
-@@ -1426,8 +1476,22 @@ gate_mark_subshells() {
-       esac
-     else
-       case "$c" in
--        "'" | '"') quote="$c" ;;
-+        "'" | '"')
-+          quote="$c"
-+          config=0
-+          ! gate_quotes_config_value "$s" "$i" || config=1
-+          ;;
-         \\) i=$((i + 1)) ;;
-+        '#')
-+          # A `#` at the start of a word starts a comment.
-+          case "${s:i>0?i-1:0:1}" in
-+            '#' | [[:space:]] | ';' | '|' | '&' | '(' | ')')
-+              while [ "$i" -lt "$n" ] && [ "${s:i:1}" != "$nl" ]; do
-+                i=$((i + 1))
-+              done
-+              ;;
-+          esac
-+          ;;
-         '(')
-           parts+=("${s:start:i-start}" "$nl$open$nl")
-           start=$((i + 1))
-@@ -1457,18 +1521,48 @@ gate_git_word() {
-   return 1
++/// Fetch the missing blobs listed in `raw` (`git log --raw` or `git diff --raw`
++/// output) in one request to the promisor remote. Returns `true` when objects
++/// were fetched successfully. Lazy per-commit fetches remain disabled when
++/// prefetch fails or is refused.
++pub fn prefetch_raw_diff_blobs(root: &Path, raw: &[u8]) -> bool {
++    let ids = diff_blob_ids(raw);
++    prefetch_missing_blobs(root, &ids)
++}
++
+ /// Fetch the missing blobs listed in `raw` (`git log --raw` output) in one
+-/// request to the promisor remote. A failure leaves the walk as it was:
+-/// git then fetches the blobs of each commit when it needs them.
++/// request to the promisor remote. Lazy per-commit fetches remain disabled
++/// when prefetch fails or is refused.
+ pub(super) fn prefetch_window_blobs(root: &Path, raw: &[u8]) {
+-    let ids = diff_blob_ids(raw);
++    let _ = prefetch_raw_diff_blobs(root, raw);
++}
++
++/// Fetch any object ids in `ids` that are missing from the local object store
++/// in one request to the promisor remote. Returns `true` when the fetch
++/// succeeded. Returns `false` when nothing is missing, when no promisor remote
++/// is configured, when repository-local config sets an unsafe transport
++/// command, or when `git fetch` fails.
++pub fn prefetch_missing_blobs(root: &Path, ids: &[String]) -> bool {
+     if ids.is_empty() {
+-        return;
++        return false;
+     }
+     let Some(missing) =
+-        missing_objects(root, &ids).or_else(|| missing_objects_by_presence(root, &ids))
++        missing_objects(root, ids).or_else(|| missing_objects_by_presence(root, ids))
+     else {
+-        return;
++        return false;
+     };
+     if missing.is_empty() {
+-        return;
++        return false;
+     }
+     let Some(remote) = promisor_remote(root) else {
+-        return;
++        return false;
++    };
++    let Some(mut command) = crate::git_process::git_command_for_fetch(root) else {
++        tracing::warn!(
++            "partial-clone blob prefetch refused due to unsafe repository-local transport config"
++        );
++        return false;
+     };
+-    let mut command = crate::git_env::git_command(root);
+     command
+         .args([
+             "-c",
+@@ -61,19 +89,23 @@ pub(super) fn prefetch_window_blobs(root: &Path, raw: &[u8]) {
+             "--no-tags",
+             "--no-write-fetch-head",
+             "--recurse-submodules=no",
++            "--no-auto-maintenance",
+             "--filter=blob:none",
+             "--stdin",
+             "--",
+         ])
+         .arg(remote)
+         .current_dir(root);
+     match run_with_stdin(&mut command, &missing) {
+-        Some(output) if output.status.success() => {}
+-        Some(output) => tracing::warn!(
+-            "churn blob prefetch failed, git fetches the blobs of each commit: {}",
+-            String::from_utf8_lossy(&output.stderr)
+-        ),
+-        None => {}
++        Some(output) if output.status.success() => true,
++        Some(output) => {
++            tracing::warn!(
++                "partial-clone blob prefetch failed while lazy fetching is disabled: {}",
++                String::from_utf8_lossy(&output.stderr)
++            );
++            false
++        }
++        None => false,
+     }
  }
  
-+# Sets BARE_WORD to the word $1 without quotes and backslashes. A quote can start
-+# in one word and end in a later one, as in `bash -c 'git push'`. A longer word
-+# c
+@@ -265,7 +297,7 @@ mod tests {
+ 
+     #[cfg(unix)]
+     fn git(cwd: &std::path::Path, args: &[&str]) -> String {
+-        let output = crate::git_env::git_command(cwd)
++        let output = crate::git_fixture::fixture_git_command(cwd)
+             .args(args)
+             .current_dir(cwd)
+             .output()
 ```
 
-**File**: `crates/cli/src/setup_hooks/settings.json` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
-   "hooks": {
-     "PreToolUse": [
-       {
--        "matcher": "Bash",
-+        "matcher": "Bash|Monitor",
-         "hooks": [
-           {
-             "type": "command",
-```
+---
 
-**File**: `crates/cli/src/setup_hooks_files.rs` (modified, +6/-6)
+### Incident Patch 2: `8d0a51c1` (2026-12-30)
+**Commit Message**: fix(deps): override minimatch to 11.0.25 in the npm lockfiles (#8017)
+
+The npm lockfiles of the benchmarks folder and of the two extension
+publisher folders resolved minimatch to 11.0.10. The advisory
+GHSA-p9q2-3w37-w9wr affects minimatch 11.0.0 to 11.0.24, so
+`npm audit --omit=dev --package-lock-only` failed in each folder.
+
+The overrides and the lockfiles now give minimatch 11.0.25. This version
+requires brace-expansion 5.1.6 and @isaacs/nonrecursive-glob-match 1.1.13.
+No other package changes.
+
+Closes #8012
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `.github/publishers/marketplace/package-lock.json` (modified, +11/-11)
 ```diff
-@@ -3,14 +3,16 @@ use super::{
-     CLAUDE_HOOK_MATCHER, CODEX_HOOK_MATCHER, GateReport, GateScope, HookAgentArg, Mode, Plan,
-     ScriptOutcome, SettingsOutcome, SetupHooksFlags, SetupHooksOptions, desired_claude_settings,
-     desired_codex_hooks, grok, is_generated_gate_script, is_unmodified_gate_script,
--    merge_settings_value, read_optional_text,
-+    read_optional_text,
-     render::user_fallow_bin,
-     render_event_script,
-     script::{
-         existing_gate_is_local_only, existing_gate_is_strict, remove_gate_script,
-         write_executable_script,
+@@ -191,9 +191,9 @@
+       }
      },
--    serialize_settings, uninstall_hook_settings,
-+    serialize_settings,
-+    settings::merge_settings_value,
-+    uninstall_hook_settings,
- };
- use std::io::Write;
- use std::path::{Path, PathBuf};
-@@ -331,11 +333,9 @@ impl GateTargets {
-                 dry_run,
-             )?,
-             (HookAgentArg::Claude, Mode::Uninstall) => {
--                uninstall_hook_settings(path, CLAUDE_HOOK_MATCHER, false, dry_run)?
--            }
--            (HookAgentArg::Codex, Mode::Uninstall) => {
--                uninstall_hook_settings(path, CODEX_HOOK_MATCHER, true, dry_run)?
-+                uninstall_hook_settings(path, false, dry_run)?
-             }
-+            (HookAgentArg::Codex, Mode::Uninstall) => uninstall_hook_settings(path, true, dry_run)?,
-         };
-         let script_outcome = match mode {
-             Mode::Install => {
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.0",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
++      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@napi-rs/keyring": {
+@@ -733,9 +733,9 @@
+       "license": "BSD-2-Clause"
+     },
+     "node_modules/brace-expansion": {
+-      "version": "5.0.12",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+-      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
++      "version": "5.1.6",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
++      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -1304,13 +1304,13 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.10",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
++      "version": "11.0.25",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
++      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.13",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
 ```
 
-**File**: `crates/cli/src/setup_hooks_gate_target_tests.rs` (added, +292/-0)
+**File**: `.github/publishers/marketplace/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,292 @@
-+//! Tests for the trees that the gate audits when a git write is not in the
-+//! strict form.
+@@ -10,6 +10,6 @@
+   },
+   "overrides": {
+     "@azure/msal-node": "7.1.1",
+-    "minimatch@10": "11.0.10"
++    "minimatch@10": "11.0.25"
+   }
+ }
+```
+
+**File**: `.github/publishers/open-vsx/package-lock.json` (modified, +11/-11)
+```diff
+@@ -525,9 +525,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.0",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
++      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@napi-rs/keyring": {
+@@ -1339,9 +1339,9 @@
+       "license": "BSD-2-Clause"
+     },
+     "node_modules/brace-expansion": {
+-      "version": "5.0.12",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+-      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
++      "version": "5.1.6",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
++      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -2094,13 +2094,13 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.10",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
++      "version": "11.0.25",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
++      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.13",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
+```
+
+**File**: `.github/publishers/open-vsx/package.json` (modified, +1/-1)
+```diff
+@@ -11,6 +11,6 @@
+   "overrides": {
+     "@vscode/vsce": "4.1.1",
+     "@azure/msal-node": "7.1.1",
+-    "minimatch@10": "11.0.10"
++    "minimatch@10": "11.0.25"
+   }
+ }
+```
+
+**File**: `benchmarks/package-lock.json` (modified, +11/-11)
+```diff
+@@ -103,9 +103,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.0",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
++      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@jridgewell/sourcemap-codec": {
+@@ -1089,9 +1089,9 @@
+       }
+     },
+     "node_modules/brace-expansion": {
+-      "version": "5.0.12",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+-      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
++      "version": "5.1.6",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
++      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -2352,13 +2352,13 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.10",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
++      "version": "11.0.25",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
++      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.13",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
+```
+
+**File**: `benchmarks/package.json` (modified, +1/-1)
+```diff
+@@ -26,6 +26,6 @@
+   },
+   "overrides": {
+     "glob@13": "14.0.6",
+-    "minimatch@10": "11.0.10"
++    "minimatch@10": "11.0.25"
+   }
+ }
+```
+
+---
+
+### Incident Patch 3: `8adaa179` (2026-12-30)
+**Commit Message**: fix(audit): report introduced findings in untouched files (#8022)
+
+* fix(audit): report introduced findings in untouched files
+
+The `new-only` gate of `fallow audit` compared only the findings in the
+changed files, plus unused files and unused exports. A change that removes
+the last use of a dependency, a type, an enum member or a class member passed
+the audit when it did not touch the file that declares the symbol. The same
+finding then failed `fallow dead-code` on the default branch.
+
+Each side now keeps the dead-code findings of the whole project. The
+attribution keeps a finding outside the change only when the base does not
+report it. The CLI and the programmatic runtime use the same step, with and
+without a diff file.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* refactor(audit): move the compared-finding helpers to their own module
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(audit): compare whole findings before the report scope narrows them
+
+The audit now decides the origin of a finding on the complete head side.
+A rename moves only the path parts of a base key. A duplicate export
+compares all its files. The equal finding on an added line is the new o
+
+**File**: `.agents/skills/fallow/references/cli/audit.md` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ # `audit`: Changed-File Quality Gate
+ 
+-Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports an unused file or unused export outside the changed files when the base does not report it. Such a finding is introduced: the change removed the last use of that code, or a config change (for example a removed entry point) made it unreachable. An unused file or unused export outside the changed files that the base also reports stays out of the report.
++Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports each dead-code finding outside the changed files when the base does not report it. Such a finding is introduced: for example, the change removed the last use of a dependency, a type or a class member, or a config change (for example a removed entry point) made a file unreachable. A finding outside the changed files that the base also reports stays out of the report.
+ 
+ ## Flags
+ 
+@@ -21,7 +21,7 @@ Audits changed files for dead code, complexity, duplication, and styling. Return
+ | `--no-css` | `bool` | `false` | Disable styling analytics in `audit` |
+ | `--css-deep` | `bool` | `false` | Enable project-wide styling reachability narrowed to changed files (on by default). Overrides `audit.cssDeep = false` in the config file |
+ | `--no-css-deep` | `bool` | `false` | Disable project-wide CSS reachability while keeping local styling analytics enabled |
+-| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also checks unused files and unused exports outside the changed files. Such a finding gates only when the base does not report it. |
++| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also reports each dead-code finding outside the changed files that the base does not report, and such a finding gates. Examples are a dependency, a type, or a class member that lost its last use. |
+ | `--worsened` | `warn\|error\|off` | - | How a worsened complexity finding affects the audit verdict (`warn`, `error`, or `off`). Overrides `audit.worsened` in the config file and has no effect with `--gate all`. With a saved health anchor, growth must exceed the margin in `audit.worsenedTolerance`. Without one, any increase in complexity or CRAP counts. Line count must increase by at least 5. `warn` (default) raises the verdict to at least `warn` without failure. `error` counts the finding like an introduction. `off` warns only for growth of an exceeded metric. |
+ | `--no-fail-on-findings` | `bool` | `false` | Keep `warn` findings advisory for this run, also when the config sets `audit.failOnFindings` |
+ | `--fail-on-weakening` | `all\|test-weakened\|threshold-lowered\|suppression-added\|security-check-removed\|trusted-file-edited\|policy-relaxed\|unique-constraint-removed` | - | Fail the audit with exit code 1 when the change weakens a guardrail. Overrides `audit.failOnWeakening` in the config file. Without a value or with `all`, every kind fails the run. With a list, only the listed kinds fail it, for example `--fail-on-weakening=test-weakened,threshold-lowered`. The `guardrail-weakening` entry of `gate_outcomes` reports the result. The gate is independent of the audit verdict. The review brief and the walkthrough views have no weakening gate and reject this option. |
+```
+
+**File**: `.agents/skills/fallow/references/cli/global-flags.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ Available on all commands:
+ | `--lean` | `bool` | `false` | Compact JSON output for dead-code, health, and combined reports by omitting empty arrays and zero summary counts, grouping workspace diagnostics, capping health tables, and moving repeated action text to `_meta.actions`. Exits with code 2 on unsupported commands or non-JSON output. Run without `--lean` for the full diagnostic list and uncapped tables. |
+ | `--full-tables` | `bool` | `false` | With `--lean`, keep all rows in health tables (`hotspots`, `file_scores`, `large_functions`) |
+ | `-q, --quiet` | `bool` | `false` | Suppress progress output. On `audit`, print only actionable findings |
+-| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps an unused file or export that the change made unused. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
++| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps each dead-code finding that the change introduced in another file, and leaves out the old dependency findings of an unchanged manifest. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
+ | `--no-package-baselines` | `bool` | `false` | Ignore per-package refs in `workspaces.changedSince` for this run. Analyzes every workspace in full scope, such as when saving or gating a whole-project baseline. Global `--changed-since`, `--workspace`, and `--diff-file` scopes still apply. |
+ | `--diff-file` | `string` | - | Unified diff file for line-level scoping. Pass `-` to read from stdin. Project-level findings still appear. If both `--diff-file` and `--changed-since` are set, the diff controls finding scope while `--changed-since` controls file discovery |
+ | `--diff-stdin` | `bool` | `false` | Read a unified diff from stdin. Equivalent to `--diff-file -` |
+```
+
+**File**: `.agents/skills/fallow/references/patterns.md` (modified, +1/-1)
+```diff
+@@ -113,7 +113,7 @@ For pull requests, use `npx fallow audit --base ${{ github.event.pull_request.ba
+     findings-gate: true
+ ```
+ 
+-Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only introduced findings in changed files.
++Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only the findings that the pull request introduces.
+ 
+ ### GitHub Actions: Security Delta Gate
+ 
+```
+
+**File**: `.claude/skills/fallow/references/cli/audit.md` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ # `audit`: Changed-File Quality Gate
+ 
+-Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports an unused file or unused export outside the changed files when the base does not report it. Such a finding is introduced: the change removed the last use of that code, or a config change (for example a removed entry point) made it unreachable. An unused file or unused export outside the changed files that the base also reports stays out of the report.
++Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports each dead-code finding outside the changed files when the base does not report it. Such a finding is introduced: for example, the change removed the last use of a dependency, a type or a class member, or a config change (for example a removed entry point) made a file unreachable. A finding outside the changed files that the base also reports stays out of the report.
+ 
+ ## Flags
+ 
+@@ -21,7 +21,7 @@ Audits changed files for dead code, complexity, duplication, and styling. Return
+ | `--no-css` | `bool` | `false` | Disable styling analytics in `audit` |
+ | `--css-deep` | `bool` | `false` | Enable project-wide styling reachability narrowed to changed files (on by default). Overrides `audit.cssDeep = false` in the config file |
+ | `--no-css-deep` | `bool` | `false` | Disable project-wide CSS reachability while keeping local styling analytics enabled |
+-| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also checks unused files and unused exports outside the changed files. Such a finding gates only when the base does not report it. |
++| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also reports each dead-code finding outside the changed files that the base does not report, and such a finding gates. Examples are a dependency, a type, or a class member that lost its last use. |
+ | `--worsened` | `warn\|error\|off` | - | How a worsened complexity finding affects the audit verdict (`warn`, `error`, or `off`). Overrides `audit.worsened` in the config file and has no effect with `--gate all`. With a saved health anchor, growth must exceed the margin in `audit.worsenedTolerance`. Without one, any increase in complexity or CRAP counts. Line count must increase by at least 5. `warn` (default) raises the verdict to at least `warn` without failure. `error` counts the finding like an introduction. `off` warns only for growth of an exceeded metric. |
+ | `--no-fail-on-findings` | `bool` | `false` | Keep `warn` findings advisory for this run, also when the config sets `audit.failOnFindings` |
+ | `--fail-on-weakening` | `all\|test-weakened\|threshold-lowered\|suppression-added\|security-check-removed\|trusted-file-edited\|policy-relaxed\|unique-constraint-removed` | - | Fail the audit with exit code 1 when the change weakens a guardrail. Overrides `audit.failOnWeakening` in the config file. Without a value or with `all`, every kind fails the run. With a list, only the listed kinds fail it, for example `--fail-on-weakening=test-weakened,threshold-lowered`. The `guardrail-weakening` entry of `gate_outcomes` reports the result. The gate is independent of the audit verdict. The review brief and the walkthrough views have no weakening gate and reject this option. |
+```
+
+**File**: `.claude/skills/fallow/references/cli/global-flags.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ Available on all commands:
+ | `--lean` | `bool` | `false` | Compact JSON output for dead-code, health, and combined reports by omitting empty arrays and zero summary counts, grouping workspace diagnostics, capping health tables, and moving repeated action text to `_meta.actions`. Exits with code 2 on unsupported commands or non-JSON output. Run without `--lean` for the full diagnostic list and uncapped tables. |
+ | `--full-tables` | `bool` | `false` | With `--lean`, keep all rows in health tables (`hotspots`, `file_scores`, `large_functions`) |
+ | `-q, --quiet` | `bool` | `false` | Suppress progress output. On `audit`, print only actionable findings |
+-| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps an unused file or export that the change made unused. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
++| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps each dead-code finding that the change introduced in another file, and leaves out the old dependency findings of an unchanged manifest. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
+ | `--no-package-baselines` | `bool` | `false` | Ignore per-package refs in `workspaces.changedSince` for this run. Analyzes every workspace in full scope, such as when saving or gating a whole-project baseline. Global `--changed-since`, `--workspace`, and `--diff-file` scopes still apply. |
+ | `--diff-file` | `string` | - | Unified diff file for line-level scoping. Pass `-` to read from stdin. Project-level findings still appear. If both `--diff-file` and `--changed-since` are set, the diff controls finding scope while `--changed-since` controls file discovery |
+ | `--diff-stdin` | `bool` | `false` | Read a unified diff from stdin. Equivalent to `--diff-file -` |
+```
+
+**File**: `.claude/skills/fallow/references/patterns.md` (modified, +1/-1)
+```diff
+@@ -113,7 +113,7 @@ For pull requests, use `npx fallow audit --base ${{ github.event.pull_request.ba
+     findings-gate: true
+ ```
+ 
+-Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only introduced findings in changed files.
++Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only the findings that the pull request introduces.
+ 
+ ### GitHub Actions: Security Delta Gate
+ 
+```
+
+**File**: `action.yml` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ inputs:
+     required: false
+     default: 'false'
+   changed-since:
+-    description: 'Sets the git ref that is the base of the changed-code check. Fallow reports the findings in the files that changed since this ref. Some findings stay outside the changed files: project-level dependency findings and clone groups with one changed instance. With the default new-only gate, audit also keeps an unused file or export that the change made unused. A shallow checkout works: the action fetches the base commit when it needs it.'
++    description: 'Sets the git ref that is the base of the changed-code check. Fallow reports the findings in the files that changed since this ref. Some findings stay outside the changed files: project-level dependency findings and clone groups with one changed instance. With the default new-only gate, audit also keeps each dead-code finding that the change introduced in another file. A shallow checkout works: the action fetches the base commit when it needs it.'
+     required: false
+   auto-changed-since:
+     description: 'On a pull request or merge_group event, the action uses the event base SHA (`pull_request.base.sha` or `merge_group.base_sha`) as changed-since. A shallow checkout works: the action fetches the base commit when it needs it. The action ignores this input when changed-since is set. The analysis is not limited to the changed files when the pull request changes the resolved Fallow config of the run (including files loaded through `extends`, rule packs, and plugins) and the run compares a dead-code baseline.'
+```
+
+**File**: `changelog.d/fix-audit-introduced-findings-any-file.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
 +
-+use std::path::Path;
-+
-+use super::{assert_cases, skip_without_tools, two_worktrees};
-+
-+/// Every other git write audits the session tree, plus each candidate
-+/// directory that the scan finds and that exists. A command that the scan
-+/// reads wrong can only add audits, never move the audit to a clean tree.
-+#[test]
-+fn gate_audits_the_session_tree_for_other_git_writes() {
-+    if skip_without_tools() {
-+        return;
-+    }
-+    let trees = two_worktrees();
-+    let (a, c) = (trees.a.as_path(), trees.c.as_path());
-+    let bq = trees.b.display().to_string();
-+    let gone = trees.root.join("gone").display().to_string();
-+    let a_file = trees.a.join("README.md");
-+    std::fs::write(&a_file, "readme\n").unwrap();
-+    let cases: Vec<(&str, String, Vec<&Path>)> = vec![
-+        (
-+            "missing target",
-+            format!("git -C \"{gone}\" commit -m x"),
-+            vec![a],
-+        ),
-+        (
-+            "file target",
-+            format!("git -C \"{}\" commit -m x", a_file.display()),
-+            vec![a],
-+        ),
-+        (
-+            "escaped space",
-+            format!("git -C {} commit -m x", bq.replace(' ', "\\ ")),
-+            vec![a, trees.b.as_path()],
-+        ),
-+        (
-+            "quoted -C before another command",
-+            "git -C \"../../wt b\" commit -m x && echo ok".to_owned(),
-+            vec![a, trees.b.as_path()],
-+        ),
-+        (
-+            "quoted --git-dir and --work-tree",
-+            "git --git-dir='../../wt b/.git' --work-tree \"../../wt b\" commit; true".to_owned(),
-+            vec![a, trees.b.as_path()],
-+        ),
-+        (
-+            "quoted GIT_WORK_TREE",
-+            "GIT_WORK_TREE=\"../../wt b\" git commit".to_owned(),
-+            vec![a, trees.b.as_path()],
-+        ),
-+        (
-+            "line continuation inside commit",
-+            "git com\\\nmit -m x".to_owned(),
-+            vec![a],
-+        ),
-+        (
-+            "cd and ;",
-+            format!("cd \"{bq}\"; git commit -m x"),
-+            // The quoted `cd` target is a candidate.
-+            vec![a, trees.b.as_path()],
-+        ),
-+        (
-+            "--git-dir and --work-tree",
-+            "git --git-dir=../../wt-c/.git --work-tree=../../wt-c commit".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "-C with a glued redirection",
-+            "git -C ../../wt-c push>/dev/null".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "-C of another git command",
-+            "git -C ../../wt-c status && git commit".to_owned(),
-+            vec![a],
-+        ),
-+        (
-+            "cd -",
-+            "cd ../../wt-c && cd - && git commit".to_owned(),
-+            // Each `cd` target is a candidate, so the first `cd` adds an audit.
-+            vec![a, c],
-+        ),
-+        (
-+            "cd ..",
-+            "cd ../../wt-c/src; cd ..; git commit".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "pushd and popd",
-+            "pushd ../../wt-c; popd; git commit".to_owned(),
-+            // Like a `cd`, the `pushd` target is a candidate.
-+            vec![a, c],
-+        ),
-+        (
-+            "cd $OLDPWD",
-+            "cd \"$OLDPWD\" && git commit".to_owned(),
-+            vec![a],
-+        ),
-+        ("cd ~", "cd ~ && git commit".to_owned(), vec![a]),
-+        ("bare cd", "cd && git commit".to_owned(), vec![a]),
-+        (
-+            "a cd that fails",
-+            format!("cd \"{gone}\"; git commit"),
-+            vec![a],
-+        ),
-+    ];
-+    assert_cases(&trees, &cases);
-+}
-+
-+/// Quoted words and wrapper options do not hide the tree that a git write
-+/// names.
-+#[test]
-+fn gate_audits_the_tree_that_a_quoted_or_wrapped_write_names() {
-+    if skip_without_tools() {
-+        return;
-+    }
-+    let trees = two_worktrees();
-+    let (a, c) = (trees.a.as_path(), trees.c.as_path());
-+    let cases: Vec<(&str, String, Vec<&Path>)> = vec![
-+        (
-+            "quoted -c value with a space",
-+            "git -C ../../wt-c -c user.name=\"A B\" commit -m x".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "quoted -c value with a shell separator",
-+            "git -c user.name='R&D (Bot)' -c user.email=a@b -C ../../wt-c commit".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "quoted git and quoted subcommand",
-+            "\"git\" -C ../../wt-c 'commit' -m x".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "cd before a quoted git",
-+            "cd ../../wt-c && \"git\" commit -m x; true".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "env -C",
-+            "env -C ../../wt-c X=1 git commit".to_owned(),
-+            vec![a, c],
-+        ),
-+        (
-+            "env --chdir with a quoted path",
-+            "env --chdir=\"../../wt b\" git commit".t
++- **`fallow audit` reports every dead-code finding that a change introduces, in any file.** The `new-only` gate now fails when a change removes the last use of a dependency, a type, an enum member or a class member in a file that the change does not touch. Before, only unused files, unused exports and a config change had this rule, so such a change passed the audit and `fallow dead-code` failed after the merge. The rule also applies with `--diff-file` and with a path argument that names a file that only another edit affects. A config change is now compared for every finding kind, also when it is in an extended config, in a config above the audit root or in a deleted config file. A renamed entry point, a removed `production.ignore` glob or a removed plugin `usedClassMembers` rule does not introduce an old finding. A duplicate export that got a new file is introduced and names every file. Old findings outside the changed files stay out of the report.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7866** (2026-12-28): test(mutation): check task locations in isolated and reused Vitest workers (@BartWaardenburg)
-- **PR #7865** (2026-12-28): docs: link rule precision ledger to fallow-rs/evals outcome ledger (@BartWaardenburg)
-- **PR #7864** (2026-12-28): perf(dead-code): measure and reuse production work in test-side import scan (@BartWaardenburg)
-- **PR #7863** (2026-12-28): feat(instrument): upgrade oxc-coverage to 0.26.0 and expose compact coverage (@BartWaardenburg)
-- **PR #7862** (2026-12-28): test(mcp): wait for timeout slot release and read the feedback body (@BartWaardenburg)
-- **PR #7859** (2026-12-28): fix(mutation): preserve TanStack Start builders across project modules (@BartWaardenburg)
+- **PR #8038** (2026-12-30): chore: release v4.2.0 (@BartWaardenburg)
+- **PR #8037** (2026-12-30): chore(bench): refresh musl CLI size budgets after #8030 (@BartWaardenburg)
+- **PR #8036** (2026-12-30): fix(audit): keep base line identity for equal suppressions in untouched files (@Divyanshu-kumar14)
+- **PR #8033** (2026-12-30): perf(core): walk a barrel once for the overlays of duplicate-export (@GGGODLIN)
+- **PR #8032** (2026-12-30): fix(extract): credit the names that an import() of a new URL reads (@GGGODLIN)
+- **PR #8031** (2026-12-30): fix(plugins): keep the plugins and modules that an oclif CLI loads (@GGGODLIN)
 
 ---
 
@@ -3512,35 +2886,28 @@ The gate now reads these forms. It removes a here-do
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. low-signal-test): leave out tests that are not weak
+## X. engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch
 
 **RULE**:
-When implementing operations in `changelog.d/fix-low-signal-test-noise.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-harden-git-env-filters-promisor.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99bf226f`: low-signal-test): leave out tests that are not weak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9e5619c`: engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-low-signal-test-noise.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-harden-git-env-filters-promisor.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
+### Security
 
-- **`low-signal-test` reports fewer tests that are not weak.** The rule no
-  longer reports these tests:
-  - a Chai `should` assertion inside `expect()`, such as
-    `expect(value.should.be.eql(1))`;
-  - a test in a Playwright suite or file that a bare `test.skip()` or
-    `test.fixme()` skips;
-  - a call without a title of a `test` function that the file declares;
-  - an empty test that is the only content of an `if` or `else` branch, such as
-    `if (isDev) { it("is skipped", () => {}); return }`;
-  - an async `expect` assertion without `await` (`resolves`, `rejects`, `poll`
-    or `element`) in the body of a Vitest test. Vitest 4 awaits it or fails the
-    test, and Vitest 5 fails the test. The file must import a value from
-    `vitest`, and no other module can give it its `expect`.
+- **Engine Git subprocesses disable repository filters, config hooks, external diff drivers, pagers, and promisor lazy fetches.**
+  - `git_command` sets `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=none`, `--no-pager`, `log.showSignature=false`, and `diff.submodule=short`.
+  - It clears `GIT_CONFIG` and `GIT_EXTERNAL_DIFF` while preserving caller-supplied `GIT_CONFIG_COUNT` and `GIT_CONFIG_PARAMETERS` (such as `safe.directory=*`).
+  - It overrides configured `filter.*.{clean,process,smudge,required}` and `hook.*.command` keys (including empty driver names) through `GIT_CONFIG_COUNT` / `GIT_CONFIG_KEY_N` / `GIT_CONFIG_VALUE_N`, and fails closed when an adversarial config exceeds override caps.
+  - Diff, log, show, and status callers also pass `--no-ext-diff`, `--no-textconv`, `--submodule=short`, and `--ignore-submodules=dirty` so submodule filters and diff drivers cannot run.
+  - Partial-clone blob prefetch pins `GIT_ALLOW_PROTOCOL` to standard transports (`file:git:http:https:ssh`), passes `--no-auto-maintenance`, and enforces a strict allowlist on repository-local config keys so `core.sshCommand`, `remote.*.uploadpack`, `http.cookieFile`, `http.saveCookies`, `gc.*`, `
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3550,7 +2917,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99bf226f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9e5619c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
