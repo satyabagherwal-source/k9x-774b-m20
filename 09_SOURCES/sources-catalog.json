@@ -10415,8 +10415,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
     "license": "Open-Source",
-    "contentHash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
-    "lastHarvestedAt": "2026-12-22T04:08:21.461Z",
+    "contentHash": "e380355cae677ddc6d2b682ebc8cd0fac69e8f971e019a662a4be6345c6be543",
+    "lastHarvestedAt": "2026-12-30T06:55:14.878Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16"
   },
   "mrjackwills-oxker": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "84a639a6",
+    "sourceVersion": "06574000",
     "license": "Apache-2.0",
-    "contentHash": "21fb37e64e82a60955685c1c00332a97b8f0dd8eaf12c861adf5d525251027c4",
-    "lastHarvestedAt": "2026-12-28T06:49:01.556Z",
+    "contentHash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
+    "lastHarvestedAt": "2026-12-30T06:55:21.603Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
@@ -13493,10 +13493,10 @@
     "repository": "oshai/kotlin-logging",
     "platform": "github",
     "sourceUrl": "https://github.com/oshai/kotlin-logging",
-    "sourceVersion": "17b14c41",
+    "sourceVersion": "2bd9d453",
     "license": "Apache-2.0",
-    "contentHash": "4f0fb5f784a4d682aad289ec7e7b4d03ff95bfb52ee11365495f9e88c095addb",
-    "lastHarvestedAt": "2026-12-19T18:51:48.558Z",
+    "contentHash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
+    "lastHarvestedAt": "2026-12-30T06:55:23.512Z",
     "learningId": "learn-github-oshai-kotlin-logging"
   },
   "nexu-io-openmotion": {

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:40:43.873Z",
-  "total_cycles_completed": 21354,
-  "total_learnings_persisted": 21354,
-  "total_rules_promoted": 17923,
+  "last_updated": "2026-12-30T06:55:23.520Z",
+  "total_cycles_completed": 21357,
+  "total_learnings_persisted": 21357,
+  "total_rules_promoted": 17925,
   "history": [
-    {
-      "timestamp": "2026-12-29T11:29:16.229Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T11:29:21.185Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T11:29:22.227Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T11:46:50.883Z",
       "repository": "ntex-rs/ntex",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T06:40:43.873Z",
       "repository": "xevrion/hatchzip",
       "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:55:14.888Z",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:55:21.611Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:55:23.520Z",
+      "repository": "oshai/kotlin-logging",
+      "learningId": "learn-github-oshai-kotlin-logging",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T06:40:52.420Z",
-    "lastVerified": "2026-12-30T06:40:52.420Z",
+    "lastChecked": "2026-12-30T06:55:28.069Z",
+    "lastVerified": "2026-12-30T06:55:28.069Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T05:57:49.393Z",
-    "lastVerified": "2026-12-30T05:57:49.393Z",
+    "lastChecked": "2026-12-30T06:55:26.475Z",
+    "lastVerified": "2026-12-30T06:55:26.475Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -972,9 +972,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-29T23:20:09.802Z",
+    "lastChecked": "2026-12-30T06:55:21.038Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-29T23:20:09.802Z"
+    "lastVerified": "2026-12-30T06:55:21.038Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4495,9 +4495,9 @@
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
     "officialUrl": "https://github.com/vlcn-io/cr-sqlite",
-    "lastChecked": "2026-12-28T21:01:07.044Z",
+    "lastChecked": "2026-12-30T06:55:24.256Z",
     "revisionIdentifier": "43ab94ca",
-    "lastVerified": "2026-12-28T21:01:07.044Z"
+    "lastVerified": "2026-12-30T06:55:24.256Z"
   },
   "transact-rs-sqlx": {
     "name": "transact-rs/sqlx",
@@ -5981,9 +5981,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-29T00:21:06.716Z",
+    "lastChecked": "2026-12-30T06:55:18.719Z",
     "revisionIdentifier": "298d940a",
-    "lastVerified": "2026-12-29T00:21:06.716Z"
+    "lastVerified": "2026-12-30T06:55:18.719Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -8699,14 +8699,14 @@
     "officialUrl": "https://github.com/apache/maka",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T06:48:59.208Z",
-    "lastVerified": "2026-12-28T06:48:59.208Z",
+    "lastChecked": "2026-12-30T06:55:19.437Z",
+    "lastVerified": "2026-12-30T06:55:19.437Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-maka",
-    "contentHash": "21fb37e64e82a60955685c1c00332a97b8f0dd8eaf12c861adf5d525251027c4",
+    "contentHash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
     "promotedRulesCount": 1,
-    "recentFixesCount": 16,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12306,5 +12306,39 @@
     "lastChecked": "2026-12-30T06:40:42.811Z",
     "revisionIdentifier": "e22a63f7",
     "lastVerified": "2026-12-30T06:40:42.811Z"
+  },
+  "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T06:55:13.557Z",
+    "lastVerified": "2026-12-30T06:55:13.557Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+    "contentHash": "e380355cae677ddc6d2b682ebc8cd0fac69e8f971e019a662a4be6345c6be543",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oshai-kotlin-logging": {
+    "name": "oshai/kotlin-logging",
+    "officialUrl": "https://github.com/oshai/kotlin-logging",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-30T06:55:21.155Z",
+    "lastVerified": "2026-12-30T06:55:21.155Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oshai-kotlin-logging",
+    "contentHash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -22810,3 +22810,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4211da0f` | Multi-dimensional audit evidence | 2026-12-30T06:23:07.354Z |
 | `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-30T06:40:41.526Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `4385e0b9` | Multi-dimensional audit evidence | 2026-12-30T06:40:43.864Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T06:55:14.878Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `06574000` | Multi-dimensional audit evidence | 2026-12-30T06:55:21.603Z |
+| `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `2bd9d453` | Multi-dimensional audit evidence | 2026-12-30T06:55:23.512Z |

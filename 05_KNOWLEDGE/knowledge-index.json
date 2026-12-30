@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T06:40:58.895Z",
+  "last_updated": "2026-12-30T06:55:34.745Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42779,
+  "total_items": 42784,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -303458,7 +303458,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "source_version": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
-      "content_hash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
+      "content_hash": "e380355cae677ddc6d2b682ebc8cd0fac69e8f971e019a662a4be6345c6be543",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md",
       "promoted_rules": [],
@@ -303467,7 +303467,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:08:20.973Z",
+      "verified_at": "2026-12-30T06:55:14.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303484,9 +303484,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "source_version": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
-      "content_hash": "6149da1b80af9a69100eb313dad45bb40225c7be7592b58413639dc734f33d51",
+      "content_hash": "2e43755f14c1f470ee216e2e30b01851392d67cf2a914f4a2bef13f2b5cbfc72",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:08:21.996Z"
+      "persisted_at": "2026-12-30T06:55:15.410Z"
     },
     "rule-8996": {
       "learning_id": "rule-8996",
@@ -303635,9 +303635,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings",
       "source_version": "HEAD",
-      "content_hash": "574e23b7e2149c5d07bca4bcf21239f85d0efe3652d77be3de4fece12487d39c",
+      "content_hash": "9fed802d609afd01b5341a2c868dd142b164adf6f9a8a6cc560569d018b1c1a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:08:36.864Z"
+      "persisted_at": "2026-12-30T06:55:31.873Z"
     },
     "learn-huggingface-orcarouter-orcacyber-nano-1-0": {
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
@@ -349127,8 +349127,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "84a639a6",
-      "content_hash": "21fb37e64e82a60955685c1c00332a97b8f0dd8eaf12c861adf5d525251027c4",
+      "source_version": "06574000",
+      "content_hash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -349261,6 +349261,11 @@
           "number": 16244,
           "title": "resolve main CI failures in nested list jumps and migration test fixtures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16573,
+          "title": "add Room scheduled messages UI and Automations overview",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -349268,7 +349273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T06:49:00.971Z",
+      "verified_at": "2026-12-30T06:55:21.015Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349310,10 +349315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "3a362c9d",
-      "content_hash": "29b895ec4978861be83aa30227a163b6e2ba3df2989a849347a8f1dbfb18d858",
+      "source_version": "06574000",
+      "content_hash": "f5c9852471ae07615ec571c39277338a3e5842916223260f2090133850cd1847",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:06:51.447Z"
+      "persisted_at": "2026-12-30T06:55:22.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -349322,10 +349327,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "84a639a6",
-      "content_hash": "d77e75ebaf6365dca77696b767b4c37ec1221bf24e22d4a5d3373833be35dc03",
+      "source_version": "06574000",
+      "content_hash": "da149eae98c80f0857c182e9632f199ab26f87a80bc5cfb5fddaf604e0588cae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:49:03.088Z"
+      "persisted_at": "2026-12-30T06:55:23.376Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -349335,9 +349340,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "edb783733e8b8a0380479dfab2d0ad6b092c1a5d76f6cfcab465e74855ffa51d",
+      "content_hash": "9b6665f43a6cfe912d548d3411429e2b0eec4cca3c0b6a42f36bd2f95343a136",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:08:27.028Z"
+      "persisted_at": "2026-12-30T06:55:30.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -349347,9 +349352,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e0a0c4194f6632757845f15413ec76e9177881e2e9f508c66e08f214cbd0926",
+      "content_hash": "2e38c04c0fcaac15b1fe79572f800d10481c42dcf8f796be5877ba543a7031c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:49:23.273Z"
+      "persisted_at": "2026-12-30T06:55:30.823Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -379040,10 +379045,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oshai-kotlin-logging-quality-verification-intelligence-oshai-kotlin-logging-core.md",
       "title": "Quality & Verification Intelligence: oshai/kotlin-logging Core Invariants",
       "repository": "oshai/kotlin-logging",
-      "source_version": "17b14c41",
-      "content_hash": "e80315bac6ef990813204a2cf20dde62eb59170a48654bf1828b93f17a0e62b3",
+      "source_version": "2bd9d453",
+      "content_hash": "d74801ae5110ed9f2a503f39183d1de243cd3f07f9e283c326abebd935535848",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:51:49.248Z"
+      "persisted_at": "2026-12-30T06:55:24.620Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging",
@@ -379052,10 +379057,10 @@
       "relative_path": "08_VERIFICATION/oshai-kotlin-logging-verification-protocol-empirical-defect-shield-for-oshai-kot.md",
       "title": "Verification Protocol: Empirical Defect Shield for oshai/kotlin-logging",
       "repository": "oshai/kotlin-logging",
-      "source_version": "17b14c41",
-      "content_hash": "54481d7261399bffdcee6ad458f5de48196922f19ac1b9df89aade78aff893fd",
+      "source_version": "2bd9d453",
+      "content_hash": "8791235e4d1e8ccfefc972c8dabcbf8516ae47ffa2bdea4b810c762f4f510343",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:51:49.522Z"
+      "persisted_at": "2026-12-30T06:55:25.083Z"
     },
     "candidate_directive-ci-harden-workflow-token-permissions-and-update-security-maven-docs": {
       "item_id": "candidate_directive-ci-harden-workflow-token-permissions-and-update-security-maven-docs",
@@ -379077,9 +379082,9 @@
       "title": "Quality & Verification Intelligence: oshai-kotlin-logging-learnings Core Invariants",
       "repository": "oshai-kotlin-logging-learnings",
       "source_version": "HEAD",
-      "content_hash": "e825535260af29d55724034455680a74b0cb3bf9338121ebd4ab1f7ce523600d",
+      "content_hash": "f3747f5eb57f86ba5ad409cc4e316abc7ca9ca6a952dc01c3f747ccee49b6871",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:52:00.360Z"
+      "persisted_at": "2026-12-30T06:55:34.260Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oshai-kotlin-logging-learnings",
@@ -379089,9 +379094,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oshai-kotlin-logging-learnings",
       "repository": "oshai-kotlin-logging-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bc152b8bf770308eb38ba6ff1898f6f324689ca29ae3f443213909b9dd7719f",
+      "content_hash": "ade10cf88bbe8209d74f128385422e4081b81fd481c405cacca46efca51bd852",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:52:00.640Z"
+      "persisted_at": "2026-12-30T06:55:34.745Z"
     },
     "rule-10616": {
       "learning_id": "rule-10616",
@@ -603611,6 +603616,68 @@
       "content_hash": "6083d4043c23e6df1c8f6037136d846000e6f41fe996bb931c2d758c1c293cc0",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T06:40:54.621Z"
+    },
+    "rule-16573": {
+      "learning_id": "rule-16573",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16573,
+      "title": "add Room scheduled messages UI and Automations overview",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "06574000",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T06:55:21.015Z"
+    },
+    "candidate_directive-add-room-scheduled-messages-ui-and-automations-overview": {
+      "item_id": "candidate_directive-add-room-scheduled-messages-ui-and-automations-overview",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6615-add-room-scheduled-messages-ui-and-automations-overview.md",
+      "title": "add Room scheduled messages UI and Automations overview",
+      "repository": "apache/maka",
+      "source_version": "06574000",
+      "content_hash": "9cfb3b51b6bfca232f7db74adc53eed7c3c881ffb1376bd1ea050d481d73c67a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T06:55:22.123Z"
+    },
+    "candidate_directive-add-anthropic-oss-scanner-dockerfile-and-threat-model": {
+      "item_id": "candidate_directive-add-anthropic-oss-scanner-dockerfile-and-threat-model",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-67KF-add-anthropic-oss-scanner-dockerfile-and-threat-model.md",
+      "title": "add Anthropic OSS Scanner Dockerfile and threat model",
+      "repository": "oshai/kotlin-logging",
+      "source_version": "2bd9d453",
+      "content_hash": "f8ca058258393737634959c54d56b0da56b21c0ce6a0606d34f17afbb26071d8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T06:55:24.112Z"
+    },
+    "candidate_directive-workbench-add-room-scheduled-messages-ui-and-automations-overview": {
+      "item_id": "candidate_directive-workbench-add-room-scheduled-messages-ui-and-automations-overview",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6C1B-workbench-add-room-scheduled-messages-ui-and-automations-overview.md",
+      "title": "workbench): add Room scheduled messages UI and Automations overview",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a778d1b46f405773cfa2b2186e068966f83de4e3c57e31665daa9e10346f63ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T06:55:29.905Z"
+    },
+    "candidate_directive-security-add-anthropic-oss-scanner-dockerfile-and-threat-model": {
+      "item_id": "candidate_directive-security-add-anthropic-oss-scanner-dockerfile-and-threat-model",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6F0X-security-add-anthropic-oss-scanner-dockerfile-and-threat-model.md",
+      "title": "security): add Anthropic OSS Scanner Dockerfile and threat model",
+      "repository": "oshai-kotlin-logging-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f34195c945036a44f32f92a19cd455a23cb5a93e892ea5576767cd3db308085",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T06:55:33.777Z"
     }
   },
   "ai-builder-brain": {

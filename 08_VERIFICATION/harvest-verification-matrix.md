@@ -22777,3 +22777,6 @@
 | `CYCLE-20261230-0P5H` | `2026-12-30T06:23:07.349Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16571` | Yes (`5907fc08...`) |
 | `CYCLE-20261230-NAJY` | `2026-12-30T06:40:41.518Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`724813b5...`) |
 | `CYCLE-20261230-NCCW` | `2026-12-30T06:40:43.856Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16572` | Yes (`4a4a5b3b...`) |
+| `CYCLE-20261230-60FQ` | `2026-12-30T06:55:14.870Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`e380355c...`) |
+| `CYCLE-20261230-65ML` | `2026-12-30T06:55:21.597Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16573` | Yes (`3e36e06f...`) |
+| `CYCLE-20261230-673M` | `2026-12-30T06:55:23.506Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16574` | Yes (`64774570...`) |

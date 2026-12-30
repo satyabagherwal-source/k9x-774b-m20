@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:40:57.757Z",
+  "last_updated": "2026-12-30T06:55:33.777Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206017,6 +206017,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-658F0A-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-6615",
+      "directive_title": "add Room scheduled messages UI and Automations overview",
+      "source_repo": "apache/maka",
+      "source_commit": "06574000",
+      "staged_file": "11_INBOX/candidate-directives/CD-6615-add-room-scheduled-messages-ui-and-automations-overview.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-67KF",
+      "directive_title": "add Anthropic OSS Scanner Dockerfile and threat model",
+      "source_repo": "oshai/kotlin-logging",
+      "source_commit": "2bd9d453",
+      "staged_file": "11_INBOX/candidate-directives/CD-67KF-add-anthropic-oss-scanner-dockerfile-and-threat-model.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-6C1B",
+      "directive_title": "workbench): add Room scheduled messages UI and Automations overview",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6C1B-workbench-add-room-scheduled-messages-ui-and-automations-overview.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6F0X",
+      "directive_title": "security): add Anthropic OSS Scanner Dockerfile and threat model",
+      "source_repo": "oshai-kotlin-logging-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6F0X-security-add-anthropic-oss-scanner-dockerfile-and-threat-model.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
     }
   ]
 }

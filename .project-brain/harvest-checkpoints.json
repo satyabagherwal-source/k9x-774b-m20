@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T06:40:43.878Z",
+  "last_updated": "2026-12-30T06:55:23.524Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
-      "verified_at": "2026-12-22T04:08:21.473Z",
+      "content_hash": "e380355cae677ddc6d2b682ebc8cd0fac69e8f971e019a662a4be6345c6be543",
+      "verified_at": "2026-12-30T06:55:14.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:08:21.473Z"
+      "last_updated": "2026-12-30T06:55:14.893Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "21fb37e64e82a60955685c1c00332a97b8f0dd8eaf12c861adf5d525251027c4",
-      "verified_at": "2026-12-28T06:49:01.567Z",
+      "content_hash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
+      "verified_at": "2026-12-30T06:55:21.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T06:49:01.567Z"
+      "last_updated": "2026-12-30T06:55:21.615Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",
@@ -20361,14 +20361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oshai-kotlin-logging",
-      "content_hash": "4f0fb5f784a4d682aad289ec7e7b4d03ff95bfb52ee11365495f9e88c095addb",
-      "verified_at": "2026-12-19T18:51:48.568Z",
+      "content_hash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
+      "verified_at": "2026-12-30T06:55:23.523Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T18:51:48.568Z"
+      "last_updated": "2026-12-30T06:55:23.523Z"
     },
     "nexu-io/openmotion": {
       "repository": "nexu-io/openmotion",
