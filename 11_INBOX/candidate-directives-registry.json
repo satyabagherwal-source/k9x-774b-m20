@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T00:00:19.393Z",
+  "last_updated": "2026-12-30T00:12:42.824Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,14 +17601,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-ITI4",
+      "id": "CD-SCLJ",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ITI4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SCLJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-29",
+      "date_staged": "2026-12-30",
       "domain_letter": "D"
     },
     {
@@ -204183,14 +204183,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-X0B5",
+      "id": "CD-SAO3",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X0B5-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SAO3-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-29",
+      "date_staged": "2026-12-30",
       "domain_letter": "D"
     },
     {
@@ -204717,6 +204717,44 @@
       "source_repo": "lioensky-vcptoolbox",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B200F3-empirical-invariant-guard-in-agents-md.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-S8T9",
+      "directive_title": "Configure CodeRabbit reviews for scrapy-redis",
+      "source_repo": "rmax-scrapy-redis-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S8T9-configure-coderabbit-reviews-for-scrapy-redis.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-51C5E8",
+      "directive_title": "Configure CodeRabbit reviews for scrapy-redis",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rmax-scrapy-redis",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-51C5E8-configure-coderabbit-reviews-for-scrapy-.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-4920C2",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4920C2-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-18B339",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-18B339-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-30"
     }
   ]

@@ -22728,3 +22728,4 @@ Every entry in this ledger must capture:
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `70aba62f` | Multi-dimensional audit evidence | 2026-12-29T23:59:33.854Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f49b529` | Multi-dimensional audit evidence | 2026-12-29T23:59:34.877Z |
 | `learn-dom-d-ddba0475` | `project://faker-js-faker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md` | 2026-12-30T00:00:13.077Z |
+| `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `5a1af5a4` | Multi-dimensional audit evidence | 2026-12-30T00:12:29.195Z |

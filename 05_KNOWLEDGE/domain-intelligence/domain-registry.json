@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T00:00:19.795Z",
+  "last_updated": "2026-12-30T00:12:43.236Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -17811,8 +17811,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "158ebd0e9d83e3812b34a929dd626d04cede84a8ab30afe5425ac8c69b199e38",
-      "created_at": "2026-12-29T16:09:25.160Z"
+      "content_hash": "cfc1ae616b654c71364f86683be848179e75dec101c04120dfc72fd8c11589bc",
+      "created_at": "2026-12-30T00:12:43.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26191,8 +26191,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "4025691ab96642c7bfb8f34537e338ddf17ba5ce164cd2786914bb650d75df2f",
-      "created_at": "2026-12-29T23:20:21.532Z"
+      "content_hash": "a6f3b76062ee528c4b9ee0a674efa908bc84650f197f3683593cad0440bc0e1b",
+      "created_at": "2026-12-30T00:12:40.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -46348,8 +46348,8 @@
       "title": "Architecture Intelligence: rmax/scrapy-redis Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-architecture-intelligence-rmax-scrapy-redis-core-invariants.md",
       "repository": "rmax/scrapy-redis",
-      "content_hash": "5432ffc13c29adbf870db9ab2c2e0801c5a29c78165f7734b7496ae045a1623e",
-      "created_at": "2026-12-16T01:54:10.648Z"
+      "content_hash": "33177acdd6b84ab354a959a6f33290e01ec32f1623ad6df015ae908f3a4e18df",
+      "created_at": "2026-12-30T00:12:30.040Z"
     },
     "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants",
@@ -46357,8 +46357,8 @@
       "title": "Architecture Intelligence: rmax-scrapy-redis-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-learnings-architecture-intelligence-rmax-scrapy-redis-learning.md",
       "repository": "rmax-scrapy-redis-learnings",
-      "content_hash": "fdc0607112a86aa5aebde5a1b021655e1cc8d25d2dcfb317428d488a419c4241",
-      "created_at": "2026-12-16T01:54:23.819Z"
+      "content_hash": "dec0d164a1827a70e879c81c1b9b2aadac2bebb301ef54e586a960f24ca3809d",
+      "created_at": "2026-12-30T00:12:38.337Z"
     },
     "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T00:00:20.614Z",
+  "last_updated": "2026-12-30T00:12:43.631Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42631,
+  "total_items": 42633,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f07bf0e54b711de11a93c097f54b2c4eefd08722380892801ab5c087da014430",
+      "content_hash": "f8d3f66a3cd3b19faad7a02e2a190efb6e3200a346c2fcce9f6473c11132f181",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T23:20:21.948Z"
+      "persisted_at": "2026-12-30T00:12:41.129Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "931ca6759067363790166dea3f0fffaf16fac076a0d738e2af0992a019cbd6bc",
+      "content_hash": "013c8e44a997f2e5b59693759093f72fed49d9a567395e57f34e855052553dbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T23:20:22.357Z"
+      "persisted_at": "2026-12-30T00:12:41.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238722,9 +238722,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "158ebd0e9d83e3812b34a929dd626d04cede84a8ab30afe5425ac8c69b199e38",
+      "content_hash": "cfc1ae616b654c71364f86683be848179e75dec101c04120dfc72fd8c11589bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:09:25.160Z"
+      "persisted_at": "2026-12-30T00:12:43.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238734,9 +238734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "18736a9f8d95de025c44dc585eea3561a82a3bb70954b24e13e8c366b77c568a",
+      "content_hash": "bb123e8294bc4386f78d8096b709c6db1a5ac1590084e094a7e0227fb56377b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:09:25.590Z"
+      "persisted_at": "2026-12-30T00:12:43.631Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -277072,9 +277072,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4025691ab96642c7bfb8f34537e338ddf17ba5ce164cd2786914bb650d75df2f",
+      "content_hash": "a6f3b76062ee528c4b9ee0a674efa908bc84650f197f3683593cad0440bc0e1b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T23:20:21.532Z"
+      "persisted_at": "2026-12-30T00:12:40.765Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -371320,8 +371320,8 @@
       "slug": "rmax-scrapy-redis",
       "platform": "github",
       "source_url": "https://github.com/rmax/scrapy-redis",
-      "source_version": "395d6d0b",
-      "content_hash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
+      "source_version": "5a1af5a4",
+      "content_hash": "1a063c4eafa6bde112884c745c3187401c1030254cf59fc43cfa68e60d7b2ef5",
       "dossier_path": "07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
       "promoted_rules": [
@@ -371339,6 +371339,11 @@
           "number": 14278,
           "title": "pool registry deadlock when GC runs during pool creation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16516,
+          "title": "Configure CodeRabbit reviews for scrapy-redis",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -371346,7 +371351,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:54:09.510Z",
+      "verified_at": "2026-12-30T00:12:28.632Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -371388,10 +371393,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-architecture-intelligence-rmax-scrapy-redis-core-invariants.md",
       "title": "Architecture Intelligence: rmax/scrapy-redis Core Invariants",
       "repository": "rmax/scrapy-redis",
-      "source_version": "395d6d0b",
-      "content_hash": "5432ffc13c29adbf870db9ab2c2e0801c5a29c78165f7734b7496ae045a1623e",
+      "source_version": "5a1af5a4",
+      "content_hash": "33177acdd6b84ab354a959a6f33290e01ec32f1623ad6df015ae908f3a4e18df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:54:10.648Z"
+      "persisted_at": "2026-12-30T00:12:30.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rmax-scrapy-redis": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rmax-scrapy-redis",
@@ -371400,10 +371405,10 @@
       "relative_path": "08_VERIFICATION/rmax-scrapy-redis-verification-protocol-empirical-defect-shield-for-rmax-scrapy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rmax/scrapy-redis",
       "repository": "rmax/scrapy-redis",
-      "source_version": "395d6d0b",
-      "content_hash": "8eee759c2d7285054872759a242525fc042c42dbee4d824355e8678d815eb40e",
+      "source_version": "5a1af5a4",
+      "content_hash": "4432a45c9a5ac971e8cc3c4dbdcaf44d7fbb7bb78426b1abe5453c3dcf8cb9d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:54:11.002Z"
+      "persisted_at": "2026-12-30T00:12:30.461Z"
     },
     "candidate_directive-tokio-util-improve-panic-docs-for-delayqueue": {
       "item_id": "candidate_directive-tokio-util-improve-panic-docs-for-delayqueue",
@@ -371437,9 +371442,9 @@
       "title": "Architecture Intelligence: rmax-scrapy-redis-learnings Core Invariants",
       "repository": "rmax-scrapy-redis-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdc0607112a86aa5aebde5a1b021655e1cc8d25d2dcfb317428d488a419c4241",
+      "content_hash": "dec0d164a1827a70e879c81c1b9b2aadac2bebb301ef54e586a960f24ca3809d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:54:23.819Z"
+      "persisted_at": "2026-12-30T00:12:38.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rmax-scrapy-redis-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rmax-scrapy-redis-learnings",
@@ -371449,9 +371454,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rmax-scrapy-redis-learnings",
       "repository": "rmax-scrapy-redis-learnings",
       "source_version": "HEAD",
-      "content_hash": "f79d4540e357b00b32730f386813b30957dff7eaad3ff1269a12cf9dfdfe3635",
+      "content_hash": "f3ceaf88030cb948544531472db9f087c856c0d4a0c0a18c61971589e1390e49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:54:24.130Z"
+      "persisted_at": "2026-12-30T00:12:38.732Z"
     },
     "learn-huggingface-memtensor-memt-1-0-pro": {
       "learning_id": "learn-huggingface-memtensor-memt-1-0-pro",
@@ -466474,13 +466479,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ITI4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SCLJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3f05f5339374c8b4d9a442c7fc1d847140ba12fa697e400d980ea14eb2e30ff",
+      "content_hash": "ce7e030b013123864e4ff45cf10bd4baa58bf3331962b7cd2692c5acdc475b62",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T16:09:24.700Z"
+      "persisted_at": "2026-12-30T00:12:42.824Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -600753,13 +600758,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X0B5-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SAO3-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "09abe13e76da8f98090817e36cef716590895a600f7bf0f0154dab995c0c5cc1",
+      "content_hash": "e70247434918a48f03483b81f13cf9b27bb264835b848f16fb4a6d44eb87756a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T23:20:20.946Z"
+      "persisted_at": "2026-12-30T00:12:40.324Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -601443,6 +601448,32 @@
       "content_hash": "fb7054d5d72e6ce13e0a4be4c8df0faa0c1e3ab1d96f557739dafdea1474348a",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T00:00:20.226Z"
+    },
+    "rule-16516": {
+      "learning_id": "rule-16516",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16516,
+      "title": "Configure CodeRabbit reviews for scrapy-redis",
+      "source_url": "https://github.com/rmax/scrapy-redis",
+      "source_version": "5a1af5a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T00:12:28.632Z"
+    },
+    "candidate_directive-configure-coderabbit-reviews-for-scrapy-redis": {
+      "item_id": "candidate_directive-configure-coderabbit-reviews-for-scrapy-redis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S8T9-configure-coderabbit-reviews-for-scrapy-redis.md",
+      "title": "Configure CodeRabbit reviews for scrapy-redis",
+      "repository": "rmax-scrapy-redis-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61a2c674bc322323f5e3807829b989007650f8ca4d09a92e66796272edbb1404",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T00:12:37.918Z"
     }
   },
   "ai-builder-brain": {

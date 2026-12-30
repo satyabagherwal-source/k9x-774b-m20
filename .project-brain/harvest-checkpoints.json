@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T23:59:34.990Z",
+  "last_updated": "2026-12-30T00:12:29.205Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3006,14 +3006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rmax-scrapy-redis",
-      "content_hash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
-      "verified_at": "2026-12-16T01:54:09.933Z",
+      "content_hash": "1a063c4eafa6bde112884c745c3187401c1030254cf59fc43cfa68e60d7b2ef5",
+      "verified_at": "2026-12-30T00:12:29.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:54:09.933Z"
+      "last_updated": "2026-12-30T00:12:29.205Z"
     },
     "cypress-io/cypress": {
       "repository": "cypress-io/cypress",

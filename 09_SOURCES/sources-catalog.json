@@ -1913,10 +1913,10 @@
     "repository": "rmax/scrapy-redis",
     "platform": "github",
     "sourceUrl": "https://github.com/rmax/scrapy-redis",
-    "sourceVersion": "395d6d0b",
+    "sourceVersion": "5a1af5a4",
     "license": "MIT",
-    "contentHash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
-    "lastHarvestedAt": "2026-12-16T01:54:09.922Z",
+    "contentHash": "1a063c4eafa6bde112884c745c3187401c1030254cf59fc43cfa68e60d7b2ef5",
+    "lastHarvestedAt": "2026-12-30T00:12:29.195Z",
     "learningId": "learn-github-rmax-scrapy-redis"
   },
   "cypress-io-cypress": {
