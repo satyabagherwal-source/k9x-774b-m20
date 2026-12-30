@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T21:20:58.643Z",
+  "last_updated": "2026-12-30T21:36:36.838Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43056,
+  "total_items": 43062,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233697,7 +233697,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
       "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
+      "content_hash": "22ebc129b8f9e14128ff31ac6df8096dd4bb107051ad94128b4ed0bb16ebb8fa",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "promoted_rules": [
@@ -233722,7 +233722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:27:30.529Z",
+      "verified_at": "2026-12-30T21:35:29.032Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265364,13 +265364,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "fda075a5284550a1f7d91a3e61bbebcd56cb2c21cda13126611953a437b721ea",
+      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
+      "content_hash": "f263ff6e598481e74c8b0ff0953b9e02c0b86afd164c955462a18d00fa0471e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:05:09.867Z"
+      "persisted_at": "2026-12-30T21:35:30.135Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -288440,8 +288440,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "c2ced55c",
-      "content_hash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
+      "source_version": "966ad37b",
+      "content_hash": "ae3c276fee2ec4322300bc4cfcdb2b05b56d038802abc1282519d27f414dcd39",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -288584,6 +288584,11 @@
           "number": 16228,
           "title": "recover without the TLS Secret",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16687,
+          "title": "withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288591,7 +288596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:22:58.738Z",
+      "verified_at": "2026-12-30T21:35:39.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288645,10 +288650,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "c2ced55c",
-      "content_hash": "2dc8dafaa11b025bb31811dfd815c1076d678eb2eb121878f6ab9cd59ddacd47",
+      "source_version": "966ad37b",
+      "content_hash": "5c76c444b70f3ecfc02d68fc6b2c34891ce2e2fec11b51725f94eb32daf3e796",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:23:00.873Z"
+      "persisted_at": "2026-12-30T21:35:41.643Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -288744,9 +288749,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "92543f50b56950b210dfe35d633d7c9cd73d15d1e59aa0f663c1932787e37381",
+      "content_hash": "60a4e75e68eb14867a1044b0402a209467985568d3886977ff4491d920898890",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:23:10.621Z"
+      "persisted_at": "2026-12-30T21:35:59.032Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -302862,8 +302867,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "6befa228",
-      "content_hash": "9889d9542f409a621321c9aa30f48b12e30aed29ef7973e07877c6089be14bfe",
+      "source_version": "22c1e41a",
+      "content_hash": "fab9c91a438db3271be6330c8202bb0573dd4d704cdf36746a232b0e45c070f4",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -302941,6 +302946,11 @@
           "number": 16403,
           "title": "Multi-Byte Unicode Boundary Preservation in Byte-Budgeted Truncations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16688,
+          "title": "combine hybrid web search with literal, project-scoped prompt matching",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302948,7 +302958,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T08:38:36.458Z",
+      "verified_at": "2026-12-30T21:35:44.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302990,10 +303000,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "6befa228",
-      "content_hash": "9b9a81aef69252a2be232bbc461b3292dd9afb6fcef5372e66d99ee5b75428d0",
+      "source_version": "22c1e41a",
+      "content_hash": "0324080382a8b8fbd677839f3d88f8af2a848992c080f56ee37592f8fa8f844a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T08:38:39.269Z"
+      "persisted_at": "2026-12-30T21:35:45.995Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -303002,10 +303012,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "6befa228",
-      "content_hash": "4bcd4feb2b5613c1a55189e305957d3da4a8219da36f11608c2201148798f363",
+      "source_version": "22c1e41a",
+      "content_hash": "00ee853b843018d97b99b99657eb7ae6e842e078de340b0f99a8881d3c47687b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:38:39.712Z"
+      "persisted_at": "2026-12-30T21:35:46.451Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -303051,9 +303061,9 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbef8cb7a21d74191eaa18532debfdc3c7b89e2bbdf34ca0631669791b5ff3c7",
+      "content_hash": "8b4d18827056fb1a2aaf8f0966d00775f52504c06548d20ed12e349e10b735de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T08:38:49.485Z"
+      "persisted_at": "2026-12-30T21:36:36.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni",
@@ -303063,9 +303073,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz-opencode-mem-learnings",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1b70407c3b648c9c4540785ffe8f68aaed918dd4080678b12fc4f48405e65ef",
+      "content_hash": "8af2b3442a2514f1759b4c065f0773955f149427aadb77027ab38a4ebd08269a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:38:49.992Z"
+      "persisted_at": "2026-12-30T21:36:36.838Z"
     },
     "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5",
@@ -326704,10 +326714,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-chaos-mesh-chaos-mesh-quality-verification-intelligence-chaos-mesh-chaos-mesh-co.md",
       "title": "Quality & Verification Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "86442479",
-      "content_hash": "171e317bde8b17c87b1bdf20bf308c3d822d48386188fff0e6d1eb30b04793c8",
+      "source_version": "966ad37b",
+      "content_hash": "da3c9e3110f06202205955738424af2cf4a6010ee8bbe8f03973717f2047f57c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:19:47.520Z"
+      "persisted_at": "2026-12-30T21:35:41.098Z"
     },
     "rule-9403": {
       "learning_id": "rule-9403",
@@ -336933,9 +336943,9 @@
       "title": "Quality & Verification Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a234be113c01ae86734611bb33fec7638d466983123e8b50b63b677ec372054",
+      "content_hash": "f4218622fda461b0bb6d9787a7ac3c68eb352864bd5fe19ecf6481d2d013d38a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:19:53.273Z"
+      "persisted_at": "2026-12-30T21:35:58.563Z"
     },
     "candidate_directive-hpu-hpu-backend-moves-to-use-zhc-0-12-4": {
       "item_id": "candidate_directive-hpu-hpu-backend-moves-to-use-zhc-0-12-4",
@@ -347250,9 +347260,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c56f123485c01e98c704c01af5f2d61f6b12a7b85923fcc39dd5ae33dac4739d",
+      "content_hash": "b76182ad150c282fd8331c0085fd017dd70f68e65cb1ea446e96f09133a38753",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T17:28:00.211Z"
+      "persisted_at": "2026-12-30T21:35:50.288Z"
     },
     "candidate_directive-utils-add-repository-field-for-npm-provenance-publish": {
       "item_id": "candidate_directive-utils-add-repository-field-for-npm-provenance-publish",
@@ -607671,6 +607681,82 @@
       "content_hash": "7be0aea3f68c0008d8be0b8e8294d27cdf90af08fdea29ca0fa5af432cf7afc8",
       "domain_letter": "A",
       "persisted_at": "2026-12-30T21:20:58.313Z"
+    },
+    "rule-16687": {
+      "learning_id": "rule-16687",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16687,
+      "title": "withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "966ad37b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T21:35:39.475Z"
+    },
+    "candidate_directive-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0": {
+      "item_id": "candidate_directive-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8ZS-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0.md",
+      "title": "withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "966ad37b",
+      "content_hash": "dde7ef3f5ac99058e7b793a1dbe047533b3df9048a67fdb1b72c966957c467a9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T21:35:40.554Z"
+    },
+    "rule-16688": {
+      "learning_id": "rule-16688",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16688,
+      "title": "combine hybrid web search with literal, project-scoped prompt matching",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "22c1e41a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T21:35:44.397Z"
+    },
+    "candidate_directive-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching": {
+      "item_id": "candidate_directive-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCU4-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching.md",
+      "title": "combine hybrid web search with literal, project-scoped prompt matching",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "22c1e41a",
+      "content_hash": "574bab34095a6241c2e3cb61d450dc3befef2e6e2697265b241e66cb76cdce2a",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-30T21:35:45.533Z"
+    },
+    "candidate_directive-httpchaos-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0": {
+      "item_id": "candidate_directive-httpchaos-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MMIV-httpchaos-withdraw-pending-rules-on-stop-and-upgrade-chaos-tproxy-to-v0-7-0.md",
+      "title": "httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad3cd1360c8a4725f49e8c714fc35ad7df54d9dc7142d17b72e50d2f13f4634b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T21:35:58.088Z"
+    },
+    "candidate_directive-search-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching": {
+      "item_id": "candidate_directive-search-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFL3-search-combine-hybrid-web-search-with-literal-project-scoped-prompt-matching.md",
+      "title": "search): combine hybrid web search with literal, project-scoped prompt matching",
+      "repository": "tickernelz-opencode-mem-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55f3b88370701b23729ac9b87544803a42f07d5871276a28be04a06dce7da3d8",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-30T21:36:35.752Z"
     }
   },
   "ai-builder-brain": {

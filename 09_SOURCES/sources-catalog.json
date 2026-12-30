@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "6befa228",
+    "sourceVersion": "22c1e41a",
     "license": "MIT",
-    "contentHash": "9889d9542f409a621321c9aa30f48b12e30aed29ef7973e07877c6089be14bfe",
-    "lastHarvestedAt": "2026-12-29T08:38:36.979Z",
+    "contentHash": "fab9c91a438db3271be6330c8202bb0573dd4d704cdf36746a232b0e45c070f4",
+    "lastHarvestedAt": "2026-12-30T21:35:45.042Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "c2ced55c",
+    "sourceVersion": "966ad37b",
     "license": "Apache-2.0",
-    "contentHash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
-    "lastHarvestedAt": "2026-12-28T03:22:59.253Z",
+    "contentHash": "ae3c276fee2ec4322300bc4cfcdb2b05b56d038802abc1282519d27f414dcd39",
+    "lastHarvestedAt": "2026-12-30T21:35:40.031Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
-    "lastHarvestedAt": "2026-12-22T17:27:31.289Z",
+    "contentHash": "22ebc129b8f9e14128ff31ac6df8096dd4bb107051ad94128b4ed0bb16ebb8fa",
+    "lastHarvestedAt": "2026-12-30T21:35:29.612Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {

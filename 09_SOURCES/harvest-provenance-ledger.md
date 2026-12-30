@@ -22975,3 +22975,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-30T21:20:34.543Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `5aaeb080` | Multi-dimensional audit evidence | 2026-12-30T21:20:45.004Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `5345f7a6` | Multi-dimensional audit evidence | 2026-12-30T21:20:50.267Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-30T21:35:29.612Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `966ad37b` | Multi-dimensional audit evidence | 2026-12-30T21:35:40.031Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `22c1e41a` | Multi-dimensional audit evidence | 2026-12-30T21:35:45.042Z |
+| `learn-dom-j-e85e7523` | `project://tickernelz-opencode-mem` | `22c1e41a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md` | 2026-12-30T21:36:34.192Z |

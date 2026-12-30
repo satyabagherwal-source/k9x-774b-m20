@@ -22942,3 +22942,7 @@
 | `CYCLE-20261230-2TWO` | `2026-12-30T21:20:34.536Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`2372f6f4...`) |
 | `CYCLE-20261230-31Z9` | `2026-12-30T21:20:44.997Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16685` | Yes (`52a04411...`) |
 | `CYCLE-20261230-361G` | `2026-12-30T21:20:50.260Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16686` | Yes (`2c1e542f...`) |
+| `CYCLE-20261230-M0JQ` | `2026-12-30T21:35:29.606Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`22ebc129...`) |
+| `CYCLE-20261230-M8L5` | `2026-12-30T21:35:40.025Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16687` | Yes (`ae3c276f...`) |
+| `CYCLE-20261230-MCGC` | `2026-12-30T21:35:45.036Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16688` | Yes (`fab9c91a...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T21:36:34.192Z` | `tickernelz-opencode-mem` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-E85E7523` [Domain J] | Yes (`7bd1bf5a...`) |

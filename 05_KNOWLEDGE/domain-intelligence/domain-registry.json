@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T21:20:58.313Z",
-  "total_records": 5063,
+  "last_updated": "2026-12-30T21:36:36.348Z",
+  "total_records": 5064,
   "domains": {
     "A": {
       "total": 66,
@@ -4474,7 +4474,7 @@
       ]
     },
     "J": {
-      "total": 111,
+      "total": 112,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4586,7 +4586,8 @@
         "DOM-J-B7C0E684",
         "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
         "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants",
-        "DOM-J-2FEA93A3"
+        "DOM-J-2FEA93A3",
+        "DOM-J-E85E7523"
       ]
     },
     "K": {
@@ -23301,10 +23302,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "fda075a5284550a1f7d91a3e61bbebcd56cb2c21cda13126611953a437b721ea",
-      "created_at": "2026-12-22T18:05:09.867Z"
+      "content_hash": "f263ff6e598481e74c8b0ff0953b9e02c0b86afd164c955462a18d00fa0471e3",
+      "created_at": "2026-12-30T21:35:30.135Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -30836,8 +30837,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "9b9a81aef69252a2be232bbc461b3292dd9afb6fcef5372e66d99ee5b75428d0",
-      "created_at": "2026-12-29T08:38:39.269Z"
+      "content_hash": "0324080382a8b8fbd677839f3d88f8af2a848992c080f56ee37592f8fa8f844a",
+      "created_at": "2026-12-30T21:35:45.995Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -30854,8 +30855,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "cbef8cb7a21d74191eaa18532debfdc3c7b89e2bbdf34ca0631669791b5ff3c7",
-      "created_at": "2026-12-29T08:38:49.485Z"
+      "content_hash": "8b4d18827056fb1a2aaf8f0966d00775f52504c06548d20ed12e349e10b735de",
+      "created_at": "2026-12-30T21:36:36.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",
@@ -36475,8 +36476,8 @@
       "title": "Quality & Verification Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-chaos-mesh-chaos-mesh-quality-verification-intelligence-chaos-mesh-chaos-mesh-co.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "171e317bde8b17c87b1bdf20bf308c3d822d48386188fff0e6d1eb30b04793c8",
-      "created_at": "2026-12-06T21:19:47.520Z"
+      "content_hash": "da3c9e3110f06202205955738424af2cf4a6010ee8bbe8f03973717f2047f57c",
+      "created_at": "2026-12-30T21:35:41.098Z"
     },
     "DOM-D-66709892": {
       "record_id": "DOM-D-66709892",
@@ -39312,8 +39313,8 @@
       "title": "Quality & Verification Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-chaos-mesh-chaos-mesh-learnings-quality-verification-intelligence-chaos-mesh-cha.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "4a234be113c01ae86734611bb33fec7638d466983123e8b50b63b677ec372054",
-      "created_at": "2026-12-06T21:19:53.273Z"
+      "content_hash": "f4218622fda461b0bb6d9787a7ac3c68eb352864bd5fe19ecf6481d2d013d38a",
+      "created_at": "2026-12-30T21:35:58.563Z"
     },
     "domain_intelligence-content-information-intelligence-golutra-golutra-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-golutra-golutra-core-invariants",
@@ -41330,8 +41331,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "c56f123485c01e98c704c01af5f2d61f6b12a7b85923fcc39dd5ae33dac4739d",
-      "created_at": "2026-12-22T17:28:00.211Z"
+      "content_hash": "b76182ad150c282fd8331c0085fd017dd70f68e65cb1ea446e96f09133a38753",
+      "created_at": "2026-12-30T21:35:50.288Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -92475,6 +92476,48 @@
       "repository": "open-source-legal-opencontracts-learnings",
       "content_hash": "7be0aea3f68c0008d8be0b8e8294d27cdf90af08fdea29ca0fa5af432cf7afc8",
       "created_at": "2026-12-30T21:20:58.313Z"
+    },
+    "DOM-J-E85E7523": {
+      "record_id": "DOM-J-E85E7523",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "J",
+          "id": "search_distribution",
+          "name": "Search & Distribution Intelligence"
+        }
+      ],
+      "title": "search): combine hybrid web search with literal, project-scoped prompt matching",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7bd1bf5aace6eed13073f1c73c13d4f1a3cf4f7c4b34a08d9acf323844123b6c",
+      "summary": "Prevents defects observed in production commit `2b3b8d75`: search): combine hybrid web search with literal, project-scoped prompt matching.  -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://tickernelz-opencode-mem/tickernelz-opencode-mem-learnings.md",
+        "source_version": "22c1e41a",
+        "observed_at": "2026-12-30T21:35:42.839Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tickernelz-opencode-mem)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tickernelz-opencode-mem"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "J"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T21:36:34.095Z"
     }
   }
 }
