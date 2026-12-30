@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T02:42:36.147Z",
+  "last_updated": "2026-12-30T03:01:31.152Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3171,14 +3171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrojs-nitro",
-      "content_hash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
-      "verified_at": "2026-12-22T00:11:38.820Z",
+      "content_hash": "71b9b934da968f7a1f0abc4d78671dc0798177a797ff7f371990b4815346ceae",
+      "verified_at": "2026-12-30T03:01:28.502Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:11:38.820Z"
+      "last_updated": "2026-12-30T03:01:28.502Z"
     },
     "h3js/h3": {
       "repository": "h3js/h3",
@@ -17961,14 +17961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jarvis322-macos-sysdata",
-      "content_hash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
-      "verified_at": "2026-12-23T02:45:46.184Z",
+      "content_hash": "591ea9a6dc4d84d353fba3ae0915f1cc5ce998342a1669bc506c01e096501d34",
+      "verified_at": "2026-12-30T03:01:31.151Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:45:46.184Z"
+      "last_updated": "2026-12-30T03:01:31.151Z"
     },
     "nvidia/NVIDIA-NemotronLabs-RE-USE": {
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",

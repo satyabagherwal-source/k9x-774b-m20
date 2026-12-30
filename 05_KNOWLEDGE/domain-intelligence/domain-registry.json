@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T02:43:34.057Z",
-  "total_records": 5023,
+  "last_updated": "2026-12-30T03:01:48.468Z",
+  "total_records": 5025,
   "domains": {
     "A": {
       "total": 62,
@@ -1766,7 +1766,7 @@
       ]
     },
     "F": {
-      "total": 248,
+      "total": 250,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2015,7 +2015,9 @@
         "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants",
         "DOM-F-ED970C3F",
         "DOM-F-E6F2F954",
-        "DOM-F-EFDF6EAA"
+        "DOM-F-EFDF6EAA",
+        "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
+        "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants"
       ]
     },
     "G": {
@@ -26194,8 +26196,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d73a7e79358e332b6e189ae5ed17c2e060551d6a2fe204f071e1d574c2324ebc",
-      "created_at": "2026-12-30T00:28:03.588Z"
+      "content_hash": "db9219f46539b68cad48e483eaa45d04ccf01deae994c3539320bf182559a98f",
+      "created_at": "2026-12-30T03:01:48.468Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -30460,8 +30462,8 @@
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "repository": "nitrojs/nitro",
-      "content_hash": "5e0454bd52d0ba4a19983a897df1487b02dc7b71269c91498621283116d8bb7c",
-      "created_at": "2026-12-22T00:11:39.556Z"
+      "content_hash": "b14dc092e47e55bd0d2b957b82b9396edd88e592e5fe430cf398136fcded1448",
+      "created_at": "2026-12-30T03:01:29.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants",
@@ -30469,8 +30471,8 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-learnings-technical-construction-intelligence-unjs-nitro-learnings-co.md",
       "repository": "unjs-nitro-learnings",
-      "content_hash": "72189545c3e6b6830e6f0a5eb9951cd2608bd504ef9ff8747ed1e1d5fa8d6332",
-      "created_at": "2026-12-22T00:11:55.381Z"
+      "content_hash": "ff8a5d0e7f01693f1e541b7731c77e46fb8d14a2e73d53f11c9e0968eba5abbf",
+      "created_at": "2026-12-30T03:01:42.177Z"
     },
     "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants",
@@ -91661,6 +91663,24 @@
       "repository": "expressjs-express-learnings",
       "content_hash": "4846d86e4d13ee64a5275154a875e39b388c68fffd0ac03e19e0ee0ff921d2c7",
       "created_at": "2026-12-30T02:43:31.198Z"
+    },
+    "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: Jarvis322/macos-sysdata Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jarvis322-macos-sysdata-design-intelligence-jarvis322-macos-sysdata-core-invaria.md",
+      "repository": "Jarvis322/macos-sysdata",
+      "content_hash": "4b09fa0da22cde15388ad871e79d8c4720e1631c220dc42e014cb9c89fa1cca1",
+      "created_at": "2026-12-30T03:01:32.222Z"
+    },
+    "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jarvis322-macos-sysdata-learnings-design-intelligence-jarvis322-macos-sysdata-le.md",
+      "repository": "jarvis322-macos-sysdata-learnings",
+      "content_hash": "3a0f680031b24a2a31deb962b7454eff9f97a97f5035e865078c21516b8e6375",
+      "created_at": "2026-12-30T03:01:45.053Z"
     }
   }
 }

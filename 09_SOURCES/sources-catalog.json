@@ -2023,10 +2023,10 @@
     "repository": "nitrojs/nitro",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/nitro",
-    "sourceVersion": "1496fcbd",
+    "sourceVersion": "f247103a",
     "license": "NOASSERTION",
-    "contentHash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
-    "lastHarvestedAt": "2026-12-22T00:11:38.810Z",
+    "contentHash": "71b9b934da968f7a1f0abc4d78671dc0798177a797ff7f371990b4815346ceae",
+    "lastHarvestedAt": "2026-12-30T03:01:28.321Z",
     "learningId": "learn-github-nitrojs-nitro"
   },
   "unjs-h3": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "a05ff665",
+    "sourceVersion": "7006ec0a",
     "license": "NOASSERTION",
-    "contentHash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
-    "lastHarvestedAt": "2026-12-23T02:45:46.173Z",
+    "contentHash": "591ea9a6dc4d84d353fba3ae0915f1cc5ce998342a1669bc506c01e096501d34",
+    "lastHarvestedAt": "2026-12-30T03:01:31.133Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {

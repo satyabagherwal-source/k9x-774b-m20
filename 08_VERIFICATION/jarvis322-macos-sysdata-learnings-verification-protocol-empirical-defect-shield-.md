@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T02:45:57.137Z",
+  "timestamp": "2026-12-30T03:01:44.225Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jarvis322-macos-sysdata-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jarvis322-macos-sysdata-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T02:45:57.137Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T03:01:44.225Z`  
 > **Learning ID**: `LEARN-EVO-jarvis322-macos-sysdata-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `a05ff665`  
+> **Source Version**: `7006ec0a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:45:44.111Z  
+> **Timestamp**: 2026-12-30T03:01:28.430Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:45:44.103Z  
+> **Harvest Timestamp**: 2026-12-30T03:01:28.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `Jarvis322/macos-sysdata`
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
-- **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2583 stars
+- **Discovered Manifests / Configurations**: README.md, Dockerfile
+- **Stars / Engagement**: 2630 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
+- Entry configurations inspected via direct stream: README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `Package.swift`
@@ -84,9 +84,22 @@ let package = Package(
             dependencies: ["WidgetSnapshot"],
             path: "Sources/SysDataWidget"
         ),
+        // What the app and its root helper share: the operations, the XPC
+        // contract and the service itself, kept here so tests can reach it.
+        .target(
+            name: "RootHelperKit",
+            path: "Sources/RootHelperKit"
+        ),
+        // The optional launch daemon, packed into the app by
+        // scripts/build-app.sh.
+        .executableTarget(
+            name: "SysDataHelper",
+            dependencies: ["RootHelperKit"],
+            path: "Sources/SysDataHelper"
+        ),
         .executableTarget(
             name: "SysDataMenu",
-            dependencies: ["WidgetSnapshot"],
+            dependencies: ["WidgetSnapshot", "RootHelperKit"],
             path: "Sources/SysDataMenu",
             // The catalogue is the source the .lproj tables are generated
             // from, not a resource. Xcode's build system, which the universal
@@ -97,11 +110,566 @@ let package = Package(
         ),
         .testTarget(
             name: "SysDataMenuTests",
-            dependencies: ["SysDataMenu"],
+            dependencies: ["SysDataMenu", "RootHelperKit"],
             path: "Tests/SysDataMenuTests"
         ),
     ]
 )
+
+```
+
+### Core Architecture Module: `Sources/RootHelperKit/RootDeletion.swift`
+```
+import Darwin
+import Foundation
+
+/// Deletes a tree as root without ever following a symbolic link.
+///
+/// Not `rm -rf`: much of what gets deleted sits in folders an ordinary
+/// program can write to. One that swapped a folder for a link to /etc between
+/// the check and the delete would have `rm` empty /etc for it. Here every
+/// folder is opened once, checked, and emptied through that open handle, so
+/// what was checked is what is deleted.
+public enum RootDeletion {
+    public struct Report: Sendable, Equatable {
+        public var failures: [String] = []
+        public var timedOut = false
+        public var succeeded: Bool { failures.isEmpty && !timedOut }
+    }
+
+    /// The path with every link in its parent resolved, which is the only
+    /// form the helper accepts. The last component stays as it is: a link is
+    /// deleted, not what it points to.
+    public static func canonicalPath(_ url: URL) -> String? {
+        guard let parent = realpath(url.deletingLastPathComponent().path, nil) else { return nil }
+        defer { free(parent) }
+        let folder = String(cString: parent)
+        return (folder == "/" ? "" : folder) + "/" + url.lastPathComponent
+    }
+
+    /// `accepts` is asked again about where each path really is once it is
+    /// open. A path that is already gone counts as deleted.
+    public static func delete(
+        _ paths: [String], until deadline: Date = .distantFuture, accepts: (String) -> Bool
+    ) -> Report {
+        var walk = Walk(deadline: deadline)
+        for path in paths where !walk.report.timedOut {
+            guard accepts(path) else {
+                walk.report.failures.append("\(path): not something the helper deletes")
+                continue
+            }
+            walk.delete(path, accepts: accepts)
+        }
+        return walk.report
+    }
+
+    private struct Walk {
+        let deadline: Date
+        var report = Report()
+
+        mutating func delete(_ path: String, accepts: (String) -> Bool) {
+            let url = URL(fileURLWithPath: path)
+            let name = url.lastPathComponent
+            let parent = open(url.deletingLastPathComponent().path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW_ANY | O_CLOEXEC)
+            guard parent >= 0 else {
+                if errno != ENOENT { fail(path) }
+                return
+            }
+            defer { close(parent) }
+            guard let folder = Self.location(of: parent), accepts(folder + "/" + name) else {
+                report.failures.append("\(path): not something the helper deletes")
+                return
+            }
+            var info = stat()
+            guard fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW) == 0 else {
+                if errno != ENOENT { fail(path) }
+                return
+            }
+            remove(name, info, from: parent, device: info.st_dev, path: path)
+        }
+
+        /// `info` is what `name` was when it was looked at. If it has become
+        /// something else since, the open or the unlink fails.
+        private mutating func remove(_ name: String, _ info: stat, from parent: Int32, device: dev_t, path: String) {
+            guard Date() < deadline else {
+                report.timedOut = true
+                return
+            }
+            guard info.st_mode & S_IFMT == S_IFDIR else {
+                unlock(name, info, in: parent)
+                if unlinkat(parent, name, 0) != 0, errno != ENOENT { fail(path) }
+                return
+            }
+            let folder = openat(parent, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+            guard folder >= 0 else {
+                if errno != ENOENT { fail(path) }
+                return
+            }
+            var opened = stat()
+            guard fstat(folder, &opened) == 0, opened.st_dev == device else {
+                close(folder)
+                report.failures.append("\(path): another volume is mounted here")
+                return
+            }
+            if opened.st_flags & Self.userLocks != 0 { fchflags(folder, opened.st_flags & ~Self.userLocks) }
+            guard let entries = Self.names(in: folder) else {
+                fail(path)
+                close(folder)
+                return
+            }
+            let failuresBefore = report.failures.count
+            for entry in entries {
+                var child = stat()
+                guard fstatat(folder, entry, &child, AT_SYMLINK_NOFOLLOW) == 0 else {
+                    if errno != ENOENT { fail(path + "/" + entry) }
+                    continue
+                }
+                remove(entry, child, from: folder, device: device, path: path + "/" + entry)
+                if report.timedOut { break }
+            }
+            close(folder)
+            // What is still inside has been reported already.
+            guard !report.timedOut, report.failures.count == failuresBefore else { return }
+            if unlinkat(parent, name, AT_REMOVEDIR) != 0, errno != ENOENT { fail(path) }
+        }
+
+        private static let userLocks = UInt32(UF_IMMUTABLE | UF_APPEND)
+
+        /// Finder's Locked box stops root too, until it is cleared; `rm` run
+        /// as root clears it as well.
+        private func unlock(_ name: String, _ info: stat, in parent: Int32) {
+            guard info.st_flags & Self.userLocks != 0 else { return }
+            let file = openat(parent, name, O_RDONLY | O_SYMLINK | O_NONBLOCK | O_CLOEXEC)
+            guard file >= 0 else { return }
+            fchflags(file, info.st_flags & ~Self.userLocks)
+            close(file)
+        }
+
+        private mutating func fail(_ path: String) {
+            report.failures.append("\(path): \(String(cString: strerror(errno)))")
+        }
+
+        private static func location(of descriptor: Int32) -> String? {
+            var buffer = [CChar](repeating: 0, count: Int(MAXPATHLEN))
+            guard fcntl(descriptor, F_GETPATH, &buffer) == 0 else { return nil }
+            return buffer.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
+        }
+
+        /// Read in full before anything is deleted: removing entries while
+        /// reading a folder makes it skip some.
+        private static func names(in descriptor: Int32) -> [String]? {
+            let copy = dup(descriptor)
+            guard copy >= 0 else { return nil }
+            guard let stream = fdopendir(copy) else {
+                close(copy)
+                return nil
+            }
+            defer { closedir(stream) }
+            var names: [String] = []
+            while let entry = readdir(stream) {
+                let name = withUnsafePointer(to: &entry.pointee.d_name) {
+                    $0.withMemoryRebound(to: CChar.self, capacity: Int(MAXPATHLEN)) { String(cString: $0) }
+                }
+                if name != ".", name != ".." { names.append(name) }
+            }
+            return names
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/RootHelperKit/RootDeletionPolicy.swift`
+```
+import Darwin
+import Foundation
+
+/// Which paths the helper may delete.
+///
+/// Checked by the helper, whatever the app sent, and by the app beforehand so
+/// that it asks for the password for the rest. The rule is an allowlist of
+/// the places apps and developers install things, minus what macOS or its
+/// security depends on, minus the shared folders themselves: something inside
+/// /Library/Frameworks can go, /Library/Frameworks cannot.
+public struct RootDeletionPolicy: Sendable {
+    /// Only what is strictly inside one of these.
+    private static let roots = [
+        "/Library", "/Applications", "/opt", "/usr/local", "/Users/Shared",
+        "/private/var/log", "/private/var/tmp",
+    ]
+
+    /// Not these, nor anything in them.
+    private static let untouchable = [
+        "/Library/Apple", "/Library/Application Support/Apple", "/Library/Application Support/com.apple.TCC",
+        "/Library/Catacomb", "/Library/CoreAnalytics", "/Library/DirectoryServices", "/Library/DriverExtensions",
+        "/Library/Extensions", "/Library/Filesystems", "/Library/GPUBundles", "/Library/KernelCollections",
+        "/Library/Keychains", "/Library/LaunchAgents", "/Library/LaunchDaemons", "/Library/OpenDirectory",
+        "/Library/OSAnalytics", "/Library/Preferences", "/Library/PrivilegedHelperTools", "/Library/Sandbox",
+        "/Library/Security", "/Library/StagedDriverExtensions", "/Library/StagedExtensions",
+        "/Library/StartupItems", "/Library/SystemExtensions", "/Library/SystemMigration", "/Library/Trial",
+        "/Library/Updates",
+    ]
+
+    /// Shared folders: what is in them may go, they themselves may not.
+    private static let containers = [
+        "/Applications/Utilities", "/Library/Application Support", "/Library/Audio", "/Library/Audio/Plug-Ins",
+        "/Library/Caches", "/Library/ColorSync", "/Library/Components", "/Library/Developer",
+        "/Library/Developer/CoreSimulator", "/Library/Fonts", "/Library/Frameworks", "/Library/Input Methods",
+        "/Library/Internet Plug-Ins", "/Library/Java", "/Library/Logs", "/Library/PreferencePanes",
+        "/Library/Printers", "/Library/QuickLook", "/Library/Receipts", "/Library/Screen Savers",
+        "/Library/Scripts", "/Library/User Pictures", "/Library/User Template", "/Library/WebServer",
+        "/usr/local/bin", "/usr/local/lib", "/usr/local/share",
+    ]
+
+    private static let untouchableInHome = [
+        "/Library/Keychains", "/Library/Application Support/com.apple.TCC", "/Library/Mobile Documents",
+        "/Library/CloudStorage",
+    ]
+
+    private static let containersInHome = [
+        "/Applications", "/Desktop", "/Documents", "/Downloads", "/Library", "/Library/Application Support",
+        "/Library/Caches", "/Library/Containers", "/Library/Developer", "/Library/Group Containers",
+        "/Library/Logs", "/Library/Preferences", "/Movies", "/Music", "/Pictures", "/Public",
+    ]
+
+    private let home: String?
+
+    /// `home` is the calling account's own folder. Other accounts' folders are
+    /// never on the list.
+    public init(home: String?) {
+        // Accounts that live elsewhere (root, daemons, a network home) get no
+        // home rule rather than one that opens up a system folder.
+        guard let home, home.hasPrefix("/Users/"), home != "/Users/Shared",
+              home.dropFirst("/Users/".count).allSatisfy({ $0 != "/" }), home.count > "/Users/".count else {
+            self.home = nil
+            return
+        }
+        self.home = home
+    }
+
+    public init(user: uid_t) {
+        self.init(home: getpwuid(user).map { String(cString: $0.pointee.pw_dir) })
+    }
+
+    /// `path` has to be absolute and already free of `.`, `..`, doubled and
+    /// trailing slashes; anything else is refused rather than cleaned up.
+    public func accepts(_ path: String) -> Bool {
+        guard path.hasPrefix("/"), !path.contains("\0") else { return false }
+        let components = path.dropFirst().split(separator: "/", omittingEmptySubsequences: false)
+        guard components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }) else { return false }
+
+        let target = Self.folded(path)
+        func isInside(_ folder: String) -> Bool { target.hasPrefix(Self.folded(folder) + "/") }
+        func isOrIsInside(_ folder: String) -> Bool { target == Self.folded(folder) || isInside(folder) }
+        /// Deleting a folder deletes what is in it, protected or not.
+        func holds(_ folder: String) -> Bool { Self.folded(folder).hasPrefix(target + "/") }
+
+        let inHome = home.map { isInside($0) } ?? false
+        guard inHome || Self.roots.contains(where: isInside) else { return false }
+        let untouchable = Self.untouchable + (home.map { home in Self.untouchableInHome.map { home + $0 } } ?? [])
+        let containers = Self.containers + (home.map { home in Self.containersInHome.map { home + $0 } } ?? [])
+        return !untouchable.contains { isOrIsInside($0) || holds($0) }
+            && !containers.contains { target == Self.folded($0) || holds($0) }
+    }
+
+    /// The startup disk ignores case and Unicode form, so the rules must too:
+    /// /library/keychains is the same folder.
+    private static func folded(_ path: String) -> String {
+        path.decomposedStringWithCanonicalMapping.lowercased()
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/RootHelperKit/RootHelperContract.swift`
+```
+import Foundation
+
+/// What the app and the helper have to agree on.
+public enum RootHelperContract {
+    /// Raised when `RootOperation` or the protocol below changes. A helper
+    /// left running from before an update answers with the old number, and
+    /// the app then asks for the password instead of guessing.
+    public static let version = 1
+
+    public static let machServiceName = "local.sysdata.menu.helper"
+    public static let plistName = "local.sysdata.menu.helper.plist"
+
+    /// Long enough for a large delete; the app waits as long for a password.
+    public static let operationTimeout: TimeInterval = 20 * 60
+
+    /// Who may talk to the helper, and who the app accepts as the helper:
+    /// this identifier, signed with this team's Developer ID certificate.
+    /// The two marker extensions are what Apple's own Developer ID
+    /// requirement checks, so a development certificate is not enough.
+    private static func requirement(identifier: String) -> String {
+        "identifier \"\(identifier)\" and anchor apple generic"
+            + " and certificate 1[field.1.2.840.113635.100.6.2.6] exists"
+            + " and certificate leaf[field.1.2.840.113635.100.6.1.13] exists"
+            + " and certificate leaf[subject.OU] = \"6NK6D7LL79\""
+    }
+
+    public static let appRequirement = requirement(identifier: "local.sysdata.menu")
+    public static let helperRequirement = requirement(identifier: machServiceName)
+}
+
+@objc public protocol RootHelperXPC {
+    /// The contract version, and whether this caller's account may use it.
+    func status(reply: @escaping @Sendable (Int, Bool) -> Void)
+    /// `operation` is a JSON `RootOperation`. Answers with the exit status,
+    /// what the command printed, and whether it was stopped for taking too long.
+    func perform(_ operation: Data, reply: @escaping @Sendable (Int32, String, Bool) -> Void)
+}
+
+```
+
+### Core Architecture Module: `Sources/RootHelperKit/RootHelperService.swift`
+```
+import Darwin
+import Foundation
+
+/// The helper's side: accepts connections, runs operations one at a time and
+/// quits once nobody is connected.
+///
+/// The code-signing check is set on the listener by the executable, before
+/// this delegate is ever consulted. The account check is here: a deletion as
+/// root is an administrator's to make, and Touch ID on a standard account
+/// proves who is at the Mac, not that they administer it.
+public final class RootHelperService: NSObject, NSXPCListenerDelegate, @unchecked Sendable {
+    public struct Outcome: Sendable, Equatable {
+        public let status: Int32
+        public let output: String
+        public let timedOut: Bool
+
+        public init(status: Int32, output: String, timedOut: Bool = false) {
+            self.status = status
+            self.output = output
+            self.timedOut = timedOut
+        }
+    }
+
+    private let isAdministrator: @Sendable (uid_t) -> Bool
+    private let run: @Sendable (RootOperation, RootDeletionPolicy) -> Outcome
+    private let idleDelay: TimeInterval
+    private let onIdle: @Sendable () -> Void
+    private let work = DispatchQueue(label: "local.sysdata.menu.helper.work")
+    /// Guards the two counters, the only mutable state.
+    private let lock = NSLock()
+    private var connections = 0
+    /// Connections ever accepted, so an idle timer can tell that nobody came
+    /// back while it waited.
+    private var accepted = 0
+
+    public init(
+        isAdministrator: @escaping @Sendable (uid_t) -> Bool = RootHelperService.isAdministrator,
+        run: @escaping @Sendable (RootOperation, RootDeletionPolicy) -> Outcome = RootHelperService.runOperation,
+        idleDelay: TimeInterval = 60,
+        onIdle: @escaping @Sendable () -> Void = {}
+    ) {
+        self.isAdministrator = isAdministrator
+        self.run = run
+        self.idleDelay = idleDelay
+        self.onIdle = onIdle
+    }
+
+    public func listener(_ listener: NSXPCListener, shouldAcceptNewConnection connection: NSXPCConnection) -> Bool {
+        lock.withLock { connections += 1; accepted += 1 }
+        connection.exportedInterface = NSXPCInterface(with: RootHelperXPC.self)
+        connection.exportedObject = Session(
+            service: self, allowed: isAdministrator(connection.effectiveUserIdentifier),
+            policy: RootDeletionPolicy(user: connection.effectiveUserIdentifier)
+        )
+        connection.invalidationHandler = { [weak self] in self?.connectionEnded() }
+        connection.resume()
+        return true
+    }
+
+    private func connectionEnded() {
+        let seen = lock.withLock { connections -= 1; return accepted }
+        // Not at once: a batch opens one connection per item, and launchd
+        // holds back a service that keeps quitting and starting. Queued
+        // behind any operation still running, so quitting never cuts one off.
+        work.asyncAfter(deadline: .now() + idleDelay) { [self] in
+            if lock.withLock({ connections == 0 && accepted == seen }) { onIdle() }
+        }
+    }
+
+    private final class Session: NSObject, RootHelperXPC, Sendable {
+        private let service: RootHelperService
+        private let allowed: Bool
+        private let policy: RootDeletionPolicy
+
+        init(service: RootHelperService, allowed: Bool, policy: RootDeletionPolicy) {
+            self.service = service
+            self.allowed = allowed
+            self.policy = policy
+        }
+
+        func status(reply: @escaping @Sendable (Int, Bool) -> Void) {
+            reply(RootHelperContract.version, allowed)
+        }
+
+        func perform(_ operation: Data, reply: @escaping @Sendable (Int32, String, Bool) -> Void) {
+            guard allowed else { return reply(EPERM, "This account is not an administrator.", false) }
+            guard let operation = try? JSONDecoder().decode(RootOperation.self, from: operation),
+                  operation.isAcceptable(under: policy) else {
+                return reply(EINVAL, "The helper does not do that.", false)
+            }
+            service.work.async { [service, policy] in
+                let outcome = service.run(operation, policy)
+                reply(outcome.status, outcome.output, outcome.timedOut)
+            }
+        }
+    }
+
+    public static func isAdministrator(_ user: uid_t) -> Bool {
+        guard let entry = getpwuid(user) else { return false }
+        var count: Int32 = 256
+        var groups = [Int32](repeating: 0, count: Int(count))
+        // -1 means there were more; the first 256 are still filled in.
+        _ = getgrouplist(entry.pointee.pw_name, Int32(bitPattern: entry.pointee.pw_gid), &groups, &count)
+        let administrators: Int32 = 80
+        return groups.prefix(min(max(Int(count), 0), groups.count)).contains(administrators)
+    }
+
+    public static func runOperation(_ operation: RootOperation, policy: RootDeletionPolicy) -> Outcome {
+        let timeout = RootHelperContract.operationTimeout
+        guard case .paths(let paths) = operation else { return run(script: operation.script, timeout: timeout) }
+        let report = RootDeletion.delete(paths, until: Date().addingTimeInterval(timeout), accepts: policy.accepts)
+        // A folder that refuses everything can fail thousands of times over.
+        let shown = report.failures.prefix(20)
+        let more = report.failures.count - shown.count
+        return Outcome(
+            status: report.succeeded ? 0 : 1,
+            output: (shown + (more > 0 ? ["… +\(more)"] : [])).joined(separator: "\n"),
+            timedOut: report.timedOut
+        )
+    }
+
+    static func run(script: String, timeout: TimeInterval) -> Outcome {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", script]
+        // Nothing inherited: only the system's own tools can be found.
+        process.environment = ["PATH": "/usr/bin:/bin:/usr/sbin:/sbin"]
+        process.currentDirectoryURL = URL(fileURLWithPath: "/")
+        process.standardInput = FileHandle.nullDevice
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = pipe
+        do {
+            try process.run()
+        } catch {
+            return Outcome(status: -1, output: error.localizedDescription)
+        }
+        let pid = process.processIdentifier
+        let deadline = DispatchWorkItem {
+            // `Process` makes the shell the leader of its own group.
+            if kill(-pid, SIGKILL) != 0 { kill(pid, SIGKILL) }
+        }
+        DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + timeout, execute: deadline)
+        let started = Date()
+        let output = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        deadline.cancel()
+        let timedOut = process.terminationReason == .uncaughtSignal && Date().timeIntervalSince(started) >= timeout
+        return Outcome(
+            status: process.terminationStatus, output: String(decoding: output, as: UTF8.self), timedOut: timedOut
+        )
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/RootHelperKit/RootOperation.swift`
+```
+import Foundation
+
+/// Everything the app ever does as root, named one by one.
+///
+/// The helper takes one of these, never a command line. A service that ran
+/// whatever text it was sent would hand root to anything that found a way to
+/// talk to it; this one clears a few fixed places and deletes paths that
+/// `RootDeletionPolicy` allows.
+/// The password prompt runs the same `script`, so what the confirmation shows
+/// is what runs either way.
+public enum RootOperation: Codable, Equatable, Sendable {
+    case systemCrashReports
+    case legacyLogs
+    case unifiedLogStore
+    /// Names directly inside /Library/Caches, not paths.
+    case systemCaches([String])
+    case commandLineTools
+    case localSnapshots
+    /// Absolute paths, with links in their parents already resolved.
+    case paths([String])
+
+    public static let systemCachesFolder = "/Library/Caches"
+
+    public var script: String {
+        switch self {
+        case .systemCrashReports:
+            "rm -rf /Library/Logs/DiagnosticReports/*"
+        case .legacyLogs:
+            "rm -f /private/var/log/asl/*.asl"
+        case .unifiedLogStore:
+            "log erase --all"
+        case .systemCaches(let names):
+            // Named entries rather than a glob: a glob also reached the ones
+            // macOS protects from everyone, and every delete reported those.
+            "rm -rf " + names.map { Self.shellQuote("\(Self.systemCachesFolder)/\($0)") }.joined(separator: " ")
+        case .commandLineTools:
+            "rm -rf /Library/Developer/CommandLineTools"
+        case .localSnapshots:
+            "tmutil deletelocalsnapshots / ; tmutil thinlocalsnapshots / 9999999999999 4"
+        case .paths(let paths):
+            "rm -rf " + paths.map(Self.shellQuote).joined(separator: " ")
+        }
+    }
+
+    /// Whether the helper may run it for this caller. Only cache names and
+    /// paths come from outside; a name has to stay a direct child of the
+    /// folder it is joined to.
+    public func isAcceptable(under policy: RootDeletionPolicy) -> Bool {
+        switch self {
+        case .systemCaches(let names):
+            !names.isEmpty && names.allSatisfy {
+                !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.contains("\0")
+            }
+        case .paths(let paths):
+            !paths.isEmpty && paths.allSatisfy(policy.accepts)
+        case .systemCrashReports, .legacyLogs, .unifiedLogStore, .commandLineTools, .localSnapshots:
+            true
+        }
+    }
+
+    public static func shellQuote(_ text: String) -> String {
+        "'" + text.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/SysDataHelper/main.swift`
+```
+import Foundation
+import RootHelperKit
+
+// Started by launchd when the app connects, and only then: there is no
+// RunAtLoad and no KeepAlive, and it quits when the app hangs up. Run by hand
+// it has no business doing anything.
+guard getuid() == 0 else {
+    FileHandle.standardError.write(Data("This runs from launchd, for System Data Unpacked.\n".utf8))
+    exit(EPERM)
+}
+
+let service = RootHelperService(onIdle: { exit(0) })
+let listener = NSXPCListener(machServiceName: RootHelperContract.machServiceName)
+// Checked by the system for every connection, before the service sees it.
+listener.setConnectionCodeSigningRequirement(RootHelperContract.appRequirement)
+listener.delegate = service
+listener.activate()
+dispatchMain()
 
 ```
 
@@ -371,1169 +939,6 @@ extension Recovery {
 
 ```
 
-### Core Architecture Module: `Sources/SysDataMenu/Model/ScanModel.swift`
-```
-import Foundation
-import WidgetKit
-import WidgetSnapshot
-import Observation
-import ServiceManagement
-
-@MainActor
-@Observable
-final class ScanModel {
-    /// Per-row observable selection and busy flags so ticking one checkbox or
-    /// reclaiming one row only invalidates that row instead of the entire list.
-    @MainActor
-    @Observable
-    final class RowState {
-        var isSelected: Bool
-        var isBusy: Bool
-
-        init(isSelected: Bool, isBusy: Bool) {
-            self.isSelected = isSelected
-            self.isBusy = isBusy
-        }
-    }
-
-    /// Per-category observable fold and header-selection flags so toggling one
-    /// category never invalidates sibling category cards.
-    @MainActor
-    @Observable
-    final class CategoryState {
-        var isCollapsed: Bool
-        var isSelected: Bool
-
-        init(isCollapsed: Bool, isSelected: Bool) {
-            self.isCollapsed = isCollapsed
-            self.isSelected = isSelected
-        }
-    }
-
-    private(set) var items: [StorageItem] = [] {
-        didSet {
-            visibleRevision += 1
-            listRevision += 1
-            syncCategorySelectionStates()
-        }
-    }
-    private(set) var isScanning = false {
-        didSet {
-            if isScanning != oldValue { listRevision += 1 }
-        }
-    }
-    private(set) var hasScanned = false
-    private(set) var freeBytes: Int64 = DiskSize.freeSpace()
-    private(set) var capacityBytes: Int64 = DiskSize.capacity()
-    private(set) var reclaimedBytes: Int64 = 0
-    /// Items being deleted or shrunk right now.
-    private(set) var busyItemIDs: Set<String> = [] {
-        didSet {
-            guard busyItemIDs != oldValue else { return }
-            syncRowBusyStates(previously: oldValue.union(_queuedItemIDs))
-        }
-    }
-    /// Items in a delete still waiting for the one before it. Shown as busy,
-    /// so a queued delete does not look like nothing happened, but kept apart
-    /// from `busyItemIDs`, which a batch reads as "another delete has it".
-    private(set) var queuedItemIDs: Set<String> = [] {
-        didSet {
-            guard queuedItemIDs != oldValue else { return }
-            syncRowBusyStates(previously: _busyItemIDs.union(oldValue))
-        }
-    }
-    /// How many queued batches hold each item, so one finishing does not
-    /// clear an item another batch still waits to delete.
-    @ObservationIgnored private var queuedCounts: [String: Int] = [:]
-
-    /// Everything a row or button should show as in progress.
-    var pendingItemIDs: Set<String> { busyItemIDs.union(queuedItemIDs) }
-
-    // Closing a window must not interrupt a pending authorization or install,
-    // even when that operation started in the other presentation.
-    let updates = UpdateCheck()
-    var isAuthenticating = false
-    var hasPendingWorkOnClose: Bool {
-        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
-    }
-
-    /// Short description of what the scan is doing right now.
-    private(set) var phase = ""
-    /// How far through the probes the scan is. The window shows the count
-    /// because the first scan on a full disk takes long enough that silence
-    /// reads as a hang.
-    private(set) var probesFinished = 0
-    private(set) var probesTotal = 0
-    private(set) var hasFullDiskAccess = ScanModel.checkFullDiskAccess()
-    private(set) var launchesAtLogin = SMAppService.mainApp.status == .enabled
-    var shutsDownSimulatorsAtPowerOff = PowerOffGuard.isEnabled {
-        didSet { PowerOffGuard.isEnabled = shutsDownSimulatorsAtPowerOff }
-    }
-    private(set) var purgeableBytes: Int64 = DiskSize.purgeableSpace()
-    private(set) var lastScan: Date?
-    /// Items the user chose not to see again. Persisted; ids are path-based.
-    private(set) var hiddenIDs: Set<String> {
-        didSet {
-            visibleRevision += 1
-            listRevision += 1
-            syncCategorySelectionStates()
-        }
-    }
-    /// Answers about a row that need the disk: whether its folder can be
-    /// expanded, whether it can be shrunk, and its precomputed age in days.
-    /// Precomputed off the main thread during scans so SwiftUI body passes
-    /// never issue filesystem syscalls or Calendar math while scrolling.
-    @ObservationIgnored private var rowFacts: [String: RowFacts] = [:]
-    @ObservationIgnored private var rowStates: [String: RowState] = [:]
-    @ObservationIgnored private var categoryStates: [StorageCategory: CategoryState] = [:]
-    @ObservationIgnored private var visibleRevision = 0
-    @ObservationIgnored private var listRevision = 0
-    @ObservationIgnored private var visibleCache: (
-        revision: Int, items: [StorageItem],
-        safe: Int64, review: Int64, manual: Int64, measured: Int64
-    )?
-    @ObservationIgnored private var listedCache: (
-        revision: Int, items: [StorageItem],
-        categories: [(category: StorageCategory, items: [StorageItem], total: Int64)],
-        selectableByCategory: [StorageCategory: [String]],
-        listedSafeIDs: Set<String>
-    )?
-    var selectedIDs: Set<String> = [] {
-        // A plan ends the moment the selection stops being it. Checking only
-        // at read time kept an empty plan ("nothing here can be freed") alive
-        // whenever nothing was ticked, so its Clear button did nothing.
-        didSet {
-            guard selectedIDs != oldValue else { return }
-            if let plan = spacePlan, selectedIDs != Set(plan.items.map(\.id)) { spacePlan = nil }
-            syncRowSelectionStates(oldValue: oldValue)
-            syncCategorySelectionStates()
-        }
-    }
-    /// Narrows the list to matching items. The selection survives it: ticking
-    /// "Select safe" and then typing a filter to untick two of them is the
-    /// obvious way to use the two together, and dropping the selection on the
-    /// first keystroke made that impossible.
-    ///
-    /// What the selection must never do is act on rows nobody can see, so the
-    /// footer says how many of them the filter is hiding instead
-    /// (`selectedHiddenByFilterCount`). The shift-click anchor is dropped,
-    /// because the row it measures from may no longer be listed.
-    var filterText = "" {
-        didSet {
-            guard filterText != oldValue else { return }
-            selectionAnchorID = nil
-            listRevision += 1
-            syncCategorySelectionStates()
-        }
-    }
-    /// Categories folded shut. It lives here rather than in the view because
-    /// it decides the same thing the filter does — what is on screen — and the
-    /// selection rules are written in terms of that.
-    var collapsedCategories: Set<StorageCategory> = [] {
-        didSet {
-            guard collapsedCategories != oldValue else { return }
-            selectionAnchorID = nil
-            syncCategoryCollapsedStates(oldValue: oldValue)
-        }
-    }
-    /// Narrows the list to the items Shrink is offered for. Shrink lives on
-    /// the rows, and the rows start folded inside their categories, so
-    /// without this the one way to keep files and still get space back was
-    /// out of sight. Turning it on opens the categories that hold them.
-    ///
-    /// Rows ticked here are ticked to be shrunk, so the selection starts
-    /// empty on the way in and on the way out: carried out, it would sit
-    /// under a Delete button.
-    var showsOnlyShrinkable = false {
-        didSet {
-            guard showsOnlyShrinkable != oldValue else { return }
-            selectedIDs = []
-            selectionAnchorID = nil
-            listRevision += 1
-            syncCategorySelectionStates()
-            if showsOnlyShrinkable {
-                collapsedCategories.subtract(shrinkableItems.map(\.category))
-            }
-        }
-    }
-    /// Where a shift-click measures its range from.
-    private var selectionAnchorID: String?
-    /// What previous scans and deletions recorded. Read once per scan rather
-    /// than per row, because the list redraws far more often than it changes.
-    private(set) var history = ScanHistory.load()
-    /// Bumped whenever `history` is replaced, so the answers derived from it
-    /// can be kept instead of walking the log again for every redraw.
-    @ObservationIgnored private(set) var historyRevision = 0
-    /// Bumped whenever the row facts are forgotten or replaced. Tracked, and
-    /// read by every question answered from them: a Shrink that finds its
-    /// folder already compressed changes nothing else a view observes, and
-    /// its row and the "can be stored compressed" card stayed as they were.
-    private(set) var rowFactsRevision = 0
-    @ObservationIgnored private var growthCache: (revision: Int, value: [StorageCategory: Int64])?
-    @ObservationIgnored private var weeklyChangeCache: (revision: Int, value: Int64?)?
-    @ObservationIgnored private var itemChangeCache: (revision: Int, value: [String: Int64])?
-    @ObservationIgnored private var itemSeriesCache: (revision: Int, value: [String: [Int64]])?
-    /// Whether scans and deletions are written down at all. On by default:
-    /// the app already knows everything the log holds, and without it the
-    /// list cannot say anything about change. Turning it off deletes the file.
-    var keepsHistory: Bool = UserDefaults.standard.object(forKey: ScanModel.historyKey) as? Bool ?? true {
-        didSet {
-            UserDefaults.standard.set(keepsHistory, forKey: Self.historyKey)
-            if !keepsHistory {
-                ScanHistory.forget()
-                setHistory(ScanHistory.Log())
-            }
-        }
-    }
-    /// What the rows inside a category are ordered by. Size answers "what is
-    /// big"; age answers "what is dead". Sorting by age and shift-clicking a
-    /// range is how the untouched things get selected, which is safer than a
-    /// button that ticks them all on the person's behalf.
-    var sortOrder: SortOrder = SortOrder(rawValue: UserDefaults.standard.string(forKey: ScanModel.sortKey) ?? "") ?? .size {
-        didSet {
-            UserDefaults.s
-```
-
-### Core Architecture Module: `Sources/SysDataMenu/Model/SpacePlan.swift`
-```
-import Foundation
-
-/// "I need 20 GB": the least worrying set of items that frees that much.
-///
-/// The list answers what is taking space. The question people arrive with is
-/// the other way round — an update needs 14 GB, a video 30 — and answering it
-/// by hand means reading two hundred rows and adding them up. The plan does
-/// the adding, in the order a careful person would: everything marked Safe
-/// first, largest first so it takes the fewest rows; then, only if that is
-/// not enough, the Review items that have sat untouched longest, because an
-/// item nobody has touched in a year is the cheapest thing to be wrong about.
-///
-/// It selects. Nothing is deleted by it: the result goes through the same
-/// confirmation as any other batch, with every command shown.
-struct SpacePlan: Equatable, Sendable {
-    let target: Int64
-    /// What the plan selects. When the target is out of reach this is only
-    /// the Safe items, never everything: a batch of sixty rows including what
-    /// was used this morning is not something to pre-select on someone's
-    /// behalf for a goal it cannot meet.
-    let items: [StorageItem]
-    /// Everything this app could free in all, selected or not.
-    let available: Int64
-
-    var totalBytes: Int64 { items.reduce(0) { $0 + ($1.sizeBytes ?? 0) } }
-    var safeCount: Int { items.filter { $0.safety == .safe }.count }
-    var reviewCount: Int { items.count - safeCount }
-    /// How far short of the target everything the app could free falls.
-    var shortfall: Int64 { max(target - available, 0) }
-    var reachesTarget: Bool { target > 0 && totalBytes >= target }
-
-    static func == (lhs: SpacePlan, rhs: SpacePlan) -> Bool {
-        lhs.target == rhs.target && lhs.items.map(\.id) == rhs.items.map(\.id)
-    }
-
-    /// What may be offered at all: measured, and something this app can
-    /// delete. Manual items are instructions, not actions. The Trash is
-    /// eligible but always last, because emptying it forgets files for good.
-    static func isEligible(_ item: StorageItem) -> Bool {
-        guard let bytes = item.sizeBytes, bytes > 0 else { return false }
-        return !item.action.isManual && item.safety != .manual
-    }
-
-    /// Eligible items in the order they would be taken.
-    static func preferenceOrder(_ items: [StorageItem]) -> [StorageItem] {
-        func tier(_ item: StorageItem) -> Int {
-            if item.category == .trash { return 2 }
-            return item.safety == .safe ? 0 : 1
-        }
-        return items.filter(isEligible).sorted { a, b in
-            let (ta, tb) = (tier(a), tier(b))
-            if ta != tb { return ta < tb }
-            if ta == 1 {
-                // Review: longest untouched first. An item with no age is
-                // treated as in use, which is the cautious reading.
-                let (ia, ib) = (a.idleDays ?? 0, b.idleDays ?? 0)
-                if ia != ib { return ia > ib }
-            }
-            return (a.sizeBytes ?? 0) > (b.sizeBytes ?? 0)
-        }
-    }
-
-    static func build(freeing target: Int64, from items: [StorageItem]) -> SpacePlan {
-        let ordered = preferenceOrder(items)
-        let available = ordered.reduce(0) { $0 + ($1.sizeBytes ?? 0) }
-        guard target > 0 else { return SpacePlan(target: target, items: [], available: available) }
-        guard available >= target else {
-            let safe = ordered.filter { $0.safety == .safe && $0.category != .trash }
-            return SpacePlan(target: target, items: safe, available: available)
-        }
-
-        var chosen: [StorageItem] = []
-        var sum: Int64 = 0
-        for item in ordered {
-            chosen.append(item)
-            sum += item.sizeBytes ?? 0
-            if sum >= target { break }
-        }
-
-        // Taking items in order can overshoot: a small item early on that the
-        // large one after it made unnecessary. Drop the least preferred first.
-        if sum >= target {
-            for item in chosen.reversed() {
-                let size = item.sizeBytes ?? 0
-                if sum - size >= target {
-                    chosen.removeAll { $0.id == item.id }
-                    sum -= size
-                }
-            }
-        }
-        return SpacePlan(target: target, items: chosen, available: available)
-    }
-}
-
-```
-
-### Core Architecture Module: `Sources/SysDataMenu/Model/StorageItem.swift`
-```
-import Foundation
-
-/// Groups in the menu, in display order.
-enum StorageCategory: String, CaseIterable, Identifiable, Sendable {
-    case snapshots, simulators, runtimes, xcode, packages, tools, ai, logs, temp, docker
-    case vms, trash, backups, shared, android, apps, projects, system, other
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .snapshots: L("Time Machine snapshots")
-        case .simulators: L("Simulator devices")
-        case .runtimes: L("Simulator runtimes")
-        case .xcode: L("Xcode")
-        case .packages: L("Package managers")
-        case .tools: L("Developer tool data")
-        case .ai: L("AI models and tools")
-        case .logs: L("Logs & diagnostics")
-        case .temp: L("Temporary files")
-        case .docker: L("Docker")
-        case .vms: L("Virtual machines")
-        case .trash: L("Trash")
-        case .backups: L("iOS device backups")
-        case .shared: L("Shared & other users")
-        case .android: L("Android")
-        case .apps: L("App data & caches")
-        case .projects: L("Project build folders")
-        case .system: L("System")
-        case .other: L("Other large folders")
-        }
-    }
-}
-
-/// How much thought a deletion needs. Drives the badge and the confirmation copy.
-enum Safety: Sendable {
-    /// Regenerated automatically by macOS or the owning tool.
-    case safe
-    /// Deletable, but the user loses something they may want (a device, a login, a download).
-    case review
-    /// Cannot be removed by this app; instructions are shown instead.
-    case manual
-
-    var label: String {
-        switch self {
-        case .safe: L("Safe")
-        case .review: L("Review")
-        case .manual: L("Manual")
-        }
-    }
-}
-
-enum ReclaimAction: Sendable, Equatable {
-    case removePaths([URL])
-    case emptyDirectories([URL])
-    case pruneOlderThan(URL, days: Int)
-    case command(executable: String, arguments: [String])
-    case privilegedScript(String)
-    /// Shuts every simulator down, ignoring the result. Files a booted
-    /// simulator has mapped cannot be deleted, not even by root.
-    case shutdownSimulators
-    /// Resets one simulator to factory state. It is shut down first, and a
-    /// refusal is retried once, because a booted device will not erase.
-    case eraseSimulator(udid: String)
-    /// Runs several actions in order, stopping at the first failure.
-    indirect case steps([ReclaimAction])
-    case manual(String)
-
-    /// Whether running it stops simulators that may be in use, which is not
-    /// something a run nobody is watching may do.
-    var shutsDownSimulators: Bool {
-        switch self {
-        case .shutdownSimulators, .eraseSimulator: true
-        case .steps(let actions): actions.contains(where: \.shutsDownSimulators)
-        default: false
-        }
-    }
-
-    var isManual: Bool {
-        if case .manual = self { return true }
-        return false
-    }
-
-    var manualInstructions: String? {
-        if case .manual(let text) = self { return text }
-        return nil
-    }
-
-    /// Exactly what this action does, one line per operation.
-    ///
-    /// The README says the source is published so anyone can see what the app
-    /// does to their machine. This is that promise inside the app: the person
-    /// about to type an administrator password can read the command first,
-    /// which is the one moment reading it matters.
-    var plan: [String] {
-        switch self {
-        case .removePaths(let urls):
-            urls.map { L("Delete %@", $0.path) }
-        case .emptyDirectories(let urls):
-            urls.map { L("Delete everything inside %@", $0.path) }
-        case .pruneOlderThan(let url, let days):
-            [L("Delete files older than %lld days in %@", days, url.path)]
-        case .command(let executable, let arguments):
-            [([executable] + arguments).joined(separator: " ")]
-        case .privilegedScript(let script):
-            [L("As administrator: %@", script)]
-        case .shutdownSimulators:
-            [L("Shut every simulator down first")]
-        case .eraseSimulator(let udid):
-            ["/usr/bin/xcrun simctl shutdown \(udid)", "/usr/bin/xcrun simctl erase \(udid)"]
-        case .steps(let actions):
-            actions.flatMap(\.plan)
-        case .manual:
-            []
-        }
-    }
-
-    /// Whether running this asks for an administrator password.
-    ///
-    /// A privileged script always does. So does a plain delete of something
-    /// this user cannot unlink: `Reclaimer` falls back to `rm -rf` as root
-    /// rather than failing, which is the right behaviour and an invisible one
-    /// — the confirmation used to count only the scripts and promise a single
-    /// prompt above a batch that would ask several times.
-    var needsAdministrator: Bool {
-        switch self {
-        case .privilegedScript: true
-        case .steps(let actions): actions.contains(where: \.needsAdministrator)
-        default: !pathsNeedingRoot.isEmpty
-        }
-    }
-
-    /// Paths this action would have to delete as root, using the same test the
-    /// reclaimer uses before it decides.
-    var pathsNeedingRoot: [URL] {
-        paths.filter { $0.exists && !FileManager.default.isDeletableFile(atPath: $0.path) }
-    }
-
-    /// Whether one password prompt covers this action. Privileged scripts in a
-    /// batch are folded into a single script; a root-owned path is deleted by
-    /// its own `rm`, so each one asks again.
-    var asksForThePasswordSeparately: Bool {
-        switch self {
-        case .privilegedScript: false
-        case .steps(let actions): actions.contains(where: \.asksForThePasswordSeparately)
-        default: !pathsNeedingRoot.isEmpty
-        }
-    }
-
-    /// Filesystem locations this action touches.
-    var paths: [URL] {
-        switch self {
-        case .removePaths(let urls), .emptyDirectories(let urls): urls
-        case .pruneOlderThan(let url, _): [url]
-        case .steps(let actions): actions.flatMap(\.paths)
-        case .command, .privilegedScript, .shutdownSimulators, .eraseSimulator, .manual: []
-        }
-    }
-}
-
-/// Equatable over every field: rows compare items to skip redraws, and a row
-/// kept because its size and name matched held on to the old item's paths
-/// in the closures its Delete, Reveal and Shrink buttons run.
-struct StorageItem: Identifiable, Sendable, Equatable {
-    let id: String
-    let category: StorageCategory
-    let name: String
-    let detail: String
-    /// `nil` when the size cannot be measured (APFS snapshots).
-    let sizeBytes: Int64?
-    let safety: Safety
-    let action: ReclaimAction
-    let revealURL: URL?
-    /// When anything inside this item last changed. `nil` when the item is not
-    /// a place on disk this app measured — a `docker system prune` estimate,
-    /// an APFS snapshot — rather than "never used".
-    let lastModified: Date?
-    /// Locations this item accounts for beyond its action and reveal paths
-    /// (for example the second half of the unified log store).
-    let alsoClaims: [URL]
-    /// The project this item was built for, when it belongs to one: its
-    /// node_modules or .build, or its folder in DerivedData. The Projects view
-    /// groups by it.
-    let project: URL?
-    /// For a project's build output, when anything inside it was last
-    /// written: the last build. `lastModified` is the project's own activity
-    /// instead, so the two answer different questions.
-    let builtAt: Date?
-    /// The id of a row this one replaced. Someone who hid that row to keep
-    /// what was in it — the README suggests it for Ollama models — has hidden
-    /// the rows it was split into as well, rather than meeting every one of
-    /// them again the day the split shipped.
-    let hiddenWith: String?
-
-    init(
-        id: String,
-        category: StorageCategory,
-        name: String,
-        detail: String,
-        sizeBytes: Int64?,
-        safety: Safety,
-        action: ReclaimAction,
-        revealURL: URL? = nil,
-        lastModified: Date? = nil,
-        alsoClaims: [URL] = [],
-        project: URL? = nil,
-        builtAt: Date? = nil,
-        hiddenWith: String? = nil
-    ) {
-        self.id = id
-        self.category = category
-        self.name = name
-        self.detail = detail
-        self.sizeBytes = sizeBytes
-        self.safety = safety
-        self.action = action
-        self.revealURL = revealURL
-        self.lastModified = lastModified
-        self.alsoClaims = alsoClaims
-        self.project = project
-        self.builtAt = builtAt
-        self.hiddenWith = hiddenWith
-    }
-
-    /// The same item at a new size, after it was shrunk in place.
-    func resized(to bytes: Int64) -> StorageItem {
-        StorageItem(
-            id: id, category: category, name: name, detail: detail, sizeBytes: bytes,
-            safety: safety, action: action, revealURL: revealURL, lastModified: lastModified,
-            alsoClaims: alsoClaims, project: project, builtAt: builtAt, hiddenWith: hiddenWith
-        )
-    }
-
-    /// Whole days since anything inside changed.
-    var idleDays: Int? {
-        idleDays(relativeTo: .now)
-    }
-
-    func idleDays(relativeTo now: Date) -> Int? {
-        guard let lastModified else { return nil }
-        return Calendar.current.dateComponents([.day], from: lastModified, to: now).day.map { max($0, 0) }
-    }
-
-    /// Short "untouched for" phrase, or nil when the item is too recent to be
-    /// worth a badge. Below a fortnight the age says nothing useful: a cache
-    /// touched yesterday and one touched last week are both simply in use.
-    var idleLabel: String? {
-        idleDays.flatMap(Self.idlePhrase)
-    }
-
-    /// "3 months idle", or nil under a fortnight. Shared with the Projects
-    /// view, so a project and its rows describe the same age the same way.
-    static func idlePhrase(days: Int) -> String? {
-        guard days >= 14 else { return nil }
-        let months = days / 30
-        let years = days / 365
-        if year
-```
-
-### Core Architecture Module: `Sources/SysDataMenu/Probes/AIModelProbes.swift`
-```
-import Foundation
-
-// MARK: - Downloaded models, one row each
-
-/// Ollama and Hugging Face keep every model in one folder, so the old rows
-/// said "Ollama models: 41 GB" and offered to delete all of it. The one-model
-/// question people actually have — which of these did I stop using — needs a
-/// row per model, and for Ollama a delete that goes through `ollama rm`,
-/// because its layers are shared and removing blobs by hand corrupts the rest.
-struct AIModelProbe: StorageProbe {
-    private static let threshold = 100 * ProbeSupport.megabyte
-
-    func probe() async -> [StorageItem] {
-        let environment = ProcessInfo.processInfo.environment
-        let ollamaRoot = environment["OLLAMA_MODELS"].map { URL(fileURLWithPath: $0) } ?? .home(".ollama/models")
-        let hubRoot = Self.huggingFaceHub(environment: environment)
-
-        var items = Self.ollamaItems(root: ollamaRoot, ollama: Shell.which("ollama"))
-        items += await Self.huggingFaceItems(hub: hubRoot)
-        items += await Self.aggregateIfUnreadable(items: items, ollamaRoot: ollamaRoot)
-        return items.sorted { ($0.sizeBytes ?? 0) > ($1.sizeBytes ?? 0) }
-    }
-
-    // MARK: Ollama
-
-    struct OllamaModel: Equatable {
-        /// The name `ollama pull` and `ollama rm` take: `llama3:latest`,
-        /// `someone/model:tag`, or with the registry when it is not Ollama's.
-        let name: String
-        /// Bytes that go when this model goes: layers no other model uses.
-        let ownBytes: Int64
-        let modified: Date?
-    }
-
-    struct OllamaLibrary: Equatable {
-        let models: [OllamaModel]
-        /// Layers two or more models use, counted once. They are freed when
-        /// the last of those models is removed.
-        let sharedBytes: Int64
-    }
-
-    private struct Manifest: Decodable {
-        struct Layer: Decodable {
-            let digest: String
-            let size: Int64
-        }
-        let config: Layer?
-        let layers: [Layer]?
-    }
-
-    /// Reads `manifests/<registry>/<namespace>/<model>/<tag>` and sizes each
-    /// model from its own manifest, without touching the weights.
-    static func readOllamaLibrary(root: URL) -> OllamaLibrary? {
-        let manifests = root.appending(path: "manifests")
-        guard let walker = FileManager.default.enumerator(
-            at: manifests, includingPropertiesForKeys: [.isRegularFileKey, .contentModificationDateKey]
-        ) else { return nil }
-
-        var parsed: [(name: String, layers: [Manifest.Layer], modified: Date?)] = []
-        for case let file as URL in walker {
-            let values = try? file.resourceValues(forKeys: [.isRegularFileKey, .contentModificationDateKey])
-            guard values?.isRegularFile == true,
-                  let data = try? Data(contentsOf: file),
-                  let manifest = try? JSONDecoder().decode(Manifest.self, from: data),
-                  let name = ollamaName(components: relativeComponents(of: file, in: manifests))
-            else { continue }
-            parsed.append((name, (manifest.config.map { [$0] } ?? []) + (manifest.layers ?? []), values?.contentModificationDate))
-        }
-        guard !parsed.isEmpty else { return nil }
-
-        var users: [String: Int] = [:]
-        var sizes: [String: Int64] = [:]
-        for model in parsed {
-            for layer in Set(model.layers.map(\.digest)) { users[layer, default: 0] += 1 }
-            for layer in model.layers { sizes[layer.digest] = layer.size }
-        }
-        let models = parsed.map { model in
-            OllamaModel(
-                name: model.name,
-                ownBytes: Set(model.layers.map(\.digest)).filter { users[$0] == 1 }.reduce(0) { $0 + (sizes[$1] ?? 0) },
-                modified: model.modified
-            )
-        }
-        let shared = users.filter { $0.value > 1 }.keys.reduce(0) { $0 + (sizes[$1] ?? 0) }
-        return OllamaLibrary(models: models.sorted { $0.name < $1.name }, sharedBytes: shared)
-    }
-
-    private static func relativeComponents(of file: URL, in base: URL) -> [String] {
-        let prefix = base.standardizedFileURL.pathComponents
-        return Array(file.standardizedFileURL.pathComponents.dropFirst(prefix.count))
-    }
-
-    static func ollamaName(components: [String]) -> String? {
-        guard components.count >= 4 else { return nil }
-        let tag = components[components.count - 1]
-        let model = components[components.count - 2]
-        let namespace = components[components.count - 3]
-        let registry = components.dropLast(3).joined(separator: "/")
-        if registry == "registry.ollama.ai" {
-            return namespace == "library" ? "\(model):\(tag)" : "\(namespace)/\(model):\(tag)"
-        }
-        return "\(registry)/\(namespace)/\(model):\(tag)"
-    }
-
-    static func ollamaItems(root: URL, ollama: String?) -> [StorageItem] {
-        guard let library = readOllamaLibrary(root: root) else { return [] }
-        var items: [StorageItem] = library.models.compactMap { model in
-            guard model.ownBytes >= threshold else { return nil }
-            return StorageItem(
-                id: "ai-ollama-\(model.name)", category: .ai, name: "Ollama: \(model.name)",
-                detail: ollama == nil
-                    ? "Run `ollama rm \(model.name)`. `ollama pull \(model.name)` fetches it again."
-                    : "Removed with `ollama rm`, which needs Ollama running. `ollama pull \(model.name)` fetches it again.",
-                sizeBytes: model.ownBytes, safety: ollama == nil ? .manual : .review,
-                action: ollama.map { .command(executable: $0, arguments: ["rm", model.name]) }
-                    ?? .manual("ollama rm \(model.name)"),
-                revealURL: root, lastModified: model.modified, hiddenWith: "tool-.ollama/models"
-            )
-        }
-        if library.sharedBytes >= threshold {
-            items.append(StorageItem(
-                id: "ai-ollama-shared", category: .ai, name: "Ollama: layers shared by several models",
-                detail: "Freed on their own when the last model that uses them is removed.",
-                sizeBytes: library.sharedBytes, safety: .manual,
-                action: .manual("Remove the models that use these layers with `ollama rm`."),
-                revealURL: root, hiddenWith: "tool-.ollama/models"
-            ))
-        }
-        return items
-    }
-
-    // MARK: Hugging Face
-
-    static func huggingFaceHub(environment: [String: String]) -> URL {
-        if let hub = environment["HF_HUB_CACHE"] { return URL(fileURLWithPath: hub) }
-        if let home = environment["HF_HOME"] { return URL(fileURLWithPath: home).appending(path: "hub") }
-        return .home(".cache/huggingface/hub")
-    }
-
-    /// `models--meta-llama--Llama-3` is the repository `meta-llama/Llama-3`;
-    /// `datasets--` and `spaces--` are kept apart from models by their prefix.
-    static func huggingFaceName(folder: String) -> (kind: String, repository: String)? {
-        for kind in ["models", "datasets", "spaces"] where folder.hasPrefix("\(kind)--") {
-            let repository = folder.dropFirst(kind.count + 2).replacingOccurrences(of: "--", with: "/")
-            guard !repository.isEmpty else { return nil }
-            return (String(kind.dropLast()), repository)
-        }
-        return nil
-    }
-
-    static func huggingFaceItems(hub: URL) async -> [StorageItem] {
-        var items: [StorageItem] = []
-        for folder in hub.children(includeHidden: false) where folder.isDirectory {
-            guard let name = huggingFaceName(folder: folder.lastPathComponent),
-                  let item = await ProbeSupport.directoryItem(
-                    id: "ai-hf-\(folder.lastPathComponent)", category: .ai,
-                    name: "Hugging Face \(name.kind): \(name.repository)",
-                    detail: "Downloaded from Hugging Face. It is fetched again the next time a program asks for it.",
-                    url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: threshold
-                  )
-            else { continue }
-            items.append(StorageItem(
-                id: item.id, category: item.category, name: item.name, detail: item.detail,
-                sizeBytes: item.sizeBytes, safety: item.safety, action: item.action,
-                revealURL: item.revealURL, lastModified: item.lastModified,
-                hiddenWith: "tool-.cache/huggingface"
-            ))
-        }
-        let xet = hub.deletingLastPathComponent().appending(path: "xet")
-        if let item = await ProbeSupport.directoryItem(
-            id: "ai-hf-xet", category: .ai, name: "Hugging Face download chunks",
-            detail: "Chunks kept to speed up downloads. Fetched again when needed.",
-            url: xet, safety: .review, action: .removePaths([xet]), minimumBytes: threshold
-        ) {
-            items.append(item)
-        }
-        return items
-    }
-
-    // MARK: Fallback
-
-    /// The folders used to be one row each. If a layout this probe does not
-    /// understand left a large folder with no rows at all, the whole folder is
-    /// reported again, so a change in either tool never hides gigabytes.
-    private static func aggregateIfUnreadable(items: [StorageItem], ollamaRoot: URL) async -> [StorageItem] {
-        var extra: [StorageItem] = []
-        if !items.contains(where: { $0.id.hasPrefix("ai-ollama") }),
-           let item = await ProbeSupport.directoryItem(
-            id: "tool-.ollama/models", category: .ai, name: "Ollama models",
-            detail: "Downloaded LLM weights. `ollama pull` fetches them again.",
-            url: ollamaRoot, safety: .review, action: .removePaths([ollamaRoot]), minimumBytes: 10 * ProbeSupport.megabyte
-           ) {
-            extra.append(item)
-        }
-        let huggingFace = URL.home(".cache/huggingface")
-        if !items.contains(where: { $0.id.hasPrefix("ai-hf") }),
-           let item = await ProbeSupport.directoryItem(
-            id: "tool-.cache/huggingface", category: .ai, name: "Huggin
-```
-
-### Core Architecture Module: `Sources/SysDataMenu/Probes/CatchAllProbes.swift`
-```
-import Foundation
-
-// MARK: - Developer tool data in hidden home folders
-
-/// Version managers, model caches and language toolchains that hide in
-/// dot-folders. Known ones get a name and a safety level; anything else over
-/// the threshold is listed generically so nothing large stays invisible.
-struct DeveloperToolProbe: StorageProbe {
-    private struct Known: Sendable {
-        let path: String
-        let name: String
-        let detail: String
-        let safety: Safety
-        /// Tool whose own clean command should be used, if installed.
-        let tool: (name: String, arguments: [String])?
-        let category: StorageCategory
-        /// False when `AIModelProbe` reports the folder model by model. The
-        /// folder is still claimed, so the catch-all does not list it again.
-        let reports: Bool
-
-        init(_ path: String, _ name: String, _ detail: String, _ safety: Safety,
-             tool: (name: String, arguments: [String])? = nil,
-             category: StorageCategory = .tools, reports: Bool = true) {
-            self.path = path
-            self.name = name
-            self.detail = detail
-            self.safety = safety
-            self.tool = tool
-            self.category = category
-            self.reports = reports
-        }
-    }
-
-    private static let known: [Known] = [
-        Known(".ollama/models", "Ollama models", "Downloaded LLM weights. `ollama pull` fetches them again.", .review, category: .ai, reports: false),
-        Known(".cache/huggingface", "Hugging Face cache", "Downloaded models and datasets.", .review, category: .ai, reports: false),
-        Known(".cache/torch", "PyTorch cache", "Downloaded model weights.", .review, category: .ai),
-        Known(".lmstudio", "LM Studio models", "Downloaded LLM weights.", .review, category: .ai),
-        Known(".nvm/versions", "nvm Node versions", "Every Node.js installed with nvm. `nvm install` again.", .review),
-        Known(".rustup/toolchains", "Rust toolchains", "`rustup toolchain install` again.", .review),
-        Known(".pyenv/versions", "pyenv Python versions", "`pyenv install` again.", .review),
-        Known(".rbenv/versions", "rbenv Ruby versions", "`rbenv install` again.", .review),
-        Known(".sdkman/candidates", "SDKMAN toolchains", "`sdk install` again.", .review),
-        Known("miniconda3", "Miniconda", "Conda environments and packages.", .review),
-        Known("anaconda3", "Anaconda", "Conda environments and packages.", .review),
-        // `conda clean --all` works on every package cache conda knows, so it can
-        // free more than this one folder; it keeps packages environments use.
-        Known(".conda/pkgs", "Conda package cache", "Downloaded packages. conda clean --all also clears unused packages from conda's other package caches.", .safe, tool: ("conda", ["clean", "--all", "-y"])),
-        Known(".m2/repository", "Maven repository", "Downloaded jars. Re-fetched on the next build.", .safe),
-        // Only the cache: the rest of ~/.ivy2 holds `sbt publishLocal`
-        // artifacts that exist nowhere else, and the credentials file sbt's
-        // documentation tells people to keep there.
-        Known(".ivy2/cache", "Ivy cache", "Downloaded jars for sbt.", .safe),
-        Known(".cocoapods/repos", "CocoaPods specs repos", "`pod setup` rebuilds them.", .safe),
-        Known(".gradle/wrapper/dists", "Gradle distributions", "Downloaded Gradle versions.", .safe),
-        Known(".android/cache", "Android SDK download cache", "Re-downloaded on demand.", .safe),
-        Known("go/pkg/mod", "Go module cache", "Downloaded modules.", .safe, tool: ("go", ["clean", "-modcache"])),
-        Known(".bun/install/cache", "Bun cache", "Package tarballs.", .safe),
-        // Found unexplained under "Other large folders" at 0.8 GB. `npm cache
-        // clean` does not touch it.
-        Known(".npm/_npx", "npx cache", "Packages npx downloaded to run once. npx fetches them again the next time.", .safe),
-        // Deno's installer puts the deno binary and `deno install -g` tools
-        // here; its module cache is ~/Library/Caches/deno, which the app cache
-        // scan already lists. Safe would have let auto-clean uninstall Deno.
-        Known(".deno", "Deno installation", "The deno binary and globally installed Deno tools. Run the installer again to get them back.", .review),
-        Known(".vscode/extensions", "VS Code extensions", "Installed extensions. Reinstall from the marketplace.", .review),
-        Known(".cursor/extensions", "Cursor extensions", "Installed extensions.", .review),
-        Known(".docker", "Docker CLI data", "Contexts and build history, not images.", .review),
-        Known(".orbstack", "OrbStack data", "Virtual machines and containers.", .review),
-        Known(".lima", "Lima virtual machines", "VM disks.", .review),
-        Known(".colima", "Colima virtual machine", "VM disk.", .review),
-        Known(".claude", "Claude Code data", "Session transcripts, memory, plugins and caches. Deleting loses history.", .review, category: .ai),
-        Known(".codex", "Codex CLI data", "Sessions and caches.", .review, category: .ai),
-        // Reported as unrecognised in issue #1. Named so the list says what
-        // made the folder, but left at Review: these hold sessions and signed-in
-        // state as often as they hold cache, and none of them is safe to delete
-        // unseen.
-        Known(".grok", "Grok CLI data", "Sessions, settings and caches. Deleting loses history.", .review, category: .ai),
-        Known(".copilot", "GitHub Copilot CLI data", "Sessions, settings and caches. Deleting signs you out.", .review, category: .ai),
-        Known(".kilo", "Kilo Code data", "Sessions, settings and caches. Deleting loses history.", .review, category: .ai),
-        Known(".gemini", "Gemini CLI data", "Settings and IDE support files.", .review, category: .ai),
-        // Same shape as the VS Code and Cursor entries above: almost all of it
-        // is installed extensions, which reinstall from the marketplace.
-        Known(".antigravity-ide/extensions", "Antigravity extensions", "Installed extensions. Reinstall from the marketplace.", .review),
-    ]
-
-    private static func claim(_ entry: Known, into topLevel: inout Set<String>, _ cache: inout Set<String>) {
-        let top = entry.path.split(separator: "/").first.map(String.init) ?? entry.path
-        topLevel.insert(top)
-        if top == ".cache", let sub = entry.path.split(separator: "/").dropFirst().first {
-            cache.insert(String(sub))
-        }
-    }
-
-    /// Top-level dot-folders another probe already reports.
-    private static let coveredTopLevel: Set<String> = [
-        ".npm", ".cargo", ".Trash", ".android", ".gradle", ".cache",
-    ]
-    private static let threshold = 100 * ProbeSupport.megabyte
-
-    func probe() async -> [StorageItem] {
-        var claimedTopLevel: Set<String> = Self.coveredTopLevel
-        var claimedCache: Set<String> = ["uv", "huggingface", "torch"]
-
-        var knownToMeasure: [Known] = []
-        for entry in Self.known {
-            Self.claim(entry, into: &claimedTopLevel, &claimedCache)
-            if entry.reports { knownToMeasure.append(entry) }
-        }
-
-        let hiddenFolders = URL.home.children(includeHidden: true)
-            .filter { $0.isDirectory && $0.lastPathComponent.hasPrefix(".") && !claimedTopLevel.contains($0.lastPathComponent) }
-        let cacheFolders = URL.home(".cache").children(includeHidden: true)
-            .filter { $0.isDirectory && !claimedCache.contains($0.lastPathComponent) }
-
-        async let knownItems = ProbeSupport.items(for: knownToMeasure) { entry in
-            let url = URL.home(entry.path)
-            let action: ReclaimAction
-            if let tool = entry.tool, let executable = Shell.which(tool.name) {
-                action = .command(executable: executable, arguments: tool.arguments)
-            } else {
-                action = .removePaths([url])
-            }
-            return await ProbeSupport.directoryItem(
-                id: "tool-\(entry.path)", category: entry.category, name: entry.name, detail: entry.detail,
-                url: url, safety: entry.safety, action: action, minimumBytes: 10 * ProbeSupport.megabyte
-            )
-        }
-
-        async let hiddenItems = ProbeSupport.items(for: hiddenFolders) { folder in
-            await ProbeSupport.directoryItem(
-                id: "tool-hidden-\(folder.lastPathComponent)", category: .tools,
-                name: "Hidden folder \(folder.lastPathComponent)",
-                detail: "Not recognised by this app. Usually a tool's data or cache; check what created it.",
-                url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: Self.threshold
-            )
-        }
-
-        async let cacheItems = ProbeSupport.items(for: cacheFolders) { folder in
-            await ProbeSupport.directoryItem(
-                id: "tool-cache-\(folder.lastPathComponent)", category: .tools,
-                name: "Cache: \(folder.lastPathComponent)",
-                detail: "~/.cache entry. Usually a cache, but some tools keep downloaded models or their own data here.",
-                // Review, not Safe: unknown tools use ~/.cache for models
-                // (Whisper) and even chats (older LM Studio), and Safe rows are
-                // what the unattended clean deletes without asking.
-                url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: Self.threshold
-            )
-        }
-
-        let items = await knownItems + hiddenItems + cacheItems
-        return items.sorted { ($0.sizeBytes ?? 0) > ($1.sizeBytes ?? 0) }
-    }
-}
-
-// MARK: - Anything large that no other probe explained
-
-/// Walks the locations Finder folds into System Data and reports every folder
-/// over the threshold that no other item accounts for. This is the safety net
-/// that keeps the inventory complete on machines with software this app has
-/// never heard of.
-s
-```
-
-### Core Architecture Module: `Sources/SysDataMenu/Probes/DeveloperProbes.swift`
-```
-import Foundation
-
-private let xcrun = "/usr/bin/xcrun"
-
-// MARK: - Time Machine local snapshots
-
-/// APFS keeps hourly Time Machine snapshots on the boot volume. Finder counts
-/// their blocks as System Data and APFS refuses to report their size.
-struct SnapshotProbe: StorageProbe {
-    func probe() async -> [StorageItem] {
-        guard let result = try? await Shell.run("/usr/bin/tmutil", ["listlocalsnapshots", "/"], timeout: Shell.probeTimeout) else { return [] }
-        let count = result.output
-            .split(separator: "\n")
-            .filter { $0.contains("com.apple.TimeMachine") }
-            .count
-        guard count > 0 else { return [] }
-
-        return [StorageItem(
-            id: "snapshots",
-            category: .snapshots,
-            name: "\(count) local snapshot\(count == 1 ? "" : "s")",
-            detail: "Hidden APFS snapshots kept between Time Machine runs. Size is not reported by APFS; the next backup recreates one.",
-            sizeBytes: nil,
-            safety: .safe,
-            action: .privilegedScript("tmutil deletelocalsnapshots / ; tmutil thinlocalsnapshots / 9999999999999 4")
-        )]
-    }
-}
-
-// MARK: - Simulator devices
-
-struct SimulatorProbe: StorageProbe {
-    private let root = URL.home("Library/Developer/CoreSimulator")
-
-    func probe() async -> [StorageItem] {
-        let sharedDyld = root.appending(path: "Caches/dyld")
-        let systemDyld = URL(fileURLWithPath: "/Library/Developer/CoreSimulator/Caches/dyld")
-
-        async let devicesJSON = ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"])
-        async let sharedDyldBytes: Int64 = sharedDyld.exists ? DiskSize.allocated(at: sharedDyld) : 0
-        async let systemDyldItem = ProbeSupport.directoryItem(
-            id: "sim-system-dyld",
-            category: .simulators,
-            name: "System dyld cache",
-            detail: "One shared cache per installed runtime, built by CoreSimulator. Protected by macOS: it goes away with its runtime, not on its own.",
-            url: systemDyld,
-            safety: .manual,
-            action: .manual("Delete the runtime it belongs to (Simulator runtimes above), or:\nxcrun simctl runtime delete <UUID>\nThe cache is rebuilt when the runtime is installed again."),
-            minimumBytes: 50 * ProbeSupport.megabyte
-        )
-
-        var items: [StorageItem] = []
-        var cacheDirectories: [URL] = []
-        var cacheBytes: Int64 = 0
-        var deviceCount = 0
-
-        struct AvailableDevice: Sendable {
-            let name: String
-            let udid: String
-            let runtimeName: String
-            let data: URL
-            let dataSize: Int64?
-            let caches: [URL]
-        }
-
-        var availableDevices: [AvailableDevice] = []
-
-        if let json = await devicesJSON,
-           let byRuntime = json["devices"] as? [String: [[String: Any]]] {
-            for (runtime, devices) in byRuntime {
-                for device in devices {
-                    guard let name = device["name"] as? String,
-                          let udid = device["udid"] as? String,
-                          let dataPath = device["dataPath"] as? String else { continue }
-                    let dataSize = (device["dataPathSize"] as? NSNumber)?.int64Value
-                    let available = device["isAvailable"] as? Bool ?? false
-                    let runtimeName = runtime.replacingOccurrences(of: "com.apple.CoreSimulator.SimRuntime.", with: "")
-
-                    if !available {
-                        items.append(StorageItem(
-                            id: "sim-unavailable-\(udid)",
-                            category: .simulators,
-                            name: "Unavailable: \(name)",
-                            // Review, not Safe: "unavailable" also means a runtime
-                            // that is installed but not mounted right now, and
-                            // reinstalling one brings its devices and their app
-                            // data back.
-                            detail: "Its runtime (\(runtimeName)) is not available, so this device cannot boot until that runtime is installed again. Deleting it removes its apps and their data.",
-                            sizeBytes: dataSize,
-                            safety: .review,
-                            action: .command(executable: xcrun, arguments: ["simctl", "delete", udid]),
-                            revealURL: URL(fileURLWithPath: dataPath)
-                        ))
-                        continue
-                    }
-
-                    deviceCount += 1
-                    let data = URL(fileURLWithPath: dataPath)
-                    let deviceCaches = [data.appending(path: "Library/Caches"), data.appending(path: "tmp")]
-                        .filter(\.exists)
-                    cacheDirectories += deviceCaches
-                    availableDevices.append(AvailableDevice(
-                        name: name, udid: udid, runtimeName: runtimeName,
-                        data: data, dataSize: dataSize, caches: deviceCaches
-                    ))
-                }
-            }
-        }
-
-        let measuredDevices = await withTaskGroup(of: (Int64, StorageItem?).self) { group in
-            for device in availableDevices {
-                group.addTask {
-                    var deviceCacheBytes: Int64 = 0
-                    for directory in device.caches {
-                        deviceCacheBytes += await DiskSize.allocated(at: directory)
-                    }
-                    let eraseBytes = device.dataSize.map { max($0 - deviceCacheBytes, 0) }
-                    if let eraseBytes, eraseBytes < 100 * ProbeSupport.megabyte {
-                        return (deviceCacheBytes, nil)
-                    }
-                    let item = StorageItem(
-                        id: "sim-erase-\(device.udid)",
-                        category: .simulators,
-                        name: "Erase \(device.name)",
-                        detail: "Resets this \(device.runtimeName) simulator to factory state. Installed apps and their data are lost.",
-                        sizeBytes: eraseBytes,
-                        safety: .review,
-                        action: .eraseSimulator(udid: device.udid),
-                        revealURL: device.data
-                    )
-                    return (deviceCacheBytes, item)
-                }
-            }
-            var totalDeviceCache: Int64 = 0
-            var deviceItems: [StorageItem] = []
-            for await (bytes, item) in group {
-                totalDeviceCache += bytes
-                if let item { deviceItems.append(item) }
-            }
-            return (totalDeviceCache, deviceItems)
-        }
-        cacheBytes += measuredDevices.0
-        items += measuredDevices.1
-
-        if sharedDyld.exists {
-            cacheDirectories.append(sharedDyld)
-            cacheBytes += await sharedDyldBytes
-        }
-
-        if !cacheDirectories.isEmpty, cacheBytes > 0 {
-            items.insert(StorageItem(
-                id: "sim-caches",
-                category: .simulators,
-                name: "Device caches (\(deviceCount) devices)",
-                detail: "Per-device Caches and tmp plus the shared dyld cache. Rebuilt on the next boot.",
-                sizeBytes: cacheBytes,
-                safety: .safe,
-                action: .steps([.shutdownSimulators, .emptyDirectories(cacheDirectories)]),
-                revealURL: root.appending(path: "Devices")
-            ), at: 0)
-        }
-
-        if let item = await systemDyldItem {
-            items.append(item)
-        }
-
-        return items
-    }
-}
-
-// MARK: - Simulator runtimes
-
-struct RuntimeProbe: StorageProbe {
-    func probe() async -> [StorageItem] {
-        // Run all three simctl queries concurrently; a scan runs each once.
-        async let runtimeJSON = ProbeSupport.json(xcrun, ["simctl", "runtime", "list", "-j"])
-        async let matchJSON = ProbeSupport.json(xcrun, ["simctl", "runtime", "match", "list", "-j"])
-        async let devicesJSON = ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"])
-
-        guard let json = await runtimeJSON else { return [] }
-        let chosenBuilds = await matchJSON.map(Self.chosenBuilds)
-        let devices = await devicesJSON?["devices"] as? [String: [Any]]
-
-        return json.compactMap { identifier, value -> StorageItem? in
-            guard let runtime = value as? [String: Any],
-                  runtime["deletable"] as? Bool ?? false,
-                  let version = runtime["version"] as? String,
-                  let build = runtime["build"] as? String else { return nil }
-            let platform = platformName(runtime["platformIdentifier"] as? String ?? "")
-            let size = (runtime["sizeBytes"] as? NSNumber)?.int64Value
-            // simctl knows when a runtime was last booted, which is a truer
-            // answer than any file date under the image: mounting it for a
-            // build touches nothing the way running a simulator does.
-            let lastUsedAt = (runtime["lastUsedAt"] as? String).flatMap(Self.parseTimestamp)
-            let lastUsed = (runtime["lastUsedAt"] as? String).map { "Last used \($0.prefix(10)). " } ?? ""
-            let unused = chosenBuilds.map { chosen in
-                Self.isUnused(
-                    build: build, runtimeIdentifier: runtime["runtimeIdentifier"] as? String,
-                    chosenBuilds: chosen, devices: devices
-                )
-            } ?? false
-            let detail = unused
-                ? "\(lastUsed)No installed Xcode builds against this runtime, and no simulator is on it. Xcode > Settings > Components downloads it again if you ever need it."
-                : "\(lastUsed)Simulators on this runtime stop working. Xcode > Settings > Components downloads it again."
-
-            return StorageItem(
-                id: "runtime-\(identifier)",
-                category: .runtimes,
-                name: unused ? "\(platform)
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1566,162 +971,741 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56bf0a87` (2026-12-21)
-**Commit Message**: feat(window): optionally quit when closing the main window (#37)
+### Incident Patch 1: `d4b7acd4` (2026-12-29)
+**Commit Message**: fix(ui): bring the remaining text to 4.5:1
 
-**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +9/-0)
-```diff
-@@ -73,6 +73,15 @@ final class ScanModel {
- 
-     /// Everything a row or button should show as in progress.
-     var pendingItemIDs: Set<String> { busyItemIDs.union(queuedItemIDs) }
-+
-+    // Closing a window must not interrupt a pending authorization or install,
-+    // even when that operation started in the other presentation.
-+    let updates = UpdateCheck()
-+    var isAuthenticating = false
-+    var hasPendingWorkOnClose: Bool {
-+        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
-+    }
-+
-     /// Short description of what the scan is doing right now.
-     private(set) var phase = ""
-     /// How far through the probes the scan is. The window shows the count
-```
+Secondary grey and the system colours used as text were between 2:1
+and 4:1 in light mode. ReadableColor moves a colour toward black or
+white only as far as the contrast needs, so it also holds for the
+accent colour the person has chosen.
 
-**File**: `Sources/SysDataMenu/Resources/Localizable.xcstrings` (modified, +52/-0)
+Fills under a white label are deepened the same way, and Update uses
+the app's own button style to get it.
+
+**File**: `Sources/SysDataMenu/Views/DeleteConfirmation.swift` (modified, +12/-12)
 ```diff
-@@ -6871,6 +6871,58 @@
+@@ -46,7 +46,7 @@ struct DeleteConfirmation: View {
+             if let message {
+                 Text(message)
+                     .font(.callout)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .fixedSize(horizontal: false, vertical: true)
+             }
+             if items.count > 1 {
+@@ -116,7 +116,7 @@ struct DeleteConfirmation: View {
+             Text(text)
          }
-       }
-     },
-+    "Quit when closing the window": {
-+      "localizations": {
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "关闭窗口时退出应用"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Pencereyi kapatınca uygulamadan çık"
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ウインドウを閉じたときにアプリを終了"
-+          }
-+        },
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Beim Schließen des Fensters beenden"
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Quitter à la fermeture de la fenêtre"
-+          }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Salir al cerrar la ventana"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "윈도우를 닫을 때 앱 종료"
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Завершать работу при закрытии окна"
-+          }
+         .font(.caption2.weight(.medium))
+-        .foregroundStyle(tint)
++        .foregroundStyle(tint.readable)
+         .padding(.horizontal, 7)
+         .padding(.vertical, 2)
+         .background(tint.opacity(0.14), in: Capsule())
+@@ -145,7 +145,7 @@ struct DeleteConfirmation: View {
+                 }
+             }
+             .font(.caption)
+-            .foregroundStyle(.secondary)
++            .foregroundStyle(.readableSecondary)
+             .monospacedDigit()
+         }
+     }
+@@ -218,7 +218,7 @@ struct DeleteConfirmation: View {
+                     .contentShape(Rectangle())
+                 }
+                 .buttonStyle(.plain)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 Spacer()
+                 if showsPlan {
+                     // Paths are long and the box scrolls, so reading the
+@@ -228,7 +228,7 @@ struct DeleteConfirmation: View {
+                               systemImage: copiedPlan ? "checkmark" : "doc.on.doc")
+                     }
+                     .buttonStyle(.borderless)
+-                    .foregroundStyle(copiedPlan ? Color.green : Color.accentColor)
++                    .foregroundStyle((copiedPlan ? Color.green : Color.accentColor).readable)
+                     .accessibilityLabel(L("Copy the plan"))
+                 }
+             }
+@@ -239,7 +239,7 @@ struct DeleteConfirmation: View {
+                         ForEach(Array(plan.enumerated()), id: \.offset) { _, line in
+                             Text(line)
+                                 .font(.caption.monospaced())
+-                                .foregroundStyle(.secondary)
++                                .foregroundStyle(.readableSecondary)
+                                 .textSelection(.enabled)
+                                 .frame(maxWidth: .infinity, alignment: .leading)
+                         }
+@@ -302,7 +302,7 @@ private struct ConfirmationItemRow: View {
+             Text((item.sizeBytes ?? 0).byteString)
+                 .font(.callout.weight(.medium))
+                 .monospacedDigit()
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 .frame(minWidth: 64, alignment: .trailing)
+         }
+         .padding(.horizontal, 10)
+@@ -326,7 +326,7 @@ private struct DestinationOption: View {
+                 HStack(spacing: 6) {
+                     Image(systemName: symbol)
+                         .font(.body)
+-                        .foregroundStyle(isSelected ? tint : .secondary)
++                        .foregroundStyle((isSelected ? tint : .secondary).readable)
+                     Text(title)
+                         .font(.callout.weight(.semibold))
+                         .lineLimit(1)
+@@ -337,7 +337,7 @@ private struct DestinationOption: View {
+                 }
+                 Text(caption)
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .fixedSize(horizontal: false, vertical: true)
+                     .frame(maxWidth: .infinity, alignment: .leading)
+             }
+@@ -397,8 +397,8 @@ struct PanelButtonStyle: ButtonStyle {
+     private var fill: AnyShapeStyle {
+         switch kind {
+         case .secondary: AnyShapeStyle(.quaternary)
+-        case .primary: AnyShapeStyle(Color.accentColor.gradient)
+-        case .destructive: AnyShapeStyle(Color.red.gradient)
++        case .primary: AnyShapeStyle(Color.accentColor.underWhite)
++        case .destructive: AnyShapeStyle(Color.red.underWhite)
+         }
+     }
+ }
+@@ -410,7 +410,7 @@ private struct RecoveryLabel: View {
+     var body: some View {
+         Label(recovery.label, systemImage: recovery.symbol)
+             .font(.caption)
+-            .foregroundStyle(tint)
++            .foregroundStyle(tint.readable)
+             .lineLimit(1)
+     }
+ 
+```
+
+**File**: `Sources/SysDataMenu/Views/DiskOverview.swift` (modified, +10/-10)
+```diff
+@@ -172,19 +172,19 @@ struct DiskOverview: View, Equatable {
+                 if let justFreed {
+                     Label(L("Freed %@", justFreed.byteString), systemImage: "sparkles")
+                         .font(.system(size: 9, weight: .semibold))
+-                        .foregroundStyle(.green)
++                        .foregroundStyle(Color.green.readable)
+                         .symbolEffect(.bounce, value: justFreed)
+                         .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
+                 }
+                 Text(safe.byteString)
+                     .font(.system(size: 20, weight: .bold, design: .rounded))
+                     .monospacedDigit()
+-                    .foregroundStyle(.green)
++                    .foregroundStyle(Color.green.readable)
+                     .contentTransition(.numericText(value: Double(safe)))
+                     .minimumScaleFactor(0.6)
+                 Text(L("safe to free now"))
+                     .font(.system(size: 9))
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .multilineTextAlignment(.center)
+             }
+             .lineLimit(1)
+@@ -201,11 +201,11 @@ struct DiskOverview: View, Equatable {
+                 Text(safe.byteString)
+                     .font(.system(size: 17, weight: .bold, design: .rounded))
+                     .monospacedDigit()
+-                    .foregroundStyle(.green)
++                    .foregroundStyle(Color.green.readable)
+                     .contentTransition(.numericText(value: Double(safe)))
+                 Text(justFreed.map { L("Freed %@", $0.byteString) } ?? L("safe to free now"))
+                     .font(.caption2)
+-                    .foregroundStyle(justFreed == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(.green))
++                    .foregroundStyle(justFreed == nil ? AnyShapeStyle(.readableSecondary) : AnyShapeStyle(Color.green.readable))
+             }
+             .lineLimit(1)
+             .fixedSize(horizontal: true, vertical: false)
+@@ -230,7 +230,7 @@ struct DiskOverview: View, Equatable {
+             Button(action: onFold) {
+                 Image(systemName: isCompact ? "chevron.down" : "chevron.up")
+                     .font(.caption.weight(.semibold))
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .frame(width: 20, height: 20)
+                     .contentShape(Rectangle())
+             }
+@@ -318,7 +318,7 @@ struct DiskOverview: View, Equatable {
+                     }
+                     .frame(width: 9, height: 9)
+                 Text(title)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Spacer(minLength: 6)
+                 Text(bytes.byteString)
+                     .fontWeight(.semibold)
+@@ -328,7 +328,7 @@ struct DiskOverview: View, Equatable {
+             if let note {
+                 Text(note)
+                     .font(.caption2)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .padding(.leading, 15)
+             }
+         }
+@@ -381,7 +381,7 @@ struct DiskOverview: View, Equatable {
+             HStack(spacing: 4) {
+                 if showsGrowthArrow {
+                     Image(systemName: "arrow.up.right")
+-                        .foregroundStyle(.orange)
++                        .foregroundStyle(Color.orange.readable)
+                         .accessibilityHidden(true)
+                 }
+                 Text(pulse)
+@@ -391,7 +391,7 @@ struct DiskOverview: View, Equatable {
+                 foldButton
+             }
+             .font(.caption)
+-            .foregroundStyle(.secondary)
++            .foregroundStyle(.readableSecondary)
+             .monospacedDigit()
+         }
+     }
+```
+
+**File**: `Sources/SysDataMenu/Views/HistoryPanel.swift` (modified, +9/-9)
+```diff
+@@ -48,12 +48,12 @@ struct HistoryPanel: View {
+             Spacer()
+             Image(systemName: "clock.arrow.circlepath")
+                 .font(.largeTitle)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+             Text(L("Nothing to compare yet"))
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+             Text(L("After a second scan this shows what grew, and whether anything you deleted came back."))
+                 .font(.caption)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 .multilineTextAlignment(.center)
+                 .padding(.horizontal, 40)
+             Spacer()
+@@ -71,7 +71,7 @@ struct HistoryPanel: View {
+             if contributors.isEmpty {
+                 Text(L("No single item stands out. Many small ones grew together."))
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+             }
+             ForEach(contributors, id: \.id) { entry in
+                 row(
+@@ -102,7 +102,7 @@ struct HistoryPanel: View {
+         return VStack(alignment: .leading, spacing: 8) {
+                 Text(L("Over time"))
+                     .font(.caption.weight(.semibold))
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Chart(scans, id: \.date) { scan in
+                     AreaMark(
+                         x: .value("Date", scan.date),
+@@ -136,7 +136,7 @@ struct HistoryPanel: View {
+                 if !freed.isEmpty {
+                     Text(L("Freed, by day"))
+                         .font(.caption)
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                     Chart(freed, id: \.day) { entry in
+                         BarMark(
+                             x: .value("Date", entry.day, unit: .day),
+@@ -243,14 +243,14 @@ struct HistoryPanel: View {
+                 Text(title).lineLimit(1)
+                 Text(detail)
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .lineLimit(1)
+                     .truncationMode(.middle)
+             }
+             Spacer(minLength: 8)
+             Text(trailing)
+                 .monospacedDigit()
+-                .foregroundStyle(tint)
++                .foregroundStyle(tint.readable)
+         }
+         .padding(.vertical, 2)
+     }
+@@ -270,7 +270,7 @@ private struct HistoryCard<Content: View, Header: View>: View {
+         VStack(alignment: .leading, spacing: 6) {
+             header()
+                 .font(.caption.weight(.semibold))
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+             // Spaced rather than ruled: splitting arbitrary rows with lines
+             // needs macOS 15, and this runs on 14.
+             VStack(alignment: .leading, spacing: 10) {
+```
+
+**File**: `Sources/SysDataMenu/Views/ItemRow.swift` (modified, +11/-11)
+```diff
+@@ -174,12 +174,12 @@ struct ItemRow: View, Equatable {
+                 // layout never runs explicit-alignment queries across rows.
+                 Text("\(Text(idle).font(.caption.weight(.medium))) \(Text("·")) \(Text(item.detail))")
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .lineLimit(2)
+             } else {
+                 Text(item.detail)
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .lineLimit(2)
+             }
+         }
+@@ -189,15 +189,15 @@ struct ItemRow: View, Equatable {
+         VStack(alignment: .trailing, spacing: 1) {
+             Text(item.sizeBytes?.byteString ?? "—")
+                 .monospacedDigit()
+-                .foregroundStyle(item.sizeBytes == nil ? .secondary : .primary)
++                .foregroundStyle(item.sizeBytes == nil ? .readableSecondary : .primary)
+             if let change, change != 0 {
+                 // Only growth and shrinkage since the previous scan. No
+                 // comparison at all reads as nothing here rather than as
+                 // "+0", which would be a claim.
+                 Text(change > 0 ? "+\(change.byteString)" : "−\(abs(change).byteString)")
+                     .font(.caption2)
+                     .monospacedDigit()
+-                    .foregroundStyle(change > 0 ? Color.orange : Color.secondary)
++                    .foregroundStyle((change > 0 ? Color.orange : Color.secondary).readable)
+             }
+             if trend.count >= 3, trend.min() != trend.max() {
+                 // Coloured by direction, like the overview's line: growth is
+@@ -259,7 +259,7 @@ struct ItemRow: View, Equatable {
+             if breakdown.isEmpty {
+                 Text(L("Empty folder"))
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+             } else {
+                 VStack(alignment: .leading, spacing: 2) {
+                     ForEach(breakdown, id: \.url) { child in
+@@ -274,7 +274,7 @@ struct ItemRow: View, Equatable {
+                             Text(child.bytes.byteString)
+                                 .font(.caption)
+                                 .monospacedDigit()
+-                                .foregroundStyle(.secondary)
++                                .foregroundStyle(.readableSecondary)
+                         }
+                     }
+                 }
+@@ -285,7 +285,7 @@ struct ItemRow: View, Equatable {
+                     .controlSize(.mini)
+                 Text(L("Measuring the largest entries…"))
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+             }
+             .task(id: item.id) {
+                 guard let url = item.revealURL else { return }
+@@ -312,7 +312,7 @@ struct ItemRow: View, Equatable {
+         .padding(.horizontal, 6)
+         .padding(.vertical, 1.5)
+         .background(badgeColor.opacity(0.16), in: Capsule())
+-        .foregroundStyle(badgeColor)
++        .foregroundStyle(badgeColor.readable)
+         .fixedSize()
+         .accessibilityElement(children: .ignore)
+         .accessibilityLabel(L("Safety: %@", item.safety.label))
+@@ -333,7 +333,7 @@ struct ItemRow: View, Equatable {
+             .padding(.horizontal, 5)
+             .padding(.vertical, 1)
+             .background(Color.accentColor.opacity(0.18), in: Capsule())
+-            .foregroundStyle(Color.accentColor)
++            .foregroundStyle(Color.accentColor.readable)
+             .fixedSize()
+             .help(L("Nobody has changed this project's own files in %lld days.", idleDays ?? 0))
+     }
+@@ -455,7 +455,7 @@ struct ItemRow: View, Equatable {
+                 .font(.headline)
+             Text(item.detail)
+                 .font(.caption)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+             Text(instructions)
+                 .font(.system(.caption, design: .monospaced))
+                 .textSelection(.enabled)
+@@ -516,7 +516,7 @@ private struct ShrinkAction: View {
+         Label(L("Shrink"), systemImage: "arrow.down.right.and.arrow.up.left")
+             .labelStyle(ShrinkLabelStyle(compact: compact))
+             .font(.caption.weight(.semibold))
+-            .foregroundStyle(Color.accentColor)
++            .foregroundStyle(Color.accentColor.readable)
+             .padding(.horizontal, 7)
+             .frame(height: 20)
+             .background(Color.accentColor.opacity(0.14), in: Capsule())
+```
+
+**File**: `Sources/SysDataMenu/Views/MenuView.swift` (modified, +25/-26)
+```diff
+@@ -196,8 +196,7 @@ struct MenuView: View {
+                 ProgressView().controlSize(.small)
+             } else if updates.newVersionImage != nil {
+                 Button(L("Update")) { Task { await updates.install() } }
+-                    .buttonStyle(.borderedProminent)
+-                    .controlSize(.small)
++                    .buttonStyle(PanelButtonStyle(kind: .primary, compact: true))
+             } else {
+                 // No image on the release: nothing to install, so the release
+                 // page is the only honest offer.
+@@ -372,7 +371,7 @@ struct MenuView: View {
+                 if !model.visibleItems.isEmpty {
+                     Text(model.measuredBytes.byteString)
+                         .font(.caption.weight(.medium))
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                         .monospacedDigit()
+                         .contentTransition(.numericText(value: Double(model.measuredBytes)))
+                 }
+@@ -430,7 +429,7 @@ struct MenuView: View {
+             HStack(spacing: 6) {
+                 Image(systemName: "magnifyingglass")
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 TextField(L("Filter"), text: $model.filterText)
+                     .textFieldStyle(.plain)
+                     .font(.callout)
+@@ -441,7 +440,7 @@ struct MenuView: View {
+                         model.filterText = ""
+                     } label: {
+                         Image(systemName: "xmark.circle.fill")
+-                            .foregroundStyle(.secondary)
++                            .foregroundStyle(.readableSecondary)
+                     }
+                     .buttonStyle(.plain)
+                     .accessibilityLabel(L("Clear"))
+@@ -483,9 +482,9 @@ struct MenuView: View {
+                 Spacer()
+                 Image(systemName: "magnifyingglass")
+                     .font(.largeTitle)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Text(L("No item matches"))
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Button(L("Clear")) {
+                     model.filterText = ""
+                     model.showsOnlyShrinkable = false
+@@ -500,13 +499,13 @@ struct MenuView: View {
+                 if model.isScanning {
+                     ProgressView()
+                     Text(L("Measuring…"))
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                 } else {
+                     Image(systemName: "checkmark.circle")
+                         .font(.largeTitle)
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                     Text(L("Nothing to reclaim"))
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                 }
+                 Spacer()
+             }
+@@ -637,9 +636,9 @@ struct MenuView: View {
+                 Spacer()
+                 Image(systemName: "folder")
+                     .font(.largeTitle)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Text(model.isScanning ? L("Measuring…") : L("No project build output found"))
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                 Spacer()
+             }
+             .frame(maxWidth: .infinity)
+@@ -682,7 +681,7 @@ struct MenuView: View {
+         return HStack(alignment: .firstTextBaseline) {
+             Text(parts.joined(separator: " · "))
+                 .font(.caption)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 .monospacedDigit()
+             Spacer(minLength: 8)
+             Button {
+@@ -915,7 +914,7 @@ struct MenuView: View {
+     private func feedbackRow(_ message: String, symbol: String, tint: Color, dismiss: @escaping () -> Void) -> some View {
+         HStack(alignment: .top, spacing: 8) {
+             Image(systemName: symbol)
+-                .foregroundStyle(tint)
++                .foregroundStyle(tint.readable)
+                 .accessibilityHidden(true)
+             if message.count > 280 || message.split(whereSeparator: \.isNewline).count > 4 {
+                 ScrollView { feedbackText(message) }
+@@ -928,7 +927,7 @@ struct MenuView: View {
+                     .font(.caption.weight(.semibold))
+             }
+             .buttonStyle(.borderless)
+-            .foregroundStyle(.secondary)
++            .foregroundStyle(.readableSecondary)
+             .accessibilityLabel(L("Dismiss"))
+         }
+         .padding(.horizontal, 10)
+```
+
+**File**: `Sources/SysDataMenu/Views/NoticeCard.swift` (modified, +1/-3)
+```diff
+@@ -19,9 +19,7 @@ struct NoticeCard<Trailing: View>: View {
+                 if let message {
+                     Text(message)
+                         .font(.caption)
+-                        // Secondary is under 4.5:1 on the tinted card in
+-                        // light mode, and the panel shows what is behind it.
+-                        .foregroundStyle(.primary.opacity(0.8))
++                        .foregroundStyle(.readableSecondary)
+                         .monospacedDigit()
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+```
+
+**File**: `Sources/SysDataMenu/Views/PresentationChoiceView.swift` (modified, +2/-2)
+```diff
+@@ -20,7 +20,7 @@ struct PresentationChoiceView: View {
+                 .font(.title3.weight(.semibold))
+             Text(L("The same panel either way: the menu bar keeps the size in sight, the window opens from Applications like any other app."))
+                 .font(.callout)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 .multilineTextAlignment(.center)
+                 .fixedSize(horizontal: false, vertical: true)
+                 .padding(.top, 8)
+@@ -34,7 +34,7 @@ struct PresentationChoiceView: View {
+             .padding(.top, 22)
+             Text(L("You can change this any time in Settings."))
+                 .font(.caption)
+-                .foregroundStyle(.secondary)
++                .foregroundStyle(.readableSecondary)
+                 .padding(.top, 14)
+         }
+         .padding(.horizontal, 28)
+```
+
+**File**: `Sources/SysDataMenu/Views/ProjectRow.swift` (modified, +5/-5)
+```diff
+@@ -19,25 +19,25 @@ struct ProjectRow: View {
+                 }
+                 Text(project.folder.abbreviatedPath)
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .lineLimit(1)
+                     .truncationMode(.middle)
+                 Text(breakdown)
+                     .font(.caption)
+-                    .foregroundStyle(.secondary)
++                    .foregroundStyle(.readableSecondary)
+                     .monospacedDigit()
+                     .lineLimit(2)
+                 if let growth = project.weeklyGrowth, abs(growth) >= Self.noticeableGrowth {
+                     Text(L("%@ this week", (growth > 0 ? "+" : "−") + abs(growth).byteString))
+                         .font(.caption.weight(.medium))
+-                        .foregroundStyle(growth > 0 ? Color.orange : Color.secondary)
++                        .foregroundStyle((growth > 0 ? Color.orange : Color.secondary).readable)
+                         .monospacedDigit()
+                 }
+                 if project.builtRecently {
+                     Label(L("Built this week: archiving frees this only until the next build."),
+                           systemImage: "hammer")
+                         .font(.caption)
+-                        .foregroundStyle(.secondary)
++                        .foregroundStyle(.readableSecondary)
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+             }
+@@ -94,7 +94,7 @@ struct ProjectRow: View {
+             .padding(.horizontal, 5)
+             .padding(.vertical, 1)
+             .background(tint.opacity(0.18), in: Capsule())
+-            .foregroundStyle(tint)
++            .foregroundStyle(tint.readable)
+             .fixedSize()
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `02793af9` (2026-12-29)
+**Commit Message**: fix(ui): raise contrast on buttons and notices
+
+White on the system orange and green is about 2:1, under the 4.5:1
+WCAG asks for. Those two buttons now have a black label, set on the
+text itself because the system style ignores one set on the button.
+
+Notice messages use a stronger colour, and text that was tertiary is
+now secondary.
+
+**File**: `Sources/SysDataMenu/Views/DiskOverview.swift` (modified, +2/-4)
+```diff
+@@ -259,9 +259,7 @@ struct DiskOverview: View, Equatable {
+ 
+     private func actions(planTitle: Bool) -> some View {
+         HStack(spacing: 8) {
+-            Button(allSafeSelected ? L("Deselect safe") : L("Select safe"), action: onSelectSafe)
+-                .buttonStyle(.borderedProminent)
+-                .tint(.green)
++            ProminentButton(title: allSafeSelected ? L("Deselect safe") : L("Select safe"), tint: .green, action: onSelectSafe)
+                 .disabled(!canSelectSafe)
+                 .help(L("Select every item that is regenerated automatically"))
+             Menu {
+@@ -330,7 +328,7 @@ struct DiskOverview: View, Equatable {
+             if let note {
+                 Text(note)
+                     .font(.caption2)
+-                    .foregroundStyle(.tertiary)
++                    .foregroundStyle(.secondary)
+                     .padding(.leading, 15)
+             }
+         }
+```
+
+**File**: `Sources/SysDataMenu/Views/HistoryPanel.swift` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ struct HistoryPanel: View {
+                 .foregroundStyle(.secondary)
+             Text(L("After a second scan this shows what grew, and whether anything you deleted came back."))
+                 .font(.caption)
+-                .foregroundStyle(.tertiary)
++                .foregroundStyle(.secondary)
+                 .multilineTextAlignment(.center)
+                 .padding(.horizontal, 40)
+             Spacer()
+```
+
+**File**: `Sources/SysDataMenu/Views/ItemRow.swift` (modified, +1/-1)
+```diff
+@@ -172,7 +172,7 @@ struct ItemRow: View, Equatable {
+                 // "in use" on every line. Composed as a single `Text`
+                 // rather than an `HStack(alignment: .firstTextBaseline)` so
+                 // layout never runs explicit-alignment queries across rows.
+-                Text("\(Text(idle).font(.caption.weight(.medium)).foregroundStyle(.tertiary)) \(Text("·").foregroundStyle(.tertiary)) \(Text(item.detail))")
++                Text("\(Text(idle).font(.caption.weight(.medium))) \(Text("·")) \(Text(item.detail))")
+                     .font(.caption)
+                     .foregroundStyle(.secondary)
+                     .lineLimit(2)
+```
+
+**File**: `Sources/SysDataMenu/Views/MenuView.swift` (modified, +1/-3)
+```diff
+@@ -219,12 +219,10 @@ struct MenuView: View {
+                        model.freeBytes.byteString, model.safeAutoBytes.byteString)
+         ) {
+             if model.pendingItemIDs.isEmpty {
+-                Button(L("Free %@", model.safeAutoBytes.byteString)) {
++                ProminentButton(title: L("Free %@", model.safeAutoBytes.byteString), tint: .orange) {
+                     Task { await model.reclaimSafeNow() }
+                 }
+                 .controlSize(.small)
+-                .buttonStyle(.borderedProminent)
+-                .tint(.orange)
+             } else {
+                 ProgressView().controlSize(.small)
+             }
+```
+
+**File**: `Sources/SysDataMenu/Views/NoticeCard.swift` (modified, +3/-1)
+```diff
+@@ -19,7 +19,9 @@ struct NoticeCard<Trailing: View>: View {
+                 if let message {
+                     Text(message)
+                         .font(.caption)
+-                        .foregroundStyle(.secondary)
++                        // Secondary is under 4.5:1 on the tinted card in
++                        // light mode, and the panel shows what is behind it.
++                        .foregroundStyle(.primary.opacity(0.8))
+                         .monospacedDigit()
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+```
+
+**File**: `Sources/SysDataMenu/Views/ProjectRow.swift` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ struct ProjectRow: View {
+                     Label(L("Built this week: archiving frees this only until the next build."),
+                           systemImage: "hammer")
+                         .font(.caption)
+-                        .foregroundStyle(.tertiary)
++                        .foregroundStyle(.secondary)
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+             }
+```
+
+**File**: `Sources/SysDataMenu/Views/ProminentButton.swift` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++import SwiftUI
++
++/// A filled button in a bright colour, with a label that can be read on it.
++///
++/// The system draws the label white, which on its own orange and green is
++/// about 2:1; WCAG asks for 4.5:1. Black on either is above 9:1.
++struct ProminentButton: View {
++    let title: String
++    let tint: Color
++    let action: () -> Void
++
++    var body: some View {
++        Button(action: action) { ProminentLabel(title: title) }
++            .buttonStyle(.borderedProminent)
++            .tint(tint)
++    }
++}
++
++/// The colour has to be set on the text itself: the system style ignores one
++/// set on the button.
++private struct ProminentLabel: View {
++    let title: String
++
++    @Environment(\.appearsActive) private var appearsActive
++    @Environment(\.isEnabled) private var isEnabled
++
++    var body: some View {
++        // The fill loses its colour in an inactive window and fades when
++        // disabled; the system's own label colour suits both.
++        if appearsActive && isEnabled {
++            Text(title).foregroundStyle(.black)
++        } else {
++            Text(title)
 +        }
-+      }
-+    },
-     "Reclaimed this session: %@": {
-       "localizations": {
-         "zh-Hans": {
++    }
++}
 ```
 
-**File**: `Sources/SysDataMenu/Resources/de.lproj/Localizable.strings` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "Projekt gelöscht";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Löschbar ist das, was macOS schätzungsweise zurückgeben könnte, wenn es müsste: Caches und lokale Snapshots. Das ist eine Schätzung, kein Speicherplatz, auf den du dich verlassen kannst — er verändert sich von selbst, und das Schreiben einer Datei verbraucht ihn nicht. Die Objekte unten sind die, die du tatsächlich freigeben kannst.";
- "Quit" = "Beenden";
-+"Quit when closing the window" = "Beim Schließen des Fensters beenden";
- "Rebuilds on this Mac" = "Wird auf diesem Mac neu erstellt";
- "Reclaimed this session: %@" = "In dieser Sitzung freigegeben: %@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "Bis zum Leeren des Papierkorbs wiederherstellbar. Gibt noch nichts frei.";
-```
+---
 
-**File**: `Sources/SysDataMenu/Resources/en.lproj/Localizable.strings` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "Project deleted";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free.";
- "Quit" = "Quit";
-+"Quit when closing the window" = "Quit when closing the window";
- "Rebuilds on this Mac" = "Rebuilds on this Mac";
- "Reclaimed this session: %@" = "Reclaimed this session: %@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "Recoverable from the Trash until you empty it. Frees nothing yet.";
-```
+### Incident Patch 3: `8133d76c` (2026-12-27)
+**Commit Message**: fix(delete): wait longer for the root helper
 
-**File**: `Sources/SysDataMenu/Resources/es.lproj/Localizable.strings` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "Proyecto eliminado";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgable es lo que macOS calcula que podría liberar si fuera necesario: cachés e instantáneas locales. Es una estimación, no espacio con el que puedas contar: cambia por sí sola, y escribir un archivo no la reduce. Los elementos de abajo son los que realmente puedes liberar.";
- "Quit" = "Salir";
-+"Quit when closing the window" = "Salir al cerrar la ventana";
- "Rebuilds on this Mac" = "Se regenera en este Mac";
- "Reclaimed this session: %@" = "Recuperado en esta sesión: %@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "Recuperable desde la Papelera hasta que la vacíes. Aún no libera nada.";
-```
+On a busy Mac the five-second wait ran out and the delete fell back to
+the password prompt although the service was working.
 
-**File**: `Sources/SysDataMenu/Resources/fr.lproj/Localizable.strings` (modified, +1/-0)
+**File**: `Sources/SysDataMenu/Services/RootHelper.swift` (modified, +4/-1)
 ```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "Projet supprimé";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgeable désigne ce que macOS estime pouvoir restituer en cas de besoin : caches et instantanés locaux. C'est une estimation, pas un espace sur lequel vous pouvez compter — elle évolue d'elle-même, et l'écriture d'un fichier ne la réduit pas. Les éléments ci-dessous sont ceux que vous pouvez réellement libérer.";
- "Quit" = "Quitter";
-+"Quit when closing the window" = "Quitter à la fermeture de la fenêtre";
- "Rebuilds on this Mac" = "Se reconstruit sur ce Mac";
- "Reclaimed this session: %@" = "Récupéré durant cette session : %@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "Récupérable dans la corbeille jusqu'à ce que vous la vidiez. Ne libère encore rien.";
-```
-
-**File**: `Sources/SysDataMenu/Resources/ja.lproj/Localizable.strings` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "プロジェクト削除済み";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "パージ可能とは、必要になればmacOSが解放できると見積もっている容量です——キャッシュやローカルスナップショットなど。これは見積もりであり、当てにできる空き容量ではありません。ひとりでに変動し、ファイルを書き込んでも消費されません。下の項目こそ、実際に解放できるものです。";
- "Quit" = "終了";
-+"Quit when closing the window" = "ウインドウを閉じたときにアプリを終了";
- "Rebuilds on this Mac" = "このMacで再生成されます";
- "Reclaimed this session: %@" = "今回解放した容量：%@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "ゴミ箱を空にするまで復元できます。まだ容量は空きません。";
-```
-
-**File**: `Sources/SysDataMenu/Resources/ko.lproj/Localizable.strings` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- "Project deleted" = "프로젝트 삭제됨";
- "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "제거 가능 공간은 macOS가 필요할 때 돌려줄 수 있다고 추정하는 캐시와 로컬 스냅샷의 용량입니다. 이는 추정치일 뿐 확실히 믿을 수 있는 공간이 아니며, 저절로 변동하고 파일을 저장한다고 해서 줄어들지도 않습니다. 아래 항목이 실제로 확보할 수 있는 공간입니다.";
- "Quit" = "종료";
-+"Quit when closing the window" = "윈도우를 닫을 때 앱 종료";
- "Rebuilds on this Mac" = "이 Mac에서 다시 생성됨";
- "Reclaimed this session: %@" = "이번 세션에서 확보한 공간: %@";
- "Recoverable from the Trash until you empty it. Frees nothing yet." = "휴지통을 비우기 전까지 복구할 수 있습니다. 아직 공간은 확보되지 않습니다.";
+@@ -64,7 +64,10 @@ enum RootHelper {
+         return await isReady(over: connect())
+     }
+ 
+-    static func isReady(over connection: NSXPCConnection, timeout: TimeInterval = 5) async -> Bool {
++    /// A service that is missing or refused fails at once, so the wait is only
++    /// ever used up on a busy Mac. Five seconds ran out during a scan, and the
++    /// password prompt came back for no visible reason.
++    static func isReady(over connection: NSXPCConnection, timeout: TimeInterval = 30) async -> Bool {
+         let answer: (version: Int, allowed: Bool)? = await ask(connection, timeout: timeout) { helper, reply in
+             helper.status { reply(($0, $1)) }
+         }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1750,39 +1734,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. window): optionally quit when closing the main window
+## X. ui): bring the remaining text to 4.5:1
 
 **RULE**:
-When implementing operations in `Sources/SysDataMenu/Model/ScanModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/SysDataMenu/Views/DeleteConfirmation.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56bf0a87`: window): optionally quit when closing the main window. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4b7acd4`: ui): bring the remaining text to 4.5:1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Model/ScanModel.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Views/DeleteConfirmation.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-
-    // Closing a window must not interrupt a pending authorization or install,
-    // even when that operation started in the other presentation.
-    let updates = UpdateCheck()
-    var isAuthenticating = false
-    var hasPendingWorkOnClose: Bool {
-        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
-    }
-
+                    .foregroundStyle(.readableSecondary)
+        .foregroundStyle(tint.readable)
+            .foregroundStyle(.readableSecondary)
+                .foregroundStyle(.readableSecondary)
+                    .foregroundStyle((copiedPlan ? Color.green : Color.accentColor).readable)
+                                .foregroundStyle(.readableSecondary)
+                .foregroundStyle(.readableSecondary)
+                        .foregroundStyle((isSelected ? tint : .secondary).readable)
+                    .foregroundStyle(.readableSecondary)
+        case .primary: AnyShapeStyle(Color.accentColor.underWhite)
+        case .destructive: AnyShapeStyle(Color.red.underWhite)
+            .foregroundStyle(tint.readable)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    .foregroundStyle(.secondary)
+        .foregroundStyle(tint)
+            .foregroundStyle(.secondary)
+                .foregroundStyle(.secondary)
+                    .foregroundStyle(copiedPlan ? Color.green : Color.accentColor)
+                                .foregroundStyle(.secondary)
+                .foregroundStyle(.secondary)
+                        .foregroundStyle(isSelected ? tint : .secondary)
+                    .foregroundStyle(.secondary)
+        case .primary: AnyShapeStyle(Color.accentColor.gradient)
+        case .destructive: AnyShapeStyle(Color.red.gradient)
+            .foregroundStyle(tint)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56bf0a87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4b7acd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

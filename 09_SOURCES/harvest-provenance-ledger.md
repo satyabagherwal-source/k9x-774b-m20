@@ -22759,3 +22759,5 @@ Every entry in this ledger must capture:
 | `learn-github-expressjs-express` | `https://github.com/expressjs/express` | `2b406871` | Multi-dimensional audit evidence | 2026-12-30T02:42:32.097Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `c28577fa` | Multi-dimensional audit evidence | 2026-12-30T02:42:35.912Z |
 | `learn-dom-d-14611ea3` | `project://oven-sh-bun` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | 2026-12-30T02:43:23.659Z |
+| `learn-github-nitrojs-nitro` | `https://github.com/unjs/nitro` | `f247103a` | Multi-dimensional audit evidence | 2026-12-30T03:01:28.321Z |
+| `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `7006ec0a` | Multi-dimensional audit evidence | 2026-12-30T03:01:31.133Z |

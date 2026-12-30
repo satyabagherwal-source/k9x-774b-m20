@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T02:43:33.531Z",
+  "last_updated": "2026-12-30T03:01:47.881Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-C2NK",
+      "id": "CD-TSKO",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C2NK-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSKO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
@@ -205295,6 +205295,59 @@
       "source_repo": "meshery-meshery",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-794D1C--mesheryctl-add-offline-design-analyze-c.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-TE4Z",
+      "directive_title": "deploy config, `_headers`, redirects and miniflare options",
+      "source_repo": "nitrojs/nitro",
+      "source_commit": "f247103a",
+      "staged_file": "11_INBOX/candidate-directives/CD-TE4Z-deploy-config-_headers-redirects-and-miniflare-options.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TG2T",
+      "directive_title": "bring the remaining text to 4.5:1",
+      "source_repo": "Jarvis322/macos-sysdata",
+      "source_commit": "7006ec0a",
+      "staged_file": "11_INBOX/candidate-directives/CD-TG2T-bring-the-remaining-text-to-4-5-1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-TNQS",
+      "directive_title": "cloudflare): deploy config, `_headers`, redirects and miniflare options",
+      "source_repo": "unjs-nitro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TNQS-cloudflare-deploy-config-_headers-redirects-and-miniflare-options.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TPY4",
+      "directive_title": "ui): bring the remaining text to 4.5:1",
+      "source_repo": "jarvis322-macos-sysdata-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TPY4-ui-bring-the-remaining-text-to-4-5-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-B9B124",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B9B124-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-30"
     }
   ]

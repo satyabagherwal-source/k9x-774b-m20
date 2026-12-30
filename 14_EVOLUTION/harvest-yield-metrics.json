@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T02:42:36.142Z",
-  "total_cycles_completed": 21306,
-  "total_learnings_persisted": 21306,
-  "total_rules_promoted": 17887,
+  "last_updated": "2026-12-30T03:01:31.145Z",
+  "total_cycles_completed": 21308,
+  "total_learnings_persisted": 21308,
+  "total_rules_promoted": 17888,
   "history": [
-    {
-      "timestamp": "2026-12-29T04:51:40.253Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T05:11:42.287Z",
-      "repository": "stakater/Reloader",
-      "learningId": "learn-github-stakater-reloader",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T05:28:41.586Z",
       "repository": "MariaDB/server",
@@ -1403,6 +1389,20 @@
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T03:01:28.497Z",
+      "repository": "nitrojs/nitro",
+      "learningId": "learn-github-nitrojs-nitro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T03:01:31.145Z",
+      "repository": "Jarvis322/macos-sysdata",
+      "learningId": "learn-github-jarvis322-macos-sysdata",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

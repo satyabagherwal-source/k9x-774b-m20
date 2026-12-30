@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T02:43:34.537Z",
+  "last_updated": "2026-12-30T03:01:49.432Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42694,
+  "total_items": 42701,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "23365af6a493093a2c61cb3092de9bbb5f95fa7d504c973ece13b8ab80c26b9a",
+      "content_hash": "590e53cff375234573585de0d4e5cbad7600aca1011694c8ce95ef89ea27e884",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T00:28:04.062Z"
+      "persisted_at": "2026-12-30T03:01:48.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "05188f50efd24b12f7180153ac25f6f6da3b1da6d1689119d562c46a82de473e",
+      "content_hash": "17bc55d29e1231895b68b1510d5b72b0622d5e2fa3f99990e76b9830e1029af7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:28:04.475Z"
+      "persisted_at": "2026-12-30T03:01:49.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -269551,8 +269551,8 @@
       "slug": "jarvis322-macos-sysdata",
       "platform": "github",
       "source_url": "https://github.com/Jarvis322/macos-sysdata",
-      "source_version": "a05ff665",
-      "content_hash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
+      "source_version": "7006ec0a",
+      "content_hash": "591ea9a6dc4d84d353fba3ae0915f1cc5ce998342a1669bc506c01e096501d34",
       "dossier_path": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "promoted_rules": [
@@ -269590,6 +269590,11 @@
           "number": 15548,
           "title": "optionally quit when closing the main window",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16541,
+          "title": "bring the remaining text to 4.5:1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269597,7 +269602,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:45:45.609Z",
+      "verified_at": "2026-12-30T03:01:30.505Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269651,10 +269656,10 @@
       "relative_path": "08_VERIFICATION/jarvis322-macos-sysdata-verification-protocol-empirical-defect-shield-for-jarvis.md",
       "title": "Verification Protocol: Empirical Defect Shield for Jarvis322/macos-sysdata",
       "repository": "Jarvis322/macos-sysdata",
-      "source_version": "a05ff665",
-      "content_hash": "69fcc64b9475cae3542e99aa89a92dbeefec655515d4e3c58f03ddbad10b7456",
+      "source_version": "7006ec0a",
+      "content_hash": "077dba65c5214e01f11011b2b327ac6ec7047786452ad84eaa1df426846d2304",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:45:47.434Z"
+      "persisted_at": "2026-12-30T03:01:32.803Z"
     },
     "rule-8628": {
       "learning_id": "rule-8628",
@@ -269726,9 +269731,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jarvis322-macos-sysdata-learnings",
       "repository": "jarvis322-macos-sysdata-learnings",
       "source_version": "HEAD",
-      "content_hash": "71f014bab1d7d30a085448750a8ff4e28240c41ca72911ac2ff3d34d493d3857",
+      "content_hash": "400cb6d75e4191d6cce361754b0763eac3803ee59868da9338f78c6c84a81b3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:45:58.242Z"
+      "persisted_at": "2026-12-30T03:01:45.559Z"
     },
     "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines": {
       "item_id": "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines",
@@ -277132,9 +277137,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d73a7e79358e332b6e189ae5ed17c2e060551d6a2fe204f071e1d574c2324ebc",
+      "content_hash": "db9219f46539b68cad48e483eaa45d04ccf01deae994c3539320bf182559a98f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T00:28:03.588Z"
+      "persisted_at": "2026-12-30T03:01:48.468Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -301067,8 +301072,8 @@
       "slug": "unjs-nitro",
       "platform": "github",
       "source_url": "https://github.com/unjs/nitro",
-      "source_version": "1496fcbd",
-      "content_hash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
+      "source_version": "f247103a",
+      "content_hash": "71b9b934da968f7a1f0abc4d78671dc0798177a797ff7f371990b4815346ceae",
       "dossier_path": "07_PROJECT_LEARNING/unjs-nitro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unjs-nitro-learnings.md",
       "promoted_rules": [
@@ -301113,7 +301118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T00:11:38.398Z",
+      "verified_at": "2026-12-30T03:01:27.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301155,10 +301160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "repository": "nitrojs/nitro",
-      "source_version": "1496fcbd",
-      "content_hash": "5e0454bd52d0ba4a19983a897df1487b02dc7b71269c91498621283116d8bb7c",
+      "source_version": "f247103a",
+      "content_hash": "b14dc092e47e55bd0d2b957b82b9396edd88e592e5fe430cf398136fcded1448",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:11:39.556Z"
+      "persisted_at": "2026-12-30T03:01:29.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nitrojs-nitro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nitrojs-nitro",
@@ -301230,9 +301235,9 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "repository": "unjs-nitro-learnings",
       "source_version": "HEAD",
-      "content_hash": "72189545c3e6b6830e6f0a5eb9951cd2608bd504ef9ff8747ed1e1d5fa8d6332",
+      "content_hash": "ff8a5d0e7f01693f1e541b7731c77e46fb8d14a2e73d53f11c9e0968eba5abbf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:11:55.381Z"
+      "persisted_at": "2026-12-30T03:01:42.177Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unjs-nitro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unjs-nitro-learnings",
@@ -301242,9 +301247,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unjs-nitro-learnings",
       "repository": "unjs-nitro-learnings",
       "source_version": "HEAD",
-      "content_hash": "653dae6597795038b0e5a4925954170f0d5d678ba430d450b1e99e8994903cf6",
+      "content_hash": "45953fdd146866f4c7c1c15cb0d16dc141e996495c8a88928ffdff9a3ada7207",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:11:55.712Z"
+      "persisted_at": "2026-12-30T03:01:42.689Z"
     },
     "rule-8971": {
       "learning_id": "rule-8971",
@@ -600858,13 +600863,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C2NK-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TSKO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "069e8376b0af4ac45c7a25b7d095062610fc791d207e4ce4fc609e405969d498",
+      "content_hash": "6a1eb2013e561090c00a2e5fab9bdd8767601b953e50fbc1cf331510a0a002cd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T00:28:03.057Z"
+      "persisted_at": "2026-12-30T03:01:47.881Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -602369,6 +602374,92 @@
       "content_hash": "3792214a9865e7c899484e269861298c076dc5a03f3c712640fca211c287913d",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T02:43:31.679Z"
+    },
+    "candidate_directive-deploy-config-_headers-redirects-and-miniflare-options": {
+      "item_id": "candidate_directive-deploy-config-_headers-redirects-and-miniflare-options",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TE4Z-deploy-config-_headers-redirects-and-miniflare-options.md",
+      "title": "deploy config, `_headers`, redirects and miniflare options",
+      "repository": "nitrojs/nitro",
+      "source_version": "f247103a",
+      "content_hash": "59048dacd12caf6587d26151a79c0e954820d6f24a37640388ed3888ae6160aa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T03:01:29.172Z"
+    },
+    "rule-16541": {
+      "learning_id": "rule-16541",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16541,
+      "title": "bring the remaining text to 4.5:1",
+      "source_url": "https://github.com/Jarvis322/macos-sysdata",
+      "source_version": "7006ec0a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:01:30.505Z"
+    },
+    "candidate_directive-bring-the-remaining-text-to-4-5-1": {
+      "item_id": "candidate_directive-bring-the-remaining-text-to-4-5-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TG2T-bring-the-remaining-text-to-4-5-1.md",
+      "title": "bring the remaining text to 4.5:1",
+      "repository": "Jarvis322/macos-sysdata",
+      "source_version": "7006ec0a",
+      "content_hash": "d78919e30d757ce88f761bbfef6048630f4088a93b09ab09bbea0a2eb940e738",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T03:01:31.687Z"
+    },
+    "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jarvis322-macos-sysdata-design-intelligence-jarvis322-macos-sysdata-core-invaria.md",
+      "title": "Design Intelligence: Jarvis322/macos-sysdata Core Invariants",
+      "repository": "Jarvis322/macos-sysdata",
+      "source_version": "7006ec0a",
+      "content_hash": "4b09fa0da22cde15388ad871e79d8c4720e1631c220dc42e014cb9c89fa1cca1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T03:01:32.222Z"
+    },
+    "candidate_directive-cloudflare-deploy-config-_headers-redirects-and-miniflare-options": {
+      "item_id": "candidate_directive-cloudflare-deploy-config-_headers-redirects-and-miniflare-options",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TNQS-cloudflare-deploy-config-_headers-redirects-and-miniflare-options.md",
+      "title": "cloudflare): deploy config, `_headers`, redirects and miniflare options",
+      "repository": "unjs-nitro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f0ef731ae559f8d2e68f07e3e3bcb8e50004d64f4e7e5f3af6fce017115043b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T03:01:41.621Z"
+    },
+    "candidate_directive-ui-bring-the-remaining-text-to-4-5-1": {
+      "item_id": "candidate_directive-ui-bring-the-remaining-text-to-4-5-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPY4-ui-bring-the-remaining-text-to-4-5-1.md",
+      "title": "ui): bring the remaining text to 4.5:1",
+      "repository": "jarvis322-macos-sysdata-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b4bb4c72c91efbb4c9f3d6a7950b5441dcc984ae30889b0c23463addf199611",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T03:01:44.477Z"
+    },
+    "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jarvis322-macos-sysdata-learnings-design-intelligence-jarvis322-macos-sysdata-le.md",
+      "title": "Design Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
+      "repository": "jarvis322-macos-sysdata-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a0f680031b24a2a31deb962b7454eff9f97a97f5035e865078c21516b8e6375",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T03:01:45.053Z"
     }
   },
   "ai-builder-brain": {
