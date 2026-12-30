@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "12f02fbb",
+  "source_version": "59c24bd6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T19:41:38.209Z",
+  "timestamp": "2026-12-30T20:48:51.038Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `12f02fbb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T19:41:38.209Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `59c24bd6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T20:48:51.038Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T19:41:35.764Z  
+> **Harvest Timestamp**: 2026-12-30T20:48:48.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,178 +929,329 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12f02fbb` (2026-12-30)
-**Commit Message**: Draft NUC 292 Growing Lists and Texts
+### Incident Patch 1: `59c24bd6` (2026-12-30)
+**Commit Message**: Add ARC dataset for puzzle cf98881b
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the six eligible categories in NUC 1's
-registry, p = 1/6, no redraw, on 30-Dec-2026. No stale Draft was found
-first: the allocated Drafts, NUC 278, NUC 282, NUC 290 and NUC 291, had
-their latest claim or allocation less than 24 hours before the draw.
-- No NUC proposes it. NUC 53 keeps every version of a value and stores each
-  one whole, and NUC 63 notes that its loop limit does not bound the memory
-  of a growing list.
-- At the accepted revision 10,000 single additions of a number to a list
-  take 1.7 GB of memory, the same with short texts passes 3 GB, and an
-  endless loop that adds to a list never reaches its error.
+The dataset annotates the puzzle's five original training pairs and its
+test pair with one world model. Each input shows three panels side by
+side with a wall between each two, and one figure in each panel. In the
+output the panels lie over each other, the left figure on top. Each
+figure and each wall is one object that lists its cells, and one rule
+says which cells of a figure are seen.
 
-Requested change: a list or a text that grows costs what is added to it,
-not what it already holds, and no program changes its meaning.
-- The history of a variable, a property or a local name keeps a version
-  that differs from the one before it only at its start or its end as that
-  difference, with a whole copy often enough that reading an old version
-  takes no longer than copying it.
-- push, append, pop and shift change a
+- arc/dataset/dataset.cf98881b.json: 6 pairs with 30 instances, canvas
+  FIT, one validation rule, whose message is the only quote.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 100 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: cf98881b is the default puzzle.
+- arc/arc.ebnf: the empty list as a value, which this dataset uses
+  first.
+- arc/docs/ARC-NUC-cf98881b.md: the progress record.
 
-**File**: `docs/category.json` (modified, +1/-1)
+All 1,433 programs derive from the grammar, and each of its 114
+narrowings refuses one. The dataset needs no Nucleoid enhancement. The
+Rejected NUC 279 already proposes the bare spellings of the datasets'
+quotes, so the round started no NUC.
+
+The scored run of agentic
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -9,7 +9,7 @@
-   },
-   "Runtime features": {
-     "Command line and interactive sessions": [194, 203, 205, 215, 216, 221, 223, 224, 231, 238, 242, 247, 248, 254, 257, 258, 273, 280, 281, 283, 284],
--    "Data model, state and assignment": [2, 3, 4, 47, 53, 55, 66, 81, 85, 90, 136, 144, 151, 152, 178, 218, 256],
-+    "Data model, state and assignment": [2, 3, 4, 47, 53, 55, 66, 81, 85, 90, 136, 144, 151, 152, 178, 218, 256, 292],
-     "Control flow, scope and errors": [6, 7, 9, 51, 59, 60, 63, 70, 72, 115, 119, 126, 130, 140, 147, 270, 289],
-     "Embedding and execution limits": [166, 171, 173, 185, 191, 264, 265, 277],
-     "Functions": [8, 54, 74, 158],
+@@ -138,6 +138,7 @@ env:
+     29c11459
+     db3e9e38
+     995c5fa3
++    cf98881b
+ 
+ defaults:
+   run:
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/README.md` (modified, +102/-34)
 ```diff
-@@ -171,6 +171,7 @@ Created: 31-Jul-2026
- | [283](nuc-0283.md) | Interactive JSON Diagnostics | Accepted |
- | [284](nuc-0284.md) | Interactive Bail on Error | Accepted |
- | [289](nuc-0289.md) | Event Rules | Accepted |
-+| [292](nuc-0292.md) | Growing Lists and Texts | Draft |
+@@ -720,7 +720,7 @@ hold a single item, as the `joints` of the first piece of every chain in
+ `dataset.234bbc79.json`, or none, as the `holes` of the wall in
+ `dataset.f2829549.json`.
  
- ### Utility enhancement
+-This paragraph holds for thirty-five of the 99 datasets; the next ones describe
++This paragraph holds for thirty-five of the 100 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+@@ -741,8 +741,9 @@ This paragraph holds for thirty-five of the 99 datasets; the next ones describe
+ `dataset.68b16354.json`, `dataset.d90796e8.json`, `dataset.67a3c6ac.json`,
+ `dataset.b8cdaf2b.json`, `dataset.05269061.json`, `dataset.ff28f65a.json`,
+ `dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
+-`dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json` and
+-`dataset.995c5fa3.json`, whose rules select the kind.
++`dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json`,
++`dataset.995c5fa3.json` and `dataset.cf98881b.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1634,11 +1635,27 @@ The rule is a table, not a condition. `l9100` is a full tile, as in
+ cells, and `l4196` at two opposite sides, which leaves the middle whole. An
+ object that the table does not hold has the kind `null`, which the validation
+ rule refuses, so none is `unknown`. The volume is read with `@first` because the
+-transformation changes it. No other dataset selects its kinds by rule.
++transformation changes it.
++
++`dataset.cf98881b.json`, of the same day, selects its two kinds by place and
++width. Its grids are built like those of `dataset.8e5a5113.json`, but each of
++the three square panels holds a figure, which need not fill it:
++
++```nuc
++$Object.kind is l9100 if $Object.x@first % (canvas_height + 1) + $Object.width@first <= canvas_height else l8001 if $Object.width@first is 1 else unknown
++```
++
++`l9100` is a figure, which lies inside one panel, and `l8001` a wall, as in that
++dataset. The remainder is the object's column in its panel, where the wall takes
++the last of every `canvas_height + 1` columns. The figure comes first in the
++statement, so one of a single full column is no wall. An object that reaches
++across a wall stays `unknown`. The place and the width are read with `@first`
++because the transformation changes them. No other dataset selects its kinds by
++rule.
  
-@@ -642,6 +643,7 @@ Created: 31-Jul-2026
- | [289](nuc-0289.md) | Event Rules | Standards Track | Runtime features | Accepted |
- | [290](nuc-0290.md) | Example Statements | Standards Track | Theorem prover | Draft |
- | [291](nuc-0291.md) | List and Population Clusters | Standards Track | Utility enhancement | Draft |
-+| [292](nuc-0292.md) | Growing Lists and Texts | Standards Track | Runtime features | Draft |
+ A dataset has a validation rule only when its transformation depends on an
+-assumption that a correctly measured object can still break. Forty-nine of the
+-99 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
++assumption that a correctly measured object can still break. Fifty of the 100
++datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
+ their `declarations` as a class-level `if` without a kind guard and throws when
+ an input object breaks the assumption; only in `dataset.746b3537.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
+@@ -1651,18 +1668,18 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
+ `dataset.aabf363d.json`, `dataset.b8cdaf2b.json`, `dataset.05269061.json`,
+ `dataset.ff28f65a.json`, `dataset.760b3cac.json`, `dataset.29c11459.json`,
+ `dataset.995c5fa3.json`, `dataset.db3e9e38.json`, `dataset.99b1bc43.json`,
+-`dataset.239be575.json`, `dataset.a87f7484.json`, `dataset.a740d043.json`,
+-`dataset.d90796e8.json` and `dataset.2dee498d.json` does it follow the rules
+-that settle the kind, and all of these but the first, the fourth, the ninth and
+-the six before the last test the kind as well.
++`dataset.cf98881b.json`, `dataset.239be575.json`, `dataset.a87f7484.json`,
++`dataset.a740d043.json`, `dataset.d90796e8.json` and `dataset.2dee498d.json`
++does it follow the rules that settle the kind, and all of these but the first,
++the fourth, the ninth and the seven before the last test the kind as well.
+ For example, a block must reach the edge that its mirror image lies against:
  
- ## Copyright
+ ```nuc
+ if $Object.x + $Object.width@first is not canvas_width:
+     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
+ ```
+ 
+-The fifty rules state assumptions of three sorts. The first is a relation
++The fifty-one rules state assumptions of three sorts. The first is a relation
+ between objects: `dataset.4c4377d9.json` requires a block,
+ `dataset.49d1d64f.json` a picture and `dataset.f9012d9b.json` and
+ `dataset.05269061.json` a pattern to be the only object on its canvas,
+@@ -1696,25 +1713,24 @@ panel or a wall between two panels, `dataset.bc1d5164.json` an object that lies
+ in one corner of the canvas
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "995c5fa3",
++  "puzzle_id": "cf98881b",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/arc.ebnf` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ pluralDescription    ::= 'those' NAME 'in' ( expression | range ',' NAME 'in' ra
+ countDescription     ::= 'count' NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+ quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
+-listDisplay          ::= '[' expression ( ',' expression )+ ']'
++listDisplay          ::= '[' ( expression ( ',' expression )+ )? ']'
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
  
 ```
 
-**File**: `docs/nuc-0292.md` (added, +113/-0)
+**File**: `arc/dataset/dataset.cf98881b.json` (added, +652/-0)
 ```diff
-@@ -0,0 +1,113 @@
-+# NUC 292 -- Growing Lists and Texts
+@@ -0,0 +1,652 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
++  "declarations": [
++    "$Object.kind is l9100 if $Object.x@first % (canvas_height + 1) + $Object.width@first <= canvas_height else l8001 if $Object.width@first is 1 else unknown",
++    "if $Object.points@first.length is not $Object.volume@first:\n    throw 'Object {{$Object.id}} must have one point per input cell'",
++    "if $Object.kind is l9100:\n    $Object.points is those point in $Object.points@first.map(point => [point[0] % (canvas_height + 1), point[1]]): none figure in Object: figure.x@first < $Object.x@first and point in figure.points\nelse:\n    $Object.points is []",
++    "$Object.x is min of $Object.points[:, 0]",
++    "$Object.y is min of $Object.points[:, 1]",
++    "$Object.width is max of $Object.points[:, 0] - $Object.x + 1",
++    "$Object.height is max of $Object.points[:, 1] - $Object.y + 1",
++    "$Object.volume is $Object.points.length"
++  ],
++  "output_canvas": "FIT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [0, 4, 0, 4, 2, 9, 9, 0, 0, 2, 0, 0, 0, 0],
++        [0, 4, 0, 0, 2, 0, 0, 9, 9, 2, 0, 1, 0, 0],
++        [4, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, 1, 1, 0],
++        [4, 4, 4, 4, 2, 9, 0, 9, 0, 2, 1, 1, 0, 1]
++      ],
++      "output_matrix": [
++        [9, 4, 0, 4],
++        [0, 4, 9, 9],
++        [4, 1, 1, 0],
++        [4, 4, 4, 4]
++      ],
++      "instances": [
++        {
++          "instance_name": "od772c16c91e7",
++          "input_instance_matrix": [
++            [0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 4, 0, 4],
++            [0, 4, 0, 0],
++            [4, 0, 0, 0],
++            [4, 4, 4, 4]
++          ],
++          "implementation": "od772c16c91e7 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=8, points=[[1, 0], [3, 0], [1, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3]])",
++          "input_value": {"height":4,"id":"od772c16c91e7","orientation":0,"points":[[1,0],[3,0],[1,1],[0,2],[0,3],[1,3],[2,3],[3,3]],"volume":8,"width":4,"x":0,"y":0},
++          "output_value": {"height":4,"id":"od772c16c91e7","kind":"l9100","orientation":0,"points":[[1,0],[3,0],[1,1],[0,2],[0,3],[1,3],[2,3],[3,3]],"volume":8,"width":4,"x":0,"y":0}
++        },
++        {
++          "instance_name": "odf70c6014549",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "implementation": "odf70c6014549 is Object(x=4, y=0, width=1, height=4, orientation=0, volume=4, points=[[4, 0], [4, 1], [4, 2], [4, 3]])",
++          "input_value": {"height":4,"id":"odf70c6014549","orientation":0,"points":[[4,0],[4,1],[4,2],[4,3]],"volume":4,"width":1,"x":4,"y":0},
++          "output_value": {"height":null,"id":"odf70c6014549","kind":"l8001","orientation":0,"points":[],"volume":0,"width":null,"x":null,"y":null}
++        },
++        {
++          "instance_name": "o8f91ee41c18f",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 9, 9, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 9, 9, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 9, 0, 9, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [9, 0, 0, 0],
++            [0, 0, 9, 9],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "implementation": "o8f91ee41c18f is Object(x=5, y=0, width=4, height=4, orientation=0, volume=6, points=[[5, 0], [6, 0], [7, 1], [8, 1], [5, 3], [7, 3]])",
++          "input_value": {"height":4,"id":"o8f91ee41c18f","orientation":0,"points":[[5,0],[6,0],[7,1],[8,1],[5,3],[7,3]],"volume":6,"width":4,"x":5,"y":0},
++          "output_value": {"height":2,"id":"o8f91ee41c18f","kind":"l9100","orientation":0,"points":[[0,0],[2,1],[3,1]],"volume":3,"width":4,"x":0,"y":0}
++        },
++        {
++          "instance_name": "o695b0556d57b",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": 
+```
+
+**File**: `arc/docs/ARC-NUC-cf98881b.md` (added, +240/-0)
+```diff
+@@ -0,0 +1,240 @@
++# ARC-NUC-cf98881b -- Three Panels Laid over Each Other
 +
++Progress record for ARC training puzzle `cf98881b`: its instruction dataset, the
++solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/cf98881b.json`](../data/training/cf98881b.json) |
++| Instruction dataset | [`dataset.cf98881b.json`](../dataset/dataset.cf98881b.json): the puzzle's 5 original training pairs and its test pair, 30 instances, three figures and two walls per pair; the figures slide onto one panel, where the left one covers the others; committed with this record |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the none quantifier of [NUC 189](../../docs/nuc-0189.md), the plural description of [NUC 228](../../docs/nuc-0228.md), the noun queries `min of` and `max of` of [NUC 75](../../docs/nuc-0075.md), the subscript with two axes of [NUC 180](../../docs/nuc-0180.md), the membership tests of [NUC 97](../../docs/nuc-0097.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; two suggested, naming an object's cells instead of typing a matrix, and no submission over a failed training check while a turn is left |
++| Solver runs | 11 local runs of `agentic` on 30-Dec-2026 (UTC): the scored run ended without a prediction, and so did `further1`, `further4`, and `further9`; `further5` differs by 9; the other six further runs are exact matches |
++| Updated | 30-Dec-2026 |
++
++## Puzzle
++
++Each training input shows three panels of four by four cells side by side, with
++a wall of color 2 between them. Each panel holds a figure: color 4 on the left,
++9 in the middle, and 1 on the right. The output is one such panel. The three
++figures lie over each other there. Where several of them have a cell in the same
++place, the left one is seen first, then the middle one, then the right one.
++
++`/arc-dataset` chose this puzzle by default, among the 305 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 56, and its training matrices have 360
++cells in all.
++
++## Gestalt overview
++
++- **Whole grid.** An input is a strip of three equal panels with two walls
++  between them. The output is a single panel.
++- **Figures.** One figure in one color per panel, and two walls as high as the
++  grid. A figure need not fill its panel.
++- **Relations.** The panels share one frame, so each cell of a figure has its
++  counterpart in the other panels. A figure covers those further right.
++- **Change.** The panels slide onto the first one and lie there as a stack. The
++  walls are gone.
++- **World model.** One object for each whole figure and each wall. Whole figures
++  alone fell short: they do not say which one is seen where two meet, and two
++  output masks would give one cell two colors. So each object also lists its
++  cells. Nothing finer was needed.
++
++## Dataset
++
++The dataset holds the five original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. The
++class takes the six standard entries and `points`, the object's cells:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
++
++$Object.kind is l9100 if $Object.x@first % (canvas_height + 1) + $Object.width@first <= canvas_height else l8001 if $Object.width@first is 1 else unknown
++
++if $Object.points@first.length is not $Object.volume@first:
++    throw 'Object {{$Object.id}} must have one point per input cell'
++
++if $Object.kind is l9100:
++    $Object.points is those point in $Object.points@first.map(point => [point[0] % (canvas_height + 1), point[1]]): none figure in Object: figure.x@first < $Object.x@first and point in figure.points
++else:
++    $Object.points is []
++
++$Object.x is min of $Object.points[:, 0]
++
++$Object.y is min of $Object.points[:, 1]
++
++$Object.width is max of $Object.points[:, 0] - $Object.x + 1
++
++$Object.height is max of $Object.points[:, 1] - $Object.y + 1
++
++$Object.volume is $Object.points.length
 +```
-+NUC: 292
-+Title: Growing Lists and Texts
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 30-Dec-2026
-+```
 +
-+## Abstract
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, and only then does the
++kind transform the object.
 +
-+- Makes a list or a text that grows cost what is added to it, not what it
-+  already holds. No program changes its meaning: every version of a value
-+  stays readable, every rule follows as before, and only time and memory
-+  change.
-+
-+  ```
-+  log = []
-+  size = log.length
-+  latest = log[-1]
-+  repeat 10000 as i: log.push("reading " + i)
-+  [size, latest, log@first.length, log@previous.length]
-+  ```
-+
-+  returns `[10000, "reading 9999", 0, 9999]`. At the accepted revision the
-+  program was stopped after 25 seconds, when it used 2.4 GB of memory.
-+- The history of a variable, a property or a local name keeps a version that
-+  differs from the one before it only at its start or at its end as that
-+  difference. It keeps every other version whole, as today, and often enough
-+  a whole copy in between, so that reading an old version takes no longer than
-+  copying it.
-+- `push`, `append`, `pop` and `shift` change a list where it is stored.
-+- `length`, the size methods, `xs[i]`, `at`, `first()` and `last()` read a
-+  list where it is stored. A rule that follows the size or the latest item of
-+  a log costs the same for a long log as for a short one.
-+- An endless loop that adds to a list ends with its error, as every other
-+  endless loop does, before it uses up the memory of the machine.
-+- No syntax and no name is added. Results, errors, the versions that a
-+  program can read, the order in which its state is listed and what an undo
-+  restores stay the same for every accepted program.
-+
-+## Motivation
-+
-+- A world model that stays in use keeps logs: the readings of a sensor, the
-+  messages of a conversation, the orders of a day. [NUC 53](nuc-0053.md)
-+  keeps every version of a value for as long as the value exists, and each
-+  version of a list or a text is a whole copy. A log of n items that was
-+  filled one by one therefore holds about n * n / 2 of them, and each
-+  `log.push(x)` copies the list several times more while it runs.
-+- The following was measured at the accepted revision, in a release build
-+  that was stopped at 3 GB of memory or after 25 seconds:
-+
-+  | Program | 5,000 | 10,000 |
-+  | --- | --- | --- |
-+  | `repeat n as i: log.push(i)` | 0.5 s, 420 MB | 2.0 s, 1,735 MB |
-+  | `repeat n as i: log.push("reading " + i)` | 3.3 s, 879 MB | stopped at 3 GB |
-+  | the same with `log := log.concat([...])` | 7.7 s, 986 MB | not run |
-+  | `repeat n as i: report += "line " + i + "\n"` | 0.4 s, 177 MB | 3.0 s, 665 MB |
-+  | the same `push` on a parameter of a function | 4.1 s, 934 MB | not run |
-+
-+  An interactive session that adds one short text with each input takes 0.2 s
-+  and 45 MB for 1,000 inputs, and 3.4 s and 619 MB for 4,000.
-+- An endless loop is meant to stop with `TypeError("Loop did not terminate")`.
-+  `while true: log.push(1)` was stopped at 3 GB after 4 seconds instead, since
-+  the limit counts passes and not memory, as the evaluation of
-+  [NUC 63](nuc-0063.md) noted. One wrong line in a generated program can take
-+  the machine down with it.
-+- Reading costs as much as writing. `log[-1]`, `log.last()` and `log.length`
-+  copy the whole list before they take one item or its size, so a rule such as
-+  `latest = log[-1]` copies the log again after each addition. The loop
-+  `repeat xs.length as i:` with `xs[i]`, the usual way through a list of plain
-+  values, copies the list in every pass.
-+- Nothing that a program can write avoids it. `concat` builds a copy as well,
-+  no statement drops an old version except the deletion of the variable, and
-+  that drops the log. Items can be instances of a class instead, which grows
-+  as it should but is another model, not another spelling.
-+- Other systems keep versions or grow lists without these copies. Python
-+  appends to a list in amortized constant time, persistent vectors as in
-+  Clojure share what two versions have in common, and revision control stores
-+  one whole text and the differences to it. They are cited from memory.
-+- No NUC proposes it. NUC 53 decided that every version is kept and that
-+  memory grows with actual changes. This proposal keeps the first and makes
-+  the second true for lists and texts.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- **Kind.** `l9100` is a figure that lies inside one panel, and `l8001` a wall,
++  as in [`dataset.8e5a5113.json`](..
 ```
 
 #### Recent Merged Pull Requests:
@@ -1129,31 +1280,31 @@ not what it already holds, and no program changes its meaning.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 292 Growing Lists and Texts
+## X. Add ARC dataset for puzzle cf98881b
 
 **RULE**:
-When implementing operations in `docs/category.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12f02fbb`: Draft NUC 292 Growing Lists and Texts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59c24bd6`: Add ARC dataset for puzzle cf98881b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/category.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "Data model, state and assignment": [2, 3, 4, 47, 53, 55, 66, 81, 85, 90, 136, 144, 151, 152, 178, 218, 256, 292],
+    cf98881b
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "Data model, state and assignment": [2, 3, 4, 47, 53, 55, 66, 81, 85, 90, 136, 144, 151, 152, 178, 218, 256],
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12f02fbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59c24bd6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `193d9549`  
+> **Source Version**: `f143991d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T02:20:17.700Z  
+> **Timestamp**: 2026-12-30T20:48:39.656Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:20:17.694Z  
+> **Harvest Timestamp**: 2026-12-30T20:48:39.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15097 stars
+- **Stars / Engagement**: 15134 stars
 
 ---
 
@@ -753,11 +753,11 @@ export { JSONStorage };
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10857** (2026-12-19): **web: wrap button text in a truncating label like the design**
-  *Symptoms*: ## Description Stacked on #10856. Every button now renders its text the way the design's button does, instead of each call site wrapping it by hand.  - **`Button` in `@notesnook/ui`** wraps plain text children in a new `ButtonLabel`: a span using `text.truncate` (1.2 line height with the `-0.1em` trim), like the design's `.nn-button-label`. Icons and other elements pass through unchanged, so `<Button><Plus /> New note</Button>` only labels the text. - **58 files in `apps/web`** import `Button` from `@notesnook/ui` instead of `@theme-ui/components`. Only the import lines change. - The hand-written label spans in `DialogButton` and the "New note" button are removed, since `Button` now adds the label. - **Type fixes** from the shared button's stricter props:   - Variants and style objects passed to buttons (`DialogButton`, confirm dialog, settings buttons, `Select`, 2FA recovery actions) use the shared button's types.   - Toast's `py: "7px"` becomes `spacing3` (also 7px).   - Off-scale spacing keeps its exact value through logical properties: inbox history copy button (`2px` padding), inbox API key buttons (`8px` padding, `-3.5px` margin), PDF preview page buttons (`-3.5px` margin).   - The table of contents indent moves from `pl` to `paddingInlineStart`. Same in left-to-right text; in right-to-left text it now indents from the right.   - The 2FA method buttons drop `color: "inherit"`; every child sets its own colour. - **Status bar** text-only items (word count, zoom) wrap thei
+- **Issue #10892** (2026-12-30): **mobile: limit the pressed state of note options top row buttons to the icon box**
+  *Symptoms*: ## Description Pressing a top-row option in the note options sheet (Publish, Pin, Favorite, Archive, Lock) showed a grey background behind the icon and its label. Now only the icon box darkens while pressed, the same as the options below it.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why  ## Platform - [ ] Web - [x] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
-- **Issue #10856** (2026-12-19): **web: match the design's line heights and font sizes in remaining components**
-  *Symptoms*: ## Description Follow-up to #10855. Fixes the line height and font size differences that were still left between the web app and the design, matching each component's design CSS.  - **Group header title** ("Pinned", "Today"…) and **notebook header title** use `text.truncate` with `minWidth: 0`, as in the design. Long titles now end in "…" instead of overflowing. - **New note button**: the text sits in a truncating label span, like the design's button label. - **Tab titles** and the **tag chips under the note title** use the design's 11px (`3xs`) instead of 12px. - **Notebook header description** and **dialog descriptions** use the `text` line height (1.2). Dialog descriptions were 1.4. - **Field labels** and the **notebook header date** drop their own line heights (1.2 and 125%) and inherit 1, like the design.  The editor toolbar and the note content line height are left as they are. The note content difference comes from the editor's line height setting.  ## Type of Change - [ ] Bug fix - [x] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Styling-only change. Compared the editor, note context menu and notebook creation screens in the running app with the design: the only line heigh
+- **Issue #10891** (2026-12-30): **mobile: stop sidebar filter inputs resizing on every keystroke**
+  *Symptoms*: ## Description The sidebar Filter tags / Filter notebooks fields jerked while typing on Android: the inputs had no width, so they resized on every letter and the text jumped left before snapping back.  - **mobile:** Filter tags and Filter notebooks inputs now fill the row next to the sort button, so they no longer resize while typing.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why One-line style change, verified manually on Android.  ## Platform - [ ] Web - [x] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -774,155 +774,436 @@ export { JSONStorage };
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cde37068` (2026-12-16)
-**Commit Message**: Merge pull request #10765 from streetwriters/fix/nested-transaction-error
+### Incident Patch 1: `7e822ac7` (2026-12-28)
+**Commit Message**: Merge pull request #10778 from streetwriters/fix/mobile-readonly-codeblock-copy
 
-Fix "cannot start a transaction within a transaction" on web & mobile
+mobile: fix code block copy in read-only note preview
 
-**File**: `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts` (modified, +21/-0)
+**File**: `apps/mobile/app/screens/editor/readonly-editor.tsx` (modified, +3/-0)
 ```diff
-@@ -48,10 +48,13 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
-   private connectionMutex = new Mutex();
-   private initializationMutex = new Mutex();
-   private readonly serviceName;
-+  private readonly connectionLockName;
-+  private releaseConnectionLock?: () => void;
+@@ -17,6 +17,7 @@ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ import React, { useEffect, useState } from "react";
++import Clipboard from "@react-native-clipboard/clipboard";
+ import { Platform, View, ViewStyle } from "react-native";
+ import { openLinkInBrowser } from "../../utils/functions";
+ import {
+@@ -88,6 +89,8 @@ export function ReadonlyEditor(props: {
+           setLoading(false);
+         }, 300);
+       });
++    } else if (editorMessage.type === EditorEvents.copyToClipboard) {
++      Clipboard.setString(editorMessage.value as string);
+     } else if (editorMessage.type === EditorEvents.getAttachmentData) {
+       const attachment = (editorMessage.value as any).attachment as Attachment;
  
-   constructor(private readonly config: Config) {
-     console.log("multi tab driver", config.dbName);
-     this.serviceName = `${config.dbName}-service`;
-+    this.connectionLockName = `${config.dbName}-connection`;
-   }
+```
+
+**File**: `apps/mobile/app/screens/editor/tiptap/use-editor-events.tsx` (modified, +1/-1)
+```diff
+@@ -697,7 +697,7 @@ export const useEditorEvents = (
+           if (html && isInternalLink(text)) Clipboard.setHTML(html, text);
+           else Clipboard.setString(text);
+           ToastManager.show({
+-            message: strings.linkCopied(),
++            message: strings.copied(),
+             type: "success"
+           });
+           break;
+```
+
+**File**: `packages/editor-mobile/src/components/readonly-editor.tsx` (modified, +3/-0)
+```diff
+@@ -102,6 +102,9 @@ const Tiptap = ({
+           });
+         });
+       },
++      copyToClipboard: (text) => {
++        post(EditorEvents.copyToClipboard, text);
++      },
+       element: getContentDiv(),
+       editable: false,
+       editorProps: {
+```
+
+---
+
+### Incident Patch 2: `1d4d9acc` (2026-12-28)
+**Commit Message**: Merge pull request #10832 from streetwriters/fix/auto-backup-free-user
+
+mobile: fix auto-backup not working for free users
+
+**File**: `apps/mobile/app/hooks/use-app-events.tsx` (modified, +1/-1)
+```diff
+@@ -654,7 +654,7 @@ export const useAppEvents = ({
+       return;
+     }
+     const user = await db.user.getUser();
+-    if (PremiumService.get() && user) {
++    if (user) {
+       if (
+         SettingsService.get().backupDirectoryAndroid ||
+         Platform.OS !== "android"
+```
+
+**File**: `apps/mobile/app/screens/settings/picker/pickers.tsx` (modified, +37/-4)
+```diff
+@@ -36,15 +36,14 @@ import { useUserStore } from "../../../stores/use-user-store";
+ import { MenuItemsList } from "../../../utils/menu-items";
+ import { verifyUserWithApplock } from "../functions";
+ import PaywallSheet from "../../../components/sheets/paywall";
+-import {
+-  AVAILABLE_LANGUAGES,
+-  strings
+-} from "@notesnook/intl";
++import { AVAILABLE_LANGUAGES, strings } from "@notesnook/intl";
+ import { initLocale } from "../../../common/locale";
+ import { isFeatureAvailable } from "@notesnook/common";
+ import RNRestart from "react-native-restart";
+ import { presentDialog } from "../../../components/dialog/functions";
+ import { eCloseSimpleDialog } from "../../../utils/events";
++import { Platform } from "react-native";
++import BackupService from "../../../services/backup";
  
-   async init(): Promise<void> {
-@@ -172,16 +175,31 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
-     await this.initializationMutex.waitForUnlock();
-     if (this.initializing) {
-       await this.initializationMutex.acquire();
-+      await this.#acquireConnectionLock();
-       return this.connection;
+ const DAY_FORMATS = ["short", "long"];
+ const DayFormatFormats = {
+@@ -312,6 +311,23 @@ export const BackupReminderPicker = createSettingsPicker<
+   getItemKey: (item) => item,
+   options: ["useroff", "daily", "weekly", "monthly"],
+   compareValue: (current, item) => current === item,
++  onVerify: async () => {
++    if (Platform.OS !== "android") return true;
++    let dir;
++    try {
++      dir = await BackupService.checkBackupDirExists();
++    } catch (e) {
++      console.error(e);
++    } finally {
++      if (!dir) {
++        ToastManager.show({
++          heading: strings.noDirectorySelected(),
++          type: "error"
++        });
++      }
++    }
++    return !!dir;
++  },
+   requiresVerification: () => {
+     return (
+       !useSettingStore.getState().settings.encryptedBackup &&
+@@ -337,6 +353,23 @@ export const BackupWithAttachmentsReminderPicker = createSettingsPicker({
+   getItemKey: (item) => item,
+   options: ["never", "weekly", "monthly"] as Settings["fullBackupReminder"][],
+   compareValue: (current, item) => current === item,
++  onVerify: async () => {
++    if (Platform.OS !== "android") return true;
++    let dir;
++    try {
++      dir = await BackupService.checkBackupDirExists();
++    } catch (e) {
++      console.error(e);
++    } finally {
++      if (!dir) {
++        ToastManager.show({
++          heading: strings.noDirectorySelected(),
++          type: "error"
++        });
++      }
++    }
++    return !!dir;
++  },
+   requiresVerification: () => {
+     return (
+       !useSettingStore.getState().settings.encryptedBackup &&
+```
+
+**File**: `apps/mobile/app/services/backup.ts` (modified, +4/-2)
+```diff
+@@ -96,7 +96,7 @@ async function checkBackupDirExists(reset = false, context = "global") {
+ 
+       presentDialog({
+         title: strings.selectBackupDir(),
+-        paragraph: desc[0] + " " + desc,
++        paragraph: desc.join(" "),
+         positivePress: async () => {
+           resolve(await getDirectoryAndroid());
+         },
+@@ -208,11 +208,13 @@ async function run(
+     context
+   )) as ScopedStorage.FileType;
+ 
+-  if (!androidBackupDirectory)
++  if (!androidBackupDirectory) {
++    backupRunning = false;
+     return {
+       error: new Error(strings.backupDirectoryNotSelected()),
+       report: false
+     };
++  }
+ 
+   let path;
+ 
+```
+
+---
+
+### Incident Patch 3: `0b9d1455` (2026-12-28)
+**Commit Message**: Merge pull request #10703 from streetwriters/fix/full-backup-errors
+
+Fix/full backup errors
+
+**File**: `apps/mobile/app/services/backup.ts` (modified, +27/-9)
+```diff
+@@ -257,6 +257,7 @@ async function run(
+   try {
+     const user = await db.user.getUser();
+     DatabaseLogger.info(`Backup started: ${backupType}`);
++    let skipped = 0;
+     for await (const file of db.backup.export({
+       type: "mobile",
+       encrypt: SettingsService.get().encryptedBackup && !!user,
+@@ -281,10 +282,13 @@ async function run(
+               await getCachePathForFile(file.hash),
+               `${attachmentsDir}/${file.hash}`
+             )
+-            .catch((e) =>
+-              DatabaseLogger.error(e, "Error saving attachment to backup file")
+-            );
+-        }
++            .catch((e) => {
++              skipped++;
++              DatabaseLogger.error(e, "Error saving attachment to backup file");
++            });
++        } else skipped++;
++      } else if (file.type === "skipped") {
++        skipped++;
+       }
      }
  
-     // SQLite only has one single connection. We use a mutex here to wait
-     // until the single connection has been released.
-     await this.connectionMutex.waitForUnlock();
-     await this.connectionMutex.acquire();
-+    await this.#acquireConnectionLock();
-     return this.connection;
-   }
+@@ -340,11 +344,25 @@ async function run(
+       presentBackupCompleteSheet(path);
+     }
  
-+  #acquireConnectionLock() {
-+    return new Promise<void>((resolve) => {
-+      navigator.locks.request(
-+        this.connectionLockName,
-+        () =>
-+          new Promise<void>((release) => {
-+            this.releaseConnectionLock = release;
-+            resolve();
-+          })
+-    ToastManager.show({
+-      heading: strings.backupSuccess(),
+-      type: "success",
+-      context: "global"
+-    });
++    // The global toast renders behind the sheet, so show it on the sheet
++    // instead. The sheet's local Toast mounts after it opens and events sent
++    // before that are dropped, so wait for it.
++    const showOnSheet = canShowCompletionStatus && skipped > 0;
++    if (showOnSheet) await sleep(500);
++
++    ToastManager.show(
++      skipped > 0
++        ? {
++            heading: strings.backupAttachmentsSkipped(skipped),
++            type: "info",
++            context: showOnSheet ? "local" : "global"
++          }
++        : {
++            heading: strings.backupSuccess(),
++            type: "success",
++            context: "global"
++          }
++    );
+     return {
+       path: path
+     };
+```
+
+**File**: `apps/web/src/common/index.ts` (modified, +19/-9)
+```diff
+@@ -130,6 +130,7 @@ export async function createBackup(
+   const ext = "nnbackupz";
+   const filePath = `${filename}.${ext}`;
+ 
++  const result = { skipped: 0 };
+   const error = await TaskManager.startTask<Error | void>({
+     type: background ? "status" : "modal",
+     id: "creating-backup",
+@@ -139,7 +140,7 @@ export async function createBackup(
+       const { createZipStream } = await import("../utils/streams/zip-stream");
+       const writeStream = await createWritableStream(filePath);
+       const files = backupToZipFiles(
+-        { encrypt: encryptedBackups, mode, background },
++        { encrypt: encryptedBackups, mode, background, result },
+         report
+       );
+       await new ReadableStream<ZipFile>(
+@@ -167,12 +168,15 @@ export async function createBackup(
+     console.error(error);
+   } else {
+     const backupDirectory = useSettingStore.getState().backupStorageLocation;
+-    showToast(
+-      "success",
+-      IS_DESKTOP_APP
+-        ? `${strings.backupSavedAt(path.join(backupDirectory, filePath))}`
+-        : strings.backupSuccess()
+-    );
++    if (result.skipped > 0)
++      showToast("warn", strings.backupAttachmentsSkipped(result.skipped));
++    else
++      showToast(
++        "success",
++        IS_DESKTOP_APP
++          ? `${strings.backupSavedAt(path.join(backupDirectory, filePath))}`
++          : strings.backupSuccess()
 +      );
-+    });
-+  }
-+
-   async beginTransaction(connection: DatabaseConnection): Promise<void> {
-     await connection.executeQuery(CompiledQuery.raw("begin"));
+     await useSettingStore.getState().refreshBackupTime();
+     return true;
    }
-@@ -195,6 +213,9 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+@@ -184,10 +188,11 @@ async function* backupToZipFiles(
+     encrypt?: boolean;
+     mode?: "full" | "partial";
+     background?: boolean;
++    result: { skipped: number };
+   },
+   report: ProgressReportCallback
+ ): AsyncGenerator<ZipFile> {
+-  const { encrypt, mode, background } = options;
++  const { encrypt, mode, background, result } = options;
+   const encoder = new TextEncoder();
+   for await (const output of db.backup.export({
+     type: "web",
+@@ -214,11 +219,16 @@ async function* backupToZipFiles(
+         current: output.current
+       });
+       const handle = await streamablefs.readFile(output.hash);
+-      if (!handle) continue;
++      if (!handle) {
++        result.skipped++;
++        continue;
++      }
+       yield {
+         path: output.path,
+         data: handle.readable
+       };
++    } else if (output.type === "skipped") {
++      result.skipped++;
+     }
    }
- 
-   async releaseConnection(): Promise<void> {
-+    const releaseConnectionLock = this.releaseConnectionLock;
-+    this.releaseConnectionLock = undefined;
-+    releaseConnectionLock?.();
-     this.connectionMutex.release();
-   }
- 
-```
-
-**File**: `packages/core/__tests__/db.test.js` (modified, +7/-1)
-```diff
-@@ -19,10 +19,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
- 
- import Constants from "../src/utils/constants.ts";
- import { test, expect } from "vitest";
--import { databaseTest } from "./utils/index.ts";
-+import { createTestDatabase, databaseTest } from "./utils/index.ts";
- 
- test("db.host should change HOST", () =>
-   databaseTest().then((db) => {
-     db.host({ API_HOST: "hello world" });
-     expect(Constants.API_HOST).toBe("hello world");
-   }));
-+
-+test("concurrent db.init calls should initialize the database once", async () => {
-+  const db = createTestDatabase();
-+  await expect(Promise.all([db.init(), db.init()])).resolves.toBeDefined();
-+  expect(db.isInitialized).toBe(true);
-+});
-```
-
-**File**: `packages/core/__tests__/utils/index.ts` (modified, +7/-1)
-```diff
-@@ -54,7 +54,7 @@ const TEST_NOTEBOOK2: Partial<Notebook> = {
-   description: "Test Description 2"
- };
- 
--function databaseTest(type: "memory" | "persistent" = "memory") {
-+function createTestDatabase(type: "memory" | "persistent" = "memory") {
-   const dir = path.join(tmpdir(), "notesnook-tests-tmp");
-   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-   const dbPath = path.join(dir, `notesnook-${getId()}.sql`);
-@@ -83,6 +83,11 @@ function databaseTest(type: "memory" | "persistent" = "memory") {
-   betterTrigram.load(betterSqliteDb);
-   fts5Html.load(betterSqliteDb);
-   betterSqliteDb.loadExtension(getLoadablePath());
-+  return db;
-+}
-+
-+function databaseTest(type: "memory" | "persistent" = "memory") {
-+  const db = createTestDatabase(type);
-   return db.init().then(() => db);
  }
- 
-@@ -143,6 +148,7 @@ async function loginFakeUser(db) {
- 
- export {
-   databaseTest,
-+  createTestDatabase,
-   notebookTest,
-   noteTest,
-   IMG_CONTENT,
 ```
 
-**File**: `packages/core/src/api/index.ts` (modified, +10/-1)
+**File**: `packages/core/src/database/backup.ts` (modified, +14/-1)
 ```diff
-@@ -372,7 +372,16 @@ class Database {
-     await changeDatabasePassword(this._sql, password);
-   }
+@@ -301,6 +301,12 @@ export default class Backup {
+         hash: string;
+         total: number;
+         current: number;
++      }
++    | {
++        type: "skipped";
++        hash: string;
++        total: number;
++        current: number;
+       },
+     void,
+     unknown
+@@ -375,8 +381,15 @@ export default class Backup {
+           !(await this.db
+             .fs()
+             .downloadFile("backup", attachment.hash, attachment.chunkSize))
+-        )
++        ) {
++          yield {
++            type: "skipped",
++            hash: attachment.hash,
++            total,
++            current
++          };
+           continue;
++        }
+         yield {
+           type: "attachment",
+           hash: attachment.hash,
+```
+
+**File**: `packages/intl/locale/de.po` (modified, +4/-0)
+```diff
+@@ -166,6 +166,10 @@ msgstr "{count, plural, one {# Datei wird angehängt:} other {# Dateien werden a
+ msgid "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ msgstr "{count, plural, one {Anhang gelöscht} other {# Anhänge gelöscht}}"
  
--  async init() {
-+  private initPromise?: Promise<void>;
-+  init() {
-+    this.initPromise ||= this.initialize().catch((e) => {
-+      this.initPromise = undefined;
-+      throw e;
-+    });
-+    return this.initPromise;
-+  }
++#: src/strings.ts:3288
++msgid "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++msgstr "{count, plural, one {Backup gespeichert, aber # Anhang konnte nicht einbezogen werden} other {Backup gespeichert, aber # Anhänge konnten nicht einbezogen werden}}"
 +
-+  private async initialize() {
-     if (!this.options)
-       throw new Error(
-         "options not specified. Did you forget to call db.setup()?"
+ #: generated/actions.ts:222
+ msgid "{count, plural, one {Color renamed} other {# colors renamed}}"
+ msgstr "{count, plural, one {Farbe umbenannt} other {# Farben umbenannt}}"
+```
+
+**File**: `packages/intl/locale/en.po` (modified, +4/-0)
+```diff
+@@ -166,6 +166,10 @@ msgstr "{count, plural, one {Attaching # file:} other {Attaching # files:}}"
+ msgid "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ msgstr "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ 
++#: src/strings.ts:3288
++msgid "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++msgstr "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++
+ #: generated/actions.ts:222
+ msgid "{count, plural, one {Color renamed} other {# colors renamed}}"
+ msgstr "{count, plural, one {Color renamed} other {# colors renamed}}"
+```
+
+**File**: `packages/intl/locale/es.po` (modified, +4/-0)
+```diff
+@@ -166,6 +166,10 @@ msgstr "{count, plural, one {Adjuntando # archivo:} other {Adjuntando # archivos
+ msgid "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ msgstr "{count, plural, one {Adjunto eliminado} other {# adjuntos eliminados}}"
+ 
++#: src/strings.ts:3288
++msgid "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++msgstr "{count, plural, one {Copia de seguridad guardada, pero no se pudo incluir # archivo adjunto} other {Copia de seguridad guardada, pero no se pudieron incluir # archivos adjuntos}}"
++
+ #: generated/actions.ts:222
+ msgid "{count, plural, one {Color renamed} other {# colors renamed}}"
+ msgstr "{count, plural, one {Color renombrado} other {# colores renombrados}}"
+```
+
+**File**: `packages/intl/locale/fr.po` (modified, +4/-0)
+```diff
+@@ -166,6 +166,10 @@ msgstr "{count, plural, one {Ajout de # fichier :} other {Ajout de # fichiers :}
+ msgid "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ msgstr "{count, plural, one {Pièce jointe supprimée} other {# pièces jointes supprimées}}"
+ 
++#: src/strings.ts:3288
++msgid "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++msgstr "{count, plural, one {Sauvegarde enregistrée, mais # pièce jointe n'a pas pu être incluse} other {Sauvegarde enregistrée, mais # pièces jointes n'ont pas pu être incluses}}"
++
+ #: generated/actions.ts:222
+ msgid "{count, plural, one {Color renamed} other {# colors renamed}}"
+ msgstr "{count, plural, one {Couleur renommée} other {# couleurs renommées}}"
+```
+
+**File**: `packages/intl/locale/it.po` (modified, +4/-0)
+```diff
+@@ -166,6 +166,10 @@ msgstr "{count, plural, one {Allegando # file:} other {Allegando # file:}}"
+ msgid "{count, plural, one {Attachment deleted} other {# attachments deleted}}"
+ msgstr "{count, plural, one {Allegato eliminato} other {# allegati eliminati}}"
+ 
++#: src/strings.ts:3288
++msgid "{count, plural, one {Backup saved, but # attachment could not be included} other {Backup saved, but # attachments could not be included}}"
++msgstr "{count, plural, one {Backup salvato, ma # allegato non è stato incluso} other {Backup salvato, ma # allegati non sono stati inclusi}}"
++
+ #: generated/actions.ts:222
+ msgid "{count, plural, one {Color renamed} other {# colors renamed}}"
+ msgstr "{count, plural, one {Colore rinominato} other {# colori rinominati}}"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10857** (2026-12-19): web: wrap button text in a truncating label like the design (@thecodrr)
-- **PR #10856** (2026-12-19): web: match the design's line heights and font sizes in remaining components (@thecodrr)
-- **PR #10855** (2026-12-19): web: match design line heights and keep truncated text from clipping (@thecodrr)
-- **PR #10844** (2026-12-18): web: fix e2e test suite (@01zulfi)
-- **PR #10839** (2026-12-18): web: add clear recents command to command palette (@01zulfi)
-- **PR #10833** (2026-12-16): editor: add option to wrap long lines in code blocks (@01zulfi)
+- **PR #10892** (2026-12-30): mobile: limit the pressed state of note options top row buttons to the icon box (@kashaf-ansari-dev)
+- **PR #10891** (2026-12-30): mobile: stop sidebar filter inputs resizing on every keystroke (@kashaf-ansari-dev)
+- **PR #10887** (2026-12-30): mobile: show copied state on the monograph link button and a single loader when unpublishing (@kashaf-ansari-dev)
+- **PR #10885** (2026-12-30): Fix/mobile new UI note list qa (@kashaf-ansari-dev)
+- **PR #10884** (2026-12-30): mobile: match side menu theme icons with design (@ammarahm-ed)
+- **PR #10883** (2026-12-30): mobile: match tag action sheet icons with design (@ammarahm-ed)
 
 ---
 
@@ -942,41 +1223,23 @@ Fix "cannot start a transaction within a transaction" on web & mobile
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in wa-sqlite-kysely-driver.ts
+## X. Empirical Invariant Guard in readonly-editor.tsx
 
 **RULE**:
-When implementing operations in `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/app/screens/editor/readonly-editor.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cde37068`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e822ac7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app/screens/editor/readonly-editor.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  private readonly connectionLockName;
-  private releaseConnectionLock?: () => void;
-    this.connectionLockName = `${config.dbName}-connection`;
-      await this.#acquireConnectionLock();
-    await this.#acquireConnectionLock();
-  #acquireConnectionLock() {
-    return new Promise<void>((resolve) => {
-      navigator.locks.request(
-        this.connectionLockName,
-        () =>
-          new Promise<void>((release) => {
-            this.releaseConnectionLock = release;
-            resolve();
-          })
-      );
-    });
-  }
-
-    const releaseConnectionLock = this.releaseConnectionLock;
-    this.releaseConnectionLock = undefined;
-    releaseConnectionLock?.();
+import Clipboard from "@react-native-clipboard/clipboard";
+    } else if (editorMessage.type === EditorEvents.copyToClipboard) {
+      Clipboard.setString(editorMessage.value as string);
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -986,4 +1249,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cde37068` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e822ac7` are properly handled with clean fallback behavior.

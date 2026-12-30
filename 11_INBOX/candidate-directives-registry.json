@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T20:33:55.038Z",
+  "last_updated": "2026-12-30T20:48:59.161Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207932,6 +207932,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1124D6-memory-knex-return-the-updated-record-wh.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-Y625",
+      "directive_title": "Empirical Invariant Guard in readonly-editor.tsx",
+      "source_repo": "streetwriters-notesnook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y625-empirical-invariant-guard-in-readonly-editor-tsx.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-Y15Q",
+      "directive_title": "Add ARC dataset for puzzle cf98881b",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "59c24bd6",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y15Q-add-arc-dataset-for-puzzle-cf98881b.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Y1AR",
+      "directive_title": "remove invalid working-directory on uses step in release-libsql.yml",
+      "source_repo": "tursodatabase/libsql",
+      "source_commit": "b54f9369",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y1AR-remove-invalid-working-directory-on-uses-step-in-release-libsql-yml.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6D2560",
+      "directive_title": "Empirical Invariant Guard in readonly-editor.tsx",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "streetwriters-notesnook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6D2560-empirical-invariant-guard-in-readonly-ed.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-Y7FD",
+      "directive_title": "ci: remove invalid working-directory on uses step in release-libsql.yml",
+      "source_repo": "libsql-libsql-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y7FD-ci-remove-invalid-working-directory-on-uses-step-in-release-libsql-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
     }
   ]
 }

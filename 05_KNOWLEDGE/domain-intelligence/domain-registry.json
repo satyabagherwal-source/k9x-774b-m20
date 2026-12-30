@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T20:33:55.421Z",
+  "last_updated": "2026-12-30T20:48:59.560Z",
   "total_records": 5061,
   "domains": {
     "A": {
@@ -10921,8 +10921,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-research-knowledge-intelligence-comfy-org-wan-2-2-core-inva.md",
       "repository": "Comfy-Org/Wan-2.2",
-      "content_hash": "3f14f1610eae28c62069359cbd3598b51e13646f8ff53b538cb65c0314ab1cde",
-      "created_at": "2026-12-22T16:25:36.314Z"
+      "content_hash": "def49d3bf4a6641bfa7beab89075009a43015d16d9e6d75037e274134db6e68a",
+      "created_at": "2026-12-30T20:48:32.709Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-core-invariants",
@@ -11008,8 +11008,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-learnings-research-knowledge-intelligence-hf-comfy-org-wan-.md",
       "repository": "hf-comfy-org-wan-2.2-learnings",
-      "content_hash": "ecb117a253848bfab5bd871f738c63d99ee20df71dceed372c06c078d6cad7d8",
-      "created_at": "2026-12-22T16:26:01.397Z"
+      "content_hash": "7bbf5442f23b7aafc2593c10cf58b8f499ebb015b14d046cea001a84ccce0b6a",
+      "created_at": "2026-12-30T20:48:55.863Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -18824,8 +18824,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ff04e04ea4de6ac8f41370a216b15027fd7baee32e5a6c8310bfb079f5eb6a6d",
-      "created_at": "2026-12-30T19:41:38.582Z"
+      "content_hash": "c21ca8fa20fda17a0948e53e589f22d4c4f8ff1bd255c33cc8eab7c2dcab0f69",
+      "created_at": "2026-12-30T20:48:51.478Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -44663,8 +44663,8 @@
       "title": "Technical Construction Intelligence: streetwriters/notesnook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-technical-construction-intelligence-streetwriters-notesn.md",
       "repository": "streetwriters/notesnook",
-      "content_hash": "b7241ab4571d7e9faa9d039820a820de4591000ee90dfc441fcb7bcb8eba7f60",
-      "created_at": "2026-12-20T02:20:20.841Z"
+      "content_hash": "f3f246ffb61750c6dbceda56052455e4ab822730c2b70c5a44c83366a82a7986",
+      "created_at": "2026-12-30T20:48:42.120Z"
     },
     "domain_intelligence-technical-construction-intelligence-streetwriters-notesnook-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-streetwriters-notesnook-learnings-core-invar",
@@ -44672,8 +44672,8 @@
       "title": "Technical Construction Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-learnings-technical-construction-intelligence-streetwrit.md",
       "repository": "streetwriters-notesnook-learnings",
-      "content_hash": "dc85d55f69e88db2c191c6df112899468cc42a47386ca5559e61724f74f75c16",
-      "created_at": "2026-12-20T02:20:27.345Z"
+      "content_hash": "ff548ed92fcfbb9bac3d06071a0c3dee33a542ce1f492ce76766fd207a88ac01",
+      "created_at": "2026-12-30T20:48:57.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-1-core-invariants",
@@ -63249,8 +63249,8 @@
       "title": "Architecture Intelligence: tursodatabase/libsql Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-architecture-intelligence-tursodatabase-libsql-core-invariants.md",
       "repository": "tursodatabase/libsql",
-      "content_hash": "430433c121d6cf91e440ae672f5af3f90722fe793fde4a7d8e20a918664a4ebc",
-      "created_at": "2026-12-07T00:18:37.838Z"
+      "content_hash": "d595f19d58fb655e9bb6bffee270fcb010493a57ab10d85e4ce13260b10b72c3",
+      "created_at": "2026-12-30T20:48:51.653Z"
     },
     "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
@@ -63258,8 +63258,8 @@
       "title": "Architecture Intelligence: libsql-libsql-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-learnings-architecture-intelligence-libsql-libsql-learnings-core-i.md",
       "repository": "libsql-libsql-learnings",
-      "content_hash": "0c0407052f6b7669fe9bd0626578ac884c1874e697dce6658a6f0f63ddce3989",
-      "created_at": "2026-12-07T00:18:42.413Z"
+      "content_hash": "418b14290850573db88e9abbf459ba97e1c150201dcf13547ba9ebc10286ce82",
+      "created_at": "2026-12-30T20:48:59.560Z"
     },
     "DOM-H-B110D5F7": {
       "record_id": "DOM-H-B110D5F7",

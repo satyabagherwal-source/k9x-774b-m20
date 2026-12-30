@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-MP6P",
-    "timestamp": "2026-12-28T13:36:47.617Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-LG4R",
-    "timestamp": "2026-12-28T14:03:48.843Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "3b306371080818b1039b6893e0c74f25b48e3ba28b0763eefa9e74008f44d9f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-R4UA",
-    "timestamp": "2026-12-28T14:36:13.762Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "f204ab780d77fa58d9799f7313a0dfd59b769214b55b0c1c74546fcffd953170",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-STS1",
-    "timestamp": "2026-12-28T15:05:32.353Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-SXHX",
     "timestamp": "2026-12-28T15:05:37.173Z",
     "repository": "modelcontextprotocol/kotlin-sdk",
@@ -7490,6 +7430,66 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "b76357f050d7e626c9f4e8693e8eb08f20e68f3fb964767659e9144b24c18a1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-XMP7",
+    "timestamp": "2026-12-30T20:48:32.299Z",
+    "repository": "Comfy-Org/Wan-2.2",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "ff1bde6e07f5aec3fc9fe0e0a58daa192d38e640a13813787aeab908265fb91d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-XTNU",
+    "timestamp": "2026-12-30T20:48:41.322Z",
+    "repository": "streetwriters/notesnook",
+    "learningId": "learn-github-streetwriters-notesnook",
+    "contentHash": "73de4a0bce86c7fb4ab037a9dc967d5037941ff10f841f1fdc2b0bb4ba8b7419",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-Y0SM",
+    "timestamp": "2026-12-30T20:48:50.566Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-Y0YQ",
+    "timestamp": "2026-12-30T20:48:50.786Z",
+    "repository": "tursodatabase/libsql",
+    "learningId": "learn-github-tursodatabase-libsql",
+    "contentHash": "24af56e1648740e908ed29a654eb30bc57aead06c749adb2dcd52fe8ddac30e2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

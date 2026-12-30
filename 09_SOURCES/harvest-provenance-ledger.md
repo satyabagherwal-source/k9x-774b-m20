@@ -22963,3 +22963,7 @@ Every entry in this ledger must capture:
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `162db5d1` | Multi-dimensional audit evidence | 2026-12-30T20:33:36.948Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `0e9b7bee` | Multi-dimensional audit evidence | 2026-12-30T20:33:40.308Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `60ef4581` | Multi-dimensional audit evidence | 2026-12-30T20:33:46.707Z |
+| `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T20:48:32.304Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `f143991d` | Multi-dimensional audit evidence | 2026-12-30T20:48:41.328Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `59c24bd6` | Multi-dimensional audit evidence | 2026-12-30T20:48:50.571Z |
+| `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `b54f9369` | Multi-dimensional audit evidence | 2026-12-30T20:48:50.792Z |

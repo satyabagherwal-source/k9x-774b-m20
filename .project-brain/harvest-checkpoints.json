@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T20:33:46.718Z",
+  "last_updated": "2026-12-30T20:48:50.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
-      "verified_at": "2026-12-30T19:41:37.802Z",
+      "content_hash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
+      "verified_at": "2026-12-30T20:48:50.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T19:41:37.802Z"
+      "last_updated": "2026-12-30T20:48:50.584Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4386,14 +4386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-streetwriters-notesnook",
-      "content_hash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
-      "verified_at": "2026-12-20T02:20:19.878Z",
+      "content_hash": "73de4a0bce86c7fb4ab037a9dc967d5037941ff10f841f1fdc2b0bb4ba8b7419",
+      "verified_at": "2026-12-30T20:48:41.337Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:20:19.878Z"
+      "last_updated": "2026-12-30T20:48:41.337Z"
     },
     "kgateway-dev/kgateway": {
       "repository": "kgateway-dev/kgateway",
@@ -9456,14 +9456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-libsql",
-      "content_hash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
-      "verified_at": "2026-12-16T18:29:09.791Z",
+      "content_hash": "24af56e1648740e908ed29a654eb30bc57aead06c749adb2dcd52fe8ddac30e2",
+      "verified_at": "2026-12-30T20:48:50.803Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:29:09.791Z"
+      "last_updated": "2026-12-30T20:48:50.803Z"
     },
     "yvgude/lean-ctx": {
       "repository": "yvgude/lean-ctx",
@@ -17496,14 +17496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
-      "content_hash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
-      "verified_at": "2026-12-22T16:25:35.815Z",
+      "content_hash": "ff1bde6e07f5aec3fc9fe0e0a58daa192d38e640a13813787aeab908265fb91d",
+      "verified_at": "2026-12-30T20:48:32.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:25:35.815Z"
+      "last_updated": "2026-12-30T20:48:32.312Z"
     },
     "vercel-labs/agent-desktop": {
       "repository": "vercel-labs/agent-desktop",

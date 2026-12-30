@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:29:15.894Z",
+  "timestamp": "2026-12-30T20:48:59.012Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-libsql-libsql-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [libsql-libsql-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:29:15.894Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T20:48:59.012Z`  
 > **Learning ID**: `LEARN-EVO-libsql-libsql-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source**: github ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
-> **Source Version**: `ebdb7b6d`  
+> **Source Version**: `b54f9369`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:29:07.562Z  
+> **Timestamp**: 2026-12-30T20:48:48.892Z  
 > **Learning ID**: `learn-github-tursodatabase-libsql`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:29:07.556Z  
+> **Harvest Timestamp**: 2026-12-30T20:48:48.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: libSQL is a fork of SQLite that is both Open Source, and Open Contributions.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17476 stars
+- **Stars / Engagement**: 17523 stars
 
 ---
 
@@ -1418,165 +1418,133 @@ fn add_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2eccc4e` (2026-12-16)
-**Commit Message**: docker: build images on debian bookworm
+### Incident Patch 1: `b54f9369` (2026-12-30)
+**Commit Message**: ci: remove invalid working-directory on uses step in release-libsql.yml (#2389)
 
-Debian 11 (bullseye) LTS ended on 2026-08-31. The bullseye-security
-pool on deb.debian.org was pruned, but its index still lists the
-removed packages, so every apt-get install that needs a security
-update fails with 404. This has broken the build-amd64, build-arm64
-and build-amd64-debug jobs on main since 2026-10-13.
+### Problem
+`.github/workflows/release-libsql.yml` fails workflow schema validation
+with 0 jobs on every push to `main` because the `Push artefacts into
+release draft` step specifies `working-directory: libsql-sqlite3`
+alongside `uses: softprops/action-gh-release@v1`. GitHub Actions only
+allows `working-directory` on `run:` steps.
 
-Move the builder, gosu and runtime stages of Dockerfile and
-Dockerfile.dev to bookworm together, so glibc stays the same across
-stages. sqld and bottomless-cli link only libc, libm and libgcc_s.
+### Fix
+- Remove `working-directory: libsql-sqlite3` from the
+`softprops/action-gh-release@v1` step.
+- Prefix all artifact paths under `with.files` with `libsql-sqlite3/`.
 
-**File**: `Dockerfile` (modified, +3/-3)
+**File**: `.github/workflows/release-libsql.yml` (modified, +16/-17)
 ```diff
-@@ -1,5 +1,5 @@
- # build sqld
--FROM rust:slim-bullseye AS chef
-+FROM rust:slim-bookworm AS chef
- RUN apt update \
-     && apt install -y libclang-dev clang \
-         build-essential tcl protobuf-compiler file \
-@@ -39,7 +39,7 @@ RUN if [ "$ENABLE_FEATURES" == "" ]; then \
- RUN cargo build -p bottomless-cli --release --locked
+@@ -161,28 +161,27 @@ jobs:
+           cd ..
  
- # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
--FROM debian:bullseye-slim as gosu
-+FROM debian:bookworm-slim as gosu
- ENV GOSU_VERSION 1.17
- RUN set -eux; \
- # save list of currently installed packages for later so we can clean up
-@@ -70,7 +70,7 @@ RUN set -eux; \
- 	gosu nobody true
+       - name: Push artefacts into release draft
+-        working-directory: libsql-sqlite3
+         uses: softprops/action-gh-release@v1
+         if: ${{startsWith(github.ref, 'refs/tags/') }}
+         with:
+           fail_on_unmatched_files: false
+           files: |
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
  
- # runtime
--FROM debian:bullseye-slim
-+FROM debian:bookworm-slim
- RUN apt update
- 
- EXPOSE 5001 8080
-```
-
-**File**: `Dockerfile.dev` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- # build sqld
--FROM rust:slim-bullseye as builder
-+FROM rust:slim-bookworm as builder
- RUN apt update \
-     && apt install -y libclang-dev clang \
-         build-essential tcl protobuf-compiler file \
-@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
- 
- 
- # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
--FROM debian:bullseye-slim as gosu
-+FROM debian:bookworm-slim as gosu
- ENV GOSU_VERSION 1.17
- RUN set -eux; \
- # save list of currently installed packages for later so we can clean up
-@@ -48,7 +48,7 @@ RUN set -eux; \
- 	gosu nobody true
- 
- # runtime
--FROM debian:bullseye-slim
-+FROM debian:bookworm-slim
- RUN apt update
- 
- EXPOSE 5001 8080
+   stop-runner:
+     name: Stop self-hosted EC2 runner
 ```
 
 ---
 
-### Incident Patch 2: `ebdb7b6d` (2026-12-16)
-**Commit Message**: docker: build images on debian trixie (#2373)
+### Incident Patch 2: `280de798` (2026-12-30)
+**Commit Message**: ci: remove invalid working-directory on uses step in release-libsql.yml
 
-**File**: `Dockerfile` (modified, +5/-4)
-```diff
-@@ -1,5 +1,5 @@
- # build sqld
--FROM rust:slim-bullseye AS chef
-+FROM rust:slim-trixie AS chef
- RUN apt update \
-     && apt install -y libclang-dev clang \
-         build-essential tcl protobuf-compiler file \
-@@ -39,7 +39,7 @@ RUN if [ "$ENABLE_FEATURES" == "" ]; then \
- RUN cargo build -p bottomless-cli --release --locked
- 
- # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
--FROM debian:bullseye-slim as gosu
-+FROM debian:trixie-slim as gosu
- ENV GOSU_VERSION 1.17
- RUN set -eux; \
- # save list of currently installed packages for later so we can clean up
-@@ -70,14 +70,15 @@ RUN set -eux; \
- 	gosu nobody true
- 
- # runtime
--FROM debian:bullseye-slim
-+FROM debian:trixie-slim
- RUN apt update
- 
- EXPOSE 5001 8080
- VOLUME [ "/var/lib/sqld" ]
- 
- RUN groupadd --system --gid 666 sqld
--RUN adduser --system --home /var/lib/sqld --uid 666 --gid 666 sqld
-+RUN useradd --system --uid 666 --gid 666 --home-dir /var/lib/sqld --shell /usr/sbin/nologin sqld \
-+    && install -d -o sqld -g sqld /var/lib/sqld
- WORKDIR /var/lib/sqld
- USER sqld
- 
-```
+GitHub Actions rejects working-directory on steps that use an action (uses:), causing .github/workflows/release-libsql.yml to fail schema validation with 0 jobs on every push to main. Remove working-directory from the softprops/action-gh-release@v1 step and prefix the files paths with libsql-sqlite3/.
 
-**File**: `Dockerfile.dev` (modified, +5/-4)
+**File**: `.github/workflows/release-libsql.yml` (modified, +16/-17)
 ```diff
-@@ -1,5 +1,5 @@
- # build sqld
--FROM rust:slim-bullseye as builder
-+FROM rust:slim-trixie as builder
- RUN apt update \
-     && apt install -y libclang-dev clang \
-         build-essential tcl protobuf-compiler file \
-@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
+@@ -161,28 +161,27 @@ jobs:
+           cd ..
  
+       - name: Push artefacts into release draft
+-        working-directory: libsql-sqlite3
+         uses: softprops/action-gh-release@v1
+         if: ${{startsWith(github.ref, 'refs/tags/') }}
+         with:
+           fail_on_unmatched_files: false
+           files: |
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
  
- # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
--FROM debian:bullseye-slim as gosu
-+FROM debian:trixie-slim as gosu
- ENV GOSU_VERSION 1.17
- RUN set -eux; \
- # save list of currently installed packages for later so we can clean up
-@@ -48,14 +48,15 @@ RUN set -eux; \
- 	gosu nobody true
- 
- # runtime
--FROM debian:bullseye-slim
-+FROM debian:trixie-slim
- RUN apt update
- 
- EXPOSE 5001 8080
- VOLUME [ "/var/lib/sqld" ]
- 
- RUN groupadd --system --gid 666 sqld
--RUN adduser --system --home /var/lib/sqld --uid 666 --gid 666 sqld
-+RUN useradd --system --uid 666 --gid 666 --home-dir /var/lib/sqld --shell /usr/sbin/nologin sqld \
-+    && install -d -o sqld -g sqld /var/lib/sqld
- WORKDIR /var/lib/sqld
- USER sqld
- 
+   stop-runner:
+     name: Stop self-hosted EC2 runner
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2389** (2026-12-30): ci: remove invalid working-directory on uses step in release-libsql.yml (@penberg)
+- **PR #2379** (closed): libsql: materialize local rows on next() to fix get_str use-after-free (@ahmadyoosuf)
 - **PR #2373** (2026-12-16): docker: build images on debian trixie (@jmqd)
 - **PR #2355** (2026-12-07): libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (@jmqd)
 - **PR #2354** (2026-12-06): ci: fix extension and Go binding jobs (@jmqd)
 - **PR #2353** (2026-12-07): libsql: offer post-quantum key exchange over TLS (@jmqd)
-- **PR #2337** (closed): ci: fix Extensions Tests and Go bindings CI (runner/toolchain bitrot) (@sivukhin)
-- **PR #2336** (closed): ci: fix cr-sqlite extension build by pinning Extensions Tests to ubuntu-22.04 (@sivukhin)
 
 ---
 
@@ -1596,35 +1564,56 @@ stages. sqld and bottomless-cli link only libc, libm and libgcc_s.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docker: build images on debian bookworm
+## X. ci: remove invalid working-directory on uses step in release-libsql.yml
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release-libsql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e2eccc4e`: docker: build images on debian bookworm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b54f9369`: ci: remove invalid working-directory on uses step in release-libsql.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-libsql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-FROM rust:slim-bookworm AS chef
-FROM debian:bookworm-slim as gosu
-FROM debian:bookworm-slim
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-FROM rust:slim-bullseye AS chef
-FROM debian:bullseye-slim as gosu
-FROM debian:bullseye-slim
+        working-directory: libsql-sqlite3
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+            build/libsql-amalgamat
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2eccc4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b54f9369` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

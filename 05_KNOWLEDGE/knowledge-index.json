@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T20:33:55.818Z",
+  "last_updated": "2026-12-30T20:48:59.946Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43036,
+  "total_items": 43041,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112311,9 +112311,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "3f14f1610eae28c62069359cbd3598b51e13646f8ff53b538cb65c0314ab1cde",
+      "content_hash": "def49d3bf4a6641bfa7beab89075009a43015d16d9e6d75037e274134db6e68a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T16:25:36.314Z"
+      "persisted_at": "2026-12-30T20:48:32.709Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112479,9 +112479,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecb117a253848bfab5bd871f738c63d99ee20df71dceed372c06c078d6cad7d8",
+      "content_hash": "7bbf5442f23b7aafc2593c10cf58b8f499ebb015b14d046cea001a84ccce0b6a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T16:26:01.397Z"
+      "persisted_at": "2026-12-30T20:48:55.863Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -220763,8 +220763,8 @@
       "slug": "streetwriters-notesnook",
       "platform": "github",
       "source_url": "https://github.com/streetwriters/notesnook",
-      "source_version": "193d9549",
-      "content_hash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
+      "source_version": "f143991d",
+      "content_hash": "73de4a0bce86c7fb4ab037a9dc967d5037941ff10f841f1fdc2b0bb4ba8b7419",
       "dossier_path": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "promoted_rules": [
@@ -220817,6 +220817,11 @@
           "number": 15076,
           "title": "Empirical Invariant Guard in wa-sqlite-kysely-driver.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16680,
+          "title": "Empirical Invariant Guard in readonly-editor.tsx",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220824,7 +220829,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:20:19.329Z",
+      "verified_at": "2026-12-30T20:48:40.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220878,10 +220883,10 @@
       "relative_path": "08_VERIFICATION/streetwriters-notesnook-verification-protocol-empirical-defect-shield-for-street.md",
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters/notesnook",
       "repository": "streetwriters/notesnook",
-      "source_version": "193d9549",
-      "content_hash": "6c457ba76d110c8d701d9708546f3267cde669e812b0fceb571e245340288eef",
+      "source_version": "f143991d",
+      "content_hash": "12584e23b3729af67e57ad46738ac8d66937cb429210694209402d7fddfff374",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:20:21.313Z"
+      "persisted_at": "2026-12-30T20:48:42.604Z"
     },
     "learn-github-microsoft-agent-governance-toolkit": {
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
@@ -221044,9 +221049,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters-notesnook-learnings",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "acb3463526966a5a92675c1de31d0f864b7276f124ea01867079ccc8c5e2327c",
+      "content_hash": "9d44b5dd058155517fa7f55c1f4a7223ccc70e775b2c12a8ee3e10808738242c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:20:27.783Z"
+      "persisted_at": "2026-12-30T20:48:58.205Z"
     },
     "learn-github-ntex-rs-ntex": {
       "learning_id": "learn-github-ntex-rs-ntex",
@@ -241613,10 +241618,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "12f02fbb",
-      "content_hash": "3f361477f73a18e0fa1c4d3bfb8ee8cb91e302ecfa1d7ba5a968a8fb6c510714",
+      "source_version": "59c24bd6",
+      "content_hash": "106a4b28bd0d0f1bee61cec6cd26090b4be101c867a9ae1c6a53852f46f57ecb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:41:39.257Z"
+      "persisted_at": "2026-12-30T20:48:52.253Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243949,10 +243954,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "12f02fbb",
-      "content_hash": "ff04e04ea4de6ac8f41370a216b15027fd7baee32e5a6c8310bfb079f5eb6a6d",
+      "source_version": "59c24bd6",
+      "content_hash": "c21ca8fa20fda17a0948e53e589f22d4c4f8ff1bd255c33cc8eab7c2dcab0f69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:41:38.582Z"
+      "persisted_at": "2026-12-30T20:48:51.478Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -311586,7 +311591,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
+      "content_hash": "ff1bde6e07f5aec3fc9fe0e0a58daa192d38e640a13813787aeab908265fb91d",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -311595,7 +311600,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:25:35.249Z",
+      "verified_at": "2026-12-30T20:48:31.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363942,10 +363947,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-technical-construction-intelligence-streetwriters-notesn.md",
       "title": "Technical Construction Intelligence: streetwriters/notesnook Core Invariants",
       "repository": "streetwriters/notesnook",
-      "source_version": "193d9549",
-      "content_hash": "b7241ab4571d7e9faa9d039820a820de4591000ee90dfc441fcb7bcb8eba7f60",
+      "source_version": "f143991d",
+      "content_hash": "f3f246ffb61750c6dbceda56052455e4ab822730c2b70c5a44c83366a82a7986",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:20:20.841Z"
+      "persisted_at": "2026-12-30T20:48:42.120Z"
     },
     "rule-10240": {
       "learning_id": "rule-10240",
@@ -363981,9 +363986,9 @@
       "title": "Technical Construction Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc85d55f69e88db2c191c6df112899468cc42a47386ca5559e61724f74f75c16",
+      "content_hash": "ff548ed92fcfbb9bac3d06071a0c3dee33a542ce1f492ce76766fd207a88ac01",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:20:27.345Z"
+      "persisted_at": "2026-12-30T20:48:57.820Z"
     },
     "candidate_directive-ctmap-explicitly-set-lru-map-memory-flags": {
       "item_id": "candidate_directive-ctmap-explicitly-set-lru-map-memory-flags",
@@ -378496,10 +378501,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "12f02fbb",
-      "content_hash": "71e04d06968b5410b917d18f5edd47c17fd53c8fe7ffe5ac4211c91985b5da5f",
+      "source_version": "59c24bd6",
+      "content_hash": "50f60f24feb3944e7063d54ebd3a72906a30215c8cefd88f710fdf83128ea9a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:41:38.972Z"
+      "persisted_at": "2026-12-30T20:48:51.888Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -458283,8 +458288,8 @@
       "slug": "libsql-libsql",
       "platform": "github",
       "source_url": "https://github.com/libsql/libsql",
-      "source_version": "ebdb7b6d",
-      "content_hash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
+      "source_version": "b54f9369",
+      "content_hash": "24af56e1648740e908ed29a654eb30bc57aead06c749adb2dcd52fe8ddac30e2",
       "dossier_path": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "promoted_rules": [
@@ -458302,6 +458307,11 @@
           "number": 14465,
           "title": "build images on debian bookworm",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16681,
+          "title": "remove invalid working-directory on uses step in release-libsql.yml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -458309,7 +458319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:29:09.207Z",
+      "verified_at": "2026-12-30T20:48:50.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -458376,9 +458386,9 @@
       "title": "Architecture Intelligence: libsql-libsql-learnings Core Invariants",
       "repository": "libsql-libsql-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c0407052f6b7669fe9bd0626578ac884c1874e697dce6658a6f0f63ddce3989",
+      "content_hash": "418b14290850573db88e9abbf459ba97e1c150201dcf13547ba9ebc10286ce82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T00:18:42.413Z"
+      "persisted_at": "2026-12-30T20:48:59.560Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-libsql-libsql-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-libsql-libsql-learnings",
@@ -458388,9 +458398,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for libsql-libsql-learnings",
       "repository": "libsql-libsql-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3514106e6203b2a1e16e79408c983ad1f5f475e42f845ecf792d5b650297010",
+      "content_hash": "8e956386a7b71befc08c3c05d0d9cd9e1553b391771a8e63b44267f72c285dc9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:29:16.891Z"
+      "persisted_at": "2026-12-30T20:48:59.946Z"
     },
     "rule-12677": {
       "learning_id": "rule-12677",
@@ -607382,6 +607392,70 @@
       "content_hash": "a084f7515d3dccf286f10e84ef5aaae4ac27ee8332c4ebbfa7cf4206e810da5a",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T20:33:52.079Z"
+    },
+    "rule-16680": {
+      "learning_id": "rule-16680",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16680,
+      "title": "Empirical Invariant Guard in readonly-editor.tsx",
+      "source_url": "https://github.com/streetwriters/notesnook",
+      "source_version": "f143991d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:48:40.888Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-readonly-editor-tsx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-readonly-editor-tsx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y625-empirical-invariant-guard-in-readonly-editor-tsx.md",
+      "title": "Empirical Invariant Guard in readonly-editor.tsx",
+      "repository": "streetwriters-notesnook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c80ca1ffe2230b404cab7c44cdc5b0757960db67a9e4e20f300708bfb7c1aef9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T20:48:57.389Z"
+    },
+    "rule-16681": {
+      "learning_id": "rule-16681",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16681,
+      "title": "remove invalid working-directory on uses step in release-libsql.yml",
+      "source_url": "https://github.com/libsql/libsql",
+      "source_version": "b54f9369",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:48:50.215Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-cf98881b": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-cf98881b",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y15Q-add-arc-dataset-for-puzzle-cf98881b.md",
+      "title": "Add ARC dataset for puzzle cf98881b",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "59c24bd6",
+      "content_hash": "11fe7677ecdc4b26e67aef7616a39f9d991a178b0f933d0514ccfc9f9b2b7cc1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T20:48:51.039Z"
+    },
+    "candidate_directive-ci-remove-invalid-working-directory-on-uses-step-in-release-libsql-yml": {
+      "item_id": "candidate_directive-ci-remove-invalid-working-directory-on-uses-step-in-release-libsql-yml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y7FD-ci-remove-invalid-working-directory-on-uses-step-in-release-libsql-yml.md",
+      "title": "ci: remove invalid working-directory on uses step in release-libsql.yml",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71fd9bc294a19a2179fa4c486dfaad19d736fd57448f38751469af11b5158c49",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T20:48:59.161Z"
     }
   },
   "ai-builder-brain": {

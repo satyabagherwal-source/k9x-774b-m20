@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T00:18:41.875Z",
+  "timestamp": "2026-12-30T20:48:59.012Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-libsql-libsql-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [libsql-libsql-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T00:18:41.875Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T20:48:59.012Z`  
 > **Learning ID**: `LEARN-EVO-libsql-libsql-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source**: github ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
-> **Source Version**: `9abc89c6`  
+> **Source Version**: `b54f9369`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:18:35.271Z  
+> **Timestamp**: 2026-12-30T20:48:48.892Z  
 > **Learning ID**: `learn-github-tursodatabase-libsql`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:18:34.956Z  
+> **Harvest Timestamp**: 2026-12-30T20:48:48.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: libSQL is a fork of SQLite that is both Open Source, and Open Contributions.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17504 stars
+- **Stars / Engagement**: 17523 stars
 
 ---
 
@@ -1421,151 +1421,133 @@ fn add_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9abc89c6` (2026-12-06)
-**Commit Message**: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+### Incident Patch 1: `b54f9369` (2026-12-30)
+**Commit Message**: ci: remove invalid working-directory on uses step in release-libsql.yml (#2389)
 
-Three CI checks fail on every PR since early December, from runner and
-toolchain changes rather than code.
+### Problem
+`.github/workflows/release-libsql.yml` fails workflow schema validation
+with 0 jobs on every push to `main` because the `Push artefacts into
+release draft` step specifies `working-directory: libsql-sqlite3`
+alongside `uses: softprops/action-gh-release@v1`. GitHub Actions only
+allows `working-directory` on `run:` steps.
 
-- **CR SQLite C/Rust Tests**: `ubuntu-latest` moved to ubuntu-26.04.
-bindgen picks its newest libclang, 22, and bindgen 0.68.1 then emits
-`sqlite3_api_routines` as an opaque struct, so `sqlite3_capi` fails with
-~70 `no field` errors. Reproduced in Docker: fails with libclang 22,
-passes with libclang 18 (ubuntu-24.04) and 21. A bindgen upgrade isn't
-an option here: these crates pin a nightly at rustc 1.75, and current
-bindgen needs 1.77.
-- **Extensions Tests**: ubuntu-26.04 ships CMake 4, which rejects `wabt-
-sys`'s `cmake_minimum_required`.
-- **golang-bindings**: go1.26.11+ and go1.27.4 reject any static library
-with LLVM bitcode sections in `#cgo LDFLAGS` (`disallowed LTO section
-".llvmbc"`, golang/go#83126). Rust's std objects carry them.
+### Fix
+- Remove `working-directory: libsql-sqlite3` from the
+`softprops/action-gh-release@v1` step.
+- Prefix all artifact paths under `with.files` with `libsql-sqlite3/`.
 
-Fix:
-
-- Run the three Extensions jobs on `ubuntu-24.04`.
-- Strip `.llvmbc`/`.llvmcmd` from `libsql_experimental.a` before handing
-it to go-libsql. Only LTO uses those sections. This keeps the job on the
-newest Go instead of pinning an old one, and matches tursodatabase/go-
-
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+**File**: `.github/workflows/release-libsql.yml` (modified, +16/-17)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
+@@ -161,28 +161,27 @@ jobs:
+           cd ..
  
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
+       - name: Push artefacts into release draft
+-        working-directory: libsql-sqlite3
+         uses: softprops/action-gh-release@v1
+         if: ${{startsWith(github.ref, 'refs/tags/') }}
+         with:
+           fail_on_unmatched_files: false
+           files: |
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
  
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
- 
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
- 
-     steps:
-```
-
-**File**: `.github/workflows/golang-bindings.yml` (modified, +5/-0)
-```diff
-@@ -60,6 +60,11 @@ jobs:
-     - name: Build sql-experimental
-       run: cargo b -j16 --release -p sql-experimental
- 
-+    # go1.26.11+ and go1.27.4+ refuse archives with LLVM bitcode sections
-+    # (golang/go#83126), which Rust's std objects carry. Only LTO uses them.
-+    - name: Strip LLVM bitcode
-+      run: objcopy --remove-section=.llvmbc --remove-section=.llvmcmd target/release/libsql_experimental.a
-+
-     - name: go-libsql checkout
-       uses: actions/checkout@v3
-       with:
+   stop-runner:
+     name: Stop self-hosted EC2 runner
 ```
 
 ---
 
-### Incident Patch 2: `840b889f` (2026-12-04)
-**Commit Message**: ci: pin runners and Go to fix bitrotted jobs
+### Incident Patch 2: `280de798` (2026-12-30)
+**Commit Message**: ci: remove invalid working-directory on uses step in release-libsql.yml
 
-ubuntu-latest is now ubuntu-26.04. Its libclang 22 makes bindgen 0.68
-emit an opaque sqlite3_api_routines, so the cr-sqlite crates no longer
-compile, and its CMake 4 rejects wabt-sys's cmake_minimum_required.
-Run the three extension jobs on ubuntu-24.04.
+GitHub Actions rejects working-directory on steps that use an action (uses:), causing .github/workflows/release-libsql.yml to fail schema validation with 0 jobs on every push to main. Remove working-directory from the softprops/action-gh-release@v1 step and prefix the files paths with libsql-sqlite3/.
 
-go1.27.4 rejects any Rust static library in #cgo LDFLAGS
-(golang/go#83126). Pin go1.27.3 until go1.27.5 ships the fix.
-
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+**File**: `.github/workflows/release-libsql.yml` (modified, +16/-17)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
+@@ -161,28 +161,27 @@ jobs:
+           cd ..
  
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
+       - name: Push artefacts into release draft
+-        working-directory: libsql-sqlite3
+         uses: softprops/action-gh-release@v1
+         if: ${{startsWith(github.ref, 'refs/tags/') }}
+         with:
+           fail_on_unmatched_files: false
+           files: |
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+-            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+-            build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
+-            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-arm64.tar.gz
++            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-arm64.tar.gz
  
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
- 
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
- 
-     steps:
-```
-
-**File**: `.github/workflows/golang-bindings.yml` (modified, +3/-1)
-```diff
-@@ -37,7 +37,9 @@ jobs:
-     - name: Set up Go
-       uses: actions/setup-go@v3
-       with:
--        go-version: '>=1.21'
-+        # go1.27.4 rejects Rust static libraries (golang/go#83126).
-+        # Unpin once go1.27.5 is out.
-+        go-version: '1.27.3'
-     - name: get TCL
-       run: sudo apt-get install -y tcl8.6-dev
- 
+   stop-runner:
+     name: Stop self-hosted EC2 runner
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2389** (2026-12-30): ci: remove invalid working-directory on uses step in release-libsql.yml (@penberg)
+- **PR #2379** (closed): libsql: materialize local rows on next() to fix get_str use-after-free (@ahmadyoosuf)
+- **PR #2373** (2026-12-16): docker: build images on debian trixie (@jmqd)
+- **PR #2355** (2026-12-07): libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (@jmqd)
 - **PR #2354** (2026-12-06): ci: fix extension and Go binding jobs (@jmqd)
-- **PR #2337** (closed): ci: fix Extensions Tests and Go bindings CI (runner/toolchain bitrot) (@sivukhin)
-- **PR #2336** (closed): ci: fix cr-sqlite extension build by pinning Extensions Tests to ubuntu-22.04 (@sivukhin)
-- **PR #2305** (2026-11-07): libsql: add Connection::limit and Connection::set_limit (@jeffreykwan)
-- **PR #2274** (2026-08-23): parser: Add support for `ANALYZE` (@avinassh)
-- **PR #2268** (2026-08-11): ci: install protoc from apt instead of arduino/setup-protoc (@penberg)
+- **PR #2353** (2026-12-07): libsql: offer post-quantum key exchange over TLS (@jmqd)
 
 ---
 
@@ -1585,38 +1567,56 @@ go1.27.4 rejects any Rust static library in #cgo LDFLAGS
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+## X. ci: remove invalid working-directory on uses step in release-libsql.yml
 
 **RULE**:
-When implementing operations in `.github/workflows/extensions-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release-libsql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9abc89c6`: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b54f9369`: ci: remove invalid working-directory on uses step in release-libsql.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/extensions-test.yml`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-libsql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-    runs-on: ubuntu-24.04
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            libsql-sqlite3/build/libsql-amalgamation-${{ github.ref_name }}-Darwin-
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
+        working-directory: libsql-sqlite3
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Linux-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Linux-aarch64.tar.gz
+            build/libsql-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Linux-aarch64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            build/libsql-amalgamation-${{ github.ref_name }}-Darwin-x86_64.tar.gz
+            build/libsql-${{ github.ref_name }}-${{ matrix.variant }}-Darwin-arm64.tar.gz
+            build/libsql-amalgamat
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9abc89c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b54f9369` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

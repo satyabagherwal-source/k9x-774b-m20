@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "12f02fbb",
+    "sourceVersion": "59c24bd6",
     "license": "Apache-2.0",
-    "contentHash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
-    "lastHarvestedAt": "2026-12-30T19:41:37.792Z",
+    "contentHash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
+    "lastHarvestedAt": "2026-12-30T20:48:50.571Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "193d9549",
+    "sourceVersion": "f143991d",
     "license": "GPL-3.0",
-    "contentHash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
-    "lastHarvestedAt": "2026-12-20T02:20:19.866Z",
+    "contentHash": "73de4a0bce86c7fb4ab037a9dc967d5037941ff10f841f1fdc2b0bb4ba8b7419",
+    "lastHarvestedAt": "2026-12-30T20:48:41.328Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -6223,10 +6223,10 @@
     "repository": "tursodatabase/libsql",
     "platform": "github",
     "sourceUrl": "https://github.com/libsql/libsql",
-    "sourceVersion": "ebdb7b6d",
+    "sourceVersion": "b54f9369",
     "license": "MIT",
-    "contentHash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
-    "lastHarvestedAt": "2026-12-16T18:29:09.779Z",
+    "contentHash": "24af56e1648740e908ed29a654eb30bc57aead06c749adb2dcd52fe8ddac30e2",
+    "lastHarvestedAt": "2026-12-30T20:48:50.792Z",
     "learningId": "learn-github-tursodatabase-libsql"
   },
   "yvgude-lean-ctx": {
@@ -11625,8 +11625,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
     "sourceVersion": "hf-comfy-org-wan-2.2",
     "license": "Open-Source",
-    "contentHash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
-    "lastHarvestedAt": "2026-12-22T16:25:35.804Z",
+    "contentHash": "ff1bde6e07f5aec3fc9fe0e0a58daa192d38e640a13813787aeab908265fb91d",
+    "lastHarvestedAt": "2026-12-30T20:48:32.304Z",
     "learningId": "learn-huggingface-comfy-org-wan-2-2"
   },
   "vercel-labs-agent-desktop": {
