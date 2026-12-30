@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "95317834",
+  "source_version": "8c8e6e1a",
   "license": "MIT",
-  "timestamp": "2026-12-29T07:43:25.159Z",
+  "timestamp": "2026-12-30T21:04:25.456Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `95317834`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T07:43:25.159Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8c8e6e1a`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T21:04:25.456Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `95317834`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `8c8e6e1a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:43:22.557Z  
+> **Harvest Timestamp**: 2026-12-30T21:04:22.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25738 stars
+- **Stars / Engagement**: 25752 stars
 
 ---
 
@@ -1444,11 +1444,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14401** (2026-12-28): **postgres: add search_path tests with pg_catalog listed last**
-  *Symptoms*: ## Background  PostgreSQL's `search_path` setting controls which schemas are searched when resolving unqualified table names. The `pg_catalog` schema is special and contains PostgreSQL's system tables. When `pg_catalog` appears in the search path, it should be searched in the order specified, but tables created without an explicit schema should go to the first user schema, not to `pg_catalog`.  ## Problem  The test coverage for `search_path` behavior with `pg_catalog` listed in various positions is incomplete. Specifically, there are no tests verifying that: 1. Tables created when `search_path` lists a user schema first followed by `pg_catalog` are created in the user schema 2. `SET LOCAL search_path` with `pg_catalog` correctly reverts at transaction commit 3. `ROLLBACK` correctly restores the previous `search_path` setting with `pg_catalog` in its original position  ## Solution  Add three new conformance tests to `postgres/conformance/pg-sqltests/search_path.sqltest`: - `pg-catalog-listed-last-creates-a-table-in-the-first-schema`: Verifies that `CREATE TABLE` creates the table in the first schema of the search path, even when `pg_catalog` is listed after it - `pg-catalog-listed-last-set-local-ends-at-commit`: Verifies that `SET LOCAL search_path` with `pg_catalog` lasts only for the transaction duration - `pg-catalog-listed-last-set-ends-at-rollback`: Verifies that `ROLLBACK` restores the previous search path with `pg_catalog` in its correct position  ## Results  Three new 
+- **Issue #14555** (2026-12-30): **core/dialect: put the stored SQL text of a dialect in its own trait**
+  *Symptoms*: This pull request is stacked on #14554: its base is the branch of that pull request.  ## Background  Each dialect implements the trait `Dialect` (`core/dialect/mod.rs`). The engine stores a row in `sqlite_schema` for each table and each index, with the SQL text that creates the object. A dialect decides what this text is: SQLite prints it from the statement, and the PostgreSQL frontend keeps the text of the user. For that, `Dialect` had nine methods that write, parse and change the text, such as `format_table_sql`, `parse_table_sql` and `rewrite_stored_table_sql`.  ## Problem  All code that has a dialect could call the nine methods. So code in any part of core could depend on the fact that a table or an index is stored as SQL text. PostgreSQL stores no such text: it keeps a table as rows in its catalogs. The PostgreSQL frontend cannot do the same while core can depend on the text from any place.  This is step 5 of the plan to put the stored text behind the catalog of the dialect. #14541 was step 1, #14543 is step 2, #14547 is step 3, #14553 is step 4a and #14554 is step 4b.  ## Solution  The nine methods are now the trait `StoredSql` in `core/dialect/stored_sql.rs`. A dialect gives its `StoredSql` with one new method, `Dialect::stored_sql`. Each dialect implements the new trait with the same method bodies as before. A test dialect that forwards its other methods to another dialect forwards these too.  A new lint rule, `stored-sql-only-in-catalog`, refuses a call of `Dialect::
 
-- **Issue #14388** (2026-12-28): **core: type the errors of statements that are not supported**
-  *Symptoms*: ## Background  Turso's PostgreSQL frontend maps each engine error to a SQLSTATE. For most errors it reads the type of the error. For a `ParseError`, which has only a text, it still reads the message. This PR removes the text rules for 0A000 (`feature_not_supported`). It is one more step of #13894.  ## Problem  ```sql SELECT DISTINCT ON (a) a, random() FROM t; ```  Turso refuses this statement with 0A000. Core raised a `ParseError` for it, and the frontend found 0A000 because the message contains `DISTINCT ON` and ends with ` is not supported`. Four more rules of this kind matched other messages.  Core already has the `NotSupported` error for a statement that Turso cannot run, and the frontend gives 0A000 for its type.  ## Solution  - First commit: remove two rules that match no error. No code has the message `cannot compare type ...`, and the one place with `the row of ... is not supported` already raises `NotSupported`. - Second commit: raise `NotSupported` in the nine places that the other rules were for, and remove the rules:   - four refusals of `SELECT DISTINCT ON`   - a subquery in a policy, in three places   - `ALTER SEQUENCE ... OWNED BY` on the sequence of an identity column   - `ADD CONSTRAINT UNIQUE` on the columns of another UNIQUE or PRIMARY KEY constraint    The constant `REPEATED_UNIQUE_COLUMNS_NOT_SUPPORTED`, which the frontend compared the last message with, is removed.  No message and no SQLSTATE changes. The SQLite frontend reaches only the `DISTINCT ON` pl
+- **Issue #14554** (2026-12-30): **core: move the functions that rewrite schema rows for a rename out of the vdbe**
+  *Symptoms*: This pull request is stacked on #14553: its base is the branch of that pull request.  ## Background  RENAME TABLE, RENAME COLUMN and ALTER COLUMN change rows of `sqlite_schema`. The catalog of SQLite emits an `UPDATE` of that table (`core/translate/schema/sqlite_schema_alter_rows.rs`). For each row, the `UPDATE` calls a function that gives the row its new name and its new SQL text. The function parses the text of a table, an index, a view or a trigger, changes the names in it and prints it again. For the text of a dialect, it asks the dialect.  ## Problem  The code of these functions was one branch of `op_function` in `core/vdbe/execute.rs`, about 780 lines, with two helper functions. So the vdbe had the code for the stored SQL text, far from the catalog that calls it. PostgreSQL stores no such text, and the PostgreSQL frontend cannot stop its use of the text while code for it is in many places of core.  This is step 4b of the plan to put the stored text behind the catalog. #14541 was step 1, #14543 is step 2, #14547 is step 3 and #14553 is step 4a.  ## Solution  The branch is now the function `exec_alter_table_function` in the new module `core/translate/schema/sqlite_schema_alter_text.rs`, next to the code that emits the `UPDATE`. `op_function` calls it. The two helper functions that only this code used move with it.  The code is the same, with these mechanical changes:  - It gets the registers and not the program state. - The register positions are values and not references
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,949 +1465,512 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `304db745` (2026-12-28)
-**Commit Message**: Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from app/dependabot
+### Incident Patch 1: `3889cbc3` (2026-12-30)
+**Commit Message**: Merge 'Automated CPU Optimization: less memory for large transactions, large rows, sorts, hash tables and sync' from Mikaël Francoeur
 
-Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite)
-from 8.3.5 to 8.4.6. <details> <summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/vitejs/vite/releases">vite's
-releases</a>.</em></p> <blockquote> <h2>v8.4.6</h2> <h3>Bug Fixes</h3>
-<ul> <li><strong>asset:</strong> cache built URLs by inlining policy (<a
-href="https://redirect.github.com/vitejs/vite/issues/24384">#24384</a>)
-(<a href="https://github.com/vitejs/vite/commit/e2abf053df53b730d45fc763
-ce84a24589a34a6f">e2abf05</a>)</li> <li><strong>asset:</strong> check
-the loaded module when deciding whether to inline an entry asset (<a
-href="https://redirect.github.com/vitejs/vite/issues/24278">#24278</a>)
-(<a href="https://github.com/vitejs/vite/commit/46e06b19a2c4052e51b7a40f
-60644c0a1e2eccda">46e06b1</a>)</li> <li><strong>bundled-dev:</strong>
-don't lose an update when a page connects after it (<a
-href="https://redirect.github.com/vitejs/vite/issues/24560">#24560</a>)
-(<a href="https://github.com/vitejs/vite/commit/d36ac00297d4a52420d3e6c1
-9b62656422ff0529">d36ac00</a>)</li> <li><strong>con
-
-**File**: `bindings/javascript/yarn.lock` (modified, +111/-82)
-```diff
-@@ -1241,10 +1241,10 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@oxc-project/types@npm:=0.155.0":
--  version: 0.155.0
--  resolution: "@oxc-project/types@npm:0.155.0"
--  checksum: 10c0/07227fb2c2e03b07453129f2407b49b165eadaa679a34dad68e0b0526420506cea223431807983413f6968053de873c13b05d3978a9a43cabb3999ca97ba2ec5
-+"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0":
-+  version: 0.164.0
-+  resolution: "@oxc-project/types@npm:0.164.0"
-+  checksum: 10c0/40b2476dd2e9c0b98e3eac7cbd4af303203bf1caefd95968379c1aefe545b438d52b174bb3c85662ea8509101e7f830df230cfadf455fb62ee2c4bbeb9aaca7e
-   languageName: node
-   linkType: hard
- 
-@@ -1255,107 +1255,116 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-android-arm-eabi@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-android-arm-eabi@npm:1.2.15"
-+"@rolldown/binding-android-arm-eabi@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-android-arm-eabi@npm:1.6.0"
-   conditions: os=android & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-android-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-android-arm64@npm:1.2.15"
-+"@rolldown/binding-android-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-android-arm64@npm:1.6.0"
-   conditions: os=android & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-darwin-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-darwin-arm64@npm:1.2.15"
-+"@rolldown/binding-darwin-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-darwin-arm64@npm:1.6.0"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-darwin-x64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-darwin-x64@npm:1.2.15"
-+"@rolldown/binding-darwin-x64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-darwin-x64@npm:1.6.0"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-freebsd-x64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-freebsd-x64@npm:1.2.15"
-+"@rolldown/binding-freebsd-x64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-freebsd-x64@npm:1.6.0"
-   conditions: os=freebsd & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15"
-+"@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-arm64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=arm64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm64-musl@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.2.15"
-+"@rolldown/binding-linux-arm64-musl@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.6.0"
-   conditions: os=linux & cpu=arm64 & libc=musl
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-ppc64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-ppc64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=ppc64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-s390x-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-s390x-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=s390x & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-x64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-x64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=x64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-x64-musl@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-x64-musl@npm:1.2.15"
-+"@rolldown/binding-linux-x64-musl@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.6.0"
-   conditions: os=linux & cpu=x64 & libc=musl
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-openharmony-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-openharmony-arm64@npm:1.2.15"
-+"@rolldown/binding-openharmony-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "
-```
-
----
-
-### Incident Patch 2: `94610709` (2026-12-28)
-**Commit Message**: Merge 'core/storage: compare the first columns of index cells in a small loop' from Mikaël Francoeur
-
-This is part 3 of 3 of a stack about the search in B-tree pages. The
-stack is a part of #14168.
+Each pull request of this automated optimization task has a title that
+starts with "Automated CPU Optimization". This run reduces heap
+allocations and memory, not CPU instructions.
 
 ## Background
 
-A search in an index compares the record of a cell with the key, column
-by column. Most compares end at the first column.
+The page cache of a connection has a limit of 2,000 pages (8 MB). When a
+transaction changes more pages, the pager writes the oldest pages to the
+WAL before the commit. The commit then writes all the changed pages to
+the WAL again, with vectored writes of at most 1,024 pages.
+
+A row that is larger than a page keeps the start of its record on a leaf
+page of the B-tree, and the rest on a list of overflow pages.
+
+ORDER BY, GROUP BY, window functions and CREATE INDEX sort their rows in
+memory. A hash join and DISTINCT keep their rows in a hash table. These
+two write rows to a file when the rows are larger than a limit.
+
+The sync engine reads the local changes of a synced database from the
+table `turso_cdc`. A push sends them to the remote in one HTTP request,
+with one SQL statement for each changed row.
 
 ## Problem
 
-The loop of the search also had the code for overflow pages, for all
-types and for errors. So the compiler kept the values of the loop in
-memory and not in registers. The interior pages and the leaf pages each
-had a copy of this loop, and both saved their state in the cursor for
-each page.
+The memory of these operations was many time
 
-## Solution
-
-- One function, `search_index_page`, searches both kinds of pages.
-- If the key is an integer or a BINARY text, or one of them with the
-rowid, it first runs a small loop that compares only the first columns.
-This loop does not use the cursor and has no error path.
-- The small loop also decides a cell with the same first column: the
-rowid is the only other part of such a key.
-- A cell that the small loop cannot compare gets the complete compare as
-before.
-- A key with more columns, a REAL, BLOB or NOCASE key, and a text that
-is not ASCII do 
-
-**File**: `core/mvcc/database/mod.rs` (modified, +4/-23)
+**File**: `.claude/skills/memory-benchmark/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ use crate::storage::btree::BTreeKey;
- use crate::storage::btree::CursorTrait;
- use crate::storage::btree::CursorValidState;
- use crate::storage::pager::SavepointResult;
--use crate::storage::sqlite3_ondisk::{read_varint, try_read_integer, DatabaseHeader};
-+use crate::storage::sqlite3_ondisk::{read_varint, DatabaseHeader};
- use crate::storage::wal::{CheckpointMode, CheckpointResult, TursoRwLock};
- use crate::sync::atomic::{fence, AtomicBool, AtomicI64};
- use crate::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-@@ -36,6 +36,7 @@ use crate::sync::{Mutex, RwLock};
- use crate::translate::collate::CollationSeq;
- use crate::translate::plan::IterationDirection;
- use crate::types::compare_immutable;
-+use crate::types::first_integer;
- use crate::types::try_cmp_in_column;
- use crate::types::validate_utf8;
- use crate::types::IOCompletions;
-@@ -269,7 +270,7 @@ impl SortableIndexKey {
-     fn first_integer_and_order(&self) -> Option<(i64, SortOrder)> {
-         // The value comes before the metadata: for a key whose first value is not an
-         // integer, as in an index on a TEXT column, this returns after a few instructions.
--        let value = Self::first_integer(self.key.get_payload())?;
-+        let value = first_integer(self.key.get_payload())?;
-         let key_info = self.metadata.key_info.first()?;
-         if self.metadata.num_cols == 0 || !matches!(key_info.collation, CollationSeq::Text(_)) {
-             return None;
-@@ -284,7 +285,7 @@ impl SortableIndexKey {
-         (lhs, sort_order): (i64, SortOrder),
-         other: &Self,
-     ) -> Option<std::cmp::Ordering> {
--        let rhs = Self::first_integer(other.key.get_payload())?;
-+        let rhs = first_integer(other.key.get_payload())?;
-         if other.metadata.num_cols == 0 {
-             return None;
-         }
-@@ -297,26 +298,6 @@ impl SortableIndexKey {
-         }
+@@ -72,7 +72,7 @@ Options: `--sql FILE|-`, `--format human|json|csv`, `--top N`, `--statement N[,N
+ 
+ `.github/workflows/codspeed-memory.yml` runs every profile in both journal modes under CodSpeed's memory instrument. Benchmarks are in `perf/memory/codspeed/` and named `<mode>/<workload>/<total-ops>`, at 1x/2x/4x scale plus an 8x `-checkpoint` variant that lowers `mvcc_checkpoint_threshold` to 16 KiB and ends with `PRAGMA wal_checkpoint(TRUNCATE)`. WAL auto-checkpoints at 1000 frames.
+ 
+-The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
++The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. `written_pages[N]` writes 1,500 or 6,000 pages in one transaction (the larger one does not fit in the page cache), and `large_row_writes[1000000]` inserts and updates a row with a BLOB of 1 MB; their peaks show how many copies of the pages and of the row a write keeps. `schema_tables[200]` opens a database that has 200 tables with ten columns and three indexes each, so its peak shows the memory of the schema. `value_lists[1000]` prepares an `INSERT` of 1,000 rows and a `SELECT` with an `IN` list of 1,000 values, so its peak shows the memory of one value while the engine compiles a statement. `pushed_rows[10000]` and `pushed_blob[1000000]` push 10,000 new rows, and one new row with a BLOB of 1 MB, from a synced database to a stub of the remote, so their peaks show how many copies of the changed rows the sync engine keeps. The workloads are in `perf/memory/src/footprint.rs` and `perf/memory/src/sync_push.rs`.
+ 
+ The bench crate has no `[[bin]]` targets. Cargo builds bins (panic=abort in release) next to benches (panic=unwind), and the duplicated `turso_sdk_kit` units then collide on output filenames.
+ 
+```
+
+**File**: `Cargo.lock` (modified, +2/-0)
+```diff
+@@ -3816,6 +3816,7 @@ dependencies = [
+  "anyhow",
+  "clap",
+  "dhat",
++ "genawaiter",
+  "memory-stats",
+  "rand 0.9.4",
+  "serde",
+@@ -3829,6 +3830,7 @@ dependencies = [
+  "turso_core",
+  "turso_parser",
+  "turso_sqlite",
++ "turso_sync_engine",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `benches/hash_spill_benchmark.rs` (modified, +13/-20)
+```diff
+@@ -34,29 +34,24 @@ fn create_hash_table(mem_budget: usize) -> HashTable {
+ /// Insert entries with integer keys and no payload
+ fn insert_integer_entries(ht: &mut HashTable, count: usize) {
+     for i in 0..count {
+-        let key = turso_core::alloc::vec![Value::from_i64(i as i64)];
+-        let _ = ht.insert_row(key, i as i64, None);
++        let _ = ht.insert_row(&[Value::from_i64(i as i64)], &[], i as i64, None);
+     }
+ }
+ 
+-/// Insert entries with integer keys and text payload. Each row is one list of
+-/// its key and its payload value, as HashBuild makes it.
++/// Insert entries with integer keys and text payload. All the rows have the
++/// same payload value, as a register that HashBuild reads.
+ fn insert_entries_with_text_payload(ht: &mut HashTable, count: usize, text_size: usize) {
+-    let payload_text: String = "x".repeat(text_size);
++    let payload = [Value::Text("x".repeat(text_size).into())];
+     for i in 0..count {
+-        let values = turso_core::alloc::vec![
+-            Value::from_i64(i as i64),
+-            Value::Text(payload_text.clone().into())
+-        ];
+-        let _ = ht.insert_row(values, i as i64, None);
++        let _ = ht.insert_row(&[Value::from_i64(i as i64)], &payload, i as i64, None);
+     }
+ }
+ 
+ /// Insert entries with text keys (for NOCASE hash testing)
+ fn insert_text_key_entries(ht: &mut HashTable, count: usize) {
+     for i in 0..count {
+-        let key = turso_core::alloc::vec![Value::Text(format!("key_{i}").into())];
+-        let _ = ht.insert_row(key, i as i64, None);
++        let key = [Value::Text(format!("key_{i}").into())];
++        let _ = ht.insert_row(&key, &[], i as i64, None);
+     }
+ }
+ 
+@@ -326,7 +321,7 @@ fn bench_in_memory(c: &mut Criterion) {
+                 for i in 0..count {
+                     let key = [Value::from_i64((i / 2) as i64)];
+                     let key_refs = [key[0].as_ref()];
+-                    if let Ok(IOResult::Done(true)) = ht.insert_distinct(&key, &key_refs, None) {
++                    if let Ok(IOResult::Done(true)) = ht.insert_distinct(&key_refs, None) {
+                         inserted += 1;
+                     }
+                 }
+@@ -369,8 +364,8 @@ fn bench_in_memory_key_shapes(c: &mut Criterion) {
+                 b.iter(|| {
+                     let mut ht = create_in_memory_hash_table_with_collation(CollationSeq::NOCASE);
+                     for i in 0..count {
+-                        let key = turso_core::alloc::vec![Value::Text(format!("Key_{i}").into())];
+-                        let _ = ht.insert_row(key, i as i64, None);
++                        let key = [Value::Text(format!("Key_{i}").into())];
++                        let _ = ht.insert_row(&key, &[], i as i64, None);
+                     }
+                     let _ = ht.finalize_build(None);
+                     let mut found = 0;
+@@ -413,8 +408,8 @@ fn bench_in_memory_key_shapes(c: &mut Criterion) {
+                 b.iter(|| {
+                     let mut ht = create_in_memory_hash_table();
+                     for i in 0..count {
+-                        let key = turso_core::alloc::vec![Value::from_i64((i / 4) as i64)];
+-                        let _ = ht.insert_row(key, i as i64, None);
++                        let key = [Value::from_i64((i / 4) as i64)];
++                        let _ = ht.insert_row(&key, &[], i as i64, None);
+                     }
+                     let _ = ht.finalize_build(None);
+                     let mut found = 0;
+@@ -521,9 +516,7 @@ fn bench_spilled_distinct(c: &mut Criterion) {
+                         let key = [Value::from_i64((i / 2) as i64)];
+                         let key_refs = [key[0].as_ref()];
+                         loop {
+-                            if let Ok(IOResult::Done(added)) =
+-                                ht.insert_distinct(&key, &key_refs, None)
+-                            {
++                            if let Ok(IOResult::Done(added)) = ht.insert_distinct(&key_refs, None) {
+                                 if added {
+                                     inserted += 1;
+                                 }
+```
+
+**File**: `core/alloc/collections/mod.rs` (modified, +1/-1)
+```diff
+@@ -24,9 +24,9 @@ fn trusted_len(size_hint: (usize, Option<usize>)) -> Result<usize, super::TryRes
+ }
+ 
+ pub use boxed::{DynBox, DynBoxedSlice};
+-pub(crate) use traits::impl_try_clone_via_clone;
+ #[cfg(nightly)]
+ pub use traits::TursoFromIteratorIn;
++pub(crate) use traits::{impl_try_clone_via_clone, DropSpareRoom};
+ pub use traits::{
+     TryClone, TursoAllocExt, TursoBinaryHeapExt, TursoBoxExt, TursoFromIterator, TursoHashMapExt,
+     TursoHashSetExt, TursoIteratorExt, TursoNewExt, TursoSliceExt, TursoTryNewExt,
+```
+
+**File**: `core/alloc/collections/traits.rs` (modified, +26/-0)
+```diff
+@@ -38,6 +38,32 @@ pub trait TursoVecExt<T>: Sized {
+     fn try_push(&mut self, value: T) -> Result<(), TryReserveError>;
+ }
+ 
++/// A buffer that can give its spare room back to the allocator.
++pub(crate) trait DropSpareRoom {
++    /// Shrinks the buffer to its content. A buffer with less than
++    /// [MIN_ROOM_TO_SHRINK] bytes of spare room keeps it, because the memory is
++    /// not worth a call of the allocator.
++    fn drop_spare_room(&mut self);
++}
++
++const MIN_ROOM_TO_SHRINK: usize = 1024;
++
++impl DropSpareRoom for crate::alloc::String {
++    fn drop_spare_room(&mut self) {
++        if self.capacity() - self.len() >= MIN_ROOM_TO_SHRINK {
++            self.shrink_to_fit();
++        }
++    }
++}
++
++impl DropSpareRoom for crate::alloc::Vec<u8> {
++    fn drop_spare_room(&mut self) {
++        if self.capacity() - self.len() >= MIN_ROOM_TO_SHRINK {
++            self.shrink_to_fit();
++        }
++    }
++}
++
+ pub trait TursoVecInExt<T, A>: Sized {
+     fn new_in(alloc: A) -> Self;
+     fn with_capacity_in(capacity: usize, alloc: A) -> Self;
+```
+
+**File**: `core/alloc/mod.rs` (modified, +1/-1)
+```diff
+@@ -23,9 +23,9 @@ pub use api::ApiAllocator;
+ pub use api::{AllocError, Global, Layout};
+ pub use arc::{try_arc_slice_from_slice, try_arc_slice_from_slice_in, ArcSlice};
+ pub use backend::{set_allocator, SetAllocatorError, TursoAllocBackend};
+-pub(crate) use collections::impl_try_clone_via_clone;
+ #[cfg(nightly)]
+ pub use collections::TursoFromIteratorIn;
++pub(crate) use collections::{impl_try_clone_via_clone, DropSpareRoom};
+ pub use collections::{
+     DynBox, DynBoxedSlice, DynVec, TryClone, TursoAllocExt, TursoBinaryHeapExt, TursoBoxExt,
+     TursoFromIterator, TursoHashMapExt, TursoHashSetExt, TursoIteratorExt, TursoNewExt,
+```
+
+**File**: `core/ext/function.rs` (modified, +9/-4)
+```diff
+@@ -6,8 +6,13 @@ use crate::native_ext::{
+ use crate::sync::Arc;
+ use crate::types::{AggContext, ExternalAggState, IOResultOr};
+ use crate::{dialect::ScalarFuncContext, IOResult, OpenOptions, Register, Result, Value};
++use smallvec::SmallVec;
+ use turso_ext::ValueDestructor;
+ 
++/// The arguments of a C callback. Most functions have few arguments, so a call usually needs no
++/// allocation for the list.
++type CallbackArgs = SmallVec<[turso_ext::Value; 4]>;
++
+ impl OpenOptions {
+     pub fn extension_function(mut self, mut function: ExternalFunc) -> Self {
+         function.name = crate::util::fold_ascii_case(&function.name).into_owned();
+@@ -82,7 +87,7 @@ impl ExtFunc {
+                 value_destructor,
+                 ..
+             } => {
+-                let args: Vec<_> = args.iter().map(|arg| arg.get_value().to_ffi()).collect();
++                let args: CallbackArgs = args.iter().map(|arg| arg.get_value().to_ffi()).collect();
+                 let argv = if args.is_empty() {
+                     std::ptr::null()
+                 } else {
+@@ -125,7 +130,7 @@ impl ExtFunc {
+             }
+             Self::Aggregate { .. } => {
+                 let aggregate = self.c_aggregate(&mut registers.write(acc_reg)).clone();
+-                let args: Vec<_> = registers[start_reg..start_reg + aggregate.argc]
++                let args: CallbackArgs = registers[start_reg..start_reg + aggregate.argc]
+                     .iter()
+                     .map(|arg| arg.get_value().to_ffi())
+                     .collect();
+@@ -164,7 +169,7 @@ impl ExtFunc {
+                 let aggregate = self.c_aggregate(accumulator).clone();
+                 accumulator.set_null();
+                 let result = unsafe { (aggregate.finalize_fn)(aggregate.context, aggregate.state) };
+-                let value = finish_call(result, aggregate.value_destructor, Vec::new());
++                let value = finish_call(result, aggregate.value_destructor, CallbackArgs::new());
+                 if let Some(destructor) = aggregate.aggregate_destructor {
+                     unsafe { destructor(aggregate.state as usize) };
+                 }
+@@ -209,7 +214,7 @@ impl ExtFunc {
+ fn finish_call(
+     mut result: turso_ext::Value,
+     value_destructor: Option<ValueDestructor>,
+-    args: Vec<turso_ext::Value>,
++    args: CallbackArgs,
+ ) -> Result<Value> {
+     let value = Value::from_ffi_ref(&result);
+     if let Some(destructor) = value_destructor {
+```
+
+**File**: `core/functions/printf.rs` (modified, +35/-33)
+```diff
+@@ -1,11 +1,13 @@
++use smallvec::SmallVec;
++use std::borrow::Cow;
+ use std::fmt::Write;
+ use std::iter::{repeat_n, Peekable};
+ use std::str;
+ use std::str::Chars;
+ 
+ use crate::numeric::{decode_float, format_float, str_to_i64, DecimalDigits, Numeric};
+ use crate::types::Value;
+-use crate::vdbe::value::sqlite_text_prefix;
++use crate::vdbe::value::{first_nul, sqlite_text_prefix};
+ use crate::vdbe::Register;
+ 
+ #[derive(Default, Clone)]
+@@ -186,16 +188,19 @@ fn coerce_to_f64(value: &Value) -> f64 {
+     }
+ }
+ 
+-/// Coerce a Value to String for string specifiers.
+-fn coerce_to_string(value: &Value) -> String {
++/// Coerce a Value to text for string specifiers.
++fn coerce_to_text(value: &Value) -> Cow<'_, str> {
+     match value {
+-        Value::Null => String::new(),
+-        Value::Numeric(Numeric::Integer(i)) => i.to_string(),
+-        Value::Numeric(Numeric::Float(f)) => format_float(f64::from(*f)),
++        Value::Null => Cow::Borrowed(""),
++        Value::Numeric(Numeric::Integer(i)) => Cow::Owned(i.to_string()),
++        Value::Numeric(Numeric::Float(f)) => Cow::Owned(format_float(f64::from(*f))),
+         // SQLite reads a string argument as a C string, so the string ends at
+         // the first NUL.
+-        Value::Text(t) => sqlite_text_prefix(t.as_str()).to_string(),
+-        Value::Blob(b) => sqlite_text_prefix(&String::from_utf8_lossy(b)).to_string(),
++        Value::Text(t) => Cow::Borrowed(sqlite_text_prefix(t.as_str())),
++        Value::Blob(b) => {
++            let end = first_nul(b).unwrap_or(b.len());
++            String::from_utf8_lossy(&b[..end])
++        }
+     }
+ }
+ 
+@@ -294,11 +299,11 @@ fn strip_trailing_zeros(s: &mut String, keep_dot_zero: bool) {
+ }
+ 
+ /// Pad a digit string to at least `min_digits` characters with leading zeros.
+-fn pad_with_zeros(digits: String, min_digits: usize) -> String {
++fn pad_with_zeros(digits: &str, min_digits: usize) -> Cow<'_, str> {
+     if digits.len() < min_digits {
+-        "0".repeat(min_digits - digits.len()) + &digits
++        Cow::Owned("0".repeat(min_digits - digits.len()) + digits)
+     } else {
+-        digits
++        Cow::Borrowed(digits)
+     }
+ }
+ 
+@@ -537,23 +542,15 @@ impl FormatSpec {
      }
  
--    /// The first value of a record if it is an integer, and the header size
--    /// and the first serial type take one byte each, as in most index keys.
--    /// Else None, also for a record that is not valid: the general
--    /// comparison then gives the order or the error. This function makes no
--    /// error value, because an error value adds code to each inlined copy
--    /// of [Self::compare].
--    #[inline(always)]
--    fn first_integer(payload: &[u8]) -> Option<i64> {
--        let &[header_size, serial_type, ..] = payload else {
--            return None;
+     fn format_string(&self, output: &mut String, value: &Value) {
+-        // For blobs, truncate at first NUL byte (SQLite behavior)
+-        let s = match value {
+-            Value::Blob(b) => {
+-                let end = b.iter().position(|&byte| byte == 0).unwrap_or(b.len());
+-                String::from_utf8_lossy(&b[..end]).to_string()
+-            }
+-            _ => coerce_to_string(value),
 -        };
--        // A header size of 0x80 or more takes more than one byte, and a
--        // header of fewer than two bytes has no serial type.
--        if !(2..0x80).contains(&header_size) {
--            return None;
--        }
--        let data = payload.get(usize::from(header_size)..)?;
--        try_read_integer(data, serial_type).map(|(value, _)| value)
--    }
--
-     #[inline(never)]
-     fn compare_columns(&self, other: &Self) -> Result<std::cmp::Ordering> {
-         // We sometimes need to compare a shorter key to a longer one,
-```
-
-**File**: `core/storage/btree.rs` (modified, +252/-486)
-```diff
-@@ -8,14 +8,15 @@ use tracing::{instrument, Level};
- use turso_macros::spec;
- 
- use super::{
--    pager::PageRef,
-+    pager::{IndexCells, PageRef},
-     sqlite3_ondisk::{IndexInteriorCell, OverflowCell, MINIMUM_CELL_SIZE},
- };
- use crate::alloc::{TursoFromIterator, TursoSliceExt, TursoVecExt};
- #[cfg(any(test, injected_yields))]
- use crate::mvcc::yield_hooks::{ProvidesYieldContext, YieldContext, YieldPointMarker};
- use crate::mvcc::yield_points::inject_io_yield;
- use crate::{
-+    ast::SortOrder,
-     io::CompletionGroup,
-     io_yield_one,
-     schema::{BTreeTable, Index},
-@@ -37,8 +38,8 @@ use crate::{
-     translate::plan::IterationDirection,
-     turso_assert,
-     types::{
--        find_compare, get_tie_breaker_from_seek_op, IOCompletions, IndexInfo, RecordCompare,
--        SeekResult,
-+        compare_first_text_binary, find_compare, get_tie_breaker_from_seek_op, is_after_seek,
-+        IOCompletions, IndexInfo, RecordCompare, SeekResult,
-     },
-     util::IOExt,
-     vdbe::Register,
-@@ -48,8 +49,8 @@ use crate::{
-     numeric::Numeric,
-     return_corrupt, return_if_io,
-     types::{
--        compare_immutable_iter, index_rowid, AsValueRef, IOResult, ImmutableRecord,
--        ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-+        compare_immutable_iter, first_integer, index_rowid, integer_at_end, AsValueRef, IOResult,
-+        ImmutableRecord, ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-     },
-     LimboError, Result,
- };
-@@ -62,7 +63,7 @@ use std::{
-     cmp::{Ordering, Reverse},
-     collections::BinaryHeap,
-     fmt::Debug,
--    ops::{ControlFlow, Range},
-+    ops::Range,
-     pin::Pin,
-     sync::Arc,
- };
-@@ -629,14 +630,115 @@ pub(crate) enum CursorValidState {
-     RequireAdvance(IterationDirection),
- }
- 
-+/// A binary search on an index page. It is complete when `min_cell_idx` is more than
-+/// `max_cell_idx`: the position of the key is then between these two cells.
- #[derive(Debug, Clone, Copy)]
--struct InteriorPageBinarySearchState {
-+struct IndexPageSearch {
-     min_cell_idx: isize,
-     max_cell_idx: isize,
--    nearest_matching_cell: Option<usize>,
-+    /// The search found a cell that is equal to the key.
-     eq_seen: bool,
- }
- 
-+impl IndexPageSearch {
-+    /// Continues the search with a small loop, if the first column of the key is an integer or a
-+    /// BINARY text and the key has no more columns, or only the rowid. The search is not complete
-+    /// if the loop comes to a cell that needs a complete compare. Other keys do not use the loop,
-+    /// because their cells often have the same first column.
-+    #[inline(always)]
-+    fn compare_first_columns(
-+        &mut self,
-+        cells: &IndexCells,
-+        index_info: &IndexInfo,
-+        record_comparer: RecordCompare,
-+        key_values: &[ValueRef<'_>],
-+        seek_op: SeekOp,
-+    ) {
-+        if matches!(record_comparer, RecordCompare::Generic) {
-+            return;
-+        }
-+        let rowid = match (&index_info.key_info[..], key_values) {
-+            (_, [_]) => None,
-+            ([_, rowid_info], [_, ValueRef::Numeric(Numeric::Integer(rowid))])
-+                if index_info.has_rowid && rowid_info.sort_order == SortOrder::Asc =>
-+            {
-+                Some(*rowid)
-+            }
-+            _ => return,
-+        };
-+        let sort_order = index_info.key_info[0].sort_order;
-+        match (record_comparer, &key_values[0]) {
-+            (RecordCompare::Int { rhs_first_value }, _) => {
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    Some(first_integer(payload)?.cmp(&rhs_first_value))
-+                });
-+            }
-+            // The loop cannot compare a cell with other text than ASCII. If the key has such text,
-+            // many cells have it too.
-+            (RecordCompare::String, ValueRef::Text(text)) if text.as_bytes().is_ascii() => {
-+                let text = text.as_bytes();
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    compare_first_text_binary(payload, text)
-+                });
-+            }
-+            (RecordCompare::String | RecordCompare::Generic, _) => {}
-+        }
-+    }
-+
-+    /// `compare_first_column` compares the first column of a record with the first column of the
-+    /// key, or returns None if it does not know the order.
-+    ///
-+    /// This loop does not use the cursor and has no error path, thus the compiler can keep most of
-+    /// its values in registers. For the same reason, it is not inlined.
-+    #[inline(never)]
-+    fn compare_first_columns_with(
-+        &mut self,
-+        cells: &IndexCells,
-+        sort_order: SortOrder,
-+        rowid: Option<i64>,
-+        seek_op: SeekOp,
-+        compare_first_column: impl Fn(&[u8]) -> Option<Ordering>,
-+    ) {
-+        let is_ascending = sort_order == SortOrder::Asc;
-+        let mut min = self.min_cell_idx;
-+       
-```
-
-**File**: `core/types.rs` (modified, +41/-4)
-```diff
-@@ -1751,8 +1751,11 @@ mod immutable_record {
- 
-     /// The last value of a record if it is an integer. This function reads the
-     /// ends of the header and of the data, without a walk over the other
--    /// columns, as sqlite3VdbeIdxRowid does.
--    fn integer_at_end(payload: &[u8]) -> Option<i64> {
-+    /// columns, as sqlite3VdbeIdxRowid does. It is stricter than SQLite for a
-+    /// damaged record: SQLite does not look at the byte before the serial type.
-+    // The loops of an index search call this function for each entry with an equal first column.
-+    #[inline(always)]
-+    pub(crate) fn integer_at_end(payload: &[u8]) -> Option<i64> {
-         let (header_size, _) = read_varint(payload).ok()?;
-         let (header, data) = payload.split_at_checked(usize::try_from(header_size).ok()?)?;
-         // The serial type of an integer is one byte. The last byte of the
-@@ -1768,6 +1771,26 @@ mod immutable_record {
-         try_read_integer(value, serial_type).map(|(value, _)| value)
+-        self.write_text(output, self.truncate_to_precision(&s));
++        self.write_text(output, self.truncate_to_precision(&coerce_to_text(value)));
      }
  
-+    /// The first value of a record if it is an integer, and the header size
-+    /// and the first serial type take one byte each, as in most index keys.
-+    /// Else None, also for a record that is not valid: the general
-+    /// comparison then gives the order or the error. This function makes no
-+    /// error value, because an error value adds code to each inlined copy
-+    /// of the comparison.
-+    #[inline(always)]
-+    pub(crate) fn first_integer(payload: &[u8]) -> Option<i64> {
-+        let &[header_size, serial_type, ..] = payload else {
-+            return None;
-+        };
-+        // A header size of 0x80 or more takes more than one byte, and a
-+        // header of fewer than two bytes has no serial type.
-+        if !(2..0x80).contains(&header_size) {
-+            return None;
-+        }
-+        let data = payload.get(usize::from(header_size)..)?;
-+        try_read_integer(data, serial_type).map(|(value, _)| value)
-+    }
-+
-     fn first_value(payload: &[u8]) -> Result<ValueRef<'_>> {
-         if unlikely(payload.is_empty()) {
-             return Err(LimboError::InternalError("Record is invalidated".into()));
-@@ -2199,7 +2222,7 @@ mod immutable_record {
-     }
- }
- 
--pub(crate) use immutable_record::index_rowid;
-+pub(crate) use immutable_record::{first_integer, index_rowid, integer_at_end};
- pub use immutable_record::{ImmutableRecord, ImmutableRecordRef, InlineValues, RecordBuf};
- 
- #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-@@ -3016,6 +3039,17 @@ pub(crate) fn get_tie_breaker_from_seek_op(seek_op: SeekOp) -> std::cmp::Orderin
-     }
- }
- 
-+/// Returns true if a cell with this order goes after the position of the seek.
-+#[inline(always)]
-+pub(crate) fn is_after_seek(cell_vs_key: std::cmp::Ordering, seek_op: SeekOp) -> bool {
-+    // An index can have several cells that are equal to the key. GE goes to the
-+    // first one, and LE goes to the last one.
-+    match seek_op {
-+        SeekOp::GE { .. } | SeekOp::LT => cell_vs_key.is_ge(),
-+        SeekOp::GT | SeekOp::LE { .. } => cell_vs_key.is_gt(),
-+    }
-+}
-+
- /// Optimized integer-first record comparison function.
- ///
- /// This function is an optimized version of `compare_payload_generic()` for the
-@@ -3249,7 +3283,10 @@ where
- /// Thus this function does not need the code of the full UTF-8 validation and
- /// of the errors, and [compare_payload_string] keeps a small stack frame.
- #[inline(always)]
--fn compare_first_text_binary(left_packed: &[u8], rhs: &[u8]) -> Option<std::cmp::Ordering> {
-+pub(crate) fn compare_first_text_binary(
-+    left_packed: &[u8],
-+    rhs: &[u8],
-+) -> Option<std::cmp::Ordering> {
-     let (header_size, first_serial_type_offset) = read_short_varint(left_packed)?;
-     let (serial_type, _) = read_short_varint(left_packed.get(first_serial_type_offset..)?)?;
-     if serial_type < 13 || serial_type & 1 == 0 {
-```
-
-**File**: `sqlite/conformance/sqlite-sqltests/index-search-first-column.sqltest` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+@database :memory:
-+
-+# An index search compares only the first columns of the index entry and of the key, if they are
-+# different. These tests make many entries with equal and with different first columns. The first
-+# columns have all types, and some of the entries have overflow pages.
-+
-+setup rows {
-+    CREATE TABLE t(id INTEGER PRIMARY KEY, a, b);
-+    WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 800)
-+    INSERT INTO t SELECT i, CASE i % 8
-+        WHEN 0 THEN NULL
-+        WHEN 1 THEN i % 40
-+        WHEN 2 THEN 'x' || (i % 40)
-+        WHEN 3 THEN 'é' || (i % 30)
-+        WHEN 4 THEN i % 45 + 0.5
-+        WHEN 5 THEN zeroblob(i % 20)
-+        WHEN 6 THEN (i % 60 - 30) * 4000000028
-+        ELSE printf('%.*c', 3000 + i % 3, 'z')
-+    END, i % 3 FROM n;
-+    CREATE INDEX t_asc ON t(a);
-+    CREATE INDEX t_desc ON t(a DESC);
-+    CREATE INDEX t_two ON t(a, b DESC);
-+    CREATE TABLE v AS SELECT DISTINCT a FROM t WHERE a IS NOT NULL;
-+}
-+
-+# Each term compares the rows that the index gives with the rows of a scan, for each value.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-rows-of-a-scan {
-+    SELECT count(*),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_asc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_desc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_two WHERE a = v.a AND b = 1)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a = v.a AND b = 1)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT id FROM t INDEXED BY t_asc WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)),
-+        sum((SELECT id FROM t INDEXED BY t_desc WHERE a >= v.a ORDER BY a, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a >= v.a ORDER BY a, id DESC LIMIT 1))
-+    FROM v;
-+}
-+expect {
-+    93|93|93|93|93|93|93|93|93|93
-+}
-+
-+# A DELETE and an UPDATE look for the index entry of a row with its rowid.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-entry-of-a-row {
-+    DELETE FROM t WHERE id % 3 = 0;
-+    UPDATE t SET a = b WHERE id % 5 = 0;
-+    UPDATE t SET a = a || 'w' WHERE id % 7 = 0;
-+    SELECT count(*), sum(id) FROM t;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_asc WHERE a < 3;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_desc WHERE a >= 'x';
-+}
-+expect {
-+    534|213867
-+    131|51946
-+    206|82521
-+}
+     fn format_char(&self, output: &mut String, value: &Value) {
+         // In SQLite SQL context, %c takes the first character of the string representation
+         let c = match value {
+             Value::Text(t) => t.value.chars().next().unwrap_or('\0'),
+             _ => {
+-                let s = coerce_to_string(value);
++                let s = coerce_to_text(value);
+                 s.chars().next().unwrap_or('\0')
+             }
+         };
+@@ -570,7 +567,7 @@ impl FormatSpec {
+         match value {
+             Value::Null => self.write_text(output, self.truncate_to_precision("(NULL)")),
+             _ => {
+-                let s = coerce_to_string(value);
++                let s = coerce_to_text(value);
+                 let mut escaped = self.truncate_to_precision(&s).replace('\'', "''");
+                 if self.flags.alternate {
+                     escaped = escape_control_chars(&escaped);
+@@ -586,7 +583,7 @@ impl FormatSpec {
+         match value {
+             Value::Null => self.write_text(output, self.truncate_to_precision("NULL")),
+             _ => {
+-                let s = coerce_to_string(value);
++                let s = coerce_to_text(value);
+                 let mut escaped = self.truncate_to_precision(&s).replace('\'', "''");
+                 // %#Q: escape control chars and wrap with unistr('...') if any are present.
+                 let use_unistr = if self.flags.alternate {
+@@ -622,7 +619,7 @@ impl FormatSpec {
+         match value {
+             Value::Null => self.write_text(output, self.truncate_to_precision("(NULL)")),
+             _ => {
+-                let s = coerce_to_string(value);
++                let s = coerce_to_text(value);
+                 let escaped = self.truncate_to_precision(&s).replace('"', "\"\"");
+                 self.write_text(output, &escaped);
+             }
+@@ -642,7 +639,8 @@ impl FormatSpec {
+         };
+         // Precision is the total width of digits+suffix, not just digits.
+         let digit_prec = self.precision.map_or(1, |p| p.saturating_sub(suffix.len()));
+-        let digits = pad_with_zeros(abs.to_string(), digit_prec);
++        let digits = abs.to_string();
++        let digits = pad_with_zeros(&digits, digit
 ```
 
 ---
 
-### Incident Patch 3: `ac28606a` (2026-12-23)
-**Commit Message**: core/storage: compare the first columns of index cells in a small loop
+### Incident Patch 2: `7a25a068` (2026-12-30)
+**Commit Message**: Merge 'core/translate: fix a tursopg panic on NOT EXISTS with an indexed filter' from Jussi Saurio
 
-Most compares of an index search end at the first column of the cell and of the key. But the
-loop of the search also had the code for overflow pages, for all types and for the errors, thus
-the compiler kept its values on the stack. The interior pages and the leaf pages had a copy of
-this loop each, and they saved their state in the cursor for each page.
+## Background
 
-One function now searches both kinds of pages. For an integer or a BINARY text, it first runs a
-loop that compares only the first columns. This loop does not use the cursor. It also decides a
-cell with the same first column, because it only runs if the key has no more columns, or only
-the rowid. This is the usual key of a lookup in an index on one column and of the delete of an
-index entry. A cell that it cannot compare gets the complete compare as before. The cursor gets
-the state of the search only while the search waits for an overflow page.
+The optimizer unnests correlated subqueries: `EXISTS` becomes a semi-
+join, and `NOT EXISTS` becomes an anti-join. The correlated predicate,
+`c.pid = p.id` in the example below, becomes the join condition.
 
-A key with more columns, a REAL, BLOB or NOCASE key, and a text that is not ASCII use only the
-complete compare. Their lookups are as fast as before.
+When the anti-join is a hash join and `p` is searched through an index,
+the planner materializes the build side first:
 
-The function first_integer of the MVCC index keys moves to core/type
+```
+MATERIALIZE hash build input for p
+  SEARCH p USING COVERING INDEX sqlite_autoindex_p_1 (id=?)
+HASH JOIN c
+```
 
-**File**: `core/mvcc/database/mod.rs` (modified, +4/-23)
+## Problem
+
+On main, unnesting leaves an untyped literal `1` in the `WHERE` clause
+in place of the `NOT EXISTS` term, and tursopg panics when it generates
+code for that literal.
+
+- The optimizer marks the literal as consumed, so the main plan does not
+evaluate it.
+- The subplan that materializes the build side copies the `WHERE` clause
+and computes the consumed flags again. The literal reads no table, so
+the subplan evaluates it.
+- In a PostgreSQL statement, code generation accepts only a few untyped
+nodes, such as `NULL`, `AND` and `OR`, because their runtime values are
+the same for every type. A numeric literal is not one of them, s
+
+**File**: `core/translate/optimizer/unnest.rs` (modified, +2/-6)
 ```diff
-@@ -27,7 +27,7 @@ use crate::storage::btree::BTreeKey;
- use crate::storage::btree::CursorTrait;
- use crate::storage::btree::CursorValidState;
- use crate::storage::pager::SavepointResult;
--use crate::storage::sqlite3_ondisk::{read_varint, try_read_integer, DatabaseHeader};
-+use crate::storage::sqlite3_ondisk::{read_varint, DatabaseHeader};
- use crate::storage::wal::{CheckpointMode, CheckpointResult, TursoRwLock};
- use crate::sync::atomic::{fence, AtomicBool, AtomicI64};
- use crate::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-@@ -36,6 +36,7 @@ use crate::sync::{Mutex, RwLock};
- use crate::translate::collate::CollationSeq;
- use crate::translate::plan::IterationDirection;
- use crate::types::compare_immutable;
-+use crate::types::first_integer;
- use crate::types::try_cmp_in_column;
- use crate::types::validate_utf8;
- use crate::types::IOCompletions;
-@@ -269,7 +270,7 @@ impl SortableIndexKey {
-     fn first_integer_and_order(&self) -> Option<(i64, SortOrder)> {
-         // The value comes before the metadata: for a key whose first value is not an
-         // integer, as in an index on a TEXT column, this returns after a few instructions.
--        let value = Self::first_integer(self.key.get_payload())?;
-+        let value = first_integer(self.key.get_payload())?;
-         let key_info = self.metadata.key_info.first()?;
-         if self.metadata.num_cols == 0 || !matches!(key_info.collation, CollationSeq::Text(_)) {
-             return None;
-@@ -284,7 +285,7 @@ impl SortableIndexKey {
-         (lhs, sort_order): (i64, SortOrder),
-         other: &Self,
-     ) -> Option<std::cmp::Ordering> {
--        let rhs = Self::first_integer(other.key.get_payload())?;
-+        let rhs = first_integer(other.key.get_payload())?;
-         if other.metadata.num_cols == 0 {
-             return None;
-         }
-@@ -297,26 +298,6 @@ impl SortableIndexKey {
-         }
+@@ -822,7 +822,8 @@ fn rewrite_as_semi_or_anti_join(
+         plan.non_from_clause_subqueries.push(inner_subquery);
      }
  
--    /// The first value of a record if it is an integer, and the header size
--    /// and the first serial type take one byte each, as in most index keys.
--    /// Else None, also for a record that is not valid: the general
--    /// comparison then gives the order or the error. This function makes no
--    /// error value, because an error value adds code to each inlined copy
--    /// of [Self::compare].
--    #[inline(always)]
--    fn first_integer(payload: &[u8]) -> Option<i64> {
--        let &[header_size, serial_type, ..] = payload else {
--            return None;
--        };
--        // A header size of 0x80 or more takes more than one byte, and a
--        // header of fewer than two bytes has no serial type.
--        if !(2..0x80).contains(&header_size) {
--            return None;
--        }
--        let data = payload.get(usize::from(header_size)..)?;
--        try_read_integer(data, serial_type).map(|(value, _)| value)
--    }
+-    replace_subquery_term_with_true(&mut plan.where_clause, where_term_index);
++    // The semi-join or anti-join added above runs the predicate of this term.
++    plan.where_clause.remove(where_term_index);
+ 
+     plan.non_from_clause_subqueries.remove(subquery_index);
+ 
+@@ -1918,8 +1919,3 @@ fn collect_table_refs(expr: &Expr) -> SmallVec<[TableInternalId; 2]> {
+     .expect("walking an expression cannot fail");
+     tables
+ }
 -
-     #[inline(never)]
-     fn compare_columns(&self, other: &Self) -> Result<std::cmp::Ordering> {
-         // We sometimes need to compare a shorter key to a longer one,
+-/// Replace a WHERE term after its join now performs the same test.
+-fn replace_subquery_term_with_true(where_clause: &mut [WhereTerm], index: usize) {
+-    where_clause[index].expr = Expr::Literal(ast::Literal::Numeric("1".to_string()));
+-}
 ```
 
-**File**: `core/storage/btree.rs` (modified, +252/-486)
+**File**: `postgres/conformance/pg-sqltests/correlated-exists.sqltest` (modified, +46/-0)
 ```diff
-@@ -8,14 +8,15 @@ use tracing::{instrument, Level};
- use turso_macros::spec;
- 
- use super::{
--    pager::PageRef,
-+    pager::{IndexCells, PageRef},
-     sqlite3_ondisk::{IndexInteriorCell, OverflowCell, MINIMUM_CELL_SIZE},
- };
- use crate::alloc::{TursoFromIterator, TursoSliceExt, TursoVecExt};
- #[cfg(any(test, injected_yields))]
- use crate::mvcc::yield_hooks::{ProvidesYieldContext, YieldContext, YieldPointMarker};
- use crate::mvcc::yield_points::inject_io_yield;
- use crate::{
-+    ast::SortOrder,
-     io::CompletionGroup,
-     io_yield_one,
-     schema::{BTreeTable, Index},
-@@ -37,8 +38,8 @@ use crate::{
-     translate::plan::IterationDirection,
-     turso_assert,
-     types::{
--        find_compare, get_tie_breaker_from_seek_op, IOCompletions, IndexInfo, RecordCompare,
--        SeekResult,
-+        compare_first_text_binary, find_compare, get_tie_breaker_from_seek_op, is_after_seek,
-+        IOCompletions, IndexInfo, RecordCompare, SeekResult,
-     },
-     util::IOExt,
-     vdbe::Register,
-@@ -48,8 +49,8 @@ use crate::{
-     numeric::Numeric,
-     return_corrupt, return_if_io,
-     types::{
--        compare_immutable_iter, index_rowid, AsValueRef, IOResult, ImmutableRecord,
--        ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-+        compare_immutable_iter, first_integer, index_rowid, integer_at_end, AsValueRef, IOResult,
-+        ImmutableRecord, ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-     },
-     LimboError, Result,
- };
-@@ -62,7 +63,7 @@ use std::{
-     cmp::{Ordering, Reverse},
-     collections::BinaryHeap,
-     fmt::Debug,
--    ops::{ControlFlow, Range},
-+    ops::Range,
-     pin::Pin,
-     sync::Arc,
- };
-@@ -629,14 +630,115 @@ pub(crate) enum CursorValidState {
-     RequireAdvance(IterationDirection),
+@@ -136,3 +136,49 @@ expect {
+     2
+     4
  }
- 
-+/// A binary search on an index page. It is complete when `min_cell_idx` is more than
-+/// `max_cell_idx`: the position of the key is then between these two cells.
- #[derive(Debug, Clone, Copy)]
--struct InteriorPageBinarySearchState {
-+struct IndexPageSearch {
-     min_cell_idx: isize,
-     max_cell_idx: isize,
--    nearest_matching_cell: Option<usize>,
-+    /// The search found a cell that is equal to the key.
-     eq_seen: bool,
- }
- 
-+impl IndexPageSearch {
-+    /// Continues the search with a small loop, if the first column of the key is an integer or a
-+    /// BINARY text and the key has no more columns, or only the rowid. The search is not complete
-+    /// if the loop comes to a cell that needs a complete compare. Other keys do not use the loop,
-+    /// because their cells often have the same first column.
-+    #[inline(always)]
-+    fn compare_first_columns(
-+        &mut self,
-+        cells: &IndexCells,
-+        index_info: &IndexInfo,
-+        record_comparer: RecordCompare,
-+        key_values: &[ValueRef<'_>],
-+        seek_op: SeekOp,
-+    ) {
-+        if matches!(record_comparer, RecordCompare::Generic) {
-+            return;
-+        }
-+        let rowid = match (&index_info.key_info[..], key_values) {
-+            (_, [_]) => None,
-+            ([_, rowid_info], [_, ValueRef::Numeric(Numeric::Integer(rowid))])
-+                if index_info.has_rowid && rowid_info.sort_order == SortOrder::Asc =>
-+            {
-+                Some(*rowid)
-+            }
-+            _ => return,
-+        };
-+        let sort_order = index_info.key_info[0].sort_order;
-+        match (record_comparer, &key_values[0]) {
-+            (RecordCompare::Int { rhs_first_value }, _) => {
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    Some(first_integer(payload)?.cmp(&rhs_first_value))
-+                });
-+            }
-+            // The loop cannot compare a cell with other text than ASCII. If the key has such text,
-+            // many cells have it too.
-+            (RecordCompare::String, ValueRef::Text(text)) if text.as_bytes().is_ascii() => {
-+                let text = text.as_bytes();
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    compare_first_text_binary(payload, text)
-+                });
-+            }
-+            (RecordCompare::String | RecordCompare::Generic, _) => {}
-+        }
-+    }
 +
-+    /// `compare_first_column` compares the first column of a record with the first column of the
-+    /// key, or returns None if it does not know the order.
-+    ///
-+    /// This loop does not use the cursor and has no error path, thus the compiler can keep most of
-+    /// its values in registers. For the same reason, it is not inlined.
-+    #[inline(never)]
-+    fn compare_first_columns_with(
-+        &mut self,
-+        cells: &IndexCells,
-+        sort_order: SortOrder,
-+        rowid: Option<i64>,
-+        seek_op: SeekOp,
-+        compare_first_column: impl Fn(&[u8]) -> Option<Ordering>,
-+    ) {
-+        let is_ascending = sort_order == SortOrder::Asc;
-+        let mut min = self.min_cell_idx;
-+       
-```
-
-**File**: `core/types.rs` (modified, +41/-4)
-```diff
-@@ -1769,8 +1769,11 @@ mod immutable_record {
- 
-     /// The last value of a record if it is an integer. This function reads the
-     /// ends of the header and of the data, without a walk over the other
--    /// columns, as sqlite3VdbeIdxRowid does.
--    fn integer_at_end(payload: &[u8]) -> Option<i64> {
-+    /// columns, as sqlite3VdbeIdxRowid does. It is stricter than SQLite for a
-+    /// damaged record: SQLite does not look at the byte before the serial type.
-+    // The loops of an index search call this function for each entry with an equal first column.
-+    #[inline(always)]
-+    pub(crate) fn integer_at_end(payload: &[u8]) -> Option<i64> {
-         let (header_size, _) = read_varint(payload).ok()?;
-         let (header, data) = payload.split_at_checked(usize::try_from(header_size).ok()?)?;
-         // The serial type of an integer is one byte. The last byte of the
-@@ -1786,6 +1789,26 @@ mod immutable_record {
-         try_read_integer(value, serial_type).map(|(value, _)| value)
-     }
- 
-+    /// The first value of a record if it is an integer, and the header size
-+    /// and the first serial type take one byte each, as in most index keys.
-+    /// Else None, also for a record that is not valid: the general
-+    /// comparison then gives the order or the error. This function makes no
-+    /// error value, because an error value adds code to each inlined copy
-+    /// of the comparison.
-+    #[inline(always)]
-+    pub(crate) fn first_integer(payload: &[u8]) -> Option<i64> {
-+        let &[header_size, serial_type, ..] = payload else {
-+            return None;
-+        };
-+        // A header size of 0x80 or more takes more than one byte, and a
-+        // header of fewer than two bytes has no serial type.
-+        if !(2..0x80).contains(&header_size) {
-+            return None;
-+        }
-+        let data = payload.get(usize::from(header_size)..)?;
-+        try_read_integer(data, serial_type).map(|(value, _)| value)
-+    }
++# NOT EXISTS becomes a hash anti-join. pa is the build side. The planner searches pa through an
++# index and materializes the rows that it finds before it builds the hash table.
 +
-     fn first_value(payload: &[u8]) -> Result<ValueRef<'_>> {
-         if unlikely(payload.is_empty()) {
-             return Err(LimboError::InternalError("Record is invalidated".into()));
-@@ -2225,7 +2248,7 @@ mod immutable_record {
-     }
- }
- 
--pub(crate) use immutable_record::index_rowid;
-+pub(crate) use immutable_record::{first_integer, index_rowid, integer_at_end};
- pub use immutable_record::{ImmutableRecord, ImmutableRecordRef, InlineValues, RecordBuf};
- 
- #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-@@ -3042,6 +3065,17 @@ pub(crate) fn get_tie_breaker_from_seek_op(seek_op: SeekOp) -> std::cmp::Orderin
-     }
- }
- 
-+/// Returns true if a cell with this order goes after the position of the seek.
-+#[inline(always)]
-+pub(crate) fn is_after_seek(cell_vs_key: std::cmp::Ordering, seek_op: SeekOp) -> bool {
-+    // An index can have several cells that are equal to the key. GE goes to the
-+    // first one, and LE goes to the last one.
-+    match seek_op {
-+        SeekOp::GE { .. } | SeekOp::LT => cell_vs_key.is_ge(),
-+        SeekOp::GT | SeekOp::LE { .. } => cell_vs_key.is_gt(),
-+    }
++setup parent-and-child {
++    CREATE TABLE pa (id text PRIMARY KEY, k int);
++    CREATE INDEX pa_k ON pa (k);
++    CREATE TABLE ch (id int, pid text);
++    INSERT INTO pa VALUES ('a', 1), ('b', 1), ('c', 1), ('d', 2);
++    INSERT INTO ch VALUES (1, 'a'), (2, 'c'), (3, NULL);
 +}
 +
- /// Optimized integer-first record comparison function.
- ///
- /// This function is an optimized version of `compare_payload_generic()` for the
-@@ -3275,7 +3309,10 @@ where
- /// Thus this function does not need the code of the full UTF-8 validation and
- /// of the errors, and [compare_payload_string] keeps a small stack frame.
- #[inline(always)]
--fn compare_first_text_binary(left_packed: &[u8], rhs: &[u8]) -> Option<std::cmp::Ordering> {
-+pub(crate) fn compare_first_text_binary(
-+    left_packed: &[u8],
-+    rhs: &[u8],
-+) -> Option<std::cmp::Ordering> {
-     let (header_size, first_serial_type_offset) = read_short_varint(left_packed)?;
-     let (serial_type, _) = read_short_varint(left_packed.get(first_serial_type_offset..)?)?;
-     if serial_type < 13 || serial_type & 1 == 0 {
-```
-
-**File**: `sqlite/conformance/sqlite-sqltests/index-search-first-column.sqltest` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+@database :memory:
-+
-+# An index search compares only the first columns of the index entry and of the key, if they are
-+# different. These tests make many entries with equal and with different first columns. The first
-+# columns have all types, and some of the entries have overflow pages.
-+
-+setup rows {
-+    CREATE TABLE t(id INTEGER PRIMARY KEY, a, b);
-+    WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 800)
-+    INSERT INTO t SELECT i, CASE i % 8
-+        WHEN 0 THEN NULL
-+        WHEN 1 THEN i % 40
-+        WHEN 2 THEN 'x' || (i % 40)
-+        WHEN 3 THEN 'é' || (i % 30)
-+        WHEN 4 THEN i % 45 + 0.5
-+        WHEN 5 THEN zeroblob(i % 20)
-+        WHEN 6 THEN (i % 60 - 30) * 4000000028
-+        ELSE printf('%.*c', 3000 + i % 3, 'z')
-+    END, i % 3 FROM n;
-+    CREATE INDEX t_asc ON t(a);
-+    CREATE INDEX t_desc ON t(a DESC);
-+    CREATE INDEX t_two ON t(a, b DESC);
-+    CREATE TABLE v AS SELECT DISTINCT a FROM t WHERE a IS NOT NULL;
-+}
-+
-+# Each term compares the rows that the index gives with the rows of a scan, for each value.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-rows-of-a-scan {
-+    SELECT count(*),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_asc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_desc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_two WHERE a = v.a AND b = 1)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a = v.a AND b = 1)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT id FROM t INDEXED BY t_asc WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)),
-+        sum((SELECT id FROM t INDEXED BY t_desc WHERE a >= v.a ORDER BY a, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a >= v.a ORDER BY a, id DESC LIMIT 1))
-+    FROM v;
++@setup parent-and-child
++test not-exists-with-an-in-list-on-the-primary-key {
++    SELECT id FROM pa WHERE id IN ('a', 'b') AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
 +}
 +expect {
-+    93|93|93|93|93|93|93|93|93|93
++    b
 +}
 +
-+# A DELETE and an UPDATE look for the index entry of a row with its rowid.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-entry-of-a-row {
-+    DELETE FROM t WHERE id % 3 = 0;
-+    UPDATE t SET a = b WHERE id % 5 = 0;
-+    UPDATE t SET a = a || 'w' WHERE id % 7 = 0;
-+    SELECT count(*), sum(id) FROM t;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_asc WHERE a < 3;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_desc WHERE a >= 'x';
++@setup parent-and-child
++test not-exists-with-equality-on-an-index {
++    SELECT id FROM pa WHERE k = 1 AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
 +}
 +expect {
-+    534|213867
-+    131|51946
-+    206|82521
++    b
++}
++
++@setup parent-and-child
++test not-exists-with-a-range-on-an-index {
++    SELECT id FROM pa WHERE k > 1 AND k < 5 AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
++}
++expect {
++    d
++}
++
++@setup parent-and-child
++test delete-not-exists-with-an-in-list-on-the-primary-key {
++    DELETE FROM pa WHERE id IN ('a', 'b') AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
++    SELECT id FROM pa ORDER BY id;
++}
++expect {
++    a
++    c
++    d
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14401** (2026-12-28): postgres: add search_path tests with pg_catalog listed last (@pedrocarlo)
-- **PR #14388** (2026-12-28): core: type the errors of statements that are not supported (@penberg)
-- **PR #14375** (2026-12-28): build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript (@dependabot[bot])
-- **PR #14373** (2026-12-28): core/dialect: give each read of stored schema rows to the catalog (@pedrocarlo)
-- **PR #14367** (2026-12-28): build(deps-dev): bump vite from 7.3.7 to 7.3.8 in /bindings/javascript (@dependabot[bot])
-- **PR #14364** (2026-12-28): postgres/parser: move the error codes from turso_pg_catalog (@penberg)
+- **PR #14555** (2026-12-30): core/dialect: put the stored SQL text of a dialect in its own trait (@pedrocarlo)
+- **PR #14554** (2026-12-30): core: move the functions that rewrite schema rows for a rename out of the vdbe (@pedrocarlo)
+- **PR #14553** (2026-12-30): core/vdbe: let the catalog change the table definition for a rename (@pedrocarlo)
+- **PR #14547** (2026-12-30): core: let the catalog change and read the table definition for ALTER TABLE (@pedrocarlo)
+- **PR #14543** (2026-12-30): core: carry the stored definition of a table as a value that core cannot read (@pedrocarlo)
+- **PR #14541** (2026-12-30): core/schema: move the printer of the table text into its own module (@pedrocarlo)
 
 ---
 
@@ -2427,85 +1990,31 @@ The function first_integer of the MVCC index keys moves to core/type
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from 
+## X. Merge 'Automated CPU Optimization: less memory for large transactions, large row
 
 **RULE**:
-When implementing operations in `bindings/javascript/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `304db745`: Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3889cbc3`: Merge 'Automated CPU Optimization: less memory for large transactions, large rows, sorts, hash tables and sync' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/yarn.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/memory-benchmark/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0":
-  version: 0.164.0
-  resolution: "@oxc-project/types@npm:0.164.0"
-  checksum: 10c0/40b2476dd2e9c0b98e3eac7cbd4af303203bf1caefd95968379c1aefe545b438d52b174bb3c85662ea8509101e7f830df230cfadf455fb62ee2c4bbeb9aaca7e
-"@rolldown/binding-android-arm-eabi@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.6.0"
-"@rolldown/binding-android-arm64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-android-arm64@npm:1.6.0"
-"@rolldown/binding-darwin-arm64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.6.0"
-"@rolldown/binding-darwin-x64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-darwin-x64@npm:1.6.0"
-"@rolldown/binding-freebsd-x64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.6.0"
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0"
-"@rolldown/binding-linux-arm64-gnu@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.6.0"
-"@rolldown/binding-linux-arm64-musl@npm:1.6.0":
-  version: 1.6.0
-  reso
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. `written_pages[N]` writes 1,500 or 6,000 pages in one transaction (the larger one does not fit in the page cache), and `large_row_writes[1000000]` inserts and updates a row with a BLOB of 1 MB; their peaks show how many copies of the pages and of the row a write keeps. `schema_tables[200]` opens a database that has 200 tables with ten columns and three indexes each, so its peak shows the m
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-"@oxc-project/types@npm:=0.155.0":
-  version: 0.155.0
-  resolution: "@oxc-project/types@npm:0.155.0"
-  checksum: 10c0/07227fb2c2e03b07453129f2407b49b165eadaa679a34dad68e0b0526420506cea223431807983413f6968053de873c13b05d3978a9a43cabb3999ca97ba2ec5
-"@rolldown/binding-android-arm-eabi@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.2.15"
-"@rolldown/binding-android-arm64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-android-arm64@npm:1.2.15"
-"@rolldown/binding-darwin-arm64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.2.15"
-"@rolldown/binding-darwin-x64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-darwin-x64@npm:1.2.15"
-"@rolldown/binding-freebsd-x64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.2.15"
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15"
-"@rolldown/binding-linux-arm64-gnu@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.2.15"
-"@rolldown/binding-linux-arm64-musl@npm:1.2.15":
-  version: 1.2.15
-  resolution: "
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `304db745` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3889cbc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -22967,3 +22967,8 @@ Every entry in this ledger must capture:
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `f143991d` | Multi-dimensional audit evidence | 2026-12-30T20:48:41.328Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `59c24bd6` | Multi-dimensional audit evidence | 2026-12-30T20:48:50.571Z |
 | `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `b54f9369` | Multi-dimensional audit evidence | 2026-12-30T20:48:50.792Z |
+| `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-30T21:04:07.630Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `0de35671` | Multi-dimensional audit evidence | 2026-12-30T21:04:09.775Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `d5e90ca2` | Multi-dimensional audit evidence | 2026-12-30T21:04:18.722Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1ae1feab` | Multi-dimensional audit evidence | 2026-12-30T21:04:22.625Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8c8e6e1a` | Multi-dimensional audit evidence | 2026-12-30T21:04:24.954Z |

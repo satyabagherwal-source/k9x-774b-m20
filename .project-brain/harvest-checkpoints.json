@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T20:48:50.803Z",
+  "last_updated": "2026-12-30T21:04:24.966Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "2c6fcb3e61b32769f92b7abb6ae7491f3da70f1db6f87a9967bc20b5828136e2",
-      "verified_at": "2026-12-29T12:09:00.913Z",
+      "content_hash": "aa2309f62cdfb01f71c14fb64e7f15eb8103cdb23b839768ee156f4dd13f4bd1",
+      "verified_at": "2026-12-30T21:04:18.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T12:09:00.913Z"
+      "last_updated": "2026-12-30T21:04:18.733Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
-      "verified_at": "2026-12-30T10:27:17.374Z",
+      "content_hash": "cfa2d4a2abedaf0d62c5775441c9a91dbabb69a9ccbb3e2b1d6773932051e8e1",
+      "verified_at": "2026-12-30T21:04:22.638Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T10:27:17.374Z"
+      "last_updated": "2026-12-30T21:04:22.638Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "3720beb74f997d77aa743bfcc05151521a46dfdf7c2ab539eeed8b07fe00bd25",
-      "verified_at": "2026-12-28T21:01:01.494Z",
+      "content_hash": "5a33b045c960976df26c1b01de8b4f1bd46649833a8f0a808acc7ed7c3bb00aa",
+      "verified_at": "2026-12-30T21:04:09.993Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T21:01:01.494Z"
+      "last_updated": "2026-12-30T21:04:09.993Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
-      "verified_at": "2026-12-29T16:48:48.723Z",
+      "content_hash": "89cfd25cab8e798d3b6f67209deaf2c8ac097933fd685dab5bd98c4cb7876e80",
+      "verified_at": "2026-12-30T21:04:24.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T16:48:48.723Z"
+      "last_updated": "2026-12-30T21:04:24.965Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -17526,14 +17526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "fe1a0cead584d6df760f292789117d7c61ec29228f8029f7e06c4e6b22935a25",
-      "verified_at": "2026-12-22T16:40:30.411Z",
+      "content_hash": "9b371c8b8736f1423857777a19fe5ada2b20f557a8ada03360bd68a929367efd",
+      "verified_at": "2026-12-30T21:04:07.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:40:30.411Z"
+      "last_updated": "2026-12-30T21:04:07.641Z"
     },
     "AtomicChat/LFM3-1.7B-Uncensored-GGUF": {
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",

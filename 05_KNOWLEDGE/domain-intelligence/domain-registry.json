@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T20:48:59.560Z",
+  "last_updated": "2026-12-30T21:04:37.279Z",
   "total_records": 5061,
   "domains": {
     "A": {
@@ -10804,8 +10804,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "7b39a7a6df5f589a91b97e30e1cae58f2c1a2498495a77693dc16104cca4c957",
-      "created_at": "2026-12-30T10:27:18.304Z"
+      "content_hash": "9cb7a9eddd8c6920b2ad5518b8d11f1296528cd2e053f4eabf8bde009ba7db8f",
+      "created_at": "2026-12-30T21:04:23.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -11270,10 +11270,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "a5f1e4b0cde5b643373c5432d2ac2f52bfbe489f265c26dcfc7c8a8c41e5fc2a",
-      "created_at": "2026-12-29T16:48:49.563Z"
+      "content_hash": "df67a4cbfe1cda03e74ca9aa48af3b589763bf7ef9eaef3402ed94d99abb5eee",
+      "created_at": "2026-12-30T21:04:25.985Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -12079,8 +12079,8 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-research-knowledge-intelligence-e.md",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "content_hash": "612a048cf996ccb1fd58f3a21019d75da568473cb1d5922063506d1aa9daadb6",
-      "created_at": "2026-12-22T16:40:30.871Z"
+      "content_hash": "97365b0415b28259d9bdf015c7d88a0689c2347faa067555b033f81ebda74ce4",
+      "created_at": "2026-12-30T21:04:08.171Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants",
@@ -12139,8 +12139,8 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-learnings-research-knowledge-inte.md",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
-      "content_hash": "0b5f1c78535eb84c6d3e71fd819a1d8a3ae1ec88391615c3c88ee9b4d0c90c60",
-      "created_at": "2026-12-22T16:40:42.396Z"
+      "content_hash": "71e53550881646332b8722a635232b96004a067dae3d110a93878acaf0573657",
+      "created_at": "2026-12-30T21:04:33.919Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -22500,8 +22500,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "3c6530c98d83eadb9b331e94750fdb2c567e5d7ba77cf3a4c654b4310a364cb6",
-      "created_at": "2026-12-28T21:01:02.503Z"
+      "content_hash": "3e7da7d410c46150e9a750ca75d4d11f6b74f7f869189934b8b0f65dcacf95ba",
+      "created_at": "2026-12-30T21:04:11.065Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22509,8 +22509,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "7bc47b5438384c0a25ec4868d8ea308ef8ab77dcd469e8c5348923c8cb5f67e1",
-      "created_at": "2026-12-28T21:01:23.438Z"
+      "content_hash": "b9bf9bab7cb389984ef023f8640a83658df2a2e4d0ba8a5f26d45e766c8445c7",
+      "created_at": "2026-12-30T21:04:32.121Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -45296,8 +45296,8 @@
       "title": "Quality & Verification Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-higress-group-higress-quality-verification-intelligence-higress-group-higress-co.md",
       "repository": "higress-group/higress",
-      "content_hash": "e18bf4ef798851b49e48d20d3fb949e74a182ad767c471d4cdee7fffb0f03cea",
-      "created_at": "2026-11-30T23:54:25.124Z"
+      "content_hash": "973cf582aa467c60a9d850dc60ad6ddeb03d351f1003c61b628fe7153b3d01f8",
+      "created_at": "2026-12-30T21:04:19.729Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-learnings-core-invariant",
@@ -45305,8 +45305,8 @@
       "title": "Quality & Verification Intelligence: higress-group-higress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-higress-group-higress-learnings-quality-verification-intelligence-higress-group-.md",
       "repository": "higress-group-higress-learnings",
-      "content_hash": "049bdb3b5bc00460a91d4ba0c34495fad7974efd4b5de180d4e78b8df9ef48b7",
-      "created_at": "2026-11-24T17:03:21.456Z"
+      "content_hash": "431d7f3ed2c8f53cda08ff2d296c8c651968a7eb6ae8c00fa66b9ef08a833a11",
+      "created_at": "2026-12-30T21:04:37.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-1-core-invariants",

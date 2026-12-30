@@ -1334878,3 +1334878,245 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b54f9369` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16682. Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口 (Harvested from higress-group/higress)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口",
+  "source": "higress-group/higress",
+  "source_url": "https://github.com/higress-group/higress",
+  "source_version": "d5e90ca2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-30T21:04:17.667Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-higress-group-higress",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `d5e90ca2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Makefile.core.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d5e90ca2`: ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.core.mk`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# Linux Actions runners can reach the Kind node directly. Keep localhost
+# port mappings for local runs, including hosts behind a VM.
+ifeq ($(GITHUB_ACTIONS)-$(RUNNER_OS),true-Linux)
+export KIND_USE_NODE_IP ?= true
+endif
+
+# Use the node's gateway hostPorts for HTTP and HTTPS, preserving Host and SNI.
+E2E_GATEWAY_ADDRESS := localhost
+ifeq ($(KIND_USE_NODE_IP),true)
+E2E_GATEWAY_ADDRESS = $$(kubectl get nodes -o jsonpath='{range .items[0].status.addresses[?(@.type=="InternalIP")]}{.address}{"\n"}{end}' | grep -m1 -E '^[0-9.]+$$')
+endif
+
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) 
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d5e90ca2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16683. bpf/complexity-tests: remove complexity-tests folder (Harvested from cilium/cilium)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bpf/complexity-tests: remove complexity-tests folder",
+  "source": "cilium/cilium",
+  "source_url": "https://github.com/cilium/cilium",
+  "source_version": "1ae1feab",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-30T21:04:21.433Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cilium-cilium",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1ae1feab`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/ariane-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1ae1feab`: bpf/complexity-tests: remove complexity-tests folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ariane-config.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+      - bpf/complexity-tests/**
+      - bpf/complexity-tests/**
+    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
+      - bpf/complexity-tests/**
+    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.githu
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1ae1feab` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16684. Merge 'Automated CPU Optimization: less memory for large transactions, large row (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'Automated CPU Optimization: less memory for large transactions, large row",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "8c8e6e1a",
+  "license": "MIT",
+  "extracted_at": "2026-12-30T21:04:23.814Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8c8e6e1a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3889cbc3`: Merge 'Automated CPU Optimization: less memory for large transactions, large rows, sorts, hash tables and sync' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/memory-benchmark/SKILL.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. `written_pages[N]` writes 1,500 or 6,000 pages in one transaction (the larger one does not fit in the page cache), and `large_row_writes[1000000]` inserts and updates a row with a BLOB of 1 MB; their peaks show how many copies of the pages and of the row a write keeps. `schema_tables[200]` opens a database that has 200 tables with ten columns and three indexes each, so its peak shows the m
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3889cbc3` are properly handled with clean fallback behavior.

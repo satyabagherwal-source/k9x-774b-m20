@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source**: github ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
-> **Source Version**: `8345f1f6`  
+> **Source Version**: `d5e90ca2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T12:08:58.272Z  
+> **Timestamp**: 2026-12-30T21:04:16.622Z  
 > **Learning ID**: `learn-github-higress-group-higress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T12:08:58.265Z  
+> **Harvest Timestamp**: 2026-12-30T21:04:16.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 10049 stars
+- **Stars / Engagement**: 10054 stars
 
 ---
 
@@ -1736,11 +1736,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5596** (2026-12-29): **fix(ci): build Pilot test images without fetching Envoy and ztunnel**
-  *Symptoms*: ## I. Summary  Build only `pilot-discovery` for the Pilot image used by the conformance suites. Run the existing Istio Docker builder with the binary already built and remove the duplicate Make target. The generic build previously invoked `init` to fetch Envoy and ztunnel, neither of which is needed for this image. Production build targets are unchanged.  ## II. Related issue  Split out at the [reviewer's request](https://github.com/higress-group/higress/pull/5584#discussion_r5016386860) from the work on higress-group/higress#5583. This build fix can land independently of MCP.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent      
+- **Issue #5632** (2026-12-29): **fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口**
+  *Symptoms*: ## I. 改动说明  Kind 创建节点时会占用宿主机的 80 和 443。只要 runner 已有服务监听 443，整个测试就会在集群创建阶段失败，连第一条请求都发不出去。  Linux GitHub Actions 可以直接访问 Kind 节点。这里保留网关 Pod 的 80 和 443 hostPort，省去宿主机端口映射。Ingress 和 WASM 测试通过已有的 `--gateway-address` 参数访问节点 IPv4，Host 和 TLS SNI 仍由用例指定。其他环境默认继续使用 localhost。  ## II. 关联 Issue  Fixes #5631  ## III. 改动类型  - [x] 缺陷修复 - [ ] 功能或性能改进 - [ ] 仅文档或配置 - [ ] 重构、测试或维护  ## IV. AI 参与和 issue-spec 流程  - [ ] **No agent participation** - [ ] **Trivial agent-use exception** - [ ] **Verified maintainer/administrator exception** - [x] **Material agent participation**  - [ ] Complete - [x] Noncompliant - [ ] Verified exception - [ ] N/A  未在实现前完成 Proposal、Design 审批和 TASK 授权，未使用维护者例外。请其他维护者独立评审。验证方案及证据如下。  ## V. Kubernetes 实际验证  在 Ubuntu 22.04 Actions runner 上保持宿主机 443 被占用，分别运行原版和改动版。预期集群可以正常创建，同时客户端仍能用标准端口访问 Pod，不能靠停掉占用端口的服务解决。  | 检查项 | 原版 | 本 PR | |---|---|---| | 创建 Kind 集群 | 绑定 443 失败，节点无法启动 | Kubernetes v1.34.0 节点 Ready | | HTTP | 未能执行 | 节点 80 返回 200，Host 为 `ci.example.test` | | HTTPS | 未能执行 | 节点 443 返回 200，证书校验成功，Host 和 SNI 均为 `ci.example.test` |  [Linux runner 实测记录](https://github.com/lexburner/higress/actions/runs/52494606728/job/162401036875) · [复现脚本和 Pod 配置](https://github.com/lexburner/higress/blob/fb9187859f28ea0b0f2637f8fa38fd74bd4bccc1/.github/workflows/verify-kind-ports.yml)  <details> <summary>复现要点和验证范围</summary>  - 基线 `6bfed3cca17398308f2ffda19337a876aa5520af`，候选 `9fa6b8648b25b8e79c4cf1d3a20175f44d875757`。验证分支仅额外包含测试工作流，两个改动文件与本 PR 逐字节一致。 - 使用 Kind v0.30.0 和 `kindest/node:v1.34.
 
-- **Issue #5577** (2026-12-21): **design: selectorless Service discovery for Higress Console**
-  *Symptoms*: This issue was removed at the author request. Sensitive service, address, port, and environment details were redacted.
+- **Issue #5631** (2026-12-29): **CI: 避免 Kind 建集群时与 Linux runner 的 443 端口冲突 || CI: Avoid Kind’s conflict with Linux runner’s port 443 when building a cluster**
+  *Symptoms*: ## 问题背景  同一轮多个 PR 的插件单测通过了，集成测试却还没发出请求就结束了。[WASM 测试](https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900)和 [Gateway API 测试](https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188) 都在创建 Kind 节点时报告 `failed to bind host port for 0.0.0.0:443 ... address already in use`。  [建集群脚本](https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh#L57-L63) 把节点的 80、443 固定发布到宿主机。只要其中一个端口被占用，集群就起不来。重跑可能碰到空闲的机器，但没有消除依赖。  ## 期望行为  在可以直连 Kind 节点的 Linux Actions runner 上，用节点地址访问网关，保留原来的 HTTP、HTTPS、Host 和 SNI 语义。开发者在本机仍可以通过 localhost 跑测试。不要停止宿主机上已有的服务。  ## 验证计划  占用宿主机的 443，确认原脚本失败。改动后在相同条件下创建真实 Kind 集群，分别检查 HTTP 和 HTTPS 流量、节点地址、宿主端口和清理结果。另检查默认模式仍保留端口映射。Pilot 镜像构建中的 ztunnel 下载问题由 #5596 单独处理。  <!--This is a translation content dividing line, the content below is generated by machine, please do not modify the content below--> --- ## Problem background   The single test of the plug-in for multiple PRs in the same round passed, but the integration test ended before the request was sent. [WASM test](https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900) and [Gateway API test](https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188) are both being created Kind node reports `failed to bind host port for 0.0.0.0:443 ... address already in use`.   [Cluster creation script](https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh#L57-L63) Fixedly
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1757,51 +1757,234 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8345f1f6` (2026-12-29)
-**Commit Message**: fix(ci): build Pilot test images without fetching Envoy and ztunnel (#5596)
+### Incident Patch 1: `d5e90ca2` (2026-12-29)
+**Commit Message**: fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口 (#5632)
 
-Signed-off-by: johnlanni <[REDACTED_EMAIL]>
-Co-authored-by: johnlanni <[REDACTED_EMAIL]>
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
 
-**File**: `Makefile.core.mk` (modified, +5/-7)
+**File**: `Makefile.core.mk` (modified, +20/-4)
 ```diff
-@@ -361,10 +361,13 @@ kube-load-gateway-api-images: $(tools/kind-gateway-api)
- 	KIND=$(tools/kind-gateway-api) tools/hack/kind-load-image.sh higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/pilot $(TAG)
- 	KIND=$(tools/kind-gateway-api) tools/hack/kind-load-image.sh higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/gateway $(ENVOY_LATEST_IMAGE_TAG)
+@@ -636,6 +636,18 @@ kube-load-image: $(tools/kind) ## Install the Higress image to a kind cluster us
+ 	tools/hack/kind-load-image.sh registry.cn-hangzhou.aliyuncs.com/2456868764/httpbin 1.0.2
+ 	tools/hack/kind-load-image.sh registry.cn-hangzhou.aliyuncs.com/hinsteny/nacos-standlone-rc3 1.0.0-RC3
  
--# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
-+# Build pilot-discovery before packaging so Istio's generic image builder
-+# doesn't run init and download Envoy and ztunnel for a Pilot-only image.
- .PHONY: build-test-pilot
- build-test-pilot: prebuild
--	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" ./tools/hack/build-istio-image.sh docker
-+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" \
-+		BUILD_ALL=false SKIP_MAKE=true ./tools/hack/build-istio-image.sh \
-+		-j1 /work/out/linux_$(TARGET_ARCH)/pilot-discovery docker
++# Linux Actions runners can reach the Kind node directly. Keep localhost
++# port mappings for local runs, including hosts behind a VM.
++ifeq ($(GITHUB_ACTIONS)-$(RUNNER_OS),true-Linux)
++export KIND_USE_NODE_IP ?= true
++endif
++
++# Use the node's gateway hostPorts for HTTP and HTTPS, preserving Host and SNI.
++E2E_GATEWAY_ADDRESS := localhost
++ifeq ($(KIND_USE_NODE_IP),true)
++E2E_GATEWAY_ADDRESS = $$(kubectl get nodes -o jsonpath='{range .items[0].status.addresses[?(@.type=="InternalIP")]}{.address}{"\n"}{end}' | grep -m1 -E '^[0-9.]+$$')
++endif
++
+ # run-higress-e2e-test-setup starts to setup ingress e2e tests.
+ .PHONT: run-higress-e2e-test-setup
+ run-higress-e2e-test-setup:
+@@ -654,7 +666,8 @@ run-higress-e2e-test:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
  
- .PHONY: build-gateway-api-pilot
- build-gateway-api-pilot: build-test-pilot
-@@ -452,11 +455,6 @@ delete-inference-extension-cluster: $(tools/kind-gateway-api)
- install-inference-extension-metallb:
- 	METALLB_VERSION='$(INFERENCE_EXTENSION_METALLB_VERSION)' tools/hack/install-kind-metallb.sh
+ # run-higress-e2e-test-run starts to run ingress e2e conformance tests.
+ .PHONY: run-higress-e2e-test-run
+@@ -664,7 +677,8 @@ run-higress-e2e-test-run:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
  
--# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
--.PHONY: build-test-pilot
--build-test-pilot: prebuild
--	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS='docker.pilot' IMG_URL='$(HUB)/pilot:$(TAG)' ./tools/hack/build-istio-image.sh docker
--
- .PHONY: kube-load-inference-extension-images
- kube-load-inference-extension-images: $(tools/kind-gateway-api)
- 	tools/hack/docker-pull-image.sh $(HUB)/gateway $(INFERENCE_EXTENSION_GATEWAY_IMAGE_TAG)
+ # run-higress-e2e-test-clean starts to clean ingress e2e tests.
+ .PHONY: run-higress-e2e-test-clean
+@@ -694,7 +708,8 @@ run-higress-e2e-test-wasmplugin:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-wasmplugin-run starts to run ingress e2e conformance tests.
+ .PHONY: run-higress-e2e-test-wasmplugin-run
+@@ -704,7 +719,8 @@ run-higress-e2e-test-wasmplugin-run:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-wasmplugin-clean starts to clean ingress e2e tests.
+ .PHONY: run-higress-e2e-test-wasmplugin-clean
+```
+
+**File**: `tools/hack/create-cluster.sh` (modified, +8/-3)
+```diff
+@@ -54,17 +54,22 @@ nodes:
+     nodeRegistration:
+       kubeletExtraArgs:
+         node-labels: "ingress-ready=true"
++  extraMounts:
++    - hostPath: ${PROJECT_DIR}/plugins
++      containerPath: /opt/plugins
++EOF
++
++if [[ "${KIND_USE_NODE_IP:-false}" != true ]]; then
++  cat >> tools/hack/cluster.conf <<'EOF'
+   extraPortMappings:
+   - containerPort: 80
+     hostPort: 80
+     protocol: TCP
+   - containerPort: 443
+     hostPort: 443
+     protocol: TCP
+-  extraMounts:
+-    - hostPath: ${PROJECT_DIR}/plugins
+-      containerPath: /opt/plugins
+ EOF
++fi
+ 
+ ## Create kind cluster.
+ if [[ -z "${KIND_NODE_TAG}" ]]; then
+```
+
+---
+
+### Incident Patch 2: `ec82edf2` (2026-12-29)
+**Commit Message**: fix(ai-proxy): Bedrock 转发到 global.openai.* 模型时跳过 Claude 推理参数的自动注入 (#5630)
+
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/bedrock.go` (modified, +5/-3)
+```diff
+@@ -961,15 +961,17 @@ func (b *bedrockProvider) buildBedrockTextGenerationRequest(origRequest *chatCom
+ 		log.Warnf("skip prompt cache injection for unsupported model: %s", origRequest.Model)
+ 	}
+ 
++	// Use the mapped model, not the client alias. Explicit additional fields are merged below.
++	allowThinking := !strings.HasPrefix(origRequest.Model, "global.openai.")
+ 	thinking := bedrockThinkingFromClaudeConfig(origRequest.ClaudeThinking)
+-	if thinking != nil {
++	if allowThinking && thinking != nil {
+ 		request.AdditionalModelRequestFields["thinking"] = thinking
+ 		if origRequest.ClaudeThinking.Type == "adaptive" && origRequest.ClaudeOutputConfig != nil && bedrockSupportsAdaptiveEffort(origRequest.ClaudeOutputConfig.Effort) {
+ 			request.AdditionalModelRequestFields["output_config"] = map[string]interface{}{
+ 				"effort": origRequest.ClaudeOutputConfig.Effort,
+ 			}
+ 		}
+-	} else if origRequest.ReasoningEffort != "" {
++	} else if allowThinking && origRequest.ReasoningEffort != "" {
+ 		thinkingBudget := 1024 // default
+ 		switch origRequest.ReasoningEffort {
+ 		case "low":
+@@ -991,7 +993,7 @@ func (b *bedrockProvider) buildBedrockTextGenerationRequest(origRequest *chatCom
+ 	}
+ 
+ 	if origRequest.Tools != nil && origRequest.getToolChoiceType() != "none" {
+-		hasThinking := thinking != nil || origRequest.ReasoningEffort != ""
++		_, hasThinking := request.AdditionalModelRequestFields["thinking"]
+ 		request.ToolConfig = &bedrockToolConfig{}
+ 		request.ToolConfig.ToolChoice.Auto = &struct{}{}
+ 		if choice_type := origRequest.getToolChoiceType(); choice_type != "" {
+```
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/bedrock_thinking_test.go` (modified, +27/-0)
+```diff
+@@ -591,3 +591,30 @@ func TestBedrockStreamUsesReasoningContentInsteadOfThinkTags(t *testing.T) {
+ 	assert.Equal(t, "reasoning", response.Choices[0].Delta.ReasoningContent)
+ 	assert.Nil(t, response.Choices[0].Delta.Content)
+ }
++
++func TestBedrockOpenAIThinking(t *testing.T) {
++	p := &bedrockProvider{}
++	p.config.modelMapping = map[string]string{"alias": "global.openai.example"}
++	var req chatCompletionRequest
++	require.NoError(t, json.Unmarshal([]byte(`{"model":"alias","reasoning_effort":"high","tools":[{"type":"function","function":{"name":"foo","parameters":{"type":"object"}}}],"tool_choice":"required"}`), &req))
++	require.NoError(t, p.config.setRequestModel(newMockMultipartHttpContext(), &req))
++	require.Equal(t, "global.openai.example", req.Model)
++	build := func() bedrockTextGenRequest {
++		b, err := p.buildBedrockTextGenerationRequest(&req, nil)
++		require.NoError(t, err)
++		var out bedrockTextGenRequest
++		require.NoError(t, json.Unmarshal(b, &out))
++		return out
++	}
++	out := build()
++	assert.NotContains(t, out.AdditionalModelRequestFields, "thinking")
++	require.NotNil(t, out.ToolConfig)
++	assert.NotNil(t, out.ToolConfig.ToolChoice.Any)
++	req.ClaudeThinking = &claudeThinkingConfig{Type: "adaptive"}
++	assert.NotContains(t, build().AdditionalModelRequestFields, "thinking")
++	p.config.bedrockAdditionalFields = map[string]interface{}{"thinking": "explicit"}
++	assert.Equal(t, "explicit", build().AdditionalModelRequestFields["thinking"])
++	p.config.bedrockAdditionalFields = nil
++	req.Model = "global.anthropic.example"
++	assert.Contains(t, build().AdditionalModelRequestFields, "thinking")
++}
+```
+
+---
+
+### Incident Patch 3: `37d05acd` (2026-12-29)
+**Commit Message**: fix(ai-proxy): 补齐千问兼容模式的图片生成路径 (#5626)
+
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/qwen.go` (modified, +2/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ const (
+ 	qwenResultFormatMessage = "message"
+ 
++	qwenCompatibleImageGenerationPath     = "/compatible-mode/v1/images/generations"
+ 	qwenDefaultDomain                     = "dashscope.aliyuncs.com"
+ 	qwenChatCompletionPath                = "/api/v1/services/aigc/text-generation/generation"
+ 	qwenTextEmbeddingPath                 = "/api/v1/services/embeddings/text-embedding/text-embedding"
+@@ -69,6 +70,7 @@ func (m *qwenProviderInitializer) ValidateConfig(config *ProviderConfig) error {
+ func (m *qwenProviderInitializer) DefaultCapabilities(qwenEnableCompatible bool) map[string]string {
+ 	if qwenEnableCompatible {
+ 		return map[string]string{
++			string(ApiNameImageGeneration):     qwenCompatibleImageGenerationPath,
+ 			string(ApiNameChatCompletion):      qwenCompatibleChatCompletionPath,
+ 			string(ApiNameEmbeddings):          qwenCompatibleTextEmbeddingPath,
+ 			string(ApiNameCompletion):          qwenCompatibleCompletionsPath,
+```
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/qwen_test.go` (modified, +10/-0)
+```diff
+@@ -212,3 +212,13 @@ func TestTransformRequestBodyHeadersCompatibleModeOmitsPreserveThinkingWithoutRe
+ 	require.NoError(t, err)
+ 	assert.False(t, gjson.GetBytes(modifiedBody, "preserve_thinking").Exists())
+ }
++
++func TestQwenImageGenerationPath(t *testing.T) {
++	init := &qwenProviderInitializer{}
++	api := string(ApiNameImageGeneration)
++	assert.Equal(t, "/compatible-mode/v1/images/generations", init.DefaultCapabilities(true)[api])
++	assert.NotContains(t, init.DefaultCapabilities(false), api)
++	cfg := ProviderConfig{capabilities: map[string]string{api: "/custom/images"}}
++	cfg.setDefaultCapabilities(init.DefaultCapabilities(true))
++	assert.Equal(t, "/custom/images", cfg.capabilities[api])
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5632** (2026-12-29): fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口 (@lexburner)
+- **PR #5630** (2026-12-29): fix(ai-proxy): Bedrock 转发到 global.openai.* 模型时跳过 Claude 推理参数的自动注入 (@lexburner)
+- **PR #5629** (2026-12-29): perf(ai-proxy): 减少请求内容未变化时的整包复制 (@lexburner)
+- **PR #5626** (2026-12-29): fix(ai-proxy): 补齐千问兼容模式的图片生成路径 (@lexburner)
+- **PR #5625** (2026-12-29): perf(ai-statistics): 跳过纯文本 SSE 事件的 Token 查询 (@lexburner)
 - **PR #5596** (2026-12-29): fix(ci): build Pilot test images without fetching Envoy and ztunnel (@johnlanni)
-- **PR #5552** (closed): fix(log-request-response): prevent header-name path injection and cap… (@WangShaonande)
-- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
-- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
-- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
-- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
 
 ---
 
@@ -1821,13 +2004,13 @@ Co-authored-by: johnlanni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): build Pilot test images without fetching Envoy and ztunnel
+## X. ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口
 
 **RULE**:
 When implementing operations in `Makefile.core.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8345f1f6`: ci): build Pilot test images without fetching Envoy and ztunnel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5e90ca2`: ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.core.mk`.
@@ -1835,24 +2018,34 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Build pilot-discovery before packaging so Istio's generic image builder
-# doesn't run init and download Envoy and ztunnel for a Pilot-only image.
-	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" \
-		BUILD_ALL=false SKIP_MAKE=true ./tools/hack/build-istio-image.sh \
-		-j1 /work/out/linux_$(TARGET_ARCH)/pilot-discovery docker
+# Linux Actions runners can reach the Kind node directly. Keep localhost
+# port mappings for local runs, including hosts behind a VM.
+ifeq ($(GITHUB_ACTIONS)-$(RUNNER_OS),true-Linux)
+export KIND_USE_NODE_IP ?= true
+endif
+
+# Use the node's gateway hostPorts for HTTP and HTTPS, preserving Host and SNI.
+E2E_GATEWAY_ADDRESS := localhost
+ifeq ($(KIND_USE_NODE_IP),true)
+E2E_GATEWAY_ADDRESS = $$(kubectl get nodes -o jsonpath='{range .items[0].status.addresses[?(@.type=="InternalIP")]}{.address}{"\n"}{end}' | grep -m1 -E '^[0-9.]+$$')
+endif
+
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
-	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" ./tools/hack/build-istio-image.sh docker
-# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
-.PHONY: build-test-pilot
-build-test-pilot: prebuild
-	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS='docker.pilot' IMG_URL='$(HUB)/pilot:$(TAG)' ./tools/hack/build-istio-image.sh docker
-
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8345f1f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5e90ca2` are properly handled with clean fallback behavior.

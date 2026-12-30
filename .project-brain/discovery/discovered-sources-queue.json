@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T20:15:28.560Z",
+  "updated_at": "2026-12-30T21:04:36.166Z",
   "stats": {
-    "total_discovered": 24799,
-    "approved_pending_harvest": 23599,
+    "total_discovered": 24807,
+    "approved_pending_harvest": 23606,
     "harvested_count": 0,
-    "rejected_count": 1200,
+    "rejected_count": 1201,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23562,
+      "COMMUNITY_AND_EXPERT": 23570,
       "OFFICIAL_DOCUMENTATION": 714,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -537213,6 +537213,175 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-E779BFE8BDFA": {
+      "id": "SRC-E779BFE8BDFA",
+      "url": "https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource",
+      "title": "https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:30.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-B28F81561BB8": {
+      "id": "SRC-B28F81561BB8",
+      "url": "https://github.com/mfontanini/presenterm/blob/v0.16.1/src/terminal/capabilities.rs",
+      "title": "https://github.com/mfontanini/presenterm/blob/v0.16.1/src/terminal/capabilities.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:30.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-0FEC3B32BB76": {
+      "id": "SRC-0FEC3B32BB76",
+      "url": "https://github.com/mfontanini/presenterm/tree/v0.16.1/src/terminal/image/protocols",
+      "title": "https://github.com/mfontanini/presenterm/tree/v0.16.1/src/terminal/image/protocols",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:30.888Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-B856D624E0D3": {
+      "id": "SRC-B856D624E0D3",
+      "url": "https://github.com/lexburner/higress/actions/runs/52494606728/job/162401036875",
+      "title": "https://github.com/lexburner/higress/actions/runs/52494606728/job/162401036875",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:35.108Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
+      }
+    },
+    "SRC-BF86165603B5": {
+      "id": "SRC-BF86165603B5",
+      "url": "https://github.com/lexburner/higress/blob/fb9187859f28ea0b0f2637f8fa38fd74bd4bccc1/.github/workflows/verify-kind-ports.yml",
+      "title": "https://github.com/lexburner/higress/blob/fb9187859f28ea0b0f2637f8fa38fd74bd4bccc1/.github/workflows/verify-kind-ports.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:35.401Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
+      }
+    },
+    "SRC-AEB18BA30319": {
+      "id": "SRC-AEB18BA30319",
+      "url": "https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900",
+      "title": "https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:35.645Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
+      }
+    },
+    "SRC-1C26A0BFF6D8": {
+      "id": "SRC-1C26A0BFF6D8",
+      "url": "https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188",
+      "title": "https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T21:04:35.911Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
+      }
+    },
+    "SRC-72C4AFDA2C85": {
+      "id": "SRC-72C4AFDA2C85",
+      "url": "https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh",
+      "title": "https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T21:04:36.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
       }
     }
   }

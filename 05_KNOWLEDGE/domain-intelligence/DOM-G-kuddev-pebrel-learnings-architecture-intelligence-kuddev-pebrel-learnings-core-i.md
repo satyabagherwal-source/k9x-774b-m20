@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T21:01:22.709Z",
+  "timestamp": "2026-12-30T21:04:31.304Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T21:01:22.709Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T21:04:31.304Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `29104fd8`  
+> **Source Version**: `0de35671`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T21:00:59.340Z  
+> **Timestamp**: 2026-12-30T21:04:08.597Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:00:59.178Z  
+> **Harvest Timestamp**: 2026-12-30T21:04:08.592Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4178 stars
+- **Stars / Engagement**: 4217 stars
 
 ---
 
@@ -1278,8 +1278,8 @@ public enum InputValidation {
 - **Issue #1353** (2026-12-26): **[Bug] tab键无法补全 用的行内补齐 其他补齐方式一卡一卡的 不好用**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows10  ### Pebrel version / 版本号  2.7.0  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  bash  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  No, it never worked / 一直如此  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  root@iZj6caifjouj5t6suphn7lZ:~/123# cp /root/admin/ 然后我想通过tab键来将admin目录下其他文件复制到123 但是tab键我按下 无法查看admin目录下的内容 我按下tab键不应该是出现这样的内容吗 <img width="670" height="237" alt="image" src="https://github.com/user-attachments/assets/01ede619-3fe5-404c-b424-8ccdb840c038" />  ### Expected behavior / 期望结果  希望显示这样的效果 <img width="670" height="237" alt="image" src="https://github.com/user-attachments/assets/01ede619-3fe5-404c-b424-8ccdb840c038" />  ### Actual behavior / 实际结果  root@iZj6caifjouj5t6suphn7lZ:~/123# cp /root/admin/  按下tab键显示不出来  ### Logs / screenshots / 日志或截图  root@iZj6caifjouj5t6suphn7lZ:~/123# cp /root/admin/  按下tab键显示不出来  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, token
 
-- **Issue #1337** (2026-12-23): **[Bug] 更新2.7.0后无法通过快捷方式启动**
-  *Symptoms*: ### Operating system / 操作系统  Windows (WSL)  ### OS version and display / 系统版本与显示  windows11 24H2  ### Pebrel version / 版本号  2.7.0  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Startup crash / hang / cannot exit — 启动崩溃、卡死、无法退出  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1.安装最新版pebrel 2.通过开始菜单搜索pebrel并启动 3.报错  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/46678162-d303-4a38-896f-bb1a884aab1e" />  ### Expected behavior / 期望结果  希望通过开始菜单快捷方式也能成功启动 目前直接点击C:\Users\wu251460\AppData\Local\Programs\Pebrel\pebrel.exe可以正常启动  ### Actual behavior / 实际结果  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/4f56f538-742c-4464-9895-4445aadf6a63" />  ### Logs / screenshots / 日志或截图  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/febcd781-057e-40f2-b7e3-ab361cee54d9" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 -
+- **Issue #1342** (2026-12-29): **[Bug] CPU占用异常**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11专业版 26200.8037  ### Pebrel version / 版本号  2.7.0  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Other / 其他, A long-running command (build, ping, adb…) — 长时间运行的命令  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Performance / lag — 性能、卡顿  ### Did it work in a previous version? / 旧版本是否正常？  No, it never worked / 一直如此  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤 1 打开终端  2 跑 yarn serve 3 等到yarn serve 跑完之后去任务管理器发现 CPU 一直占有很高  ### Expected behavior / 期望结果  不会一直占用 CPU  ### Actual behavior / 实际结果  一直占用 CPU  ### Logs / screenshots / 日志或截图  无  ### Non-default settings / 改过的设置  未修改  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1296,1096 +1296,1159 @@ public enum InputValidation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da579af2` (2026-12-28)
-**Commit Message**: fix(pty): preserve normal Linux hangup during preview drain and check slave size
+### Incident Patch 1: `f6cbf337` (2026-12-29)
+**Commit Message**: Integrate verified PR #1422 for desktop regression testing
 
-**File**: `pebrel_terminal/src/event_loop.rs` (modified, +9/-0)
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md` (added, +54/-0)
 ```diff
-@@ -868,6 +868,15 @@ where
-                             },
-                             Ok(_) if child_ready => continue,
-                             Ok(_) => break None,
-+                            // The slave can close between a PTY commit and
-+                            // its queued preview. Wait for the normal exit
-+                            // event, just like the ordinary readable path.
-+                            #[cfg(target_os = "linux")]
-+                            Err(err) if err.raw_os_error() == Some(libc::EIO) => {
-+                                state.pending_resize = None;
-+                                resume_mouse = false;
-+                                break None;
-+                            },
-                             Err(err) => {
-                                 error!("PTY read before resize failed: {err}");
-                                 failure = Some(format!("PTY read before resize failed: {err}"));
+@@ -0,0 +1,54 @@
++# Windows 终端触摸与左键事件的归属
++
++## Status
++
++Implemented for #829.
++
++## Context
++
++Windows 把主触点提升为左键事件。终端原先按下就聚焦并启动选区、原生 Shell 编辑或
++TUI 按钮上报。等到移动才判断滚动时，应用已经收到了按键，窗口也可能已经唤起输入法。
++
++## Evidence
++
++锁定的 GPUI 修订 8088bac9 在 gpui_windows/src/events.rs 的
++`handle_mouse_down_msg` 中同步调用输入回调。GPUI 的 `track_focus` 还在冒泡阶段处理默认焦点。
++Windows [GetCurrentInputMessageSource](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource)
++查询当前消息，延迟任务无法恢复按下时的设备身份。
++
++## Decision
++
++[触摸适配器](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch.rs)
++通过[平台适配器](../../../../../../pebrel_app/src/platform/pointer.rs)在左键按下时读取来源。来源缺失或报告为鼠标时再检查提升消息签名及触摸位，排除笔。
++终端正文暂缓焦点和按下动作，保留浮层与滚动条命中优先级。每个视图拥有一个触点和长按任务。
++轻点在原坐标成对提交按下和松开。静止 500 毫秒进入本地选词，随后沿用拖选。
++垂直移动达到 8 个逻辑像素后，按原落点和逐次位移走终端滚动分发，独立累计不足一行的像素。
++跨界松开、失去按键、窗口停用、视图隐藏、布局变化和会话退出都会撤销待处理动作。
++
++## Rejected alternatives
++
++把所有左键拖动解释为滚动会破坏鼠标选区和 TUI 拖拽。先发送左键再补释放仍可能触发点击。
++直接移动历史网格会绕过 TUI 鼠标协议和备用屏滚动。
++
++## Consequences
++
++无需改动 GPUI 或建立全局钩子。只传普通鼠标消息的远程客户端丢失设备身份，
++须由用户在命令面板为当前窗格单独开启拖动滚动。该选项在三端共用同一入口，
++不跨窗格、不持久化，不改动带修饰键的鼠标操作。切换时取消未完成的手势。
++它不会改变原生触屏来源的识别或修改移动端协议。
++
++## Validation
++
++[状态测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch/gesture.rs)
++覆盖阈值和方向反转，设备签名单独在平台层测试。
++[GPUI 测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/pointer/tests/touchscreen.rs)
++只注入设备身份，检查真实控件分发、焦点、选区和 PTY 字节。原生验收需在 Windows 触摸屏上
++确认滑动时软键盘保持关闭，并用笔、鼠标和触控板分别核对原有交互。
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++GPUI 直接提供带设备身份、触点编号和取消事件的原生触摸流时，改用该事件流。
 ```
 
-**File**: `pebrel_terminal/src/event_loop/sync_tests.rs` (modified, +32/-1)
+**File**: `pebrel_app/i18n/en-US.json` (modified, +7/-0)
 ```diff
-@@ -44,7 +44,12 @@ impl tty::EventedPty for Pty {
+@@ -112,6 +112,13 @@
+     "save": "Save",
+     "models_fetched": "Fetched {count} models. Save to apply."
+   },
++  "touch_scroll": {
++    "group": "Remote desktop",
++    "enable": "Enable drag to scroll in this pane",
++    "disable": "Disable drag to scroll in this pane",
++    "enabled": "Drag to scroll in this pane. Hold to select text.",
++    "disabled": "Mouse dragging selects text again in this pane."
++  },
+   "terminal_reading": {
+     "options": "Search options",
+     "open": "Find in terminal",
+```
+
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +7/-0)
+```diff
+@@ -112,6 +112,13 @@
+     "save": "保存修改",
+     "models_fetched": "已拉取 {count} 个模型，保存后生效。"
+   },
++  "touch_scroll": {
++    "group": "远程桌面",
++    "enable": "在当前窗格开启拖动滚动",
++    "disable": "在当前窗格关闭拖动滚动",
++    "enabled": "当前窗格已开启拖动滚动，长按可选字。",
++    "disabled": "当前窗格已恢复鼠标拖选。"
++  },
+   "terminal_reading": {
+     "options": "查找选项",
+     "shortcut": "在终端中查找（Ctrl+Shift+H / ⌘F）",
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/element.rs` (modified, +2/-1)
+```diff
+@@ -62,7 +62,8 @@ impl TerminalElement {
+             if phase == DispatchPhase::Capture
+                 && view
+                     .update(cx, |view, cx| {
+-                        view.move_application_mouse(event)
++                        view.move_touch(event, cx)
++                            || view.move_application_mouse(event)
+                             || view.move_completion_popup_scrollbar(event, cx)
+                     })
+                     .unwrap_or(false)
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +5/-7)
+```diff
+@@ -38,6 +38,7 @@ mod startup_command;
+ #[cfg(all(test, feature = "gpui-test-support"))]
+ pub(super) mod startup_tests;
+ mod tab_identity;
++mod touch;
+ mod typography;
+ mod wheel_zoom;
+ 
+@@ -76,13 +77,6 @@ use crate::gpui_shell::prelude::{ActiveTheme as _, Colorize as _};
+ use crate::{config::UiConfig, font_install::REQUIRED_FONT_FAMILY};
+ use typography::mono_font;
+ 
+-/// Overlay 滚动条的拇指宽度、最小高度与命中放宽量（逻辑 px；旧壳
+-/// `scrollbar_geometry` 的 4/24/8 设备 px 在同一 DPI 语义下等值）。4px 的细条
+-/// 不好抓，所以命中带比可见拇指左右各宽 `SLOP`。
+-const SCROLLBAR_W: f32 = 4.0;
+-const SCROLLBAR_MIN_THUMB: f32 = 24.0;
+-const SCROLLBAR_SLOP: f32 = 8.0;
+-
+ /// 拖选越过网格上/下边界后的自动回滚：tick 间隔与「每远离 20px 加一行」的
+ /// 速度分档取自旧壳 `SELECTION_SCROLLING_INTERVAL` / `SELECTION_SCROLLING_STEP`
+ /// （旧壳按设备像素存常量再乘 DPI；GPUI 的 `Pixels` 本就是逻辑像素，这里直接
+@@ -495,6 +489,9 @@ pub struct TerminalView {
+     /// 鼠标模式下最后上报的单元格：move 事件按"进入新单元格"去重。
+     last_report_point: Option<TermPoint>,
+     application_mouse: Option<application_mouse::Gesture>,
++    touch: Option<touch::Contact>,
++    /// Explicit per-pane fallback for remote clients which send only mouse events.
++    drag_to_scroll: bool,
+     /// GPUI 没有旧壳 scheduler 的 `BlinkCursor` 事件，视图自己只维护可见相位；
+     /// 光标是否允许闪烁仍由共享 `Term::cursor_style()` 裁定。
+     cursor_visible: bool,
+@@ -1988,6 +1985,7 @@ impl TerminalView {
+         .detach();
+         let focus = reader.read(cx).focus_handle.clone();
+         window.focus(&focus, cx);
++        self.cancel_touch();
+         self.answer_reader = Some(reader);
+         cx.notify();
      }
- }
- impl OnResize for Pty {
--    fn on_resize(&mut self, _: WindowSize) {}
-+    fn on_resize(&mut self, size: WindowSize) {
-+        use rustix_openpty::rustix::termios::{Winsize, tcsetwinsize};
-+        let win =
-+            Winsize { ws_row: size.num_lines, ws_col: size.num_cols, ws_xpixel: 0, ws_ypixel: 0 };
-+        tcsetwinsize(&self.0, win).unwrap();
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/application_mouse.rs` (modified, +1/-0)
+```diff
+@@ -162,6 +162,7 @@ impl TerminalView {
+     }
+ 
+     pub(super) fn cancel_pointer_gesture(&mut self) {
++        self.touch = None;
+         self.finish_application_mouse(None);
+         self.selecting = false;
+         self.stop_selection_scroll();
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/layout.rs` (modified, +2/-0)
+```diff
+@@ -24,6 +24,7 @@ impl TerminalView {
+         if self.origin != origin || self.cell_width != cell_width || self.line_height != line_height
+         {
+             self.shell_pointer.invalidate();
++            self.cancel_touch();
+             self.finish_application_mouse(None);
+         }
+         self.origin = origin;
+@@ -38,6 +39,7 @@ impl TerminalView {
+             self.viewports.observe(content.width.as_f32(), content.height.as_f32(), &metrics);
+         if change.is_some() {
+             self.shell_pointer.invalidate();
++            self.cancel_touch();
+             // Release using the last valid cell before a resize changes its meaning.
+             self.finish_application_mouse(None);
+         }
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +67/-2)
+```diff
+@@ -5,6 +5,13 @@ use gpui_component::WindowExt as _;
+ #[cfg(all(test, feature = "gpui-test-support"))]
+ mod tests;
+ 
++/// Overlay 滚动条的拇指宽度、最小高度与命中放宽量（逻辑 px；旧壳
++/// `scrollbar_geometry` 的 4/24/8 设备 px 在同一 DPI 语义下等值）。4px 的细条
++/// 不好抓，所以命中带比可见拇指左右各宽 `SLOP`。
++const SCROLLBAR_W: f32 = 4.0;
++const SCROLLBAR_MIN_THUMB: f32 = 24.0;
++const SCROLLBAR_SLOP: f32 = 8.0;
++
+ impl TerminalView {
+     pub(in crate::gpui_shell::terminal) fn native_result_width(&self) -> Pixels {
+         // 结果层不能遮住主滚动条及其真实命中余量。
+@@ -511,10 +518,30 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        let touch = self.touch_press(event, cx);
+         self.shell_pointer.invalidate();
+         self.cancel_pointer_gesture();
++        if touch && self.session.is_some() && !self.completion_popup_contains(event.position) {
++            self.update_scrollbar_hover(event.position, cx);
++            let grabs_bar = self.scrollbar_hovered && {
++                let (offset, history) = self.scroll_state();
++                self.scrollbar_grab(event.position, offset, history).is_some()
++            };
++            if !grabs_bar {
++                self.defer_touch(event, window, cx);
++                return;
++            }
++        }
++        self.commit_left_down(event, window, cx);
 +    }
- }
- fn image() -> &'static str {
-     "\x1b]1337;File=inline=1;width=1;height=1:iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==\x07"
-@@ -254,6 +259,30 @@ fn grid_previews_preserve_alternate_screen_cells_and_scroll_region() {
-     assert_eq!(controller.terminal.lock().grid()[Line(7)][Column(18)].c, 'S');
++
++    pub(super) fn commit_left_down(
++        &mut self,
++        event: &MouseDownEvent,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++    ) {
+         window.focus(&self.focus_handle, cx);
+-        self.pending_link_open = false;
+         cx.emit(TerminalViewEvent::FocusRequested);
+         if self.session.is_none() {
+             return;
+@@ -577,6 +604,15 @@ impl TerminalView {
+             return;
+         }
+         self.begin_shell_pointer(event);
++        self.begin_selection(event, window, cx);
++    }
++
++    pub(super) fn begin_selection(
++        &mut self,
++        event: &MouseDownEvent,
++        window: &Window,
++        cx: &mut Context<Self>,
++    ) {
+         let (point, side) = self.grid_point(event.position);
+         let ty = match event.click_count {
+             1 => SelectionType::Simple,
+@@ -718,6 +754,19 @@ impl TerminalView {
+         event: &MouseUpEvent,
+         window: &mut Window,
+         cx: &mut Context<Self>,
++    ) {
++        if self.touch.is_some() {
++            self.finish_touch(event, window, cx);
++            return;
++        }
++        self.finish_left_up(event, window, cx);
++    }
++
++    pub(super) fn finish_left_up(
++        &mut self,
++        event: &MouseUpEvent,
++        window: &mut Window,
++        cx: &mut Context<Self>,
+     ) {
+         if self.finish_application_mouse(Some(event)) {
+             cx.stop_propagation();
+@@ -765,6 +814,10 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        if self.cancel_touch() {
++            cx.stop_propagation();
++            return;
++        }
+         self.shell_pointer.invalidate();
+         if self.finish_application_mouse(Some(event)) {
+             cx.stop_propagation();
+@@ -904,6 +957,7 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        self.cancel_touch();
+         window.focus(&self.focus_handle, cx);
+         cx.emit(TerminalViewEvent::FocusRequested);
+         if suggest::popup_dismiss(&mut self.suggest) {
+@@ -956,6 +1010,7 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        self.cancel_touch();
+         window.focus(&self.focus_handle, cx);
+         cx.emit(TerminalViewEvent::FocusRequested);
+         if suggest::popup_dismiss(&mut self.suggest) {
+@@ -1040,6 +1095,16 @@ impl TerminalView {
+         }
+         let speed = cx.try_global::<Settings>().map_or(1.0, |settings| settings.scroll_speed);
+         let lines = wheel_scroll_lines(&mut self.scroll_px, event.delta, self.line_height, speed);
++        self.scroll_terminal(event, lines, application_only, cx);
++    }
++
++    pub(super) fn scroll_terminal(
++        &mut self,
++        event: &ScrollWheelEvent,
++        lines: i32,
++        application_only: bool,
++        cx: &mut Context<Self>,
++    ) {
+         if lines == 0 {
+             return;
+         }
+@@ -1151,7 +1216,7 @@ fn pi_wheel_paging_key(
+ 
+ /// Preserve fractional deltas across events. Wheel speed must not rescale
+ /// pixel-precise trackpad input, font zoom, or completion-list scrolling.
+-fn wheel_scroll_lines(
++pub(super) fn wheel_scroll_lines(
+     remainder: &mut f32,
+     delta: gpui::ScrollDelta,
+     line_height: Pixels,
+```
+
+---
+
+### Incident Patch 2: `18fc0a63` (2026-12-29)
+**Commit Message**: Integrate verified PR #1421 for desktop regression testing
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -6544,6 +6544,7 @@ dependencies = [
+  "home",
+  "libc",
+  "log",
++ "miniz_oxide",
+  "miow",
+  "parking_lot",
+  "piper",
+```
+
+**File**: `architecture/notes/pebrel_terminal/kitty_graphics/2026-12-29-direct-zlib.md` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++# Bound zlib decoding at the graphics APC direct transfer boundary
++
++## Status
++
++Implemented for review.
++
++## Context
++
++Clients can send one zlib stream across several direct graphics commands.
++The first command selects compression with `o=z`. The signed placement layer
++`z` has a separate meaning.
++
++## Evidence
++
++The [wire regression](../../../../pebrel_terminal/src/event_loop/kitty_tests.rs)
++uses a four-byte RGBA sample whose zlib representation occupies twelve bytes.
++Applying the uncompressed wire limit rejects this valid sample. Charging just
++the compressed length would allow expansion beyond the declared geometry.
++
++## Decision
++
++[KittyGraphics](../../../../pebrel_terminal/src/kitty_graphics.rs) assembles
++base64 under the existing transfer cap. For raw input, allow zlib framing
++and block overhead relative to the declared byte count. Bound both compressed
++input and output to 48 MiB. Require exactly the declared raw byte count or
++apply the existing PNG header and bitmap admission checks to the inflated
++container. Validate before replacing an image or answering a data query.
++
++Use the locked Rust dependency `miniz_oxide` directly in the terminal crate.
++Its core inflater reports consumed bytes, output exhaustion and checksum
++errors. Require a single complete stream that consumes the entire input.
++
++## Rejected alternatives
++
++- The bounded vector helper discards the consumed byte count, so it accepts
++  a valid stream followed by unrelated bytes.
++- Inflating in the renderer would defer validation until after the terminal
++  acknowledged a query or replaced an existing image.
++
++## Consequences
++
++Compressed transfers incur one synchronous inflate after base64 decoding.
++Output grows within its limit and the retained image owns only the inflated
++body. Plain transfers bypass inflation. PNG pixel decoding stays with the
++existing worker. No file or shared-memory transport is enabled.
++
++## Validation
++
++The graphics APC tests exercise split uploads, exact pixels, feature and
++data replies, corrupt or excessive streams, and preservation of earlier images.
++
++## Supersedes
++
++Only the unsupported compression statement in
++[image numbers and current-cell selection](2026-11-17-image-number-and-cell-selection.md).
++
++## Revisit when
++
++A client requires different compression bounds, or measured replay latency
++warrants moving inflation while preserving ordered replies and image ownership.
+```
+
+**File**: `architecture/notes/pebrel_terminal/osc_cwd/2026-12-29-reader-image-negotiation.md` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++# Carry reader image negotiation through to a single grid placement
++
++## Status
++
++Implemented for review. Windows 11 end-to-end validation is pending.
++
++## Context
++
++A slide renderer may probe local-file graphics and direct graphics before
++finishing capability discovery with primary device attributes (DA1). A reader
++can also select the multipart OSC 1337 transport, which spans multiple control
++strings, unlike the ordinary inline File record.
++
++## Evidence
++
++The [reader queries](https://github.com/mfontanini/presenterm/blob/v0.16.1/src/terminal/capabilities.rs)
++end at DA1. The bundled Windows console handshake previously pre-wrote a
++VT100-style response while the terminal reported SIXEL support. This difference
++alone does not establish what a particular ConPTY version passes to its child.
++The [multipart writer](https://github.com/mfontanini/presenterm/tree/v0.16.1/src/terminal/image/protocols)
++uses 32 KiB parts, larger than the terminal's ordinary metadata allowance.
++
++## Decision
++
++Prime only the bundled host, as before, using the same DA1 bytes as the live
++terminal. Continue suppressing exactly one primed reply. Keep file and shared
++memory transports disabled, including on local sessions.
++
++Keep a single in-flight multipart record per sniffer. Only accept contiguous
++inline parts and publish at FileEnd, using the same dimensions, image event,
++quota and synchronized replay path as File. Bound the per-part buffer to 1 MiB
++and the assembled payload to the existing 12 MiB image budget. Never allocate
++from the declared size or interpret names as file paths. A cancellation,
++replacement, unrelated output, invalid part or dropped stream abandons state.
++
++## Rejected alternatives
++
++- Impersonating a different emulator would affect unrelated feature checks.
++- Advertising local file reads would let untrusted output request host files.
++- Decoding every part separately would break arbitrary base64 boundaries and
++  could position an image before the terminal received the final record.
++
++## Consequences
++
++The stream can hold one bounded incomplete image until interrupted or dropped.
++The normal text fast path does not allocate. No UI or mobile protocol changed.
++
++## Validation
++
++[Reader integration tests](../../../../pebrel_terminal/tests/inline_image/readers.rs)
++exercise split probes, direct display, chunk boundaries, both OSC terminators,
++synchronized replay and malformed transfers. Also verify actual slides on
++Windows with both console hosts, comparing automatic selection to explicitly
++selected direct APC and SIXEL. Wire tests do not establish device results.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++The bundled host changes its startup negotiation, or a supported writer needs
++non-contiguous parts with an unambiguous transfer identifier.
+```
+
+**File**: `pebrel_terminal/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ bitflags = "2.4.1"
+ home = "0.5.5"
+ libc = "0.2"
+ log = "0.4"
++miniz_oxide = "0.8.9"
+ parking_lot = "0.12.0"
+ polling = "3.8.0"
+ regex-automata = "0.4.3"
+```
+
+**File**: `pebrel_terminal/src/event_loop/kitty_tests.rs` (modified, +55/-0)
+```diff
+@@ -88,6 +88,61 @@ fn kitty_query_validates_data_quiet_flags_and_preserves_existing_image() {
+     assert_eq!(resource(&terminal, 0, 0), original);
  }
  
-+#[cfg(target_os = "linux")]
 +#[test]
-+fn queued_preview_on_slave_hangup_does_not_report_a_resize_failure() {
-+    let (mut controller, _, listener, child) = setup();
-+    let (attempt, reads) = mpsc::channel();
-+    controller.pty.2 = Some(attempt);
-+    let sender = controller.channel();
-+    drop(child);
-+    sender
-+        .send(Msg::ResizeGrid(WindowSize {
-+            num_cols: 10,
-+            num_lines: 4,
-+            cell_width: 8,
-+            cell_height: 16,
-+        }))
-+        .unwrap();
-+    let worker = controller.spawn();
-+    reads.recv_timeout(Duration::from_secs(2)).unwrap();
-+    let _ = sender.send(Msg::Shutdown);
-+    let (_, state) = worker.join().unwrap();
-+    assert!(state.pending_resize.is_none());
-+    assert!(!listener.0.lock().unwrap().iter().any(|e| matches!(e, Event::PtyFailure(_))));
++fn kitty_zlib_chunks_publish_once_and_queries_validate_without_replacing() {
++    let listener = Gfx::default();
++    let mut terminal = Term::new(Config::default(), &TermSize::new(20, 8), listener.clone());
++    let mut stream = StreamProcessor::default();
++    // Python zlib.compress(bytes([1, 2, 3, 4])), split inside a base64 quartet.
++    for byte in kitty_command("a=T,t=d,o=z,z=-1,i=7,p=3,s=1,v=1,C=1,m=1", "eJxjZ") {
++        stream.feed(&mut terminal, &listener, &[byte]);
++    }
++    assert!(listener.0.lock().unwrap().is_empty());
++    stream.feed(&mut terminal, &listener, &kitty_command("m=0", "GJmAQAAGAAL"));
++    let original = resource(&terminal, 0, 0);
++    assert_eq!(listener.replies(), ["\x1b_Gi=7,p=3;OK\x1b\\"]);
++    {
++        let mut events = listener.0.lock().unwrap();
++        let mut images = events.iter().filter_map(|event| match event {
++            Event::KittyImage { data, channels, .. } => Some((data.upgrade().unwrap(), *channels)),
++            _ => None,
++        });
++        let (data, channels) = images.next().unwrap();
++        assert_eq!((data.as_slice(), channels), (&[1, 2, 3, 4][..], 4));
++        assert!(images.next().is_none());
++        events.clear();
++    }
++    for (control, data) in [
++        ("a=q,i=7,f=24,s=1,v=1,o=z", "eJxjZGIGAAANAAc="),
++        ("a=q,i=7,f=24,s=1,v=1,o=z,q=1", "eJxjZGIGAAANAAcA"),
++        ("a=q,i=7,f=24,s=1,v=1,o=z,q=2", "AAAA"),
++        ("a=q,i=7,f=24,s=1,v=1,o=z,m=1", "eJxjZGIG"),
++        ("m=0", "AAANAAc="),
++        ("a=q,i=8,e=T,o=z,f=100", ""),
++        ("a=q,i=9,e=t,o=z", ""),
++        ("a=q,i=10,e=p,o=z", ""),
++        ("a=q,i=11,e=t,o=x", ""),
++        ("a=q,i=12,o=z,t=f,s=1,v=1", "eJxjZGJmAQAAGAAL"),
++    ] {
++        stream.feed(&mut terminal, &listener, &kitty_command(control, data));
++    }
++    assert_eq!(
++        listener.replies(),
++        [
++            "\x1b_Gi=7;OK\x1b\\",
++            "\x1b_Gi=7;EINVAL\x1b\\",
++            "\x1b_Gi=7;OK\x1b\\",
++            "\x1b_Gi=8,e=T,f=100,o=z;OK\x1b\\",
++            "\x1b_Gi=9,e=t,o=z;OK\x1b\\",
++            "\x1b_Gi=10,e=p;OK\x1b\\",
++            "\x1b_Gi=11,e=t;OK\x1b\\",
++            "\x1b_Gi=12;ENOTSUP\x1b\\",
++        ]
++    );
++    assert_eq!(resource(&terminal, 0, 0), original);
++    assert!(listener.0.lock().unwrap().iter().all(|event| matches!(event, Event::PtyWrite(_))));
 +}
 +
  #[test]
- fn queued_preview_does_not_replace_a_full_resize_or_change_alternate_coordinates() {
-     let (controller, state, listener, mut child) = setup();
-@@ -272,11 +301,13 @@ fn queued_preview_does_not_replace_a_full_resize_or_change_alternate_coordinates
-         std::thread::sleep(Duration::from_millis(2));
-     }
-     let preview_columns = terminal.lock().columns();
-+    let child_size = rustix_openpty::rustix::termios::tcgetwinsize(&child).unwrap();
-     child.write_all(b"\x1b[?1049h\x1b[6;15HS\x1b[5n").unwrap();
-     wait_for_frame(&sender, &listener, true);
-     sender.send(Msg::Shutdown).unwrap();
-     let (_, state) = worker.join().unwrap();
-     assert_eq!(preview_columns, 10);
-+    assert_eq!((child_size.ws_col, child_size.ws_row), (16, 6));
-     assert_eq!(state.stream.window_size.unwrap().num_cols, 16);
-     let term = terminal.lock();
-     assert_eq!((term.columns(), term.screen_lines()), (16, 6));
+ fn kitty_chunked_ack_keeps_header_identity_and_placement_until_final_chunk() {
+     let listener = Gfx::default();
 ```
 
----
-
-### Incident Patch 2: `339256b1` (2026-12-28)
-**Commit Message**: Merge pull request #1413 from Kuddev/fix/mobile-lan-recovery-core-20261228
-
-fix(mobile): recover cached automatic LAN ports without changing fixed preferences
-
-**File**: `architecture/notes/pebrel_app/mobile_connection/2026-12-26-cached-lan-port.md` (added, +69/-0)
+**File**: `pebrel_terminal/src/kitty_graphics.rs` (modified, +205/-59)
 ```diff
-@@ -0,0 +1,69 @@
-+# Recover a cached automatic LAN port
-+
-+## Status
-+
-+Proposed.
-+
-+## Context
-+
-+The phone remembers the desktop endpoint. Reusing its last port helps reconnects,
-+but the OS can reserve that port or another process can take it. This can also
-+happen between stopping a listener for a settings change and rolling it back.
-+
-+## Evidence
-+
-+The [LAN endpoint](../../../../mobile/link/src/endpoint/lan.rs) learns the
-+assigned port from the bound socket. The [connection manager](../../../../pebrel_app/src/mobile_connection.rs)
-+previously restored a displaced listener using a temporary configuration and
-+discarded the updated credentials. A replacement port could therefore differ
-+from both the manager's cached port and the saved endpoint. The endpoint also
-+started discovery and accepted connections before the configuration write.
-+
-+## Decision
-+
-+Only a current port preference of zero permits fallback. Try the cached port
-+first, retaining the release grace period for a busy socket. On `AddrInUse`
-+or `PermissionDenied` for a nonzero automatic candidate, bind port zero once
-+on the same address. Keep fixed ports and unavailable addresses explicit.
-+Classify permission denial during LAN startup as a port failure.
-+
-+Prepare the socket and invitation together. Hold the socket through the write
-+so another process cannot claim its port. Defer discovery and the accept loop
-+until the manager publishes the saved configuration and handle under one lock.
-+Rollback prepares only displaced routes. Save the restored configuration if the
-+forward write succeeded or the restored LAN credentials changed.
-+
-+## Rejected alternatives
-+
-+Always choosing a new port makes saved endpoints needlessly unstable. Falling
-+back for fixed ports breaks firewall expectations. Mapping permission errors
-+globally would misclassify authentication failures. Saving the old configuration
-+before rebinding cannot account for a newly assigned port.
-+
-+## Consequences
-+
-+The [credentials](../../../../mobile/link/src/preview/lan.rs) retain the actual
-+port and existing identity. The automatic preference stays zero. A phone using
-+an old port may need to rediscover the endpoint.
-+
-+If saving a replacement fails, drop the prepared listener. After cancellation
-+of a completed write, try to restore the original configuration if the changed
-+endpoint could not be saved. If compensation fails, keep the last successful
-+write in memory and stop incompatible routes. Recovery can retry a missing LAN
-+listener using the saved preferences.
-+
-+## Validation
-+
-+The [endpoint tests](../../../../mobile/link/src/endpoint/tests.rs) exercise
-+occupied fixed and automatic ports, invitation addresses, identity preservation
-+and restart reuse. The [recovery tests](../../../../pebrel_app/src/mobile_connection/recovery.rs)
-+check the active and saved endpoints after displacement, failed writes,
-+cancellation and selected-interface recovery.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+The desktop changes how it advertises or persists LAN endpoints.
-```
-
-**File**: `mobile/link/src/endpoint/lan.rs` (modified, +180/-120)
-```diff
-@@ -27,6 +27,12 @@ use tokio_tungstenite::{
-     },
- };
- 
-+fn can_retry_automatic_port(credentials: &LanCredentials, kind: io::ErrorKind) -> bool {
-+    credentials.automatic_port
-+        && credentials.port != 0
-+        && matches!(kind, io::ErrorKind::AddrInUse | io::ErrorKind::PermissionDenied)
-+}
-+
- pub async fn start_lan(
-     credentials: &mut LanCredentials,
-     host: Arc<Mutex<HostState>>,
-@@ -35,130 +41,184 @@ pub async fn start_lan(
-     allow_input: bool,
-     factory: AuthorizedFactory,
- ) -> io::Result<Handle> {
--    let acceptor = credentials.acceptor()?;
--    let address = SocketAddr::new(credentials.address, credentials.port);
--    let mut attempts = 0;
--    let listener = loop {
--        match TcpListener::bind(address).await {
--            Ok(listener) => break listener,
--            Err(error) if error.kind() == io::ErrorKind::AddrInUse && attempts < 20 => {
--                attempts += 1;
--                time::sleep(Duration::from_millis(25)).await;
--            },
--            Err(error) => return Err(error),
--        }
--    };
--    credentials.port = listener.local_addr()?.port();
--    let access = credentials.access()?;
--    let pin = access.tls_pin.clone();
--    let path = format!("/v2/link?device={}&role=mobile", access.room);
--    let hash = Secret::decode(&access.mobile_token).map_err(io::Error::other)?.hash();
--    let mut handle = Handle::new(access, host.clone(), name, Route::Lan, allow_input)?;
--    let host_id = host.lock().map_err(|_| super::invalid())?.id();
--    handle.discovery = super::discovery::Advertisement::register(
--        credentials.address,
--        credentials.port,
--        &host_id,
--        name,
--        &pin,
--    );
--    let pairing_code = handle.pairing_code.clone();
--    let (shutdown, status, invitation) =
--        (handle.shutdown.clone(), handle.status.clone(), handle.invitation.clone());
--    tokio::spawn(async move {
--        let admission = Arc::new(Semaphore::new(8));
--        let online = Arc::new(AtomicUsize::new(0));
--        let mut connections = tokio::task::JoinSet::new();
--        loop {
--            tokio::select! {
--                _ = shutdown.cancelled() => break,
--                _ = connections.join_next(), if !connections.is_empty() => {},
--                accepted = listener.accept() => {
--                    let Ok((stream, peer)) = accepted else { transport::status(&status, Status::Failed); break };
--                    if stream.set_nodelay(true).is_err() { continue; }
--                    let Ok(permit) = admission.clone().try_acquire_owned() else { continue };
--                    let (acceptor, host, persist, factory, shutdown, status, invitation, path, hash, online, pairing_code) =
--                        (acceptor.clone(), host.clone(), persist.clone(), factory.clone(), shutdown.clone(), status.clone(), invitation.clone(), path.clone(), hash.clone(), online.clone(), pairing_code.clone());
--                    connections.spawn(async move {
--                        let _permit = permit;
--                        let connect = async {
--                            let stream = acceptor.accept(stream).await.map_err(io::Error::other)?;
--                            let mut manual = false;
--                            let callback = |request: &Request, response: Response| {
--                                if request.uri().path_and_query().map(|v| v.as_str()) == Some("/v2/pair") && !request.headers().contains_key("origin") {
--                                    manual = true;
--                                    return Ok(response);
--                                }
--                                let token = request.headers().get("authorization").and_then(|v| v.to_str().ok()).and_then(|v| v.strip_prefix("Bearer "));
--                                if request.uri().path_and_query().map(|v| v.as_str()) != Some(path.as_str())
--                                    || request.headers().contains_key("origin")
--                                    || !token.and_then(|v| Secret::decode(v).ok()).is_some_and(|s| s.matches_hash(&hash)) {
--                                    let mut denied = ErrorResponse::new(None);
--                                    *denied.status_mut() = StatusCode::UNAUTHORIZED;
--                                    return Err(denied);
--                                }
--                                Ok(response)
-+    let activate =
-+        Handle::prepare_lan(credentials, host, persist, name, allow_input, factory).await?;
-+    Ok(activate())
-+}
-+
-+impl Handle {
-+    /// Bind and prepare the invitation without advertising or accepting connections.
-+    /// Activate after saving the bound port, or drop the closure to release the socket.
-+    pub async fn prepare_lan(
-+        credentials: &mut LanCredentials,
-+        host: Arc<Mutex<HostState>>,
-+        persist: PersistHost,
-+        name: &str,
-+        allow_input: bool,
-+        factory: AuthorizedFactory,
-+    ) -> io::Result<impl FnOnce() -> Self + use<>>
-```
-
-**File**: `mobile/link/src/endpoint/tests.rs` (modified, +79/-0)
-```diff
-@@ -181,6 +181,85 @@ async fn wrong_server_pin_and_route_credential_are_rejected() {
-     f.close().await;
+@@ -21,7 +21,6 @@ const MAX_PIXELS: usize = 16 * 1024 * 1024;
+ /// Maximum decoded body of one direct graphics transfer. Consumers use the
+ /// same bound for PNG containers; the wire representation is base64 below.
+ pub const MAX_TRANSFER_BYTES: usize = 48 * 1024 * 1024;
+-const MAX_ENCODED_BYTES: usize = MAX_TRANSFER_BYTES.div_ceil(3) * 4;
+ const MAX_IMAGES: usize = 16;
+ const MAX_IMAGE_BYTES: usize = 128 * 1024 * 1024;
+ const ALT_KEY: u64 = 1 << 63;
+@@ -46,9 +45,39 @@ struct Bitmap {
+     delete_when_unplaced: bool,
  }
  
-+#[cfg(feature = "preview")]
-+#[tokio::test]
-+async fn lan_rejects_a_busy_fixed_port_without_switching_ports() {
-+    let occupied = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let address = occupied.local_addr().unwrap();
-+    let mut credentials = crate::preview::LanCredentials::generate(address.ip(), 0).unwrap();
-+    credentials.relocate(address.ip(), address.port()).unwrap();
-+    let result = start_lan(
-+        &mut credentials,
-+        Arc::new(Mutex::new(HostState::generate().unwrap())),
-+        Arc::new(|_| Ok(())),
-+        "PC",
-+        false,
-+        runtime(Arc::new(AtomicUsize::new(0)), false),
-+    )
-+    .await;
-+    assert!(
-+        matches!(result, Err(e) if matches!(e.kind(), io::ErrorKind::AddrInUse | io::ErrorKind::PermissionDenied))
-+    );
-+    assert_eq!(credentials.port, address.port());
++struct TransferLimits {
++    body: usize,
++    wire: usize,
 +}
 +
-+#[cfg(feature = "preview")]
-+#[tokio::test]
-+async fn lan_recovers_a_busy_automatic_port_without_changing_identity() {
-+    let occupied = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let address = occupied.local_addr().unwrap();
-+    let saved = crate::preview::LanCredentials::generate(address.ip(), address.port())
-+        .unwrap()
-+        .encode()
-+        .unwrap();
-+    let mut credentials = crate::preview::LanCredentials::parse(&saved).unwrap();
-+    credentials.relocate(address.ip(), 0).unwrap();
-+    let host = Arc::new(Mutex::new(HostState::generate().unwrap()));
-+    let handle = start_lan(
-+        &mut credentials,
-+        host.clone(),
-+        Arc::new(|_| Ok(())),
-+        "PC",
-+        false,
-+        runtime(Arc::new(AtomicUsize::new(0)), false),
-+    )
-+    .await
-+    .unwrap();
-+    assert_ne!(credentials.port, 0);
-+    assert_ne!(credentials.port, address.port());
-+    let replacement = credentials.encode().unwrap();
-+    let url = format!("wss://{}:{}", address.ip(), credentials.port);
-+    assert_eq!(handle.address(), url);
-+    let invitation: Value = serde_json::from_str(&handle.invitation().unwrap()).unwrap();
-+    assert_eq!(invitation["url"], url);
-+    credentials.port = address.port();
-+    assert!(credentials.encode().unwrap() == saved, "only the port should change");
-+
-+    let status = handle.status.clone();
-+    drop(handle);
-+    tokio::time::timeout(Duration::from_secs(3), async {
-+        while *status.lock().unwrap() != runtime::Status::Stopped {
-+            tokio::task::yield_now().await;
++impl TransferLimits {
++    fn new(control: &Control) -> Result<Self> {
++        let body = match control.format {
++            ImageFormat::Raw => control.dimensions()?.2 * usize::from(control.channels),
++            ImageFormat::Png => MAX_TRANSFER_BYTES,
++        };
++        if body > MAX_TRANSFER_BYTES {
++            return Err("E2BIG");
 +        }
-+    })
-+    .await
-+    .unwrap();
-+    let mut restored = crate::preview::LanCredentials::parse(&replacement).unwrap();
-+    restored.relocate(address.ip(), 0).unwrap();
-+    let restarted = start_lan(
-+        &mut restored,
-+        host,
-+        Arc::new(|_| Ok(())),
-+        "PC",
-+        false,
-+        runtime(Arc::new(AtomicUsize::new(0)), false),
-+    )
-+    .await
-+    .unwrap();
-+    assert_eq!(restarted.address(), url);
-+    assert!(restored.encode().unwrap() == replacement);
-+}
++        // Allow the conservative zlib deflateBound overhead for small or
++        // incompressible images without granting every pixel a 48 MiB upload.
++        let wire = if control.zlib {
++            (body + body.div_ceil(8) + body.div_ceil(64) + 11).min(MAX_TRANSFER_BYTES)
++        } else {
++            body
++        };
++        Ok(Self { body, wire })
++    }
 +
- #[cfg(feature = "preview")]
- #[tokio::test]
- async fn lan_pairing_waits_for_approval_refreshes_and_pauses_without_losing_devices() {
-```
-
-**File**: `mobile/link/src/preview/lan.rs` (modified, +6/-1)
-```diff
-@@ -27,6 +27,9 @@ use tokio_util::sync::CancellationToken;
- pub struct LanCredentials {
-     pub address: IpAddr,
-     pub port: u16,
-+    // The saved port is the last endpoint. Only the current preferences can allow fallback.
-+    #[serde(skip)]
-+    pub(crate) automatic_port: bool,
-     device: String,
-     token: String,
-     key: String,
-@@ -42,6 +45,7 @@ impl LanCredentials {
-         Ok(Self {
-             address,
-             port,
-+            automatic_port: port == 0,
-             device: Secret::generate().map_err(io::Error::other)?.hash(),
-             token: Secret::generate().map_err(io::Error::other)?.expose_encoded().to_string(),
-             key: signing_key.serialize_pem(),
-@@ -69,7 +73,8 @@ impl LanCredentials {
-             self.address = address;
-         }
-         // 自动端口重启时仍优先沿用上次端口，避免每次恢复都改变手机保存的端点。
--        if port != 0 {
-+        self.automatic_port = port == 0;
-+        if !self.automatic_port {
-             self.port = port;
-         }
-         Ok(())
-```
-
-**File**: `pebrel_app/src/mobile_connection.rs` (modified, +171/-108)
-```diff
-@@ -18,6 +18,7 @@ mod preferences;
- mod recovery;
- pub(crate) use endpoint::runtime::Status;
- pub(crate) use endpoint::{DeviceSummary, PairingRequest, Route as Mode};
-+use preferences::Configuration;
- pub(crate) use preferences::Preferences;
- pub(crate) use preview::network::{LanAddress, addresses};
- pub(crate) use recovery::available_address;
-@@ -32,6 +33,13 @@ pub(crate) enum Failure {
-     Cancelled,
- }
- 
-+fn classify_lan_start(error: io::Error) -> Failure {
-+    match error.kind() {
-+        io::ErrorKind::PermissionDenied => Failure::Port,
-+        _ => classify(error),
++    fn encoded(&self) -> usize {
++        self.wire.div_ceil(3) * 4
 +    }
 +}
 +
- fn classify(error: io::Error) -> Failure {
-     match error.kind() {
-         io::ErrorKind::AddrInUse => Failure::Port,
-@@ -74,6 +82,11 @@ struct Active {
-     enabled: Arc<AtomicBool>,
+ struct Transfer {
+     key: u64,
+     control: Control,
++    limits: TransferLimits,
+     encoded: Vec<u8>,
  }
  
-+struct Candidate {
-+    activate: Box<dyn FnOnce() -> endpoint::Handle>,
-+    enabled: Arc<AtomicBool>,
-+}
-+
- impl Drop for Active {
-     fn drop(&mut self) {
-         self.enabled.store(false, Ordering::Release);
-@@ -84,11 +97,48 @@ impl Drop for Active {
- #[derive(Default)]
- struct Manager {
-     initialized: bool,
--    configuration: preferences::Configuration,
-+    configuration: Configuration,
-     lan: Option<Active>,
-     relay: Option<Active>,
- }
- 
-+impl Manager {
-+    fn slot(&mut self, mode: Mode) -> &mut Option<Active> {
-+        match mode {
-+            Mode::Lan => &mut self.lan,
-+            Mode::Relay => &mut self.relay,
-+        }
-+    }
-+
-+    fn publish(
-+        &mut self,
-+        configuration: Configuration,
-+        candidates: Vec<(Mode, Candidate)>,
-+        lan_available: bool,
-+    ) {
-+        for mode in [Mode::Lan, Mode::Relay] {
-+            let slot = self.slot(mode);
-+            if !route_enabled(&configuration.preferences, mode)
-+                || (mode == Mode::Lan && !lan_available)
-+                || slot.as_ref().is_some_and(|a| a.identity != route_identity(&configuration, mode))
-+            {
-+                slot.take();
-+            }
-+        }
-+        NOTIFICATIONS.store(configuration.preferences.notifications, Ordering::Release);
-+        self.configuration = configuration;
-+        for (mode, candidate) in candidates {
-+            let active = Active {
-+                handle: Arc::new((candidate.activate)()),
-+                identity: route_identity(&self.configuration, mode),
-+                enabled: candidate.enabled,
-+            };
-+            active.enabled.store(true, Ordering::Release);
-+            *self.slot(mode) = Some(active);
-+        }
-+    }
-+}
-+
- fn manager() -> &'static Mutex<Manager> {
-     static MANAGER: OnceLock<Mutex<Manager>> = OnceLock::new();
-     MANAGER.get_or_init(|| Mutex::new(Manager::default()))
-@@ -144,7 +194,7 @@ fn initialize() -> Result<(), Failure> {
-     if manager().lock().map_err(|_| Failure::Connection)?.initialized {
-         return Ok(());
-     }
--    let configuration = preferences::Configuration::load()?;
-+    let configuration = Configuration::load()?;
-     let mut manager = manager().lock().map_err(|_| Failure::Connection)?;
-     if !manager.initialized {
-         NOTIFICATIONS.store(configuration.preferences.notifications, Ordering::Release);
-@@ -258,7 +308,7 @@ fn route_enabled(preferences: &Preferences, mode: Mode) -> bool {
+@@ -125,10 +154,9 @@ impl KittyGraphics {
+             self.answer_features(terminal, &control);
+             return true;
          }
- }
- 
--fn route_identity(configuration: &preferences::Configuration, mode: Mode) -> String {
-+fn route_identity(configuration: &Configuration, mode: Mode) -> String {
-     match mode {
-         Mode::Lan => {
-             format!("{:?}:{}", configuration.preferences.address, configuration.preferences.port)
-@@ -273,69 +323,62 @@ fn route_identity(configuration: &preferences::Configuration, mode: Mode) -> Str
-     }
- }
- 
--fn start_route(
--    mode: Mode,
--    configuration: &mut preferences::Configuration,
--) -> Result<Active, Failure> {
-+fn prepare_lan(
-+    configuration: &mut Configuration,
-+    address: IpAddr,
-+    host: Arc<Mutex<HostState>>,
-+    persist: endpoint::PersistHost,
-+) -> Result<Candidate, Failure> {
-     let preferences = &configuration.preferences;
--    let host = host()?;
--    let scope = Arc::new(AtomicBool::new(false));
--    let runtime = runtime()?;
--    let handle = match mode {
--        Mode::Lan => {
--            let address = preferences
--                .address
--                .filter(|v| preview::network::usable(*v))
--                .ok_or(Failure::Address)?;
--            let stored = configuration
--                .lan
--                .as_ref()
--                .map(|bytes| {
--                    LanCredentials::parse(bytes.as_bytes()).map_err(|_| Failure::Credentials)
--                })
--                .transpose()?;
--            let mut credentials = match stored {
--                Some(mut credentials) => {
--                    credentials.relocate(address, preferences.port).map_err(classify)?;
--                    credentials
--                },
--                None => LanCredentials::generate(address, preferences.port).map_err(classify)?,
--            };
--   
-```
-
-**File**: `pebrel_app/src/mobile_connection/recovery.rs` (modified, +159/-0)
-```diff
-@@ -108,11 +108,170 @@ pub(super) fn start() {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use std::{cell::Cell, net::TcpListener};
- 
-     fn address(value: &str) -> LanAddress {
-         LanAddress { address: value.parse().unwrap(), name: "fixture".into(), preferred: true }
-     }
- 
-+    fn loopback_lan(
-+        configuration: &mut Configuration,
-+        host: &Arc<Mutex<HostState>>,
-+    ) -> Result<Candidate, Failure> {
-+        let address = configuration.preferences.address.unwrap();
-+        assert!(address.is_loopback());
-+        prepare_lan(configuration, address, host.clone(), Arc::new(|_| Ok(())))
-+    }
-+
-+    fn active_lan() -> (Mutex<Manager>, Arc<Mutex<HostState>>) {
-+        let host = Arc::new(Mutex::new(HostState::generate().unwrap()));
-+        let mut configuration = Configuration::default();
-+        configuration.preferences.enabled = true;
-+        configuration.preferences.address = Some("127.0.0.1".parse().unwrap());
-+        let candidate = loopback_lan(&mut configuration, &host).unwrap();
-+        let mut state = Manager::default();
-+        state.publish(configuration, vec![(Mode::Lan, candidate)], true);
-+        (Mutex::new(state), host)
-+    }
-+
-+    fn credentials(configuration: &Configuration) -> LanCredentials {
-+        LanCredentials::parse(configuration.lan.as_ref().unwrap().as_bytes()).unwrap()
-+    }
-+
-+    fn occupy_after_shutdown(status: &Mutex<Status>, original: &LanCredentials) -> TcpListener {
-+        runtime().unwrap().block_on(async {
-+            tokio::time::timeout(Duration::from_secs(3), async {
-+                while *status.lock().unwrap() != Status::Stopped {
-+                    tokio::task::yield_now().await;
-+                }
-+            })
-+            .await
-+            .unwrap();
-+        });
-+        TcpListener::bind((original.address, original.port)).unwrap()
-+    }
-+
-+    #[test]
-+    fn failed_fixed_port_edit_saves_the_actual_automatic_rollback_endpoint() {
-+        let (manager, host) = active_lan();
-+        let previous = manager.lock().unwrap().configuration.clone();
-+        let original = credentials(&previous);
-+        let status = manager.lock().unwrap().lan.as_ref().unwrap().handle.status.clone();
-+        let mut edit = previous.clone();
-+        edit.preferences.port = original.port;
-+        let mut occupied = None;
-+        let mut saved = Vec::new();
-+        let result = transact(
-+            &manager,
-+            edit,
-+            Some(Mode::Lan),
-+            true,
-+            || Ok(()),
-+            |mode, configuration| {
-+                assert_eq!(mode, Mode::Lan);
-+                if occupied.is_none() {
-+                    // Take the port between displacement and the attempted fixed bind.
-+                    occupied = Some(occupy_after_shutdown(&status, &original));
-+                }
-+                loopback_lan(configuration, &host)
-+            },
-+            |configuration| {
-+                assert!(manager.lock().unwrap().lan.is_none());
-+                saved.push(serde_json::to_vec(configuration).unwrap());
-+                Ok(())
-+            },
-+        );
-+        assert_eq!(result, Err(Failure::Port));
-+        assert_eq!(saved.len(), 1);
-+        let persisted: Configuration = serde_json::from_slice(&saved[0]).unwrap();
-+        let mut restored = credentials(&persisted);
-+        assert_eq!(persisted.preferences, previous.preferences);
-+        assert_eq!(persisted.preferences.port, 0);
-+        assert_ne!(restored.port, original.port);
-+        assert_ne!(restored.port, 0);
-+        let state = manager.lock().unwrap();
-+        assert!(serde_json::to_vec(&state.configuration).unwrap() == saved[0]);
-+        let active = state.lan.as_ref().unwrap();
-+        assert!(active.enabled.load(Ordering::Acquire));
-+        assert_eq!(
-+            active.handle.address(),
-+            format!("wss://{}:{}", original.address, restored.port)
-+        );
-+        restored.port = original.port;
-+        assert!(restored.encode().unwrap() == original.encode().unwrap());
-+    }
-+
-+    #[test]
-+    fn failed_writes_drop_unsaved_lan_candidates_and_keep_the_saved_configuration() {
-+        let (manager, host) = active_lan();
-+        let previous = manager.lock().unwrap().configuration.clone();
-+        let original = credentials(&previous);
-+        let handle = manager.lock().unwrap().lan.as_ref().unwrap().handle.clone();
-+        handle.shutdown.cancel();
-+        let _occupied = occupy_after_shutdown(&handle.status, &original);
-+        let mut edit = previous.clone();
-+        edit.preferences.default_input = true;
-+        let mut writes = 0;
-+        let result = transact(
-+            &manager,
-+            edit,
-+            Some(Mode::Lan),
-+            true,
-+            || Ok(()),
-+            |_, configuration| loopback_lan(configuration, &host),
-+            |configuration| {
-+                assert_eq!(configuration.preferences.default_input, writes == 0);
-+                assert_ne!(cr
-```
-
----
-
-### Incident Patch 3: `a623d1b2` (2026-12-28)
-**Commit Message**: Merge pull request #1332 from Kuddev/fix/legacy-partial-split-restore
-
-fix(legacy): preserve focus and conversation ownership when a split fails to reopen
-
-**File**: `architecture/notes/pebrel_app/window_context/2026-12-22-partial-split-restore.md` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+# Keep saved leaf identity when a legacy split fails to reopen
-+
-+## Status
-+
-+Implemented for review in the legacy window adapter, not the GPUI startup path.
-+
-+## Context
-+
-+A saved tab names its focused pane by depth-first leaf index. Each leaf may
-+also own an independent conversation. A failed secondary shell launch collapses
-+its parent split, so surviving live leaves no longer have the saved indices.
-+
-+## Evidence
-+
-+For saved leaves A, B and C, failing to start B yielded live leaves A and C.
-+Zipping the two traversals sent B's resume command to C, even if C had no ID.
-+Looking up saved index 2 in the live tree also focused A instead of C.
-+
-+## Decision
-+
-+The [legacy snapshot adapter](../../../../pebrel_app/src/window_context/session_snapshot.rs)
-+records one slot at each spawn attempt, before collapsing the tree. Use that
-+same slot for focus and for the optional conversation. A failed target gets no
-+command. Missing pane focus falls back to the first pane. Record the selected
-+tab at append time too: a skipped tab must not shift focus onto a later one.
-+SSH owns the first pane's input, while a profile command can own every split
-+through `spawn_pane_for_profile`. Never submit a resume command to those panes.
-+
-+## Rejected alternatives
-+
-+A working directory is not an identity: sibling panes may intentionally share
-+one. Inserting dummy terminals to preserve indices would add unwanted panes.
-+
-+## Consequences
-+
-+The mapping borrows the snapshot only during restoration. It neither persists
-+new data nor changes the default GPUI adapter or command construction.
-+
-+## Validation
-+
-+The adapter tests cover a failed middle split, identical directories, missing
-+conversation IDs, plain panes, inherited profile commands, SSH seed exclusion,
-+and missing or out-of-range focus. A synthetic
-+four-leaf replay varied spawn failures, agent presence, focus and resume mode.
-+This does not establish the cause of a shared-background identity mismatch.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+The legacy adapter is retired or snapshots acquire stable, independently
-+restorable pane identifiers.
-```
-
-**File**: `pebrel_app/src/display/mod.rs` (modified, +1/-1)
-```diff
-@@ -5625,7 +5625,7 @@ impl Display {
-         self.nebula_window_opacity = 1.0;
-         self.nebula_background = None;
-         self.nebula_background_image = None;
--        self.nebula_background_image_opacity = nebula_settings::DEFAULT_BACKGROUND_IMAGE_OPACITY;
-+        self.nebula_background_image_opacity = pebrel_settings::DEFAULT_BACKGROUND_IMAGE_OPACITY;
-         self.nebula_background_image_fit = BackgroundImageFit::default();
-         self.nebula_background_image_alignment = BackgroundImageAlignment::default();
-         self.nebula_background_image_cover_chrome = false;
-```
-
-**File**: `pebrel_app/src/display/settings.rs` (modified, +1/-1)
-```diff
-@@ -861,7 +861,7 @@ pub(super) fn nebula_settings_load(config: &UiConfig) -> NebulaRuntimeSettings {
-         opacity: config.window_opacity(),
-         background: None,
-         background_image: None,
--        background_image_opacity: nebula_settings::DEFAULT_BACKGROUND_IMAGE_OPACITY,
-+        background_image_opacity: pebrel_settings::DEFAULT_BACKGROUND_IMAGE_OPACITY,
-         background_image_fit: BackgroundImageFit::default(),
-         background_image_alignment: BackgroundImageAlignment::default(),
-         background_image_cover_chrome: false,
-```
-
-**File**: `pebrel_app/src/event.rs` (modified, +13/-14)
-```diff
-@@ -2807,26 +2807,16 @@ impl input::Processor<EventProxy, ActionContext<'_, Notifier, EventProxy>> {
-                     *self.ctx.dirty = true;
-                 },
-                 EventType::Terminal(event) => match event {
--                    // OSC 9;4：程序自报任务进度。旧壳一个窗口只投一次，不像
--                    // GPUI 壳那样先判「这个 pane 是不是正被看着」——旧壳的多
--                    // pane 场景里最后一次更新赢，读数不完美但不会互相打断。
-+                    // Legacy has a single taskbar indicator shared by all panes.
-                     TerminalEvent::Progress { state, value } => {
-                         let progress = crate::taskbar::TaskProgress::from_osc(state, value);
-                         if let Some(hwnd) = self.ctx.display.window.native_window_handle_id() {
-                             crate::taskbar::apply(hwnd as isize, progress);
-                         }
-                     },
-                     TerminalEvent::Title(title) => {
--                        // Nebula encodes cwd/branch in a `NEBULA|cwd|branch` title
--                        // for the glass powerline instead of the window title. A
--                        // remote `nebula ssh` shell appends a 4th `program` field
--                        // (`NEBULA|cwd|branch|program`): the local screen-scrape
--                        // that normally feeds `running_program` can't see through
--                        // the SSH pipe, so the remote reports the program identity
--                        // here instead — empty at the prompt, the command name
--                        // while one runs. A local shell sends only 3 fields, so
--                        // the 4th is absent and `running_program` is left to the
--                        // existing OSC-133;C/last_committed path untouched.
-+                        // A remote shell's optional fourth field reports its foreground
-+                        // program. A local title leaves OSC 133 in charge instead.
-                         if let Some(rest) = pebrel_terminal::event::shell_title_payload(&title) {
-                             let mut parts = rest.splitn(3, '|');
-                             let cwd = parts.next().unwrap_or("").to_owned();
-@@ -3033,7 +3023,16 @@ impl input::Processor<EventProxy, ActionContext<'_, Notifier, EventProxy>> {
-                             );
-                         }
-                     },
--                    TerminalEvent::AiHookEnvelope(_) | TerminalEvent::ProgramStatusChanged => (),
-+                    TerminalEvent::ZmodemCancelled(_) => {
-+                        let language = self.ctx.display.ui_language();
-+                        let text = language.text(crate::i18n::Message::TerminalZmodemCancelled);
-+                        self.ctx.display.push_toast(text, ToastKind::Warning);
-+                        *self.ctx.dirty = true;
-+                    },
-+                    // Only the GPUI renderer manages weak graphics resources.
-+                    TerminalEvent::KittyImage { .. }
-+                    | TerminalEvent::AiHookEnvelope(_)
-+                    | TerminalEvent::ProgramStatusChanged => (),
-                     TerminalEvent::Bell => {
-                         if self.ctx.nebula_state.agent_activity.hook_seen() {
-                             return;
-```
-
-**File**: `pebrel_app/src/input/keyboard.rs` (modified, +5/-4)
-```diff
-@@ -1213,11 +1213,12 @@ impl<T: EventListener, A: ActionContext<T>> Processor<T, A> {
-         let build_key_sequence = Self::should_build_sequence(&key, text, mode, mods);
-         let is_modifier_key = Self::is_modifier_key(&key);
- 
--        let newline = key.logical_key == Key::Named(NamedKey::Enter)
-+        let bytes = if key.logical_key == Key::Named(NamedKey::Enter)
-             && mods == ModifiersState::SHIFT
--            && terminal_input::shift_enter_as_lf(self.ctx.nebula_running_program(), mode);
--        let bytes = if newline {
--            b"\n".to_vec()
-+            && let Some(sequence) =
-+                terminal_input::shift_enter_compatibility(self.ctx.nebula_running_program(), mode)
-+        {
-+            sequence.to_vec()
-         } else if build_key_sequence {
-             terminal_input::build_sequence(&terminal_input::KeyInput::from(&key), mods, mode)
-         } else {
-```
-
-**File**: `pebrel_app/src/session.rs` (modified, +2/-2)
-```diff
-@@ -251,8 +251,8 @@ impl LayoutSession {
-         }
-     }
- 
--    /// Depth-first leaves — the SAME order `rebuild_layout` spawns panes in,
--    /// so index i here pairs with the i-th live leaf after a restore.
-+    /// Saved depth-first order, including leaves that might fail to spawn.
-+    /// A partially restored live tree can have different leaf indices.
-     pub fn leaves(&self) -> Vec<&LayoutSession> {
-         fn walk<'tree>(node: &'tree LayoutSession, out: &mut Vec<&'tree LayoutSession>) {
-             match node {
-```
-
-**File**: `pebrel_app/src/window_context.rs` (modified, +34/-54)
-```diff
-@@ -1500,17 +1500,19 @@ impl WindowContext {
-     /// the seed is dismantled unless the CLI pinned its working directory.
-     fn restore_session_tabs(&mut self, session: &session::Session, keep_seed: bool) {
-         let first_new = self.tabs.len();
--        for tab in &session.tabs {
--            self.append_session_tab(tab);
-+        let mut focused = None;
-+        for (saved_index, tab) in session.tabs.iter().enumerate() {
-+            if self.append_session_tab(tab) && saved_index == session.active_tab {
-+                // Record the actual tab before any later successful append takes focus.
-+                focused = Some(self.active_tab);
-+            }
-         }
--        let restored = self.tabs.len() - first_new;
--        if restored == 0 {
-+        if self.tabs.len() == first_new {
-             // Every spawn failed: keep the seed rather than an empty window.
-             return;
-         }
--        // Guarded: a failed spawn above leaves fewer tabs than were saved.
--        if session.active_tab < restored {
--            self.active_tab = first_new + session.active_tab;
-+        if let Some(index) = focused {
-+            self.active_tab = index;
-         }
-         if !keep_seed {
-             // The seed is a plain single-pane tab at index 0 that never saw
-@@ -1532,40 +1534,23 @@ impl WindowContext {
-         self.dirty = true;
-     }
- 
--    /// 冷恢复接续 AI 对话（T1-2）：把保存的叶子与重建后的活动布局按同一
--    /// DFS 序配对，给记录了前台对话的 pane 敲入 resume 命令。
-+    /// 冷恢复接续 AI 对话（T1-2）：只给成功重建的叶子发送自己的恢复命令。
-     ///
--    /// 注入走 ConPTY 输入队列（fastfetch intro 同款机制）：字节安静排队，
--    /// shell 就绪后读到第一行输入才执行，不需要等提示符出现。首叶继承 tab
--    /// 的 launch 身份，只有确定它是裸 shell（Default / Shell）才注入——
--    /// Profile 可能直接启动任意程序（甚至就是 claude，命令会变成发给新
--    /// 对话的假消息），SSH 连接期还有密码/口令交互，字节会落进错误的
--    /// 输入框；其余叶子由 `rebuild_layout` 统一以默认 shell 重建，安全。
--    fn resume_agent_sessions(&mut self, tab: &session::TabSession) {
-+    /// 恢复命令经 PTY 输入队列发往已经确认是普通 shell 的窗格。Profile
-+    /// 命令可以接管所有分屏的输入，SSH 首窗格则可能仍在等待认证。
-+    fn resume_agent_sessions(
-+        &self,
-+        launch: &session::LaunchSession,
-+        seed: PaneId,
-+        targets: session_snapshot::RestoredPanes<'_>,
-+    ) {
-         if !self.display.nebula_resume_ai {
-             return;
-         }
--        let Some(saved) = tab.layout.as_ref() else { return };
--        let mut live = Vec::new();
--        self.tabs[self.active_tab].layout.leaves(&mut live);
--        let launch = tab.launch.as_ref().unwrap_or(&session::LaunchSession::Default);
--        let seed_is_plain_shell = matches!(
--            launch,
--            session::LaunchSession::Default | session::LaunchSession::Shell { .. }
--        );
--        // 某个叶子 spawn 失败时 rebuild_layout 会折叠父节点，后续配对右移
--        // 错位——zip 在较短一侧截止。错位注入最多把 resume 敲进错的兄弟
--        // pane，claude/codex 自己会报「找不到会话」，不会破坏任何数据。
--        for (index, (leaf, pane_id)) in saved.leaves().iter().zip(live).enumerate() {
--            let session::LayoutSession::Pane { agent: Some(agent), .. } = leaf else {
--                continue;
--            };
--            if index == 0 && !seed_is_plain_shell {
--                continue;
--            }
-+        let restored = &self.tabs[self.active_tab].launch;
-+        for (pane_id, agent) in targets.into_agents(launch, restored, seed) {
-             let Some(command) = agent.resume_command() else { continue };
--            let Some(i) = self.pane_index(pane_id) else { continue };
--            let pane = &mut self.panes[i];
-+            let Some(pane) = self.pane(pane_id) else { continue };
-             pane.notifier.notify(command.into_bytes());
-             pane.notifier.notify(vec![b'\r']);
-         }
-@@ -1602,28 +1587,23 @@ impl WindowContext {
+-        let result = match control.format {
+-            ImageFormat::Raw => Self::decode(&control, data).map(|_| ()),
+-            ImageFormat::Png => Self::decode_png(data).map(|_| ()),
+-        };
++        let result = TransferLimits::new(&control)
++            .and_then(|limits| Self::decode(&control, &limits, data))
++            .map(|_| ());
+         Self::send(terminal, reply, result);
          true
      }
- 
--    /// Materialize a saved split tree. `seed` is the already-spawned first
--    /// pane, adopted by the depth-first first leaf; every other leaf spawns a
--    /// default shell in its saved cwd — matching live behaviour, where only a
--    /// tab's first pane carries the launch identity. A leaf whose spawn fails
--    /// collapses its parent to the surviving side, so a partially failed
--    /// restore still yields a working tab.
--    fn rebuild_layout(
--        &mut self,
--        node: &session::LayoutSession,
--        seed: &mut Option<PaneId>,
-+    /// Materialize a saved split tree. The caller adopts the already-spawned
-+    /// first pane and starts each remaining pane in its saved cwd.
-+    /// A failed spawn collapses the split, but not its saved focus slot.
-+    fn rebuild_layout<'a>(
-+        node: &'a session::LayoutSession,
-+        targets: &mut session_snapshot::RestoredPanes<'a>,
-+        spawn: &mut impl FnMut(&str) -> Option<PaneId>,
-     ) -> Option<Layout> {
-         match node {
--            session::LayoutSession::Pane { cwd, .. } => {
--                if let Some(id) = seed.take() {
--                    return Some(Layout::Leaf(id));
--                }
--                let cwd = session::valid_dir(cwd).or_else(|| self.display.startup_directory());
-
-```
-
-**File**: `pebrel_app/src/window_context/session_snapshot.rs` (modified, +235/-7)
-```diff
-@@ -2,6 +2,65 @@
- 
- use super::*;
- 
-+/// Keep one slot per saved leaf, including failed spawns and panes without an agent.
-+/// A collapsed split must not renumber either saved focus or conversation ownership.
-+#[derive(Default)]
-+pub(super) struct RestoredPanes<'a> {
-+    slots: Vec<RestoredPane<'a>>,
-+}
-+
-+struct RestoredPane<'a> {
-+    id: Option<PaneId>,
-+    agent: Option<&'a session::AgentSession>,
-+    launch: Option<&'a session::LaunchSession>,
-+}
-+
-+impl<'a> RestoredPanes<'a> {
-+    pub(super) fn record(
-+        &mut self,
-+        id: Option<PaneId>,
-+        agent: Option<&'a session::AgentSession>,
-+        launch: Option<&'a session::LaunchSession>,
-+    ) {
-+        self.slots.push(RestoredPane { id, agent, launch });
-+    }
-+
-+    fn focused(&self, index: usize, fallback: PaneId) -> PaneId {
-+        self.slots.get(index).and_then(|slot| slot.id).unwrap_or(fallback)
-+    }
-+
-+    pub(super) fn into_agents(
-+        self,
-+        saved_tab: &session::LaunchSession,
-+        restored: &TabLaunch,
-+        seed: PaneId,
-+    ) -> impl Iterator<Item = (PaneId, &'a session::AgentSession)> {
-+        use session::LaunchSession;
-+
-+        self.slots.into_iter().filter_map(move |slot| {
-+            let (id, agent) = slot.id.zip(slot.agent)?;
-+            let default_shell = matches!(slot.launch, None | Some(LaunchSession::Default));
-+            let compatible = match (id == seed, restored) {
-+                // spawn_pane_for_profile uses a default shell for these secondary panes.
-+                (false, TabLaunch::Default | TabLaunch::Shell { .. } | TabLaunch::Ssh(_)) => {
-+                    default_shell
-+                },
-+                // A failed profile or explicit shell leaves the seed in a different environment.
-+                (true, TabLaunch::Default) => {
-+                    matches!(saved_tab, LaunchSession::Default) && default_shell
-+                },
-+                (true, TabLaunch::Shell { shell, .. }) => matches!(
-+                    slot.launch.unwrap_or(saved_tab),
-+                    LaunchSession::Shell { program, args, .. }
-+                        if shell.program() == program.as_str() && shell.args() == args.as_slice()
-+                ),
-+                _ => false,
-+            };
-+            compatible.then_some((id, agent))
-+        })
-+    }
-+}
-+
- impl WindowContext {
-     /// Append one saved tab: spawn its first pane per launch identity, rebuild
-     /// its split tree, and re-apply name/color/focus. Returns `false` when the
-@@ -51,15 +110,21 @@ impl WindowContext {
-         // The new tab is active now. Grow the saved split tree around its
-         // first pane, then re-apply the saved presentation.
-         let first_pane = self.tabs[self.active_tab].active_pane;
--        if let Some(saved) = tab.layout.as_ref().filter(|layout| layout.pane_count() > 1) {
-+        let mut targets = RestoredPanes::default();
-+        if let Some(saved) = &tab.layout {
-             let mut seed = Some(first_pane);
--            if let Some(built) = self.rebuild_layout(saved, &mut seed) {
-+            let mut spawn = |cwd: &str| {
-+                seed.take().or_else(|| {
-+                    let cwd = session::valid_dir(cwd).or_else(|| self.display.startup_directory());
-+                    self.spawn_pane_for_profile(cwd, self.display.size_info)
-+                })
-+            };
-+            if let Some(built) = Self::rebuild_layout(saved, &mut targets, &mut spawn)
-+                && matches!(saved, session::LayoutSession::Split { .. })
-+            {
-                 let entry = &mut self.tabs[self.active_tab];
-                 entry.layout = built;
--                let mut leaves = Vec::new();
--                entry.layout.leaves(&mut leaves);
--                entry.active_pane =
--                    leaves.get(tab.active_pane).or(leaves.first()).copied().unwrap_or(first_pane);
-+                entry.active_pane = targets.focused(tab.active_pane, first_pane);
-                 self.resize_active_layout();
+@@ -153,7 +181,7 @@ impl KittyGraphics {
+         let mut control = match Control::parse(bytes) {
+             Ok(control) => control,
+             Err(error) => {
+-                if control::is_delete(bytes) {
++                if control::interrupts_transfer(bytes) {
+                     self.current = None;
+                 }
+                 Self::send(terminal, Reply::read(bytes), Err(error));
+@@ -179,6 +207,10 @@ impl KittyGraphics {
+             if let Some(quiet) = control.quiet {
+                 transfer.control.reply.quiet = quiet;
              }
++            if control.zlib && !transfer.control.zlib {
++                Self::send(terminal, transfer.control.reply, Err("EINVAL"));
++                return;
++            }
+             transfer.control.more = control.more;
+             self.receive(terminal, transfer, data);
+             return;
+@@ -188,14 +220,13 @@ impl KittyGraphics {
+                 // 新头终止旧半包，但旧的完整图片保留到新数据校验成功，避免加载中闪白。
+                 self.current = None;
+                 let reply = control.reply;
+-                // A container carries its own geometry; asking it for `s`/`v`
+-                // would refuse every PNG a client sends.
+-                if control.format != ImageFormat::Png {
+-                    if let Err(error) = control.dimensions() {
++                let limits = match TransferLimits::new(&control) {
++                    Ok(limits) => limits,
++                    Err(error) => {
+                         Self::send(terminal, reply, Err(error));
+                         return;
+-                    }
+-                }
++                    },
++                };
+                 let id = match reply.id {
+                     Some(id) => u64::from(id),
+                     None if reply.number.is_some() => {
+@@ -216,7 +247,7 @@ impl KittyGraphics {
+                 };
+                 self.receive(
+                     terminal,
+-                    Transfer { key: screen | id, control, encoded: Vec::new() },
++                    Transfer { key: screen | id, control, limits, encoded: Vec::new() },
+                     data,
+                 );
+             },
+@@ -236,29 +267,68 @@ impl KittyGraphics {
          }
-@@ -70,7 +135,7 @@ impl WindowContext {
-             entry.custom_name = tab.custom_name.clone();
-         }
-         entry.custom_color = tab.color;
--        self.resume_agent_sessions(tab);
-+        self.resume_agent_sessions(launch, first_pane, targets);
-         true
      }
  
-@@ -210,3 +275,166 @@ impl WindowContext {
+-    fn decode(control: &Control, encoded: &[u8]) -> Result<Vec<u8>> {
+-        let (_, _, pixels) = control.dimensions()?;
+-        let needed = pixels * usize::from(control.channels);
+-        let maximum = needed.div_ceil(3).saturating_mul(4).min(MAX_ENCODED_BYTES);
+-        if encoded.len() > maximum {
++    fn decode(
++        control: &Control,
++        limits: &TransferLimits,
++        encoded: &[u8],
++    ) -> Result<(Vec<u8>, u32, u32)> {
++        if encoded.len() > limits.encoded() {
+             return Err("E2BIG");
          }
-     }
+-        let pixels = BASE64.decode(encoded).map_err(|_| "EINVAL")?;
+-        if pixels.len() != needed {
+-            return Err("EINVAL");
+-        }
+-        Ok(pixels)
++        le
+```
+
+**File**: `pebrel_terminal/src/kitty_graphics/control.rs` (modified, +9/-4)
+```diff
+@@ -21,8 +21,8 @@ pub(super) fn single_query(bytes: &[u8]) -> bool {
+         && (value(bytes, b'e').is_some() || value(bytes, b'm') != Some(b"1"))
  }
+ 
+-pub(super) fn is_delete(bytes: &[u8]) -> bool {
+-    value(bytes, b'a') == Some(b"d")
++pub(super) fn interrupts_transfer(bytes: &[u8]) -> bool {
++    matches!(value(bytes, b'a'), None | Some(b"d" | b"t" | b"T" | b"q"))
+ }
+ 
+ fn number(control: &[u8], key: u8) -> Result<Option<u32>> {
+@@ -80,6 +80,7 @@ pub(super) struct Control {
+     pub channels: u8,
+     pub format: ImageFormat,
+     pub format_specified: bool,
++    pub zlib: bool,
+     pub selector: u8,
+     pub columns: Option<u32>,
+     pub rows: Option<u32>,
+@@ -133,9 +134,11 @@ impl Control {
+         // reply rather than narrowed to the subset this terminal accepts.
+         let numeric =
+             |key| if probing { Ok(number(bytes, key).ok().flatten()) } else { number(bytes, key) };
++        let compression = value(bytes, b'o');
++        let zlib = compression == Some(b"z");
+         if !probing
+             && (!matches!(value(bytes, b't'), None | Some(b"d"))
+-                || value(bytes, b'o').is_some()
++                || compression.is_some() && (!zlib || matches!(action, Some(b'p' | b'd')))
+                 || number(bytes, b'U')?.unwrap_or(0) != 0)
+         {
+             return Err("ENOTSUP");
+@@ -196,6 +199,7 @@ impl Control {
+             channels,
+             format,
+             format_specified: value(bytes, b'f').is_some(),
++            zlib,
+             selector,
+             columns: numeric(b'c')?.filter(|n| *n != 0),
+             rows: numeric(b'r')?.filter(|n| *n != 0),
+@@ -224,7 +228,7 @@ impl Control {
+         let mut reply = format!("e={}", char::from(action));
+         for key in [
+             b'p', b'C', b'U', b'X', b'Y', b'c', b'r', b'x', b'y', b'w', b'h', b's', b'v', b't',
+-            b'f', b'd',
++            b'f', b'o', b'd',
+         ] {
+             let Some(value) = value(&self.query, key) else { continue };
+             let placing = matches!(action, b'T' | b'p');
+@@ -238,6 +242,7 @@ impl Control {
+                 b'C' => placing && value == b"1",
+                 b'U' | b't' => false,
+                 b'f' => matches!(action, b't' | b'T') && matches!(value, b"24" | b"100"),
++                b'o' => matches!(action, b't' | b'T') && self.zlib,
+                 b'd' => action == b'd' && value != b"a" && Self::selector_supported(value),
+                 b's' | b'v' => {
+                     matches!(action, b't' | b'T')
+```
+
+**File**: `pebrel_terminal/src/osc_cwd.rs` (modified, +40/-5)
+```diff
+@@ -23,6 +23,8 @@
+ //! accumulating as soon as a payload can't be one of ours — so an unrelated
+ //! but huge OSC (e.g. an OSC 52 clipboard blob) never grows our buffer.
+ 
++mod multipart;
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use session::LaunchSession;
-+
-+    fn codex(id: Option<&str>) -> session::AgentSession {
-+        session::AgentSession {
-+            source: "codex".into(),
-+            session_id: id.map(str::to_owned),
-+            session_file: None,
-+            launch_options: None,
-+            codex_profile: None,
-+            permission_mode: None,
+ /// Cap on a single OSC payload we're willing to buffer. A real cwd path is far
+ /// shorter; anything longer is not a directory report and gets dropped.
+ const MAX_PAYLOAD: usize = 4096;
+@@ -151,6 +153,7 @@ pub struct CwdSniffer {
+     /// Cleared once the payload's prefix rules out all sequences we care
+     /// about, so the rest of that (irrelevant) OSC is skipped unbuffered.
+     interested: bool,
++    multipart: Option<multipart::Transfer>,
+ }
+ 
+ impl CwdSniffer {
+@@ -160,6 +163,9 @@ impl CwdSniffer {
+         // Plain output cannot start a report. Preserve partial escape/OSC state
+         // across chunks, but let the common ground-state scan use slice search.
+         if matches!(self.phase, Phase::Ground) && !bytes.contains(&0x1b) {
++            if !bytes.is_empty() {
++                self.multipart = None;
++            }
+             return Vec::new();
+         }
+         let mut events = Vec::new();
+@@ -168,6 +174,8 @@ impl CwdSniffer {
+                 Phase::Ground => {
+                     if b == 0x1b {
+                         self.phase = Phase::Esc;
++                    } else if self.multipart.is_some() {
++                        self.multipart = None;
+                     }
+                 },
+                 Phase::Esc => self.step_escape(b, i, &mut events),
+@@ -273,6 +281,7 @@ impl CwdSniffer {
+                     } else {
+                         // ESC starts a new escape, not OSC payload. Retaining
+                         // it could publish an aborted report after a later RIS.
++                        self.multipart = None;
+                         self.reset_to_ground();
+                         self.step_escape(b, i, &mut events);
+                     }
+@@ -295,6 +304,9 @@ impl CwdSniffer {
+     }
+ 
+     fn step_escape(&mut self, b: u8, i: usize, events: &mut Vec<(usize, OscEvent)>) {
++        if b != b']' {
++            self.multipart = None;
 +        }
-+    }
+         match b {
+             b'[' => self.phase = Phase::Csi(0),
+             b'P' => {
+@@ -335,7 +347,10 @@ impl CwdSniffer {
+                 }
+                 self.reset_to_ground();
+             },
+-            0x18 | 0x1a => self.reset_to_ground(), // CAN / SUB cancel the OSC.
++            0x18 | 0x1a => {
++                self.multipart = None;
++                self.reset_to_ground();
++            },
+             0x1b => self.phase = Phase::OscEsc,
+             _ => self.push(b),
+         }
+@@ -421,6 +436,8 @@ impl CwdSniffer {
+         // Inline images are the one legitimately huge OSC we buffer.
+         let cap = if self.payload.starts_with(b"1337;File=") {
+             MAX_IMAGE_PAYLOAD
++        } else if self.multipart.is_some() && self.payload.starts_with(b"1337;FilePart=") {
++            multipart::PART_LIMIT
+         } else if self.payload.starts_with(b"1337;") {
+             // 元数据保留 Base64 编码余量，但不借用图片的多兆字节预算。
+             16 * 1024
+@@ -433,6 +450,7 @@ impl CwdSniffer {
+         };
+         if self.payload.len() >= cap {
+             self.interested = false;
++            self.multipart = None;
+             return;
+         }
+         self.payload.push(b);
+@@ -444,10 +462,25 @@ impl CwdSniffer {
+     }
+ 
+     /// Parse a completed payload into an event.
+-    fn parse(&self, terminator_len: usize) -> Option<OscEvent> {
++    fn parse(&mut self, terminator_len: usize) -> Option<OscEvent> {
++        let pending = self.multipart.take();
+         if !self.interested {
+             return None;
+         }
++        if let Some(args) = self.payload.strip_prefix(b"1337;MultipartFile=") {
++            self.multipart = multipart::Transfer::start(args);
++            return None;
++        }
++        if let Some(mut image) = pending {
++            if let Some(part) = self.payload.strip_prefix(b"1337;FilePart=") {
++                image.push(part)?;
++                self.multipart = Some(image);
++                return None;
++            }
++            if self.payload == b"1337;FileEnd" {
++                return image.finish();
++            }
++        }
+         if self.payload.starts_with(b"777;pebrel-view;") {
+             return self
+                 .interested
+@@ -634,11 +667,13 @@ fn parse_remote_hook(rest: &[u8]) -> Option<OscEvent> {
+ /// `width`/`height` come from the encoded file rather than terminal params, so
+ /// broken or hostile metadata cannot lie about the allocation size.
+ fn parse_osc1337_image(rest: &[u8]) -> Option<OscEvent> {
+-    use base64::Engine as _;
+-
+     let rest = rest.strip_prefix(b"File=")?;
+     let colon = rest.iter().position(|&b| b == b':')?;
+-    let (args, data) = (&rest[..colon], &rest[colon + 1..]);
++    decode_image(&rest[..colon], &rest[colon + 1..])
++}
 +
-+    fn split(
-+        first: session::LayoutSession,
-+        second: session::LayoutSession,
-+    ) -> session::LayoutSession {
-+        session::LayoutSession::Split {
-+            axi
++fn decode_image(args: &[u8], data: &[u8]) -> Option<OscEvent> {
++    use base64::Engine as _;
+ 
+     // `inline=1` is required — without it 
+```
+
+---
+
+### Incident Patch 3: `f75fc750` (2026-12-29)
+**Commit Message**: Integrate verified PR #1420 for desktop regression testing
+
+**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +18/-0)
+```diff
+@@ -22,6 +22,24 @@ What changes for users? Link the relevant issue; do not claim unfinished work.
+ - UI changes: screenshots, long translations, keyboard access, DPI checks:
+ - Hot-path changes: allocation/work/load measurements, where applicable:
+ 
++## Client coverage / 各端影响与验证
++
++Complete every desktop row. For remote contract changes (including terminal
++input, screen updates or the mobile bridge), also complete Android and iOS.
++Record the impact, status and evidence for each client. Use `N/A` only with a
++reason. Mark skipped checks `not run` and outstanding hardware checks
++`device pending`, even if compilation or automated tests passed.
++
++桌面三端逐行填写。涉及远程协议时，另填 Android 和 iOS。未运行、待真机验证和不适用须分开记录。
++
++| Client / 客户端 | Impact / 影响 | Status / 状态 | Evidence (command and result, CI job or device) or N/A reason / 证据或不适用原因 |
++| --- | --- | --- | --- |
++| Windows | | | |
++| macOS | | | |
++| Linux | | | |
++| Android | | | |
++| iOS | | | |
++
+ ## Required Review / 必须确认
+ 
+ - [ ] I followed `CONTRIBUTING.md`, `docs/architecture.md`, and `docs/project-constraints.md`.
+```
+
+**File**: `architecture/notes/scripts/ci/2026-12-29-shared-terminal-validation.md` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++# Run shared terminal changes on all desktop development hosts
++
++## Status
++
++Proposed. Maintainer review pending.
++
++## Context
++
++The desktop clients share protocol negotiation, input encoding and GPUI rendering.
++A change can affect how each host handles the same terminal stream even when
++the changed file contains no platform condition. The PR template previously
++asked for general test results, so an omitted client could go unmentioned.
++
++## Evidence
++
++At `aa0a9d18f`, call `plan_matrices("pull_request", {"pull_request": {"draft": False}}, paths)`
++with either pair below. Both path-only plans select Linux alone.
++
++- `pebrel_terminal/src/kitty_graphics.rs` and
++  `pebrel_app/src/gpui_shell/terminal/inline_image.rs` share the graphics protocol.
++- `pebrel_app/src/input/touch.rs` and
++  `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` handle terminal input.
++
++The same omission affects `pebrel_app/src/runtime_api/mobile_bridge.rs` alone.
++Adding `pebrel_app/src/input/terminal_input.rs` to the input change lets the
++source scan pick up Windows through its conditional code. macOS still drops
++out even though the encoder also handles shared runtime submission.
++
++## Decision
++
++The [planner](../../../../scripts/ci_plan.py) selects the existing development
++matrix for shared terminal graphics, negotiated input, GPUI terminal and desktop
++mobile bridge paths. Match module boundaries and specific contract files.
++Explicit platform adapters keep their host policy. A shared change in the same
++diff still selects all development hosts. The source scan remains additive.
++
++The [PR template](../../../../.github/PULL_REQUEST_TEMPLATE.md) asks for impact,
++status and evidence per desktop client, plus Android and iOS for remote
++contracts. A skipped check, pending device validation and an inapplicable
++client with a reason are separate review outcomes.
++
++## Rejected alternatives
++
++- Relying on platform conditions misses shared protocol behavior.
++- Matching words such as `input` anywhere in a path also selects unrelated
++  modules. Expanding every shared PR incurs that cost across the repository.
++
++## Consequences
++
++Affected PRs wait for Linux, both Windows architectures and Apple Silicon.
++[Intel macOS stays release-only](2026-12-21-release-only-intel-macos.md).
++Desktop jobs cannot establish mobile device behavior. Reviewers assess the
++client rows manually. No server-side merge setting changes.
++
++## Validation
++
++[Planner fixtures](../../../../scripts/tests/test_ci_plan.py) check each shared
++path independently in draft and ready PRs, mixed changes, similarly named
++neighbors, documentation, tests and platform-only adapters. Run
++`python3 -m unittest scripts.tests.test_ci_plan scripts.tests.test_ci_native_tests`.
++
++## Supersedes
++
++Only the Linux default for these paths in
++[path-based native validation](2026-09-29-path-based-native-validation.md).
++
++## Revisit when
++
++Protocol ownership moves, another shared path misses a host, or measured
++runner cost justifies a narrower boundary with equivalent regression coverage.
+```
+
+**File**: `scripts/ci_plan.py` (modified, +46/-2)
+```diff
+@@ -43,6 +43,35 @@ def release_check(self) -> bool:
+     {"push", "merge_group", "workflow_dispatch", "workflow_call", "schedule"}
+ )
+ 
++# These modules carry negotiated graphics and input across host adapters.
++# Match the Rust module file and its children, even when neither contains cfg.
++SHARED_TERMINAL_MODULES = (
++    "pebrel_terminal/src/event",
++    "pebrel_terminal/src/event_loop",
++    "pebrel_terminal/src/osc_cwd",
++    "pebrel_terminal/src/inline_content",
++    "pebrel_terminal/src/inline_image",
++    "pebrel_terminal/src/kitty_graphics",
++    "pebrel_terminal/src/sixel",
++    "pebrel_terminal/src/render",
++    "pebrel_terminal/src/term/grid_content",
++    "pebrel_terminal/src/term/inline_image",
++    "pebrel_terminal/src/term/sixel",
++    "pebrel_terminal/src/term/input",
++    "pebrel_terminal/src/term/keyboard",
++    "pebrel_terminal/src/term/mouse",
++    "pebrel_app/src/gpui_shell/terminal",
++    "pebrel_app/src/input",
++    "pebrel_app/src/product_input",
++    "pebrel_app/src/window_context/runtime",
++    "pebrel_app/src/runtime_api/command",
++    "pebrel_app/src/runtime_api/shortcuts",
++    "pebrel_app/src/runtime_api/terminal_read",
++    "pebrel_app/src/runtime_api/mobile_bridge",
++    "pebrel_app/src/runtime_api/mobile_screen",
++    "mobile/link/src/endpoint/runtime",
++)
++
+ 
+ class PlanError(ValueError):
+     """An event cannot be converted into a safe CI plan."""
+@@ -123,8 +152,23 @@ def _source_platforms(source: str) -> set[str]:
+     return selected
+ 
+ 
++def _shared_terminal_path(path: str) -> bool:
++    if path in {
++        "pebrel_app/src/runtime_api.rs",
++        "pebrel_app/src/mobile_connection.rs",
++        "mobile/protocol/bridge-policy.json",
++    }:
++        return True
++    if not path.endswith((".rs", ".glsl")):
++        return False
++    module = path.rsplit(".", 1)[0]
++    if any(part == "tests" or part.endswith("_tests") for part in module.split("/")):
++        return False
++    return any(module == root or module.startswith(root + "/") for root in SHARED_TERMINAL_MODULES)
++
++
+ def select_pr_platforms(paths: Sequence[str]) -> set[str]:
+-    """Use Linux for ordinary changes; add native hosts at platform boundaries."""
++    """Add native hosts for platform adapters and shared terminal contracts."""
+     selected: set[str] = set()
+     for path in paths:
+         if not path or path.startswith("/") or "\\" in path or ".." in path.split("/"):
+@@ -148,7 +192,7 @@ def select_pr_platforms(paths: Sequence[str]) -> set[str]:
+             selected.update(("windows-2022", "windows-11-arm"))
+         elif any(part.startswith(("macos", "darwin", "appkit", "cocoa")) or part == "unix" for part in parts) or name.endswith((".m", ".mm", ".metal")):
+             selected.update(DEVELOPMENT_MACS)
+-        elif "platform" in parts or "tty" in parts:
++        elif "platform" in parts or "tty" in parts or _shared_terminal_path(path):
+             return set(DEVELOPMENT_RUNNERS)
+         elif not path.startswith(("pebrel_", "scripts/", "mobile/", "assets/", "locales/", "extra/", "tools/")):
+             # 新的顶层代码区域没有经过分类时扩大验证，不默认为安全。
+```
+
+**File**: `scripts/tests/test_ci_plan.py` (modified, +61/-0)
+```diff
+@@ -274,6 +274,55 @@ def test_non_standard_json_constant_is_rejected(self) -> None:
+ 
+ 
+ class PrPathPolicyTests(unittest.TestCase):
++    def test_shared_terminal_paths_need_all_development_hosts_without_cfg(self) -> None:
++        paths = (
++            "pebrel_terminal/src/kitty_graphics.rs",
++            "pebrel_terminal/src/kitty_graphics/control.rs",
++            "pebrel_terminal/src/sixel.rs",
++            "pebrel_terminal/src/inline_content.rs",
++            "pebrel_terminal/src/inline_image.rs",
++            "pebrel_terminal/src/osc_cwd.rs",
++            "pebrel_terminal/src/event_loop.rs",
++            "pebrel_terminal/src/event_loop/writer.rs",
++            "pebrel_terminal/src/event.rs",
++            "pebrel_terminal/src/render.rs",
++            "pebrel_terminal/src/term/grid_content.rs",
++            "pebrel_terminal/src/term/inline_image.rs",
++            "pebrel_terminal/src/term/sixel.rs",
++            "pebrel_terminal/src/term/input.rs",
++            "pebrel_terminal/src/term/keyboard.rs",
++            "pebrel_terminal/src/term/mouse.rs",
++            "pebrel_app/src/product_input.rs",
++            "pebrel_app/src/input/keyboard.rs",
++            "pebrel_app/src/input/mouse.rs",
++            "pebrel_app/src/input/touch.rs",
++            "pebrel_app/src/input/terminal_input.rs",
++            "pebrel_app/src/window_context/runtime.rs",
++            "pebrel_app/src/gpui_shell/terminal/inline_image.rs",
++            "pebrel_app/src/gpui_shell/terminal/element/cell_text.rs",
++            "pebrel_app/src/gpui_shell/terminal/effects/abi.glsl",
++            "pebrel_app/src/gpui_shell/terminal/keymap.rs",
++            "pebrel_app/src/gpui_shell/terminal/mouse_protocol.rs",
++            "pebrel_app/src/gpui_shell/terminal/view/pointer.rs",
++            "pebrel_app/src/gpui_shell/terminal/view/runtime.rs",
++            "pebrel_app/src/runtime_api.rs",
++            "pebrel_app/src/runtime_api/command.rs",
++            "pebrel_app/src/runtime_api/shortcuts.rs",
++            "pebrel_app/src/mobile_connection.rs",
++            "pebrel_app/src/runtime_api/mobile_bridge.rs",
++            "pebrel_app/src/runtime_api/mobile_screen.rs",
++            "pebrel_app/src/runtime_api/terminal_read.rs",
++            "mobile/link/src/endpoint/runtime.rs",
++            "mobile/protocol/bridge-policy.json",
++        )
++        for path in paths:
++            for draft in (False, True):
++                with self.subTest(path=path, draft=draft):
++                    native, release = plan_matrices("pull_request", {"pull_request": {"draft": draft}}, [path])
++                    self.assertEqual([row["os"] for row in native],
++                                     ["ubuntu-24.04", "windows-2022", "macos-26", "windows-11-arm"])
++                    self.assertEqual(release, [{"os": "macos-26"}])
++
+     def test_platform_functions_inside_shared_paths_keep_native_coverage(self) -> None:
+         cases = (
+             ('#[cfg(windows)]\nfn welcome() {}', {"windows-2022", "windows-11-arm"}),
+@@ -293,6 +342,18 @@ def test_representative_prs_select_only_the_required_native_hosts(self) -> None:
+             (["README.md", "docs/user-guide.md", "architecture/notes/scripts/ci/example.md"], set()),
+             (["pebrel_app/src/gpui_shell/settings_pane/colors.rs"], {"ubuntu-24.04"}),
+             (["pebrel_terminal/src/term/mod.rs", "pebrel_app/src/backup_remote.rs"], {"ubuntu-24.04"}),
++            (["pebrel_app/src/gpui_shell/terminal/view/README.md"], set()),
++            (["pebrel_terminal/src/kitty_graphics_extra.rs", "pebrel_terminal/tests/inline_image.rs",
++              "pebrel_app/src/gpui_shell/terminal_preview/view.rs", "pebrel_app/src/input_history/touch.rs",
++              "pebrel_app/src/runtime_api/mobile_bridge_backup.rs", "mobile/android/app/src/Input.kt"],
++             {"ubuntu-24.04"}),
++            (["pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs", "pebrel_terminal/src/sixel/tests.rs",
++              "pebrel_app/src/gpui_shell/terminal/view/output_tests.rs"], {"ubuntu-24.04"}),
++            (["pebrel_app/src/gpui_shell/terminal/keymap/win32.rs"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
++            (["pebrel_terminal/src/tty/windows/conpty.rs", "pebrel_app/src/input/terminal_input.rs"], full),
++            (["pebrel_app/src/input/touch.rs", "pebrel_app/src/gpui_shell/terminal/view/runtime.rs"], full),
++            (["pebrel_terminal/src/kitty_graphics.rs", "pebrel_app/src/gpui_shell/terminal/inline_image.rs"], full),
++            (["pebrel_terminal/src/term/sixel.rs", "pebrel_app/src/platform/macos/notifications.rs"], full),
+             (["pebrel_terminal/src/tty/windows/mod.rs"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
+             (["scripts/prepare-windows-runtime.ps1"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
+             (["pebrel_app/src/platform/macos/notifications.rs"], {"ubuntu-24.04", "macos-26"}),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1414** (2026-12-28): feat(packaging): provide a verified x86_64 Fedora RPM alongside the Linux packages (@Kuddev)
-- **PR #1413** (2026-12-28): fix(mobile): recover cached automatic LAN ports without changing fixed preferences (@Kuddev)
-- **PR #1412** (2026-12-28): Integrate #1398: isolate one-shot tab launches and preserve the local spawner (@Kuddev)
-- **PR #1411** (2026-12-28): fix(workspace): keep viewed agent completions cleared across tab switches (#1347) (@Kuddev)
-- **PR #1410** (2026-12-28): fix(workspace): stop terminal scroll tails moving sidebar tabs and reduce wheel sensitivity (@Kuddev)
-- **PR #1408** (2026-12-28): Record Pebrel 2.7.2 and verified public asset checksums (@Kuddev)
+- **PR #1427** (closed): feat(session): 2/3 own local PTYs in an independent Session Host (@Kuddev)
+- **PR #1425** (2026-12-29): Keep running tabs smooth without rerendering the workspace (@Kuddev)
+- **PR #1424** (2026-12-29): integration: verify desktop terminal input and graphics against current main (@Kuddev)
+- **PR #1423** (2026-12-29): fix(terminal): bound spinner redraws, keep drafts idle and restore the Git Bash icon (@Kuddev)
+- **PR #1422** (2026-12-29): fix(terminal): scroll on Windows touch drag without triggering a text selection (@Kuddev)
+- **PR #1421** (2026-12-29): feat(terminal): complete direct reader image paths and align SIXEL negotiation (@Kuddev)
 
 ---
 
@@ -2405,29 +2468,64 @@ fix(legacy): preserve focus and conversation ownership when a split fails to reo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pty): preserve normal Linux hangup during preview drain and check slave size
+## X. Integrate verified for desktop regression testing
 
 **RULE**:
-When implementing operations in `pebrel_terminal/src/event_loop.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da579af2`: pty): preserve normal Linux hangup during preview drain and check slave size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6cbf337`: Integrate verified for desktop regression testing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_terminal/src/event_loop.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            // The slave can close between a PTY commit and
-                            // its queued preview. Wait for the normal exit
-                            // event, just like the ordinary readable path.
-                            #[cfg(target_os = "linux")]
-                            Err(err) if err.raw_os_error() == Some(libc::EIO) => {
-                                state.pending_resize = None;
-                                resume_mouse = false;
-                                break None;
-                            },
+# Windows 终端触摸与左键事件的归属
+
+## Status
+
+Implemented for #829.
+
+## Context
+
+Windows 把主触点提升为左键事件。终端原先按下就聚焦并启动选区、原生 Shell 编辑或
+TUI 按钮上报。等到移动才判断滚动时，应用已经收到了按键，窗口也可能已经唤起输入法。
+
+## Evidence
+
+锁定的 GPUI 修订 8088bac9 在 gpui_windows/src/events.rs 的
+`handle_mouse_down_msg` 中同步调用输入回调。GPUI 的 `track_focus` 还在冒泡阶段处理默认焦点。
+Windows [GetCurrentInputMessageSource](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource)
+查询当前消息，延迟任务无法恢复按下时的设备身份。
+
+## Decision
+
+[触摸适配器](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch.rs)
+通过[平台适配器](../../../../../../pebrel_app/src/platform/pointer.rs)在左键按下时读取来源。来源缺失或报告为鼠标时再检查提升消息签名及触摸位，排除笔。
+终端正文暂缓焦点和按下动作，保留浮层与滚动条命中优先级。每个视图拥有一个触点和长按任务。
+轻点在原坐标成对提交按下和松开。静止 500 毫秒进入本地选词，随后沿用拖选。
+垂直移动达到 8 个逻辑像素后，按原落点和逐次位移走终端滚动分发，独立累计不足一行的像素。
+跨界松开、失去按键、窗口停用、视图隐藏、布局变化和会话退出都会撤销待处理动作。
+
+## Rejected alternatives
+
+把所有左键拖动解释为滚动会破坏鼠标选区和 TUI 拖拽。先发送左键再补释放仍可能触发点击。
+直接移动历史网格会绕过 TUI 鼠标协议和备用屏滚动。
+
+## Consequences
+
+无需改动 GPUI 或建立全局钩子。只传普通鼠标消息的远程客户端丢失设备身份，
+须由用户在命令面板为当前窗格单独开启拖动滚动。该选项在三端共用同一入口，
+不跨窗格、不持久化，不改动带修饰键的鼠标操作。切换时取消未完成的手势。
+它不会改变原生触屏来源的识别或修改移动端协议。
+
+## Validation
+
+[状态测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch/gesture.rs)
+覆盖阈值和方向反转，设备签名单独在平台层测试。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2437,7 +2535,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da579af2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6cbf337` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

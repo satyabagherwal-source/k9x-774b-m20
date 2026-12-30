@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T20:48:59.161Z",
+  "last_updated": "2026-12-30T21:04:36.775Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207985,6 +207985,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-I6U2",
+      "directive_title": "Integrate verified for desktop regression testing",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I6U2-integrate-verified-for-desktop-regression-testing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-HXCM",
+      "directive_title": "Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口",
+      "source_repo": "higress-group/higress",
+      "source_commit": "d5e90ca2",
+      "staged_file": "11_INBOX/candidate-directives/CD-HXCM-linux-runner-kind-80-443.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-I0EF",
+      "directive_title": "bpf/complexity-tests: remove complexity-tests folder",
+      "source_repo": "cilium/cilium",
+      "source_commit": "1ae1feab",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0EF-bpf-complexity-tests-remove-complexity-tests-folder.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-I25S",
+      "directive_title": "Merge 'Automated CPU Optimization: less memory for large transactions, large row",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "8c8e6e1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-I25S-merge-automated-cpu-optimization-less-memory-for-large-transactions-large-row.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D72B7A",
+      "directive_title": "Integrate verified for desktop regression testing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kuddev-pebrel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D72B7A-integrate-verified-for-desktop-regressio.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-IAW6",
+      "directive_title": "ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口",
+      "source_repo": "higress-group-higress-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IAW6-ci-linux-runner-kind-80-443.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
     }
   ]
 }

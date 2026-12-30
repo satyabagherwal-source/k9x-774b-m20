@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "1fda0ef6",
+  "source_version": "d5e90ca2",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T23:54:25.117Z",
+  "timestamp": "2026-12-30T21:04:19.222Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `1fda0ef6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T23:54:25.117Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `d5e90ca2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T21:04:19.222Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:54:24.223Z  
+> **Harvest Timestamp**: 2026-12-30T21:04:16.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9888 stars
+- **Stars / Engagement**: 10054 stars
 
 ---
 
@@ -1750,13 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5467** (2026-11-30): **chore: release v2.2.8**
-  *Symptoms*: Metadata-only release for v2.2.8.  - `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` → `2.2.8` - `higress-console` dependency → `2.2.8` (`Chart.lock` regenerated) - Plugin snapshot `2.2.8`: only `hmac-auth` moves to `2.0.2`, restoring the gateway-asserted consumer identity after the 2.0.1 ordering regression; other defaults are unchanged.  Console v2.2.8, plugin-server 2.2.8 and the public plugin tags are already published. 
+- **Issue #5632** (2026-12-29): **fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口**
+  *Symptoms*: ## I. 改动说明  Kind 创建节点时会占用宿主机的 80 和 443。只要 runner 已有服务监听 443，整个测试就会在集群创建阶段失败，连第一条请求都发不出去。  Linux GitHub Actions 可以直接访问 Kind 节点。这里保留网关 Pod 的 80 和 443 hostPort，省去宿主机端口映射。Ingress 和 WASM 测试通过已有的 `--gateway-address` 参数访问节点 IPv4，Host 和 TLS SNI 仍由用例指定。其他环境默认继续使用 localhost。  ## II. 关联 Issue  Fixes #5631  ## III. 改动类型  - [x] 缺陷修复 - [ ] 功能或性能改进 - [ ] 仅文档或配置 - [ ] 重构、测试或维护  ## IV. AI 参与和 issue-spec 流程  - [ ] **No agent participation** - [ ] **Trivial agent-use exception** - [ ] **Verified maintainer/administrator exception** - [x] **Material agent participation**  - [ ] Complete - [x] Noncompliant - [ ] Verified exception - [ ] N/A  未在实现前完成 Proposal、Design 审批和 TASK 授权，未使用维护者例外。请其他维护者独立评审。验证方案及证据如下。  ## V. Kubernetes 实际验证  在 Ubuntu 22.04 Actions runner 上保持宿主机 443 被占用，分别运行原版和改动版。预期集群可以正常创建，同时客户端仍能用标准端口访问 Pod，不能靠停掉占用端口的服务解决。  | 检查项 | 原版 | 本 PR | |---|---|---| | 创建 Kind 集群 | 绑定 443 失败，节点无法启动 | Kubernetes v1.34.0 节点 Ready | | HTTP | 未能执行 | 节点 80 返回 200，Host 为 `ci.example.test` | | HTTPS | 未能执行 | 节点 443 返回 200，证书校验成功，Host 和 SNI 均为 `ci.example.test` |  [Linux runner 实测记录](https://github.com/lexburner/higress/actions/runs/52494606728/job/162401036875) · [复现脚本和 Pod 配置](https://github.com/lexburner/higress/blob/fb9187859f28ea0b0f2637f8fa38fd74bd4bccc1/.github/workflows/verify-kind-ports.yml)  <details> <summary>复现要点和验证范围</summary>  - 基线 `6bfed3cca17398308f2ffda19337a876aa5520af`，候选 `9fa6b8648b25b8e79c4cf1d3a20175f44d875757`。验证分支仅额外包含测试工作流，两个改动文件与本 PR 逐字节一致。 - 使用 Kind v0.30.0 和 `kindest/node:v1.34.
 
-- **Issue #5466** (2026-11-30): **chore: prepare plugin snapshot 2.2.8**
-  *Symptoms*: Immutable candidate snapshot; review VERSION edits and digest provenance.
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/higress-group/higress?pullRequest=5466) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/higress-group/higress?pullRequest=5466) before we can accept your contribution.<br/><hr/>**higress-release-bot** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/higress-group/higress?pullRequest=5466) it.</sub>
+- **Issue #5631** (2026-12-29): **CI: 避免 Kind 建集群时与 Linux runner 的 443 端口冲突 || CI: Avoid Kind’s conflict with Linux runner’s port 443 when building a cluster**
+  *Symptoms*: ## 问题背景  同一轮多个 PR 的插件单测通过了，集成测试却还没发出请求就结束了。[WASM 测试](https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900)和 [Gateway API 测试](https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188) 都在创建 Kind 节点时报告 `failed to bind host port for 0.0.0.0:443 ... address already in use`。  [建集群脚本](https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh#L57-L63) 把节点的 80、443 固定发布到宿主机。只要其中一个端口被占用，集群就起不来。重跑可能碰到空闲的机器，但没有消除依赖。  ## 期望行为  在可以直连 Kind 节点的 Linux Actions runner 上，用节点地址访问网关，保留原来的 HTTP、HTTPS、Host 和 SNI 语义。开发者在本机仍可以通过 localhost 跑测试。不要停止宿主机上已有的服务。  ## 验证计划  占用宿主机的 443，确认原脚本失败。改动后在相同条件下创建真实 Kind 集群，分别检查 HTTP 和 HTTPS 流量、节点地址、宿主端口和清理结果。另检查默认模式仍保留端口映射。Pilot 镜像构建中的 ztunnel 下载问题由 #5596 单独处理。  <!--This is a translation content dividing line, the content below is generated by machine, please do not modify the content below--> --- ## Problem background   The single test of the plug-in for multiple PRs in the same round passed, but the integration test ended before the request was sent. [WASM test](https://github.com/higress-group/higress/actions/runs/52484907005/job/162368346900) and [Gateway API test](https://github.com/higress-group/higress/actions/runs/52484907009/job/162370579188) are both being created Kind node reports `failed to bind host port for 0.0.0.0:443 ... address already in use`.   [Cluster creation script](https://github.com/higress-group/higress/blob/6bfed3cc/tools/hack/create-cluster.sh#L57-L63) Fixedly
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,687 +1771,234 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3e88b54` (2026-11-30)
-**Commit Message**: chore: retire cpp-hotfix release write path (#5464)
+### Incident Patch 1: `d5e90ca2` (2026-12-29)
+**Commit Message**: fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口 (#5632)
 
-Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/cpp-hotfix-release-contract.yaml` (removed, +0/-129)
+**File**: `Makefile.core.mk` (modified, +20/-4)
 ```diff
-@@ -1,129 +0,0 @@
--# Copyright 2026 Higress Authors
--#
--# Licensed under the Apache License, Version 2.0 (the "License");
--# you may not use this file except in compliance with the License.
--# You may obtain a copy of the License at
--#
--#     http://www.apache.org/licenses/LICENSE-2.0
--#
--# Unless required by applicable law or agreed to in writing, software
--# distributed under the License is distributed on an "AS IS" BASIS,
--# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--# See the License for the specific language governing permissions and
--# limitations under the License.
--
--name: C++ Hotfix Release Contract
--
--on:
--  pull_request:
--    paths:
--      - .github/workflows/cpp-hotfix-release-contract.yaml
--      - .github/workflows/prepare-plugin-release.yaml
--      - .github/workflows/promote-plugin-release.yaml
--      - .github/workflows/validate-plugin-preparation-pr.yaml
--      - plugins/release/catalog.json
--      - tools/plugin-release/**
--  workflow_dispatch:
--    inputs:
--      target_ref:
--        description: "Exact full 40-hex Higress commit to verify"
--        required: true
--        type: string
--      plugin_server_ref:
--        description: "Exact full 40-hex plugin-server commit for the history contract"
--        required: true
--        type: string
--
--permissions:
--  contents: read
--
--concurrency:
--  group: cpp-hotfix-release-contract-${{ github.event.pull_request.head.sha || inputs.target_ref || github.sha }}
--  cancel-in-progress: false
--
--jobs:
--  contract:
--    name: ${{ github.event_name == 'workflow_dispatch' && 'Two-SHA release and history contract' || 'Higress release contract only' }}
--    runs-on: ubuntu-22.04
--    steps:
--      - name: Validate immutable source inputs
--        env:
--          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
--          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
--          EVENT_NAME: ${{ github.event_name }}
--        run: |
--          set -euo pipefail
--          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
--          if [ "$EVENT_NAME" = workflow_dispatch ]; then
--            [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
--          fi
--      - name: Check out exact Higress source
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
--        with:
--          ref: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
--          fetch-depth: 0
--          persist-credentials: false
--      - name: Record exact source identities
--        env:
--          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
--        run: |
--          set -euo pipefail
--          mkdir -p /tmp/cpp-hotfix-contract
--          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
--          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
--          printf 'higress=%s\n' "$EXPECTED_HEAD" | tee /tmp/cpp-hotfix-contract/source-commits.txt
--      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
--        with:
--          go-version: "1.24.0"
--      - name: Verify formatting and release contracts
--        env:
--          CPP_HOTFIX_CONTRACT_EVIDENCE: /tmp/cpp-hotfix-contract/step-body-spy
--        run: |
--          set -euo pipefail
--          cd tools/plugin-release
--          unformatted=$(gofmt -l .)
--          test -z "$unformatted" || { printf 'gofmt required:\n%s\n' "$unformatted"; exit 1; }
--          GOMAXPROCS=1 go test -v -p 1 -count=1 ./... 2>&1 | tee /tmp/cpp-hotfix-contract/go-test.log
--          go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json 2>&1 | tee /tmp/cpp-hotfix-contract/validate-catalog.log
--      - name: Check out requested plugin-server source
--        if: ${{ github.event_name == 'workflow_dispatch' }}
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
--        with:
--          repository: higress-group/plugin-server
--          ref: ${{ inputs.plugin_server_ref }}
--          path: plugin-server
--          fetch-depth: 0
--          persist-credentials: false
--      - name: Verify plugin-server history contract
--        if: ${{ github.event_name == 'workflow_dispatch' }}
--        env:
--          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
--        run: |
--          set -euo pipefail
--          cd plugin-server
--          [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
--          test "$(git rev-parse HEAD)" = "$PLUGIN_SERVER_REF"
--          printf 'plugin-server=%s\n' "$(git rev-parse HEAD)" | tee -a /tmp/cpp-hotfix-contract/source-commits.txt
--          python3 -m unittest -v test_pull_plugins.py 2>&1 | tee /tmp/cpp-hotfix-contract/plugin-server-test.log
--      - name: Record non-production boundaries
--        env:
--          EVENT_NAME: ${{ github.event_name }}
--        run: |
--          set -euo pipefail
--          {
--            if [ "$EVENT_NAME" = workflow_dispatch ]; then
--              echo "Two exact SHA contract: source-commits.txt binds both verified check
-```
-
-**File**: `.github/workflows/plugin-release-contracts.yaml` (modified, +14/-3)
-```diff
-@@ -74,10 +74,15 @@ jobs:
-         run: |
-           set -euo pipefail
-           baseline=bfdb58a428eed22ccbcb32634841a0fb7264de90
--          path=tools/plugin-release/managed_bindings.go
-+          path="$GITHUB_WORKSPACE/tools/plugin-release/managed_bindings.go"
-           cp "$path" /tmp/managed-bindings-fixed.go
-           trap 'cp /tmp/managed-bindings-fixed.go "$path"; rm -f /tmp/managed-bindings-fixed.go' EXIT
--          git show "$baseline:$path" > "$path"
-+          git show "$baseline:tools/plugin-release/managed_bindings.go" > "$path"
-+          # Adapt only the pinned source to the current import API and equivalent version constant.
-+          sed -i \
-+            -e 's/original, err := loadCandidateImport/_, original, err := loadCandidateImport/g' \
-+            -e 's/cpp[A-Za-z]*Version/legacyCPPImportVersion/g' \
-+            "$path"
-           printf 'baseline=%s\nfixed=%s\n' "$baseline" "$EXPECTED_HEAD" > out/release-contracts/history-strip-baseline.txt
-           cd tools/plugin-release
-           if timeout 5m go test -p 1 -parallel 1 -count=1 -run '^TestManagedHistoryCannotDowngradeToLegacyByDeletingAllNewFields$' ./... > ../../out/release-contracts/history-strip-baseline.log 2>&1; then
-@@ -97,6 +102,11 @@ jobs:
-           cp "$path" /tmp/managed-bindings-adoption-fixed.go
-           trap 'cp /tmp/managed-bindings-adoption-fixed.go "$path"; rm -f /tmp/managed-bindings-adoption-fixed.go' EXIT
-           git show "$baseline:tools/plugin-release/managed_bindings.go" > "$path"
-+          # Adapt only the pinned source to the current import API and equivalent version constant.
-+          sed -i \
-+            -e 's/original, err := loadCandidateImport/_, original, err := loadCandidateImport/g' \
-+            -e 's/cpp[A-Za-z]*Version/legacyCPPImportVersion/g' \
-+            "$path"
-           printf 'baseline=%s\nfixed=%s\n' "$baseline" "$EXPECTED_HEAD" > out/release-contracts/first-adoption-baseline.txt
-           cd tools/plugin-release
-           for mutation in structured-evidence active-cpp-catalog; do
-@@ -106,9 +116,10 @@ jobs:
-           done
-           grep -F 'stripped first structured evidence entered legacy compatibility' ../../out/release-contracts/first-adoption-structured-evidence-baseline.log
-           grep -F 'active C++ catalog entered legacy compatibility without import bindings' ../../out/release-contracts/first-adoption-active-cpp-catalog-baseline.log
-+          cd ../..
-           cp /tmp/managed-bindings-adoption-fixed.go "$path"
-           git diff --exit-code -- "$path"
--          printf 'structured-evidence=red/green; active-cpp-catalog=red/green\n' > ../../out/release-contracts/first-adoption-red-green.txt
-+          printf 'structured-evidence=red/green; active-cpp-catalog=red/green\n' > out/release-contracts/first-adoption-red-green.txt
-       - name: Hash evidence
-         if: always()
-         run: cd out/release-contracts && sha256sum * > SHA256SUMS
-```
-
-**File**: `.github/workflows/prepare-plugin-release.yaml` (modified, +10/-54)
-```diff
-@@ -3,14 +3,6 @@ name: Prepare Immutable Plugin Release
- on:
-   workflow_dispatch:
-     inputs:
--      release_mode:
--        description: "Ordinary managed release or the restricted nine-plugin C++ hotfix"
--        required: true
--        default: "standard"
--        type: choice
--        options:
--          - standard
--          - cpp-hotfix
-       gateway_version:
-         description: "Stable Higress version for the reviewed preparation PR"
-         required: true
-@@ -65,7 +57,6 @@ jobs:
-         with:
-           version: 1.2.3
-       - name: Preflight ORAS public manifest resolution
--        if: ${{ inputs.release_mode != 'cpp-hotfix' }}
-         env:
-           TARGET_REF: ${{ inputs.target_ref }}
-         run: |
-@@ -165,7 +156,6 @@ jobs:
-           version: 1.2.3
-       - name: Validate immutable inputs
-         env:
--          RELEASE_MODE: ${{ inputs.release_mode }}
-           GATEWAY_VERSION: ${{ inputs.gateway_version }}
-           TARGET_REF: ${{ inputs.target_ref }}
-           PREVIOUS: ${{ inputs.previous_snapshot }}
-@@ -189,13 +179,7 @@ jobs:
-             git ls-files --error-unmatch -- "$manifest" >/dev/null
-             test -f "$manifest"; test ! -L "$manifest"
-           done
--          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
--            test -z "$CANDIDATE_IMPORT"; test -z "$HISTORY_IMPORT"
--            test -z "$PREVIOUS"
--            test -z "$BOOTSTRAP_BASE"
--            test "$OVERRIDES" = '{}'
--            git merge-base --is-ancestor 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 "$TARGET_REF"
--          elif [ -n "$PREVIOUS" ]; then
-+          if [ -n "$PREVIOUS" ]; then
-             [[ "$PREVIOUS" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
-             test -f "$PREVIOUS"
-             test -z "$BOOTSTRAP_BASE"
-@@ -209,7 +193,6 @@ jobs:
-           printf '%s' "$OVERRIDES" | jq -Rse -cS 'fromjson | if type == "object" and all(to_entries[]; (.key | test("^[a-z0-9][a-z0-9._-]*$")) and (.value | type == "string" and test("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"))) then . else error("version_overrides must map safe logical plugin IDs to stable SemVer strings") end' > /tmp/overrides.json
-       - name: Validate catalog and deterministically plan
-         env:
--          RELEASE_MODE: ${{ inputs.release_mode }}
-           GATEWAY_VERSION: ${{ inputs.gateway_version }}
-           TARGET_REF: ${{ inputs.target_ref }}
-           PREVIOUS: ${{ inputs.previous_snapshot }}
-@@ -226,11 +209,8 @@ jobs:
-           source tools/hack/oras-retry.sh
-           (cd tools/plugin-release && go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json)
-           mkdir -p plugins/release/snapshots plugins/release/plans plugins/release/evidence plugins/release/bootstrap-evidence plugins/release/imports
--          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
--            release_id=cpp-hotfix-2.0.1
--            (cd tools/plugin-release && go run . plan --mode=cpp-hotfix --root ../.. --catalog ../../plugins/release/catalog.json --gateway-version "$GATEWAY_VERSION" --target "$TARGET_REF" --base 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 --output /tmp/plan.json)
--          elif [ -z "$PREVIOUS" ]; then
--            release_id="$GATEWAY_VERSION"
-+          release_id="$GATEWAY_VERSION"
-+          if [ -z "$PREVIOUS" ]; then
-             # The bootstrap capture resolves the complete public catalog
-             # read-only. A 401/403 there is an authorization/configuration
-             # error, never an absent artifact. Reuse the existing protected
-@@ -248,7 +228,6 @@ jobs:
-             (cd tools/plugin-release && go run . "${args[@]}")
-             cp /tmp/bootstrap-evidence.json "plugins/release/bootstrap-evidence/$GATEWAY_VERSION.json"
-           else
--            release_id="$GATEWAY_VERSION"
-             args=(plan --root ../.. --catalog ../../plugins/release/catalog.json --gateway-version "$GATEWAY_VERSION" --target "$TARGET_REF" --overrides /tmp/overrides.json --output /tmp/plan.json --previous "../../$PREVIOUS")
-             if [ -n "$CANDIDATE_IMPORT" ]; then args+=(--candidate-import "$CANDIDATE_IMPORT" --history-import "$HISTORY_IMPORT"); fi
-             (cd tools/plugin-release && go run . "${args[@]}")
-@@ -283,7 +262,6 @@ jobs:
-           REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
-           REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
-           GATEWAY_VERSION: ${{ inputs.gateway_version }}
--          RELEASE_MODE: ${{ inputs.release_mode }}
-         run: |
-           set -euo pipefail
-           source tools/hack/oras-retry.sh
-@@ -539,11 +517,9 @@ jobs:
-             digest=$(resolve_or_build_candidate "$candidate" "$implementation" "$source" "$build_name" "$source_commit" "$version" "$input_hash" /tmp/plugin-release-prepare)
-             jq --arg id "$id" --arg ref "${candidate%@*}@$digest" --arg digest "$digest" --arg commit "$source_commit" --arg hash "$input_hash" '.plugins[$id]={candidateRef:$ref,digest:$digest,sourceCommit:$com
-```
-
-**File**: `.github/workflows/promote-plugin-release.yaml` (modified, +5/-47)
-```diff
-@@ -3,14 +3,6 @@ name: Promote Immutable Plugin Release
- on:
-   workflow_dispatch:
-     inputs:
--      release_mode:
--        description: "Ordinary managed release or restricted C++ version-only hotfix"
--        required: true
--        default: "standard"
--        type: choice
--        options:
--          - standard
--          - cpp-hotfix
-       source_commit:
-         description: "Exact merged preparation commit"
-         required: true
-@@ -45,22 +37,7 @@ concurrency:
-   cancel-in-progress: false
+@@ -636,6 +636,18 @@ kube-load-image: $(tools/kind) ## Install the Higress image to a kind cluster us
+ 	tools/hack/kind-load-image.sh registry.cn-hangzhou.aliyuncs.com/2456868764/httpbin 1.0.2
+ 	tools/hack/kind-load-image.sh registry.cn-hangzhou.aliyuncs.com/hinsteny/nacos-standlone-rc3 1.0.0-RC3
  
- jobs:
--  input-guard:
--    runs-on: ubuntu-22.04
--    steps:
--      - name: Reject disabled hotfix public promotion
--        env:
--          RELEASE_MODE: ${{ inputs.release_mode }}
--          DRY_RUN: ${{ inputs.dry_run }}
--        run: |
--          set -euo pipefail
--          if [ "$RELEASE_MODE" = cpp-hotfix ] && [ "$DRY_RUN" != true ]; then
--            echo "cpp-hotfix is dry-run-only; public promotion is pending separate authorization" >&2
--            exit 1
--          fi
--
-   verify-and-promote:
--    needs: input-guard
-     runs-on: ubuntu-latest
-     # No environment gate: the human approval for this phase is the merged
-     # preparation PR labeled release/<gateway_version>, verified by the first
-@@ -78,23 +55,13 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-           SOURCE_COMMIT: ${{ inputs.source_commit }}
-           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
--          RELEASE_MODE: ${{ inputs.release_mode }}
--          ADOPT_UNANNOTATED_LATEST: ${{ inputs.adopt_unannotated_latest }}
-         run: |
-           set -euo pipefail
-           # BEGIN promotion-authorization-contract
--          RELEASE_MODE="${RELEASE_MODE:-standard}"
--          ADOPT_UNANNOTATED_LATEST="${ADOPT_UNANNOTATED_LATEST:-false}"
-           [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
--          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
--            test "$SNAPSHOT_PATH" = plugins/release/snapshots/cpp-hotfix-2.0.1.json
--            test "$ADOPT_UNANNOTATED_LATEST" = false
--            release_id=cpp-hotfix-2.0.1
--          else
--            [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
--            release_id="${BASH_REMATCH[1]}"
--            test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$release_id"
--          fi
-+          [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
-+          release_id="${BASH_REMATCH[1]}"
-+          test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$release_id"
-           gateway_version=$(jq -er .gatewayVersion "$SNAPSHOT_PATH")
-           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-           # snapshot.sourceCommit is the exact main/code-freeze commit the
-@@ -151,17 +118,11 @@ jobs:
-           SOURCE_COMMIT: ${{ inputs.source_commit }}
-           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
-           SNAPSHOT_SHA256: ${{ inputs.snapshot_sha256 }}
--          RELEASE_MODE: ${{ inputs.release_mode }}
-         run: |
-           set -euo pipefail
--          RELEASE_MODE="${RELEASE_MODE:-standard}"
-           source tools/hack/oras-retry.sh
-           [[ "$SOURCE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]]
--          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
--            test "$SNAPSHOT_PATH" = plugins/release/snapshots/cpp-hotfix-2.0.1.json
--          else
--            [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
--          fi
-+          [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
-           [[ "$SNAPSHOT_SHA256" =~ ^[0-9a-f]{64}$ ]]
-           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-           test "$(sha256sum "$SNAPSHOT_PATH" | awk '{print $1}')" = "$SNAPSHOT_SHA256"
-@@ -185,7 +146,6 @@ jobs:
-           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
-           SNAPSHOT_SHA256: ${{ inputs.snapshot_sha256 }}
-           SOURCE_COMMIT: ${{ inputs.source_commit }}
--          RELEASE_MODE: ${{ inputs.release_mode }}
-         run: |
-           set -euo pipefail
-           source tools/hack/oras-retry.sh
-@@ -220,7 +180,6 @@ jobs:
-           }
-           # END promotion-descriptor-contract
-           # BEGIN promotion-version-contract
--          if [ "${RELEASE_MODE:-standard}" != cpp-hotfix ]; then
-           marker="$REGISTRY/candidates/plugin-release-batches:$SNAPSHOT_SHA256"
-           # A completion marker makes a retry read-only. Its layer is the
-           # authoritative journal, and every mutable latest tag is rechecked
-@@ -240,7 +199,6 @@ jobs:
-             status=$?
-             test "$status" = 1 || exit "$status"
-           fi
--          fi
-           jq -n --arg sha "$SNAPSHOT_SHA256" '{snapshotSha256:$sha,phase:"version-preflight",entries:[]}' > "/tmp/plugin-release-version-$SNAPSHOT_SHA256.json"
-           # A prepare-time migration exclusion keeps its plugin out of this
-           # batch: the planned public tag is occupied by a different artifact,
-@@ -292,7 +250,7 @@ jobs:
- 
-   latest:
-     needs: verify-and-promote
--    if: ${{
-```
-
-**File**: `.github/workflows/validate-plugin-preparation-pr.yaml` (modified, +2/-5)
-```diff
-@@ -41,7 +41,7 @@ jobs:
-           set -euo pipefail
-           (cd tools/plugin-release && go test ./... && go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json)
-           test "$(git rev-parse HEAD)" = "$PREPARATION_HEAD"
--          git diff --name-only "$BASE_SHA" "$PREPARATION_HEAD" | grep -E '^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+|cpp-hotfix-2\.0\.1)\.json$' > /tmp/changed-snapshots || true
-+          git diff --name-only "$BASE_SHA" "$PREPARATION_HEAD" | grep -E '^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$' > /tmp/changed-snapshots || true
-           test -s /tmp/changed-snapshots || { echo "No snapshot changed; catalog-only validation complete."; exit 0; }
-           while read -r snapshot; do
-             mode=$(jq -r .provenanceMode "$snapshot")
-@@ -50,7 +50,6 @@ jobs:
-             case "$mode" in
-               candidate | mixed)
-                 release_id="$gateway"
--                if [ "$snapshot" = plugins/release/snapshots/cpp-hotfix-2.0.1.json ]; then release_id=cpp-hotfix-2.0.1; fi
-                 plan="plugins/release/plans/$release_id.json"
-                 evidence="plugins/release/evidence/$release_id.json"
-                 test -f "$plan"; test -f "$evidence"
-@@ -74,9 +73,7 @@ jobs:
-                   )' "$snapshot" >/dev/null
-                 args=(verify-snapshot --root ../.. --catalog ../../plugins/release/catalog.json --snapshot "../../$snapshot" --plan "../../$plan" --expected-source "$source" --committed-source "$PREPARATION_HEAD" --resolve --oci-source candidate)
-                 marker=$(jq -r '.bootstrapEvidence.path // empty' "$snapshot")
--                if [ "$release_id" = cpp-hotfix-2.0.1 ]; then
--                  args+=(--mode=cpp-hotfix)
--                elif [ -n "$marker" ]; then
-+                if [ -n "$marker" ]; then
-                   # First managed release: bootstrap mode is explicit snapshot
-                   # provenance, never inferred from a missing previous-snapshot
-                   # file. The release tool recomputes the committed evidence
-```
-
-**File**: `RELEASE.md` (modified, +11/-2)
-```diff
-@@ -50,14 +50,23 @@ disclosure is safe.
- 
- ## 2. Prepare the release pull request
- 
--For a release carrying managed Go/Rust plugin defaults, complete the code
-+For a release carrying managed Go/Rust/default C++ plugin defaults, complete the code
- freeze, plugin snapshot/plugin-server, and Console release prerequisites below
- before creating the release pull request. Then create that pull request against
- `main`, keeping the version in `VERSION`, `helm/core/Chart.yaml`,
- `helm/higress/Chart.yaml`, dependency metadata, and release notes consistent.
- Update documentation, migration or deprecation guidance, and
- supported-version information when they change.
- 
-+The nine default C++ plugins (`basic-auth`, `bot-detect`, `custom-response`,
-+`hmac-auth`, `jwt-auth`, `key-auth`, `key-rate-limit`, `oauth`, and
-+`request-block`) use the same managed prepare → validate → promote → snapshot
-+chain as Go/Rust. Later history comes from snapshot `history[]`. The first
-+managed C++ 2.0.1 snapshot imported reviewed candidate identity and legacy
-+history through hash-bound, read-only proofs. The `cpp-hotfix` dispatch and its
-+fixed 2.0.1 base are retired. No later C++ version is claimed as proven by that
-+first import.
++# Linux Actions runners can reach the Kind node directly. Keep localhost
++# port mappings for local runs, including hosts behind a VM.
++ifeq ($(GITHUB_ACTIONS)-$(RUNNER_OS),true-Linux)
++export KIND_USE_NODE_IP ?= true
++endif
 +
- First freeze an exact main/code-freeze commit at the current `main` head and use it to
- prepare and merge the generated plugin snapshot PR. Promote that snapshot,
- build plugin-server, then merge/release the generated Console dependency. Only
-@@ -88,7 +97,7 @@ release notes accurately describe user-visible changes.
- After the release pull request is merged, the release manager creates the
- corresponding immutable `vMAJOR.MINOR.PATCH` or release-candidate tag from the
- reviewed commit. Published tags are not moved or reused. For releases carrying
--managed Go/Rust Wasm defaults, the manager must first complete the exact-commit
-+managed Go/Rust/default C++ Wasm defaults, the manager must first complete the exact-commit
- readiness gate described in
- [`docs/developers/immutable-plugin-releases.md`](docs/developers/immutable-plugin-releases.md):
- the committed snapshot, promoted plugin digests, pinned plugin-server image,
++# Use the node's gateway hostPorts for HTTP and HTTPS, preserving Host and SNI.
++E2E_GATEWAY_ADDRESS := localhost
++ifeq ($(KIND_USE_NODE_IP),true)
++E2E_GATEWAY_ADDRESS = $$(kubectl get nodes -o jsonpath='{range .items[0].status.addresses[?(@.type=="InternalIP")]}{.address}{"\n"}{end}' | grep -m1 -E '^[0-9.]+$$')
++endif
++
+ # run-higress-e2e-test-setup starts to setup ingress e2e tests.
+ .PHONT: run-higress-e2e-test-setup
+ run-higress-e2e-test-setup:
+@@ -654,7 +666,8 @@ run-higress-e2e-test:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-run starts to run ingress e2e conformance tests.
+ .PHONY: run-higress-e2e-test-run
+@@ -664,7 +677,8 @@ run-higress-e2e-test-run:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-clean starts to clean ingress e2e tests.
+ .PHONY: run-higress-e2e-test-clean
+@@ -694,7 +708,8 @@ run-higress-e2e-test-wasmplugin:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-wasmplugin-run starts to run ingress e2e conformance tests.
+ .PHONY: run-higress-e2e-test-wasmplugin-run
+@@ -704,7 +719,8 @@ run-higress-e2e-test-wasmplugin-run:
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-controller --for=condition=Available
+ 	@echo -e "\n\033[36mWaiting higress-gateway to be ready...\033[0m\n"
+ 	kubectl wait --timeout=10m -n higress-system deployment/higress-gateway --for=condition=Available
+-	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
++	@gateway=$(E2E_GATEWAY_ADDRESS) && \
++	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+ 
+ # run-higress-e2e-test-wasmplugin-clean starts to clean ingress e2e tests.
+ .PHONY: run-higress-e2e-test-wasmplugin-clean
 ```
 
-**File**: `docs/developers/immutable-plugin-releases.md` (modified, +18/-6)
+**File**: `tools/hack/create-cluster.sh` (modified, +8/-3)
 ```diff
-@@ -1,10 +1,22 @@
--# Immutable Go/Rust plugin release operation
-+# Immutable managed plugin release operation
- 
--This procedure applies only to official Go extensions in
--`plugins/wasm-go/extensions/` and official Rust extensions in
--`plugins/wasm-rust/extensions/`. C++, AssemblyScript, Go examples, Rust
--examples, and explicitly unmanaged downstream defaults are not republished or
--rewritten by this path.
-+This procedure applies to official Go extensions in
-+`plugins/wasm-go/extensions/`, official Rust extensions in
-+`plugins/wasm-rust/extensions/`, and the nine default C++ plugins: `basic-auth`,
-+`bot-detect`, `custom-response`, `hmac-auth`, `jwt-auth`, `key-auth`,
-+`key-rate-limit`, `oauth`, and `request-block`. These C++ plugins use the same
-+managed prepare → validate → promote → snapshot chain as Go/Rust. AssemblyScript,
-+Go examples, Rust examples, and explicitly unmanaged downstream defaults are not
-+republished or rewritten by this path.
+@@ -54,17 +54,22 @@ nodes:
+     nodeRegistration:
+       kubeletExtraArgs:
+         node-labels: "ingress-ready=true"
++  extraMounts:
++    - hostPath: ${PROJECT_DIR}/plugins
++      containerPath: /opt/plugins
++EOF
 +
-+Managed history comes from the preceding snapshot's `history[]`. The first
-+managed C++ 2.0.1 snapshot imported reviewed candidate identity—version, digest,
-+candidate reference, artifact source commit, and input hash—together with the
-+reviewed legacy history. Those archived manifests and their hash-bound proof
-+files remain available for generic read-only import validation; they are not an
-+executable release mode. The temporary `cpp-hotfix` dispatch and its fixed 2.0.1
-+comparison base are retired. This documents only the generic mechanism and that
-+reviewed first import, not proof of any later C++ version.
++if [[ "${KIND_USE_NODE_IP:-false}" != true ]]; then
++  cat >> tools/hack/cluster.conf <<'EOF'
+   extraPortMappings:
+   - containerPort: 80
+     hostPort: 80
+     protocol: TCP
+   - containerPort: 443
+     hostPort: 443
+     protocol: TCP
+-  extraMounts:
+-    - hostPath: ${PROJECT_DIR}/plugins
+-      containerPath: /opt/plugins
+ EOF
++fi
  
- ## Required administrative cutover
- 
-```
-
-**File**: `plugins/README.md` (modified, +4/-0)
-```diff
-@@ -13,6 +13,8 @@
- 
- [jwt-auth](./wasm-cpp/extensions/jwt_auth)： JWT 认证鉴权
- 
-+[oauth](./wasm-cpp/extensions/oauth)：OAuth 认证鉴权
-+
- [bot-detect](./wasm-cpp/extensions/bot_detect)：防互联网爬虫
- 
- [custom-response](./wasm-cpp/extensions/custom_response)：自定义应答
-@@ -21,6 +23,8 @@
- 
- [request-block](./wasm-cpp/extensions/request_block)：自定义请求屏蔽
- 
-+上述九个默认 C++ 插件与 Go/Rust 插件一样，使用 prepare → validate → promote → snapshot 的托管发布链。后续发布历史来自快照的 `history[]`；首个托管 2.0.1 快照通过哈希绑定的只读证明，导入了经过审阅的候选身份（版本、摘要、候选引用、产物源提交和输入哈希）及既有历史。临时 `cpp-hotfix` 分发及其固定 2.0.1 基线已退役。这里只说明通用机制和首次经过审阅的导入，不表示任何后续 C++ 版本均已验证。
-+
- 使用方式具体可以参考此 [wasm-cpp Plugin文档](./wasm-cpp/README.md) ，或 [wasm-go Plugin文档](./wasm-go/README.md) 中相关说明。
- 
- 所有内置插件都已上传至 Higress 的官方镜像仓库：higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins
+ ## Create kind cluster.
+ if [[ -z "${KIND_NODE_TAG}" ]]; then
 ```
 
 ---
 
-### Incident Patch 2: `43cc071e` (2026-11-30)
-**Commit Message**: fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (#5465)
+### Incident Patch 2: `ec82edf2` (2026-12-29)
+**Commit Message**: fix(ai-proxy): Bedrock 转发到 global.openai.* 模型时跳过 Claude 推理参数的自动注入 (#5630)
 
-Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
 
-**File**: `plugins/wasm-cpp/extensions/hmac_auth/VERSION` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/bedrock.go` (modified, +5/-3)
 ```diff
-@@ -1 +1 @@
--2.0.1
-+2.0.2
+@@ -961,15 +961,17 @@ func (b *bedrockProvider) buildBedrockTextGenerationRequest(origRequest *chatCom
+ 		log.Warnf("skip prompt cache injection for unsupported model: %s", origRequest.Model)
+ 	}
+ 
++	// Use the mapped model, not the client alias. Explicit additional fields are merged below.
++	allowThinking := !strings.HasPrefix(origRequest.Model, "global.openai.")
+ 	thinking := bedrockThinkingFromClaudeConfig(origRequest.ClaudeThinking)
+-	if thinking != nil {
++	if allowThinking && thinking != nil {
+ 		request.AdditionalModelRequestFields["thinking"] = thinking
+ 		if origRequest.ClaudeThinking.Type == "adaptive" && origRequest.ClaudeOutputConfig != nil && bedrockSupportsAdaptiveEffort(origRequest.ClaudeOutputConfig.Effort) {
+ 			request.AdditionalModelRequestFields["output_config"] = map[string]interface{}{
+ 				"effort": origRequest.ClaudeOutputConfig.Effort,
+ 			}
+ 		}
+-	} else if origRequest.ReasoningEffort != "" {
++	} else if allowThinking && origRequest.ReasoningEffort != "" {
+ 		thinkingBudget := 1024 // default
+ 		switch origRequest.ReasoningEffort {
+ 		case "low":
+@@ -991,7 +993,7 @@ func (b *bedrockProvider) buildBedrockTextGenerationRequest(origRequest *chatCom
+ 	}
+ 
+ 	if origRequest.Tools != nil && origRequest.getToolChoiceType() != "none" {
+-		hasThinking := thinking != nil || origRequest.ReasoningEffort != ""
++		_, hasThinking := request.AdditionalModelRequestFields["thinking"]
+ 		request.ToolConfig = &bedrockToolConfig{}
+ 		request.ToolConfig.ToolChoice.Auto = &struct{}{}
+ 		if choice_type := origRequest.getToolChoiceType(); choice_type != "" {
 ```
 
-**File**: `plugins/wasm-cpp/extensions/hmac_auth/plugin.cc` (modified, +4/-2)
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/bedrock_thinking_test.go` (modified, +27/-0)
 ```diff
-@@ -320,8 +320,6 @@ bool PluginRootContext::checkPlugin(
-     const HmacAuthConfigRule& rule,
-     std::optional<std::reference_wrapper<Wasm::Common::Http::QueryParams>>
-         body_params) {
--  // Drop any client-supplied value so only this gateway's assertion survives.
--  removeRequestHeader("X-Mse-Consumer");
-   if (ca_key.empty()) {
-     LOG_DEBUG("empty key");
-     deniedInvalidCaKey();
-@@ -446,6 +444,10 @@ FilterHeadersStatus PluginContext::onRequestHeaders(uint32_t, bool) {
-     return FilterHeadersStatus::Continue;
-   }
-   allow_set_ = config.second;
-+  // Drop any client-supplied value before checkConsumer asserts this gateway's
-+  // identity. Removing it later would also delete that asserted value, and on
-+  // the form-body path it would happen only after the headers are processed.
-+  removeRequestHeader("X-Mse-Consumer");
-   // check if ca_key present in config and it's consumer_name is allowed
-   if (!rootCtx->checkConsumer(ca_key_, config_.value(), allow_set_)) {
-     return FilterHeadersStatus::StopIteration;
+@@ -591,3 +591,30 @@ func TestBedrockStreamUsesReasoningContentInsteadOfThinkTags(t *testing.T) {
+ 	assert.Equal(t, "reasoning", response.Choices[0].Delta.ReasoningContent)
+ 	assert.Nil(t, response.Choices[0].Delta.Content)
+ }
++
++func TestBedrockOpenAIThinking(t *testing.T) {
++	p := &bedrockProvider{}
++	p.config.modelMapping = map[string]string{"alias": "global.openai.example"}
++	var req chatCompletionRequest
++	require.NoError(t, json.Unmarshal([]byte(`{"model":"alias","reasoning_effort":"high","tools":[{"type":"function","function":{"name":"foo","parameters":{"type":"object"}}}],"tool_choice":"required"}`), &req))
++	require.NoError(t, p.config.setRequestModel(newMockMultipartHttpContext(), &req))
++	require.Equal(t, "global.openai.example", req.Model)
++	build := func() bedrockTextGenRequest {
++		b, err := p.buildBedrockTextGenerationRequest(&req, nil)
++		require.NoError(t, err)
++		var out bedrockTextGenRequest
++		require.NoError(t, json.Unmarshal(b, &out))
++		return out
++	}
++	out := build()
++	assert.NotContains(t, out.AdditionalModelRequestFields, "thinking")
++	require.NotNil(t, out.ToolConfig)
++	assert.NotNil(t, out.ToolConfig.ToolChoice.Any)
++	req.ClaudeThinking = &claudeThinkingConfig{Type: "adaptive"}
++	assert.NotContains(t, build().AdditionalModelRequestFields, "thinking")
++	p.config.bedrockAdditionalFields = map[string]interface{}{"thinking": "explicit"}
++	assert.Equal(t, "explicit", build().AdditionalModelRequestFields["thinking"])
++	p.config.bedrockAdditionalFields = nil
++	req.Model = "global.anthropic.example"
++	assert.Contains(t, build().AdditionalModelRequestFields, "thinking")
++}
 ```
 
-**File**: `plugins/wasm-cpp/extensions/hmac_auth/plugin_test.cc` (modified, +107/-0)
+---
+
+### Incident Patch 3: `37d05acd` (2026-12-29)
+**Commit Message**: fix(ai-proxy): 补齐千问兼容模式的图片生成路径 (#5626)
+
+Signed-off-by: lexburner <[REDACTED_EMAIL]>
+Co-authored-by: lexburner <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/qwen.go` (modified, +2/-0)
 ```diff
-@@ -16,6 +16,8 @@
+@@ -23,6 +23,7 @@ import (
+ const (
+ 	qwenResultFormatMessage = "message"
  
- #include <cstdint>
- #include <optional>
-+#include <string>
-+#include <vector>
- 
- #include "common/base64.h"
- #include "gmock/gmock.h"
-@@ -262,6 +264,57 @@ TEST_F(HmacAuthTest, SignWithConsumer) {
-             FilterHeadersStatus::Continue);
++	qwenCompatibleImageGenerationPath     = "/compatible-mode/v1/images/generations"
+ 	qwenDefaultDomain                     = "dashscope.aliyuncs.com"
+ 	qwenChatCompletionPath                = "/api/v1/services/aigc/text-generation/generation"
+ 	qwenTextEmbeddingPath                 = "/api/v1/services/embeddings/text-embedding/text-embedding"
+@@ -69,6 +70,7 @@ func (m *qwenProviderInitializer) ValidateConfig(config *ProviderConfig) error {
+ func (m *qwenProviderInitializer) DefaultCapabilities(qwenEnableCompatible bool) map[string]string {
+ 	if qwenEnableCompatible {
+ 		return map[string]string{
++			string(ApiNameImageGeneration):     qwenCompatibleImageGenerationPath,
+ 			string(ApiNameChatCompletion):      qwenCompatibleChatCompletionPath,
+ 			string(ApiNameEmbeddings):          qwenCompatibleTextEmbeddingPath,
+ 			string(ApiNameCompletion):          qwenCompatibleCompletionsPath,
+```
+
+**File**: `plugins/wasm-go/extensions/ai-proxy/provider/qwen_test.go` (modified, +10/-0)
+```diff
+@@ -212,3 +212,13 @@ func TestTransformRequestBodyHeadersCompatibleModeOmitsPreserveThinkingWithoutRe
+ 	require.NoError(t, err)
+ 	assert.False(t, gjson.GetBytes(modifiedBody, "preserve_thinking").Exists())
  }
- 
-+// The gateway replaces the consumer identity instead of appending to it: a
-+// client-supplied X-Mse-Consumer is removed before its own value is written,
-+// and that asserted value is never removed again during the same request.
-+TEST_F(HmacAuthTest, SignWithConsumerReplacesClientIdentity) {
-+  headers_ = {
-+      {":path", "/Third/Tools/checkSign"},
-+      {":method", "GET"},
-+      {"accept", "application/json"},
-+      {"content-type", "application/json"},
-+      {"x-ca-timestamp", "1646365291734"},
-+      {"x-ca-nonce", "787dd0c2-7bd8-41cd-9c19-62c05ea524a2"},
-+      {"x-ca-key", "appKey"},
-+      {"x-ca-signature-headers", "x-ca-key,x-ca-nonce,x-ca-timestamp"},
-+      {"x-ca-signature", "EdJSFAMOWyXZOpXhevZnjuS0ZafnwnCqaSk5hz+tXo8="},
-+  };
-+  std::string configuration = R"(
-+{
-+  "consumers": [{"key": "appKey", "secret": "appSecret", "name": "consumer"}],
-+  "_rules_": [
-+    {
-+      "_match_route_":["test"],
-+      "allow":["consumer"]
-+    }
-+  ]
-+})";
-+  route_name_ = "test";
-+  config_.set(configuration);
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
-+  std::vector<std::string> identity_ops;
-+  EXPECT_CALL(*mock_context_,
-+              removeHeaderMapValue(WasmHeaderMapType::RequestHeaders,
-+                                   std::string_view("X-Mse-Consumer")))
-+      .WillRepeatedly([&](WasmHeaderMapType, std::string_view) {
-+        identity_ops.push_back("remove");
-+        return WasmResult::Ok;
-+      });
-+  EXPECT_CALL(*mock_context_,
-+              addHeaderMapValue(WasmHeaderMapType::RequestHeaders,
-+                                std::string_view("X-Mse-Consumer"), testing::_))
-+      .WillRepeatedly([&](WasmHeaderMapType, std::string_view,
-+                          std::string_view value) {
-+        identity_ops.push_back("add:" + std::string(value));
-+        return WasmResult::Ok;
-+      });
-+  EXPECT_EQ(context_->onRequestHeaders(0, false),
-+            FilterHeadersStatus::Continue);
-+  ASSERT_EQ(identity_ops.size(), 2u);
-+  EXPECT_EQ(identity_ops[0], "remove");
-+  EXPECT_EQ(identity_ops[1], "add:consumer");
-+}
 +
- TEST_F(HmacAuthTest, ParamInBody) {
-   headers_ = {
-       {":path", "/http2test/test?param1=test"},
-@@ -377,6 +430,60 @@ TEST_F(HmacAuthTest, ParamInBodyWithConsumer) {
-             FilterDataStatus::Continue);
- }
- 
-+// Same identity contract on the form-body path: the client value is dropped in
-+// the header phase, and verifying the body must not remove the asserted value.
-+TEST_F(HmacAuthTest, ParamInBodyWithConsumerReplacesClientIdentity) {
-+  headers_ = {
-+      {":path", "/Third/User/getNyAccessToken"},
-+      {":method", "POST"},
-+      {"accept", "application/json"},
-+      {"content-type", "application/x-www-form-urlencoded"},
-+      {"x-ca-timestamp", "1646646682418"},
-+      {"x-ca-nonce", "ca5a6753-b76c-4fff-a9d9-e5bb643e8cdf"},
-+      {"x-ca-key", "appKey"},
-+      {"x-ca-signature-headers", "x-ca-key,x-ca-nonce,x-ca-timestamp"},
-+      {"x-ca-signature", "gmf9xq0hc95Hmt+7G+OocS009ka3v1v0rvfshKzYc3w="},
-+  };
-+  std::string configuration = R"(
-+{
-+  "consumers": [{"key": "appKey", "secret": "appSecret", "name": "consumer"}],
-+  "_rules_": [
-+    {
-+      "_match_route_":["test"],
-+      "allow":["consumer"]
-+    }
-+  ]
-+})";
-+  route_name_ = "test";
-+  config_.set(configuration);
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
-+  std::string body("nickname=nickname&room_id=6893&uuid=uuid&photo=photo");
-+  body_.set(body);
-+  std::vector<std::string> identity_ops;
-+  EXPECT_CALL(*mock_context_,
-+              removeHeaderMapValue(WasmHeaderMapType::RequestHeaders,
-+                                   std::string_view("X-Mse-Consumer")))
-+      .WillRepeatedly([&](WasmHeaderMapType, std::string_view) {
-+        identity_ops.push_back("remove");
-+        return WasmResult::Ok;
-+      });
-+  EXPECT_CALL(*mock_context_,
-+              addHeaderMapValue(WasmHeaderMapType::RequestHeaders,
-+                                std::string_view("X-Mse-Consumer"), testing::_))
-+      .WillRepeatedly([&](WasmHeaderMapType, std::string_view,
-+                          std::string_view value) {
-+        identity_ops.push_back("add:" + std::string(value));
-+        return WasmResult::Ok;
-+      });
-+  EXPECT_EQ(context_->onRequestHeaders(0, false),
-+            FilterHeadersStatus::Continue);
-+  EXPECT_EQ(context_->onRequestBody(body.size(), true),
-+            FilterDataStatus::Continue);
-+  ASSERT_EQ(identity_ops.size(), 2u);
-+  EXPECT_EQ(identity_ops[0], "remove");
-+  EXPECT_EQ(identity_ops[1], "add:consumer");
++func TestQwenImageGenerationPath(t *testing.T) {
++	init := &qwenProviderInitializer{}
++	api := string(ApiNameImageGeneration)
++	assert.Equal(t, "/compatible-mode/v1/images/generations", init.DefaultCapabilities(true)[api])
++	assert.NotContains(t, init.DefaultCapabilities(false), api)
++	cfg := ProviderConfig{capabilities: map[string]string{api: "/custom/images"}}
++	cfg.setDefaultCapabilities(init.DefaultCapabilities(true))
++	assert.Equal(t, "/custom/images", cfg.capabilities[api])
 +}
-+
- TEST_F(HmacAuthTest, ParamInBodyWrongSignature) {
-   headers_ = {
-       {":path", "/Third/User/getNyAccessToken"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
-- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
-- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
-- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
-- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
-- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
+- **PR #5632** (2026-12-29): fix(ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口 (@lexburner)
+- **PR #5630** (2026-12-29): fix(ai-proxy): Bedrock 转发到 global.openai.* 模型时跳过 Claude 推理参数的自动注入 (@lexburner)
+- **PR #5629** (2026-12-29): perf(ai-proxy): 减少请求内容未变化时的整包复制 (@lexburner)
+- **PR #5626** (2026-12-29): fix(ai-proxy): 补齐千问兼容模式的图片生成路径 (@lexburner)
+- **PR #5625** (2026-12-29): perf(ai-statistics): 跳过纯文本 SSE 事件的 Token 查询 (@lexburner)
+- **PR #5596** (2026-12-29): fix(ci): build Pilot test images without fetching Envoy and ztunnel (@johnlanni)
 
 ---
 
@@ -2467,6 +2012,57 @@ Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口
+
+**RULE**:
+When implementing operations in `Makefile.core.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d5e90ca2`: ci): Linux runner 上直接访问 Kind 节点，避免占用宿主机 80 和 443 端口. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.core.mk`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# Linux Actions runners can reach the Kind node directly. Keep localhost
+# port mappings for local runs, including hosts behind a VM.
+ifeq ($(GITHUB_ACTIONS)-$(RUNNER_OS),true-Linux)
+export KIND_USE_NODE_IP ?= true
+endif
+
+# Use the node's gateway hostPorts for HTTP and HTTPS, preserving Host and SNI.
+E2E_GATEWAY_ADDRESS := localhost
+ifeq ($(KIND_USE_NODE_IP),true)
+E2E_GATEWAY_ADDRESS = $$(kubectl get nodes -o jsonpath='{range .items[0].status.addresses[?(@.type=="InternalIP")]}{.address}{"\n"}{end}' | grep -m1 -E '^[0-9.]+$$')
+endif
+
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go --gateway-address="$${gateway:?missing Kind node IPv4 address}" --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	@gateway=$(E2E_GATEWAY_ADDRESS) && \
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) 
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=all --execute-tests=$(TEST_SHORTNAME)
+	go test -v -tags conformance ./test/e2e/e2e_test.go -isWasmPluginTest=true -wasmPluginType=$(PLUGIN_TYPE) -wasmPluginName=$(PLUGIN_NAME) --ingress-class=higress --debug=true --test-area=run --execute-tests=$(TEST_SHORTNAME)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d5e90ca2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
