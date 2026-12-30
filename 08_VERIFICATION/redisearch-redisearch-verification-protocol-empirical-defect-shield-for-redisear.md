@@ -4,22 +4,22 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "c28ef385",
+  "source_version": "6e0151a6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-29T06:26:45.004Z",
+  "timestamp": "2026-12-30T19:41:35.933Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `c28ef385`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-29T06:26:45.004Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `6e0151a6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T19:41:35.933Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RediSearch/RediSearch` (Commit: `c28ef385`)
+- **Target Repository**: `RediSearch/RediSearch` (Commit: `6e0151a6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T06:26:42.398Z  
+> **Harvest Timestamp**: 2026-12-30T19:41:33.552Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6257 stars
+- **Stars / Engagement**: 6258 stars
 
 ---
 
@@ -1971,771 +1971,363 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6360cf9` (2026-12-28)
-**Commit Message**: [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering (#12824)
+### Incident Patch 1: `ae5fc96f` (2026-12-29)
+**Commit Message**: [MOD-22382] Keep scoring statistics and index updates correct in release builds when internal checks fail (#13108)
 
-* [MOD-21388] Add a ThreadSanitizer nightly job
+* Handle two broken internal contracts explicitly in release builds
 
-SAN=thread builds the C and C++ code with -fsanitize=thread (Rust stays
-uninstrumented). The nightly flow and manual dispatch run it with the `tsan`
-option, on a Redis built with SANITIZER=thread. It runs test_tsan_hybrid.py,
-which keeps FT.HYBRID coordinator threads busy while indexes are created and
-dropped. Without the MOD-21388 fix it reports RS_dictFind against
-RS_dictAdd/dictGenericDelete; with it, nothing.
+RS_LOG_ASSERT compiles to nothing unless assertions are enabled, so two
+conditions it guarded had no handling at all in release builds.
 
-Reports triaged as benign or redis-server side are listed in
-tests/memcheck/tsan.supp. The iterator refcount-ordering report is suppressed
-there until its own fix lands.
+Scoring stats: removing more documents, document length or terms than
+were added wrapped the unsigned counter, which skews every later score.
+The decrement still asserts where assertions are enabled; elsewhere it
+logs a warning and clamps to zero. Crashing a production server over a
+statistics mismatch would be worse than the mismatch.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Post-notification jobs: when Redis refused to queue the job, the
+keyspace notification was dropped and the document was left stale in the
+index. The event is now handled inline, as the notifications that are
+never deferred already are, with a warning.
 
-* [MOD-21388] Let manual flow-test runs include the ThreadSanitizer job
+The tests only build without assertions, where this handling is
+reachable; with assertions the same conditions abort.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-* [MOD-21388] Build the TSan job with clang and let TSan disable ASLR in the container
+* Abort on a refused notification job
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Redis refuses a post-notification job only on API misuse. Handling the
+even
 
-* [MOD-21388] Release-order the MRIterator refcount decrement
-
-MRIterator_DecreaseRefCount used __ATOMIC_ACQUIRE only. The thread that drops
-the count
-
-**File**: `.github/actions/build-redis/action.yml` (modified, +4/-0)
+**File**: `src/indexer.c` (modified, +2/-5)
 ```diff
-@@ -130,6 +130,10 @@ runs:
-         # only what's already built); on this fresh, cache-miss checkout
-         # nothing has been built yet, so it must go through `deploy`, which
-         # builds first.
-+        # jemalloc is not TSan-clean, and its reports would drown the module's.
-+        if [[ "$SAN" == "thread" ]]; then
-+          EXTRA+=("MALLOC=libc")
-+        fi
-         make PREFIX="$PREFIX" deploy "${EXTRA[@]}" SANITIZER="$SAN"
+@@ -257,11 +257,8 @@ void Indexer_HandleReplacedDocVectorAndGeometry(const IndexSpec *spec, t_docId o
  
-     - name: Verify redis-server runs
-```
-
-**File**: `.github/actions/setup-build-env/action.yml` (modified, +4/-4)
-```diff
-@@ -31,7 +31,7 @@ inputs:
-     required: false
-     default: "false"
-   san:
--    description: "Sanitizer ('' or 'address'). Gates the LLVM steps and is forwarded to build-redis."
-+    description: "Sanitizer ('', 'address' or 'thread'). Gates the LLVM steps and is forwarded to build-redis."
-     required: false
-     default: ""
- 
-@@ -101,7 +101,7 @@ inputs:
- 
-   # --- LLVM for sanitizer ------------------------------------------------------
-   sanitizer-setup:
--    description: "'true' to enable the LLVM install + configure steps (they additionally require san == 'address')."
-+    description: "'true' to enable the LLVM install + configure steps (they additionally require san == 'address' or 'thread')."
-     required: false
-     default: "false"
-   llvm-full-config:
-@@ -213,7 +213,7 @@ runs:
-         command: .install/test_deps/install_python_deps.sh $INSTALL_MODE
- 
-     - name: Install LLVM for sanitizer
--      if: ${{ inputs.sanitizer-setup == 'true' && inputs.san == 'address' && inputs.image-built != 'true' }}
-+      if: ${{ inputs.sanitizer-setup == 'true' && (inputs.san == 'address' || inputs.san == 'thread') && inputs.image-built != 'true' }}
-       env:
-         INSTALL_MODE: ${{ inputs.install-mode }}
-       uses: redislabsdev/redisearch-ci-common/.github/actions/retry-command@v1
-@@ -222,7 +222,7 @@ runs:
-         working_directory: .install
- 
-     - name: Configure LLVM for sanitizer
--      if: ${{ inputs.sanitizer-setup == 'true' && inputs.san == 'address' }}
-+      if: ${{ inputs.sanitizer-setup == 'true' && (inputs.san == 'address' || inputs.san == 'thread') }}
-       shell: bash -l -eo pipefail {0}
-       env:
-         LLVM_FULL_CONFIG: ${{ inputs.llvm-full-config }}
-```
-
-**File**: `.github/workflows/event-nightly.yml` (modified, +2/-2)
-```diff
-@@ -32,8 +32,8 @@ jobs:
-       # Track unstable so nightly catches upstream Redis breakage; PR/merge
-       # CI uses the latest release.
-       redis-ref: unstable
--      job-test-config: '{"test": "", "coverage": "", "sanitize": ""}'
--      options: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && 'unit-tests,coordinator,standalone,rejson,coverage,sanitize' || 'unit-tests,coordinator,standalone,rejson,sanitize' }}
-+      job-test-config: '{"test": "", "coverage": "", "sanitize": "", "tsan": "TEST=test_tsan_hybrid.py"}'
-+      options: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && 'unit-tests,coordinator,standalone,rejson,coverage,sanitize,tsan' || 'unit-tests,coordinator,standalone,rejson,sanitize,tsan' }}
-       rejson-branch: master
- 
-   micro-benchmarks:
-```
-
-**File**: `.github/workflows/flow-test.yml` (modified, +12/-7)
-```diff
-@@ -34,7 +34,7 @@ on:
-       options:
-         type: string
-         default: coordinator,standalone,unit-tests,rejson,fail-fast
--        description: 'Comma-separated list of options: coordinator, standalone, unit-tests, rejson, fail-fast, coverage, sanitize, ubsan, skip-tests'
-+        description: 'Comma-separated list of options: coordinator, standalone, unit-tests, rejson, fail-fast, coverage, sanitize, ubsan, tsan, skip-tests'
-       ubsan:
-         description: 'Run selected C/C++ unit tests under alignment UBSan'
-         type: boolean
-@@ -116,6 +116,10 @@ on:
-         type: boolean
-         default: false
-         description: "Run coordinator tests in a separate parallel job per platform"
-+      tsan:
-+        description: 'Include the ThreadSanitizer job (runs test_tsan_hybrid.py)'
-+        type: boolean
-+        default: false
- 
- jobs:
-   generate-matrix:
-@@ -129,9 +133,10 @@ jobs:
-       include-coverage: ${{ contains(inputs.options, 'coverage') }}
-       include-sanitize: ${{ contains(inputs.options, 'sanitize') }}
-       include-ubsan: ${{ contains(inputs.options, 'ubsan') || inputs.ubsan == true }}
-+      include-tsan: ${{ contains(inputs.options, 'tsan') || inputs.tsan == true }}
-       separate-coordinator-job: ${{ inputs.separate-coordinator-job }}
- 
--  # Unified test matrix - includes Linux and macOS platforms, plus optional coverage, sanitize, and intel
-+  # Unified test matrix - includes Linux and macOS platforms, plus optional coverage, sanitize, tsan, and intel
-   test-matrix:
-     name: ${{ matrix.job-type == 'test' && format('{0} ({1})', matrix.platform, matrix.architecture) || format('{0} ({1})', matrix.job-type, matrix.architecture) }}${{ matrix.test-mode == 'standalone' && ' (Standalone)' || (matrix.test-mode == 'coordinator' && ' (Coordinator-only)' || '') }}
-     needs: [generate-matrix]
-@@ -150,17 +155,17 @@ jobs:
-       platform: ${{ matrix.platform }}
-       architecture: ${{ matrix.architecture }}
-       redis-ref: ${{ inputs.redis-ref }}
--      rejson: ${{ contains(inputs.options, 'rejson') || inputs.rejson == true }}
-+      rejson: ${{ (contains(inputs.options, 'rejson') || inputs.rejson == true) && matrix.job-type != 'tsan' }}
-       rejson-branch: ${{ inputs.rejson-branch }}
-       # skip-tests is explicit: build the selected matrix, but disable every test step
-       # even if another test option is present through defaults or manual input.
-       coordinator: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'coordinator') || inputs.cluster == true) && (matrix.test-mode == 'coordinator' || matrix.test-mode == 'all') }}
--      standalone: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'standalone') || inputs.standalone == true) && (matrix.test-mode == 'standalone' || matrix.test-mode == 'all') }}
--      unit-tests: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'unit-tests') || inputs.unit-tests == true) && matrix.test-mode != 'coordinator' }}
-+      standalone: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'standalone') || inputs.standalone == true) && (matrix.test-mode == 'standalone' || matrix.test-mode == 'all') && matrix.job-type != 'tsan' }}
-+      unit-tests: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'unit-tests') || inputs.unit-tests == true) && matrix.test-mode != 'coordinator' && matrix.job-type != 'tsan' }}
-       rust-unit-tests: ${{ matrix.job-type != 'ubsan' }}
-       unit-test-filter: ${{ matrix.job-type == 'ubsan' && inputs.ubsan-unit-test-filter || '' }}
--      test-config: ${{ fromJson(inputs.job-test-config || '{}')[matrix.job-type] || inputs.test-config }}
-+      test-config: ${{ fromJson(inputs.job-test-config || '{}')[matrix.job-type] || (matrix.job-type == 'tsan' && 'TEST=test_tsan_hybrid.py' || inputs.test-config) }}
-       coverage: ${{ matrix.job-type == 'coverage' }}
--      san: ${{ matrix.job-type == 'sanitize' && 'address' || matrix.job-type == 'ubsan' && 'alignment' || '' }}
-+      san: ${{ matrix.job-type == 'sanitize' && 'address' || matrix.job-type == 'ubsan' && 'alignment' || matrix.job-type == 'tsan' && 'thread' || '' }}
-       fail-fast: ${{ contains(inputs.options, 'fail-fast') || inputs.fail-fast == true }}
-       skip-tests: ${{ contains(inputs.options, 'skip-tests') }}
-```
-
-**File**: `.github/workflows/generate-matrix.yml` (modified, +9/-0)
-```diff
-@@ -30,6 +30,10 @@ on:
-         description: 'Include UBSan C/C++ unit-test job in matrix'
-         type: boolean
-         default: false
-+      include-tsan:
-+        description: 'Include ThreadSanitizer job in matrix'
-+        type: boolean
-+        default: false
-       separate-coordinator-job:
-         description: "Run coordinator tests in a separate parallel job per platform"
-         type: boolean
-@@ -137,6 +141,7 @@ jobs:
-           include_coverage = "${{ inputs.include-coverage }}" == "true"
-           include_sanitize = "${{ inputs.include-sanitize }}" == "true"
-           include_ubsan = "${{ inputs.include-ubsan }}" == "true"
-+          include_tsan = "${{ inputs.include-tsan }}" == "true"
-           separate_coordinator = "${{ inputs.separate-coordinator-job }}" == "true"
- 
-           def add_matrix_entries(items, platform, architecture, job_type):
-@@ -198,6 +203,10 @@ jobs:
-           if include_ubsan:
-               add_unit_only_matrix_entry(matrix_items, 'ubuntu:latest', 'x86_64', 'ubsan')
- 
-+          # Add ThreadSanitizer job if requested (only on ubuntu:latest x86_64)
-+          if include_tsan:
-+              add_matrix_entries(matrix_items, 'ubuntu:latest', 'x86_64', 'tsan')
-+
-           # Check if matrix has any jobs
-           has_jobs = len(matrix_items) > 0
- 
-```
-
-**File**: `.github/workflows/task-test.yml` (modified, +4/-3)
-```diff
-@@ -154,10 +154,11 @@ jobs:
-     container: ${{
-       needs.get-config.outputs.container
-         && fromJSON(
--          format('{{"image":"{0}","options":"--user root {1} {2}"}}',
-+          format('{{"image":"{0}","options":"--user root {1} {2} {3}"}}',
-             needs.build-image.outputs.succeeded == 'true' && needs.build-image.outputs.image || needs.get-config.outputs.container,
-             startsWith(needs.get-config.outputs.container, 'alpine:') && (startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /opt:/opt:rw,rshared -v /opt:/__e/node20:ro,rshared -v /opt:/__e/node24:ro,rshared' || '-v /opt/gha-alpine-node:/opt:rw -v /opt/gha-alpine-node:/__e/node20:ro -v /opt/gha-alpine-node:/__e/node24:ro') || '',
--            startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /usr/share/dotnet:/host/usr/share/dotnet -v /usr/local/lib/android:/host/usr/local/lib/android -v /opt/ghc:/host/opt/ghc -v /opt/hostedtoolcache:/host/opt/hostedtoolcache' || '')
-+            startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /usr/share/dotnet:/host/usr/share/dotnet -v /usr/local/lib/android:/host/usr/local/lib/android -v /opt/ghc:/host/opt/ghc -v /opt/hostedtoolcache:/host/opt/hostedtoolcache' || '',
-+            inputs.san == 'thread' && '--security-opt seccomp=unconfined' || '')
-         )
-       || null }}
- 
-@@ -280,7 +281,7 @@ jobs:
-         # We also remove invalid characters from the name.
-         id: artifact-names
-         env:
--          SAN_LABEL: ${{ inputs.san == 'address' && 'sanitizer' || '' }}
-+          SAN_LABEL: ${{ inputs.san == 'address' && 'sanitizer' || inputs.san == 'thread' && 'tsan' || '' }}
-           COV_LABEL: ${{ inputs.coverage && 'coverage test' || '' }}
-           PLATFORM: ${{ needs.get-config.outputs.container || needs.get-config.outputs.env }}
-           ARCH: ${{ runner.arch }}
-```
-
-**File**: `CMakeLists.txt` (modified, +7/-0)
-```diff
-@@ -201,6 +201,13 @@ if(SAN)
-         message(STATUS "CMAKE_CXX_FLAGS: ${CMAKE_CXX_FLAGS}")
-         message(STATUS "CMAKE_LINKER_FLAGS: ${CMAKE_LINKER_FLAGS}")
-         message(STATUS "CMAKE_SHARED_LINKER_FLAGS: ${CMAKE_SHARED_LINKER_FLAGS}")
-+    elseif(SAN STREQUAL "thread")
-+        # C/C++ only: the Rust code is not instrumented (that needs nightly -Zsanitizer=thread).
-+        set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-omit-frame-pointer -fsanitize=thread")
-+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-omit-frame-pointer -fsanitize=thread")
-+        set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -fsanitize=thread")
-+        set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fsanitize=thread")
-+        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=thread")
-     endif()
- endif()
- 
-```
-
-**File**: `build.sh` (modified, +4/-1)
-```diff
-@@ -244,7 +244,8 @@ setup_build_environment() {
-   fi
- 
-   # Determine Rust toolchain
--  if [[ -n "$SAN" || "$COV" == "1" || "$RUN_MIRI" == "1" ]]; then
-+  # SAN=thread instruments the C/C++ code only, so it keeps the stable Rust toolchain.
-+  if [[ "$SAN" == "address" || "$COV" == "1" || "$RUN_MIRI" == "1" ]]; then
-     # For coverage, we use the `nightly` compiler in order to include doc tests in the coverage computation.
-     # See https://github.com/taiki-e/cargo-llvm-cov/issues/2 for more details.
-     echo "Using nightly version: ${NIGHTLY_VERSION}"
-@@ -257,6 +258,8 @@ setup_build_environment() {
-     FLAVOR="debug-asan"
-   elif [[ "$SAN" == "alignment" ]]; then
-     FLAVOR="debug-alignment"
-+  elif [[ "$SAN" == "thread" ]]; then
-+    FLAVOR="debug-tsan"
-   elif [[ "$RUN_MIRI" == "1" ]]; then
-     FLAVOR="debug-miri"
-   elif [[ "$DEBUG" == "1" ]]; then
-```
-
----
-
-### Incident Patch 2: `6b734f33` (2026-12-28)
-**Commit Message**: [MOD-22316] Fix a shard crash when an index is dropped while Flex writes its keys to flash (#13065)
-
-* Keep DocIdMeta save and load safe when an index is dropped concurrently
-
-On Flex, the server saves and loads key metadata on its I/O threads, for
-example while it writes a hash to flash. The DocIdMeta callbacks checked each
-entry against specIdDict_g, which the main thread changes on FT.CREATE and
-FT.DROPINDEX. Two problems followed:
-
-- The save counted the live entries and then wrote them in a second pass. An
-  index dropped between the passes left the count promising an entry that was
-  never written, so the key could not be read back and the shard aborted.
-- Even a lookup in specIdDict_g can step its incremental rehash, so a read from
-  an I/O thread could race with the main thread's writes.
-
-specIdDict_g is replaced by a small Rust registry behind a mutex, safe to use
-from any thread, with fork handlers so a fork child never inherits the lock
-held by another thread. The save now decides once which entries are live
-before writing the count.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Give a fork child a copy of the spec-id registry instead of unlocking it
-
-The regist
-
-**File**: `src/doc_id_meta.c` (modified, +31/-28)
-```diff
-@@ -15,6 +15,7 @@
- 
- #include "spec.h"
- #include "indexes.h"
-+#include "spec_id_registry_ffi.h"
- #include "rdb.h"
- #include "rmutil/rm_assert.h"
- #include "rmalloc.h"
-@@ -81,19 +82,16 @@ static void docIdMetaDictPut(dict *specIdToEntry, uint64_t specId, uint64_t docI
- // SpecId lookup in global spec dictionary
- ///////////////////////////////////////////////////////////////////////////////////////////////
- 
--// Find an IndexSpec in specIdDict_g by specId.
--// Uses O(1) dict lookup by specId (unique incarnation ID).
--// Returns the IndexSpec pointer if found, or NULL otherwise.
-+// Returns the IndexSpec registered under `specId` (a unique incarnation ID), or NULL.
- static inline IndexSpec *findSpecBySpecId(uint64_t specId) {
--  StrongRef global_ref = dictFetchRef(specIdDict_g, SPECID_TO_KEY(specId));
-+  StrongRef global_ref = {SpecIdRegistry_Get(specId)};
-   return StrongRef_Get(global_ref);
+ // Contract documented on the declaration in indexer_internal.h.
+ void Indexer_RemoveOldDocStats(IndexSpec *spec, uint32_t oldDocLen) {
+-  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
+-  --spec->stats.scoring.numDocuments;
+-  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= oldDocLen,
+-                "totalDocsLen is smaller than oldDocLen");
+-  spec->stats.scoring.totalDocsLen -= oldDocLen;
++  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
++  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, oldDocLen, "totalDocsLen");
  }
  
--// Check whether specIdDict_g still contains this specId.
--// Uses O(1) dict lookup by specId (unique incarnation ID).
--// Returns true if the spec is still registered, false otherwise.
-+// The RDB callbacks run on server I/O threads when the server persists keys to flash; the
-+// spec-id registry is safe to read there.
- static inline bool isSpecValid(uint64_t specId) {
--  return dictFetchValue(specIdDict_g, SPECID_TO_KEY(specId)) != NULL;
-+  return SpecIdRegistry_Contains(specId);
- }
- 
- // The meta value stored on a key is a `dict*` (specId -> DocIdMetaEntry*) cast to `uint64_t`.
-@@ -278,7 +276,7 @@ static int docIdMetaRDBLoad(RedisModuleIO *rdb, uint64_t *meta, int encver) {
-     // While persistence is in progress, drain the bytes but do not attach.
-     if (forgetDocIDMetadata) continue;
- 
--    // Skip entries belonging to indexes that are no longer in specIdDict_g (O(1) lookup).
-+    // Skip entries belonging to indexes that are no longer registered.
-     // Entries are keyed by the specIds of the process that saved the key. Those match this
-     // process's indexes only after an SST load, where each index keeps its saved specId
-     // (see IndexSpec_RdbLoad). A key imported by slot migration would carry the source
-@@ -320,36 +318,41 @@ static void docIdMetaRDBSave(RedisModuleIO *rdb, void *value, uint64_t *meta) {
- 
-   dict *specIdToEntry = (dict *)*meta;
- 
--  // First pass: count the entries worth saving.
--  size_t validEntries = 0;
-+  // Decide which entries are live once, before writing the count: an index dropped between a
-+  // counting pass and a writing pass would leave the count promising an entry that never follows.
-+  typedef struct {
-+    uint64_t specId;
-+    DocIdMetaEntry entry;
-+  } SavedEntry;
-+  SavedEntry stackEntries[8];
-+  const size_t capacity = dictSize(specIdToEntry);
-+  SavedEntry *live = capacity <= sizeof(stackEntries) / sizeof(stackEntries[0])
-+                         ? stackEntries
-+                         : rm_malloc(capacity * sizeof(*live));
-+  size_t numLive = 0;
-   dictIterator *iter = dictGetIterator(specIdToEntry);
-   dictEntry *de;
-   while ((de = dictNext(iter))) {
-     if (!docIdMetaEntryIsStale(de)) {
--      validEntries++;
-+      RS_ASSERT(numLive < capacity);
-+      live[numLive].specId = KEY_TO_SPECID(dictGetKey(de));
-+      live[numLive].entry = *(const DocIdMetaEntry *)dictGetVal(de);
-+      numLive++;
-     }
-   }
-   dictReleaseIterator(iter);
- 
--  // Save entry count. Version is handled by encver in the KeyMeta API.
--  RedisModule_SaveUnsigned(rdb, validEntries);
--
--  if (validEntries == 0) {
--    return;
-+  // Version is handled by encver in the KeyMeta API; this is the layout docIdMetaRDBLoad reads.
-+  RedisModule_SaveUnsigned(rdb, numLive);
-+  for (size_t i = 0; i < numLive; i++) {
-+    RedisModule_SaveUnsigned(rdb, live[i].specId);
-+    RedisModule_SaveUnsigned(rdb, live[i].entry.docId);
-+    RedisModule_SaveUnsigned(rdb, live[i].entry.docLen);
-   }
- 
--  // Second pass: save the live entries, in the layout docIdMetaRDBLoad reads for this version.
--  iter = dictGetIterator(specIdToEntry);
--  while ((de = dictNext(iter))) {
--    if (docIdMetaEntryIsStale(de)) {
--      continue;
--    }
--    const DocIdMetaEntry *entry = dictGetVal(de);
--    RedisModule_SaveUnsigned(rdb, KEY_TO_SPECID(dictGetKey(de)));
--    RedisModule_SaveUnsigned(rdb, entry->docId);
--    RedisModule_SaveUnsigned(rdb, entry->docLen);
-+  if (live != stackEntries) {
-+    rm_free(live);
-   }
--  dictReleaseIterator(iter);
- }
- 
- bool DocIdMeta_Init(RedisModuleCtx *ctx) {
+ // Contract documented on the declaration in indexer_internal.h.
 ```
 
-**File**: `src/indexes.c` (modified, +26/-27)
+**File**: `src/notifications.c` (modified, +5/-6)
 ```diff
-@@ -9,7 +9,7 @@
+@@ -219,7 +219,9 @@ int KeySpaceNotificationCallback(RedisModuleCtx *ctx, int type, const char *even
+   if (ShouldDeferKeyspaceNotification(redisCommand)) {
+     int rc = RedisModule_AddPostNotificationJobForKey(ctx, HandlePerKeyJobFunc, key,
+                                                      (void *)(uintptr_t)redisCommand, NULL);
+-    RS_LOG_ASSERT(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
++    // Redis refuses only on API misuse. Handling the event inline instead would run
++    // while the command still holds its key handles open.
++    RS_LOG_ASSERT_ALWAYS(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
+     return REDISMODULE_OK;
+   }
+   return HandleKeyspaceNotification(ctx, redisCommand, key, NULL, 0);
+@@ -266,11 +268,8 @@ void KeySpaceNotificationWithSubkeysCallback(RedisModuleCtx *ctx, int type, cons
  
- // indexes.c -- the global index registry and keyspace dispatch.
- //
--// Owns the global spec dictionaries (specDict_g / specIdDict_g) and everything
-+// Owns the global index registry (specDict_g and the spec-id registry) and everything
- // that operates over them: RDB load/save, propagation, the
- // Indexes_*MatchingWithSchemaRules keyspace-notification dispatch, the RDB-load
- // lifecycle events, and replica-side SST replication completion/abort.
-@@ -49,6 +49,7 @@
- #include "rules.h"
- #include "doc_types.h"
- #include "doc_id_meta.h"
-+#include "spec_id_registry_ffi.h"
- #include "rdb.h"
- #include "info/global_stats.h"
- #include "info/info_redis/threads/current_thread.h"
-@@ -76,10 +77,9 @@
- #include "util/arr/arr.h"
- #include "rs_wall_clock.h"
- 
--// The global index registry, keyed by name and by spec id. Other translation
--// units read these as externs (declared in indexes.h).
-+// The global index registry by name. Other translation units read it as an
-+// extern (declared in indexes.h).
- dict *specDict_g = NULL;
--dict *specIdDict_g = NULL;
- 
- // Legacy (pre-RDB-event) spec staging dictionaries are defined in spec.c.
- extern dict *legacySpecDict;
-@@ -140,18 +140,10 @@ IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv,
-   // mid-window. No-op when no window is open, or for a memory-only spec.
-   quiesceSpecIfWindowOpen(sp);
- 
--  // Add the spec to the global spec dictionaries (by name and by specId)
--  if (dictAdd(specDict_g, (void *)sp->specName, spec_ref.rm) != DICT_OK) {
--    RedisModule_Log(ctx, "warning", "Failed adding index to global dictionary");
--    StrongRef_Release(spec_ref);
--    RS_ABORT("dictAdd shouldn't fail here - index shouldn't exists in the dictionary");
--    return NULL;
+   int rc = RedisModule_AddPostNotificationJobForKey(ctx, HandleSubkeyPerKeyJobFunc, key, jobCtx,
+                                                    freeSubkeyJobCtx);
+-  if (rc != REDISMODULE_OK) {
+-    // The job never runs, so nothing else will release the payload.
+-    freeSubkeyJobCtx(jobCtx);
+-    RS_LOG_ASSERT(false, "Failed to add post-notification job for key");
 -  }
--  if (dictAdd(specIdDict_g, (void *)(uintptr_t)sp->specId, spec_ref.rm) != DICT_OK) {
--    dictDelete(specDict_g, sp->specName);
--    RedisModule_Log(ctx, "warning", "Failed adding index to global spec ID dictionary");
-+  if (!Indexes_RegisterSpec(spec_ref)) {
-+    RedisModule_Log(ctx, "warning", "Failed adding index to the global registry");
-     StrongRef_Release(spec_ref);
--    RS_ABORT("dictAdd shouldn't fail here - index shouldn't exists in the dictionary");
-+    RS_ABORT("registration shouldn't fail here - the index name and spec id are new");
-     return NULL;
-   }
- 
-@@ -163,11 +155,21 @@ IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv,
-   return sp;
++  // See KeySpaceNotificationCallback.
++  RS_LOG_ASSERT_ALWAYS(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
  }
  
-+bool Indexes_RegisterSpec(StrongRef spec_ref) {
-+  IndexSpec *sp = StrongRef_Get(spec_ref);
-+  if (dictAdd(specDict_g, (void *)sp->specName, spec_ref.rm) != DICT_OK) {
-+    return false;
-+  }
-+  if (!SpecIdRegistry_Insert(sp->specId, spec_ref.rm)) {
-+    dictDelete(specDict_g, sp->specName);
-+    return false;
-+  }
-+  return true;
+ int HandleKeyspaceNotification(RedisModuleCtx *ctx, enum RedisCmd redisCommand,
+```
+
+**File**: `src/spec.c` (modified, +13/-6)
+```diff
+@@ -4838,10 +4838,8 @@ int IndexSpec_UpdateDocForAlter(IndexSpec *spec, RedisModuleCtx *ctx, RedisModul
+ // IndexSpec_DeleteDocById_Unsafe).
+ static void indexSpec_OnDocDeleted(IndexSpec *spec, t_docId docId, uint32_t docLen) {
+   // Update the stats
+-  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= docLen, "totalDocsLen is smaller than docLen");
+-  spec->stats.scoring.totalDocsLen -= docLen;
+-  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
+-  spec->stats.scoring.numDocuments--;
++  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, docLen, "totalDocsLen");
++  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
+ 
+   IndexSpec_RemoveDocFromMemoryIndexes(spec, docId);
+ }
+@@ -5175,6 +5173,15 @@ void IndexSpec_DecrementNumTerms(IndexSpec* sp, uint64_t num_terms_removed) {
+     return;
+   }
+ 
+-  RS_ASSERT(num_terms_removed <= sp->stats.scoring.numTerms);
+-  sp->stats.scoring.numTerms -= num_terms_removed;
++  IndexSpec_SubtractScoringStat(&sp->stats.scoring.numTerms, num_terms_removed, "numTerms");
 +}
 +
- // For testing purposes only
- void Spec_AddToDict(RefManager *rm) {
--  IndexSpec *spec = ((IndexSpec *)__RefManager_Get_Object(rm));
--  dictAdd(specDict_g, (void *)spec->specName, (void *)rm);
--  dictAdd(specIdDict_g, (void *)(uintptr_t)spec->specId, (void *)rm);
-+  RS_ASSERT_ALWAYS(Indexes_RegisterSpec((StrongRef){rm}));
++void IndexSpec_SubtractScoringStat(size_t *stat, size_t delta, const char *name) {
++  RS_LOG_ASSERT_FMT(*stat >= delta, "%s underflow: %zu - %zu", name, *stat, delta);
++  if (*stat < delta) {
++    RedisModule_Log(RSDummyContext, "warning", "%s underflow: %zu - %zu, clamping to 0", name,
++                    *stat, delta);
++    delta = *stat;
++  }
++  *stat -= delta;
  }
- 
- // Assumes this is called from the main thread with no competing threads.
-@@ -183,7 +185,7 @@ void Indexes_RemoveSpecFromGlobals(StrongRef spec_ref, bool removeActive) {
-   SearchDisk_CloseSpec(RSDummyContext, spec, false);
-   // Remove spec from the global index registry (by name and by specId)
-   dictDelete(specDict_g, spec->specName);
--  dictDelete(specIdDict_g, (void *)(uintptr_t)spec->specId);
-+  SpecIdRegistry_Remove(spec->specId);
- 
-   // Unwind the spec's remaining global state and consume the reference.
-   IndexSpec_Unlink(spec_ref, removeActive);
-@@ -295,7 +297,7 @@ static IndexSpec *Indexes_LoadSpecFromRdb(RedisModuleIO *rdb, int encver, bool u
-   // An SST load adopts the saved specId. The load drops every spec first and one
-   // process never saves two specs under the same id, so a clash means a corrupt
-   // RDB. Loading anyway would point the keys' DocIdMeta at the wrong index.
--  if (!sp->isDuplicate && dictFetchValue(specIdDict_g, (void *)(uintptr_t)sp->specId) != NULL) {
-+  if (!sp->isDuplicate && SpecIdRegistry_Contains(sp->specId)) {
-     QueryError_SetError(status, QUERY_ERROR_CODE_PARSE_ARGS, "Saved index id is already in use");
-     IndexSpec_RdbLoadDiscard(sp->own_ref);
-     return NULL;
-@@ -354,8 +356,8 @@ int Indexes_RdbLoad(RedisModuleIO *rdb, int encver, int when) {
- }
- 
- // Finalize a spec loaded from RDB: detect a name collision against the registry,
--// then either discard the duplicate or publish the spec into specDict_g/
--// specIdDict_g and start its GC. Owns the registry writes for the load path.
-+// then either discard the duplicate or publish the spec into specDict_g and
-+// the spec-id registry and start its GC. Owns the registry writes for the load path.
- int Indexes_StoreSpecAfterRdbLoad(IndexSpec *sp) {
-   if (!sp) {
-     addPendingIndexDrop();
-@@ -400,8 +402,8 @@ int Indexes_St
 ```
 
-**File**: `src/indexes.h` (modified, +13/-6)
+**File**: `src/spec.h` (modified, +5/-0)
 ```diff
-@@ -11,8 +11,8 @@
- 
- // indexes.h -- the global index registry and keyspace dispatch API.
- //
--// Owns the global spec dictionaries (specDict_g / specIdDict_g), defined in
--// indexes.c and declared here. The shared SpecOp* / TimerOp types live in
-+// Owns the global index registry: specDict_g, defined in indexes.c and declared
-+// here, and the spec-id registry. The shared SpecOp* / TimerOp types live in
- // spec.h, which this header includes.
- 
- #include "spec.h"
-@@ -21,9 +21,9 @@
- extern "C" {
- #endif
- 
--// The global index registry, keyed by name and by spec id (defined in indexes.c).
-+// The global index registry by name (defined in indexes.c). The spec-id registry
-+// (spec_id_registry_ffi.h) maps each specId to the same RefManager*.
- extern dict *specDict_g;
--extern dict *specIdDict_g;  // Maps specId (uint64_t) -> RefManager* (same as specDict_g values)
- 
- //---------------------------------------------------------------------------------------------
- 
-@@ -37,13 +37,20 @@ extern dict *specIdDict_g;  // Maps specId (uint64_t) -> RefManager* (same as sp
- IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv, int argc,
-                              QueryError *status);
- 
-+/**
-+ * Add the spec to the global registry (specDict_g and the spec-id registry), or to neither:
-+ * returns false, leaving both unchanged, if its name or spec id is already registered. On
-+ * success the registry owns the reference passed in, until Indexes_RemoveSpecFromGlobals.
-+ */
-+bool Indexes_RegisterSpec(StrongRef spec_ref);
-+
- /**
-  * Add an already-built spec to the global registry directly. For testing only.
+@@ -1022,6 +1022,11 @@ bool IndexSpec_DecrementTrieTermCount(IndexSpec* sp, const char* term, size_t te
   */
- void Spec_AddToDict(RefManager *w_spec);
+ void IndexSpec_DecrementNumTerms(IndexSpec* sp, uint64_t num_terms_removed);
  
- /**
-- * @brief Remove the spec from the global registry (specDict_g/specIdDict_g) and
-+ * @brief Remove the spec from the global registry (specDict_g and the spec-id registry) and
-  * tear down its remaining global state. Delegates the non-registry teardown to
-  * IndexSpec_Unlink. This function consumes the strong reference it gets.
-  *
-@@ -145,7 +152,7 @@ void Indexes_ReqCapsAuxSave2(RedisModuleIO *rdb, int when);
- int Indexes_ReqCapsAuxLoad(RedisModuleIO *rdb, int encver, int when);
- 
- // Finalize a spec just loaded from RDB by publishing it into the global registry
--// (specDict_g/specIdDict_g) and starting its GC, or discarding it if a spec with
-+// (specDict_g and the spec-id registry) and starting its GC, or discarding it if a spec with
- // the same name already exists. Consumes the spec's reference on the duplicate
- // path. Accepts NULL (returns REDISMODULE_ERR). Callers obtain the spec from the
- // IndexSpec core (e.g. IndexSpec_RdbLoad / IndexSpec_Deserialize) and pass it here.
-```
-
-**File**: `src/indexes_scan.c` (modified, +3/-6)
-```diff
-@@ -50,10 +50,9 @@
- 
- extern DebugCTX globalDebugCtx;
- 
--// Registry globals (data-only dependency): specDict_g/specIdDict_g are defined
--// in indexes.c, legacySpecDict in spec.c.
-+// Registry globals (data-only dependency): specDict_g is defined in indexes.c,
-+// legacySpecDict in spec.c.
- extern dict *specDict_g;
--extern dict *specIdDict_g;
- extern dict *legacySpecDict;
- 
- typedef struct {
-@@ -786,9 +785,7 @@ void Indexes_UpgradeLegacyIndexes() {
-     // Init the index error
-     sp->stats.indexError = IndexError_Init();
- 
--    // put the new index in the global spec dictionaries (by name and by specId)
--    dictAdd(specDict_g, (void*)sp->specName, spec_ref.rm);
--    dictAdd(specIdDict_g, (void*)(uintptr_t)sp->specId, spec_ref.rm);
-+    RS_ASSERT_ALWAYS(Indexes_RegisterSpec(spec_ref));
-     SearchDisk_ActivateUsage(sp);
-   }
-   dictReleaseIterator(iter);
-```
-
-**File**: `src/redisearch_rs/Cargo.lock` (modified, +10/-0)
-```diff
-@@ -2571,6 +2571,7 @@ dependencies = [
-  "slots_tracker_ffi",
-  "sorting_vector_ffi",
-  "sparse_vector_index_ffi",
-+ "spec_id_registry_ffi",
-  "spellcheck_dictionary_ffi",
-  "stemmer_ffi",
-  "stopwords_ffi",
-@@ -2970,6 +2971,7 @@ dependencies = [
-  "slots_tracker_ffi",
-  "sorting_vector_ffi",
-  "sparse_vector_index_ffi",
-+ "spec_id_registry_ffi",
-  "stemmer_ffi",
-  "stopwords_ffi",
-  "tokenize_ffi",
-@@ -3415,6 +3417,14 @@ dependencies = [
-  "workspace_hack",
- ]
- 
-+[[package]]
-+name = "spec_id_registry_ffi"
-+version = "0.0.1"
-+dependencies = [
-+ "libc",
-+ "workspace_hack",
-+]
++// Subtracts `delta` from a scoring stat. Removing more than was added is a bookkeeping bug,
++// asserted where assertions are enabled. Elsewhere it is logged and the stat is clamped to 0:
++// a wrapped counter would skew every later score.
++void IndexSpec_SubtractScoringStat(size_t *stat, size_t delta, const char *name);
 +
- [[package]]
- name = "spellcheck_dictionary"
- version = "0.0.1"
+ #ifdef __cplusplus
+ }
+ #endif
 ```
 
-**File**: `src/redisearch_rs/c_entrypoint/redisearch_rs/Cargo.toml` (modified, +1/-0)
+**File**: `tests/cpptests/redismock/redismock.cpp` (modified, +9/-0)
 ```diff
-@@ -55,6 +55,7 @@ rlookup_ffi = { path = "../rlookup_ffi" }
- slots_tracker_ffi = { path = "../slots_tracker_ffi" }
- sorting_vector_ffi = { path = "../sorting_vector_ffi" }
- sparse_vector_index_ffi = { path = "../sparse_vector_index_ffi" }
-+spec_id_registry_ffi = { path = "../spec_id_registry_ffi" }
- spellcheck_dictionary_ffi = { path = "../spellcheck_dictionary_ffi" }
- stemmer_ffi = { path = "../stemmer_ffi" }
- stopwords_ffi = { path = "../stopwords_ffi" }
-```
-
-**File**: `src/redisearch_rs/c_entrypoint/redisearch_rs/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ pub use search_result_ffi as search_result;
- pub use slots_tracker_ffi as slots_tracker;
- pub use sorting_vector_ffi as sorting_vector;
- pub use sparse_vector_index_ffi as sparse_vector_index;
-+pub use spec_id_registry_ffi as spec_id_registry;
- pub use spellcheck_dictionary_ffi as spellcheck_dictionary;
- pub use stemmer_ffi as stemmer;
- pub use stopwords_ffi as stopwords;
-```
-
-**File**: `src/redisearch_rs/c_entrypoint/spec_id_registry_ffi/Cargo.toml` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+[package]
-+name = "spec_id_registry_ffi"
-+version.workspace = true
-+edition.workspace = true
-+license-file.workspace = true
-+publish.workspace = true
+@@ -1505,10 +1505,15 @@ static int RMCK_AddPostNotificationJob(RedisModuleCtx *ctx, RedisModulePostNotif
+   return REDISMODULE_OK;
+ }
+ 
++static bool refusePostNotificationJobsForKey = false;
 +
-+[lints]
-+workspace = true
+ static int RMCK_AddPostNotificationJobForKey(RedisModuleCtx *ctx,
+                                              RedisModulePostNotifyJobPerKeyFunc callback,
+                                              RedisModuleString *key, void *pd,
+                                              void (*free_pd)(void *)) {
++  if (refusePostNotificationJobsForKey) {
++    return REDISMODULE_ERR;
++  }
+   callback(ctx, key, pd);
+   if (free_pd) {
+     free_pd(pd);
+@@ -2063,6 +2068,10 @@ void RMCK_Notify(const char *action, int events, const char *key) {
+   KeyspaceEventFunction::notify("hset", REDISMODULE_NOTIFY_HASH, key);
+ }
+ 
++void RMCK_RefusePostNotificationJobsForKey(bool refuse) {
++  refusePostNotificationJobsForKey = refuse;
++}
 +
-+[dependencies]
-+libc.workspace = true
-+workspace_hack.workspace = true
+ void RMCK_FireServerEvent(RedisModuleCtx *ctx, RedisModuleEvent event, uint64_t subevent,
+                           void *data) {
+   for (auto cb : serverEventCallbacks[event.id]) {
+```
+
+**File**: `tests/cpptests/redismock/redismock.h` (modified, +3/-0)
+```diff
+@@ -75,6 +75,9 @@ void RMCK_Bootstrap(RMCKModuleLoadFunction fn, const char **s, size_t n);
+ 
+ void RMCK_Notify(const char *action, int events, const char *key);
+ 
++// While set, post-notification jobs for a key are refused, as Redis does on API misuse.
++void RMCK_RefusePostNotificationJobsForKey(bool refuse);
++
+ // Calls every callback subscribed to `event`.
+ void RMCK_FireServerEvent(RedisModuleCtx *ctx, RedisModuleEvent event, uint64_t subevent, void *data);
+ 
+```
+
+**File**: `tests/cpptests/test_cpp_release_checks.cpp` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++// How broken internal contracts are handled in release builds.
++
++#include "gtest/gtest.h"
++#include "redismock/redismock.h"
++#include "redismock/util.h"
++
++#include "common.h"
++#include "indexes.h"
++#include "spec.h"
++
++#include <string>
++
++extern "C" {
++#include "indexer_internal.h"
++}
++
++class ReleaseChecksTest : public ::testing::Test {
++ protected:
++  RedisModuleCtx *ctx = nullptr;
++  IndexSpec *spec = nullptr;
++
++  void SetUp() override {
++    ctx = RedisModule_GetThreadSafeContext(nullptr);
++    RMCK::flushdb(ctx);
++    static int counter = 0;
++    std::string name = "releasechecks" + std::to_string(++counter);
++    QueryError err = QueryError_Default();
++    RMCK::ArgvList args(ctx, "FT.CREATE", name.c_str(), "ON", "HASH", "SCHEMA", "title", "TEXT");
++    spec = Indexes_CreateNewSpec(ctx, args, args.size(), &err);
++    ASSERT_NE(spec, nullptr) << QueryError_GetUserError(&err);
++  }
++
++  void TearDown() override {
++    RMCK_RefusePostNotificationJobsForKey(false);
++    if (spec) {
++      Indexes_RemoveSpecFromGlobals(IndexSpec_GetStrongRefUnsafe(spec), false);
++    }
++    RedisModule_FreeThreadSafeContext(ctx);
++  }
++};
++
++// With assertions enabled an unmatched decrement aborts instead.
++#ifndef ENABLE_ASSERT
++TEST_F(ReleaseChecksTest, UnmatchedStatDecrementClampsToZero) {
++  spec->stats.scoring.numDocuments = 1;
++  spec->stats.scoring.totalDocsLen = 3;
++  Indexer_RemoveOldDocStats(spec, 5);
++  EXPECT_EQ(spec->stats.scoring.numDocuments, 0);
++  EXPECT_EQ(spec->stats.scoring.totalDocsLen, 0);
++
++  Indexer_RemoveOldDocStats(spec, 0);
++  EXPECT_EQ(spec->stats.scoring.numDocuments, 0);
++
++  spec->stats.scoring.numTerms = 2;
++  IndexSpec_DecrementNumTerms(spec, 3);
++  EXPECT_EQ(spec->stats.scoring.numTerms, 0);
++}
++#endif  // ENABLE_ASSERT
++
++TEST_F(ReleaseChecksTest, RefusedNotificationJobAborts) {
++  RMCK::hset(ctx, "doc1", "title", "hello");
++  RMCK_RefusePostNotificationJobsForKey(true);
++  EXPECT_THROW(RMCK_Notify("hset", REDISMODULE_NOTIFY_HASH, "doc1"), std::exception);
++}
 ```
 
 ---
 
-### Incident Patch 3: `9f7baa80` (2026-12-28)
-**Commit Message**: [MOD-22380] Fix a query reading a freed scorer name when the default scorer is changed while it runs (#13101)
+### Incident Patch 2: `edb83cef` (2026-12-29)
+**Commit Message**: Fix the master build after keyset pagination and wide-document indexing collided (#13119)
 
-Give each query its own copy of the default scorer name
+Fix the master build: mark non-scalar fields through the schema index
 
-A query without SCORER stored the address of the configured default
-scorer name when its context was applied, and read it again later when
-the pipeline was built on a worker thread. Changing the default scorer
-frees that string, so a query in flight across the change read freed
-memory, and could then fail the scorer lookup.
+Keyset pagination (#12256) marks a field as having non-scalar values
+through the document context's cached field specs, which the wide-document
+indexing change (#12913) had already removed. Each merged cleanly on its
+own; together assignDocId no longer compiles. Use each document field's
+schema index, as the other indexing paths do since #12913.
 
-The request now owns a copy taken on the main thread, freed with the
-request.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/indexer.c` (modified, +4/-7)
+```diff
+@@ -378,20 +378,17 @@ static void assignDocId(RSAddDocumentCtx *aCtx, RedisSearchCtx *ctx) {
+       aCtx->sv = RSSortingVector_Empty();
+     }
+ 
+-    if (aCtx->fspecs) {
+-      const Document *doc = aCtx->doc;
+-      for (size_t ii = 0; ii < doc->numFields; ++ii) {
+-        if (aCtx->fspecs[ii].fieldName && doc->fields[ii].unionType == FLD_VAR_T_ARRAY) {
+-          spec->fields[aCtx->fspecs[ii].index].hasNonScalarValues = true;
+-        }
++    Document *doc = aCtx->doc;
++    for (size_t ii = 0; ii < doc->numFields; ++ii) {
++      if (doc->fields[ii].unionType == FLD_VAR_T_ARRAY) {
++        spec->fields[doc->fields[ii].schemaIndex].hasNonScalarValues = true;
+       }
+     }
+ 
+     if (aCtx->byteOffsets) {
+       DocTable_SetByteOffsets(md, ByteOffsetWriter_Move(&aCtx->offsetsWriter, aCtx->byteOffsets));
+       aCtx->byteOffsets = NULL;
+     }
+-    Document* doc = aCtx->doc;
+     const bool hasExpiration = doc->docExpirationTime.tv_sec || doc->docExpirationTime.tv_nsec || FieldExpirations_Len(&doc->fieldExpirations) > 0;
+     if (hasExpiration) {
+       DocTable_UpdateExpiration(&ctx->spec->docs, md, doc->docExpirationTime,
+```
+
+---
+
+### Incident Patch 3: `683f8092` (2026-12-29)
+**Commit Message**: [MOD-22326] Add a regression test for RENAME across three overlapping index prefixes (#13100)
+
+Fix RENAME skipping an index when several indexes match the new key
+
+Indexes_ReplaceMatchingWithSchemaRules removed each index it had handled
+from the destination list with a swap-delete. The lookup dict stores each
+index's position in that list, and the swap moved the last element without
+updating its stored position. With three or more matching indexes a later
+removal then used a stale position and dropped an index that had not been
+handled yet, so the renamed document was missing from it until the next
+write to the key.
+
+Leave the list alone. A handled index is removed from the dict only, and
+the pass over the remaining indexes skips those no longer in it.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `src/aggregate/aggregate.h` (modified, +4/-0)
+**File**: `tests/pytests/test_followhashes.py` (modified, +25/-0)
 ```diff
-@@ -213,6 +213,10 @@ typedef struct AREQ {
+@@ -201,6 +201,31 @@ def testRename(env):
+     env.cmd('SET foo bar')
+     env.cmd('RENAME foo fubu')
  
-   ProfilePrinterCtx profileCtx;
- 
-+  // Owned copy of the default scorer name, set when the query names no scorer.
-+  // The configuration frees its own string on change, possibly mid-query.
-+  char *defaultScorerName;
++@skip(cluster=True)
++def testRenameAcrossOverlappingPrefixes(env):
++    """A rename reaches every index matching the new key name.
 +
- } AREQ;
- 
- /* Forward declaration; full type lives in hybrid_request.h. */
-```
-
-**File**: `src/aggregate/aggregate_request.c` (modified, +4/-1)
-```diff
-@@ -1712,7 +1712,9 @@ int AREQ_ApplyContext(AREQ *req, RedisSearchCtx *sctx, QueryError *status) {
-       return REDISMODULE_ERR;
-     }
-   } else {
--    opts->scorerName = RSGlobalConfig.defaultScorer;
-+    rm_free(req->defaultScorerName);
-+    req->defaultScorerName = rm_strdup(RSGlobalConfig.defaultScorer);
-+    opts->scorerName = req->defaultScorerName;
-   }
- 
-   bool resp3 = req->protocol == 3;
-@@ -1854,6 +1856,7 @@ void AREQ_Free(AREQ *req) {
-     ASM_KeySpaceVersionTracker_DecreaseQueryCount(req->keySpaceVersion);
-   }
-   rm_free((void *)req->querySlots);
-+  rm_free(req->defaultScorerName);
- 
-   // Finally, free the context. Its redisCtx is a cycle-scoped borrow, never
-   // owned, so there is nothing to release here.
-```
-
-**File**: `tests/cpptests/test_cpp_parse_hybrid.cpp` (modified, +19/-0)
-```diff
-@@ -1535,6 +1535,25 @@ TEST_F(ParseHybridTest, testDefaultTextScorerForLinear) {
-   ASSERT_STREQ(result.search->searchopts.scorerName, DEFAULT_SCORER_NAME);
- }
- 
-+// A query that names no scorer runs on a worker after the default was resolved, so the name it
-+// holds must outlive a change of the configured default.
-+TEST_F(ParseHybridTest, testDefaultTextScorerNameOutlivesConfigChange) {
-+  RMCK::ArgvList args(ctx, "FT.HYBRID", index_name.c_str(), "SEARCH", "hello", "VSIM", "@vector", "$BLOB",
-+   "PARAMS", "2", "BLOB", TEST_BLOB_DATA);
++    Two of the indexes match both names and one matches only the new name. The order
++    in which the matching indexes are visited is not part of the contract, so every
++    creation order is tried.
++    """
++    conn = getConnectionByEnv(env)
++    prefixes = {
++        'allDocs': ['doc:'],
++        'liveDocs': ['doc:live:'],
++        'both': ['doc:draft:', 'doc:live:'],
++    }
++    for order in itertools.permutations(prefixes):
++        for name in order:
++            env.expect('FT.CREATE', name, 'PREFIX', len(prefixes[name]), *prefixes[name],
++                       'SCHEMA', 't', 'TEXT').ok()
++        conn.execute_command('HSET', 'doc:draft:x', 't', 'amber')
++        conn.execute_command('RENAME', 'doc:draft:x', 'doc:live:x')
++        for name in order:
++            env.assertEqual(env.cmd('FT.SEARCH', name, 'amber', 'NOCONTENT'), [1, 'doc:live:x'],
++                            message=f'index {name}, creation order {order}')
++        env.flush()
 +
-+  parseCommand(args);
-+  ASSERT_NE(result.search->searchopts.scorerName, RSGlobalConfig.defaultScorer);
-+
-+  // What the configuration setter does.
-+  rm_free((void *)RSGlobalConfig.defaultScorer);
-+  RSGlobalConfig.defaultScorer = rm_strdup(TFIDF_SCORER_NAME);
-+
-+  EXPECT_STREQ(result.search->searchopts.scorerName, DEFAULT_SCORER_NAME);
-+
-+  rm_free((void *)RSGlobalConfig.defaultScorer);
-+  RSGlobalConfig.defaultScorer = rm_strdup(DEFAULT_SCORER_NAME);
-+}
-+
- TEST_F(ParseHybridTest, testExplicitTextScorerForLinear) {
-   RMCK::ArgvList args(ctx, "FT.HYBRID", index_name.c_str(), "SEARCH", "hello", "SCORER", "TFIDF", "VSIM", "@vector", "$BLOB", \
-    "COMBINE", "LINEAR", "4", "ALPHA", "0.6", "BETA", "0.4",
+ @skip(cluster=True)
+ def testCopy(env):
+     if not server_version_at_least(env, "6.2.0"):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13117** (closed): [MOD-22130] Allow RSE to construct disk numeric top-k iterators (@nonirosenfeldredis)
-- **PR #13114** (2026-12-28): [MOD-22369] Stop at startup when search disk cannot be initialized instead of running without it (@kei-nan)
-- **PR #13105** (closed): [MOD-22321] Use document metadata to resolve index memberships on RENAME (@Itzikvaknin)
-- **PR #13103** (2026-12-28): [MOD-22321] Remove stale search hits when RENAME moves a key out of a filtered index (@Itzikvaknin)
-- **PR #13101** (2026-12-28): [MOD-22380] Fix a query reading a freed scorer name when the default scorer is changed while it runs (@kei-nan)
-- **PR #13095** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when the importing shard holds no other keys (@JoanFM)
+- **PR #13138** (2026-12-30): [MOD-22444] Keep a replica that joins during a slot migration import tracking the importing slots (@JoanFM)
+- **PR #13130** (2026-12-30): [8.10] [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering (@oshadmi)
+- **PR #13128** (closed): Closed: opened by mistake (@dor-forer)
+- **PR #13120** (2026-12-29): [8.10] [MOD-21388] Fix FT.HYBRID coordinator crash when indexes are created or dropped concurrently (@oshadmi)
+- **PR #13119** (2026-12-29): Fix the master build after keyset pagination and wide-document indexing collided (@kei-nan)
+- **PR #13118** (2026-12-29): [MOD-22435] Extract shared index definitions (@nonirosenfeldredis)
 
 ---
 
@@ -2755,34 +2347,36 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering
+## X. [MOD-22382] Keep scoring statistics and index updates correct in release builds 
 
 **RULE**:
-When implementing operations in `.github/actions/build-redis/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/indexer.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6360cf9`: [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae5fc96f`: [MOD-22382] Keep scoring statistics and index updates correct in release builds when internal checks fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/build-redis/action.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/indexer.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        # jemalloc is not TSan-clean, and its reports would drown the module's.
-        if [[ "$SAN" == "thread" ]]; then
-          EXTRA+=("MALLOC=libc")
-        fi
+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, oldDocLen, "totalDocsLen");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
+  --spec->stats.scoring.numDocuments;
+  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= oldDocLen,
+                "totalDocsLen is smaller than oldDocLen");
+  spec->stats.scoring.totalDocsLen -= oldDocLen;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6360cf9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae5fc96f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

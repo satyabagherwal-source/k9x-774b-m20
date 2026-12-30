@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T19:26:02.681Z",
+  "last_updated": "2026-12-30T19:41:37.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "2e3e644f4a80cee73817a45f11f6cbcb113a61578070697de2581bd3148c0531",
-      "verified_at": "2026-12-30T18:30:21.505Z",
+      "content_hash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
+      "verified_at": "2026-12-30T19:41:37.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T18:30:21.505Z"
+      "last_updated": "2026-12-30T19:41:37.802Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
-      "verified_at": "2026-12-29T06:26:44.582Z",
+      "content_hash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
+      "verified_at": "2026-12-30T19:41:35.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T06:26:44.582Z"
+      "last_updated": "2026-12-30T19:41:35.507Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -17391,14 +17391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-audio-2b",
-      "content_hash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
-      "verified_at": "2026-12-22T15:14:43.028Z",
+      "content_hash": "bd6959e8a31909cbe6c353f388b128653163fa18886b6ffcbdbccea33dff2c7c",
+      "verified_at": "2026-12-30T19:41:19.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T15:14:43.028Z"
+      "last_updated": "2026-12-30T19:41:19.668Z"
     },
     "mobile-next/mobile-mcp": {
       "repository": "mobile-next/mobile-mcp",

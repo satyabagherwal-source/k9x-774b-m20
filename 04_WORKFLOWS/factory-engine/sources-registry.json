@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T19:26:07.321Z",
-    "lastVerified": "2026-12-30T19:26:07.321Z",
+    "lastChecked": "2026-12-30T19:41:42.092Z",
+    "lastVerified": "2026-12-30T19:41:42.092Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -321,13 +321,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T18:30:19.855Z",
-    "lastVerified": "2026-12-30T18:30:19.855Z",
+    "lastChecked": "2026-12-30T19:41:35.764Z",
+    "lastVerified": "2026-12-30T19:41:35.764Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2e3e644f4a80cee73817a45f11f6cbcb113a61578070697de2581bd3148c0531",
-    "promotedRulesCount": 0,
+    "contentHash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1415,9 +1415,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-30T08:20:48.166Z",
+    "lastChecked": "2026-12-30T19:41:25.791Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-30T08:20:48.166Z"
+    "lastVerified": "2026-12-30T19:41:25.791Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1453,16 +1453,16 @@
   "react-navigation-react-navigation": {
     "name": "react-navigation",
     "officialUrl": "https://github.com/react-navigation/react-navigation",
-    "lastChecked": "2026-12-26T14:36:00.994Z",
+    "lastChecked": "2026-12-30T19:41:21.370Z",
     "revisionIdentifier": "e38e417d",
-    "lastVerified": "2026-12-26T14:36:00.994Z"
+    "lastVerified": "2026-12-30T19:41:21.370Z"
   },
   "nats-io-nats-server": {
     "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
-    "lastChecked": "2026-12-29T10:17:07.483Z",
+    "lastChecked": "2026-12-30T19:41:23.392Z",
     "revisionIdentifier": "16441874",
-    "lastVerified": "2026-12-29T10:17:07.483Z"
+    "lastVerified": "2026-12-30T19:41:23.392Z"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -1964,12 +1964,12 @@
     "lastVerified": "2026-12-29T19:41:51.614Z"
   },
   "unhappychoice-gitlogue": {
-    "name": "unhappychoice/gitlogue",
+    "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T19:50:29.375Z",
-    "lastVerified": "2026-12-28T19:50:29.375Z",
+    "lastChecked": "2026-12-30T19:41:15.705Z",
+    "lastVerified": "2026-12-30T19:41:15.705Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -1978,7 +1978,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ee60cdbd"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -6659,14 +6660,14 @@
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T06:26:42.398Z",
-    "lastVerified": "2026-12-29T06:26:42.398Z",
+    "lastChecked": "2026-12-30T19:41:33.552Z",
+    "lastVerified": "2026-12-30T19:41:33.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
+    "contentHash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13219,6 +13220,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
     "contentHash": "583fe6073ad02204183de8cf539fef3f35e7459227bad4e0d38b27edf018dd11",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-audio-2b": {
+    "name": "LiquidAI/LFM3-Audio-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T19:41:18.562Z",
+    "lastVerified": "2026-12-30T19:41:18.562Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+    "contentHash": "bd6959e8a31909cbe6c353f388b128653163fa18886b6ffcbdbccea33dff2c7c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

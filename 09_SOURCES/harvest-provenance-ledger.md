@@ -22946,3 +22946,6 @@ Every entry in this ledger must capture:
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `9923b391` | Multi-dimensional audit evidence | 2026-12-30T19:05:15.949Z |
 | `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-30T19:25:56.529Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `002770a3` | Multi-dimensional audit evidence | 2026-12-30T19:26:02.668Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T19:41:19.658Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `6e0151a6` | Multi-dimensional audit evidence | 2026-12-30T19:41:35.497Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `12f02fbb` | Multi-dimensional audit evidence | 2026-12-30T19:41:37.792Z |

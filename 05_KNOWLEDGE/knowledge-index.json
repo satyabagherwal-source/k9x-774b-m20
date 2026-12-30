@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T19:26:13.893Z",
+  "last_updated": "2026-12-30T19:41:47.747Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43012,
+  "total_items": 43016,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240293,8 +240293,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "feffc328",
-      "content_hash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
+      "source_version": "12f02fbb",
+      "content_hash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241537,6 +241537,11 @@
           "number": 16630,
           "title": "Add ARC dataset for puzzle 7447852a",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16671,
+          "title": "Draft NUC 292 Growing Lists and Texts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241544,7 +241549,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T14:15:51.117Z",
+      "verified_at": "2026-12-30T19:41:37.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241598,10 +241603,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "eb688789",
-      "content_hash": "01a1e22106786bfe4ccb325c9b63ae011aaa2eea35c251a5b6c68667601e5def",
+      "source_version": "12f02fbb",
+      "content_hash": "3f361477f73a18e0fa1c4d3bfb8ee8cb91e302ecfa1d7ba5a968a8fb6c510714",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:30:23.981Z"
+      "persisted_at": "2026-12-30T19:41:39.257Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243342,9 +243347,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0617585125ff051979ea0fc5a7ea62b04657e5f8b7becf8a3a537a05cda07cb",
+      "content_hash": "82f0a48fd66b0c615eaca409df89561f7c2947db0bf75413a05de3fbfc4ec040",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T17:12:29.958Z"
+      "persisted_at": "2026-12-30T19:41:47.747Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243934,10 +243939,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "eb688789",
-      "content_hash": "883eaa2bf17462e4f661130afd7f1f082e22f322ed48cb2e5c2bd06e9799e935",
+      "source_version": "12f02fbb",
+      "content_hash": "ff04e04ea4de6ac8f41370a216b15027fd7baee32e5a6c8310bfb079f5eb6a6d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T18:30:22.603Z"
+      "persisted_at": "2026-12-30T19:41:38.582Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243959,9 +243964,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "544bba650564f474f77152cb05e57ea0c230f4226e89d61c6b20dbc41970294e",
+      "content_hash": "d18f31dbcb373462eff03d643d2dd259bec02446818d2e5b6584193c5eeb230f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T17:12:29.106Z"
+      "persisted_at": "2026-12-30T19:41:47.135Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -279569,8 +279574,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "c28ef385",
-      "content_hash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
+      "source_version": "6e0151a6",
+      "content_hash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -279718,6 +279723,11 @@
           "number": 16383,
           "title": "[MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16670,
+          "title": "[MOD-22382] Keep scoring statistics and index updates correct in release builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279725,7 +279735,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T06:26:44.077Z",
+      "verified_at": "2026-12-30T19:41:35.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283338,7 +283348,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
+      "content_hash": "bd6959e8a31909cbe6c353f388b128653163fa18886b6ffcbdbccea33dff2c7c",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "promoted_rules": [],
@@ -283347,7 +283357,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T15:14:42.592Z",
+      "verified_at": "2026-12-30T19:41:19.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283364,9 +283374,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "42a47b786f0cacfc26e7d6779223c0041fa0332ff13001c330d1396f1a550c37",
+      "content_hash": "af2e54f2d013a668a8df6aa7dda9023ccdfebf3fce11cdb4ec5a7be27478decd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T15:14:43.385Z"
+      "persisted_at": "2026-12-30T19:41:20.086Z"
     },
     "learn-github-rtk-ai-rtk": {
       "learning_id": "learn-github-rtk-ai-rtk",
@@ -283624,9 +283634,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "f808cc4cc02db482f38d62f9ffb49741cd6f3912bd1c6324a72698b27efb7ad6",
+      "content_hash": "6247145a561ad2e8658780697166a812b75d0eba73fcd238be3f2ffffc3dccc0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T15:14:59.610Z"
+      "persisted_at": "2026-12-30T19:41:42.843Z"
     },
     "candidate_directive-nuc-108-list-and-population-partitions": {
       "item_id": "candidate_directive-nuc-108-list-and-population-partitions",
@@ -301975,10 +301985,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "c28ef385",
-      "content_hash": "bdcedf415a9e80fb5c03bb0ead7745bc4fd97fe0a85d14f87e57353b49ff937e",
+      "source_version": "6e0151a6",
+      "content_hash": "7022447d3a6962f557fec61f6c6af6dbd834195b9bccba4b1ddcc94363b851f3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T06:26:45.394Z"
+      "persisted_at": "2026-12-30T19:41:36.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -301987,10 +301997,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "c28ef385",
-      "content_hash": "02a0f8d1f0cb2f553ec90922c7aa0e6acd5990dfd316519acca6c9371122e898",
+      "source_version": "6e0151a6",
+      "content_hash": "1d89d79b711f5bb36a2c7639e2aaefc7ada0d4f8945573b374ce7510aa31c29b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:26:45.751Z"
+      "persisted_at": "2026-12-30T19:41:36.749Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -334249,9 +334259,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f667c5794911efd72e8248a968d103405442a763c8a54aa14f2d1bee0b6e631",
+      "content_hash": "45c0943fedfa230c9cf0e075b472feb61f99efc375d9d7e37138dc73589883d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T06:29:28.310Z"
+      "persisted_at": "2026-12-30T19:41:44.302Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -334261,9 +334271,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca5851d853eec920ca7e1f9aadc334d77ce7896714a3a34b3bdc7345bb3937fc",
+      "content_hash": "8a8aded989d28ebb91eee156ec17f8baff888a1e37e9a48d68246ef7838067c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:29:28.725Z"
+      "persisted_at": "2026-12-30T19:41:44.631Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -378456,10 +378466,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "eb688789",
-      "content_hash": "b434919e7eaa436c58f8e4a9d33d8c0f43ef84009a6044e04b7ed3876dc49f29",
+      "source_version": "12f02fbb",
+      "content_hash": "71e04d06968b5410b917d18f5edd47c17fd53c8fe7ffe5ac4211c91985b5da5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T18:30:23.101Z"
+      "persisted_at": "2026-12-30T19:41:38.972Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549130,9 +549140,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "00a75539d4a6642bf2af28f582f337a85b799531318bde682afc5da2b8871d93",
+      "content_hash": "53e2114e97a69ec0cf3c927f8b8e0f95cdc8dab214844889d198a4863fb88782",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T17:12:29.552Z"
+      "persisted_at": "2026-12-30T19:41:47.465Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -607031,6 +607041,58 @@
       "content_hash": "4743bf48fe7d37482ef706b537a6e9313ad862c0487a547097e466cef2ac7b50",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T19:26:08.690Z"
+    },
+    "rule-16670": {
+      "learning_id": "rule-16670",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16670,
+      "title": "[MOD-22382] Keep scoring statistics and index updates correct in release builds",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "6e0151a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:41:35.066Z"
+    },
+    "candidate_directive-mod-22382-keep-scoring-statistics-and-index-updates-correct-in-release-builds": {
+      "item_id": "candidate_directive-mod-22382-keep-scoring-statistics-and-index-updates-correct-in-release-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JPT9-mod-22382-keep-scoring-statistics-and-index-updates-correct-in-release-builds.md",
+      "title": "[MOD-22382] Keep scoring statistics and index updates correct in release builds",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "335b899eb1a8e6ed660a4c26966cf151e3944f92b93e8d47e8c0b54062b270b2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T19:41:43.917Z"
+    },
+    "rule-16671": {
+      "learning_id": "rule-16671",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16671,
+      "title": "Draft NUC 292 Growing Lists and Texts",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "12f02fbb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:41:37.366Z"
+    },
+    "candidate_directive-draft-nuc-292-growing-lists-and-texts": {
+      "item_id": "candidate_directive-draft-nuc-292-growing-lists-and-texts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JS0A-draft-nuc-292-growing-lists-and-texts.md",
+      "title": "Draft NUC 292 Growing Lists and Texts",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbd9baf48dee40c08055bfd84309df0c1d63dd26db6a0f5e7e5b99b5eb743670",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T19:41:46.763Z"
     }
   },
   "ai-builder-brain": {

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "eb688789",
+    "sourceVersion": "12f02fbb",
     "license": "Apache-2.0",
-    "contentHash": "2e3e644f4a80cee73817a45f11f6cbcb113a61578070697de2581bd3148c0531",
-    "lastHarvestedAt": "2026-12-30T18:30:21.275Z",
+    "contentHash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
+    "lastHarvestedAt": "2026-12-30T19:41:37.792Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "c28ef385",
+    "sourceVersion": "6e0151a6",
     "license": "NOASSERTION",
-    "contentHash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
-    "lastHarvestedAt": "2026-12-29T06:26:44.571Z",
+    "contentHash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
+    "lastHarvestedAt": "2026-12-30T19:41:35.497Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -11565,8 +11565,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceVersion": "hf-liquidai-lfm3-audio-2b",
     "license": "Open-Source",
-    "contentHash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
-    "lastHarvestedAt": "2026-12-22T15:14:43.020Z",
+    "contentHash": "bd6959e8a31909cbe6c353f388b128653163fa18886b6ffcbdbccea33dff2c7c",
+    "lastHarvestedAt": "2026-12-30T19:41:19.658Z",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b"
   },
   "mobile-next-mobile-mcp": {
