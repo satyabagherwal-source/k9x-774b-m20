@@ -22731,3 +22731,5 @@ Every entry in this ledger must capture:
 | `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `5a1af5a4` | Multi-dimensional audit evidence | 2026-12-30T00:12:29.195Z |
 | `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `229b890e` | Multi-dimensional audit evidence | 2026-12-30T00:27:45.154Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `193c0e36` | Multi-dimensional audit evidence | 2026-12-30T00:27:47.146Z |
+| `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `4bb0e6e5` | Multi-dimensional audit evidence | 2026-12-30T00:42:01.727Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `cbbf59b4` | Multi-dimensional audit evidence | 2026-12-30T00:42:04.473Z |

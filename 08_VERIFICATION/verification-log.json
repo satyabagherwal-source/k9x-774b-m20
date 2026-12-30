@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-SJT2",
-    "timestamp": "2026-12-27T07:21:45.542Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "5cd06ab9529ac01d3483d09a7ae956413a37081763a00f09a732d7efae8626d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-7JI5",
-    "timestamp": "2026-12-27T07:33:24.989Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "42c4de7af7934a8f9c99e27302fa3cb7cca88d8099aefbb461dffcc052ad482c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-7R28",
     "timestamp": "2026-12-27T07:33:34.784Z",
     "repository": "gocd/gocd",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-U1RR",
+    "timestamp": "2026-12-30T00:42:01.719Z",
+    "repository": "Saffsanity/sill",
+    "learningId": "learn-github-saffsanity-sill",
+    "contentHash": "36829268471b5b77b20191da8c92dd43e4e2ec2c0145e9e562f0daa6a7d44268",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-U3W2",
+    "timestamp": "2026-12-30T00:42:04.466Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

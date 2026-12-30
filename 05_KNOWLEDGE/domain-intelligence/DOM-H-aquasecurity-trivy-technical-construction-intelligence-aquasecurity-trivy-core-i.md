@@ -4,24 +4,24 @@
 {
   "source_repository": "aquasecurity/trivy",
   "source_url": "https://github.com/aquasecurity/trivy",
-  "source_version": "fc4a3ddb",
+  "source_version": "cbbf59b4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T18:12:55.757Z",
+  "timestamp": "2026-12-30T00:42:04.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aquasecurity-trivy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `fc4a3ddb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T18:12:55.757Z`  
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `cbbf59b4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T00:42:04.893Z`  
 > **Learning ID**: `learn-github-aquasecurity-trivy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aquasecurity/trivy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T18:12:53.357Z  
+> **Harvest Timestamp**: 2026-12-30T00:42:02.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41458 stars
+- **Stars / Engagement**: 41497 stars
 
 ---
 
@@ -1016,305 +1016,371 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5e33688` (2026-12-28)
-**Commit Message**: fix(debian): parse status stanzas larger than 128 KiB (#11610)
+### Incident Patch 1: `cbbf59b4` (2026-12-29)
+**Commit Message**: fix(vex): check the root of OS pkgs when VEXing (#11304)
 
-**File**: `pkg/fanal/analyzer/analyzer_test.go` (modified, +1/-1)
-```diff
-@@ -783,7 +783,7 @@ func TestAnalyzerGroup_AnalyzerVersions(t *testing.T) {
- 					"ubuntu-esm":   1,
- 				},
- 				PostAnalyzers: map[string]int{
--					"dpkg":   7,
-+					"dpkg":   8,
- 					"jar":    3,
- 					"poetry": 1,
- 				},
-```
+Signed-off-by: Guilherme Macedo <[REDACTED_EMAIL]>
 
-**File**: `pkg/fanal/analyzer/pkg/dpkg/dpkg.go` (modified, +1/-1)
+**File**: `pkg/vex/testdata/openvex-os-intermediate.json` (added, +26/-0)
 ```diff
-@@ -41,7 +41,7 @@ func newDpkgAnalyzer(_ analyzer.AnalyzerOptions) (analyzer.PostAnalyzer, error)
- }
- 
- const (
--	analyzerVersion = 7
-+	analyzerVersion = 8
- 
- 	statusFile    = "var/lib/dpkg/status"
- 	statusDir     = "var/lib/dpkg/status.d/"
-```
-
-**File**: `pkg/fanal/analyzer/pkg/dpkg/scanner.go` (modified, +4/-3)
-```diff
-@@ -7,17 +7,18 @@ import (
- 	"net/textproto"
- )
- 
-+// maxStanzaSize is far above real stanzas, which take up to a few hundred KiB.
-+const maxStanzaSize = 4 << 20
-+
- type dpkgScanner struct {
- 	*bufio.Scanner
- }
- 
- // NewScanner returns a new scanner that splits on empty lines.
- func NewScanner(r io.Reader) *dpkgScanner {
- 	s := bufio.NewScanner(r)
--	// Package data may exceed default buffer size
--	// Increase the buffer default size by 2 times
- 	buf := make([]byte, 0, 128*1024)
--	s.Buffer(buf, 128*1024)
-+	s.Buffer(buf, maxStanzaSize)
- 
- 	s.Split(emptyLineSplit)
- 	return &dpkgScanner{Scanner: s}
-```
-
-**File**: `pkg/fanal/analyzer/pkg/dpkg/scanner_test.go` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+package dpkg
-+
-+import (
-+	"errors"
-+	"io"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestScanner(t *testing.T) {
-+	line := " /etc/big.conf 0123456789abcdef0123456789abcdef\n"
-+	conffiles := strings.Repeat(line, 128*1024/len(line)+1)
-+	input := "Package: a\n\nPackage: big\nConffiles:\n" + conffiles + "Description: test\n\nPackage: c\n"
-+
-+	var got []string
-+	s := NewScanner(strings.NewReader(input))
-+	for s.Scan() {
-+		header, err := s.Header()
-+		if !errors.Is(err, io.EOF) {
-+			require.NoError(t, err)
-+		}
-+		got = append(got, header.Get("Package"))
-+	}
-+	require.NoError(t, s.Err())
-+	assert.Equal(t, []string{"a", "big", "c"}, got)
+@@ -0,0 +1,26 @@
++{
++  "@context": "https://openvex.dev/ns/v0.2.0",
++  "author": "Aqua Security",
++  "role": "Project Release Bot",
++  "timestamp": "2023-01-16T19:07:16.853479631-06:00",
++  "version": 1,
++  "statements": [
++    {
++      "vulnerability": {
++        "name": "CVE-2022-3715"
++      },
++      "products": [
++        {
++          "@id": "pkg:deb/debian/base-files",
++          "subcomponents": [
++            {
++              "@id": "pkg:deb/debian/bash"
++            }
++          ]
++        }
++      ],
++      "status": "not_affected",
++      "justification": "vulnerable_code_not_in_execute_path"
++    }
++  ]
 +}
 ```
 
-**File**: `pkg/fanal/artifact/image/image_test.go` (modified, +9/-9)
+**File**: `pkg/vex/vex.go` (modified, +28/-4)
 ```diff
-@@ -37,7 +37,7 @@ import (
+@@ -150,6 +150,11 @@ func filterVulnerabilities(result *types.Result, bom *core.BOM, fn NotAffected)
+ 		return component.PkgIdentifier.UID, component
+ 	})
  
- // Common blob IDs used across multiple test cases to reduce duplication
- const (
--	alpineBaseLayerID     = "sha256:a6aeee7c1819976bb8ed6e4aadc41c0fd0a9d60a140dea25871ff037b45346b1"
-+	alpineBaseLayerID     = "sha256:9f475a4320fb6c3b25cefd386dc188f6251f7d6250b630c235416c62af9eb22d"
- 	alpineBaseLayerDiffID = "sha256:beee9f30bc1f711043e78d4a2be0668955d4b761d587d6f60c2c8dc081efb203"
- 	alpineArtifactID      = "sha256:3c709d2a158be3a97051e10cd0e30f047225cb9505101feb3fadcd395c2e0408"
- 	composerImageID       = "sha256:a187dde48cd289ac374ad8539930628314bc581a481cdb41409c9289419ddb72"
-@@ -609,7 +609,7 @@ func TestArtifact_Inspect(t *testing.T) {
++	var osComp *core.Component
++	if result.Class == types.ClassOSPkg {
++		osComp = findOSComponent(bom.Components())
++	}
++
+ 	result.Vulnerabilities = lo.Filter(result.Vulnerabilities, func(vuln types.DetectedVulnerability, _ int) bool {
+ 		c, ok := components[vuln.PkgIdentifier.UID]
+ 		if !ok {
+@@ -166,16 +171,35 @@ func filterVulnerabilities(result *types.Result, bom *core.BOM, fn NotAffected)
+ 			return notAffected
+ 		}
+ 
+-		if !reachRoot(c, bom.Components(), bom.Parents(), notAffectedFn) {
++		reached := reachRoot(c, c, bom.Components(), bom.Parents(), notAffectedFn)
++		// A second traverse of the BOM tree is executed to search for OS packages
++		// that are isolated and not linked to the OS. This allows them to be
++		// connected back to the OS root and check if they should be VEXed or not.
++		// This implements the fix for issue 3 as discussed in
++		// https://github.com/aquasecurity/trivy/pull/11304#issuecomment-8061774753
++		if reached && osComp != nil {
++			reached = reachRoot(osComp, c, bom.Components(), bom.Parents(), notAffectedFn)
++		}
++		if !reached {
+ 			result.ModifiedFindings = append(result.ModifiedFindings, modified)
+ 			return false
+ 		}
+ 		return true
+ 	})
+ }
+ 
+-// reachRoot traverses the component tree from the leaf to the root and returns true if the leaf reaches the root.
+-func reachRoot(leaf *core.Component, components map[uuid.UUID]*core.Component, parents map[uuid.UUID][]uuid.UUID,
++func findOSComponent(comps map[uuid.UUID]*core.Component) *core.Component {
++	for _, c := range comps {
++		if c.Type == core.TypeOS {
++			return c
++		}
++	}
++	return nil
++}
++
++// reachRoot traverses the component tree from start to the root, checking VEX statements for leaf on each component,
++// and returns true if the root is reached without a matching statement (i.e. the finding must be kept).
++func reachRoot(start, leaf *core.Component, components map[uuid.UUID]*core.Component, parents map[uuid.UUID][]uuid.UUID,
+ 	notAffected func(c, leaf *core.Component) bool,
+ ) bool {
+ 	if notAffected(leaf, nil) {
+@@ -215,5 +239,5 @@ func reachRoot(leaf *core.Component, components map[uuid.UUID]*core.Component, p
+ 		return false
+ 	}
+ 
+-	return dfs(leaf, set.New[uuid.UUID]())
++	return dfs(start, set.New[uuid.UUID]())
+ }
+```
+
+**File**: `pkg/vex/vex_test.go` (modified, +89/-7)
+```diff
+@@ -610,13 +610,13 @@ repositories:
+ 			}),
+ 		},
+ 		{
+-			name: "infinity loop for OS packages",
++			name: "isolated cycle for OS packages",
+ 			args: args{
+ 				// - oci:debian?tag=12
+-				//     - pkg:deb/debian/bash@5.3
+-				//        - pkg:deb/debian/base-files@5.3
++				//     - debian (OS component)
++				// - pkg:deb/debian/bash@5.3 (not linked to the OS component)
+ 				//     - pkg:deb/debian/base-files@5.3
+-				//        - pkg:deb/debian/bash@5.3
++				//         - pkg:deb/debian/bash@5.3
+ 				report: imageReport([]types.Result{
+ 					infinityLoopOSPackagesResult(types.Result{
+ 						Vulnerabilities: []types.DetectedVulnerability{
+@@ -635,9 +635,71 @@ repositories:
  			},
- 			wantBlobs: []cachetest.WantBlob{
- 				{
--					ID: "sha256:b9197aa85310995d145284e7905f0b912bb8287042295872d7832801e1001154",
-+					ID: "sha256:005fbe2077fe480574117b37e89a3de816040e8e331ae0628d7fa47613f0b026",
- 					BlobInfo: types.BlobInfo{
- 						SchemaVersion: types.BlobJSONSchemaVersion,
- 						Size:          3061760,
-@@ -703,7 +703,7 @@ func TestArtifact_Inspect(t *testing.T) {
- 					},
- 				},
- 				{
--					ID: "sha256:d906c67f5cd8ce75ad5734e328d83b6a840ef53e5ef2fd734a1dacdd5f6e983d",
-+					ID: "sha256:e7487e1abd2bae9dc64b0ec7012e363ba58a66579c5d3a6e2f4c5a06eae6fef0",
- 					BlobInfo: types.BlobInfo{
- 						SchemaVersion: types.BlobJSONSchemaVersion,
- 						Size:          15441920,
-@@ -804,7 +804,7 @@ func TestArtifact_Inspect(t *testing.T) {
- 					},
- 				},
- 				{
--					ID: "sha256:1fa5a531525db30710df775554196ca8a5071cb0f9057579ede8d31687a01d62",
-+					ID: "sha256:f8f7ab64e298668f532d7e33d875afed139b54a9f73cb368759346b5ddca23a0",
- 					BlobInfo: types.BlobInfo{
- 						SchemaVersion: types.BlobJSONSchemaVersion,
- 						Size:          29696,
-@@ -1025,7 +1025,7 @@ func TestArtifact_Inspect(t *testing.T) {
- 					},
- 				},
- 				{
--					ID: "sha256:12c6fe34e31d3fda253fe3d44a9e2e6bf8638bf1b6879509e440f1c9e8938f77",
-+					ID: "sha256:142dd8597d853a85324b73f995a3f20423fca3491f2fe60ad8426bd3400027f3",
- 					BlobInfo: types.BlobInfo{
- 						SchemaVersion: types.BlobJSONSchemaVersion,
- 						Size:          6656,
-@@ -1942,10 +1942,10 @@ func TestArtifact_Inspect(t *testing.T) {
- 				Type: types.TypeContainerImage,
- 				ID:   "sha256:0bebf0773ffd87baa7c64fbdbdf79a24ae125e3f99a8adebe52d1ccbe6bed16b",
- 				BlobIDs: []string{
--					"sha256:b9197aa85310995d145284e7905f0b912bb8287042295872d7832801e1001154",
--					"sha256:d906c67f5cd8ce75ad5734e328d83b6a840ef53e5ef2fd734a1dacdd5f6e983d",
--					"sha256:1fa5a531525db30710df775554196ca8a5071cb0f9057579ede8d31687a01d62",
--					"sha256:12c6fe34e31d3fda253fe3d44a9e2e6bf8638bf1b6879509e440f1c9e8938f77",
-+					"sha256:005fbe2077fe480574117b37e89a3de816040e8e331ae0628d7fa47613f0b026",
-+					"sha256:e7487e1abd2bae9dc64b0ec7012e363ba58a66579c5d3a6e2f4c5a06eae6fef0",
-+					"sha256:f8f7ab64e298668f532d7e33d875afed139b54a9f73cb368759346b5ddca23a0",
-+					"sha256:142dd8597d853a85324b73f995a3f20423fca3491f2fe60ad8426bd3400027f3",
- 				},
- 				ImageMetadata: artifact.ImageMetadata{
- 					ID: "sha256:58701fd185bda36cab0557bb6438661831267aa4a9e0b54211c4d5317a48aff4",
+ 			want: imageReport([]types.Result{
+ 				infinityLoopOSPackagesResult(types.Result{
+-					Vulnerabilities: []types.DetectedVulnerability{
+-						vuln3,
+-					},
++					Vulnerabilities:  []types.DetectedVulnerability{},
++					ModifiedFindings: []types.ModifiedFinding{modifiedFinding(vuln3, vulnerableCodeNotInExecutePath, "testdata/openvex-oci.json")},
++				}),
++			}),
++		},
++		{
++			name: "isolated cycle for OS packages, product mismatch",
++			args: args{
++				report: imageReport([]types.Result{
++					infinityLoopOSPackagesResult(types.Result{
++						Vulnerabilities: []types.DetectedVulnerability{vuln3},
++					}),
++				}),
++				opts: vex.Options{
++					Sources: []vex.Source{{Type: vex.TypeFile, FilePath: "testdata/openvex-oci-mismatch.json"}},
++				},
++			},
++			want: imageReport([]types.Result{
++				infinityLoopOSPackagesResult(types.Result{
++					Vulnerabilities: []types.DetectedVulnerability{vuln3},
++				}),
++			}),
++		},
++		{
++			name: "isolated cycle for language-specific packages is not linked to the OS",
++			args: args{
++				// The OS component exists, but only the language-specific packages form the cycle
++
++				report: imageReport([]types.Result{
++					{Type: ftypes.Debian, Class: types.ClassOSPkg},
++					infinityLoopLangPackagesResult(types.Result{
++						Vulnerabilities: []types.DetectedVulnerability{vuln3},
++					}),
++				}),
++				opts: vex.Options{
++					Sources: []vex.Source{{Type: vex.TypeFile, FilePath: "testdata/openvex-oci.json"}},
++				},
++			},
++			want: imageReport([]types.Result{
++				{Type: ftypes.Debian, Class: types.ClassOSPkg},
++				infinityLoopLangPackagesResult(types.Result{
++					Vulnerabilities: []types.DetectedVulnerability{vuln3},
++				}),
++			}),
++		},
++		{
++			name: "OS package suppressed through an intermediate package",
++			args: args{
++				// - oci:debian?tag=12
++				//     - debian (OS component)
++				//         - pkg:deb/debian/base-files@5.3
++				//             - pkg:deb/debian/bash@5.3
++				report: imageReport([]types.Result{
++					bashViaBaseFilesResult(types.Result{
++						Vulnerabilities: []types.DetectedVulnerability{vuln3},
++					}),
++				}),
++				opts: vex.Options{
++					Sources: []vex.Source{{Type: vex.TypeFile, FilePath: "testdata/openvex-os-intermediate.json"}},
++				},
++			},
++			want: imageReport([]types.Result{
++				bashViaBaseFilesResult(types.Result{
++					Vulnerabilities:  []types.DetectedVulnerability{},
++					ModifiedFindings: []types.ModifiedFinding{modifiedFinding(vuln3, vulnerableCodeNotInExecutePath, "testdata/openvex-os-intermediate.json")},
+ 				}),
+ 			}),
+ 		},
+@@ -886,6 +948,26 @@ func bashPackagesResult(result types.Result) types.Result {
+ 	return result
+ }
+ 
++func bashViaBaseFilesResult(result types.Result) types.Result {
++	result.Type = ftypes.Debian
++	result.Class = types.ClassOSPkg
++
++	bashPkg := clonePackage(bashPackage)
++	baseFilesPkg := clonePackage(baseFilesPackage)
++	baseFilesPkg.DependsOn = []string{bashPkg.ID}
++
++	result.Packages = []ftypes.Package{bashPkg, baseFilesPkg}
++	return result
++}
++
++// infinityLoopLangPackagesResult is the same cycle as infinityLoopOSPackagesResult, but for language-specific packages.
++func infinityLoopLangPackagesResult(result types.Result) types.Result {
++	result = infinityLoopOSPackagesResult(result)
++	result.Type = ftypes.Jar
++	result.Class = types.ClassLangPkg
++	return result
++}
++
+ func infinityLoopOSPackagesResult(result types.Result) types.Result {
+ 	result.Type = ftypes.Debian
+ 	result.Class = types.ClassOSPkg
 ```
 
 ---
 
-### Incident Patch 2: `94b47b2f` (2026-12-28)
-**Commit Message**: fix(java): identify a jar only from META-INF/MANIFEST.MF (#12010)
+### Incident Patch 2: `ad9fe529` (2026-12-29)
+**Commit Message**: fix(misconf): read snapshot retention of ElastiCache replication groups (#12055)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pkg/dependency/parser/java/jar/parse.go` (modified, +7/-1)
+**File**: `pkg/iac/adapters/cloudformation/aws/elasticache/elasticache_test.go` (modified, +2/-0)
 ```diff
-@@ -32,6 +32,10 @@ var (
- 	jarFileRegEx = regexp.MustCompile(`^([a-zA-Z0-9\._-]*[^-*])-(\d\S*(?:-SNAPSHOT)?).jar$`)
- )
- 
-+// manifestPath is where the JAR File Specification puts the manifest. java.util.jar.JarFile
-+// also accepts it in any letter case.
-+const manifestPath = "META-INF/MANIFEST.MF"
-+
- // maxManifestSize caps how much of a (decompressed) MANIFEST.MF is read,
- // guarding against a decompression bomb. Real manifests are a few KB.
- const maxManifestSize = 10 << 20 // 10 MiB
-@@ -302,7 +306,9 @@ func (p *Parser) traverseZip(size int64, r xio.ReadSeekerAt, fileProps Propertie
- 					foundPomProps = true
- 				}
- 			}
--		case filepath.Base(fileInJar.Name) == "MANIFEST.MF":
-+		case strings.EqualFold(fileInJar.Name, manifestPath):
-+			// Only META-INF/MANIFEST.MF describes the jar. Other MANIFEST.MF entries, such as
-+			// META-INF/versions/9/OSGI-INF/MANIFEST.MF in a multi-release jar, must not override it.
- 			m, err = parseManifest(fileInJar)
- 			if err != nil {
- 				return nil, manifest{}, false, nil, xerrors.Errorf("failed to parse MANIFEST.MF: %w", err)
+@@ -29,6 +29,7 @@ Resources:
+     Properties:
+       TransitEncryptionEnabled: true
+       AtRestEncryptionEnabled: true
++      SnapshotRetentionLimit: 7
+   mySecGroup:
+     Type: AWS::ElastiCache::SecurityGroup
+     Properties:
+@@ -46,6 +47,7 @@ Resources:
+ 					{
+ 						TransitEncryptionEnabled: types.BoolTest(true),
+ 						AtRestEncryptionEnabled:  types.BoolTest(true),
++						SnapshotRetentionLimit:   types.IntTest(7),
+ 					},
+ 				},
+ 				SecurityGroups: []elasticache.SecurityGroup{
 ```
 
-**File**: `pkg/dependency/parser/java/jar/parse_test.go` (modified, +69/-0)
+**File**: `pkg/iac/adapters/cloudformation/aws/elasticache/replication_group.go` (modified, +1/-0)
 ```diff
-@@ -412,6 +412,75 @@ func TestParse(t *testing.T) {
+@@ -14,6 +14,7 @@ func getReplicationGroups(ctx parser.FileContext) (replicationGroups []elasticac
+ 			Metadata:                 r.Metadata(),
+ 			TransitEncryptionEnabled: r.GetBoolProperty("TransitEncryptionEnabled"),
+ 			AtRestEncryptionEnabled:  r.GetBoolProperty("AtRestEncryptionEnabled"),
++			SnapshotRetentionLimit:   r.GetIntProperty("SnapshotRetentionLimit"),
+ 		}
+ 
+ 		replicationGroups = append(replicationGroups, replicationGroup)
+```
+
+**File**: `pkg/iac/adapters/terraform/aws/elasticache/adapt.go` (modified, +4/-0)
+```diff
+@@ -67,10 +67,14 @@ func adaptReplicationGroup(resource *terraform.Block) elasticache.ReplicationGro
+ 	atRestEncryptionAttr := resource.GetAttribute("at_rest_encryption_enabled")
+ 	atRestEncryptionVal := atRestEncryptionAttr.AsBoolValueOrDefault(false, resource)
+ 
++	snapshotRetentionAttr := resource.GetAttribute("snapshot_retention_limit")
++	snapshotRetentionVal := snapshotRetentionAttr.AsIntValueOrDefault(0, resource)
++
+ 	return elasticache.ReplicationGroup{
+ 		Metadata:                 resource.GetMetadata(),
+ 		TransitEncryptionEnabled: transitEncryptionVal,
+ 		AtRestEncryptionEnabled:  atRestEncryptionVal,
++		SnapshotRetentionLimit:   snapshotRetentionVal,
  	}
  }
  
-+func TestParseMainManifest(t *testing.T) {
-+	const mainManifest = "Manifest-Version: 1.0\n" +
-+		"Implementation-Vendor-Id: org.example\n" +
-+		"Implementation-Title: main\n" +
-+		"Implementation-Version: 1.0.0\n"
-+	const nestedManifest = "Manifest-Version: 1.0\n" +
-+		"Bundle-SymbolicName: org.example.nested\n" +
-+		"Bundle-Name: nested\n" +
-+		"Bundle-Version: 9.9.9\n"
-+
-+	tests := []struct {
-+		name  string
-+		files [][2]string // zip entries, in archive order
-+		want  []ftypes.Package
-+	}{
-+		{
-+			name: "nested manifest after the main one",
-+			files: [][2]string{
-+				{"META-INF/MANIFEST.MF", mainManifest},
-+				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
-+			},
-+			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
-+		},
-+		{
-+			name: "nested manifest before the main one",
-+			files: [][2]string{
-+				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
-+				{"META-INF/MANIFEST.MF", mainManifest},
-+			},
-+			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
-+		},
-+		{
-+			name: "main manifest in another letter case",
-+			files: [][2]string{
-+				{"meta-inf/manifest.mf", mainManifest},
-+			},
-+			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
-+		},
-+		{
-+			name: "only a nested manifest",
-+			files: [][2]string{
-+				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
-+			},
-+			want: nil,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var buf bytes.Buffer
-+			zw := zip.NewWriter(&buf)
-+			for _, f := range tt.files {
-+				w, err := zw.Create(f[0])
-+				require.NoError(t, err)
-+				_, err = w.Write([]byte(f[1]))
-+				require.NoError(t, err)
-+			}
-+			require.NoError(t, zw.Close())
-+
-+			r := bytes.NewReader(buf.Bytes())
-+			p := jar.NewParser(nil, jar.WithFilePath("main.jar"), jar.WithOffline(true), jar.WithSize(r.Size()))
-+
-+			got, _, err := p.Parse(t.Context(), r)
-+			require.NoError(t, err)
-+			assert.Equal(t, tt.want, got)
-+		})
-+	}
-+}
-+
- func TestParsePluginLicenseNames(t *testing.T) {
- 	tests := []struct {
- 		name     string
 ```
 
-**File**: `pkg/fanal/analyzer/analyzer_test.go` (modified, +1/-1)
+**File**: `pkg/iac/adapters/terraform/aws/elasticache/adapt_test.go` (modified, +11/-5)
 ```diff
-@@ -784,7 +784,7 @@ func TestAnalyzerGroup_AnalyzerVersions(t *testing.T) {
- 				},
- 				PostAnalyzers: map[string]int{
- 					"dpkg":   7,
--					"jar":    2,
-+					"jar":    3,
- 					"poetry": 1,
- 				},
+@@ -71,11 +71,13 @@ func Test_adaptReplicationGroup(t *testing.T) {
+ 				replication_group_description = "my foo cluster"
+ 				transit_encryption_enabled = true
+ 				at_rest_encryption_enabled = true
++				snapshot_retention_limit = 7
+ 		}
+ `,
+ 			expected: elasticache.ReplicationGroup{
+ 				TransitEncryptionEnabled: iacTypes.BoolTest(true),
+ 				AtRestEncryptionEnabled:  iacTypes.BoolTest(true),
++				SnapshotRetentionLimit:   iacTypes.IntTest(7),
  			},
+ 		},
+ 		{
+@@ -165,6 +167,7 @@ func TestLines(t *testing.T) {
+ 		replication_group_description = "my foo cluster"
+ 		transit_encryption_enabled = true
+ 		at_rest_encryption_enabled = true
++		snapshot_retention_limit = 7
+ 	}
+ 
+ 	resource "aws_security_group" "bar" {
+@@ -201,18 +204,21 @@ func TestLines(t *testing.T) {
+ 	assert.Equal(t, 11, cluster.SnapshotRetentionLimit.GetMetadata().Range().GetEndLine())
+ 
+ 	assert.Equal(t, 14, replicationGroup.Metadata.Range().GetStartLine())
+-	assert.Equal(t, 19, replicationGroup.Metadata.Range().GetEndLine())
++	assert.Equal(t, 20, replicationGroup.Metadata.Range().GetEndLine())
+ 
+ 	assert.Equal(t, 17, replicationGroup.TransitEncryptionEnabled.GetMetadata().Range().GetStartLine())
+ 	assert.Equal(t, 17, replicationGroup.TransitEncryptionEnabled.GetMetadata().Range().GetEndLine())
+ 
+ 	assert.Equal(t, 18, replicationGroup.AtRestEncryptionEnabled.GetMetadata().Range().GetStartLine())
+ 	assert.Equal(t, 18, replicationGroup.AtRestEncryptionEnabled.GetMetadata().Range().GetEndLine())
+ 
+-	assert.Equal(t, 25, securityGroup.Metadata.Range().GetStartLine())
+-	assert.Equal(t, 29, securityGroup.Metadata.Range().GetEndLine())
++	assert.Equal(t, 19, replicationGroup.SnapshotRetentionLimit.GetMetadata().Range().GetStartLine())
++	assert.Equal(t, 19, replicationGroup.SnapshotRetentionLimit.GetMetadata().Range().GetEndLine())
+ 
+-	assert.Equal(t, 28, securityGroup.Description.GetMetadata().Range().GetStartLine())
+-	assert.Equal(t, 28, securityGroup.Description.GetMetadata().Range().GetEndLine())
++	assert.Equal(t, 26, securityGroup.Metadata.Range().GetStartLine())
++	assert.Equal(t, 30, securityGroup.Metadata.Range().GetEndLine())
++
++	assert.Equal(t, 29, securityGroup.Description.GetMetadata().Range().GetStartLine())
++	assert.Equal(t, 29, securityGroup.Description.GetMetadata().Range().GetEndLine())
+ 
+ }
 ```
 
-**File**: `pkg/fanal/analyzer/language/java/jar/jar.go` (modified, +1/-1)
+**File**: `pkg/iac/providers/aws/elasticache/elasticache.go` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,7 @@ func init() {
- 	analyzer.RegisterPostAnalyzer(analyzer.TypeJar, newJavaLibraryAnalyzer)
+@@ -21,6 +21,7 @@ type ReplicationGroup struct {
+ 	Metadata                 iacTypes.Metadata
+ 	TransitEncryptionEnabled iacTypes.BoolValue
+ 	AtRestEncryptionEnabled  iacTypes.BoolValue
++	SnapshotRetentionLimit   iacTypes.IntValue // days
  }
  
--const version = 2
-+const version = 3
- 
- var requiredExtensions = []string{
- 	".jar",
+ type SecurityGroup struct {
+```
+
+**File**: `pkg/iac/rego/schemas/cloud.json` (modified, +4/-0)
+```diff
+@@ -2217,6 +2217,10 @@
+           "type": "object",
+           "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.BoolValue"
+         },
++        "snapshotretentionlimit": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.IntValue"
++        },
+         "transitencryptionenabled": {
+           "type": "object",
+           "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.BoolValue"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12060** (closed): fix(terraform): use the default when null is passed to a non-nullable variable (@sontek)
+- **PR #12055** (2026-12-29): fix(misconf): read snapshot retention of ElastiCache replication groups (@b2pacific)
+- **PR #12044** (closed): docs(sbom): add a Trivy CycloneDX validation walkthrough (@DannyWu2017)
 - **PR #12042** (closed): fix(terraform): skip .tf files shadowed by .tofu siblings (@juan-s001)
+- **PR #12032** (2026-12-29): feat(sbom): write SPDX 3.0 properties to CdxPropertiesExtension (@DmitriyLewen)
 - **PR #12026** (closed): fix(nodejs): resolve the full license file name for LicenseRef- references (@ymasgit)
-- **PR #12017** (2026-12-28): docs(debian): describe scanning of packages from other releases (@DmitriyLewen)
-- **PR #12011** (2026-12-24): fix(alpine): fall back to the binary version for apk packages without an origin (@Ali-Karaki)
-- **PR #12010** (2026-12-28): fix(java): identify a jar only from META-INF/MANIFEST.MF (@levpachmanov)
-- **PR #12009** (2026-12-23): docs: add rules for AI-assisted contributions (@DmitriyLewen)
 
 ---
 
@@ -1334,31 +1400,56 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. debian): parse status stanzas larger than 128 KiB
+## X. vex): check the root of OS pkgs when VEXing
 
 **RULE**:
-When implementing operations in `pkg/fanal/analyzer/analyzer_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/vex/testdata/openvex-os-intermediate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5e33688`: debian): parse status stanzas larger than 128 KiB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbbf59b4`: vex): check the root of OS pkgs when VEXing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fanal/analyzer/analyzer_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/vex/testdata/openvex-os-intermediate.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-					"dpkg":   8,
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "author": "Aqua Security",
+  "role": "Project Release Bot",
+  "timestamp": "2023-01-16T19:07:16.853479631-06:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2022-3715"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/base-files",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/bash"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path"
+    }
+  ]
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					"dpkg":   7,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5e33688` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbbf59b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

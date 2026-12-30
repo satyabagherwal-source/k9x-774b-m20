@@ -22698,3 +22698,5 @@
 | `CYCLE-20261230-S22U` | `2026-12-30T00:12:29.190Z` | `rmax/scrapy-redis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16516` | Yes (`1a063c4e...`) |
 | `CYCLE-20261230-BOU4` | `2026-12-30T00:27:45.148Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16517` | Yes (`529dbabb...`) |
 | `CYCLE-20261230-BQDG` | `2026-12-30T00:27:47.140Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16518` | Yes (`16991979...`) |
+| `CYCLE-20261230-U1RR` | `2026-12-30T00:42:01.719Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16519` | Yes (`36829268...`) |
+| `CYCLE-20261230-U3W2` | `2026-12-30T00:42:04.466Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16520` | Yes (`9b55b22e...`) |

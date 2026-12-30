@@ -1613,10 +1613,10 @@
     "repository": "Saffsanity/sill",
     "platform": "github",
     "sourceUrl": "https://github.com/Saffsanity/sill",
-    "sourceVersion": "43765e50",
+    "sourceVersion": "4bb0e6e5",
     "license": "Apache-2.0",
-    "contentHash": "f370ef4c1e8d38122c9a3302143a95844c7402bb7805c1a39129fa9c87e39c8c",
-    "lastHarvestedAt": "2026-12-16T02:17:56.227Z",
+    "contentHash": "36829268471b5b77b20191da8c92dd43e4e2ec2c0145e9e562f0daa6a7d44268",
+    "lastHarvestedAt": "2026-12-30T00:42:01.727Z",
     "learningId": "learn-github-saffsanity-sill"
   },
   "textbee-textbee": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "fc4a3ddb",
+    "sourceVersion": "cbbf59b4",
     "license": "Apache-2.0",
-    "contentHash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
-    "lastHarvestedAt": "2026-12-28T18:12:55.345Z",
+    "contentHash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
+    "lastHarvestedAt": "2026-12-30T00:42:04.473Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

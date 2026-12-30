@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T00:27:47.158Z",
+  "last_updated": "2026-12-30T00:42:04.484Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2556,14 +2556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saffsanity-sill",
-      "content_hash": "f370ef4c1e8d38122c9a3302143a95844c7402bb7805c1a39129fa9c87e39c8c",
-      "verified_at": "2026-12-16T02:17:56.235Z",
+      "content_hash": "36829268471b5b77b20191da8c92dd43e4e2ec2c0145e9e562f0daa6a7d44268",
+      "verified_at": "2026-12-30T00:42:01.737Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:17:56.235Z"
+      "last_updated": "2026-12-30T00:42:01.737Z"
     },
     "textbee/textbee": {
       "repository": "textbee/textbee",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
-      "verified_at": "2026-12-28T18:12:55.355Z",
+      "content_hash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
+      "verified_at": "2026-12-30T00:42:04.483Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T18:12:55.355Z"
+      "last_updated": "2026-12-30T00:42:04.483Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

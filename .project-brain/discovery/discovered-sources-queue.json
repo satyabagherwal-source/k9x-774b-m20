@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T00:27:59.506Z",
+  "updated_at": "2026-12-30T00:42:20.815Z",
   "stats": {
-    "total_discovered": 24335,
-    "approved_pending_harvest": 23146,
+    "total_discovered": 24381,
+    "approved_pending_harvest": 23192,
     "harvested_count": 0,
     "rejected_count": 1189,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23130,
+      "COMMUNITY_AND_EXPERT": 23175,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 186,
+      "SECURITY_ADVISORIES": 187,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 18
     }
@@ -527082,6 +527082,1018 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-356EA21DED5F": {
+      "id": "SRC-356EA21DED5F",
+      "url": "https://github.com/addhumal",
+      "title": "https://github.com/addhumal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:08.952Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-AA7D7F09CC57": {
+      "id": "SRC-AA7D7F09CC57",
+      "url": "https://github.com/adrianxsusec",
+      "title": "https://github.com/adrianxsusec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:09.162Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-A896F428FFC7": {
+      "id": "SRC-A896F428FFC7",
+      "url": "https://github.com/JitPackJoyride",
+      "title": "https://github.com/JitPackJoyride",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:09.386Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-3ADD65B602FF": {
+      "id": "SRC-3ADD65B602FF",
+      "url": "https://github.com/AnasLakhani",
+      "title": "https://github.com/AnasLakhani",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:09.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-E715A23845D9": {
+      "id": "SRC-E715A23845D9",
+      "url": "https://github.com/bendiep",
+      "title": "https://github.com/bendiep",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:09.807Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-285BB75613A4": {
+      "id": "SRC-285BB75613A4",
+      "url": "https://github.com/bingcheng45",
+      "title": "https://github.com/bingcheng45",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:10.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-CF9F2B85B52C": {
+      "id": "SRC-CF9F2B85B52C",
+      "url": "https://github.com/brandhull",
+      "title": "https://github.com/brandhull",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:10.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-F3E835C32A61": {
+      "id": "SRC-F3E835C32A61",
+      "url": "https://github.com/brodyos-dev",
+      "title": "https://github.com/brodyos-dev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:10.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-80EF4F533E74": {
+      "id": "SRC-80EF4F533E74",
+      "url": "https://github.com/Anzide",
+      "title": "https://github.com/Anzide",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:10.674Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-B5E4DC5FD71D": {
+      "id": "SRC-B5E4DC5FD71D",
+      "url": "https://github.com/dau888",
+      "title": "https://github.com/dau888",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:10.881Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-D20CECF5E3A1": {
+      "id": "SRC-D20CECF5E3A1",
+      "url": "https://github.com/ForensicIntelligence",
+      "title": "https://github.com/ForensicIntelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:11.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-735897F36C1C": {
+      "id": "SRC-735897F36C1C",
+      "url": "https://github.com/Hanyhuh",
+      "title": "https://github.com/Hanyhuh",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:11.312Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-30F5CAE23A0E": {
+      "id": "SRC-30F5CAE23A0E",
+      "url": "https://github.com/happyblubby",
+      "title": "https://github.com/happyblubby",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:11.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-FAD010185EC4": {
+      "id": "SRC-FAD010185EC4",
+      "url": "https://github.com/hkilimci",
+      "title": "https://github.com/hkilimci",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:11.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-92AFD3CC5A4E": {
+      "id": "SRC-92AFD3CC5A4E",
+      "url": "https://github.com/jaydickson02",
+      "title": "https://github.com/jaydickson02",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:11.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-25DFC64CA05F": {
+      "id": "SRC-25DFC64CA05F",
+      "url": "https://github.com/Josiahhenry23",
+      "title": "https://github.com/Josiahhenry23",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:12.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-C17D16E80129": {
+      "id": "SRC-C17D16E80129",
+      "url": "https://github.com/juniorbrito0",
+      "title": "https://github.com/juniorbrito0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:12.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-838FDC9C3853": {
+      "id": "SRC-838FDC9C3853",
+      "url": "https://github.com/marvinvr",
+      "title": "https://github.com/marvinvr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:12.587Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-841C266D1900": {
+      "id": "SRC-841C266D1900",
+      "url": "https://github.com/MattiaFerraioli",
+      "title": "https://github.com/MattiaFerraioli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:12.790Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-EF80AAF7CE0C": {
+      "id": "SRC-EF80AAF7CE0C",
+      "url": "https://github.com/fluid-design-io",
+      "title": "https://github.com/fluid-design-io",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:12.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-47F416AEEF5E": {
+      "id": "SRC-47F416AEEF5E",
+      "url": "https://github.com/opt1cal",
+      "title": "https://github.com/opt1cal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:13.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-7490EB4040F2": {
+      "id": "SRC-7490EB4040F2",
+      "url": "https://github.com/philsimon",
+      "title": "https://github.com/philsimon",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:13.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-63585C421018": {
+      "id": "SRC-63585C421018",
+      "url": "https://github.com/richardstefun",
+      "title": "https://github.com/richardstefun",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:13.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-CCC639E07D0D": {
+      "id": "SRC-CCC639E07D0D",
+      "url": "https://github.com/rudjermardjonovic",
+      "title": "https://github.com/rudjermardjonovic",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:13.851Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-ACF7FFE9A4B8": {
+      "id": "SRC-ACF7FFE9A4B8",
+      "url": "https://github.com/simxn-u",
+      "title": "https://github.com/simxn-u",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:14.059Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-98A0478F3146": {
+      "id": "SRC-98A0478F3146",
+      "url": "https://github.com/Dirtpusher",
+      "title": "https://github.com/Dirtpusher",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:14.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-6258C1BD68F2": {
+      "id": "SRC-6258C1BD68F2",
+      "url": "https://github.com/SpartanDavie",
+      "title": "https://github.com/SpartanDavie",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:14.492Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-47D67A1DF08E": {
+      "id": "SRC-47D67A1DF08E",
+      "url": "https://github.com/viveknair1997",
+      "title": "https://github.com/viveknair1997",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:14.699Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-0EE84F3AACCA": {
+      "id": "SRC-0EE84F3AACCA",
+      "url": "https://github.com/waonme",
+      "title": "https://github.com/waonme",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:14.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-014823E4A2C1": {
+      "id": "SRC-014823E4A2C1",
+      "url": "https://github.com/BL4CK-TR4C3",
+      "title": "https://github.com/BL4CK-TR4C3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:15.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-67DF7E79F787": {
+      "id": "SRC-67DF7E79F787",
+      "url": "https://github.com/Druhin13",
+      "title": "https://github.com/Druhin13",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:15.338Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-CD9DE1036299": {
+      "id": "SRC-CD9DE1036299",
+      "url": "https://github.com/LastDude05",
+      "title": "https://github.com/LastDude05",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:15.545Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-806C307712BF": {
+      "id": "SRC-806C307712BF",
+      "url": "https://github.com/Gabriyuel",
+      "title": "https://github.com/Gabriyuel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:15.766Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-28EC8EAF6E4D": {
+      "id": "SRC-28EC8EAF6E4D",
+      "url": "https://github.com/jeffparker",
+      "title": "https://github.com/jeffparker",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:15.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-C0170891AEC7": {
+      "id": "SRC-C0170891AEC7",
+      "url": "https://github.com/tjackson78",
+      "title": "https://github.com/tjackson78",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:16.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-3F610FCAF167": {
+      "id": "SRC-3F610FCAF167",
+      "url": "https://github.com/Saffsanity/sill/pull/117",
+      "title": "https://github.com/Saffsanity/sill/pull/117",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:16.403Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-DC4BA743C29C": {
+      "id": "SRC-DC4BA743C29C",
+      "url": "https://github.com/Saffsanity/sill/pull/196",
+      "title": "https://github.com/Saffsanity/sill/pull/196",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:16.611Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-0FC9EFDD8C87": {
+      "id": "SRC-0FC9EFDD8C87",
+      "url": "https://github.com/Saffsanity/sill/pull/224",
+      "title": "https://github.com/Saffsanity/sill/pull/224",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:16.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-6A1925437365": {
+      "id": "SRC-6A1925437365",
+      "url": "https://github.com/Saffsanity/sill/pull/220",
+      "title": "https://github.com/Saffsanity/sill/pull/220",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:17.047Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-0FD5561A84F1": {
+      "id": "SRC-0FD5561A84F1",
+      "url": "https://github.com/Saffsanity/sill/pull/228",
+      "title": "https://github.com/Saffsanity/sill/pull/228",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:17.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-F6B383C4D35E": {
+      "id": "SRC-F6B383C4D35E",
+      "url": "https://github.com/Saffsanity/sill/pull/230",
+      "title": "https://github.com/Saffsanity/sill/pull/230",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:17.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-859F4B668B1C": {
+      "id": "SRC-859F4B668B1C",
+      "url": "https://github.com/Saffsanity/sill/pull/223",
+      "title": "https://github.com/Saffsanity/sill/pull/223",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:17.693Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-4F1C11134CD1": {
+      "id": "SRC-4F1C11134CD1",
+      "url": "https://github.com/Saffsanity/si",
+      "title": "https://github.com/Saffsanity/si",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:17.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
+        "fileName": "saffsanity-sill-learnings.md"
+      }
+    },
+    "SRC-78E4ABE8C665": {
+      "id": "SRC-78E4ABE8C665",
+      "url": "https://openvex.dev/ns/v0.2.0",
+      "title": "https://openvex.dev/ns/v0.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:20.368Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-48F12F851A19": {
+      "id": "SRC-48F12F851A19",
+      "url": "https://github.com/aquasecurity/trivy/pull/11304",
+      "title": "https://github.com/aquasecurity/trivy/pull/11304",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:20.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-2C7A7E9712E4": {
+      "id": "SRC-2C7A7E9712E4",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-3715",
+      "title": "Vulnerability Advisory CVE-2022-3715",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:42:20.815Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
       }
     }
   }

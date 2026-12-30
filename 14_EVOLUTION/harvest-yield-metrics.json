@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T00:27:47.154Z",
-  "total_cycles_completed": 21279,
-  "total_learnings_persisted": 21279,
-  "total_rules_promoted": 17863,
+  "last_updated": "2026-12-30T00:42:04.480Z",
+  "total_cycles_completed": 21281,
+  "total_learnings_persisted": 21281,
+  "total_rules_promoted": 17865,
   "history": [
-    {
-      "timestamp": "2026-12-29T01:31:20.649Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T01:31:27.005Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T01:45:58.340Z",
       "repository": "mitmproxy/mitmproxy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T00:27:47.154Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T00:42:01.734Z",
+      "repository": "Saffsanity/sill",
+      "learningId": "learn-github-saffsanity-sill",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T00:42:04.480Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

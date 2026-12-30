@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T00:28:03.588Z",
+  "last_updated": "2026-12-30T00:42:23.530Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -10835,8 +10835,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5df8e9dddab335f2b409788417d9f50fdb0e7b7425b129eda8443a9e86c9f8f0",
-      "created_at": "2026-12-29T23:20:18.514Z"
+      "content_hash": "4b57f9e2a07325467c9915e6a10269cbba08b6a981bae4a23d157f0699fad011",
+      "created_at": "2026-12-30T00:42:23.530Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -20382,8 +20382,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "2dc941d293690968e49fbb118d8649241dcf12e147c233e6632e9c97f17fb25c",
-      "created_at": "2026-12-28T18:12:56.132Z"
+      "content_hash": "2c092f10a445dc18a3766a2b66ad77c4826171814eeec96f4036f12c5ae901ca",
+      "created_at": "2026-12-30T00:42:05.279Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -20409,8 +20409,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "3b4cc6169e1e9bf015c6149598b63d2dc89f916e0e4efe30c1c1097e471f18b0",
-      "created_at": "2026-12-28T18:13:09.931Z"
+      "content_hash": "0275d3deafdf50ebcc8071d99d07ee0fa2211f2d3bac90f7c3577f9a7e339dc1",
+      "created_at": "2026-12-30T00:42:21.721Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -48637,8 +48637,8 @@
       "title": "Technical Construction Intelligence: Saffsanity/sill Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-saffsanity-sill-technical-construction-intelligence-saffsanity-sill-core-invaria.md",
       "repository": "Saffsanity/sill",
-      "content_hash": "b828d8ab8c6aca7048f6e2c6107769eb8afeb2a6b7e7d00c466f00700deb5c6e",
-      "created_at": "2026-11-26T12:20:04.663Z"
+      "content_hash": "b838c70805160798640f1b20d37a87be08ffc4541fdbfdac75fa60815fcff6ff",
+      "created_at": "2026-12-30T00:42:02.598Z"
     },
     "domain_intelligence-technical-construction-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -48646,8 +48646,8 @@
       "title": "Technical Construction Intelligence: saffsanity-sill-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-saffsanity-sill-learnings-technical-construction-intelligence-saffsanity-sill-le.md",
       "repository": "saffsanity-sill-learnings",
-      "content_hash": "895aea7edc11e1459f16d4e109878268a7c4016202a5aafa98b46fbd83066750",
-      "created_at": "2026-11-26T12:20:21.596Z"
+      "content_hash": "333387313f3449d5e337ba7c68e9b22348bbb5ace109c4cf93e8ef4c1e817756",
+      "created_at": "2026-12-30T00:42:18.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-goodrain-rainbond-core-invariants",
