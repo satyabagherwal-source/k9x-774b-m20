@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "428d6620",
+    "sourceVersion": "4a0dae16",
     "license": "MIT",
-    "contentHash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
-    "lastHarvestedAt": "2026-12-30T01:13:46.928Z",
+    "contentHash": "bf7662601e15e45179bd48115522a1d972efe17dd3f8fcfabc361fd77db92b86",
+    "lastHarvestedAt": "2026-12-30T18:47:14.115Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "9d06b914",
+    "sourceVersion": "c7ba2797",
     "license": "AGPL-3.0",
-    "contentHash": "2d62d35cb8211368c6902281e581a21859da1ffa8732feb67e56875e959162b9",
-    "lastHarvestedAt": "2026-12-26T13:11:49.426Z",
+    "contentHash": "cab3848b053391fa44a35bcfcfce48ef5c8f21d063891dc3afc93013a810c95c",
+    "lastHarvestedAt": "2026-12-30T18:49:05.424Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "9b259641",
+    "sourceVersion": "35432478",
     "license": "NOASSERTION",
-    "contentHash": "d20608fc04d50672e4b54153fccdce4407033ecef636e046814f6ebb2f5992e7",
-    "lastHarvestedAt": "2026-12-30T07:28:04.001Z",
+    "contentHash": "6e014d4bad80070bf3f5731993f2f25cbae638b2c200406e09edf51c82c47f22",
+    "lastHarvestedAt": "2026-12-30T18:47:09.071Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "efde606b",
+    "sourceVersion": "ab5d494f",
     "license": "Apache-2.0",
-    "contentHash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
-    "lastHarvestedAt": "2026-12-29T05:43:27.946Z",
+    "contentHash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
+    "lastHarvestedAt": "2026-12-30T18:47:11.486Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "16726c79",
+    "sourceVersion": "18d1af95",
     "license": "MIT",
-    "contentHash": "885d7863e73ad6607683de2a02365916d2be3ce892dc01c574f6af8b5e1e913d",
-    "lastHarvestedAt": "2026-12-28T00:42:13.464Z",
+    "contentHash": "60cbf307baed7ae71ac0ae2833b53c198b33e97945e567f01e27bef424564482",
+    "lastHarvestedAt": "2026-12-30T18:47:06.723Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -11505,8 +11505,8 @@
     "sourceUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceVersion": "hf-diffuspace-clover-35b-a3b-preview",
     "license": "Open-Source",
-    "contentHash": "3057bb307d1bef5fe6ef1adf39e54c7b2d87e64dae2f89cb4db23cfd71ef038d",
-    "lastHarvestedAt": "2026-12-22T14:11:55.664Z",
+    "contentHash": "de8823bc2dd0904acd8cc695c36a03afaffc290aacf7e393e6e9ce1ed47c3f72",
+    "lastHarvestedAt": "2026-12-30T18:48:18.854Z",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview"
   },
   "cherryhq-cherry-studio": {

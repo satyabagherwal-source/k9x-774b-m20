@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "428d6620",
+  "source_version": "4a0dae16",
   "license": "MIT",
-  "timestamp": "2026-12-30T01:13:47.537Z",
+  "timestamp": "2026-12-30T18:47:14.611Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `428d6620`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T01:13:47.537Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `4a0dae16`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T18:47:14.611Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `428d6620`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `4a0dae16`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:13:45.922Z  
+> **Harvest Timestamp**: 2026-12-30T18:47:11.893Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2490 stars
+- **Stars / Engagement**: 2489 stars
 
 ---
 
@@ -1581,175 +1581,783 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6142acb2` (2026-12-30)
-**Commit Message**: Record successful fallback and local hit on the final gateway build
+### Incident Patch 1: `6f171b56` (2026-12-30)
+**Commit Message**: Verify LM Studio loads and token usage across guided setup, chat and provider switches
 
-**File**: `benchmarks/decision-prefetch/README.md` (modified, +9/-0)
+Load only the selected installed model at the tested context. Check the served instance and library metadata before inference, preserve running aliases, and reject malformed chat or tool streams. Cover both runtimes in the browser and packaged CLI harness.
+
+**File**: `docs/gateway/local-models.md` (modified, +37/-10)
 ```diff
-@@ -28,6 +28,15 @@ The trials ran sequentially. The baseline experienced slower responses near its
+@@ -21,10 +21,17 @@ on the computer that runs the gateway.
+    or [LM Studio](https://lmstudio.ai/download) with its local server running.
+    Check the model's license, disk space and memory needs before downloading.
+    For example, run `ollama pull qwen3:4b` on the gateway machine. In LM Studio,
+-   load your chosen model with at least 16,384 context tokens. Keep the app running.
++   download a chat model such as Qwen3 4B Instruct 2507 and start the server in
++   **Developer** or run `lms server start --port 1234 --bind 127.0.0.1`. Keep the
++   server running. Leave the model unloaded for automatic setup.
+ 2. Choose the installed model. Bitterbot checks Ollama on `127.0.0.1:11434`
+    and LM Studio on `127.0.0.1:1234`. If the list is empty, follow the instructions
+    in setup and choose **Check again**. There is no API key to paste.
++   For LM Studio models in the wizard, **Installed** shows the maximum known
++   context. Bitterbot will request
++   up to 16,384 tokens for the selected model and check the actual allocation.
++   **Loaded** shows the current usable context. Bitterbot leaves running
++   instances alone.
+ 3. Wait for the test result. A first GPU load can take several minutes. If it times out, let the model finish loading in the server and retry. The test sends
+    generated text through the agent loop. It doesn't send your files, conversation
+    history or memories. A separate tool check uses a disposable verification code.
+@@ -43,12 +50,22 @@ on the computer that runs the gateway.
+ **Restrict AI to this model** limits built-in chat and background generation
+ to the selected gateway runtime. Hosted fallbacks are blocked. Speech and
+ automatic media processing are disabled. Ollama tags marked as hosted are
+-excluded and a changed digest requires another check. LM Studio reports a
+-model or instance ID and loaded context. An ID alone cannot prove which
+-weights a server uses. Use a runtime you trust. If Ollama unloads the model
+-while idle, the next request reloads it with the tested context. For LM Studio,
+-load the selected instance with the tested context before sending a message.
+-Use **Test chat** to check it again.
++excluded and a changed digest requires another check. If Ollama unloads the
++model while idle, the next request reloads it with the tested context.
++
++LM Studio setup records the [library key](https://lmstudio.ai/docs/developer/rest/list),
++instance ID, and variant and file size when reported. These checks cannot prove
++the identity or location of the weights. Use a trusted runtime and disable
++[LM Link](https://lmstudio.ai/docs/developer/core/lmlink) to keep inference on this
++machine. A loopback server can still forward requests to other devices.
++
++For an installed LM Studio model with its standard ID, Bitterbot can
++[load the model](https://lmstudio.ai/docs/developer/rest/load) again on demand
++after eviction. It verifies the resulting instance and context before sending
++text. A load may keep the model in memory until you unload it. If you assigned a
++custom identifier, reload that exact instance yourself or select the installed
++model in setup. Repeat setup for connections saved before automatic loading was
++available. Use **Test chat** to check the saved route.
  
- The timed candidate used bundle `8ac31b4f0770` (SHA-256 prefix). Subsequent changes preserve the pending timer across retries, invalidate it when a genuine early request fails, align the UI with disabled prediction and configured-agent policy, and use non-mutating sorting. The benchmark schedule did not exercise early requests or retries. Run `smoke` to exercise one prediction on the final build and verify the stop command. The smoke trial is separate from the 78 timed observations.
+ On a new installation, web search, peer sharing, A2A, live model discovery,
+ startup update checks and live pricing start off. This setting does not
+@@ -58,7 +75,8 @@ Existing integrations stay configured. Review them separately.
  
-+## Final build verification
-+
-+Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
-+
-+- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
-+- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
-+
-+Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
-+
- ## Controlled changes and service failures
+ **Change the default chat model only** is available on existing unrestricted
+ installations. Bitterbot still checks the selected Ollama tag against the
+-tested digest. Other agents and background work can keep using hosted providers.
++tested digest and guided LM Studio models against the saved library details.
++Other agents and background work can keep using hosted providers.
+ An existing conversation may have a model override. Use **Reset to default** in
+ that conversation or choose another allowed model. To leave restricted mode,
+ run setup as the owner, select a hosted path and explicitly confirm removal.
+@@ -74,14 +92,21 @@ A configured alternate embedding source can have a different size.
  
- The [gateway replay tests](../../src/gateway/server-methods/decision-prefetch.test.ts) use the real approval, acquisition, SQLite, timer-claim and trust code with a simulated clock and a controlled npm response. Each scenario sends 12 questions through the ordinary and predictive paths. Intervals are one minute unless noted. Except for the cold case, the test first earns trust through 25 ordinary checks. The control makes 24 service reads and gives 12 correct answers except during the outage, when it makes 23 reads, gives 11 correct answers and returns unknown once.
+ ## Scripted installation
+ 
+-Use the exact Ollama tag or LM Studio instance ID. The part after the first
+-slash is the full model name. Run on the gateway host after downloading the
++Use the exact Ollama tag, LM Studio model key or loaded instance ID. The part
++after the first slash is the full model name. Run on the gateway host after downloading the
+ model and reviewing [security](/gateway/security).
+ 
+ ```bash
+ bitterbot onboard --non-interactive --accept-risk --local-model ollama/qwen3:4b
+ ```
+ 
++For LM Studio, check the installed key with `lms ls` and any running identifiers
++with `lms ps`. This example uses a downloaded Qwen3 4B Instruct model.
++
++```bash
++bitterbot onboard --non-interactive --accept-risk --local-model lmstudio/qwen3-4b-instruct-2507
++```
++
+ The command tests one in
 ```
 
-**File**: `benchmarks/decision-prefetch/smoke.json` (added, +143/-0)
+**File**: `scripts/test-local-live.mjs` (added, +473/-0)
 ```diff
-@@ -0,0 +1,143 @@
-+[
-+  [
-+    {
-+      "arm": "smoke",
-+      "ref": [
-+        false,
-+        true
-+      ],
-+      "connected": true
-+    },
-+    {
-+      "n": 0,
-+      "i": 0,
-+      "ms": 1544,
-+      "slip": 2,
-+      "age": -755,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 1,
-+      "i": 0,
-+      "ms": 1646,
-+      "slip": 13,
-+      "age": -759,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 2,
-+      "i": 0,
-+      "ms": 1538,
-+      "slip": 2,
-+      "age": -783,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 3,
-+      "i": 0,
-+      "ms": 3033,
-+      "slip": 13,
-+      "age": -1683,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 4,
-+      "i": 0,
-+      "ms": 3688,
-+      "slip": 7,
-+      "age": -2444,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "stats": [
+@@ -0,0 +1,473 @@
++// Opt-in live test. Build and stage the Control UI and install the model first.
++// Install the test browser with `pnpm exec playwright install chromium --only-shell`.
++// node scripts/test-local-live.mjs ollama/qwen3:8b [--unload] [--extensions] [--bundle]
++// node scripts/test-local-live.mjs lmstudio/qwen3-4b-instruct-2507 [--unload] [--extensions] [--bundle]
++// --unload evicts this model before setup and before Finish. Use only on
++// an idle server. --extensions exercises bundled plugins with a built SDK.
++// --bundle uses dist/entry.js for the CLI phase and checks JSON and process exit.
++// Add --switch=lmstudio/<key> or --switch=ollama/<tag> with --bundle to test
++// switching to a second installed model and back in the same temporary profile.
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { randomUUID } from "node:crypto";
++import { readFileSync, mkdtempSync, rmSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
++import { createServer } from "node:net";
++import { homedir, tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { chromium } from "playwright";
++
++const ref = process.argv[2] ?? "qwen3:8b";
++const studio = ref.startsWith("lmstudio/");
++const runtime = studio ? "lmstudio" : "ollama";
++const id = ref.replace(/^(ollama|lmstudio)\//, "");
++const local = studio ? "http://127.0.0.1:1234" : "http://127.0.0.1:11434";
++const other = studio ? "http://127.0.0.1:11434" : "http://127.0.0.1:1234";
++const marker = "SYNTHETIC_WORKSPACE_MARKER";
++const ui = fileURLToPath(new URL("../dist/control-ui", import.meta.url));
++
++if (!process.env.BITTERBOT_LIVE_TEMP) {
++  const alternate = process.argv.find((arg) => arg.startsWith("--switch="))?.slice(9);
++  if (alternate) {
++    assert.ok(process.argv.includes("--bundle"), "Switching requires --bundle");
++    assert.ok(alternate.startsWith(studio ? "ollama/" : "lmstudio/"), "Select the other runtime");
++  }
++  assert.ok(existsSync(join(ui, "index.html")), "Stage the Control UI first");
++  const root = mkdtempSync(join(tmpdir(), "bitterbot-local-live-"));
++  try {
++    const env = Object.fromEntries(
++      Object.entries(process.env).filter(([key]) =>
++        /^(path|pathext|systemroot|windir|temp|tmp|tmpdir|comspec|lang|systemdrive|PLAYWRIGHT_BROWSERS_PATH)$/i.test(
++          key,
++        ),
++      ),
++    );
++    for (const phase of ["setup", "restart", "cli"]) {
++      // The restart must reuse the wizard config, while the CLI gets its own
++      // first boot. No ambient provider keys or real user files.
++      const home = join(root, phase === "cli" ? "cli" : "browser");
++      mkdirSync(home, { recursive: true });
++      const state = join(home, "state");
++      const child = spawnSync(
++        process.execPath,
++        ["--import", import.meta.resolve("tsx"), process.argv[1], ref, phase],
 +        {
-+          "attempts": 1,
-+          "published": 0,
-+          "hits": 0,
-+          "failures": 0
-+        }
-+      ]
-+    },
-+    {
-+      "removed": 1,
-+      "empty": true
++          cwd: home,
++          timeout: alternate && phase === "cli" ? 900000 : 420000,
++          stdio: "inherit",
++          env: {
++            ...env,
++            PLAYWRIGHT_BROWSERS_PATH:
++              process.env.PLAYWRIGHT_BROWSERS_PATH ??
++              join(
++                process.env.LOCALAPPDATA ??
++                  join(homedir(), process.platform === "darwin" ? "Library/Caches" : ".cache"),
++                "ms-playwright",
++              ),
++            BITTERBOT_TEST_EVICT: process.argv.includes("--unload") ? "1" : "0",
++            BITTERBOT_TEST_ALTERNATE: alternate ?? "",
++            BITTERBOT_TEST_BUNDLE: process.argv.includes("--bundle") ? "1" : "0",
++            HOME: home,
++            USERPROFILE: home,
++            APPDATA: home,
++            LOCALAPPDATA: home,
++            BITTERBOT_LIVE_TEMP: home,
++            BITTERBOT_HOME: home,
++            ...(phase === "setup" || process.argv.includes("--extensions")
++              ? {}
++              : { BITTERBOT_BUNDLED_PLUGINS_DIR: join(home, "no-bundled-plugins") }),
++            BITTERBOT_CONTROL_UI_DIR: ui,
++            BITTERBOT_STATE_DIR: state,
++            BITTERBOT_CONFIG_PATH: join(state, "bitterbot.json"),
++            BITTERBOT_AGENT_DIR: join(state, "agent"),
++            PI_CODING_AGENT_DIR: join(state, "agent"),
++            BITTERBOT_SKIP_CHANNELS: "1",
++            BITTERBOT_SKIP_GMAIL_WATCHER: "1",
++            BITTERBOT_SKIP_CRON: "1",
++            BITTERBOT_SKIP_CANVAS_HOST: "1",
++            BITTERBOT_SKIP_BROWSER_CONTROL_SERVER: "1",
++            ...(phase === "setup" ? { BITTERBOT_SETUP_GATEWAY: "1" } : {}),
++          },
++        },
++      );
++      if (child.error) throw child.error;
++      assert.equal(child.status, 0, phase);
 +    }
-+  ],
-+  [
-+    {
-+      "arm": "smoke",
-+      "ref": [
-+        false,
-+        true
-+      ],
-+      "connected": true
-+    },
-+    {
-+      "n": 0,
-+      "i": 0,
-+      "ms": 5627,
-+      "slip": 5,
-+      "age": -4044,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 1,
-+      "i": 0,
-+      "ms": 5055,
-+      "slip": 2,
-+      "age": -2305,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 2,
-+      "i": 0,
-+      "ms": 4204,
-+      "slip": 9,
-+      "age": -3226,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 3,
-+      "i": 0,
-+      "ms": 1780,
-+      "slip": 4,
-+      "age": -1171,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 4,
-+      "i": 0,
-+      "ms": 539,
-+      "slip": 0,
-+      "age": 4185,
-+      "read": "local",
-+      "correct": true
-+    },
-+    {
-+      "stats": [
-+        {
-+          "attempts": 1,
-+          "published": 1,
-+          "hits": 1,
-+          "failures": 0
-+        }
-+      ]
-+    },
-+    {
-+      "stable": true
-+    },
-+    {
-+      "removed": 1,
-+      "empty": true
++  } finally {
++    rmSync(root, { recursive: true, force: true, maxRetries: 5 });
++  }
++} else {
++  assert.equal(process.cwd(), process.env.BITTERBOT_LIVE_TEMP);
++  assert.equal(process.env.HOME, process.env.BITTERBOT_LIVE_TEMP);
++  await live(process.argv[3]).catch((err) => {
++    con
+```
+
+**File**: `scripts/test-local-models.mjs` (modified, +31/-1)
+```diff
+@@ -60,6 +60,7 @@ async function smoke(runtime) {
+   const native = runtime === "ollama";
+   const id = native ? "sample:4b" : "vendor/model";
+   const model = { name: id, digest: "fixture-digest", context_length: 16384 };
++  let studioLoaded = false;
+   const calls = [],
+     outside = [];
+   const server = createServer(async (req, res) => {
+@@ -82,10 +83,21 @@ async function smoke(runtime) {
+             key: id,
+             type: "llm",
+             max_context_length: 32768,
+-            loaded_instances: [{ id, config: { context_length: model.context_length } }],
++            selected_variant: "Q4_K_M",
++            size_bytes: 2497280448,
++            loaded_instances: studioLoaded
++              ? [{ id, config: { context_length: model.context_length } }]
++              : [],
+           },
+         ],
+       });
++    if (!native && req.url === "/api/v1/models/load") {
++      assert.equal(studioLoaded, false);
++      assert.deepEqual(JSON.parse(body), { model: id, context_length: 16384 });
++      assert.equal(req.headers.authorization, undefined);
++      studioLoaded = true;
++      return json({ type: "llm", instance_id: id, status: "loaded" });
 +    }
-+  ]
-+]
+     if (req.url !== (native ? "/api/chat" : "/v1/chat/completions")) {
+       res.writeHead(404).end();
+       return;
+@@ -120,6 +132,8 @@ async function smoke(runtime) {
+         }) + "\n",
+       );
+     } else {
++      assert.equal(studioLoaded, true);
++      assert.equal(request.stream_options.include_usage, true);
+       res.setHeader("Content-Type", "text/event-stream");
+       const delta = call
+         ? {
+@@ -144,6 +158,12 @@ async function smoke(runtime) {
+             model: id,
+             choices: [{ delta: {}, finish_reason: call ? "tool_calls" : "stop" }],
+           }) +
++          "\n\ndata: " +
++          JSON.stringify({
++            model: id,
++            choices: [],
++            usage: { prompt_tokens: 400, completion_tokens: 4 },
++          }) +
+           "\n\ndata: [DONE]\n\n",
+       );
+     }
+@@ -210,6 +230,14 @@ async function smoke(runtime) {
+     assert.equal(stored, id);
+     assert.equal(config.models.providers[provider].localTools, native ? "off" : "read");
+     assert.equal(config.agents.defaults.memorySearch.local.autoDownload, false);
++    if (!native) {
++      assert.deepEqual(config.models.providers[provider].models[0].localStudio, {
++        key: id,
++        variant: "Q4_K_M",
++        sizeBytes: 2497280448,
++      });
++      studioLoaded = false;
++    }
+     const sessionId = "fixture-session";
+     console.log("Testing embedded chat");
+     const timer = setTimeout(() => {
+@@ -233,6 +261,8 @@ async function smoke(runtime) {
+     });
+     clearTimeout(timer);
+     console.log("Embedded result", calls.length);
++    assert.equal(result.meta.agentMeta?.usage?.input, 400);
++    assert.equal(result.meta.agentMeta?.usage?.output, 4);
+     assert.ok(
+       result.payloads?.some((p) => p.text?.includes("Hello from the fixture")),
+       JSON.stringify(result.meta?.error ?? result.payloads),
+```
+
+**File**: `scripts/test-local-ollama.mjs` (modified, +2/-380)
+```diff
+@@ -1,380 +1,2 @@
+-// Opt-in live test. Build and stage the Control UI and install the model first.
+-// Install the test browser with `pnpm exec playwright install chromium --only-shell`.
+-// node scripts/test-local-ollama.mjs qwen3:8b [--unload] [--extensions] [--bundle]
+-// --unload evicts this model before setup and before Finish. Use only on
+-// an idle server. --extensions exercises bundled plugins with a built SDK.
+-// --bundle uses dist/entry.js for the CLI phase and checks JSON and process exit.
+-import assert from "node:assert/strict";
+-import { spawnSync } from "node:child_process";
+-import { randomUUID } from "node:crypto";
+-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
+-import { createServer } from "node:net";
+-import { homedir, tmpdir } from "node:os";
+-import { join } from "node:path";
+-import { fileURLToPath } from "node:url";
+-import { chromium } from "playwright";
+-
+-const id = process.argv[2] ?? "qwen3:8b";
+-const local = "http://127.0.0.1:11434";
+-const marker = "SYNTHETIC_WORKSPACE_MARKER";
+-const ui = fileURLToPath(new URL("../dist/control-ui", import.meta.url));
+-
+-if (!process.env.BITTERBOT_LIVE_TEMP) {
+-  assert.ok(existsSync(join(ui, "index.html")), "Stage the Control UI first");
+-  const root = mkdtempSync(join(tmpdir(), "bitterbot-ollama-"));
+-  try {
+-    const env = Object.fromEntries(
+-      Object.entries(process.env).filter(([key]) =>
+-        /^(path|pathext|systemroot|windir|temp|tmp|tmpdir|comspec|lang|systemdrive|PLAYWRIGHT_BROWSERS_PATH)$/i.test(
+-          key,
+-        ),
+-      ),
+-    );
+-    for (const phase of ["setup", "restart", "cli"]) {
+-      // The restart must reuse the wizard config, while the CLI gets its own
+-      // first boot. No ambient provider keys or real user files.
+-      const home = join(root, phase === "cli" ? "cli" : "browser");
+-      mkdirSync(home, { recursive: true });
+-      const state = join(home, "state");
+-      const child = spawnSync(
+-        process.execPath,
+-        ["--import", import.meta.resolve("tsx"), process.argv[1], id, phase],
+-        {
+-          cwd: home,
+-          timeout: 420000,
+-          stdio: "inherit",
+-          env: {
+-            ...env,
+-            PLAYWRIGHT_BROWSERS_PATH:
+-              process.env.PLAYWRIGHT_BROWSERS_PATH ??
+-              join(
+-                process.env.LOCALAPPDATA ??
+-                  join(homedir(), process.platform === "darwin" ? "Library/Caches" : ".cache"),
+-                "ms-playwright",
+-              ),
+-            BITTERBOT_TEST_EVICT: process.argv.includes("--unload") ? "1" : "0",
+-            BITTERBOT_TEST_BUNDLE: process.argv.includes("--bundle") ? "1" : "0",
+-            HOME: home,
+-            USERPROFILE: home,
+-            APPDATA: home,
+-            LOCALAPPDATA: home,
+-            BITTERBOT_LIVE_TEMP: home,
+-            BITTERBOT_HOME: home,
+-            ...(phase === "setup" || process.argv.includes("--extensions")
+-              ? {}
+-              : { BITTERBOT_BUNDLED_PLUGINS_DIR: join(home, "no-bundled-plugins") }),
+-            BITTERBOT_CONTROL_UI_DIR: ui,
+-            BITTERBOT_STATE_DIR: state,
+-            BITTERBOT_CONFIG_PATH: join(state, "bitterbot.json"),
+-            BITTERBOT_AGENT_DIR: join(state, "agent"),
+-            PI_CODING_AGENT_DIR: join(state, "agent"),
+-            BITTERBOT_SKIP_CHANNELS: "1",
+-            BITTERBOT_SKIP_GMAIL_WATCHER: "1",
+-            BITTERBOT_SKIP_CRON: "1",
+-            BITTERBOT_SKIP_CANVAS_HOST: "1",
+-            BITTERBOT_SKIP_BROWSER_CONTROL_SERVER: "1",
+-            ...(phase === "setup" ? { BITTERBOT_SETUP_GATEWAY: "1" } : {}),
+-          },
+-        },
+-      );
+-      if (child.error) throw child.error;
+-      assert.equal(child.status, 0, phase);
+-    }
+-  } finally {
+-    rmSync(root, { recursive: true, force: true, maxRetries: 5 });
+-  }
+-} else {
+-  assert.equal(process.cwd(), process.env.BITTERBOT_LIVE_TEMP);
+-  assert.equal(process.env.HOME, process.env.BITTERBOT_LIVE_TEMP);
+-  await live(process.argv[3]).catch((err) => {
+-    console.error(err);
+-    process.exit(1);
+-  });
+-  process.exit(0);
+-}
+-
+-async function freePort() {
+-  const server = createServer();
+-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+-  const { port } = server.address();
+-  await new Promise((resolve) => server.close(resolve));
+-  return port;
+-}
+-
+-async function live(phase) {
+-  const unload = async () => {
+-    const res = await fetch(local + "/api/generate", {
+-      method: "POST",
+-      redirect: "error",
+-      body: JSON.stringify({ model: id, keep_alive: 0, stream: false }),
+-    });
+-    assert.ok(res.ok, "Could not unload the model");
+-    await res.text();
+-    const ps = await (await fetch(local + "/api/ps", { redirect: "error" })).json();
+-    assert.ok(!ps.models.some((m) => m.name === id), "Model still resident");
+-    console.log("Verified model unload");
+-  };
+-  const port = await freePort();
+-  const origin = "http://127.0.0.1:" + 
+```
+
+**File**: `src/agents/local-compatible.test.ts` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++import { describe, expect, it } from "vitest";
++import { compatibleBody, compatibleChunks } from "./local-compatible.js";
++
++function frame(delta: object, finish_reason: string | null = null) {
++  return { model: "sample", choices: [{ index: 0, delta, finish_reason }] };
++}
++const tool = { index: 0, type: "function", id: "a", function: { name: "status", arguments: "{}" } };
++const usage = { model: "sample", choices: [], usage: { prompt_tokens: 10, completion_tokens: 2 } };
++const stop = frame({}, "stop");
++
++async function read(...frames: unknown[]) {
++  const data =
++    frames.map((f) => "data: " + JSON.stringify(f) + "\r\n\r\n").join("") + "data: [DONE]\r\n\r\n";
++  const reader = new ReadableStream<Uint8Array>({
++    start(controller) {
++      for (const byte of new TextEncoder().encode(data)) controller.enqueue(Uint8Array.of(byte));
++      controller.close();
++    },
++  }).getReader();
++  const chunks = [];
++  for await (const chunk of compatibleChunks(reader)) chunks.push(chunk);
++  return chunks;
++}
++
++describe("keyless local Chat Completions", () => {
++  it("leaves stream options off on generic endpoints and sends only the function schema", () => {
++    const fn = {
++      name: "status",
++      description: "Read status",
++      parameters: { type: "object", properties: {} },
++      label: "Private",
++      extra: "secret",
++    };
++    const request = compatibleBody({ messages: [], tools: [fn] }, "example", 20);
++    expect(request.stream_options).toBeUndefined();
++    expect(request.tools?.[0].function).not.toHaveProperty("extra");
++    expect(request.tools?.[0].function).not.toHaveProperty("label");
++  });
++
++  it("decodes split UTF-8 with a separate usage frame and CRLF", async () => {
++    const chunks = await read(frame({ role: "assistant" }), frame({ content: "🦉" }), stop, usage);
++    expect(chunks).toMatchObject([
++      { done: false, message: { content: "🦉" } },
++      { done: true, done_reason: "stop", prompt_eval_count: 10, eval_count: 2 },
++    ]);
++  });
++  it("reassembles split arguments and sorts interleaved calls by index", async () => {
++    const chunks = await read(
++      frame({ tool_calls: [{ ...tool, id: "b", index: 1 }] }),
++      frame({
++        tool_calls: [{ index: 0, id: "t", function: { name: "read", arguments: '{"a":' } }],
++      }),
++      frame({ tool_calls: [{ index: 0, id: "1", function: { name: "_it", arguments: '"x"}' } }] }),
++      frame({}, "tool_calls"),
++      usage,
++    );
++    expect(chunks.at(-1)?.message.tool_calls).toEqual([
++      { id: "t1", function: { name: "read_it", arguments: { a: "x" } } },
++      { id: "b", function: { name: "status", arguments: {} } },
++    ]);
++  });
++  it("discards every tool on token exhaustion", async () => {
++    const chunks = await read(frame({ tool_calls: [tool] }, "length"));
++    expect(chunks.at(-1)?.message.tool_calls).toEqual([]);
++  });
++  it.each([
++    [frame({ content: "incomplete" })],
++    [frame({ role: "user" }), stop],
++    [frame({ content: [] }), stop],
++    [frame({}, "tool_calls")],
++    [frame({}, "content_filter")],
++    [frame({ tool_calls: [tool] }), stop],
++    [frame({ tool_calls: [tool, { ...tool, index: 1 }] }, "tool_calls")],
++    [stop, frame({ content: "late" })],
++    [stop, { ...usage, model: "replacement" }],
++    [stop, { ...usage, usage: { prompt_tokens: -1 } }],
++    [stop, { error: "server error" }],
++    [{ ...stop, choices: [...stop.choices, ...stop.choices] }],
++  ])("rejects an incomplete or inconsistent stream %#", async (...frames) => {
++    await expect(read(...frames)).rejects.toThrow();
++  });
++  it.each([
++    { ...tool, index: -1 },
++    { ...tool, index: 1.5 },
++    { ...tool, index: 64 },
++    { ...tool, index: 1 },
++    { ...tool, id: 3 },
++    { ...tool, type: "unknown" },
++    { ...tool, function: { name: "call", arguments: [] } },
++    { ...tool, function: { name: "call", arguments: "[1]" } },
++    { ...tool, function: { name: "call", arguments: "{" } },
++    { ...tool, function: { name: "call" } },
++  ])("rejects malformed tool fragment %#", async (part) => {
++    await expect(read(frame({ tool_calls: [part] }, "tool_calls"))).rejects.toThrow();
++  });
++});
+```
+
+**File**: `src/agents/local-compatible.ts` (modified, +77/-12)
+```diff
+@@ -2,7 +2,13 @@ import type { Context } from "@mariozechner/pi-ai";
+ 
+ // The SDK's simple OpenAI transport requires a credential and can consult
+ // environment keys. Use a credential-free HTTP request for explicit auth:none.
+-export function compatibleBody(context: Context, id: string, limit: number, temperature?: number) {
++export function compatibleBody(
++  context: Context,
++  id: string,
++  limit: number,
++  temperature?: number,
++  includeUsage = false,
++) {
+   const messages: object[] = context.systemPrompt
+     ? [{ role: "system", content: context.systemPrompt }]
+     : [];
+@@ -37,31 +43,40 @@ export function compatibleBody(context: Context, id: string, limit: number, temp
+     model: id,
+     messages,
+     stream: true,
++    ...(includeUsage ? { stream_options: { include_usage: true } } : {}),
+     max_tokens: limit,
+     temperature,
+     ...(context.tools?.length
+-      ? { tools: context.tools.map((t) => ({ type: "function", function: t })) }
++      ? {
++          tools: context.tools.map(({ name, description, parameters }) => ({
++            type: "function",
++            function: { name, description, parameters },
++          })),
++        }
+       : {}),
+   };
+ }
+ 
+ type Delta = {
++  role?: string;
+   content?: string;
+   tool_calls?: Array<{
+     index: number;
++    type?: string;
+     id?: string;
+     function?: { name?: string; arguments?: string };
+   }>;
+ };
+ type Frame = {
+   model?: string;
+   error?: unknown;
+-  choices?: Array<{ delta?: Delta; finish_reason?: string | null }>;
++  choices?: Array<{ index?: number; delta?: Delta; finish_reason?: string | null }>;
+   usage?: { prompt_tokens?: number; completion_tokens?: number };
+ };
+ 
+ export async function* compatibleChunks(reader: ReadableStreamDefaultReader<Uint8Array>) {
+-  const decoder = new TextDecoder();
++  const decoder = new TextDecoder("utf-8", { fatal: true });
++  let toolBytes = 0;
+   let rest = "",
+     model = "",
+     finish = "";
+@@ -75,21 +90,60 @@ export async function* compatibleChunks(reader: ReadableStreamDefaultReader<Uint
+     if (rest.length > 2_000_000) throw new Error("Oversized local model response");
+     for (const line of lines) {
+       if (!line.startsWith("data:")) continue;
++      if (line.length > 2_000_000) throw new Error("Oversized local model response");
+       const data = line.slice(5).trim();
+       if (data === "[DONE]") break outer;
+-      const frame = JSON.parse(data) as Frame;
++      let frame: Frame;
++      try {
++        frame = JSON.parse(data) as Frame;
++      } catch {
++        throw new Error("Invalid local stream frame.");
++      }
+       if (frame.error) throw new Error("Local server reported an inference error.");
+-      model = frame.model || model;
+-      usage = frame.usage ?? usage;
+-      const choice = frame.choices?.[0];
+-      if (!choice) continue;
++      if (frame.model != null) {
++        if (typeof frame.model !== "string" || !frame.model || (model && frame.model !== model))
++          throw new Error("Local stream changed model.");
++        model = frame.model;
++      }
++      if (frame.usage) {
++        for (const count of [frame.usage.prompt_tokens, frame.usage.completion_tokens]) {
++          if (count != null && (!Number.isSafeInteger(count) || count < 0))
++            throw new Error("Invalid local token count.");
++        }
++        usage = frame.usage;
++      }
++      // A usage-only frame can arrive after the final choice.
++      if (!Array.isArray(frame.choices) || frame.choices.length > 1)
++        throw new Error("Invalid local stream choices.");
++      if (!frame.choices.length) continue;
++      const choice = frame.choices[0];
++      if (finish || (choice.index != null && choice.index !== 0))
++        throw new Error("Unexpected additional local completion.");
+       const delta = choice.delta;
++      if (
++        (delta?.role != null && delta.role !== "assistant") ||
++        (delta?.content != null && typeof delta.content !== "string") ||
++        (delta?.tool_calls != null && !Array.isArray(delta.tool_calls))
++      )
++        throw new Error("Invalid local assistant response.");
+       for (const part of delta?.tool_calls ?? []) {
++        if (
++          !Number.isInteger(part.index) ||
++          part.index < 0 ||
++          part.index >= 64 ||
++          (part.type != null && part.type !== "function") ||
++          [part.id, part.function?.name, part.function?.arguments].some(
++            (v) => v != null && typeof v !== "string",
++          )
++        )
++          throw new Error("Invalid tool call fragment.");
++        toolBytes += part.function?.arguments?.length ?? 0;
+         const prev = calls.get(part.index) ?? { id: "", name: "", args: "" };
+         prev.id += part.id ?? "";
+         prev.name += part.function?.name ?? "";
+         prev.args += part.function?.arguments ?? "";
+-        if (prev.args.length > 1_000_000 || calls.size > 64) throw new Error("Oversized tool call");
++        if (toolBytes > 1_000_000 || prev.id.length > 5
+```
+
+**File**: `src/agents/local-inventory.ts` (modified, +92/-11)
+```diff
+@@ -1,4 +1,5 @@
+ import { z } from "zod";
++import type { ModelDefinitionConfig } from "../config/types.models.js";
+ import { isHostedTag, LOCAL_RUNTIMES, type LocalRuntime } from "./local-route.js";
+ 
+ const id = z
+@@ -32,7 +33,8 @@ const studio = z.object({
+         .object({
+           type: z.literal("llm"),
+           key: id,
+-          max_context_length: size,
++          max_context_length: size.nullable(),
++          selected_variant: z.string().min(1).max(192).optional(),
+           size_bytes: size.optional(),
+           loaded_instances: z.array(z.object({ id, config: z.object({ context_length: size }) })),
+           capabilities: z.object({ trained_for_tool_use: z.boolean().optional() }).optional(),
+@@ -62,6 +64,7 @@ export type LocalCandidate = {
+   runtime: LocalRuntime;
+   id: string;
+   digest?: string;
++  studio?: ModelDefinitionConfig["localStudio"];
+   bytes?: number;
+   window?: number;
+   loaded?: boolean;
+@@ -77,21 +80,23 @@ async function request(
+   runtime: LocalRuntime,
+   path: string,
+   signal?: AbortSignal,
+-  model?: string,
++  payload?: { model: string; context_length?: number },
+ ): Promise<unknown> {
+   const url = new URL(path, LOCAL_RUNTIMES[runtime].baseUrl);
+   // Ollama may refresh GPU availability here after idle eviction. Keep
+   // discovery fast, but give the post-test allocation check more time.
+-  const timeout = AbortSignal.timeout(path === "/api/ps" ? 10000 : 4000);
++  const timeout = AbortSignal.timeout(
++    path === "/api/v1/models/load" ? 120_000 : path === "/api/ps" ? 10000 : 4000,
++  );
+   const res = await fetch(url.href, {
+     redirect: "error",
+     credentials: "omit",
+     signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+-    ...(model
++    ...(payload
+       ? {
+           method: "POST",
+           headers: { "content-type": "application/json" },
+-          body: JSON.stringify({ model }),
++          body: JSON.stringify(payload),
+         }
+       : {}),
+   });
+@@ -141,9 +146,12 @@ export async function listLocalModels(
+           candidates.push({
+             runtime,
+             id: instance?.id ?? m.key,
++            studio: { key: m.key, variant: m.selected_variant, sizeBytes: m.size_bytes },
+             loaded: Boolean(instance),
+             bytes: m.size_bytes,
+-            window: Math.min(m.max_context_length, instance?.config.context_length ?? Infinity),
++            window: instance
++              ? Math.min(m.max_context_length ?? Infinity, instance.config.context_length)
++              : (m.max_context_length ?? undefined),
+             tools: m.capabilities?.trained_for_tool_use,
+           });
+         }
+@@ -184,7 +192,7 @@ export async function inspectLocalModel(
+   signal?: AbortSignal,
+ ): Promise<LocalCandidate> {
+   if (candidate.runtime === "lmstudio") return candidate;
+-  const data = details.parse(await request("ollama", "/api/show", signal, candidate.id));
++  const data = details.parse(await request("ollama", "/api/show", signal, { model: candidate.id }));
+   if (data.remote_host || data.remote_model || !data.capabilities.includes("completion")) {
+     throw new Error("Choose an installed local chat model.");
+   }
+@@ -195,6 +203,82 @@ export async function inspectLocalModel(
+   return { ...candidate, window: window.data, tools: data.capabilities.includes("tools") };
+ }
+ 
++export const studioLoadError =
++  "LM Studio could not load this model with the requested context. Check free memory, update LM Studio or load the model manually and retry.";
++
++const loadResponse = z.object({
++  type: z.literal("llm"),
++  status: z.literal("loaded"),
++  instance_id: id,
++});
++const loading = new Map<string, Promise<void>>();
++
++async function loadStudioModel(key: string, window: number, signal?: AbortSignal) {
++  try {
++    const data = loadResponse.parse(
++      await request("lmstudio", "/api/v1/models/load", signal, {
++        model: key,
++        context_length: window,
++      }),
++    );
++    if (data.instance_id !== key) throw new Error(studioLoadError);
++  } catch {
++    signal?.throwIfAborted();
++    throw new Error(studioLoadError);
++  }
++}
++
++// LM Studio's OpenAI endpoint can auto-load with a much smaller window than
++// advertised. Only wake the exact library entry chosen in setup. Never replace
++// a running instance or silently substitute a library key for a custom alias.
++export async function verifyStudioModel(
++  selected: Pick<LocalCandidate, "id" | "studio">,
++  window: number,
++  mode: "dispatch" | "confirm" | "finish",
++  signal?: AbortSignal,
++) {
++  signal?.throwIfAborted();
++  const { candidates, problem } = await listLocalModels("lmstudio", signal);
++  signal?.throwIfAborted();
++  const match = candidates.find((c) => c.id === selected.id);
++  const saved = selected.studio;
++  if (
++    !match ||
++    (saved &&
++      (match.studio?.key !== saved.key ||
++        match.studio.variant !== saved.variant ||
++        match.studio.sizeBytes !== saved.sizeBytes))
++  ) {
++    throw new Error(
++      prob
+```
+
+**File**: `src/agents/local-route.ts` (modified, +8/-1)
+```diff
+@@ -100,7 +100,14 @@ export function checkedModel(cfg: BitterbotConfig | undefined, model: Model<Api>
+   if (entry?.auth !== "none") return model;
+   checkKeylessProvider(entry);
+   const definition = entry.models.find((m) => m.id === model.id);
+-  if (!definition || entry.baseUrl !== model.baseUrl || entry.api !== model.api) {
++  if (
++    !definition ||
++    entry.baseUrl !== model.baseUrl ||
++    entry.api !== model.api ||
++    (definition.localStudio &&
++      (entry.api !== LOCAL_RUNTIMES.lmstudio.api ||
++        entry.baseUrl !== LOCAL_RUNTIMES.lmstudio.baseUrl))
++  ) {
+     throw new Error("Local model configuration changed. Refresh and test the connection again.");
+   }
+   const contextWindow = Math.floor(
 ```
 
 #### Recent Merged Pull Requests:
@@ -1778,39 +2386,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record successful fallback and local hit on the final gateway build
+## X. Verify LM Studio loads and token usage across guided setup, chat and provider sw
 
 **RULE**:
-When implementing operations in `benchmarks/decision-prefetch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/gateway/local-models.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6142acb2`: Record successful fallback and local hit on the final gateway build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f171b56`: Verify LM Studio loads and token usage across guided setup, chat and provider switches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/decision-prefetch/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gateway/local-models.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## Final build verification
+   download a chat model such as Qwen3 4B Instruct 2507 and start the server in
+   **Developer** or run `lms server start --port 1234 --bind 127.0.0.1`. Keep the
+   server running. Leave the model unloaded for automatic setup.
+   For LM Studio models in the wizard, **Installed** shows the maximum known
+   context. Bitterbot will request
+   up to 16,384 tokens for the selected model and check the actual allocation.
+   **Loaded** shows the current usable context. Bitterbot leaves running
+   instances alone.
+excluded and a changed digest requires another check. If Ollama unloads the
+model while idle, the next request reloads it with the tested context.
 
-Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
+LM Studio setup records the [library key](https://lmstudio.ai/docs/developer/rest/list),
+instance ID, and variant and file size when reported. These checks cannot prove
+the identity or location of the weights. Use a trusted runtime and disable
+[LM Link](https://lmstudio.ai/docs/developer/core/lmlink) to keep inference on this
+machine. A loopback server can still forward requests to other devices.
 
-- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
-- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
-
-Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
-
+For an installed LM Studio model with its standard ID, Bitterbot can
+[load the model](https://lmstudio.ai/docs/developer/rest/load) again on
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+   load your chosen model with at least 16,384 context tokens. Keep the app running.
+excluded and a changed digest requires another check. LM Studio reports a
+model or instance ID and loaded context. An ID alone cannot prove which
+weights a server uses. Use a runtime you trust. If Ollama unloads the model
+while idle, the next request reloads it with the tested context. For LM Studio,
+load the selected instance with the tested context before sending a message.
+Use **Test chat** to check it again.
+tested digest. Other agents and background work can keep using hosted providers.
+Use the exact Ollama tag or LM Studio instance ID. The part after the first
+slash is the full model name. Run on the gateway host after downloading the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6142acb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f171b56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T17:38:47.035Z",
+  "updated_at": "2026-12-30T18:49:48.697Z",
   "statistics": {
-    "total_nodes": 1313,
+    "total_nodes": 1314,
     "total_edges": 453,
     "domain_distribution": {
       "D": 612,
       "M": 1,
       "H": 356,
       "J": 44,
-      "K": 121,
+      "K": 122,
       "L": 40,
       "G": 1,
       "F": 83,
@@ -29258,6 +29258,28 @@
       ],
       "created_at": "2026-12-30T17:38:47.034Z",
       "updated_at": "2026-12-30T17:38:47.034Z"
+    },
+    "DOM-K-510BD410": {
+      "id": "DOM-K-510BD410",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Media3 API 35+ `LoudnessCodecController` Codec Leak Crash (BUG-MEDIA3-02)",
+      "summary": "Media3 version 1.5+ automatically enables `LoudnessCodecController` by default on API level 35+. During rapid track teardown and codec recon -> Do not blindly accept default renderer decorators in modern Media3 implementations on new Android API boundaries. Explicitly override factor",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://maotoumao-musicfree/maotoumao-musicfree-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T18:49:12.603Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maotoumao-musicfree)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-30T18:49:48.696Z",
+      "updated_at": "2026-12-30T18:49:48.696Z"
     }
   },
   "edges": [

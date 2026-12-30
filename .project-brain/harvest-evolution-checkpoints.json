@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T18:30:33.697Z",
+  "last_updated": "2026-12-30T18:49:57.346Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T10:05:32.788Z",
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-28T00:42:27.910Z",
+      "processed_at": "2026-12-30T18:49:53.852Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3043,7 +3043,7 @@
       "staged_for_review": 1
     },
     "hf-diffuspace-clover-35b-a3b-preview-learnings.md": {
-      "processed_at": "2026-12-22T14:12:18.482Z",
+      "processed_at": "2026-12-30T18:49:11.553Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4318,9 +4318,9 @@
       "staged_for_review": 0
     },
     "maotoumao-musicfree-learnings.md": {
-      "processed_at": "2026-12-26T13:11:58.862Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-30T18:49:48.703Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-openuncensored-ergo-uncensored-learnings.md": {
       "processed_at": "2026-12-18T06:43:44.269Z",
@@ -5523,7 +5523,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14880,
-  "total_canonical_promoted": 1296,
-  "total_staged_for_review": 11043
+  "total_dossiers_evaluated": 14883,
+  "total_canonical_promoted": 1297,
+  "total_staged_for_review": 11044
 }

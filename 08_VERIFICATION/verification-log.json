@@ -1,95 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-31AE",
-    "timestamp": "2026-12-28T07:17:35.174Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "4b0ef80670cd07de8d482da566b53a72b227ec8b85864d92d889f698ddc88c75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-MXGG",
-    "timestamp": "2026-12-28T07:33:03.328Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-N1KC",
-    "timestamp": "2026-12-28T07:33:08.652Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-N6Q7",
-    "timestamp": "2026-12-28T07:33:15.343Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-BJEL",
-    "timestamp": "2026-12-28T07:52:11.517Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-BUY0",
-    "timestamp": "2026-12-28T07:52:26.472Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-8Z0M",
     "timestamp": "2026-12-28T08:18:11.398Z",
     "repository": "mesamirh/MovieBox-Tui",
@@ -7492,6 +7402,96 @@
     "contentHash": "2e3e644f4a80cee73817a45f11f6cbcb113a61578070697de2581bd3148c0531",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LH3W",
+    "timestamp": "2026-12-30T18:47:06.716Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "60cbf307baed7ae71ac0ae2833b53c198b33e97945e567f01e27bef424564482",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LIX5",
+    "timestamp": "2026-12-30T18:47:09.065Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "6e014d4bad80070bf3f5731993f2f25cbae638b2c200406e09edf51c82c47f22",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LKS7",
+    "timestamp": "2026-12-30T18:47:11.479Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LMT8",
+    "timestamp": "2026-12-30T18:47:14.108Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "bf7662601e15e45179bd48115522a1d972efe17dd3f8fcfabc361fd77db92b86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-N0RK",
+    "timestamp": "2026-12-30T18:48:18.848Z",
+    "repository": "Diffuspace/Clover-35B-A3B-Preview",
+    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
+    "contentHash": "de8823bc2dd0904acd8cc695c36a03afaffc290aacf7e393e6e9ce1ed47c3f72",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-O0P6",
+    "timestamp": "2026-12-30T18:49:05.418Z",
+    "repository": "maotoumao/MusicFree",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "cab3848b053391fa44a35bcfcfce48ef5c8f21d063891dc3afc93013a810c95c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

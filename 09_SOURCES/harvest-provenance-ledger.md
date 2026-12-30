@@ -22933,3 +22933,10 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ea08c37e` | Multi-dimensional audit evidence | 2026-12-30T18:30:18.413Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `a31c18c2` | Multi-dimensional audit evidence | 2026-12-30T18:30:20.312Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eb688789` | Multi-dimensional audit evidence | 2026-12-30T18:30:21.275Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `18d1af95` | Multi-dimensional audit evidence | 2026-12-30T18:47:06.723Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `35432478` | Multi-dimensional audit evidence | 2026-12-30T18:47:09.071Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `ab5d494f` | Multi-dimensional audit evidence | 2026-12-30T18:47:11.486Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `4a0dae16` | Multi-dimensional audit evidence | 2026-12-30T18:47:14.115Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-30T18:48:18.854Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `c7ba2797` | Multi-dimensional audit evidence | 2026-12-30T18:49:05.424Z |
+| `learn-dom-k-510bd410` | `project://maotoumao-musicfree` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md` | 2026-12-30T18:49:48.702Z |

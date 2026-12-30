@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `9b259641`  
+> **Source Version**: `35432478`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T07:28:01.168Z  
+> **Timestamp**: 2026-12-30T18:47:06.609Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T07:28:01.158Z  
+> **Harvest Timestamp**: 2026-12-30T18:47:06.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3364 stars
+- **Stars / Engagement**: 3379 stars
 
 ---
 
@@ -1737,13 +1737,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7034** (2026-12-30): **ci: do not call a GitHub rate limit a broken updater**
-  *Symptoms*: ## Problem  The installer end-to-end test fails on unrelated PRs when GitHub rate-limits the runner. `freenet update` looks up release assets with one request to `api.github.com` without a token. Hosted runners share that quota (60 requests per hour per IP address), so the request can be refused through no fault of the PR. The test then reports that the supervisor "did not update", and a rerun was the only way past it. This happened on #7018, #7020 and #7026.  ## Solution  A refused update is now reported as `NOT VERIFIED`, with a warning and a line in the final summary, instead of as a broken updater. This covers the three crash steps (runit, OpenRC, hand-run loop) and the two manual `freenet update` steps.  It stays a failure when:  - the log has no refusal, or only one from before the step began; - the supervisor did not restart the node; - the refused update did not leave the old release intact.  After a refused update the run installs the latest release with `install.sh`, because later steps need it. It does not wait: GitHub's window can last an hour, and the job limits are 30 to 60 minutes.  Trade-off: a job whose updates were refused is green with warnings, so an updater fault that appears only in such a run would be missed there. The release canary still goes red.  ## Testing  - New `scripts/install-e2e-linux_test.sh`, run and linted in `ci.yml`. It covers each case above and pins the refusal text and exit code to the Rust source. Five deliberate breakages of the new 
+- **Issue #7044** (2026-12-30): **fix(ring): keep downstream-only hosts subscribed to their upstream**
+  *Symptoms*: ## Problem  A node that hosts a contract only for its downstream subscribers could lose its own registration upstream (the mechanism in #5892).  1. Answering a downstream SUBSCRIBE from the local copy extended the node's own 8-minute lease without contacting any upstream. Downstreams renew about every 6 minutes, so the lease never came due. 2. Once the lease was gone (expired, or removed by `force_subscription_renewal`), `contracts_needing_renewal` did not return the contract. It looked only at live leases, client subscriptions and recent local access.  ## Approach  1. A local hit leaves a live lease alone when `reconcile_wants_renewal` says the loop would renew this host toward the key. If the gate refuses, the lease is extended as before. This rule and four of the tests come from #6789, which this PR replaces. 2. `contracts_needing_renewal` also returns hosted contracts that have an unexpired downstream lease and no live lease of their own. The ban, backoff, strictly-farther and per-tick limits still apply (#3763).  ## Testing  - `steady_local_hits_do_not_stop_upstream_renewals` runs the renewal loop for 30 virtual minutes with a downstream renewing every 5. With the old lease rule the host sends 0 upstream SUBSCRIBEs; the test requires at least 3. - The other new tests cover the lease rule, its two controls, the new renewal branch, and that branch through the loop. - Subscription, renewal, lease and fan-out simulations pass.  **No network-level gain has been shown.** An 8-
 
-- **Issue #7033** (2026-12-30): **build: sync main to 1.0.2 after release**
-  *Symptoms*: Syncs main's version files to the published release **v1.0.2** (freenet 1.0.2, fdev 0.3.346).  release.yml ships the soaked commit plus a version bump on `release/v1.0.2`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 1.0.2 after release`). It changes only version strings and the lockfile entries that go with them. It adds no code, tests or behavior.  - **Version bumps are consistent.** `freenet` goes from 1.0.1 to 1.0.2 in `crates/core/Cargo.toml`, `Cargo.lock` and `apps/freenet-ping/Cargo.lock`. `fdev` goes from 0.3.345 to 0.3.346 in `crates/fdev/Cargo.toml` and `Cargo.lock`. The `fdev` dependency on `freenet` and both binstall `pkg-url` entries also move to 1.0.2. - **Nothing was missed.** A search of the base tree for other `1.0.1` references in `Cargo.toml` and `Cargo.lock` files found only the lines this PR updates. - **Commit format is fine.** The `build:` prefix is valid conventional-commit form and the subject is under 72 characters. - **No tests or docs are needed.** There is no `fix:` regression-test r
+- **Issue #7043** (2026-12-30): **fix(get): fail a GET whose stream failed or whose code is missing**
+  *Symptoms*: ## Problem  A GET could report success after it had failed:  - **Failed stream.** When the response stream failed on every attempt, the client and sub-op drivers looked in the local store before looking at the failure. If the node still held an older copy, the caller got that copy as a fresh result, and the not-found backoff was cleared. - **Missing code.** A GET that asked for the contract code could succeed without it. - **Subscribe after failure.** A failed client GET with `subscribe=true` still started a subscription, and with a blocking subscribe it waited for one.  ## Solution  The drivers now check the stream failure first and return an error that names it. A request for the code succeeds only when the code is present. If the store has the state but not the code, a client GET takes the code from the reply it just fetched, after verifying it against the contract key. The subscribe hand-off runs only after a successful GET.  Behavior to know about when reviewing:  - With `subscribe=true`, a failed GET leaves the client's listener registered but starts no network subscription. A GET that exhausted its retries already did this. - After a failed stream, a retry can still be answered from this node's own copy if the node hosts the contract or has it in use. That is the existing relay policy, because such a copy still receives updates. - A web page whose download fails on every attempt now gets an error 500 in cases where an older copy could have been served before. - A sub-o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1760,316 +1758,965 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6656f2d` (2026-12-30)
-**Commit Message**: test(quic): fail a test for lack of progress, not for being slow (#7027)
+### Incident Patch 1: `35432478` (2026-12-30)
+**Commit Message**: fix(get): fail a GET whose stream failed or whose code is missing (#7043)
 
-**File**: `crates/core/src/transport/quic/tests.rs` (modified, +175/-19)
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +436/-73)
 ```diff
-@@ -276,41 +276,198 @@ fn idle_workers() -> Option<Vec<u64>> {
-     counts.iter().all(|count| count % 2 == 1).then_some(counts)
+@@ -786,9 +786,9 @@ async fn drive_client_get_inner(
+             // empty because those estimators are fed exclusively from
+             // `RouteOutcome::Success`. The success flag tracks the
+             // actual client-visible outcome (`host_result.is_ok()`), not
+-            // the wire-level reply — if the store re-query returned
+-            // nothing and there was no fetched copy to answer from, the
+-            // client sees `OperationError` and telemetry must agree.
++            // the wire-level reply — if the stream never assembled, or the
++            // store and the fetched copy together lack what was asked for,
++            // the client sees `OperationError` and telemetry must agree.
+             let contract_location = Location::from(&reply_key);
+             let timed_outcome = if matches!(terminal, Terminal::LocalCompletion) {
+                 None
+@@ -905,7 +905,8 @@ async fn drive_client_get_inner(
+             // non-blocking / no-subscribe hand-off returns immediately
+             // (fire-and-forget spawn or no-op), so its emit stays BEFORE the
+             // hand-off, unchanged. Exactly one of the two guarded emits runs.
+-            let blocking_hand_off = subscribe && blocking_subscribe;
++            let succeeded = host_result.is_ok();
++            let blocking_hand_off = succeeded && subscribe && blocking_subscribe;
+             if !blocking_hand_off {
+                 emit_get_terminal_event(
+                     op_manager,
+@@ -938,15 +939,18 @@ async fn drive_client_get_inner(
+             // `subscribe=true`; it is now the ONLY subscribe path on GET
+             // (piece E removed the AUTO_SUBSCRIBE_ON_GET fallback above —
+             // a subscribe=false GET hosts under the demand gauge but does
+-            // not subscribe).
+-            maybe_subscribe_child(
+-                op_manager,
+-                client_tx,
+-                reply_key,
+-                subscribe,
+-                blocking_subscribe,
+-            )
+-            .await;
++            // not subscribe). A failed GET subscribes to nothing, as when the
++            // retry loop is exhausted: the client gets its error at once.
++            if succeeded {
++                maybe_subscribe_child(
++                    op_manager,
++                    client_tx,
++                    reply_key,
++                    subscribe,
++                    blocking_subscribe,
++                )
++                .await;
++            }
+ 
+             if blocking_hand_off {
+                 emit_get_terminal_event(
+@@ -3112,23 +3116,42 @@ pub mod assembly_fault_injection {
+ /// Query the local contract store for `(state, contract)` and package
+ /// a client-facing `HostResponse::ContractResponse::GetResponse`.
+ ///
+-/// If the store no longer has the contract, answer from `fetched`, the copy
+-/// this GET stored a moment ago. Without a copy, or when the lookup fails for
+-/// another reason, synthesize an operation error matching the shape
+-/// `to_host_result` produces on NotFound.
++/// If the store no longer has the contract, or lacks the code the client asked
++/// for, fill in from `fetched`, the copy this GET stored a moment ago. Without a
++/// copy, or when the lookup fails for another reason, synthesize an operation
++/// error matching the shape `to_host_result` produces on NotFound. A client that
++/// asked for the code never gets a success without it.
+ ///
+ /// `assembly_error` carries the last stream-assembly failure cause when
+ /// the streaming path exhausted its retry budget without ever caching
+-/// the state (#4345). It makes the synthesized client error diagnostic
+-/// — "stream assembly failed: …" — instead of the generic store-lookup
+-/// message that conflates assembly failures with eviction races.
++/// the state (#4345). The GET then failed, whatever the store holds: nothing
++/// here tells a copy that a concurrent write just stored from one that has not
++/// been updated for days, and serving the latter would report a stale state as
++/// a fresh one. (A copy the loopback relay vouches for, because it still
++/// receives updates, arrives as an inline reply and clears the error.)
+ async fn build_host_response(
+     op_manager: &OpManager,
+     instance_id: &ContractInstanceId,
+     return_contract_code: bool,
+     assembly_error: Option<&str>,
+     fetched: Option<FetchedCopy>,
+ ) -> HostResult {
++    let failed = |cause: String| -> HostResult {
++        tracing::warn!(
++            contract = %instance_id,
++            %cause,
++            "get: terminal reply classified success but the contract cannot \
++             be delivered; synthesizing client error"
++        );
++        Err(ErrorKind::OperationError {
++            cause: cause.into(),
++        }
++        .into())
++    };
++    if assembly_error.is_some() {
++        return failed(synthesized_get_error_cause(instance_id, assembly_error));
++    }
++
+     let lookup = op_manager
+         .notify_contract_handler(ContractHandlerEvent::GetQuery {
+```
+
+**File**: `crates/core/src/operations/route_attempt.rs` (modified, +3/-1)
+```diff
+@@ -838,6 +838,7 @@ pub(crate) mod driver_test_support {
+     /// Configure the contract code returned by the stub handler of node `id`
+     /// when a `GetQuery` requests `return_contract_code: true` and the stored
+     /// key matches.
++    /// An accepted `PutQuery` sets it too, as a real store keeps the code.
+     pub(crate) fn set_stored_contract(
+         id: &str,
+         contract: Option<freenet_stdlib::prelude::ContractContainer>,
+@@ -1297,7 +1298,7 @@ pub(crate) mod driver_test_support {
+                     ContractHandlerEvent::PutQuery {
+                         key,
+                         state,
+-                        contract: Some(_),
++                        contract: Some(code),
+                         origin,
+                         ..
+                     } => {
+@@ -1322,6 +1323,7 @@ pub(crate) mod driver_test_support {
+                         } else {
+                             if !store_losses().contains(&node_id) {
+                                 *handler_store.lock() = Some((key, state.clone()));
++                                stored_contracts().insert(node_id.clone(), code);
+                             }
+                             Ok(state)
+                         };
+```
+
+**File**: `crates/core/src/server/path_handlers.rs` (modified, +3/-0)
+```diff
+@@ -2376,6 +2376,9 @@ async fn handle_get_response(
+                     contract: None, ..
+                 })),
+             ..
++            // Defensive: this fetch asks for the code, and the node answers a
++            // GET that could not get it with an `OperationError`, not with a
++            // success that lacks it.
+         })) => Err(WebSocketApiError::MissingContract { instance_id }),
+         // TRANSIENT: the GET's retry loop exhausted without locating the
+         // contract. This is a SUCCESS at the client-API level, not an `Err` —
+```
+
+---
+
+### Incident Patch 2: `ecec8b86` (2026-12-30)
+**Commit Message**: fix(ring): keep downstream-only hosts subscribed to their upstream (#7044)
+
+**File**: `.claude/rules/ring.md` (modified, +10/-0)
+```diff
+@@ -638,6 +638,16 @@ shared handle_peer_interests_hashes helper):
+     subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
+     requests that ended unregistered. The gauge should read 0; a persistent
+     non-zero value means a registration path bypassed admission.
++  → a local-hit SUBSCRIBE reaches no upstream, so it must not extend a live
++    lease that the renewal gate (reconcile_wants_renewal) wants renewed toward
++    the key (register_host, #5892): each downstream renewal would keep it from
++    ever coming due, and our registration upstream would lapse. A host the gate
++    refuses is extended, since the loop will not renew it.
++    contracts_needing_renewal also returns a hosted contract with a live
++    downstream lease and no live lease of our own. Known limit: a local hit on
++    a host with no lease installs a full one, so if the re-root is skipped too
++    the upstream link can stay missing until that lease nears expiry (~6 min).
++    That lease is ordinary even if the one that expired was provisional (#2524).
+   → subscription_leases_lapsed_total and subscription_renewals_deferred_total
+     (router snapshot and OTLP, #5564) count leases that expired while a client
+     or a strictly farther downstream still needed them, and eligible renewals a
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +287/-3)
+```diff
+@@ -1182,8 +1182,10 @@ pub(crate) async fn register_downstream_subscriber_if_hosted(
+ ///    match) register NOTHING and return, as in step 2.
+ /// 4. On success: register the requester as our downstream subscriber, install
+ ///    the local subscription lease (`ring.subscribe`) so we become a real host
+-///    kept fresh in the update mesh (piece D: chain hops are real hosts), clear
+-///    the pending-subscribe backoff, and announce hosting (idempotent backstop).
++///    kept fresh in the update mesh (piece D: chain hops are real hosts). A
++///    local hit does not extend a live lease that the renewal loop will renew
++///    toward the key (see `register_host`). Then clear the pending-subscribe
++///    backoff, and announce hosting (idempotent backstop).
+ ///
+ /// Returns [`HostFormation::Registered`] when the requester was registered,
+ /// otherwise says why nothing was. A caller that has not yet answered the
+@@ -1380,7 +1382,23 @@ async fn register_host(
+         pending.broadcast_removals(op_manager).await;
+         return Err(UnadmittedCause::EvictedDuringRegistration);
+     }
+-    op_manager.ring.subscribe(key);
++    // A local hit (`upstream_peer` None) contacted no upstream, so when this
++    // host holds a live lease that the renewal loop will renew toward the key
++    // (its strict gate, `reconcile_wants_renewal`), the hit leaves the lease
++    // alone. Extending it on each downstream renewal (about every 6 minutes
++    // against an 8-minute lease) kept it out of the renewal window, so the
++    // host never renewed toward the key and its part of the update mesh
++    // stayed cut off from the holders nearer the key (#6579, #5892). With no
++    // live lease, a hit installs one as before. A host the gate would not
++    // renew (its downstreams are no farther from the key) also extends as
++    // before: the loop will not renew it, so its lease would otherwise lapse
++    // while it serves them.
++    let leave_live_lease = upstream_peer.is_none()
++        && op_manager.ring.is_subscribed(&key)
++        && op_manager.reconcile_wants_renewal(&key);
++    if !leave_live_lease {
++        op_manager.ring.subscribe(key);
++    }
+     // A ring upstream answered this forwarded subscribe and is still
+     // connected: our best local evidence that it registered us as its
+     // downstream, so treat it as a repair of a provisional lease (#2524), on
+@@ -2049,6 +2067,272 @@ mod pr6636_subscribe_admission_tests {
+         )
+     }
+ 
++    /// The lease expiry `ring` holds for `key`, if any.
++    fn lease_expiry(op_manager: &OpManager, key: &ContractKey) -> Option<tokio::time::Instant> {
++        op_manager
++            .ring
++            .get_subscription_states()
++            .into_iter()
++            .find(|(k, ..)| k == key)
++            .and_then(|(.., expires_at)| expires_at)
++    }
++
++    /// Set up a node holding `key`'s state and code on disk, plus one peer to
++    /// act as the downstream requester. The contract is chosen so the
++    /// requester is strictly farther from its key than this node
++    /// (`requester_farther`), which makes the renewal loop's strict gate
++    /// (`reconcile_wants_renewal`) want this host renewed toward the key, or
++    /// strictly closer, which makes it not.
++    async fn local_hit_fixture(
++        node_id: &'static str,
++        requester_farther: bool,
++    ) -> (
++        std::sync::Arc<OpManager>,
++        ContractKey,
++        std::net::SocketAddr,
++        impl Sized,
++        impl Sized,
++    ) {
++        let (op_manager, rx, peers, guards, store) =
++            op_manager_with_peers_and_store(node_id, 1).await;
++        let my_location = op_manager
++            .ring
++            .connection_manager
++            .own_location()
++            .location()
++            .expect("own location known");
++        let requester_location = peers[0].location().expect("requester location");
++        let contract = (0u32..1000)
++            .map(|i| {
++                crate::operations::test_utils::make_test_contract(
++                    format!("{node_id}-{i}").as_bytes(),
++                )
++            })
++            .find(|contract| {
++                let at = crate::ring::Location::from(&contract.key());
++                let mine = my_location.distance(at);
++                let theirs = requester_location.distance(at);
++                if requester_farther {
++                    theirs > mine
++                } else {
++                    theirs < mine
++                }
++            })
++            .expect("a contract with the wanted geometry");
++        let key = contract.key();
++        *store.lock() = Some((key, WrappedState::new(vec![3u8; 64])));
++        crate::operations::route_attempt::driver_test_support::set_stored_contract(
++            node_id,
++            Some(contract),
++        );
++        let requester = peers[0].socket_addr().expect("peer addr");
++        (op_manager, key, requester, rx, guards)
++    }
++
++    async fn answer_local_hit(
++      
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +12/-10)
+```diff
+@@ -281,8 +281,8 @@ pub(crate) async fn run_renewal_subscribe(
+     //     (extends an expiry in a local map — no wire traffic) and keeps the
+     //     root-satisfied path cheap at scale. Without it, an in-use root whose
+     //     lease lapsed would be re-selected by `contracts_needing_renewal()` on
+-    //     EVERY 30s cycle (the client-subscription / local-access paths fire
+-    //     whenever there is no live lease), consuming a
++    //     EVERY 30s cycle (the client-subscription, local-access and
++    //     downstream paths fire whenever there is no live lease), consuming a
+     //     `MAX_RECOVERY_ATTEMPTS_PER_INTERVAL` batch slot every cycle and
+     //     starving real (non-root) wire renewals. Refreshing moves the in-use
+     //     root onto the normal ~6-minute lease-expiry cadence, and because the
+@@ -299,8 +299,8 @@ pub(crate) async fn run_renewal_subscribe(
+     //     `contract_in_use` rustdoc and the AGENTS.md time-bounded-exemption
+     //     rule forbid. Letting the lease lapse is correct: a no-interest root
+     //     then drops out of the renewal set entirely (no live active sub for
+-    //     path 1; no client sub/recent access for paths 2/3), bounded and
+-    //     quiet.
++    //     path 1; no client sub, recent access or downstream for paths 2 to
++    //     4), bounded and quiet.
+     //
+     // This is NOT `complete_local_subscription`, whose semantics differ (it
+     // emits `LocalSubscribeComplete` and registers client interest); the
+@@ -6297,10 +6297,11 @@ mod bootstrap_subscription_tests {
+     }
+ 
+     /// Codex's scenario: an unrepaired provisional lease kept alive by other
+-    /// `ring.subscribe` calls (host-formation does this on every downstream
+-    /// renewal) keeps its mark well past a lease duration, so the renewal loop
+-    /// keeps attempting the upstream re-subscribe through the ring at the
+-    /// retry cadence. The first ring peer that answers `Subscribed` repairs it.
++    /// `ring.subscribe` calls (a forwarded host-formation does this on every
++    /// downstream renewal) keeps its mark well past a lease duration, so the
++    /// renewal loop keeps attempting the upstream re-subscribe through the ring
++    /// at the retry cadence. The first ring peer that answers `Subscribed`
++    /// repairs it.
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+     async fn kept_alive_provisional_lease_keeps_retrying_until_repaired() {
+         let gateway_addr: std::net::SocketAddr = "127.0.0.1:31000".parse().unwrap();
+@@ -6354,8 +6355,9 @@ mod bootstrap_subscription_tests {
+         assert!(op_manager.ring.is_subscription_provisional(&key));
+         assert_eq!(add_ring_peer(&op_manager, 31001), ring_peer);
+ 
+-        // Twelve minutes, well past one 8-minute lease, with host-formation
+-        // refreshing the lease every minute and every ring attempt failing.
++        // Twelve minutes, well past one 8-minute lease, with a forwarded
++        // host-formation refreshing the lease every minute and every ring
++        // attempt failing.
+         let started = tokio::time::Instant::now();
+         let mut evaluations = Vec::new();
+         for _ in 0..12 {
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +55/-4)
+```diff
+@@ -5822,10 +5822,8 @@ impl Ring {
+ 
+     /// Get contracts that need subscription renewal.
+     ///
+-    /// Returns contracts where:
+-    /// - We have an active subscription that will expire soon, OR
+-    /// - We have client subscriptions but no active network subscription, OR
+-    /// - We have hosted contracts without active subscriptions (THE FIX)
++    /// See [`hosting::HostingManager::contracts_needing_renewal`] for which
++    /// contracts are due.
+     pub fn contracts_needing_renewal(&self) -> Vec<ContractKey> {
+         self.hosting_manager.contracts_needing_renewal()
+     }
+@@ -10326,6 +10324,59 @@ mod renewal_capacity_tests {
+         );
+     }
+ 
++    /// A host whose only demand is a downstream subscriber and whose lease was
++    /// removed is resubscribed by the loop when that downstream is strictly
++    /// farther from the key, and left alone when it is closer (#3763).
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn loop_resubscribes_an_unleased_host_only_for_a_farther_downstream() {
++        let (op_manager, rx, peers, _guards, store) =
++            op_manager_with_peers_and_store("renewal-downstream-only", 2).await;
++        let ring = &op_manager.ring;
++        let requested = answer_every_request(&op_manager, rx, store);
++        let farther_peers = |k: &ContractKey| -> Vec<&PeerKeyLocation> {
++            peers
++                .iter()
++                .filter(|peer| {
++                    let (mine, theirs) = locations(&op_manager, peer);
++                    let at = Location::from(k);
++                    theirs.distance(at) > mine.distance(at)
++                })
++                .collect()
++        };
++        // We lie between the two peers, so we are not the root and the farther
++        // one is our downstream; or both peers are closer to the key than us.
++        let pick = |farther: usize| {
++            (0..)
++                .map(key)
++                .find(|k| farther_peers(k).len() == farther)
++                .expect("a contract with the wanted geometry")
++        };
++        let (wanted, refused) = (pick(1), pick(0));
++        let wanted_downstream = farther_peers(&wanted)[0];
++        for (k, downstream) in [(wanted, wanted_downstream), (refused, &peers[0])] {
++            ring.host_contract(k, 1, AccessType::Put, HostingCause::Other);
++            ring.subscribe(k);
++            ring.add_downstream_subscriber(
++                &k,
++                interest::PeerKey::from(downstream.pub_key().clone()),
++            );
++            ring.force_subscription_renewal(&k);
++            assert!(!ring.is_subscribed(&k));
++        }
++
++        tokio::time::sleep(Duration::from_secs(120)).await;
++        assert_eq!(
++            requested.lock().keys().copied().collect::<Vec<_>>(),
++            vec![*wanted.id()],
++            "only the host with a farther downstream subscribes upstream"
++        );
++        assert!(
++            ring.is_subscribed(&wanted),
++            "the renewal restored the lease"
++        );
++        assert!(!ring.is_subscribed(&refused));
++    }
++
+     /// The renewal gate reads each of its demand signals from the live maps,
+     /// and keeps renewing when it does not know its own location.
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +110/-10)
+```diff
+@@ -25,7 +25,8 @@
+ //! ## Data Flow
+ //!
+ //! - GET/PUT/SUBSCRIBE operations add contracts to the hosting cache
+-//! - Only locally-accessed or client-subscribed contracts get subscription renewal via `contracts_needing_renewal()`
++//! - Only contracts with a client subscription, a downstream subscriber or recent local access get
++//!   subscription renewal via `contracts_needing_renewal()`
+ //! - Active subscriptions prevent eviction from the hosting cache
+ //! - TTL protects recently accessed contracts from premature eviction
+ 
+@@ -806,10 +807,12 @@ pub(crate) struct SubscriptionLease {
+     /// The mark persists until a genuine repair: a `Subscribed` from an
+     /// upstream reached over the ring, or a root-satisfied renewal (a root has
+     /// no upstream). It is deliberately NOT aged out: other paths keep the
+-    /// lease alive (`ring.subscribe` from host-formation, on every downstream
+-    /// renewal), so an aged-out mark would leave a lease that never gets an
+-    /// UPDATE and never re-subscribes upstream. Its cost is bounded by cadence
+-    /// instead: see `provisional_attempted_at`.
++    /// lease alive (`ring.subscribe` from a forwarded host-formation, on every
++    /// downstream renewal), so an aged-out mark would leave a lease that never
++    /// gets an UPDATE and never re-subscribes upstream. Its cost is bounded by
++    /// cadence instead: see `provisional_attempted_at`. The mark does go with
++    /// the lease if every retry fails until it expires (local hits no longer
++    /// extend it); the contract is then due as an unleased one.
+     pub provisional: bool,
+     /// When the renewal loop last considered this provisional lease. A
+     /// provisional lease is due early at most once per
+@@ -5272,7 +5275,11 @@ impl HostingManager {
+     /// - We have an active subscription that will expire soon, or is
+     ///   provisional and due for its early retry (see
+     ///   [`SubscriptionLease::provisional`]), OR
+-    /// - We have client subscriptions but no active network subscription
++    /// - We have client subscriptions but no active network subscription, OR
++    /// - We host it, a local client read or wrote it recently, and we have no
++    ///   active network subscription, OR
++    /// - We host it, a downstream peer holds a live subscription lease with us,
++    ///   and we have no active network subscription
+     ///
+     /// Hosted contracts without active interest (no client subscriptions,
+     /// no downstream subscribers) are intentionally NOT renewed, to avoid
+@@ -5386,6 +5393,34 @@ impl HostingManager {
+             }
+         }
+ 
++        // 4. Hosted contracts with a live downstream subscriber but no active
++        // subscription: the lease lapsed, or `force_subscription_renewal`
++        // removed it to re-route. Branch 1 sees only live leases, so without
++        // this a host whose only demand is downstream is not renewed until a
++        // downstream happens to subscribe again.
++        // Bounded like branch 1 (#3763): a downstream registration is itself a
++        // lease, checked here so an expired one not yet swept does not count.
++        // Collect first: eviction reads `downstream_subscribers` while holding
++        // `hosting_cache`, so never take the cache lock under a shard guard.
++        let downstream_held: Vec<ContractKey> = self
++            .downstream_subscribers
++            .iter()
++            .filter(|entry| {
++                entry.value().values().any(|last_renewed| {
++                    now.duration_since(*last_renewed) < SUBSCRIPTION_LEASE_DURATION
++                })
++            })
++            .map(|entry| *entry.key())
++            .collect();
++        let unleased: Vec<ContractKey> = downstream_held
++            .into_iter()
++            .filter(|key| !self.is_subscribed(key))
++            .collect();
++        if !unleased.is_empty() {
++            let cache = self.hosting_cache.read();
++            needs_renewal_set.extend(unleased.into_iter().filter(|key| cache.contains(key)));
++        }
++
+         // Convert set to vec and sort for deterministic return order
+         let mut result: Vec<ContractKey> = needs_renewal_set.into_iter().collect();
+         result.sort_by(|a, b| a.id().as_bytes().cmp(b.id().as_bytes()));
+@@ -7137,9 +7172,9 @@ mod tests {
+     /// #2524: an unrepaired provisional lease is due early at most once per
+     /// PROVISIONAL_RETRY_INTERVAL after the renewal loop considers it, and the
+     /// mark never ages out: a lease kept alive by other `subscribe()` calls
+-    /// (host-formation refreshes it on every downstream renewal) keeps being
+-    /// retried at the cadence for as long as it stays unrepaired. Re-marking
+-    /// does not reset the cadence; a repair (clear) does.
++    /// (a forwarded host-formation refreshes it on every downstream renewal)
++    /// keeps being retried at the cadence for as long as it stays unrepaired.
++    /// Re-marking does not reset the cadence; a repair (clear) does.
+     
+```
+
+---
+
+### Incident Patch 3: `d71f53ee` (2026-12-30)
+**Commit Message**: fix(delegate): handle outbound messages after the first reply (#7042)
+
+**File**: `apps/freenet-ping/app/tests/run_delegate_messaging_e2e.rs` (modified, +9/-12)
+```diff
+@@ -70,22 +70,19 @@ fn contains_subsequence(haystack: &[u8], needle: &[u8]) -> bool {
+ /// Every byte the runtime hands back to the driving client, as one buffer.
+ ///
+ /// Serialises the WHOLE response rather than picking out variants. That is
+-/// deliberate: `contract.rs:1036-1039` filters only `SendDelegateMessage` from the
+-/// target's output and forwards **everything else** — `ApplicationMessage`,
+-/// `ContextUpdated`, `RequestUserInput` and all four contract-request variants,
+-/// each of which carries a `context` field that could hold the payload. An
+-/// earlier revision enumerated two of those seven and silently missed the rest.
++/// deliberate: `split_hop_output` in `contract.rs` drops only
++/// `SendDelegateMessage` and `ContextUpdated` from the target's output and
++/// passes on **everything else**, and several of those variants carry a
++/// `context` field that could hold the payload. An earlier revision enumerated
++/// two of the variants and silently missed the rest.
+ ///
+ /// Serialising also means a variant added to `OutboundDelegateMsg` in future is
+ /// covered automatically, where a match with a `_ => {}` arm would quietly not be.
+ ///
+-/// `ContextUpdated` is ORDER-DEPENDENT, which is easy to get wrong when writing a
+-/// mutation for it. Emitted BEFORE a terminal message it is consumed by
+-/// `process_outbound` to update the delegate's own stored context
+-/// (`wasm_runtime/delegate/execution.rs:393`) and never reaches the client.
+-/// Emitted AFTER one it goes out through the drain path (`execution.rs:69-74`)
+-/// and does reach the client. Only the second ordering is a leak, and a mutation
+-/// written the first way passes while proving nothing.
++/// `ContextUpdated` should never appear here: `process_outbound`
++/// (`wasm_runtime/delegate/execution.rs`) consumes it to update the delegate's
++/// own stored context, wherever it stands in the delegate's output. A mutation
++/// that leaks through it must break that, not only make the receiver emit one.
+ fn client_visible_bytes(values: &[OutboundDelegateMsg]) -> Vec<u8> {
+     bincode::serialize(values).expect("OutboundDelegateMsg is serializable")
+ }
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +87/-7)
+```diff
+@@ -1904,11 +1904,23 @@ struct HopOutput {
+     other: Vec<OutboundDelegateMsg>,
  }
  
--/// How long a QUIC test may run, in real time, before it is failed.
-+/// How long, in real time, a QUIC test's main future may go without being
-+/// polled before the test is failed ([`bounded`]).
- const WATCHDOG: Duration = Duration::from_secs(120);
- 
-+/// How long a QUIC test may run in all, in real time, however busy its main
-+/// future is. Only a test that loops without finishing should get here: it is
-+/// far above what the slowest one needs on a machine with many times more work
-+/// than cores. It serves plain `cargo test`: in CI, nextest ends any test
-+/// sooner (`slow-timeout` in `.config/nextest.toml`), without this message.
-+const WATCHDOG_TOTAL: Duration = Duration::from_secs(20 * 60);
-+
- /// Run an async test on its own thread and current-thread runtime, failing
--/// it if it has not finished within [`WATCHDOG`]. A quinn driver that spins
--/// (a poller that says writable while every send is refused) never yields,
--/// so a test on the test's own runtime would hang `cargo test` forever
-+/// it if its main future is not polled for [`WATCHDOG`]. A quinn driver that
-+/// spins (a poller that says writable while every send is refused) never
-+/// yields, so a test on the test's own runtime would hang `cargo test` forever
- /// instead of failing; the spinning thread is left behind and dies with the
- /// test process.
-+///
-+/// The limit is on time without progress, not on the whole run, because a
-+/// busy machine makes an honest test arbitrarily slow. The runtime has one
-+/// thread, so a task that never yields stops the main future's polls, while
-+/// [`drive`] yields to the runtime many times per step of the virtual clock and
-+/// so keeps them coming at any speed. A test that spins but does yield is
-+/// polled all the while; [`WATCHDOG_TOTAL`] ends that one.
- pub(in crate::transport::quic) fn bounded<F, Fut>(test: F)
- where
-     F: FnOnce() -> Fut + Send + 'static,
-     Fut: std::future::Future<Output = ()>,
- {
-+    bounded_within(WATCHDOG, WATCHDOG_TOTAL, test)
++/// Report a `ContextUpdated` that reached the contract loop, which drops it.
++/// `Runtime::process_outbound` consumes every one, so this is a bug in the
++/// runtime. The message holds the delegate's private context, so it must not
++/// go on to a client, and only its presence is logged.
++fn warn_unconsumed_context_update(delegate_key: &DelegateKey) {
++    tracing::warn!(
++        delegate_key = %delegate_key,
++        "Dropped a ContextUpdated that the delegate runtime should have consumed"
++    );
 +}
 +
-+/// [`bounded`] with its two limits: `stall` without a poll of the main future,
-+/// and `total` for the whole run.
-+fn bounded_within<F, Fut>(stall: Duration, total: Duration, test: F)
-+where
-+    F: FnOnce() -> Fut + Send + 'static,
-+    Fut: std::future::Future<Output = ()>,
-+{
-+    use std::sync::atomic::{AtomicU64, Ordering};
-+    use std::sync::mpsc::RecvTimeoutError;
-+
-+    // Time is counted in waits of `step`, each at least that long, rather than
-+    // read from a clock: neither limit can fire early, and a pause of the whole
-+    // process counts as one step.
-+    const STALL_STEPS: u32 = 20;
-+    let step = stall / STALL_STEPS;
-+
-     let (done, finished) = std::sync::mpsc::channel();
-+    let polls = Arc::new(AtomicU64::new(0));
-+    let counter = polls.clone();
-     std::thread::spawn(move || {
-         let runtime = tokio::runtime::Builder::new_current_thread()
-             .enable_all()
-             .build()
-             .expect("test runtime");
--        let outcome =
--            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| runtime.block_on(test())));
-+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-+            let mut test = Box::pin(test());
-+            // Counted here and not by a task of the watchdog's own, which would
-+            // change the order the test's tasks run in.
-+            runtime.block_on(std::future::poll_fn(move |cx| {
-+                counter.fetch_add(1, Ordering::Relaxed);
-+                test.as_mut().poll(cx)
-+            }))
-+        }));
-         // The receiver is gone only if the watchdog already failed the test.
-         done.send(outcome).ok();
-     });
--    match finished.recv_timeout(WATCHDOG) {
--        Ok(Ok(())) => {}
--        Ok(Err(panic)) => std::panic::resume_unwind(panic),
--        Err(_) => panic!(
--            "the test did not finish within {WATCHDOG:?}; a QUIC driver is probably \
--             spinning without yielding"
--        ),
-+
-+    let (mut seen, mut quiet, mut waited) = (0, 0, Duration::ZERO);
-+    loop {
-+        match finished.recv_timeout(step) {
-+            Ok(Ok(())) => return,
-+            Ok(Err(panic)) => std::panic::resume_unwind(panic),
-+            Err(RecvTimeoutError::Disconnected) => {
-+                panic!("the test's thread ended without reporting an outcome")
+ /// Split what a hop's target emitted: the first unprocessed
+ /// `SendDelegateMessage` it addressed back to `caller` is the reply; every
+ /// other `SendDelegateMessage` (including one marked processed, which is
+ /// not a send) is dropped (counted only); the rest is returned untouched for
+-/// the caller's run to route.
++/// the caller's run to route, except a `ContextUpdated`, which is dropped: it
++/// is the target's own context, and the runtime consumes it before this.
+ ///
+ /// The reply is normalized here rather than trusted as the target built it:
+ /// - `sender` is set to `target`, the delegate the node just ran. The caller
+@@ -1936,9 +1948,9 @@ fn split_hop_output(
+                 out.reply = Some(msg);
+             }
+             OutboundDelegateMsg::SendDelegateMessage(_) => out.dropped_sends += 1,
++            OutboundDelegateMsg::ContextUpdated(_) => warn_unconsumed_context_update(target),
+             other @ (OutboundDelegateMsg::ApplicationMessage(_)
+             | OutboundDelegateMsg::RequestUserInput(_)
+-            | OutboundDelegateMsg::ContextUpdated(_)
+             | OutboundDelegateMsg::GetContractRequest(_)
+             | OutboundDelegateMsg::PutContractRequest(_)
+             | OutboundDelegateMsg::UpdateContractRequest(_)
+@@ -2237,9 +2249,10 @@ where
+                         "UnsubscribeContractRequest is not implemented by this node yet (#5600)"
+                     )));
+                 }
+-                other @ OutboundDelegateMsg::ApplicationMessage(_)
+-                | other @ OutboundDelegateMsg::ContextUpdated(_) => {
+-                    // Accumulate non-request messages
++                OutboundDelegateMsg::ContextUpdated(_) => {
++                    warn_unconsumed_context_update(delegate_key);
++                }
++                other @ OutboundDelegateMsg::ApplicationMessage(_) => {
+                     accumulated_messages.push(other);
+                 }
+             }
+@@ -3601,8 +3614,8 @@ where
+         // was silently dropped when the first parked.
+         //
+         // Nothing about the delegate requires us to stay here. It is already
+-        // suspended at the runtime level — `RequestUserInput` breaks out of
+-        // `process_outbound` and the WASM `process()` call has returned — and
++        // suspended at the runtime level — `process_outbound` passed
++        // `RequestUserInput` on and the WASM `process()` call has returned — and
+         // the deferrable upsert has already rolled back its partial work. All
+         // that is needed is to re-enter the delegate when the results arrive.
+         if !user_input_requests.is_empty()
+@@ -15390,6 +15403,14 @@ mod hol_4391_tests {
+             handler,
+             crate::contract::user_input::AutoApprovePrompter,
+         ));
++        // One loop round-trip first, so that the lane is installed (see
++        // `a_forwarded_request_gives_its_delegate_back_to_the_lane`).
++        put_local(
++            &send,
++            make_contract(b"lane_wrong_variant_warmup"),
++            WrappedState::new(b"w".to_vec()),
++        )
++        .await;
+         let response = tokio::time::timeout(
+             Duration::from_secs(5),
+             send.send_to_handler(delegate_event(&test_delegate_key())),
+@@ -15404,6 +15425,65 @@ mod hol_4391_tests {
+         handle.abort();
+     }
+ 
++    /// A delegate's context never reaches the client, on the loop or through
++    /// the lane. The runtime consumes every `ContextUpdated`; this covers the
++    /// contract loop's own refusal to pass one on, with a scripted executor
++    /// that emits it raw.
++    ///
++    /// FALSIFY: accumulate `ContextUpdated` in
++    /// `handle_delegate_with_contract_requests` (fails without the lane), or
++    /// accept it in `delegate_lane::completes_without_loop` (fails with it).
++    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++    async fn a_context_update_is_not_returned_to_the_client() {
++        let _guard = TEST_GUARD.lock().await;
++        for lane in [false, true] {
++            let (mut handler, send) = build_handler(vec![]).await;
++            if lane {
++                handler.runtime_mut().enable_delegate_lane();
 +            }
-+            Err(RecvTimeoutError::Timeout) => {}
-+        }
-+        waited += step;
-+        let now = polls.load(Ordering::Relaxed);
-+        quiet = if now == seen { quiet + 1 } else { 0 };
-+        seen = now;
-+        assert!(
-+            quiet < STALL_STEPS,
-+            "the test's main future was not polled for {stall:?} ({seen} polls in all, \
-+             {waited:?} into the test): a QUIC driver or the test is spinning without \
-+             yielding, or the test waits for
++            let script = handler.runtime_mut().delegate_script.clone();
++            script.lock().unwrap().push_back(
++                vec![
++                    app_out(b"reply"),
++                
 ```
 
----
-
-### Incident Patch 2: `f75fff03` (2026-12-30)
-**Commit Message**: build: sync main to 1.0.2 after release (#7033)
-
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +3/-2)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -3273,8 +3273,8 @@ async fn a_reply_produced_on_a_resumed_leg_reaches_the_caller() {
+ /// `split_hop_output` directly: the reply is the FIRST UNPROCESSED message
+ /// addressed to the caller, even after a send to a third delegate and a
+ /// processed message to the caller; it comes back with `sender` set to the
+-/// target and `context` reset; every other send is counted; the rest is
+-/// returned in order.
++/// target and `context` reset; every other send is counted; a `ContextUpdated`
++/// (the target's own context) is dropped; the rest is returned in order.
+ #[test]
+ fn split_hop_output_takes_the_first_reply_and_resets_it() {
+     let caller = DelegateKey::new([0xC1; 32], CodeHash::new([0xC1; 32]));
+@@ -3290,6 +3290,7 @@ fn split_hop_output_takes_the_first_reply_and_resets_it() {
+             OutboundDelegateMsg::SendDelegateMessage(processed),
+             OutboundDelegateMsg::SendDelegateMessage(first),
+             app_out(b"between"),
++            OutboundDelegateMsg::ContextUpdated(DelegateContext::new(b"target's own".to_vec())),
+             OutboundDelegateMsg::SendDelegateMessage(DelegateMessage::new(
+                 caller.clone(),
+                 target.clone(),
+```
+
+**File**: `crates/core/src/contract/delegate_lane.rs` (modified, +3/-6)
+```diff
+@@ -815,12 +815,9 @@ impl Drop for AbortLog {
+ /// Whether a `process()` result can be answered without the loop: only
+ /// messages that the round-trip returns to the client verbatim.
+ fn completes_without_loop(values: &[OutboundDelegateMsg]) -> bool {
+-    values.iter().all(|m| {
+-        matches!(
+-            m,
+-            OutboundDelegateMsg::ApplicationMessage(_) | OutboundDelegateMsg::ContextUpdated(_)
+-        )
+-    })
++    values
++        .iter()
++        .all(|m| matches!(m, OutboundDelegateMsg::ApplicationMessage(_)))
+ }
  
- [[package]]
- name = "fdev"
--version = "0.3.345"
-+version = "0.3.346"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "1.0.1"
-+version = "1.0.2"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+ /// The continuation request: same key and params, no inbound (already
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+**File**: `crates/core/src/contract/delegate_park.rs` (modified, +2/-2)
 ```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "1.0.1"
-+version = "1.0.2"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "1.0.1"
-+version = "1.0.2"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-```
-
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.345"
-+version = "0.3.346"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v1.0.1/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v1.0.2/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
- 
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v1.0.1/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v1.0.2/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
- 
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
- 
- # internal
--freenet = { path = "../core", version = "1.0.1", features = ["testing"] }
-+freenet = { path = "../core", version = "1.0.2", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
-```
-
----
-
-### Incident Patch 3: `de33bd43` (2026-12-30)
-**Commit Message**: docs(playwright): say the shell suite needs three browsers, not one (#7032)
-
-**File**: `.github/workflows/playwright-shell.yml` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ name: Shell Playwright E2E
- # (#3842, #3849, #3852, #3854) shipped to production through that gap. This job
- # boots a node (via the #[freenet_test] harness in
- # crates/core/tests/playwright_shell.rs), publishes a fixture webapp, and drives
--# the injected JS against headless Chromium with Playwright.
-+# the injected JS in headless Chromium, Firefox and WebKit with Playwright.
- #
- # NOT a required check (yet): it is path-filtered to the server JS + the test
- # harness, so it does not run on every PR. A path-filtered workflow does not
-```
-
-**File**: `crates/core/tests/playwright/README.md` (modified, +3/-3)
-```diff
-@@ -3,8 +3,8 @@
- Browser smoke tests for the Freenet gateway **shell + sandboxed iframe
- postMessage contract** (freenet/freenet-core#3856).
- 
--These exercise, against a real headless Chromium, the JavaScript the node
--injects into the shell page and the sandboxed iframe — `SHELL_BRIDGE_JS`,
-+These exercise, in real headless Chromium, Firefox and WebKit, the JavaScript
-+the node injects into the shell page and the sandboxed iframe — `SHELL_BRIDGE_JS`,
- `WEBSOCKET_SHIM_JS`, `NAVIGATION_INTERCEPTOR_JS` in
- `crates/core/src/server/path_handlers.rs` — and the CSP headers it serves
- (`SHELL_PAGE_CSP`, `sandbox_csp_for_origin` in
-@@ -55,7 +55,7 @@ deterministic per fdev version. See `crates/website-contract/README.md` for the
- ```bash
- # one-time, from this directory:
- npm ci
--npx playwright install --with-deps chromium
-+npx playwright install --with-deps chromium firefox webkit
- 
- # from the workspace root:
- cargo build --bin fdev
-```
-
-**File**: `crates/core/tests/playwright/tests/dashboard-connection.spec.ts` (modified, +3/-2)
-```diff
-@@ -204,8 +204,9 @@ test.describe("dashboard when the node stops answering", () => {
-     });
-     // Three downloads of a minute each, with 5 s before each one. Skip all but
-     // the end of the third: at 1 s of page time per poll, a busy machine needs
--    // all of the 20 s for the rest. Each step ends just after a download does,
--    // because Firefox sees that it failed only once the clock stops running.
-+    // all of the 20 s for the rest. The first two steps each end just after a
-+    // download does, because Firefox sees that it failed only once the clock
-+    // stops running. The last ends about 13 s before the third download does.
-     for (const ms of [66_000, 66_000, 50_000]) {
-       await page.clock.runFor(ms);
-       await expect(page.locator("#connection-banner")).toBeEmpty();
-```
-
-**File**: `crates/core/tests/playwright/tests/shell.spec.ts` (modified, +2/-2)
-```diff
-@@ -9,8 +9,8 @@ import {
- // Smoke tests for the Freenet gateway shell + sandboxed iframe postMessage
- // contract (freenet/freenet-core#3856).
- //
--// These exercise, against a real headless Chromium, the JavaScript the node
--// injects into the shell page and the sandboxed iframe
-+// These exercise, in real headless Chromium, Firefox and WebKit, the JavaScript
-+// the node injects into the shell page and the sandboxed iframe
- // (crates/core/src/server/path_handlers.rs: SHELL_BRIDGE_JS,
- // WEBSOCKET_SHIM_JS, NAVIGATION_INTERCEPTOR_JS) and the CSP headers it serves
- // (crates/core/src/server/client_api.rs: SHELL_PAGE_CSP, sandbox_csp_for_origin).
-```
-
-**File**: `crates/core/tests/playwright/tests/websocket-shim.spec.ts` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ import { join } from "node:path";
- // `memory.buffer` would detach ALL of WASM memory and crash the app), it copies
- // the view out once in-process via `.slice()` and transfers that copy's buffer.
- //
--// These tests load the real shim JS in a headless Chromium, stub
-+// These tests load the real shim JS in each headless browser, stub
- // `window.parent.postMessage` (top-level page, so `window.parent === window`)
- // to capture the exact transfer list the shim passes, and assert the transfer
- // semantics per payload type. The stub deliberately does NOT forward to the
-```
-
-**File**: `crates/core/tests/playwright_shell.rs` (modified, +2/-2)
-```diff
-@@ -9,8 +9,8 @@
- //! only guarded by a Rust-level substring assertion on the emitted JS, and
- //! each review note said "this should really be a browser test". This harness
- //! closes that gap: it boots a real node, publishes a fixture webapp, and runs
--//! the injected shell/iframe JavaScript against a headless Chromium via
--//! Playwright.
-+//! the injected shell/iframe JavaScript in headless Chromium, Firefox and
-+//! WebKit via Playwright.
+@@ -4,8 +4,8 @@
+ //! # The problem
  //!
- //! ## Architecture
- //!
+ //! A delegate round-trip is already a two-invocation protocol at the runtime
+-//! level: `RequestUserInput` breaks out of `process_outbound`, the WASM
+-//! `process()` call returns, and the delegate's continuation is the context it
++//! level: `process_outbound` passes `RequestUserInput` on to the executor, the
++//! WASM `process()` call returns, and the delegate's continuation is the context it
+ //! wrote to the
+ //! [`DelegateContextCache`](crate::wasm_runtime::native_api::DelegateContextCache)
+ //! until the executor re-enters with the matching `UserResponse`. While the
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate/execution.rs` (modified, +18/-87)
+```diff
+@@ -727,54 +727,6 @@ fn deserialize_delegate_result_bounded(
+     Result::<Vec<OutboundDelegateMsg>, freenet_stdlib::prelude::DelegateError>::deserialize(&mut de)
+ }
+ 
+-/// Drain every message remaining after a terminal arm of `process_outbound`,
+-/// re-attesting the sender of each unprocessed `SendDelegateMessage` to the
+-/// real `delegate_key` before pushing it into `results`.
+-///
+-/// This exists because a delegate can emit an unprocessed `SendDelegateMessage`
+-/// queued *behind* a terminal message of any variant (e.g. an
+-/// `ApplicationMessage`). Every terminal arm ends by draining the remainder of
+-/// the queue, and each such drain MUST overwrite the attacker-controlled
+-/// `sender` field — otherwise the target delegate observes a forged
+-/// `DelegateMessage.sender` (issue #4668; the fix for the `SendDelegateMessage`
+-/// arm alone was #3282). Centralizing the drain here keeps all terminal arms
+-/// consistent so a future arm cannot silently reintroduce the blind-drain.
+-///
+-/// The contract loop sets `sender` again on every message it delivers (the
+-/// hop and the reply path in `contract.rs`), from the key of the delegate it
+-/// ran. That delivery-time assignment is what receivers rely on; this one is
+-/// kept as a second layer.
+-///
+-/// The match lists every `OutboundDelegateMsg` variant exhaustively (rather
+-/// than a generic passthrough) so that adding a variant to the enum forces a
+-/// compile-time decision here instead of silently dropping or forwarding it.
+-fn drain_remaining_with_attestation(
+-    delegate_key: &DelegateKey,
+-    outbound_msgs: &mut VecDeque<OutboundDelegateMsg>,
+-    results: &mut Vec<OutboundDelegateMsg>,
+-) {
+-    for remaining in outbound_msgs.drain(..) {
+-        match remaining {
+-            OutboundDelegateMsg::ApplicationMessage(mut m) => {
+-                m.context = freenet_stdlib::prelude::DelegateContext::default();
+-                results.push(OutboundDelegateMsg::ApplicationMessage(m));
+-            }
+-            OutboundDelegateMsg::SendDelegateMessage(mut m) if !m.processed => {
+-                m.sender = delegate_key.clone();
+-                results.push(OutboundDelegateMsg::SendDelegateMessage(m));
+-            }
+-            msg @ (OutboundDelegateMsg::RequestUserInput(_)
+-            | OutboundDelegateMsg::ContextUpdated(_)
+-            | OutboundDelegateMsg::GetContractRequest(_)
+-            | OutboundDelegateMsg::PutContractRequest(_)
+-            | OutboundDelegateMsg::UpdateContractRequest(_)
+-            | OutboundDelegateMsg::SubscribeContractRequest(_)
+-            | OutboundDelegateMsg::UnsubscribeContractRequest(_)
+-            | OutboundDelegateMsg::SendDelegateMessage(_)) => results.push(msg),
+-        }
+-    }
+-}
+-
+ impl Runtime {
+     /// Execute the delegate's `process` function with the DelegateCallEnv set up
+     /// so that host functions for context and secret access are available.
+@@ -1140,7 +1092,18 @@ impl Runtime {
+         );
+     }
+ 
+-    /// Process outbound messages from a delegate.
++    /// Process outbound messages from a delegate, in order: each one is either
++    /// passed on to the caller in `results` or consumed here.
++    ///
++    /// Consumed: `ContextUpdated`, and every request or `SendDelegateMessage`
++    /// marked `processed`. Each replaces `context`, so the last one wins. The
++    /// exception is `UnsubscribeContractRequest`, which fails the run (#5600).
++    ///
++    /// Every message goes through the one `match`, wherever it stands in the
++    /// queue. Do not stop early and forward the rest: that loses the context
++    /// updates behind the stopping point, hands the delegate's context to the
++    /// client, runs processed requests again, and lets a forged `sender`
++    /// through (#4668).
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn process_outbound(
+         &mut self,
+@@ -1169,8 +1132,6 @@ impl Runtime {
+                     );
+                     msg.context = freenet_stdlib::prelude::DelegateContext::default();
+                     results.push(OutboundDelegateMsg::ApplicationMessage(msg));
+-                    drain_remaining_with_attestation(delegate_key, outbound_msgs, results);
+-                    break;
+                 }
+ 
+                 OutboundDelegateMsg::RequestUserInput(req) => {
+@@ -1179,8 +1140,6 @@ impl Runtime {
+                         "Passing RequestUserInput to executor for user prompting"
+                     );
+                     results.push(OutboundDelegateMsg::RequestUserInput(req));
+-                    drain_remaining_with_attestation(delegate_key, outbound_msgs, results);
+-                    break;
+                 }
+ 
+                 OutboundDelegateMsg::ContextUpdated(new_context) => {
+@@ -1192,8 +1151,6 @@ impl Runtime {
+                         "Passing GetContractRequest to executor for async handling"
+                     );
+                     results.push(OutboundDelegateMsg::GetContractRequest(req));
+-                    dr
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate/test.rs` (modified, +259/-28)
+```diff
+@@ -61,6 +61,7 @@ mod delegate2_messages {
+             read_key: Vec<u8>,
+             remove_key: Vec<u8>,
+         },
++        ReplyThenUpdateContext(Vec<u8>),
+     }
+ 
+     #[derive(Debug, Serialize, Deserialize)]
+@@ -4590,7 +4591,7 @@ async fn test_delegate_to_delegate_roundtrip() -> Result<(), Box<dyn std::error:
+ 
+ /// Verify that when a delegate emits multiple SendDelegateMessage outbound,
+ /// all of them get sender attestation (not just the first one).
+-/// Regression test for PR #3282 review: drain(..) bypass.
++/// Regression test for the PR #3282 review, where only the first was attested.
+ #[tokio::test(flavor = "multi_thread")]
+ async fn test_multiple_send_delegate_messages_all_attested()
+ -> Result<(), Box<dyn std::error::Error>> {
+@@ -4603,8 +4604,6 @@ async fn test_multiple_send_delegate_messages_all_attested()
+     let target_c = DelegateKey::new([43u8; 32], CodeHash::new([98u8; 32]));
+ 
+     // Send two messages via two separate inbound ApplicationMessages.
+-    // The first triggers SendDelegateMessage → break + drain, so
+-    // the second SendDelegateMessage goes through drain(..).
+     let _app_id = ContractInstanceId::new([1u8; 32]);
+     let payload1 = bincode::serialize(&messaging_messages::InboundAppMessage::SendToDelegate {
+         target_key_bytes: target_b.bytes().to_vec(),
+@@ -4644,12 +4643,7 @@ async fn test_multiple_send_delegate_messages_all_attested()
+         })
+         .collect();
+ 
+-    // Should have at least 1 (the first triggers break+drain,
+-    // second may come through drain)
+-    assert!(
+-        !send_msgs.is_empty(),
+-        "Expected at least one SendDelegateMessage"
+-    );
++    assert_eq!(send_msgs.len(), 2, "both sends must come out");
+ 
+     // ALL SendDelegateMessage must have sender attested as key_a
+     for (i, msg) in send_msgs.iter().enumerate() {
+@@ -4666,10 +4660,10 @@ async fn test_multiple_send_delegate_messages_all_attested()
+ 
+ /// Build a bare `Runtime` with empty stores and no loaded delegate.
+ ///
+-/// `process_outbound` never touches the WASM engine for the terminal-arm
+-/// drain paths (its `_handle`/`_instance_id`/`_params` arguments are unused
+-/// there), so these regression tests can drive it directly without compiling
+-/// or instantiating a delegate module.
++/// `process_outbound` never touches the WASM engine (its
++/// `_handle`/`_instance_id`/`_params` arguments are unused), so these
++/// regression tests can drive it directly without compiling or instantiating
++/// a delegate module.
+ async fn bare_runtime() -> (Runtime, tempfile::TempDir) {
+     use crate::contract::storages::Storage;
+     let temp_dir = get_temp_dir();
+@@ -4685,14 +4679,14 @@ async fn bare_runtime() -> (Runtime, tempfile::TempDir) {
+ }
+ 
+ /// Regression test for #4668: a `SendDelegateMessage` queued behind a
+-/// non-`SendDelegateMessage` terminal message (here `ApplicationMessage`)
+-/// must still have its `sender` re-attested to the real delegate key.
++/// different passed-on message (here `ApplicationMessage`) must still have its
++/// `sender` re-attested to the real delegate key.
+ ///
+-/// Before the fix, the `ApplicationMessage` terminal arm blind-drained the
+-/// remaining messages, so a forged `DelegateMessage.sender` reached the
+-/// target delegate unchanged.
++/// Before the fix, the `ApplicationMessage` arm forwarded the remaining
++/// messages raw, so a forged `DelegateMessage.sender` reached the target
++/// delegate unchanged.
+ #[tokio::test(flavor = "multi_thread")]
+-async fn test_drain_behind_application_message_reattests_sender()
++async fn test_send_behind_application_message_reattests_sender()
+ -> Result<(), Box<dyn std::error::Error>> {
+     use std::collections::VecDeque;
+ 
+@@ -4739,22 +4733,21 @@ async fn test_drain_behind_application_message_reattests_sender()
+             | OutboundDelegateMsg::SubscribeContractRequest(_)
+             | OutboundDelegateMsg::UnsubscribeContractRequest(_) => None,
+         })
+-        .expect("SendDelegateMessage should be drained into results");
++        .expect("SendDelegateMessage should be passed on in results");
+ 
+     assert_eq!(
+         send.sender, delegate_key,
+-        "SendDelegateMessage drained behind an ApplicationMessage must be \
++        "SendDelegateMessage behind an ApplicationMessage must be \
+          re-attested to the real delegate key, not the forged {forged:?}"
+     );
+ 
+     Ok(())
+ }
+ 
+-/// Regression test for #4668: same bypass via the `GetContractRequest`
+-/// (unprocessed) terminal arm — a second non-`SendDelegateMessage` terminal
+-/// arm to guard against the blind-drain pattern being reintroduced piecemeal.
++/// Regression test for #4668: the same bypass behind an unprocessed
++/// `GetContractRequest`.
+ #[tokio::test(flavor = "multi_thread")]
+-async fn test_drain_behind_get_contract_request_reattests_sender()
++async fn test_send_behind_get_contract_request_reattests_sender()
+ -> Result<(), Box<dyn std::error::Error>> {
+     use std::collections::VecDeque;
+ 
+@@ -4765,7 +475
+```
+
+**File**: `tests/test-delegate-2/src/lib.rs` (modified, +12/-0)
+```diff
+@@ -51,6 +51,8 @@ pub enum InboundAppMessage {
+     /// Read `read_key`, then remove `remove_key`, in ONE `process()` call.
+     /// If the read fails the host must refuse the removal (#5857).
+     ReadThenRemove { read_key: Vec<u8>, remove_key: Vec<u8> },
++    /// Reply first, then emit `ContextUpdated` with these bytes behind the reply
++    ReplyThenUpdateContext(Vec<u8>),
+ }
+ 
+ #[derive(Debug, Serialize, Deserialize)]
+@@ -256,6 +258,16 @@ impl DelegateInterface for Delegate {
+                         Ok(vec![OutboundDelegateMsg::ApplicationMessage(response)])
+                     }
+ 
++                    InboundAppMessage::ReplyThenUpdateContext(data) => {
++                        let payload = bincode::serialize(&OutboundAppMessage::ContextWritten)
++                            .map_err(|err| DelegateError::Other(format!("{err}")))?;
++                        let response = ApplicationMessage::new(payload).processed(true);
++                        Ok(vec![
++                            OutboundDelegateMsg::ApplicationMessage(response),
++                            OutboundDelegateMsg::ContextUpdated(DelegateContext::new(data)),
++                        ])
++                    }
++
+                     InboundAppMessage::RemoveSecret(key) => {
+                         ctx.remove_secret(&key);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7034** (2026-12-30): ci: do not call a GitHub rate limit a broken updater (@sanity)
-- **PR #7033** (2026-12-30): build: sync main to 1.0.2 after release (@sanity)
-- **PR #7032** (2026-12-30): docs(playwright): say the shell suite needs three browsers, not one (@sanity)
-- **PR #7031** (2026-12-30): ci: keep the Rust cache key the same on every runner image (@sanity)
-- **PR #7028** (2026-12-30): fix(broadcast): keep small updates to a large busy contract small (@sanity)
-- **PR #7027** (2026-12-30): test(quic): fail a test for lack of progress, not for being slow (@sanity)
+- **PR #7044** (2026-12-30): fix(ring): keep downstream-only hosts subscribed to their upstream (@sanity)
+- **PR #7043** (2026-12-30): fix(get): fail a GET whose stream failed or whose code is missing (@sanity)
+- **PR #7042** (2026-12-30): fix(delegate): handle outbound messages after the first reply (@sanity)
+- **PR #7041** (2026-12-30): fix(put): re-summarize after merging a holder's reverse delta (@sanity)
+- **PR #7040** (2026-12-30): fix(update): keep lazy offers and skip false merge backoff strikes (@sanity)
+- **PR #7039** (2026-12-30): fix(update): let other hosts' copies through after a merge backoff skip (@sanity)
 
 ---
 
@@ -2089,58 +2736,69 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(quic): fail a test for lack of progress, not for being slow
+## X. get): fail a GET whose stream failed or whose code is missing
 
 **RULE**:
-When implementing operations in `crates/core/src/transport/quic/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/operations/get/op_ctx_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6656f2d`: test(quic): fail a test for lack of progress, not for being slow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `35432478`: get): fail a GET whose stream failed or whose code is missing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/transport/quic/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations/get/op_ctx_task.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// How long, in real time, a QUIC test's main future may go without being
-/// polled before the test is failed ([`bounded`]).
-/// How long a QUIC test may run in all, in real time, however busy its main
-/// future is. Only a test that loops without finishing should get here: it is
-/// far above what the slowest one needs on a machine with many times more work
-/// than cores. It serves plain `cargo test`: in CI, nextest ends any test
-/// sooner (`slow-timeout` in `.config/nextest.toml`), without this message.
-const WATCHDOG_TOTAL: Duration = Duration::from_secs(20 * 60);
-
-/// it if its main future is not polled for [`WATCHDOG`]. A quinn driver that
-/// spins (a poller that says writable while every send is refused) never
-/// yields, so a test on the test's own runtime would hang `cargo test` forever
-///
-/// The limit is on time without progress, not on the whole run, because a
-/// busy machine makes an honest test arbitrarily slow. The runtime has one
-/// thread, so a task that never yields stops the main future's polls, while
-/// [`drive`] yields to the runtime many times per step of the virtual clock and
-/// so keeps them coming at any speed. A test that spins but does yield is
-/
+            // the wire-level reply — if the stream never assembled, or the
+            // store and the fetched copy together lack what was asked for,
+            // the client sees `OperationError` and telemetry must agree.
+            let succeeded = host_result.is_ok();
+            let blocking_hand_off = succeeded && subscribe && blocking_subscribe;
+            // not subscribe). A failed GET subscribes to nothing, as when the
+            // retry loop is exhausted: the client gets its error at once.
+            if succeeded {
+                maybe_subscribe_child(
+                    op_manager,
+                    client_tx,
+                    reply_key,
+                    subscribe,
+                    blocking_subscribe,
+                )
+                .await;
+            }
+/// If the store no longer has the contract, or lacks the code the client asked
+/// for, fill in from `fetched`, the copy this GET stored a moment ago. Without a
+/// copy, or when the lookup fails for another reason, synthesize an operation
+/// error matching the shape `to_host_result` produces on NotFound. A client that
+/// asked for the code never gets a success without it.
+/// the state (#4345). 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// How long a QUIC test may run, in real time, before it is failed.
-/// it if it has not finished within [`WATCHDOG`]. A quinn driver that spins
-/// (a poller that says writable while every send is refused) never yields,
-/// so a test on the test's own runtime would hang `cargo test` forever
-        let outcome =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| runtime.block_on(test())));
-    match finished.recv_timeout(WATCHDOG) {
-        Ok(Ok(())) => {}
-        Ok(Err(panic)) => std::panic::resume_unwind(panic),
-        Err(_) => panic!(
-            "the test did not finish within {WATCHDOG:?}; a QUIC driver is probably \
-             spinning without yielding"
-        ),
+            // the wire-level reply — if the store re-query returned
+            // nothing and there was no fetched copy to answer from, the
+            // client sees `OperationError` and telemetry must agree.
+            let blocking_hand_off = subscribe && blocking_subscribe;
+            // not subscribe).
+            maybe_subscribe_child(
+                op_manager,
+                client_tx,
+                reply_key,
+                subscribe,
+                blocking_subscribe,
+            )
+            .await;
+/// If the store no longer has the contract, answer from `fetched`, the copy
+/// this GET stored a moment ago. Without a copy, or when the lookup fails for
+/// another reason, synthesize an operation error matching the shape
+/// `to_host_result` produces on NotFound.
+/// the state (#4345). It makes the synthesized client error diagnostic
+/// — "stream assembly failed: …" — instead of the generic store-lookup
+/// message that conflates assembly failures with eviction races.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6656f2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `35432478` are properly handled with clean fallback behavior.

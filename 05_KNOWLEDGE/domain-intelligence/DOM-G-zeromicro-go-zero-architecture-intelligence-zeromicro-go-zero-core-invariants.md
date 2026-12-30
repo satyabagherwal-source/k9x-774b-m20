@@ -4,24 +4,24 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "16726c79",
+  "source_version": "18d1af95",
   "license": "MIT",
-  "timestamp": "2026-12-28T00:42:13.991Z",
+  "timestamp": "2026-12-30T18:47:07.281Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `16726c79`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T00:42:13.991Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `18d1af95`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T18:47:07.281Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro/go-zero:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:42:10.912Z  
+> **Harvest Timestamp**: 2026-12-30T18:47:04.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33487 stars
+- **Stars / Engagement**: 33491 stars
 
 ---
 
@@ -1333,878 +1333,266 @@ func gunzip(bs []byte, limit int64) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58fe55c1` (2026-12-27)
-**Commit Message**: fix(mapping): avoid panics when marshaling embedded and unexported fields (#6031)
+### Incident Patch 1: `18d1af95` (2026-12-29)
+**Commit Message**: fix(goctl): support slices, maps and pointers in api doc (#6061)
 
+Co-authored-by: VI <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
 
-**File**: `core/mapping/marshaler.go` (modified, +74/-25)
+**File**: `tools/goctl/api/docgen/doc.go` (modified, +50/-33)
 ```diff
-@@ -24,26 +24,38 @@ const (
- //		Foo
- //		Bar string  `json:"bar"`
- //	}
-+//
-+// Unexported fields are ignored, except for exported members of embedded structs.
-+// A nil embedded struct pointer is an error unless the field is optional.
- func Marshal(val any) (map[string]map[string]any, error) {
- 	ret := make(map[string]map[string]any)
--	tp := reflect.TypeOf(val)
--	if tp.Kind() == reflect.Ptr {
--		tp = tp.Elem()
--	}
--	rv := reflect.ValueOf(val)
--	if rv.Kind() == reflect.Ptr {
--		rv = rv.Elem()
-+	if err := processMembers(reflect.Indirect(reflect.ValueOf(val)), ret, nil); err != nil {
-+		return nil, err
+@@ -29,19 +29,24 @@ func genDoc(api *spec.ApiSpec, dir, filename string) error {
  	}
+ 	defer fp.Close()
  
--	for i := 0; i < tp.NumField(); i++ {
--		field := tp.Field(i)
--		value := rv.Field(i)
--		if err := processMember(field, value, ret); err != nil {
--			return nil, err
-+	return ret, nil
-+}
++	types := make(map[string]spec.Type, len(api.Types))
++	for _, tp := range api.Types {
++		types[tp.Name()] = tp
++	}
 +
-+// embeddedStruct reports whether v resolves to a struct. An invalid result
-+// with ok=true means that a pointer in the chain was nil.
-+func embeddedStruct(v reflect.Value) (reflect.Value, bool) {
-+	t := v.Type()
-+	var seen []reflect.Type
-+	for t.Kind() == reflect.Ptr {
-+		// Only named pointer types can form recursive pointer chains.
-+		if t.Name() != "" {
-+			if slices.Contains(seen, t) {
-+				return reflect.Value{}, false
-+			}
-+			seen = append(seen, t)
-+		}
-+		t = t.Elem()
-+		if v.IsValid() {
-+			v = v.Elem()
+ 	var builder strings.Builder
+ 	for index, route := range api.Service.Routes() {
+ 		routeComment := route.JoinedDoc()
+ 		if len(routeComment) == 0 {
+ 			routeComment = "N/A"
  		}
- 	}
  
--	return ret, nil
-+	return v, t.Kind() == reflect.Struct
- }
- 
- func getTag(field reflect.StructField) (string, bool) {
-@@ -66,7 +78,23 @@ func insertValue(collector map[string]map[string]any, tag string, key string, va
- }
- 
- func processMember(field reflect.StructField, value reflect.Value,
--	collector map[string]map[string]any) error {
-+	collector map[string]map[string]any, parents []reflect.Value) error {
-+	// an embedded interface is treated as the value it holds.
-+	if field.Anonymous && field.IsExported() && value.Kind() == reflect.Interface && !value.IsNil() {
-+		value = value.Elem()
-+	}
-+
-+	var embedded reflect.Value
-+	var isStruct bool
-+	if field.Anonymous {
-+		embedded, isStruct = embeddedStruct(value)
-+	}
-+
-+	// the exported fields of an unexported embedded struct are still accessible.
-+	if !field.IsExported() && !isStruct {
-+		return nil
-+	}
-+
- 	var key string
- 	var opt *fieldOptions
- 	var err error
-@@ -79,30 +107,47 @@ func processMember(field reflect.StructField, value reflect.Value,
+-		requestContent, err := buildDoc(route.RequestType, api.Types)
++		requestContent, err := buildDoc(route.RequestType, types)
  		if err != nil {
  			return err
  		}
-+	}
-+
-+	if isStruct && !embedded.IsValid() {
-+		if opt != nil && opt.Optional {
-+			return nil
-+		}
  
-+		return fmt.Errorf("field %q is nil", field.Name)
-+	}
-+
-+	if ok {
- 		if err = validate(field, value, opt); err != nil {
+-		responseContent, err := buildDoc(route.ResponseType, api.Types)
++		responseContent, err := buildDoc(route.ResponseType, types)
+ 		if err != nil {
  			return err
  		}
+@@ -69,16 +74,16 @@ func genDoc(api *spec.ApiSpec, dir, filename string) error {
+ 	return err
+ }
+ 
+-func buildDoc(route spec.Type, types []spec.Type) (string, error) {
++func buildDoc(route spec.Type, types map[string]spec.Type) (string, error) {
+ 	if route == nil || len(route.Name()) == 0 {
+ 		return "", nil
  	}
  
-+	if isStruct {
-+		if slices.Contains(parents, embedded) {
-+			return fmt.Errorf("cyclic embedded field %q", field.Name)
-+		}
-+
-+		return processMembers(embedded, collector, append(parents, embedded))
-+	}
-+
- 	val := value.Interface()
- 	if opt != nil && opt.FromString {
- 		val = fmt.Sprint(val)
+-	tps := make([]spec.Type, 0)
+-	tps = append(tps, route)
+-	if definedType, ok := route.(spec.DefineStruct); ok {
+-		associatedTypes(definedType, &tps)
++	tps := associatedTypes(route, types)
++	if len(tps) == 0 {
++		return "", nil
  	}
++
+ 	value, err := buildTypes(tps, types)
+ 	if err != nil {
+ 		return "", err
+@@ -87,27 +92,47 @@ func buildDoc(route spec.Type, types []spec.Type) (string, error) {
+ 	return fmt.Sprintf("\n\n```golang\n%s\n```\n", value), nil
+ }
  
--	if field.Anonymous {
--		anonCollector, err := Marshal(val)
--		if err != nil {
--			return err
+-func associatedTypes(tp spec.DefineStruct, tps *[]spec.Type) {
+-	hasAdded := false
+-	for _, item := range *tps {
+-		if item.Name() == tp.Name() {
+-			hasAdded = true
+-			break
 -		}
-+	insertValue(collector, tag, key, val)
+-	}
+-	if !hasAdded {
+-		*tps = append(*tps, tp)
+-	}
++// associatedTypes collects the structs reachable from root, including the ones
++// behind pointers, slices and maps.
++func associatedTypes(root spec.Type, all map[string]spec.Type) []spec.Type {
++	var types []spec.Type
++	visited := make(map[string]bool)
++	var visit func(spec.Type)
++	visit = func(tp spec.Type) {
++		switch v := tp.(type) {
++		case spec.PointerType:
++			visit(v.Type)
++		case spec.ArrayType:
++			visit(v.Value)
++		case spec.MapType:
++			visit(v.Value)
++		case spec.NestedStruct:
++			for _, item := range v.Members {
++				visit(item.Type)
++			}
++		case spec.DefineStruct:
++			name := v.Name()
++			if visited[name] {
++				return
++			}
++			visited[name] = true
  
--		for anonTag, anonMap := range anonCollector {
--			for anonKey, anonVal := range anonMap {
--				insertValue(collector, anonTag, anonKey, anonVal)
--			}
-+	return nil
-+}
-+
-+func processMembers(value reflect.Value, collector map[string]map[string]any,
-+	parents []reflect.Value) error {
-+	tp := value.Type()
-+	for i := 0; i < tp.NumField(); i++ {
-+		if err := processMember(tp.Field(i), value.Field(i), collector, parents); err != nil {
-+			return err
+-	for _, item := range tp.Members {
+-		if definedType, ok := item.Type.(spec.DefineStruct); ok {
+-			associatedTypes(definedType, tps)
++			// The parser only fills in the members of directly referenced structs.
++			if defined, ok := all[name].(spec.DefineStruct); ok {
++				v = defined
++			}
++			types = append(types, v)
++			for _, item := range v.Members {
++				visit(item.Type)
++			}
  		}
--	} else {
--		insertValue(collector, tag, key, val)
  	}
++	visit(root)
++	return types
+ }
  
+ // buildTypes gen types to string
+-func buildTypes(types, all []spec.Type) (string, error) {
++func buildTypes(types []spec.Type, all map[string]spec.Type) (string, error) {
+ 	var builder strings.Builder
+ 	first := true
+ 	for _, tp := range types {
+@@ -124,7 +149,7 @@ func buildTypes(types, all []spec.Type) (string, error) {
+ 	return builder.String(), nil
+ }
+ 
+-func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
++func writeType(writer io.Writer, tp spec.Type, all map[string]spec.Type) error {
+ 	fmt.Fprintf(writer, "type %s struct {\n", util.Title(tp.Name()))
+ 	if err := writerMembers(writer, tp, all); err != nil {
+ 		return err
+@@ -133,23 +158,15 @@ func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
  	return nil
-@@ -123,6 +168,10 @@ func validate(field reflect.StructField, value reflect.Value, opt *fieldOptions)
- 		return nil
- 	}
- 
-+	if !value.CanInterface() && (len(opt.Options) > 0 || opt.Range != nil) {
-+		return fmt.Errorf("cannot validate unexported field %q", field.Name)
-+	}
-+
- 	if len(opt.Options) > 0 {
- 		if err := validateOptions(value, opt); err != nil {
- 			return err
-```
-
-**File**: `core/mapping/marshaler_test.go` (modified, +200/-0)
-```diff
-@@ -146,6 +146,206 @@ func TestMarshal_Anonymous(t *testing.T) {
- 	})
  }
  
-+func TestMarshal_AnonymousPtr(t *testing.T) {
-+	type BaseHeader struct {
-+		Token string `header:"token"`
-+	}
-+
-+	t.Run("set", func(t *testing.T) {
-+		m, err := Marshal(struct {
-+			*BaseHeader
-+			ID int `path:"id"`
-+		}{BaseHeader: &BaseHeader{Token: "token_xxx"}, ID: 1})
-+		assert.NoError(t, err)
-+		assert.Equal(t, map[string]map[string]any{
-+			"header": {"token": "token_xxx"},
-+			"path":   {"id": 1},
-+		}, m)
-+	})
-+
-+	t.Run("nil", func(t *testing.T) {
-+		_, err := Marshal(struct {
-+			*BaseHeader
-+			ID int `path:"id"`
-+		}{ID: 1})
-+		assert.EqualError(t, err, `field "BaseHeader" is nil`)
-+	})
-+
-+	t.Run("nil optional", func(t *testing.T) {
-+		m, err := Marshal(struct {
-+			*BaseHeader `header:",optional"`
-+			ID          int `path:"id"`
-+		}{ID: 1})
-+		assert.NoError(t, err)
-+		assert.Equal(t, map[string]map[string]any{"path": {"id": 1}}, m)
-+	})
-+}
-+
-+func TestMarshal_AnonymousNonStruct(t *testing.T) {
-+	type ID string
-+
-+	m, err := Marshal(struct {
-+		ID   `path:"id"`
-+		Page int `form:"page"`
-+	}{ID: "abc", Page: 1})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{
-+		"path": {"id": ID("abc")},
-+		"form": {"page": 1},
-+	}, m)
-+}
-+
-+func TestMarshal_AnonymousInterface(t *testing.T) {
-+	type (
-+		Base       any
-+		BaseHeader struct {
-+			Token string `header:"token"`
-+		}
-+		request struct {
-+			Base
-+			ID int `path:"id"`
-+		}
-+	)
-+
-+	m, err := Marshal(request{Base: BaseHeader{Token: "token_xxx"}, ID: 1})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{
-+		"header": {"token": "token_xxx"},
-+		"path":   {"id": 1},
-+	}, m)
-+
-+	m, err = Marshal(request{ID: 1})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{
-+		emptyTag: {"Base": nil},
-+		"path":   {"id": 1},
-+	}, m)
-+
-+	_, err = Marshal(request{Base: (*BaseHeader)(nil), ID: 1})
-+	assert.EqualError(t, err, `field "Base" is nil`)
-+}
-+
-+func TestMarshal_Unexported(t *testing.T) {
-+	type (
-+		baseHeader struct {
-+			Token string `header:"token"`
-+			cache string
-+		}
-+		id   string
-+		data any
-+	)
-+
-+	m, err := Marshal(struct {
-+		baseHeader
-+		id
-+		data
-+		ID    int `path:"id"`
-+		cache string
-+	}{
-+		baseHeader: baseHeader{Token: "token_xxx", cache: "a"},
-+		id:         "b",
-+		data:       baseHeader{Token: "token_yyy"},
-+		ID:         1,
-+		cache:      "c",
-+	})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{
-+		"header": {"token": "token_xxx"},
-+		"path":   {"id": 1},
-+	}, m)
-+}
-+
-+func TestMarshal_AnonymousInterfacePointerChain(t *testing.T) {
-+	type Base any
-+	type header struct {
-+		Token string `header:"token"`
-+	}
-+	type request struct{ Base }
-+	type optional struct {
-+		Base `header:",optional,options=[a,b]"`
-+	}
-+
-+	h := &header{Token: "abc"}
-+	p := &h
-+	m, err := Marshal(request{&p})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{"header": {"token": "abc"}}, m)
-+
-+	h = nil
-+	for _, v := range []any{&p, p, (**header)(nil)} {
-+		m, err = Marshal(request{v})
-+		assert.Nil(t, m)
-+		assert.EqualError(t, err, `field "Base" is nil`)
-+
-+		m, err = Marshal(optional{v})
-+		assert.NoError(t, err)
-+		assert.Empty(t, m)
-+	}
-+
-+	n := 42
-+	ptr := &n
-+	m, err = Marshal(request{&ptr})
-+	assert.NoError(t, err)
-+	assert.Same(t, &ptr, m[emptyTag]["Base"])
-+}
-+
-+func TestMarshal_UnexportedEmbeddedValidation(t *testing.T) {
-+	type inner struct {
-+		Token string `header:"token,options=[a,b]"`
-+	}
-+
-+	for _, v := range []any{
-+		struct {
-+			inner `header:",options=[a,b]"`
-+		}{inner{"a"}},
-+		struct {
-+			*inner `header:",range=[1:3]"`
-+		}{&inner{"a"}},
-+	} {
-+		m, err := Marshal(v)
-+		assert.Nil(t, m)
-+		assert.EqualError(t, err, `cannot validate unexported field "inner"`)
-+	}
-+
-+	type request struct {
-+		*inner `header:",optional"`
-+	}
-+	m, err := Marshal(request{})
-+	assert.NoError(t, err)
-+	assert.Empty(t, m)
-+
-+	m, err = Marshal(request{&inner{"a"}})
-+	assert.NoError(t, err)
-+	assert.Equal(t, map[string]map[string]any{"header": {"token": "a"}}, m)
-+
-+	_, err = Marshal(request{&inner{"c"}})
-+	assert.EqualError(t, err, `field "c" not in options`)
-+}
-+
-+func TestMarshal_EmbeddedCycles(t *testing.T) {
-+	type Base any
-+	type node struct{ Base }
-+	n := &node{}
-+	n.Base = n
-+	m, err := Marshal(n)
-+	assert.Nil(t, m)
-+	assert.EqualError(t, err, `cyclic embedded field "Base"`)
-+
-+	type recursive *recursive
-+	m, err = Marshal(node{recursive(nil)})
-+	assert.NoError(t, err)
-+	assert.IsType(t, recursive(nil), m[emptyTag]["Base"])
-+
-+	type Other any
-+	shared := &struct{ ID int }{1}
-+	m, err = Marshal(struct {
-+		Base
-+		Other
-+	}{shared, shared})
-+	assert.NoError(t, err)
-+	assert.Equal(t, 1, m[emptyTag]["ID"])
-+}
-+
- func TestMarshal_Ptr(t *testing.T) {
- 	v := &struct {
- 		Name      string `path:"name"`
-```
-
----
-
-### Incident Patch 2: `16726c79` (2026-12-27)
-**Commit Message**: fix(logx): admit one concurrent log per limit interval (#6037)
-
-**File**: `core/logx/limitedexecutor.go` (modified, +8/-8)
-```diff
-@@ -28,15 +28,15 @@ func (le *limitedExecutor) logOrDiscard(execute func()) {
+-func writerMembers(writer io.Writer, tp spec.Type, all []spec.Type) error {
++func writerMembers(writer io.Writer, tp spec.Type, all map[string]spec.Type) error {
+ 	structType, ok := tp.(spec.DefineStruct)
+ 	if !ok {
+ 		return fmt.Errorf("unspport struct type: %s", tp.Name())
  	}
  
- 	now := timex.Now()
--	if now-le.lastTime.Load() <= le.threshold {
-+	lastTime := le.lastTime.Load()
-+	if (lastTime != 0 && now-lastTime <= le.threshold) || !le.lastTime.CompareAndSwap(lastTime, now) {
- 		atomic.AddUint32(&le.discarded, 1)
--	} else {
--		le.lastTime.Set(now)
--		discarded := atomic.SwapUint32(&le.discarded, 0)
--		if discarded > 0 {
--			Errorf("Discarded %d error messages", discarded)
+-	getTargetType := func(tp string) spec.Type {
+-		for _, v := range all {
+-			if v.Name() == tp {
+-				return v
+-			}
 -		}
-+		return
-+	}
- 
--		execute()
-+	if discarded := atomic.SwapUint32(&le.discarded, 0); discarded > 0 {
-+		Errorf("Discarded %d error messages", discarded)
- 	}
-+
-+	execute()
- }
+-		return nil
+-	}
+ 	for _, member := range structType.Members {
+ 		if member.IsInline {
+-			inlineType := getTargetType(member.Type.Name())
++			inlineType := all[member.Type.Name()]
+ 			if inlineType == nil {
+ 				if _, err := fmt.Fprintf(writer, "%s\n", strings.Title(member.Type.Name())); err != nil {
+ 					return err
 ```
 
-**File**: `core/logx/limitedexecutor_test.go` (modified, +44/-1)
+**File**: `tools/goctl/api/docgen/doc_test.go` (added, +90/-0)
 ```diff
-@@ -1,6 +1,7 @@
- package logx
- 
- import (
-+	"sync"
- 	"sync/atomic"
- 	"testing"
- 	"time"
-@@ -18,9 +19,19 @@ func TestLimitedExecutor_logOrDiscard(t *testing.T) {
- 		executed  bool
- 	}{
- 		{
--			name:     "nil executor",
-+			name:     "zero threshold",
- 			executed: true,
- 		},
-+		{
-+			name:      "negative threshold",
-+			threshold: -time.Second,
-+			executed:  true,
-+		},
-+		{
-+			name:      "first call",
-+			threshold: time.Duration(1<<63 - 1),
-+			executed:  true,
-+		},
- 		{
- 			name:      "regular",
- 			threshold: time.Hour,
-@@ -53,10 +64,42 @@ func TestLimitedExecutor_logOrDiscard(t *testing.T) {
- 			})
- 			if test.executed {
- 				assert.Equal(t, int32(1), atomic.LoadInt32(&run))
-+				assert.Zero(t, executor.discarded)
- 			} else {
- 				assert.Equal(t, int32(0), atomic.LoadInt32(&run))
- 				assert.Equal(t, test.discarded+1, atomic.LoadUint32(&executor.discarded))
- 			}
- 		})
- 	}
- }
-+
-+func TestLimitedExecutorNil(t *testing.T) {
-+	var executor *limitedExecutor
-+	var calls int
-+	executor.logOrDiscard(func() { calls++ })
-+	assert.Equal(t, 1, calls)
-+}
-+
-+func TestLimitedExecutorConcurrent(t *testing.T) {
-+	executor := newLimitedExecutor(int(time.Hour.Milliseconds()))
-+	start := make(chan struct{})
-+	var calls atomic.Int32
-+	var wg sync.WaitGroup
-+	for range 64 {
-+		wg.Go(func() {
-+			<-start
-+			executor.logOrDiscard(func() { calls.Add(1) })
-+		})
-+	}
-+	close(start)
-+	wg.Wait()
-+	assert.Equal(t, int32(1), calls.Load())
-+
-+	// Concurrent discards may already have been reported by the winning call.
-+	before := executor.discarded
-+	for range 3 {
-+		executor.logOrDiscard(func() { calls.Add(1) })
-+	}
-+	assert.Equal(t, int32(1), calls.Load())
-+	assert.Equal(t, before+3, executor.discarded)
-+}
-```
-
----
-
-### Incident Patch 3: `c2de17bd` (2026-12-27)
-**Commit Message**: fix(core): guard Marshal inputs, speed up executor tests and cover gzip boundaries (#6035)
-
-**File**: `core/codec/gzip_test.go` (modified, +21/-0)
-```diff
-@@ -82,3 +82,24 @@ func TestGunzipLimit(t *testing.T) {
- 		assert.Nil(t, actual)
- 	})
- }
-+
-+func TestGunzipMultipleMembers(t *testing.T) {
-+	data := append(Gzip([]byte("abc")), Gzip([]byte("def"))...)
-+
-+	actual, err := gunzip(data, 6)
-+	assert.NoError(t, err)
-+	assert.Equal(t, []byte("abcdef"), actual)
-+
-+	actual, err = gunzip(data, 5)
-+	assert.ErrorIs(t, err, errUnzipLimitExceeded)
-+	assert.Nil(t, actual)
-+}
-+
-+func TestGunzipInvalidChecksumAtLimit(t *testing.T) {
-+	data := Gzip([]byte("abc"))
-+	data[len(data)-8] ^= 1 // corrupt the CRC32 in the gzip trailer
-+
-+	actual, err := gunzip(data, 3)
-+	assert.ErrorIs(t, err, gzip.ErrChecksum)
-+	assert.Nil(t, actual)
-+}
-```
-
-**File**: `core/executors/bulkexecutor_test.go` (modified, +14/-8)
-```diff
-@@ -24,22 +24,28 @@ func TestBulkExecutor(t *testing.T) {
- 
- func TestBulkExecutorFlushInterval(t *testing.T) {
- 	const (
--		caches = 10
--		size   = 5
-+		caches   = 10
-+		size     = 5
-+		interval = time.Millisecond
- 	)
--	var wait sync.WaitGroup
- 
--	wait.Add(1)
-+	flushed := make(chan int, size)
- 	executor := NewBulkExecutor(func(items []any) {
--		assert.Equal(t, size, len(items))
--		wait.Done()
--	}, WithBulkTasks(caches), WithBulkInterval(time.Millisecond*100))
-+		flushed <- len(items)
-+	}, WithBulkTasks(caches), WithBulkInterval(interval))
-+	start := delayTicker(executor.executor)
- 
- 	for i := 0; i < size; i++ {
- 		executor.Add(1)
- 	}
- 
--	wait.Wait()
-+	start()
-+	select {
-+	case got := <-flushed:
-+		assert.Equal(t, size, got)
-+	case <-time.After(time.Second):
-+		t.Fatal("timed out waiting for the partial batch")
-+	}
- }
- 
- func TestBulkExecutorEmpty(t *testing.T) {
-```
-
-**File**: `core/executors/chunkexecutor_test.go` (modified, +14/-8)
-```diff
-@@ -23,22 +23,28 @@ func TestChunkExecutor(t *testing.T) {
- 
- func TestChunkExecutorFlushInterval(t *testing.T) {
- 	const (
--		caches = 10
--		size   = 5
-+		caches   = 10
-+		size     = 5
-+		interval = time.Millisecond
- 	)
--	var wait sync.WaitGroup
- 
--	wait.Add(1)
-+	flushed := make(chan int, size)
- 	executor := NewChunkExecutor(func(items []any) {
--		assert.Equal(t, size, len(items))
--		wait.Done()
--	}, WithChunkBytes(caches), WithFlushInterval(time.Millisecond*100))
-+		flushed <- len(items)
-+	}, WithChunkBytes(caches), WithFlushInterval(interval))
-+	start := delayTicker(executor.executor)
- 
- 	for i := 0; i < size; i++ {
- 		executor.Add(1, 1)
- 	}
- 
--	wait.Wait()
-+	start()
-+	select {
-+	case got := <-flushed:
-+		assert.Equal(t, size, got)
-+	case <-time.After(time.Second):
-+		t.Fatal("timed out waiting for the partial batch")
-+	}
- }
- 
- func TestChunkExecutorEmpty(t *testing.T) {
-```
-
-**File**: `core/executors/testutil_test.go` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+package executors
+@@ -0,0 +1,90 @@
++package docgen
 +
 +import (
-+	"time"
-+
-+	"github.com/zeromicro/go-zero/core/timex"
-+)
-+
-+// delayTicker prevents the first tick from splitting a batch while it is being added.
-+func delayTicker(pe *PeriodicalExecutor) func() {
-+	start := make(chan struct{})
-+	newTicker := pe.newTicker
-+	pe.newTicker = func(d time.Duration) timex.Ticker {
-+		<-start
-+		return newTicker(d)
-+	}
-+	return func() { close(start) }
-+}
-```
-
-**File**: `core/iox/pipe_test.go` (modified, +2/-4)
-```diff
-@@ -24,8 +24,6 @@ func TestRedirectInOut(t *testing.T) {
- 	restore()
- 	assert.Same(t, originalStdin, os.Stdin)
- 	assert.Same(t, originalStdout, os.Stdout)
--	_, err = stdin.Stat()
--	assert.ErrorIs(t, err, os.ErrClosed)
--	_, err = stdout.Stat()
--	assert.ErrorIs(t, err, os.ErrClosed)
-+	assert.ErrorIs(t, stdin.Close(), os.ErrClosed)
-+	assert.ErrorIs(t, stdout.Close(), os.ErrClosed)
- }
-```
-
-**File**: `core/logx/rotatelogger.go` (modified, +14/-2)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"runtime"
- 	"sort"
- 	"strings"
- 	"sync"
-@@ -158,7 +159,7 @@ func NewSizeLimitRotateRule(filename, delimiter string, days, maxSize, maxBackup
- func (r *SizeLimitRotateRule) BackupFileName() string {
- 	dir := filepath.Dir(r.filename)
- 	prefix, ext := r.parseFilename()
--	timestamp := getNowDateInRFC3339Format()
-+	timestamp := formatBackupTime(time.Now())
- 	return filepath.Join(dir, fmt.Sprintf("%s%s%s%s", prefix, r.delimiter, timestamp, ext))
- }
- 
-@@ -199,7 +200,7 @@ func (r *SizeLimitRotateRule) OutdatedFiles() []string {
- 
- 	// test if any too old backups
- 	if r.days > 0 {
--		boundary := time.Now().Add(-time.Hour * time.Duration(hoursPerDay*r.days)).Format(fileTimeFormat)
-+		boundary := formatBackupTime(time.Now().Add(-time.Hour * time.Duration(hoursPerDay*r.days)))
- 		boundaryFile := filepath.Join(dir, fmt.Sprintf("%s%s%s%s", prefix, r.delimiter, boundary, ext))
- 		if r.gzip {
- 			boundaryFile += gzipExt
-@@ -428,6 +429,17 @@ func getNowDate() string {
- 	return time.Now().Format(time.DateOnly)
- }
- 
-+func formatBackupTime(t time.Time) string {
-+	return sanitizeBackupTime(t.Format(fileTimeFormat), runtime.GOOS)
-+}
-+
-+func sanitizeBackupTime(timestamp, goos string) string {
-+	if goos == "windows" {
-+		timestamp = strings.ReplaceAll(timestamp, ":", "-")
-+	}
-+	return timestamp
-+}
-+
- func getNowDateInRFC3339Format() string {
- 	return time.Now().Format(fileTimeFormat)
- }
-```
-
-**File**: `core/logx/rotatelogger_test.go` (modified, +40/-92)
-```diff
-@@ -7,11 +7,12 @@ import (
- 	"path"
- 	"path/filepath"
- 	"sync/atomic"
--	"syscall"
-+
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"github.com/zeromicro/go-zero/core/fs"
- 	"github.com/zeromicro/go-zero/core/stringx"
- )
-@@ -107,6 +108,13 @@ func TestDailyRotateRuleShallRotate(t *testing.T) {
- 	assert.True(t, rule.ShallRotate(0))
- }
- 
-+func TestSanitizeBackupTime(t *testing.T) {
-+	const stamp = "2026-01-02T15:04:05+08:00"
-+
-+	assert.Equal(t, "2026-01-02T15-04-05+08-00", sanitizeBackupTime(stamp, "windows"))
-+	assert.Equal(t, stamp, sanitizeBackupTime(stamp, "linux"))
-+}
-+
- func TestSizeLimitRotateRuleMarkRotated(t *testing.T) {
- 	t.Run("size limit rule", func(t *testing.T) {
- 		var rule SizeLimitRotateRule
-@@ -174,34 +182,22 @@ func TestSizeLimitRotateRuleOutdatedFiles(t *testing.T) {
- 	})
- 
- 	t.Run("no backups", func(t *testing.T) {
--		boundary := time.Now().Add(-time.Hour * time.Duration(hoursPerDay) * 2).Format(time.DateOnly)
--		f1, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary)
--		assert.NoError(t, err)
--		f2, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary)
--		assert.NoError(t, err)
--		boundary1 := time.Now().Add(time.Hour * time.Duration(hoursPerDay) * 2).Format(time.DateOnly)
--		f3, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary1)
--		assert.NoError(t, err)
--		t.Cleanup(func() {
--			_ = f1.Close()
--			_ = os.Remove(f1.Name())
--			_ = f2.Close()
--			_ = os.Remove(f2.Name())
--			_ = f3.Close()
--			_ = os.Remove(f3.Name())
--		})
-+		dir := t.TempDir()
-+		prefix := filepath.Join(dir, "test-")
-+		old := prefix + time.Now().AddDate(0, 0, -2).Format(time.DateOnly)
-+		recent := prefix + time.Now().Format(time.DateOnly)
-+		require.NoError(t, os.WriteFile(old, nil, 0600))
-+		require.NoError(t, os.WriteFile(recent, nil, 0600))
- 		rule := SizeLimitRotateRule{
--			DailyRotateRule: DailyRotateRule{
--				filename: path.Join(os.TempDir(), "go-zero-test-"),
--				days:     1,
--			},
-+			DailyRotateRule: DailyRotateRule{filename: prefix, days: 1},
- 		}
--		assert.NotEmpty(t, rule.OutdatedFiles())
-+		assert.Equal(t, []string{old}, rule.OutdatedFiles())
- 
- 		logger := new(RotateLogger)
- 		logger.rule = &rule
- 		logger.maybeDeleteOutdatedFiles()
--		assert.Empty(t, rule.OutdatedFiles())
-+		assert.NoFileExists(t, old)
-+		assert.FileExists(t, recent)
- 	})
- }
- 
-@@ -289,42 +285,23 @@ func TestRotateLoggerMayCompressFile(t *testing.T) {
- 
- func TestRotateLoggerMayCompressFileTrue(t *testing.T) {
- 	redirectStdoutToDevNull(t)
--
--	filename, err := fs.TempFilenameWithText("foo")
--	assert.Nil(t, err)
--	logger, err := NewLogger(filename, new(DailyRotateRule), true)
--	assert.Nil(t, err)
--	if len(filename) > 0 {
--		defer os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
--	}
-+	filename := filepath.Join(t.TempDir(), "backup.log")
-+	require.NoError(t, os.WriteFile(filename, []byte("foo"), 0600))
-+	logger := RotateLogger{compress: true}
- 	logger.maybeCompressFile(filename)
--	_, err = os.Stat(filename)
--	assert.NotNil(t, err)
-+	assert.NoFileExists(t, filename)
-+	assert.FileExists(t, filename+gzipExt)
- }
- 
- func TestRotateLoggerRotate(t *testing.T) {
--	filename, err := fs.TempFilenameWithText("foo")
--	assert.Nil(t, err)
--	logger, err := NewLogger(filename, new(DailyRotateRule), true)
--	assert.Nil(t, err)
--	if len(filename) > 0 {
--		defer func() {
--			os.Remove(logger.getBackupFilename())
--			os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
--		}()
--	}
--	err = logger.rotate()
--	switch v := err.(type) {
--	case *os.LinkError:
--		// avoid rename error on docker container
--		assert.Equal(t, syscall.EXDEV, v.Err)
--	case *os.PathError:
--		// ignore remove error for tests,
--		// files are cleaned in GitHub actions.
--		assert.Equal(t, "remove", v.Op)
--	default:
--		assert.Nil(t, err)
--	}
-+	filename := filepath.Join(t.TempDir(), "test.log")
-+	logger, err := NewLogger(filename, DefaultRotateRule(filename, "-", 0, false), false)
-+	require.NoError(t, err)
-+	backup := logger.getBackupFilename()
-+	require.NoError(t, logger.rotate())
-+	defer logger.Close()
-+	assert.FileExists(t, backup)
-+	assert.FileExists(t, filename)
- }
- 
- func TestRotateLoggerWrite(t *testing.T) {
-@@ -390,21 +367,6 @@ func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFile(t *testing.T) {
- 	assert.Nil(t, err)
- }
- 
--func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileTrue(t *testing.T) {
--	redirectStdoutToDevNull(t)
--
--	filename, err := fs.TempFilenameWithText("foo")
--	assert.Nil(t, err)
--	logger, err := NewLogger(filename, new(SizeLimitRotateRule), true)
--	assert.Nil(t, err)
--	if len(filename) > 0 {
--		defer os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
--	}
--	logger.maybeCompressFile(filename)
--	_, err = os.Stat(filename)
--	assert.NotNil(t, err)
--}
--
- func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileFailed(t *testing.T) {
- 	redirectStdoutToDevNull(t)
- 
-@@ -419,28 +381,14 @@ func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileFailed(t *
-```
-
-**File**: `core/logx/writer_test.go` (modified, +6/-1)
-```diff
-@@ -5,11 +5,14 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"log"
 +	"os"
 +	"path/filepath"
- 	"sync/atomic"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
- )
- 
- func TestNewWriter(t *testing.T) {
-@@ -100,8 +103,10 @@ func TestConsoleWriter(t *testing.T) {
- 
- func TestNewFileWriter(t *testing.T) {
- 	t.Run("access", func(t *testing.T) {
-+		file := filepath.Join(t.TempDir(), "file")
-+		require.NoError(t, os.WriteFile(file, nil, 0600))
- 		_, err := newFileWriter(LogConf{
--			Path: "/not-exists",
-+			Path: file,
- 		})
- 		assert.Error(t, err)
- 	})
++	"github.com/zeromicro/go-zero/tools/goctl/api/parser"
++)
++
++const testTypes = `syntax = "v1"
++
++type Leaf {
++	Value string
++}
++
++type Inner {
++	Leaf Leaf
++}
++
++type Outer {
++	Inner Inner
++}
++
++type Node {
++	Children []*Node
++}
++
++type Containers {
++	Slice   []Leaf
++	Pointer *Inner
++	Map     map[string][]Node
++}
++
++service demo-api {
++	@handler demo
++	get /demo returns (RESPONSE)
++}
++`
++
++func TestGenDocResponseTypes(t *testing.T) {
++	const (
++		leaf  = "type Leaf struct {\n\tValue string \n}"
++		inner = "type Inner struct {\n\tLeaf Leaf \n}"
++		node  = "type Node struct {\n\tChildren []*Node \n}"
++	)
++
++	tests := []struct {
++		name     string
++		response string
++		want     []string
++	}{
++		{name: "struct", response: "Leaf", want: []string{leaf}},
++		{name: "pointer", response: "*Leaf", want: []string{leaf}},
++		{name: "slice", response: "[]Leaf", want: []string{leaf}},
++		{name: "slice of pointers", response: "[]*Leaf", want: []string{leaf}},
++		{name: "slice of primitives", response: "[]string"},
++		{name: "recursive", response: "Node", want: []string{node}},
++		{name: "nested structs", response: "Outer", want: []string{"type Outer struct", inner, leaf}},
++		{name: "containers", response: "Containers", want: []string{"type Containers struct", leaf, inner, node}},
++	}
++
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			dir := t.TempDir()
++			apiFile := filepath.Join(dir, "demo.api")
++			content := strings.Replace(testTypes, "RESPONSE", test.response, 1)
++			require.NoError(t, os.WriteFile(apiFile, []byte(content), 0o644))
++
++			api, err := parser.Parse(apiFile)
++			require.NoError(t, err)
++			require.NoError(t, genDoc(api, dir, "demo.md"))
++
++			doc, err := os.ReadFile(filepath.Join(dir, "demo.md"))
++			require.NoError(t, err)
++			assert.Contains(t, string(doc), "- Response: `"+test.response+"`")
++			last := -1
++			for _, want := range test.want {
++				pos := strings.Index(string(doc), want)
++				assert.Greater(t, pos, last, "unexpected type order in:\n%s", doc)
++				last = pos
++				assert.Equal(t, 1, strings.Count(string(doc), want), "%s in:\n%s", want, doc)
++			}
++			assert.Equal(t, len(test.want), strings.Count(string(doc), "type "), "%s", doc)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6062** (2026-12-29): chore(deps): bump github.com/jackc/pgx/v5 from 5.13.0 to 5.14.0 (@dependabot[bot])
+- **PR #6061** (2026-12-29): fix(goctl): support slices, maps and pointers in api doc (@PettingFishV)
 - **PR #6048** (2026-12-27): test(redis): cover lease renewal on re-acquire (@kevwan)
 - **PR #6041** (2026-12-27): docs(redis): clarify lock leases and test expiration boundaries (@kevwan)
 - **PR #6037** (2026-12-27): fix(logx): admit one concurrent log per limit interval (@kevwan)
 - **PR #6035** (2026-12-27): fix(core): guard Marshal inputs, speed up executor tests and cover gzip boundaries (@kevwan)
-- **PR #6034** (2026-12-27): fix(fx): attempt the operation once for non-positive retry counts (@kevwan)
-- **PR #6033** (2026-12-27): fix(httpc): send the values of pointer fields (@jinwovo)
 
 ---
 
@@ -2224,89 +1612,103 @@ Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mapping): avoid panics when marshaling embedded and unexported fields
+## X. goctl): support slices, maps and pointers in api doc
 
 **RULE**:
-When implementing operations in `core/mapping/marshaler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/goctl/api/docgen/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58fe55c1`: mapping): avoid panics when marshaling embedded and unexported fields. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18d1af95`: goctl): support slices, maps and pointers in api doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mapping/marshaler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/api/docgen/doc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//
-// Unexported fields are ignored, except for exported members of embedded structs.
-// A nil embedded struct pointer is an error unless the field is optional.
-	if err := processMembers(reflect.Indirect(reflect.ValueOf(val)), ret, nil); err != nil {
-		return nil, err
-	return ret, nil
-}
-
-// embeddedStruct reports whether v resolves to a struct. An invalid result
-// with ok=true means that a pointer in the chain was nil.
-func embeddedStruct(v reflect.Value) (reflect.Value, bool) {
-	t := v.Type()
-	var seen []reflect.Type
-	for t.Kind() == reflect.Ptr {
-		// Only named pointer types can form recursive pointer chains.
-		if t.Name() != "" {
-			if slices.Contains(seen, t) {
-				return reflect.Value{}, false
-			}
-			seen = append(seen, t)
-		}
-		t = t.Elem()
-		if v.IsValid() {
-			v = v.Elem()
-	return v, t.Kind() == reflect.Struct
-	collector map[string]map[string]any, parents []reflect.Value) error {
-	// an embedded interface is treated as the value it holds.
-	if field.Anonymous && field.IsExported() && value.Kind() == reflect.Interface && !value.IsNil() {
-		value = value.Elem()
+	types := make(map[string]spec.Type, len(api.Types))
+	for _, tp := range api.Types {
+		types[tp.Name()] = tp
 	}
 
-	var embedded reflect.Value
-	var isStruct bool
-	if field.Anonymous {
-		embedded, isStruct = embeddedStruct(val
+		requestContent, err := buildDoc(route.RequestType, types)
+		responseContent, err := buildDoc(route.ResponseType, types)
+func buildDoc(route spec.Type, types map[string]spec.Type) (string, error) {
+	tps := associatedTypes(route, types)
+	if len(tps) == 0 {
+		return "", nil
+
+// associatedTypes collects the structs reachable from root, including the ones
+// behind pointers, slices and maps.
+func associatedTypes(root spec.Type, all map[string]spec.Type) []spec.Type {
+	var types []spec.Type
+	visited := make(map[string]bool)
+	var visit func(spec.Type)
+	visit = func(tp spec.Type) {
+		switch v := tp.(type) {
+		case spec.PointerType:
+			visit(v.Type)
+		case spec.ArrayType:
+			visit(v.Value)
+		case spec.MapType:
+			visit(v.Value)
+		case spec.NestedStruct:
+			for _, item := range v.Members {
+				visit(item.Type)
+			}
+		case spec.DefineStruct:
+			name := v.Name()
+			if visited[name] {
+				return
+			}
+			visited[name] = true
+			// The parser only fills in the members of directly referenced structs.
+			if defined, ok := all[name].(spec.DefineStruct); ok {
+				v = defined
+			}
+			type
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	tp := reflect.TypeOf(val)
-	if tp.Kind() == reflect.Ptr {
-		tp = tp.Elem()
-	}
-	rv := reflect.ValueOf(val)
-	if rv.Kind() == reflect.Ptr {
-		rv = rv.Elem()
-	for i := 0; i < tp.NumField(); i++ {
-		field := tp.Field(i)
-		value := rv.Field(i)
-		if err := processMember(field, value, ret); err != nil {
-			return nil, err
-	return ret, nil
-	collector map[string]map[string]any) error {
-	if field.Anonymous {
-		anonCollector, err := Marshal(val)
-		if err != nil {
-			return err
+		requestContent, err := buildDoc(route.RequestType, api.Types)
+		responseContent, err := buildDoc(route.ResponseType, api.Types)
+func buildDoc(route spec.Type, types []spec.Type) (string, error) {
+	tps := make([]spec.Type, 0)
+	tps = append(tps, route)
+	if definedType, ok := route.(spec.DefineStruct); ok {
+		associatedTypes(definedType, &tps)
+func associatedTypes(tp spec.DefineStruct, tps *[]spec.Type) {
+	hasAdded := false
+	for _, item := range *tps {
+		if item.Name() == tp.Name() {
+			hasAdded = true
+			break
 		}
-		for anonTag, anonMap := range anonCollector {
-			for anonKey, anonVal := range anonMap {
-				insertValue(collector, anonTag, anonKey, anonVal)
+	}
+	if !hasAdded {
+		*tps = append(*tps, tp)
+	}
+	for _, item := range tp.Members {
+		if definedType, ok := item.Type.(spec.DefineStruct); ok {
+			associatedTypes(definedType, tps)
+func buildTypes(types, all []spec.Type) (string, error) {
+func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
+func writerMembers(writer io.Writer, tp spec.Type, all []spec.Type) error {
+	getTargetType := func(tp string) spec.Type {
+		for _, v := range all {
+			if v.Name() == tp {
+				return v
 			}
-	} else {
-		insertValue(collector, tag, key, val)
+		}
+		return nil
+	}
+			inlineType := getTargetType(member.Type.Name())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58fe55c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18d1af95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

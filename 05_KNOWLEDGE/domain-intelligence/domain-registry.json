@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T18:30:32.737Z",
-  "total_records": 5057,
+  "last_updated": "2026-12-30T18:49:56.441Z",
+  "total_records": 5058,
   "domains": {
     "A": {
       "total": 64,
@@ -4585,7 +4585,7 @@
       ]
     },
     "K": {
-      "total": 435,
+      "total": 436,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5021,7 +5021,8 @@
         "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants",
         "DOM-K-4A851023",
-        "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari"
+        "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari",
+        "DOM-K-510BD410"
       ]
     },
     "L": {
@@ -12423,8 +12424,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "63358deb52dee12ca82df2de97a63871549bdb4d955b299545e2f3ad62ef2f7d",
-      "created_at": "2026-12-30T07:28:05.151Z"
+      "content_hash": "6b0383b94d39e3d51b8cccf1c971f0cacadd535af1451adb9fd21b1ff474dcb1",
+      "created_at": "2026-12-30T18:47:10.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -14352,8 +14353,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "aa734ac939c5321b6f0f73dca1a8aa729fa0e06d32991ff4253eafeb5752af16",
-      "created_at": "2026-12-21T01:49:23.882Z"
+      "content_hash": "753ef62128db8ae2937f6a28b1e0356e7fa8ffa4e5ae2c6f23f66440eedba75b",
+      "created_at": "2026-12-30T18:47:15.140Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -15210,8 +15211,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "818ca8809d0e3f574d43d41d33b8866914977d5c134928478a2103f99390dd1d",
-      "created_at": "2026-12-28T00:42:14.561Z"
+      "content_hash": "caf185f5d13272028904644a3e65fd266d5173a218a0e926c6a65ebe4168baab",
+      "created_at": "2026-12-30T18:47:07.918Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -15279,8 +15280,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "ebeba46fbbcae31c8e4c1a6a98266aa2ab770757aa5f6fc725bfd781f032a08c",
-      "created_at": "2026-12-28T00:42:30.446Z"
+      "content_hash": "702e53ed1b2b7ba14df114f88b35b8b18099081b0ea797d1981e2726cb540f12",
+      "created_at": "2026-12-30T18:49:56.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -20743,8 +20744,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "8eb6a4374589bbb0aabbd2a53193bd532a1a22ec68bbaf8cce9addb8b60670b0",
-      "created_at": "2026-12-29T05:43:28.930Z"
+      "content_hash": "b47e7fa6515b79c61180d3e989245a12a66f8f7e968a785378f3c6cba5941e99",
+      "created_at": "2026-12-30T18:47:12.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -24846,8 +24847,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "9c358b59d26c67c873da1e4af562eead2e2c4be4a7c5fd9ec3cacd0d37d9e444",
-      "created_at": "2026-12-22T14:11:56.041Z"
+      "content_hash": "055344657cbade5c6563d820d66d78683466dea2859b187501004be3658b6fe5",
+      "created_at": "2026-12-30T18:48:19.350Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -24897,8 +24898,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "ba54bcca9fd8a44b48581bfbcc54f5e60876c04460c0d62f30d7e2335052da89",
-      "created_at": "2026-12-22T14:12:18.957Z"
+      "content_hash": "4476da842c700fd9f9ad0039c4074510732464712a502c5bc1362a37b942df8e",
+      "created_at": "2026-12-30T18:49:12.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",
@@ -57771,8 +57772,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "54e40d7c310780d9520e4740f44f8d5ae57c30141f47f671e5befe871db6d2fc",
-      "created_at": "2026-12-23T14:43:29.341Z"
+      "content_hash": "97dec6dae31f4b9681bf04eb588cb2be87c54309864cba3268f3d9aba1fe48b5",
+      "created_at": "2026-12-30T18:49:07.470Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -57780,8 +57781,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "2e16437d264b156f0ea69e8f2f7f27e39a9da971a28a1748843303c9c8924639",
-      "created_at": "2026-12-23T14:43:38.103Z"
+      "content_hash": "b3621c7c368e7e7831ef425788b47489b50ab53849fefda1a2aac18722dcd44d",
+      "created_at": "2026-12-30T18:49:51.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
@@ -92357,6 +92358,40 @@
       "repository": "apache-incubator-pegasus-learnings",
       "content_hash": "a5642d1c96216c838c6c6db3d1a1dfdc7a43b4315a52ad6f65215900d811bc10",
       "created_at": "2026-12-30T17:38:48.641Z"
+    },
+    "DOM-K-510BD410": {
+      "record_id": "DOM-K-510BD410",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Media3 API 35+ `LoudnessCodecController` Codec Leak Crash (BUG-MEDIA3-02)",
+      "content": "Do not blindly accept default renderer decorators in modern Media3 implementations on new Android API boundaries. Explicitly override factory methods to pass `null` to unstable platform controllers if hardware codec lifecycle leaks are detected.",
+      "content_hash": "7e86e27374a8814298d7761f1953138110aba52d725da90aec6e77f34559ae85",
+      "summary": "Media3 version 1.5+ automatically enables `LoudnessCodecController` by default on API level 35+. During rapid track teardown and codec recon -> Do not blindly accept default renderer decorators in modern Media3 implementations on new Android API boundaries. Explicitly override factor",
+      "provenance": {
+        "source_uri": "project://maotoumao-musicfree/maotoumao-musicfree-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T18:49:12.603Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maotoumao-musicfree)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Identified in `FxRenderersFactory.kt` referencing internal crash fix #763."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T18:49:48.548Z"
     }
   }
 }

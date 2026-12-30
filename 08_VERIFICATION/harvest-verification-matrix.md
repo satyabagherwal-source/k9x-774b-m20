@@ -22900,3 +22900,10 @@
 | `CYCLE-20261230-ZV39` | `2026-12-30T18:30:18.405Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10129` | Yes (`6513a5b2...`) |
 | `CYCLE-20261230-ZWJZ` | `2026-12-30T18:30:20.303Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16659` | Yes (`9727fbd9...`) |
 | `CYCLE-20261230-ZXAR` | `2026-12-30T18:30:21.267Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`2e3e644f...`) |
+| `CYCLE-20261230-LH3W` | `2026-12-30T18:47:06.716Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16660` | Yes (`60cbf307...`) |
+| `CYCLE-20261230-LIX5` | `2026-12-30T18:47:09.065Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16661` | Yes (`6e014d4b...`) |
+| `CYCLE-20261230-LKS7` | `2026-12-30T18:47:11.479Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8529` | Yes (`9897f46f...`) |
+| `CYCLE-20261230-LMT8` | `2026-12-30T18:47:14.108Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16662` | Yes (`bf766260...`) |
+| `CYCLE-20261230-N0RK` | `2026-12-30T18:48:18.848Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`de8823bc...`) |
+| `CYCLE-20261230-O0P6` | `2026-12-30T18:49:05.418Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16663, Rule 16664, Rule 16665` | Yes (`cab3848b...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T18:49:48.702Z` | `maotoumao-musicfree` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-510BD410` [Domain K] | Yes (`7e86e273...`) |
