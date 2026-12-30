@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T04:43:17.429Z",
+  "last_updated": "2026-12-30T04:55:40.222Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42739,
+  "total_items": 42746,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225023,8 +225023,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "f619311f",
-      "content_hash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
+      "source_version": "eddce439",
+      "content_hash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225742,6 +225742,11 @@
           "number": 16529,
           "title": "read value labels and number types from standard JSON Schemas",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16548,
+          "title": "quote arguments in the dry-run output",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225749,7 +225754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T01:31:00.435Z",
+      "verified_at": "2026-12-30T04:55:29.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236741,10 +236746,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "fc2c8986",
-      "content_hash": "20940c947cd71c9142fdff47f2ebb7f007a15c0e476a16acccf162787afb13a1",
+      "source_version": "778d84e9",
+      "content_hash": "db63baec2471da9935154ca14b12b3b444d11327cc6ef982beb61d2230cdc7dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:37:22.945Z"
+      "persisted_at": "2026-12-30T04:55:31.059Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -236753,10 +236758,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ad7671e5",
-      "content_hash": "ed6f6be1e71faef1e7524b2e8cb39800548a4a0e8a4221d1ead5cb5a0f8ddfda",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-28T19:03:07.517Z"
+      "source_version": "778d84e9",
+      "content_hash": "95ce8a0e7205165ea2d1cbe2bbe9d57a3f89e68457c8b01b0b71514699f96373",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T04:55:31.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -236765,10 +236770,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ef5b940d",
-      "content_hash": "8383f311c265dcaa630fd02d4f56027e8bab04348a35b3e468fa08e042d8c25a",
+      "source_version": "778d84e9",
+      "content_hash": "306daf0516f5704b88d7dc35632edd61205705834dc2032feb9aeb6bba452b08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:46:03.293Z"
+      "persisted_at": "2026-12-30T04:55:32.130Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -257777,8 +257782,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "80d41e00",
-      "content_hash": "52e42eaf9d584a139196061dde9cca21844d0aad7549fcb4fb5572142affab11",
+      "source_version": "65686e0b",
+      "content_hash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -257886,6 +257891,11 @@
           "number": 15374,
           "title": "update deps and regenerate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16559,
+          "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257893,7 +257903,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:41:15.213Z",
+      "verified_at": "2026-12-30T04:55:24.163Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257935,10 +257945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "4239503d",
-      "content_hash": "e2f4d023b9361c42bde36e756d8285c6ee1efbd1409e0887227981b176d4e05d",
+      "source_version": "65686e0b",
+      "content_hash": "6b5fcd3fc733c9318574e6a2e529abd9c8ad1609a16b1fa3869f915eced949f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T10:07:37.372Z"
+      "persisted_at": "2026-12-30T04:55:25.536Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol",
@@ -257947,10 +257957,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "4239503d",
-      "content_hash": "dda2556837d67b9daa14fd1deb3e469a76cf31865c922391362728d2e797c936",
+      "source_version": "65686e0b",
+      "content_hash": "83b062f628633768f49978fb603eca05289bfa5f83f8d1520ef7d56a6033066d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T10:07:37.804Z"
+      "persisted_at": "2026-12-30T04:55:25.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -257984,9 +257994,9 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "3acef7b35c05ca9bf236da6ed0e53b48e1a5c03b2d6040b3350299ce2297df42",
+      "content_hash": "daa4742d19642267077f08de997cf1477938cc3acc0403e713c22e7c47754820",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T01:41:36.395Z"
+      "persisted_at": "2026-12-30T04:55:39.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning",
@@ -257996,9 +258006,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "4aa9e1a18eb34564ed124be71d72efb46323c7a9b40ce2b799d22257027e7f50",
+      "content_hash": "609ab9b2b3efaff874451ada215b77ed3aa750f98cc6bd4fe1bb3d079cfe4710",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:41:36.832Z"
+      "persisted_at": "2026-12-30T04:55:40.222Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -269865,8 +269875,8 @@
       "slug": "chocoford-excalidrawz",
       "platform": "github",
       "source_url": "https://github.com/chocoford/ExcalidrawZ",
-      "source_version": "6323a8a3",
-      "content_hash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
+      "source_version": "b8703767",
+      "content_hash": "ebfc85c0ca24378a2392641c96b82ea5e46e9111f3e8c6618795e55cd00cade0",
       "dossier_path": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "promoted_rules": [
@@ -269889,6 +269899,11 @@
           "number": 14320,
           "title": "BYOK Base URL field crashing or resetting the editor on iPad",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16558,
+          "title": "harden desktop updates and finish release UX fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269896,7 +269911,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:35:46.004Z",
+      "verified_at": "2026-12-30T04:55:21.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269938,10 +269953,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chocoford-excalidrawz-technical-construction-intelligence-chocoford-excalidrawz-.md",
       "title": "Technical Construction Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "repository": "chocoford/ExcalidrawZ",
-      "source_version": "19216eb2",
-      "content_hash": "56aaea52ec57565dc4ab5f6255ffa83f5867d0cdec9379dffcf9fcd5d9978db9",
+      "source_version": "b8703767",
+      "content_hash": "124cb9188969e16139b88feb6c91c407dd701b73ba4ffc3c5fac911fa9d20092",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T17:03:54.786Z"
+      "persisted_at": "2026-12-30T04:55:23.279Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chocoford-excalidrawz": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chocoford-excalidrawz",
@@ -270129,9 +270144,9 @@
       "title": "Technical Construction Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "541976f4a923b33a859cc6f5c87894286f764e876445e7132bfc437f7208aba8",
+      "content_hash": "066804baaaf4f200b93263a8b4434e3e5d08841052801e37231ff6022238d940",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T17:04:42.254Z"
+      "persisted_at": "2026-12-30T04:55:37.278Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chocoford-excalidrawz-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chocoford-excalidrawz-learning",
@@ -270141,9 +270156,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chocoford-excalidrawz-learnings",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "b90a2655e87f7a05e6db4205329d4c82405fdc2e00f9185973010e10496e50c8",
+      "content_hash": "dceaf2e6dfbfc04f754945d01a4ebb73ee7b997b0d135d924b4b309cac97581f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:35:58.572Z"
+      "persisted_at": "2026-12-30T04:55:37.660Z"
     },
     "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari",
@@ -301928,7 +301943,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "48b80f69cca48969ab49e3502f376f590d3a2b78aeefe6ac76de5e9c5918c712",
+      "content_hash": "d1170b87e38e5d357fa1a99f6fad9a8aab9232f46e96fb037bf1933860b039bd",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -301937,7 +301952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:56:36.985Z",
+      "verified_at": "2026-12-30T04:55:13.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301950,13 +301965,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "a720531098ee4711b243300b40d5a88c9beeac529c9dd89bcd26cf002eeb34fe",
+      "source_version": "hf-comfy-org-z_image_turbo",
+      "content_hash": "328a3f720c409dee72ad4a7ed20f0db83ea28e2e12d799abfe5452d7a66de61b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T05:27:34.569Z"
+      "persisted_at": "2026-12-30T04:55:14.356Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -302018,9 +302033,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "91ec3289f1b37847bad74482c8b307e42a00dee64132bad3c354c024500244bf",
+      "content_hash": "893f97026a81340f934d64a0da91530e11fe675aa958dd55dfab4360e9136023",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T05:27:54.255Z"
+      "persisted_at": "2026-12-30T04:55:35.747Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -603021,6 +603036,96 @@
       "content_hash": "3041f6b8a0a5cf185a6331d3100babd4f73b6e67205e8d993530a8ed5cfeffb3",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T04:42:35.201Z"
+    },
+    "rule-16558": {
+      "learning_id": "rule-16558",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16558,
+      "title": "harden desktop updates and finish release UX fixes",
+      "source_url": "https://github.com/chocoford/ExcalidrawZ",
+      "source_version": "b8703767",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:55:21.953Z"
+    },
+    "candidate_directive-harden-desktop-updates-and-finish-release-ux-fixes": {
+      "item_id": "candidate_directive-harden-desktop-updates-and-finish-release-ux-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VV12-harden-desktop-updates-and-finish-release-ux-fixes.md",
+      "title": "harden desktop updates and finish release UX fixes",
+      "repository": "chocoford/ExcalidrawZ",
+      "source_version": "b8703767",
+      "content_hash": "5ebba4bbe4bb75a4a48b04ada2bdb9d6911e4f64117611a8168b342a84293dcb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:55:22.839Z"
+    },
+    "rule-16559": {
+      "learning_id": "rule-16559",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16559,
+      "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "65686e0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:55:24.163Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-6-to-4-39-7": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-6-to-4-39-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W7RW-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-6-to-4-39-7.md",
+      "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cb316d1088d86da74131a870c5a143c7202384272dd3b804af9351e2b473e4d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T04:55:39.356Z"
+    },
+    "rule-16548": {
+      "learning_id": "rule-16548",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16548,
+      "title": "quote arguments in the dry-run output",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "eddce439",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:55:29.736Z"
+    },
+    "candidate_directive-quote-arguments-in-the-dry-run-output": {
+      "item_id": "candidate_directive-quote-arguments-in-the-dry-run-output",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W135-quote-arguments-in-the-dry-run-output.md",
+      "title": "quote arguments in the dry-run output",
+      "repository": "dathere/qsv",
+      "source_version": "eddce439",
+      "content_hash": "a3064bceffc117db2d7418749a89c8a0bca2e9b4b255971732ae43a31c2ff81e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T04:55:30.690Z"
+    },
+    "candidate_directive-windows-harden-desktop-updates-and-finish-release-ux-fixes": {
+      "item_id": "candidate_directive-windows-harden-desktop-updates-and-finish-release-ux-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W5WO-windows-harden-desktop-updates-and-finish-release-ux-fixes.md",
+      "title": "windows): harden desktop updates and finish release UX fixes",
+      "repository": "chocoford-excalidrawz-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98f2aaebb0175f6132860d715bef81864d16363588c8a0fb1159479a2a9b4f4a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:55:36.936Z"
     }
   },
   "ai-builder-brain": {

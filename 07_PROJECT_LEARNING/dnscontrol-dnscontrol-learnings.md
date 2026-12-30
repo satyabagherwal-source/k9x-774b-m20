@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `4239503d`  
+> **Source Version**: `65686e0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T10:07:33.437Z  
+> **Timestamp**: 2026-12-30T04:55:22.832Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T10:07:33.431Z  
+> **Harvest Timestamp**: 2026-12-30T04:55:22.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4045 stars
+- **Stars / Engagement**: 4046 stars
 
 ---
 
@@ -657,11 +657,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5282** (2026-12-26): **fix(p/GCORE): list all zones, not only the first 100**
-  *Symptoms*: ## What  `GCORE` now sees every zone in the account, not only the first 100.  ## Why  `ListZones()` and `EnsureZoneExists()` use the SDK's `Zones()`, which requests `limit=100` and returns that one page. In an account with more than 100 zones, a zone outside the page is treated as missing:  - `preview` says the zone does not exist yet and shows none of its record changes. - `push` tries to create it again. If that fails, the run ends with an error, although the record changes, which `preview` never showed, are still applied. - `get-zones ... all` silently skips it.  ## How  Use the SDK's `AllZones()` in both places. It requests 1000 zones at a time and follows `offset`; G-Core's [external-dns webhook](https://github.com/G-Core/external-dns-gcore-webhook) uses the same method (through `AllZonesWithRecords`).  ## Before/After  A local fake G-Core API with 150 zones; `dnsconfig.js` changes one record in `zone120.example`. The `400` error text comes from the fake.  `preview`, before:  ``` #1: Ensuring zone "zone120.example" exists in "gcore" INFO#1: Zone "zone120.example" does not yet exist at provider "gcore". It will be created when you run `dnscontrol push`. ```  `preview`, after:  ``` #1: ± MODIFY www.zone120.example A (192.0.2.1 ttl=300) -> (192.0.2.2 ttl=300) ```  | | Before | After | |---|---|---| | `push` | `FAILURE! request: 400: zone already exists`, record changed, exit 1 | record changed, exit 0 | | `get-zones gcore GCORE all` | 100 zones | 150 zones |  ## Testing and
+- **Issue #5291** (2026-12-29): **test pr 5269 (TO NOT MERGE)**
+  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
 
-- **Issue #5275** (2026-12-24): **fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records**
-  *Symptoms*: Not verified: I used a test provider that returns the metadata which ROUTE53 sets, not a real Route 53 zone.  `dnscontrol get-zones` drops the routing of weighted ROUTE53 records. Two records with a weight, one of them with a health check, come out as:  ```js 	A("www", "192.0.2.1"), 	A("www", "192.0.2.2"), ```  The provider reads the weight, the set identifier and the health check into the metadata of the record, but get-zones doesn't print them. So for someone who imports a zone this way, the first preview wants to delete the weighted records and create plain ones.  ## Change  The `js` and `djs` formats now write the modifiers that #4175 added:  ```js 	A("www", "192.0.2.1", R53_WEIGHT(70, "east"), R53_HEALTH_CHECK_ID("hc-1")), 	A("www", "192.0.2.2", R53_WEIGHT(30, "west")), ```  `CAA` and `R53_ALIAS` records are built in their own functions, and get them too. In the `tsv` format the three values are in the last column, next to the Cloudflare and HEDNS ones.  Latency, failover and geolocation records still come out without their routing, because there is no modifier for it in dnsconfig.js. Only `tsv` now shows their set identifier and health check.  What stops working: a script that reads the last column of the `tsv` format and expects it to be empty for ROUTE53.  Callers and twins: `git grep -n 'makeR53routing(' -- commands` gives 2 hits, the function and `formatDsl()`, which passes the result on to `makeCaa()` and `makeR53alias()`. `dnscontrol init` prints records with `for
+- **Issue #5290** (2026-12-29): **fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses**
+  *Symptoms*: ### Problem  With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4 (`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs say), but not for an IPv6 mask that is not on a nibble boundary. The last nibble of the name keeps the host bits, so two addresses in the same block give different zone names:  ```javascript REVCOMPAT("rfc4183"); REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name) REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa ```  So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than `D(REV("2001:db8::/62"), ...)`.  ### Root cause  `rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p = p.Masked()`), and its doc comment says host bits are changed to 0s, but that step comes after the IPv6 branch has already returned. `reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the partly covered nibble still has the host bits in it.  ### Fix  Move `p = p.Masked()` above the IPv6 branch. IPv4 is unchanged (it was already masked), and IPv6 masks on a nibble boundary give the same names as before, because the host nibbles were cut off anyway. In RFC 2317 mode (the default) host bits are still rejected by `transform.ReverseDomainName` before this function is called, so that mode is not affected.  I didn't change how a non-nibble IPv6 mask maps to a na
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,130 +678,354 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4239503d` (2026-12-26)
-**Commit Message**: fix(p/GCORE): list all zones, not only the first 100 (#5282)
+### Incident Patch 1: `0b3ee5c2` (2026-12-29)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (#5270)
 
-## What
+Bumps
+[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
+from 4.39.6 to 4.39.7.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.39.7</h2>
+<ul>
+<li>This release of the CodeQL Action addresses the <a
+href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
+security vulnerability, which allowed registry and external repository
+tokens provided to the <code>codeql-action/init</code> action to be
+exposed through later job steps, debug artifacts, or the Actions cache
+under some circumstances. Default Setup will automatically use this
+version of the CodeQL Action. For custom workflows, we recommend
+upgrading to this version of the CodeQL Action as soon as possible. See
+the security advisory for more information.</li>
+<li>With this version of the CodeQL Action, debug artifacts and overlay
+analysis (formerly known as improved incremental analysis) are only
+available if CodeQL CLI 2
 
-`GCORE` now sees every zone in the account, not only the first 100.
-
-## Why
-
-`ListZones()` and `EnsureZoneExists()` use the SDK's `Zones()`, which
-requests `limit=100` and returns that one page. In an account with more
-than 100 zones, a zone outside the page is treated as missing:
-
-- `preview` says the zone does not exist yet and shows none of its
-record changes.
-- `push` tries to create it again. If that fails, the run ends with an
-error, although the record changes, which `preview` never showed, are
-still applied.
-- `get-zones ... all` silently skips it.
-
-## How
-
-Use the SDK's `AllZones()` in both places. It requests 1000 zones at a
-time and follows `offset`; G-Core's [external-dns
-webhook](https://github.com/G-Core/external-dns-gcore-webhook) uses the
-same method (through `AllZonesWithRecords`).
-
-## Before/After
-
-A local fake G-Core API with 150 zones; `dnsconfig.js` changes one
-record in `zone120.example`. The `400` error text comes from the fake.
-
-`preview`, before:
-
-```
-#1: Ensuring zone "zone120.example" exists in "gcore"
-INFO#1: Zone "zone120.example" does not yet exist at provider "gcore". It will be cr
-
-**File**: `providers/gcore/gcoreProvider.go` (modified, +2/-2)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -118,7 +118,7 @@ func (c *gcoreProvider) GetZoneRecords(dc *models.DomainConfig) (models.Records,
- // EnsureZoneExists creates a zone if it does not exist.
- func (c *gcoreProvider) EnsureZoneExists(dc *models.DomainConfig) error {
- 	domain := dc.Name
--	zones, err := c.provider.Zones(c.ctx)
-+	zones, err := c.provider.AllZones(c.ctx, nil)
- 	if err != nil {
- 		return err
- 	}
-@@ -243,7 +243,7 @@ func (c *gcoreProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, exist
+@@ -76,6 +76,6 @@ jobs:
  
- // ListZones return all the zones in the account.
- func (c *gcoreProvider) ListZones() ([]string, error) {
--	zones, err := c.provider.Zones(c.ctx)
-+	zones, err := c.provider.AllZones(c.ctx, nil)
- 	if err != nil {
- 		return nil, err
- 	}
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+         with:
+           sarif_file: results.sarif
+\ No newline at end of file
 ```
 
-**File**: `providers/gcore/gcoreProvider_test.go` (added, +52/-0)
+---
+
+### Incident Patch 2: `a3fda3e1` (2026-12-29)
+**Commit Message**: fix(spflib): BUG: Flattening MX/PTR/A may address wrong domain (#5273)
+
+# Issue
+
+SPF records with "mx" take in all the MX records for the current domain.  Once flattened, the new SPF record takes in the MX records of the new domain, which might not be the correct domain. Similar for PTR and A.
+
+# Resolution
+
+Track which domain an MX (or PTR or A) is for and insert it in the flattened SPF record.
+
+# AI notes
+
+
+In SPF, `a`, `mx` and `ptr` without a domain mean the domain of the
+record that they are in ([RFC 7208, section
+4.8](https://www.rfc-editor.org/rfc/rfc7208#section-4.8)).
+`SPF_BUILDER()` can move them into another record without adding that
+domain, so they silently mean something else.
+
+**Flattening:** with `example.net` = `v=spf1 mx -all`, the record
+`v=spf1 include:example.net -all` becomes `v=spf1 mx -all`. That allows
+the mail servers of the wrong domain. Now: `v=spf1 mx:example.net -all`.
+
+**Splitting (`overflow`):** an `mx` that no longer fits is moved to the
+next record:
+
+```
+before: _spf1.example.com  "v=spf1 ... mx ~all"
+after:  _spf1.example.com  "v=spf1 ... mx:example.com ~all"
+```
+
+`_spf1.example.com` has no MX records, so the mail servers of the domain
+fail SPF.
+
+
+
+**File**: `docs/flattener/js.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,52 @@
-+package gcore
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/DNSControl/dnscontrol/v5/models"
-+	dnssdk "github.com/G-Core/gcore-dns-sdk-go"
-+)
-+
-+// The zone list of the G-Core API is paginated. Accounts with more zones than
-+// fit in one page must still see all of them.
-+func TestZoneListPagination(t *testing.T) {
-+	var zones []dnssdk.Zone
-+	for i := range 1500 {
-+		zones = append(zones, dnssdk.Zone{Name: fmt.Sprintf("zone%04d.example", i)})
+@@ -100,7 +100,7 @@ func renderResults() {
+ 		content += fmt.Sprintf(`
+ <h3> %s flattened (length %d, %d lookups)</h3><code>%s</code>	
+ `, mode, len(flat.TXT()), lookups, flat.TXT())
+-		split := flat.TXTSplit("_spf%d."+domain, 0, 255)
++		split := flat.TXTSplit(domain, "_spf%d."+domain, 0, 255)
+ 		if len(split) > 1 {
+ 			lookups += len(split) - 1
+ 			content += fmt.Sprintf("<h3>%s flattened split (%d lookups)</h3>", mode, lookups)
+```
+
+**File**: `pkg/normalize/apply_spf_flatten.go` (modified, +1/-1)
+```diff
+@@ -88,7 +88,7 @@ func flattenSPFs(cfg *models.DNSConfig) []error {
+ 					errs = append(errs, warningf("split format `%s` in `%s` is not proper format (missing %%d)", split, txt.GetLabelFQDN()))
+ 					continue
+ 				}
+-				recs := rec.TXTSplit(split+"."+domain.Name, overhead1, txtMaxSize)
++				recs := rec.TXTSplit(txt.GetLabelFQDN(), split+"."+domain.Name, overhead1, txtMaxSize)
+ 
+ 				for _, k := range sortedKeys(recs) {
+ 					v := recs[k]
+```
+
+**File**: `pkg/spflib/flatten.go` (modified, +26/-6)
+```diff
+@@ -49,6 +49,7 @@ func (s *SPFRecord) TXT() string {
+ const txtStringLength = 255
+ 
+ // TXTSplit returns a set of txt records to use for SPF.
++// domain is the name that s belongs to.
+ // pattern given is used to name all chained spf records.
+ // patern should include %d, which will be replaced by a counter.
+ // should result in fqdn after replacement
+@@ -58,13 +59,13 @@ const txtStringLength = 255
+ // overhead of that many bytes.  For example, if there are other txt
+ // records and you wish to reduce the first SPF record size to prevent
+ // DNS over TCP.
+-func (s *SPFRecord) TXTSplit(pattern string, overhead int, txtMaxSize int) map[string][]string {
++func (s *SPFRecord) TXTSplit(domain string, pattern string, overhead int, txtMaxSize int) map[string][]string {
+ 	m := map[string][]string{}
+-	s.split("@", pattern, 1, m, overhead, txtMaxSize)
++	s.split(domain, "@", pattern, 1, m, overhead, txtMaxSize)
+ 	return m
+ }
+ 
+-func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
++func (s *SPFRecord) split(domain string, thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
+ 	maxLen := txtMaxSize - overhead
+ 
+ 	base := s.TXT()
+@@ -99,12 +100,12 @@ func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[st
+ 			}
+ 		}
+ 		if over {
+-			newRec.Parts = append(newRec.Parts, part)
++			newRec.Parts = append(newRec.Parts, part.withDomain(domain))
+ 		}
+ 	}
+ 
+ 	m[thisfqdn] = Chunks(thisText+tail, txtStringLength)
+-	newRec.split(nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
++	newRec.split(domain, nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
+ }
+ 
+ // FlattenOption alters the behavior of Flatten.
+@@ -148,7 +149,9 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
+ 			if n := len(parts); n > 0 && isAllMechanism(parts[n-1].Text) {
+ 				parts = parts[:n-1]
+ 			}
+-			newRec.Parts = append(newRec.Parts, parts...)
++			for _, part := range parts {
++				newRec.Parts = append(newRec.Parts, part.withDomain(p.IncludeDomain))
++			}
+ 		}
+ 	}
+ 	if !opts.keepIgnoredRedirects {
+@@ -157,6 +160,23 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
+ 	return newRec
+ }
+ 
++// withDomain returns p with domain added if p is an "a", "mx" or "ptr"
++// mechanism without one. RFC 7208 Section 4.8 lets such a mechanism use the
++// domain of its own record, so it would change its meaning in another record.
++func (p *SPFPart) withDomain(domain string) *SPFPart {
++	name, cidr := trimQualifier(p.Text), ""
++	if i := strings.IndexByte(name, '/'); i >= 0 {
++		name, cidr = name[:i], name[i:]
 +	}
++	switch strings.ToLower(name) {
++	case "a", "mx", "ptr":
++		q := *p
++		q.Text = strings.TrimSuffix(p.Text, cidr) + ":" + domain + cidr
++		return &q
++	}
++	return p
++}
 +
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.Method != http.MethodGet {
-+			t.Errorf("unexpected %s %s: the zone already exists", r.Method, r.URL)
-+			return
-+		}
-+		offset, _ := strconv.Atoi(r.URL.Query().Get("offset"))
-+		limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
-+		page := zones[min(offset, len(zones)):min(offset+limit, len(zones))]
-+		_ = json.NewEncoder(w).Encode(dnssdk.ListZones{Zones: page, TotalAmount: len(zones)})
-+	}))
-+	defer srv.Close()
+ // dropIgnoredRedirects removes the redirect= modifiers of s. RFC 7208 Section
+ // 6.1 requires them to be ignored when the record has an "all" mechanism.
+ func (s *SPFRecord) dropIgnoredRedirects() {
+```
+
+**File**: `pkg/spflib/flatten_test.go` (modified, +60/-2)
+```diff
+@@ -320,7 +320,7 @@ func TestSplit(t *testing.T) {
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+-			res := rec.TXTSplit("_spf%d.stackex.com", overhead, txtMaxSize)
++			res := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", overhead, txtMaxSize)
+ 			if res["@"][0] != tst[2] {
+ 				t.Fatalf("Root record wrong. \nExp %s\ngot %s", tst[2], res["@"][0])
+ 			}
+@@ -400,11 +400,69 @@ func TestMultiStringSplit(t *testing.T) {
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+-			got := rec.TXTSplit("_spf%d.stackex.com", 0, test.txtMaxSize)
++			got := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", 0, test.txtMaxSize)
+ 
+ 			if !reflect.DeepEqual(got, test.want) {
+ 				t.Errorf("got %v want %v", got, test.want)
+ 			}
+ 		})
+ 	}
+ }
 +
-+	client := dnssdk.NewClient(dnssdk.PermanentAPIKeyAuth("fake"))
-+	client.BaseURL, _ = url.Parse(srv.URL)
-+	c := &gcoreProvider{provider: client, ctx: context.Background()}
++func TestFlattenKeepsDomain(t *testing.T) {
++	dnsres := fakeResolver{
++		"a.example.net": "v=spf1 a MX/24 ?a/24//64 ptr a:mail.example.net include:b.example.net ip4:1.2.3.4 -all",
++		"b.example.net": "v=spf1 +mx ~all",
++		"c.example.net": "v=spf1 mx -all",
++	}
++	tests := []struct {
++		description string
++		input       string
++		spec        string
++		want        string
++	}{
++		{
++			description: "mechanisms of an include keep the domain of the include",
++			input:       "v=spf1 a mx include:a.example.net -all",
++			spec:        "*",
++			want:        "v=spf1 a mx a:a.example.net MX:a.example.net/24 ?a:a.example.net/24//64 ptr:a.example.net a:mail.example.net +mx:b.example.net ip4:1.2.3.4 -all",
++		},
++		{
++			description: "mechanisms of a redirect keep the domain of the redirect",
++			input:       "v=spf1 redirect=c.example.net",
++			spec:        "*",
++			want:        "v=spf1 mx:c.example.net",
++		},
++		{
++			description: "an include that is not flattened is unchanged",
++			input:       "v=spf1 mx include:c.example.net -all",
++			spec:        "a.example.net",
++			want:        "v=spf1 mx include:c.example.net -all",
++		},
++	}
++	for _, test := range tests {
++		t.Run(test.description, func(t *testing.T) {
++			rec, err := Parse(test.input, dnsres)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if got := rec.Flatten(test.spec).TXT(); got != test.want {
++				t.Errorf("got %s want %s", got, test.want)
++			}
++		})
++	}
++}
 +
-+	got, err := c.ListZones()
++func TestSplitKeepsDomain(t *testing.T) {
++	rec, err := Parse("v=spf1 a ip4:192.0.2.1 ip4:192.0.2.2 ip4:192.0.2.3 mx ~all", nil)
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	if len(got) != len(zones) {
-+		t.Errorf("ListZones() returned %d zones, want %d", len(got), len(zones))
++	want := map[string][]string{
++		"@":                 {"v=spf1 a ip4:192.0.2.1 include:_spf1.example.com ~all"},
++		"_spf1.example.com": {"v=spf1 ip4:192.0.2.2 ip4:192.0.2.3 mx:example.com ~all"},
 +	}
-+
-+	if err := c.EnsureZoneExists(&models.DomainConfig{Name: zones[len(zones)-1].Name}); err != nil {
-+		t.Fatal(err)
++	if got := rec.TXTSplit("example.com", "_spf%d.example.com", 0, 56); !reflect.DeepEqual(got, want) {
++		t.Errorf("got %v want %v", got, want)
 +	}
 +}
 ```
 
+---
+
+### Incident Patch 3: `9ae196c7` (2026-12-29)
+**Commit Message**: fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (#5290)
+
+### Problem
+
+With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4
+(`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs
+say), but not for an IPv6 mask that is not on a nibble boundary. The
+last nibble of the name keeps the host bits, so two addresses in the
+same block give different zone names:
+
+```javascript
+REVCOMPAT("rfc4183");
+REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa
+REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name)
+REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa
+```
+
+So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than
+`D(REV("2001:db8::/62"), ...)`.
+
+### Root cause
+
+`rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p =
+p.Masked()`), and its doc comment says host bits are changed to 0s, but
+that step comes after the IPv6 branch has already returned.
+`reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the
+partly covered nibble still has the host bits in it.
+
+### Fix
+
+Move `p = p.Masked(
+
+**File**: `pkg/rfc4183/reverse.go` (modified, +3/-3)
+```diff
+@@ -34,14 +34,14 @@ func ReverseDomainName(cidr string) (string, error) {
+ 		return "", fmt.Errorf("mask fewer than 8 bits is unreasonable: %s", cidr)
+ 	}
+ 
++	// Zero out any host bits.
++	p = p.Masked()
++
+ 	// Handle IPv6 separately:
+ 	if p.Addr().Is6() {
+ 		return reverseIPv6(p.Addr().AsSlice(), p.Bits())
+ 	}
+ 
+-	// Zero out any host bits.
+-	p = p.Masked()
+-
+ 	// IPv4: Implement the RFC4183 process:
+ 
+ 	// 4.p Step 1
+```
+
+**File**: `pkg/rfc4183/reverse_test.go` (modified, +5/-0)
+```diff
+@@ -23,6 +23,11 @@ func TestReverse(t *testing.T) {
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/68", "8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/124", "7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5678/128", "8.7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
++		// IPv6 masks that are not on a nibble boundary:
++		{"2001:db8::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},
++		{"2001:db8:0:3::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                               // host bits
++		{"2001:db8::ffff:0:0:0/65", "8.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                       // host bits
++		{"2001:db8::7/126", "4.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"}, // host bits
+ 
+ 		// 8-bit boundaries
+ 		{"174.0.0.0/8", "174.in-addr.arpa"},
+```
+
 #### Recent Merged Pull Requests:
+- **PR #5291** (closed): test pr 5269 (TO NOT MERGE) (@TomOnTime)
+- **PR #5290** (2026-12-29): fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (@akhandagrwl-29)
+- **PR #5289** (2026-12-29): feat(p/ROUTE53): support geolocation routing records (R53_GEO) (@Shinzu)
+- **PR #5287** (2026-12-29): ci: "short" tests should run TestDNSProviders for 3.5 minutes (@TomOnTime)
+- **PR #5284** (2026-12-29): fix(p/BIND): list classless reverse zones in subdirectories (@DaniilPak)
 - **PR #5282** (2026-12-26): fix(p/GCORE): list all zones, not only the first 100 (@Neaj-Morshad-101)
-- **PR #5275** (2026-12-24): fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records (@pacocartones)
-- **PR #5272** (2026-12-24): fix(p/AZURE_DNS): report record listing errors in both Azure providers (@Neaj-Morshad-101)
-- **PR #5271** (2026-12-24): fix(p/AZURE_PRIVATE_DNS): remove unused maps written by concurrent fetches (@Neaj-Morshad-101)
-- **PR #5268** (2026-12-23): fix(LOC_BUILDER_STR): carry seconds that round up to 60 (@Bungic)
-- **PR #5267** (2026-12-23): fix(p/DOMAINNAMESHOP): keep TTLs above 65535 (@pacocartones)
 
 ---
 
@@ -821,30 +1045,28 @@ INFO#1: Zone "zone120.example" does not yet exist at provider "gcore". It will b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. p/GCORE): list all zones, not only the first 100
+## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7
 
 **RULE**:
-When implementing operations in `providers/gcore/gcoreProvider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4239503d`: p/GCORE): list all zones, not only the first 100. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b3ee5c2`: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `providers/gcore/gcoreProvider.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	zones, err := c.provider.AllZones(c.ctx, nil)
-	zones, err := c.provider.AllZones(c.ctx, nil)
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	zones, err := c.provider.Zones(c.ctx)
-	zones, err := c.provider.Zones(c.ctx)
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4239503d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b3ee5c2` are properly handled with clean fallback behavior.

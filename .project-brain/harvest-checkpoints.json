@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T04:42:28.887Z",
+  "last_updated": "2026-12-30T04:55:30.296Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "21ea74b4ffaac5da24ea78d9696d095ac7de3c2f31d5f540df63dee80547db89",
-      "verified_at": "2026-12-30T03:46:05.802Z",
+      "content_hash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
+      "verified_at": "2026-12-30T04:55:30.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:46:05.802Z"
+      "last_updated": "2026-12-30T04:55:30.295Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
-      "verified_at": "2026-12-28T19:03:05.795Z",
+      "content_hash": "2d2a45716089e786c01ebaf4c9dd64580a6735054ea53260dba329ade046149c",
+      "verified_at": "2026-12-30T04:55:30.182Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T19:03:05.795Z"
+      "last_updated": "2026-12-30T04:55:30.182Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "5a51070d6869154232b2fd85887cbd27beab99c5b23a9b20f4eab182db3f3c28",
-      "verified_at": "2026-12-27T10:07:36.317Z",
+      "content_hash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
+      "verified_at": "2026-12-30T04:55:24.714Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T10:07:36.317Z"
+      "last_updated": "2026-12-30T04:55:24.714Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
-      "content_hash": "ee247768c4f50bbaec5a6864706ca985b061597a89d975aeddf56217b46f571a",
-      "verified_at": "2026-12-22T05:27:34.110Z",
+      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
+      "content_hash": "d1170b87e38e5d357fa1a99f6fad9a8aab9232f46e96fb037bf1933860b039bd",
+      "verified_at": "2026-12-30T04:55:13.941Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:27:34.110Z"
+      "last_updated": "2026-12-30T04:55:13.941Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
@@ -19056,14 +19056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chocoford-excalidrawz",
-      "content_hash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
-      "verified_at": "2026-12-23T04:35:46.533Z",
+      "content_hash": "ebfc85c0ca24378a2392641c96b82ea5e46e9111f3e8c6618795e55cd00cade0",
+      "verified_at": "2026-12-30T04:55:22.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:35:46.533Z"
+      "last_updated": "2026-12-30T04:55:22.445Z"
     },
     "searchsolved/search-solved-public-seo": {
       "repository": "searchsolved/search-solved-public-seo",

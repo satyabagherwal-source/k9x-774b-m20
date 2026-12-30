@@ -4,22 +4,22 @@
 {
   "source_repository": "chocoford/ExcalidrawZ",
   "source_url": "https://github.com/chocoford/ExcalidrawZ",
-  "source_version": "6323a8a3",
+  "source_version": "b8703767",
   "license": "MIT",
-  "timestamp": "2026-12-23T04:35:46.896Z",
+  "timestamp": "2026-12-30T04:55:22.839Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chocoford-excalidrawz",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `6323a8a3`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T04:35:46.896Z`  
+> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `b8703767`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T04:55:22.839Z`  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `6323a8a3`)
+- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `b8703767`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,17 +28,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:35:45.505Z  
+> **Harvest Timestamp**: 2026-12-30T04:55:20.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `chocoford/ExcalidrawZ`
-- **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
+- **Description**: 【Unofficial】Excalidraw app for macOS, iPadOS, iOS, and Windows. Powered by SwiftUI and WinUI 3.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2057 stars
+- **Stars / Engagement**: 2066 stars
 
 ---
 
@@ -593,8 +593,10 @@ extension ExcalidrawCore: WKNavigationDelegate {
         download.delegate = self
     }
     
+    @MainActor
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         logger.debug("didCommit")
+        nativePngExportBridge.pageDidChange()
         self.parent?.loadingState = .loading
         DispatchQueue.main.async {
             self.isNavigating = true
@@ -626,7 +628,9 @@ extension ExcalidrawCore: WKNavigationDelegate {
         self.publishError(error)
     }
 
+    @MainActor
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        nativePngExportBridge.pageDidChange()
         logger.warning("Web content process terminated; reloading Excalidraw")
         parent?.loadingState = .loading
         isNavigating = true
@@ -800,6 +804,12 @@ extension ExcalidrawCore: WKScriptMessageHandler {
         }
 
         let eventName = scriptMessageEventName(message.body)
+        if let event = NativePngExportBridge.Event(rawValue: eventName) {
+            guard message.frameInfo.isMainFrame, message.webView === webView,
+                  let payload = (message.body as? [String: Any])?["data"] as? [String: Any] else { return }
+            nativePngExportBridge.receive(event, payload: payload)
+            return
+        }
         let eventType = ExcalidrawZEventType(rawValue: eventName)
         if eventType == .currentFileSaveStreamChunk {
             guard message.frameInfo.isMainFrame else { return }
@@ -967,15 +977,7 @@ extension ExcalidrawCore: WKScriptMessageHandler {
                         self.updateAICameraSession(message.data)
                         self.aiCameraEventSink?.aiCameraSessionDidSettle(message.data)
                     }
-                case .onAICameraSessionEnded(let message):
-                    DispatchQueue.main.async {
-                        self.updateAICameraSession(message.data)
-                        self.aiCameraEventSink?.aiCameraSessionDidEnd(message.data)
-                    }
-                    
-                // Collab
-                case .didOpenLiveCollaboration(let message):
-                    
+                case .onAICameraSessionEnded(let 
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawCore+UI.swift`
@@ -1090,6 +1092,7 @@ class ExcalidrawCore: NSObject {
     @ObservationIgnored lazy var webActor = ExcalidrawWebActor(coordinator: self)
     @ObservationIgnored lazy var nativeEyeDropper = ExcalidrawNativeEyeDropperCoordinator(core: self)
     @ObservationIgnored @MainActor lazy var nativePaste = ExcalidrawNativePasteCoordinator(core: self)
+    @ObservationIgnored @MainActor lazy var nativePngExportBridge = NativePngExportBridge()
     
     override init() {
         self.publishError = { error in }
@@ -1311,8 +1314,7 @@ class ExcalidrawCore: NSObject {
                         try? await self.toggleToolbarAction(key: " ")
                     }
                 case .escape:
-                    Task { @MainActor in
-                        guard self.parent?.toolState.ex
+    
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawWebActor.swift`
@@ -1531,528 +1533,692 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6323a8a3` (2026-12-20)
-**Commit Message**: Merge pull request #210 from chocoford/dev
+### Incident Patch 1: `b98050e7` (2026-12-23)
+**Commit Message**: fix(windows): harden desktop updates and finish release UX fixes
 
-3.1.1
+Validate cached update packages against the release index, support elevated staging, and keep verification failures visible. Include the prepared WebView, canvas navigation, history, cover, and localization fixes.
 
-**File**: `CHANGELOG.md` (modified, +32/-0)
+**File**: `Windows/src/ExcalidrawZ.App/AiProposalCanvas.cs` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,35 @@
-+## 3.1.1
-+
-+#### Bug fixed
-+
-+- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
-+- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
-+
-+#### Optimizations
-+
-+- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
-+- Added saving feedback when a drawing takes time to save before closing or switching files.
-+- Improved File History preview loading and added a loading indicator while previews are prepared.
-+- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
-+
-+## 3.1.0
-+
-+#### Features
-+
-+- Hide My Files from the sidebar, Recently Visited, and search. Create or import drawings in a Linked Storage folder, and bring My Files back from Settings → General. ([#201](https://github.com/chocoford/ExcalidrawZ/pull/201))
-+
-+#### Optimizations
-+
-+- Simplified BYOK connection setup and added support for local HTTP AI servers in Basic mode. ([#207](https://github.com/chocoford/ExcalidrawZ/issues/207))
-+- Linked Folder backups now stream drawing files to reduce memory use on large drawings. Improved browsing and exporting existing backups. ([#208](https://github.com/chocoford/ExcalidrawZ/issues/208))
-+- Moved MCP into AI Settings. Authorized MCP tools can run whenever MCP is enabled, including when AI Chat is off.
-+
-+#### Bug fixed
-+
-+- Recovered access to linked iCloud Drive folders after their locations change, preserved drawing identities during linked-folder moves, and fixed dragging linked subfolders into other folders.
-+- Fixed BYOK connection fields resetting while editing on iPad. ([#206](https://github.com/chocoford/ExcalidrawZ/pull/206))
-+- Linked Storage can import PNG and SVG files with embedded drawings. Incomplete or corrupt PNG files show an import error.
-+
- ## 3.0.1
- 
- Requires macOS 14+, iOS 17+, or iPadOS 17+.
-```
-
-**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +18/-18)
-```diff
-@@ -1066,7 +1066,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1099,7 +1099,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1120,7 +1120,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1153,7 +1153,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1235,7 +1235,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1268,7 +1268,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1289,7 +1289,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1329,7 +1329,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1522,7 +1522,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1562,7 +1562,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1583,7 +1583,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123;
-+				CURRENT_PROJECT_VERSION = 124;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1623,7 +1623,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.1.0;
-+				MARKETING_VERSION = 3.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1726,7 +1726,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = QuickLookPreviewExtension/QuickLookPreviewExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 123
-```
-
-**File**: `ExcalidrawZ/AppDelegate.swift` (modified, +12/-11)
-```diff
-@@ -31,8 +31,8 @@ final class ApplicationTerminationCanvasFlushCoordinator {
-         self.fileState = fileState
+@@ -22,7 +22,7 @@ internal sealed class AiProposalCanvas : IDisposable
+     private AiProposalCanvas(Panel parent)
+     {
+         this.parent = parent;
+-        host = new(view);
++        host = new(view, userDataFolder: AppProfile.WebViewDataPath);
      }
  
--    func flushPendingCanvasSnapshot() async {
--        await fileState?.flushPendingCanvasSnapshotBeforeTermination()
-+    func flushPendingCanvasSnapshot() async -> Bool {
-+        await fileState?.flushPendingCanvasSnapshotBeforeTermination() ?? true
-     }
+     internal static async Task<AiProposalCanvas> CreateAsync(Panel parent, CancellationToken token)
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/AppProfile.cs` (modified, +2/-0)
+```diff
+@@ -12,4 +12,6 @@ internal static class AppProfile
+ 
+     internal static string DataRoot { get; } = Path.Combine(
+         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Name);
++
++    internal static string WebViewDataPath { get; } = Path.Combine(DataRoot, "WebView2");
  }
- 
-@@ -118,11 +118,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
-         scheduleTerminationSheetIfNeeded(for: sender)
-         terminationTask = Task { @MainActor [weak self, weak sender] in
-             guard let self, let sender else { return }
--            await prepareForApplicationTermination()
-+            let canTerminate = await prepareForApplicationTermination()
-             guard !Task.isCancelled, isHandlingApplicationTermination else {
-                 return
-             }
--            finishTerminationRequest(sender, shouldTerminate: true)
-+            finishTerminationRequest(sender, shouldTerminate: canTerminate)
-         }
-         return .terminateLater
-     }
-@@ -186,27 +186,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
-     }
- 
-     @MainActor
--    private func prepareForApplicationTermination() async {
--        guard !Task.isCancelled else { return }
-+    private func prepareForApplicationTermination() async -> Bool {
-+        guard !Task.isCancelled else { return false }
-         updateTerminationStage(.screenAnnotationSaves)
-         await ScreenAnnotationSaveTaskManager.shared.waitUntilIdle()
--        guard !Task.isCancelled else { return }
-+        guard !Task.isCancelled else { return false }
-         updateTerminationStage(.backgroundDocumentOperations)
-         await OffscreenExcalidrawEditor.waitForPendingOperations()
--        guard !Task.isCancelled else { return }
-+        guard !Task.isCancelled else { return false }
-         updateTerminationStage(.currentDrawing)
--        await ApplicationTerminationCanvasFlushCoordinator.shared.flushPendingCanvasSnapshot()
--        guard !Task.isCancelled else { return }
-+        guard await ApplicationTerminationCanvasFlushCoordinator.shared.flushPendingCanvasSnapshot(),
-+              !Task.isCancelled else { return false }
-         updateTerminationStage(.applicationData)
-         PersistenceController.shared.save()
--        guard !Task.isCancelled else { return }
-+        guard !Task.isCancelled else { return false }
-         updateTerminationStage(.backup)
-         do {
-             try await backupBeforeTermination()
-         } catch is CancellationError {
-         } catch {
-             logger.warning("Backup before app termination failed: \(error)")
-         }
-+        return !Task.isCancelled
-     }
- 
-     @MainActor
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Content+Searchable.swift` (modified, +7/-0)
+**File**: `Windows/src/ExcalidrawZ.App/AuxiliaryCanvasWindow.cs` (modified, +2/-1)
 ```diff
-@@ -241,6 +241,8 @@ struct SerachContent: View {
-                         
-                         localFilesSection()
-                     }
-+                    .disabled(fileState.showsActiveFileSaveProgress)
-+                    .opacity(fileState.showsActiveFileSaveProgress ? 0.55 : 1)
-                     .padding()
-                 }
-                 .watch(value: selectionIndex) { newValue in
-@@ -313,6 +315,7 @@ struct SerachContent: View {
- #endif
-                     }
-                     .onTapGesture(count: tapSelectCount) {
-+                        guard !fileState.isLeavingActiveFile else { return }
-                         dismiss()
-                         if let limit = store.collaborationRoomLimits,
-                            fileState.collaboratingFiles.count >= limit,
-@@ -350,6 +353,7 @@ struct SerachContent: View {
- #endif
-                     }
-                     .onTapGesture(count: tapSelectCount) {
-+                        guard !fileState.isLeavingActiveFile else { return }
-                         fileState.setActiveFile(.file(file))
-                         dismiss()
-                     }
-@@ -381,6 +385,7 @@ struct SerachContent: View {
- #endif
-                     }
-                     .onTapGesture(count: tapSelectCount) {
-+                        guard !fileState.isLeavingActiveFile else { return }
-                         fileState.setActiveFile(.localFile(file))
-                         dismiss()
-                     }
-@@ -473,6 +478,7 @@ struct SerachContent: View {
-     }
-     
-     private func onSelect(_ index: Int) {
-+        guard !fileState.isLeavingActiveFile else { return }
-         if index < searchCollaborationFiles.count {
-             let file = searchCollaborationFiles[index]
-             fileState.setActiveFile(.collaborationFile(file))
-@@ -483,6 +489,7 @@ struct SerachContent: View {
-             dismiss()
-         } else if index < searchCollaborationFiles.count + searchFiles.count + searchLocalFiles.count {
-             Task {
-+                guard !fileState.isLeavingActiveFile else { return }
-                 let file = searchLocalFiles[index - searchCollaborationFiles.count - searchFiles.count]
-                 fileState.setActiveFile(.localFile(file))
-                 dismiss()
+@@ -38,7 +38,8 @@ public sealed partial class AuxiliaryCanvasWindow : Window, IDisposable
+ 
+     public AuxiliaryCanvasWindow(string title, Func<ExcalidrawDocument, Task>? save, IReadOnlyList<string>? orderedTools = null)
+     {
+-        this.save = save; Title = title + AppText.Get("ExcalidrawZ_05ea93a"); host = new(view);
++        this.save = save; Title = title + AppText.Get("ExcalidrawZ_05ea93a");
++        host = new(view, userDataFolder: AppProfile.WebViewDataPath);
+         toolOrder = orderedTools?.ToArray() ?? ["selection", "rectangle", "ellipse", "arrow", "freedraw", "text", "eraser", "hand"];
+         root.Background = (Brush)Application.Current.Resources["ApplicationPageBackgroundThemeBrush"];
+         toolbar = new() { ColumnDefinitions = { new() { Width = new GridLength(1, GridUnitType.Star) }, new() { Width = GridLength.Auto } }, Padding = new Thickness(8), ColumnSpacing = 8 };
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeItemView.swift` (modified, +9/-1)
+**File**: `Windows/src/ExcalidrawZ.App/CanvasViewerWindow.cs` (modified, +1/-1)
 ```diff
-@@ -353,6 +353,14 @@ private struct FileHomeItemOpenModifier: ViewModifier {
-     var onRecover: () -> Void
+@@ -36,7 +36,7 @@ public CanvasViewerWindow(string sessionId)
+         message.Children.Add(progress); message.Children.Add(status); message.Children.Add(retry);
+         placeholder = new() { Background = root.Background, Child = message, Padding = new Thickness(32) };
+         root.Children.Add(view); root.Children.Add(placeholder); Content = root;
+-        host = new(view);
++        host = new(view, userDataFolder: AppProfile.WebViewDataPath);
+         host.MessageReceived += (_, message) =>
+         {
+             if (message.EventName == BridgeEvents.CanvasReady) { ready = true; coreReady.TrySetResult(); }
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/DesktopUpdateService.cs` (modified, +193/-26)
+```diff
+@@ -1,44 +1,81 @@
+ using System.ComponentModel;
+ using System.Diagnostics;
++using System.Globalization;
+ using Velopack;
++using Velopack.Exceptions;
+ using Velopack.Locators;
++using Velopack.Logging;
+ using Velopack.Sources;
  
-     func body(content: Content) -> some View {
-+        let isOpenDisabled = fileState.showsActiveFileSaveProgress
-+        openableContent(content)
-+            .disabled(isOpenDisabled)
-+            .opacity(isOpenDisabled && fileState.currentActiveFile != file ? 0.55 : 1)
+ namespace ExcalidrawZ.App;
+ 
+-internal enum DesktopUpdateState { Idle, Checking, Downloading, Current, Ready, Failed }
++internal enum DesktopUpdateState { Idle, Checking, Downloading, Current, Ready, Preparing, Failed, VerificationFailed }
+ 
+-internal sealed class DesktopUpdateService
++internal sealed class DesktopUpdateService : IDisposable
+ {
+-    private const string ReleasesRepository = "https://github.com/chocoford/ExcalidrawZ";
+     private readonly UpdateManager manager;
+-    private VelopackAsset? downloaded;
++    private readonly IUpdateSource source;
++    private readonly IVelopackLocator installation;
++    private readonly bool requiresElevatedStaging;
++    private IVelopackLogger Log => installation.Log;
++    private VelopackAsset? release;
++    private Task? pendingUpdate;
++    private FileStream? prefetchedPackage;
++    private bool restartRequested;
++    private int downloadGeneration;
+ 
+-    internal DesktopUpdateService(UpdateManager manager)
++    internal DesktopUpdateService(UpdateManager manager, IUpdateSource source, IVelopackLocator installation,
++        bool requiresElevatedStaging = false)
+     {
+         this.manager = manager;
+-        downloaded = manager.UpdatePendingRestart;
+-        State = downloaded is null ? DesktopUpdateState.Idle : DesktopUpdateState.Ready;
++        this.source = source;
++        this.installation = installation;
++        this.requiresElevatedStaging = requiresElevatedStaging;
+     }
+ 
+     public static DesktopUpdateService? ForCurrentInstallation()
+     {
+         if (NativeDocumentRegistration.HasPackageIdentity()) return null;
+         var installation = VelopackLocator.Current;
+         if (installation.CurrentlyInstalledVersion is null) return null;
+-        bool preview = installation.Channel?.EndsWith("-preview", StringComparison.Ordinal) == true;
+-        var manager = new UpdateManager(new GithubSource(ReleasesRepository, accessToken: null, prerelease: preview));
+-        return new DesktopUpdateService(manager);
++        var source = new DesktopUpdateSource();
++        return new DesktopUpdateService(new UpdateManager(source, locator: installation), source, installation,
++            MachineDesktopUpdate.NeedsElevatedStaging(installation));
+     }
+ 
+     public DesktopUpdateState State { get; private set; }
+-    public string? ReadyVersion => downloaded?.Version.ToString();
+-    public bool IsBusy => State is DesktopUpdateState.Checking or DesktopUpdateState.Downloading;
++    public string? AvailableVersion => release?.Version.ToString();
++    public int DownloadPercent { get; private set; }
++    public bool CanRequestUpdate => !restartRequested && release is not null;
++    public bool ShowsDownloadProgress => restartRequested && State == DesktopUpdateState.Downloading;
++    public bool IsBusy => restartRequested || State is DesktopUpdateState.Checking or DesktopUpdateState.Downloading or DesktopUpdateState.Preparing;
+     public event EventHandler? Changed;
+ 
+-    public async Task CheckAndDownloadAsync(CancellationToken token)
++    public string AvailabilityText => AvailableVersion is { } version
++        ? $"{AppText.Get("DesktopUpdateAvailable")} · {AppText.Get("Version_dd16790")} {version}"
++        : AppText.Get("DesktopUpdateAvailable");
++
++    public string StatusText => State switch
++    {
++        DesktopUpdateState.Checking => AppText.Get("DesktopUpdateChecking"),
++        DesktopUpdateState.Downloading when ShowsDownloadProgress =>
++            $"{AppText.Get("DesktopUpdateDownloading")} {(DownloadPercent / 100d).ToString("P0", CultureInfo.CurrentCulture)}",
++        DesktopUpdateState.Current => AppText.Get("DesktopUpdateCurrent"),
++        DesktopUpdateState.Downloading or DesktopUpdateState.Ready => AvailabilityText,
++        DesktopUpdateState.Preparing => AppText.Get("DesktopUpdateChecking"),
++        DesktopUpdateState.Failed => AppText.Get("DesktopUpdateFailed"),
++        DesktopUpdateState.VerificationFailed => AppText.Get("DesktopUpdateVerificationFailed"),
++        _ => "",
++    };
++
++    public Task CheckAndDownloadAsync(CancellationToken token)
++    {
++        if (IsBusy || State == DesktopUpdateState.Ready || token.IsCancellationRequested) return Task.CompletedTask;
++        return pendingUpdate = CheckAndDownloadCoreAsync(token);
 +    }
 +
-+    @ViewBuilder
-+    private func openableContent(_ content: Content) -> some View {
- #if os(macOS)
-         content.simultaneousGesture(TapGesture(count: 2).onEnded {
-             openOrRecoverFile()
-@@ -368,6 +376,7 @@ private struct FileHomeItemOpenModifier: ViewModifier {
-     }
- 
-     private func openOrRecoverFile() {
-+        guard isEnabled, !fileState.isLeavingActiveFile else { return }
-         if FileStatusService.shared.statusBox(for: file).status.contentAvailability == .missing {
-             if case .collaborationFile = file {
-                 openFile()
-@@ -380,7 +389,6 @@ private struct FileHomeItemOpenModifier: ViewModifier {
-     }
- 
-     private func openFile() {
--        guard isEnabled else { return }
-         fileState.setActiveFile(file)
-     }
- }
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/ContentViewModern.swift` (modified, +4/-61)
-```diff
-@@ -60,23 +60,10 @@ struct ContentViewModern: View {
-     private func navigationView() -> some View {
-         // Known issue: Cause `Unable to simultaneously satisfy constraints.` in iOS
-         NavigationSplitView(columnVisibility: $columnVisibility) {
--            if #available(macOS 14.0, iOS 17.0, *) {
--#if os(macOS)
--                SidebarView()
--                     .toolbar(content: sidebarToolbar)
--#elseif os(iOS)
--                if horizontalSizeClass == .compact {
--                    SidebarView()
--                        .toolbar(content: sidebarToolbar)
--                } else {
--                    SidebarView()
--                        .toolbar(content: sidebarToolbar)
--                }
-+            SidebarView()
-+#if os(iOS)
-+                .toolbar(content: sidebarToolbar)
- #endif
--            } else {
--                SidebarView()
--                    .toolbar(content: sidebarToolbar)
--            }
-         } detail: {
-              ContentViewDetail(isSettingsPresented: $isSettingsPresented)
-         }
-@@ -96,57 +83,13 @@ struct ContentViewModern: View {
-                 return true
-         }
-     }
--#endif
--
-     @ToolbarContentBuilder
-     private func sidebarToolbar() -> some ToolbarContent {
-         ToolbarItemGroup(placement: .primaryAction) {
--#if os(iOS)
-             if showsSidebarNewFileButton {
-                 NewFileButton(usesFileHomeOpenTransition: fileState.currentActiveGroup != nil)
++    private async Task CheckAndDownloadCoreAsync(CancellationToken token)
+     {
+-        if (IsBusy || State == DesktopUpdateState.Ready || token.IsCancellationRequested) return;
+         try
+         {
+             SetState(DesktopUpdateState.Checking);
+@@ -49,22 +86,74 @@ public async Task CheckAndDownloadAsync(CancellationToken token)
+                 return;
              }
--#else
--            NewFileButton(usesFileHomeOpenTransition: fileState.currentActiveGroup != nil)
--#endif
--        }
--        
--#if os(macOS)
--        // in macOS 14.*, the horizontalSizeClass is not `.regular`
--        // if horizontalSizeClass == .regular {
--//            ToolbarItemGroup(placement: .destructiveAction) {
--////                SidebarToggle(columnVisibility: $columnVisibility)
--//                if #available(macOS 26.0, iOS 26.0, *) {} else {
--//                    Color.clear.frame(width: 4, height: 4)
--//                }
--////                NewFileButton()
--//            }
--        // }
--#endif
--//        ToolbarItemGroup(placement: .confirmationAction) {
--//            Color.blue.frame(width: 4, height: 4)
--//        }
--//        ToolbarItemGroup(placement: .status) {
--//            Color.yellow.frame(width: 4, height: 4)
--//        }
--//        ToolbarItemGroup(placement: .principal) {
--//            Color.green.frame(width: 4, height: 4)
--//        }
--//
--//        ToolbarItemGroup(placement: .cancellationAction) {
--//            // Color.red.frame(width: 4, height: 4)
--//            if #available(macOS 15.0, *) {
--//                Color.clear.frame(height: 1)
--//            }
--//        }
--
--#if os(macOS)
--        /// It is neccessary for macOS to `space-between` the new button and sidebar toggle.
--        /// In the latest macOS 26.0, this is not needed anymore. Otherwise, there will be a blank background.
--        ToolbarItemGroup(placement: .secondaryAction) {
--            if #available(macOS 26.0, iOS 26.0, *) { } else {
--                Color.clear
--            }
-         }
--#endif
-     }
-+#endif
- }
+ 
++            release = update.TargetFullRelease;
+             SetState(DesktopUpd
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactExcalidrawHomeView.swift` (modified, +5/-1)
+**File**: `Windows/src/ExcalidrawZ.App/DesktopUpdateSource.cs` (added, +62/-0)
 ```diff
-@@ -124,7 +124,11 @@ struct CompactExcalidrawHomeView: View {
-             .allowsHitTesting(fileHomeItemTransitionState.canShowItemContainerView)
-             .modifier(CompactExcalidrawHomeTabBarAccessoryViewModifier())
-         }
--
-+        .overlay(alignment: .top) {
-+            ActiveFileTransitionSavingIndicator(
-+                isPresented: fileState.showsActiveFileSaveProgress
-+            )
+@@ -0,0 +1,62 @@
++using System.Security.Cryptography;
++using Velopack;
++using Velopack.Logging;
++using Velopack.Sources;
++
++namespace ExcalidrawZ.App;
++
++internal sealed class DesktopUpdateSource(Func<VelopackAsset, string, CancellationToken, Task>? receivePackage = null)
++    : SimpleWebSource("https://excalidrawz.chocoford.com/downloads/windows/")
++{
++    internal const string PackageId = "Chocoford.ExcalidrawZ.Windows";
++    private const string GitHubReleasePrefix = "/chocoford/ExcalidrawZ/releases/download/";
++
++    internal static string LocalPackagePath(string? packagesDirectory, VelopackAsset asset) =>
++        Path.Combine(packagesDirectory ?? throw new IOException("The update packages directory is unavailable."),
++            Path.GetFileName(asset.FileName));
++
++    public override Task DownloadReleaseEntry(IVelopackLogger logger, VelopackAsset asset, string localFile,
++        Action<int> progress, CancellationToken cancelToken)
++        => receivePackage is null ? base.DownloadReleaseEntry(logger, asset, localFile, progress, cancelToken)
++            : receivePackage(asset, localFile, cancelToken);
++
++    internal static async Task<bool> MatchesPackageAsync(Stream file, VelopackAsset asset, CancellationToken token) =>
++        file.Length == asset.Size &&
++        string.Equals(Convert.ToHexString(await SHA256.HashDataAsync(file, token).ConfigureAwait(false)),
++            asset.SHA256, StringComparison.OrdinalIgnoreCase);
++
++    internal static async Task<bool> MatchesPackageAsync(string path, VelopackAsset asset, CancellationToken token)
++    {
++        try
++        {
++            if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0) return false;
++            await using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
++                81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
++            return await MatchesPackageAsync(file, asset, token).ConfigureAwait(false);
 +        }
-     }
- 
-     private func handleRouteRequest(_ route: EditorRoute?) {
++        catch (FileNotFoundException) { return false; }
++        catch (DirectoryNotFoundException) { return false; }
++    }
++
++    public override async Task<VelopackAssetFeed> GetReleaseFeed(IVelopackLogger logger, string? appId, string channel,
++        Guid? stagingId = null, VelopackAsset? latestLocalRelease = null)
++    {
++        VelopackAssetFeed feed = await base.GetReleaseFeed(logger, appId, channel, stagingId, latestLocalRelease).ConfigureAwait(false);
++        foreach (VelopackAsset asset in feed.Assets)
++        {
++            if (!string.Equals(asset.PackageId, PackageId, StringComparison.Ordinal) ||
++                !Uri.TryCreate(asset.FileName, UriKind.Absolute, out Uri? url) || url.Scheme != Uri.UriSchemeHttps ||
++                !url.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) || !url.IsDefaultPort || url.UserInfo.Length != 0 ||
++                url.Query.Length != 0 || url.Fragment.Length != 0 ||
++                url.AbsolutePath != $"{GitHubReleasePrefix}v{asset.Version}/ExcalidrawZ-{asset.Version}-{channel}-{asset.Type.ToString().ToLowerInvariant()}.nupkg" ||
++                asset.Type is not (VelopackAssetType.Full or VelopackAssetType.Delta) ||
++                asset.SHA256 is not { Length: 64 } hash || !hash.All(Uri.IsHexDigit) || asset.Size <= 0)
++            {
++                throw new InvalidDataException("The Windows update index contains an invalid package entry.");
++            }
++            // Velopack's full-download verifier compares SHA-256 with an ordinal comparison.
++            asset.SHA256 = hash.ToUpperInvariant();
++        }
++        return feed;
++    }
++}
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/ExcalidrawHomeView.swift` (modified, +5/-34)
+**File**: `Windows/src/ExcalidrawZ.App/Diagnostics/ExternalFileOpenCheck.FileCover.cs` (added, +65/-0)
 ```diff
-@@ -79,8 +79,8 @@ struct ExcalidrawHomeView: View {
-                 }
-             }
-             .overlay(alignment: .top) {
--                ActiveFileCloseSavingIndicator(
--                    isSaving: fileState.isFinalizingActiveFileClose
-+                ActiveFileTransitionSavingIndicator(
-+                    isPresented: fileState.showsActiveFileSaveProgress
-                 )
-             }
-             .watch(value: fileState.currentActiveFile) { newValue in
-@@ -606,11 +606,8 @@ struct ExcalidrawHomeView: View {
-     
- }
- 
--private struct ActiveFileCloseSavingIndicator: View {
--    let isSaving: Bool
--
--    @State private var isPresented = false
--    @State private var showTask: Task<Void, Never>?
-+struct ActiveFileTransitionSavingIndicator: View {
-+    let isPresented: Bool
- 
-     var body: some View {
-         ZStack {
-@@ -637,32 +634,6 @@ private struct ActiveFileCloseSavingIndicator: View {
-             }
-         }
-         .allowsHitTesting(false)
--        .watch(value: isSaving, initial: true) { saving in
--            handleSavingChanged(saving)
--        }
--        .onDisappear {
--            showTask?.cancel()
--            showTask = nil
--        }
--    }
--
--    private func handleSavingChanged(_ saving: Bool) {
--        guard saving else {
--            showTask?.cancel()
--            showTask = nil
--            withAnimation(.easeOut(duration: 0.15)) {
--                isPresented = false
--            }
--            return
--        }
--
--        showTask?.cancel()
--        showTask = Task { @MainActor in
--            try? await Task.sleep(nanoseconds: 450_000_000)
--            guard !Task.isCancelled, isSaving else { return }
--            withAnimation(.easeOut(duration: 0.2)) {
--                isPresented = true
--            }
--        }
-+        .animation(.easeOut(duration: isPresented ? 0.2 : 0.15), value: isPresented)
-     }
- }
+@@ -0,0 +1,65 @@
++#if DEBUG
++using ExcalidrawZ.App.ViewModels;
++using ExcalidrawZ.App.Views;
++using ExcalidrawZ.Canvas.Hosting;
++using ExcalidrawZ.Storage.Documents;
++using Microsoft.UI.Xaml.Controls;
++using Microsoft.UI.Xaml.Media.Imaging;
++
++namespace ExcalidrawZ.App.Diagnostics;
++
++internal static partial class ExternalFileOpenCheck
++{
++    private static async Task CheckSlowFileCoverAsync(WebViewCanvasHost host, WebView2 view, Grid content, string path, string fileId)
++    {
++        SidebarDocumentItem document = SidebarDocumentItem.FromPath(path);
++        BitmapImage retained = new();
++        document.TrySetCover(retained, "light", document.CoverRevision);
++        long revision = document.InvalidateCover();
++        FileHomeItemView card = new() { Document = document, Opacity = 0 };
++        content.Children.Add(card);
++        await view.CoreWebView2.ExecuteScriptAsync("""
++            (() => {
++              const helper = window.excalidrawZHelper;
++              const exportViewport = helper.exportViewportToBlob;
++              helper.exportViewportToBlob = async (...args) => {
++                await new Promise(resolve => setTimeout(resolve, 650));
++                return exportViewport.apply(helper, args);
++              };
++            })()
++            """);
++
++        Task<MainWindow.FileCoverImage?> request = MainWindow.RequestCurrentFileViewportAsync(host.Client, fileId, "light", CancellationToken.None);
++        await Task.Delay(250);
++        if (request.IsCompleted || view.Opacity == 0) throw new InvalidOperationException("The editor did not wait for the delayed cover.");
++
++        MainWindow.FileCoverImage? current = await request.WaitAsync(TimeSpan.FromSeconds(10));
++        if (current is null || current.Image.PixelWidth <= 0 || current.Image.PixelHeight <= 0 ||
++            !document.TrySetCover(current.Image, "light", revision, supersedePendingRenders: true))
++            throw new InvalidOperationException("The cover was unavailable when leaving the editor.");
++        view.Opacity = 0;
++        card.Opacity = 1;
++        Image displayed = ((Grid)card.TransitionSource).Children.OfType<Image>().Single();
++        if (!ReferenceEquals(displayed.Source, current.Image))
++            throw new InvalidOperationException("The FileItem did not display the replacement cover.");
++
++        string directory = Path.Combine(Path.GetDirectoryName(path)!, "covers");
++        string version = (await DocumentFileAccess.ReadAsync(path)).Version;
++        await new FileCoverDiskCache(directory).StoreAsync(fileId, path, "light", version, current.Png);
++        byte[]? png = await new FileCoverDiskCache(directory).LoadAsync(fileId, "light", version);
++        if (png is null || await MainWindow.TryDecodeCachedFileCoverAsync(png) is not { } restored ||
++            restored.PixelWidth != current.Image.PixelWidth || restored.PixelHeight != current.Image.PixelHeight)
++            throw new InvalidOperationException("A new cache instance could not restore the viewport cover.");
++
++        long publishedRevision = document.CoverRevision;
++        DateTime savedAt = File.GetLastWriteTimeUtc(path);
++        document.RefreshAfterSave(invalidateCover: false);
++        document.RefreshFromFolderScan(savedAt);
++        if (document.CoverRevision != publishedRevision || document.CoverTheme != "light")
++            throw new InvalidOperationException("A linked folder refresh invalidated the cover for an already recorded save.");
++        document.RefreshFromFolderScan(savedAt.AddSeconds(1));
++        if (document.CoverRevision == publishedRevision || document.CoverTheme is not null)
++            throw new InvalidOperationException("A linked folder refresh did not invalidate a genuinely changed drawing.");
++    }
++}
++#endif
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/Diagnostics/ExternalFileOpenCheck.History.cs` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++#if DEBUG
++using ExcalidrawZ.Canvas.Bridge;
++using ExcalidrawZ.Canvas.Hosting;
++using ExcalidrawZ.Domain.Documents;
++using Windows.Graphics.Imaging;
++using Windows.Storage.Streams;
++
++namespace ExcalidrawZ.App.Diagnostics;
++
++internal static partial class ExternalFileOpenCheck
++{
++    private static async Task CheckHistoryThumbnailAsync(WebViewCanvasHost host, ExcalidrawDocument drawing)
++    {
++        var document = new
++        {
++            elements = drawing.Root.GetProperty("elements"),
++            files = drawing.Root.GetProperty("files"),
++            appState = new { width = 1024, height = 640, scrollX = 60, scrollY = 30, zoom = new { value = 1.5 } },
++        };
++        var preview = await host.Client.RequestAsync(BridgeMessage.Create(BridgeEvents.RequestPreview,
++            new { document, theme = "light", fitToElements = false, maxViewportEdge = 256 }),
++            BridgeEvents.DocumentPreview, TimeSpan.FromSeconds(20));
++
++        using InMemoryRandomAccessStream stream = new();
++        using (DataWriter writer = new(stream.GetOutputStreamAt(0)))
++        {
++            writer.WriteBytes(Convert.FromBase64String(preview.GetProperty("blobData").GetString()!));
++            await writer.StoreAsync();
++            writer.DetachStream();
++        }
++        stream.Seek(0);
++        BitmapDecoder decoder = await BitmapDecoder.CreateAsync(stream);
++        byte[] pixels = (await decoder.GetPixelDataAsync()).DetachPixelData();
++        if (decoder.PixelWidth != 256 || decoder.PixelHeight != 160 ||
++            !Enumerable.Range(1, pixels.Length / 4 - 1).Any(index => !pixels.AsSpan(index * 4, 4).SequenceEqual(pixels.AsSpan(0, 4))))
++            throw new InvalidOperationException("The canvas did not render the drawing at history thumbnail size.");
++    }
++}
++#endif
 ```
 
 ---
 
-### Incident Patch 2: `000b9209` (2026-12-19)
-**Commit Message**: Update CHANGELOG.md
+### Incident Patch 2: `4da1f200` (2026-12-25)
+**Commit Message**: fix(windows): verify installers before publishing update indexes
 
-**File**: `CHANGELOG.md` (modified, +14/-2)
+**File**: `Windows/README.md` (modified, +4/-1)
 ```diff
-@@ -1,6 +1,18 @@
--## 3.1.0
-+## 3.1.1
+@@ -392,7 +392,10 @@ Windows release launcher. Enter the version, for example `1.0.1`. The launcher
+ uses tag `v1.0.1`, displays the most recently generated GitHub output for that
+ version under `Windows/.build/releases`, and displays the fixed
+ `WebPage/public` directory. The script downloads and verifies every package's
+-size and SHA-256 before writing the indexes under `public/downloads/windows`.
++size and SHA-256 and checks that the stable installers are downloadable before
++writing the indexes under `public/downloads/windows`. The website build uses
++those stable indexes to redirect `/downloads/windows/x64` and
++`/downloads/windows/arm64` to the current GitHub installers.
+ It commits only those indexes in the local `WebPage` repository. Push the
+ website's `main` branch to start the configured deployment.
+ If an asset is replaced under the same tag and filename, the live index still
+```
+
+**File**: `Windows/scripts/Publish-UpdateIndex.ps1` (modified, +6/-0)
+```diff
+@@ -81,6 +81,12 @@ try {
+         $full = @($feed.Assets | Where-Object Type -eq 'Full')
+         if ($full.Count -ne 1) { throw "$($index.Name) must contain one full package." }
  
--Requires macOS 14+, iOS 17+, or iPadOS 17+.
-+#### Bug fixed
++        if ($channel -in 'win-x64', 'win-arm64') {
++            $installer = "ExcalidrawZ-$channel-Setup.exe"
++            Write-Host "Verifying GitHub download: $installer"
++            Invoke-WebRequest -Uri "$downloadBase/$installer" -Method Head -TimeoutSec 30 | Out-Null
++        }
 +
-+- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
-+- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
-+
-+#### Optimizations
-+
-+- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
-+- Added saving feedback when a drawing takes time to save before closing or switching files.
-+- Improved File History preview loading and added a loading indicator while previews are prepared.
-+- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
-+
-+## 3.1.0
+         foreach ($asset in $feed.Assets) {
+             $name = [string]$asset.FileName
+             $expected = "ExcalidrawZ-$($asset.Version)-$channel-$($asset.Type.ToString().ToLowerInvariant()).nupkg"
+```
+
+---
+
+### Incident Patch 3: `bec8bcb1` (2026-12-25)
+**Commit Message**: fix(windows): align AI file visibility and MCP checkpoint handling
+
+**File**: `Windows/src/ExcalidrawZ.App/MainWindow.AiTools.cs` (modified, +9/-37)
+```diff
+@@ -29,7 +29,7 @@ private string AutomationDrawingKey(string path) =>
+             : Path.GetFullPath(path);
  
- #### Features
+     private bool IsAutomationFileAllowed(string path) =>
+-        !preferencesService.Preferences.AutomationExcludedDrawings.Contains(AutomationDrawingKey(path));
++        IsDrawingVisible(path) && !preferencesService.Preferences.AutomationExcludedDrawings.Contains(AutomationDrawingKey(path));
  
+     private void TransferAutomationFileAccess(string previousKey, string destination)
+     {
+@@ -152,7 +152,13 @@ private async Task<JsonObject> ExecuteAiToolAsync(string name, JsonObject argume
+             if (!files) throw new UnauthorizedAccessException(AppText.Get("EnableFileAccessFirst_a239ed4"));
+             JsonArray entries = [];
+             IEnumerable<string> linkedRoots = linkedFolderNavigationItems.Values.Select(item => item.DataContext).OfType<SidebarLinkedFolderItem>().Select(folder => folder.Path).Distinct(StringComparer.OrdinalIgnoreCase);
+-            IEnumerable<string> roots = name == "list_groups" ? [libraryRootPath] : name == "list_all_files" ? linkedRoots.Prepend(libraryRootPath) : linkedRoots;
++            IEnumerable<string> roots = name switch
++            {
++                "list_groups" when ShowsMyFiles => [libraryRootPath],
++                "list_groups" => [],
++                "list_all_files" when ShowsMyFiles => linkedRoots.Prepend(libraryRootPath),
++                _ => linkedRoots,
++            };
+             if (arguments["folder_id"]?.GetValue<string>() is { } folderId)
+             {
+                 string folder = aiFileIds.GetValueOrDefault(folderId) ?? throw new ArgumentException("Unknown folder identifier.");
+@@ -397,32 +403,7 @@ void CheckTarget()
+                     ? currentDocumentDiskVersion ?? throw new IOException(AppText.Get("TheCurrentDrawingHasNo_69d2e60"))
+                     : confirmedVersion;
+                 CheckTarget();
+-                FileHistoryRestorer restorer = new(fileHistoryStore, documentStore);
+-                try { await restorer.RestoreAsync(path, restored, expectedVersion, active ? ReloadAsync : null, token); }
+-                catch (FileHistoryRestoreException exception)
+-                {
+-                    if (!isDisposed && active && IsActive())
+-                    {
+-                        if (!exception.OriginalRestored)
+-                        {
+-                            ResetCurrentDocumentState();
+-                            ShowPage(MainPage.FileHome);
+-                        }
+-                        else
+-                        {
+-                            ResetFileHistorySession();
+-                            RefreshCanvasDrawingSettingsFromDocument();
+-                            RefreshDocumentAfterSave(path);
+-                        }
+-                    }
+-                    throw;
+-                }
+-                if (active)
+-                {
+-                    ResetFileHistorySession();
+-                    RefreshCanvasDrawingSettingsFromDocument();
+-                }
+-                RefreshDocumentAfterSave(path);
++                await ApplyFileCheckpointAsync(path, restored, expectedVersion, active ? activeCanvasSession : null, token);
+ 
+                 try
+                 {
+@@ -441,14 +422,5 @@ void CheckTarget()
+             finally { documentSaveGate.Release(); }
+         }
+         finally { documentTransitionGate.Release(); }
+-
+-        async Task ReloadAsync(ExcalidrawDocument document, string version)
+-        {
+-            if (!IsActive()) return;
+-            await LoadDocumentIntoCanvasAsync(path, document);
+-            if (!IsActive()) return;
+-            activeCanvasSession.SetDocumentBaseline(document, version);
+-            ViewModel.IsDirty = false;
+-        }
+     }
+ }
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/MainWindow.Mcp.Files.cs` (modified, +4/-2)
+```diff
+@@ -8,15 +8,15 @@ public sealed partial class MainWindow
+ {
+     private string ResolveMcpFileId(string id)
+     {
+-        if (Guid.TryParse(id, out Guid key) && libraryCatalog.IsInitialized &&
++        if (ShowsMyFiles && Guid.TryParse(id, out Guid key) && libraryCatalog.IsInitialized &&
+             libraryCatalog.Find(key) is { Kind: LibraryItemKind.File, State: LibraryItemState.Active } item)
+             return ContainedStoragePath.Resolve(libraryRootPath, Path.GetRelativePath(libraryRootPath, item.Path));
+         throw new ArgumentException("Choose an active drawing from list_files.");
+     }
+ 
+     private string ResolveMcpGroup(string id)
+     {
+-        if (Guid.TryParse(id, out Guid key) && libraryCatalog.IsInitialized &&
++        if (ShowsMyFiles && Guid.TryParse(id, out Guid key) && libraryCatalog.IsInitialized &&
+             libraryCatalog.Find(key) is { Kind: LibraryItemKind.Group, State: LibraryItemState.Active, Role: not "root" } item)
+             return ContainedStoragePath.Resolve(libraryRootPath, Path.GetRelativePath(libraryRootPath, item.Path));
+         throw new ArgumentException("Choose a group from list_groups.");
+@@ -79,6 +79,7 @@ private JsonObject McpFileInfo(string? path)
+ 
+     private JsonObject ListMcpGroups()
+     {
++        if (!ShowsMyFiles) return new() { ["groups"] = new JsonArray(), ["returned"] = 0 };
+         if (!libraryCatalog.IsInitialized) throw new InvalidOperationException("My Files is unavailable.");
+         var items = libraryCatalog.AllItems();
+         var childCounts = items.ToLookup(item => item.ParentId);
+@@ -95,6 +96,7 @@ private JsonObject ListMcpGroups()
+ 
+     private async Task<JsonObject> ListMcpFilesAsync(JsonObject args, CancellationToken token)
+     {
++        if (!ShowsMyFiles) return new() { ["files"] = new JsonArray(), ["returned"] = 0 };
+         if (!libraryCatalog.IsInitialized) throw new InvalidOperationException("My Files is unavailable.");
+         bool includeTrash = args["include_trashed"]?.GetValue<bool>() ?? false;
+         int limit = Math.Clamp(args["limit"]?.GetValue<int>() ?? 100, 1, 200);
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/MainWindow.Mcp.Optimized.cs` (modified, +3/-8)
+```diff
+@@ -161,14 +161,8 @@ private Task<JsonObject> ReplaceMcpViewAsync(string path, string context, JsonOb
+ 
+     private async Task<JsonObject> ApplyMcpViewAsync(string path, string context, string input, string? updateId, CancellationToken token)
+     {
+-        JsonObject files = [];
+-        var (elements, camera) = await McpViewInput.ResolveAsync(input, async (id, cancellation) =>
+-        {
+-            var checkpoint = await ReadMcpCheckpointAsync(path, id, cancellation);
+-            if (checkpoint?["files"] is JsonObject resources)
+-                foreach (var (fileId, resource) in resources) files[fileId] = resource?.DeepClone();
+-            return checkpoint?["elements"]?.AsArray();
+-        }, token);
++        var (elements, camera, files) = await McpViewInput.ResolveAsync(input,
++            async (id, cancellation) => await ReadMcpCheckpointAsync(path, id, cancellation), token, includeCheckpointFiles: true);
+         var referencedFiles = elements.Select(element => element?["fileId"]?.GetValue<string>()).OfType<string>().ToHashSet(StringComparer.Ordinal);
+         foreach (string fileId in files.Select(item => item.Key).Where(key => !referencedFiles.Contains(key)).ToArray()) files.Remove(fileId);
+         return await ApplyAiOperationsAsync(path, context,
+@@ -181,6 +175,7 @@ private async Task<bool> TryFlushMcpCurrentDrawingAsync() =>
+ 
+     private async Task<JsonObject> CreateMcpDrawingAsync(JsonObject args, bool local, CancellationToken token)
+     {
++        if (!local && !ShowsMyFiles) throw new InvalidOperationException(AppText.Get("myFilesHiddenError"));
+         string? id = args[local ? "local_folder_id" : "group_id"]?.GetValue<string>();
+         string target = local ? ResolveMcpLocalFolder(id ?? throw new ArgumentException("Missing local_folder_id."))
+             : id is null ? defaultGroupPath : ResolveMcpGroup(id);
+```
+
+**File**: `Windows/src/ExcalidrawZ.App/MainWindow.Mcp.cs` (modified, +1/-0)
+```diff
+@@ -79,6 +79,7 @@ private async Task<McpPublishedDiagram> PublishMcpDiagramAsync(JsonArray skeleto
+         token.ThrowIfCancellationRequested();
+         AuxiliaryCanvasWindow window = new(AppText.Get("McpDiagram"), async document =>
+         {
++            if (!ShowsMyFiles) throw new InvalidOperationException(AppText.Get("myFilesHiddenError"));
+             var created = await defaultLibraryDocuments.CreateFromDocumentAsync(document, defaultGroupPath);
+             LoadDefaultLibraryDocuments(); ViewModel.StatusText = AppText.Format("McpSavedToMyFiles", created.DisplayName);
+         });
+```
+
+**File**: `Windows/src/ExcalidrawZ.Storage/Mcp/McpBasicRuntime.cs` (modified, +2/-6)
+```diff
+@@ -115,13 +115,9 @@ private async Task<JsonNode> CallAsync(JsonObject parameters, CancellationToken
+                 JsonObject? camera;
+                 try
+                 {
+-                    (resolved, camera) = await McpViewInput.ResolveAsync(input, async (id, cancellation) =>
+-                    {
+-                        JsonNode? stored = await ReadCheckpointAsync(id, cancellation).ConfigureAwait(false);
+-                        return stored is JsonArray array ? array : stored?["elements"]?.AsArray();
+-                    }, token).ConfigureAwait(false);
++                    (resolved, camera, _) = await McpViewInput.ResolveAsync(input, ReadCheckpointAsync, token).ConfigureAwait(false);
+                 }
+-                catch (FileNotFoundException exception) { return Text(exception.Message, true); }
++                catch (Exception exception) when (exception is FileNotFoundException or ArgumentException) { return Text(exception.Message, true); }
+                 McpPublishedDiagram published = await publish(resolved, camera, token).ConfigureAwait(false);
+                 await writer.WriteAsync(CheckpointPath(published.CheckpointId), Encoding.UTF8.GetBytes(published.Scene.ToJsonString()), token).ConfigureAwait(false);
+                 JsonObject result = Text($"Diagram displayed. Checkpoint id: \"{published.CheckpointId}\". Use restoreCheckpoint with this id before adding or deleting elements.");
+```
+
+**File**: `Windows/src/ExcalidrawZ.Storage/Mcp/McpViewInput.cs` (modified, +47/-7)
+```diff
+@@ -5,14 +5,22 @@ namespace ExcalidrawZ.Storage.Mcp;
+ 
+ public static class McpViewInput
+ {
+-    public static async Task<(JsonArray Elements, JsonObject? Camera)> ResolveAsync(string input,
+-        Func<string, CancellationToken, Task<JsonArray?>> readCheckpoint, CancellationToken token)
++    private const int MaximumElementBytes = 5 * 1024 * 1024;
++    private const int MaximumElements = 50_000;
++    private const int MaximumResourceBytes = 32 * 1024 * 1024;
++
++    public static async Task<(JsonArray Elements, JsonObject? Camera, JsonObject Files)> ResolveAsync(string input,
++        Func<string, CancellationToken, Task<JsonNode?>> readCheckpoint, CancellationToken token,
++        bool includeCheckpointFiles = false)
+     {
+-        if (Encoding.UTF8.GetByteCount(input) > 5 * 1024 * 1024)
++        if (Encoding.UTF8.GetByteCount(input) > MaximumElementBytes)
+             throw new ArgumentException("Elements input exceeds the 5 MB limit.");
+         JsonArray elements = JsonNode.Parse(input) as JsonArray ?? throw new ArgumentException("Expected an element array.");
+         JsonArray resolved = [];
+         JsonObject? camera = null;
++        JsonObject files = [];
++        int elementCount = 0;
++        long elementBytes = 1, resourceBytes = 0;
+         foreach (var element in elements)
+         {
+             token.ThrowIfCancellationRequested();
+@@ -22,26 +30,58 @@ public static class McpViewInput
+                 case "restoreCheckpoint":
+                 {
+                     string id = item["id"]?.GetValue<string>() ?? throw new ArgumentException("Missing checkpoint id.");
+-                    var previous = await readCheckpoint(id, token).ConfigureAwait(false) ?? throw new FileNotFoundException("Checkpoint not found.");
+-                    foreach (var restored in previous) resolved.Add(restored?.DeepClone());
++                    JsonNode? checkpoint = await readCheckpoint(id, token).ConfigureAwait(false);
++                    var scene = checkpoint as JsonObject;
++                    JsonArray previous = checkpoint as JsonArray ?? scene?["elements"] as JsonArray
++                        ?? throw new FileNotFoundException("Checkpoint not found.");
++                    if (previous.Count > MaximumElements - elementCount)
++                        throw new ArgumentException("The resolved drawing contains too many elements.");
++                    foreach (var restored in previous) AddElement(restored);
++                    if (includeCheckpointFiles && scene?["files"] is JsonObject resources)
++                    {
++                        foreach (var (fileId, resource) in resources)
++                        {
++                            token.ThrowIfCancellationRequested();
++                            resourceBytes += Encoding.UTF8.GetByteCount(fileId) + JsonSize(resource);
++                            if (resourceBytes > MaximumResourceBytes)
++                                throw new ArgumentException("The restored drawing resources exceed the 32 MB limit.");
++                            files[fileId] = resource?.DeepClone();
++                        }
++                    }
+                     break;
+                 }
+                 case "delete":
+                 {
+                     string ids = item["ids"]?.GetValue<string>() ?? throw new ArgumentException("Missing ids.");
+                     var deleted = ids.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
+                     for (int i = resolved.Count - 1; i >= 0; i--)
++                    {
++                        token.ThrowIfCancellationRequested();
+                         if (deleted.Contains(resolved[i]?["id"]?.GetValue<string>() ?? "")) resolved.RemoveAt(i);
++                    }
+                     break;
+                 }
+                 case "cameraUpdate":
+                     camera = item.DeepClone().AsObject();
+                     break;
+                 default:
+-                    resolved.Add(item.DeepClone());
++                    AddElement(item);
+                     break;
+             }
+         }
+-        return (resolved, camera);
++        return (resolved, camera, files);
++
++        void AddElement(JsonNode? item)
++        {
++            token.ThrowIfCancellationRequested();
++            if (++elementCount > MaximumElements)
++                throw new ArgumentException("The resolved drawing contains too many elements.");
++            elementBytes += JsonSize(item);
++            if (elementBytes > MaximumElementBytes)
++                throw new ArgumentException("The resolved drawing exceeds the 5 MB limit.");
++            resolved.Add(item?.DeepClone());
++        }
+     }
++
++    private static int JsonSize(JsonNode? node) => Encoding.UTF8.GetByteCount(node?.ToJsonString() ?? "null") + 1;
+ }
+```
+
+**File**: `Windows/tests/ExcalidrawZ.Storage.Tests/McpRuntimeTests.cs` (modified, +13/-0)
+```diff
+@@ -37,6 +37,19 @@ public async Task ServerSupportsChunkedJsonAndRejectsForeignOrigin()
+         using var denied = await client.SendAsync(attack); Assert.AreEqual(HttpStatusCode.Forbidden, denied.StatusCode);
+     }
+ 
++    [TestMethod]
++    public async Task ResolvedViewHasAnAggregateCheckpointBudget()
++    {
++        JsonArray checkpoint = new(new JsonObject { ["type"] = "text", ["text"] = new string('a', 2_000_000) });
++        const string restore = "{\"type\":\"restoreCheckpoint\",\"id\":\"drawing\"}";
++        Task<JsonNode?> Read(string _, CancellationToken __) => Task.FromResult<JsonNode?>(checkpoint);
++
++        var (elements, _, _) = await McpViewInput.ResolveAsync($"[{restore},{restore}]", Read, CancellationToken.None);
++        Assert.HasCount(2, elements);
++        await Assert.ThrowsExactlyAsync<ArgumentException>(
++            () => McpViewInput.ResolveAsync($"[{restore},{restore},{restore}]", Read, CancellationToken.None));
++    }
++
+     [TestMethod]
+     public async Task CheckpointIdsAreOpaqueAndCannotEscapeTheirDirectory()
+     {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #213** (2026-12-26): ExcalidrawZ for Windows  (@chocoford)
+- **PR #211** (2026-12-26): => 3.1.2 (@chocoford)
 - **PR #210** (2026-12-20): 3.1.1 (@chocoford)
 - **PR #209** (2026-12-19): 3.1.0 (@chocoford)
 - **PR #206** (2026-12-14): Fix BYOK Base URL field crashing or resetting the editor on iPad (@nenkoru)
 - **PR #203** (2026-12-05): => 3.0.1 (@chocoford)
-- **PR #201** (2026-12-14): Add a setting to hide My Files in the sidebar (@maxmeis)
-- **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
 
 ---
 
@@ -2072,54 +2238,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. windows): harden desktop updates and finish release UX fixes
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Windows/src/ExcalidrawZ.App/AiProposalCanvas.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6323a8a3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b98050e7`: windows): harden desktop updates and finish release UX fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Windows/src/ExcalidrawZ.App/AiProposalCanvas.cs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-## 3.1.1
-
-#### Bug fixed
-
-- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
-- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
-
-#### Optimizations
-
-- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
-- Added saving feedback when a drawing takes time to save before closing or switching files.
-- Improved File History preview loading and added a loading indicator while previews are prepared.
-- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
-
-## 3.1.0
-
-#### Features
-
-- Hide My Files from the sidebar, Recently Visited, and search. Create or import drawings in a Linked Storage folder, and bring My Files back from Settings → General. ([#201](https://github.com/chocoford/ExcalidrawZ/pull/201))
-
-#### Optimizations
-
-- Simplified BYOK connection setup and added support for local HTTP AI servers in Basic mode. ([#207](https://github.com/chocoford/ExcalidrawZ/issues/207))
-- Linked Folder backups now stream drawing files to reduce memory use on large drawings. Improved browsing and exporting existing backups. (
+        host = new(view, userDataFolder: AppProfile.WebViewDataPath);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        host = new(view);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6323a8a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b98050e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

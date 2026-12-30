@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T04:42:32.877Z",
-    "lastVerified": "2026-12-30T04:42:32.877Z",
+    "lastChecked": "2026-12-30T04:55:35.039Z",
+    "lastVerified": "2026-12-30T04:55:35.039Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -157,22 +157,21 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T03:46:00.638Z",
-    "lastVerified": "2026-12-30T03:46:00.638Z",
+    "lastChecked": "2026-12-30T04:55:28.909Z",
+    "lastVerified": "2026-12-30T04:55:28.909Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
+    "contentHash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f619311f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -294,9 +293,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-29T21:20:51.567Z",
+    "lastChecked": "2026-12-30T04:55:20.021Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-29T21:20:51.567Z"
+    "lastVerified": "2026-12-30T04:55:20.021Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4013,14 +4012,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T19:03:03.489Z",
-    "lastVerified": "2026-12-28T19:03:03.489Z",
+    "lastChecked": "2026-12-30T04:55:28.479Z",
+    "lastVerified": "2026-12-30T04:55:28.479Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
+    "contentHash": "2d2a45716089e786c01ebaf4c9dd64580a6735054ea53260dba329ade046149c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5476,22 +5475,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "dnscontrol",
+    "name": "DNSControl/dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T22:08:06.831Z",
-    "lastVerified": "2026-12-28T22:08:06.831Z",
+    "lastChecked": "2026-12-30T04:55:22.826Z",
+    "lastVerified": "2026-12-30T04:55:22.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "5a51070d6869154232b2fd85887cbd27beab99c5b23a9b20f4eab182db3f3c28",
+    "contentHash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4239503d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -8377,9 +8375,9 @@
   "mrjackwills-oxker": {
     "name": "oxker",
     "officialUrl": "https://github.com/mrjackwills/oxker",
-    "lastChecked": "2026-12-28T04:48:29.234Z",
+    "lastChecked": "2026-12-30T04:55:09.953Z",
     "revisionIdentifier": "3f53d31b",
-    "lastVerified": "2026-12-28T04:48:29.234Z"
+    "lastVerified": "2026-12-30T04:55:09.953Z"
   },
   "hf-pyannote-speaker-diarization-community-1": {
     "name": "pyannote/speaker-diarization-community-1",
@@ -12049,6 +12047,40 @@
     "contentHash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
     "promotedRulesCount": 1,
     "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-z_image_turbo": {
+    "name": "Comfy-Org/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Comfy-Org/z_image_turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T04:55:12.917Z",
+    "lastVerified": "2026-12-30T04:55:12.917Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+    "contentHash": "d1170b87e38e5d357fa1a99f6fad9a8aab9232f46e96fb037bf1933860b039bd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "chocoford-excalidrawz": {
+    "name": "chocoford/ExcalidrawZ",
+    "officialUrl": "https://github.com/chocoford/ExcalidrawZ",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T04:55:20.692Z",
+    "lastVerified": "2026-12-30T04:55:20.692Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-chocoford-excalidrawz",
+    "contentHash": "ebfc85c0ca24378a2392641c96b82ea5e46e9111f3e8c6618795e55cd00cade0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

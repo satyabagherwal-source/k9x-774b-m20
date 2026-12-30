@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T04:43:17.028Z",
+  "last_updated": "2026-12-30T04:55:39.797Z",
   "total_records": 5027,
   "domains": {
     "A": {
@@ -17092,8 +17092,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "20940c947cd71c9142fdff47f2ebb7f007a15c0e476a16acccf162787afb13a1",
-      "created_at": "2026-12-25T18:37:22.945Z"
+      "content_hash": "db63baec2471da9935154ca14b12b3b444d11327cc6ef982beb61d2230cdc7dd",
+      "created_at": "2026-12-30T04:55:31.059Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -21437,8 +21437,8 @@
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "e2f4d023b9361c42bde36e756d8285c6ee1efbd1409e0887227981b176d4e05d",
-      "created_at": "2026-12-27T10:07:37.372Z"
+      "content_hash": "6b5fcd3fc733c9318574e6a2e529abd9c8ad1609a16b1fa3869f915eced949f7",
+      "created_at": "2026-12-30T04:55:25.536Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -21455,8 +21455,8 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-learnings-architecture-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "3acef7b35c05ca9bf236da6ed0e53b48e1a5c03b2d6040b3350299ce2297df42",
-      "created_at": "2026-12-22T01:41:36.395Z"
+      "content_hash": "daa4742d19642267077f08de997cf1477938cc3acc0403e713c22e7c47754820",
+      "created_at": "2026-12-30T04:55:39.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria",
@@ -24510,8 +24510,8 @@
       "title": "Technical Construction Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chocoford-excalidrawz-technical-construction-intelligence-chocoford-excalidrawz-.md",
       "repository": "chocoford/ExcalidrawZ",
-      "content_hash": "56aaea52ec57565dc4ab5f6255ffa83f5867d0cdec9379dffcf9fcd5d9978db9",
-      "created_at": "2026-11-15T17:03:54.786Z"
+      "content_hash": "124cb9188969e16139b88feb6c91c407dd701b73ba4ffc3c5fac911fa9d20092",
+      "created_at": "2026-12-30T04:55:23.279Z"
     },
     "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-core-invariants",
@@ -24579,8 +24579,8 @@
       "title": "Technical Construction Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chocoford-excalidrawz-learnings-technical-construction-intelligence-chocoford-ex.md",
       "repository": "chocoford-excalidrawz-learnings",
-      "content_hash": "541976f4a923b33a859cc6f5c87894286f764e876445e7132bfc437f7208aba8",
-      "created_at": "2026-11-15T17:04:42.254Z"
+      "content_hash": "066804baaaf4f200b93263a8b4434e3e5d08841052801e37231ff6022238d940",
+      "created_at": "2026-12-30T04:55:37.278Z"
     },
     "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari",
@@ -30639,10 +30639,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "a720531098ee4711b243300b40d5a88c9beeac529c9dd89bcd26cf002eeb34fe",
-      "created_at": "2026-12-22T05:27:34.569Z"
+      "content_hash": "328a3f720c409dee72ad4a7ed20f0db83ea28e2e12d799abfe5452d7a66de61b",
+      "created_at": "2026-12-30T04:55:14.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -30650,8 +30650,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "91ec3289f1b37847bad74482c8b307e42a00dee64132bad3c354c024500244bf",
-      "created_at": "2026-12-22T05:27:54.255Z"
+      "content_hash": "893f97026a81340f934d64a0da91530e11fe675aa958dd55dfab4360e9136023",
+      "created_at": "2026-12-30T04:55:35.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",

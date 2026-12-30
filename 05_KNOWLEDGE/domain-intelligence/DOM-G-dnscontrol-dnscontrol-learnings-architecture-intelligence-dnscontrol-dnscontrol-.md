@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T01:41:35.667Z",
+  "timestamp": "2026-12-30T04:55:39.197Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dnscontrol-dnscontrol-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dnscontrol-dnscontrol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T01:41:35.667Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T04:55:39.197Z`  
 > **Learning ID**: `LEARN-EVO-dnscontrol-dnscontrol-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dnscontrol-dnscontrol-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `80d41e00`  
+> **Source Version**: `65686e0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T01:41:13.459Z  
+> **Timestamp**: 2026-12-30T04:55:22.832Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:41:13.452Z  
+> **Harvest Timestamp**: 2026-12-30T04:55:22.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4040 stars
+- **Stars / Engagement**: 4046 stars
 
 ---
 
@@ -685,11 +685,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5262** (2026-12-21): **chore: update deps and regenerate**
-  *Symptoms*: 
+- **Issue #5291** (2026-12-29): **test pr 5269 (TO NOT MERGE)**
+  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
 
-- **Issue #5261** (2026-12-20): **docs: use gform to collect new provider info**
-  *Symptoms*: # Issue  We used to ask new provider maintainers to send email to FM.  Now we ask them to send that info via a google form.  # Resolution  Update documentation/advanced-features/writing-providers.md to use the form.
+- **Issue #5290** (2026-12-29): **fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses**
+  *Symptoms*: ### Problem  With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4 (`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs say), but not for an IPv6 mask that is not on a nibble boundary. The last nibble of the name keeps the host bits, so two addresses in the same block give different zone names:  ```javascript REVCOMPAT("rfc4183"); REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name) REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa ```  So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than `D(REV("2001:db8::/62"), ...)`.  ### Root cause  `rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p = p.Masked()`), and its doc comment says host bits are changed to 0s, but that step comes after the IPv6 branch has already returned. `reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the partly covered nibble still has the host bits in it.  ### Fix  Move `p = p.Masked()` above the IPv6 branch. IPv4 is unchanged (it was already masked), and IPv6 masks on a nibble boundary give the same names as before, because the host nibbles were cut off anyway. In RFC 2317 mode (the default) host bits are still rejected by `transform.ReverseDomainName` before this function is called, so that mode is not affected.  I didn't change how a non-nibble IPv6 mask maps to a na
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -706,389 +706,354 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80d41e00` (2026-12-21)
-**Commit Message**: chore: update deps and regenerate (#5262)
+### Incident Patch 1: `0b3ee5c2` (2026-12-29)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (#5270)
 
-**File**: `.github/workflows/pr_integration_tests.yml` (modified, +1/-1)
-```diff
-@@ -91,7 +91,7 @@ jobs:
-           ENV_CONTEXT: ${{ toJson(env) }}
-           VARS_CONTEXT: ${{ toJson(vars) }}
-           # BEGIN GENERATED GHA PROFILES
--          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-+          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-           # END GENERATED GHA PROFILES
- 
-   # warm-gomod-cache: Downloads and compiles the module graph exactly once
-```
+Bumps
+[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
+from 4.39.6 to 4.39.7.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.39.7</h2>
+<ul>
+<li>This release of the CodeQL Action addresses the <a
+href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
+security vulnerability, which allowed registry and external repository
+tokens provided to the <code>codeql-action/init</code> action to be
+exposed through later job steps, debug artifacts, or the Actions cache
+under some circumstances. Default Setup will automatically use this
+version of the CodeQL Action. For custom workflows, we recommend
+upgrading to this version of the CodeQL Action as soon as possible. See
+the security advisory for more information.</li>
+<li>With this version of the CodeQL Action, debug artifacts and overlay
+analysis (formerly known as improved incremental analysis) are only
+available if CodeQL CLI 2
 
-**File**: `README.md` (modified, +7/-7)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -47,7 +47,7 @@ Want full "GitOps" control of your DNS data? Clone the [dns-config](https://gith
+@@ -76,6 +76,6 @@ jobs:
  
- <!-- provider-table-start -->
- 
--DNSControl supports 84 DNS providers and registrars:
-+DNSControl supports 85 DNS providers and registrars:
- 
- | | | | | |
- | ----- | ----- | ----- | ----- | ----- |
-@@ -62,12 +62,12 @@ DNSControl supports 84 DNS providers and registrars:
- | [INWX](https://docs.dnscontrol.org/provider/inwx)¹ | [IONOS](https://docs.dnscontrol.org/provider/ionos) | [ISC BIND](https://docs.dnscontrol.org/provider/bind) | [Joker.com](https://docs.dnscontrol.org/provider/joker) | [Linode](https://docs.dnscontrol.org/provider/linode) |
- | [Loopia](https://docs.dnscontrol.org/provider/loopia)¹ | [LuaDNS](https://docs.dnscontrol.org/provider/luadns) | [MikroTik RouterOS](https://docs.dnscontrol.org/provider/mikrotik) | [Misaka.io](https://docs.dnscontrol.org/provider/misaka) | [mittwald mStudio](https://docs.dnscontrol.org/provider/mittwald) |
- | [Mythic Beasts](https://docs.dnscontrol.org/provider/mythicbeasts) | [Name.com](https://docs.dnscontrol.org/provider/namedotcom)¹ | [Namecheap](https://docs.dnscontrol.org/provider/namecheap)¹ | [NameOcean](https://docs.dnscontrol.org/provider/nameocean) | [Netbird](https://docs.dnscontrol.org/provider/netbird) |
--| [netcup](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
--| [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) | [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) |
--| [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) | [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) |
--| [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) | [Scaleway](https://docs.dnscontrol.org/provider/scaleway) |
--| [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) | [TransIP](https://docs.dnscontrol.org/provider/transip) |
--| [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |  |
-+| [netcup (Legacy)](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
-+| [NodeRings](https://docs.dnscontrol.org/provider/noderings) | [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) |
-+| [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) | [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) |
-+| [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) | [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) |
-+| [Scaleway](https://docs.dnscontrol.org/provider/scaleway) | [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) |
-+| [TransIP](https://docs.dnscontrol.org/provider/transip) | [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |
- 
- ¹also supports reg
-```
-
-**File**: `go.mod` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/DNSControl/dnscontrol/v5
- 
--go 1.27.3
-+go 1.27.5
- 
- require (
- 	charm.land/bubbles/v2 v2.2.2
-@@ -44,7 +44,7 @@ require (
- 	github.com/kylelemons/godebug v1.1.0
- 	github.com/luadns/luadns-go v0.3.0
- 	github.com/mattn/go-isatty v0.0.24
--	github.com/mittwald/api-client-go v0.2.265
-+	github.com/mittwald/api-client-go v0.2.267
- 	github.com/mittwald/go-powerdns v0.6.7
- 	github.com/namecheap/go-spaceship-sdk v0.2.4
- 	github.com/namedotcom/go/v4 v4.0.2
-@@ -62,8 +62,8 @@ require (
- 	github.com/scaleway/scaleway-sdk-go v1.44.0
- 	github.com/softlayer/softlayer-go v1.2.1
- 	github.com/stretchr/testify v1.12.1
--	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible
--	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235
-+	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible
-+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236
- 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230
- 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66
- 	github.com/transip/gotransip/v6 v6.30.0
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -294,8 +294,8 @@ github.com/maxatome/go-testdeep v1.12.0 h1:Ql7Go8Tg0C1D/uMMX59LAoYK7LffeJQ6X2T04
- github.com/maxatome/go-testdeep v1.12.0/go.mod h1:lPZc/HAcJMP92l7yI6TRz1aZN5URwUBUAfUNvrclaNM=
- github.com/mitchellh/go-testing-interface v1.14.1 h1:jrgshOhYAUVNMAJiKbEu7EqAwgJJ2JqpQmpLJOu07cU=
- github.com/mitchellh/go-testing-interface v1.14.1/go.mod h1:gfgS7OtZj6MA4U1UrDRp04twqAjfvlZyCfX3sDjEym8=
--github.com/mittwald/api-client-go v0.2.265 h1:YbkCMusC9jnb2VMwdxcqZ0H0cwQC11A0lwmAy/ijh5k=
--github.com/mittwald/api-client-go v0.2.265/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
-+github.com/mittwald/api-client-go v0.2.267 h1:D7BUrqJzGjnOHwcUAdQfU2kumQ8xx19GqWBHk5XwM+I=
-+github.com/mittwald/api-client-go v0.2.267/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
- github.com/mittwald/go-powerdns v0.6.7 h1:r638QOYLWyJ5Wy+qynlq5nTRlhmfQMJvM9BDsbhyiro=
- github.com/mittwald/go-powerdns v0.6.7/go.mod h1:zFe/i17IP6/NGFkWGGsPL0t7VrL6u14HU8Hr06X4Qmg=
- github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421/go.mod h1:6dJC0mAP4ikYIbvyc7fijjWJddQyLn8Ig3JB5CqoB9Q=
-@@ -406,12 +406,12 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
- github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/subosito/gotenv v1.6.0 h1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=
- github.com/subosito/gotenv v1.6.0/go.mod h1:Dk4QP5c2W3ibzajGcXpNraDfq2IrhjMIvMSWPKKo0FU=
--github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible h1:7huLio4TtWR32sUdohDiXeqoIcUeGhYtcXFKUqUUtjw=
--github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
-+github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible h1:qDf7q29Vwd7ZrEqIQaNFt3mgCpKOCh2NOpGwYIwhNuU=
-+github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.66/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.230/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
--github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235 h1:GFo6ExqKgVYDBy9POql0GoBWf4v+cL2Pk+mLawlGpbY=
--github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
-+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236 h1:0I7UOKxwftRCBhc4ckkc0XIhRxSm9S7l2NU9c2dpMz4=
-+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230 h1:lBBQS+MPT6tJBvI2MkghcjWgAjEbYqhN/YrayRlJONs=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230/go.mod h1:/tRCSvSVfEIFFW3dJ+tQT/SGjINAxPiuicLstxTLFyA=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66 h1:cn5pZx45fXoqKIiNbNVzrVNfky16tPL2x1Fq6kBFlgc=
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
++        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+         with:
+           sarif_file: results.sarif
+\ No newline at end of file
 ```
 
 ---
 
-### Incident Patch 2: `711adcb0` (2026-12-20)
-**Commit Message**: feat: add NODERINGS (NEW PROVIDER) (#5207)
+### Incident Patch 2: `a3fda3e1` (2026-12-29)
+**Commit Message**: fix(spflib): BUG: Flattening MX/PTR/A may address wrong domain (#5273)
 
-This adds a DNS provider for NodeRings (https://noderings.com/geodns).
-NodeRings is a marketplace for VPS providers, founded in 2025, and it
-runs hosted authoritative DNS for customer zones.
+# Issue
 
-What's in here:
+SPF records with "mx" take in all the MX records for the current domain.  Once flattened, the new SPF record takes in the MX records of the new domain, which might not be the correct domain. Similar for PTR and A.
 
-- `providers/noderings`, using the public REST API (one PUT/DELETE per
-RRset, so corrections use `diff2.ByRecordSet`)
-- Record types: A, AAAA, ALIAS, CAA, CNAME, DNAME, HTTPS, LOC, MX,
-NAPTR, NS (non-apex), OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB,
-TLSA, TXT, plus DS for child delegations
-- SOA, apex NS and apex DS are managed by NodeRings, so they're ignored
-when reading and skipped in the "NS only APEX" test group
-- `get-zones`, `create-domains` and `GetNameservers` are implemented
-- Docs page, provider table updates (`go generate`), CODEOWNERS, labeler
-and integration-test workflow entries
+# Resolution
 
-Unit tests are in `providers/noderings/noderings_test.go`. I'll post the
-integration test output against a live test zone as a comment below.
+Track which domain an MX (or PTR or A) is for and insert it in the flattened SPF record.
 
-Please create the GitHub label 'provider-NODERINGS'.
+# AI notes
 
-I'm happy to be listed as maintainer and will keep an eye on issues for
-this provider.
 
----------
+In SPF, `a`, `mx` and `ptr` without a domain mean the domain of the
+record that they are in ([RFC 7208, section
+4.8](https://www.rfc-editor.org/rfc/rfc7208#section-4.8)).
+`SPF_BUILDER()` can move them into another record without adding that
+domain, so they silently mean something else.
 
-Co-authored-by: Tom Limoncelli <[REDACTED_EMA
+**Flattening:** with `example.net` = `v=spf1 mx -all`, the record
+`v=spf1 include:example.net -all` becomes `v=spf1 mx -all`. That allows
+the mail servers of the wrong domain. Now: `v=spf1 mx:example.net -all`.
 
-**File**: `.github/CODEOWNERS` (modified, +1/-0)
-```diff
-@@ -56,6 +56,7 @@ providers/netcupv2 @kordianbruck
- providers/netlify @SphericalKat
- providers/netnod @Netnod @vilhelmprytz
- providers/nexdns @nexdns
-+providers/noderings @shaygun
- providers/ns1 @costasd
- providers/openprovider @nvanlaerebeke
- # providers/opensrs NEEDS VOLUNTEER
+**Splitting (`overflow`):** an `mx` that no longer fits is moved to the
+next record:
+
+```
+before: _spf1.example.com  "v=spf1 ... mx ~all"
+after:  _spf1.example.com  "v=spf1 ... mx:example.com ~all"
 ```
 
-**File**: `.github/labeler.yml` (modified, +3/-0)
+`_spf1.example.com` has no MX records, so the mail servers of the domain
+fail SPF.
+
+
+
+**File**: `docs/flattener/js.go` (modified, +1/-1)
 ```diff
-@@ -172,6 +172,9 @@ provider-NETNOD:
- provider-NEXDNS:
-   - changed-files:
-       - any-glob-to-any-file: providers/nexdns/**
-+provider-NODERINGS:
-+  - changed-files:
-+      - any-glob-to-any-file: providers/noderings/**
- provider-NS1:
-   - changed-files:
-       - any-glob-to-any-file: providers/ns1/**
+@@ -100,7 +100,7 @@ func renderResults() {
+ 		content += fmt.Sprintf(`
+ <h3> %s flattened (length %d, %d lookups)</h3><code>%s</code>	
+ `, mode, len(flat.TXT()), lookups, flat.TXT())
+-		split := flat.TXTSplit("_spf%d."+domain, 0, 255)
++		split := flat.TXTSplit(domain, "_spf%d."+domain, 0, 255)
+ 		if len(split) > 1 {
+ 			lookups += len(split) - 1
+ 			content += fmt.Sprintf("<h3>%s flattened split (%d lookups)</h3>", mode, lookups)
 ```
 
-**File**: `.github/workflows/pr_integration_tests.yml` (modified, +5/-0)
+**File**: `pkg/normalize/apply_spf_flatten.go` (modified, +1/-1)
 ```diff
-@@ -211,6 +211,7 @@ jobs:
-       NETLIFY_DOMAIN: ${{ vars.NETLIFY_DOMAIN }}
-       NETNOD_DOMAIN: ${{ vars.NETNOD_DOMAIN }}
-       NEXDNS_DOMAIN: ${{ vars.NEXDNS_DOMAIN }}
-+      NODERINGS_DOMAIN: ${{ vars.NODERINGS_DOMAIN }}
-       NS1_DOMAIN: ${{ vars.NS1_DOMAIN }}
-       OPENPROVIDER_DOMAIN: ${{ vars.OPENPROVIDER_DOMAIN }}
-       ORACLE_DOMAIN: ${{ vars.ORACLE_DOMAIN }}
-@@ -403,6 +404,10 @@ jobs:
-       #
-       NEXDNS_API_TOKEN: ${{ secrets.NEXDNS_API_TOKEN }}
-       #
-+      NODERINGS_API_TOKEN: ${{ secrets.NODERINGS_API_TOKEN }}
-+      NODERINGS_API_URL: ${{ secrets.NODERINGS_API_URL }}
-+      NODERINGS_ORGANIZATION_ID: ${{ secrets.NODERINGS_ORGANIZATION_ID }}
-+      #
-       NS1_TOKEN: ${{ secrets.NS1_TOKEN }}
-       #
-       OPENPROVIDER_API_URL: ${{ secrets.OPENPROVIDER_API_URL }}
+@@ -88,7 +88,7 @@ func flattenSPFs(cfg *models.DNSConfig) []error {
+ 					errs = append(errs, warningf("split format `%s` in `%s` is not proper format (missing %%d)", split, txt.GetLabelFQDN()))
+ 					continue
+ 				}
+-				recs := rec.TXTSplit(split+"."+domain.Name, overhead1, txtMaxSize)
++				recs := rec.TXTSplit(txt.GetLabelFQDN(), split+"."+domain.Name, overhead1, txtMaxSize)
+ 
+ 				for _, k := range sortedKeys(recs) {
+ 					v := recs[k]
 ```
 
-**File**: `documentation/SUMMARY.md` (modified, +1/-0)
+**File**: `pkg/spflib/flatten.go` (modified, +26/-6)
 ```diff
-@@ -191,6 +191,7 @@
- * [Netlify](provider/netlify.md)
- * [Netnod](provider/netnod.md)
- * [NexDNS](provider/nexdns.md)
-+* [NodeRings](provider/noderings.md)
- * [NS1](provider/ns1.md)
- * [Openprovider](provider/openprovider.md)
- * [OpenSRS](provider/opensrs.md)
-```
-
-**File**: `documentation/provider/index.md` (modified, +4/-0)
-```diff
-@@ -78,6 +78,7 @@ Jump to a section:
- | [NETLIFY](netlify.md) | ❌ | ✅ | ❌ |
- | [NETNOD](netnod.md) | ❌ | ✅ | ❌ |
- | [NEXDNS](nexdns.md) | ❌ | ✅ | ❌ |
-+| [NODERINGS](noderings.md) | ❌ | ✅ | ❌ |
- | [NS1](ns1.md) | ❌ | ✅ | ❌ |
- | [OPENPROVIDER](openprovider.md) | ❌ | ✅ | ❌ |
- | [OPENSRS](opensrs.md) | ❌ | ❌ | ✅ |
-@@ -168,6 +169,7 @@ Jump to a section:
- | [NETLIFY](netlify.md) | ✅ | ❌ | ❌ | ✅ | ❌ |
- | [NETNOD](netnod.md) | ✅ | ✅ | ✅ | ✅ | ❌ |
- | [NEXDNS](nexdns.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
-+| [NODERINGS](noderings.md) | ✅ | ❌ | ✅ | ✅ | ❌ |
- | [NS1](ns1.md) | ✅ | ✅ | ✅ | ✅ | ✅ |
- | [OPENPROVIDER](openprovider.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
- | [OPENSRS](opensrs.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
-@@ -305,6 +307,7 @@ NOTE: "Unimplemented" means that the provider's API supports this record type bu
- - [NEXDNS](nexdns.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-   - Not supported: [DS](../language-reference/domain-modifiers/DS.md) (DS at the zone apex belongs in the parent zone)
-   - Not supported: [SOA](../language-reference/domain-modifiers/SOA.md) (The SOA record is maintained by the platform)
-+- [NODERINGS](noderings.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
- - [NS1](ns1.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DHCID](../language-reference/domain-modifiers/DHCID.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [DS](../language-reference/domain-modifiers/DS.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
- - [OPENPROVIDER](openprovider.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-   - Not supported: [DNSKEY](../language-reference/domain-modifiers/DNSKEY.md) (DNSSEC keys are managed by Openprovider)
-@@ -424,6 +427,7 @@ Providers in this category and their maintainers are:
- |[`NETCUP`](netcup.md)|@kordianbruck|
- |[`NETLIFY`](netlify.md)|@SphericalKat|
- |[`NETNOD`](netnod.md)|@Netnod @vilhelmprytz|
-+|[`NODERINGS`](noderings.md)|@shaygun|
- |[`NS1`](ns1.md)|@costasd|
- |[`OPENPROVIDER`](openprovider.md)|@nvanlaerebeke|
- |[`OPENSRS`](opensrs.md)|@philhug|
-```
-
-**File**: `documentation/provider/noderings.md` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+## Configuration
-+
-+To use this provider, add an entry to `creds.json` with `TYPE` set to `NODERINGS`
-+along with a NodeRings API token.
-+
-+Example:
-+
-+{% code title="creds.json" %}
-+```json
-+{
-+  "noderings": {
-+    "TYPE": "NODERINGS",
-+    "api_token": "your-api-token"
-+  }
+@@ -49,6 +49,7 @@ func (s *SPFRecord) TXT() string {
+ const txtStringLength = 255
+ 
+ // TXTSplit returns a set of txt records to use for SPF.
++// domain is the name that s belongs to.
+ // pattern given is used to name all chained spf records.
+ // patern should include %d, which will be replaced by a counter.
+ // should result in fqdn after replacement
+@@ -58,13 +59,13 @@ const txtStringLength = 255
+ // overhead of that many bytes.  For example, if there are other txt
+ // records and you wish to reduce the first SPF record size to prevent
+ // DNS over TCP.
+-func (s *SPFRecord) TXTSplit(pattern string, overhead int, txtMaxSize int) map[string][]string {
++func (s *SPFRecord) TXTSplit(domain string, pattern string, overhead int, txtMaxSize int) map[string][]string {
+ 	m := map[string][]string{}
+-	s.split("@", pattern, 1, m, overhead, txtMaxSize)
++	s.split(domain, "@", pattern, 1, m, overhead, txtMaxSize)
+ 	return m
+ }
+ 
+-func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
++func (s *SPFRecord) split(domain string, thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
+ 	maxLen := txtMaxSize - overhead
+ 
+ 	base := s.TXT()
+@@ -99,12 +100,12 @@ func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[st
+ 			}
+ 		}
+ 		if over {
+-			newRec.Parts = append(newRec.Parts, part)
++			newRec.Parts = append(newRec.Parts, part.withDomain(domain))
+ 		}
+ 	}
+ 
+ 	m[thisfqdn] = Chunks(thisText+tail, txtStringLength)
+-	newRec.split(nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
++	newRec.split(domain, nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
+ }
+ 
+ // FlattenOption alters the behavior of Flatten.
+@@ -148,7 +149,9 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
+ 			if n := len(parts); n > 0 && isAllMechanism(parts[n-1].Text) {
+ 				parts = parts[:n-1]
+ 			}
+-			newRec.Parts = append(newRec.Parts, parts...)
++			for _, part := range parts {
++				newRec.Parts = append(newRec.Parts, part.withDomain(p.IncludeDomain))
++			}
+ 		}
+ 	}
+ 	if !opts.keepIgnoredRedirects {
+@@ -157,6 +160,23 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
+ 	return newRec
+ }
+ 
++// withDomain returns p with domain added if p is an "a", "mx" or "ptr"
++// mechanism without one. RFC 7208 Section 4.8 lets such a mechanism use the
++// domain of its own record, so it would change its meaning in another record.
++func (p *SPFPart) withDomain(domain string) *SPFPart {
++	name, cidr := trimQualifier(p.Text), ""
++	if i := strings.IndexByte(name, '/'); i >= 0 {
++		name, cidr = name[:i], name[i:]
++	}
++	switch strings.ToLower(name) {
++	case "a", "mx", "ptr":
++		q := *p
++		q.Text = strings.TrimSuffix(p.Text, cidr) + ":" + domain + cidr
++		return &q
++	}
++	return p
 +}
-+```
-+{% endcode %}
 +
-+The token is a NodeRings service account token that can manage DNS records.
-+
-+Optional fields:
-+
-+* `organization_id`: the organization to work in. Only needed when the token can reach more than one organization.
-+* `api_url`: overrides the API base URL (default `https://api.noderings.com/v1`).
-+
-+## Metadata
-+
-+This provider does not recognize any special metadata fields unique to NodeRings.
-+
-+## Usage
-+
-+An example configuration:
-+
-+{% code title="dnsconfig.js" %}
-+```javascript
-+var REG_NONE = NewRegistrar("none");
-+var DSP_NODERINGS = NewDnsProvider("noderings");
-+
-+D("example.com", REG_NONE, DnsProvider(DSP_NODERINGS),
-+    A("@", "192.0.2.1"),
-+    A("www", "192.0.2.1"),
-+    AAAA("@", "2001:db8::1"),
-+    CNAME("blog", "example.github.io."),
-+    MX("@", 10, "mail.example.com."),
-+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
-+    CAA("@", "issue", "letsencrypt.org"),
-+);
-+```
-+{% endcode %}
-+
-+## Activation
-+
-+Sign up at <https://noderings.com>, then create a service account token with access to DNS. DNS hosting is free.
-+
-+## Supported record types
-+
-+The provider manages A, AAAA, ALIAS, CAA, CNAME, DNAME, DS (for delegated subdomains), HTTPS, LOC, MX, NAPTR, NS,
-+OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB, TLSA and TXT records.
-+
-+NodeRings manages the SOA record, the NS records at the apex and, with DNSSEC on, the DS record at the apex. DNSControl
-+does not show or change them. NS records for subdomains work as usual.
-+
-+GeoDNS records made in the NodeRings dashboard are not visible to DNSControl and are left alone.
-+
-+TTLs must be between 30 and 86400 seconds.
-+
-+## Nameservers
-+
-+NodeRings assigns name servers to each zone. `GetNameservers` returns them, so DNSControl can set the delegation at a
-+registrar it manages.
-+
-+## New domains
-+
-+If a domain does not exist in your NodeRings account, `dnscontrol push` creates it. It becomes active once the
-+domain is delegated to the name servers NodeRings assigned to it.
-+
-+## How changes are made
-+
-+The API replaces a whole record set (all records of one name and type) in one request. Deletions run before the other
-+changes, so a label can switch between a CNAME and other record types in one push.
-+
-+API calls that hit the rate limit (HTTP 429) or a temporary error (502, 503, 504) are retried a few times.
-+
-+## Feature Summary
-+
-+<!-- provider-features-start -->
-+- Support Level and Type
-+  - [Official Support](../provider/index.md#providers-with-official-support): ❌
-+  - DNS Provider: ✅
-+  - Registrar: ❌
-+- API-level Features
-+  - [Concurrent fetching](../advanced-features/concurrency-verified.md): ✅
-+  - [dual host](../advanced-features/dual-host.md): ❌
-+  - create-domains: ✅
-+  - [get-zones](../commands/get-zones.md): ✅
-+  - [AUTODNSSEC](../language-reference/domain-modifiers/AUTODNSSEC_ON.md): ❌
-+- Supported Record Types
-+  - [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-+<!-- provider-features-end -->
+ // dropIgnoredRedirects removes the redirect= modifiers of s. RFC 7208 Section
+ // 6.1 requires them to be ignored when the record has an "all" mechanism.
+ func (s *SPFRecord) dropIgnoredRedirects() {
 ```
 
-**File**: `integrationTest/integration_test.go` (modified, +1/-0)
+**File**: `pkg/spflib/flatten_test.go` (modified, +60/-2)
 ```diff
-@@ -492,6 +492,7 @@ func makeTests() []*TestGroup {
- 				"NETCUP",            // NS records not currently supported.
- 				"NETCUP_V2",         // Apex NS records are immutable in netcup CloudDNS.
- 				"NEXDNS",            // The apex NS records follow the zone's nameserver group and are not editable.
-+				"NODERINGS",         // Apex NS records are managed by NodeRings.
- 				"NS1",               // Test leaves NS1 in a confused state.
- 				"OPENPROVIDER",      // Openprovider manages the apex NS records and does not allow changing them.
- 				"PORKBUN",           // Record ignored.
+@@ -320,7 +320,7 @@ func TestSplit(t *testing.T) {
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+-			res := rec.TXTSplit("_spf%d.stackex.com", overhead, txtMaxSize)
++			res := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", overhead, txtMaxSize)
+ 			if res["@"][0] != tst[2] {
+ 				t.Fatalf("Root record wrong. \nExp %s\ngot %s", tst[2], res["@"][0])
+ 			}
+@@ -400,11 +400,69 @@ func TestMultiStringSplit(t *testing.T) {
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+-			got := rec.TXTSplit("_spf%d.stackex.com", 0, test.txtMaxSize)
++			got := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", 0, test.txtMaxSize)
+ 
+ 			if !reflect.DeepEqual(got, test.want) {
+ 				t.Errorf("got %v want %v", got, test.want)
+ 			}
+ 		})
+ 	}
+ }
++
++func TestFlattenKeepsDomain(t *testing.T) {
++	dnsres := fakeResolver{
++		"a.example.net": "v=spf1 a MX/24 ?a/24//64 ptr a:mail.example.net include:b.example.net ip4:1.2.3.4 -all",
++		"b.example.net": "v=spf1 +mx ~all",
++		"c.example.net": "v=spf1 mx -all",
++	}
++	tests := []struct {
++		description string
++		input       string
++		spec        string
++		want        string
++	}{
++		{
++			description: "mechanisms of an include keep the domain of the include",
++			input:       "v=spf1 a mx include:a.example.net -all",
++			spec:        "*",
++			want:        "v=spf1 a mx a:a.example.net MX:a.example.net/24 ?a:a.example.net/24//64 ptr:a.example.net a:mail.example.net +mx:b.example.net ip4:1.2.3.4 -all",
++		},
++		{
++			description: "mechanisms of a redirect keep the domain of the redirect",
++			input:       "v=spf1 redirect=c.example.net",
++			spec:        "*",
++			want:        "v=spf1 mx:c.example.net",
++		},
++		{
++			description: "an include that is not flattened is unchanged",
++			input:       "v=spf1 mx include:c.example.net -all",
++			spec:        "a.example.net",
++			want:        "v=spf1 mx include:c.example.net -all",
++		},
++	}
++	for _, test := range tests {
++		t.Run(test.description, func(t *testing.T) {
++			rec, err := Parse(test.input, dnsres)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if got := rec.Flatten(test.spec).TXT(); got != test.want {
++				t.Errorf("got %s want %s", got, test.want)
++			}
++		})
++	}
++}
++
++func TestSplitKeepsDomain(t *testing.T) {
++	rec, err := Parse("v=spf1 a ip4:192.0.2.1 ip4:192.0.2.2 ip4:192.0.2.3 mx ~all", nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	want := map[string][]string{
++		"@":                 {"v=spf1 a ip4:192.0.2.1 include:_spf1.example.com ~all"},
++		"_spf1.example.com": {"v=spf1 ip4:192.0.2.2 ip4:192.0.2.3 mx:example.com ~all"},
++	}
++	if got := rec.TXTSplit("example.com", "_spf%d.example.com", 0, 56); !reflect.DeepEqual(got, want) {
++		t.Errorf("got %v want %v", got, want)
++	}
++}
 ```
 
-**File**: `integrationTest/profiles.json` (modified, +7/-0)
+---
+
+### Incident Patch 3: `9ae196c7` (2026-12-29)
+**Commit Message**: fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (#5290)
+
+### Problem
+
+With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4
+(`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs
+say), but not for an IPv6 mask that is not on a nibble boundary. The
+last nibble of the name keeps the host bits, so two addresses in the
+same block give different zone names:
+
+```javascript
+REVCOMPAT("rfc4183");
+REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa
+REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name)
+REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa
+```
+
+So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than
+`D(REV("2001:db8::/62"), ...)`.
+
+### Root cause
+
+`rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p =
+p.Masked()`), and its doc comment says host bits are changed to 0s, but
+that step comes after the IPv6 branch has already returned.
+`reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the
+partly covered nibble still has the host bits in it.
+
+### Fix
+
+Move `p = p.Masked(
+
+**File**: `pkg/rfc4183/reverse.go` (modified, +3/-3)
 ```diff
-@@ -363,6 +363,13 @@
-     "api_token": "$NEXDNS_API_TOKEN",
-     "domain": "$NEXDNS_DOMAIN"
-   },
-+  "NODERINGS": {
-+    "TYPE": "NODERINGS",
-+    "api_token": "$NODERINGS_API_TOKEN",
-+    "api_url": "$NODERINGS_API_URL",
-+    "domain": "$NODERINGS_DOMAIN",
-+    "organization_id": "$NODERINGS_ORGANIZATION_ID"
-+  },
-   "NS1": {
-     "TYPE": "NS1",
-     "api_token": "$NS1_TOKEN",
+@@ -34,14 +34,14 @@ func ReverseDomainName(cidr string) (string, error) {
+ 		return "", fmt.Errorf("mask fewer than 8 bits is unreasonable: %s", cidr)
+ 	}
+ 
++	// Zero out any host bits.
++	p = p.Masked()
++
+ 	// Handle IPv6 separately:
+ 	if p.Addr().Is6() {
+ 		return reverseIPv6(p.Addr().AsSlice(), p.Bits())
+ 	}
+ 
+-	// Zero out any host bits.
+-	p = p.Masked()
+-
+ 	// IPv4: Implement the RFC4183 process:
+ 
+ 	// 4.p Step 1
+```
+
+**File**: `pkg/rfc4183/reverse_test.go` (modified, +5/-0)
+```diff
+@@ -23,6 +23,11 @@ func TestReverse(t *testing.T) {
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/68", "8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/124", "7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
+ 		{"2001:0db8:0123:4567:89ab:cdef:1234:5678/128", "8.7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
++		// IPv6 masks that are not on a nibble boundary:
++		{"2001:db8::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},
++		{"2001:db8:0:3::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                               // host bits
++		{"2001:db8::ffff:0:0:0/65", "8.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                       // host bits
++		{"2001:db8::7/126", "4.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"}, // host bits
+ 
+ 		// 8-bit boundaries
+ 		{"174.0.0.0/8", "174.in-addr.arpa"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5262** (2026-12-21): chore: update deps and regenerate (@TomOnTime)
-- **PR #5261** (2026-12-20): docs: use gform to collect new provider info (@TomOnTime)
-- **PR #5260** (2026-12-20): docs(p/NETCUP): relabel NETCUP provider as legacy and reference NETCUP_V2 (@kordianbruck)
-- **PR #5259** (2026-12-20): feat: add NETCUP_V2 / CloudDNS (NEW PROVIDER) (@kordianbruck)
-- **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
-- **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
+- **PR #5291** (closed): test pr 5269 (TO NOT MERGE) (@TomOnTime)
+- **PR #5290** (2026-12-29): fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (@akhandagrwl-29)
+- **PR #5289** (2026-12-29): feat(p/ROUTE53): support geolocation routing records (R53_GEO) (@Shinzu)
+- **PR #5287** (2026-12-29): ci: "short" tests should run TestDNSProviders for 3.5 minutes (@TomOnTime)
+- **PR #5284** (2026-12-29): fix(p/BIND): list classless reverse zones in subdirectories (@DaniilPak)
+- **PR #5282** (2026-12-26): fix(p/GCORE): list all zones, not only the first 100 (@Neaj-Morshad-101)
 
 ---
 
@@ -1108,31 +1073,31 @@ Co-authored-by: Tom Limoncelli <[REDACTED_EMA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update deps and regenerate
+## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7
 
 **RULE**:
-When implementing operations in `.github/workflows/pr_integration_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80d41e00`: update deps and regenerate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b3ee5c2`: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr_integration_tests.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80d41e00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b3ee5c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

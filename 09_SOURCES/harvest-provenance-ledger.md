@@ -22784,3 +22784,8 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `46419d3c` | Multi-dimensional audit evidence | 2026-12-30T04:42:23.887Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `60f05622` | Multi-dimensional audit evidence | 2026-12-30T04:42:28.876Z |
 | `learn-dom-l-6a847650` | `project://jithin-sabu-purge-app` | `60f05622` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md` | 2026-12-30T04:43:13.510Z |
+| `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T04:55:13.929Z |
+| `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `b8703767` | Multi-dimensional audit evidence | 2026-12-30T04:55:22.436Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `65686e0b` | Multi-dimensional audit evidence | 2026-12-30T04:55:24.704Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `778d84e9` | Multi-dimensional audit evidence | 2026-12-30T04:55:30.174Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `eddce439` | Multi-dimensional audit evidence | 2026-12-30T04:55:30.287Z |

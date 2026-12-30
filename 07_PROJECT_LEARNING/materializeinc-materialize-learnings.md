@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `ad7671e5`  
+> **Source Version**: `778d84e9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T19:03:03.494Z  
+> **Timestamp**: 2026-12-30T04:55:28.483Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T19:03:03.489Z  
+> **Harvest Timestamp**: 2026-12-30T04:55:28.479Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1081,11 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41849** (2026-12-27): **chore(deps): update dependency @hookform/resolvers to v7.0.27**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@hookform/resolvers](https://react-hook-form.com) ([source](https://redirect.github.com/react-hook-form/resolvers)) | [`7.0.26` → `7.0.27`](https://renovatebot.com/diffs/npm/@hookform%2fresolvers/7.0.26/7.0.27) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@hookform%2fresolvers/7.0.27?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@hookform%2fresolvers/7.0.26/7.0.27?slim=true) |  ---  ### Release Notes  <details> <summary>react-hook-form/resolvers (@&#8203;hookform/resolvers)</summary>  ### [`v7.0.27`](https://redirect.github.com/react-hook-form/resolvers/releases/tag/v7.0.27)  [Compare Source](https://redirect.github.com/react-hook-form/resolvers/compare/v7.0.26...v7.0.27)  ##### Bug Fixes  - keep nested field errors regardless of error order ([#&#8203;936](https://redirect.github.com/react-hook-form/resolvers/issues/936)) ([b38ca60](https://redirect.github.com/react-hook-form/resolvers/commit/b38ca60d3ac49b84ffd3ff8cfa7ace95be022223))  </details>  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Saturday (`* * * * 6`)   - Between 12:00 AM and 03:59 AM, only on Sunday (`* 0-3 * * 0`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever P
+- **Issue #41868** (2026-12-29): **ssh: upgrade bundled OpenSSH client to 10.7p2**
+  *Symptoms*: Upgrades the statically linked `ssh` client shipped in the `environmentd`, `clusterd`, `materialized` and `prod-base` images from OpenSSH 10.6p2 to 10.7p2. Materialize uses it for SSH tunnel connections.  ### Motivation  10.7 is a large upstream bug fix release that includes security fixes ([release notes](https://www.openssh.com/releasenotes.html)). The most serious client bug it fixes is in multiplexing with `-O proxy`, which our tunnel code does not use. We do pick up the ControlMaster and connect-timeout fixes.  ### Risks  * **Untrusted host keys:** 10.7 refuses ControlMaster port forwards when `StrictHostKeyChecking=no` lets a connection continue past a changed host key. Tunnels use that setting with `UserKnownHostsFile=/dev/null`, so a bastion's key is always new, never changed, and forwarding still works. * **Key exchange order:** the classical fallbacks now prefer NIST P-384 and P-521 over curve25519. Bastions without post-quantum key exchange may negotiate a different algorithm than before. * **Rollback:** revert this PR.  `V_10_7_P1` and `V_10_7_P2` are the same commit. Upstream's binary reports `10.7p2`, so the pin uses that tag.  ### Verification  * Built the image on arm64 against the pinned AWS-LC. `ssh -V` reports `OpenSSH_10.7p2, AWS-LC 4.2.0`. * Opened a ControlMaster to the `ssh-bastion-host` base image with the options the `openssh` crate passes, deleted the private key, added a local forward over the control socket, and read data through it. * The existing
 
-- **Issue #41848** (2026-12-27): **chore(deps): update dependency diff to v10**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [diff](https://redirect.github.com/kpdecker/jsdiff) | [`^9.0.0` → `^10.0.0`](https://renovatebot.com/diffs/npm/diff/9.0.0/10.0.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/diff/10.0.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/diff/9.0.0/10.0.1?slim=true) |  ---  ### Release Notes  <details> <summary>kpdecker/jsdiff (diff)</summary>  ### [`v10.0.1`](https://redirect.github.com/kpdecker/jsdiff/blob/HEAD/release-notes.md#1001)  [Compare Source](https://redirect.github.com/kpdecker/jsdiff/compare/v10.0.0...v10.0.1)  Just 10.0.0 without the big .yarn folder that I included in the 10.0.0 release by mistake. Sorry!  ### [`v10.0.0`](https://redirect.github.com/kpdecker/jsdiff/blob/HEAD/release-notes.md#1000)  [Compare Source](https://redirect.github.com/kpdecker/jsdiff/compare/v9.0.0...v10.0.0)  Many performance improvements (including fixing potential denial-of-service vulns), significant correctness improvements to patch-generation and patch-applying functions, plus many minor correctness improvements. A full list of changes:  - [#&#8203;697](https://redirect.github.com/kpdecker/jsdiff/pull/697) *`diffJson` now correctly handles JSON objects containing a key named `__proto__`*. (Previously, the returned diff would be as if the `__
+- **Issue #41867** (2026-12-29): **docs: add M.1-pico to the M.1 cluster size table**
+  *Symptoms*: Adds `M.1-pico` (0.09 credits per hour, 13 GiB) to the M.1 cluster size table. Follow-up to #41864.  - https://preview.materialize.com/materialize/41867/sql/create-cluster/ - https://preview.materialize.com/materialize/41867/sql/alter-cluster/ - https://preview.materialize.com/materialize/41867/sql/create-cluster-replica/  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,187 +1102,344 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad7671e5` (2026-12-28)
-**Commit Message**: console: hide Create New when the org is blocked or has no environment (#41736)
+### Incident Patch 1: `778d84e9` (2026-12-30)
+**Commit Message**: ci: Detect crashed test threads (#41852)
 
-The Create New menu showed Cluster and Source disabled with "You do not
-have permission to create clusters", even for admins. That was wrong
-when the org is blocked or has no environment: there is nowhere to
-create anything yet. This was the first thing the user reported in
-INC-1414.
+Python only prints an exception that ends a `Thread`, so the test can
+still pass. `ci-annotate-errors` now matches these tracebacks.
 
-Create New now sits in `HideIfEnvironmentDisabled`, like the other
-region-scoped nav items. The permission tooltip still shows on a ready
-environment when the user lacks the privilege.
+Threads in three Cluster tests crashed unnoticed:
 
-Adds `NavBar.test.tsx`: Create New shows on a ready environment and is
-hidden for a blocked org and for a region with no environment.
+* `test_read_frontier_advancement` and `test_github_10102`
+([example](https://buildkite.com/materialize/test/builds/147840#01a2b9f2-e9a1-4492-81c1-e5b1854adab6))
+expect an error text that #37403 changed.
+* `test_http_race_condition`
+([example](https://buildkite.com/materialize/test/builds/147632#01a29b0c-c11b-495c-a9c5-19db5c9372a5))
+sometimes loses workers, because `requests` raises a `ConnectionError`
+when a timeout hits while reading the body.
 
-Closes: [CNS-309](https://linear.app/materializeinc/issue/CNS-309)
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `console/src/layouts/NavBar.test.tsx` (added, +74/-0)
+**File**: `misc/python/materialize/cli/ci_annotate_errors.py` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,74 @@
-+// Copyright Materialize, Inc. and contributors. All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+import { screen } from "@testing-library/react";
-+import React from "react";
-+
-+import { buildCloudOrganizationsResponse } from "~/api/mocks/cloudGlobalApiHandlers";
-+import server from "~/api/mocks/server";
-+import { CloudAppConfig } from "~/config/AppConfig";
-+import { appConfigAtom } from "~/config/store";
-+import { LoadedEnvironment } from "~/store/environments";
-+import {
-+  disabledEnvironment,
-+  healthyEnvironment,
-+  renderComponent,
-+  setFakeEnvironment,
-+} from "~/test/utils";
-+
-+import { NavBar } from "./NavBar";
-+
-+const renderNavBar = (environment: LoadedEnvironment = healthyEnvironment) =>
-+  renderComponent(<NavBar isCollapsed={false} />, {
-+    initializeState: async ({ set }) => {
-+      set(appConfigAtom, new CloudAppConfig());
-+      await setFakeEnvironment(set, "aws/us-east-1", environment);
-+    },
-+  });
-+
-+describe("NavBar", () => {
-+  afterEach(() => {
-+    server.resetHandlers();
-+  });
-+
-+  it("shows Create New when the environment is ready", async () => {
-+    await renderNavBar();
-+    expect(
-+      await screen.findByRole("button", { name: "Create New" }),
-+    ).toBeVisible();
-+  });
-+
-+  it("hides Create New when the organization is blocked", async () => {
-+    server.use(
-+      buildCloudOrganizationsResponse({
-+        payload: {
-+          id: "org_id",
-+          name: "Test Organization",
-+          blocked: true,
-+          onboarded: true,
-+          trialExpiresAt: null,
-+          subscription: { type: "on-demand", marketplace: "direct" },
-+        },
-+      }),
-+    );
-+    await renderNavBar();
-+    expect(await screen.findByText("Usage & Billing")).toBeVisible();
-+    expect(
-+      screen.queryByRole("button", { name: "Create New" }),
-+    ).not.toBeInTheDocument();
-+  });
-+
-+  it("hides Create New when the region has no environment", async () => {
-+    await renderNavBar(disabledEnvironment);
-+    expect(await screen.findByText("Usage & Billing")).toBeVisible();
-+    expect(
-+      screen.queryByRole("button", { name: "Create New" }),
-+    ).not.toBeInTheDocument();
-+  });
-+});
+@@ -134,6 +134,8 @@
+     # sql logic tests
+     | Rewrite\ SLT\ files\ locally\ with:\ [\s\S]*? ^EOF$
+     | ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z\s+thread\ '.*?'\ panicked\ at\ .*\n.*
++    # Python only prints an exception that ends a thread, the test can still pass
++    | ^Exception\ in\ thread\ .*:\nTraceback[\s\S]*? ^\w
+     # rdkafka assertions
+     | Assertion\ `.*'\ failed\.
+     | Invalid\ data\ in\ source\ errors,\ saw\ retractions
 ```
 
-**File**: `console/src/layouts/NavBar.tsx` (modified, +3/-1)
+**File**: `test/cluster/mzcompose.py` (modified, +3/-3)
 ```diff
-@@ -243,7 +243,9 @@ export const NavBar = ({ isCollapsed, accountOnly }: NavBarProps) => {
-               />
-             </Box>
-           )}
--          {!accountOnly && <CreateObjectButton isCollapsed={isCollapsed} />}
-+          <HideIfEnvironmentDisabled>
-+            <CreateObjectButton isCollapsed={isCollapsed} />
-+          </HideIfEnvironmentDisabled>
-           <AppConfigSwitch
-             cloudConfigElement={({ runtimeConfig }) => (
-               <CloudNavMenu
+@@ -6620,7 +6620,7 @@ def worker() -> None:
+                     headers={"content-type": "application/json"},
+                     timeout=timeout,
+                 )
+-            except requests.exceptions.ReadTimeout:
++            except requests.exceptions.RequestException:
+                 continue
+             assert result.status_code == 200, result
+ 
+@@ -6771,7 +6771,7 @@ def subscribe():
+         except DatabaseError as exc:
+             assert (
+                 exc.diag.message_primary
+-                == 'query could not complete because relation "materialize.public.mv2" was dropped'
++                == "relation 'materialize.public.mv2' was dropped"
+             )
+ 
+     subscribe_thread = Thread(target=subscribe)
+@@ -9004,7 +9004,7 @@ def subscribe():
+         except DatabaseError as exc:
+             assert (
+                 exc.diag.message_primary
+-                == 'query could not complete because relation "materialize.public.mv" was dropped'
++                == "relation 'materialize.public.mv' was dropped"
+             ), exc
+ 
+     subscribe_thread = Thread(target=subscribe)
 ```
 
 ---
 
-### Incident Patch 2: `7f5ac22e` (2026-12-28)
-**Commit Message**: adapter: Refuse reads in DDL transactions before planning them (#41808)
+### Incident Patch 2: `e49141af` (2026-12-29)
+**Commit Message**: docs: update the default size of the quickstart cluster (#41864)
 
-`BEGIN; CREATE SOURCE s FROM LOAD GENERATOR AUCTION; SELECT * FROM s`
-aborts environmentd. Names resolve in the catalog of the transaction,
-but the IDs are then looked up in the shared catalog, which does not
-have the new source. Are we ok that this blocks some read queries that
-would have worked before?
+### Motivation
 
-Caused by #33190
+New regions in Materialize Cloud now start with an `M.1-pico`
+`quickstart` cluster, at 0.09 credits per hour. The docs still say
+`25cc`, at 0.25.
 
-Closes: [SQL-992](https://linear.app/materializeinc/issue/SQL-992)
+Part of [CLO-607](https://linear.app/materializeinc/issue/CLO-607).
+
+### Description
+
+* The cluster pages give the default size of `quickstart` for each
+deployment: `M.1-pico` in Materialize Cloud and `25cc` in Self-Managed
+Materialize, where the Helm chart's
+`operator.clusters.defaultSizes.default` is unchanged.
+* Both free trial examples use `M.1-pico` for `quickstart`. The
+three-cluster total goes from 1.75 to 1.59 credits per hour, and
+`quickstart` alone from 0.25 to 0.09.
+
+The cluster size tables do not list `M.1-pico` yet. That is not part of
+this change.
+
+### Verification
+
+Docs only. No tests were added.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `src/adapter/src/peek_sequencing.rs` (modified, +5/-0)
+**File**: `doc/user/content/clusters/system-clusters.md` (modified, +4/-3)
 ```diff
-@@ -337,6 +337,11 @@ impl PeekClient {
-             }
-         };
+@@ -18,9 +18,10 @@ experience as well as support system administration tasks.
  
-+        // Names resolve in the transaction's catalog, and `catalog` panics on IDs that it lacks.
-+        if session.transaction().is_ddl() {
-+            return Err(AdapterError::DDLOnlyTransaction);
-+        }
-+
-         // # From handle_execute_inner
+ ### `quickstart` cluster
  
-         let conn_catalog = catalog.for_session(session);
+-A cluster named `quickstart` with a size of `25cc` and a replication factor of
+-`1` will be pre-installed in every environment. You can modify or drop this
+-cluster at any time.
++A cluster named `quickstart` with a replication factor of `1` will be
++pre-installed in every environment. Its default size is `M.1-pico` in
++Materialize Cloud and `25cc` in Self-Managed Materialize. You can modify or drop
++this cluster at any time.
+ 
+ {{< note >}}
+ The default value for the `cluster` session parameter is `quickstart`.
 ```
 
-**File**: `test/sqllogictest/transactions.slt` (modified, +14/-0)
+**File**: `doc/user/content/materialize-cloud/free-trials.md` (modified, +4/-4)
 ```diff
-@@ -1392,6 +1392,20 @@ SELECT * FROM blue_t1 LIMIT 1;
- ----
- 10
+@@ -35,9 +35,9 @@ Cluster     | Size      | Replication factor | Credits per hour
+ ------------|-----------|--------------------|-----------------
+ `ingest`    | `50cc`    | 1                  | 0.5
+ `compute`   | `50cc`    | 2                  | 1 (0.5 each)
+-`quickstart`| `25cc`    | 1                  | 0.25
++`quickstart`| `M.1-pico`| 1                  | 0.09
  
-+# An object created in the same transaction cannot be read either.
-+
-+statement ok
-+BEGIN;
-+
-+statement ok
-+CREATE SOURCE s FROM LOAD GENERATOR COUNTER;
-+
-+statement error transactions which modify objects are restricted to just modifying objects
-+SELECT count(*) FROM s;
-+
-+statement ok
-+ROLLBACK;
-+
- # Make sure SHOW COLUMNS does not use a different cluster during a transaction.
+-In this case, your credit consumption rate would be 1.75 credits per hour, which
++In this case, your credit consumption rate would be 1.59 credits per hour, which
+ is under the rate limit of 4 credits per hour.
+ 
+ ### How long does a free trial last?
+@@ -62,12 +62,12 @@ SELECT sum(s.credits_per_hour) AS credit_consumption_rate
+ 
+ For example, if you start your free trial by following the [getting started guide](/get-started/quickstart),
+ or if you otherwise only use the pre-installed `quickstart` cluster
+-(`25cc`), you will end up consuming `.25` credit per hour:
++(`M.1-pico`), you will end up consuming `.09` credit per hour:
+ 
+ ```nofmt
+  credit_consumption_rate
+ -------------------------
+-                     .25
++                     .09
+ (1 row)
+ ```
+ 
+```
+
+**File**: `doc/user/content/sql/create-cluster.md` (modified, +3/-2)
+```diff
+@@ -18,8 +18,9 @@ menu:
+ ### Initial state
+ 
+ Each Materialize region initially contains a [pre-installed cluster](/sql/show-clusters/#pre-installed-clusters)
+-named `quickstart` with a size of `25cc` and a replication factor of `1`. You
+-can drop or alter this cluster to suit your needs.
++named `quickstart` with a replication factor of `1`. Its default size is
++`M.1-pico` in Materialize Cloud and `25cc` in Self-Managed Materialize. You can
++drop or alter this cluster to suit your needs.
+ 
+ ### Choosing a cluster
+ 
+```
+
+**File**: `doc/user/content/sql/show-clusters.md` (modified, +4/-3)
+```diff
+@@ -41,9 +41,10 @@ pre-installed.
+ 
+ ### `quickstart` cluster
+ 
+-A cluster named `quickstart` with a size of `25cc` and a replication factor of
+-`1` will be pre-installed in every environment. You can modify or drop this
+-cluster at any time.
++A cluster named `quickstart` with a replication factor of `1` will be
++pre-installed in every environment. Its default size is `M.1-pico` in
++Materialize Cloud and `25cc` in Self-Managed Materialize. You can modify or drop
++this cluster at any time.
+ 
+ {{< note >}}
+ The default value for the `cluster` session parameter is `quickstart`.
+```
+
+---
+
+### Incident Patch 3: `dfe6376a` (2026-12-29)
+**Commit Message**: Fix flip_activities view in quickstart tutorial and test (#41859)
+
+### Motivation
+
+`quickstart.td` [failed when it ran across midnight
+UTC](https://buildkite.com/materialize/test/builds/147861#01a2bf12-3fdc-4b51-9ce1-61f01d1adde1),
+because it checks `timeframe_days`, which counts midnights. The failure
+also showed that the `flip_activities` view is wrong. The `datediff`
+arguments were swapped, and nothing required the sale to come after the
+purchase. The one flip the test expected was a user who sold first and
+bought 33 seconds later.
+
+### Description
+
+#38865 fixed this view in the docs. This applies the same fix to the
+Console's quickstart tutorial and to `quickstart.td`.
+
+The test's generator now emits more rows, because the old data contained
+no real flip. The test checks one real flip and one sale before purchase
+that must not count. It leaves out `timeframe_days`, since a real flip
+can also span midnight.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Dennis Felsing <[REDACTED_EMAIL]>
+
+**File**: `console/src/platform/shell/Tutorial.tsx` (modified, +3/-2)
+```diff
+@@ -750,13 +750,14 @@ SELECT w2.seller as flipper_id,
+        w2.amount AS sold_amount,
+        w1.amount AS purchased_amount,
+        w2.amount - w1.amount AS diff_amount,
+-       datediff('days', w2.bid_time, w1.bid_time)
++       datediff('days', w1.bid_time, w2.bid_time)
+           AS timeframe_days
+ FROM winning_bids AS w1
+ JOIN winning_bids AS w2
+   ON w1.buyer = w2.seller AND w1.item = w2.item
+ WHERE w2.amount > w1.amount
+-  AND datediff('days',w2.bid_time,w1.bid_time) < 8
++  AND w2.bid_time > w1.bid_time
++  AND datediff('days', w1.bid_time, w2.bid_time) < 8
+ ;`}
+                 title="Create a view flip_activities"
+               />
+```
+
+**File**: `test/testdrive/quickstart.td` (modified, +25/-21)
+```diff
+@@ -7,15 +7,15 @@
+ # the Business Source License, use of this software will be governed
+ # by the Apache License, Version 2.0.
+ 
+-# This test verifies the Quickstart page works: https://materialize.com/docs/get-started/quickstart/
++# This test verifies the Console's quickstart tutorial works: console/src/platform/shell/Tutorial.tsx
+ # Uses shared compute+storage cluster
  #
- # SHOW COLUMNS is planned separately from other SHOW statements, and previously it would ignore
+-# Deviations from the page, and why:
++# Deviations from the tutorial, and why:
+ #
+-# - The generator runs with (TICK INTERVAL '0.05s', UP TO 1000) instead of the
+-#   page's (TICK INTERVAL '1s', AS OF 100000), so the dataset is finite and the
+-#   row contents are deterministic under the generator's fixed RNG seed.
+-# - All five auction relations get a table, not just the page's `auctions` and
++# - The generator runs with (TICK INTERVAL '0.01s', UP TO 4000) instead of the
++#   tutorial's (TICK INTERVAL '1s', AS OF 100000), so the dataset is finite and
++#   the row contents are deterministic under the generator's fixed RNG seed.
++# - All five auction relations get a table, not just the tutorial's `auctions` and
+ #   `bids`, to keep coverage of ingesting every relation of a multi-output
+ #   source.
+ # - `auctions.end_time` is wall-clock derived (generation time + 10s), so
+@@ -36,7 +36,7 @@ $ set-sql-timeout duration=60s
+ > CREATE SOURCE auction_house
+   IN CLUSTER quickstart_tutorial
+   FROM LOAD GENERATOR AUCTION
+-  (TICK INTERVAL '0.05s', UP TO 1000)
++  (TICK INTERVAL '0.01s', UP TO 4000)
+ 
+ > CREATE TABLE accounts FROM SOURCE auction_house (REFERENCE accounts);
+ > CREATE TABLE auctions FROM SOURCE auction_house (REFERENCE auctions);
+@@ -101,21 +101,22 @@ Target cluster: quickstart_tutorial
+ 44 719 4 96 "Best Pizza in Town" 2822
+ 62 3016 6 77 "Best Pizza in Town" 2500
+ 
+-# Step 5: auction flipping activity. Buying an item and reselling the same item
+-# at a higher price within 8 days.
++# Step 5: auction flipping activity. Buying an item and then reselling the same
++# item at a higher price within 8 days.
+ > CREATE VIEW flip_activities AS
+   SELECT w2.seller as flipper_id,
+          w2.item AS item,
+          w2.amount AS sold_amount,
+          w1.amount AS purchased_amount,
+          w2.amount - w1.amount AS diff_amount,
+-         datediff('days', w2.bid_time, w1.bid_time) AS timeframe_days
++         datediff('days', w1.bid_time, w2.bid_time) AS timeframe_days
+    FROM  winning_bids AS w1
+      JOIN winning_bids AS w2
+        ON w1.buyer = w2.seller
+           AND w1.item = w2.item
+    WHERE w2.amount > w1.amount
+-     AND datediff('days', w2.bid_time, w1.bid_time) < 8
++     AND w2.bid_time > w1.bid_time
++     AND datediff('days', w1.bid_time, w2.bid_time) < 8
+ 
+ # Indexes on the complete join keys, so the self-join does not have to form
+ # every pair of rows sharing an `item` before filtering on buyer/seller.
+@@ -127,8 +128,8 @@ Target cluster: quickstart_tutorial
+ ? EXPLAIN OPTIMIZED PLAN AS VERBOSE TEXT FOR SELECT * FROM flip_activities
+ Explained Query:
+   Project (#1, #5, #10, #3, #15, #14)
+-    Filter (#14 < 8) AND (#10{amount} > #3{amount})
+-      Map (datediff("days", #11{bid_time}, #4{bid_time}), (#10{amount} - #3{amount}))
++    Filter (#14 < 8) AND (#10{amount} > #3{amount}) AND (#11{bid_time} > #4{bid_time})
++      Map (datediff("days", #4{bid_time}, #11{bid_time}), (#10{amount} - #3{amount}))
+         Join on=(#1{buyer} = #13{seller} AND #5{item} = #12{item}) type=differential
+           ArrangeBy keys=[[#5{item}, #1{buyer}]]
+             ReadIndex on=winning_bids wins_by_item_buyer=[differential join]
+@@ -149,12 +150,15 @@ Target cluster: quickstart_tutorial
+ > SELECT count(*) FROM flip_activities WHERE sold_amount <= purchased_amount
+ 0
+ 
+-# The generated data contains exactly one flip, even once every auction has
+-# ended: user 2646 bought a "City Bar Crawl" for 46 and resold it for 99. Since
+-# `flip_activities` is append-only here and never exceeds this one row, matching
+-# the full view is stable rather than a race against ingestion.
+-> SELECT * FROM flip_activities
+-2646 "City Bar Crawl" 99 46 53 0
++# User 1396 bought a "Best Pizza in Town" for 73 and later resold it for 97.
++# User 2330 sold a "City Bar Crawl" for 89 before buying one for 69, which is not
++# a flip. Both of 2330's auctions end before 1396's flip shows up. User 2646 also
++# sells before buying, but only 5 seconds apart, so a stalled generator can turn
++# that into a flip and the check leaves it out. `timeframe_days` is left out
++# because `datediff` counts midnights, so it is 1 when midnight UTC falls between
++# the two bids.
++> SELECT flipper_id, item, sold_amount, purchased_amount, diff_amount FROM flip_activities WHERE flipper_id IN (1396, 2330)
++1396 "Best Pizza in Town" 97 73 24
+ 
+ # Only `known_flippers` can flag a flipper in this dataset. The single flip
+ # activity does not reach the view's `HAVING count(*) >= 2` threshold.
+@@ -181,11 +185,11 @@ $ set-regex match=\d{13,20} replacement=<TIMESTAMP>
+ # is outside the generator's user id range (1.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41849** (2026-12-27): chore(deps): update dependency @hookform/resolvers to v7.0.27 (@materialize-renovate[bot])
-- **PR #41848** (2026-12-27): chore(deps): update dependency diff to v10 (@materialize-renovate[bot])
-- **PR #41847** (2026-12-27): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
-- **PR #41846** (2026-12-27): chore(deps): update console simple (@materialize-renovate[bot])
-- **PR #41845** (2026-12-27): chore(deps): update cargo-root simple (@materialize-renovate[bot])
-- **PR #41844** (2026-12-27): chore(deps): update ci-and-tests (@materialize-renovate[bot])
+- **PR #41868** (2026-12-29): ssh: upgrade bundled OpenSSH client to 10.7p2 (@jasonhernandez)
+- **PR #41867** (2026-12-29): docs: add M.1-pico to the M.1 cluster size table (@val-materialize)
+- **PR #41865** (2026-12-29): console: say new regions start with an M.1-pico quickstart cluster (@tonydu-mz)
+- **PR #41864** (2026-12-29): docs: update the default size of the quickstart cluster (@tonydu-mz)
+- **PR #41859** (2026-12-29): Fix flip_activities view in quickstart tutorial and test (@tonydu-mz)
+- **PR #41858** (closed): ci: Retry a git checkout that takes longer than 3 minutes (@tonydu-mz)
 
 ---
 
@@ -1302,56 +1459,22 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console: hide Create New when the org is blocked or has no environment
+## X. ci: Detect crashed test threads
 
 **RULE**:
-When implementing operations in `console/src/layouts/NavBar.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `misc/python/materialize/cli/ci_annotate_errors.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad7671e5`: console: hide Create New when the org is blocked or has no environment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `778d84e9`: ci: Detect crashed test threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/src/layouts/NavBar.test.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/cli/ci_annotate_errors.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Copyright Materialize, Inc. and contributors. All rights reserved.
-//
-// Use of this software is governed by the Business Source License
-// included in the LICENSE file.
-//
-// As of the Change Date specified in that file, in accordance with
-// the Business Source License, use of this software will be governed
-// by the Apache License, Version 2.0.
-
-import { screen } from "@testing-library/react";
-import React from "react";
-
-import { buildCloudOrganizationsResponse } from "~/api/mocks/cloudGlobalApiHandlers";
-import server from "~/api/mocks/server";
-import { CloudAppConfig } from "~/config/AppConfig";
-import { appConfigAtom } from "~/config/store";
-import { LoadedEnvironment } from "~/store/environments";
-import {
-  disabledEnvironment,
-  healthyEnvironment,
-  renderComponent,
-  setFakeEnvironment,
-} from "~/test/utils";
-
-import { NavBar } from "./NavBar";
-
-const renderNavBar = (environment: LoadedEnvironment = healthyEnvironment) =>
-  renderComponent(<NavBar isCollapsed={false} />, {
-    initializeState: async ({ set }) => {
-      set(appConfigAtom, new CloudAppConfig());
-      await setFakeEnvironment(set, "aws/us-east-1", environment);
-    },
-  });
-
-describe("NavBar", () => {
-
+    # Python only prints an exception that ends a thread, the test can still pass
+    | ^Exception\ in\ thread\ .*:\nTraceback[\s\S]*? ^\w
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1361,4 +1484,4 @@ describe("NavBar", () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad7671e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `778d84e9` are properly handled with clean fallback behavior.
