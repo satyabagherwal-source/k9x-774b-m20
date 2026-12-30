@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T23:33:19.877Z",
-  "total_cycles_completed": 21532,
-  "total_learnings_persisted": 21532,
-  "total_rules_promoted": 18062,
+  "last_updated": "2026-12-30T23:48:53.623Z",
+  "total_cycles_completed": 21535,
+  "total_learnings_persisted": 21535,
+  "total_rules_promoted": 18064,
   "history": [
-    {
-      "timestamp": "2026-12-30T04:55:30.179Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T04:55:30.293Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:09:27.949Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T05:09:35.907Z",
       "repository": "MetrolistGroup/Metrolist",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T23:33:19.877Z",
       "repository": "ClementTsang/bottom",
       "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T23:48:38.783Z",
+      "repository": "pyannote/speaker-diarization-3.1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T23:48:48.830Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T23:48:53.623Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

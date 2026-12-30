@@ -22967,3 +22967,6 @@
 | `CYCLE-20261230-AFU4` | `2026-12-30T23:18:28.012Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16702` | Yes (`9a228a71...`) |
 | `CYCLE-20261230-TIWJ` | `2026-12-30T23:33:18.451Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`204c2cff...`) |
 | `CYCLE-20261230-TJZQ` | `2026-12-30T23:33:19.862Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16703` | Yes (`cf80d79e...`) |
+| `CYCLE-20261230-D90W` | `2026-12-30T23:48:38.768Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`8dbb6d2f...`) |
+| `CYCLE-20261230-DGRZ` | `2026-12-30T23:48:48.815Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16704` | Yes (`3253e839...`) |
+| `CYCLE-20261230-DKDM` | `2026-12-30T23:48:53.482Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`c3e3c6fd...`) |

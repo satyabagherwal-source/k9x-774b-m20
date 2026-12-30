@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T23:33:36.794Z",
+  "last_updated": "2026-12-30T23:49:02.854Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43098,
+  "total_items": 43103,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -271859,7 +271859,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
       "source_version": "hf-pyannote-speaker-diarization-3.1",
-      "content_hash": "1cea41b6978157d99ffeba058fddb7ad7993e2c7a308eef51bf1db112271da10",
+      "content_hash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
       "dossier_path": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md",
       "promoted_rules": [],
@@ -271868,7 +271868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:43:08.276Z",
+      "verified_at": "2026-12-30T23:48:38.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271885,9 +271885,9 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "repository": "pyannote/speaker-diarization-3.1",
       "source_version": "hf-pyannote-speaker-diarization-3.1",
-      "content_hash": "b831e3f502d5b2e9fdbc445fd71f03496fd99c04aa3324325bed53457eb2e061",
+      "content_hash": "555c66cb63f366062a220d0ce9824f31a413eb9438b8613d7e38a9368127b824",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T19:43:09.345Z"
+      "persisted_at": "2026-12-30T23:48:39.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-3-1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-3-1-learnings-co",
@@ -271897,9 +271897,9 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "dac6670e547404389d2d4fdb617c327cbc422d9c02388cbfec31e51a163267e5",
+      "content_hash": "3d0ed25a3f78126f961574abee1212a17503c9fd75ad1f2960b07adc58eb5fc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T19:43:33.659Z"
+      "persisted_at": "2026-12-30T23:48:58.338Z"
     },
     "rule-8642": {
       "learning_id": "rule-8642",
@@ -290304,8 +290304,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "7b605e70",
-      "content_hash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
+      "source_version": "63676b20",
+      "content_hash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -290403,6 +290403,11 @@
           "number": 16445,
           "title": "Empirical Invariant Guard in aggregatestatus.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16704,
+          "title": "Empirical Invariant Guard in binding_preemption_test.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290410,7 +290415,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T15:30:08.292Z",
+      "verified_at": "2026-12-30T23:48:48.312Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290464,10 +290469,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "7b605e70",
-      "content_hash": "2bae0d9d0192a8b200d4cd17a99daeb61cfe10ffd6cd0719c51daedde78e56e6",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-29T15:30:09.970Z"
+      "source_version": "63676b20",
+      "content_hash": "10c29a8629733d3f78b06a5783add72845d55b8694e0315abb5f3dc9bcacdbad",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T23:48:49.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -290476,10 +290481,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "7b605e70",
-      "content_hash": "a2d57a80a9c55ff77bb56adfd4968c99d08f8250e6b559927a193bac4e7c8848",
+      "source_version": "63676b20",
+      "content_hash": "8629748ad23c1178795c63cc23a13dccdb696713ac66898ba071f6f817ca6abb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T15:30:10.255Z"
+      "persisted_at": "2026-12-30T23:48:50.264Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -290527,9 +290532,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "32ddac6075909528dae4380bed70943647d8766212575987872176263fe79114",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-29T15:30:14.785Z"
+      "content_hash": "f302a67d89584498b827f9d7fc38e58642aff788033b3b373539a73f0ce89307",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T23:49:00.184Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -290539,9 +290544,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3f7219eacf2d9aa506fd56a62758b24fef2634a0616d600377e0793b9a223c7",
+      "content_hash": "968c14ba34c07e6f8ce7737c1590442a86f157def6427fe16d00436b3fa092ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T15:30:15.073Z"
+      "persisted_at": "2026-12-30T23:49:00.478Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -470062,11 +470067,16 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "aaa8494f",
-      "content_hash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
+      "source_version": "36243c8e",
+      "content_hash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "Send agent harness preamble via ACP systemPrompt",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 12978,
           "title": "Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across",
@@ -470158,7 +470168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T11:29:20.591Z",
+      "verified_at": "2026-12-30T23:48:53.063Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -470212,10 +470222,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "aaa8494f",
-      "content_hash": "1ea0929cb0e3886de3949b3f4d26d2d5ffeb1d1c8147a0c91720fb76a371e360",
+      "source_version": "36243c8e",
+      "content_hash": "a310a14726017f34367e2bd3dadc6c3f858cd1724daf14021db0a297a349878f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:29:22.966Z"
+      "persisted_at": "2026-12-30T23:48:54.757Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -470263,9 +470273,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ce8b58ab449c385df0fa0453fa7afcc8da4a0f62bb9b76601be52ed2ca5652b",
+      "content_hash": "1fe2ef1f11e0fe74bdd6c18b5802c157afd3177ac084e3dc8d9614171e8be7dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:29:43.513Z"
+      "persisted_at": "2026-12-30T23:49:02.854Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -479170,10 +479180,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "aaa8494f",
-      "content_hash": "7f073140eb064d26da61fa7f4fa79e8c818d117fdee8a752f2d82128751c9aa1",
+      "source_version": "36243c8e",
+      "content_hash": "e4aec7a9894ad73c1358b67e42096638a60c6a7908dd9199d4cc16c33bdc586a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T11:29:22.360Z"
+      "persisted_at": "2026-12-30T23:48:54.413Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -479195,9 +479205,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "137cd5b87aae760d3a1830742c43732a18b3a2b59fd61e31280017a2eeb9f982",
+      "content_hash": "6d89295989a81ecd358dcf9d8a8215c7a106043b9c566cc31ae17e43722bf3f2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T11:29:43.015Z"
+      "persisted_at": "2026-12-30T23:49:02.515Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -608287,6 +608297,68 @@
       "content_hash": "599e1be6f2c585f1943e6f6041f8f27d5619ac782cfd650e863aaf089019b811",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T23:33:31.353Z"
+    },
+    "rule-16704": {
+      "learning_id": "rule-16704",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16704,
+      "title": "Empirical Invariant Guard in binding_preemption_test.go",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "63676b20",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T23:48:48.312Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-binding_preemption_test-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-binding_preemption_test-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DOZS-empirical-invariant-guard-in-binding_preemption_test-go.md",
+      "title": "Empirical Invariant Guard in binding_preemption_test.go",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1929d73ef325afdf076ca9bcb54905fbce4791038f6d11385f63085413d75c0d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T23:48:59.464Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-karmada-io-karmada-quality-verification-intelligence-karmada-io-karmada-core-inv.md",
+      "title": "Quality & Verification Intelligence: karmada-io/karmada Core Invariants",
+      "repository": "karmada-io/karmada",
+      "source_version": "63676b20",
+      "content_hash": "2f576dc098b2eb4167607428d617165a9fad97c823fcb2199fd034b108417698",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T23:48:49.605Z"
+    },
+    "candidate_directive-send-agent-harness-preamble-via-acp-systemprompt": {
+      "item_id": "candidate_directive-send-agent-harness-preamble-via-acp-systemprompt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DR1W-send-agent-harness-preamble-via-acp-systemprompt.md",
+      "title": "Send agent harness preamble via ACP systemPrompt",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ee02a6821456c4ff8355ec9dd6f77cee6db7be3548b5333bc075c5c2baaf88a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T23:49:02.133Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-karmada-io-karmada-learnings-quality-verification-intelligence-karmada-io-karmad.md",
+      "title": "Quality & Verification Intelligence: karmada-io-karmada-learnings Core Invariants",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "350916fdbcb1747e789296b694692ee472f25a4e42df5bced3c15da195e368c1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T23:48:59.840Z"
     }
   },
   "ai-builder-brain": {

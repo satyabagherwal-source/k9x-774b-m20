@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T23:33:19.881Z",
+  "last_updated": "2026-12-30T23:48:53.627Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
-      "verified_at": "2026-12-29T15:30:08.822Z",
+      "content_hash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
+      "verified_at": "2026-12-30T23:48:48.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T15:30:08.822Z"
+      "last_updated": "2026-12-30T23:48:48.832Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -17691,14 +17691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
-      "content_hash": "1cea41b6978157d99ffeba058fddb7ad7993e2c7a308eef51bf1db112271da10",
-      "verified_at": "2026-12-22T19:43:08.800Z",
+      "content_hash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
+      "verified_at": "2026-12-30T23:48:38.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:43:08.800Z"
+      "last_updated": "2026-12-30T23:48:38.786Z"
     },
     "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF": {
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
-      "verified_at": "2026-12-29T11:29:21.191Z",
+      "content_hash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
+      "verified_at": "2026-12-30T23:48:53.626Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T11:29:21.191Z"
+      "last_updated": "2026-12-30T23:48:53.626Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

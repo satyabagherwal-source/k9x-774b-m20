@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "7b605e70",
+    "sourceVersion": "63676b20",
     "license": "Apache-2.0",
-    "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
-    "lastHarvestedAt": "2026-12-29T15:30:08.812Z",
+    "contentHash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
+    "lastHarvestedAt": "2026-12-30T23:48:48.822Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "1cea41b6978157d99ffeba058fddb7ad7993e2c7a308eef51bf1db112271da10",
-    "lastHarvestedAt": "2026-12-22T19:43:08.788Z",
+    "contentHash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
+    "lastHarvestedAt": "2026-12-30T23:48:38.775Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "aaa8494f",
+    "sourceVersion": "36243c8e",
     "license": "Apache-2.0",
-    "contentHash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
-    "lastHarvestedAt": "2026-12-29T11:29:21.176Z",
+    "contentHash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
+    "lastHarvestedAt": "2026-12-30T23:48:53.489Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

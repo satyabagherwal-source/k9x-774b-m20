@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T11:29:42.215Z",
+  "timestamp": "2026-12-30T23:49:01.915Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rerun-io-rerun-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rerun-io-rerun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T11:29:42.215Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T23:49:01.915Z`  
 > **Learning ID**: `LEARN-EVO-rerun-io-rerun-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source**: github ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
-> **Source Version**: `aaa8494f`  
+> **Source Version**: `36243c8e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T11:29:18.708Z  
+> **Timestamp**: 2026-12-30T23:48:52.149Z  
 > **Learning ID**: `learn-github-rerun-io-rerun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T11:29:18.701Z  
+> **Harvest Timestamp**: 2026-12-30T23:48:52.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 12063 stars
+- **Stars / Engagement**: 12068 stars
 
 ---
 
@@ -1744,80 +1744,517 @@ pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aaa8494f` (2026-12-28)
-**Commit Message**: Bump zbus to 5.19.1 for RUSTSEC-2026-0724
-
-_Requested via [Slack
-thread](https://rerunio.slack.com/archives/C0C7WUYSVCY/p1798434055865519)_
-
-**Before:** On Linux, one D-Bus message with an unknown header field can
-cut the Viewer's accessibility connection off from the bus
-(RUSTSEC-2026-0724, `zbus` 5.19.0).
-
-**After:** `zbus` 5.19.1 ignores such fields.
+### Incident Patch 1: `36243c8e` (2026-12-29)
+**Commit Message**: Send agent harness preamble via ACP systemPrompt
 
 ### Related
 
-* https://github.com/rustsec/advisory-db/pull/3841
+* Part of [Re:Agent — Agent Context Architecture
+(`P-RR-352`)](https://linear.app/rerun/project/reagent-agent-context-architecture-df2e2f445160)
+* Stack:
+* #6211: Document agent context routing in review and skill guides
+(merged)
+  * #6212: Send agent harness preamble via ACP `systemPrompt` (this PR)
+  * #6213: Add Harbor evals for truncated MCP rules
 
-### Why
+### Problem
 
-The daily `cargo deny` check fails on this advisory in `rerun/`.
+`re_agent` currently prepends `SessionContext::agent_harness_preamble`
+to Turn 1's `session/prompt` user message, even though
+`agent-client-protocol-schema` already exposes `system_prompt` (`append`
+mode) on `session/new` and `session/load`.
 
-### What
+Sending durable host instructions as user text has three concrete
+failure modes:
+* **Wrong role & compaction loss** — user-turn text carries lower
+priority than system instructions and gets pruned when a session
+compacts.
+* **Duplicate injection on resume** — `turns.prompts_sent` starts at `0`
+on `SessionOrigin::Loaded`, so resuming an older session can re-inject
+the preamble.
+* **Context leak into `Redactor`** — background redaction sessions clear
+`mcp_servers`, but still inherit the viewer's `preamble` and
+`additional_
 
-Lockfile only. `zbus` 6 isn't an option until `accesskit_unix` supports
-it, so this takes the 5.x backport.
+**File**: `crates/utils/re_agent/src/agent_harness/backend.rs` (modified, +148/-7)
+```diff
+@@ -5,13 +5,13 @@ use agent_client_protocol::{AcpAgent, AcpAgentConfig, Agent, Client, Error, Json
+ use agent_client_protocol_schema::ProtocolVersion;
+ use agent_client_protocol_schema::v1::{
+     AuthMethod, AuthenticateRequest, BooleanConfigOptionCapabilities, CancelNotification,
+-    ClientCapabilities, ClientSessionCapabilities, ConfigOptionUpdate, CreateElicitationRequest,
+-    ElicitationCapabilities, ElicitationFormCapabilities, Implementation, InitializeRequest,
+-    InitializeResponse, LoadSessionRequest, McpServer, McpServerStdio, NewSessionRequest,
+-    PromptRequest, RequestPermissionRequest, SessionConfigId, SessionConfigKind,
++    ClientCapabilities, ClientSessionCapabilities, ConfigOptionUpdate, ContentBlock,
++    CreateElicitationRequest, ElicitationCapabilities, ElicitationFormCapabilities, Implementation,
++    InitializeRequest, InitializeResponse, LoadSessionRequest, McpServer, McpServerStdio,
++    NewSessionRequest, PromptRequest, RequestPermissionRequest, SessionConfigId, SessionConfigKind,
+     SessionConfigOption, SessionConfigOptionCategory, SessionConfigOptionValue,
+     SessionConfigOptionsCapabilities, SessionConfigValueId, SessionId, SessionNotification,
+-    SessionUpdate, SetSessionConfigOptionRequest, StopReason,
++    SessionUpdate, SetSessionConfigOptionRequest, StopReason, SystemPrompt, TextContent,
+ };
+ use futures::StreamExt as _;
+ use futures::channel::mpsc::UnboundedReceiver;
+@@ -304,6 +304,21 @@ struct OpenedSession {
+     origin: SessionOrigin,
+ }
+ 
++/// Builds the ACP `systemPrompt` payload when the agent advertises support for it.
++fn system_prompt_for(
++    config: &AgentHarnessConfig,
++    init: &InitializeResponse,
++) -> Option<SystemPrompt> {
++    init.agent_capabilities
++        .session_capabilities
++        .system_prompt
++        .as_ref()?;
++    let preamble = config.preamble.as_deref().filter(|text| !text.is_empty())?;
++    Some(SystemPrompt::new(vec![ContentBlock::Text(
++        TextContent::new(preamble.to_owned()),
++    )]))
++}
++
+ /// Loads `session_to_load` if the agent can, and otherwise opens a new session.
+ async fn start_session(
+     cx: &ConnectionTo<Agent>,
+@@ -324,6 +339,7 @@ async fn start_session(
+             McpServer::Stdio(McpServerStdio::new(name, command).args(args))
+         })
+         .collect();
++    let system_prompt = system_prompt_for(config, init);
+ 
+     if session_to_load.is_some() {
+         // Also when the agent cannot load sessions, so that the user is told the conversation
+@@ -336,6 +352,7 @@ async fn start_session(
+             let request = LoadSessionRequest::new(session_id.clone(), config.cwd.clone())
+                 .additional_directories(config.additional_directories.clone())
+                 .mcp_servers(mcp_servers.clone())
++                .system_prompt(system_prompt.clone())
+                 .meta(config.session_meta.as_ref().map(SessionMeta::to_acp_meta));
+             match cx.send_request(request).block_task().await {
+                 Ok(response) => Ok(OpenedSession {
+@@ -349,11 +366,11 @@ async fn start_session(
+                         "Failed to load the earlier agent session, so starting a new one: {}",
+                         describe_error(&err)
+                     );
+-                    new_session(cx, config, events, mcp_servers).await
++                    new_session(cx, config, events, mcp_servers, system_prompt).await
+                 }
+             }
+         }
+-        None => new_session(cx, config, events, mcp_servers).await,
++        None => new_session(cx, config, events, mcp_servers, system_prompt).await,
+     };
+ 
+     match opened {
+@@ -428,11 +445,13 @@ async fn new_session(
+     config: &AgentHarnessConfig,
+     events: &EventSender,
+     mcp_servers: Vec<McpServer>,
++    system_prompt: Option<SystemPrompt>,
+ ) -> Result<OpenedSession, Error> {
+     events.send(AgentEvent::Status("Starting session…".to_owned()));
+     let request = NewSessionRequest::new(config.cwd.clone())
+         .additional_directories(config.additional_directories.clone())
+         .mcp_servers(mcp_servers)
++        .system_prompt(system_prompt)
+         .meta(config.session_meta.as_ref().map(SessionMeta::to_acp_meta));
+     let response = cx.send_request(request).block_task().await?;
+     Ok(OpenedSession {
+@@ -1125,4 +1144,126 @@ mod tests {
+             assert_eq!(received_meta, Some(expected_wire.clone()));
+         }
+     }
++
++    fn run_session_system_prompt_check(
++        preamble: Option<&str>,
++        system_prompt_cap: Option<
++            &agent_client_protocol_schema::v1::SessionSystemPromptCapabilities,
++        >,
++    ) -> Vec<Option<SystemPrompt>> {
++        use agent_client_protocol_schema::v1::SessionCapabilities;
++
++        let mut received = Vec::new();
++        for session_to_load in [None, Some(SessionId::new("earlier-session"))] {
++            let config = AgentHarnessConfig {
++                command: "unused".into(),
++                args: Vec::new(),
++                env: Vec::new()
+```
 
-⚠️ The advisory doesn't list 5.19.1 as patched yet, so `cargo deny`
-keeps reporting it until the PR above merges. PR checks start failing on
-it on Dec 30.
+**File**: `crates/utils/re_agent/src/agent_harness/config.rs` (modified, +2/-1)
+```diff
+@@ -126,7 +126,8 @@ pub struct AgentHarnessConfig {
+     /// Forward every JSON-RPC line as [`crate::AgentEvent::Log`]. Stderr is always forwarded.
+     pub log_protocol: bool,
+ 
+-    /// Markdown sent together with the first prompt of the session.
++    /// Markdown sent via ACP `systemPrompt` (`append` mode) when the agent advertises support,
++    /// or prepended to the first prompt otherwise.
+     pub preamble: Option<String>,
+ 
+     /// Which model the session selects before it takes its first prompt.
+```
 
-### Testing
+**File**: `crates/utils/re_agent/src/lib.rs` (modified, +2/-1)
+```diff
+@@ -17,7 +17,8 @@
+ //! MCP servers configured there; Codex reads `AGENTS.md` and its config, and so on.
+ //!
+ //! What the host adds comes on top of that:
+-//! [`SessionContext::agent_harness_preamble`] is sent as an extra text block with the first prompt, and
++//! [`SessionContext::agent_harness_preamble`] is sent via ACP `systemPrompt` (`append` mode) when
++//! the agent advertises support for it, or prepended to the first prompt otherwise, and
+ //! [`McpServerConfig`]s are handed over as additional MCP servers when the session opens.
+ //! Neither removes anything the agent would otherwise have.
+ //! Unless the user has picked a model, the session also switches to a fast one if the agent
+```
 
-`cargo deny` passes with that advisory change applied locally. `re_ui`
-and `accesskit_unix` compile on Linux; I didn't test a screen reader.
+**File**: `crates/utils/re_agent/src/redactor.rs` (modified, +6/-2)
+```diff
+@@ -363,6 +363,8 @@ impl Redactor {
+         }
+ 
+         config.mcp_servers.clear();
++        config.additional_directories.clear();
++        config.preamble = None;
+         config.cwd = self.scratch.as_ref()?.path().to_owned();
+         config.preferences = Default::default();
+         config.model_preselect = ModelCategory::VeryFast.into();
+@@ -538,15 +540,15 @@ mod tests {
+             env: Vec::new(),
+             session_meta: None,
+             cwd: std::env::current_dir().expect("cwd"),
+-            additional_directories: Vec::new(),
++            additional_directories: vec![std::path::PathBuf::from("/tmp/skills")],
+             off_limits_directories: Vec::new(),
+             mcp_servers: vec![crate::McpStdioServer {
+                 name: "rerun".to_owned(),
+                 command: std::path::PathBuf::from("rerun"),
+                 args: vec!["mcp".to_owned()],
+             }],
+             log_protocol: false,
+-            preamble: None,
++            preamble: Some("You run in the viewer.".to_owned()),
+             model_preselect: crate::ModelPreselect::Previous,
+             preferences: crate::AgentPreferences {
+                 config_options: [
+@@ -562,6 +564,8 @@ mod tests {
+             .harness_config(config)
+             .expect("a scratch directory");
+         assert!(config.mcp_servers.is_empty());
++        assert!(config.additional_directories.is_empty());
++        assert!(config.preamble.is_none());
+         assert!(config.preferences.config_options.is_empty());
+         assert_eq!(config.model_preselect, ModelCategory::VeryFast.into());
+         assert_ne!(config.cwd, std::env::current_dir().expect("cwd"));
+```
 
-### Compatibility
+**File**: `crates/utils/re_agent/src/session/mod.rs` (renamed, +31/-1077)
+```diff
+@@ -234,6 +234,17 @@ struct LaunchContext {
+     toolbox: Option<Arc<dyn AgentToolbox>>,
+ }
+ 
++/// How [`LaunchContext::preamble`] reaches the agent.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++enum PreambleDelivery {
++    /// Sent as an extra text block before the user's first prompt.
++    #[default]
++    FirstPrompt,
++
++    /// Delivered via ACP `session/new` / `session/load` `systemPrompt` (`append` mode).
++    SessionSystemPrompt,
++}
++
+ /// What the agent reported about itself, and what was asked of it.
+ #[derive(Default)]
+ struct AgentInfo {
+@@ -254,6 +265,9 @@ struct AgentInfo {
+     /// What the agent accepts in a prompt, as it reported on initialization. An agent that takes
+     /// no images gets the paths of files instead — see [`AgentSession::send_prompt`].
+     prompt_capabilities: PromptCapabilities,
++
++    /// Whether the harness already received [`LaunchContext::preamble`] via `systemPrompt`.
++    preamble_delivery: PreambleDelivery,
+ }
+ 
+ /// Questions from the agent that wait on the user.
+@@ -685,10 +699,13 @@ impl AgentSession {
+             );
+         }
+ 
+-        // The preamble goes only with the first prompt: the agent keeps its own history.
++        // Fall back to prepending the preamble to the first prompt when the backend has not
++        // already received it as a session system prompt.
+         let mut blocks = Vec::new();
+         if self.turns.prompts_sent == 0
++            && self.agent.preamble_delivery == PreambleDelivery::FirstPrompt
+             && let Some(preamble) = &self.launch.preamble
++            && !preamble.is_empty()
+         {
+             blocks.push(ContentBlock::Text(TextContent::new(preamble.clone())));
+         }
+@@ -1118,6 +1135,12 @@ impl AgentSession {
+                 self.agent.implementation_id = agent_info.as_ref().map(|info| info.name.clone());
+                 self.agent.name = agent_info.map(|info| info.title.unwrap_or(info.name));
+                 self.agent.prompt_capabilities = capabilities.prompt_capabilities;
++                self.agent.preamble_delivery =
++                    if capabilities.session_capabilities.system_prompt.is_some() {
++                        PreambleDelivery::SessionSystemPrompt
++                    } else {
++                        PreambleDelivery::FirstPrompt
++                    };
+             }
+             AgentEvent::LoadingSession => {
+                 self.phase = Phase::Connecting {
+@@ -1140,6 +1163,12 @@ impl AgentSession {
+                     self.transcript
+                         .fail_unfinished_tool_calls("Interrupted when the conversation was closed");
+                     self.history.len = self.transcript.items.len();
++                    self.turns.prompts_sent = self
++                        .transcript
++                        .items
++                        .iter()
++                        .filter(|entry| entry.item.user_prompt().is_some())
++                        .count();
+                 } else if was_replaying {
+                     // The agent knows nothing of what it replayed before failing.
+                     self.transcript = Transcript::default();
+@@ -1564,1079 +1593,4 @@ fn strip_ansi_escapes(text: &str) -> String {
+ }
+ 
+ #[cfg(test)]
+-mod tests {
+-    use std::assert_matches;
+-
+-    use agent_client_protocol_schema::v1::{
+-        ContentChunk, SessionConfigOption, SessionConfigOptionCategory, SessionConfigSelectOption,
+-        ToolCall, ToolCallContent, ToolCallLocation, ToolCallUpdate, ToolCallUpdateFields,
+-    };
+-
+-    use super::*;
+-
+-    fn user_chunk(text: &str) -> AgentEvent {
+-        AgentEvent::Update(SessionUpdate::UserMessageChunk(ContentChunk::new(
+-            ContentBlock::Text(TextContent::new(text.to_owned())),
+-        )))
+-    }
+-
+-    fn session_started(origin: SessionOrigin) -> AgentEvent {
+-        AgentEvent::SessionStarted {
+-            session_id: SessionId::new("earlier"),
+-            config_options: Vec::new(),
+-            origin,
+-        }
+-    }
+-
+-    fn user_prompts(session: &AgentSession) -> Vec<&str> {
+-        session
+-            .transcript
+-            .items
+-            .iter()
+-            .filter_map(|entry| entry.item.user_prompt())
+-            .map(|prompt| prompt.text.as_str())
+-            .collect()
+-    }
+-
+-    #[test]
+-    fn a_loaded_session_replays_prompts_without_the_preamble() {
+-        let mut session = AgentSession::default();
+-        session.launch.preamble = Some("You run in the viewer.\nIt is at :9876.".to_owned());
+-        session
+-            .transcript
+-            .push_note("Left over from before the load", false);
+-        session.handle_event(AgentEvent::LoadingSession);
+-
+-        // The preamble of an earlier run, which named another port.
+-        session.handle_event(user_chunk("You run in the viewer.\nIt is at :1234."));
+-        session.handle_event(user_chunk("First question"));
+-        session.handle_event(user_chunk("with a second block"));
+-        session.handle_event(AgentEvent:
+```
 
-No change.
+**File**: `crates/utils/re_agent/src/session/tests.rs` (added, +1150/-0)
+```diff
+@@ -0,0 +1,1150 @@
++use std::assert_matches;
++
++use agent_client_protocol_schema::v1::{
++    ContentChunk, SessionConfigOption, SessionConfigOptionCategory, SessionConfigSelectOption,
++    ToolCall, ToolCallContent, ToolCallLocation, ToolCallUpdate, ToolCallUpdateFields,
++};
++use futures::channel::mpsc::UnboundedReceiver;
++
++use super::*;
++
++fn user_chunk(text: &str) -> AgentEvent {
++    AgentEvent::Update(SessionUpdate::UserMessageChunk(ContentChunk::new(
++        ContentBlock::Text(TextContent::new(text.to_owned())),
++    )))
++}
++
++fn session_started(origin: SessionOrigin) -> AgentEvent {
++    AgentEvent::SessionStarted {
++        session_id: SessionId::new("earlier"),
++        config_options: Vec::new(),
++        origin,
++    }
++}
++
++fn user_prompts(session: &AgentSession) -> Vec<&str> {
++    session
++        .transcript
++        .items
++        .iter()
++        .filter_map(|entry| entry.item.user_prompt())
++        .map(|prompt| prompt.text.as_str())
++        .collect()
++}
++
++#[test]
++fn a_loaded_session_replays_prompts_without_the_preamble() {
++    let mut session = AgentSession::default();
++    session.launch.preamble = Some("You run in the viewer.\nIt is at :9876.".to_owned());
++    session
++        .transcript
++        .push_note("Left over from before the load", false);
++    session.handle_event(AgentEvent::LoadingSession);
++
++    // The preamble of an earlier run, which named another port.
++    session.handle_event(user_chunk("You run in the viewer.\nIt is at :1234."));
++    session.handle_event(user_chunk("First question"));
++    session.handle_event(user_chunk("with a second block"));
++    session.handle_event(AgentEvent::Update(SessionUpdate::AgentMessageChunk(
++        ContentChunk::new(ContentBlock::Text(TextContent::new("An answer"))),
++    )));
++    session.handle_event(user_chunk("Second question"));
++    session.handle_event(session_started(SessionOrigin::Loaded));
++
++    assert_eq!(
++        user_prompts(&session),
++        ["First question\n\nwith a second block", "Second question"]
++    );
++    assert_eq!(session.session_id(), Some(&SessionId::new("earlier")));
++    assert_eq!(session.history_len(), 3);
++
++    // Once the session is open, prompts are added as they are sent, not as echoed.
++    session.handle_event(user_chunk("An echo"));
++    assert_eq!(user_prompts(&session).len(), 2);
++}
++
++#[test]
++fn a_session_that_could_not_be_loaded_drops_what_it_replayed() {
++    let mut session = AgentSession::default();
++    session.handle_event(AgentEvent::LoadingSession);
++    session.handle_event(user_chunk("A question the new session never saw"));
++    session.handle_event(session_started(SessionOrigin::New));
++
++    assert!(user_prompts(&session).is_empty());
++    assert_eq!(session.history_len(), 0);
++    assert!(session.transcript.items.iter().any(|entry| matches!(
++        &entry.item,
++        TranscriptItem::Note { text, is_error: false } if text.contains("earlier conversation")
++    )));
++}
++
++/// A session title that an agent derived from our preamble is ignored.
++#[test]
++fn a_title_made_from_the_preamble_is_ignored() {
++    let mut session = AgentSession::default();
++    session.launch.preamble = Some("You run in\tthe viewer.\nIt is at :9876.".to_owned());
++    let title = |title: &str| {
++        AgentEvent::Update(SessionUpdate::SessionInfoUpdate(
++            agent_client_protocol_schema::v1::SessionInfoUpdate::new().title(title.to_owned()),
++        ))
++    };
++
++    session.handle_event(title(
++        "You run in the viewer. It is at :1234. What is on screen?",
++    ));
++    assert_eq!(session.transcript.title, None);
++
++    session.handle_event(title("What is on screen?"));
++    assert_eq!(
++        session.transcript.title.as_deref(),
++        Some("What is on screen?")
++    );
++}
++
++/// An agent that cannot load sessions replays nothing, but the user is still told.
++#[test]
++fn a_session_that_was_not_loaded_says_so() {
++    let mut session = AgentSession::default();
++    session.handle_event(AgentEvent::LoadingSession);
++    session.handle_event(session_started(SessionOrigin::New));
++
++    assert!(session.transcript.items.iter().any(|entry| matches!(
++        &entry.item,
++        TranscriptItem::Note { text, is_error: false } if text.contains("earlier conversation")
++    )));
++}
++
++#[test]
++fn strips_terminal_escapes() {
++    for (input, expected) in [
++        ("plain", "plain"),
++        ("\u{1b}[1;31merror\u{1b}(B\u{1b}[m: x", "error: x"),
++        (
++            "\u{1b}]8;;https://x.y\u{1b}\\link\u{1b}]8;;\u{1b}\\ text",
++            "link text",
++        ),
++        ("\u{1b}]0;title\u{7}after", "after"),
++        ("cut off \u{1b}[31", "cut off "),
++    ] {
++        assert_eq!(strip_ansi_escapes(input), expected, "input: {input:?}");
++    }
++}
++
++#[test]
++fn the_disconnect_reason_quotes_the_stderr_line_that_explains_it() {
++    use LineDirection::{Stderr, Stdout};
++
++    let disconnect_reason = |lines: &[(LineDirection, &str)]| {
++        let mut session = AgentSess
+```
 
-### Agent
-
-🛂 Created with the `create-pr` skill
+**File**: `crates/utils/re_agent/src/settings.rs` (modified, +2/-2)
+```diff
+@@ -53,8 +53,8 @@ pub struct SessionContext {
+     /// Which model the session selects before its first prompt.
+     pub model_preselect: ModelPreselect,
+ 
+-    /// Markdown sent to an agent harness together with its first prompt,
+-    /// e.g. "You are running inside the Rerun Viewer. …".
++    /// Markdown sent to an agent harness via ACP `systemPrompt` (`append` mode) when supported,
++    /// or prepended to its first prompt otherwise, e.g. "You are running inside the Rerun Viewer. …".
+     ///
+     /// A model-API agent never gets it: see [`Self::model_api_preamble`].
+     pub agent_harness_preamble: Option<String>,
+```
 
 ---
-_Generated by [Claude
-Code](https://claude.ai/code/session_015UzAfUuBWohVfeNKN47pqm)_
 
-Source-Ref: 3b4352c94a744948fcde1449237168ddc01c3349
+### Incident Patch 2: `8162dd6b` (2026-12-29)
+**Commit Message**: Make StoreBundle::from_rrd take BufRead instead of BufReader
 
-**File**: `Cargo.lock` (modified, +4/-4)
+Source-Ref: 0c441058b0dddcb4680dca29d329d6315cf04208
+
+**File**: `crates/store_app/re_entity_db/src/store_bundle.rs` (modified, +2/-2)
 ```diff
-@@ -17705,9 +17705,9 @@ dependencies = [
- 
- [[package]]
- name = "zbus"
--version = "5.19.0"
-+version = "5.19.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
-+checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
- dependencies = [
-  "async-broadcast",
-  "async-executor",
-@@ -17764,9 +17764,9 @@ dependencies = [
- 
- [[package]]
- name = "zbus_macros"
--version = "5.19.0"
-+version = "5.19.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
-+checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
- dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
+@@ -26,8 +26,8 @@ pub struct StoreBundle {
+ impl StoreBundle {
+     /// Decode an rrd stream.
+     /// It can theoretically contain multiple recordings, and blueprints.
+-    pub fn from_rrd<R: std::io::Read>(
+-        reader: std::io::BufReader<R>,
++    pub fn from_rrd<R: std::io::BufRead>(
++        reader: R,
+         data_source: &re_log_channel::LogSource,
+     ) -> Result<Self, StoreLoadError> {
+         re_tracing::profile_function!();
 ```
 
 #### Recent Merged Pull Requests:
@@ -1846,37 +2283,60 @@ Source-Ref: 3b4352c94a744948fcde1449237168ddc01c3349
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump zbus to 5.19.1 for RUSTSEC-2026-0724
+## X. Send agent harness preamble via ACP systemPrompt
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/utils/re_agent/src/agent_harness/backend.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aaa8494f`: Bump zbus to 5.19.1 for RUSTSEC-2026-0724. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36243c8e`: Send agent harness preamble via ACP systemPrompt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utils/re_agent/src/agent_harness/backend.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "5.19.1"
-checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
-version = "5.19.1"
-checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
+    ClientCapabilities, ClientSessionCapabilities, ConfigOptionUpdate, ContentBlock,
+    CreateElicitationRequest, ElicitationCapabilities, ElicitationFormCapabilities, Implementation,
+    InitializeRequest, InitializeResponse, LoadSessionRequest, McpServer, McpServerStdio,
+    NewSessionRequest, PromptRequest, RequestPermissionRequest, SessionConfigId, SessionConfigKind,
+    SessionUpdate, SetSessionConfigOptionRequest, StopReason, SystemPrompt, TextContent,
+/// Builds the ACP `systemPrompt` payload when the agent advertises support for it.
+fn system_prompt_for(
+    config: &AgentHarnessConfig,
+    init: &InitializeResponse,
+) -> Option<SystemPrompt> {
+    init.agent_capabilities
+        .session_capabilities
+        .system_prompt
+        .as_ref()?;
+    let preamble = config.preamble.as_deref().filter(|text| !text.is_empty())?;
+    Some(SystemPrompt::new(vec![ContentBlock::Text(
+        TextContent::new(preamble.to_owned()),
+    )]))
+}
+
+    let system_prompt = system_prompt_for(config, init);
+                .system_prompt(system_prompt.clone())
+                    new_session(cx, config, events, mcp_servers, system_prompt).await
+        None => new_session(cx, config, events, m
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "5.19.0"
-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
-version = "5.19.0"
-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
+    ClientCapabilities, ClientSessionCapabilities, ConfigOptionUpdate, CreateElicitationRequest,
+    ElicitationCapabilities, ElicitationFormCapabilities, Implementation, InitializeRequest,
+    InitializeResponse, LoadSessionRequest, McpServer, McpServerStdio, NewSessionRequest,
+    PromptRequest, RequestPermissionRequest, SessionConfigId, SessionConfigKind,
+    SessionUpdate, SetSessionConfigOptionRequest, StopReason,
+                    new_session(cx, config, events, mcp_servers).await
+        None => new_session(cx, config, events, mcp_servers).await,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aaa8494f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36243c8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

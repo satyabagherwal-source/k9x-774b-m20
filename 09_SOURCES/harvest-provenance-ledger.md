@@ -23000,3 +23000,6 @@ Every entry in this ledger must capture:
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `ffc8a5ca` | Multi-dimensional audit evidence | 2026-12-30T23:18:28.018Z |
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-30T23:33:18.457Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `b13defe7` | Multi-dimensional audit evidence | 2026-12-30T23:33:19.869Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-30T23:48:38.775Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `63676b20` | Multi-dimensional audit evidence | 2026-12-30T23:48:48.822Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `36243c8e` | Multi-dimensional audit evidence | 2026-12-30T23:48:53.489Z |

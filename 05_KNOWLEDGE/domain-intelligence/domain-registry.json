@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T23:33:35.867Z",
-  "total_records": 5066,
+  "last_updated": "2026-12-30T23:49:02.515Z",
+  "total_records": 5068,
   "domains": {
     "A": {
       "total": 66,
@@ -4593,7 +4593,7 @@
       ]
     },
     "K": {
-      "total": 436,
+      "total": 438,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5030,7 +5030,9 @@
         "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants",
         "DOM-K-4A851023",
         "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari",
-        "DOM-K-510BD410"
+        "DOM-K-510BD410",
+        "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants"
       ]
     },
     "L": {
@@ -24915,8 +24917,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-research-knowledge-intelligence-pyannote-spe.md",
       "repository": "pyannote/speaker-diarization-3.1",
-      "content_hash": "b831e3f502d5b2e9fdbc445fd71f03496fd99c04aa3324325bed53457eb2e061",
-      "created_at": "2026-12-22T19:43:09.345Z"
+      "content_hash": "555c66cb63f366062a220d0ce9824f31a413eb9438b8613d7e38a9368127b824",
+      "created_at": "2026-12-30T23:48:39.174Z"
     },
     "DOM-D-6A7F4F3B": {
       "record_id": "DOM-D-6A7F4F3B",
@@ -24966,8 +24968,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
-      "content_hash": "dac6670e547404389d2d4fdb617c327cbc422d9c02388cbfec31e51a163267e5",
-      "created_at": "2026-12-22T19:43:33.659Z"
+      "content_hash": "3d0ed25a3f78126f961574abee1212a17503c9fd75ad1f2960b07adc58eb5fc1",
+      "created_at": "2026-12-30T23:48:58.338Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants",
@@ -66944,8 +66946,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "7f073140eb064d26da61fa7f4fa79e8c818d117fdee8a752f2d82128751c9aa1",
-      "created_at": "2026-12-29T11:29:22.360Z"
+      "content_hash": "e4aec7a9894ad73c1358b67e42096638a60c6a7908dd9199d4cc16c33bdc586a",
+      "created_at": "2026-12-30T23:48:54.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66953,8 +66955,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
       "repository": "rerun-io-rerun-learnings",
-      "content_hash": "137cd5b87aae760d3a1830742c43732a18b3a2b59fd61e31280017a2eeb9f982",
-      "created_at": "2026-12-29T11:29:43.015Z"
+      "content_hash": "6d89295989a81ecd358dcf9d8a8215c7a106043b9c566cc31ae17e43722bf3f2",
+      "created_at": "2026-12-30T23:49:02.515Z"
     },
     "DOM-D-72F2DA95": {
       "record_id": "DOM-D-72F2DA95",
@@ -92538,6 +92540,24 @@
       "repository": "hf-burner22-numbat-learnings",
       "content_hash": "94faf374aa2e76481570b005fdd50d33dc74cb634af24fd04f3d9efa806501ac",
       "created_at": "2026-12-30T22:00:19.668Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: karmada-io/karmada Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-karmada-io-karmada-quality-verification-intelligence-karmada-io-karmada-core-inv.md",
+      "repository": "karmada-io/karmada",
+      "content_hash": "2f576dc098b2eb4167607428d617165a9fad97c823fcb2199fd034b108417698",
+      "created_at": "2026-12-30T23:48:49.605Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: karmada-io-karmada-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-karmada-io-karmada-learnings-quality-verification-intelligence-karmada-io-karmad.md",
+      "repository": "karmada-io-karmada-learnings",
+      "content_hash": "350916fdbcb1747e789296b694692ee472f25a4e42df5bced3c15da195e368c1",
+      "created_at": "2026-12-30T23:48:59.840Z"
     }
   }
 }

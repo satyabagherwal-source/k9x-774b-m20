@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T23:33:29.528Z",
-    "lastVerified": "2026-12-30T23:33:29.528Z",
+    "lastChecked": "2026-12-30T23:48:57.599Z",
+    "lastVerified": "2026-12-30T23:48:57.599Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,9 +247,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-30T15:08:03.344Z",
+    "lastChecked": "2026-12-30T23:48:45.147Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-30T15:08:03.344Z"
+    "lastVerified": "2026-12-30T23:48:45.147Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -261,9 +261,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T22:47:32.119Z",
+    "lastChecked": "2026-12-30T23:48:50.757Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T22:47:32.119Z"
+    "lastVerified": "2026-12-30T23:48:50.757Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2652,23 +2652,23 @@
   "wix-detox": {
     "name": "Detox",
     "officialUrl": "https://github.com/wix/Detox",
-    "lastChecked": "2026-12-26T20:08:45.413Z",
+    "lastChecked": "2026-12-30T23:48:40.379Z",
     "revisionIdentifier": "667efcb6",
-    "lastVerified": "2026-12-26T20:08:45.413Z"
+    "lastVerified": "2026-12-30T23:48:40.379Z"
   },
   "karmada-io-karmada": {
     "name": "karmada-io/karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T15:30:02.366Z",
-    "lastVerified": "2026-12-29T15:30:02.366Z",
+    "lastChecked": "2026-12-30T23:48:46.791Z",
+    "lastVerified": "2026-12-30T23:48:46.791Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
+    "contentHash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3134,9 +3134,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-29T00:03:16.161Z",
+    "lastChecked": "2026-12-30T23:48:35.166Z",
     "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-29T00:03:16.161Z"
+    "lastVerified": "2026-12-30T23:48:35.166Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -7626,12 +7626,12 @@
     "officialUrl": "https://github.com/rerun-io/rerun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T11:29:18.701Z",
-    "lastVerified": "2026-12-29T11:29:18.701Z",
+    "lastChecked": "2026-12-30T23:48:52.143Z",
+    "lastVerified": "2026-12-30T23:48:52.143Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
+    "contentHash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -13547,6 +13547,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
     "contentHash": "204c2cff38dce0ad1afa571a617f30bd406ac8d2fe53d325393d8aefa2b3798c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-pyannote-speaker-diarization-3.1": {
+    "name": "pyannote/speaker-diarization-3.1",
+    "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T23:48:37.677Z",
+    "lastVerified": "2026-12-30T23:48:37.677Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
+    "contentHash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
