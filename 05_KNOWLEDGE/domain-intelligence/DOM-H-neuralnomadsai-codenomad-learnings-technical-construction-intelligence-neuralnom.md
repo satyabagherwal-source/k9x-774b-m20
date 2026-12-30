@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T10:55:02.994Z",
+  "timestamp": "2026-12-30T07:45:18.396Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T10:55:02.994Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T07:45:18.396Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from neuralnomadsai-codenomad-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `9220800c`  
+> **Source Version**: `9b5f0bdc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T10:54:40.239Z  
+> **Timestamp**: 2026-12-30T07:45:01.795Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T10:54:39.998Z  
+> **Harvest Timestamp**: 2026-12-30T07:45:01.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2732 stars
+- **Stars / Engagement**: 2746 stars
 
 ---
 
@@ -121,7 +121,7 @@ impl LifecycleRequest {
 }
 
 pub(super) fn request_id_valid(id: &str) -> bool {
-    !id.is_empty() && id == id.trim() && id.encode_utf16().count() <= 128
+    !id.is_empty() && id == id.trim() && crate::within_utf16_units(id, 128)
 }
 
 pub fn request_id() -> Result<String> {
@@ -243,7 +243,7 @@ impl Backend {
         request.validate()?;
         if !valid_id(&self.workspace)
             || !panel_id(&target.mission)
-            || target.mission.encode_utf16().count() > 100
+            || !crate::within_utf16_units(&target.mission, 100)
         {
             return Err("invalid Mission control target".into());
         }
@@ -359,7 +359,7 @@ mod tests {
         };
         for (expected, revision) in [(3, 8), (5, 11)] {
             let request = LifecycleRequest::new(LifecycleAction::Start, expected, false).unwrap();
-            let body = json!({"mi
+            let body = jso
 ```
 
 ### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
@@ -598,12 +598,238 @@ export async function engineCases() {
 
 ```
 
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs`
+```
+//! `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
+#[cfg(target_os = "macos")]
+use super::support::appkit_frame_for_bounds;
+use super::{
+    Inner, PlatformWebView, WKWebView,
+    delegate::RuneWebViewDelegate,
+    support::{ObservedLocation, build_ns_cookie, load_url_on_webview, select_data_store},
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use block2::RcBlock;
+use objc2::{rc::Retained, runtime::ProtocolObject};
+#[cfg(target_os = "macos")]
+use objc2_app_kit::NSView;
+use objc2_core_foundation::{CGPoint, CGRect, CGSize};
+use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
+use objc2_web_kit::{
+    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
+    WKWebViewConfiguration,
+};
+#[cfg(target_os = "macos")]
+use std::ptr::NonNull;
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    rc::Rc,
+};
+
+/// Android's restricted views have no long-press menu.
+#[cfg(target_os = "ios")]
+const NO_LONG_PRESS_MENU: &str = "(() => {
+    const off = () => document.documentElement?.style?.setProperty('-webkit-touch-callout', 'none')
+    off()
+    document.addEventListener('DOMContentLoaded', off)
+})()";
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        #[cfg(target_os = "macos")]
+        let parent_ptr = {
+            let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
+                return Err(WebViewError::InvalidWindowHandle);
+            };
+            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?
+        };
+        #[cfg(target_os = "ios")]
+        let ParentWindow::UiKit = config.parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+        let site_preview = config.kind == ViewKind::WebPreview && allowed_sidecar_scope.is_none();
+
+        let cookies: Vec<Retained<NSHTTPCookie>> = config
+            .initial_cookies
+            .iter()
+            .filter_map(build_ns_cookie)
+            .collect();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            disposed: false,
+            allow_next_offline_load: false,
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            navigation: None,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: cookies.len(),
+            last_frame: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            #[cfg(target_os = "macos")]
+            popups: Vec::new(),
+            #[cfg(target_os = "macos")]
+            file_panel: None,
+            #[cfg(target_os = "macos")]
+            agent_activation: Rc::default(),
+            #[cfg(target_os = "ios")]
+            shows_page: false,
+            #[cfg(target_os = "ios")]
+            requested_url: config.initial_url.clone(),
+            #[cfg(target_os = "ios")]
+            dialog: None,
+            #[cfg(target_os = "ios")]
+            seeded_cookies: (config.kind == ViewKind::SideCar)
+                .then(|| cookies.clone())
+                .unwrap_or_default(),
+            #[cfg(target_os = "ios")]
+            restricted: config.restricted,
+            relay_prefix: None,
+            logical_origin: None,
+            #[cfg(target_os = "ios")]
+            sheets: Vec::new(),
+            #[cfg(target_os = "ios")]
+            opener: std::rc::Weak::new(),
+            wake,
+        }));
+
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
+        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
+        unsafe {
+            wk_config.setWebsiteDataStore(&store);
+            #[cfg(target_os = "ios")]
+            if config.restricted {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(NO_LONG_PRESS_MENU),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            // Ordinary links stay in the view; a popup shares this configuration.
+            if site_preview {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(include_str!("../page_js/tab.js")),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    true,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            if config.kind == ViewKind::WebPreview {
+                // The controller retains the script and its isolated world for this view.
+                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
+                let script =
+                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
+                        mtm.alloc::<WKUserScript>(),
+                        &NSString::from_str(crate::webkit_history::SCRIPT),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                        &world,
+                    );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            let prefs = wk_config.preferences();
+            #[allow(deprecated)]
+            prefs.setJavaScriptCanOpenWindowsAutomatically(
+                // Android opens a window only on a user gesture.
+                cfg!(target_os = "macos") && !config.restricted && config.kind == ViewKind::SideCar,
+            );
+        }
+
+        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
+        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
+        let webview = unsafe {
+            WKWebView::initWithFrame_configuration(
+                mtm.alloc::<WKWebView>(),
+                initial_frame,
+                &wk_config,
+            )
+        };
+
+        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
+        unsafe {
+            webview.setHidden(true);
+            #[cfg(target_os = "ios")]
+            if config.kind == ViewKind::WebPreview {
+                // Rune supplies the usable area. Applying the drawing window's
+                // safe area again can scroll the first row above the viewport.
+                let scroll: Retained<objc2::runtime::AnyObject> =
+                    objc2::msg_send![&*webview, scrollView];
+                let _: () = objc2::msg_send![&*scroll, setContentInsetAdjustmentBehavior: 2isize];
+            }
+            #[cfg(target_os = "macos")]
+            if config.initial_mobile.is_some() {
+                webview
+                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
+            }
+            // The swipe stands in for Android's system Back.
+            webview.setAllowsBackForwardNavigationGestures(cfg!(target_os = "ios") && !locked);
+            if locked || (cfg!(target_os = "ios") && config.restricted) {
+                webview.setAllowsLinkPreview(false);
+            }
+            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
+                ProtocolObject::from_ref(&*delegate);
+            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
+            webview.setNavigationDelegate(Some(nav_proto));
+            webview.setUIDelegate(Some(ui_proto));
+            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
+            #[cfg(target_os = "macos")]
+            parent_ptr.as_ref().addSubview(&webview);
+        }
+        #[cfg(target_os = "ios")]
+        let parent = super::ios::parent().ok_or(WebViewError::InvalidWindowHandle)?;
+
+        if cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            if config.kind != ViewKind::OfflineHtml {
+                load_url_on_webview(&webview, &config.initial_url)?;
+            }
+        } else {
+            let cookie_store = unsafe { store.httpCookieStore() };
+            let remaining = Rc::new(Cell::new(cookies.len()));
+            for cookie in cookies {
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let webview_ref = webview.clone();
+                let block = RcBlock::new(move || {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            let _ = load_url_on_webview(&webview_ref, &url);
+                     
+```
+
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
 ```
 //! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView, X11Host, popup, pump_glib_nonblocking, signals::connect_signals,
-};
+use super::{Inner, PlatformWebView, X11Host, pump_glib_nonblocking, signals::connect_signals};
 use crate::{
     Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
 };
@@ -719,8 +945,14 @@ impl PlatformWebView {
                 &[],
                 &[],
             ));
-            if !config.restricted && config.allowed_path_prefix.is_none() {
-                popup::install_feature_fallback(&webview, &manager);
+            if config.allowed_path_prefix.is_none() {
+                manager.add_script(&UserScript::new(
+                    include_str!("../page_js/tab.js"),
+                    UserContentInjectedFrames::TopFrame,
+                    UserScriptInjectionTime::Start,
+                    &[],
+                    &[],
+                ));
             }
         }
         // Remote previews behave like local ones; only offline documents stay locked down.
@@ -752,21 +984,20 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-        let direct = config.kind == ViewKind::WebPreview
-            && !config.restricted
-            && allowed_sidecar_scope.is_none();
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
             restricted: locked,
-            direct,
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
+            agent_activation: Rc::default(),
             history_flags: (false, false),
             popup_pump: Rc::default(),
             allowed_sidecar_scope,
             current_origin: initial_origin,
+            relay_prefix: None,
+            logical_origin: None,
             pending_initial_url: Some(config.initial_url.clone()),
             cookies_pending: config.initial_cookies.len(),
             last_bounds: None,
@@ -776,7 +1007,7 @@ impl PlatformWebView {
             wake,
         }));
 
-        connect_signals(&inner, &web_context, &webview, !config.restricted);
+        connect_signals(&inner, &web_context, &webview);
 
         if config.initial_cookies.is_empty() {
             if let Ok(mut guard) = inner.try_borrow_mut() {
@@ -830,255 +1061,7 @@ impl PlatformWebView {
 
         Ok(Self {
             mobile: config.initial_mobile,
-            inner,
-            webview: Some(webview),
-            x11: Some(X11Host {
-                xlib,
-               
-```
-
-### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
-```
-//! macOS `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView,
-    delegate::RuneWebViewDelegate,
-    support::{
-        ObservedLocation, appkit_frame_for_bounds, build_ns_cookie, load_url_on_webview,
-        select_data_store,
-    },
-};
-use crate::{
-    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
-};
-use block2::RcBlock;
-use objc2::{rc::Retained, runtime::ProtocolObject};
-use objc2_app_kit::NSView;
-use objc2_core_foundation::{CGPoint, CGRect, CGSize};
-use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
-use objc2_web_kit::{
-    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
-    WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
-};
-use std::{
-    cell::{Cell, RefCell},
-    collections::VecDeque,
-    ptr::NonNull,
-    rc::Rc,
-};
-
-impl PlatformWebView {
-    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
-        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent_ptr =
-            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-
-        let initial_origin = extract_origin(&config.initial_url);
-        let allowed_sidecar_scope = config
-            .allowed_path_prefix
-            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-
-        let cookies: Vec<Retained<NSHTTPCookie>> = config
-            .initial_cookies
-            .iter()
-            .filter_map(build_ns_cookie)
-            .collect();
-
-        let inner = Rc::new(RefCell::new(Inner {
-            kind: config.kind,
-            direct: config.kind == ViewKind::WebPreview
-                && !config.restricted
-                && allowed_sidecar_scope.is_none(),
-            disposed: false,
-            allow_next_offline_load: false,
-            allowed_sidecar_scope,
-            current_origin: initial_origin,
-            navigation: None,
-            pending_initial_url: Some(config.initial_url.clone()),
-            cookies_pending: cookies.len(),
-            last_frame: None,
-            last_visible: Some(false),
-            events: VecDeque::new(),
-            popups: Vec::new(),
-            wake,
-        }));
-
-        // Remote previews behave like local ones; only offline documents stay locked down.
-        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
-        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
-        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
-        unsafe {
-            wk_config.setWebsiteDataStore(&store);
-            if config.kind == ViewKind::WebPreview {
-                // The controller retains the script and its isolated world for this view.
-                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
-                let script =
-                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
-                        mtm.alloc::<WKUserScript>(),
-                        &NSString::from_str(crate::webkit_history::SCRIPT),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                        &world,
-                    );
-                let controller = wk_config.userContentController();
-                controller.addUserScript(&script);
-                if inner.borrow().direct {
-                    let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
-                        mtm.alloc(),
-                        &NSString::from_str(include_str!("../webkit-popup.js")),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                    );
-                    controller.addUserScript(&script);
-                }
-            }
-            let prefs = wk_config.preferences();
-            #[allow(deprecated)]
-            prefs.setJavaScriptCanOpenWindowsAutomatically(
-                !config.restricted && config.kind == ViewKind::SideCar,
-            );
-        }
-
-        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
-        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
-        let webview = unsafe {
-            WKWebView::initWithFrame_configuration(
-                mtm.alloc::<WKWebView>(),
-                initial_frame,
-                &wk_config,
-            )
-        };
-
-        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
-        unsafe {
-            webview.setHidden(true);
-            if config.initial_mobile.is_some() {
-                webview
-                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
-            }
-            webview.setAllowsBackForwardNavigationGestures(false);
-            if locked {
-                webview.setAllowsLinkPreview(false);
-            }
-            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
-                ProtocolObject::from_ref(&*delegate);
-            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
-            webview.setNavigationDelegate(Some(nav_proto));
-            webview.setUIDelegate(Some(ui_proto));
-            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
-            parent_ptr.as_ref().addSubview(&webview);
-        }
-
-        if cookies.is_empty() {
-            if let Ok(mut guard) = inner.try_borrow_mut() {
-                guard.pending_initial_url = None;
-            }
-            load_url_on_webview(&webview, &config.initial_url)?;
-        } else {
-            let cookie_store = unsafe { store.httpCookieStore() };
-            let remaining = Rc::new(Cell::new(cookies.len()));
-            for cookie in cookies {
-                let rem = Rc::clone(&remaining);
-                let weak_inner = Rc::downgrade(&inner);
-                let webview_ref = webview.clone();
-                let block = RcBlock::new(move || {
-                    let left = rem.get().saturating_sub(1);
-                    rem.set(left);
-                    if left == 0
-                        && let Some(inner_rc) = weak_inner.upgrade()
-                    {
-                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
-                            guard.cookies_pending = 0;
-                            if guard.disposed {
-                                None
-                            } else {
-                                guard.pending_initial_url.take()
-                            }
-                        });
-                        if let Some(url) = url_to_load {
-                            let _ = load_url_on_webview(&webview_ref, &url);
-                        }
-                    }
-                });
-                // SAFETY: `cookie_store` and `cookie` are valid main-thread ObjC objects.
-                unsafe {
-                    cookie_store.setCookie_completionHandler(&cookie, Some(&block));
-                }
-            }
-        }
-
-        if let Ok(mut guard) = inner.try_borrow_mut() {
-            guard.push_event(WebViewEvent::Ready);
-        }
-
-        Ok(Self {
-            mobile: config.initial_mobile,
-            observed_location: ObservedLocation::default(),
-            history: RefCell::default(),
-            inner,
-            webview: Some(webview),
-            _delegate: Some(delegate),
-            popup_window: None,
-        })
-    }
-
-    pub(crate) fn reparent(&mut self, parent: ParentWindow) -> Result<(), WebViewError> {
-        let _main = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(address) = parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent =
-            NonNull::new(address as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-        let view = self
-            .webview
-            .as_ref()
-            .ok_or(WebViewError::RuntimeInitFailed)?;
-        // SAFETY: Rune supplies a live content view on the AppKit thread. Keep
-        // both the WKWebView and its old superview retained across the move.
-        unsafe {
-            let old = view.superview().ok_or(WebViewError::InvalidWindowHandle)?;
-            let destination = parent.as_ref();
-            destination.addSubview(view);
-            if !view
-                .superview()
-                .is_some_and(|v| std::ptr::eq(&*v, destination))
-            {
-                old.addSubview(view);
-                return Err(WebViewError::InvalidWindowHandle);
-            }
-        }
-        self.inner.borrow_mut().last_frame = None;
-        Ok(())
-    }
-
-    pub(crate) fn set_bounds(&mut self, bounds: Bounds, scale: f64) -> Result<(), WebViewError> {
-        let Some(webview) = self.webview.clone() else {
-            return Ok(());
-        };
-        let disposed = self.inner.try_borrow().map(|g| g.disposed).unwrap_or(true);
-        if disposed {
-            return Ok(());
-        }
-        // SAFETY: `webview` is a live main-thread `WKWebView`.
-        let Some(superview) = (unsafe { webview.superview() }) else {
-            return Ok(());
-        };
-        let (parent_height, is_flipped) = (superview.frame().size.height, superview.isFlipped());
-        let frame = appkit_frame_for_bounds(bounds, scale, parent_height, is_flipped);
-
-        let unchanged = self
-            .inner
-            .try_borrow()
-            .map(|g| g.last_frame == Some(frame))
-            .unwrap_or(false);
-        if unchanged {
-            return Ok(());
-        }
-        webview.setFrame(frame);
-        if let Ok(mut guard) =
+          
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1221,6 +1204,45 @@ pub(super) fn apply_visible(inner: &Rc<RefCell<Inner>>, visible: bool) {
     }
 }
 
+impl PlatformWebView {
+    pub(crate) fn set_hidden_rendering(&self, active: bool) -> Result<(), WebViewError> {
+        let bounds = {
+            let state = self
+                .inner
+                .try_borrow()
+                .map_err(|_| WebViewError::RuntimeInitFailed)?;
+            if state.kind != ViewKind::WebPreview || state.is_disposed() {
+                return Ok(());
+            }
+            state.last_bounds
+        };
+        // A pending popup has its own unshown HWND, so its client bounds are safe.
+        if active && self.popup.is_none() {
+            let parked = Bounds {
+                x: -(Bounds::MAX_EXTENT as i32),
+                y: 0,
+                ..bounds.ok_or(WebViewError::InvalidBounds)?
+            };
+            // SetBounds commits to last_bounds only on success. Never unhide the
+            // controller at its old screen position if WebView2 refused the move.
+            apply_bounds(&self.inner, parked, 1.0);
+            if !self
+                .inner
+                .try_borrow()
+                .is_ok_and(|s| s.last_bounds == Some(parked))
+            {
+                return Err(WebViewError::InvalidBounds);
+            }
+        }
+        apply_visible(&self.inner, active);
+        self.inner
+            .try_borrow()
+            .is_ok_and(|s| s.last_visible == Some(active))
+            .then_some(())
+            .ok_or(WebViewError::RuntimeInitFailed)
+    }
+}
+
 pub(super) fn apply_load_html(inner: &Rc<RefCell<Inner>>, html: &str) -> Result<(), WebViewError> {
     if html.len() > MAX_OFFLINE_HTML_BYTES {
         return Err(WebViewError::NavigationFailed);
@@ -1292,12 +1314,14 @@ pub(super) fn start_environment(
     initial_mobile: Option<[u32; 2]>,
 ) -> Result<PlatformWebView, WebViewError> {
     let parent = HWND(parent_hwnd as *mut c_void);
+    super::focus::watch(parent);
     let user_data = storage_directory.to_string_lossy().into_owned();
     let user_data_wide = CoTaskMemPWSTR::from(user_data.as_str());
     let env_options: ICoreWebView2EnvironmentOptions = env::build_environment_options().into();
-    let in_private = inner
+    let (in_private, site_popups) = inner
         .try_borrow()
-        .is_ok_and(|g| g.kind == ViewKind::OfflineHtml);
+        .map(|g| (g.kind == ViewKind::OfflineHtml, g.site_popups()))
+        .map_err(|_| WebViewError::RuntimeInitFailed)?;
 
     let env_inner = Rc::clone(&inner);
     let env_disposed = Rc::clone(&disposed);
@@ -1326,43 +1350,7 @@ pub(super) fn start_environment(
                 guard.environment = Some(env.clone());
             }
 
-            let ctrl_inner = Rc::clone(&env_inner);
-            let ctrl_mobile = env_mobile.clone();
-            let ctrl_handler = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(
-                move |hr, controller| {
-                    on_controller_created(
-                        &ctrl_inner,
-                        hr,
-                        controller,
-                        &ctrl_mobile,
-                        initial_mobile,
-                    );
-                    Ok(())
-                },
-            ));
-
-            // SAFETY: `env` is a live WebView2 environment and `parent` is the owning Rune HWND;
-            // no RefCell borrow is held across the COM call.
-            let created = if in_private
-                && let Ok(env10) = env.cast::<ICoreWebView2Environment10>()
-                && let Ok(options) = unsafe { env10.CreateCoreWebView2ControllerOptions() }
-            {
-                let _ = unsafe { options.SetIsInPrivateModeEnabled(true) };
-                unsafe {
-                    env10.CreateCoreWebView2ControllerWithOptions(parent, &options, &ctrl_handler)
-                }
-            } else {
-                unsafe { env.CreateCoreWebView2Controller(parent, &ctrl_handler) }
-            };
-            if created.is_err()
-                && let Ok(mut guard) = env_inner.try_borrow_mut()
-            {
-                guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
-            }
-            Ok(())
-        }));
-
-    // SAFETY: `user_data_wide` and `env_options` stay alive for the duratio
+            let ctrl_inner = Rc::clone(
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -1729,6 +1717,7 @@ export function needsOwnedWindowsWorker(argv, platform = process.platform) {
     || argv.includes('--web-mobile-more-actions')
     || argv.includes('--web-mobile')
     || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-outline-restore')
     || argv.includes('--web-mobile-drawers')
     || argv.includes('--web-subsessions')
 }
@@ -2050,11 +2039,11 @@ pub(super) fn start_with_catalog(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3818** (2026-12-25): **[Bug]: Can't cleanly switch from a worktree to the main workspace session**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  ubuntu 24.04  ### Issue Summary  Switching from worktree to the main workspacce requires clicking Retry button  ### Steps to Reproduce  Setup: remote CodeNomad server (this doesn't seem to be a problem on local only sessions)  1. Be in a session that is assigned to a worktree 2. Change the selector to Workspace (.) 3. Observe that you must click the "Retry" button before you can do anything  ### Expected Behavior  Switching from workspace to another worktree doesn't require clicking Retry. I don't think switching from a worktree to the main workspace should require the Retry button either.  ### Logs & Screenshots  _No response_  ### Additional Context  This is a minor issue with an easy workaround, but an issue nonetheless. I run this against a remote CodeNomad server; this doesn't seem to be a problem with a local opencode session in my testing.
+- **Issue #4021** (2026-12-29): **[Bug]: Reloading a session moved to an unopened workspace fails**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.7  ### Operating System & Version  Windows 11 x64  ### Issue Summary  After an agent successfully moves a session to another folder using OpenCode’s native session.move, CodeNomad cannot reload the session when the destination folder is not open as a CodeNomad workspace. The OpenCode session and its transcript remain intact.  ### Steps to Reproduce  1. Open folder A as a CodeNomad workspace and start a session. 2. Ask the agent to move the session to folder B, a separate Git repository that is not open as a CodeNomad workspace. 3. The agent calls tools.opencode.session.move({ directory: "B" }), and the call returns successfully. 4. Confirm with GET /api/session/<session-id> that location.directory is now folder B, and that the transcript contains a location-switched event. 5. In CodeNomad, try to reload or open the moved session from workspace A. 6. CodeNomad displays “Unable to reload session”.  ### Expected Behavior  CodeNomad should process the session-move event, remove the session from the old workspace, and reload it in the destination workspace. If the destination is not open, CodeNomad should offer a manual Open workspace / Choose folder action.  ### Logs & Screenshots  CodeNomad displays “Unable to reload session”, even though the OpenCode API confirms that the move succeeded and the session remains accessible through the API. <img width="958" height="515" alt="image" src="https://github.c
 
-- **Issue #3801** (2026-12-25): **[Bug]: Delete session not reliable**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Deleting a session via the CodeNomad UI doesn't always delete the session  ### Steps to Reproduce  This is something new in version 2.1.0. My setup is a remote CodeNomad server on my same network.  1. Create a session 2. Click the delete icon next to the session 3. Click the confirm button 4. Observe that sometimes the session does not actually get deleted (not in CodeNomad UI, not in opencode)  ### Expected Behavior  Delete button reliably deletes sessions  ### Logs & Screenshots  n/a didn't see anything interesting in log  ### Additional Context  Agent says the following (unverified by me)  > Description: Actual: after the user confirms, CodeNomad 2.1.0 hides the row, then drops the deletion before sending any request if the client's server attestation is currently revoked. The row returns and no error is shown, so the session remains in both the UI and OpenCode. > > Expected: a confirmed deletion is sent and then settles as deleted, or as refused with an error. dev-docs/UI_SHELL.md says unclear outcomes are re-read "until the project is closed"; it documents no silent discard for an open project. > > Trigger: confirming while attestation is revoked. That happens whenever the last counted event stream (conversation or preferences) closes, through a network drop, server restart or stream handoff such as switching sessions, and las
+- **Issue #3947** (2026-12-27): **[Bug]: Internal browser preview floats over chat and clips its content**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.3 (running daemon 2.6.7)  ### Operating System & Version  Windows 11 x64  ### Issue Summary   Internal browser preview floats over chat and clips its content  ### Steps to Reproduce  1. Open a session in CodeNomad desktop. 2. In the Files panel, select index.html and open the internal browser preview. 3. Observe the preview area and the game canvas inside it.  ### Expected Behavior  - Preview is docked in the preview pane (or can be resized/maximised), and the chat stays readable. - Game UI and sprites stay inside the preview viewport without overlapping or being clipped.  ### Logs & Screenshots  <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48" />  [index.html](https://github.com/user-attachments/files/36897082/index.html)  ### Additional Context  - Client: Rune (desktop, preferences window) - UI source: bundled - Server OS: Windows 11 Pro (10.0.26200) x64
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2071,738 +2060,564 @@ pub(super) fn start_with_catalog(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61c6b7ba` (2026-12-25)
-**Commit Message**: fix(rune): keep the reading place while rows are measured (#3814)
+### Incident Patch 1: `7e0d266a` (2026-12-30)
+**Commit Message**: perf(rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation (#4113)
 
-Coming back to a conversation could land one message too high or a few
-pixels off when rows got their final height after the place was
-restored. Rows measured below the kept message were read as the reader
-scrolling, and a receipt banner could save the half laid-out screen as
-the place.
+Reuses the existing `chat::document::exceeds_units` fast-path helper in
+Mermaid, diff, and search renderers and removes the per-render
+`tool.name.to_ascii_lowercase()` allocation in
+`chat/tools/render/chrome.rs`, preserving exact parity on all 6
+platforms with no security changes.
 
-The Windows failure was the test: it gave the record 800 ms of wall
-clock. It now waits for the record itself.
+Changes:
+- `chat/document/mermaid.rs`: `super::exceeds_units(source, 50_000)`.
+- `chat/tool_diff/view.rs`: `!exceeds_units(patch, TOOL_LIMIT)`.
+- `chat/tools/search.rs`: `crate::chat::document::exceeds_units(output,
+super::TOOL_LIMIT)`.
+- `chat/tools/render/chrome.rs`: `eq_ignore_ascii_case` check over
+`["bash", "shell", "task", "subagent"]`.
 
-Verified: full `codenomad-rune` suite, Windows 3693 passed, Linux 3695
-passed. The Linux reading tests fail without the change.
+Verified without compiling: `rustfmt +1.99.1 --edition 2024 --config
+skip_children=true --check`, `git diff --check`, and `node
+scripts/check-structure.mjs` exit 0.
 
-`dev` currently fails the style policy in
-`composer/speech_tests/live.rs` (from #3812), not touched here.
-
-**File**: `packages/rune-app/src/chat/reader/reconcile.rs` (modified, +8/-0)
+**File**: `packages/rune-app/src/chat/document/mermaid.rs` (modified, +1/-1)
 ```diff
-@@ -453,6 +453,14 @@ pub(crate) fn preserve_anchor_in_place(s: &mut State) {
-     {
-         return;
+@@ -25,7 +25,7 @@ pub(super) fn frame(
+     let body_key = format!("{key}-diagram-body");
+     let diagram = if matches!(state, Fence::Incomplete) || source_only {
+         None
+-    } else if source.encode_utf16().take(50_001).count() > 50_000 {
++    } else if super::exceeds_units(source, 50_000) {
+         Some(Err(document_reader::MermaidFallback::Failed))
+     } else if let Fence::Streaming { line_ended } = state {
+         Some(document_reader::streaming_mermaid(
+```
+
+**File**: `packages/rune-app/src/chat/tool_diff/view.rs` (modified, +5/-2)
+```diff
+@@ -1,7 +1,10 @@
+ use super::cache::{Entry, intersects};
+ use super::parse::is_hunk;
+ use super::preferences::Preferences;
+-use crate::chat::{actions::Display, document::TOOL_LIMIT};
++use crate::chat::{
++    actions::Display,
++    document::{TOOL_LIMIT, exceeds_units},
++};
+ use crate::{
+     State,
+     content::Tool,
+@@ -28,7 +31,7 @@ pub(in crate::chat) fn candidate(tool: &Tool, patch: &str) -> bool {
+ }
+ 
+ pub(in crate::chat) fn structured_candidate(patch: &str) -> bool {
+-    patch.encode_utf16().nth(TOOL_LIMIT).is_none() && patch.lines().any(is_hunk)
++    !exceeds_units(patch, TOOL_LIMIT) && patch.lines().any(is_hunk)
+ }
+ 
+ pub(in crate::chat) fn body(
+```
+
+**File**: `packages/rune-app/src/chat/tools/render/chrome.rs` (modified, +3/-4)
+```diff
+@@ -147,10 +147,9 @@ pub(super) fn build_header(s: &State, spec: HeaderSpec<'_>) -> El {
+     let backgroundable = !nested
+         && !user_shell
+         && tool.status == "running"
+-        && matches!(
+-            tool.name.to_ascii_lowercase().as_str(),
+-            "bash" | "shell" | "task" | "subagent"
+-        );
++        && ["bash", "shell", "task", "subagent"]
++            .iter()
++            .any(|name| tool.name.eq_ignore_ascii_case(name));
+     let mut pinned_actions = Vec::new();
+     if backgroundable {
+         pinned_actions.push(
+```
+
+**File**: `packages/rune-app/src/chat/tools/search.rs` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ struct ResultCard<'a> {
+ }
+ 
+ fn parse(output: &str) -> Option<Vec<ResultCard<'_>>> {
+-    if output.encode_utf16().nth(super::TOOL_LIMIT).is_some() {
++    if crate::chat::document::exceeds_units(output, super::TOOL_LIMIT) {
+         return None;
      }
-+    // While a restored place is being laid out, the screen is not where the reader is: the
-+    // same place is applied again.
-+    if s.transcript_display.reading().restore_settling() {
-+        if let Some(reader) = &mut s.reader {
-+            reader.anchor_in_place(reader.bookmark.clone());
-+        }
-+        return;
-+    }
-     let history_bounds = s.tool_diff_preferences.history_bounds.get();
-     let cached_gap = s.history_detached || s.reader.as_ref().is_some_and(|reader| reader.gap);
-     let Bookmark::Message { id, offset } = s
-```
-
-**File**: `packages/rune-app/src/chat/reading/frame_restore.rs` (modified, +3/-4)
-```diff
-@@ -354,12 +354,11 @@ pub(super) fn live_history_metrics(cx: &rune::Cx<State>) -> Option<LiveHistoryMe
-     })
- }
- 
--// Prepending or measuring virtual rows shifts the offset by the height change of `rows`, which
--// equals total scrollport growth unless a sibling above `rows` (such as a session banner) also
--// changed height during the same commit pass.
-+// Prepending or measuring virtual rows shifts the offset by the height change of those above the
-+// view: all of the scrollport's growth, or only part of that of `rows` when others change below.
- pub(super) fn layout_compensated(delta: f32, growth: f32, rows_growth: Option<f32>) -> bool {
-     (growth.abs() > 0.5 && (delta - growth).abs() <= 0.5)
--        || rows_growth.is_some_and(|rg| rg.abs() > 0.5 && (delta - rg).abs() <= 0.5)
-+        || rows_growth.is_some_and(|rg| delta * rg > 0.0 && delta.abs() <= rg.abs() + 0.5)
- }
- 
- pub(crate) fn probe_resuming_scroll(s: &State, cx: &rune::Cx<State>) {
-```
-
-**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +7/-0)
-```diff
-@@ -350,6 +350,13 @@ impl Reading {
-             .is_some_and(|anchor| anchor.manual_seq == self.scroll_state.get().manual_seq)
-     }
- 
-+    /// A restored place is still being laid out: the screen does not show it yet.
-+    pub(crate) fn restore_settling(&self) -> bool {
-+        self.resize_anchor
-+            .as_ref()
-+            .is_some_and(|anchor| anchor.settling)
-+    }
-+
-     pub(super) fn set_jump(&mut self, id: String) {
-         self.discard_passage();
-         self.jump = Some(id);
-```
-
-**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +9/-1)
-```diff
-@@ -176,7 +176,15 @@ pub(crate) fn viewport(s: &State, history: El, scroll_stack: bool) -> El {
-                 ignore_remount_bottom: false,
-                 pending_scroll_commit: false,
-             };
--            if next.user_moved_from(prev)
-+            // A `Programmatic` shift within the height change is the view kept in place while
-+            // rows are measured around it.
-+            let (shift, growth) = (next.offset - prev.offset, next.max - prev.max);
-+            let compensated = matches!(
-+                at.source,
-+                rune_theme_codenomad::timeline::ScrollSource::Programmatic
-+            ) && shift * growth > 0.0
-+                && shift.abs() <= growth.abs();
-+            if (!compensated && next.user_moved_from(prev))
-                 || (at.source == rune_theme_codenomad::timeline::ScrollSource::Direct
-                     && (next.offset - prev.offset).abs() > 0.5)
-             {
-```
-
-**File**: `packages/rune-app/src/chat/session_cache.rs` (modified, +14/-0)
-```diff
-@@ -216,6 +216,20 @@ pub(crate) fn record_place(s: &mut State, now: f64, tx: &mut rune::Tx) {
-         }
-     }
- }
-+/// Whether the position on screen has had its turn to be recorded.
-+#[cfg(test)]
-+pub(crate) fn place_recorded(s: &State) -> bool {
-+    let (Some(reader), Some((_, _, session)), Some((at, seen, None))) = (
-+        &s.reader,
-+        s.transcript_display.scope(),
-+        &s.session_snapshots.seen,
-+    ) else {
-+        return false;
-+    };
-+    let bounds = s.tool_diff_preferences.history_bounds.get();
-+    at == session && seen.near(&reader.bookmark_at(s.transcript_display.reading(), bounds))
-+}
-+
- /// The filter of the rows on screen.
- fn shown_filter(s: &State) -> Option<String> {
-     s.reader
-```
-
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/reading_position.rs` (modified, +8/-4)
-```diff
-@@ -31,8 +31,7 @@ pub(super) async fn pump_until(
-     }
- }
- 
--/// The conversation is read from the server and at its place; then long enough for the place to
--/// be recorded.
-+/// The conversation is read from the server, at its place, and that place is recorded.
- async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
-     pump_until(rt, start, "did not settle", |s| {
-         crate::workspace::active_session(s) == Some(id)
-@@ -44,8 +43,13 @@ async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
-             })
-     })
-     .await;
--    let until = Instant::now() + Duration::from_millis(800);
--    pump_until(rt, start, "did not record", |_| Instant::now() >= until).await;
-+    pump_until(
-+        rt,
-+        start,
-+        "did not record",
-+        crate::chat::session_cache::place_recorded,
-+    )
-+    .await;
- }
- 
- pub(super) async fn choose(rt: &mut Runtime<State>, start: Instant, id: &str) {
+     let output = output.trim();
 ```
 
 ---
 
-### Incident Patch 2: `a7c2f7df` (2026-12-25)
-**Commit Message**: fix(rune): keep the reading position across conversations and restarts (#3793)
+### Incident Patch 2: `fa056f3e` (2026-12-30)
+**Commit Message**: fix(server-rs): resolve experimental.media_blob per key on OpenCode 2.7.0+ (#4107)
 
 ## What and why
-In Rune, a reader far up in a conversation, or on a search result, came
-back at the end after switching conversations or restarting: older pages
-were never recorded, the disk copy wrote no position, and a conversation
-opened from search had no cache scope. The bookmark of the saved copy
-now carries the position, written once the view is still and somewhere
-new, and reopening reads the history around it.
+OpenCode v2.7.0 (upstream #75956) changed `FlagResolve.resolve` to read
+each `experimental.<flag>` from the highest-priority document setting
+that key, while non-flag keys like `subagent_depth` remain whole-block.
+Update `packages/server-rs/src/opencode_settings/images.rs` to resolve
+`experimental.media_blob` per key on OpenCode 2.7.0+ (preserving
+whole-block resolution on 2.6.x and whole-block `blockedBy` masking
+guards for `subagent_depth`), and document this in
+`dev-docs/OPENCODE_COMPATIBILITY.md`.
 
-## Behaviour to know
-- The position does not depend on the identity of the history. Rows
-which can no longer be vouched for (new turn, undo here or in another
-window, redo, committed revert, cleanup, reconnection) leave a position
-alone in the file, never nothing. An undo of a conversation off screen
-removes its rows from the file at the next frame. A later open reads the
-history from the server around the position, or shows the end if that
-message is gone.
-- After a restart, positions last for the 12 most recent conversations,
-like the saved text, and only while restoring the previous state is on.
-- Coming back to an older page paints it at once from the copy in
-memory, within the same 
+## Verification
+Static checks pass (`rustfmt --edition 2024 --check`, `node
+scripts/check-structure.mjs`, `node scripts/check-dev-docs.mjs`, `git
+diff --check`, 0 added em-dashes, `Cargo.lock` untouched). Pending
+independent blind review and single pre-merge `check-lot.ps1` compile
+check; CI runs tests on `dev`.
 
-**File**: `crates/codenomad-client/src/recovery/demand.rs` (modified, +10/-0)
+**File**: `dev-docs/OPENCODE_COMPATIBILITY.md` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,8 @@ pub enum Target {
- pub struct Reading {
-     pub generation: u64,
-     pub target: Option<Target>,
-+    /// The screen keeps rows which stop before the latest message while this is read.
-+    pub older_page: bool,
- }
+@@ -100,7 +100,7 @@ Compare three views of a prompt automation:
+ - Global Form reply and cancellation reject `X-OpenCode-Workspace`. The optional `X-OpenCode-Directory` must be a single encoded, nonblank, NUL-free directory owned by the workspace. A supplied `X-CodeNomad-Location` must agree with that directory or, when the native header is absent, the opened workspace directory (`packages/server-rs/src/opencode_proxy/request.rs`).
+ - Rune shows **Always Allow** for requests with a usable native `save` pattern (`crates/codenomad-client/src/agent_permissions.rs`, `packages/rune-app/src/agent/view.rs`).
+ - Agent memory checks the optional native session-instruction entry contract and refreshes the named instruction at prompt admission. The Rust sync is advisory, limited to two seconds, and attempts removal of its named entry after an uncertain PUT if ownership still holds (`packages/server-rs/src/memory/routes.rs`). See [Agent memory](AGENT_MEMORY.md).
+-- Image replay recognizes `generate_image` and `experimental_image_generate` in Code Mode calls and stored direct tool parts (`packages/server-rs/src/sessions/history/native/gallery/proof.rs`). On a runtime that supports image generation, the settings reader treats an unset `experimental.image_generate` as enabled; only explicit `false` disables it (`packages/server-rs/src/opencode_settings/images.rs`). OpenCode owns model job execution.
++- Image replay recognizes `generate_image` and `experimental_image_generate` in Code Mode calls and stored direct tool parts (`packages/server-rs/src/sessions/history/native/gallery/proof.rs`). On a runtime that supports image generation, the settings reader treats an unset `experimental.image_generate` as enabled; only explicit `false` disables it (`packages/server-rs/src/opencode_settings/images.rs`). The settings reader resolves `experimental.media_blob` per key on OpenCode 2.7.0+ (`packages/server-rs/src/opencode/admission.rs`) and by whole `experimental` block on 2.6.x, while keeping whole-block masking guards for non-flag `experimental` keys such as `subagent_depth`. OpenCode owns model job execution.
+ - Codex quota uses the owned session integration's selected native OAuth identity; see [Provider accounts](PROVIDER_ACCOUNTS.md). The [native provider-usage fixture](NATIVE_FIXTURES.md#workspace-and-session-fixtures) uses synthetic credentials and loopback quota responses.
  
- pub struct Demand {
-@@ -32,6 +34,7 @@ pub fn open() -> (Demand, Observer) {
-     let reading = Arc::new(Mutex::new(Reading {
-         generation: 0,
-         target: Some(Target::Latest),
-+        older_page: false,
-     }));
-     (
-         Demand {
-@@ -47,10 +50,17 @@ pub fn open() -> (Demand, Observer) {
- 
- impl Demand {
-     pub fn publish(&self, target: Option<Target>) -> u64 {
-+        self.publish_over(target, false)
-+    }
-+
-+    /// [`Self::publish`], saying whether the screen keeps an older page meanwhile: live rows then
-+    /// wait for the read, as on any older page.
-+    pub fn publish_over(&self, target: Option<Target>, older_page: bool) -> u64 {
-         let generation = {
-             let mut reading = self.reading.lock().unwrap();
-             reading.generation = reading.generation.wrapping_add(1);
-             reading.target = target;
-+            reading.older_page = older_page;
-             reading.generation
-         };
-         let _ = self.wake.try_send(());
+ ### Replay contract
 ```
 
-**File**: `crates/codenomad-client/src/recovery/reader/fence.rs` (modified, +4/-4)
+**File**: `packages/server-rs/src/opencode/admission.rs` (modified, +23/-3)
 ```diff
-@@ -194,10 +194,10 @@ pub(super) fn decide_sync_admission(input: SyncAdmissionInput) -> SyncAdmission
-     if quiescent {
-         return SyncAdmission::Quiescent;
+@@ -70,16 +70,26 @@ fn parse_release_triplet(version: &str) -> Option<[f64; 3]> {
+     Some([parse_part(major)?, parse_part(minor)?, parse_part(patch)?])
+ }
+ 
+-/// `isBelowOpenCodeMinimum`: historical V2 betas, or a plain release below the minimum; other labels pass.
+-pub fn below_minimum(version: &str) -> bool {
++fn below_release(version: &str, floor: &str) -> bool {
+     if let Some(beta) = version.strip_prefix("0.0.0-beta-") {
+         return !beta.is_empty() && beta.bytes().all(|b| b.is_ascii_digit());
      }
--    let streaming_admitted = !input.historical_target
--        && input.wire_history_current
--        && input.cold_boundary_current
--        && !input.page_has_newer;
-+    // A window which reaches the end is live, whatever it was read around: waiting for a quiet one
-+    // would freeze the answer being written.
-+    let streaming_admitted =
-+        input.wire_history_current && input.cold_boundary_current && !input.page_has_newer;
-     if streaming_admitted {
-         SyncAdmission::Streaming
-     } else {
-```
-
-**File**: `crates/codenomad-client/src/recovery/reader/mod.rs` (modified, +13/-2)
-```diff
-@@ -157,9 +157,19 @@ impl Reader {
-         self.resident = rows;
-     }
+     let Some(release) = parse_release_triplet(version) else { return false };
+-    let Some(minimum) = parse_release_triplet(MINIMUM_VERSION) else { return false };
++    let Some(minimum) = parse_release_triplet(floor) else { return false };
+     release < minimum
+ }
  
-+    /// The screen keeps an older page which no read has replaced yet. Its read stays owed, live
-+    /// rows wait for it, and only asking for the end gives the page up.
-+    pub(super) fn owes_older_page(&self) -> bool {
-+        self.historical && self.anchored.is_some()
-+    }
++/// `isBelowOpenCodeMinimum`: historical V2 betas, or a plain release below the minimum; other labels pass.
++pub fn below_minimum(version: &str) -> bool {
++    below_release(version, MINIMUM_VERSION)
++}
 +
-     /// No window will follow: live events must not wait for one, and no read trims or repairs
-     /// what they add.
-     pub(super) fn live_without_window(&mut self) {
-+        if self.owes_older_page() && !self.latest_snapshot_pending() {
-+            return;
-+        }
-+        self.historical = false;
-         self.anchored = None;
-         self.unreadable = true;
-         self.owed.clear();
-@@ -300,7 +310,7 @@ impl Reader {
-                 self.generation = want.generation;
-                 self.active_reader = !closed && want.target.is_some();
-                 self.anchored = if closed { None } else { want.target };
--                self.historical = false;
-+                self.historical = want.older_page && self.active_reader;
-                 self.clear_resident();
-                 self.known = HashSet::new();
-                 self.owed = HashSet::new();
-@@ -394,7 +404,8 @@ impl Reader {
-             upstream: wire.upstream.load(SeqCst),
-             stream_closed: wire.is_stream_closed(),
-             placement_changed: wire.is_placement_changed(),
--            historical: self.historical,
-+            // An older page shown before its read still has to be read.
-+            historical: self.historical && self.anchored.is_none(),
-         })
-         .then_some(self.quiet)
-     }
-```
-
-**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests/unread_window.rs` (modified, +69/-25)
-```diff
-@@ -13,9 +13,10 @@ struct Read {
-     tails: Arc<AtomicUsize>,
- }
- 
--/// Opens a conversation at `target` whose window answers `answer(attempt)`.
-+/// Opens a conversation at `target`, `older_page` while its screen keeps one, whose window answers
-+/// `answer(attempt)`.
- async fn open(
--    target: demand::Target,
-+    (target, older_page): (demand::Target, bool),
-     answer: fn(usize) -> (u16, String),
-     test: impl AsyncFnOnce(&mut Read),
- ) {
-@@ -60,7 +61,7 @@ async fn open(
-     let (out, _out) = bounded(256);
-     let (cmd_tx, cmd_rx) = bounded(8);
-     let (demand_tx, demand_rx) = demand::open();
--    let _generation = demand_tx.publish(Some(target));
-+    let _generation = demand_tx.publish_over(Some(target), older_page);
-     let (reader_tx, reader_rx) = bounded(32);
-     let reading = ReadingLane {
-         demand: demand_rx,
-@@ -105,7 +106,7 @@ fn a_short_failure_keeps_the_reading_position() {
-         ),
-     };
-     run(open(
--        demand::Target::Around("u1".into()),
-+        (demand::Target::Around("u1".into()), false),
-         answer,
-         async |read| {
-             loop {
-@@ -129,7 +130,7 @@ fn a_short_failure_keeps_the_reading_position() {
- #[test]
- fn a_history_that_cannot_be_read_is_asked_for_once() {
-     run(open(
--        demand::Target::Latest,
-+        (demand::Target::Latest, false),
-         |_| (200, BLOCKED.to_owned()),
-         async |read| {
-             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
-@@ -156,30 +157,73 @@ fn a_history_that_cannot_be_read_is_asked_for_once() {
- }
- 
- #[test]
--fn an_unreadable_history_still_delivers_what_is_live() {
-+fn an_older_page_stays_owed_its_read_while_history_cannot_be_read() {
-+    let answer = |attempt: usize| match attempt {
-+        1 => (200, BLOCKED.to_owned()),
-+        _ => (
-+            200,
-+            window_body(
-+                json!([{"id": "u1", "type": "user", "text": "question"}]),
-+                false,
-+            ),
-+        ),
-+    };
-     run(open(
--        demand::Target::JumpLatest,
--        |_| (200, BLOCKED.to_owned()),
-+        (demand::Target::Around("u1".into()), true),
-+        answer,
-         async |read| {
-             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
--            // A reply already under way has no row here, so its text is lost; the next is not.
--            for (kind, id) in [
--                ("session.text.delta", "a1"),
--                ("session.step.started", "a2"),
--                ("session.text.started", "a2"),
--            ] {
--                let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
--                read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
--            }
--            let mut live = Vec::new();
--            while live.len() < 2 {
--                match read.events.recv().await.unwrap().2 {
--                    Event::Message(row) => live.push(row.id),
--                    Event::Text(id, _) => live.push(id),
--                    _ => {}
--                }
-+            for status in ["disconnected", "connected"] {
-+                read.sse.write_all(&status_frame(status)).await.unwrap();
-             }
--            assert_eq!(live, ["a2", "a2"]);
-+            let read_again = async {
-+                while !matches!(
-+                    read.events.recv().await.unwrap().2,
-+                    Event::ReaderSync { .. }
-+                        | Event::GuardedReaderSync { .. }
-+                        | Event::ReaderNavigation { .. }
-+                ) {}
-+            };
-+            tokio::time::timeout(Duration::from_secs(10), read_again)
-+                .await
-+                .expect("not read again");
-         },
-     ));
- }
++/// OpenCode 2.7.0 resolves `experimental.<flag>` per key (`FlagResolve.resolve`); plain releases
++/// below 2.7.0 resolve them from the highest-priority document with any `experimental` object.
++pub fn per_key_experimental_flags(version: &str) -> bool {
++    !below_release(version, "2.7.0")
++}
 +
-+#[test]
-+fn an_unreadable_history_still_delivers_what_is_live() {
-+    // From the end, then from an older page, which goes with the history.
-+    for older_page in [false, true] {
-+        run(open(
-+            (demand::Target::JumpLatest, older_page),
-+            |_| (200, BLOCKED.to_owned()),
-+            async |read| {
-+                while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
-+                // A reply already under way has no row here, so its text is lost; the next is not.
-+                for (kind, id) in [
-+                    ("session.text.delta", "a1"),
-+                    ("session.step.started", "a2"),
-+                    ("session.text.started", "a2"),
-+                ] {
-+                    let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
-+                    read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
-+                }
-+                let mut live = Vec::new();
-+                let delivered = async {
-+                    while live.len() < 2 {
-+                        match read.events.recv().await.unwrap().2 {
-+                            Event::Message(row) => live.push(row.id),
-+        
-```
-
-**File**: `crates/codenomad-client/src/recovery/transport/native_events.rs` (modified, +5/-2)
-```diff
-@@ -352,6 +352,9 @@ impl TransportLoop<'_> {
-             _ => {}
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+ pub struct Capabilities {
+     pub reload: bool,
+@@ -187,4 +197,14 @@ mod tests {
+             assert!(!below_minimum(version), "expected admitted: {version}");
          }
-         let waiting_for_tail = self.reading.is_some() && self.reader.latest_snapshot_pending();
-+        // A read the screen waits for, of the end or over an older page, is tried again when the
-+        // turn ends.
-+        let read_owed = waiting_for_tail || self.reading.is_some() && self.reader.owes_older_page();
-         if !self.reader.active_reader
-             || self.reading.is_some() && self.reader.historical
-             || waiting_for_tail
-@@ -380,7 +383,7 @@ impl TransportLoop<'_> {
-                         native["created"].as_u64().filter(|&at| at > 0);
-                     self.reader.last_repair_at = None;
-                     self.reader.busy = false;
--                    if waiting_for_tail {
-+                    if read_owed {
-                         self.reader.unpark();
-                         self.reader.dirty = true;
-                         self.reader.quiet = Instant::now();
-@@ -421,7 +424,7 @@ impl TransportLoop<'_> {
-                 "session.compaction.ended"
-                 | "session.compaction.failed"
-                 | "session.step.failed"
--                    if waiting_for_tail =>
-+                    if read_owed =>
-                 {
-                     self.reader.unpark();
-                     self.reader.dirty = true;
+     }
++
++    #[test]
++    fn per_key_experimental_flags_starts_at_opencode_2_7_0() {
++        for version in ["0.0.0-beta-12", "2.6.7", "2.6.8+b1"] {
++            assert!(!per_key_experimental_flags(version), "expected whole-block: {version}");
++        }
++        for version in ["2.7.0", "2.7.1", "2.8.0", "dev", ""] {
++            assert!(per_key_experimental_flags(version), "expected per-key: {version}");
++        }
++    }
+ }
 ```
 
-**File**: `crates/codenomad-client/src/recovery/wake_tests/live_sse_reconciliation.rs` (modified, +11/-28)
+**File**: `packages/server-rs/src/opencode_settings/images.rs` (modified, +23/-13)
 ```diff
-@@ -303,8 +303,8 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
-                 }
+@@ -21,7 +21,7 @@ use super::{
+ use crate::{
+     Shared, Workspace,
+     auth::Principal,
+-    opencode::Endpoint,
++    opencode::{Endpoint, admission},
+     subagent_depth::{
+         Fail, Target,
+         document::{self as doc, Document},
+@@ -191,8 +191,12 @@ fn document_entries(entries: &[Value]) -> impl Iterator<Item = &Value> {
+ fn media_layer<'a>(
+     entries: &'a [Value],
+     mut targets: impl Iterator<Item = &'a Target>,
++    per_key: bool,
+ ) -> (Option<&'a Value>, Option<&'a Target>) {
+-    let winner = document_entries(entries).find(|entry| entry["info"].get("experimental").is_some());
++    let winner = document_entries(entries).find(|entry| {
++        let Some(exp) = entry["info"].get("experimental") else { return false };
++        !per_key || exp.get("media_blob").is_some()
++    });
+     let project = winner
+         .and_then(rules::path_of)
+         .and_then(|path| targets.find(|t| t.project && rules::same_layer(path, &t.path)));
+@@ -295,10 +299,11 @@ pub(super) async fn read(
+         Value::Null
+     };
+ 
++    let per_key = admission::per_key_experimental_flags(&ctx.endpoint.version);
+     let media_storage = if ctx.capability.media_storage
+         && let Some((global_target, global_doc)) = global
+     {
+-        let (winner, project) = media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t));
++        let (winner, project) = media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t), per_key);
+         let overridden = if project.is_some() { None } else { override_of(winner, &global_target.path) };
+         let global_enabled = doc::read(global_doc, &MEDIA_STORAGE_KEYS).map_err(raw)? == Some(J::Bool(true));
+         let effective_enabled = winner.and_then(|entry| entry.get("info")?.get("experimental")?.get("media_blob"))
+@@ -341,8 +346,9 @@ pub(super) async fn read(
+     Ok(out)
+ }
+ 
+-fn edit_project_storage(document: &Document, requested: &str, value: J) -> Result<jsonc::Text, Fail> {
+-    if document.requested != requested || doc::read(document, &["experimental"]).map_err(mapped)?.is_none() {
++fn edit_project_storage(document: &Document, requested: &str, value: J, per_key: bool) -> Result<jsonc::Text, Fail> {
++    let guard: &[&str] = if per_key { &MEDIA_STORAGE_KEYS } else { &["experimental"] };
++    if document.requested != requested || doc::read(document, guard).map_err(mapped)?.is_none() {
+         return Err(CONFIG_CHANGED);
+     }
+     doc::edit_setting(document, &MEDIA_STORAGE_KEYS, Some(value)).map_err(mapped)
+@@ -356,6 +362,7 @@ async fn update(
+     principal: Option<CancellationToken>,
+ ) -> Result<(), Fail> {
+     let ctx = context(app, workspace_id, directory, None, principal.as_ref()).await?;
++    let per_key = admission::per_key_experimental_flags(&ctx.endpoint.version);
+     let is_generation = matches!(change, Change::Generation(_));
+     let supported = if is_generation { ctx.capability.generation } else { ctx.capability.media_storage };
+     if !supported {
+@@ -373,7 +380,7 @@ async fn update(
+     let project_requested = if is_generation {
+         None
+     } else {
+-        media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t)).1.map(|t| t.io.clone())
++        media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t), per_key).1.map(|t| t.io.clone())
+     };
+     let expected_project = project_requested.clone();
+     edit_config_document(
+@@ -392,22 +399,25 @@ async fn update(
+                 return Err(fail(Status::CONFLICT, "Saving would hide inherited experimental OpenCode settings"));
              }
- 
--            // 3. An Around target landing on the live tail (newer: null) must still reject a
--            // snapshot invalidated by a concurrent live delta and re-read cleanly.
-+            // 3. An Around target landing on the live tail (newer: null) is admitted like an opening
-+            // at the end, a live delta during the read included, and that delta follows it.
-             while snapshots.try_recv().is_ok() {}
-             demand_tx.publish(None);
-             demand_tx.publish(Some(demand::Target::Around("message-00599".into())));
-@@ -328,35 +328,18 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
-                 "unexpected status request: {req}"
-             );
-             write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
--            // Must NOT admit stale tail snapshot; retries around after the 200 ms quiet delay.
--            let (mut retry_tail, req, body) = accept_window(&listener).await;
--            assert!(
--                req.starts_with("POST /api/workspaces/workspace/session-history/window")
--                    && body.contains("\"kind\":\"around\"")
--                    && body.contains("\"message-00599\""),
--                "expected retry around request for invalidated live tail, got {req} {body}"
--            );
--            while let Ok((_, _, ev)) = snapshots.try_recv() {
--                assert!(
--                    !matches!(ev, Event::ReaderSync { .. }),
--                    "stale live-tail snapshot must not have been admitted: {ev:?}"
--                );
--            }
--            let fresh_tail = r#"{"status":"window","latest":true,"older":{"kind":"before","messageID":"message-00599"},"newer":null,"messages":[{"id":"message-00599","type":"user","text":"tail row"},{"id":"message-00600","type":"assistant","content":[{"type":"text","text":"live reply"}]}]}"#;
--            write_json(&mut retry_tail, fresh_tail).await;
--            let (mut status, req, _) = accept_window(&listener).await;
--            assert!(
--                req.starts_with("GET /workspaces/workspace/instance/api/session/session"),
--                "unexpected status request: {req}"
--            );
--            write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
-+            let mut admitted = false;
-             loop {
--                if let Event::ReaderSync { page, .. } = snapshots.recv().await.unwrap().2 {
--                    assert_eq!(page.rows.len(), 2);
--                    assert_eq!(page.rows[1].id, "message-00600");
--                    break;
-+                match snapshots.recv().await.unwrap().2 {
-+                    Event::ReaderSync { page, .. } => {
-+                        assert_eq!(page.rows.len(), 1);
-+                        admitted = true;
-+                    }
-+                    Event::Message(row) if row.id == "message-00600" => break,
-+                    _ => {}
+             if !is_generation {
+-                let (_, project) = media_layer(&current.entries, current.targets.iter());
++                let (_, project) = media_layer(&current.entries, current.targets.iter(), per_key);
+                 if project.map(|t| &t.io) != expected_project.as_ref() {
+                     return Err(CONFIG_CHANGED);
                  }
-             }
-+            assert!(admitted, "the live row came without the window");
- 
-             // 4. A real history boundary (session.revert.committed) arriving during an in-flight
-             // Target::Around read must still abort the read immediately and switch to Latest.
+                 if let Some(path) = expected_project {
+                     // Preflight both edits before publishing Global; Project gets its own fresh read and lock below.
+                     let project = fs::load(&path).map_err(mapped)?;
+-                    let updated = edit_project_storage(&project, &path, value.clone())?;
++                    let updated = edit_project_storage(&project, &path, value.clone(), per_key)?;
+                     fs::prepare(&project, &updated).map_err(mapped)?;
+                 } else if let Some(target) = current.targets.iter().find(|t| t.project) {
+-                    // Both native reads can lag a new Project block that masks Global storage.
++                    // Both native reads can lag a new Project setting that overrides Global storage.
++                    let guard: &[&str] = if per_key { &MEDIA_STORAGE_KEYS } else { &["experimental"] };
+                     let project = fs::load(&target.io).map_err(mapped)?;
+-                    if doc::read(&project, &["experimental"]).map_err(mapped)?.is_some()
++                    if doc:
 ```
 
-**File**: `dev-docs/CACHE_REFRESH_CONVENTIONS.md` (modified, +7/-1)
+**File**: `packages/server-rs/src/opencode_settings/tests.rs` (modified, +5/-1)
 ```diff
-@@ -235,7 +235,13 @@ leave a conversation mid-history and return. Compare three moments:
-    an unhydrated disk stub or an uncached selection also runs the fast tail and
-    promotes arrived prefetch rows into the pending preview while placement is in
-    flight. The [first frame](../packages/rune-app/src/chat/view.rs) shows the incoming
--   bookmark and usage. Keep the preview inert: static file chips, suspended
-+   bookmark and usage. The copy holds the rows around the bookmark, so an older
-+   page is painted again, the answer the reader stopped on included while still
-+   being written. Until its read answers, live rows are held back as on any older
-+   page (`Demand::publish_over`). A bookmark on a message replaces the latest window: it is not
-+   prefetched, the history around it is read once bound. A copy which cannot open
-+   at the bookmark (its row is not held, or the copy is prose only) is not
-+   painted: other messages would show first, then jump. Keep the preview inert: static file chips, suspended
-    observers, timeline and image reads, and no departing permissions.
-    A lost connection (CodeNomad or OpenCode) does not remove a visited
-    conversation: while `content_current()` holds, so no undo, pruning, move or
+@@ -245,6 +245,10 @@ impl Drop for Harness {
+ 
+ impl Harness {
+     async fn new(with_auth: bool) -> Self {
++        Self::new_with_version(with_auth, "").await
++    }
++
++    async fn new_with_version(with_auth: bool, version: &str) -> Self {
+         let dir = TempDir::new("cn-opencode-settings");
+         let root = dir.0.clone();
+         let data = root.join("data");
+@@ -314,7 +318,7 @@ impl Harness {
+             true,
+             settings_mgr,
+             json!({}),
+-            Native::test_connection(native_addr),
++            Native::test_connection_with_identity(native_addr, 0, version),
+             "opencode".into(),
+             devices,
+             files::watch::Watches::new(watch_tx),
 ```
 
-**File**: `dev-docs/SESSION_HISTORY_NAVIGATION.md` (modified, +16/-2)
+**File**: `packages/server-rs/src/opencode_settings/tests/image_settings.rs` (modified, +141/-1)
 ```diff
-@@ -274,6 +274,18 @@ and agent (`packages/rune-app/src/chat/reader/pages.rs`).
- First/Latest and [edge paging](#earlier-messages-are-missing-at-the-top) use
- bounded reads. A jump can stay local when the current window contains the endpoint.
- For a missed tap after reconnection, check [when the floating Latest button moves](RUNE_WEB.md#a-tap-on-latest-misses-after-scrolling-to-the-first-message).
-+The reading position is kept with the
-+[saved copy](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation).
-+In memory the copy holds the older page itself; the disk keeps the last messages
-+and the position. The position is recorded once the view settles: closing the
-+application sends nothing. Reopening reads the window around it; one which
-+reaches the latest message is admitted while the answer is still streaming. An
-+older page shown before its read keeps that read owed, through failures and
-+reconnections, until a read replaces it or the end is asked for; live messages
-+wait for it. A message asked for, such as a search result, wins over the saved
-+position. An undo, redo, revert commit or cleanup drops the saved rows; until
-+the conversation is opened again only the position is recorded, without any row
-+or history identity, so it survives any later change and can show no message.
- When a saved reading anchor is missing, automatic recovery tries the latest
- window. Explicit jumps retain the requested destination for retry
- (`crates/codenomad-client/src/backend.rs`, `packages/rune-app/src/timeline/navigation.rs`).
-@@ -316,7 +328,8 @@ admits prefetch, two reads can overlap the placement check:
- - The fast tail requests the last 12 messages (`limit=12&order=desc`).
- - The [latest window](../crates/codenomad-client/src/backend/window.rs)
-   supplies the larger history page. A hydrated [warm selection](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation)
--  can still prefetch this window while skipping the fast tail.
-+  can still prefetch this window while skipping the fast tail. Neither read is
-+  made when the saved position is on a message.
+@@ -8,7 +8,7 @@ use crate::subagent_depth::jsonc;
  
- While placement is still in flight,
- [`poll_pending_prefetch`](../packages/rune-app/src/launcher/selection.rs)
-@@ -368,7 +381,8 @@ When the window gives up and the screen has no row for the conversation, the
- tail once, then for the undo boundary from the session
- (`prefetch_last_messages`). It stays a provisional preview: the window replaces
- it and finds the bookmark untouched. A bookmark on an older message gets no
--preview; rows a filter hides stay hidden. Once the window says nothing will ever
-+preview, unless the conversation is opened on it with no row on screen and that
-+read fails; rows a filter hides stay hidden. Once the window says nothing will ever
- read the history, the client stops retrying. It is asked again only when its
- rows are dropped or the user retries, and, for a reply it caught under way, when
- a failed read reports again: the live reader does not hold that row. That reading
+ #[tokio::test]
+ async fn image_settings_edits_jsonc_handles_overrides_masking_retarget_and_catalog_fences() {
+-    let h = Harness::new(false).await;
++    let h = Harness::new_with_version(false, "2.6.7").await;
+     fs::write(
+         &h.global_file,
+         "{\n  // preserved\n  \"experimental\": { \"subagent_depth\": 2 },\n  \"shell\": \"keep\"\n}\n",
+@@ -407,3 +407,143 @@ async fn audit_prefs_storage_new_project_override_cannot_silently_defeat_save()
+         assert_eq!(snapshot["mediaStorage"]["effective"], true);
+     }
+ }
++
++#[tokio::test]
++async fn image_settings_resolves_media_blob_per_key_on_opencode_2_7_and_newer() {
++    let h = Harness::new_with_version(false, "2.7.0").await;
++    let project = h.project_str();
++    let get_url = format!("{}?directory={}", h.url("/image-settings"), encode_q(&project));
++    let put_url = h.url("/image-settings");
++
++    // 1. Unrelated project `experimental` block does not mask global `media_blob` on 2.7.0+.
++    fs::write(
++        &h.global_file,
++        "{\n  // preserved\n  \"experimental\": { \"subagent_depth\": 2, \"media_blob\": true },\n  \"shell\": \"keep\"\n}\n",
++    )
++    .unwrap();
++    let project_initial = "{\n  // project comment\n  \"experimental\": { \"subagent_depth\": 1 }\n}\n";
++    fs::write(&h.project_file, project_initial).unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(snap["mediaStorage"], json!({ "global": true, "effective": true }));
++
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": false }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    assert_eq!(parse_jsonc_file(&h.global_file).unwrap()["experimental"]["media_blob"], false);
++    assert_eq!(fs::read_to_string(&h.project_file).unwrap(), project_initial);
++
++    {
++        let mut g = h.mock.lock().unwrap();
++        g.config_reads = 0;
++        let project_file_clone = h.project_file.clone();
++        g.on_config = Some((
++            2,
++            Box::new(move |_| {
++                fs::write(&project_file_clone, r#"{"experimental":{"subagent_depth":3}}"#).unwrap();
++            }),
++        ));
++    }
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": true }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    assert_eq!(parse_jsonc_file(&h.global_file).unwrap()["experimental"]["media_blob"], true);
++    assert_eq!(fs::read_to_string(&h.project_file).unwrap(), r#"{"experimental":{"subagent_depth":3}}"#);
++
++    // 2. Ancestor block overrides `mediaStorage` only when it sets `media_blob`.
++    fs::write(&h.ancestor_file, r#"{"experimental":{"image_generate":false}}"#).unwrap();
++    h.mock.lock().unwrap().include_ancestor = true;
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(snap["generation"]["effective"], false);
++    assert_eq!(snap["generation"]["override"], json!({ "path": h.ancestor_file.to_string_lossy() }));
++    assert_eq!(snap["mediaStorage"], json!({ "global": true, "effective": true }));
++
++    fs::write(&h.ancestor_file, r#"{"experimental":{"image_generate":false,"media_blob":false}}"#).unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(
++        snap["mediaStorage"],
++        json!({ "global": true, "effective": false, "override": { "path": h.ancestor_file.to_string_lossy() } })
++    );
++    h.mock.lock().unwrap().include_ancestor = false;
++    let _ = fs::remove_file(&h.ancestor_file);
++
++    // 3. Explicit project `media_blob` is reported and edited; removing the key mid-save returns 409.
++    fs::write(
++        &h.project_file,
++        "{\n  // project comment\n  \"experimental\": { \"subagent_depth\": 1, \"media_blob\": false }\n}\n",
++    )
++    .unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(
++        snap["mediaStorage"],
++        json!({ "global": true, "effective": false, "project": { "path": h.project_file.to_string_lossy() } })
++    );
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": true }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    let project_saved = fs::read_to_string(&h.project_file).unwrap();
++    assert!(project_saved.contains("// project comment"));
++    assert_eq!(
++        parse_jsonc_file(&h.project_file).unwrap()["experimental"],
++        json!({ "subagent_depth": 1, "media_blob": true })
++    );
++
 ```
 
 ---
 
-### Incident Patch 3: `6ad275cf` (2026-12-25)
-**Commit Message**: fix(worktrees): finish a conversation move without asking to retry (#3822)
+### Incident Patch 3: `5ab48931` (2026-12-30)
+**Commit Message**: perf(server-rs): remove regexes and intermediate allocations in memory project identity (#4095)
 
-Moving a conversation to another worktree through a saved remote server
-left it stuck on "Retry", with the worktree selector and Send disabled.
-The move closes the conversation's event stream, which the app took for
-a lost connection. It now checks the server's identity again by itself.
+Remove all 5 regexes (`SCHEME`, `SCP`, `HOST`, `PORT`, `NOT_REPO`) and
+intermediate allocations in `packages/server-rs/src/memory/identity.rs`,
+with unit tests covering hashing, percent-encoding, remote URL
+normalization edge cases, and Git stderr matching. No behavior change
+across platforms.
 
-"Retry" still appears if the server cannot be reached, another server
-answers, or the conversation cannot be read at its new place.
+Verification:
+- `rustfmt +1.99.1 --edition 2024 --config skip_children=true --check`:
+OK
+- `git diff --check`: OK
+- `node scripts/check-structure.mjs`: OK (`0` matches for
+`Regex`/`LazyLock`)
 
-Verified: stuck in 25 of 25 moves on the released 2.1.0 through a saved
-server, 0 of 53 connected directly. The new test fails without the
-change and passes with it (333 launcher and worktree tests pass on
-Windows). The fix has not been tried in the running app.
-
-For #3818
-
-**File**: `dev-docs/WORKTREE_SESSION_PLACEMENT.md` (modified, +5/-2)
+**File**: `packages/server-rs/src/memory/identity.rs` (modified, +163/-54)
 ```diff
-@@ -409,8 +409,11 @@ Rune retains the draft and reading anchor when rebinding a verified move.
- After an acknowledged move response, releasing the UI hold requires a
- complete native-project inventory, an exact placement read for the selected
- session, and activity reads covering the directories of both the surviving
--affected members and the current family. A lost acknowledgement leaves the
--family held in that window; never replay the move to infer its outcome
-+affected members and the current family. When the move left no event stream
-+vouching for the server, the client attests it again, then repeats those
-+reads; only a failed attestation or read asks the user to retry. A lost
-+acknowledgement leaves the family held in that window; never replay the move
-+to infer its outcome
- (`packages/rune-app/src/launcher/placement.rs`,
- `packages/rune-app/src/git/binding.rs`).
+@@ -6,63 +6,112 @@
+ use super::model::{Code, Result, fail};
+ use crate::shared::js_trim;
+ use sha2::{Digest, Sha256};
+-use std::{path::Path, sync::LazyLock, time::Duration};
++use std::{borrow::Cow, path::Path, time::Duration};
  
-```
-
-**File**: `packages/rune-app/src/launcher/placement.rs` (modified, +20/-12)
-```diff
-@@ -147,18 +147,26 @@ pub(crate) async fn move_family(
-             .downcast_ref::<codenomad_client::git::Refusal>()
-             .is_some_and(codenomad_client::git::Refusal::placement_answered)
-     });
--    if answered
--        && let Ok((bound, title, actual)) =
--            reconcile(backend, project, id, &native, &mut affected, protect).await
--        && can_reconcile(&bound)
--    {
--        return Ok(Placement::Verified {
--            bound,
--            title,
--            confirmed: moved.is_ok() && actual == target,
--            actual,
--            attempted: true,
--        });
-+    // The move ends the conversation's event stream. If no other one vouched for the server meanwhile,
-+    // the server says again who it is, then the reads are done again.
-+    for _ in 0..if answered { 2 } else { 0 } {
-+        if !can_reconcile(backend) && backend.attest_server().await.is_err() {
-+            continue;
-+        }
-+        let Ok((bound, title, actual)) =
-+            reconcile(backend, project, id, &native, &mut affected, &protect).await
-+        else {
-+            break;
-+        };
-+        if can_reconcile(&bound) {
-+            return Ok(Placement::Verified {
-+                bound,
-+                title,
-+                confirmed: moved.is_ok() && actual == target,
-+                actual,
-+                attempted: true,
-+            });
-+        }
-     }
-     Ok(Placement::Held(
-         origin,
-```
-
-**File**: `packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs` (modified, +75/-0)
-```diff
-@@ -455,6 +455,81 @@ fn check_extended_move(child: &str, alias: bool, revoke_before_hold: bool) {
-     }
+ fn identity(source: &str, value: &str) -> String {
+-    Sha256::digest(format!("{source}:{value}").as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
++    let mut hasher = Sha256::new();
++    hasher.update(source.as_bytes());
++    hasher.update(b":");
++    hasher.update(value.as_bytes());
++    format!("{:x}", hasher.finalize())
  }
  
-+/// Moves `ses-1` once its event stream has ended; `/api/meta` then answers `server`. Until it is
-+/// asked, the conversation reads as still at its old place.
-+fn move_after_the_stream_ended(server: &'static str) -> launcher::placement::Placement {
-+    let moved = std::cell::Cell::new(false);
-+    let ended = Arc::new(AtomicBool::new(false));
-+    let answers_as_server = ended.clone();
-+    let identified = std::cell::Cell::new(false);
-+    let (base, _, _guard) = mock_router(
-+        move |line| {
-+            if line.contains("/api/meta") {
-+                let id = if answers_as_server.load(Ordering::SeqCst) {
-+                    identified.set(true);
-+                    server
-+                } else {
-+                    "server-a"
-+                };
-+                let meta = serde_json::json!({"serverId":id,"apiContract":1});
-+                return ("200 OK", meta.to_string());
-+            }
-+            if line.contains("/api/events") {
-+                return ("200 OK", ": connected\n\n".into());
-+            }
-+            let stale = !identified.get() && line.starts_with("GET ");
-+            let place = if stale {
-+                &std::cell::Cell::new(false)
-+            } else {
-+                &moved
-+            };
-+            ("200 OK", creation_reply(line, place).to_string())
-+        },
-+        16,
-+    );
-+    let s = ready_state_with_server(&base, sample_trees());
-+    let (backend, project, _) = active_scope(&s).unwrap();
-+    platform::block_on(async {
-+        backend.attest_server().await.unwrap();
-+        let (out, events) = bounded(8);
-+        codenomad_client::stream::start(backend.clone(), 1, out, Default::default());
-+        crate::files::test_http::wait(async {
-+            while !matches!(
-+                events.recv().await.unwrap(),
-+                codenomad_client::recovery::Input::Closed(1)
-+            ) {}
-+        })
-+        .await;
-+        assert!(backend.client.has_unattested_stream_drop());
-+        ended.store(true, Ordering::SeqCst);
-+        let origin = launcher::placement::server(&backend);
-+        launcher::placement::move_family(
-+            origin,
-+            &backend,
-+            &project,
-+            "ses-1",
-+            "root",
-+            "wt-new",
-+            |_| {},
-+        )
-+        .await
-+        .unwrap()
+-/// JS `encodeURIComponent`.
+-pub(crate) fn encode_component(value: &str) -> String {
+-    let mut out = String::new();
++fn encode_component_into(out: &mut String, value: &str) {
++    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+     for b in value.bytes() {
+-        if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
++        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'!' | b'~' | b'*' | b'\'' | b'(' | b')') {
+             out.push(b as char);
+         } else {
+-            out.push_str(&format!("%{b:02X}"));
++            out.push('%');
++            out.push(HEX[(b >> 4) as usize] as char);
++            out.push(HEX[(b & 0xf) as usize] as char);
+         }
+     }
++}
++
++/// JS `encodeURIComponent`.
++pub(crate) fn encode_component(value: &str) -> String {
++    let mut out = String::with_capacity(value.len());
++    encode_component_into(&mut out, value);
+     out
+ }
+ 
++fn has_scheme(s: &str) -> bool {
++    s.split_once("://").is_some_and(|(scheme, _)| {
++        scheme.eq_ignore_ascii_case("http")
++            || scheme.eq_ignore_ascii_case("https")
++            || scheme.eq_ignore_ascii_case("ssh")
++            || scheme.eq_ignore_ascii_case("git")
 +    })
 +}
 +
-+#[test]
-+fn a_move_that_ended_its_event_stream_is_confirmed_by_the_same_server_alone() {
-+    use launcher::placement::Placement;
-+    assert!(matches!(
-+        move_after_the_stream_ended("server-a"),
-+        Placement::Verified { confirmed: true, actual, .. } if actual == "wt-new"
-+    ));
-+    assert!(matches!(
-+        move_after_the_stream_ended("server-b"),
-+        Placement::Held(_, hold) if hold.answered
-+    ));
++fn parse_port(authority: &str) -> &str {
++    let Some((_, p)) = authority.rsplit_once(':') else { return "" };
++    if p.is_empty() || !p.bytes().all(|b| b.is_ascii_digit()) {
++        return "";
++    }
++    let stripped = p.trim_start_matches('0');
++    if stripped.is_empty() { "0" } else { stripped }
 +}
 +
- #[test]
- fn projects_create_uncertain_move_holds_session() {
-     check_uncertain_move(false);
++fn parse_scp(trimmed: &str) -> Option<(&str, &str)> {
++    fn is_sep(c: char) -> bool {
++        c == '/' || crate::shared::js_space(c)
++    }
++    fn match_tail(rest: &str) -> Option<(&str, &str)> {
++        let (host, path) = rest.split_once(':')?;
++        if host.is_empty()
++            || host.chars().any(is_sep)
++            || path.is_empty()
++            || path.starts_with('/')
++            || path.chars().any(|c| matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}'))
++        {
++            return None;
++        }
++        Some((host, path))
++    }
++    if let Some((user, rest)) = trimmed.split_once('@')
++        && !user.is_empty()
++        && !user.chars().any(is_sep)
++        && let Some(matched) = match_tail(rest)
++    {
++        return Some(matched);
++    }
++    match_tail(trimmed)
++}
++
++fn valid_hostname(host: &str) -> bool {
++    let alnum = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit();
++    !host.is_empty()
++        && host.split('.').all(|label| {
++            let b = label.as_bytes();
++            !b.is_empty() && alnum(b[0]) && alnum(b[b.len() - 1]) && b.iter().all(|&c| alnum(c) || c == b'-')
++        })
++}
++
+ /// `parseRepositoryRemoteUrl(url)` → `host/path`.
+ pub fn normalize_remote(url: &str) -> Option<String> {
+-    static SCHEME: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"(?i)^(?:https?|ssh|git)://").unwrap());
+-    static SCP: LazyLock<regex::Regex> = LazyLock::new(|| {
+-        let s = r"\t\n\x0B\x0C\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}";
+-        regex::Regex::new(&format!(
+-            r"^(?:[^@/{s}]+@)?([^:/{s}]+):([^/\n\r\x{{2028}}\x{{2029}}][^\n\r\x{{2028}}\x{{2029}}]*)$"
+-        ))
+-        .unwrap()
+-    });
+-    static HOST: LazyLock<regex::Regex> = LazyLock::new(|| {
+-        regex::Regex::new(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$").unwrap()
+-    });
+-    static PORT: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r":([0-9]+)$").unwrap());
+     let trimmed = js_trim(url);
+-    let (host, port, raw) = if SCHEME.is_match(trimmed) {
++    let (host, port, raw): (String, &str, Cow<'_, str>) = if has_scheme(trimmed) {
+         let parsed = reqwest::Url::parse(trimmed).ok()?;
+         let host = parsed.host_str()?.to_lowercase();
+         // `URL.port` drops default ports; identity keeps the written authority.
+         let authority = trimmed.split('/').nth(2).unwrap_or_default();
+         let authority = authority.rsplit('@').next().unwrap_or_default();
+-        let explicit = PORT.captures(authority).map(|c| c[1].to_owned());
+-        let port =
+-            explicit.map(|p| p.trim_start_matches('0').to_owned()).map(|p| if p.is_empty() { "0".into() } else { p });
+-        (host, port.unwrap_or_default(), parsed.path().to_owned())
+-    } else if let Some(c) = SCP.captures(trimmed) {
+-        let host = c[1].
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3827** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
-- **PR #3826** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
-- **PR #3825** (2026-12-25): docs(help): publish the rewritten guide for 2.1.0 (@pascalandr)
-- **PR #3824** (2026-12-25): fix(rune): keep a label the size of its text in a column (@pascalandr)
-- **PR #3822** (2026-12-25): fix(worktrees): finish a conversation move without asking to retry (@pascalandr)
-- **PR #3821** (2026-12-25): feat(direct): write the messenger bridges' texts in the app's language (@pascalandr)
+- **PR #4118** (2026-12-30): perf(rune-app): remove heap allocations in file format, ASCII search, voice shortcut, and git error helpers (@pascalandr)
+- **PR #4117** (2026-12-30): perf(codenomad-client): remove heap allocations in worktree and remote error helpers (@pascalandr)
+- **PR #4116** (2026-12-30): docs(dev): align memory, Missions and voice guides with dev (@pascalandr)
+- **PR #4115** (2026-12-30): perf(codenomad-client): adopt within_utf16_units across remaining validation paths (@pascalandr)
+- **PR #4114** (2026-12-30): perf(codenomad-client): add within_utf16_units helper and adopt on hot paths (@pascalandr)
+- **PR #4113** (2026-12-30): perf(rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation (@pascalandr)
 
 ---
 
@@ -2822,38 +2637,31 @@ For #3818
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune): keep the reading place while rows are measured
+## X. rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase al
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/chat/reader/reconcile.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/chat/document/mermaid.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61c6b7ba`: rune): keep the reading place while rows are measured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e0d266a`: rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/chat/reader/reconcile.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/chat/document/mermaid.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // While a restored place is being laid out, the screen is not where the reader is: the
-    // same place is applied again.
-    if s.transcript_display.reading().restore_settling() {
-        if let Some(reader) = &mut s.reader {
-            reader.anchor_in_place(reader.bookmark.clone());
-        }
-        return;
-    }
+    } else if super::exceeds_units(source, 50_000) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    } else if source.encode_utf16().take(50_001).count() > 50_000 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61c6b7ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e0d266a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

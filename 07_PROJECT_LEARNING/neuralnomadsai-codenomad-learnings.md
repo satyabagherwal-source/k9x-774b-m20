@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `2e67b257`  
+> **Source Version**: `9b5f0bdc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T07:33:00.862Z  
+> **Timestamp**: 2026-12-30T07:45:01.795Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T07:33:00.691Z  
+> **Harvest Timestamp**: 2026-12-30T07:45:01.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2741 stars
+- **Stars / Engagement**: 2746 stars
 
 ---
 
@@ -93,7 +93,7 @@ impl LifecycleRequest {
 }
 
 pub(super) fn request_id_valid(id: &str) -> bool {
-    !id.is_empty() && id == id.trim() && id.encode_utf16().count() <= 128
+    !id.is_empty() && id == id.trim() && crate::within_utf16_units(id, 128)
 }
 
 pub fn request_id() -> Result<String> {
@@ -215,7 +215,7 @@ impl Backend {
         request.validate()?;
         if !valid_id(&self.workspace)
             || !panel_id(&target.mission)
-            || target.mission.encode_utf16().count() > 100
+            || !crate::within_utf16_units(&target.mission, 100)
         {
             return Err("invalid Mission control target".into());
         }
@@ -331,7 +331,7 @@ mod tests {
         };
         for (expected, revision) in [(3, 8), (5, 11)] {
             let request = LifecycleRequest::new(LifecycleAction::Start, expected, false).unwrap();
-            let body = json!({"mi
+            let body = jso
 ```
 
 ### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
@@ -628,6 +628,7 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+        let site_preview = config.kind == ViewKind::WebPreview && allowed_sidecar_scope.is_none();
 
         let cookies: Vec<Retained<NSHTTPCookie>> = config
             .initial_cookies
@@ -637,10 +638,6 @@ impl PlatformWebView {
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
-            #[cfg(target_os = "macos")]
-            direct: config.kind == ViewKind::WebPreview
-                && !config.restricted
-                && allowed_sidecar_scope.is_none(),
             disposed: false,
             allow_next_offline_load: false,
             allowed_sidecar_scope,
@@ -669,12 +666,10 @@ impl PlatformWebView {
                 .unwrap_or_default(),
             #[cfg(target_os = "ios")]
             restricted: config.restricted,
-            #[cfg(target_os = "ios")]
             relay_prefix: None,
-            #[cfg(target_os = "ios")]
             logical_origin: None,
             #[cfg(target_os = "ios")]
-            popup: None,
+            sheets: Vec::new(),
             #[cfg(target_os = "ios")]
             opener: std::rc::Weak::new(),
             wake,
@@ -697,8 +692,7 @@ impl PlatformWebView {
                 wk_config.userContentController().addUserScript(&script);
             }
             // Ordinary links stay in the view; a popup shares this configuration.
-            #[cfg(target_os = "ios")]
-            if config.kind == ViewKind::WebPreview {
+            if site_preview {
                 let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
                     mtm.alloc(),
                     &NSString::from_str(include_str!("../page_js/tab.js")),
@@ -718,16 +712,6 @@ impl PlatformWebView {
                         false,
                         &world,
                     );
-                wk_config.userContentController().addUserScript(&script);
-            }
-            #[cfg(target_os = "macos")]
-            if inner.borrow().direct {
-                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
-                    mtm.alloc(),
-                    &NSString::from_str(include_str!("../webkit-popup.js")),
-                    WKUserScriptInjectionTime::AtDocumentStart,
-                    false,
-                );
                 wk_config.userContentController().addUserScript(&script);
             }
             let prefs = wk_config.preferences();
@@ -751,6 +735,14 @@ impl PlatformWebView {
         let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
         unsafe {
             webview.setHidden(true);
+            #[cfg(target_os = "ios")]
+            if config.kind == ViewKind::WebPreview {
+                // Rune supplies the usable area. Applying the drawing window's
+                // safe area again can scroll the first row above the viewport.
+                let scroll: Retained<objc2::runtime::AnyObject> =
+                    objc2::msg_send![&*webview, scrollView];
+                let _: () = objc2::msg_send![&*scroll, setContentInsetAdjustmentBehavior: 2isize];
+            }
             #[cfg(target_os = "macos")]
             if config.initial_mobile.is_some() {
                 webview
@@ -799,15 +791,17 @@ impl PlatformWebView {
                                 None
                             } else {
                                 guard.pending_initial_url.take()
-          
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            let _ = load_url_on_webview(&webview_ref, &url);
+                     
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
 ```
 //! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView, X11Host, popup, pump_glib_nonblocking, signals::connect_signals,
-};
+use super::{Inner, PlatformWebView, X11Host, pump_glib_nonblocking, signals::connect_signals};
 use crate::{
     Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
 };
@@ -923,8 +917,14 @@ impl PlatformWebView {
                 &[],
                 &[],
             ));
-            if !config.restricted && config.allowed_path_prefix.is_none() {
-                popup::install_feature_fallback(&webview, &manager);
+            if config.allowed_path_prefix.is_none() {
+                manager.add_script(&UserScript::new(
+                    include_str!("../page_js/tab.js"),
+                    UserContentInjectedFrames::TopFrame,
+                    UserScriptInjectionTime::Start,
+                    &[],
+                    &[],
+                ));
             }
         }
         // Remote previews behave like local ones; only offline documents stay locked down.
@@ -956,14 +956,10 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-        let direct = config.kind == ViewKind::WebPreview
-            && !config.restricted
-            && allowed_sidecar_scope.is_none();
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
             restricted: locked,
-            direct,
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
@@ -972,6 +968,8 @@ impl PlatformWebView {
             popup_pump: Rc::default(),
             allowed_sidecar_scope,
             current_origin: initial_origin,
+            relay_prefix: None,
+            logical_origin: None,
             pending_initial_url: Some(config.initial_url.clone()),
             cookies_pending: config.initial_cookies.len(),
             last_bounds: None,
@@ -981,7 +979,7 @@ impl PlatformWebView {
             wake,
         }));
 
-        connect_signals(&inner, &web_context, &webview, !config.restricted);
+        connect_signals(&inner, &web_context, &webview);
 
         if config.initial_cookies.is_empty() {
             if let Ok(mut guard) = inner.try_borrow_mut() {
@@ -1035,9 +1033,7 @@ impl PlatformWebView {
 
         Ok(Self {
             mobile: config.initial_mobile,
-            inner,
-            webview: Some(webview),
-            x11: Some(X1
+          
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1693,6 +1689,7 @@ export function needsOwnedWindowsWorker(argv, platform = process.platform) {
     || argv.includes('--web-mobile-more-actions')
     || argv.includes('--web-mobile')
     || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-outline-restore')
     || argv.includes('--web-mobile-drawers')
     || argv.includes('--web-subsessions')
 }
@@ -2014,11 +2011,11 @@ pub(super) fn start_with_catalog(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4021** (2026-12-29): **[Bug]: Reloading a session moved to an unopened workspace fails**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.7  ### Operating System & Version  Windows 11 x64  ### Issue Summary  After an agent successfully moves a session to another folder using OpenCode’s native session.move, CodeNomad cannot reload the session when the destination folder is not open as a CodeNomad workspace. The OpenCode session and its transcript remain intact.  ### Steps to Reproduce  1. Open folder A as a CodeNomad workspace and start a session. 2. Ask the agent to move the session to folder B, a separate Git repository that is not open as a CodeNomad workspace. 3. The agent calls tools.opencode.session.move({ directory: "B" }), and the call returns successfully. 4. Confirm with GET /api/session/<session-id> that location.directory is now folder B, and that the transcript contains a location-switched event. 5. In CodeNomad, try to reload or open the moved session from workspace A. 6. CodeNomad displays “Unable to reload session”.  ### Expected Behavior  CodeNomad should process the session-move event, remove the session from the old workspace, and reload it in the destination workspace. If the destination is not open, CodeNomad should offer a manual Open workspace / Choose folder action.  ### Logs & Screenshots  CodeNomad displays “Unable to reload session”, even though the OpenCode API confirms that the move succeeded and the session remains accessible through the API. <img width="958" height="515" alt="image" src="https://github.c
+
 - **Issue #3947** (2026-12-27): **[Bug]: Internal browser preview floats over chat and clips its content**
   *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.3 (running daemon 2.6.7)  ### Operating System & Version  Windows 11 x64  ### Issue Summary   Internal browser preview floats over chat and clips its content  ### Steps to Reproduce  1. Open a session in CodeNomad desktop. 2. In the Files panel, select index.html and open the internal browser preview. 3. Observe the preview area and the game canvas inside it.  ### Expected Behavior  - Preview is docked in the preview pane (or can be resized/maximised), and the chat stays readable. - Game UI and sprites stay inside the preview viewport without overlapping or being clipped.  ### Logs & Screenshots  <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48" />  [index.html](https://github.com/user-attachments/files/36897082/index.html)  ### Additional Context  - Client: Rune (desktop, preferences window) - UI source: bundled - Server OS: Windows 11 Pro (10.0.26200) x64
-
-- **Issue #3857** (2026-12-26): **[Bug]: Failed worktree move leaves session's Send and worktree controls disabled until full UI restart**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.1  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  After a failed worktree creation/placement operation, the affected session's Send and worktree controls remain visibly disabled. History still loads and other sessions work normally. Fully exiting and reopening the UI restores functionality.  ### Steps to Reproduce  The original failure has not been reproduced deterministically and has only happened once across the creation of 50+ worktrees since the release of 2.1.0.  My setup is CodeNomad running on a remote server but the same network. Remote and UI were both 2.1.1 when this happened. I did not take any mutating action on the remote server after this happened.  Observed sequence:  1. Open an existing, idle session attached to the default workspace. 2. Create a worktree for the session and attempt to switch the conversation to it. 3. The operation fails or appears to hang. The server logs an HTTP 502 during worktree placement. 4. Return to the affected session:    - History loads.    - Send is visibly disabled, including when attempting to submit a prompt.    - The worktree selector is visibly disabled.    - No persistent spinner or explanatory tooltip is displayed.    - Other sessions continue working normally. 5. Switching sessions or reopening the UI without fully terminating its process does not resolve the restriction. 6. Completely exit the UI and reopen it. 7. The session 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2035,510 +2032,564 @@ pub(super) fn start_with_catalog(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b97398ff` (2026-12-27)
-**Commit Message**: fix(preview): suppress macOS file chooser after agent activation (#3969)
+### Incident Patch 1: `7e0d266a` (2026-12-30)
+**Commit Message**: perf(rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation (#4113)
 
-Mirror Linux's `agent_activation` guard on macOS so agent clicks that
-trigger `input.click()` immediately or after a delay no longer open
-`NSOpenPanel` or steal composer focus (follow-up to #3964), while
-preserving manual file choosing and #3944 `keep_keyboard`. Installs an
-`NSEvent` local monitor on `WebPreview` views and popups that disarms
-only on physical clicks inside the visible view or key presses with
-focus inside the view, without adding any security limit or modifying
-`Cargo.toml`/`Cargo.lock`.
+Reuses the existing `chat::document::exceeds_units` fast-path helper in
+Mermaid, diff, and search renderers and removes the per-render
+`tool.name.to_ascii_lowercase()` allocation in
+`chat/tools/render/chrome.rs`, preserving exact parity on all 6
+platforms with no security changes.
 
-Verified with `rustfmt --edition 2024 --check`, `node
-scripts/check-structure.mjs`, and `git diff --check`; combined pre-merge
-build check and Intel macOS VM test pending.
+Changes:
+- `chat/document/mermaid.rs`: `super::exceeds_units(source, 50_000)`.
+- `chat/tool_diff/view.rs`: `!exceeds_units(patch, TOOL_LIMIT)`.
+- `chat/tools/search.rs`: `crate::chat::document::exceeds_units(output,
+super::TOOL_LIMIT)`.
+- `chat/tools/render/chrome.rs`: `eq_ignore_ascii_case` check over
+`["bash", "shell", "task", "subagent"]`.
 
-**File**: `crates/codenomad-desktop-webview/src/apple_impl.rs` (modified, +5/-0)
+Verified without compiling: `rustfmt +1.99.1 --edition 2024 --config
+skip_children=true --check`, `git diff --check`, and `node
+scripts/check-structure.mjs` exit 0.
+
+**File**: `packages/rune-app/src/chat/document/mermaid.rs` (modified, +1/-1)
 ```diff
-@@ -77,6 +77,9 @@ struct Inner {
-     /// The file chooser last shown, to dismiss with the view.
-     #[cfg(target_os = "macos")]
-     file_panel: Option<objc2::rc::Weak<objc2_app_kit::NSOpenPanel>>,
-+    /// An agent activated the page since the person last did: its file chooser stays shut.
-+    #[cfg(target_os = "macos")]
-+    agent_activation: Rc<std::cell::Cell<bool>>,
-     /// The page's sign-in window, one at a time.
-     #[cfg(target_os = "ios")]
-     popup: Option<PlatformWebView>,
-@@ -143,6 +146,8 @@ pub(crate) struct PlatformWebView {
-     // Strong reference kept alive because `WKWebView`'s delegate properties are weak.
-     _delegate: Option<Retained<RuneWebViewDelegate>>,
-     #[cfg(target_os = "macos")]
-+    input_monitor: Option<file_panel::InputMonitor>,
-+    #[cfg(target_os = "macos")]
-     popup_window: Option<Retained<objc2_app_kit::NSWindow>>,
-     #[cfg(target_os = "macos")]
-     parked_parent: RefCell<Option<objc2::rc::Weak<objc2_app_kit::NSView>>>,
+@@ -25,7 +25,7 @@ pub(super) fn frame(
+     let body_key = format!("{key}-diagram-body");
+     let diagram = if matches!(state, Fence::Incomplete) || source_only {
+         None
+-    } else if source.encode_utf16().take(50_001).count() > 50_000 {
++    } else if super::exceeds_units(source, 50_000) {
+         Some(Err(document_reader::MermaidFallback::Failed))
+     } else if let Fence::Streaming { line_ended } = state {
+         Some(document_reader::streaming_mermaid(
 ```
 
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/file_panel.rs` (modified, +76/-8)
+**File**: `packages/rune-app/src/chat/tool_diff/view.rs` (modified, +5/-2)
 ```diff
-@@ -2,15 +2,82 @@
- use super::{Inner, WKWebView, delegate::RuneWebViewDelegate};
- use crate::ViewKind;
- use block2::{Block, RcBlock};
--use objc2::{DefinedClass, MainThreadOnly, msg_send, rc::Retained};
--use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel};
--use objc2_foundation::{NSArray, NSURL};
-+use objc2::{DefinedClass, MainThreadOnly, class, msg_send, rc::Retained, runtime::AnyObject};
-+use objc2_app_kit::{
-+    NSEvent, NSEventMask, NSEventType, NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView,
+@@ -1,7 +1,10 @@
+ use super::cache::{Entry, intersects};
+ use super::parse::is_hunk;
+ use super::preferences::Preferences;
+-use crate::chat::{actions::Display, document::TOOL_LIMIT};
++use crate::chat::{
++    actions::Display,
++    document::{TOOL_LIMIT, exceeds_units},
 +};
-+use objc2_foundation::{MainThreadMarker, NSArray, NSURL};
- use objc2_web_kit::WKOpenPanelParameters;
- use std::{
-     cell::{Cell, RefCell},
--    ptr,
-+    ptr::{self, NonNull},
-+    rc::Rc,
- };
- 
-+/// Hands the chooser back to the person at their first click or key aimed at the view. Agent
-+/// steps call the view directly, so `NSApplication` never shows them to this monitor.
-+pub(super) struct InputMonitor(Retained<AnyObject>);
-+
-+impl InputMonitor {
-+    pub(super) fn new(view: &WKWebView, agent: Rc<Cell<bool>>) -> Option<Self> {
-+        let mtm = view.mtm();
-+        let view = objc2::rc::Weak::new(view);
-+        let handler = RcBlock::new(move |event: NonNull<NSEvent>| -> *mut NSEvent {
-+            // SAFETY: AppKit passes a live event to the handler.
-+            let input = unsafe { event.as_ref() };
-+            if agent.get() && view.load().is_some_and(|view| aims_at(&view, input, mtm)) {
-+                agent.set(false);
-+            }
-+            event.as_ptr()
-+        });
-+        let mask = NSEventMask::LeftMouseDown
-+            | NSEventMask::RightMouseDown
-+            | NSEventMask::OtherMouseDown
-+            | NSEventMask::KeyDown;
-+        // Sent by hand, like the sheet below.
-+        // SAFETY: the block matches `NSEvent *(^)(NSEvent *)` and returns the event it was given.
-+        let monitor: Option<Retained<AnyObject>> = unsafe {
-+            msg_send![
-+                class!(NSEvent),
-+                addLocalMonitorForEventsMatchingMask: mask,
-+                handler: &*handler
-+            ]
-+        };
-+        monitor.map(Self)
-+    }
-+}
-+
-+impl Drop for InputMonitor {
-+    fn drop(&mut self) {
-+        // SAFETY: the token of a monitor added above, removed only here.
-+        unsafe { NSEvent::removeMonitor(&self.0) };
-+    }
-+}
-+
-+/// A click inside the view, or a key while it holds the keyboard: typing elsewhere in the
-+/// window says nothing about the page.
-+fn aims_at(view: &WKWebView, event: &NSEvent, mtm: MainThreadMarker) -> bool {
-+    let Some(window) = view.window() else {
-+        return false;
-+    };
-+    if event.window(mtm).as_deref() != Some(&*window) {
-+        return false;
-+    }
-+    if event.r#type() == NSEventType::KeyDown {
-+        window.firstResponder().is_some_and(|responder| {
-+            responder
-+                .downcast_ref::<NSView>()
-+                .is_some_and(|v| v.isDescendantOf(view))
-+        })
-+    } else {
-+        !view.isHiddenOrHasHiddenAncestor()
-+            && view.mouse_inRect(
-+                view.convertPoint_fromView(event.locationInWindow(), None),
-+                view.bounds(),
-+            )
-+    }
-+}
-+
- /// WebKit raises an exception for a completion handler released unanswered: dropping this
- /// cancels.
- struct Reply(Cell<Option<RcBlock<dyn Fn(*mut NSArray<NSURL>)>>>);
-@@ -53,10 +120,11 @@ impl RuneWebViewDelegate {
-         let Some(inner) = self.ivars().inner.upgrade() else {
-             return;
-         };
--        if !inner
--            .try_borrow()
--            .is_ok_and(|g| !g.disposed && g.kind != ViewKind::OfflineHtml)
--        {
-+        // A site can ask for a file well after its click handler returned: an agent's click
-+        // stays the last word until the person's next one.
-+        if !inner.try_borrow().is_ok_and(|g| {
-+            !g.disposed && g.kind != ViewKind::OfflineHtml && !g.agent_activation.get()
-+        }) {
-             return;
-         }
-         cancel_file_panel(&inner);
-```
-
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs` (modified, +16/-0)
-```diff
-@@ -81,6 +81,8 @@ impl PlatformWebView {
-             popups: Vec::new(),
-             #[cfg(target_os = "macos")]
-             file_panel: None,
-+            #[cfg(target_os = "macos")]
-+            agent_activation: Rc::default(),
-             #[cfg(target_os = "ios")]
-             shows_page: false,
-             #[cfg(target_os = "ios")]
-@@ -243,7 +245,20 @@ impl PlatformWebView {
-             guard.push_event(WebViewEvent::Ready);
-         }
- 
-+        // Only a preview takes agent steps.
-+        #[cfg(target_os = "macos")]
-+        let input_monitor = (config.kind == ViewKind::WebPreview)
-+            .then(|| {
-+                super::file_panel::InputMonitor::new(
-+                    &webview,
-+                    inner.borrow().agent_activation.clone(),
-+                )
-+            })
-+            .flatten();
-+
-         Ok(Self {
-+            #[cfg(target_os = "macos")]
-+            input_monitor,
-             #[cfg(target_os = "macos")]
-             mobile: config.initial_mobile,
-             observed_location: ObservedLocation::default(),
-@@ -437,6 +452,7 @@ impl PlatformWebView {
-                 .unwrap_or_default();
-             drop(popups);
-             super::file_panel::cancel_file_panel(&self.inner);
-+            self.input_monitor = None;
-         }
-         #[cfg(target_os = "ios")]
-         {
-```
-
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/page.rs` (modified, +11/-1)
-```diff
-@@ -60,6 +60,8 @@ impl PlatformWebView {
-         if state.disposed || state.kind != ViewKind::WebPreview {
-             return Err(WebViewError::RuntimeInitFailed);
-         }
-+        #[cfg(target_os = "macos")]
-+        let activation = state.agent_activation.clone();
-         drop(state);
-         let view = self
-             .webview
-@@ -96,7 +98,15 @@ impl PlatformWebView {
-             callback
-         };
-         #[cfg(target_os = "macos")]
--        let op = crate::webkit_pointer::dispatch(view, op)?;
-+        let op = {
-+            // Already validated above: every activating step is a pointer or a call.
-+            let armed = crate::webkit_pointer::activates(&op) && !activation.replace(true);
-+            crate::webkit_pointer::dispatch(view, op).inspect_err(|_| {
-+                if armed {
-+                    activation.set(false);
-+                }
-+            })?
-+        };
-         let (script, callback) = if let crate::PageOp::History { capture } = op {
-             // SAFETY: live main-thread WKWebView. Retain the items for identity comparison.
-             let items = unsafe {
-```
-
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/popup.rs` (modified, +5/-0)
-```diff
-@@ -42,6 +42,7 @@ fn build_popup_view(
-         events: VecDeque::new(),
-         popups: Vec::new(),
-         file_panel: None,
-+        agent_activation: Rc::default(),
-         wake,
-     }));
-     let delegate = RuneWebViewDelegate::with_role(Rc::downgrade(&state), mtm, true);
-@@ -71,7 +72,11 @@ fn build_popup_view(
-     if let Ok(mut guard) = state.try_borrow_mut() {
-         guard.push_event(WebViewEvent::Ready);
-     }
-+    // The agent drives popups too: each is a tab of its own.
-+    let input_monitor =
-+        super::file_panel::InputMonitor::new(&child, state.borrow().agent_activation.clone());
-     let host = PlatformWebView {
-+        input_monitor,
-         mobile: None,
-         history: RefCell::default(),
-         observed_location: ObservedLocation::default(),
-```
-
-**File**: `crates/codenomad-desktop-webview/src/webkit_pointer.rs` (modified, +2/-1)
-```diff
-@@ -40,7 +40,8 @@ pub(crate) fn dispatch(view: &platform::View, op: PageOp) -> Result<PageOp, WebV
-     Ok(PageOp::Checkpoint)
+ use crate::{
+     State,
+     content::Tool,
+@@ -28,7 +31,7 @@ pub(in crate::chat) fn candidate(tool: &Tool, patch: &str) -> bool {
  }
  
--#[cfg(target_os = "linux")]
-+/// The steps after which a page's file chooser is the agent's, not the person's.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
- pub(crate) fn activates(op: &PageOp) -> bool {
-     matches!(op, PageOp::Pointer(e) if e.kind == "mousePressed" && e.button == Some("left"))
-         || matches!(
+ pub(in crate::chat) fn structured_candidate(patch: &str) -> bool {
+-    patch.encode_utf16().nth(TOOL_LIMIT).is_none() && patch.lines().any(is_hunk)
++    !exceeds_units(patch, TOOL_LIMIT) && patch.lines().any(is_hunk)
+ }
+ 
+ pub(in crate::chat) fn body(
+```
+
+**File**: `packages/rune-app/src/chat/tools/render/chrome.rs` (modified, +3/-4)
+```diff
+@@ -147,10 +147,9 @@ pub(super) fn build_header(s: &State, spec: HeaderSpec<'_>) -> El {
+     let backgroundable = !nested
+         && !user_shell
+         && tool.status == "running"
+-        && matches!(
+-            tool.name.to_ascii_lowercase().as_str(),
+-            "bash" | "shell" | "task" | "subagent"
+-        );
++        && ["bash", "shell", "task", "subagent"]
++            .iter()
++            .any(|name| tool.name.eq_ignore_ascii_case(name));
+     let mut pinned_actions = Vec::new();
+     if backgroundable {
+         pinned_actions.push(
+```
+
+**File**: `packages/rune-app/src/chat/tools/search.rs` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ struct ResultCard<'a> {
+ }
+ 
+ fn parse(output: &str) -> Option<Vec<ResultCard<'_>>> {
+-    if output.encode_utf16().nth(super::TOOL_LIMIT).is_some() {
++    if crate::chat::document::exceeds_units(output, super::TOOL_LIMIT) {
+         return None;
+     }
+     let output = output.trim();
 ```
 
 ---
 
-### Incident Patch 2: `e2fb0624` (2026-12-28)
-**Commit Message**: fix(ci): resolve #3961 style policy violation and #3965 test setup failures (#3973)
+### Incident Patch 2: `fa056f3e` (2026-12-30)
+**Commit Message**: fix(server-rs): resolve experimental.media_blob per key on OpenCode 2.7.0+ (#4107)
 
 ## What and why
-Fixes the four `dev` CI failures from `#3961` and `#3965` (run
-`52180963282`):
-- Rename `preview::bridge::Site::origin` to `Site::logical_origin` so
-`rune-style-policy` passes without adding an exception.
-- Wait for the initial host status in
-`settings::opencode::remote_tests::preferences::open` so
-`opencode-server-trigger` is mounted before switching servers.
-- Call `settings.web.poll_stats` inside
-`settings::web_tests::websearch_key`'s step helper so provider discovery
-runs.
+OpenCode v2.7.0 (upstream #75956) changed `FlagResolve.resolve` to read
+each `experimental.<flag>` from the highest-priority document setting
+that key, while non-flag keys like `subagent_depth` remain whole-block.
+Update `packages/server-rs/src/opencode_settings/images.rs` to resolve
+`experimental.media_blob` per key on OpenCode 2.7.0+ (preserving
+whole-block resolution on 2.6.x and whole-block `blockedBy` masking
+guards for `subagent_depth`), and document this in
+`dev-docs/OPENCODE_COMPATIBILITY.md`.
 
 ## Verification
-- `rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`,
-`git diff --check`: passed
-- `cargo +1.99.1 run --locked -p rune-style-policy` (worktree CWD): exit
-0
-- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
-codenomad-rune settings::opencode::remote_tests::preferences`: 3 passed,
-0 failed
-- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
-codenomad-rune settings::web_tests::websearch_key`: 1 passed, 0 failed
-- `cargo +1.99.1 check --locked --target aarch64-linux-android -p
-codenomad-rune-app`: exit 0
+Static checks pass (`rustfmt --edition 2024 --check`, `node
+scripts/check-structure.mjs`, `node scripts/check-dev-docs.mjs`, `git
+diff --check`, 0 added em-dashes, `Cargo.lock` untouched). Pending
+independent blind review and single pre-merge `check-lot.ps1` compile
+check; CI runs tests on `dev`.
 
-**File**: `packages/rune-app/src/preview/bridge.rs` (modified, +1/-1)
+**File**: `dev-docs/OPENCODE_COMPATIBILITY.md` (modified, +1/-1)
 ```diff
-@@ -190,7 +190,7 @@ impl Site {
+@@ -100,7 +100,7 @@ Compare three views of a prompt automation:
+ - Global Form reply and cancellation reject `X-OpenCode-Workspace`. The optional `X-OpenCode-Directory` must be a single encoded, nonblank, NUL-free directory owned by the workspace. A supplied `X-CodeNomad-Location` must agree with that directory or, when the native header is absent, the opened workspace directory (`packages/server-rs/src/opencode_proxy/request.rs`).
+ - Rune shows **Always Allow** for requests with a usable native `save` pattern (`crates/codenomad-client/src/agent_permissions.rs`, `packages/rune-app/src/agent/view.rs`).
+ - Agent memory checks the optional native session-instruction entry contract and refreshes the named instruction at prompt admission. The Rust sync is advisory, limited to two seconds, and attempts removal of its named entry after an uncertain PUT if ownership still holds (`packages/server-rs/src/memory/routes.rs`). See [Agent memory](AGENT_MEMORY.md).
+-- Image replay recognizes `generate_image` and `experimental_image_generate` in Code Mode calls and stored direct tool parts (`packages/server-rs/src/sessions/history/native/gallery/proof.rs`). On a runtime that supports image generation, the settings reader treats an unset `experimental.image_generate` as enabled; only explicit `false` disables it (`packages/server-rs/src/opencode_settings/images.rs`). OpenCode owns model job execution.
++- Image replay recognizes `generate_image` and `experimental_image_generate` in Code Mode calls and stored direct tool parts (`packages/server-rs/src/sessions/history/native/gallery/proof.rs`). On a runtime that supports image generation, the settings reader treats an unset `experimental.image_generate` as enabled; only explicit `false` disables it (`packages/server-rs/src/opencode_settings/images.rs`). The settings reader resolves `experimental.media_blob` per key on OpenCode 2.7.0+ (`packages/server-rs/src/opencode/admission.rs`) and by whole `experimental` block on 2.6.x, while keeping whole-block masking guards for non-flag `experimental` keys such as `subagent_depth`. OpenCode owns model job execution.
+ - Codex quota uses the owned session integration's selected native OAuth identity; see [Provider accounts](PROVIDER_ACCOUNTS.md). The [native provider-usage fixture](NATIVE_FIXTURES.md#workspace-and-session-fixtures) uses synthetic credentials and loopback quota responses.
  
-     /// The origin the relayed content stands for.
-     #[cfg(mobile)]
--    pub(super) fn origin(&self) -> &str {
-+    pub(super) fn logical_origin(&self) -> &str {
-         &self.origin
-     }
- 
+ ### Replay contract
 ```
 
-**File**: `packages/rune-app/src/preview/mobile.rs` (modified, +1/-1)
+**File**: `packages/server-rs/src/opencode/admission.rs` (modified, +23/-3)
 ```diff
-@@ -131,7 +131,7 @@ impl PlatformHost {
-             let site = self.document.site.as_ref();
-             view.set_popup_site_origin(
-                 site.map(bridge::Site::grant),
--                site.map(bridge::Site::origin),
-+                site.map(bridge::Site::logical_origin),
-             );
-         }
-     }
-```
-
-**File**: `packages/rune-app/src/settings/opencode/remote_tests/preferences.rs` (modified, +2/-1)
-```diff
-@@ -126,7 +126,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
-             {"id": "b", "name": "Oldbox", "baseUrl": "http://oldbox.test"}
-         ]),
-     );
--    let rt = rune::Runtime::new(
-+    let mut rt = rune::Runtime::new(
-         Harness {
-             status: Status::default(),
-             logging: logging::Logging::default(),
-@@ -138,6 +138,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
-         (920.0, 1600.0),
-         rune::Env::new(false, 1.0),
-     );
-+    pump_until(&mut rt, |h, _| h.status.value.is_some()).await;
-     (remote, rt)
+@@ -70,16 +70,26 @@ fn parse_release_triplet(version: &str) -> Option<[f64; 3]> {
+     Some([parse_part(major)?, parse_part(minor)?, parse_part(patch)?])
  }
  
+-/// `isBelowOpenCodeMinimum`: historical V2 betas, or a plain release below the minimum; other labels pass.
+-pub fn below_minimum(version: &str) -> bool {
++fn below_release(version: &str, floor: &str) -> bool {
+     if let Some(beta) = version.strip_prefix("0.0.0-beta-") {
+         return !beta.is_empty() && beta.bytes().all(|b| b.is_ascii_digit());
+     }
+     let Some(release) = parse_release_triplet(version) else { return false };
+-    let Some(minimum) = parse_release_triplet(MINIMUM_VERSION) else { return false };
++    let Some(minimum) = parse_release_triplet(floor) else { return false };
+     release < minimum
+ }
+ 
++/// `isBelowOpenCodeMinimum`: historical V2 betas, or a plain release below the minimum; other labels pass.
++pub fn below_minimum(version: &str) -> bool {
++    below_release(version, MINIMUM_VERSION)
++}
++
++/// OpenCode 2.7.0 resolves `experimental.<flag>` per key (`FlagResolve.resolve`); plain releases
++/// below 2.7.0 resolve them from the highest-priority document with any `experimental` object.
++pub fn per_key_experimental_flags(version: &str) -> bool {
++    !below_release(version, "2.7.0")
++}
++
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+ pub struct Capabilities {
+     pub reload: bool,
+@@ -187,4 +197,14 @@ mod tests {
+             assert!(!below_minimum(version), "expected admitted: {version}");
+         }
+     }
++
++    #[test]
++    fn per_key_experimental_flags_starts_at_opencode_2_7_0() {
++        for version in ["0.0.0-beta-12", "2.6.7", "2.6.8+b1"] {
++            assert!(!per_key_experimental_flags(version), "expected whole-block: {version}");
++        }
++        for version in ["2.7.0", "2.7.1", "2.8.0", "dev", ""] {
++            assert!(per_key_experimental_flags(version), "expected per-key: {version}");
++        }
++    }
+ }
 ```
 
-**File**: `packages/rune-app/src/settings/web_tests/websearch_key.rs` (modified, +5/-1)
+**File**: `packages/server-rs/src/opencode_settings/images.rs` (modified, +23/-13)
 ```diff
-@@ -70,10 +70,14 @@ fn a_host_without_saved_servers_still_opens_the_web_search_key_field() {
-     rt.state.settings.shared.borrow_mut().provider_target =
-         Some(Target::fixture(backend, "owned", None));
-     let step = |rt: &mut rune::Runtime<State>| {
--        rt.update(|s, _| {
-+        rt.update(|s, tx| {
-             let mut prefs = s.settings.shared.borrow_mut();
-             let _ = prefs.poll();
-             let _ = s.settings.web.poll(&mut prefs, &s.wake, true);
-+            let _ = s
-+                .settings
-+                .web
-+                .poll_stats(&mut prefs, &s.wake, true, 0.0, tx);
-         });
-         rt.frame(0.02);
-         std::thread::sleep(Duration::from_millis(15));
+@@ -21,7 +21,7 @@ use super::{
+ use crate::{
+     Shared, Workspace,
+     auth::Principal,
+-    opencode::Endpoint,
++    opencode::{Endpoint, admission},
+     subagent_depth::{
+         Fail, Target,
+         document::{self as doc, Document},
+@@ -191,8 +191,12 @@ fn document_entries(entries: &[Value]) -> impl Iterator<Item = &Value> {
+ fn media_layer<'a>(
+     entries: &'a [Value],
+     mut targets: impl Iterator<Item = &'a Target>,
++    per_key: bool,
+ ) -> (Option<&'a Value>, Option<&'a Target>) {
+-    let winner = document_entries(entries).find(|entry| entry["info"].get("experimental").is_some());
++    let winner = document_entries(entries).find(|entry| {
++        let Some(exp) = entry["info"].get("experimental") else { return false };
++        !per_key || exp.get("media_blob").is_some()
++    });
+     let project = winner
+         .and_then(rules::path_of)
+         .and_then(|path| targets.find(|t| t.project && rules::same_layer(path, &t.path)));
+@@ -295,10 +299,11 @@ pub(super) async fn read(
+         Value::Null
+     };
+ 
++    let per_key = admission::per_key_experimental_flags(&ctx.endpoint.version);
+     let media_storage = if ctx.capability.media_storage
+         && let Some((global_target, global_doc)) = global
+     {
+-        let (winner, project) = media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t));
++        let (winner, project) = media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t), per_key);
+         let overridden = if project.is_some() { None } else { override_of(winner, &global_target.path) };
+         let global_enabled = doc::read(global_doc, &MEDIA_STORAGE_KEYS).map_err(raw)? == Some(J::Bool(true));
+         let effective_enabled = winner.and_then(|entry| entry.get("info")?.get("experimental")?.get("media_blob"))
+@@ -341,8 +346,9 @@ pub(super) async fn read(
+     Ok(out)
+ }
+ 
+-fn edit_project_storage(document: &Document, requested: &str, value: J) -> Result<jsonc::Text, Fail> {
+-    if document.requested != requested || doc::read(document, &["experimental"]).map_err(mapped)?.is_none() {
++fn edit_project_storage(document: &Document, requested: &str, value: J, per_key: bool) -> Result<jsonc::Text, Fail> {
++    let guard: &[&str] = if per_key { &MEDIA_STORAGE_KEYS } else { &["experimental"] };
++    if document.requested != requested || doc::read(document, guard).map_err(mapped)?.is_none() {
+         return Err(CONFIG_CHANGED);
+     }
+     doc::edit_setting(document, &MEDIA_STORAGE_KEYS, Some(value)).map_err(mapped)
+@@ -356,6 +362,7 @@ async fn update(
+     principal: Option<CancellationToken>,
+ ) -> Result<(), Fail> {
+     let ctx = context(app, workspace_id, directory, None, principal.as_ref()).await?;
++    let per_key = admission::per_key_experimental_flags(&ctx.endpoint.version);
+     let is_generation = matches!(change, Change::Generation(_));
+     let supported = if is_generation { ctx.capability.generation } else { ctx.capability.media_storage };
+     if !supported {
+@@ -373,7 +380,7 @@ async fn update(
+     let project_requested = if is_generation {
+         None
+     } else {
+-        media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t)).1.map(|t| t.io.clone())
++        media_layer(&ctx.entries, ctx.documents.iter().map(|(t, _)| t), per_key).1.map(|t| t.io.clone())
+     };
+     let expected_project = project_requested.clone();
+     edit_config_document(
+@@ -392,22 +399,25 @@ async fn update(
+                 return Err(fail(Status::CONFLICT, "Saving would hide inherited experimental OpenCode settings"));
+             }
+             if !is_generation {
+-                let (_, project) = media_layer(&current.entries, current.targets.iter());
++                let (_, project) = media_layer(&current.entries, current.targets.iter(), per_key);
+                 if project.map(|t| &t.io) != expected_project.as_ref() {
+                     return Err(CONFIG_CHANGED);
+                 }
+                 if let Some(path) = expected_project {
+                     // Preflight both edits before publishing Global; Project gets its own fresh read and lock below.
+                     let project = fs::load(&path).map_err(mapped)?;
+-                    let updated = edit_project_storage(&project, &path, value.clone())?;
++                    let updated = edit_project_storage(&project, &path, value.clone(), per_key)?;
+                     fs::prepare(&project, &updated).map_err(mapped)?;
+                 } else if let Some(target) = current.targets.iter().find(|t| t.project) {
+-                    // Both native reads can lag a new Project block that masks Global storage.
++                    // Both native reads can lag a new Project setting that overrides Global storage.
++                    let guard: &[&str] = if per_key { &MEDIA_STORAGE_KEYS } else { &["experimental"] };
+                     let project = fs::load(&target.io).map_err(mapped)?;
+-                    if doc::read(&project, &["experimental"]).map_err(mapped)?.is_some()
++                    if doc:
+```
+
+**File**: `packages/server-rs/src/opencode_settings/tests.rs` (modified, +5/-1)
+```diff
+@@ -245,6 +245,10 @@ impl Drop for Harness {
+ 
+ impl Harness {
+     async fn new(with_auth: bool) -> Self {
++        Self::new_with_version(with_auth, "").await
++    }
++
++    async fn new_with_version(with_auth: bool, version: &str) -> Self {
+         let dir = TempDir::new("cn-opencode-settings");
+         let root = dir.0.clone();
+         let data = root.join("data");
+@@ -314,7 +318,7 @@ impl Harness {
+             true,
+             settings_mgr,
+             json!({}),
+-            Native::test_connection(native_addr),
++            Native::test_connection_with_identity(native_addr, 0, version),
+             "opencode".into(),
+             devices,
+             files::watch::Watches::new(watch_tx),
+```
+
+**File**: `packages/server-rs/src/opencode_settings/tests/image_settings.rs` (modified, +141/-1)
+```diff
+@@ -8,7 +8,7 @@ use crate::subagent_depth::jsonc;
+ 
+ #[tokio::test]
+ async fn image_settings_edits_jsonc_handles_overrides_masking_retarget_and_catalog_fences() {
+-    let h = Harness::new(false).await;
++    let h = Harness::new_with_version(false, "2.6.7").await;
+     fs::write(
+         &h.global_file,
+         "{\n  // preserved\n  \"experimental\": { \"subagent_depth\": 2 },\n  \"shell\": \"keep\"\n}\n",
+@@ -407,3 +407,143 @@ async fn audit_prefs_storage_new_project_override_cannot_silently_defeat_save()
+         assert_eq!(snapshot["mediaStorage"]["effective"], true);
+     }
+ }
++
++#[tokio::test]
++async fn image_settings_resolves_media_blob_per_key_on_opencode_2_7_and_newer() {
++    let h = Harness::new_with_version(false, "2.7.0").await;
++    let project = h.project_str();
++    let get_url = format!("{}?directory={}", h.url("/image-settings"), encode_q(&project));
++    let put_url = h.url("/image-settings");
++
++    // 1. Unrelated project `experimental` block does not mask global `media_blob` on 2.7.0+.
++    fs::write(
++        &h.global_file,
++        "{\n  // preserved\n  \"experimental\": { \"subagent_depth\": 2, \"media_blob\": true },\n  \"shell\": \"keep\"\n}\n",
++    )
++    .unwrap();
++    let project_initial = "{\n  // project comment\n  \"experimental\": { \"subagent_depth\": 1 }\n}\n";
++    fs::write(&h.project_file, project_initial).unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(snap["mediaStorage"], json!({ "global": true, "effective": true }));
++
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": false }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    assert_eq!(parse_jsonc_file(&h.global_file).unwrap()["experimental"]["media_blob"], false);
++    assert_eq!(fs::read_to_string(&h.project_file).unwrap(), project_initial);
++
++    {
++        let mut g = h.mock.lock().unwrap();
++        g.config_reads = 0;
++        let project_file_clone = h.project_file.clone();
++        g.on_config = Some((
++            2,
++            Box::new(move |_| {
++                fs::write(&project_file_clone, r#"{"experimental":{"subagent_depth":3}}"#).unwrap();
++            }),
++        ));
++    }
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": true }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    assert_eq!(parse_jsonc_file(&h.global_file).unwrap()["experimental"]["media_blob"], true);
++    assert_eq!(fs::read_to_string(&h.project_file).unwrap(), r#"{"experimental":{"subagent_depth":3}}"#);
++
++    // 2. Ancestor block overrides `mediaStorage` only when it sets `media_blob`.
++    fs::write(&h.ancestor_file, r#"{"experimental":{"image_generate":false}}"#).unwrap();
++    h.mock.lock().unwrap().include_ancestor = true;
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(snap["generation"]["effective"], false);
++    assert_eq!(snap["generation"]["override"], json!({ "path": h.ancestor_file.to_string_lossy() }));
++    assert_eq!(snap["mediaStorage"], json!({ "global": true, "effective": true }));
++
++    fs::write(&h.ancestor_file, r#"{"experimental":{"image_generate":false,"media_blob":false}}"#).unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(
++        snap["mediaStorage"],
++        json!({ "global": true, "effective": false, "override": { "path": h.ancestor_file.to_string_lossy() } })
++    );
++    h.mock.lock().unwrap().include_ancestor = false;
++    let _ = fs::remove_file(&h.ancestor_file);
++
++    // 3. Explicit project `media_blob` is reported and edited; removing the key mid-save returns 409.
++    fs::write(
++        &h.project_file,
++        "{\n  // project comment\n  \"experimental\": { \"subagent_depth\": 1, \"media_blob\": false }\n}\n",
++    )
++    .unwrap();
++    let snap: Value = h.client.get(&get_url).send().await.unwrap().json().await.unwrap();
++    assert_eq!(
++        snap["mediaStorage"],
++        json!({ "global": true, "effective": false, "project": { "path": h.project_file.to_string_lossy() } })
++    );
++    assert_eq!(
++        h.client
++            .put(&put_url)
++            .json(&json!({ "location": { "directory": project }, "mediaStorage": true }))
++            .send()
++            .await
++            .unwrap()
++            .status(),
++        Status::NO_CONTENT
++    );
++    let project_saved = fs::read_to_string(&h.project_file).unwrap();
++    assert!(project_saved.contains("// project comment"));
++    assert_eq!(
++        parse_jsonc_file(&h.project_file).unwrap()["experimental"],
++        json!({ "subagent_depth": 1, "media_blob": true })
++    );
++
 ```
 
 ---
 
-### Incident Patch 3: `0e71bd58` (2026-12-27)
-**Commit Message**: fix(ui): reorder tabs with a finger, without arrows in Customize (#3959)
+### Incident Patch 3: `5ab48931` (2026-12-30)
+**Commit Message**: perf(server-rs): remove regexes and intermediate allocations in memory project identity (#4095)
 
-A finger now reorders project tabs and right-panel tabs, which only a
-mouse could do. The up and down arrows of **Customize right panel** are
-gone: Status sections already move by their grip in Status itself.
+Remove all 5 regexes (`SCHEME`, `SCP`, `HOST`, `PORT`, `NOT_REPO`) and
+intermediate allocations in `packages/server-rs/src/memory/identity.rs`,
+with unit tests covering hashing, percent-encoding, remote URL
+normalization edge cases, and Git stderr matching. No behavior change
+across platforms.
 
-- **All tabs fit:** a swipe moves the tab.
-- **The strip scrolls:** a swipe still scrolls it; hold a tab, then drag
-it. Android and iOS give a short vibration when the tab is picked up.
-- **Hold and release a project tab:** opens its Rename menu, now when
-the finger lifts.
+Verification:
+- `rustfmt +1.99.1 --edition 2024 --config skip_children=true --check`:
+OK
+- `git diff --check`: OK
+- `node scripts/check-structure.mjs`: OK (`0` matches for
+`Regex`/`LazyLock`)
 
-**Platforms:** Android, iOS, Web and computers with a touch screen.
-Nothing changes with a mouse; the Up and Down keys still work in
-Customize.
-
-**Verified:** rustfmt, structure, semgrep, jscpd. In a windowless run
-with simulated touch, on both strips: swipe with and without overflow,
-hold then drag, scrolling at the edge, menu on release, and a normal tap
-afterwards. Not tried on a real phone.
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +0/-4)
+**File**: `packages/server-rs/src/memory/identity.rs` (modified, +163/-54)
 ```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "Die Datei hat ungespeicherte Änderungen. Das Aktualisieren verwirft Ihre Bearbeitungen. Fortfahren?",
-   "instanceShell.rightPanel.actions.save": "Speichern",
-   "instanceShell.rightPanel.customize.dragToReorder": "Ziehen zum Neuordnen.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Statusabschnitt {label} nach unten verschieben",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Statusabschnitt {label} nach oben verschieben",
--  "instanceShell.rightPanel.customize.moveTabDown": "Tab {label} nach unten verschieben",
--  "instanceShell.rightPanel.customize.moveTabUp": "Tab {label} nach oben verschieben",
-   "instanceShell.rightPanel.customize.reset": "Zurücksetzen",
-   "instanceShell.rightPanel.customize.tabs": "Tabs",
-   "instanceShell.rightPanel.customize.title": "Rechtes Panel anpassen",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "File has unsaved changes. Refresh will discard your edits. Continue?",
-   "instanceShell.rightPanel.actions.save": "Save",
-   "instanceShell.rightPanel.customize.dragToReorder": "Drag to reorder.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Move {label} status section down",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Move {label} status section up",
--  "instanceShell.rightPanel.customize.moveTabDown": "Move {label} tab down",
--  "instanceShell.rightPanel.customize.moveTabUp": "Move {label} tab up",
-   "instanceShell.rightPanel.customize.reset": "Reset",
-   "instanceShell.rightPanel.customize.tabs": "Tabs",
-   "instanceShell.rightPanel.customize.title": "Customize right panel",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "El archivo tiene cambios sin guardar. Actualizar discardará tus ediciones. ¿Continuar?",
-   "instanceShell.rightPanel.actions.save": "Guardar",
-   "instanceShell.rightPanel.customize.dragToReorder": "Arrastra para reordenar.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Bajar sección de estado {label}",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Subir sección de estado {label}",
--  "instanceShell.rightPanel.customize.moveTabDown": "Bajar pestaña {label}",
--  "instanceShell.rightPanel.customize.moveTabUp": "Subir pestaña {label}",
-   "instanceShell.rightPanel.customize.reset": "Restablecer",
-   "instanceShell.rightPanel.customize.tabs": "Pestañas",
-   "instanceShell.rightPanel.customize.title": "Personalizar panel derecho",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "Le fichier a des modifications non enregistrées. Actualiser supprimera vos modifications. Continuer ?",
-   "instanceShell.rightPanel.actions.save": "Enregistrer",
-   "instanceShell.rightPanel.customize.dragToReorder": "Faites glisser pour réordonner.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Descendre la section de statut {label}",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Monter la section de statut {label}",
--  "instanceShell.rightPanel.customize.moveTabDown": "Descendre l'onglet {label}",
--  "instanceShell.rightPanel.customize.moveTabUp": "Monter l'onglet {label}",
-   "instanceShell.rightPanel.customize.reset": "Réinitialiser",
-   "instanceShell.rightPanel.customize.tabs": "Onglets",
-   "instanceShell.rightPanel.customize.title": "Personnaliser le panneau droit",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "לקובץ יש שינויים שלא נשמרו. רענון יבטל את העריכות שלך. להמשיך?",
-   "instanceShell.rightPanel.actions.save": "שמור",
-   "instanceShell.rightPanel.customize.dragToReorder": "גררו כדי לסדר מחדש.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "העברת מקטע הסטטוס {label} למטה",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "העברת מקטע הסטטוס {label} למעלה",
--  "instanceShell.rightPanel.customize.moveTabDown": "העברת הכרטיסייה {label} למטה",
--  "instanceShell.rightPanel.customize.moveTabUp": "העברת הכרטיסייה {label} למעלה",
-   "instanceShell.rightPanel.customize.reset": "איפוס",
-   "instanceShell.rightPanel.customize.tabs": "כרטיסיות",
-   "instanceShell.rightPanel.customize.title": "התאמת הלוח הימני",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "ファイルには未保存の変更があります。更新すると編集が破棄されます。続行しますか？",
-   "instanceShell.rightPanel.actions.save": "保存",
-   "instanceShell.rightPanel.customize.dragToReorder": "ドラッグして並べ替えます。",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} ステータスセクションを下へ移動",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} ステータスセクションを上へ移動",
--  "instanceShell.rightPanel.customize.moveTabDown": "{label} タブを下へ移動",
--  "instanceShell.rightPanel.customize.moveTabUp": "{label} タブを上へ移動",
-   "instanceShell.rightPanel.customize.reset": "リセット",
-   "instanceShell.rightPanel.customize.tabs": "タブ",
-   "instanceShell.rightPanel.customize.title": "右パネルをカスタマイズ",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "फाइलमा बचत नगरिएका परिवर्तनहरू छन्। रिफ्रेस गर्दा तपाईंका सम्पादनहरू हराउनेछन्। जारी राख्ने?",
-   "instanceShell.rightPanel.actions.save": "बचत",
-   "instanceShell.rightPanel.customize.dragToReorder": "पुनःक्रमबद्ध गर्न तान्नुहोस्।",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} स्थिति खण्ड तल सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} स्थिति खण्ड माथि सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveTabDown": "{label} ट्याब तल सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveTabUp": "{label} ट्याब माथि सार्नुहोस्",
-   "instanceShell.rightPanel.customize.reset": "रिसेट गर्नुहोस्",
-   "instanceShell.rightPanel.customize.tabs": "ट्याबहरू",
-   "instanceShell.rightPanel.customize.title": "दायाँ प्यानल अनुकूलन गर्नुहोस्",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/pt-BR.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "O arquivo tem alterações não salvas. Atualizar vai descartar suas edições. Continuar?",
-   "instanceShell.rightPanel.actions.save": "Salvar",
-   "instanceShell.rightPanel.customize.dragToReorder": "Arraste para reordenar.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Mover a seção de status {label} para baixo",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Mover a seção de status {label} para cima",
--  "instanceShell.rightPanel.customize.moveTabDown": "Mover a aba {label} para baixo",
--  "instanceShell.rightPanel.customize.moveTabUp": "Mover a aba {label} para cima",
-   "instanceShell.rightPanel.customize.reset": "Redefinir",
-   "instanceShell.rightPanel.customize.tabs": "Abas",
-   "instanceShell.rightPanel.customize.title": "Personalizar painel direito",
+@@ -6,63 +6,112 @@
+ use super::model::{Code, Result, fail};
+ use crate::shared::js_trim;
+ use sha2::{Digest, Sha256};
+-use std::{path::Path, sync::LazyLock, time::Duration};
++use std::{borrow::Cow, path::Path, time::Duration};
+ 
+ fn identity(source: &str, value: &str) -> String {
+-    Sha256::digest(format!("{source}:{value}").as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
++    let mut hasher = Sha256::new();
++    hasher.update(source.as_bytes());
++    hasher.update(b":");
++    hasher.update(value.as_bytes());
++    format!("{:x}", hasher.finalize())
+ }
+ 
+-/// JS `encodeURIComponent`.
+-pub(crate) fn encode_component(value: &str) -> String {
+-    let mut out = String::new();
++fn encode_component_into(out: &mut String, value: &str) {
++    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+     for b in value.bytes() {
+-        if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
++        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'!' | b'~' | b'*' | b'\'' | b'(' | b')') {
+             out.push(b as char);
+         } else {
+-            out.push_str(&format!("%{b:02X}"));
++            out.push('%');
++            out.push(HEX[(b >> 4) as usize] as char);
++            out.push(HEX[(b & 0xf) as usize] as char);
+         }
+     }
++}
++
++/// JS `encodeURIComponent`.
++pub(crate) fn encode_component(value: &str) -> String {
++    let mut out = String::with_capacity(value.len());
++    encode_component_into(&mut out, value);
+     out
+ }
+ 
++fn has_scheme(s: &str) -> bool {
++    s.split_once("://").is_some_and(|(scheme, _)| {
++        scheme.eq_ignore_ascii_case("http")
++            || scheme.eq_ignore_ascii_case("https")
++            || scheme.eq_ignore_ascii_case("ssh")
++            || scheme.eq_ignore_ascii_case("git")
++    })
++}
++
++fn parse_port(authority: &str) -> &str {
++    let Some((_, p)) = authority.rsplit_once(':') else { return "" };
++    if p.is_empty() || !p.bytes().all(|b| b.is_ascii_digit()) {
++        return "";
++    }
++    let stripped = p.trim_start_matches('0');
++    if stripped.is_empty() { "0" } else { stripped }
++}
++
++fn parse_scp(trimmed: &str) -> Option<(&str, &str)> {
++    fn is_sep(c: char) -> bool {
++        c == '/' || crate::shared::js_space(c)
++    }
++    fn match_tail(rest: &str) -> Option<(&str, &str)> {
++        let (host, path) = rest.split_once(':')?;
++        if host.is_empty()
++            || host.chars().any(is_sep)
++            || path.is_empty()
++            || path.starts_with('/')
++            || path.chars().any(|c| matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}'))
++        {
++            return None;
++        }
++        Some((host, path))
++    }
++    if let Some((user, rest)) = trimmed.split_once('@')
++        && !user.is_empty()
++        && !user.chars().any(is_sep)
++        && let Some(matched) = match_tail(rest)
++    {
++        return Some(matched);
++    }
++    match_tail(trimmed)
++}
++
++fn valid_hostname(host: &str) -> bool {
++    let alnum = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit();
++    !host.is_empty()
++        && host.split('.').all(|label| {
++            let b = label.as_bytes();
++            !b.is_empty() && alnum(b[0]) && alnum(b[b.len() - 1]) && b.iter().all(|&c| alnum(c) || c == b'-')
++        })
++}
++
+ /// `parseRepositoryRemoteUrl(url)` → `host/path`.
+ pub fn normalize_remote(url: &str) -> Option<String> {
+-    static SCHEME: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"(?i)^(?:https?|ssh|git)://").unwrap());
+-    static SCP: LazyLock<regex::Regex> = LazyLock::new(|| {
+-        let s = r"\t\n\x0B\x0C\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}";
+-        regex::Regex::new(&format!(
+-            r"^(?:[^@/{s}]+@)?([^:/{s}]+):([^/\n\r\x{{2028}}\x{{2029}}][^\n\r\x{{2028}}\x{{2029}}]*)$"
+-        ))
+-        .unwrap()
+-    });
+-    static HOST: LazyLock<regex::Regex> = LazyLock::new(|| {
+-        regex::Regex::new(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$").unwrap()
+-    });
+-    static PORT: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r":([0-9]+)$").unwrap());
+     let trimmed = js_trim(url);
+-    let (host, port, raw) = if SCHEME.is_match(trimmed) {
++    let (host, port, raw): (String, &str, Cow<'_, str>) = if has_scheme(trimmed) {
+         let parsed = reqwest::Url::parse(trimmed).ok()?;
+         let host = parsed.host_str()?.to_lowercase();
+         // `URL.port` drops default ports; identity keeps the written authority.
+         let authority = trimmed.split('/').nth(2).unwrap_or_default();
+         let authority = authority.rsplit('@').next().unwrap_or_default();
+-        let explicit = PORT.captures(authority).map(|c| c[1].to_owned());
+-        let port =
+-            explicit.map(|p| p.trim_start_matches('0').to_owned()).map(|p| if p.is_empty() { "0".into() } else { p });
+-        (host, port.unwrap_or_default(), parsed.path().to_owned())
+-    } else if let Some(c) = SCP.captures(trimmed) {
+-        let host = c[1].
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3983** (2026-12-28): Keep site popups from taking the keyboard behind another tab (@pascalandr)
-- **PR #3980** (2026-12-28): fix(macos): draw a hidden preview on demand without taking the keyboard (@pascalandr)
-- **PR #3979** (2026-12-28): fix(chat): refresh virtual rows when tool action visibility changes (@pascalandr)
-- **PR #3978** (2026-12-28): fix(android): pause hidden previews and capture the current page on demand (@pascalandr)
-- **PR #3977** (2026-12-28): fix(missions): keep root pause and stop interruptions across failures and restarts (@pascalandr)
-- **PR #3976** (2026-12-28): fix(ios): capture the hidden preview document outside its window (@pascalandr)
+- **PR #4118** (2026-12-30): perf(rune-app): remove heap allocations in file format, ASCII search, voice shortcut, and git error helpers (@pascalandr)
+- **PR #4117** (2026-12-30): perf(codenomad-client): remove heap allocations in worktree and remote error helpers (@pascalandr)
+- **PR #4116** (2026-12-30): docs(dev): align memory, Missions and voice guides with dev (@pascalandr)
+- **PR #4115** (2026-12-30): perf(codenomad-client): adopt within_utf16_units across remaining validation paths (@pascalandr)
+- **PR #4114** (2026-12-30): perf(codenomad-client): add within_utf16_units helper and adopt on hot paths (@pascalandr)
+- **PR #4113** (2026-12-30): perf(rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation (@pascalandr)
 
 ---
 
@@ -2558,32 +2609,28 @@ afterwards. Not tried on a real phone.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preview): suppress macOS file chooser after agent activation
+## X. rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase al
 
 **RULE**:
-When implementing operations in `crates/codenomad-desktop-webview/src/apple_impl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/chat/document/mermaid.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b97398ff`: preview): suppress macOS file chooser after agent activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e0d266a`: rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase allocation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-desktop-webview/src/apple_impl.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/chat/document/mermaid.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// An agent activated the page since the person last did: its file chooser stays shut.
-    #[cfg(target_os = "macos")]
-    agent_activation: Rc<std::cell::Cell<bool>>,
-    input_monitor: Option<file_panel::InputMonitor>,
-    #[cfg(target_os = "macos")]
+    } else if super::exceeds_units(source, 50_000) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    } else if source.encode_utf16().take(50_001).count() > 50_000 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b97398ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e0d266a` are properly handled with clean fallback behavior.

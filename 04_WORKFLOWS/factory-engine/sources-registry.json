@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T06:40:52.409Z",
-    "lastVerified": "2026-12-30T06:40:52.409Z",
+    "lastChecked": "2026-12-30T07:45:11.407Z",
+    "lastVerified": "2026-12-30T07:45:11.407Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T07:28:13.040Z",
-    "lastVerified": "2026-12-30T07:28:13.040Z",
+    "lastChecked": "2026-12-30T07:45:16.865Z",
+    "lastVerified": "2026-12-30T07:45:16.865Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1220,9 +1220,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-29T23:59:24.341Z",
+    "lastChecked": "2026-12-30T07:45:07.044Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-29T23:59:24.341Z"
+    "lastVerified": "2026-12-30T07:45:07.044Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4690,9 +4690,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-28T21:50:34.113Z",
+    "lastChecked": "2026-12-30T07:45:08.850Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-28T21:50:34.113Z"
+    "lastVerified": "2026-12-30T07:45:08.850Z"
   },
   "telemt-telemt": {
     "name": "telemt/telemt",
@@ -6148,13 +6148,13 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T01:10:34.049Z",
-    "lastVerified": "2026-12-29T01:10:34.049Z",
+    "lastChecked": "2026-12-30T07:45:09.748Z",
+    "lastVerified": "2026-12-30T07:45:09.748Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
-    "promotedRulesCount": 0,
+    "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
+    "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -8802,14 +8802,14 @@
     "officialUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T07:33:00.691Z",
-    "lastVerified": "2026-12-28T07:33:00.691Z",
+    "lastChecked": "2026-12-30T07:45:01.788Z",
+    "lastVerified": "2026-12-30T07:45:01.788Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
+    "contentHash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 23,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12408,5 +12408,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xhtoken-spark-x2.6-4b": {
+    "name": "XHToken/Spark-X2.6-4B",
+    "officialUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T07:44:59.179Z",
+    "lastVerified": "2026-12-30T07:44:59.179Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
+    "contentHash": "5a3c959ff7311dae1a3b8d0ce299cf83842eeb13e05a8b827a2c915aca20c8c3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gee1k-upic": {
+    "name": "uPic",
+    "officialUrl": "https://github.com/gee1k/uPic",
+    "lastChecked": "2026-12-30T07:45:01.616Z",
+    "revisionIdentifier": "495b66b1",
+    "lastVerified": "2026-12-30T07:45:01.616Z"
   }
 }

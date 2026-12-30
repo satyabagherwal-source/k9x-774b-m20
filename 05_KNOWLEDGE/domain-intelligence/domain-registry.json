@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T07:28:19.474Z",
+  "last_updated": "2026-12-30T07:45:22.661Z",
   "total_records": 5032,
   "domains": {
     "A": {
@@ -12800,8 +12800,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "f57b24f6505276303674c1b90a269bd328b969671d4be9bedf5fb65dd17f939d",
-      "created_at": "2026-12-29T01:10:35.530Z"
+      "content_hash": "1382b9f1bfd96e810eab60737cbb9a3b701e51fd0960581445ee946cac371bda",
+      "created_at": "2026-12-30T07:45:13.413Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -26767,8 +26767,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "e5b700aa028b5895ace63903f4a76b27837d97ae1e9f60fd74065b7c9e1113a1",
-      "created_at": "2026-12-29T01:11:18.172Z"
+      "content_hash": "8a74e8a5e087e036fa2d95741b50d9cd552eba9df5265c8ec2d71ac018267360",
+      "created_at": "2026-12-30T07:45:22.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -31030,8 +31030,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "450aad0ba396dc95eb20fdf0c5666df41b9446775f6325674b1059cd8aac2d1f",
-      "created_at": "2026-12-22T04:48:21.573Z"
+      "content_hash": "e1c8f8b158d98af0e6def199a22740ae2b6684b1ffdf4f5433c27b37e3bfa995",
+      "created_at": "2026-12-30T07:45:01.162Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -31048,8 +31048,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "39d41485a558dfff6b5fb75439cca1289793d2ed12ef04a6e5ddd3f91ff15d07",
-      "created_at": "2026-12-22T04:48:37.829Z"
+      "content_hash": "aa36c6d61bc530342b9fbf79abdf5e3e6a33a8be21a71dbb36792f6c1b7383f4",
+      "created_at": "2026-12-30T07:45:20.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",
@@ -60058,8 +60058,8 @@
       "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "a8fae0fbb9ac6ecd56c6199d02c081ab171822c9bbb8f88f320e516adb1f1850",
-      "created_at": "2026-12-25T10:54:43.579Z"
+      "content_hash": "7519f0b89d3b66edb1fee65206b08b5c170b926258e044a9b17d8135727def23",
+      "created_at": "2026-12-30T07:45:05.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
@@ -60067,8 +60067,8 @@
       "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-learnings-technical-construction-intelligence-neuralnom.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "422ec359c16ce54d74650d7562318400fd86303faa4747578873c03831a0bf01",
-      "created_at": "2026-12-25T10:55:03.717Z"
+      "content_hash": "2a15cb791bb1483e55a27372dcc14d610a9e9bd526727f70b02163672f3d2f65",
+      "created_at": "2026-12-30T07:45:19.175Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",

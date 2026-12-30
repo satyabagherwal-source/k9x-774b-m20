@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-PBX8",
-    "timestamp": "2026-12-27T20:51:04.220Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "4e357476bba834469b11982c913ea8518f56434f41eeecee4c0dfa0d013183ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-6UV2",
-    "timestamp": "2026-12-27T21:04:41.918Z",
-    "repository": "unsloth/embeddinggemma-2-GGUF",
-    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-    "contentHash": "8cbc4eaeaebed40dbd8921bc9248132c3e40a3206fab215958f6c1892b9251a0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-78QZ",
-    "timestamp": "2026-12-27T21:04:59.915Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-TNHW",
     "timestamp": "2026-12-27T21:22:25.460Z",
     "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "ad8e82e9dfaf7d565c1a32a6f37c05c01c48e7228c6fef055319992665af5899",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-Y05V",
+    "timestamp": "2026-12-30T07:45:00.499Z",
+    "repository": "XHToken/Spark-X2.6-4B",
+    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
+    "contentHash": "5a3c959ff7311dae1a3b8d0ce299cf83842eeb13e05a8b827a2c915aca20c8c3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-Y340",
+    "timestamp": "2026-12-30T07:45:04.320Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-Y99I",
+    "timestamp": "2026-12-30T07:45:12.294Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

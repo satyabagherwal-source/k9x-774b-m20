@@ -4,22 +4,22 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "676c81eb",
+  "source_version": "77532970",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T01:04:13.420Z",
+  "timestamp": "2026-12-30T07:45:12.904Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `676c81eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T01:04:13.420Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `77532970`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:45:12.904Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `juicedata/juicefs` (Commit: `676c81eb`)
+- **Target Repository**: `juicedata/juicefs` (Commit: `77532970`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:04:10.842Z  
+> **Harvest Timestamp**: 2026-12-30T07:45:09.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14870 stars
+- **Stars / Engagement**: 14901 stars
 
 ---
 
@@ -1170,11 +1170,13 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8124** (2026-12-25): **sync: preserve object size for check-all tasks in checkpoint**
-  *Symptoms*: ## Problem  `PrefixState.MarshalJSON` serializes pending and failed objects with `object.MarshalObject(obj)` directly. For tasks wrapped with `withSize` (such as `markChecksum` under `--check-all`), this writes the sentinel marker (`-4`) into `"size"` and discards the underlying object size, causing resumed `--check-all` runs to skip byte comparison and report differing objects as equal.  Fixes #8120  ## Change  - Share `marshalObject` / `unmarshalObject` helpers between checkpoint persistence (`PrefixState`) and cluster task dispatch (`marshalObjects` / `unmarshalObjects`) so `size` keeps the real object size and sentinel markers are stored in `nsize`. - In `worker`, fall back to `src.Head` when a resumed `markChecksum` object still has a negative size (for checkpoints saved before this fix). - Add regression tests in `pkg/sync/checkpoint_test.go` covering size-marker round-trips and `--check-all` checkpoint resume (both new and legacy checkpoints).  ## Validation  - New tests failed before the fix (`diff.bin` not overwritten, `skipped: 2 (-8 B)`, `checked: 2 (-8 B)`). - `go test -race -count=1 ./pkg/sync/...` passed after the fix. - `go vet ./pkg/sync/...` and `gofmt -l` passed.
+- **Issue #8178** (2026-12-30): **fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock**
+  *Symptoms*: Closes #8165  ## Problem  In-process FUSE tests (`TestFUSE` in `pkg/fuse/fuse_test.go` and `mountTemp`/`tryMountTemp` in `cmd/mount_test.go`) run both the FUSE server and client file I/O in the same Go process and check mount readiness only via `os.Stat` / `GetFileInode`, bypassing `go-fuse`'s `WaitMount()` / `pollHack`.  On the first `os.Open` of a FUSE file, Go's netpoller calls `epoll_ctl(EPOLL_CTL_ADD)` without releasing its `P`, sending `_OP_POLL` back to the same process (hanwen/go-fuse#165). When all `GOMAXPROCS` slots are busy, the FUSE server cannot be scheduled to reply, and once `go test -timeout` triggers `exit_group`/`SIGKILL`, the in-flight FUSE request leaves the thread wedged in Linux `D` state until the 30-minute CI step timeout.  ## Change  - In `pkg/fuse/fuse.go`, store `fsserv` in an `atomic.Pointer[fuse.Server]` (cleared on `Serve` exit) and expose `WaitMount() error` (symmetric with `Shutdown()`), delegating to `go-fuse`'s `(*fuse.Server).WaitMount()`. - Call `WaitMount()` once the mount root inode is ready in both `pkg/fuse/fuse_test.go` (`waitMountpoint`) and `cmd/mount_test.go` (`mountTemp` and `tryMountTemp`), ensuring Linux disables FUSE polling (`fc->no_poll = 1`) before any subtest opens FUSE files.
+  **Post-Mortem & Fix Analysis**:
+  > The `./cmd/...` tests can still hit the same deadlock: `mountTemp` in `cmd/mount_test.go` mounts in-process via `Main(mount ...)` and then does file I/O on the mount point (e.g. `os.WriteFile` in `cmd/mount_test.go` and `cmd/warmup_test.go`), but nothing on that path triggers the poll hack.
 
-- **Issue #8117** (2026-12-24): **deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection**
-  *Symptoms*: ## Problem  #7809 fixed the startup crash, but `go-m1cpu` v0.2.2 still misreports clock speeds on Apple M5. See [the follow-up in #7911](https://github.com/juicedata/juicefs/issues/7911#issuecomment-8010227008).  ## Change  Bump `go-m1cpu` to v0.2.4 for correct frequency conversion and [M5 Pro/Max core detection](https://github.com/shoenig/go-m1cpu/pull/37).  The dependency **raises the minimum Go version from 1.25.10 to 1.26**. Update the SDK docs, move the build matrix to Go 1.26 and 1.27, and use golangci-lint v2.10 for Go 1.26 support.  ## Validation  On Apple M5 with macOS 27.3.1, all four upstream frequency tests failed with v0.2.2 and passed with v0.2.4. The two core types now report 4.608 and 3.048 GHz, up from 0 GHz for both. M5 Pro/Max coverage comes from upstream test cases only.  - Built and ran `juicefs version` with Go 1.26.0, 1.26.12 and 1.27.4. - Passed `go mod tidy -diff`, `go mod verify`, golangci-lint v2.10.1, and the `go-m1cpu`, `gopsutil/v3/cpu`, `pkg/version` and Go SDK tests.
+- **Issue #8169** (2026-12-29): **ci: send missing workflow failure alerts to #juicefs-ce-ci**
+  *Symptoms*: ## Problem  Failures in `release distribution check`, `command-win`, `wintest` and `verify` went unreported in #juicefs-ce-ci. `permission-check` used the old channel setting and could send duplicate alerts.  ## Change  Send one failure notification per workflow run to #juicefs-ce-ci. Skip manual runs. For workflows with multiple jobs, wait for the results before notifying. The Slack action reads `job.status`, so the new notification jobs explicitly mark the failure before sending.  ## Validation  - Parsed all five workflows and checked the channel, failure conditions and job dependencies. Confirmed that the existing test and release steps are unchanged. - `git diff --check` passed. actionlint v1.7.9 reported no new findings compared with main. - Slack delivery remains unverified. No failure was triggered in the shared channel for testing. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,265 +1193,245 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `676c81eb` (2026-12-25)
-**Commit Message**: sync: preserve equals signs in inline include and exclude patterns (#8109)
+### Incident Patch 1: `77532970` (2026-12-30)
+**Commit Message**: fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock (#8178)
 
-Co-authored-by: yyywah <[REDACTED_EMAIL]>
-
-**File**: `pkg/sync/filter.go` (modified, +3/-3)
+**File**: `cmd/mount_test.go` (modified, +8/-2)
 ```diff
-@@ -51,12 +51,12 @@ func parseIncludeRules(args []string) (rules []rule) {
- 			}
- 			rules = append(rules, parseRule(a, args[i+1]))
- 		} else if strings.HasPrefix(a, "-include=") || strings.HasPrefix(a, "-exclude=") {
--			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
--				if _, err := path.Match(s[1], "xxxx"); err != nil {
-+			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
-+				if _, err := path.Match(pattern, "xxxx"); err != nil {
- 					logger.Warnf("ignore invalid pattern: %q", a)
- 					continue
- 				}
--				rules = append(rules, parseRule(s[0], s[1]))
-+				rules = append(rules, parseRule(name, pattern))
- 			}
- 		}
+@@ -38,6 +38,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/agiledragon/gomonkey/v2"
++	"github.com/juicedata/juicefs/pkg/fuse"
+ 	"github.com/juicedata/juicefs/pkg/meta"
+ 	"github.com/juicedata/juicefs/pkg/object"
+ 	"github.com/juicedata/juicefs/pkg/utils"
+@@ -172,9 +173,11 @@ func mountTemp(t *testing.T, bucket *string, extraFormatOpts []string, extraMoun
  	}
-```
-
-**File**: `pkg/sync/sync_test.go` (modified, +28/-3)
-```diff
-@@ -299,8 +299,9 @@ func TestSyncDirsWithStartAndListThreads(t *testing.T) {
+ 	if inode != 1 {
+ 		t.Fatalf("mount failed: inode of %s got %d, expect 1", testMountPoint, inode)
+-	} else {
+-		t.Logf("mount %s success", testMountPoint)
  	}
++	if err := fuse.WaitMount(); err != nil {
++		t.Fatalf("wait mount failed: %s", err)
++	}
++	t.Logf("mount %s success", testMountPoint)
  }
  
--// nolint:errcheck
- func TestSyncIncludeAndExclude(t *testing.T) {
-+	oldArgs := os.Args
-+	t.Cleanup(func() { os.Args = oldArgs })
- 	tmpA := t.TempDir() + "/"
- 	tmpB := t.TempDir() + "/"
- 	config := &Config{
-@@ -324,7 +325,8 @@ func TestSyncIncludeAndExclude(t *testing.T) {
- 
- 	simple := []string{"a1/z1/z2", "a2", "ab1", "ab2", "b1", "b2", "c1", "c2"}
- 	testCases := []struct {
--		srcKey, args, want []string
-+		srcKey, dstKey, args, want []string
-+		deleteDst                  bool
- 	}{
- 		{
- 			srcKey: simple,
-@@ -361,14 +363,29 @@ func TestSyncIncludeAndExclude(t *testing.T) {
- 			args:   []string{"--exclude", "a*/b[1-2]/c1", "--exclude", "a4"},
- 			want:   []string{"a1/", "a1/b1/", "a1/b1/c2", "a1/b2/", "a1/b2/c2", "a2/", "a2/b1/", "a2/b1/c2", "a3/", "a3/b2/", "a3/b2/c2"},
- 		},
-+		{
-+			srcKey:    []string{"dt=2026/part=1", "dt=2026/part=2", "keep"},
-+			dstKey:    []string{"dt=2026/save", "extra"},
-+			args:      []string{"--include=dt=2026/part=1", "--exclude=dt=2026/*"},
-+			deleteDst: true,
-+			want:      []string{"dt=2026/", "dt=2026/part=1", "dt=2026/save", "keep"},
-+		},
+ func umountTemp(t *testing.T) {
+@@ -374,6 +377,9 @@ func tryMountTemp(t *testing.T, bucket *string, extraFormatOpts []string, extraM
+ 	if inode != 1 {
+ 		return fmt.Errorf("mount failed: inode of %s is %d, expect 1", testMountPoint, inode)
  	}
++	if err := fuse.WaitMount(); err != nil {
++		return fmt.Errorf("wait mount failed: %w", err)
++	}
+ 	t.Logf("mount %s success", testMountPoint)
+ 	return nil
+ }
+```
+
+**File**: `pkg/fuse/fuse.go` (modified, +16/-7)
+```diff
+@@ -24,6 +24,7 @@ import (
+ 	"os/exec"
+ 	"runtime"
+ 	"strings"
++	"sync/atomic"
+ 	"syscall"
+ 	"time"
  
- 	for _, testCase := range testCases {
- 		_ = os.RemoveAll(tmpA)
- 		_ = os.RemoveAll(tmpB)
- 		os.Args = testCase.args
-+		config.DeleteDst = testCase.deleteDst
- 		for _, k := range testCase.srcKey {
--			a.Put(ctx, k, bytes.NewReader([]byte(k)))
-+			if err := a.Put(ctx, k, strings.NewReader(k)); err != nil {
-+				t.Fatal(err)
-+			}
-+		}
-+		for _, k := range testCase.dstKey {
-+			if err := b.Put(ctx, k, strings.NewReader(k)); err != nil {
-+				t.Fatal(err)
-+			}
+@@ -263,11 +264,11 @@ func (fs *fileSystem) Open(cancel <-chan struct{}, in *fuse.OpenIn, out *fuse.Op
+ 		out.OpenFlags |= fuse.FOPEN_DIRECT_IO
+ 	} else if entry.Attr.KeepCache {
+ 		out.OpenFlags |= fuse.FOPEN_KEEP_CACHE
+-	} else {
++	} else if srv := fsserv.Load(); srv != nil {
+ 		if runtime.GOOS == "darwin" {
+-			go fsserv.InodeNotify(uint64(in.NodeId), -1, 0)
++			go srv.InodeNotify(uint64(in.NodeId), -1, 0)
+ 		} else {
+-			fsserv.InodeNotify(uint64(in.NodeId), -1, 0)
++			srv.InodeNotify(uint64(in.NodeId), -1, 0)
  		}
- 		if err := Sync(ctx, a, b, config); err != nil {
- 			t.Fatalf("sync: %s", err)
-@@ -422,6 +439,14 @@ func TestParseRules(t *testing.T) {
- 			args:      []string{"-include=a", "--test", "t", "--include=b", "--exclude=c", "-exclude="},
- 			wantRules: []rule{{pattern: "a", include: true}, {pattern: "b", include: true}, {pattern: "c"}},
- 		},
-+		{
-+			args:      []string{"--include=dt=2026/part=1", "-exclude=dt=2026/*", "--exclude", "x=y"},
-+			wantRules: []rule{{pattern: "dt=2026/part=1", include: true}, {pattern: "dt=2026/*"}, {pattern: "x=y"}},
-+		},
-+		{
-+			args:      []string{"--exclude=dt=[", "--include==", "--exclude=*"},
-+			wantRules: []rule{{pattern: "=", include: true}, {pattern: "*"}},
-+		},
  	}
- 	for _, tt := range tests {
- 		if gotRules := parseIncludeRules(tt.args); !reflect.DeepEqual(gotRules, tt.wantRules) {
+ 	return 0
+@@ -552,7 +553,8 @@ func Serve(v *vfs.VFS, options string, xattrs, ioctl bool) error {
+ 		}
+ 	}
+ 
+-	fsserv = fssrv
++	fsserv.Store(fssrv)
++	defer fsserv.CompareAndSwap(fssrv, nil)
+ 	fssrv.Serve()
+ 	return nil
+ }
+@@ -596,11 +598,18 @@ func GenFuseOpt(name, options string, enableXattr, enableACL bool, maxWrite int,
+ 	return opt
+ }
+ 
+-var fsserv *fuse.Server
++var fsserv atomic.Pointer[fuse.Server]
++
++func WaitMount() error {
++	if srv := fsserv.Load(); srv != nil {
++		return srv.WaitMount()
++	}
++	return syscall.ENODEV
++}
+ 
+ func Shutdown() bool {
+-	if fsserv != nil {
+-		return fsserv.Shutdown()
++	if srv := fsserv.Load(); srv != nil {
++		return srv.Shutdown()
+ 	}
+ 	return false
+ }
+```
+
+**File**: `pkg/fuse/fuse_test.go` (modified, +3/-1)
+```diff
+@@ -148,7 +148,9 @@ func waitMountpoint(mp string) chan error {
+ 		st, err := os.Stat(mp)
+ 		if err == nil {
+ 			if sys, ok := st.Sys().(*syscall.Stat_t); ok && sys.Ino == 1 {
+-				ch <- nil
++				// Run go-fuse's WaitMount (pollHack) so Linux disables _OP_POLL
++				// before subtests open FUSE files in the same process (hanwen/go-fuse#165).
++				ch <- WaitMount()
+ 				return ch
+ 			}
+ 		}
 ```
 
 ---
 
-### Incident Patch 2: `06949e20` (2026-12-25)
-**Commit Message**: lance-resolver: degrade instead of failing on corrupt or unresolvable metadata (#7840)
+### Incident Patch 2: `19d4e46a` (2026-12-29)
+**Commit Message**: ci: send missing workflow failure alerts to #juicefs-ce-ci (#8169)
 
-Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
-
-**File**: `tools/lance-resolver/README.md` (modified, +3/-2)
+**File**: `.github/workflows/command-win.yml` (modified, +8/-0)
 ```diff
-@@ -76,8 +76,9 @@ Data files are resolved through the manifest's `base_paths` when they carry a
- directory): dataset-root bases keep files under `data/`, direct-file bases use
- the base path as-is, and the base paths must point into the JuiceFS mount for
- warmup to reach them. A deletion file with a `base_id` resolves against that
--base's dataset root and fails resolution if the base is missing or is not a
--dataset-root base.
-+base's dataset root; if the base is missing or is not a dataset-root base, the
-+resolver warns and falls back to the current dataset root, keeping the rest of
-+the warmup plan intact.
+@@ -263,6 +263,14 @@ jobs:
+             c:/fuse.log*
+             c:/fsop.log*
  
- ## Examples
- 
++      - name: Send Slack Notification
++        if: failure() && github.event_name != 'workflow_dispatch'
++        uses: juicedata/slack-notify-action@main
++        with:
++          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
++          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
++          workflow_name: ${{ github.workflow }}
++
+       - name: Setup upterm session
+         if: failure() && (github.event.inputs.debug == 'true' || github.run_attempt != 1)
+         timeout-minutes: 60
 ```
 
-**File**: `tools/lance-resolver/resolver.go` (modified, +6/-1)
+**File**: `.github/workflows/permission-check.yaml` (modified, +2/-8)
 ```diff
-@@ -194,7 +194,8 @@ func resolveLanceDataset(datasetPath, version string, manifestOnly bool, include
- 			if delPath != "" {
- 				root, err := deletionFileRoot(datasetPath, manifest, frag.DeletionFile.BaseId)
- 				if err != nil {
--					return nil, fmt.Errorf("resolve deletion file for fragment %d: %w", frag.GetId(), err)
-+					fmt.Fprintf(os.Stderr, "warning: resolve deletion file for fragment %d: %v; assuming dataset root\n", frag.GetId(), err)
-+					root = datasetPath
- 				}
- 				paths = append(paths, path.Join(root, delPath))
- 			}
-@@ -792,6 +793,10 @@ func columnWarmupPath(datasetPath string, manifest *lancepb.Manifest, dataFile *
- 		cmPos := binary.LittleEndian.Uint64(entry[0:8])
- 		cmLen := binary.LittleEndian.Uint64(entry[8:16])
- 		fileLimit := uint64(fileSize - lanceFileFooterLen)
-+		if cmLen == 0 {
-+			fmt.Fprintf(os.Stderr, "warning: empty column metadata in %s; warming full file instead\n", dataFile.Path)
-+			return "", false, nil
-+		}
- 		// Avoid uint64 overflow in cmPos+cmLen: validate with subtraction so a
- 		// corrupt CMO entry cannot wrap the sum and defeat this bounds check.
- 		if cmLen > fileLimit || cmPos > fileLimit-cmLen {
+@@ -121,13 +121,6 @@ jobs:
+             grep "<FATAL>:" /var/log/juicefs.log && exit 1 || true
+           fi
+ 
+-      - name: Send Slack Notification
+-        if: failure()
+-        uses: juicedata/slack-notify-action@main
+-        with:
+-          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_PR_CHECK_NOTIFY }}"
+-          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
+-
+       - name: Setup upterm session
+         if: failure() && (github.event.inputs.debug == 'true' || github.run_attempt != 1)
+         timeout-minutes: 60
+@@ -149,8 +142,9 @@ jobs:
+         if: failure() && github.event_name != 'workflow_dispatch'
+         uses: juicedata/slack-notify-action@main
+         with:
+-          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_PR_CHECK_NOTIFY }}"
++          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
+           slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
++          workflow_name: ${{ github.workflow }}
+ 
+       - name: Success
+         if: success()
 ```
 
-**File**: `tools/lance-resolver/resolver_test.go` (modified, +90/-0)
+**File**: `.github/workflows/release-distribution-check.yml` (modified, +15/-0)
 ```diff
-@@ -31,6 +31,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"slices"
- 	"strings"
- 	"testing"
- 
-@@ -1111,6 +1112,95 @@ func TestDeletionFileRoot(t *testing.T) {
- 	}
- }
- 
-+func TestColumnWarmupPath_EmptyColumnMetadataFallback(t *testing.T) {
-+	dir := t.TempDir()
-+	dsPath := filepath.Join(dir, "ds.lance")
-+	dataDir := filepath.Join(dsPath, "data")
-+	if err := os.MkdirAll(dataDir, 0755); err != nil {
-+		t.Fatalf("mkdir: %v", err)
-+	}
+@@ -345,3 +345,18 @@ jobs:
+             --command-status "${{ steps.resolve.outputs.command_status }}" \
+             --published-at "${{ needs.metadata.outputs.published_at }}" \
+             --grace-hours 24
 +
-+	buf := make([]byte, 128)
-+	binary.LittleEndian.PutUint64(buf[16:24], 32)
-+	binary.LittleEndian.PutUint64(buf[24:32], 0)
++  notify:
++    needs: [latest-release, metadata, cdn-installer, homebrew, ubuntu-ppa, scoop, docker, maven-central]
++    if: failure() && github.event_name != 'workflow_dispatch'
++    runs-on: ubuntu-latest
++    steps:
++      - name: Mark job as failed for Slack
++        run: exit 1
++      - name: Send Slack Notification
++        if: failure()
++        uses: juicedata/slack-notify-action@main
++        with:
++          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
++          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
++          workflow_name: ${{ github.workflow }}
+```
+
+**File**: `.github/workflows/verify.yml` (modified, +15/-0)
+```diff
+@@ -124,3 +124,18 @@ jobs:
+         # if: failure()
+         timeout-minutes: 60
+         uses: lhotari/action-upterm@v1
 +
-+	addGBOTable(buf, 64, 48, 16)
-+	binary.LittleEndian.PutUint64(buf[96:104], 16)
-+	binary.LittleEndian.PutUint32(buf[116:120], 1)
-+	binary.LittleEndian.PutUint16(buf[120:122], 2)
-+	binary.LittleEndian.PutUint16(buf[122:124], 1)
-+	copy(buf[124:128], lanceMagic)
++  notify:
++    needs: [lint, build]
++    if: failure() && github.event_name != 'workflow_dispatch'
++    runs-on: ubuntu-latest
++    steps:
++      - name: Mark job as failed for Slack
++        run: exit 1
++      - name: Send Slack Notification
++        if: failure()
++        uses: juicedata/slack-notify-action@main
++        with:
++          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
++          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
++          workflow_name: ${{ github.workflow }}
+```
+
+**File**: `.github/workflows/wintest.yml` (modified, +9/-0)
+```diff
+@@ -200,6 +200,15 @@ jobs:
+           ./juicefs.exe summary Z:\summary
+           ./juicefs.exe info Z:\summary\1.txt
+           ./juicefs.exe stats Z: -c 5
 +
-+	if err := os.WriteFile(filepath.Join(dataDir, "data_0.lance"), buf, 0644); err != nil {
-+		t.Fatalf("write data file: %v", err)
-+	}
-+	manifest := &lancepb.Manifest{
-+		Fields: []*lancepb.Field{{Id: 0, Name: "id", ParentId: -1}},
-+	}
-+	dataFile := &lancepb.DataFile{
-+		Path:             "data_0.lance",
-+		FileMajorVersion: 2,
-+		Fields:           []int32{0},
-+		ColumnIndices:    []int32{0},
-+	}
++      - name: Send Slack Notification
++        if: failure() && github.event_name != 'workflow_dispatch'
++        uses: juicedata/slack-notify-action@main
++        with:
++          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
++          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
++          workflow_name: ${{ github.workflow }}
 +
-+	_, ok, err := columnWarmupPath(dsPath, manifest, dataFile, []string{"id"}, false)
-+	if err != nil {
-+		t.Fatalf("columnWarmupPath: %v", err)
-+	}
-+	if ok {
-+		t.Fatal("expected ok=false (full-file fallback) for empty column metadata")
-+	}
-+}
-+
-+func TestResolveLanceDataset_DeletionFileUnresolvable(t *testing.T) {
-+	dir := t.TempDir()
-+	dsPath := filepath.Join(dir, "test.lance")
-+	versionsDir := filepath.Join(dsPath, "_versions")
-+	if err := os.MkdirAll(versionsDir, 0755); err != nil {
-+		t.Fatalf("mkdir: %v", err)
-+	}
-+
-+	baseID := uint32(2)
-+	manifest := &lancepb.Manifest{
-+		Version: 1,
-+		BasePaths: []*lancepb.BasePath{
-+			{Id: baseID, Path: "/mnt/imported", IsDatasetRoot: false},
-+		},
-+		Fragments: []*lancepb.DataFragment{
-+			{
-+				Id:    4,
-+				Files: []*lancepb.DataFile{{Path: "data_0.lance"}},
-+				DeletionFile: &lancepb.DeletionFile{
-+					FileType:    lancepb.DeletionFile_ARROW_ARRAY,
-+					ReadVersion: 3,
-+					Id:          1,
-+					BaseId:      &baseID,
-+				},
-+			},
-+		},
-+	}
-+	writeManifestFile(t, filepath.Join(versionsDir, "1.manifest"), manifest)
-+	os.WriteFile(filepath.Join(versionsDir, "latest_version_hint.json"), []byte(`{"version":1}`), 0644)
-+
-+	paths, err := resolveLanceDataset(dsPath, "", false, false, nil, false)
-+	if err != nil {
-+		t.Fatalf("resolveLanceDataset must degrade instead of failing: %v", err)
-+	}
-+	want := []string{
-+		filepath.ToSlash(filepath.Join(versionsDir, "1.manifest")),
-+		filepath.ToSlash(filepath.Join(dsPath, "data", "data_0.lance")),
-+		filepath.ToSlash(path.Join(dsPath, "_deletions", "4-3-1.arrow")),
-+	}
-+	got := make([]string, len(paths))
-+	for i, p := range paths {
-+		got[i] = filepath.ToSlash(p)
-+	}
-+	if !slices.Equal(got, want) {
-+		t.Fatalf("warmup plan = %v, want %v (manifest, data file and deletion file must all be kept)", got, want)
-+	}
-+}
-+
- func TestFindLatestManifestByListing_V1(t *testing.T) {
- 	dir := t.TempDir()
- 	os.WriteFile(filepath.Join(dir, "1.manifest"), []byte("v1"), 0644)
+       - name: Setup tmate session
+         if: ${{ failure() && github.event_name == 'workflow_dispatch' && inputs.debug_enabled }}
+         uses: mxschmitt/action-tmate@v3
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8124** (closed): sync: preserve object size for check-all tasks in checkpoint (@1yuxiangJ)
-- **PR #8117** (closed): deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection (@jiefenghuang)
-- **PR #8115** (closed): cmd/gc: skip chunk prefixes that fail to list with permission errors (@AbdAlrahmanAlQaroot)
-- **PR #8114** (closed): object: url-encode the s3 copy source (#7579) (@zxh326)
-- **PR #8110** (2026-12-25): meta: preserve literal percent sequences in binary symlink backups (@yyywah)
-- **PR #8109** (2026-12-25): sync: preserve equals signs in inline include and exclude patterns (@yyywah)
+- **PR #8178** (2026-12-30): fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock (@zxh326)
+- **PR #8169** (2026-12-29): ci: send missing workflow failure alerts to #juicefs-ce-ci (@myangitzh)
+- **PR #8168** (closed): ci: use the amd64 index for the JuiceFS PPA install check (@myangitzh)
+- **PR #8164** (2026-12-30): sync: record listDepth 0 in checkpoint for single-thread listing (@zxh326)
+- **PR #8163** (2026-12-28): cmd/destroy: preserve metadata when object listing fails mid-scan (@kayden-vs)
+- **PR #8160** (2026-12-28): docs: link both contribution guides to CONTRIBUTING.md (@jiefenghuang)
 
 ---
 
@@ -1469,35 +1451,39 @@ Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync: preserve equals signs in inline include and exclude patterns
+## X. fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock
 
 **RULE**:
-When implementing operations in `pkg/sync/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/mount_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `676c81eb`: sync: preserve equals signs in inline include and exclude patterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77532970`: fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/filter.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/mount_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
-				if _, err := path.Match(pattern, "xxxx"); err != nil {
-				rules = append(rules, parseRule(name, pattern))
+	"github.com/juicedata/juicefs/pkg/fuse"
+	if err := fuse.WaitMount(); err != nil {
+		t.Fatalf("wait mount failed: %s", err)
+	}
+	t.Logf("mount %s success", testMountPoint)
+	if err := fuse.WaitMount(); err != nil {
+		return fmt.Errorf("wait mount failed: %w", err)
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
-				if _, err := path.Match(s[1], "xxxx"); err != nil {
-				rules = append(rules, parseRule(s[0], s[1]))
+	} else {
+		t.Logf("mount %s success", testMountPoint)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `676c81eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77532970` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

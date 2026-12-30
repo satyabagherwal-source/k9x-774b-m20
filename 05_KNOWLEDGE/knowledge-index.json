@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T07:28:19.970Z",
+  "last_updated": "2026-12-30T07:45:23.126Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42797,
+  "total_items": 42803,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213118,8 +213118,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "b4eb0f72",
-      "content_hash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
+      "source_version": "77532970",
+      "content_hash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213262,6 +213262,11 @@
           "number": 15984,
           "title": "preserve equals signs in inline include and exclude patterns",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16582,
+          "title": "call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213269,7 +213274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T01:10:34.716Z",
+      "verified_at": "2026-12-30T07:45:11.648Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213297,10 +213302,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "b4eb0f72",
-      "content_hash": "f57b24f6505276303674c1b90a269bd328b969671d4be9bedf5fb65dd17f939d",
+      "source_version": "77532970",
+      "content_hash": "1382b9f1bfd96e810eab60737cbb9a3b701e51fd0960581445ee946cac371bda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:10:35.530Z"
+      "persisted_at": "2026-12-30T07:45:13.413Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213321,10 +213326,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "676c81eb",
-      "content_hash": "4a36f687d69869563fec156e95d1c4d06ae256077cb37549d7241ff959b92f5a",
+      "source_version": "77532970",
+      "content_hash": "55af8338302b91575277503f61472aa63fac2a16a5aec2a8751ba57d5ad3ff4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:04:14.169Z"
+      "persisted_at": "2026-12-30T07:45:13.873Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -280559,9 +280564,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5b700aa028b5895ace63903f4a76b27837d97ae1e9f60fd74065b7c9e1113a1",
+      "content_hash": "8a74e8a5e087e036fa2d95741b50d9cd552eba9df5265c8ec2d71ac018267360",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:11:18.172Z"
+      "persisted_at": "2026-12-30T07:45:22.661Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -280583,9 +280588,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5cec51067b92d5b56ee0d633aa2dc35a4fb286552fc1b35564a72f7392a8800",
+      "content_hash": "724c11a6771694eeecce6c990344b3c783192b1c06ad83655a52717a31bed7ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:04:26.039Z"
+      "persisted_at": "2026-12-30T07:45:23.126Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -303921,7 +303926,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
+      "content_hash": "5a3c959ff7311dae1a3b8d0ce299cf83842eeb13e05a8b827a2c915aca20c8c3",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "promoted_rules": [],
@@ -303930,7 +303935,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:48:20.554Z",
+      "verified_at": "2026-12-30T07:44:59.960Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303947,9 +303952,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "450aad0ba396dc95eb20fdf0c5666df41b9446775f6325674b1059cd8aac2d1f",
+      "content_hash": "e1c8f8b158d98af0e6def199a22740ae2b6684b1ffdf4f5433c27b37e3bfa995",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:48:21.573Z"
+      "persisted_at": "2026-12-30T07:45:01.162Z"
     },
     "rule-9003": {
       "learning_id": "rule-9003",
@@ -304120,9 +304125,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "39d41485a558dfff6b5fb75439cca1289793d2ed12ef04a6e5ddd3f91ff15d07",
+      "content_hash": "aa36c6d61bc530342b9fbf79abdf5e3e6a33a8be21a71dbb36792f6c1b7383f4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:48:37.829Z"
+      "persisted_at": "2026-12-30T07:45:20.754Z"
     },
     "learn-huggingface-sensenova-sensenova-loop-9b": {
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
@@ -445546,8 +445551,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "2e67b257",
-      "content_hash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
+      "source_version": "9b5f0bdc",
+      "content_hash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -445610,6 +445615,11 @@
           "number": 16249,
           "title": "suppress macOS file chooser after agent activation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16581,
+          "title": "reuse exceeds_units in chat renderers and drop tool name lowercase al",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -445617,7 +445627,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T07:33:02.633Z",
+      "verified_at": "2026-12-30T07:45:03.676Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -445633,10 +445643,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
       "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "9220800c",
-      "content_hash": "a8fae0fbb9ac6ecd56c6199d02c081ab171822c9bbb8f88f320e516adb1f1850",
+      "source_version": "9b5f0bdc",
+      "content_hash": "7519f0b89d3b66edb1fee65206b08b5c170b926258e044a9b17d8135727def23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:54:43.579Z"
+      "persisted_at": "2026-12-30T07:45:05.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
@@ -445646,9 +445656,9 @@
       "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "422ec359c16ce54d74650d7562318400fd86303faa4747578873c03831a0bf01",
+      "content_hash": "2a15cb791bb1483e55a27372dcc14d610a9e9bd526727f70b02163672f3d2f65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:55:03.717Z"
+      "persisted_at": "2026-12-30T07:45:19.175Z"
     },
     "rule-12366": {
       "learning_id": "rule-12366",
@@ -455595,9 +455605,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "c83ef01335c1453b04122543c50e680708c52b78ab1df28e02bc120410827e96",
+      "content_hash": "0df13b0682d934cdccd242bff7b4032621da54689e68a256a4141894372fca4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:23.279Z"
+      "persisted_at": "2026-12-30T07:45:19.631Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -465461,10 +465471,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "2e67b257",
-      "content_hash": "c076e1fb47e6b4f590e470759243379947889e1714bca056680449d5112cc765",
+      "source_version": "9b5f0bdc",
+      "content_hash": "9f6064982a5fcf0454717ead7f5e4749a2b8f416233dc50eb5e1950918a4526e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:05.017Z"
+      "persisted_at": "2026-12-30T07:45:05.945Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -603855,6 +603865,82 @@
       "content_hash": "6622e523bff670c6807ff5781722d935ba39d670428917314fff5c66f3c669a8",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T07:28:19.474Z"
+    },
+    "rule-16581": {
+      "learning_id": "rule-16581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16581,
+      "title": "reuse exceeds_units in chat renderers and drop tool name lowercase al",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "9b5f0bdc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T07:45:03.676Z"
+    },
+    "candidate_directive-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al": {
+      "item_id": "candidate_directive-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y3LS-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al.md",
+      "title": "reuse exceeds_units in chat renderers and drop tool name lowercase al",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "9b5f0bdc",
+      "content_hash": "a8d85ed27f9ae074dbb170328053bdf587c8b51fdcf2552625dabd4c2757c67e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T07:45:04.962Z"
+    },
+    "rule-16582": {
+      "learning_id": "rule-16582",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16582,
+      "title": "call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "77532970",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T07:45:11.648Z"
+    },
+    "candidate_directive-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock": {
+      "item_id": "candidate_directive-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y9QF-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock.md",
+      "title": "call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+      "repository": "juicedata/juicefs",
+      "source_version": "77532970",
+      "content_hash": "0736de5401db2fee414900cba5523b6dce2e4ebff85a05389ec66b29535f304c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T07:45:12.905Z"
+    },
+    "candidate_directive-rune-app-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al": {
+      "item_id": "candidate_directive-rune-app-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YE5Z-rune-app-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al.md",
+      "title": "rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase al",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b8f07e0804f6489bd326398dacd89aafa553d9bee13447165f695ab3a60c6af",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T07:45:18.651Z"
+    },
+    "candidate_directive-fuse-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock": {
+      "item_id": "candidate_directive-fuse-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YGTY-fuse-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock.md",
+      "title": "fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c07404665ef2d2aa282ff57f81074f2576082eced46e46c874dfbc32c1c753ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T07:45:22.103Z"
     }
   },
   "ai-builder-brain": {

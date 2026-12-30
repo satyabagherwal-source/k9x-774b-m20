@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T07:28:08.116Z",
+  "last_updated": "2026-12-30T07:45:12.315Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
-      "verified_at": "2026-12-29T01:10:35.148Z",
+      "content_hash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
+      "verified_at": "2026-12-30T07:45:12.314Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T01:10:35.148Z"
+      "last_updated": "2026-12-30T07:45:12.314Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
-      "verified_at": "2026-12-22T04:48:21.107Z",
+      "content_hash": "5a3c959ff7311dae1a3b8d0ce299cf83842eeb13e05a8b827a2c915aca20c8c3",
+      "verified_at": "2026-12-30T07:45:00.520Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:48:21.107Z"
+      "last_updated": "2026-12-30T07:45:00.520Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
-      "verified_at": "2026-12-28T07:33:03.348Z",
+      "content_hash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
+      "verified_at": "2026-12-30T07:45:04.345Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T07:33:03.348Z"
+      "last_updated": "2026-12-30T07:45:04.345Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

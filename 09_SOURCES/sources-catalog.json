@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "b4eb0f72",
+    "sourceVersion": "77532970",
     "license": "Apache-2.0",
-    "contentHash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
-    "lastHarvestedAt": "2026-12-29T01:10:35.139Z",
+    "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
+    "lastHarvestedAt": "2026-12-30T07:45:12.300Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -10495,8 +10495,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b",
     "license": "Open-Source",
-    "contentHash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
-    "lastHarvestedAt": "2026-12-22T04:48:21.096Z",
+    "contentHash": "5a3c959ff7311dae1a3b8d0ce299cf83842eeb13e05a8b827a2c915aca20c8c3",
+    "lastHarvestedAt": "2026-12-30T07:45:00.506Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b"
   },
   "hf-internscience-sage-a1.5": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "2e67b257",
+    "sourceVersion": "9b5f0bdc",
     "license": "MIT",
-    "contentHash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
-    "lastHarvestedAt": "2026-12-28T07:33:03.334Z",
+    "contentHash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
+    "lastHarvestedAt": "2026-12-30T07:45:04.327Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

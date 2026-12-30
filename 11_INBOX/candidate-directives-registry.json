@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T07:28:18.920Z",
+  "last_updated": "2026-12-30T07:45:22.103Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206176,6 +206176,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9B2A5C-empirical-invariant-guard-in-detect-js.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-Y3LS",
+      "directive_title": "reuse exceeds_units in chat renderers and drop tool name lowercase al",
+      "source_repo": "NeuralNomadsAI/CodeNomad",
+      "source_commit": "9b5f0bdc",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y3LS-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Y9QF",
+      "directive_title": "call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "77532970",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y9QF-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YE5Z",
+      "directive_title": "rune-app): reuse exceeds_units in chat renderers and drop tool name lowercase al",
+      "source_repo": "neuralnomadsai-codenomad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YE5Z-rune-app-reuse-exceeds_units-in-chat-renderers-and-drop-tool-name-lowercase-al.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YGTY",
+      "directive_title": "fuse: call WaitMount in in-process FUSE tests to avoid epoll deadlock",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YGTY-fuse-call-waitmount-in-in-process-fuse-tests-to-avoid-epoll-deadlock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
     }
   ]
 }
