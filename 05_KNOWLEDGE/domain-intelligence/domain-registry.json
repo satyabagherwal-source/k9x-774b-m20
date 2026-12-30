@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T03:46:16.790Z",
+  "last_updated": "2026-12-30T04:06:17.759Z",
   "total_records": 5026,
   "domains": {
     "A": {
@@ -15958,8 +15958,8 @@
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "f6d8827250de5464d08c468048ff58963a03f2d2f126178f9f4a1d1ab2da9824",
-      "created_at": "2026-12-09T06:14:13.365Z"
+      "content_hash": "32c918f952291caacce7e0d233988a370eb6c9cb1861871facceb78cb8783df0",
+      "created_at": "2026-12-30T04:05:54.385Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants",
@@ -16036,8 +16036,8 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-learnings-quality-verification-intelligence-sceneview-scenev.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "71066990ada90aa2586454576c7c53fc012571d0fa239eb958eb3d1fc0140553",
-      "created_at": "2026-12-09T06:14:22.452Z"
+      "content_hash": "40591d0c28be42b2f8b8e7f5c3046b961458a492375e4d011b4dbba7965d596f",
+      "created_at": "2026-12-30T04:06:17.759Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants",
@@ -20205,8 +20205,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "33673eea7bae6ca1687b72ac24706a72d08eca69875b3fb79dc3a73e3112f137",
-      "created_at": "2026-12-28T03:59:54.385Z"
+      "content_hash": "1e371d6bb4d1963aa89cfa8dac51ce07ba3c2195fc3021aea887a742ea22b182",
+      "created_at": "2026-12-30T04:05:49.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -20223,8 +20223,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "718db3f081f9d8be2bacb7256cc50da21e0bbeaead26061513933b1df7a07762",
-      "created_at": "2026-12-28T04:00:14.823Z"
+      "content_hash": "dd0d21bee346b8585ae8899135ec33a34e324bad80edb211566d5d5089ed56bb",
+      "created_at": "2026-12-30T04:06:07.918Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -30550,8 +30550,8 @@
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "repository": "meta/docusaurus",
-      "content_hash": "4fed857e5c4dcb9ce1552f7d1c8fd54d4e461b7e8be7a68a35b7d768059ed69e",
-      "created_at": "2026-12-22T01:09:22.070Z"
+      "content_hash": "315b178efabcd62fe04d3c67d7eaaa499d0951077303542817fa8739862bfb07",
+      "created_at": "2026-12-30T04:05:52.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant",
@@ -30559,8 +30559,8 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-learnings-technical-construction-intelligence-facebook-docus.md",
       "repository": "facebook-docusaurus-learnings",
-      "content_hash": "494a49ab244f36f9a21692169af0965c549556f5fb977b814cf58acef93453b0",
-      "created_at": "2026-12-22T01:09:39.049Z"
+      "content_hash": "5432588055dde5f60bde1313a4cca5a6f488224bb929cd79b01224bab677260f",
+      "created_at": "2026-12-30T04:06:13.920Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants",
@@ -32591,8 +32591,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "ca5220eaf8bef28555cb99b6af78d5ba996416d8ca79616b498bbb24dd57fec1",
-      "created_at": "2026-12-28T18:13:01.279Z"
+      "content_hash": "43ccb5b19d268eb4a7fefce823fb335b92bde3c47b5e0f37bb6321039ea857ad",
+      "created_at": "2026-12-30T04:06:02.345Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -89170,8 +89170,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "6b44656147450e4e8029c1952fad8d9ce35a854eb09fb111f8d3d4a586527761",
-      "created_at": "2026-12-29T02:43:43.822Z"
+      "content_hash": "5275c8f0ca94874a9985a48d821576ff91480ec23124b9a0899c95028c0f1a09",
+      "created_at": "2026-12-30T04:06:02.244Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",

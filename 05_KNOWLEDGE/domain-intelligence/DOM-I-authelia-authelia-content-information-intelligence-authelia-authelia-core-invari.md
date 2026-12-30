@@ -4,23 +4,23 @@
 {
   "source_repository": "authelia/authelia",
   "source_url": "https://github.com/authelia/authelia",
-  "source_version": "3654f4d3",
+  "source_version": "6b5ac4ec",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T02:43:43.314Z",
+  "timestamp": "2026-12-30T04:06:01.737Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authelia-authelia",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `3654f4d3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T02:43:43.314Z`  
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `6b5ac4ec`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T04:06:01.737Z`  
 > **Learning ID**: `learn-github-authelia-authelia`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:43:40.300Z  
+> **Harvest Timestamp**: 2026-12-30T04:05:58.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30044 stars
+- **Stars / Engagement**: 30062 stars
 
 ---
 
@@ -1207,7 +1207,8 @@ func isOpenIDConnectMFA(config *schema.Configuration) (mfa bool) {
 package commands
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -1545,7 +1546,7 @@ func loadXNormalizedValuesPaths(paths []string) ([]string, error) {
 	return values, nil
 }
 
-func loadXNormalizedPaths(paths []string, result XEnvCL
+func loadXNormalize
 ```
 
 ### Core Architecture Module: `internal/configuration/decode_hooks.go`
@@ -2297,6 +2298,7 @@ import (
 	"crypto/elliptic"
 	"crypto/rsa"
 	"fmt"
+	"math"
 	"net"
 	"strings"
 
@@ -2630,8 +2632,7 @@ func jwkSigningAlgSupportsKey(alg string, key schema.CryptographicKey) (err erro
 	}
 }
 
-func jwkEncryptionAlgSupportsKey(alg string, key schema.CryptographicKey) (err error) {
-	swi
+func jwkEncryptionAlgSupportsKey(alg string, key schema.CryptographicKey) (err error
 ```
 
 ### Core Architecture Module: `internal/expression/util.go`
@@ -2919,14 +2920,14 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14268** (2026-12-28): **build(deps): update authelia/base:latest docker digest to c5c1d43**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | authelia/base | final | digest | `71f0471` → `c5c1d43` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/authelia/authelia). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbImRlcGVuZGVuY2llcyIsImRvY2tlciJdLCJ0YXJnZXRCcmFuY2giOiJtYXN0ZXIiLCJ1cGRhdGVkSW5WZXIiOiI0NS40Ny4xIn0=--> 
+- **Issue #14286** (2026-12-29): **build(deps): update dependency @tabler/icons to v3.63.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@tabler/icons](https://tabler.io/icons) ([source](https://redirect.github.com/tabler/tabler-icons)) | [`3.62.0` → `3.63.0`](https://renovatebot.com/diffs/npm/@tabler%2ficons/3.62.0/3.63.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@tabler%2ficons/3.63.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tabler%2ficons/3.62.0/3.63.0?slim=true) |  ---  ### Release Notes  <details> <summary>tabler/tabler-icons (@&#8203;tabler/icons)</summary>  ### [`v3.63.0`](https://redirect.github.com/tabler/tabler-icons/releases/tag/v3.63.0): Release 3.63.0  [Compare Source](https://redirect.github.com/tabler/tabler-icons/compare/v3.62.0...v3.63.0)  <img width="584" src="https://raw.githubusercontent.com/tabler/tabler-icons/v3.63.0/.github/tabler-icons-3.63.0@2x.png" />  ##### 18 new icons:  - `outline/archive-box` - `outline/basket-box` - `outline/building-store-box` - `outline/building-warehouse-box` - `outline/calendar-box` - `outline/clock-box` - `outline/file-b
   **Post-Mortem & Fix Analysis**:
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-authelia-base-latest` * `docker pull ghcr.io/authelia/authelia:renovate-authelia-base-latest`
+  > **Review the following changes in direct dependencies.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).  <table> <thead> <tr> <th>Diff</th> <th width="200px">Package</th> <th align="left" width="100px">Supply Chain<br/>Security</th> <th align="left" width="100px">Vulnerability</th> <th align="left" width="100px">Quality</th> <th align="left" width="100px">Maintenance</th> <th align="left" width="100px">License</th> </tr> </thead> <tbody> <tr><td align="center"><a href="https://socket.dev/dashboard/org/authelia/diff-scan/0b49f9cc-3096-49cf-9d64-ce161e37345b?tab=dependencies&dependency_item_key=102020847841"><img src="https://github-app-statics.socket.dev/diff-updated.svg" title="Updated" alt="Updated" width="20" height="20"></a></td><td><a href="https://socket.dev/dashboard/org/authelia/diff-scan/0b49f9cc-3096-49cf-9d64-ce161e37345b?tab=dependencies&dependency_item_key=102020847841">npm/​@​tabler/​icons@​3.62.0 ⏵ 3.63.0</a></td><td align="left"><a href="https://
 
-- **Issue #14266** (2026-12-28): **build(deps): update module github.com/valyala/fasthttp to v1.85.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/valyala/fasthttp](https://redirect.github.com/valyala/fasthttp) | `v1.84.0` → `v1.85.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fvalyala%2ffasthttp/v1.85.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fvalyala%2ffasthttp/v1.84.0/v1.85.0?slim=true) |  ---  ### Release Notes  <details> <summary>valyala/fasthttp (github.com/valyala/fasthttp)</summary>  ### [`v1.85.0`](https://redirect.github.com/valyala/fasthttp/releases/tag/v1.85.0)  [Compare Source](https://redirect.github.com/valyala/fasthttp/compare/v1.84.0...v1.85.0)  `v1.85.0` significantly speeds up gzip and deflate decompression and adapted `net/http` handlers. It also adds WebSocket ping and pong callbacks, strengthens request isolation and HTTP message framing, improves timeout and connection handling, and fixes several issues with static file serving, cookies, trailers, and request bodies.  #### Security fixes and hardening  - **Client connections are 
+- **Issue #14285** (2026-12-29): **build(deps): update dependency shell-quote to v1.12.1**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [shell-quote](https://redirect.github.com/ljharb/shell-quote) | [`1.12.0` → `1.12.1`](https://renovatebot.com/diffs/npm/shell-quote/1.12.0/1.12.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/shell-quote/1.12.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/shell-quote/1.12.0/1.12.1?slim=true) |  ---  ### Release Notes  <details> <summary>ljharb/shell-quote (shell-quote)</summary>  ### [`v1.12.1`](https://redirect.github.com/ljharb/shell-quote/blob/HEAD/CHANGELOG.md#v1121---2026-12-27)  [Compare Source](https://redirect.github.com/ljharb/shell-quote/compare/v1.12.0...v1.12.1)  ##### Fixed  - \[Fix] `parse`: a comment ends at the end of its line [`#39`](https://redirect.github.com/ljharb/shell-quote/issues/39)  ##### Commits  - \[actions] update workflows [`2526cda`](https://redirect.github.com/ljharb/shell-quote/commit/2526cda5f3473eee235143427121d7abbfc2aeb2) - \[Fix] `parse`: do not put an object returned by `env` inside a glob pattern [`cbef320`](
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2943,8 +2944,8 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3654f4d3` (2026-12-28)
-**Commit Message**: build(deps): update authelia/base:latest docker digest to c5c1d43 (#14268)
+### Incident Patch 1: `b56edeac` (2026-12-29)
+**Commit Message**: build(deps): update dependency adm-zip to v0.6.3 (#14284)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -2957,76 +2958,287 @@ thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
 
 This PR contains the following updates:
 
-| Package | Type | Update | Change |
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| authelia/base | final | digest | `71f0471` → `c5c1d43` |
+| [adm-zip](https://redirect.github.com/cthackers/adm-zip) | [`0.6.1` →
+`0.6.3`](https://renovatebot.com/diffs/npm/adm-zip/0.6.1/0.6.3) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/adm-zip/0.6.3?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/adm-zip/0.6.1/0.6.3?slim=true)
+|
 
 ---
 
-### Configuration
+### Release Notes
 
-📅 **Schedule**: (UTC)
+<details>
+<summary>cthackers/adm-zip (adm-zip)</summary>
 
-- Branch creation
-  - At any time (no schedule defined)
-- Automerge
-  - At any time (no schedule defined)
+###
+[`v0.6.3`](https://redirect.github.com/cthackers/adm-zip/releases/tag/v0.6.3)
 
-🚦 **Automerge**: Disabled by config. Please merge this manually once you
-are satisfied.
+[Compare
+Source](https://redirect.github.com/cthackers/adm-zip/compare/v0.6.2...v0.6.3)
 
-♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the
-rebase/retry checkbox.
+**Full Changelog**:
+<https://github.com/cthackers/adm-zip/compare/v0.6.2...v0
 
-🔕 **Ignore**: Close this PR and you won't be reminded about this update
-again.
-
----
-
-- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check
-this box
-
----
-
-This PR was generated by [Mend Renovate](https://mend.io/renovate/).
-View the [repository job
-log](https://developer.mend.io/github/authelia/authelia).
-
-<!--renovate-debug:eyJj
-
-**File**: `Dockerfile.coverage` (modified, +1/-1)
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -51,7 +51,7 @@ RUN \
- # ===================================
- # ===== Authelia official image =====
- # ===================================
--FROM authelia/base:latest@sha256:71f04710f1519259bb9fa152e6f6f60f15ee36e2a09a97b1934861c7cb772ae6
-+FROM authelia/base:latest@sha256:c5c1d430ab1b369e1842c78d9b1242d1b2be34988711c06792d0a2fdfe64f14f
+@@ -182,7 +182,7 @@ settings:
+   excludeLinksFromLockfile: false
  
- WORKDIR /app
+ overrides:
+-  adm-zip: 0.6.1
++  adm-zip: 0.6.3
+   brace-expansion: 5.1.6
+   glob: 15.0.17
+   katex: 0.19.4
+@@ -1268,8 +1268,8 @@ packages:
+     engines: {node: '>=0.4.0'}
+     hasBin: true
+ 
+-  adm-zip@0.6.1:
+-    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
++  adm-zip@0.6.3:
++    resolution: {integrity: sha512-f3vcU7RXMwe4j+wyQuFDukdS7intYeaFXfvMf5SfnxjwCmCt3QafEGvrsQvOcyK9SWPyJGXlib4NzxMPKNa1Bg==}
+     engines: {node: '>=14.0'}
+ 
+   ajv@6.15.0:
+@@ -3522,7 +3522,7 @@ snapshots:
+ 
+   acorn@8.19.0: {}
+ 
+-  adm-zip@0.6.1:
++  adm-zip@0.6.3:
+     optional: true
+ 
+   ajv@6.15.0:
+@@ -3837,7 +3837,7 @@ snapshots:
+ 
+   hugo-extended@0.172.2:
+     dependencies:
+-      adm-zip: 0.6.1
++      adm-zip: 0.6.3
+       tar: 8.2.3
+     optional: true
  
 ```
 
-**File**: `Dockerfile.dev` (modified, +1/-1)
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -51,7 +51,7 @@ RUN \
- # ===================================
- # ===== Authelia official image =====
- # ===================================
--FROM authelia/base:latest@sha256:71f04710f1519259bb9fa152e6f6f60f15ee36e2a09a97b1934861c7cb772ae6
-+FROM authelia/base:latest@sha256:c5c1d430ab1b369e1842c78d9b1242d1b2be34988711c06792d0a2fdfe64f14f
+@@ -4,7 +4,7 @@ allowBuilds:
+ preferSymlinkedExecutables: true
+ nodeLinker: hoisted
+ overrides:
+-  adm-zip: 0.6.1
++  adm-zip: 0.6.3
+   brace-expansion: 5.1.6
+   glob: 15.0.17
+   katex: 0.19.4
+```
+
+---
+
+### Incident Patch 2: `6b5ac4ec` (2026-12-29)
+**Commit Message**: build(deps): update dependency @tabler/icons to v3.63.0 (#14286)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [@tabler/icons](https://tabler.io/icons)
+([source](https://redirect.github.com/tabler/tabler-icons)) | [`3.62.0`
+→
+`3.63.0`](https://renovatebot.com/diffs/npm/@tabler%2ficons/3.62.0/3.63.0)
+|
+![age](https://developer.mend.io/api/mc/badges/age/npm/@tabler%2ficons/3.63.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tabler%2ficons/3.62.0/3.63.0?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>tabler/tabler-icons (@&#8203;tabler/icons)</summary>
+
+###
+[`v3.63.0`](https://redirect.github.com/tabler/tabler-icons/releases/tag/v3.63.0):
+Release 3.63.0
+
+[Compare
+Source](https://redirect.github.com/tabl
+
+**File**: `docs/package.json` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@
+   "dependencies": {
+     "@docsearch/css": "5.3.0",
+     "@docsearch/js": "5.3.0",
+-    "@tabler/icons": "3.62.0",
++    "@tabler/icons": "3.63.0",
+     "@thulite/core": "2.0.4",
+     "@thulite/doks-core": "1.9.4",
+     "@thulite/images": "3.3.4",
+```
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -204,8 +204,8 @@ importers:
+         specifier: 5.3.0
+         version: 5.3.0
+       '@tabler/icons':
+-        specifier: 3.62.0
+-        version: 3.62.0
++        specifier: 3.63.0
++        version: 3.63.0
+       '@thulite/core':
+         specifier: 2.0.4
+         version: 2.0.4(yaml@2.9.1)
+@@ -1197,8 +1197,8 @@ packages:
+   '@rolldown/pluginutils@1.1.1':
+     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
  
- WORKDIR /app
+-  '@tabler/icons@3.62.0':
+-    resolution: {integrity: sha512-GAnd989Zdn/Vsdddi2qTyMYrAjCcdkU2+Wmct2YCU4VOJEbYO0f4jbK2GnuQLsCFCezcTV/IHe3o8WteVNgSSg==}
++  '@tabler/icons@3.63.0':
++    resolution: {integrity: sha512-r4mLjJeDReV3eTjfX2EHiaD7tP0k/5QkoOlBFAdmg+xQKWBVQ0hLvH/LVts6apcgV4cccvz0DYzt36rJa1C6WA==}
  
+   '@thulite/bootstrap@1.2.4':
+     resolution: {integrity: sha512-Mhkq3P3/s9zYJqI5v6Td3uaWscyZSeqVOXs2b5a+vuJn9R4ntAKwWE52kYdeuHC12xCFVL5uwnXjeH22b0SnAA==}
+@@ -3450,7 +3450,7 @@ snapshots:
+ 
+   '@rolldown/pluginutils@1.1.1': {}
+ 
+-  '@tabler/icons@3.62.0': {}
++  '@tabler/icons@3.63.0': {}
+ 
+   '@thulite/bootstrap@1.2.4':
+     dependencies:
+```
+
+---
+
+### Incident Patch 3: `e863f014` (2026-12-29)
+**Commit Message**: build(deps): update dependency shell-quote to v1.12.1 (#14285)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [shell-quote](https://redirect.github.com/ljharb/shell-quote) |
+[`1.12.0` →
+`1.12.1`](https://renovatebot.com/diffs/npm/shell-quote/1.12.0/1.12.1) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/shell-quote/1.12.1?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/shell-quote/1.12.0/1.12.1?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>ljharb/shell-quote (shell-quote)</summary>
+
+###
+[`v1.12.1`](https://redirect.github.com/ljharb/shell-quote/blob/HEAD/CHANGELOG.md#v1121---2026-12-27)
+
+[Compare
+Source](https://redirect.github.com/ljharb/shell-quote/compare/v1.12.0...v1.12.1)
+
+##### Fixed
+
+- \
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -190,7 +190,7 @@ overrides:
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+-  shell-quote: 1.12.0
++  shell-quote: 1.12.1
+   tar: 8.2.3
+ 
+ importers:
+@@ -2262,8 +2262,8 @@ packages:
+     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
+     engines: {node: '>=8'}
+ 
+-  shell-quote@1.12.0:
+-    resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
++  shell-quote@1.12.1:
++    resolution: {integrity: sha512-sQ6hnTp4V2/qmAV5HniaAkzIuAO6BmdVkf4V98XJEXNP8PMDf5OLyPBGyia3cXuL24QSD3moZ36UFV3FgUyPZA==}
+     engines: {node: '>= 0.4'}
+ 
+   sisteransi@2.0.0:
+@@ -3887,7 +3887,7 @@ snapshots:
+   launch-editor@2.14.2:
+     dependencies:
+       picocolors: 1.1.1
+-      shell-quote: 1.12.0
++      shell-quote: 1.12.1
+ 
+   lazysizes@5.3.2: {}
+ 
+@@ -4608,7 +4608,7 @@ snapshots:
+ 
+   shebang-regex@3.0.0: {}
+ 
+-  shell-quote@1.12.0: {}
++  shell-quote@1.12.1: {}
+ 
+   sisteransi@2.0.0: {}
+ 
+```
+
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ overrides:
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+-  shell-quote: 1.12.0
++  shell-quote: 1.12.1
+   tar: 8.2.3
+ minimumReleaseAgeExclude:
+   - '@thulite/doks-core@1.9.4'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14268** (2026-12-28): build(deps): update authelia/base:latest docker digest to c5c1d43 (@renovate[bot])
-- **PR #14266** (2026-12-28): build(deps): update module github.com/valyala/fasthttp to v1.85.0 (@renovate[bot])
-- **PR #14264** (2026-12-28): build(deps): update dependency tar to v8.2.2 (@renovate[bot])
-- **PR #14263** (2026-12-28): build(deps): update dependency katex to v0.19.4 (@renovate[bot])
-- **PR #14262** (2026-12-28): build(deps): update authelia/base:latest docker digest to 71f0471 (@renovate[bot])
-- **PR #14257** (2026-12-26): build(deps): update module github.com/jackc/pgx/v5 to v5.14.1 (@renovate[bot])
+- **PR #14286** (2026-12-29): build(deps): update dependency @tabler/icons to v3.63.0 (@renovate[bot])
+- **PR #14285** (2026-12-29): build(deps): update dependency shell-quote to v1.12.1 (@renovate[bot])
+- **PR #14284** (2026-12-29): build(deps): update dependency adm-zip to v0.6.3 (@renovate[bot])
+- **PR #14282** (2026-12-29): fix(authentication): ldap starttls fails intermittently (@james-d-elliott)
+- **PR #14278** (2026-12-29): build(deps): update module authelia.com/provider/oauth2 to v0.4.10 (@renovate[bot])
+- **PR #14277** (2026-12-29): build(deps): update haproxy docker tag to v3.5.2 (@renovate[bot])
 
 ---
 
@@ -3046,31 +3258,39 @@ log](https://developer.mend.io/github/authelia/authelia).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update authelia/base:latest docker digest to c5c1d43
+## X. build(deps): update dependency adm-zip to v0.6.3
 
 **RULE**:
-When implementing operations in `Dockerfile.coverage`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3654f4d3`: build(deps): update authelia/base:latest docker digest to c5c1d43. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b56edeac`: build(deps): update dependency adm-zip to v0.6.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile.coverage`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM authelia/base:latest@sha256:c5c1d430ab1b369e1842c78d9b1242d1b2be34988711c06792d0a2fdfe64f14f
+  adm-zip: 0.6.3
+  adm-zip@0.6.3:
+    resolution: {integrity: sha512-f3vcU7RXMwe4j+wyQuFDukdS7intYeaFXfvMf5SfnxjwCmCt3QafEGvrsQvOcyK9SWPyJGXlib4NzxMPKNa1Bg==}
+  adm-zip@0.6.3:
+      adm-zip: 0.6.3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM authelia/base:latest@sha256:71f04710f1519259bb9fa152e6f6f60f15ee36e2a09a97b1934861c7cb772ae6
+  adm-zip: 0.6.1
+  adm-zip@0.6.1:
+    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
+  adm-zip@0.6.1:
+      adm-zip: 0.6.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3654f4d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b56edeac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

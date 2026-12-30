@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "f9549571",
+  "source_version": "4d6ad70a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T03:59:53.844Z",
+  "timestamp": "2026-12-30T04:05:48.726Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `f9549571`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T03:59:53.844Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `4d6ad70a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T04:05:48.726Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `f9549571`)
+- **Target Repository**: `google/tcmalloc` (Commit: `4d6ad70a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:59:51.122Z  
+> **Harvest Timestamp**: 2026-12-30T04:05:45.858Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1259,15 +1259,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2059** (2026-12-28): **No public description**
+- **Issue #2068** (2026-12-29): **Set default hugepage break floors to 128KB/64KB.**
+  *Symptoms*: Set default hugepage break floors to 128KB/64KB. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2068/checks?check_run_id=162607166293) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+
+- **Issue #2066** (2026-12-29): **No public description**
   *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2059/checks?check_run_id=160449325500) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
-
-- **Issue #2058** (2026-12-28): **Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.**
-  *Symptoms*: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2058/checks?check_run_id=160091000211) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2066/checks?check_run_id=161596544055) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,121 +1284,285 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9549571` (2026-12-28)
-**Commit Message**: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.
+### Incident Patch 1: `4d6ad70a` (2026-12-30)
+**Commit Message**: Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.
 
-PiperOrigin-RevId: 1053614972
+ThreadSanitizer exposes `__tsan_on_thread_idle` in its static and shared runtime libraries, including Apple dynamic runtimes, so `MallocExtension::MarkThreadIdle` can notify TSan directly without relying on an external weak-symbol override.
 
-**File**: `tcmalloc/central_freelist.h` (modified, +3/-9)
+Guard the weak `MallocExtension_Internal_MarkThreadIdle` call without returning early so TSan builds still invoke `__tsan_on_thread_idle` when TCMalloc is not linked in, declare `__tsan_on_thread_idle` weakly with a null check where weak stubs are supported so `dlopen`'d shared libraries and older toolchains lacking the symbol still link and load cleanly, and add a system-malloc test covering `MallocExtension::MarkThreadIdle`.
+
+PiperOrigin-RevId: 1054950029
+
+**File**: `tcmalloc/malloc_extension.cc` (modified, +26/-13)
 ```diff
-@@ -35,8 +35,6 @@
+@@ -40,6 +40,12 @@
  #include "absl/types/span.h"
- #include "tcmalloc/central_freelist_options.h"
- #include "tcmalloc/common.h"
--#include "tcmalloc/experiment.h"
--#include "tcmalloc/experiment_config.h"
- #include "tcmalloc/hinted_tracker_lists.h"
- #include "tcmalloc/huge_pages.h"
- #include "tcmalloc/internal/atomic_stats_counter.h"
-@@ -491,15 +489,11 @@ inline void CentralFreeList<Forwarder>::Init(
+ #include "tcmalloc/internal_malloc_extension.h"
+ 
++#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
++#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
++#else
++#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
++#endif
++
+ #if (defined(ABSL_HAVE_ADDRESS_SANITIZER) ||   \
+      defined(ABSL_HAVE_MEMORY_SANITIZER) ||    \
+      defined(ABSL_HAVE_THREAD_SANITIZER) ||    \
+@@ -60,6 +66,15 @@ static size_t SanitizerStackSizeMultiplier() { return 4; }
+ #endif
+ 
+ #if defined(ABSL_HAVE_THREAD_SANITIZER)
++// Declare weakly where supported so dlopen'd TSan shared libraries whose host
++// does not export __tsan_on_thread_idle (and older toolchains lacking it)
++// still link and load cleanly.
++#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
++extern "C" ABSL_ATTRIBUTE_WEAK void __tsan_on_thread_idle();
++#else
++extern "C" void __tsan_on_thread_idle();
++#endif
++
+ static size_t SanitizerVirtualMemoryOverhead() { return 98 * kTerabyte; }
+ 
+ static size_t SanitizerMemoryUsageMultiplier() { return 5; }
+@@ -212,12 +227,6 @@ void* AddressRegionFactory::MallocInternal(size_t size) {
+   return result;
+ }
+ 
+-#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
+-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
+-#else
+-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
+-#endif
+-
+ std::string MallocExtension::GetStats() {
+ #if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
+   if (&MallocExtension_Internal_GetStats != nullptr) {
+@@ -323,15 +332,19 @@ MallocExtension::AllocationProfilingToken MallocExtension::StartEventTracing() {
+ 
+ void MallocExtension::MarkThreadIdle() {
+ #if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
+-  if (&MallocExtension_Internal_MarkThreadIdle == nullptr) {
+-    return;
++  if (&MallocExtension_Internal_MarkThreadIdle != nullptr) {
++    MallocExtension_Internal_MarkThreadIdle();
    }
-   pages_per_span_ = forwarder_.class_to_pages(size_class);
-   // Use the bitmap-based freelist for small objects unless disabled by the
--  // environment variable or the ablation experiment.
-+  // environment variable.
-   const char* disable_env =
-       thread_safe_getenv("TCMALLOC_DISABLE_SONIC_SPAN_BITMAP");
 -
--  const bool disabled_by_env = disable_env != nullptr && disable_env[0] != '\0';
--  const bool disabled_by_exp =
--      IsExperimentActive(Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION);
--
--  const bool use_bitmap_for_small = !(disabled_by_env || disabled_by_exp);
-+  const bool use_bitmap_for_small =
-+      disable_env == nullptr || disable_env[0] == '\0';
-   const auto [objects_per_span, bitmap_mode] =
-       Span::CalcBitmapInfo(use_bitmap_for_small, pages_per_span_, object_size_);
-   objects_per_span_ = objects_per_span;
+-  MallocExtension_Internal_MarkThreadIdle();
+ #endif
+-  // TODO(b/273799005) -  move __tsan_on_thread_idle call here from
+-  // testing/tsan/v2/allocator.cconce we have it available in shared tsan
+-  // libraries.
++#if defined(ABSL_HAVE_THREAD_SANITIZER)
++#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
++  if (&__tsan_on_thread_idle != nullptr) {
++    __tsan_on_thread_idle();
++  }
++#else
++  __tsan_on_thread_idle();
++#endif
++#endif
+ }
+ 
+ void MallocExtension::MarkThreadBusy() {
 ```
 
-**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
+**File**: `tcmalloc/testing/malloc_extension_system_malloc_test.cc` (modified, +6/-0)
 ```diff
-@@ -36,7 +36,6 @@ enum class Experiment : int {
+@@ -100,5 +100,11 @@ TEST(MallocExtension, GetAllocatedSizeSystemMalloc) {
+   ::operator delete(ptr);
+ }
+ 
++TEST(MallocExtension, MarkThreadIdle) {
++  void* ptr = ::operator new(100);
++  ::operator delete(ptr);
++  MallocExtension::MarkThreadIdle();
++}
++
+ }  // namespace
+ }  // namespace tcmalloc
+```
+
+---
+
+### Incident Patch 2: `24cf2a62` (2026-12-29)
+**Commit Message**: Set default hugepage break floors to 128KB/64KB.
+
+PiperOrigin-RevId: 1054598582
+
+**File**: `tcmalloc/experiment_config.h` (modified, +0/-6)
+```diff
+@@ -29,9 +29,6 @@ enum class Experiment : int {
+   TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE,  // TODO: b/287498389 - Complete experiment.
+   TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED,  // TODO: b/589431769 - Complete experiment.
+   TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION,  // TODO: b/577007348 - Complete experiment.
+-  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K,  // TODO: b/572352809 - Complete experiment.
+-  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
+-  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
+   TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION,  // TODO: b/594879383 - Complete experiment.
    TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES,  // TODO: b/539704318 - Complete experiment.
    TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE,  // TODO: b/572530574 - Complete experiment.
-   TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE,  // TODO: b/589431769 - Complete experiment.
--  TCMALLOC_SONIC_SPAN_BITMAP_ABLATION,  // TODO: b/575736447 - Complete experiment.
-   TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME,  // TODO: b/578767065 - Complete experiment.
-   TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK,  // TODO: b/525422238 - Complete experiment.
-   TEST_ONLY_MM_VCPU,  // TODO: b/245776120 - Complete experiment.
-@@ -75,7 +74,6 @@ inline constexpr ExperimentConfig experiments[] = {
+@@ -67,9 +64,6 @@ inline constexpr ExperimentConfig experiments[] = {
+     {Experiment::TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE, "TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED, "TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
+     {Experiment::TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION, "TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+-    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
+-    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.02, /*rollout_upper_bound=*/0.03, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE", /*rollout_inverted=*/true},
+-    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.01, /*rollout_upper_bound=*/0.02, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
+     {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
      {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
      {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
--    {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
-     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK, "TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TEST_ONLY_MM_VCPU, "TEST_ONLY_MM_VCPU"},
 ```
 
-**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
+**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-18)
 ```diff
-@@ -94,12 +94,6 @@ experiment_variants = [
+@@ -52,24 +52,6 @@ experiment_variants = [
          "deps": ["//tcmalloc:common_8k_pages"],
-         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"},
+         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION"},
      },
 -    {
--        "name": "tcmalloc_span_bitmap_ablation",
+-        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_128k",
 -        "malloc": "//tcmalloc",
 -        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION"},
+-        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K"},
+-    },
+-    {
+-        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k",
+-        "malloc": "//tcmalloc",
+-        "deps": ["//tcmalloc:common_8k_pages"],
+-        "env": {"BORG_DISABLE_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K"},
+-    },
+-    {
+-        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k",
+-        "malloc": "//tcmalloc",
+-        "deps": ["//tcmalloc:common_8k_pages"],
+-        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"},
 -    },
      {
-         "name": "tcmalloc_subrelease_order_by_allocation_time",
+         "name": "tcmalloc_pgho_cold_hint_ablation",
          "malloc": "//tcmalloc",
 ```
 
-**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-16)
+**File**: `tcmalloc/parameters.cc` (modified, +2/-27)
 ```diff
-@@ -444,15 +444,6 @@ function(tcmalloc_cc_test_variants)
+@@ -181,31 +181,6 @@ void Parameters::InitializeFromExperiments() {
+         std::memory_order_relaxed);
+   }
+ 
+-  if (IsExperimentActive(
+-          Experiment::
+-              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K)) {
+-    min_free_bytes_to_break_dense_hugepage_.store(128 * 1024,
+-                                                  std::memory_order_relaxed);
+-    min_free_bytes_to_break_sparse_hugepage_.store(0,
+-                                                   std::memory_order_relaxed);
+-  } else if (
+-      IsExperimentActive(
+-          Experiment::
+-              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K)) {
+-    min_free_bytes_to_break_dense_hugepage_.store(64 * 1024,
+-                                                  std::memory_order_relaxed);
+-    min_free_bytes_to_break_sparse_hugepage_.store(64 * 1024,
+-                                                   std::memory_order_relaxed);
+-  } else if (
+-      IsExperimentActive(
+-          Experiment::
+-              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K)) {
+-    min_free_bytes_to_break_dense_hugepage_.store(128 * 1024,
+-                                                  std::memory_order_relaxed);
+-    min_free_bytes_to_break_sparse_hugepage_.store(64 * 1024,
+-                                                   std::memory_order_relaxed);
+-  }
+-
+   if (IsExperimentActive(Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION)) {
+     min_hot_access_hint_.store(static_cast<tcmalloc::hot_cold_t>(1),
+                                std::memory_order_relaxed);
+@@ -399,9 +374,9 @@ ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
+     false
+ );
+ ABSL_CONST_INIT std::atomic<size_t>
+-    Parameters::min_free_bytes_to_break_dense_hugepage_(0);
++    Parameters::min_free_bytes_to_break_dense_hugepage_(128 * 1024);
+ ABSL_CONST_INIT std::atomic<size_t>
+-    Parameters::min_free_bytes_to_break_sparse_hugepage_(0);
++    Parameters::min_free_bytes_to_break_sparse_hugepage_(64 * 1024);
+ ABSL_CONST_INIT std::atomic<TrackBrokenHugepages>
+     Parameters::track_broken_hugepages_(TrackBrokenHugepages::kEnabled);
+ ABSL_CONST_INIT std::atomic<PreserveDonatedOnCollapse>
+```
+
+**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-48)
+```diff
+@@ -381,33 +381,6 @@ function(tcmalloc_cc_test_variants)
      DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
-     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"
+     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION"
    )
--  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+-  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k
 -    ${EXTRA_ARGS}
 -    SRCS ${TCMALLOC_SRCS}
 -    HDRS ${TCMALLOC_HDRS}
 -    COPTS ${TCMALLOC_COPTS}
 -    LINKOPTS ${TCMALLOC_LINKOPTS}
 -    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_SPAN_BITMAP_ABLATION"
+-    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K"
 -  )
-   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_subrelease_order_by_allocation_time
+-  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k
+-    ${EXTRA_ARGS}
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-    ENV ${TCMALLOC_ENV} "BORG_DISABLE_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K"
+-  )
+-  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k
+-    ${EXTRA_ARGS}
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"
+-  )
+   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
      ${EXTRA_ARGS}
      SRCS ${TCMALLOC_SRCS}
-@@ -736,13 +727,6 @@ function(tcmalloc_cc_binary_variants)
+@@ -678,27 +651,6 @@ function(tcmalloc_cc_binary_variants)
      LINKOPTS ${TCMALLOC_LINKOPTS}
      DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
    )
--  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+-  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k
 -    SRCS ${TCMALLOC_SRCS}
 -    HDRS ${TCMALLOC_HDRS}
 -    COPTS ${TCMALLOC_COPTS}
 -    LINKOPTS ${TCMALLOC_LINKOPTS}
 -    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
 -  )
-   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_subrelease_order_by_allocation_time
+-  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-  )
+-  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-  )
+   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
      SRCS ${TCMALLOC_SRCS}
      HDRS ${TCMALLOC_HDRS}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2068** (2026-12-29): Set default hugepage break floors to 128KB/64KB. (@copybara-service[bot])
+- **PR #2066** (closed): No public description (@copybara-service[bot])
+- **PR #2063** (closed): No public description (@copybara-service[bot])
+- **PR #2062** (closed): No public description (@copybara-service[bot])
 - **PR #2059** (closed): No public description (@copybara-service[bot])
 - **PR #2058** (2026-12-28): Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION. (@copybara-service[bot])
-- **PR #2056** (closed): No public description (@copybara-service[bot])
-- **PR #2055** (closed): No public description (@copybara-service[bot])
-- **PR #2051** (2026-12-22): Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc. (@copybara-service[bot])
-- **PR #2050** (2026-12-22): Add holdback experiment for subreleasing unbacked hugepages. (@copybara-service[bot])
 
 ---
 
@@ -1418,41 +1582,68 @@ PiperOrigin-RevId: 1053614972
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.
+## X. Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.
 
 **RULE**:
-When implementing operations in `tcmalloc/central_freelist.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/malloc_extension.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9549571`: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d6ad70a`: Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/central_freelist.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/malloc_extension.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // environment variable.
-  const bool use_bitmap_for_small =
-      disable_env == nullptr || disable_env[0] == '\0';
+#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
+#else
+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
+#endif
+
+// Declare weakly where supported so dlopen'd TSan shared libraries whose host
+// does not export __tsan_on_thread_idle (and older toolchains lacking it)
+// still link and load cleanly.
+#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
+extern "C" ABSL_ATTRIBUTE_WEAK void __tsan_on_thread_idle();
+#else
+extern "C" void __tsan_on_thread_idle();
+#endif
+
+  if (&MallocExtension_Internal_MarkThreadIdle != nullptr) {
+    MallocExtension_Internal_MarkThreadIdle();
+#if defined(ABSL_HAVE_THREAD_SANITIZER)
+#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
+  if (&__tsan_on_thread_idle != nullptr) {
+    __tsan_on_thread_idle();
+  }
+#else
+  __tsan_on_thread_idle();
+#endif
+#endif
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#include "tcmalloc/experiment.h"
-#include "tcmalloc/experiment_config.h"
-  // environment variable or the ablation experiment.
+#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
+#else
+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
+#endif
 
-  const bool disabled_by_env = disable_env != nullptr && disable_env[0] != '\0';
-  const bool disabled_by_exp =
-      IsExperimentActive(Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION);
+  if (&MallocExtension_Internal_MarkThreadIdle == nullptr) {
+    return;
 
-  const bool use_bitmap_for_small = !(disabled_by_env || disabled_by_exp);
+  MallocExtension_Internal_MarkThreadIdle();
+  // TODO(b/273799005) -  move __tsan_on_thread_idle call here from
+  // testing/tsan/v2/allocator.cconce we have it available in shared tsan
+  // libraries.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9549571` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d6ad70a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2143,10 +2143,10 @@
     "repository": "meta/docusaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/docusaurus",
-    "sourceVersion": "3f427e74",
+    "sourceVersion": "b6e584a7",
     "license": "MIT",
-    "contentHash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
-    "lastHarvestedAt": "2026-12-22T01:09:21.043Z",
+    "contentHash": "887760ff77fe871121dfd580f315063a99dfd9bf720dd25f745902ec309c2aee",
+    "lastHarvestedAt": "2026-12-30T04:05:51.613Z",
     "learningId": "learn-github-meta-docusaurus"
   },
   "tabbyml-tabby": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "39691a19",
+    "sourceVersion": "47a3d6fe",
     "license": "Apache-2.0",
-    "contentHash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
-    "lastHarvestedAt": "2026-12-28T18:13:00.521Z",
+    "contentHash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
+    "lastHarvestedAt": "2026-12-30T04:06:01.257Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "f9549571",
+    "sourceVersion": "4d6ad70a",
     "license": "Apache-2.0",
-    "contentHash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
-    "lastHarvestedAt": "2026-12-28T03:59:53.348Z",
+    "contentHash": "c8ca2b5e240a0f114d1ff879ee815df26df3e95c81a8bc638bb1a23da54c380c",
+    "lastHarvestedAt": "2026-12-30T04:05:48.231Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "23631bd2",
+    "sourceVersion": "d2e17e88",
     "license": "Apache-2.0",
-    "contentHash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
-    "lastHarvestedAt": "2026-12-23T03:50:21.931Z",
+    "contentHash": "56592b8f24a23b324ff03511e290e96222ff6058ce49946da9dbb8244fb88e35",
+    "lastHarvestedAt": "2026-12-30T04:05:53.350Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "a5d5536d",
+    "sourceVersion": "6b5ac4ec",
     "license": "Apache-2.0",
-    "contentHash": "d8af7ba12e69ea3083b7886ba82087e4ebd0450d6bd429c73c40a0461ad6f1d8",
-    "lastHarvestedAt": "2026-12-29T11:29:22.217Z",
+    "contentHash": "67ea3350c24dd4151a71d56d335db518c65801f4d09d97abe3513c7cdd5b678f",
+    "lastHarvestedAt": "2026-12-30T04:06:01.210Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

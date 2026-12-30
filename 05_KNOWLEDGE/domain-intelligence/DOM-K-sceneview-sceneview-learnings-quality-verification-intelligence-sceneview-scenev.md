@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:14:22.016Z",
+  "timestamp": "2026-12-30T04:06:17.086Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:14:22.016Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T04:06:17.086Z`  
 > **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sceneview-sceneview-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `b87439ef`  
+> **Source Version**: `d2e17e88`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:14:11.248Z  
+> **Timestamp**: 2026-12-30T04:05:51.012Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:14:11.243Z  
+> **Harvest Timestamp**: 2026-12-30T04:05:51.007Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `sceneview/sceneview`
-- **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
+- **Description**: 3D and AR SDK for Android in Jetpack Compose. Opens GLB, glTF, STL, OBJ, PLY, 3MF and Gaussian splats (.splat, .spz, .ply) with Filament, and places them in AR with ARCore. The maintained Sceneform replacement. Also web and Compose Multiplatform desktop.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1396 stars
+- **Stars / Engagement**: 1418 stars
 
 ---
 
@@ -527,6 +527,7 @@ import com.google.ar.core.RecordingStatus
 import com.google.ar.core.Session
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.exceptions.FatalException
+import com.google.ar.core.exceptions.UnavailableUserDeclinedInstallationException
 import io.github.sceneview.ar.arcore.ARSession
 
 /**
@@ -693,6 +694,19 @@ class ARCore(
     private var cameraPermissionRequested = false
     private var installRequested = false
 
+    /**
+     * Runs a block on the main thread after a delay. A test replaces it to run the block itself.
+     */
+    internal var postDelayed: (delayMs: Long, block: () -> Unit) -> Unit = { delayMs, block ->
+        Handler(Looper.getMainLooper()).postDelayed(block, delayMs)
+    }
+
+    /** How many times in a row ARCore answered "still checking" to this resumed host. */
+    private var availabilityRechecks = 0
+
+    /** Set while a recheck is waiting: a pause or a detach drops it, and one is enough. */
+    private var pendingAvailabilityRecheck: Any? = null
+
     /** Last context a session was created from, so a retry can create another one. */
     private var lastContext: Context? = null
 
@@ -707,28 +721,12 @@ class ARCore(
     /** Releases SDK-owned session objects on the main thread, before native close begins. */
     internal var onSessionClosing: ((ARSession) -> Unit)? = null
 
-    /** Updates only the native session, outside the host's per-frame callbacks. */
-    @MainThread
-    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
-        session?.let {
-            beforeUpdate()
-            it.updateOrNull()
-        }
-    } catch (exception: FatalException) {
-        // A fatal native session cannot recover on the next frame (#4501). Close it before
-        // notifying the host, so even a throwing callback cannot leave the retry loop running.
-        destroy()
-        publishAvailability(ARCoreAvailability.SessionFailed)
-        Log.e("ARCore", "ARCore session update failed; the session was closed", exception)
-        onException(exception)
-        null
-    }
-
     /**
-     * Initializes the ARCore session lifecycle.
-     *
-     * @param context  Android context for session creation.
-     * @param ha
+     * Updates only the native session, outside the host's per-frame callbacks. No update and no
+     * frame when [beforeUpdate] returns `false`.
+     */
+    @MainThread
+    internal fun updateSessionOrNull(befo
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/ARCoreAvailabilityOverlay.kt`
@@ -847,8 +845,8 @@ val ARCoreAvailability.isActionable: Boolean
  * What [ARSceneView] knows about an ARCore installation that cannot start a session (#3374).
  *
  * @property availability why AR is unavailable.
- * @property retry re-runs the availability check and, when [ARCoreAvailability.isActionable],
- *   launches the Google Play Services for AR install / update flow.
+ * @property retry requests installation or an update on a supported device, retries a
+ *   failed availability check, or restarts a failed session. See [ARCore.retryARCoreAvailability].
  */
 @Immutable
 class ARCoreAvailabilityState(
@@ -1019,6 +1017,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.sceneview.haptic.ARHapticEvent
+import io.github.sceneview.math.Position
 import io.github.sceneview.math.Size
 
 import kotlin.math.abs
@@ -1039,7 +1039,7 @@ enum class PlacementPhase {
     /** [AutoPlacementState.NO_SURFACE_TIMEOUT_MS] of scanning without a surface. */
     NO_SURFACE,
 
-    /** The object is anchored and its anchor is tracking. */
+    /** The object is anchored and its anchor is tracking, or was just placed and paused a moment ago. */
     PLACED,
 
     /** A surface-constrained gesture is active. */
@@ -1054,7 +1054,10 @@ enum class PlacementPhase {
     /** [AutoPlacementState.RECOVERY_TIMEOUT_MS] of recovering — offer *Scan again*. */
     RECOVERY_FAILED,
 
-    /** The session never delivered a single frame past the init scrim's timeout. */
+    /**
+     * No camera frame: none came before the start-up deadline, or ARCore reported that the
+     * session failed. The next frame ends it.
+     */
     CAMERA_ERROR,
 }
 
@@ -1093,7 +1096,83 @@ data class FrameInput(
     val anchorTracking: Boolean? = null,
 )
 
+internal enum class PlacementSource { SURFACE, ESTIMATED }
+
+internal enum class PlacementAttempt { UNAVAILABLE, FAILED, SETTLED, APPROXIMATE }
+
+/** One user request, served on a tracked frame and retried with progressively longer waits. */
+internal class RecenterRequest(
+    private val surface: PlacementSurface,
+    private val onFailure: () -> Unit,
+) {
+    private var cameraTracking = false
+    private var expiresAt: Long? = null
+    // Attempts at 0, 100, 300, 700 and 1500 ms fit within the request lifetime.
+    private val retry = AnchorRetryPolicy(limit = 5)
+
+    /** Losing camera tracking cancels a queued move without failure feedback. */
+    fun onCameraTracking(tracking: Boolean) {
+        cameraTracking = tracking
+        if (!tracking) cancel()
+    }
+
+    fun request(now: Long): Boolean {
+        if (surface == PlacementSurface.WALL || !cameraTracking) return false
+        retry.reset()
+        expiresAt = now + 2_000L
+        return true
+    }
+
+    fun onFrame(now: Long, ready: Boolean, relocate: () -> Boolean) {
+        val deadline = expiresAt ?: return
+        if (now >= deadline) return fail()
+        if (!ready || !retry.isDue(now)) return
+        if (relocate()) {
+            cancel()
+        } else {
+            retry.failed(now)
+            if (retry.isExhausted) fail()
+        }
+    }
+
+    private fun fail() {
+        cancel()
+        onFailure()
+    }
+
+    fun cancel() {
+        expiresAt = null
+    }
+}
+
+/**
+ * State for [AutoPlacementScene]. Only `result.planeOrNull != null` on the current
+ * [AutoPlacementResult] confirms a measured plane. A settled estimate may still use a guess.
+ */
 class AutoPlacementState {
+
+    /**
+     * Tracked search time before trying the estimated floor, in milliseconds (600 by default).
+     * Set to `null` to wait for a detected surface. Wall placement always waits for a wall.
+     */
+    var estimatedFallbackMillis: Long? by mutableStateOf(PlacementFeel.ESTIMATED_FALLBACK_MS)
+
+    /** The placement uses the estimated floor, including after refinement onto a world anchor. */
+    var isEstimated: Boolean by mutableStateOf(false)
+        private set
+
+    /**
+     * The placement has a surface, a refined point or a stable estimate. After five seconds of
+     * active refinement without a match, it keeps its estimated height and [isEstimated] stays true.
+     */
+    var isSettled: Boolean by mutableStateOf(false)
+        private set
+
+    internal fun onPlacementAnchor(source: PlacementSource, settled: Boolean) {
+        isEstimated = source == PlacementSource.ESTIMATED
+        isSettled = settled
+        recoveringSince = null
+    }
 
     /** Current multiplier of the selected preview/authored base size. */
     var scaleFactor: Float by mutableStateOf(1f)
@@ -1159,95 +1238,35 @@ class AutoPlacementState {
     }
 
     internal var moveAction: ((Float, Float) -> Boolean)? = null
+    internal var recenterAction: (() -> Boolean)? = null
     internal var rotateAction: ((Float) -> Unit)? = null
     internal var scaleAction: ((Float) -> Unit)? = null
     internal var scaleToggleAction: (() -> Unit)? = null
 
     /**
-     * Draw the selection ring — a thin white footprint ring on the surface around the placed
-     * [AutoPlacementModel] — while [isSelected] (Scene Viewer's selection affordance). On by
-     * default; set `false` to draw your own selection chrome from [isSelected].
+     * Show the footprint ring during adjustment. For a wall-mounted [AutoPlacementModel]
+     * this includes the live angle and scale badges. On by default. Set `false` to draw
+     * your own feedback from [isSelected].
      */
     var showsSelectionRing: Boolean by mutableStateOf(true)
 
     /**
-     * Draw a soft contact shadow under the placed [AutoPlacementModel] when it stands on a floor
-     * or a table, so it reads as resting on the surface rather than hovering above it — whatever
-     * the estimated light, which may put the real shadow off to one side or nowhere. On by
-     * default; set `false` to keep only the real shadow (`groundShadows`) or draw your own.
-     * Never drawn for a wall placement.
+     * Draw a soft contact shadow under a placed [AutoPlacementModel], or an [AutoPlacementNode]
+     * given a `size`, when it stands on a floor or a table, so it reads as resting on the surface
+     * whatever the estimated light. The lowest opaque and masked surfaces of a static model shape
+     * it, darker under its feet; a model with an animation, a skin or a morph target, and any
+     * failed capture, get a rounded rectangle on their bounds. It follows the object past the edge
+     * of the detected surface. On by default; set `false` to draw your own shadow, or when
+     * `groundShadows` alone should ground the object. Never drawn for a wall placement.
      */
     var showsContactShadow: Boolean by mutableStateOf(true)
 
     /**
-     * Draw the detected surfaces while the object looks for one and while it moves, then fade them
-     * once it stands still (#5209): the rule [guide] describes. On by default; set `false` for a
-     * scene that should never show the surfaces.
-     */
-    var showsPlaneGuide: Boolean by mutableStateOf(true)
-
-    /**
-     * What the placement shows right now: the surfaces, the footprint ring, and whether dimension
-     * marks should be drawn. [AutoPlacementScene] keeps it current; read [PlacementGuide.dimensions]
-     * to show marks of your own at the same moments.
-     */
-    var guide: PlacementGuide by mutableStateOf(PlacementGuide.Nothing)
-        internal set
-
-    /**
-     * Keep [PlacementGuide.dimensions] on for as long as the object is placed, instead of only
-     * after it lands and while it is selected or moved (#5209). For an app whose answer is the
-     * size itself, such as a furniture fit; off by default.
-     */
-    var alwaysShowsDimensions: Boolean by mutableStateOf(false)
-
-    /**
-     * Let the user resize the placed object with a pinch, [scaleTo] or the double-tap.
-     *
-     * Set `false` for anything that must stay at real size (furniture, a pool, a shed): the
-     * pinch, [scaleTo] and the double-tap stop resizing it, move and rotate keep working, and
-     * an object already resized animates back to 100 %. Same meaning as Quick Look's
-     * `allowsContentScaling = false`, Scene Viewer's `resizable=false` and model-viewer's
-     * `ar-scale="fixed"`.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { allowsScaling = false } }
-     * ```
-     */
-    var allowsScaling: Boolean by mutableStateOf(true)
-
-    /** Gesture-driven haptic events (snap, limit, invalid move); set by [ARHapticFeedback]. */
-    internal var gestureHapticSink: ((io.github.sceneview.haptic.ARHapticEvent) -> Unit)? = null
-    private val canManipulate: Boolean
-        get() = isSelected && (phase == PlacementPhase.PLACED || phase == PlacementPhase.ADJUSTING)
-
-    /** Accessibility alternative: metres along the surface's right and up (wall) / forward axes. */
-    fun moveBy(x: Float, y: Float): Boolean = canManipulate && x.isFinite() && y.isFinite() &&
-        moveAction?.invoke(x, y) == true
-
-    /** Accessibility alternative: degrees about the surface normal, preserving contact. */
-    fun rotateBy(degrees: Float) {
-        if (canManipulate && degrees.isFinite()) rotateAction?.invoke(degrees)
-    }
-
-    /**
-     * How far the pinch, [scaleTo] and the double-tap may resize the placed object, as a
-     * multiplier of its base size: 25–400 % by default, Scene Viewer's range.
-     *
-     * Widen it when the base size is not the only sensible one — a 1:16 miniature that the
-     * user may pinch all the way up to real size takes `0.25f..16f`. The 100 % detent stays
-     * at the base size. An empty or non-positive range is ignored. Changing it does not resize
-     * an object already placed: [scaleFactor] keeps its value, even outside the new range,
-     * until the next pinch, [scaleTo] or double-tap brings it back inside.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { scaleRange = 0.25f..16f } }
-     * ```
-     */
-    var scaleRange: ClosedFloatingPointRange<Float> by mutableStateOf(ScaleSnap.RANGE)
-
-    /** [scaleRange], or the default one when it is unusable. */
-    internal val usableScaleRange: ClosedFloatingPointRange<Flo
+     * Hide the placed object while [isCameraTooClose] is `true`, so that its back faces never fill
+     * the screen. Set it to `true` for an object that fills its box, such as a washing machine or
+     * a wardrobe. Off by default: the test is made on the bounding box, not on the surface, so a
+     * phone held above the seat of a sofa or a chair is inside the box and would hide it.
+   
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/HostLifecycle.kt`
@@ -1304,10 +1323,12 @@ fun rememberHostLifecycle(): Lifecycle {
  * The lifecycle of the first [LifecycleOwner] found by unwrapping this context, which is the
  * activity for a composable set in one (a `Dialog` or a themed wrapper included), or `null`.
  */
-internal fun Context.findHostLifecycle(): Lifecycle? {
+internal fun Context.findHostLifecycle(): Lifecycle? = findHost<LifecycleOwner>()?.lifecycle
+
+internal inline fun <reified T> Context.findHost(): T? {
     var context: Context? = this
     while (context != null) {
-        if (context is LifecycleOwner) return context.lifecycle
+        if (context is T) return context
         context = (context as? ContextWrapper)?.baseContext
     }
     return null
@@ -1360,11 +1381,13 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5325** (2026-11-28): **BillboardNode ignores widthMeters when heightMeters is missing: labels render huge**
-  *Symptoms*: A `BillboardNode` given `widthMeters` but no `heightMeters` ignores the width and renders at a default size, so labels come out giant in AR.  **Expected:** `widthMeters` alone sizes the billboard and derives the height from the image aspect ratio (and `heightMeters` alone derives the width); a unit test covers both; `llms.txt` states the rule.  Related: `sceneview/src/main/java/io/github/sceneview/node/BillboardNode.kt`.  Seen on a Pixel 9 with SceneView 4.74.0 in an app built on `ARSceneView` (owner report, 2026-11-27). Fix must be proven before/after on the ARCore AVD and then on a physical phone, and every AR capture is reviewed against the five defects of this series.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #6273** (2026-12-29): **ModelNode: cameras and lights of a glTF model seem to lose the transforms of the nodes above them**
+  *Symptoms*: **Read in the code, not reproduced.** Found while reviewing #6269, which concerns the camera a `SceneView` shows, not where the camera of a model stands.  ### What the code does  `ModelNode` builds its nodes from the entities of the instance (`sceneview/src/main/java/io/github/sceneview/node/ModelNode.kt`):  ```kotlin val lightNodes = modelInstance.lightEntities.map {     LightNode(modelInstance, it).apply { parent = this@ModelNode } } val cameraNodes = modelInstance.camerasEntities.map {     CameraNode(modelInstance, it).apply { parent = this@ModelNode } } ```  The setter of `Node.parent` ends with `parentEntity = value?.entity`, which calls `TransformManager.setParent()` and keeps the local transform.  `renderableNodes` and `emptyNodes` are built without that `parent = …`, so their entities stay where the glTF file has them.  ### What it should cause  Take a file with this hierarchy, with a transform on `Rig`:  ``` Root └── Rig      (moved, turned, scaled or animated)     └── Camera or light ```  The entity of the camera goes from `Rig` to the entity of the `ModelNode`. It keeps its local transform and loses the one of `Rig`:  - the camera or the light is not where the file places it; - an animation of `Rig` moves the meshes under it, and not the camera or the light.  A camera or a light directly under the root of the scene is not affected.  ### To check first  - A glTF file with a camera and a point light under a moved node, then under an animated one: compare `cameraNodes
 
-- **Issue #5211** (2026-11-22): **fix(demo): Finger Drawing and Streetscape forget a closed session's objects**
-  *Symptoms*: Fixes #5208  Follow-up to #5205. Two AR demos kept ARCore objects from a session that a fatal failure closed, and read them on every frame after "Try again":  - **Finger Drawing.** `readAnchors()` called `anchor.trackingState` on every stroke anchor. `extendStroke()` read `pen.anchor`, and the `AnchorNode`s held them. - **Streetscape** (`ARSceneGeometryDemo.kt`). `onFrame()` called `trackingState` on kept `StreetscapeGeometry`, `StreetscapeGeometryNode.update()` read them too, and the coverage check held the closed `Session`.  ## What changed  Same pattern as #5205: one `DemoSessionState` holder per demo, cleared through the existing `onFailure(failure)` helper. It clears only on `ARSessionFailure.Fatal`, and a camera resume failure keeps everything. References are forgotten, never detached: the session is gone, and `AnchorNode` already skips `detach()` on a closed session. There is no SDK change.  - `DrawingSessionState<A>` holds the drawing, `anchorOf` and `healthOf`. A fatal failure drops the strokes along with their anchors, because strokes are drawn in anchor space. Stroke ids keep counting, so `key(stroke.id)` never reuses the id of a dropped stroke. The handler also resets the pen (`anchor`, `steady`, pending down/up) and `isTracking`. It does not reset `cameraReady`, because the init scrim would then cover the SDK's retry card. - `StreetscapeSessionState<S, G>` holds `session` and `geometries`. `SceneGeometryState.onSessionFailure()` also resets `geometryCount`, `isTr
+- **Issue #6243** (2026-12-29): **Models exported as BLEND show their inside through their front**
+  *Symptoms*: ### What happens  Some models show their inside through their front: back faces, interior walls and far parts appear in front of near ones. In the Android demo, open **Camera & object controls**: the lens mount of the Canon AT-1 is drawn over the body, and the prism has holes.  ### Why  The whole object uses one material with `alphaMode: "BLEND"`, although it is opaque apart from a small window. Blended primitives do not write depth, so their triangles are drawn in file order. Many Sketchfab exports are made this way. Among the models we ship, the elephant, the Game Boy, the Vespa, the coffee cart and the Canon are concerned: 82 to 99.9 % of their base color texture is fully opaque.  ### Expected  Opaque pixels hide what is behind them, and the transparent part stays transparent. No option to set.  ### Measured  - Shipped models with a mostly opaque `BLEND` material: 8 of about 60. - 400 store catalog models: 36 use `BLEND`, 9 of them mostly opaque. 
+  **Post-Mortem & Fix Analysis**:
+  > Released in [4.86.0](https://github.com/sceneview/sceneview/releases/tag/v4.86.0): a model exported as `BLEND` no longer shows its inside through its front.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1381,982 +1404,461 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a88a586` (2026-12-09)
-**Commit Message**: fix(splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ (#5519)
+### Incident Patch 1: `d2e17e88` (2026-12-29)
+**Commit Message**: CI: a Preview run is red when the app crashed (#6326)
 
-* fix(splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-rememberSplatCloud caught Exception only, so the OutOfMemoryError of a large
-or forged .spz escaped produceState and ended the process.
-
-- Splat.kt: the load boundary catches OutOfMemoryError by name and yields
-  null, and passes the parser a memory budget derived from Runtime.maxMemory().
-- SpzParser: stream and array sizes are checked in Long against that budget
-  before any allocation (default 1 GiB on the other platforms).
-- Inflate.gunzip: optional output limit, checked against the declared size
-  before inflating and enforced while the buffer grows.
-- Zstd: MAX_BLOCK_SIZE now bounds RLE (and raw) blocks, not only compressed
-  ones; the output buffer no longer doubles past the declared size.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* docs(changelog): fragment for #5519
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/5519-splat-spz-memory.md` (added, +2/-0)
+**File**: `.claude/scripts/ci-preview-android.sh` (modified, +7/-4)
 ```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **`rememberSplatCloud` no longer crashes the app on a large or forged `.spz` file ([#5519](https://github.com/sceneview/sceneview/pull/5519)).** Decoding a splat file that did not fit the Java heap threw `OutOfMemoryError`, which the loader did not catch: the process ended where the API promises `null`. A file of a few kilobytes could trigger it by declaring hundreds of millions of points. The file is now refused before it is decoded, against a memory budget taken from the app's heap limit, and an `OutOfMemoryError` during the load is logged and reported as `null`. `SplatParser.parse` and `SplatParser.fromSpz` gain an overload with a `maxDecodedBytes` budget (1 GiB by default) for the other platforms, and the Zstandard and gzip decoders now bound their output.
-```
-
-**File**: `sceneview-core/api/sceneview-core.api` (modified, +2/-0)
-```diff
-@@ -913,7 +913,9 @@ public final class io/github/sceneview/core/splat/SplatParser {
- 	public static final field INSTANCE Lio/github/sceneview/core/splat/SplatParser;
- 	public final fun fromPly ([B)Lio/github/sceneview/core/splat/SplatCloud;
- 	public final fun fromSpz ([B)Lio/github/sceneview/core/splat/SplatCloud;
-+	public final fun fromSpz ([BJ)Lio/github/sceneview/core/splat/SplatCloud;
- 	public final fun parse ([B)Lio/github/sceneview/core/splat/SplatCloud;
-+	public final fun parse ([BJ)Lio/github/sceneview/core/splat/SplatCloud;
- }
+@@ -23,8 +23,9 @@
+ # report line instead of hanging the job until `timeout-minutes`.
+ #
+ # Exit status: non-zero when nothing was captured or the emulator went away
+-# mid-run (the preview is then incomplete). A demo that crashes on its own is a
+-# report line and a screenshot of whatever is on screen, not a red run.
++# mid-run (the preview is then incomplete), or when the app was gone at a capture:
++# every other demo is still captured first, then the run is red, because a picture
++# of the launcher in a green run was read as a demo that works.
+ set -uo pipefail
  
- public final class io/github/sceneview/core/stl/StlLoader {
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/Inflate.kt` (modified, +23/-7)
-```diff
-@@ -29,16 +29,26 @@ private val CRC32_TABLE: IntArray = IntArray(256) { n ->
-  */
- internal object Inflate {
+ APK="${1:?usage: ci-preview-android.sh <apk> <out-dir> [demo-ids]}"
+@@ -109,7 +110,8 @@ shoot() {
+   # The screenshot alone cannot tell "demo on screen" from "app gone, launcher
+   # showing": say it in words.
+   if [ -z "$(app_pid)" ]; then
+-    echo "::warning::the app was not running after $theme/$id"
++    gone="$gone $theme/$id"
++    echo "::error::the app was not running after $theme/$id"
+     echo "- app not running after \`$theme/$id\` — the capture shows whatever replaced it; see logcat/$theme-$id.txt" >> "$SUMMARY"
+   fi
+   local crash
+@@ -126,6 +128,7 @@ shoot() {
+ # running app with `cmd uimode` (a configuration change, not a relaunch). This
+ # halves the Filament cold starts compared with a relaunch per theme.
+ captured=0
++gone=""
+ lost=""
+ restarts=0
+ for spec in "${IDS[@]}"; do
+@@ -198,4 +201,4 @@ alive && adbt shell cmd uimode night no >/dev/null 2>&1 || true
+ cat "$SUMMARY"
  
--    /** Decompress a complete gzip stream, validating the CRC-32 and ISIZE trailer. */
--    fun gunzip(input: ByteArray): ByteArray {
-+    /**
-+     * Decompress a complete gzip stream, validating the CRC-32 and ISIZE trailer.
-+     *
-+     * The output never grows past [maxOutput] bytes: a stream whose trailer declares more is
-+     * refused before anything is inflated, and one that lies about its size is refused as soon as
-+     * it passes the limit (a few kilobytes of DEFLATE can otherwise expand a thousandfold).
-+     */
-+    fun gunzip(input: ByteArray, maxOutput: Int = Int.MAX_VALUE): ByteArray {
-         if (input.size < GZIP_MIN_SIZE) {
-             splatError("gzip stream too short (${input.size} bytes)")
-         }
-         val pos = dataStart(input)
- 
-         // The last 8 bytes are CRC-32 then ISIZE (uncompressed size mod 2^32), both little-endian.
-         val isize = readLe32(input, input.size - 4)
--        val output = Inflater(input, pos).inflate(sizeHint = isize)
-+        val declared = isize.toLong() and 0xFFFFFFFFL
-+        if (declared > maxOutput) {
-+            splatError("gzip: declared size of $declared bytes exceeds the $maxOutput-byte limit")
-+        }
-+        val output = Inflater(input, pos, maxOutput = maxOutput).inflate(sizeHint = isize)
- 
-         val expectedCrc = readLe32(input, input.size - 8)
-         if (crc32(output) != expectedCrc) splatError("gzip CRC32 mismatch")
-@@ -136,6 +146,8 @@ private class Inflater(
-     start: Int,
-     /** Decoding stops once this many bytes exist (see [Inflate.gunzipHead]). */
-     private val stopAfter: Int = Int.MAX_VALUE,
-+    /** The output may never grow past this many bytes (see [Inflate.gunzip]). */
-+    private val maxOutput: Int = Int.MAX_VALUE,
- ) {
- 
-     private var bytePos = start
-@@ -151,7 +163,7 @@ private class Inflater(
-         // force that allocation up-front (memory-amplification DoS). DEFLATE
-         // rarely exceeds ~1000x on real data; past the clamp, `ensureCapacity`
-         // grows organically and the ISIZE check still validates at the end.
--        val clamped = minOf(sizeHint.toLong(), input.size.toLong() * MAX_EXPANSION_RATIO)
-+        val clamped = minOf(sizeHint.toLong(), input.size.toLong() * MAX_EXPANSION_RATIO, maxOutput.toLong())
-         if (clamped in 1..MAX_SIZE_HINT.toLong()) {
-             out = ByteArray(maxOf(clamped.toInt(), INITIAL_CAPACITY))
-         }
-@@ -165,7 +177,8 @@ private class Inflater(
-                 else -> splatError("DEFLATE: invalid block type $type")
-             }
-         }
--        return out.copyOf(outLen)
-+        // A buffer that is already the right size is returned as is: no second copy of a large file.
-+        return if (outLen == out.size) out else out.copyOf(outLen)
-     }
- 
-     /** At most the first [count] bytes decoded so far, even after a failed [inflate]. */
-@@ -205,9 +218,12 @@ private class Inflater(
-     }
- 
-     private fun ensureCapacity(extra: Int) {
--        if (outLen + extra > out.size) {
-+        // `outLen <= maxOutput` always holds, so the subtraction cannot overflow.
-+        if (extra > maxOutput - outLen) splatError("DEFLATE: output exceeds the $maxOutput-byte limit")
-+        val needed = outLen + extra
-+        if (needed > out.size) {
-             var newSize = out.size
--            while (outLen + extra > newSize) newSize = newSize shl 1
-+            while (newSize < needed) newSize = if (newSize > maxOutput / 2) maxOutput else newSize shl 1
-             out = out.copyOf(newSize)
-         }
-     }
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/SplatParser.kt` (modified, +25/-4)
-```diff
-@@ -47,7 +47,19 @@ object SplatParser {
-      *
-      * @throws SplatParseException on a non-SPZ input, an unsupported version, or truncation.
-      */
--    fun fromSpz(bytes: ByteArray): SplatCloud = wrap("SPZ") { SpzParser.parse(bytes) }
-+    fun fromSpz(bytes: ByteArray): SplatCloud = fromSpz(bytes, SpzParser.DEFAULT_MAX_DECODED_BYTES)
-+
-+    /**
-+     * [fromSpz] with an explicit memory budget. SPZ is compressed, so a small file can declare a
-+     * huge cloud: a file whose decode would allocate more than [maxDecodedBytes] (decompressed
-+     * streams plus the decoded arrays, on top of [bytes] itself) is refused with a
-+     * [SplatParseException] *before* the allocation, instead of exhausting the heap. The
-+     * one-argument overload uses 1 GiB; pass a budget sized to your heap on constrained targets.
-+     *
-+     * @throws SplatParseException as [fromSpz], and when the decode would exceed [maxDecodedBytes].
-+     */
-+    fun fromSpz(bytes: ByteArray, maxDecodedBytes: Long): SplatCloud =
-+        wrap("SPZ") { SpzParser.parse(bytes, maxDecodedBytes) }
- 
-     /**
-      * Parse a splat file of unknown type, sniffing the format from its leading bytes:
-@@ -57,10 +69,19 @@ object SplatParser {
-      *
-      * @throws SplatParseException if the format is not recognized, or parsing fails.
-      */
--    fun parse(bytes: ByteArray): SplatCloud = when {
-+    fun parse(bytes: ByteArray): SplatCloud = parse(bytes, SpzParser.DEFAULT_MAX_DECODED_BYTES)
-+
-+    /**
-+     * [parse] with an explicit memory budget for the compressed SPZ formats: see the two-argument
-+     * [fromSpz]. PLY is not compressed, so its decode is proportional to the size of [bytes] and
-+     * the budget does not apply to it.
-+     *
-+     * @throws SplatParseException as [parse], and when an SPZ decode would exceed [maxDecodedBytes].
-+     */
-+    fun parse(bytes: ByteArray, maxDecodedBytes: Long): SplatCloud = when {
-         looksLikePly(bytes) -> fromPly(bytes)
--        looksLikeGzip(bytes) -> fromSpz(bytes)
--        looksLikeNgsp(bytes) -> fromSpz(bytes)
-+        looksLikeGzip(bytes) -> fromSpz(bytes, maxDecodedBytes)
-+        looksLikeNgsp(bytes) -> fromSpz(bytes, maxDecodedBytes)
-         else -> splatError(
-             "Unrecognized splat format: not PLY (\"ply\") and not SPZ (gzip magic 0x1F8B or \"NGSP\")"
-         )
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/SpzParser.kt` (modified, +45/-5)
-```diff
-@@ -40,20 +40,39 @@ import kotlin.math.sqrt
-  * TOC at tocByteOffset: numStreams * (compressedSize u64, uncompressedSize u64)
-  * streams          : numStreams ZSTD frames, back to back, one per non-empty array above, in order
-  * ```
-+ *
-+ * **Memory budget.** A compressed file says little about what decoding it costs: a few kilobytes
-+ * can declare hundreds of millions of points. `maxDecodedBytes` is the most memory the decode may
-+ * allocate on top of the file itself; every stream and array size is computed in `Long` and checked
-+ * against it *before* the allocation, and a file over budget is refused with a
-+ * [SplatParseException] instead of exhausting the heap.
-  */
- internal object SpzParser {
- 
--    fun parse(bytes: ByteArray): SplatCloud {
-+    fun parse(bytes: ByteArray, maxDecodedBytes: Long = DEFAULT_MAX_DECODED_BYTES): SplatCloud {
-         if (bytes.size >= 2 && (bytes[0].toInt() and 0xFF) == 0x1F && (bytes[1].toInt() and 0xFF) == 0x8B) {
--            return parseLegacy(Inflate.gunzip(bytes))
-+            // Inflating may hold two copies of the payload while its buffer grows, so the payload
-+            // gets half the budget. The trailer's declared size is checked before inflating.
-+            val inflateLimit = (maxDecodedBytes / 2).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
-+            return parseLegacy(Inflate.gunzip(bytes, maxOutput = inflateLimit), maxDecodedBytes)
-         }
-         if (bytes.size >= 4 && readLe32(bytes, 0) == NGSP_MAGIC) {
--            return parseNgsp(bytes)
-+            return parseNgsp(bytes, maxDecodedBytes)
-         }
-         splatError("not a valid SPZ file (expected gzip magic 0x1F8B or NGSP)")
-     }
- 
--    private fun parseLegacy(d: ByteArray): SplatCloud {
-+    /** Refuses a decode that needs more than the caller's budget, before it allocates. */
-+    private fun checkBudget(numPoints: Int, neededBytes: Long, maxDecodedBytes: Long) {
-+        if (neededBytes > maxDecodedBytes) {
-+            splatError(
-+                "SPZ: decoding $numPoints points needs $neededBytes bytes, over the memory budget " +
-+                    "of $maxDecodedBytes bytes"
-+            )
-+        }
-+    }
-+
-+    private fun parseLegacy(d: ByteArray, maxDecodedBytes: Long): SplatCloud {
-         if (d.size < HEADER_SIZE) splatError("SPZ: header truncated (${d.size} bytes)")
-         if (readLe32(d, 0) != NGSP_MAGIC) splatError("SPZ: bad magic in decompressed stream")
- 
-@@ -87,14 +106,16 @@ internal object SpzParser {
-         if (offset > d.size) {
-             splatError("SPZ: data truncated (need $offset bytes, have ${d.size})")
-         }
-+        // The inflated payload stays alive while the decoded arrays are filled.
-+        checkBudget(numPoints, d.size + numPoints.toLong() * DECODED_BYTES_PER_POINT, maxDecodedBytes)
-         return decodeAttributes(
-             numPoints, fractionalBits, smallestThree,
-             d, positionsOffset, d, alphasOffset, d, colorsOffset, d, scalesOffset, d, rotationsOffset,
-         )
-     }
- 
-     /** Version 4: plaintext header + TOC, one ZSTD frame per attribute array. */
--    private fun parseNgsp(b: ByteArray): SplatCloud {
-+    private fun parseNgsp(b: ByteArray, maxDecodedBytes: Long): SplatCloud {
-         if (b.size < NGSP_HEADER_SIZE) splatError("SPZ v4: header truncated (${b.size} bytes)")
-         val version = readLe32(b, 4)
-         val numPoints = readLe32(b, 8)
-@@ -112,6 +133,9 @@ internal object SpzParser {
-             splatError("SPZ v4: point count $numPoints is implausible for a ${b.size}-byte file")
-         }
-         if (numPoints.toLong() * 9 > Int.MAX_VALUE) splatError("SPZ v4: point count $numPoints is too large")
-+        // The ratio above still lets a few kilobytes announce hundreds of millions of points:
-+        // the budget is what keeps the decode within the heap.
-+        checkBudget(numPoints, numPoints.toLong() * NGSP_BYTES_PER_POINT, maxDecodedBytes)
-         val shDim = dimForDegree(shDegree)
-         // Uncompressed size of each attribute array, in serialization order; empty arrays (SH at
-         // degree 0) have no stream.
-@@ -258,6 +282,22 @@ internal object SpzParser {
-     private const val HEADER_SIZE = 16
-     private const val NGSP_HEADER_SIZE = 32
- 
-+    /**
-+     * Default memory budget of a decode, for callers that do not know their heap: 1 GiB, about
-+     * 12 million version-4 splats. Android passes a budget derived from its own heap limit.
-+     */
-+    const val DEFAULT_MAX_DECODED_BYTES = 1L shl 30
-+
-+    /** The decoded [SplatCloud]: 14 floats per point (position 3, scale 3, rotation 4, colour 3, opacity 1). */
-+    private const val DECODED_BYTES_PER_POINT = 14 * 4
-+
-+    /**
-+     * Peak cost of a version-4 point: the five rendered streams once decompressed (9 + 1 + 3 + 3
-+     * + 4 bytes, alive until the arrays are filled), the largest of them a second time while its
-+     * buffer grows (9), and the decoded arrays.
-+     */
-+    private const val NGSP_BYTES_PER_POINT
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/Zstd.kt` (modified, +7/-1)
-```diff
-@@ -73,6 +73,9 @@ private class OutputBuffer(initialCapacity: Int, private val limit: Int) {
-         if (needed > data.size) {
-             var cap = data.size
-             while (cap < needed) cap = if (cap > Int.MAX_VALUE / 2) Int.MAX_VALUE else cap * 2
-+            // Never hold more than the declared size: doubling past it would cost up to twice the
-+            // stream, plus a trimming copy at the end.
-+            if (limit in 0 until cap) cap = limit
-             data = data.copyOf(cap)
-         }
-     }
-@@ -156,6 +159,10 @@ private class FrameDecoder(private val src: ByteArray, private val end: Int, pri
-             val last = (header and 1) != 0
-             val type = (header ushr 1) and 0x3
-             val blockSize = header ushr 3
-+            // Block_Maximum_Size (RFC 8878 §3.1.1.2.3) bounds every block type. For an RLE block
-+            // the size is the *regenerated* length, so without this check four input bytes
-+            // could ask for 2 MiB of output, and a few kilobytes of them for the whole heap.
-+            if (blockSize > MAX_BLOCK_SIZE) splatError("zstd: block larger than 128 KiB")
-             when (type) {
-                 0 -> { // raw
-                     if (blockSize > end - pos) splatError("zstd: raw block overruns input")
-@@ -169,7 +176,6 @@ private class FrameDecoder(private val src: ByteArray, private val end: Int, pri
-                 }
-                 2 -> {
-                     if (blockSize > end - pos) splatError("zstd: compressed block overruns input")
--                    if (blockSize > MAX_BLOCK_SIZE) splatError("zstd: block larger than 128 KiB")
-                     decodeCompressedBlock(pos, pos + blockSize)
-                     pos += blockSize
-                 }
-```
-
-**File**: `sceneview-core/src/commonTest/kotlin/io/github/sceneview/core/splat/SpzParserTest.kt` (modified, +37/-0)
-```diff
-@@ -92,6 +92,43 @@ class SpzParserTest {
-         assertFailsWith<SplatParseException> { SplatParser.fromSpz(truncated) }
-     }
- 
-+    @Test
-+    fun refusesAGzipFileOverTheMemoryBudgetAndAcceptsItWithinIt() {
-+        val file = buildSpzGzip(samples, version = 3)
-+        // The decode holds the inflated payload and 14 floats per splat at the same time.
-+        val needed = Inflate.gunzip(file).size + samples.size * 14 * 4L
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = needed - 1) }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.parse(file, maxDecodedBytes = needed - 1) }
-+        assertDecodes(SplatParser.fromSpz(file, maxDecodedBytes = needed))
-+        assertDecodes(SplatParser.parse(file, maxDecodedBytes = needed))
-+    }
-+
-+    @Test
-+    fun refusesAGzipFileBeforeInflatingWhenItsDeclaredSizeIsOverBudget() {
-+        val file = buildSpzGzip(samples, version = 3)
-+        val payload = Inflate.gunzip(file).size
-+        // Inflating gets half the budget; the trailer alone is enough to refuse.
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = payload * 2L - 2) }
-+        assertTrue("declared size" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = 0) }
-+        assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = -1) }
-+    }
-+
-+    @Test
-+    fun gunzipStopsAStreamThatInflatesPastItsLimit() {
-+        val payload = ByteArray(4096) { (it % 251).toByte() }
-+        val file = gzipStored(payload)
-+        assertEquals(payload.size, Inflate.gunzip(file, maxOutput = payload.size).size)
-+        assertFailsWith<SplatParseException> { Inflate.gunzip(file, maxOutput = payload.size - 1) }
-+        // A trailer that under-declares the size does not get the stream past the limit either.
-+        val lying = file.copyOf()
-+        lying[lying.size - 4] = 16
-+        lying[lying.size - 3] = 0
-+        val e = assertFailsWith<SplatParseException> { Inflate.gunzip(lying, maxOutput = 1024) }
-+        assertTrue("DEFLATE: output exceeds" in e.message.orEmpty(), e.message)
-+    }
-+
-     @Test
-     fun rejectsNonSpzInput() {
-         assertFailsWith<SplatParseException> { SplatParser.fromSpz(bytesOf(1, 2, 3, 4, 5, 6)) }
-```
-
-**File**: `sceneview-core/src/commonTest/kotlin/io/github/sceneview/core/splat/SpzV4Test.kt` (modified, +44/-0)
-```diff
-@@ -66,8 +66,52 @@ class SpzV4Test {
-         }
-     }
- 
-+    @Test
-+    fun zstdRejectsAnRleBlockLargerThanTheBlockMaximum() {
-+        // Frame header: magic, descriptor 0 (no content size), window descriptor. Then one last
-+        // RLE block: header = size << 3 | type 1 << 1 | last 1, and the byte to repeat.
-+        fun rleFrame(size: Int): ByteArray {
-+            val header = (size shl 3) or 0x3
-+            return bytesOf(
-+                0x28, 0xB5, 0x2F, 0xFD, 0x00, 0x00,
-+                header and 0xFF, (header ushr 8) and 0xFF, (header ushr 16) and 0xFF, 0x2A,
-+            )
-+        }
-+        val maxBlock = 128 * 1024
-+        val out = Zstd.decompress(rleFrame(maxBlock))
-+        assertEquals(maxBlock, out.size)
-+        assertTrue(out.all { it == 0x2A.toByte() })
-+
-+        val e = assertFailsWith<SplatParseException> { Zstd.decompress(rleFrame(maxBlock + 1)) }
-+        assertTrue("block larger than 128 KiB" in e.message.orEmpty(), e.message)
-+        // The largest size a block header can carry: 2 MiB from four bytes.
-+        assertFailsWith<SplatParseException> { Zstd.decompress(rleFrame((1 shl 21) - 1)) }
-+    }
-+
-     // ── SPZ v4 ───────────────────────────────────────────────────────────────────────────
- 
-+    @Test
-+    fun refusesAV4FileOverTheMemoryBudgetAndAcceptsItWithinIt() {
-+        // Per point: 20 bytes of decompressed streams, 9 more while the largest one grows, and
-+        // 14 floats decoded.
-+        val needed = SPZ_V4_COUNT * (20 + 9 + 14 * 4L)
-+        val e = assertFailsWith<SplatParseException> {
-+            SplatParser.fromSpz(SPZ_V4_RACCOON, maxDecodedBytes = needed - 1)
-+        }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.parse(SPZ_V4_RACCOON, maxDecodedBytes = needed - 1) }
-+        assertEquals(SPZ_V4_COUNT, SplatParser.fromSpz(SPZ_V4_RACCOON, maxDecodedBytes = needed).count)
-+        assertEquals(SPZ_V4_COUNT, SplatParser.parse(SPZ_V4_RACCOON, maxDecodedBytes = needed).count)
-+    }
-+
-+    @Test
-+    fun refusesAForgedPointCountThatTheFileSizeRatioLetsThrough() {
-+        // 5976 bytes * 32 768 allows up to 195 million points; 20 million would decode to 1.7 GB.
-+        val forged = patched { writeLe32(it, 8, 20_000_000) }
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(forged) }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+    }
-+
-     @Test
-     fun parsesV4AgainstReferenceDecodes() {
-         val cloud = SplatParser.fromSpz(SPZ_V4_RACCOON)
+ [ "$captured" -gt 0 ] || { echo "::error::no screenshot captured"; exit 1; }
+-[ -z "$lost" ] || exit 1
++[ -z "$lost$gone" ] || exit 1
 ```
 
 ---
 
-### Incident Patch 2: `1bd88202` (2026-12-09)
-**Commit Message**: fix(sceneview): loadMaterialAsync reports null instead of crashing on a failed load (#5512)
+### Incident Patch 2: `b1dda635` (2026-12-28)
+**Commit Message**: Fix Android model animation jumps after pausing or changing speed (#6307)
 
-* fix(sceneview): loadMaterialAsync reports null instead of crashing on a failed load
+Co-Authored-By: GPT-6.3 Astra (Codex) <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-A missing file, a network error or a .filamat Filament refuses threw out of the
-launch: the exception reached the uncaught-exception handler, cancelled the
-loader's scope, and onResult was never called. Same handling as
-ModelLoader.launchLoad: log, report null on the main thread, rethrow cancellation.
+**File**: `.cursorrules` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ the web is enough. For custom render passes, use Filament itself.
+ 4. Filament calls run on the main thread. `rememberModelInstance` takes care of it;
+    `modelLoader.createModel*` and `materialLoader.*` in a background coroutine crash.
+ 5. `apply = { … }` is a named parameter. The trailing block of a node declares its children.
+-6. `scaleToUnits`, `autoAnimate` and `animationSpeed` of `ModelNode` are read once, when the node is
++6. `scaleToUnits`, `autoAnimate` and `centerOrigin` of `ModelNode` are read once, when the node is
+    created. To resize, change the scale of a parent: `Node(scale = Scale(factor)) { … }`.
+ 7. `SceneView` stops drawing when nothing moves. After a value written by hand in a material or an
+    animator, call `node.requestRender()`.
+```
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+**File**: `.github/copilot-instructions.md` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ the web is enough. For custom render passes, use Filament itself.
+ 4. Filament calls run on the main thread. `rememberModelInstance` takes care of it;
+    `modelLoader.createModel*` and `materialLoader.*` in a background coroutine crash.
+ 5. `apply = { … }` is a named parameter. The trailing block of a node declares its children.
+-6. `scaleToUnits`, `autoAnimate` and `animationSpeed` of `ModelNode` are read once, when the node is
++6. `scaleToUnits`, `autoAnimate` and `centerOrigin` of `ModelNode` are read once, when the node is
+    created. To resize, change the scale of a parent: `Node(scale = Scale(factor)) { … }`.
+ 7. `SceneView` stops drawing when nothing moves. After a value written by hand in a material or an
+    animator, call `node.requestRender()`.
+```
 
-* docs(changelog): fragment for #5512
+**File**: `.windsurfrules` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ the web is enough. For custom render passes, use Filament itself.
+ 4. Filament calls run on the main thread. `rememberModelInstance` takes care of it;
+    `modelLoader.createModel*` and `materialLoader.*` in a background coroutine crash.
+ 5. `apply = { … }` is a named parameter. The trailing block of a node declares its children.
+-6. `scaleToUnits`, `autoAnimate` and `animationSpeed` of `ModelNode` are read once, when the node is
++6. `scaleToUnits`, `autoAnimate` and `centerOrigin` of `ModelNode` are read once, when the node is
+    created. To resize, change the scale of a parent: `Node(scale = Scale(factor)) { … }`.
+ 7. `SceneView` stops drawing when nothing moves. After a value written by hand in a material or an
+    animator, call `node.requestRender()`.
+```
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+**File**: `agents/AGENTS-snippet.md` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ implementation("io.github.sceneview:arsceneview:4.85.0")  // AR (includes 3D)
+ - Supported mesh formats (`.glb`, `.gltf`, `.3mf`, `.stl`, `.obj`, `.ply`) all use `rememberModelInstance`; omit `scaleToUnits` (or pass `null`) for real-world size.
+ - `LightNode` takes `intensity`, `direction`, `position`, `color` at top level and named `apply = { ... }` for Filament builder extras.
+ - `ARSceneView` has no `rememberARSession()` — configure via `planeFindingMode`, `depthMode`, or `sessionConfiguration = { session, config -> ... }`. Never pass `view = rememberView(engine)` to `ARSceneView`.
+-- Some parameters are read once, so state wired to them does nothing: `scaleToUnits`, `autoAnimate` and `animationSpeed` of `ModelNode`, `sessionConfiguration` of `ARSceneView`. Resize with a parent `Node(scale = Scale(factor))`; rebuild the rest with `key(value) { ... }`.
++- Some parameters are read once, so state wired to them does nothing: `scaleToUnits`, `autoAnimate` and `centerOrigin` of `ModelNode`, `sessionConfiguration` of `ARSceneView`. Resize with a parent `Node(scale = Scale(factor))`; rebuild the rest with `key(value) { ... }`.
+ 
+ ### Minimal Compose 3D viewer
+ 
+```
 
-* test(sceneview): suppress detekt's constant-return rule on the Material shadow
+**File**: `agents/cursor/sceneview.mdc` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ For AGP 8 / compileSdk 36 / Kotlin 2.2 projects, use `4.18.0`.
+ 5. **Same loader for all supported mesh formats:** `.glb`, `.gltf`, `.3mf`, `.stl`, `.obj`, and `.ply` meshes all load via `rememberModelInstance(modelLoader, location)`. Omit `scaleToUnits` (or pass `null`) to keep real-world size.
+ 6. **`LightNode` builder extras:** Pass `intensity`, `direction`, `position`, and `color` as top-level parameters; use the named parameter `apply = { ... }` (not a trailing lambda) for Filament `LightManager.Builder` extras.
+ 7. **`ARSceneView` configuration:** There is no `rememberARSession()`. Configure ARCore with `planeFindingMode`, `depthMode`, or `sessionConfiguration = { session, config -> ... }`. Omit `view` (or pass `rememberARView(engine)`), never `rememberView(engine)`.
+-8. **Parameters read once:** `ModelNode` reads `scaleToUnits`, `autoAnimate` and `animationSpeed` when it creates the node, and `ARSceneView` reads `sessionConfiguration` when it creates the session. State wired to them does nothing. Resize with a parent `Node(scale = Scale(factor))`; rebuild the rest with `key(value) { ... }`.
++8. **Parameters read once:** `ModelNode` reads `scaleToUnits`, `autoAnimate` and `centerOrigin` when it creates the node, and `ARSceneView` reads `sessionConfiguration` when it creates the session. State wired to them does nothing. Resize with a parent `Node(scale = Scale(factor))`; rebuild the rest with `key(value) { ... }`.
+ 
+ ## Minimal 3D viewer (Compose)
+ 
+```
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+**File**: `agents/sceneview/SKILL.md` (modified, +2/-1)
+```diff
+@@ -414,7 +414,8 @@ hit and plane. For automatic placement keep `AutoPlacementScene`.
+ 
+ 9. **Some parameters are read once; state wired to them compiles and does nothing.**
+    `ModelNode` reads `scaleToUnits`, `centerOrigin` and `autoAnimate` when it creates the node,
+-   `animationLoop` and `animationSpeed` when `animationName` changes. `ARSceneView` reads
++   and `animationLoop` when `animationName` changes. From 4.88, change `animationSpeed` on a
++   named clip to pause (`0f`), resume (`1f`), or reverse (`-1f`). `ARSceneView` reads
+    `sessionConfiguration` and `sessionCameraConfig` when it creates the session. To resize a model,
+    scale a parent:
+    `Node(scale = Scale(factor)) { ModelNode(modelInstance = it, scaleToUnits = 1f) }`. To change the
+```
 
----------
+**File**: `agents/sceneview/references/recipes.md` (modified, +6/-18)
+```diff
+@@ -297,7 +297,7 @@ fun GlassesFilter() {
+ [`LightingDemo.kt`](https://github.com/sceneview/sceneview/blob/main/samples/android-demo/src/main/java/io/github/sceneview/demo/demos/LightingDemo.kt) — the "Movable Light" mode of the consolidated Lighting demo: `LightNode(type = LightManager.Type.POINT, intensity = 30_000f, direction, position, color, apply = { falloff(6f) })`. Disable default main light via `mainLightNode = null` for clean drag effect.
+ 
+ ## 7. Multi-model and animation
+-[`AnimationPhysicsDemo.kt`](https://github.com/sceneview/sceneview/blob/main/samples/android-demo/src/main/java/io/github/sceneview/demo/demos/AnimationPhysicsDemo.kt) — `ModelNode` plays the animation that `animationName` names and follows its changes. `autoAnimate` is read once, when the node is created; `animationLoop` and `animationSpeed` when `animationName` changes.
++[`AnimationPhysicsDemo.kt`](https://github.com/sceneview/sceneview/blob/main/samples/android-demo/src/main/java/io/github/sceneview/demo/demos/AnimationPhysicsDemo.kt) — `ModelNode` reads `autoAnimate` on creation and `animationLoop` when `animationName` changes. From 4.88, changing `animationSpeed` keeps the current pose.
+ 
+ ### Switch animations
+ 
+@@ -318,7 +318,6 @@ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
+ import io.github.sceneview.SceneView
+-import io.github.sceneview.node.ModelNode as ModelNodeType // the class, to name the type
+ import io.github.sceneview.rememberEngine
+ import io.github.sceneview.rememberModelInstance
+ import io.github.sceneview.rememberModelLoader
+@@ -333,9 +332,7 @@ fun AnimatedFox() {
+         fox?.animator?.let { animator -> List(animator.animationCount) { animator.getAnimationName(it) } }.orEmpty()
+     }
+     var clip by remember { mutableStateOf("Walk") }
+-    val node = remember(fox) { arrayOfNulls<ModelNodeType>(1) }
+-    // While paused: the index of the clip, and for how many nanoseconds it had played.
+-    var paused by remember(fox, clip) { mutableStateOf<Pair<Int, Long>?>(null) }
++    var paused by remember(fox, clip) { mutableStateOf(false) }
+ 
+     Column(modifier = Modifier.fillMaxSize()) {
+         SceneView(modifier = Modifier.weight(1f), engine = engine, modelLoader = modelLoader) {
+@@ -344,27 +341,18 @@ fun AnimatedFox() {
+                     modelInstance = it,
+                     autoAnimate = false,
+                     animationName = clip, // a new name stops the previous clip
++                    animationSpeed = if (paused) 0f else 1f,
+                     scaleToUnits = 1f,
+-                    apply = { node[0] = this },
+                 )
+             }
+         }
+         Row {
+             clips.forEach { name ->
+                 Button(onClick = { clip = name }, enabled = name != clip) { Text(name) }
+             }
+-            Button(onClick = {
+-                val playing = node[0]?.playingAnimations ?: return@Button
+-                val held = paused
+-                if (held == null) {
+-                    paused = playing.entries.firstOrNull()?.let { it.key to System.nanoTime() - it.value.startTime }
+-                    playing.clear() // the model holds its pose
+-                } else {
+-                    playing[held.first] = ModelNodeType.PlayingAnimation(startTime = System.nanoTime() - held.second)
+-                    node[0]?.requestRender()
+-                    paused = null
+-                }
+-            }) { Text(if (paused == null) "Pause" else "Resume") }
++            Button(enabled = fox != null, onClick = { paused = !paused }) {
++                Text(if (paused) "Resume" else "Pause")
++            }
+         }
+     }
+ }
+```
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/5512-material-loader-async-errors.md` (added, +2/-0)
+**File**: `changelog.d/6307-clip-pause.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
 +<!-- category: Fixed -->
-+- **`MaterialLoader.loadMaterialAsync` no longer crashes the app on a failed load ([#5512](https://github.com/sceneview/sceneview/pull/5512)).** A missing file, a network error or a `.filamat` compiled for another Filament version threw out of the loader's coroutine: the process crashed, `onResult` was never called, and every later `loadMaterialAsync` on that loader did nothing. The failure is now logged and `onResult(null)` is delivered on the main thread, as `ModelLoader.loadModelAsync` already does; a cancelled load still calls nothing.
++- **Android model animations resume where you paused them.** Changing speed or direction keeps the current pose, and stopping the last paused clip updates the framing and ground shadow. With `ModelAnimationState`, `progress` now goes down while a clip plays backward.
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/MaterialLoader.kt` (modified, +20/-4)
+---
+
+### Incident Patch 3: `90359fc7` (2026-12-28)
+**Commit Message**: Fix hidden tap targets, camera jumps during orbit changes, and late part taps (Android) (#6294)
+
+Co-Authored-By: GPT-6.3 Astra (Codex) <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +9/-7)
 ```diff
-@@ -1,6 +1,7 @@
- package io.github.sceneview.loaders
- 
- import android.content.Context
-+import android.util.Log
- import androidx.annotation.MainThread
- import com.google.android.filament.Engine
- import com.google.android.filament.Material
-@@ -31,14 +32,17 @@ import io.github.sceneview.safeDestroyMaterialInstance
- import io.github.sceneview.texture.TextureSampler2D
- import io.github.sceneview.utils.loadFileBuffer
- import io.github.sceneview.utils.readBuffer
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.withContext
- import java.nio.Buffer
- 
- private const val kMaterialsAssetFolder = "materials"
-+private const val TAG = "MaterialLoader"
+@@ -651,8 +651,9 @@ internal fun planeDepthConfigurationKey(
+  * @param onTap                    A confirmed single tap, including a miss. See [ARTap] for the
+  *                                 node, world position and plane. For example, with a state list
+  *                                 of anchors: `onTap = { it.createAnchorOrNull()?.let(anchors::add) }`.
+- *                                 A node blocks the plane behind it. Runs after [onGestureListener].
+- * @param onTapOnPlane             Only confirmed taps on a tracked plane within five metres and
++ *                                 A visible, touchable node blocks the plane behind it.
++ *                                 Runs after [onGestureListener].
++ * @param onTapOnPlane             Only confirmed taps on a tracked plane within five meters and
+  *                                 inside its polygon. Runs after [onTap] with the same ARCore hit.
+  *                                 Use `plane.type == Plane.Type.HORIZONTAL_UPWARD_FACING` for floors
+  *                                 and tables. Neither callback creates anchors on its own.
+@@ -1279,14 +1280,15 @@ fun ARSceneView(
+         gestureDetector.listener = safeGestureListener
+         gestureDetector.collisionSystem = collisionSystem
+     }
+-    if (onTap != null || onTapOnPlane != null) {
+-        SceneTapEffect(gestureDetector, lifecycle) { down, hit ->
++    SceneTapEffect(
++        gestureDetector, lifecycle,
++        onTap = if (onTap == null && onTapOnPlane == null) null else { down, hit ->
+             val session = arCore.session
+             if (session != null && !session.isClosed && session.isResumed) {
+                 dispatchARTap(down, hit, session.frame, onTap, onTapOnPlane)
+             }
+-        }
+-    }
++        },
++    )
+     // A drag released mid-flick coasts along its surface, not across the screen: the phone turning
+     // mid-coast must not carry the object with the camera.
+     val moveCoastSpace = remember(view) { ARMoveCoastSpace(view) }
+@@ -1301,7 +1303,7 @@ fun ARSceneView(
+     val touchDispatcher = remember(gestureDetector) {
+         arTouchDispatcher(
+             gestureDetector,
+-            { event -> currentCollisionSystem.value.hitTest(event).firstOrNull { it.node.isTouchable } },
++            { event -> currentCollisionSystem.value.hitTest(event) },
+             { event, hitResult -> currentOnTouchEvent.value?.invoke(event, hitResult) == true },
+         )
+     }
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARTap.kt` (modified, +3/-2)
+```diff
+@@ -11,8 +11,9 @@ import io.github.sceneview.ar.arcore.position
+ import io.github.sceneview.collision.HitResult as NodeHit
  
  /**
-  * A Filament Material defines the visual appearance of an object.
-@@ -225,6 +229,13 @@ class MaterialLoader(
-      * `renderableManager.setMaterialInstanceAt(...)`) run on the correct thread —
-      * Filament asserts on JNI thread mismatch.
-      *
-+     * A load that fails reports `null` to [onResult] and is logged: a missing file, a network
-+     * error, or a `.filamat` Filament refuses (compiled for another Filament version, for
-+     * instance). Left to escape, the exception reached the thread's uncaught-exception handler (a
-+     * crash on Android) and cancelled the scope, so every later `loadMaterialAsync` on this loader
-+     * did nothing at all. A load cancelled meanwhile, by its [Job] or by [destroy], does not call
-+     * [onResult].
-+     *
-      * @param fileLocation the .filamat file location:
-      * - A relative asset file location *materials/mymaterial.filamat*
-      * - An Android resource from the res folder *context.getResourceUri(R.raw.mymaterial)*
-@@ -233,12 +244,17 @@ class MaterialLoader(
-      *
-      * @see loadMaterial
-      */
--    fun loadMaterialAsync(fileLocation: String, onResult: (Material?) -> Unit) =
-+    fun loadMaterialAsync(fileLocation: String, onResult: (Material?) -> Unit): Job =
-         coroutineScope.launch {
--            val material = loadMaterial(fileLocation)
--            withContext(Dispatchers.Main) {
--                onResult(material)
-+            val material = try {
-+                loadMaterial(fileLocation)
-+            } catch (cancellation: CancellationException) {
-+                throw cancellation
-+            } catch (error: Exception) {
-+                Log.w(TAG, "Could not load $fileLocation", error)
-+                null
-             }
-+            withContext(Dispatchers.Main) { onResult(material) }
-         }
- 
-     fun createInstance(material: Material): MaterialInstance {
+- * A confirmed tap in [ARSceneView]. A virtual [node] blocks the plane behind it. Only a tap beside it
+- * can have a [planeHit], the nearest tracked plane inside its polygon within five meters.
++ * A confirmed tap in [ARSceneView]. Only a visible, touchable virtual [node] at finger down blocks
++ * the plane behind it. Otherwise [planeHit] is the nearest tracked plane inside its polygon within
++ * five meters, if any.
+  * A feature point, depth point or instant placement estimate never counts as a plane.
+  *
+  * `hit.plane?.type == Plane.Type.HORIZONTAL_UPWARD_FACING` is a floor or a table. An object
 ```
 
-**File**: `sceneview/src/test/java/io/github/sceneview/loaders/MaterialLoaderAsyncFailureTest.kt` (added, +220/-0)
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARSessionDependenciesTest.kt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,220 @@
-+package io.github.sceneview.loaders
-+
+@@ -1060,7 +1060,7 @@ class ARSessionDependenciesTest {
+         var model by mutableStateOf(0)
+         lateinit var shown: Node
+         val gestures = GestureDetector(context, null)
+-        val dispatch = arTouchDispatcher(gestures, { io.github.sceneview.collision.HitResult(shown) }, { _, _ -> false })
++        val dispatch = arTouchDispatcher(gestures, { listOf(io.github.sceneview.collision.HitResult(shown)) }, { _, _ -> false })
+         var now = 1_000L
+         fun send(action: Int, fingers: List<Pair<Float, Float>>) {
+             val event = MotionEvent.obtain(
+```
+
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARTapTest.kt` (modified, +65/-0)
+```diff
+@@ -1,6 +1,14 @@
+ package io.github.sceneview.ar
+ 
 +import android.os.Looper
-+import com.google.android.filament.Material
-+import io.github.sceneview.node.FilamentWithoutJni
-+import kotlinx.coroutines.Job
-+import org.junit.After
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertNotNull
-+import org.junit.Assert.assertNull
-+import org.junit.Assert.assertTrue
-+import org.junit.Before
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import org.robolectric.RobolectricTestRunner
++import android.os.SystemClock
+ import android.view.MotionEvent
++import androidx.compose.runtime.AbstractApplier
++import androidx.compose.runtime.Composition
++import androidx.compose.runtime.Recomposer
++import androidx.lifecycle.Lifecycle
++import androidx.lifecycle.LifecycleOwner
++import androidx.lifecycle.LifecycleRegistry
+ import com.google.android.filament.Engine
+ import com.google.ar.core.Anchor
+ import com.google.ar.core.Camera
+@@ -14,20 +22,27 @@ import com.google.ar.core.Session
+ import com.google.ar.core.Trackable
+ import com.google.ar.core.TrackingState
+ import com.google.ar.core.exceptions.SessionPausedException
++import io.github.sceneview.SceneTapEffect
+ import io.github.sceneview.collision.HitResult as NodeHit
+ import io.github.sceneview.collision.Vector3
++import io.github.sceneview.gesture.GestureDetector
++import io.github.sceneview.gesture.arTouchDispatcher
+ import io.github.sceneview.math.Position
+ import io.github.sceneview.node.Node
++import kotlinx.coroutines.test.runTest
+ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertNull
+ import org.junit.Assert.assertSame
+ import org.junit.Assert.assertThrows
+ import org.junit.Test
+ import org.junit.runner.RunWith
+ import org.robolectric.RobolectricTestRunner
 +import org.robolectric.RuntimeEnvironment
 +import org.robolectric.Shadows.shadowOf
-+import org.robolectric.annotation.Config
-+import org.robolectric.annotation.Implementation
-+import org.robolectric.annotation.Implements
-+import org.robolectric.annotation.LooperMode
-+import org.robolectric.shadows.ShadowLog
-+import java.io.File
-+import java.util.Collections
-+
-+/**
-+ * A failed [MaterialLoader.loadMaterialAsync] reports `null` and leaves the loader working.
-+ *
-+ * A real [MaterialLoader] with its default scope, over a Filament whose native methods return
-+ * zero (Robolectric instruments `com.google.android.filament`). [Materials] decides whether the
-+ * native build hands back a material: Filament's `Material.Builder.build` throws
-+ * `IllegalStateException("Couldn't create Material")` on a zero handle, which is what a `.filamat`
-+ * compiled for another Filament version gets on a device.
-+ *
-+ * Before the fix, a missing asset, an unreachable URL or a refused `.filamat` threw out of the
-+ * `launch`, reached the thread's uncaught-exception handler (a process crash on Android),
-+ * cancelled the loader's plain `CoroutineScope(Dispatchers.IO)`, and `onResult` was never called:
-+ * not for that load, and not for any later one.
-+ */
-+@RunWith(RobolectricTestRunner::class)
-+@LooperMode(LooperMode.Mode.PAUSED)
-+@Config(
-+    instrumentedPackages = ["com.google.android.filament"],
-+    shadows = [MaterialLoaderAsyncFailureTest.Materials::class],
-+)
-+class MaterialLoaderAsyncFailureTest {
-+
-+    private lateinit var loader: MaterialLoader
-+    private val uncaught = Collections.synchronizedList(mutableListOf<Throwable>())
-+    private var previousHandler: Thread.UncaughtExceptionHandler? = null
-+
-+    @Before
-+    fun setUp() {
-+        previousHandler = Thread.getDefaultUncaughtExceptionHandler()
-+        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught += e }
-+        NativeBuild.succeeds = true
-+        loader = MaterialLoader(FilamentWithoutJni.engine(), RuntimeEnvironment.getApplication())
-+    }
-+
-+    @After
-+    fun tearDown() {
-+        Thread.setDefaultUncaughtExceptionHandler(previousHandler)
-+    }
-+
-+    @Test
-+    fun `a missing asset reports null and never reaches the uncaught handler`() {
-+        val result = await { loader.loadMaterialAsync("materials/absent.filamat", it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertTrue(warnings().any { it == "Could not load materials/absent.filamat" })
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `an unreachable URL reports null and never reaches the uncaught handler`() {
-+        // Port 1 on loopback: refused at once, no real network involved.
-+        val result = await { loader.loadMaterialAsync("http://127.0.0.1:1/absent.filamat", it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `a filamat Filament refuses reports null and never reaches the uncaught handler`() {
-+        NativeBuild.succeeds = false
-+        val uri = existingFileUri()
-+
-+        val result = await { loader.loadMaterialAsync(uri, it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertTrue(warnings().any { it == "Could not load $uri" })
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `a readable filamat is handed to onResult on the main thread`() {
-+        val result = await { loader.loadMaterialAsync(existingFileUri(), it) }
-+
-+        assertTrue(result.called)
-+        assertNotNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertEquals(emptyList<String>(), warnings())
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `the loader still loads after a failed read and a failed creation`() {
-+        assertNull(await { loader.loadMaterialAsync("materials/absent.filamat", it) }.value)
-+        NativeBuild.succeeds = false
-+        assertNull(await { loader.loadMaterialAsync(existingFileUri(), it) }.value)
-+        NativeBuild.succeeds = true
-+
-+        val third = await { loader.loadMaterialAsync(exi
-```
-
----
-
-### Incident Patch 3: `78e9ab67` (2026-12-09)
-**Commit Message**: fix(arsceneview): a malformed collaborative message no longer crashes the app (#5508)
-
-* fix(arsceneview): a malformed collaborative message no longer crashes the app
-
-A connected peer could take the app down with one line: a non-hex \uXXXX
-escape threw NumberFormatException out of CollaborativeWireFormat.parse, and
-the reader loop runs on a scope with no exception handler.
-
-- parse decodes \uXXXX with a bounds- and digit-checked helper, null otherwise
-- NaN, Infinity and overflowing vector components drop the whole message
-- the reader loop logs and drops a message that throws while merging
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* fix(arsceneview): an unreadable optional name drops the collaborative message
-
-A hello or anchor whose name was present but malformed fell back to the peer
-or anchor id, so the bad escape was accepted. Only an absent name falls back.
-Rename the changelog fragment to the <pr>-<slug> form the lint expects.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeSession.kt` (modified, +15/-1)
-```diff
-@@ -11,6 +11,7 @@ import com.google.ar.core.Pose
- import com.google.ar.core.Session
- import io.github.sceneview.ar.arcore.ARSession
- import io.github.sceneview.ar.node.CloudAnchorNode
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CoroutineDispatcher
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-@@ -289,7 +290,20 @@ public constructor(
+ import org.robolectric.annotation.Config
+ import org.robolectric.annotation.Implementation
+ import org.robolectric.annotation.Implements
++import java.time.Duration
  
-         // Reader loop — merges inbound lines one at a time, in arrival order.
-         run.scope.launch {
--            for (inbound in run.inbox) merge(run, inbound.peerId, inbound.bytes)
-+            for (inbound in run.inbox) {
-+                // One bad line must not end the loop: this scope has no
-+                // exception handler, so a throw here would reach the thread's
-+                // uncaught handler and take the app down with the session.
-+                try {
-+                    merge(run, inbound.peerId, inbound.bytes)
-+                } catch (e: CancellationException) {
-+                    throw e
-+                } catch (e: Exception) {
-+                    logWarning(
-+                        "dropped a message from ${inbound.peerId} that failed to merge: $e",
-+                    )
+ @RunWith(RobolectricTestRunner::class)
+ @Config(
+@@ -126,6 +141,56 @@ class ARTapTest {
+         assertNull(taps.single().createAnchorOrNull())
+     }
+ 
++    @Test
++    fun `a hidden model lets the tap reach the table for both placement callbacks`() = runTest {
++        val engine = Engine::class.java.getDeclaredConstructor(Long::class.javaPrimitiveType, Engine.Config::class.java)
++            .apply { isAccessible = true }.newInstance(1L, null)
++        val group = Node(engine, 1)
++        val model = Node(engine, 2).apply { parent = group }
++        val table = Hit(Floor())
++        val room = Room(table)
++        val gestures = GestureDetector(RuntimeEnvironment.getApplication(), null)
++        val dispatch = arTouchDispatcher(gestures, { listOf(NodeHit(model)) }, { _, _ -> false })
++        val host = object : LifecycleOwner {
++            override val lifecycle = LifecycleRegistry(this)
++        }
++        host.lifecycle.currentState = Lifecycle.State.RESUMED
++        val recomposer = Recomposer(backgroundScope.coroutineContext)
++        val composition = Composition(object : AbstractApplier<Unit>(Unit) {
++            override fun insertTopDown(index: Int, instance: Unit) = Unit
++            override fun insertBottomUp(index: Int, instance: Unit) = Unit
++            override fun remove(index: Int, count: Int) = Unit
++            override fun move(from: Int, to: Int, count: Int) = Unit
++            override fun onClear() = Unit
++        }, recomposer)
++        try {
++            composition.setContent {
++                SceneTapEffect(gestures, host.lifecycle) { event, hit ->
++                    dispatchARTap(event, hit, room, { taps += it }, { result, plane -> planes += result to plane })
 +                }
 +            }
-         }
- 
-         // Writer loop — one wake-up drains every pending outbound line, so the
-```
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeWireFormat.kt` (modified, +46/-12)
-```diff
-@@ -245,6 +245,11 @@ public object CollaborativeWireFormat {
-     /**
-      * Parses one JSON-lines string into a [CollaborativeMessage].
-      *
-+     * Never throws, whatever the line holds: it comes from an untrusted peer.
-+     * A vector component that is not a finite number (`NaN`, `Infinity`, an
-+     * overflowing exponent) and a malformed `\uXXXX` escape both drop the
-+     * whole message.
-+     *
-      * Returns `null` for blank lines or for any line we don't recognise —
-      * callers should silently ignore those and keep reading, so a future
-      * message-type addition never crashes an older peer. Hand-parsed (no JSON
-@@ -256,10 +261,7 @@ public object CollaborativeWireFormat {
-         val type = stringField(trimmed, "type") ?: return null
-         val peer = stringField(trimmed, "peer") ?: return null
-         return when (type) {
--            TYPE_HELLO -> CollaborativeMessage.Hello(
--                peerId = peer,
--                displayName = stringField(trimmed, "name") ?: peer,
--            )
-+            TYPE_HELLO -> parseHello(trimmed, peer)
-             TYPE_BYE -> CollaborativeMessage.Bye(peerId = peer)
-             TYPE_ANCHOR -> parseAnchor(trimmed, peer)
-             TYPE_POSE -> parsePose(trimmed, peer)
-@@ -269,13 +271,25 @@ public object CollaborativeWireFormat {
-         }
-     }
- 
-+    private fun parseHello(line: String, peer: String): CollaborativeMessage? {
-+        // No name at all falls back to the peer id. A name that is there but
-+        // unreadable (a malformed escape, no closing quote) is a bad line.
-+        val name = if (hasField(line, "name")) {
-+            stringField(line, "name") ?: return null
-+        } else {
-+            peer
-+        }
-+        return CollaborativeMessage.Hello(peerId = peer, displayName = name)
-+    }
-+
-     private fun parseAnchor(line: String, peer: String): CollaborativeMessage? {
-         val id = stringField(line, "id") ?: return null
--        return CollaborativeMessage.SharedAnchor(
--            peerId = peer,
--            cloudAnchorId = id,
--            name = stringField(line, "name") ?: id,
--        )
-+        val name = if (hasField(line, "name")) {
-+            stringField(line, "name") ?: return null
-+        } else {
-+            id
-+        }
-+        return CollaborativeMessage.SharedAnchor(peerId = peer, cloudAnchorId = id, name = name)
-     }
- 
-     private fun parsePose(line: String, peer: String): CollaborativeMessage? {
-@@ -397,8 +411,10 @@ public object CollaborativeWireFormat {
-                     'r' -> sb.append('\r')
-                     't' -> sb.append('\t')
-                     'u' -> {
--                        if (i + 5 >= line.length) return null
--                        sb.append(line.substring(i + 2, i + 6).toInt(16).toChar())
-+                        // Four hex digits or nothing: the line comes from
-+                        // an untrusted peer, so a short or non-hex escape
-+                        // drops the message instead of throwing.
-+                        sb.append(unicodeEscape(line, i + 2) ?: return null)
-                         i += 4
-                     }
-                     else -> sb.append(next)
-@@ -413,6 +429,21 @@ public object CollaborativeWireFormat {
-         return null
-     }
- 
-+    /**
-+     * Decodes the four hex digits of a `\uXXXX` escape starting at [from], or
-+     * `null` if the line ends first or any of the four is not a hex digit.
-+     */
-+    private fun unicodeEscape(line: String, from: Int): Char? {
-+        if (from < 0 || from + 4 > line.length) return null
-+        var code = 0
-+        for (k in from until from + 4) {
-+            val digit = Character.digit(line[k], 16)
-+            if (digit < 0) return null
-+            code = code * 16 + digit
-+        }
-+        return code.toChar()
-+    }
-+
-     /** `true` if the line carries a field called [name], whatever its value. */
-     private fun hasField(line: String, name: String): Boolean = line.contains("\"$name\":")
- 
-@@ -466,7 +497,10 @@ public object CollaborativeWireFormat {
-         if (parts.size > MAX_VEC_COMPONENTS) return null
-         val out = FloatArray(parts.size)
-         for (i in parts.indices) {
--            out[i] = parts[i].trim().toFloatOrNull() ?: return null
-+            // `toFloatOrNull` reads "NaN" and "Infinity", and overflows a
-+            // value like 1e40 to infinity. A non-finite pose or scale would
-+            // poison every transform built from it: drop the whole message.
-+            out[i] = parts[i].trim().toFloatOrNull()?.takeIf { it.isFinite() } ?: return null
-         }
-         return out
-     }
-```
-
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeSessionTest.kt` (modified, +66/-0)
-```diff
-@@ -1269,6 +1269,72 @@ class CollaborativeSessionTest {
-         assertTrue(carol.participants.any { it.id == "alice" })
-     }
- 
-+    // ── A bad inbound line is dropped, the session keeps reading ──────────
-+
-+    @Test
-+    fun `a malformed unicode escape from a peer is dropped and the next line still applies`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val carol = session(hub.join("carol"), "Carol")
-+        carol.start()
-+        advanceUntilIdle()
-+
-+        carol.testOnlyReceive("mallory", "{\"type\":\"hello\",\"peer\":\"mallory\",\"name\":\"\\uZZZZ\"}\n")
-+        carol.testOnlyReceive("mallory", "{\"type\":\"hello\",\"peer\":\"mallory\",\"name\":\"\\u00")
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.isEmpty())
-+
-+        carol.testOnlyReceive("alice", CollaborativeWireFormat.hello("alice", "Alice"))
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.any { it.id == "alice" })
-+    }
-+
-+    @Test
-+    fun `a non-finite pose from a peer never reaches the participant`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val carol = session(hub.join("carol"), "Carol")
-+        carol.start()
-+        carol.testOnlyReceive(
-+            "alice",
-+            CollaborativeWireFormat.pose("alice", 100L, at(1f), identity),
-+        )
-+        advanceUntilIdle()
-+
-+        carol.testOnlyReceive(
-+            "alice",
-+            "{\"type\":\"pose\",\"peer\":\"alice\",\"t\":200," +
-+                "\"translation\":[NaN,Infinity,0.0],\"quaternion\":[0.0,0.0,0.0,1.0]}\n",
-+        )
-+        advanceUntilIdle()
-+        val alice = carol.participants.first { it.id == "alice" }
-+        assertEquals(1f, alice.translation!![0], 1e-6f)
-+        assertEquals(100L, alice.lastSeenEpochMs)
-+    }
-+
-+    @Test
-+    fun `a message that throws while merging does not stop the reader loop`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        var failNextMerge = false
-+        val carol = session(hub.join("carol"), "Carol", now = {
-+            if (failNextMerge) {
-+                failNextMerge = false
-+                throw IllegalStateException("merge failed")
++            for (hidden in listOf(model, group)) {
++                hidden.isVisible = false
++                val now = SystemClock.uptimeMillis()
++                for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
++                    val event = MotionEvent.obtain(now, now, action, 120f, 345f, 0)
++                    dispatch(event)
++                    event.recycle()
++                }
++                hidden.isVisible = true
++                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
++                assertNull(taps.last().node)
++                assertSame(table, taps.last().planeHit)
++                assertSame(table.anchor, taps.last().createAnchorOrNull())
 +            }
-+            wallClockMs
-+        })
-+        carol.start()
-+        advanceUntilIdle()
-+
-+        failNextMerge = true
-+        carol.testOnlyReceive("mallory", CollaborativeWireFormat.hello("mallory", "Mallory"))
-+        advanceUntilIdle()
-+        assertFalse(failNextMerge)
-+        assertTrue(carol.isStarted)
-+
-+        carol.testOnlyReceive("alice", CollaborativeWireFormat.hello("alice", "Alice"))
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.any { it.id == "alice" })
++            assertEquals(listOf(table, table), planes.map { it.first })
++            assertEquals(listOf(120f to 345f, 120f to 345f), room.pixels)
++        } finally {
++            composition.dispose()
++            recomposer.cancel()
++        }
 +    }
 +
      @Test
-     fun `enqueue before start does not crash and onFrame is a no-op without anchor`() = runTest {
-         val hub = LoopbackCollaborativeTransport.LoopbackHub()
+     fun `missing frame lost tracking and a miss keep screen coordinates without a plane`() {
+         val paused = Room(Hit(Floor())).apply { tracking = TrackingState.PAUSED }
 ```
 
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeWireFormatTest.kt` (modified, +77/-0)
+**File**: `changelog.d/6269-replaced-camera.md` (modified, +1/-1)
 ```diff
-@@ -388,4 +388,81 @@ class CollaborativeWireFormatTest {
-             assertTrue(e.message!!.contains("translation"))
-         }
-     }
-+
-+    // ── Untrusted input: a line must be dropped, never throw ──────────────
-+
-+    @Test
-+    fun `parse returns null for a non-hex unicode escape`() {
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\uZZZZ\"}",
-+            ),
-+        )
-+        // A sign is not a hex digit either.
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\u-123\"}",
-+            ),
-+        )
-+        // An optional field that is present but unreadable is not "absent".
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"anchor\",\"peer\":\"x\",\"id\":\"ca\",\"name\":\"\\uZZZZ\"}",
-+            ),
-+        )
-+        // In the peer id too, which is read before the message type is known.
-+        assertNull(CollaborativeWireFormat.parse("{\"type\":\"bye\",\"peer\":\"\\u12G4\"}"))
-+    }
-+
-+    @Test
-+    fun `parse returns null for a unicode escape cut short by the end of the line`() {
-+        val prefix = "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\""
-+        for (tail in listOf("\\u", "\\u0", "\\u00", "\\u004", "\\u0041")) {
-+            assertNull("tail $tail", CollaborativeWireFormat.parse(prefix + tail))
-+        }
-+    }
-+
-+    @Test
-+    fun `parse still decodes a well-formed unicode escape`() {
-+        val msg = CollaborativeWireFormat.parse(
-+            "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\u0041\\u00e9\\u00E9\"}",
-+        ) as CollaborativeMessage.Hello
-+        assertEquals("A\u00e9\u00e9", msg.displayName)
-+    }
-+
-+    @Test
-+    fun `parse returns null for a non-finite pose component`() {
-+        for (bad in listOf("NaN", "Infinity", "-Infinity", "+Infinity", "1e40", "-1e40")) {
-+            assertNull(
-+                "translation $bad",
-+                CollaborativeWireFormat.parse(
-+                    "{\"type\":\"pose\",\"peer\":\"p\",\"t\":1," +
-+                        "\"translation\":[0.0,$bad,0.0],\"quaternion\":[0.0,0.0,0.0,1.0]}",
-+                ),
-+            )
-+            assertNull(
-+                "quaternion $bad",
-+                CollaborativeWireFormat.parse(
-+                    "{\"type\":\"pose\",\"peer\":\"p\",\"t\":1," +
-+                        "\"translation\":[0.0,0.0,0.0],\"quaternion\":[0.0,0.0,0.0,$bad]}",
-+                ),
-+            )
-+        }
-+    }
-+
-+    @Test
-+    fun `parse returns null for a non-finite node component`() {
-+        fun node(translation: String, quaternion: String, scale: String) =
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"node\",\"peer\":\"p\",\"node\":\"n\",\"model\":\"m\"," +
-+                    "\"translation\":[$translation],\"quaternion\":[$quaternion]," +
-+                    "\"scale\":[$scale],\"clock\":1}",
-+            )
-+        assertNotNull(node("0.0,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,1.0"))
-+        for (bad in listOf("NaN", "Infinity", "-Infinity", "1e40")) {
-+            assertNull("translation $bad", node("$bad,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,1.0"))
-+            assertNull("quaternion $bad", node("0.0,0.0,0.0", "0.0,$bad,0.0,1.0", "1.0,1.0,1.0"))
-+            assertNull("scale $bad", node("0.0,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,$bad"))
-+        }
-+    }
- }
+@@ -1,3 +1,3 @@
+ <!-- category: Changed -->
+-- **Gestures move the camera on screen after you replace `cameraNode` ([#6269](https://github.com/sceneview/sceneview/pull/6269)).** A `SceneView` showed the new camera and kept its manipulator and its fit on the first one, so a drag did nothing. The camera you pass now starts as the first one did, with its own orbit, and finds that orbit again when you come back to it. A finger that was on the screen starts anew on it, unless you pass one manipulator for both cameras: its gesture goes on. **Breaking:** a camera that must stay still, or that your code moves, needs `cameraManipulator = null`, and a manipulator that you share between cameras moves the one on screen.
++- **Gestures move the camera on screen after you replace `cameraNode` ([#6269](https://github.com/sceneview/sceneview/pull/6269)).** A `SceneView` showed the new camera and kept its manipulator and its fit on the first one, so a drag did nothing. The camera you pass now starts as the first one did, with its own orbit, and finds that orbit again when you come back to it. A drag or pinch starts again where the fingers are. If both cameras share one manipulator, the gesture continues uninterrupted. **Breaking change.** A camera that must stay still, or that your code moves, needs `cameraManipulator = null`, and a manipulator that you share between cameras moves the one on screen.
+ - **A camera under another node stands where you placed it ([#6269](https://github.com/sceneview/sceneview/pull/6269)).** The pose of a manipulator, in the world, was applied in the frame of the camera's parent: a camera of a glTF model that is moved, turned or scaled was moved twice. **Breaking:** an orbit no longer travels with the parent of its camera. The migration guide shows how to keep that.
 ```
 
-**File**: `changelog.d/5508-collaborative-wire-format-crash.md` (added, +3/-0)
+**File**: `changelog.d/6285-confirmed-taps.md` (modified, +1/-1)
+```diff
+@@ -1,2 +1,2 @@
+ <!-- category: Added -->
+-- **Tap to place, or to pick, in one parameter ([#6285](https://github.com/sceneview/sceneview/pull/6285)).** `ARSceneView(onTap = { hit -> hit.createAnchorOrNull()?.let { anchors.add(it) } })` anchors an object where the finger lands on a detected surface, and nothing when an object is in the way. `SceneView(onTap = { hit -> … })` gives the node and the world position. A drag, a long press or a double tap does not count. The complete tap-to-place screen goes from 35 lines to 18. `hit.plane?.type` tells a floor from a wall, where an object would stick out: `planeFindingMode = Config.PlaneFindingMode.HORIZONTAL` offers none. `onTapOnPlane = { hit, plane -> … }` only runs on a plane. If you passed every argument by position, name the last one `content = …`.
++- **Tap to place, or to pick, in one parameter ([#6285](https://github.com/sceneview/sceneview/pull/6285)).** `ARSceneView(onTap = { hit -> hit.createAnchorOrNull()?.let { anchors.add(it) } })` anchors an object where the finger lands on a detected surface unless a visible, touchable node is in the way. `SceneView(onTap = { hit -> … })` gives the node and the world position. Both scenes skip nodes hidden directly or by a parent. A drag, a long press or a double tap does not count. The complete tap-to-place screen goes from 35 lines to 18. `hit.plane?.type` tells a floor from a wall. Use `planeFindingMode = Config.PlaneFindingMode.HORIZONTAL` to exclude walls. `onTapOnPlane = { hit, plane -> … }` only runs on a plane. If you passed every argument by position, name the last one `content = …`.
+```
+
+**File**: `changelog.d/6294-tap-truth.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +<!-- category: Fixed -->
-+- **Collaborative AR: a malformed message no longer crashes the app ([#5508](https://github.com/sceneview/sceneview/pull/5508)).** A connected peer could end the app with one line carrying a bad `\uXXXX` escape. `CollaborativeWireFormat.parse` now returns `null` for it, and `CollaborativeSession` logs and drops any inbound message that fails to merge instead of losing the session.
-+- **Collaborative AR: non-finite transforms are refused.** A pose or node message whose translation, rotation or scale holds `NaN` or `Infinity` is dropped whole.
++- **Changing the orbit radius during a drag no longer throws the camera off course ([#6294](https://github.com/sceneview/sceneview/pull/6294)).** When `rememberCameraManipulator` rebuilds the default orbit on the same camera, a drag or pinch starts again where the fingers are. A fling stops with the old orbit.
++- **Leaving the screen cancels pending `onPartTap` callbacks ([#6294](https://github.com/sceneview/sceneview/pull/6294)).** Pausing a 3D or AR scene also cancels a tap that Android has already confirmed while SceneView is still reading the mesh.
+```
+
+**File**: `docs/docs/migration.md` (modified, +16/-0)
+```diff
+@@ -60,6 +60,15 @@ lambda inside the parentheses, name it `content =` or move it outside the parent
+ Use `SceneView(onTap = { hit -> println(hit.node?.name to hit.worldPosition) })` for a 3D pick.
+ For a custom ray, a center reticle or depth-only placement, keep your own hit test.
+ 
++`onTap` skips a node hidden with `isVisible = false` on it or any parent. Existing
++`onGestureListener` and node `onSingleTapConfirmed` callbacks still pick hidden colliders.
++To give `onTap` a target that draws nothing, use a plain node with its default visibility,
++for example `Node(apply = { collisionShape = io.github.sceneview.collision.Sphere(0.1f) })`.
++To enlarge a model's touch area, set `collisionShape` on the model itself.
++
++`onPartTap` no longer arrives once the scene is paused: a tap that waits for its confirmation, or for
++the mesh to be read, is canceled. `onGestureListener` and node callbacks still arrive.
++
+ ### Frame stats and model thumbnails
+ 
+ - Replace `rememberDebugStats()`, its `onFrame` call and the sibling `DebugOverlay(stats)` with [`DebugOverlay()`](recipes/debug-overlay.md) inside `SceneView` or `ARSceneView`. Remove the utility imports. Custom displays use `DebugOverlay { stats -> … }` and read `stats.isIdle` as a property.
+@@ -89,6 +98,13 @@ A drag as long as the shorter side of the view is about half a turn. It used to
+ A 1080 px phone does not change. In a small card the same swipe now turns further, and a manipulator
+ of your own keeps its speed.
+ 
++### A new orbit starts the gesture again
++
++When `rememberCameraManipulator` rebuilds its orbit, or when `cameraManipulator` becomes `null` or
++comes back, the drag or pinch under way ends and starts again where the fingers are. A fling, a
++`recenter()` or a double-tap zoom of the old orbit stops there. Keep a `DefaultCameraManipulator` that
++you build yourself in `remember`: a new one at each recomposition ends the drag each time.
++
+ ### `SceneStage.Studio` stays when you pass a camera or a light ([#6261](https://github.com/sceneview/sceneview/pull/6261))
+ 
+ In a call with a `stage`, your `environment`, lights, `cameraNode`, `cameraManipulator` or `isOpaque`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5541** (2026-12-09): fix(web): bound 3MF inflation and stop rendering settled node scenes (@ThomasGorisse)
-- **PR #5540** (2026-12-09): ci(docs): rebuild sceneview-web.js from source on website deploy (@ThomasGorisse)
-- **PR #5539** (2026-12-09): fix(android-demo): no ARCore calls after session close in Geospatial, Measure and Point & Ask (@ThomasGorisse)
-- **PR #5538** (2026-12-09): website(web.html): load filament.js before sceneview-web.js in CDN snippets (@ThomasGorisse)
-- **PR #5537** (2026-12-09): fix(web): destroy whole subtrees and geometry meshes, settle load promises on error, build planes in XZ (@ThomasGorisse)
-- **PR #5536** (2026-12-09): fix(web): npm entry exports the declared API; CDN example loads Filament (@ThomasGorisse)
+- **PR #6327** (closed): gemini/rev 6160 (@ThomasGorisse)
+- **PR #6326** (2026-12-29): CI: a Preview run is red when the app crashed (@ThomasGorisse)
+- **PR #6325** (closed): Review of #6322: hidden animations, part taps and per-frame allocations (@ThomasGorisse)
+- **PR #6321** (closed): codex/scans 489 (@ThomasGorisse)
+- **PR #6320** (closed): Film the Canyon Flight demo at 60 fps on GitHub Actions (@ThomasGorisse)
+- **PR #6316** (2026-12-29): release: 4.88.0, back on main (@github-actions[bot])
 
 ---
 
@@ -2376,32 +1878,40 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. splat): rememberSplatCloud returns null instead of crashing on an oversized or f
+## X. CI: a Preview run is red when the app crashed
 
 **RULE**:
-When implementing operations in `changelog.d/5519-splat-spz-memory.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/scripts/ci-preview-android.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a88a586`: splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2e17e88`: CI: a Preview run is red when the app crashed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5519-splat-spz-memory.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/scripts/ci-preview-android.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-<!-- category: Fixed -->
-- **`rememberSplatCloud` no longer crashes the app on a large or forged `.spz` file ([#5519](https://github.com/sceneview/sceneview/pull/5519)).** Decoding a splat file that did not fit the Java heap threw `OutOfMemoryError`, which the loader did not catch: the process ended where the API promises `null`. A file of a few kilobytes could trigger it by declaring hundreds of millions of points. The file is now refused before it is decoded, against a memory budget taken from the app's heap limit, and an `OutOfMemoryError` during the load is logged and reported as `null`. `SplatParser.parse` and `SplatParser.fromSpz` gain an overload with a `maxDecodedBytes` budget (1 GiB by default) for the other platforms, and the Zstandard and gzip decoders now bound their output.
+# mid-run (the preview is then incomplete), or when the app was gone at a capture:
+# every other demo is still captured first, then the run is red, because a picture
+# of the launcher in a green run was read as a demo that works.
+    gone="$gone $theme/$id"
+    echo "::error::the app was not running after $theme/$id"
+gone=""
+[ -z "$lost$gone" ] || exit 1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# mid-run (the preview is then incomplete). A demo that crashes on its own is a
+# report line and a screenshot of whatever is on screen, not a red run.
+    echo "::warning::the app was not running after $theme/$id"
+[ -z "$lost" ] || exit 1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a88a586` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2e17e88` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

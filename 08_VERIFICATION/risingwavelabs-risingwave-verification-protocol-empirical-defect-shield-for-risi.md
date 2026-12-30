@@ -4,22 +4,22 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "39691a19",
+  "source_version": "47a3d6fe",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T18:13:00.918Z",
+  "timestamp": "2026-12-30T04:06:01.772Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `39691a19`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T18:13:00.918Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `47a3d6fe`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T04:06:01.772Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `risingwavelabs/risingwave` (Commit: `39691a19`)
+- **Target Repository**: `risingwavelabs/risingwave` (Commit: `47a3d6fe`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T18:12:58.546Z  
+> **Harvest Timestamp**: 2026-12-30T04:05:58.954Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9480 stars
+- **Stars / Engagement**: 9484 stars
 
 ---
 
@@ -1087,1013 +1087,228 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9aa44ae` (2026-12-28)
-**Commit Message**: fix(dynamodb): bound sink requests with configurable AWS SDK timeouts (#28577)
+### Incident Patch 1: `90e72e16` (2026-12-29)
+**Commit Message**: fix(optimizer): don't read an index at a time before it was built (#28535)
 
-**File**: `e2e_test/sink/dynamodb_sink.slt` (modified, +29/-0)
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/time_travel/index.slt` (modified, +12/-0)
 ```diff
-@@ -32,6 +32,35 @@ WITH
-   secret_key = 'sk'
- );
+@@ -36,5 +36,17 @@ SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
+ statement ok
+ DROP INDEX idx_t_k;
  
-+# Existing sinks can raise all four deadlines without being recreated.
 +statement ok
-+ALTER SINK dynamodb_pk_sink CONNECTOR WITH (
-+  dynamodb.sdk.connect_timeout_ms = '11000',
-+  dynamodb.sdk.read_timeout_ms = '15000',
-+  dynamodb.sdk.operation_attempt_timeout_ms = '20000',
-+  dynamodb.sdk.operation_timeout_ms = '30000'
-+);
++CREATE INDEX idx_t_k on t (k);
 +
-+# Reject the entire update if one of the new values is invalid.
-+statement error invalid digit found in string
-+ALTER SINK dynamodb_pk_sink CONNECTOR WITH (
-+  dynamodb.sdk.read_timeout_ms = '25000',
-+  dynamodb.sdk.operation_timeout_ms = 'invalid'
-+);
-+
-+query TTTT
-+SELECT connector_props -> 'dynamodb.sdk.connect_timeout_ms' ->> 'value',
-+       connector_props -> 'dynamodb.sdk.read_timeout_ms' ->> 'value',
-+       connector_props -> 'dynamodb.sdk.operation_attempt_timeout_ms' ->> 'value',
-+       connector_props -> 'dynamodb.sdk.operation_timeout_ms' ->> 'value'
-+FROM rw_catalog.rw_sinks
-+WHERE name = 'dynamodb_pk_sink';
++# The new index did not exist 5 seconds ago.
++query I
++SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
 +----
-+11000 15000 20000 30000
++1
 +
-+statement error Field 'table' is not allowed to be altered on the fly for sink: dynamodb
-+ALTER SINK dynamodb_pk_sink CONNECTOR WITH (table = 'OtherMovies');
++statement ok
++DROP INDEX idx_t_k;
 +
- statement error DynamoDB table Movies primary key .* must match RisingWave primary key
- CREATE SINK dyn_sink_missing_range_key
- FROM dynamodb_pk_t
+ statement ok
+ DROP TABLE t;
 ```
 
-**File**: `src/connector/src/allow_alter_on_fly_fields.rs` (modified, +10/-0)
+**File**: `e2e_test/time_travel/syntax.slt` (modified, +8/-0)
 ```diff
-@@ -207,6 +207,16 @@ pub static SINK_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<Stri
-             "doris.stream_load.http.timeout.ms".to_owned(),
-         ].into_iter().collect(),
-     ).unwrap();
-+    // DynamoDbConfig
-+    map.try_insert(
-+        std::any::type_name::<DynamoDbConfig>().to_owned(),
-+        [
-+            "dynamodb.sdk.connect_timeout_ms".to_owned(),
-+            "dynamodb.sdk.read_timeout_ms".to_owned(),
-+            "dynamodb.sdk.operation_timeout_ms".to_owned(),
-+            "dynamodb.sdk.operation_attempt_timeout_ms".to_owned(),
-+        ].into_iter().collect(),
-+    ).unwrap();
-     // ElasticSearchConfig
-     map.try_insert(
-         std::any::type_name::<ElasticSearchConfig>().to_owned(),
+@@ -23,6 +23,14 @@ query error Time-travel version expired: table [0-9]+, epoch 0
+ SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - '100' YEAR;
+ 
+ 
++# Milliseconds instead of seconds, and the largest number.
++query error timestamp out of range
++SELECT * FROM t FOR SYSTEM_TIME AS OF 1766400000000;
++
++query error timestamp out of range
++SELECT * FROM t FOR SYSTEM_TIME AS OF 9223372036854775807;
++
++
+ query I
+ SELECT *  FROM t FOR SYSTEM_TIME AS OF '2130-02-10T12:13:14-08:30';
+ ----
 ```
 
-**File**: `src/connector/src/sink/dynamodb.rs` (modified, +122/-6)
+**File**: `e2e_test/vector_search/time_travel.slt.part` (modified, +7/-6)
 ```diff
-@@ -13,11 +13,13 @@
- // limitations under the License.
+@@ -19,6 +19,9 @@ select * from items order by id;
+ 2 extra2 second [4,5,6]
+ 3 extra3 third [7,8,9]
  
- use std::collections::{BTreeMap, BTreeSet, HashMap};
-+use std::time::Duration;
- 
- use anyhow::{Context, anyhow};
- use aws_sdk_dynamodb as dynamodb;
- use aws_sdk_dynamodb::client::Client;
- use aws_smithy_types::Blob;
-+use aws_smithy_types::timeout::TimeoutConfig;
- use dynamodb::types::{AttributeValue, KeySchemaElement, TableStatus, WriteRequest};
- use futures::TryFutureExt;
- use risingwave_common::array::{Op, RowRef, StreamChunk};
-@@ -55,6 +57,42 @@ pub struct DynamoDbConfig {
-     #[serde(flatten)]
-     pub aws_auth_props: AwsAuthProps,
- 
-+    /// Time to establish a connection, in milliseconds.
-+    #[serde(
-+        rename = "dynamodb.sdk.connect_timeout_ms",
-+        default = "default_sdk_timeout_ms"
-+    )]
-+    #[serde_as(as = "DisplayFromStr")]
-+    #[with_option(allow_alter_on_fly)]
-+    pub sdk_connect_timeout_ms: u64,
++# The index is only used for times after it was built.
++sleep 5s
 +
-+    /// Time to receive the first response byte, in milliseconds.
-+    #[serde(
-+        rename = "dynamodb.sdk.read_timeout_ms",
-+        default = "default_sdk_timeout_ms"
-+    )]
-+    #[serde_as(as = "DisplayFromStr")]
-+    #[with_option(allow_alter_on_fly)]
-+    pub sdk_read_timeout_ms: u64,
-+
-+    /// Total time for one API call including SDK retries, in milliseconds.
-+    #[serde(
-+        rename = "dynamodb.sdk.operation_timeout_ms",
-+        default = "default_sdk_timeout_ms"
-+    )]
-+    #[serde_as(as = "DisplayFromStr")]
-+    #[with_option(allow_alter_on_fly)]
-+    pub sdk_operation_timeout_ms: u64,
-+
-+    /// Time for a single attempt within an API call, in milliseconds.
-+    #[serde(
-+        rename = "dynamodb.sdk.operation_attempt_timeout_ms",
-+        default = "default_sdk_timeout_ms"
-+    )]
-+    #[serde_as(as = "DisplayFromStr")]
-+    #[with_option(allow_alter_on_fly)]
-+    pub sdk_operation_attempt_timeout_ms: u64,
-+
-     #[serde(
-         rename = "dynamodb.max_batch_item_nums",
-         default = "default_max_batch_item_nums"
-@@ -95,6 +133,10 @@ impl EnforceSecret for DynamoDbConfig {
-     }
- }
+ statement ok
+ create view cover_index_query_view as select id, text, power(distance, 2)::int as distance from (select id, text, '[3,2,1]'::vector(3) <-> embedding as distance from items FOR SYSTEM_TIME AS OF now() - '3' second order by distance limit 2);
  
-+fn default_sdk_timeout_ms() -> u64 {
-+    10000
-+}
-+
- fn default_max_batch_item_nums() -> usize {
-     25
- }
-@@ -117,13 +159,20 @@ fn default_max_batch_rows() -> usize {
- 
- impl DynamoDbConfig {
-     pub async fn build_client(&self) -> ConnectorResult<Client> {
--        let config = &self.aws_auth_props;
--        let aws_config = config.build_config().await?;
--
--        Ok(Client::new(&aws_config))
-+        let aws_config = self.aws_auth_props.build_config().await?;
-+        let timeouts = TimeoutConfig::builder()
-+            .connect_timeout(Duration::from_millis(self.sdk_connect_timeout_ms))
-+            .read_timeout(Duration::from_millis(self.sdk_read_timeout_ms))
-+            .operation_timeout(Duration::from_millis(self.sdk_operation_timeout_ms))
-+            .operation_attempt_timeout(Duration::from_millis(self.sdk_operation_attempt_timeout_ms))
-+            .build();
-+        let config = dynamodb::config::Builder::from(&aws_config)
-+            .timeout_config(timeouts)
-+            .build();
-+        Ok(Client::from_conf(config))
-     }
- 
--    fn from_btreemap(values: BTreeMap<String, String>) -> Result<Self> {
-+    fn from_btreemap(values: &BTreeMap<String, String>) -> Result<Self> {
-         serde_json::from_value::<DynamoDbConfig>(serde_json::to_value(values).unwrap())
-             .map_err(|e| SinkError::Config(anyhow!(e)))
-     }
-@@ -154,6 +203,10 @@ impl Sink for DynamoDbSink {
- 
-     crate::impl_validate_sink_unknown_fields!();
- 
-+    fn validate_alter_config(config: &BTreeMap<String, String>) -> Result<()> {
-+        DynamoDbConfig::from_btreemap(config).map(|_| ())
-+    }
-+
-     async fn validate(&self) -> Result<()> {
-         risingwave_common::license::Feature::DynamoDbSink
-             .check_available()
-@@ -203,7 +256,7 @@ impl TryFrom<SinkParam> for DynamoDbSink {
-     fn try_from(param: SinkParam) -> std::result::Result<Self, Self::Error> {
-         let schema = param.schema();
-         let pk_indices = param.downstream_pk_or_empty();
--        let config = DynamoDbConfig::from_btreemap(param.properties)?;
-+        let config = DynamoDbConfig::from_btreemap(&param.properties)?;
- 
-         Ok(Self {
-             config,
-@@ -638,6 +691,69 @@ mod tests {
- 
-     use super::*;
- 
-+    fn dynamodb_options() -> BTreeMap<String, String> {
-+        BTreeMap::from([
-+            ("table".into(), "test_table".into()),
-+            ("aws.region".into(), "us-east-1".into()),
-+            ("aws.credentials.access_key_id".into(), "test".into()),
-+            ("aws.credentials.secret_access_key".into(), "test".into()),
-+        ])
-+    }
-+
-+    #[tokio::test]
-+    async fn dynamodb_client_has_default_timeouts() {
-+        let config = DynamoDbConfig::from_btreemap(&dynamodb_options()).unwrap();
-+        let client = config.build_client().await.unwrap();
-+        let timeouts = client.config().timeout_config().unwrap();
-+        let default = Some(Duration::from_secs(10));
-+        assert_eq!(timeouts.
-```
-
-**File**: `src/connector/with_options_sink.yaml` (modified, +24/-0)
-```diff
-@@ -314,6 +314,30 @@ DynamoDbConfig:
-   - name: aws.msk.signer_timeout_sec
-     field_type: u64
-     required: false
-+  - name: dynamodb.sdk.connect_timeout_ms
-+    field_type: u64
-+    comments: Time to establish a connection, in milliseconds.
-+    required: false
-+    default: '10000'
-+    allow_alter_on_fly: true
-+  - name: dynamodb.sdk.read_timeout_ms
-+    field_type: u64
-+    comments: Time to receive the first response byte, in milliseconds.
-+    required: false
-+    default: '10000'
-+    allow_alter_on_fly: true
-+  - name: dynamodb.sdk.operation_timeout_ms
-+    field_type: u64
-+    comments: Total time for one API call including SDK retries, in milliseconds.
-+    required: false
-+    default: '10000'
-+    allow_alter_on_fly: true
-+  - name: dynamodb.sdk.operation_attempt_timeout_ms
-+    field_type: u64
-+    comments: Time for a single attempt within an API call, in milliseconds.
-+    required: false
-+    default: '10000'
-+    allow_alter_on_fly: true
-   - name: dynamodb.max_batch_item_nums
-     field_type: usize
-     required: false
-```
-
----
-
-### Incident Patch 2: `d9e5b61d` (2026-12-28)
-**Commit Message**: fix(frontend): handle subqueries in DISTINCT ON without hashing them (#28591)
-
-**File**: `e2e_test/batch/basic/distinct.slt.part` (modified, +18/-0)
-```diff
-@@ -67,3 +67,21 @@ select count(*) from (select distinct on(a + b) a, b, c from t_issue_19175);
+@@ -28,7 +31,7 @@ explain(verbose) select * from cover_index_query_view;
+ ----
+ <slt:ignore>BatchProject { exprs: [Field(Unnest($1), 1:Int32) as $expr1, Field(Unnest($1), 0:Int32) as $expr2, Pow(Field(Unnest($1), 2:Int32), 2:Float64)::Int32 as $expr3] }
+   └─BatchProjectSet { select_list: [Unnest($1)] }
+-    └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: ProcessTimeWithInterval(("3", Second)) }
++    └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: TimestampNum(<slt:ignore>) }
+       └─BatchValues { rows: [['[3,2,1]':Vector(3)]] }
  
  statement ok
- drop table t_issue_19175;
-+
-+query R rowsort
-+select distinct on (x) x
-+from (values (9007199254740992::bigint), (9007199254740993::bigint)) as t(x)
-+union all select 0::double precision;
-+----
-+0
-+9007199254740992
-+9007199254740992
-+
-+query T rowsort
-+select distinct on (r) row(x) as r
-+from (values (9007199254740992::bigint), (9007199254740993::bigint)) as t(x)
-+union all select row(0::double precision);
-+----
-+(0)
-+(9007199254740992)
-+(9007199254740992)
+@@ -39,10 +42,10 @@ query T
+ explain(verbose) select * from non_cover_index_query_view;
+ ----
+ <slt:ignore>BatchProject { exprs: [$expr2, $expr1, items.extra, Pow($expr3, 2:Float64)::Int32 as $expr4] }
+-<slt:ignore>└─BatchLookupJoin { type: Inner, predicate: $expr2 IS NOT DISTINCT FROM items.id, output: [$expr2, items.extra, $expr1, $expr3], lookup table: items, as_of: ProcessTimeWithInterval(("3", Second)) }
++<slt:ignore>└─BatchLookupJoin { type: Inner, predicate: $expr2 IS NOT DISTINCT FROM items.id, output: [$expr2, items.extra, $expr1, $expr3], lookup table: items, as_of: TimestampNum(<slt:ignore>) }
+ <slt:ignore>  └─BatchProject { exprs: [Field(Unnest($1), 0:Int32) as $expr1, Field(Unnest($1), 1:Int32) as $expr2, Field(Unnest($1), 2:Int32) as $expr3] }
+ <slt:ignore>    └─BatchProjectSet { select_list: [Unnest($1)] }
+-<slt:ignore>      └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: ProcessTimeWithInterval(("3", Second)) }
++<slt:ignore>      └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: TimestampNum(<slt:ignore>) }
+ <slt:ignore>        └─BatchValues { rows: [[OpenaiEmbedding('{"api_base": "http://127.0.0.1:8088/v1", "model": "model"}':Jsonb, 'query':Varchar)::Vector(3)]] }
+ 
+ statement ok
+@@ -54,11 +57,9 @@ explain(verbose) select * from vector_index_lookup_query_view;
+ ----
+ BatchExchange { order: [], dist: Single }
+ └─BatchProject { exprs: [vector_info] }
+-  └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: '[3,2,1]':Vector(3), lookup_output: [("items.id", Int32), ("text", Varchar)], include_distance: false, as_of: ProcessTimeWithInterval(("3", Second)) }
++  └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: '[3,2,1]':Vector(3), lookup_output: [("items.id", Int32), ("text", Varchar)], include_distance: false, as_of: TimestampNum(<slt:ignore>) }
+     └─BatchValues { rows: [['[3,2,1]':Vector(3)]] }
+ 
+-sleep 5s
+-
+ statement ok
+ insert into items values (1, 'extra1', 'first', get_embedding('first'));
+ 
 ```
 
-**File**: `src/frontend/planner_test/tests/testdata/input/distinct_on.yaml` (modified, +192/-0)
+**File**: `proto/catalog.proto` (modified, +4/-0)
 ```diff
-@@ -128,3 +128,195 @@
-     select distinct on(x) count(*) from t;
+@@ -592,6 +592,10 @@ message Table {
+   // When set, this takes precedence over clean_watermark_index_in_pk.
+   repeated uint32 clean_watermark_indices = 49;
+ 
++  // The epoch that completed the streaming job of this table. The table is incomplete at earlier
++  // epochs. Not set if the job is not finished.
++  optional uint64 finish_epoch = 50;
++
+   // Per-table catalog version, used by schema change. `None` for internal
+   // tables and tests. Not to be confused with the global catalog version for
+   // notification service.
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/input/index_selection.yaml` (modified, +9/-0)
+```diff
+@@ -740,3 +740,12 @@
+     select * from m;
    expected_outputs:
-     - planner_error
-+- sql: |
-+    select distinct on ((exists (select 1))) (exists (select 1)) as res;
-+  expected_outputs:
-+    - batch_plan
-+- sql: |
-+    create table t0 (f1 boolean);
-+    select distinct on ((q0.f1 <= (false or exists (select 1 from t0 as q1 where q1.f1 = q0.f1))))
-+           (q0.f1 <= (false or exists (select 1 from t0 as q1 where q1.f1 = q0.f1))) as f1
-+    from t0 as q0;
-+  expected_outputs:
-+    - batch_plan
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by (exists (select 1));
-+  expected_outputs:
-+    - batch_plan
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by (exists (select 2));
-+  expected_outputs:
-+    - planner_error
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by 1;
-+  expected_outputs:
-+    - batch_plan
-+- name: distinct on uses a subquery outside the select list
+   - batch_plan
++- name: time travel reads an index only if it was created before the queried time
 +  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1)) x from t;
++    create table t (a int primary key, b int);
++    create index i_b on t(b);
++    explain select a from t for system_time as of '2000-02-20 12:13:14' where b = 1
++    union all
++    select a from t for system_time as of now() where b = 1;
 +  expected_outputs:
-+    - batch_plan
-+- name: distinct on and order by share an extra subquery column
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1)) x from t
-+    order by exists (select 1), y desc limit 1;
-+  expected_outputs:
-+    - batch_plan
-+- name: preserve the extra order column when trimming a distinct-only subquery
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (x, exists (select 1)) y from t
-+    order by x limit 1;
-+  expected_outputs:
-+    - logical_plan
-+    - batch_plan
-+- name: repeated non-projected keys require only one order by match
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (x, x) y from t order by x, y desc;
-+  expected_outputs:
-+    - batch_plan
-+- name: repeated subquery keys share one order by column
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1), exists (select 1)) y
-+    from t order by exists (select 1), y desc;
-+  expected_outputs:
-+    - batch_plan
-+- name: preserve subquery identity after wildcard expansion
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1)) *, exists (select 1) as res
-+    from t order by 3, y desc;
-+  expected_outputs:
-+    - batch_plan
-+# Preserve the previous RisingWave restriction on table functions in DISTINCT ON queries.
-+- name: reject a table function before project set shifts the distinct key
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (x) x, generate_series(1, 2, 1) from t;
-+  expected_outputs:
-+    - planner_error
-+- name: preserve both aliased keys when ordering by the second alias first
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (a, b) x as a, x as b from t order by b, a;
-+  expected_outputs:
-+    - batch_plan
-+- name: an intervening sort column cannot precede the second aliased key
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (a, b) x as a, x as b from t order by a, y, b;
-+  expected_outputs:
-+    - planner_error
-+- name: matching an input column must not overwrite both alias indices
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (a, b) x as a, x as b from t order by x, y;
-+  expected_outputs:
-+    - planner_error
-+- name: a subquery after wildcard except uses the remaining column count
-+  sql: |
-+    create table t (v1 int, v2 int, v3 int);
-+    select distinct on (exists (select 1)) * except (v2), exists (select 1) as flag
-+    from t order by 3, v1 desc;
-+  expected_outputs:
-+    - batch_plan
-+- name: match the first resolved column after qualified wildcard except
-+  sql: |
-+    create table t (v1 int, v2 int, v3 int);
-+    select distinct on (t.v3) t.* except (t.v2), t.v3 as z
-+    from t order by 2, v1 desc;
-+  expected_outputs:
-+    - batch_plan
-+- name: a duplicate column alias keeps its own ordinal after wildcard except
-+  sql: |
-+    create table t (v1 int, v2 int, v3 int);
-+    select distinct on (z) t.* except (t.v2), t.v3 as z
-+    from t order by 3, v1 desc;
-+  expected_outputs:
-+    - batch_plan
-+- name: an explicit alias cannot redirect ordering on the first matching column
-+  sql: |
-+    create table t (v1 int, v2 int, v3 int);
-+    select distinct on (z) t.* except (t.v2), t.v3 as z
-+    from t order by t.v3, v1 desc;
-+  expected_outputs:
-+    - planner_error
-+- name: an ordinal can select the second of two identical subquery projections
-+  sql: |
-+    select distinct on (b) exists (select 1) as a, exists (select 1) as b
-+    order by 2;
-+  expected_outputs:
-+    - batch_plan
-+- name: a subquery sort expression matches the first projection even when the key names the second
-+  sql: |
-+    select distinct on (b) exists (select 1) as a, exists (select 1) as b
-+    order by exists (select 1);
-+  expected_outputs:
-+    - planner_error
-+- name: distinct on and order by
++  - explain_output
 ```
 
-**File**: `src/frontend/planner_test/tests/testdata/output/distinct_on.yaml` (modified, +403/-0)
+**File**: `src/frontend/planner_test/tests/testdata/output/index_selection.yaml` (modified, +15/-0)
 ```diff
-@@ -242,3 +242,406 @@
-     create table t (x int);
-     select distinct on(x) count(*) from t;
-   planner_error: 'Invalid input syntax: column must appear in the GROUP BY clause or be used in an aggregate function'
-+- sql: |
-+    select distinct on ((exists (select 1))) (exists (select 1)) as res;
-+  batch_plan: |-
-+    BatchExchange { order: [], dist: Single }
-+    └─BatchGroupTopN { order: [], limit: 1, offset: 0, group_key: [$expr1] }
-+      └─BatchExchange { order: [], dist: HashShard($expr1) }
-+        └─BatchNestedLoopJoin { type: LeftOuter, predicate: true, output: all }
-+          ├─BatchValues { rows: [[]] }
-+          └─BatchProject { exprs: [(count >= 1:Int32) as $expr1] }
-+            └─BatchSimpleAgg { aggs: [count] }
-+              └─BatchValues { rows: [[]] }
-+- sql: |
-+    create table t0 (f1 boolean);
-+    select distinct on ((q0.f1 <= (false or exists (select 1 from t0 as q1 where q1.f1 = q0.f1))))
-+           (q0.f1 <= (false or exists (select 1 from t0 as q1 where q1.f1 = q0.f1))) as f1
-+    from t0 as q0;
-+  batch_plan: |-
-+    BatchExchange { order: [], dist: Single }
-+    └─BatchGroupTopN { order: [], limit: 1, offset: 0, group_key: [$expr2] }
-+      └─BatchExchange { order: [], dist: HashShard($expr2) }
-+        └─BatchProject { exprs: [(t0.f1 <= (false:Boolean OR $expr1)) as $expr2] }
-+          └─BatchHashJoin { type: LeftOuter, predicate: t0.f1 IS NOT DISTINCT FROM t0.f1, output: [t0.f1, $expr1] }
-+            ├─BatchExchange { order: [], dist: HashShard(t0.f1) }
-+            │ └─BatchScan { table: t0, columns: [t0.f1], distribution: SomeShard }
-+            └─BatchProject { exprs: [t0.f1, (count(1:Int32) >= 1:Int32) as $expr1] }
-+              └─BatchHashAgg { group_key: [t0.f1], aggs: [count(1:Int32)] }
-+                └─BatchHashJoin { type: LeftOuter, predicate: t0.f1 IS NOT DISTINCT FROM t0.f1, output: [t0.f1, 1:Int32] }
-+                  ├─BatchHashAgg { group_key: [t0.f1], aggs: [] }
-+                  │ └─BatchExchange { order: [], dist: HashShard(t0.f1) }
-+                  │   └─BatchScan { table: t0, columns: [t0.f1], distribution: SomeShard }
-+                  └─BatchExchange { order: [], dist: HashShard(t0.f1) }
-+                    └─BatchProject { exprs: [t0.f1, 1:Int32] }
-+                      └─BatchFilter { predicate: IsNotNull(t0.f1) }
-+                        └─BatchScan { table: t0, columns: [t0.f1], distribution: SomeShard }
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by (exists (select 1));
-+  batch_plan: |-
-+    BatchExchange { order: [$expr1 ASC], dist: Single }
-+    └─BatchSort { order: [$expr1 ASC] }
-+      └─BatchGroupTopN { order: [$expr1 ASC], limit: 1, offset: 0, group_key: [$expr1] }
-+        └─BatchExchange { order: [], dist: HashShard($expr1) }
-+          └─BatchNestedLoopJoin { type: LeftOuter, predicate: true, output: all }
-+            ├─BatchValues { rows: [[]] }
-+            └─BatchProject { exprs: [(count >= 1:Int32) as $expr1] }
-+              └─BatchSimpleAgg { aggs: [count] }
-+                └─BatchValues { rows: [[]] }
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by (exists (select 2));
-+  planner_error: 'Invalid input syntax: the SELECT DISTINCT ON expressions must match the leftmost ORDER BY expressions'
-+- sql: |
-+    select distinct on (exists (select 1)) exists (select 1) as res order by 1;
-+  batch_plan: |-
-+    BatchExchange { order: [$expr1 ASC], dist: Single }
-+    └─BatchSort { order: [$expr1 ASC] }
-+      └─BatchGroupTopN { order: [$expr1 ASC], limit: 1, offset: 0, group_key: [$expr1] }
-+        └─BatchExchange { order: [], dist: HashShard($expr1) }
-+          └─BatchNestedLoopJoin { type: LeftOuter, predicate: true, output: all }
-+            ├─BatchValues { rows: [[]] }
-+            └─BatchProject { exprs: [(count >= 1:Int32) as $expr1] }
-+              └─BatchSimpleAgg { aggs: [count] }
-+                └─BatchValues { rows: [[]] }
-+- name: distinct on uses a subquery outside the select list
+@@ -1205,3 +1205,18 @@
+   batch_plan: |-
+     BatchExchange { order: [], dist: Single }
+     └─BatchScan { table: m, columns: [m.cnt], distribution: Single }
++- name: time travel reads an index only if it was created before the queried time
 +  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1)) x from t;
-+  batch_plan: |-
-+    BatchExchange { order: [], dist: Single }
-+    └─BatchProject { exprs: [t.x] }
-+      └─BatchGroupTopN { order: [], limit: 1, offset: 0, group_key: [$expr1] }
-+        └─BatchExchange { order: [], dist: HashShard($expr1) }
-+          └─BatchNestedLoopJoin { type: LeftOuter, predicate: true, output: all }
-+            ├─BatchExchange { order: [], dist: Single }
-+            │ └─BatchScan { table: t, columns: [t.x], distribution: SomeShard }
-+            └─BatchProject { exprs: [(count >= 1:Int32) as $expr1] }
-+              └─BatchSimpleAgg { aggs: [count] }
-+                └─BatchValues { rows: [[]] }
-+- name: distinct on and order by share an extra subquery column
-+  sql: |
-+    create table t (x int, y int);
-+    select distinct on (exists (select 1)) x from t
-+    order by exists (select 1), y desc limit 1;
-+  batch_plan: |-
-+ 
++    create table t (a int primary key, b int);
++    create index i_b on t(b);
++    explain select a from t for system_time as of '2000-02-20 12:13:14' where b = 1
++    union all
++    select a from t for system_time as of now() where b = 1;
++  explain_output: |
++    BatchUnion { all: true }
++    ├─BatchExchange { order: [], dist: Single }
++    │ └─BatchProject { exprs: [t.a] }
++    │   └─BatchFilter { predicate: (t.b = 1:Int32) }
++    │     └─BatchScan { table: t, columns: [a, b] }
++    └─BatchExchange { order: [], dist: Single }
++      └─BatchScan { table: i_b, columns: [a], scan_ranges: [b = Int32(1)] }
 ```
 
-**File**: `src/frontend/src/binder/query.rs` (modified, +64/-18)
+**File**: `src/frontend/src/catalog/index_catalog.rs` (modified, +7/-0)
 ```diff
-@@ -28,7 +28,7 @@ use super::BoundValues;
- use super::bind_context::BindingCteState;
- use super::statement::RewriteExprsRecursive;
- use crate::binder::bind_context::BindingCte;
--use crate::binder::{Binder, BoundSetExpr};
-+use crate::binder::{Binder, BoundDistinct, BoundSetExpr};
- use crate::error::{ErrorCode, Result, RwError};
- use crate::expr::{CorrelatedId, ExprImpl, ExprRewriter, ScopeId};
- 
-@@ -238,10 +238,16 @@ impl Binder {
-         if let Some(with) = with {
-             self.bind_with(with)?;
-         }
--        let body = self.bind_set_expr(body)?;
--        let name_to_index =
--            Self::build_name_to_index(body.schema().fields().iter().map(|f| f.name.clone()));
-+        let mut body = self.bind_set_expr(body)?;
-+        let name_to_index = Self::build_name_to_index(
-+            body.schema()
-+                .fields()
-+                .iter()
-+                .map(|f| f.name.clone())
-+                .enumerate(),
-+        );
-         let mut extra_order_exprs = vec![];
-+        let mut distinct_on_order_columns = HashMap::new();
-         let visible_output_num = body.schema().len();
-         let order = order_by
-             .iter()
-@@ -251,10 +257,18 @@ impl Binder {
-                     &body,
-                     &name_to_index,
-                     &mut extra_order_exprs,
-+                    &mut distinct_on_order_columns,
-                     visible_output_num,
-                 )
-             })
-             .collect::<Result<_>>()?;
-+        if let BoundSetExpr::Select(select) = &mut body
-+            && let BoundDistinct::DistinctOn(entries) = &mut select.distinct
-+        {
-+            for (entry_index, column_index) in distinct_on_order_columns {
-+                entries[entry_index].column_index = Some(column_index);
-+            }
-+        }
-         Ok(BoundQuery {
-             body,
-             order,
-@@ -265,9 +279,11 @@ impl Binder {
-         })
+@@ -379,6 +379,13 @@ impl IndexCatalog {
+     pub fn is_created(&self) -> bool {
+         self.index_table().is_created()
      }
- 
--    pub fn build_name_to_index(names: impl Iterator<Item = String>) -> HashMap<String, usize> {
-+    pub fn build_name_to_index(
-+        names: impl Iterator<Item = (usize, String)>,
-+    ) -> HashMap<String, usize> {
-         let mut m = HashMap::new();
--        names.enumerate().for_each(|(index, name)| {
-+        names.for_each(|(index, name)| {
-             m.entry(name)
-                 // Ambiguous (duplicate) output names are marked with usize::MAX.
-                 // This is not necessarily an error as long as not actually referenced.
-@@ -299,6 +315,7 @@ impl Binder {
-         body: &BoundSetExpr,
-         name_to_index: &HashMap<String, usize>,
-         extra_order_exprs: &mut Vec<ExprImpl>,
-+        distinct_on_order_columns: &mut HashMap<usize, usize>,
-         visible_output_num: usize,
-     ) -> Result<ColumnOrder> {
-         let order_type = OrderType::from_bools(*asc, *nulls_first);
-@@ -338,19 +355,48 @@ impl Binder {
-             },
-             expr => {
-                 let bound_expr = self.bind_expr(expr)?;
--
--                // Subqueries are unnested later, and comparing expressions that still contain
--                // subqueries is intentionally unsupported.
--                if bound_expr.is_pure()
--                    && !bound_expr.has_subquery()
--                    && let Some(select_items) = select_items_for_match
--                    && let Some(existing_idx) = select_items.iter().position(|e| e == &bound_expr)
--                {
--                    existing_idx
--                } else {
--                    extra_order_exprs.push(bound_expr);
--                    visible_output_num + extra_order_exprs.len() - 1
-+                let distinct_entries = match body {
-+                    BoundSetExpr::Select(select) => match &select.distinct {
-+                        BoundDistinct::DistinctOn(entries) => entries.as_slice(),
-+                        _ => &[],
-+                    },
-+                    _ => &[],
-+                };
-+                let distinct_matches: Vec<usize> = distinct_entries
-+                    .iter()
-+                    .enumerate()
-+                    .filter(|(_, entry)| entry.matches(&bound_expr, Some(expr)))
-+                    .map(|(index, _)| index)
-+                    .collect();
 +
-+                // Arbitrary sort expressions use the first equivalent visible column.
-+                // Explicit alias and ordinal references were resolved above.
-+                let visible = select_items_for_match.and_then(|items| {
-+                    if bound_expr.has_subquery() || !bound_expr.is_pure() {
-+                        return None;
-+                    }
-+                    items.iter().position(|item| {
-+                        !item.has_subquery() && item.is_pure() && item == &bound_expr
-+                    })
-+                });
-+                let column_index = visible
-+                    .or_else(|| {
-+                        distinct_matches.iter().find_map(|index| {
-+                            distinct_entries[*index]
-+                
-```
-
-**File**: `src/frontend/src/binder/select.rs` (modified, +123/-31)
-```diff
-@@ -33,6 +33,8 @@ use crate::expr::{CorrelatedId, Expr as _, ExprImpl, ExprType, FunctionCall, Inp
- use crate::optimizer::plan_node::generic::CHANGELOG_OP;
- use crate::utils::group_by::GroupBy;
- 
-+type BoundSelectList<'a> = (Vec<ExprImpl>, Vec<Option<String>>, Vec<Option<&'a Expr>>);
-+
- #[derive(Debug, Clone)]
- pub struct BoundSelect {
-     pub distinct: BoundDistinct,
-@@ -114,19 +116,29 @@ impl BoundSelect {
-     }
- 
-     pub fn exprs(&self) -> impl Iterator<Item = &ExprImpl> {
-+        let distinct_on = match &self.distinct {
-+            BoundDistinct::DistinctOn(entries) => entries.as_slice(),
-+            _ => &[],
-+        };
-         self.select_items
-             .iter()
-             .chain(self.group_by.iter())
-             .chain(self.where_clause.iter())
-             .chain(self.having.iter())
-+            .chain(distinct_on.iter().map(|entry| &entry.expr))
-     }
- 
-     pub fn exprs_mut(&mut self) -> impl Iterator<Item = &mut ExprImpl> {
-+        let distinct_on = match &mut self.distinct {
-+            BoundDistinct::DistinctOn(entries) => entries.as_mut_slice(),
-+            _ => &mut [],
-+        };
-         self.select_items
-             .iter_mut()
-             .chain(self.group_by.iter_mut())
-             .chain(self.where_clause.iter_mut())
-             .chain(self.having.iter_mut())
-+            .chain(distinct_on.iter_mut().map(|entry| &mut entry.expr))
-     }
- 
-     pub fn is_correlated_by_scope(&self, scope: ScopeId) -> bool {
-@@ -169,21 +181,55 @@ impl BoundSelect {
-     }
- }
- 
-+#[derive(Debug, Clone)]
-+pub struct BoundDistinctOnExpr {
-+    pub expr: ExprImpl,
-+    /// Explicit aliases and ordinals keep their own output position.
-+    pub column_index: Option<usize>,
-+    /// An ORDER BY expression resolves to the first equivalent projection, which can
-+    /// differ from the column named by DISTINCT ON.
-+    pub(super) first_match: Option<usize>,
-+    pub source_expr: Option<Expr>,
-+}
-+
-+impl BoundDistinctOnExpr {
-+    /// Compare resolved expressions when possible, including columns introduced by a
-+    /// wildcard. A matching DISTINCT ON key must share its value with the projection
-+    /// or sort key even for volatile expressions. Subqueries cannot be compared before
-+    /// unnesting, so retain their syntax.
-+    pub(crate) fn matches(&self, expr: &ExprImpl, source: Option<&Expr>) -> bool {
-+        fn unwrap_nested(expr: &Expr) -> &Expr {
-+            match expr {
-+                Expr::Nested(inner) => unwrap_nested(inner),
-+                _ => expr,
-+            }
-+        }
-+
-+        match (self.expr.has_subquery(), expr.has_subquery()) {
-+            (false, false) => return &self.expr == expr,
-+            (true, true) => {}
-+            _ => return false,
-+        }
-+        match (&self.source_expr, source) {
-+            (Some(a), Some(b)) => unwrap_nested(a) == unwrap_nested(b),
-+            _ => false,
-+        }
++    /// Whether the index is complete at `epoch`, so that a time travel query can read it there.
++    pub fn is_complete_at(&self, epoch: Epoch) -> bool {
++        self.index_table()
++            .finish_epoch
++            .is_some_and(|finish_epoch| finish_epoch <= epoch)
 +    }
-+}
-+
- #[derive(Debug, Clone)]
- pub enum BoundDistinct {
-     All,
-     Distinct,
--    DistinctOn(Vec<ExprImpl>),
-+    DistinctOn(Vec<BoundDistinctOnExpr>),
  }
  
- impl RewriteExprsRecursive for BoundDistinct {
-     fn rewrite_exprs_recursive(&mut self, rewriter: &mut impl crate::expr::ExprRewriter) {
--        if let Self::DistinctOn(exprs) = self {
--            let new_exprs = std::mem::take(exprs)
--                .into_iter()
--                .map(|expr| rewriter.rewrite_expr(expr))
--                .collect::<Vec<_>>();
--            exprs.extend(new_exprs);
-+        if let Self::DistinctOn(entries) = self {
-+            for entry in entries {
-+                entry.expr = rewriter.rewrite_expr(entry.expr.clone());
-+            }
-         }
-     }
- }
-@@ -221,12 +267,22 @@ impl Binder {
-         self.context.named_windows = named_windows.clone();
- 
-         // Bind SELECT clause.
--        let (select_items, aliases) = self.bind_select_list(&select.projection)?;
--        let out_name_to_index = Self::build_name_to_index(aliases.iter().filter_map(Clone::clone));
--
--        // Bind DISTINCT ON.
--        let distinct =
--            self.bind_distinct_on(&select.distinct, &out_name_to_index, &select_items)?;
-+        let (select_items, aliases, projection_exprs) =
-+            self.bind_select_list_with_projection_exprs(&select.projection)?;
-+        // Unnamed select items still occupy positions in the select list.
-+        let out_name_to_index = Self::build_name_to_index(
-+            aliases
-+                .iter()
-+                .enumerate()
-+                .filter_map(|(index, alias)| alias.clone().map(|name| (index, name))),
-+        );
-+
-+        let distinct = self.bind_distinct_on(
-+            &select.distinct,
-+            &out_name_to_index,
-+            &select_items,
-+            &projection_exprs,
-+        )?;
- 
-         // Bind WHERE clause.
-         self.context.clause = Some(Clause::Where);
-@@ -341,22 +397,35 @@ impl Binder {
-         &mut self,
-         select_items: &[SelectItem],
-     ) -> Result<(Vec<ExprImpl>, Vec<Option<St
+ pub struct IndexDisplay {
 ```
 
-**File**: `src/frontend/src/planner/select.rs` (modified, +66/-70)
+**File**: `src/frontend/src/catalog/table_catalog.rs` (modified, +8/-0)
 ```diff
-@@ -31,7 +31,7 @@ use crate::expr::{
-     SubqueryKind,
- };
- pub use crate::optimizer::plan_node::LogicalFilter;
--use crate::optimizer::plan_node::generic::{Agg, GenericPlanRef, Project, ProjectBuilder};
-+use crate::optimizer::plan_node::generic::{Agg, GenericPlanRef, Project};
- use crate::optimizer::plan_node::{
-     LogicalAgg, LogicalApply, LogicalDedup, LogicalJoin, LogicalOverWindow,
-     LogicalPlanRef as PlanRef, LogicalProject, LogicalProjectSet, LogicalTopN, LogicalValues,
-@@ -50,7 +50,7 @@ impl Planner {
-             mut select_items,
-             group_by,
-             mut having,
--            mut distinct,
-+            distinct,
-             ..
-         }: BoundSelect,
-         extra_order_exprs: Vec<ExprImpl>,
-@@ -64,20 +64,61 @@ impl Planner {
-             .into());
-         }
-         select_items.extend(extra_order_exprs);
-+        let keep_len = select_items.len();
-+        let mut deferred_casts = Vec::new();
-+        let distinct_on_indices: Vec<usize> = match &distinct {
-+            BoundDistinct::DistinctOn(entries) => {
-+                let mut indices: Vec<usize> = Vec::with_capacity(entries.len());
-+                for (entry_index, entry) in entries.iter().enumerate() {
-+                    // Alias and ordinal references retain their output positions, even
-+                    // when different select items have the same source expression.
-+                    if let Some(index) = entry.column_index {
-+                        // Set operations can coerce ROW fields in place. Deduplicate on the
-+                        // original expression and cast its result without evaluating it twice.
-+                        let target = select_items[index].return_type();
-+                        if !entry.expr.is_untyped() && target != entry.expr.return_type() {
-+                            deferred_casts.push((index, target));
-+                            select_items[index] = entry.expr.clone();
-+                        }
-+                        indices.push(index);
-+                        continue;
-+                    }
-+                    let duplicate_index = entries[..entry_index]
-+                        .iter()
-+                        .position(|previous| {
-+                            previous.matches(&entry.expr, entry.source_expr.as_ref())
-+                        })
-+                        .map(|previous_index| indices[previous_index]);
-+                    // Append each hidden `DISTINCT ON` key once so it goes through the
-+                    // same aggregate rewriting as SELECT and ORDER BY expressions.
-+                    // This maps group-key references and rejects columns that are
-+                    // neither grouped nor aggregated (matching PostgreSQL).
-+                    let index = duplicate_index.unwrap_or_else(|| {
-+                        select_items.push(entry.expr.clone());
-+                        select_items.len() - 1
-+                    });
-+                    indices.push(index);
-+                }
-+                indices
-+            }
-+            _ => vec![],
-+        };
-         // The DISTINCT ON expression(s) must match the leftmost ORDER BY expression(s).
--        if let BoundDistinct::DistinctOn(exprs) = &distinct {
--            let mut distinct_on_exprs: HashMap<ExprImpl, bool> =
--                exprs.iter().map(|expr| (expr.clone(), false)).collect();
--            let mut uncovered_distinct_on_exprs_cnt = distinct_on_exprs.len();
--            let mut order_iter = order.iter().map(|o| &select_items[o.column_index]);
--            while uncovered_distinct_on_exprs_cnt > 0
-+        if matches!(&distinct, BoundDistinct::DistinctOn(_)) {
-+            let mut covered: HashMap<usize, bool> = distinct_on_indices
-+                .iter()
-+                .map(|index| (*index, false))
-+                .collect();
-+            let mut uncovered = covered.len();
-+            let mut order_iter = order.iter();
-+            while uncovered > 0
-                 && let Some(order_expr) = order_iter.next()
-             {
--                match distinct_on_exprs.get_mut(order_expr) {
-+                match covered.get_mut(&order_expr.column_index) {
-                     Some(has_been_covered) => {
-                         if !*has_been_covered {
-                             *has_been_covered = true;
--                            uncovered_distinct_on_exprs_cnt -= 1;
-+                            uncovered -= 1;
-                         }
-                     }
-                     None => {
-@@ -104,25 +145,8 @@ impl Planner {
-         // TODO: select-agg, group-by, having can also contain subquery exprs.
-         let has_agg_call = select_items.iter().any(|expr| expr.has_agg_call());
-         if !group_by.is_empty() || having.is_some() || has_agg_call {
--            // The `DISTINCT ON` expressions must also be rewritten to reference the
--            // aggregated results, just like the SELECT and ORDER BY expressions. By
--            // appending them 
-```
-
----
-
-### Incident Patch 3: `83136b46` (2026-12-28)
-**Commit Message**: fix(meta): index user privileges for cascading deletes (#28210)
-
-**File**: `src/meta/model/migration/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -81,6 +81,7 @@ mod m20261013_000000_backfill_iceberg_writer_fragment_flag;
- mod m20261031_000000_sql_server_cdc_table_name_with_database;
- mod m20261103_000000_function_purity_options;
- mod m20261117_000000_implicit_cross_db_subscription;
-+mod m20261201_000000_user_privilege_indexes;
- mod utils;
+@@ -173,6 +173,10 @@ pub struct TableCatalog {
+     /// If it is creating, we should hide it.
+     pub stream_job_status: StreamJobStatus,
  
- pub struct Migrator;
-@@ -199,6 +200,7 @@ impl MigratorTrait for Migrator {
-             Box::new(m20261031_000000_sql_server_cdc_table_name_with_database::Migration),
-             Box::new(m20261103_000000_function_purity_options::Migration),
-             Box::new(m20261117_000000_implicit_cross_db_subscription::Migration),
-+            Box::new(m20261201_000000_user_privilege_indexes::Migration),
-         ]
-     }
- }
-```
-
-**File**: `src/meta/model/migration/src/m20261201_000000_user_privilege_indexes.rs` (added, +316/-0)
-```diff
-@@ -0,0 +1,316 @@
-+use sea_orm::{ConnectionTrait, DatabaseBackend, Statement};
-+use sea_orm_migration::prelude::*;
++    /// The epoch that completed the streaming job. The table is incomplete at earlier epochs.
++    /// `None` if the job is not finished.
++    pub finish_epoch: Option<Epoch>,
 +
-+#[derive(DeriveMigrationName)]
-+pub struct Migration;
-+
-+const INDEXES: [(&str, UserPrivilege); 2] = [
-+    ("idx_user_privilege_oid_m20261201", UserPrivilege::Oid),
-+    (
-+        "idx_user_privilege_dependent_id_m20261201",
-+        UserPrivilege::DependentId,
-+    ),
-+];
-+
-+#[async_trait::async_trait]
-+impl MigrationTrait for Migration {
-+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
-+        for (name, column) in INDEXES {
-+            // Object deletion looks up oid, and each deleted privilege looks up dependent_id.
-+            // The existing (user_id, oid, action, granted_by) index cannot serve these lookups
-+            // efficiently. Reuse operator-created indexes and MySQL's implicit FK indexes too.
-+            if !has_supporting_index(manager, &column.to_string()).await? {
-+                // An operator may have used even the migration's preferred name for an index
-+                // that does not cover this lookup. Keep it and choose an unused name instead.
-+                let mut index_name = name.to_owned();
-+                let mut suffix = 0;
-+                while index_name_exists(manager, &index_name).await? {
-+                    suffix += 1;
-+                    index_name = format!("{name}_{suffix}");
-+                }
-+                manager
-+                    .create_index(
-+                        Index::create()
-+                            .name(&index_name)
-+                            .table(UserPrivilege::Table)
-+                            .col(column)
-+                            .to_owned(),
-+                    )
-+                    .await?;
-+            }
-+        }
-+        Ok(())
-+    }
-+
-+    async fn down(&self, _manager: &SchemaManager) -> Result<(), DbErr> {
-+        // These physical indexes are compatible with older versions. Keep them on rollback:
-+        // reused operator indexes and collision-dependent names have no persisted ownership.
-+        // Dropping the table will remove the indexes normally.
-+        Ok(())
-+    }
-+}
-+
-+async fn index_name_exists(manager: &SchemaManager<'_>, name: &str) -> Result<bool, DbErr> {
-+    let backend = manager.get_database_backend();
-+    let sql = match backend {
-+        // PostgreSQL and SQLite share index names with other relations in the same schema,
-+        // so checking only indexes attached to user_privilege would miss name collisions.
-+        DatabaseBackend::Postgres => {
-+            "SELECT 1 FROM pg_class WHERE relname = $1 AND relnamespace = \
-+             (SELECT relnamespace FROM pg_class WHERE oid = 'user_privilege'::regclass) LIMIT 1"
-+        }
-+        DatabaseBackend::MySql => {
-+            "SELECT 1 FROM information_schema.statistics \
-+             WHERE table_schema = DATABASE() AND table_name = 'user_privilege' \
-+             AND LOWER(index_name) = LOWER(?) LIMIT 1"
-+        }
-+        DatabaseBackend::Sqlite => {
-+            "SELECT 1 FROM sqlite_master WHERE name = ? COLLATE NOCASE LIMIT 1"
-+        }
-+    };
-+    Ok(manager
-+        .get_connection()
-+        .query_one(Statement::from_sql_and_values(backend, sql, [name.into()]))
-+        .await?
-+        .is_some())
-+}
-+
-+/// Require an unconditional index whose first key is the lookup column, regardless of its name.
-+/// In particular, an interrupted migration can reuse its first index when retried.
-+async fn has_supporting_index(manager: &SchemaManager<'_>, column: &str) -> Result<bool, DbErr> {
-+    let backend = manager.get_database_backend();
-+    let sql = match backend {
-+        DatabaseBackend::Postgres => {
-+            "SELECT 1 FROM pg_index i \
-+             JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = i.indkey[0] \
-+             JOIN pg_class c ON c.oid = i.indexrelid \
-+             JOIN pg_am am ON am.oid = c.relam \
-+             WHERE i.indrelid = 'user_privilege'::regclass AND a.attname = $1 \
-+             AND i.indisvalid AND i.indisready AND i.indpred IS NULL \
-+             AND am.amname = 'btree' LIMIT 1"
-+        }
-+        DatabaseBackend::MySql => {
-+            "SELECT 1 FROM information_schema.statistics \
-+             WHERE table_schema = DATABASE() AND table_name = 'user_privilege' \
-+             AND column_name = ? AND seq_in_index = 1 \
-+             AND index_type = 'BTREE' AND sub_part IS NULL LIMIT 1"
-+        }
-+        DatabaseBackend::Sqlite => {
-+            "SELECT 1 FROM pragma_index_list('user_privilege') AS i \
-+             JOIN pragma_index_xinfo(i.name) AS c \
-+             WHERE i.partial = 0 AND c.seqno = 0 AND c.name = ? \
-+             AND c.coll = 'BINARY' LIMIT 1"
-+        }
-+    };
-+    Ok(manager
-+        .get_connection()
-+        .query_one(Statement::from_sql_and_values(
-+            backend,
-+            sql,
-+            [column.into()],
-+        ))
-+        .await?
-+        .is_some())
-+}
-+
-+#[derive(Derive
+     /// description of table, set by `comment on`.
+     pub description: Option<String>,
+ 
+@@ -616,6 +620,7 @@ impl TableCatalog {
+             #[expect(deprecated)]
+             cleaned_by_watermark: false,
+             stream_job_status: self.stream_job_status.to_proto().into(),
++            finish_epoch: self.finish_epoch.map(|epoch| epoch.0),
+             create_type: self.create_type.to_proto().into(),
+             description: self.description.clone(),
+             #[expect(deprecated)]
+@@ -888,6 +893,7 @@ impl From<PbTable> for TableCatalog {
+             initialized_at_epoch: tb.initialized_at_epoch.map(Epoch::from),
+             create_type: CreateType::from_proto(create_type),
+             stream_job_status: StreamJobStatus::from_proto(stream_job_status),
++            finish_epoch: tb.finish_epoch.map(Epoch::from),
+             description: tb.description,
+             created_at_cluster_version: tb.created_at_cluster_version.clone(),
+             initialized_at_cluster_version: tb.initialized_at_cluster_version.clone(),
+@@ -990,6 +996,7 @@ mod tests {
+             #[expect(deprecated)]
+             cleaned_by_watermark: false,
+             stream_job_status: PbStreamJobStatus::Created.into(),
++            finish_epoch: None,
+             create_type: PbCreateType::Foreground.into(),
+             description: Some("description".to_owned()),
+             #[expect(deprecated)]
+@@ -1065,6 +1072,7 @@ mod tests {
+                 created_at_epoch: None,
+                 initialized_at_epoch: None,
+                 stream_job_status: StreamJobStatus::Created,
++                finish_epoch: None,
+                 create_type: CreateType::Foreground,
+                 description: Some("description".to_owned()),
+                 created_at_cluster_version: None,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28600** (2026-12-29): chore(deps): bump firestore from 0.58.0 to 0.69.0 (@dependabot[bot])
 - **PR #28595** (closed): feat(iceberg): keep Iceberg data on drop and add PURGE (@silver-ymz)
 - **PR #28591** (2026-12-28): fix(frontend): handle subqueries in DISTINCT ON without hashing them (@cloris-lin)
 - **PR #28588** (closed): test (@cloris-lin)
+- **PR #28582** (closed): chore(deps): bump firestore from 0.58.0 to 0.68.0 (@dependabot[bot])
 - **PR #28577** (2026-12-28): fix(dynamodb): bound sink requests with configurable AWS SDK timeouts (@Li0k)
-- **PR #28571** (closed): chore: update version to v3.2.0-rc.2 (@hzxa21)
-- **PR #28570** (2026-12-25): fix(meta): remove stale actor placements after snapshot backfill cancellation (@howenyap)
 
 ---
 
@@ -2113,48 +1328,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dynamodb): bound sink requests with configurable AWS SDK timeouts
+## X. optimizer): don't read an index at a time before it was built
 
 **RULE**:
-When implementing operations in `e2e_test/sink/dynamodb_sink.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/time_travel/index.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9aa44ae`: dynamodb): bound sink requests with configurable AWS SDK timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `90e72e16`: optimizer): don't read an index at a time before it was built. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/sink/dynamodb_sink.slt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/time_travel/index.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Existing sinks can raise all four deadlines without being recreated.
 statement ok
-ALTER SINK dynamodb_pk_sink CONNECTOR WITH (
-  dynamodb.sdk.connect_timeout_ms = '11000',
-  dynamodb.sdk.read_timeout_ms = '15000',
-  dynamodb.sdk.operation_attempt_timeout_ms = '20000',
-  dynamodb.sdk.operation_timeout_ms = '30000'
-);
+CREATE INDEX idx_t_k on t (k);
 
-# Reject the entire update if one of the new values is invalid.
-statement error invalid digit found in string
-ALTER SINK dynamodb_pk_sink CONNECTOR WITH (
-  dynamodb.sdk.read_timeout_ms = '25000',
-  dynamodb.sdk.operation_timeout_ms = 'invalid'
-);
-
-query TTTT
-SELECT connector_props -> 'dynamodb.sdk.connect_timeout_ms' ->> 'value',
-       connector_props -> 'dynamodb.sdk.read_timeout_ms' ->> 'value',
-       connector_props -> 'dynamodb.sdk.operation_attempt_timeout_ms' ->> 'value',
-       connector_props -> 'dynamodb.sdk.operation_timeout_ms' ->> 'value'
-FROM rw_catalog.rw_sinks
-WHERE name = 'dynamodb_pk_sink';
+# The new index did not exist 5 seconds ago.
+query I
+SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
 ----
-11000 15000 20000 30000
+1
 
-statement error Field 'table' is not allowed to be altered on the fly for sink: dynamodb
-ALTER SINK dynamodb_pk_sink CONNECTOR WITH (table = 'OtherMovies');
+statement ok
+DROP INDEX idx_t_k;
 
 ```
 
@@ -2165,7 +1363,7 @@ ALTER SINK dynamodb_pk_sink CONNECTOR WITH (table = 'OtherMovies');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9aa44ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `90e72e16` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

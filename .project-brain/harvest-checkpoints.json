@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T03:46:05.803Z",
+  "last_updated": "2026-12-30T04:06:01.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
-      "verified_at": "2026-12-28T18:13:00.530Z",
+      "content_hash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
+      "verified_at": "2026-12-30T04:06:01.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T18:13:00.530Z"
+      "last_updated": "2026-12-30T04:06:01.269Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
-      "verified_at": "2026-12-28T03:59:53.360Z",
+      "content_hash": "c8ca2b5e240a0f114d1ff879ee815df26df3e95c81a8bc638bb1a23da54c380c",
+      "verified_at": "2026-12-30T04:05:48.242Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T03:59:53.360Z"
+      "last_updated": "2026-12-30T04:05:48.242Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
-      "verified_at": "2026-12-22T01:09:21.054Z",
+      "content_hash": "887760ff77fe871121dfd580f315063a99dfd9bf720dd25f745902ec309c2aee",
+      "verified_at": "2026-12-30T04:05:51.625Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:09:21.054Z"
+      "last_updated": "2026-12-30T04:05:51.625Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
-      "verified_at": "2026-12-23T03:50:21.942Z",
+      "content_hash": "56592b8f24a23b324ff03511e290e96222ff6058ce49946da9dbb8244fb88e35",
+      "verified_at": "2026-12-30T04:05:53.365Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:50:21.942Z"
+      "last_updated": "2026-12-30T04:05:53.365Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "d8af7ba12e69ea3083b7886ba82087e4ebd0450d6bd429c73c40a0461ad6f1d8",
-      "verified_at": "2026-12-29T11:29:22.231Z",
+      "content_hash": "67ea3350c24dd4151a71d56d335db518c65801f4d09d97abe3513c7cdd5b678f",
+      "verified_at": "2026-12-30T04:06:01.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T11:29:22.231Z"
+      "last_updated": "2026-12-30T04:06:01.224Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

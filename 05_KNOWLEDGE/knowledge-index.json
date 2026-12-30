@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T03:46:17.128Z",
+  "last_updated": "2026-12-30T04:06:18.219Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42717,
+  "total_items": 42726,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231804,10 +231804,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "repository": "sceneview/sceneview",
-      "source_version": "b87439ef",
-      "content_hash": "f6d8827250de5464d08c468048ff58963a03f2d2f126178f9f4a1d1ab2da9824",
+      "source_version": "d2e17e88",
+      "content_hash": "32c918f952291caacce7e0d233988a370eb6c9cb1861871facceb78cb8783df0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:13.365Z"
+      "persisted_at": "2026-12-30T04:05:54.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview",
@@ -231816,10 +231816,10 @@
       "relative_path": "08_VERIFICATION/sceneview-sceneview-verification-protocol-empirical-defect-shield-for-sceneview-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sceneview/sceneview",
       "repository": "sceneview/sceneview",
-      "source_version": "23631bd2",
-      "content_hash": "85b66a09ffd2a3800a23038be2d8e4b74aa4175ca3d2989f8974291a8824ff61",
+      "source_version": "d2e17e88",
+      "content_hash": "77a3a1379012120b54638bdef1e25cc561828ecfc476b1a8fcd6b2600e45c041",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:50:23.140Z"
+      "persisted_at": "2026-12-30T04:05:54.823Z"
     },
     "learn-github-higress-group-higress": {
       "learning_id": "learn-github-higress-group-higress",
@@ -232450,9 +232450,9 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "71066990ada90aa2586454576c7c53fc012571d0fa239eb958eb3d1fc0140553",
+      "content_hash": "40591d0c28be42b2f8b8e7f5c3046b961458a492375e4d011b4dbba7965d596f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:22.452Z"
+      "persisted_at": "2026-12-30T04:06:17.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview-learnings",
@@ -232462,9 +232462,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sceneview-sceneview-learnings",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "51fb3a7971cf6cc2d6bfaf06c95cb5441b81a73470c306d970aa5c5865656525",
+      "content_hash": "f7bda3a008383fa7eea5387623d55e7e706b9c4a0497043a516038419a6aa2ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:50:38.755Z"
+      "persisted_at": "2026-12-30T04:06:18.219Z"
     },
     "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas": {
       "item_id": "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas",
@@ -235076,8 +235076,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "39691a19",
-      "content_hash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
+      "source_version": "47a3d6fe",
+      "content_hash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -235255,6 +235255,11 @@
           "number": 16300,
           "title": "bound sink requests with configurable AWS SDK timeouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16552,
+          "title": "don't read an index at a time before it was built",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235262,7 +235267,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T18:13:00.036Z",
+      "verified_at": "2026-12-30T04:06:00.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235316,10 +235321,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "39691a19",
-      "content_hash": "4ccbb3bda862f12bad519836517151d6c47e9e022fc01a81e1d44d039486fa50",
+      "source_version": "47a3d6fe",
+      "content_hash": "8992ce99bc73acc8a0c04ccf1bd5201bef7a52fb6e1a5996007665a21fab59e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:13:01.601Z"
+      "persisted_at": "2026-12-30T04:06:02.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -251006,8 +251011,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "f9549571",
-      "content_hash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
+      "source_version": "4d6ad70a",
+      "content_hash": "c8ca2b5e240a0f114d1ff879ee815df26df3e95c81a8bc638bb1a23da54c380c",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -251130,6 +251135,11 @@
           "number": 16230,
           "title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16549,
+          "title": "Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251137,7 +251147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:59:52.729Z",
+      "verified_at": "2026-12-30T04:05:47.598Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251179,10 +251189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "f9549571",
-      "content_hash": "33673eea7bae6ca1687b72ac24706a72d08eca69875b3fb79dc3a73e3112f137",
+      "source_version": "4d6ad70a",
+      "content_hash": "1e371d6bb4d1963aa89cfa8dac51ce07ba3c2195fc3021aea887a742ea22b182",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T03:59:54.385Z"
+      "persisted_at": "2026-12-30T04:05:49.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -251191,10 +251201,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "f9549571",
-      "content_hash": "c22874bc7b27338062e8fc25a1b0d03bd0e355197df0c873a8f92cd9adca886e",
+      "source_version": "4d6ad70a",
+      "content_hash": "8cd79d5955f3f9b1ee3cf44720e7515d33dde3e75330a85f7371065ac8a0f241",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:59:54.949Z"
+      "persisted_at": "2026-12-30T04:05:49.791Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -251344,9 +251354,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "718db3f081f9d8be2bacb7256cc50da21e0bbeaead26061513933b1df7a07762",
+      "content_hash": "dd0d21bee346b8585ae8899135ec33a34e324bad80edb211566d5d5089ed56bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:00:14.823Z"
+      "persisted_at": "2026-12-30T04:06:07.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -251356,9 +251366,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "53b8a2b6ec81c40699624af03420e36db09690038f9d161a3c97423510df3b25",
+      "content_hash": "718e77177b0a44ed2c5465686e455de1f1a33db490c2c8b16dbc5dee053631ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:00:15.273Z"
+      "persisted_at": "2026-12-30T04:06:08.366Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -301411,8 +301421,8 @@
       "slug": "facebook-docusaurus",
       "platform": "github",
       "source_url": "https://github.com/facebook/docusaurus",
-      "source_version": "3f427e74",
-      "content_hash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
+      "source_version": "b6e584a7",
+      "content_hash": "887760ff77fe871121dfd580f315063a99dfd9bf720dd25f745902ec309c2aee",
       "dossier_path": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "promoted_rules": [
@@ -301445,6 +301455,11 @@
           "number": 15368,
           "title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16550,
+          "title": "only accept a boolean or an integer Ask AI distinct",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -301452,7 +301467,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:09:20.492Z",
+      "verified_at": "2026-12-30T04:05:51.091Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301494,10 +301509,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "repository": "meta/docusaurus",
-      "source_version": "1223ca77",
-      "content_hash": "0c1a9bb3d3847938cf193978cb9870304d7fb09c11768137c43a7a5e1bbfb0ed",
+      "source_version": "b6e584a7",
+      "content_hash": "315b178efabcd62fe04d3c67d7eaaa499d0951077303542817fa8739862bfb07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:22:51.920Z"
+      "persisted_at": "2026-12-30T04:05:52.765Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus",
@@ -301506,10 +301521,10 @@
       "relative_path": "08_VERIFICATION/facebook-docusaurus-verification-protocol-empirical-defect-shield-for-meta-docus.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/docusaurus",
       "repository": "meta/docusaurus",
-      "source_version": "1223ca77",
-      "content_hash": "ae0ae8fbb63e4810cc0cda8d603ba96c13f7663564e40a1f3dde618f248f2f17",
+      "source_version": "b6e584a7",
+      "content_hash": "cef7905f2854964593637aed9961c3e27e6cfd064f5756101d7f010064636e19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:22:52.168Z"
+      "persisted_at": "2026-12-30T04:05:53.403Z"
     },
     "candidate_directive-pwa-only-use-our-own-precache-manifest-injection-when-md5-is-not-available": {
       "item_id": "candidate_directive-pwa-only-use-our-own-precache-manifest-injection-when-md5-is-not-available",
@@ -301531,9 +301546,9 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "494a49ab244f36f9a21692169af0965c549556f5fb977b814cf58acef93453b0",
+      "content_hash": "5432588055dde5f60bde1313a4cca5a6f488224bb929cd79b01224bab677260f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:09:39.049Z"
+      "persisted_at": "2026-12-30T04:06:13.920Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings",
@@ -301543,9 +301558,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-docusaurus-learnings",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "28608338fa357d0d2c7e4d380c4ac66e4ae627b0d24a3413de1248ada4662ff2",
+      "content_hash": "676031ce8848842b9abf9a0c64a4b692596c69e53636b48f5187acf814a94cf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:09:39.496Z"
+      "persisted_at": "2026-12-30T04:06:14.370Z"
     },
     "rule-8973": {
       "learning_id": "rule-8973",
@@ -311606,10 +311621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "39691a19",
-      "content_hash": "ca5220eaf8bef28555cb99b6af78d5ba996416d8ca79616b498bbb24dd57fec1",
+      "source_version": "47a3d6fe",
+      "content_hash": "43ccb5b19d268eb4a7fefce823fb335b92bde3c47b5e0f37bb6321039ea857ad",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T18:13:01.279Z"
+      "persisted_at": "2026-12-30T04:06:02.345Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -602701,6 +602716,120 @@
       "content_hash": "3ed853f1f2165aed2fce0bc55887545536a43ebfc97dd09cd95b76400cc8b433",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T03:46:16.424Z"
+    },
+    "rule-16549": {
+      "learning_id": "rule-16549",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16549,
+      "title": "Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "4d6ad70a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:05:47.598Z"
+    },
+    "candidate_directive-call-__tsan_on_thread_idle-in-mallocextension-markthreadidle": {
+      "item_id": "candidate_directive-call-__tsan_on_thread_idle-in-mallocextension-markthreadidle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4INH-call-__tsan_on_thread_idle-in-mallocextension-markthreadidle.md",
+      "title": "Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "793666ac82094fe30cffe4d3a23285cd7a3c9a72803a6d849edf3fa947725164",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:06:07.470Z"
+    },
+    "rule-16550": {
+      "learning_id": "rule-16550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16550,
+      "title": "only accept a boolean or an integer Ask AI distinct",
+      "source_url": "https://github.com/facebook/docusaurus",
+      "source_version": "b6e584a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:05:51.091Z"
+    },
+    "candidate_directive-only-accept-a-boolean-or-an-integer-ask-ai-distinct": {
+      "item_id": "candidate_directive-only-accept-a-boolean-or-an-integer-ask-ai-distinct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-46TG-only-accept-a-boolean-or-an-integer-ask-ai-distinct.md",
+      "title": "only accept a boolean or an integer Ask AI distinct",
+      "repository": "meta/docusaurus",
+      "source_version": "b6e584a7",
+      "content_hash": "ec4cdd004c2fb23d3578a6cddd86971daf535b123228df75941d835c4546b7ef",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:05:52.133Z"
+    },
+    "candidate_directive-a-preview-run-is-red-when-the-app-crashed": {
+      "item_id": "candidate_directive-a-preview-run-is-red-when-the-app-crashed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-486A-a-preview-run-is-red-when-the-app-crashed.md",
+      "title": "a Preview run is red when the app crashed",
+      "repository": "sceneview/sceneview",
+      "source_version": "d2e17e88",
+      "content_hash": "e4b266981c9b830675d86c717a1f2e3717d899caf545cdb66eecf2f6aa548619",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T04:05:53.892Z"
+    },
+    "rule-16552": {
+      "learning_id": "rule-16552",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16552,
+      "title": "don't read an index at a time before it was built",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "47a3d6fe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:06:00.619Z"
+    },
+    "candidate_directive-don-t-read-an-index-at-a-time-before-it-was-built": {
+      "item_id": "candidate_directive-don-t-read-an-index-at-a-time-before-it-was-built",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4E98-don-t-read-an-index-at-a-time-before-it-was-built.md",
+      "title": "don't read an index at a time before it was built",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "47a3d6fe",
+      "content_hash": "a2616970609036f67fb1ad20fd8d48df53490839fd0bab7721baba6f6a292171",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T04:06:01.773Z"
+    },
+    "candidate_directive-theme-search-algolia-only-accept-a-boolean-or-an-integer-ask-ai-distinct": {
+      "item_id": "candidate_directive-theme-search-algolia-only-accept-a-boolean-or-an-integer-ask-ai-distinct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4N9T-theme-search-algolia-only-accept-a-boolean-or-an-integer-ask-ai-distinct.md",
+      "title": "theme-search-algolia): only accept a boolean or an integer Ask AI distinct",
+      "repository": "facebook-docusaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46811e606c4bb2ebc4a08286798e70dedeab1e74156dc24ddfc9b874529946d7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:06:13.458Z"
+    },
+    "candidate_directive-ci-a-preview-run-is-red-when-the-app-crashed": {
+      "item_id": "candidate_directive-ci-a-preview-run-is-red-when-the-app-crashed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Q81-ci-a-preview-run-is-red-when-the-app-crashed.md",
+      "title": "CI: a Preview run is red when the app crashed",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05d0bf1d701b745b58f9fec202d839da7aea5a3a6adb339547653a62e663495b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T04:06:17.281Z"
     }
   },
   "ai-builder-brain": {

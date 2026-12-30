@@ -22771,3 +22771,8 @@ Every entry in this ledger must capture:
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `267af3c8` | Multi-dimensional audit evidence | 2026-12-30T03:45:53.073Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `47d7add5` | Multi-dimensional audit evidence | 2026-12-30T03:46:04.006Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `eddce439` | Multi-dimensional audit evidence | 2026-12-30T03:46:05.793Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `4d6ad70a` | Multi-dimensional audit evidence | 2026-12-30T04:05:48.231Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `b6e584a7` | Multi-dimensional audit evidence | 2026-12-30T04:05:51.613Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `d2e17e88` | Multi-dimensional audit evidence | 2026-12-30T04:05:53.350Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `6b5ac4ec` | Multi-dimensional audit evidence | 2026-12-30T04:06:01.210Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `47a3d6fe` | Multi-dimensional audit evidence | 2026-12-30T04:06:01.257Z |

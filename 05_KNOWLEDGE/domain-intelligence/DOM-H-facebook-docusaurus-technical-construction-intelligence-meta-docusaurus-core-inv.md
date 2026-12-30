@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/docusaurus",
   "source_url": "https://github.com/facebook/docusaurus",
-  "source_version": "3f427e74",
+  "source_version": "b6e584a7",
   "license": "MIT",
-  "timestamp": "2026-12-22T01:09:21.579Z",
+  "timestamp": "2026-12-30T04:05:52.132Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-docusaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `3f427e74`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T01:09:21.579Z`  
+> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `b6e584a7`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T04:05:52.132Z`  
 > **Learning ID**: `learn-github-meta-docusaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/docusaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:09:18.876Z  
+> **Harvest Timestamp**: 2026-12-30T04:05:49.343Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66977 stars
+- **Stars / Engagement**: 67025 stars
 
 ---
 
@@ -1075,486 +1075,318 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `676d0e12` (2026-12-18)
-**Commit Message**: chore!: require Node.js 26.15.1 (CVE-2026-143945) (#13330)
+### Incident Patch 1: `880c98d2` (2026-12-29)
+**Commit Message**: fix(theme-search-algolia): only accept a boolean or an integer Ask AI distinct (#13355)
 
-Node.js 26.15.1 fixes a critical memory corruption in JSON.parse() on
-malformed input, affecting all 26.x releases up to 26.15.0.
+* perf(theme-search-algolia): memoize useAlgoliaContextualFacetFilters()
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+It returned a new array on each render, so the useMemo() of
+useNormalizeIndices() never hit. Same change as in #13279.
 
-**File**: `.github/workflows/tests-e2e.yml` (modified, +1/-1)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* refactor(theme-search-algolia): make normalizeIndex() take the index
+
+It returned a function to pass to indices.map(), which was surprising to
+read. It now takes the index and an options object.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* docs(search): shorten the indices config example comment
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* perf(search): memoize the contextual search tags at their source
+
+useAlgoliaContextualFacetFilters() memoized on a string key joining the
+tags, because useDocsContextualSearchTags() returned a new array on each
+render. The docs hooks are now memoized, so each hook of the chain is a
+plain useMemo().
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* fix(theme-search-algolia): type the translations config with the Ask AI translations
+
+The DocSearch v5 DocSearchProps translations only have t
+
+**File**: `packages/docusaurus-theme-search-algolia/src/__tests__/validateThemeConfig.test.ts` (modified, +49/-23)
 ```diff
-@@ -90,7 +90,7 @@ jobs:
-     runs-on: ubuntu-latest
-     strategy:
-       matrix:
--        node: ['26.13', '26']
-+        node: ['26.15.1', '26']
-     steps:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-```
-
-**File**: `.github/workflows/tests-windows.yml` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ jobs:
-     runs-on: windows-8-core
-     strategy:
-       matrix:
--        node: ['26.13', '26']
-+        node: ['26.15.1', '26']
-     steps:
-       - name: Support longpaths
-         run: git config --system core.longpaths true
-```
-
-**File**: `.github/workflows/tests.yml` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ jobs:
-     runs-on: ubuntu-latest
-     strategy:
-       matrix:
--        node: ['26.13', '26']
-+        node: ['26.15.1', '26']
-     steps:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -143,7 +143,7 @@
-   },
-   "packageManager": "pnpm@12.26.0",
-   "engines": {
--    "node": ">=26.13",
-+    "node": ">=26.15.1",
-     "pnpm": ">=12.26.0"
-   },
-   "changelog": {
-```
-
-**File**: `packages/create-docusaurus/package.json` (modified, +1/-1)
-```diff
-@@ -34,6 +34,6 @@
-     "@types/cross-spawn": "catalog:dev"
-   },
-   "engines": {
--    "node": ">=26.13"
-+    "node": ">=26.15.1"
-   }
- }
-```
-
-**File**: `packages/create-docusaurus/templates/classic-typescript/package.json` (modified, +1/-1)
-```diff
-@@ -35,6 +35,6 @@
-     "baseline widely available"
-   ],
-   "engines": {
--    "node": ">=26.13"
-+    "node": ">=26.15.1"
-   }
- }
-```
-
-**File**: `packages/create-docusaurus/templates/classic/package.json` (modified, +1/-1)
-```diff
-@@ -30,6 +30,6 @@
-     "baseline widely available"
-   ],
-   "engines": {
--    "node": ">=26.13"
-+    "node": ">=26.15.1"
-   }
- }
-```
-
-**File**: `packages/create-docusaurus/templates/shared/docs/intro.mdx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new
+@@ -772,36 +772,62 @@ describe('validateThemeConfig', () => {
+         });
+       });
  
- ### What you'll need
- 
--- [Node.js](https://nodejs.org/en/download/) version 26.13 or above:
-+- [Node.js](https://nodejs.org/en/download/) version 26.15.1 or above:
-   - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
- 
- ## Generate a new site
-```
-
----
-
-### Incident Patch 2: `0d9c8342` (2026-12-21)
-**Commit Message**: chore(website): fix MDX type errors outside mdx-code-block fences (#13353)
-
-* chore(website): fix MDX type errors outside mdx-code-block fences
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore(website): move the MDX partial Props typedef to a stacked PR
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore(website): type the props of the MDX partial example
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore(website): reword the oxfmt comment of the MDX partial example
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `admin/test-bad-package/README.mdx` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@ See related issue https://github.com/meta/docusaurus/issues/9027
- ---
- 
- import {version as ReactVersion} from 'react';
-+// @ts-expect-error: react-dom@16 has no types
- import {version as ReactDOMVersion} from 'react-dom';
- 
- export function TestComponent() {
-```
-
-**File**: `website/_dogfooding/_pages tests/import-attributes/_JsxTests.jsx` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@ export default function JsxTests() {
-         name="MDX"
-         language="mdx"
-         value={mdxText}
--        expected='<MdxFixture name="world" />'
-+        expected="<mark>Hello world</mark>"
-       />
-       <TextImportTest
-         name="YAML"
-```
-
-**File**: `website/_dogfooding/_pages tests/import-attributes/_TsxTests.tsx` (modified, +1/-1)
-```diff
-@@ -87,7 +87,7 @@ export default function TsxTests(): React.JSX.Element {
-         name="MDX"
-         language="mdx"
-         value={mdxText}
--        expected='<MdxFixture name="world" />'
-+        expected="<mark>Hello world</mark>"
-       />
-       <TextImportTest
-         name="YAML"
-```
-
-**File**: `website/_dogfooding/_pages tests/import-attributes/_fixtures/mdx-fixture.mdx` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
- # MDX fixture
- 
--<MdxFixture name="world" />
-+<mark>Hello world</mark>
-```
-
-**File**: `website/_dogfooding/_pages tests/import-attributes/index.mdx` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ import txtText from './_fixtures/txt-fixture.txt' with {type: 'text'};
-   name="MDX"
-   language="mdx"
-   value={mdxText}
--  expected='<MdxFixture name="world" />'
-+  expected="<mark>Hello world</mark>"
- />
- <TextImportTest
-   name="YAML"
-```
-
-**File**: `website/_dogfooding/_pages tests/tabs-tests.mdx` (modified, +4/-12)
-```diff
-@@ -48,20 +48,12 @@ When clicking tabs above, they should stay under cursor and we should adjust the
- 
- ## Tabs with wrappers
- 
--export function Local(props) {
--  return (
--    <TabItem value="local" {...props}>
--      Local content
--    </TabItem>
--  );
-+export function Local() {
-+  return <TabItem value="local">Local content</TabItem>;
- }
- 
--export function PaaS(props) {
--  return (
--    <TabItem value="paas" {...props}>
--      PaaS content
--    </TabItem>
--  );
-+export function PaaS() {
-+  return <TabItem value="paas">PaaS content</TabItem>;
- }
- 
- export function InstallationTabs() {
-```
-
-**File**: `website/docs/guides/markdown-features/_markdown-partial-example.mdx` (modified, +5/-0)
-```diff
-@@ -1,3 +1,8 @@
-+export {};
-+// We need an ESM export {} above, otherwise oxfmt/Prettier reformats our JSDoc comment, will be fixed in https://github.com/prettier/prettier/pull/18533
-+// TODO remove export {} when this PR is merged
-+/** @typedef {{name: string}} Props */
+-      it('accepts all search parameters', () => {
+-        const algolia = {
++      it.each([true, 2] as const)(
++        'accepts all search parameters with distinct %j',
++        (distinct) => {
++          const algolia = {
++            appId: 'BH4D9OD16A',
++            indices: ['index'],
++            apiKey: 'apiKey',
++            askAi: {
++              agentId: '11111111-2222-4333-8444-555555555555',
++              searchParameters: {
++                'ai-index': {
++                  facetFilters: ['language:en', 'version:current'],
++                  filters: 'type:docs',
++                  attributesToRetrieve: ['content', 'url'],
++                  restrictSearchableAttributes: ['content'],
++                  distinct,
++                },
++              },
++            },
++          } satisfies AlgoliaInput;
 +
- <span>Hello {props.name}</span>
++          expect(testValidateThemeConfig(algolia)).toEqual({
++            algolia: {
++              ...DEFAULT_CONFIG,
++              ...algolia,
++              askAi: {
++                ...algolia.askAi,
++                apiKey: algolia.apiKey,
++                appId: algolia.appId,
++              },
++            },
++          });
++        },
++      );
++
++      it.each([
++        [
++          'url',
++          '"algolia.askAi.searchParameters.ai-index.distinct" must be one of [boolean, number]',
++        ],
++        [
++          1.5,
++          '"algolia.askAi.searchParameters.ai-index.distinct" must be an integer',
++        ],
++      ] as const)('rejects distinct %j', (distinct, error) => {
++        const algolia: AlgoliaInput = {
+           appId: 'BH4D9OD16A',
+           indices: ['index'],
+           apiKey: 'apiKey',
+           askAi: {
+             agentId: '11111111-2222-4333-8444-555555555555',
+-            searchParameters: {
+-              'ai-index': {
+-                facetFilters: ['language:en', 'version:current'],
+-                filters: 'type:docs',
+-                attributesToRetrieve: ['content', 'url'],
+-                restrictSearchableAttributes: ['content'],
+-                distinct: true,
+-              },
+-            },
++            searchParameters: {'ai-index': {distinct}},
+           },
+-        } satisfies AlgoliaInput;
++        };
  
- This is text some content from `_markdown-partial-example.md`.
+-        expect(testValidateThemeConfig(algolia)).toEqual({
+-          algolia: {
+-            ...DEFAULT_CONFIG,
+-            ...algolia,
+-            askAi: {
+-              ...algolia.askAi,
+-              apiKey: algolia.apiKey,
+-              appId: algolia.appId,
+-            },
+-          },
+-        });
++        expect(() => testValidateThemeConfig(algolia)).toThrowError(error);
+       });
+ 
+       it('rejects all the searchParameters indices missing from indices', () => {
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/validateThemeConfig.ts` (modified, +11/-5)
+```diff
+@@ -55,11 +55,17 @@ const RemovedAskAiOptionsSchema = {
+   }),
+ };
+ 
+-// TODO Docusaurus v5: remove this migration error
+-const AskAiSearchParametersSchema = SearchParametersSchema.messages({
+-  'object.base':
+-    '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
+-});
++const AskAiSearchParametersSchema = SearchParametersSchema.keys({
++  // Agent Studio only accepts these, unlike the DocSearch types
++  distinct: Joi.alternatives()
++    .try(Joi.boolean(), Joi.number().integer())
++    .optional(),
++})
++  // TODO Docusaurus v5: remove this migration error
++  .messages({
++    'object.base':
++      '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
++  });
+ 
+ // Agent Studio only accepts UUIDs, unlike the former Ask AI assistant IDs
+ // TODO Docusaurus v5: remove this migration error
 ```
 
 ---
 
-### Incident Patch 3: `21214887` (2026-12-21)
-**Commit Message**: fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0 (#13350)
+### Incident Patch 2: `91538cce` (2026-12-29)
+**Commit Message**: fix(core): evict the bundler persistent cache when the React aliases change (#13380)
 
-* fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Knip now detects the imports of "declare module" blocks: it found the
-missing dependency, and the ignores for this limitation are useless.
+**File**: `packages/docusaurus/src/webpack/__tests__/base.test.ts` (modified, +7/-0)
+```diff
+@@ -268,6 +268,13 @@ describe('base webpack config', () => {
+       });
+     });
+ 
++    it('is evicted when the React aliases change', async () => {
++      const reactAliasesVersion = await getCacheVersion();
++      vi.stubEnv('DOCUSAURUS_NO_REACT_ALIASES', 'true');
++      const noReactAliasesVersion = await getCacheVersion();
++      expect(reactAliasesVersion).not.toBe(noReactAliasesVersion);
++    });
++
+     it('is evicted when a plugin package version changes', async () => {
+       const oldPluginVersion = await getCacheVersion({
+         siteMetadata: createSiteMetadata({pluginVersion: '1.0.0'}),
+```
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+**File**: `packages/docusaurus/src/webpack/base.ts` (modified, +4/-1)
+```diff
+@@ -93,6 +93,7 @@ export async function createBaseConfig({
+   const name = isServer ? 'server' : 'client';
+   const mode = isProd ? 'production' : 'development';
+ 
++  const reactAliases = getReactAliases(siteDir);
+   const themeAliases = await loadThemeAliases({siteDir, plugins});
+ 
+   const createJsLoader = await createJsLoaderFactory({siteDir, siteConfig});
+@@ -114,6 +115,8 @@ export async function createBaseConfig({
+       // Because Webpack does not evict the cache on alias/swizzle changes,
+       // See https://github.com/webpack/webpack/issues/13627
+       themeAliases,
++      // With pnpm, these paths change on any peer upgrade, even @types/react
++      reactAliases,
+       // Loader and minimizer options are not part of the cache key
+       // Changing the target browsers or Node.js version must evict the cache
+       // The same Browserslist queries can match other browsers over time and
+@@ -215,7 +218,7 @@ export async function createBaseConfig({
+         process.cwd(),
+       ],
+       alias: {
+-        ...getReactAliases(siteDir),
++        ...reactAliases,
+         '@site': siteDir,
+         '@generated': generatedFilesDir,
+         ...(await loadDocusaurusAliases()),
+```
 
-* fix(theme-mermaid): type the validateThemeConfig input as UserThemeConfig
+---
 
-DeepPartial resolved to any before utility-types was a dependency, which
-hid this mismatch in the tests.
+### Incident Patch 3: `d53e3205` (2026-12-29)
+**Commit Message**: chore(deps): bump rtlcss from 4.3.0 to 4.4.0 (#13375)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* chore(deps): bump rtlcss from 4.3.0 to 4.4.0
+
+Bumps [rtlcss](https://github.com/MohammadYounes/rtlcss) from 4.3.0 to 4.4.0.
+- [Release notes](https://github.com/MohammadYounes/rtlcss/releases)
+- [Changelog](https://github.com/MohammadYounes/rtlcss/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/MohammadYounes/rtlcss/compare/v4.3.0...v4.4.0)
+
+---
+updated-dependencies:
+- dependency-name: rtlcss
+  dependency-version: 4.4.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* refactor: apply lint autofix
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `knip.config.ts` (modified, +4/-21)
+**File**: `admin/template-dependency-trees/dependencies.txt` (modified, +1/-1)
 ```diff
-@@ -131,16 +131,9 @@ const config: KnipConfig = ({
-       ],
-     },
-     'packages/docusaurus-module-type-aliases': {
--      // Knip doesn't detect imports in "declare module" blocks
--      ignoreDependencies: [/.*/],
--    },
--    'packages/docusaurus-plugin-content-blog': {
--      // Knip doesn't detect imports in "declare module" blocks
--      ignoreDependencies: ['utility-types'],
--    },
--    'packages/docusaurus-plugin-content-docs': {
--      // Knip doesn't detect imports in "declare module" blocks
--      ignoreDependencies: ['@types/react-router-config'],
-+      // Used by the re-exported react-router-dom types, needed by Yarn PnP
-+      // See https://github.com/facebook/docusaurus/pull/7521
-+      ignoreDependencies: ['@types/history'],
-     },
-     'packages/docusaurus-plugin-debug': themePackageConfig(),
-     // Client modules are resolved through getClientModules()
-@@ -161,22 +154,14 @@ const config: KnipConfig = ({
-     },
-     'packages/docusaurus-theme-classic': themePackageConfig({
-       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
--      ignoreDependencies: [
--        // Knip doesn't detect imports in "declare module" blocks
--        '@docusaurus/mdx-loader',
--        'utility-types',
--      ],
-     }),
-     'packages/docusaurus-theme-live-codeblock': themePackageConfig(),
-     'packages/docusaurus-theme-mermaid': themePackageConfig(),
-     'packages/docusaurus-types': {
-       // All types are public: this package has no exports field
-       entry: ['src/*.d.ts!'],
-     },
--    'packages/docusaurus-theme-search-algolia': themePackageConfig({
--      // Knip doesn't detect imports in "declare module" blocks
--      ignoreDependencies: ['utility-types'],
--    }),
-+    'packages/docusaurus-theme-search-algolia': themePackageConfig(),
-     website: {
-       entry: [
-         'docusaurus.config*.{js,ts}!',
-@@ -204,8 +189,6 @@ const config: KnipConfig = ({
-         // Plugins and themes referenced by short name in docusaurus.config.ts
-         '@docusaurus/plugin-rsdoctor',
-         '@docusaurus/theme-mermaid',
--        // Netlify build plugin, see netlify.toml
--        'netlify-plugin-cache',
-         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
-         '@docusaurus/utils-common',
-         '@types/prismjs',
+@@ -1779,7 +1779,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ │ │ ├── prismjs@1.30.0
+ │ │ ├── react@19.3.1
+ │ │ ├── react-dom@19.3.1 [deduped]
+-│ │ ├─┬ rtlcss@4.3.0
++│ │ ├─┬ rtlcss@4.4.0
+ │ │ │ ├── escalade@3.2.0
+ │ │ │ ├── picocolors@1.1.1
+ │ │ │ ├── postcss@8.5.34 [deduped]
 ```
 
-**File**: `packages/docusaurus-theme-mermaid/package.json` (modified, +2/-1)
+**File**: `pnpm-lock.yaml` (modified, +6/-6)
 ```diff
-@@ -39,7 +39,8 @@
-     "@docusaurus/types": "workspace:*",
-     "@docusaurus/utils-validation": "workspace:*",
-     "mermaid": "catalog:",
--    "tslib": "catalog:"
-+    "tslib": "catalog:",
-+    "utility-types": "catalog:"
-   },
-   "peerDependencies": {
-     "react": "catalog:",
-```
-
-**File**: `packages/docusaurus-theme-mermaid/src/validateThemeConfig.ts` (modified, +2/-2)
-```diff
-@@ -6,7 +6,7 @@
-  */
- 
- import {Joi} from '@docusaurus/utils-validation';
--import type {ThemeConfig} from '@docusaurus/theme-mermaid';
-+import type {ThemeConfig, UserThemeConfig} from '@docusaurus/theme-mermaid';
- import type {ThemeConfigValidationContext} from '@docusaurus/types';
- 
- export const DEFAULT_THEME_CONFIG: ThemeConfig = {
-@@ -32,6 +32,6 @@ export const Schema = Joi.object<ThemeConfig>({
- export function validateThemeConfig({
-   validate,
-   themeConfig,
--}: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
-+}: ThemeConfigValidationContext<UserThemeConfig, ThemeConfig>): ThemeConfig {
-   return validate(Schema, themeConfig);
- }
-```
-
-**File**: `pnpm-lock.yaml` (modified, +263/-241)
-```diff
-@@ -731,8 +731,8 @@ catalogs:
-       specifier: ^31.1.0
-       version: 31.1.0
-     knip:
--      specifier: ^6.36.0
--      version: 6.37.0
-+      specifier: ^6.56.0
-+      version: 6.56.0
-     lerna-changelog:
-       specifier: ^2.2.0
-       version: 2.2.0
-@@ -906,7 +906,7 @@ importers:
-         version: 31.1.0
-       knip:
-         specifier: catalog:dev
--        version: 6.37.0
-+        version: 6.56.0
-       lerna-changelog:
-         specifier: catalog:dev
-         version: 2.2.0(supports-color@7.2.0)
-@@ -2081,7 +2081,7 @@ importers:
-         version: 2.0.0(@rspack/core@2.3.0)(@types/node@26.6.1)
-       '@rsdoctor/webpack-plugin':
+@@ -508,8 +508,8 @@ catalogs:
+       specifier: ^3.0.0
+       version: 3.0.0
+     rtlcss:
+-      specifier: ^4.3.0
+-      version: 4.3.0
++      specifier: ^4.4.0
++      version: 4.4.0
+     schema-dts:
+       specifier: ^2.1.0
+       version: 2.1.0
+@@ -2373,7 +2373,7 @@ importers:
+         version: 19.3.1(react@19.3.1)
+       rtlcss:
          specifier: 'catalog:'
--        version: 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-+        version: 1.6.3(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-       react:
-         specifier: 'catalog:'
-         version: 19.3.1
-@@ -2536,6 +2536,9 @@ importers:
+-        version: 4.3.0
++        version: 4.4.0
        tslib:
          specifier: 'catalog:'
          version: 2.8.1
-+      utility-types:
-+        specifier: 'catalog:'
-+        version: 3.11.0
- 
-   packages/docusaurus-theme-search-algolia:
-     dependencies:
-@@ -4113,24 +4116,24 @@ packages:
-       sharp:
-         optional: true
- 
--  '@emnapi/core@1.11.2':
--    resolution: {integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==}
--
-   '@emnapi/core@1.11.3':
-     resolution: {integrity: sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg==}
- 
--  '@emnapi/runtime@1.11.2':
--    resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
-+  '@emnapi/core@2.0.0-beta.3':
-+    resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
- 
-   '@emnapi/runtime@1.11.3':
-     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
- 
--  '@emnapi/wasi-threads@1.2.2':
--    resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
-+  '@emnapi/runtime@2.0.0-beta.3':
-+    resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
- 
-   '@emnapi/wasi-threads@1.2.3':
-     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
- 
-+  '@emnapi/wasi-threads@2.2.0':
-+    resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
-+
-   '@epic-web/invariant@1.0.0':
-     resolution: {integrity: sha512-lrTPqgvfFQtR/eY/qkIzp98OGdNJu0m5ji3q/nJI8v3SXkRKEnWiOxMmbvcSoAIzv/cGiuvRy57k4suKQSAdwA==}
- 
-@@ -4594,12 +4597,12 @@ packages:
-       '@emnapi/core': ^1.7.1
-       '@emnapi/runtime': ^1.7.1
- 
--  '@napi-rs/wasm-runtime@1.2.3':
--    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
-+  '@napi-rs/wasm-runtime@1.2.7':
-+    resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
-     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-     peerDependencies:
--      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
--      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
-+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
-+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
- 
-   '@noble/hashes@1.4.0':
-     resolution: {integrity: sha512-V1JJ1WTRUqHHrOSh597hURcMqVKVGL/ea3kv0gSnEdsEZ0/+VyPghM1lMNGc00z7CIQorSvbKpuJkxvuHbvdbg==}
-@@ -4625,234 +4628,234 @@ packages:
-     engines: {node: '>=10'}
-     deprecated: This functionality has been moved to @npmcli/fs
- 
--  '@oxc-parser/binding-android-arm-eabi@0.150.0':
--    resolution: {integrity: sha512-oQef2Zu4Prz1KLKznz3HqZzU9uVoA5PMoDZuuLmqms7hKmKSAPzlaMnLllJq3t+rgKmfJJ2siPrpZfFrW06btw==}
-+  '@oxc-parser/binding-android-arm-eabi@0.162.0':
-+    resolution: {integrity: sha512-zQPzW27l3cG4C35bgQRErvfJnpeeO3A0Aj8raXQMH7619SS+Wjlg+m3hB2QQXGPrGP+ea3ZyAI9YLwXcwP3aBA==}
+@@ -10196,8 +10196,8 @@ packages:
+     resolution: {integrity: sha512-g2wW/ermwzGTLlzGdJBDRc4YKz2/yPBjf57w9g5CvhtpZ91Xq95OaWku0oNHYi+XsuV6v8QrCo2oJJR/pCUR8g==}
      engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [android]
  
--  '@oxc-parser/binding-android-arm64@0.150.0':
--    resolution: {integrity: sha512-B6ofpoFiAUwIZ0MJ2IgHPvZK8FAtL4qzSZRwOkAKIfxEobE1mQC8nDdiFZj7pUaJiVUVCsfkMsBJKedzO8rZvA==}
-+  '@oxc-parser/binding-android-arm64@0.162.0':
-+    resolution: {integrity: sha512-SPy8pD3va+FvmXuyBv/KDN/KJ/5lx4OsVeR29WocSgoasXTnMNNEs/6Qga+kbmjLiI+PxJE+4tsc6f1/eI4NBg==}
-     engines: {node: ^20.19
+-  rtlcss@4.3.0:
+-    resolution: {integrity: sha512-FI+pHEn7Wc4NqKXMXFM+VAYKEj/mRIcW4h24YVwVtyjI+EqGrLc2Hx/Ny0lrZ21cBWU2goLy36eqMcNj3AQJig==}
++  rtlcss@4.4.0:
++    resolution: {integrity: sha512-e0maE9cqS/iSg9WCKj7R66KmpRLUo2AK/1pbHs5y2Omlk/YBPQ31RhxpATQVoPgORr1Ke36zALoJwBF7uxZdzg==}
+     engines: {node: '>=12.0.0'}
+     hasBin: true
+ 
+@@ -19588,7 +19588,7 @@ snapshots:
+ 
+   rslog@2.3.0: {}
+ 
+-  rtlcss@4.3.0:
++  rtlcss@4.4.0:
+     dependencies:
+       escalade: 3.2.0
+       picocolors: 1.1.1
 ```
 
 **File**: `pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -208,7 +208,7 @@ catalogs:
-     jest-serializer-ansi-escapes: ^5.0.0
-     jest-serializer-react-helmet-async: ^1.0.21
-     jsdom: ^31.1.0
--    knip: ^6.36.0
-+    knip: ^6.56.0
-     lerna-changelog: ^2.2.0
-     lint-staged: ^17.7.0
-     npm-run-all2: ^9.0.3
+@@ -129,7 +129,7 @@ catalog:
+   remark-math: ^6.0.0
+   remark-mdx: ^3.1.1
+   resolve-pathname: ^3.0.0
+-  rtlcss: ^4.3.0
++  rtlcss: ^4.4.0
+   schema-dts: ^2.1.0
+   semver: ^7.8.6
+   serve-handler: ^6.1.8
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13359** (2026-12-21): refactor(theme-search-algolia): remove the unused `extraAskAiProps.canHandleAskAi` of `useAlgoliaAskAi()` (@slorber)
-- **PR #13357** (2026-12-21): refactor(theme-search-algolia): remove the dead SearchBar keyboard input code (@slorber)
-- **PR #13356** (2026-12-21): fix(theme-search-algolia): drop the custom Ask AI validation error message (@slorber)
-- **PR #13353** (2026-12-21): chore(website): fix MDX type errors outside mdx-code-block fences (@slorber)
-- **PR #13350** (2026-12-21): fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0 (@slorber)
-- **PR #13349** (2026-12-18): break(theme-search-algolia): remove the unused `currentPlaceholder` of `useAlgoliaAskAi()` (@slorber)
+- **PR #13402** (2026-12-29): break(theme-search-algolia): remove the redundant `extraAskAiProps` of `useAlgoliaAskAi()` (@slorber)
+- **PR #13398** (2026-12-29): perf(core): remove unused module paths from the client route registry (@slorber)
+- **PR #13396** (2026-12-29): chore: remove the v4 changelog draft (@slorber)
+- **PR #13395** (2026-12-29): chore: add the v4 changelog draft generated by lerna-changelog (@slorber)
+- **PR #13394** (2026-12-29): chore: replace lerna-changelog with a small internal script (@slorber)
+- **PR #13391** (closed): refactor(theme-search-algolia): move the DocSearch modal loading to the client entry (@slorber)
 
 ---
 
@@ -1574,31 +1406,91 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chore!: require Node.js 26.15.1 (CVE-2026-143945)
+## X. theme-search-algolia): only accept a boolean or an integer Ask AI distinct
 
 **RULE**:
-When implementing operations in `.github/workflows/tests-e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/docusaurus-theme-search-algolia/src/__tests__/validateThemeConfig.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `676d0e12`: chore!: require Node.js 26.15.1 (CVE-2026-143945). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `880c98d2`: theme-search-algolia): only accept a boolean or an integer Ask AI distinct. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tests-e2e.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-theme-search-algolia/src/__tests__/validateThemeConfig.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        node: ['26.15.1', '26']
+      it.each([true, 2] as const)(
+        'accepts all search parameters with distinct %j',
+        (distinct) => {
+          const algolia = {
+            appId: 'BH4D9OD16A',
+            indices: ['index'],
+            apiKey: 'apiKey',
+            askAi: {
+              agentId: '11111111-2222-4333-8444-555555555555',
+              searchParameters: {
+                'ai-index': {
+                  facetFilters: ['language:en', 'version:current'],
+                  filters: 'type:docs',
+                  attributesToRetrieve: ['content', 'url'],
+                  restrictSearchableAttributes: ['content'],
+                  distinct,
+                },
+              },
+            },
+          } satisfies AlgoliaInput;
+
+          expect(testValidateThemeConfig(algolia)).toEqual({
+            algolia: {
+              ...DEFAULT_CONFIG,
+              ...algolia,
+              askAi: {
+                ...algolia.askAi,
+                apiKey: algolia.apiKey,
+                appId: algolia.appId,
+              },
+            },
+          });
+        },
+      );
+
+      it.each([
+        [
+          'url',
+          '"algolia.askAi.searchParameters.ai-index.distinct" must be one of [b
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        node: ['26.13', '26']
+      it('accepts all search parameters', () => {
+        const algolia = {
+            searchParameters: {
+              'ai-index': {
+                facetFilters: ['language:en', 'version:current'],
+                filters: 'type:docs',
+                attributesToRetrieve: ['content', 'url'],
+                restrictSearchableAttributes: ['content'],
+                distinct: true,
+              },
+            },
+        } satisfies AlgoliaInput;
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+            askAi: {
+              ...algolia.askAi,
+              apiKey: algolia.apiKey,
+              appId: algolia.appId,
+            },
+          },
+        });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `676d0e12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `880c98d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
