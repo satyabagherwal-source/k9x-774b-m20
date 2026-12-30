@@ -22896,3 +22896,8 @@ Every entry in this ledger must capture:
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `769913cd` | Multi-dimensional audit evidence | 2026-12-30T15:27:03.008Z |
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `7e7c81f0` | Multi-dimensional audit evidence | 2026-12-30T15:27:08.260Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bd64fcd2` | Multi-dimensional audit evidence | 2026-12-30T15:27:16.513Z |
+| `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T15:44:34.842Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `b4973cfd` | Multi-dimensional audit evidence | 2026-12-30T15:44:43.608Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `164d5547` | Multi-dimensional audit evidence | 2026-12-30T15:44:45.176Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `54282a91` | Multi-dimensional audit evidence | 2026-12-30T15:44:51.515Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `96df5862` | Multi-dimensional audit evidence | 2026-12-30T15:44:52.987Z |

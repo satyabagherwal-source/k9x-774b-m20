@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T15:27:30.804Z",
+  "last_updated": "2026-12-30T15:45:03.330Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -12410,8 +12410,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "dcc6a732f596a5558d99ede1feaafc94b1c5b7e19ae92eba4667c53b296b0e76",
-      "created_at": "2026-12-26T09:23:25.624Z"
+      "content_hash": "fd3a32263cc92bbd4e6349d9cbfafafddeb9be08f0b7eb96fd93c6cf42230fd1",
+      "created_at": "2026-12-30T15:44:44.821Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -12488,8 +12488,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "76ad50fbb62092349de7e3b62a9b069f8834f513ab4152531121cf23a5b9d0ec",
-      "created_at": "2026-12-26T09:26:25.595Z"
+      "content_hash": "bcb916f9a58df56e2b501d38895470333b869ed4b57e1ee93e1ce53040314672",
+      "created_at": "2026-12-30T15:45:01.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -18816,8 +18816,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "24dce830732a1a339f23f2fceda4a30fb9cd76d9335a63339cf1f64560b564ed",
-      "created_at": "2026-12-30T14:15:52.593Z"
+      "content_hash": "c37b0adad3d8ddad7c02a58bfbdfdd1368408aad6af2c983ebf50b10f073283a",
+      "created_at": "2026-12-30T15:44:54.182Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -23626,8 +23626,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "a20948017d7854c902af80f52f52ecbd33fe3355e8ed32fd50df552046998736",
-      "created_at": "2026-12-29T06:27:54.402Z"
+      "content_hash": "7981a989135a423a9cc86d4f4dc0a1c15ce38a58deea73b1a3b2090f64d63321",
+      "created_at": "2026-12-30T15:44:46.387Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -23704,8 +23704,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "5ea4482b25904f19954ff32acec1c2019adfd9fa57c351b7eb837b42bbb18af9",
-      "created_at": "2026-12-29T06:29:25.655Z"
+      "content_hash": "298a4fbeabc41b56d47bc7f464fab1c0e742046afc62c01a80083dfcd5df0b05",
+      "created_at": "2026-12-30T15:45:03.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -31658,8 +31658,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-in.md",
       "repository": "LiquidAI/LFM3-1.7B",
-      "content_hash": "80ae940d22a2346249a2caa9182f9cd6bc5255cfa8b9f511209db4e6e3c20bcc",
-      "created_at": "2026-12-22T10:26:05.814Z"
+      "content_hash": "b664011735b66490a894cc5ae89374394d0222ee819b170ac96fa417d0de0fec",
+      "created_at": "2026-12-30T15:44:35.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants",
@@ -31667,8 +31667,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-learnings-research-knowledge-intelligence-hf-liquidai-lfm3.md",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
-      "content_hash": "5d7361f7c098c21f38b30759e4fda92e473482e42efac248c20aa048db4bbdf0",
-      "created_at": "2026-12-22T10:27:01.091Z"
+      "content_hash": "5982f191869fcf1fccbeebc1504da67df14d0a24ded0cd288dd1622c0093f589",
+      "created_at": "2026-12-30T15:44:59.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants",
@@ -43562,8 +43562,8 @@
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "4fddfb2811f0637a607e3387eb4a16d62b9f7e08b27617e6d0eab11e3ad22adf",
-      "created_at": "2026-12-26T01:56:39.578Z"
+      "content_hash": "48108f635af768f84877d443b9347861ba27b7271594f014f98c5c26e6ff284c",
+      "created_at": "2026-12-30T15:44:52.639Z"
     },
     "DOM-I-B48272D1": {
       "record_id": "DOM-I-B48272D1",

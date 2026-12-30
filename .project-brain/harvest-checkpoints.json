@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T15:27:16.528Z",
+  "last_updated": "2026-12-30T15:44:53.001Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
-      "verified_at": "2026-12-30T14:15:51.637Z",
+      "content_hash": "0fcb462f408cfe1c0362ec67e075a413d0bfc9a15a6af9589caee6537bffb117",
+      "verified_at": "2026-12-30T15:44:53.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T14:15:51.637Z"
+      "last_updated": "2026-12-30T15:44:53.000Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
-      "verified_at": "2026-12-29T03:12:44.275Z",
+      "content_hash": "2a32d55d1a2bd775710d2f5fa3fac759cb74bf73ea3f4e3b06c6edb68aeef1e2",
+      "verified_at": "2026-12-30T15:44:51.529Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T03:12:44.275Z"
+      "last_updated": "2026-12-30T15:44:51.529Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
-      "verified_at": "2026-12-29T06:27:52.787Z",
+      "content_hash": "9b9dbd35f60112bb32c47ade387307f02c155aa0d48ae53341287eed9131677f",
+      "verified_at": "2026-12-30T15:44:45.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T06:27:52.787Z"
+      "last_updated": "2026-12-30T15:44:45.189Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "49b06d39d1aaebad1e8818ba342ba096ef87de9bbe73cc9c99893ccb1b62702f",
-      "verified_at": "2026-12-26T09:23:23.670Z",
+      "content_hash": "6e6168527f0dc07941a1c5bd95153acd3fe24fad70954b18138dd48ad55c60f6",
+      "verified_at": "2026-12-30T15:44:43.623Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T09:23:23.670Z"
+      "last_updated": "2026-12-30T15:44:43.623Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "62526268fb781804516394ea22e5637a06823be9b88ca3fa1728841185b544cb",
-      "verified_at": "2026-12-22T10:26:05.336Z",
+      "content_hash": "0f2f230bfb898abdea9bfbb4ac2323fbbadbbd22b4ae3fc3c83dea84ae80b3be",
+      "verified_at": "2026-12-30T15:44:34.855Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T10:26:05.336Z"
+      "last_updated": "2026-12-30T15:44:34.855Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",

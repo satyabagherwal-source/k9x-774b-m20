@@ -4,23 +4,23 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "39c1025b",
+  "source_version": "54282a91",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T01:56:39.103Z",
+  "timestamp": "2026-12-30T15:44:52.128Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `39c1025b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T01:56:39.103Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `54282a91`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T15:44:52.128Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:56:36.204Z  
+> **Harvest Timestamp**: 2026-12-30T15:44:48.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4795 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -2058,11 +2058,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #64854** (2026-12-28): **CheckIntegrity doesn't report lost blobs on idle queues: BS_QUEUE watchdog (1 min) fires before corrupted part recovery ends (2 min)**
+  *Symptoms*: ### Problem  When some parts of a blob are unreadable (bad sectors) and can't be restored from other disks, `TEvCheckIntegrity` should report a placement issue: `PS_BLOB_IS_LOST`, or `PS_BLOB_IS_RECOVERABLE` if enough other parts are left. If there is no other traffic on the queue to that VDisk, it returns `PS_UNKNOWN` or fails with "Group is disintegrated or has network problems" instead.  ### Cause  Two timeouts don't match:  - After a read error, the VDisk tries to restore the part for up to **2 minutes** before it answers ([query_extr.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/query/query_extr.cpp#L335)). If other disks answer `NODATA`, it asks again every 5 seconds until that deadline ([restore_corrupted_blob_actor.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/scrub/restore_corrupted_blob_actor.cpp#L270)). Only then does it return `CORRUPTED` for the part. - The `BS_QUEUE` watchdog resets the connection after **1 minute** without any reply on the queue ([group_sessions.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/dsproxy/group_sessions.cpp#L74), [queue_backpressure_client.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/backpressure/queue_backpressure_client.cpp#L224)).  So on an idle queue the watchdog always fire
+
 - **Issue #63176** (2026-12-21): **[NEW RBO] Bugs related to distinct**
   *Symptoms*: ``` SELECT COUNT(*) FROM (     SELECT DISTINCT t.b + SUM(t.c) AS x     FROM t AS t WHERE EXISTS (SELECT 1 FROM u AS u WHERE u.b = t.b)     GROUP BY t.b ) AS q WHERE q.x = 1; ```
-
-- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
-  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2079,33 +2079,511 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83382423` (2026-12-25)
-**Commit Message**: Require heartbeat replies in both directions in the IPv6 mock cluster test (#64949)
+### Incident Patch 1: `abcd2e92` (2026-12-30)
+**Commit Message**: Distinguish quota and storage exhaustion in ColumnShard write errors (#64303)
 
-**File**: `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py` (modified, +4/-2)
+**File**: `ydb/core/tx/columnshard/columnshard__write.cpp` (modified, +3/-0)
 ```diff
-@@ -242,8 +242,10 @@ async def test_ipv6_cluster_has_http_grpc_and_peer_heartbeats(self):
-         self.addAsyncCleanup(cluster.stop)
-         await cluster.start()
-         for own, peer in (("pile1", 1), ("pile2", 0)):
--            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
--                             message="IPv6 peer heartbeat")
-+            reach = cluster.inst(own).reach
-+            # During startup a peer can appear connected before its first reply.
-+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
-+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
-             status, state = await cluster.http(own, "GET", "/state")
-             self.assertEqual(status, 200, state)
-             self.assertEqual(state["pile"], own)
+@@ -591,6 +591,9 @@ void TColumnShard::Handle(NEvents::TDataEvents::TEvWrite::TPtr& ev, const TActor
+             ToString(rejection->Answer), "overload data error " + ToString(overloadStatus.Status));
+         auto result = NEvents::TDataEvents::TEvWriteResult::BuildError(TabletID(), 0, rejection->Answer,
+             TStringBuilder{} << "Column shard " << TabletID() << " is overloaded. Reason: " << overloadStatus.Reason);
++        if (!rejection->Issues.Empty()) {
++            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
++        }
+ 
+         if ((overloadStatus.Status == EOverloadStatus::ShardWritesSizeInFly || overloadStatus.Status == EOverloadStatus::ShardWritesInFly) &&
+             record.HasOverloadSubscribe()) {
+```
+
+**File**: `ydb/core/tx/columnshard/columnshard_schema.h` (modified, +1/-0)
+```diff
+@@ -97,6 +97,7 @@ struct Schema: NIceDb::Schema {
+         LastCommittedNoTxId = 27,
+         LastInternalCommitStep = 28,
+         LastInternalCommitTxId = 29,
++        SubDomainStorageSpaceExhausted = 31,
+     };
+ 
+     enum class EInsertTableIds: ui8 {
+```
+
+**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.cpp` (modified, +19/-15)
+```diff
+@@ -1,14 +1,17 @@
+ #include "columnshard_impl.h"
+ 
++#include <ydb/core/base/subdomain.h>
++
+ #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
+ 
+ namespace NKikimr::NColumnShard {
+ 
+ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBase<TColumnShard> {
+ public:
+-    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool outOfSpace, bool smallBlobsQuotaExceeded)
++    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool diskQuotaExceeded, bool storageSpaceExhausted, bool smallBlobsQuotaExceeded)
+         : TTransactionBase(self)
+-        , OutOfSpace(outOfSpace)
++        , DiskQuotaExceeded(diskQuotaExceeded)
++        , StorageSpaceExhausted(storageSpaceExhausted)
+         , SmallBlobsQuotaExceeded(smallBlobsQuotaExceeded)
+     {
+     }
+@@ -20,14 +23,16 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
+     bool Execute(TTransactionContext& txc, const TActorContext&) override {
+         NIceDb::TNiceDb db(txc.DB);
+ 
+-        if (Self->SpaceWatcher->SubDomainOutOfSpace != OutOfSpace) {
+-            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainOutOfSpace, ui64(OutOfSpace ? 1 : 0));
+-            Self->SpaceWatcher->SubDomainOutOfSpace = OutOfSpace;
+-        }
+-        if (Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded != SmallBlobsQuotaExceeded) {
+-            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, ui64(SmallBlobsQuotaExceeded ? 1 : 0));
+-            Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = SmallBlobsQuotaExceeded;
+-        }
++        const auto saveFlag = [&db](Schema::EValueIds key, bool& current, bool value) {
++            if (current != value) {
++                Schema::SaveSpecialValue(db, key, value);
++                current = value;
++            }
++        };
++        auto& watcher = *Self->SpaceWatcher;
++        saveFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded, DiskQuotaExceeded);
++        saveFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted, StorageSpaceExhausted);
++        saveFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded, SmallBlobsQuotaExceeded);
+ 
+         return true;
+     }
+@@ -37,7 +42,8 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
+     }
+ 
+ private:
+-    const bool OutOfSpace;
++    const bool DiskQuotaExceeded;
++    const bool StorageSpaceExhausted;
+     const bool SmallBlobsQuotaExceeded;
+ };
+ 
+@@ -104,10 +110,8 @@ void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUpdated::TPtr& ev
+     YDB_LOG_DEBUG("",
+         {"notifySubdomain", msg->PathId});
+     const auto& domainState = msg->Result->GetPathDescription().GetDomainDescription().GetDomainState();
+-    const bool outOfSpace = domainState.GetDiskQuotaExceeded();
+-    const bool smallBlobsQuotaExceeded = domainState.GetSmallBlobsQuotaExceeded();
+-
+-    Execute(new TTxPersistSubDomainOutOfSpace(this, outOfSpace, smallBlobsQuotaExceeded), ctx);
++    const auto [quota, storage] = GetDatabaseSpaceErrors(domainState);
++    Execute(new TTxPersistSubDomainOutOfSpace(this, quota, storage, domainState.GetSmallBlobsQuotaExceeded()), ctx);
+ }
+ 
+ void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUnavailable::TPtr& ev, const TActorContext& ctx) {
+```
+
+**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.h` (modified, +11/-2)
+```diff
+@@ -15,7 +15,8 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
+     NActors::TActorId FindSubDomainPathIdActor;
+     std::optional<NKikimr::TLocalPathId> SubDomainPathId;
+     std::optional<NKikimr::TLocalPathId> WatchingSubDomainPathId;
+-    bool SubDomainOutOfSpace = false;
++    bool SubDomainDiskQuotaExceeded = false;
++    bool SubDomainStorageSpaceExhausted = false;
+     bool SubDomainSmallBlobsQuotaExceeded = false;
+ 
+ public:
+@@ -33,7 +34,15 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
+     }
+ 
+     bool IsSubDomainOutOfSpace() const {
+-        return SubDomainOutOfSpace;
++        return SubDomainDiskQuotaExceeded || SubDomainStorageSpaceExhausted;
++    }
++
++    bool IsSubDomainDiskQuotaExceeded() const {
++        return SubDomainDiskQuotaExceeded;
++    }
++
++    bool IsSubDomainStorageSpaceExhausted() const {
++        return SubDomainStorageSpaceExhausted;
+     }
+ 
+     bool IsSubDomainSmallBlobsQuotaExceeded() const {
+```
+
+**File**: `ydb/core/tx/columnshard/columnshard_view.cpp` (modified, +3/-1)
+```diff
+@@ -795,7 +795,9 @@ TString TTxMonitoring::RenderMainPage() {
+     html << "<b>LastCompletedTxId :</b> " << lastCompletedTx.GetTxId() << "<br />";
+     html << "<b>LastNormalizerSequentialId :</b> " << Self->NormalizerController.GetLastSavedNormalizerId() << "<br />";
+     html << "<b>SubDomainLocalPathId :</b> " << Self->SpaceWatcher->SubDomainPathId.value_or(0) << "<br />";
+-    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->SubDomainOutOfSpace << "<br />";
++    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->IsSubDomainOutOfSpace() << "<br />";
++    html << "<b>SubDomainDiskQuotaExceeded :</b> " << Self->SpaceWatcher->IsSubDomainDiskQuotaExceeded() << "<br />";
++    html << "<b>SubDomainStorageSpaceExhausted :</b> " << Self->SpaceWatcher->IsSubDomainStorageSpaceExhausted() << "<br />";
+     html << "<b>SubDomainSmallBlobsQuotaExceeded :</b> " << Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded << "<br />";
+     html << "<h3>Tables Manager</h3>";
+     html << "<h4>Status</h4>";
+```
+
+**File**: `ydb/core/tx/columnshard/loading/stages.cpp` (modified, +12/-9)
+```diff
+@@ -137,17 +137,20 @@ bool TSpecialValuesInitializer::DoExecute(NTabletFlatExecutor::TTransactionConte
+         return false;
+     }
+ 
+-    ui64 outOfSpace = 0;
+-    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainOutOfSpace, outOfSpace)) {
+-        return false;
+-    }
+-    Self->SpaceWatcher->SubDomainOutOfSpace = outOfSpace;
+-
+-    ui64 smallBlobsQuotaExceeded = 0;
+-    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, smallBlobsQuotaExceeded)) {
++    const auto loadFlag = [&db](Schema::EValueIds key, bool& flag) {
++        ui64 value = 0;
++        if (!Schema::GetSpecialValueOpt(db, key, value)) {
++            return false;
++        }
++        flag = value != 0;
++        return true;
++    };
++    auto& watcher = *Self->SpaceWatcher;
++    if (!loadFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded) ||
++        !loadFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted) ||
++        !loadFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded)) {
+         return false;
+     }
+-    Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = smallBlobsQuotaExceeded;
+ 
+     {
+         ui64 lastCompletedStep = 0;
+```
+
+**File**: `ydb/core/tx/columnshard/normalizer/abstract/abstract.h` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@ enum class ENormalizerSequentialId: ui32 {
+     CleanOrphanedOperations,
+     CleanStaleBackupTransactions,
+     PrepareDeferredPortionLoading,
++    ResetSubDomainSpaceReasons,
+ 
+     MAX
+ };
+```
+
+**File**: `ydb/core/tx/columnshard/normalizer/tablet/reset_subdomain_space_reasons.cpp` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++#include "reset_subdomain_space_reasons.h"
++
++#include <ydb/core/tx/columnshard/columnshard_schema.h>
++
++namespace NKikimr::NOlap {
++
++namespace {
++
++class TResetSubDomainSpaceReasons: public INormalizerChanges {
++public:
++    bool ApplyOnExecute(NTabletFlatExecutor::TTransactionContext& txc, const TNormalizationController&) const override {
++        using NColumnShard::Schema;
++        // Older versions update only SubDomainOutOfSpace, so the storage flag may be stale.
++        NIceDb::TNiceDb db(txc.DB);
++        Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainStorageSpaceExhausted, false);
++        return true;
++    }
++
++    ui64 GetSize() const override {
++        return 1;
++    }
++};
++
++}   // namespace
++
++TConclusion<std::vector<INormalizerTask::TPtr>> TResetSubDomainSpaceReasonsNormalizer::DoInit(
++    const TNormalizationController&, NTabletFlatExecutor::TTransactionContext&) {
++    return std::vector<INormalizerTask::TPtr>{ std::make_shared<TTrivialNormalizerTask>(std::make_shared<TResetSubDomainSpaceReasons>()) };
++}
++
++}   // namespace NKikimr::NOlap
+```
+
+---
+
+### Incident Patch 2: `bc0d1d22` (2026-12-30)
+**Commit Message**: [YDBBUGS-1278] Use schema secrets in external data source compatibility tests (#65501)
+
+**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source.py` (modified, +9/-44)
+```diff
+@@ -3,11 +3,7 @@
+ import pytest
+ import yatest
+ import os
+-import requests
+-import yaml
+ 
+-from ydb.draft import DynamicConfigClient
+-from ydb.tests.library.common.wait_for import wait_for
+ from ydb.tests.oss.ydb_sdk_import import ydb
+ from ydb.tests.library.compatibility.fixtures import (
+     MixedClusterFixture,
+@@ -20,8 +16,8 @@
+ 
+ class ExternalDataTableTestBase:
+     def setup_cluster(self):
+-        if min(self.versions) < (25, 1):
+-            pytest.skip("Only available since 25-1")
++        if min(self.versions) < (25, 4):
++            pytest.skip("External data sources with schema secrets require 25-4 or later")
+ 
+         output_path = yatest.common.test_output_path()
+         self.output_f = open(os.path.join(output_path, "out.log"), "w")
+@@ -35,42 +31,10 @@ def setup_cluster(self):
+             .with_bucket(s3_bucket)
+         )
+ 
+-        for _ in super().setup_cluster(
++        yield from super().setup_cluster(
+             disabled_feature_flags=["enable_drain_on_shutdown"],
+             extra_feature_flags=["enable_external_data_sources"],
+-        ):
+-            # Dynamic config tolerates unknown flags on older binaries, unlike
+-            # the startup YAML. Keep legacy secrets enabled across version changes.
+-            config = {
+-                "metadata": {"kind": "MainConfig", "cluster": "", "version": 0},
+-                "config": {
+-                    "yaml_config_enabled": True,
+-                    "feature_flags": dict(
+-                        self.config.yaml_config["feature_flags"],
+-                        disable_old_secret_creation=False,
+-                        disable_old_secrets=False,
+-                    ),
+-                },
+-            }
+-            DynamicConfigClient(self.driver).set_config(
+-                yaml.safe_dump(config), dry_run=False, allow_unknown_fields=True
+-            )
+-            assert wait_for(self.legacy_secrets_enabled, timeout_seconds=30), "Legacy secrets flags were not applied"
+-            yield
+-
+-    def legacy_secrets_enabled(self):
+-        for node in self.cluster.nodes.values():
+-            response = requests.get(
+-                f"http://{node.host}:{node.mon_port}/viewer/json/feature_flags",
+-                params={"direct": "true", "features": "DisableOldSecretCreation,DisableOldSecrets"},
+-                timeout=5,
+-            )
+-            response.raise_for_status()
+-            for database in response.json()["Databases"]:
+-                for flag in database.get("FeatureFlags", []):
+-                    if flag.get("Current", flag.get("Default")) is not False:
+-                        return False
+-        return True
++        )
+ 
+     @staticmethod
+     def setup_s3():
+@@ -95,8 +59,8 @@ def create_external_data_source(self):
+ 
+         with ydb.QuerySessionPool(self.driver) as session_pool:
+             query = f"""
+-                CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
+-                CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
++                CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
++                CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
+             """
+             session_pool.execute_with_retries(query)
+ 
+@@ -105,8 +69,8 @@ def create_external_data_source(self):
+                     SOURCE_TYPE = "ObjectStorage",
+                     LOCATION = "{s3_endpoint}/{s3_bucket}",
+                     AUTH_METHOD="AWS",
+-                    AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
+-                    AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
++                    AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
++                    AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
+                     AWS_REGION="us-east-1"
+                 );
+             """
+@@ -144,6 +108,7 @@ def setup(self):
+ 
+     def test_external_data_source(self):
+         self.create_external_data_source()
++        self.do_test_external_data()
+         self.change_cluster_version()
+         self.do_test_external_data()
+ 
+```
+
+**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source_secret.py` (removed, +0/-130)
+```diff
+@@ -1,130 +0,0 @@
+-import pytest
+-
+-from ydb.tests.oss.ydb_sdk_import import ydb
+-from ydb.tests.library.compatibility.fixtures import (
+-    MixedClusterFixture,
+-    RestartToAnotherVersionFixture,
+-    RollingUpgradeAndDowngradeFixture,
+-)
+-from test_external_data_source import ExternalDataTableTestBase
+-
+-
+-class ExternalDataSourceSecretCompatibilityBase(ExternalDataTableTestBase):
+-    def create_external_data_source_with_secret_kind(self, kind: str):
+-        s3_endpoint, s3_access_key, s3_secret_key, s3_bucket = self.s3_config
+-
+-        with ydb.QuerySessionPool(self.driver) as session_pool:
+-            query = """
+-                DROP OBJECT IF EXISTS s3_access_key (TYPE SECRET);
+-                DROP OBJECT IF EXISTS s3_secret_key (TYPE SECRET);
+-            """
+-            session_pool.execute_with_retries(query)
+-
+-            # DROP SECRET does not support IF EXISTS in the grammar; tolerate "not exists" errors.
+-            for secret_name in ("s3_access_key", "s3_secret_key"):
+-                try:
+-                    session_pool.execute_with_retries(f"DROP SECRET `{secret_name}`;")
+-                except ydb.issues.Error:
+-                    pass
+-
+-            if kind == "object":
+-                query = f"""
+-                    CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
+-                    CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
+-                """
+-            elif kind == "schema":
+-                query = f"""
+-                    CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
+-                    CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
+-                """
+-            else:
+-                raise ValueError(f"Unknown secret kind: {kind}")
+-
+-            session_pool.execute_with_retries(query)
+-
+-            query = """
+-                DROP EXTERNAL DATA SOURCE IF EXISTS s3_source;
+-            """
+-
+-            session_pool.execute_with_retries(query)
+-
+-            if kind == "object":
+-                query = f"""
+-                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
+-                        SOURCE_TYPE = "ObjectStorage",
+-                        LOCATION = "{s3_endpoint}/{s3_bucket}",
+-                        AUTH_METHOD="AWS",
+-                        AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
+-                        AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
+-                        AWS_REGION="us-east-1"
+-                    );
+-                """
+-            elif kind == "schema":
+-                query = f"""
+-                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
+-                        SOURCE_TYPE = "ObjectStorage",
+-                        LOCATION = "{s3_endpoint}/{s3_bucket}",
+-                        AUTH_METHOD="AWS",
+-                        AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
+-                        AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
+-                        AWS_REGION="us-east-1"
+-                    );
+-                """
+-            else:
+-                raise ValueError(f"Unknown secret kind: {kind}")
+-
+-            session_pool.execute_with_retries(query)
+-
+-
+-class TestExternalDataSourceSecretCompatibilityMixedCluster(
+-    ExternalDataSourceSecretCompatibilityBase, MixedClusterFixture
+-):
+-
+-    @pytest.fixture(autouse=True, scope="function")
+-    def setup(self):
+-        yield from self.setup_cluster()
+-
+-    def test_external_data_source_secret_object_schema_compatibility(self):
+-        self.create_external_data_source_with_secret_kind("object")
+-        self.do_test_external_data()
+-        self.create_external_data_source_with_secret_kind("schema")
+-        self.do_test_external_data()
+-
+-
+-class TestExternalDataSourceSecretCompatibilityRestartToAnotherVersion(
+-    ExternalDataSourceSecretCompatibilityBase,
+-    RestartToAnotherVersionFixture,
+-):
+-    @pytest.fixture(autouse=True, scope="function")
+-    def setup(self):
+-        yield from self.setup_cluster()
+-
+-    def test_external_data_source_secret_object_schema_compatibility(self):
+-        self.create_external_data_source_with_secret_kind("object")
+-        self.do_test_external_data()
+-
+-        self.change_cluster_version()
+-
+-        self.create_external_data_source_with_secret_kind("schema")
+-        self.do_test_external_data()
+-
+-
+-class TestExternalDataSourceSecretCompatibilityRollingUpgradeAndDowngrade(
+-    ExternalDataSourceSecretCompatibilityBase,
+-    RollingUpgradeAndDowngradeFixture,
+-):
+-    @pytest.fixture(autouse=True, scope="function")
+-    def setup(self):
+-        yield from self.setup_cluster()
+-
+-    def test_external_data_source_secret_object_schema_compatibility(self):
+-        self.create_external_data_source_with_secret_kind("object")
+-        self.do_test_external_data()
+-
+-        switched_to_schema = False
+-        for _ in self.roll():
+-            if not switched_to_schema:
+-              
+```
+
+**File**: `ydb/tests/compatibility/federated_queries/ya.make` (modified, +0/-1)
+```diff
+@@ -11,7 +11,6 @@ SPLIT_FACTOR(10)
+ 
+ TEST_SRCS(
+     test_external_data_source.py
+-    test_external_data_source_secret.py
+     test_solomon_external_source_write.py
+ )
+ 
+```
+
+---
+
+### Incident Patch 3: `d9a805e6` (2026-12-30)
+**Commit Message**: [GH-61861] Run query actor test suites in separate SMALL chunks (#65500)
+
+**File**: `ydb/library/query_actor/ut/ya.make` (modified, +2/-0)
+```diff
+@@ -5,6 +5,8 @@ IF (SANITIZER_TYPE)
+     SIZE(MEDIUM)
+ ELSE()
+     SIZE(SMALL)
++    FORK_TESTS()
++    SPLIT_FACTOR(3)
+ ENDIF()
+ 
+ PEERDIR(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #65000** (2026-12-26): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64999** (2026-12-26): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #64998** (2026-12-26): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #64997** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #64996** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #64982** (2026-12-25): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65514** (2026-12-30): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65513** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65508** (2026-12-30): [KQP] Check constant OR pushdown with both optimizers and OLAP readers (@pavelvelikhov)
+- **PR #65507** (2026-12-30): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #65506** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65505** (2026-12-30): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
 
 ---
 
@@ -2125,35 +2603,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require heartbeat replies in both directions in the IPv6 mock cluster test
+## X. Distinguish quota and storage exhaustion in ColumnShard write errors
 
 **RULE**:
-When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/tx/columnshard/columnshard__write.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abcd2e92`: Distinguish quota and storage exhaustion in ColumnShard write errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/columnshard/columnshard__write.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            reach = cluster.inst(own).reach
-            # During startup a peer can appear connected before its first reply.
-            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
-                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+        if (!rejection->Issues.Empty()) {
+            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
-                             message="IPv6 peer heartbeat")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abcd2e92` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

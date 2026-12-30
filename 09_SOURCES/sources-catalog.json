@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "feffc328",
+    "sourceVersion": "96df5862",
     "license": "Apache-2.0",
-    "contentHash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
-    "lastHarvestedAt": "2026-12-30T14:15:51.624Z",
+    "contentHash": "0fcb462f408cfe1c0362ec67e075a413d0bfc9a15a6af9589caee6537bffb117",
+    "lastHarvestedAt": "2026-12-30T15:44:52.987Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "ac6f6044",
+    "sourceVersion": "54282a91",
     "license": "Apache-2.0",
-    "contentHash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
-    "lastHarvestedAt": "2026-12-29T03:12:44.265Z",
+    "contentHash": "2a32d55d1a2bd775710d2f5fa3fac759cb74bf73ea3f4e3b06c6edb68aeef1e2",
+    "lastHarvestedAt": "2026-12-30T15:44:51.515Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "47daa20d",
+    "sourceVersion": "164d5547",
     "license": "Apache-2.0",
-    "contentHash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
-    "lastHarvestedAt": "2026-12-29T06:27:52.776Z",
+    "contentHash": "9b9dbd35f60112bb32c47ade387307f02c155aa0d48ae53341287eed9131677f",
+    "lastHarvestedAt": "2026-12-30T15:44:45.176Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "f4f74e46",
+    "sourceVersion": "b4973cfd",
     "license": "NOASSERTION",
-    "contentHash": "49b06d39d1aaebad1e8818ba342ba096ef87de9bbe73cc9c99893ccb1b62702f",
-    "lastHarvestedAt": "2026-12-26T09:23:23.659Z",
+    "contentHash": "6e6168527f0dc07941a1c5bd95153acd3fe24fad70954b18138dd48ad55c60f6",
+    "lastHarvestedAt": "2026-12-30T15:44:43.608Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -11365,8 +11365,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceVersion": "hf-liquidai-lfm3-1.7b",
     "license": "Open-Source",
-    "contentHash": "62526268fb781804516394ea22e5637a06823be9b88ca3fa1728841185b544cb",
-    "lastHarvestedAt": "2026-12-22T10:26:05.324Z",
+    "contentHash": "0f2f230bfb898abdea9bfbb4ac2323fbbadbbd22b4ae3fc3c83dea84ae80b3be",
+    "lastHarvestedAt": "2026-12-30T15:44:34.842Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b"
   },
   "michael-denyer-pstack-claude": {
