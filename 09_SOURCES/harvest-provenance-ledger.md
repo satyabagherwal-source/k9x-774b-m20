@@ -22856,3 +22856,8 @@ Every entry in this ledger must capture:
 | `learn-github-kubai087-kubai-icons` | `https://github.com/kubai087/kubai-icons` | `4d7b1ac6` | Multi-dimensional audit evidence | 2026-12-30T11:19:39.613Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `e0133238` | Multi-dimensional audit evidence | 2026-12-30T11:19:47.401Z |
 | `learn-dom-k-5c002975` | `project://wukongim-wukongim` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md` | 2026-12-30T11:20:19.664Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `adeca345` | Multi-dimensional audit evidence | 2026-12-30T11:47:34.646Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-30T11:47:35.495Z |
+| `learn-github-mahmud0808-teledrive` | `https://github.com/Mahmud0808/TeleDrive` | `e88ff9cc` | Multi-dimensional audit evidence | 2026-12-30T11:47:40.385Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `6aea7b8f` | Multi-dimensional audit evidence | 2026-12-30T11:47:43.642Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `189ad2c8` | Multi-dimensional audit evidence | 2026-12-30T11:47:47.800Z |

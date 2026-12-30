@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T11:20:29.875Z",
-  "total_records": 5044,
+  "last_updated": "2026-12-30T11:47:59.380Z",
+  "total_records": 5045,
   "domains": {
     "A": {
       "total": 64,
@@ -4151,7 +4151,7 @@
       ]
     },
     "I": {
-      "total": 304,
+      "total": 305,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4456,7 +4456,8 @@
         "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
         "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
-        "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants"
       ]
     },
     "J": {
@@ -13790,8 +13791,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "98135680aeb84836bcbfe3af256e1d9dc011f466ce1d9e0a3bd68fc48fbe49f4",
-      "created_at": "2026-12-27T19:45:29.017Z"
+      "content_hash": "3448072ea31bb7268878e0f73d916f50029de789c549e8b0e4d84fbd84bf9276",
+      "created_at": "2026-12-30T11:47:44.550Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -19068,8 +19069,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "1fe0df5b6d7b356fced8f257b44f552ac00a6ed8fbc969fd89c13232b769cfdf",
-      "created_at": "2026-12-29T00:38:52.854Z"
+      "content_hash": "f5a714833984470539859829f15153bd2dae21f2ea8b16e2800536f8c4e0514f",
+      "created_at": "2026-12-30T11:47:48.568Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -31354,8 +31355,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-research-knowledge-intel.md",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "content_hash": "8e422d838381ca63b56f28642ef5e594aa2712ea768824660bb2606b38305a91",
-      "created_at": "2026-12-22T07:21:45.529Z"
+      "content_hash": "1d066413d8fa7d76c500bc3952d739c459010cf48c8d6214faf6698d0c952c84",
+      "created_at": "2026-12-30T11:47:35.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat",
@@ -31363,8 +31364,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-research-knowl.md",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
-      "content_hash": "3af863bd40053d2923c8ef1ce3384926d886a330e71a904805de610ef81abd88",
-      "created_at": "2026-12-22T07:22:05.753Z"
+      "content_hash": "30bf426740196fafd1a985ba71265d0c193562d4cf9b2b536478bed80dceb98f",
+      "created_at": "2026-12-30T11:47:55.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co",
@@ -42527,8 +42528,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "0db6d6d84413bbcd2a633ecd3a8487ccb2f89b4d60fa0651c9020467502258a4",
-      "created_at": "2026-12-28T12:26:13.058Z"
+      "content_hash": "7e896174ac94f8a070349a47d77b12243b79072b91e413fcfb298237ca445cd5",
+      "created_at": "2026-12-30T11:47:35.565Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -52758,8 +52759,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "779445a673ccaf585c8f5ce3a4bb374a6896e1b996838579946bb58c822d2010",
-      "created_at": "2026-12-28T12:26:51.161Z"
+      "content_hash": "dbc6209f2c5fcb3dbe3fdbbd2e9c72ab45ba8ead7a192915a2cc3d1e6b055d79",
+      "created_at": "2026-12-30T11:47:54.107Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -80800,8 +80801,8 @@
       "title": "Content & Information Intelligence: mahmud0808-teledrive-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mahmud0808-teledrive-learnings-content-information-intelligence-mahmud0808-teled.md",
       "repository": "mahmud0808-teledrive-learnings",
-      "content_hash": "3f933100f24f797dfbd0330fa0a7ee44aa2c2f21db58af600808b26a3c04af65",
-      "created_at": "2026-12-19T16:11:59.974Z"
+      "content_hash": "0911a09f9ca32ad200c8256cfa9afb5fa6a5ecd5a1c064b959449957cf3ba3c8",
+      "created_at": "2026-12-30T11:47:59.380Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-labs-cascade-3-30b-a3b-core-inva",
@@ -92070,6 +92071,15 @@
       "repository": "wukongim-wukongim-learnings",
       "content_hash": "e0c02a2cd87dd2782b7a3d21b25c5b24b381924c9b942baa4a0bd7c04736c6fa",
       "created_at": "2026-12-30T11:20:22.394Z"
+    },
+    "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Mahmud0808/TeleDrive Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mahmud0808-teledrive-content-information-intelligence-mahmud0808-teledrive-core-.md",
+      "repository": "Mahmud0808/TeleDrive",
+      "content_hash": "29b1af9009693d2d6509ad87fb3beb8776396dd37aa5b3f4763d29931d4dcc36",
+      "created_at": "2026-12-30T11:47:41.185Z"
     }
   }
 }

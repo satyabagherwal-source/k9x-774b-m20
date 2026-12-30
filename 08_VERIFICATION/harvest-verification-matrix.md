@@ -22823,3 +22823,8 @@
 | `CYCLE-20261230-M1QU` | `2026-12-30T11:19:39.606Z` | `kubai087/kubai-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16612` | Yes (`b2a8519e...`) |
 | `CYCLE-20261230-M7R9` | `2026-12-30T11:19:47.397Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16613` | Yes (`0ebc89e3...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T11:20:19.664Z` | `wukongim-wukongim` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5C002975` [Domain K] | Yes (`c2848fa3...`) |
+| `CYCLE-20261230-LY7L` | `2026-12-30T11:47:34.641Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16614` | Yes (`fcf39a70...`) |
+| `CYCLE-20261230-LYV6` | `2026-12-30T11:47:35.490Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`2b042512...`) |
+| `CYCLE-20261230-M2N0` | `2026-12-30T11:47:40.380Z` | `Mahmud0808/TeleDrive` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16615` | Yes (`9ba66eda...`) |
+| `CYCLE-20261230-M55H` | `2026-12-30T11:47:43.637Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16616` | Yes (`af709991...`) |
+| `CYCLE-20261230-M8CZ` | `2026-12-30T11:47:47.795Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16617` | Yes (`8df21bf9...`) |

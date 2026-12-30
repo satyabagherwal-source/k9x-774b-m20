@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-61NR",
-    "timestamp": "2026-12-27T23:52:01.767Z",
-    "repository": "CrossPaste/crosspaste-desktop",
-    "learningId": "learn-github-crosspaste-crosspaste-desktop",
-    "contentHash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-PDKV",
-    "timestamp": "2026-12-28T00:07:03.679Z",
-    "repository": "microsoft/FrogNano-4B-2609",
-    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
-    "contentHash": "2f4fed1358088cac5022aa713224e529c053711e72a6067c7e5db035245b4b77",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-A82V",
-    "timestamp": "2026-12-28T00:23:16.327Z",
-    "repository": "FrancisRing/Prism",
-    "learningId": "learn-huggingface-francisring-prism",
-    "contentHash": "63bc8f3d3865b2bdb26186bb56130d2d8f1045c6e56756778ba3d389ef757b61",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-AFV2",
-    "timestamp": "2026-12-28T00:23:26.414Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-ALM5",
-    "timestamp": "2026-12-28T00:23:33.869Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a8f289c14aac9459708e57ea0f71217462eac3b459836b5b15a98b5f7fc2722d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-YCPF",
     "timestamp": "2026-12-28T00:42:02.067Z",
     "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -7490,6 +7415,81 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LY7L",
+    "timestamp": "2026-12-30T11:47:34.641Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LYV6",
+    "timestamp": "2026-12-30T11:47:35.490Z",
+    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+    "contentHash": "2b042512111d897bb1d0eca486cdb28a810911f2442ffd37a343eb03fd7fbb44",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-M2N0",
+    "timestamp": "2026-12-30T11:47:40.380Z",
+    "repository": "Mahmud0808/TeleDrive",
+    "learningId": "learn-github-mahmud0808-teledrive",
+    "contentHash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-M55H",
+    "timestamp": "2026-12-30T11:47:43.637Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-M8CZ",
+    "timestamp": "2026-12-30T11:47:47.795Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "8df21bf96a3858647a1b1fd24489efd1ef58eaa606a2a7345ad3b37eb7d83078",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

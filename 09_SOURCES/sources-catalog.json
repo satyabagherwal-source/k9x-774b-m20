@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "f47553d7",
+    "sourceVersion": "189ad2c8",
     "license": "Apache-2.0",
-    "contentHash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
-    "lastHarvestedAt": "2026-12-29T00:38:52.289Z",
+    "contentHash": "8df21bf96a3858647a1b1fd24489efd1ef58eaa606a2a7345ad3b37eb7d83078",
+    "lastHarvestedAt": "2026-12-30T11:47:47.800Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "af9983c9",
+    "sourceVersion": "6aea7b8f",
     "license": "Apache-2.0",
-    "contentHash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
-    "lastHarvestedAt": "2026-12-27T19:45:28.271Z",
+    "contentHash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
+    "lastHarvestedAt": "2026-12-30T11:47:43.642Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "e6de6975",
+    "sourceVersion": "adeca345",
     "license": "MIT",
-    "contentHash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
-    "lastHarvestedAt": "2026-12-28T12:26:12.583Z",
+    "contentHash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
+    "lastHarvestedAt": "2026-12-30T11:47:34.646Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -10675,8 +10675,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "8abf812c402772d4aa423092e59c41a71c0494763823fffdceca0ae5d48529a1",
-    "lastHarvestedAt": "2026-12-22T07:21:45.041Z",
+    "contentHash": "2b042512111d897bb1d0eca486cdb28a810911f2442ffd37a343eb03fd7fbb44",
+    "lastHarvestedAt": "2026-12-30T11:47:35.495Z",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf"
   },
   "makecindy-cindy": {
@@ -15133,10 +15133,10 @@
     "repository": "Mahmud0808/TeleDrive",
     "platform": "github",
     "sourceUrl": "https://github.com/Mahmud0808/TeleDrive",
-    "sourceVersion": "f86f99c4",
+    "sourceVersion": "e88ff9cc",
     "license": "Apache-2.0",
-    "contentHash": "8292be38705b8908318fc2d5ac249e538778f91dab658fbf3b220836e6e7ea80",
-    "lastHarvestedAt": "2026-12-23T03:36:49.416Z",
+    "contentHash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
+    "lastHarvestedAt": "2026-12-30T11:47:40.385Z",
     "learningId": "learn-github-mahmud0808-teledrive"
   },
   "hf-nvidia-nemotron-labs-cascade-3-30b-a3b": {

@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T11:19:47.408Z",
-  "total_cycles_completed": 21396,
-  "total_learnings_persisted": 21396,
-  "total_rules_promoted": 17963,
+  "last_updated": "2026-12-30T11:47:47.807Z",
+  "total_cycles_completed": 21401,
+  "total_learnings_persisted": 21401,
+  "total_rules_promoted": 17967,
   "history": [
-    {
-      "timestamp": "2026-12-29T17:17:20.283Z",
-      "repository": "ynqa/jnv",
-      "learningId": "learn-github-ynqa-jnv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:17:21.813Z",
-      "repository": "miso-belica/jusText",
-      "learningId": "learn-github-miso-belica-justext",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:17:33.135Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:36:01.604Z",
-      "repository": "scrapinghub/dateparser",
-      "learningId": "learn-github-scrapinghub-dateparser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:36:08.993Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T17:36:14.055Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-30T11:19:47.408Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:47:34.652Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:47:35.503Z",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:47:40.392Z",
+      "repository": "Mahmud0808/TeleDrive",
+      "learningId": "learn-github-mahmud0808-teledrive",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:47:43.648Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:47:47.807Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

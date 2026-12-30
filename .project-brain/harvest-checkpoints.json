@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T11:19:47.411Z",
+  "last_updated": "2026-12-30T11:47:47.811Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
-      "verified_at": "2026-12-29T00:38:52.303Z",
+      "content_hash": "8df21bf96a3858647a1b1fd24489efd1ef58eaa606a2a7345ad3b37eb7d83078",
+      "verified_at": "2026-12-30T11:47:47.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:38:52.303Z"
+      "last_updated": "2026-12-30T11:47:47.810Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
-      "verified_at": "2026-12-27T19:45:28.281Z",
+      "content_hash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
+      "verified_at": "2026-12-30T11:47:43.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:45:28.281Z"
+      "last_updated": "2026-12-30T11:47:43.652Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
-      "verified_at": "2026-12-28T12:26:12.594Z",
+      "content_hash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
+      "verified_at": "2026-12-30T11:47:34.656Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T12:26:12.594Z"
+      "last_updated": "2026-12-30T11:47:34.656Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -16041,14 +16041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "content_hash": "8abf812c402772d4aa423092e59c41a71c0494763823fffdceca0ae5d48529a1",
-      "verified_at": "2026-12-22T07:21:45.055Z",
+      "content_hash": "2b042512111d897bb1d0eca486cdb28a810911f2442ffd37a343eb03fd7fbb44",
+      "verified_at": "2026-12-30T11:47:35.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:21:45.055Z"
+      "last_updated": "2026-12-30T11:47:35.507Z"
     },
     "makecindy/cindy": {
       "repository": "makecindy/cindy",
@@ -22911,14 +22911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mahmud0808-teledrive",
-      "content_hash": "8292be38705b8908318fc2d5ac249e538778f91dab658fbf3b220836e6e7ea80",
-      "verified_at": "2026-12-23T03:36:49.427Z",
+      "content_hash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
+      "verified_at": "2026-12-30T11:47:40.395Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:36:49.427Z"
+      "last_updated": "2026-12-30T11:47:40.395Z"
     },
     "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
       "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",

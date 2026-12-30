@@ -4,22 +4,22 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "98ec30ab",
+  "source_version": "189ad2c8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T23:53:08.787Z",
+  "timestamp": "2026-12-30T11:47:48.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `98ec30ab`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T23:53:08.787Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `189ad2c8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T11:47:48.209Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apple/foundationdb` (Commit: `98ec30ab`)
+- **Target Repository**: `apple/foundationdb` (Commit: `189ad2c8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:53:06.476Z  
+> **Harvest Timestamp**: 2026-12-30T11:47:46.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16978 stars
+- **Stars / Engagement**: 17003 stars
 
 ---
 
@@ -1961,30 +1961,599 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98ec30ab` (2026-12-24)
-**Commit Message**: Build RocksDB trace tools only when ROCKSDB_TOOLS is ON (#14948)
+### Incident Patch 1: `189ad2c8` (2026-12-29)
+**Commit Message**: Merge pull request #15003 from tclinkenbeard-oai/dev/tclinkenbeard/bulk-history-cap
 
-ROCKSDB_TOOLS defaults to OFF and is passed to RocksDB as WITH_TOOLS and WITH_CORE_TOOLS, but was not for WITH_TRACE_TOOLS. RocksDB enables that option separately and by default, so every build still linked trace_analyzer and block_cache_trace_analyzer.
+Enforce the bulk load job history limit across all pages
 
-**File**: `cmake/CompileRocksDB.cmake` (modified, +1/-0)
+**File**: `fdbclient/ManagementAPI.cpp` (modified, +111/-41)
 ```diff
-@@ -108,6 +108,7 @@ set(RocksDB_CMAKE_ARGS
-     -DWITH_TESTS=OFF
-     -DWITH_TOOLS=${ROCKSDB_TOOLS}
-     -DWITH_CORE_TOOLS=${ROCKSDB_TOOLS}
-+    -DWITH_TRACE_TOOLS=${ROCKSDB_TOOLS}
-     -DWITH_BENCHMARK_TOOLS=OFF
-     -DWITH_BZ2=OFF
-     -DWITH_LZ4=ON
+@@ -20,6 +20,7 @@
+ 
+ #include <cinttypes>
+ #include <cstddef>
++#include <set>
+ #include <string>
+ #include <vector>
+ 
+@@ -2791,63 +2792,132 @@ Future<Void> setBulkLoadFinalizeTransaction(Transaction* tr, KeyRange range, UID
+ 	    tr, bulkLoadTaskPrefix, bulkLoadTaskState.getRange(), bulkLoadTaskStateValue(bulkLoadTaskState));
+ }
+ 
+-// This is the only place to update job history map. So, we check the number of job history entries here is sufficient
+-// to maintain that the number of jobs in the history is no more than BULKLOAD_JOB_HISTORY_COUNT_MAX.
++namespace {
++// Reserve a slot for the job being archived, even when it reuses an ID. History is
++// keyed by ID, so the oldest jobs may be on any page.
++class BulkLoadHistoryRetention {
++public:
++	BulkLoadHistoryRetention(UID newId, int limit) : newId(newId), limit(limit) { ASSERT(limit > 0); }
++
++	void consider(UID id, double submitTime) {
++		if (id == newId) {
++			return;
++		}
++		recent.emplace(submitTime, id);
++		if (recent.size() == limit) {
++			overfull = evicted.present();
++			evicted = recent.begin()->second;
++			recent.erase(recent.begin());
++		}
++	}
++
++	std::vector<KeyRange> evictions() const {
++		if (!evicted.present()) {
++			return {};
++		}
++		if (!overfull) {
++			return { singleKeyRange(bulkLoadJobHistoryKeyFor(evicted.get())) };
++		}
++
++		// Older versions could grow the history without bound. Clear the gaps between
++		// retained keys so the number of mutations is bounded by the configured limit.
++		std::set<Key> keep;
++		for (const auto& [time, id] : recent) {
++			keep.insert(bulkLoadJobHistoryKeyFor(id));
++		}
++		std::vector<KeyRange> ranges;
++		Key begin = bulkLoadJobHistoryKeys.begin;
++		for (const auto& key : keep) {
++			ranges.emplace_back(KeyRangeRef(begin, key));
++			begin = keyAfter(key);
++		}
++		ranges.emplace_back(KeyRangeRef(begin, bulkLoadJobHistoryKeys.end));
++		return ranges;
++	}
++
++private:
++	const UID newId;
++	const size_t limit;
++	std::set<std::pair<double, UID>> recent;
++	Optional<UID> evicted;
++	bool overfull = false;
++};
++} // namespace
++
+ Future<Void> addBulkLoadJobToHistory(Transaction* tr, BulkLoadJobState jobState) {
+-	Key newJobKey = bulkLoadJobHistoryKeyFor(jobState.getJobId());
+-	RangeResult jobHistoryResult;
+-	Optional<BulkLoadJobState> oldestJobState; // Set to remove when the job history is full.
+-	Key beginKey = bulkLoadJobHistoryKeys.begin;
+-	Key endKey = bulkLoadJobHistoryKeys.end;
++	const int limit = CLIENT_KNOBS->BULKLOAD_JOB_HISTORY_COUNT_MAX;
++	if (limit <= 0) {
++		// Do not leave stale outcomes behind when a job ID is reused with history disabled.
++		tr->clear(bulkLoadJobHistoryKeys);
++		co_return;
++	}
++	BulkLoadHistoryRetention retention(jobState.getJobId(), limit);
++	const GetRangeLimits pageLimit(GetRangeLimits::ROW_LIMIT_UNLIMITED, CLIENT_KNOBS->REPLY_BYTE_LIMIT);
++	Key begin = bulkLoadJobHistoryKeys.begin;
+ 	while (true) {
+-		jobHistoryResult.clear();
+-		jobHistoryResult =
+-		    co_await tr->getRange(KeyRangeRef(beginKey, endKey), CLIENT_KNOBS->BULKLOAD_JOB_HISTORY_COUNT_MAX * 2);
+-		// Set limit twice the max count to check the number of jobs in the history is no more than the max
+-		// count.
+-		for (int i = 0; i < jobHistoryResult.size(); i++) {
+-			ASSERT_WE_THINK(!jobHistoryResult[i].value.empty());
+-			if (jobHistoryResult[i].value.empty()) {
++		RangeResult page = co_await tr->getRange(KeyRangeRef(begin, bulkLoadJobHistoryKeys.end), pageLimit);
++		for (const auto& row : page) {
++			ASSERT_WE_THINK(!row.value.empty());
++			if (row.value.empty()) {
+ 				TraceEvent(SevError, "DDBulkLoadJobHistoryHasEmptyValue", jobState.getJobId());
+ 				continue;
+ 			}
+-			BulkLoadJobState jobStateInHistory = decodeBulkLoadJobState(jobHistoryResult[i].value);
+-			ASSERT_WE_THINK(jobStateInHistory.isValid());
+-			if (!jobStateInHistory.isValid()) {
++			BulkLoadJobState job = decodeBulkLoadJobState(row.value);
++			ASSERT_WE_THINK(job.isValid());
++			if (!job.isValid()) {
+ 				TraceEvent(SevError, "DDBulkLoadJobHistoryInvalidState", jobState.getJobId())
+-				    .detail("JobState", jobStateInHistory.toString());
++				    .detail("JobState", job.toString());
+ 				continue;
+ 			}
+-			if (jobStateInHistory.getJobId() == jobState.getJobId()) {
+-				tr->set(newJobKey, bulkLoadJobValue(jobState));
+-				// BulkLoad job with the same jobId can run for multiple times, we only keep the latest one
+-				// in the history.
+-				co_return;
+-			}
+-			if (jobHistoryResult.size() > CLIENT_KNOBS->BULKLOAD_JOB_HISTORY_COUNT_MAX) {
+-				TraceEvent(SevError, "DDBulkLoadJobHistoryCountExceed", jobState.getJobId())
+-				    .detail("JobHistoryCount", jobHistoryResult.size())
+-				    .detail("More", jobHistoryResult.more);
+-			}
+-			if (jobHistoryResult.size() >= CLIENT_KNOBS->BULKLOAD_JOB_HISTORY_COUNT_MAX && oldestJobState.present() &&
+-			    jobStateInHistory.getSubmitTime() < oldestJobState.get().getSubmitTime()) {
+-				oldestJobState = jobStateInHistory;
+-			}
++			retention.consider(job.getJobId(), job.getSubmitTime());
+ 		}
+-		if (jo
+```
+
+---
+
+### Incident Patch 2: `3e727dfc` (2026-12-29)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into dev/tclinkenbeard/bulk-history-cap
+
+**File**: `fdbclient/S3BlobStore.cpp` (modified, +40/-19)
+```diff
+@@ -592,6 +592,19 @@ Future<bool> S3BlobStoreEndpoint::preRetryCheck(std::string const& verb,
+ 	}
+ }
+ 
++// Validate progress before publishing objects or starting recursive listings.
++static std::string nextListToken(xml_node<>* result, const std::string& previous) {
++	auto* truncated = result->first_node("IsTruncated");
++	if (!truncated || strcmp(truncated->value(), "false") == 0) {
++		return {};
++	}
++	auto* next = result->first_node("NextContinuationToken");
++	if (strcmp(truncated->value(), "true") != 0 || !next || !next->value_size() || previous == next->value()) {
++		throw http_bad_response();
++	}
++	return next->value();
++}
++
+ Future<Void> listObjectsStream_impl(Reference<S3BlobStoreEndpoint> bstore,
+                                     std::string bucket,
+                                     PromiseStream<S3BlobStoreEndpoint::ListResult> results,
+@@ -617,10 +630,9 @@ Future<Void> listObjectsStream_impl(Reference<S3BlobStoreEndpoint> bstore,
+ 		resource.append("&delimiter=").append(std::string(1, delimiter.get()));
+ 
+ 	std::string continuationToken;
+-	bool more = true;
+ 	std::vector<Future<Void>> subLists;
+ 
+-	while (more) {
++	do {
+ 		co_await bstore->concurrentLists.take();
+ 		FlowLock::Releaser listReleaser(bstore->concurrentLists, 1);
+ 
+@@ -659,25 +671,11 @@ Future<Void> listObjectsStream_impl(Reference<S3BlobStoreEndpoint> bstore,
+ 			}
+ 
+ 			xml_node<>* n = result->first_node();
+-			more = false;
+-			continuationToken.clear();
++			continuationToken = nextListToken(result, continuationToken);
+ 
+ 			while (n != nullptr) {
+ 				const char* name = n->name();
+-				if (strcmp(name, "IsTruncated") == 0) {
+-					const char* val = n->value();
+-					if (strcmp(val, "true") == 0) {
+-						more = true;
+-					} else if (strcmp(val, "false") == 0) {
+-						more = false;
+-					} else {
+-						throw http_bad_response();
+-					}
+-				} else if (strcmp(name, "NextContinuationToken") == 0) {
+-					if (n->value() != nullptr) {
+-						continuationToken = n->value();
+-					}
+-				} else if (strcmp(name, "Contents") == 0) {
++				if (strcmp(name, "Contents") == 0) {
+ 					S3BlobStoreEndpoint::ObjectInfo object;
+ 
+ 					xml_node<>* key = n->first_node("Key");
+@@ -724,7 +722,7 @@ Future<Void> listObjectsStream_impl(Reference<S3BlobStoreEndpoint> bstore,
+ 			}
+ 			throw http_bad_response();
+ 		}
+-	}
++	} while (!continuationToken.empty());
+ 
+ 	co_await waitForAll(subLists);
+ }
+@@ -1745,6 +1743,29 @@ TEST_CASE("/backup/s3/virtual_hosting_list_resource_path") {
+ 	return Void();
+ }
+ 
++TEST_CASE("/backup/s3/listContinuation") {
++	auto next = [](std::string xml) {
++		xml_document<> doc;
++		doc.parse<0>(xml.data());
++		return nextListToken(&doc, "first");
++	};
++	ASSERT(next("<IsTruncated>false</IsTruncated>").empty());
++	const std::string more = "<IsTruncated>true</IsTruncated>";
++	ASSERT_EQ(next(more + "<NextContinuationToken>next+/=</NextContinuationToken>"), "next+/=");
++	for (auto token : { "",
++	                    "<NextMarker>first</NextMarker>",
++	                    "<NextContinuationToken/>",
++	                    "<NextContinuationToken>first</NextContinuationToken>" }) {
++		try {
++			next(more + token);
++			ASSERT(false);
++		} catch (Error& e) {
++			ASSERT_EQ(e.code(), error_code_http_bad_response);
++		}
++	}
++	co_return;
++}
++
+ TEST_CASE("/backup/s3/constructResourcePath") {
+ 	// Test that leading slashes in object keys are properly stripped
+ 	// S3 object keys should not start with '/', but if passed, we normalize them
+```
+
+**File**: `fdbrpc/HTTP.cpp` (modified, +74/-1)
+```diff
+@@ -577,13 +577,86 @@ Future<Void> read_http_response(Reference<HTTP::IncomingResponse> r, Reference<I
+ 
+ 	bool skipCheckMD5 = r->code == 206 && FLOW_KNOBS->HTTP_RESPONSE_SKIP_VERIFY_CHECKSUM_FOR_PARTIAL_CONTENT;
+ 
+-	co_await readHTTPData(&r->data, conn, &buf, &pos, header_only, skipCheckMD5);
++	// DELETE may have a framed response body. Only a no-content status lets us stop at the
++	// headers, even when the first read contains none of the body.
++	co_await readHTTPData(
++	    &r->data, conn, &buf, &pos, header_only || r->code == HTTP_STATUS_CODE_NO_CONTENT, skipCheckMD5);
+ }
+ 
+ Future<Void> HTTP::IncomingResponse::read(Reference<IConnection> conn, bool header_only) {
+ 	return read_http_response(Reference<HTTP::IncomingResponse>::addRef(this), conn, header_only);
+ }
+ 
++namespace {
++// Never combine consecutive fragments in a single read.
++class FragmentedResponse final : public IConnection, public ReferenceCounted<FragmentedResponse> {
++public:
++	explicit FragmentedResponse(std::vector<std::string> fragments) : fragments(std::move(fragments)) {}
++	void addref() override { ReferenceCounted<FragmentedResponse>::addref(); }
++	void delref() override { ReferenceCounted<FragmentedResponse>::delref(); }
++	void close() override {}
++	Future<Void> acceptHandshake() override { throw unsupported_operation(); }
++	Future<Void> connectHandshake() override { throw unsupported_operation(); }
++	Future<Void> onWritable() override { throw unsupported_operation(); }
++	Future<Void> onReadable() override { throw unsupported_operation(); }
++	int write(SendBuffer const*, int) override { throw unsupported_operation(); }
++	NetworkAddress getPeerAddress() const override { throw unsupported_operation(); }
++	bool hasTrustedPeer() const override { return false; }
++	UID getDebugID() const override { return UID(); }
++	boost::asio::ip::tcp::socket& getSocket() override { throw unsupported_operation(); }
++
++	int read(uint8_t* begin, uint8_t* end) override {
++		ASSERT(index < fragments.size());
++		auto& part = fragments[index];
++		size_t n = std::min<size_t>(end - begin, part.size() - offset);
++		memcpy(begin, part.data() + offset, n);
++		offset += n;
++		if (offset == part.size()) {
++			++index;
++			offset = 0;
++		}
++		return static_cast<int>(n);
++	}
++
++private:
++	std::vector<std::string> fragments;
++	size_t index = 0, offset = 0;
++};
++} // namespace
++
++TEST_CASE("/fdbrpc/HTTP/DeleteResponseFraming") {
++	const std::string header = "HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\n";
++	auto conn = makeReference<FragmentedResponse>(std::vector<std::string>{
++	    header,
++	    "done",
++	    header + "next",
++	    header + "done",
++	    "HTTP/1.1 404 Not Found\r\nTransfer-Encoding: chunked\r\n\r\n",
++	    "4\r\ngone\r\n0\r\n\r\n",
++	    "HTTP/1.1 204 No Content\r\n\r\n",
++	    header,
++	});
++	OutgoingRequest request;
++	request.verb = HTTP_VERB_DELETE;
++	auto response = makeReference<IncomingResponse>();
++	co_await response->read(conn, request.isHeaderOnlyResponse());
++	ASSERT_EQ(response->data.content, "done");
++	co_await response->read(conn);
++	ASSERT_EQ(response->data.content, "next");
++	co_await response->read(conn, request.isHeaderOnlyResponse());
++	ASSERT_EQ(response->data.content, "done");
++	co_await response->read(conn, request.isHeaderOnlyResponse());
++	ASSERT_EQ(response->data.content, "gone");
++	co_await response->read(conn, request.isHeaderOnlyResponse());
++	ASSERT_EQ(response->code, HTTP_STATUS_CODE_NO_CONTENT);
++	ASSERT(response->data.content.empty());
++	request.verb = HTTP_VERB_HEAD;
++	co_await response->read(conn, request.isHeaderOnlyResponse());
++	ASSERT_EQ(response->data.contentLen, 4);
++	ASSERT(response->data.content.empty());
++	conn->close();
++}
++
+ // Do a request, get a Response.
+ // Request content is provided as UnsentPacketQueue in req, which will be depleted as bytes are sent but the queue
+ // itself must live for the life of this actor and be destroyed by the caller
+```
+
+**File**: `fdbrpc/include/fdbrpc/HTTP.h` (modified, +1/-3)
+```diff
+@@ -95,9 +95,7 @@ struct RequestBase : ReferenceCounted<RequestBase<T>> {
+ 	std::string resource;
+ 	HTTPData<T> data;
+ 
+-	bool isHeaderOnlyResponse() {
+-		return verb == HTTP_VERB_HEAD || verb == HTTP_VERB_DELETE || verb == HTTP_VERB_CONNECT;
+-	}
++	bool isHeaderOnlyResponse() const { return verb == HTTP_VERB_HEAD || verb == HTTP_VERB_CONNECT; }
+ };
+ 
+ // TODO: utility for constructing packet buffer from string OutgoingRequest
+```
+
+**File**: `fdbserver/datadistributor/ShardsAffectedByTeamFailure.cpp` (modified, +0/-27)
+```diff
+@@ -284,33 +284,6 @@ void ShardsAffectedByTeamFailure::assignRangeToTeams(KeyRangeRef keys, const std
+ 	finishMove(keys);
+ }
+ 
+-bool ShardsAffectedByTeamFailure::removeFailedServerForSingleRange(ShardsAffectedByTeamFailure::Team& team,
+-                                                                   const UID& id,
+-                                                                   KeyRangeRef keys) {
+-	if (team.hasServer(id)) {
+-		erase(team, keys);
+-		team.removeServer(id);
+-		insert(team, keys);
+-		return true;
+-	}
+-	return false;
+-}
+-
+-void ShardsAffectedByTeamFailure::removeFailedServerForRange(KeyRangeRef keys, const UID& serverID) {
+-	auto rs = shard_teams.intersectingRanges(keys);
+-	for (auto it = rs.begin(); it != rs.end(); ++it) {
+-		// first team vector
+-		for (auto t = it->value().first.begin(); t != it->value().first.end(); ++t) {
+-			removeFailedServerForSingleRange(*t, serverID, it->range());
+-		}
+-		// second team vector
+-		for (auto t = it->value().second.begin(); t != it->value().second.end(); ++t) {
+-			removeFailedServerForSingleRange(*t, serverID, it->range());
+-		}
+-	}
+-	check();
+-}
+-
+ auto ShardsAffectedByTeamFailure::intersectingRanges(KeyRangeRef keyRange) const -> decltype(shard_teams)::ConstRanges {
+ 	return shard_teams.intersectingRanges(keyRange);
+ }
+```
+
+**File**: `fdbserver/datadistributor/ShardsAffectedByTeamFailure.h` (modified, +0/-11)
+```diff
+@@ -51,14 +51,6 @@ class ShardsAffectedByTeamFailure : public ReferenceCounted<ShardsAffectedByTeam
+ 		bool operator==(const Team& r) const { return servers == r.servers && primary == r.primary; }
+ 		bool operator!=(const Team& r) const { return !(*this == r); }
+ 
+-		bool hasServer(const UID& id) const { return std::find(servers.begin(), servers.end(), id) != servers.end(); }
+-
+-		bool removeServer(const UID& id) {
+-			auto oldSize = servers.size();
+-			servers.erase(std::remove(servers.begin(), servers.end(), id), servers.end());
+-			return oldSize != servers.size();
+-		}
+-
+ 		std::string toString() const { return describe(servers); };
+ 	};
+ 
+@@ -134,15 +126,12 @@ class ShardsAffectedByTeamFailure : public ReferenceCounted<ShardsAffectedByTeam
+ 	// only insert into team_shards
+ 	void insert(Team team, KeyRange const& range);
+ 
+-	bool removeFailedServerForSingleRange(ShardsAffectedByTeamFailure::Team& team, const UID& id, KeyRangeRef keys);
+-
+ public:
+ 	// return the iterator that traversing all ranges
+ 	auto getAllRanges() const -> decltype(shard_teams)::ConstRanges;
+ 	auto intersectingRanges(KeyRangeRef keyRange) const -> decltype(shard_teams)::ConstRanges;
+ 	// get total shards count
+ 	size_t getNumberOfShards() const;
+-	void removeFailedServerForRange(KeyRangeRef keys, const UID& serverID);
+ };
+ 
+ #endif // FOUNDATIONDB_SHARDSAFFECTEDBYTEAMFAILURE_H
+```
+
+**File**: `fdbserver/mocks3/MockS3Server.cpp` (modified, +60/-45)
+```diff
+@@ -1327,41 +1327,11 @@ class MockS3ServerImpl {
+ 			return Void();
+ 		}
+ 
+-		// Collect all matching objects first
+-		std::vector<std::pair<std::string, const ObjectData*>> matchingObjects;
+-		for (const auto& objectPair : bucketIter->second) {
+-			const std::string& objectName = objectPair.first;
+-			const ObjectData& objectData = objectPair.second;
+-
+-			// Apply prefix filter
+-			if (!prefix.empty() && objectName.find(prefix) != 0) {
+-				continue;
+-			}
+-
+-			matchingObjects.push_back({ objectName, &objectData });
+-		}
+-
+-		// Sort objects by name for consistent pagination
+-		std::sort(matchingObjects.begin(), matchingObjects.end());
+-
+-		// Find starting point for pagination
+-		size_t startIndex = 0;
+-		if (!marker.empty()) {
+-			for (size_t i = 0; i < matchingObjects.size(); i++) {
+-				if (matchingObjects[i].first > marker) {
+-					startIndex = i;
+-					break;
+-				}
+-			}
+-		} else if (!continuationToken.empty()) {
+-			// Simple continuation token implementation (just use the last object name)
+-			for (size_t i = 0; i < matchingObjects.size(); i++) {
+-				if (matchingObjects[i].first > continuationToken) {
+-					startIndex = i;
+-					break;
+-				}
+-			}
+-		}
++		bool v2 = queryParams.contains("list-type") && queryParams.at("list-type") == "2";
++		const auto& cursor = v2 ? continuationToken : marker;
++		const auto& objects = bucketIter->second;
++		// The mock uses the last key as its cursor, even if it has since been deleted.
++		auto it = cursor.empty() || cursor < prefix ? objects.lower_bound(prefix) : objects.upper_bound(cursor);
+ 
+ 		// Build list of objects for this page
+ 		std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult>\n";
+@@ -1375,11 +1345,9 @@ class MockS3ServerImpl {
+ 
+ 		int count = 0;
+ 		std::string lastKey;
+-		size_t totalMatching = matchingObjects.size();
+-
+-		for (size_t i = startIndex; i < matchingObjects.size() && count < maxKeys; i++) {
+-			const std::string& objectName = matchingObjects[i].first;
+-			const ObjectData* objectData = matchingObjects[i].second;
++		for (; it != objects.end() && it->first.starts_with(prefix) && count < maxKeys; ++it) {
++			const std::string& objectName = it->first;
++			const ObjectData* objectData = &it->second;
+ 
+ 			xml += "<Contents>\n";
+ 			xml += "<Key>" + objectName + "</Key>\n";
+@@ -1394,11 +1362,12 @@ class MockS3ServerImpl {
+ 		}
+ 
+ 		// Determine if there are more results
+-		bool isTruncated = (startIndex + count) < totalMatching;
++		bool isTruncated = count > 0 && it != objects.end() && it->first.starts_with(prefix);
+ 		xml += "<IsTruncated>" + std::string(isTruncated ? "true" : "false") + "</IsTruncated>\n";
+ 
+-		if (isTruncated && !lastKey.empty()) {
+-			xml += "<NextMarker>" + lastKey + "</NextMarker>\n";
++		if (isTruncated) {
++			xml += v2 ? "<NextContinuationToken>" + lastKey + "</NextContinuationToken>\n"
++			          : "<NextMarker>" + lastKey + "</NextMarker>\n";
+ 		}
+ 
+ 		xml += "</ListBucketResult>";
+@@ -1409,8 +1378,6 @@ class MockS3ServerImpl {
+ 		    .detail("Bucket", bucket)
+ 		    .detail("Prefix", prefix)
+ 		    .detail("ObjectCount", count)
+-		    .detail("StartIndex", startIndex)
+-		    .detail("TotalMatching", totalMatching)
+ 		    .detail("IsTruncated", isTruncated)
+ 		    .detail("NextMarker", isTruncated ? lastKey : "");
+ 
+@@ -1656,6 +1623,54 @@ Future<Void> startMockS3Server(NetworkAddress listenAddress) {
+ 	}
+ }
+ 
++TEST_CASE("/MockS3Server/listPagination") {
++	auto& buckets = getGlobalStorage().buckets;
++	static constexpr char bucket[] = "list-pagination-test";
++	auto& objects = buckets[bucket];
++	for (auto key : { "a", "p/1", "p/2", "p/3", "p/4", "p/5", "q" }) {
++		objects.emplace(key, MockS3GlobalStorage::ObjectData("value"));
++	}
++
++	auto list = [](bool v2, std::string cursor) -> Future<std::string> {
++		MockS3ServerImpl server;
++		std::map<std::string, std::string> params = { { "prefix", "p/" }, { "max-keys", "2" } };
++		if (v2) {
++			params["list-type"] = "2";
++		}
++		params[v2 ? "continuation-token" : "marker"] = cursor;
++		UnsentPacketQueue body;
++		auto response = makeReference<HTTP::OutgoingResponse>();
++		response->data.content = &body;
++		co_await MockS3ServerImpl::handleListObjects(&server, {}, response, bucket, params);
++		std::string xml;
++		for (SendBuffer* b = body.getUnsent(); b; b = b->next) {
++			xml.append(reinterpret_cast<const char*>(b->data()), b->bytes_written);
++		}
++		co_return xml;
++	};
++
++	auto legacy = co_await list(false, "");
++	ASSERT(legacy.find("<NextMarker>p/2</NextMarker>") != std::string::npos);
++	for (int page = 0; page < 3; ++page) {
++		auto xml = co_await list(true, page == 0 ? "" : "p/" + std::to_string(2 * page));
++		for (int key = 1; key <= 5; ++key) {
++			bool found = xml.find("<Key>p/" + std::to_string(key) + "</Key>") != std::string::npos;
++			ASSERT_EQ(found, (key - 1) / 2 == page);
++		}
++		if (page < 2) {
++			std::string last = "p/" + std::to_string(2 * (page + 1));
++			ASSERT(xml.find("<NextContinuationToken>" + last + "</NextContinuationT
+```
+
+**File**: `fdbserver/ratekeeper/Ratekeeper.cpp` (modified, +0/-2)
+```diff
+@@ -762,8 +762,6 @@ void Ratekeeper::updateRate(RatekeeperLimits* limits) {
+ 		zoneReasons[ss.locality.zoneId()].insert(ssLimitReason);
+ 	}
+ 
+-	tagThrottler->updateThrottling(storageQueueInfo);
+-
+ 	std::set<Optional<Standalone<StringRef>>> ignoredMachines;
+ 	for (auto ss = storageTpsLimitReverseIndex.begin();
+ 	     ss != storageTpsLimitReverseIndex.end() && ss->first < limits->tpsLimit;
+```
+
+**File**: `fdbserver/ratekeeper/TagThrottler.h` (modified, +0/-2)
+```diff
+@@ -36,7 +36,6 @@ class ITagThrottler {
+ 	virtual int64_t manualThrottleCount() const = 0;
+ 	virtual bool isAutoThrottlingEnabled() const = 0;
+ 	virtual Future<Void> tryUpdateAutoThrottling(StorageQueueInfo const&) = 0;
+-	virtual void updateThrottling(Map<UID, StorageQueueInfo> const&) = 0;
+ };
+ 
+ class TagThrottler : public ITagThrottler {
+@@ -56,5 +55,4 @@ class TagThrottler : public ITagThrottler {
+ 	int64_t manualThrottleCount() const override;
+ 	bool isAutoThrottlingEnabled() const override;
+ 	Future<Void> tryUpdateAutoThrottling(StorageQueueInfo const&) override;
+-	void updateThrottling(Map<UID, StorageQueueInfo> const&) override {}
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14949** (2026-12-24): [release-8.0] Retry HTTP 408 and 504 responses in blob store requests (#14790) (@arnav-ag)
-- **PR #14948** (2026-12-24): Build RocksDB trace tools only when `ROCKSDB_TOOLS` is on (@arnav-ag)
-- **PR #14928** (closed): [release-7.4] Restore range files with one clear per transaction, and skip it when the span is empty (@nos-a)
-- **PR #14927** (closed): [release-7.4] Stop audit tasks that outlive their audit or their data distributor (@nos-a)
-- **PR #14926** (closed): [release-7.4] Add CompareBackups workload for dual-backup validation (@nos-a)
-- **PR #14925** (closed): [release-7.4] Make the validate_restore audit retry transient reads and compare through a common boundary (@nos-a)
+- **PR #15021** (closed): Make RandomMoveKeys restore the data distribution mode only if unchanged (@arnav-ag)
+- **PR #15020** (closed): Add owner-tagged data distribution holds (@arnav-ag)
+- **PR #15008** (2026-12-28): Remove the unused Ratekeeper throttling hook (@tclinkenbeard-oai)
+- **PR #15004** (2026-12-29): Consume framed HTTP DELETE responses before reusing the connection (@tclinkenbeard-oai)
+- **PR #15003** (2026-12-29): Enforce the bulk load job history limit across all pages (@tclinkenbeard-oai)
+- **PR #14999** (2026-12-28): Advance MockS3 listings with V2 tokens and reject stalled pages (@tclinkenbeard-oai)
 
 ---
 
@@ -2004,31 +2573,88 @@ ROCKSDB_TOOLS defaults to OFF and is passed to RocksDB as WITH_TOOLS and WITH_CO
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build RocksDB trace tools only when ROCKSDB_TOOLS is ON
+## X. Empirical Invariant Guard in ManagementAPI.cpp
 
 **RULE**:
-When implementing operations in `cmake/CompileRocksDB.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbclient/ManagementAPI.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98ec30ab`: Build RocksDB trace tools only when ROCKSDB_TOOLS is ON. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `189ad2c8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmake/CompileRocksDB.cmake`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/ManagementAPI.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    -DWITH_TRACE_TOOLS=${ROCKSDB_TOOLS}
+#include <set>
+namespace {
+// Reserve a slot for the job being archived, even when it reuses an ID. History is
+// keyed by ID, so the oldest jobs may be on any page.
+class BulkLoadHistoryRetention {
+public:
+	BulkLoadHistoryRetention(UID newId, int limit) : newId(newId), limit(limit) { ASSERT(limit > 0); }
+
+	void consider(UID id, double submitTime) {
+		if (id == newId) {
+			return;
+		}
+		recent.emplace(submitTime, id);
+		if (recent.size() == limit) {
+			overfull = evicted.present();
+			evicted = recent.begin()->second;
+			recent.erase(recent.begin());
+		}
+	}
+
+	std::vector<KeyRange> evictions() const {
+		if (!evicted.present()) {
+			return {};
+		}
+		if (!overfull) {
+			return { singleKeyRange(bulkLoadJobHistoryKeyFor(evicted.get())) };
+		}
+
+		// Older versions could grow the history without bound. Clear the gaps between
+		// retained keys so the number of mutations is bounded by the configured limit.
+		std::set<Key> keep;
+		for (const auto& [time, id] : recent) {
+			keep.insert(bulkLoadJobHistoryKeyFor(id));
+		}
+		std::vector<KeyRange> ranges;
+		Key begin = bulkLoadJobHistoryKeys.begin;
+		for (const auto& key : keep) {
+			ranges.emplace_back(KeyRangeRef(begin, key));
+			begin = keyAf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// This is the only place to update job history map. So, we check the number of job history entries here is sufficient
+// to maintain that the number of jobs in the history is no more than BULKLOAD_JOB_HISTORY_COUNT_MAX.
+	Key newJobKey = bulkLoadJobHistoryKeyFor(jobState.getJobId());
+	RangeResult jobHistoryResult;
+	Optional<BulkLoadJobState> oldestJobState; // Set to remove when the job history is full.
+	Key beginKey = bulkLoadJobHistoryKeys.begin;
+	Key endKey = bulkLoadJobHistoryKeys.end;
+		jobHistoryResult.clear();
+		jobHistoryResult =
+		    co_await tr->getRange(KeyRangeRef(beginKey, endKey), CLIENT_KNOBS->BULKLOAD_JOB_HISTORY_COUNT_MAX * 2);
+		// Set limit twice the max count to check the number of jobs in the history is no more than the max
+		// count.
+		for (int i = 0; i < jobHistoryResult.size(); i++) {
+			ASSERT_WE_THINK(!jobHistoryResult[i].value.empty());
+			if (jobHistoryResult[i].value.empty()) {
+			BulkLoadJobState jobStateInHistory = decodeBulkLoadJobState(jobHistoryResult[i].value);
+			ASSERT_WE_THINK(jobStateInHistory.isValid());
+			if (!jobStateInHistory.isValid()) {
+				    .detail("JobState", jobStateInHistory.toString());
+			if (jobStateInHistory.getJobId() == j
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98ec30ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `189ad2c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

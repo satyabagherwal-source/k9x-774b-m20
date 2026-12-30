@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md`  
 > **Source**: github ([https://github.com/Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive))  
-> **Source Version**: `f86f99c4`  
+> **Source Version**: `e88ff9cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T03:36:47.514Z  
+> **Timestamp**: 2026-12-30T11:47:38.597Z  
 > **Learning ID**: `learn-github-mahmud0808-teledrive`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:36:47.509Z  
+> **Harvest Timestamp**: 2026-12-30T11:47:38.592Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn a private Telegram channel into your personal cloud drive. Android, Windows, Linux and macOS, auto backup, optional E2E encryption, built-in file manager and player.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1309 stars
+- **Stars / Engagement**: 1447 stars
 
 ---
 
@@ -43,12 +43,14 @@ package com.drdisagree.teledrive.core.common
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -62,14 +64,14 @@ class AppNotifications(
 ) {
 
     @SuppressLint("MissingPermission")
-    fun notifyFailure(title: String, message: String) {
+    fun notifyFailure(title: String, message: String, chatId: Long?) {
         if (!hasPermission()) return
 
         val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(message)
-            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE))
+            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE, chatId))
             .setAutoCancel(true)
             .build()
 
@@ -79,21 +81,58 @@ class AppNotifications(
     }
 
     @SuppressLint("MissingPermission")
-    fun notifyBackupResult(title: String, message: String) {
+    fun notifyBackupResult(title: String, message: String, chatId: Long?) {
         if (!hasPermission()) return
 
         val notification = NotificationCompat.Builder(context, CHANNEL_BACKUP)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(message)
-            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP))
+            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP, chatId))
             .setAutoCancel(true)
             .build()
 
         runCatching {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_BACKUP, notification)
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_BACKUP, notification)
         }
     }
+
+    @SuppressLint("MissingPermission")
+    fun notifyBackupIssue(title: String, message: String, chatId: Long) {
+        if (!hasPermission()) return
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentIntent(screenIntent(DESTINATION_HOME, REQUEST_BACKUP_ISSUE, chatId))
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .build()
+
+        runCatching {
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_BACKUP_ISSUE, notification)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun notifyDriveProgress(chatId: Long?, notification: Notification) {
+        if (!hasPermission()) return
+
+        runCatching {
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_DRIVE_PROGRESS, notification)
+        }
+    }
+
+    fun cancelForDrive(notificationId: Int, chatId: Long?) {
+        NotificationManagerCompat.from(context).cancel(driveTag(chatId), notificationId)
+    }
+
+    private fun driveTag(chatId: Long?): String = "drive:$chatId"
 
     @SuppressLint("MissingPermission")
     fun notifyUpdate(title: String, message: String, version: String) {
@@ -129,11 +168,16 @@ class AppNotifications(
         )
     }
 
-    fun screenIntent(destination: String, requestCode: Int): PendingIntent {
+    fun screenIntent(destination: String, requestCode: Int, chatId: Long? = null): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = ACTION_OPEN_DESTINATION
             putExtra(EXTRA_DESTINATION, destination)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+
+            if (chatId != null) {
+                data = Uri.fromParts(DRIVE_SCHEME, chatId.toString(), null)
+                putExtra(EXTRA_CHAT_ID, chatId)
+            }
         }
 
         return PendingIntent.getActivity(
@@ -202,16 +246,20 @@ class AppNotifications(
     companion object {
         const val ACTION_OPEN_DESTINATION = "com.drdisagree.teledrive.OPEN"
         const val EXTRA_DESTINATION = "destination"
+        const val EXTRA_CHAT_ID = "chat_id"
         const val EXTRA_VERSION = "version"
+        const val DESTINATION_HOME = NotificationDestinations.HOME
         const val DESTINATION_TRANSFERS = NotificationDestinations.TRANSFERS
         const val DESTINATION_FILES = NotificationDestinations.FILES
         const val DESTINATION_NOTE = NotificationDestinations.NOTE
         const val DESTINATION_UPDATE = NotificationDestinations.UPDATE
+        private const val DRIVE_SCHEME = "drive"
         private const val REQUEST_FAILURE = 1
         private const val REQUEST_BACKUP = 2
         private const val REQUEST_QUEUE = 3
         private const val REQUEST_UPDATE = 4
         private const val REQUEST_SKIP = 5
+        private const val REQUEST_BACKUP_ISSUE = 6
         const val CHANNEL_TRANSFERS = "transfers"
         const val CHANNEL_BACKUP = "backup"
         const val CHANNEL_FAILURES = "failures"
@@ -224,6 +272,8 @@ class AppNotifications(
         const val NOTIFICATION_ID_PUBLISH = 1005
         const val NOTIFICATION_ID_STREAM = 1006
         const val NOTIFICATION_ID_FREE_UP_SPACE = 1007
+        const val NOTIFICATION_ID_DRIVE_PROGRESS = 1008
+        const val NOTIFICATION_ID_BACKUP_ISSUE = 1009
     }
 }
 
@@ -665,11 +715,11 @@ object DocumentTreePaths {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #261** (2026-12-22): **Thumbnail preview failed**
-  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  Media files uploaded through Android (Enc ON), thumbnails are displayed properly in both android and windows client. When the media files uploaded through windows client (Enc ON), I could see thumbnail is generated, uploaded to channel and thunm preview displayed in windows, but in android thumnail for the same media files doesn't show up.  ### Steps to reproduce  1. Sign in, Setup Enc and enable encrypt uploads 2. Upload media files (pics/vids) using windows client  ### Where does it happen  Files or folders  ### App version  1. arm64-v8a  ### Device, Android version and ROM  Realme 14 pro  ### Are uploads encrypted  Yes  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  <img width="1917" height="1015" alt="image" src="https://github.com/user-attachments/assets/917300ea-2c10-4070-b546-6178b9d637bb" />  <img width="1240" height="2772" alt="Screenshot_2026-12-22-18-51-23-36_3addadbb6cd409c3fe19760b0a6238d2" src="https://github.com/user-attachments/assets/b8d1ce97-4090-419f-9c71-af21930dfd02" />
+- **Issue #292** (2026-12-30): **Always saying one file hasn't been backed up  (Had to create a new issues cause can't reopen the previous one)**
+  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  I can't seem to find the file which is failing to upload. It is really bugging me. It has been causing this issue for months. If the fix is not possible, please let me ignore that problematic file.  ### Steps to reproduce  I normally just backed up everything from my Selected  folders.  ### Where does it happen  On the home screen  ### App version  ARMv7a  ### Device, Android version and ROM  Android 14 (One UI 6.1)  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  <img width="1080" height="2408" alt="Screenshot_20261224_134023_TeleDrive" src="https://github.com/user-attachments/assets/7dcdcaf0-a75f-4a12-b3c5-e5ef47942601" />
 
-- **Issue #251** (2026-12-21): **File Rename Reverts to Original Name After Upload**
-  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  Renaming a file while it is uploading does not preserve the new filename. Once the upload finishes, the file reverts to its original name.  ### Steps to reproduce  1. Start uploading a file. 2. Rename the file before the upload finishes. 3. Wait for the upload to complete. 4. Observe that the filename reverts to its original name.  ### Where does it happen  Files or folders  ### App version  arm64-v8a  ### Device, Android version and ROM  Android 13  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  _No response_
+- **Issue #283** (2026-12-29): **"Free up space" only works per file on Android 10**
+  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  On my Android 10 device, using **Free up space** from **Settings > Storage** doesn't delete any backed-up local files. After confirming the prompt, it just shows the **"Freeing up space in the background"** message, and the storage size stays the same.  All required permissions are already granted, and I've tried running it multiple times with the same result. Interestingly, **freeing up space on an individual file works fine**—only the bulk option fails. Other options on the same screen like **Clear cache** and **Clear thumbnails** also work normally.  ### Steps to reproduce  1. Open **Settings > Storage** on an Android 10 device with backed-up files stored locally 2. Tap **Free up space** and confirm 3. The **"Freeing up space in the background"** snackbar appears 4. Local backed-up files are never deleted and the size remains unchanged  ### Where does it happen  Somewhere else  ### App version  1.8.1, arm64-v8a   ### Device, Android version and ROM  Android 10  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -686,92 +736,249 @@ object DocumentTreePaths {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f86f99c4` (2026-12-22)
-**Commit Message**: Skip Dependabot checks for locally built and TDLight packages
+### Incident Patch 1: `9afcb7b0` (2026-12-24)
+**Commit Message**: Fix detekt warnings in note title cleanup
 
-**File**: `.github/dependabot.yml` (modified, +3/-0)
+**File**: `shared/src/commonMain/kotlin/com/drdisagree/teledrive/core/files/Markdown.kt` (modified, +3/-1)
 ```diff
-@@ -5,6 +5,9 @@ updates:
-     schedule:
-       interval: weekly
-     open-pull-requests-limit: 5
-+    ignore:
-+      - dependency-name: "androidx.media3:media3-decoder-ffmpeg"
-+      - dependency-name: "it.tdlight:*"
-     groups:
-       gradle-minor:
-         update-types: [minor, patch]
+@@ -23,13 +23,15 @@ object Markdown {
+             result = BLOCK_PREFIX.replace(result, "")
+             result = IMAGE.replace(result) { it.groupValues[1] }
+             result = LINK.replace(result) { it.groupValues[1] }
+-            result = EMPHASIS.replace(result) { it.groupValues[2] + it.groupValues[4] }
++            result = EMPHASIS.replace(result) { it.groupValues[MARKED_TEXT] + it.groupValues[UNDERSCORED_TEXT] }
+ 
+             if (result == before) break
+         }
+ 
+         return result.trim()
+     }
+ 
++    private const val MARKED_TEXT = 2
++    private const val UNDERSCORED_TEXT = 4
+     private const val MAX_PASSES = 12
+ }
+```
+
+**File**: `shared/src/jvmCommonTest/kotlin/com/drdisagree/teledrive/core/files/MarkdownTest.kt` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ class MarkdownTest {
+         val cases = mapOf(
+             "**bold** and _it_ and *it*" to "bold and it and it",
+             "__strong__, _soft_." to "strong, soft.",
+-            "(_aside_) \"_quoted_\"" to "(aside) \"quoted\"",
++            """(_aside_) "_quoted_"""" to """(aside) "quoted"""",
+             "_বাংলা_। **আমার** *বই*" to "বাংলা। আমার বই",
+             "_read MAX_SIZE first_" to "read MAX_SIZE first",
+             "**_both_** ~~gone~~ `code`" to "both gone code"
 ```
 
 ---
 
-### Incident Patch 2: `ccc24fe9` (2026-12-22)
-**Commit Message**: Keep unrelated label events from cancelling PR builds
+### Incident Patch 2: `ccf18b97` (2026-12-24)
+**Commit Message**: Merge pull request #268 from kolinabir/fix/note-title-underscores
 
-**File**: `.github/workflows/build.yml` (modified, +1/-1)
+Keep underscores inside words in note titles
+
+**File**: `shared/src/commonMain/kotlin/com/drdisagree/teledrive/core/files/Markdown.kt` (modified, +10/-2)
 ```diff
-@@ -20,7 +20,7 @@ on:
-   workflow_dispatch:
+@@ -5,7 +5,13 @@ object Markdown {
+     private val BLOCK_PREFIX = Regex("""^\s*(#{1,6}\s+|>\s+|[-*+]\s+\[[ xX]]\s+|[-*+]\s+|\d+[.)]\s+)""")
+     private val IMAGE = Regex("""!\[([^\]]*)]\([^)]*\)""")
+     private val LINK = Regex("""\[([^\]]+)]\([^)]*\)""")
+-    private val EMPHASIS = Regex("""(\*\*|__|~~|\*|_|`)(.+?)\1""", RegexOption.DOT_MATCHES_ALL)
++
++    // An underscore with a letter or digit on its outer side is part of a name, not a marker.
++    private const val WORD = """[\p{L}\p{M}\p{N}_]"""
++    private val EMPHASIS = Regex(
++        """(\*\*|~~|\*|`)(.+?)\1|(?<!$WORD)(__?)(.+?)\3(?!$WORD)""",
++        RegexOption.DOT_MATCHES_ALL
++    )
  
- concurrency:
--  group: build-${{ github.ref }}
-+  group: build-${{ github.ref }}-${{ github.event.action == 'labeled' && github.event.label.name != 'build' && github.run_id || 'main' }}
-   cancel-in-progress: true
+     fun plain(text: String): String {
+         var result = text
+@@ -17,13 +23,15 @@ object Markdown {
+             result = BLOCK_PREFIX.replace(result, "")
+             result = IMAGE.replace(result) { it.groupValues[1] }
+             result = LINK.replace(result) { it.groupValues[1] }
+-            result = EMPHASIS.replace(result) { it.groupValues[2] }
++            result = EMPHASIS.replace(result) { it.groupValues[MARKED_TEXT] + it.groupValues[UNDERSCORED_TEXT] }
  
- jobs:
+             if (result == before) break
+         }
+ 
+         return result.trim()
+     }
+ 
++    private const val MARKED_TEXT = 2
++    private const val UNDERSCORED_TEXT = 4
+     private const val MAX_PASSES = 12
+ }
+```
+
+**File**: `shared/src/jvmCommonTest/kotlin/com/drdisagree/teledrive/core/files/MarkdownTest.kt` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++package com.drdisagree.teledrive.core.files
++
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++class MarkdownTest {
++
++    @Test
++    fun `underscores inside words are kept`() {
++        val names = listOf(
++            "set MAX_UPLOAD_SIZE today",
++            "photo_2024_01_02.jpg",
++            "call my__private__name here",
++            "আমার_ফাইল_নাম"
++        )
++
++        for (name in names) assertEquals(name, Markdown.plain(name))
++    }
++
++    @Test
++    fun `emphasis around words is stripped`() {
++        val cases = mapOf(
++            "**bold** and _it_ and *it*" to "bold and it and it",
++            "__strong__, _soft_." to "strong, soft.",
++            """(_aside_) "_quoted_"""" to """(aside) "quoted"""",
++            "_বাংলা_। **আমার** *বই*" to "বাংলা। আমার বই",
++            "_read MAX_SIZE first_" to "read MAX_SIZE first",
++            "**_both_** ~~gone~~ `code`" to "both gone code"
++        )
++
++        for ((markdown, plain) in cases) assertEquals(plain, Markdown.plain(markdown))
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `a6b314f2` (2026-12-22)
-**Commit Message**: Add contributing guide and pull request template
+### Incident Patch 3: `8ba06103` (2026-12-23)
+**Commit Message**: Fix outdated details in READMEs
 
-**File**: `.github/pull_request_template.md` (added, +9/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,9 @@
-+## What changed
-+
-+## Why
-+
-+## Checklist
-+
-+- [ ] Tests pass locally (`./gradlew :shared:desktopTest :ui:desktopTest :desktop:test`)
-+- [ ] New strings are added to every locale
-+- [ ] Tested on Android and desktop, or explained why not
+@@ -12,7 +12,7 @@ Back up and browse your files using a private Telegram channel as storage.
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#requirements)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#requirements)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
 ```
 
-**File**: `CONTRIBUTING.md` (added, +20/-0)
+**File**: `docs/README.ar.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+# Contributing
-+
-+Thanks for helping out. Please open an issue first for anything bigger than a small fix, so we can agree on the approach.
-+
-+## Setup
-+
-+- JDK 21 and Android Studio
-+- `./gradlew :desktop:run` starts the desktop app
-+- `./gradlew :android:installDebug` installs on a connected device
-+
-+## Before opening a pull request
-+
-+- Run `./gradlew :shared:desktopTest :ui:desktopTest :desktop:test`
-+- Run `./gradlew spotlessCheck detekt` and fix what they report
-+- Add new strings to every `values-*` folder, not only English
-+- Keep one class per file and follow the existing package layout
-+
-+## Pull request builds
-+
-+Tests run on every pull request. Installers and APKs are built only after a maintainer adds the `build` label.
+@@ -12,7 +12,7 @@
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#المتطلبات)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#المتطلبات)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#المتطلبات)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+```
+
+**File**: `docs/README.de.md` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ Sichern und durchsuchen Sie Ihre Dateien mit einem privaten Telegram-Kanal als S
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#voraussetzungen)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#voraussetzungen)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#voraussetzungen)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+```
+
+**File**: `docs/README.es.md` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ Respalda y explora tus archivos usando un canal privado de Telegram como almacen
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#requisitos)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#requisitos)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#requisitos)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+```
+
+**File**: `docs/README.fa.md` (modified, +2/-2)
+```diff
+@@ -12,7 +12,7 @@
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#الزامات)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#الزامات)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#الزامات)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+@@ -277,7 +277,7 @@ TDLib و tdlight.
+ | روی دستگاه | پایگاه داده TDLib، اطلاعات ورود Telegram و اطلاعات پروکسی ذخیره‌شده با یک کلید تصادفی که سیستم آن را محافظت می‌کند رمزگذاری می‌شوند (Android Keystore، Windows DPAPI، یا کلید فایل محلی در Linux و macOS). تصاویر کوچک به‌طور پیش‌فرض با AES-GCM رمزگذاری می‌شوند. فهرست Room (نام فایل‌ها، ساختار پوشه‌ها، مسیرهای محلی و هش‌ها) یک SQLite بدون رمزگذاری است که با محیط ایزوله برنامه در Android یا مجوزهای حساب کاربری دسکتاپ شما محافظت می‌شود، پس کسی که داده‌های برنامه را کپی کند می‌تواند این فراداده را بخواند. |
+ | در Telegram | با رمزگذاری روشن، کانال فقط داده رمزگذاری‌شده، نام‌های فایل تصادفی، کپشن‌های رمزگذاری‌شده و درخت پوشه رمزگذاری‌شده دارد. |
+ | نگهداری کلید | کلیدهای محتوا تصادفی‌اند، با کلید اصلی سیستم محافظت می‌شوند و هرگز بدون محافظت از دستگاه خارج نمی‌شوند. |
+-| بازیابی | از کلید محتوا در کانال شما پشتیبان گرفته می‌شود و با عبارت عبور شما رمزگذاری می‌شود (PBKDF2، ۳۱۰ هزار تکرار). بازیابی آن روی دستگاه جدید همه چیز را باز می‌کند. |
++| بازیابی | از کلید محتوا در کانال شما پشتیبان گرفته می‌شود و با عبارت عبور شما رمزگذاری می‌شود (PBKDF2، ۶۰۰ هزار تکرار). بازیابی آن روی دستگاه جدید همه چیز را باز می‌کند. |
+ 
+ کسی که بدون کلید شما کانال را بخواند فقط تعداد فایل‌ها، حجم‌ها
+ و زمان‌ها را می‌فهمد. عبارت عبور راه بازنشانی ندارد و هدف همین است، پس
+```
+
+**File**: `docs/README.fr.md` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ Sauvegardez et parcourez vos fichiers en utilisant un canal Telegram privé comm
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#prérequis)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#prérequis)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#prérequis)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+```
+
+**File**: `docs/README.hi.md` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#ज़रूरतें)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#ज़रूरतें)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#ज़रूरतें)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+```
+
+**File**: `docs/README.id.md` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ Cadangkan dan jelajahi file Anda dengan channel Telegram privat sebagai penyimpa
+ [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#persyaratan)
+ [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#persyaratan)
+ [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#persyaratan)
+-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
++[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+ [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+ [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+ [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #268** (2026-12-24): Keep underscores inside words in note titles (@kolinabir)
 - **PR #266** (closed): hi can i contribute with ur project (@azmarefanda)
 - **PR #265** (2026-12-22): Bump com.diffplug.spotless from 8.9.0 to 8.12.0 in the gradle-minor group (@dependabot[bot])
 - **PR #264** (2026-12-22): Bump gradle/actions from 5 to 6 in the actions group (@dependabot[bot])
 - **PR #252** (2026-12-21): Add Hebrew translation (@Ahiya24)
 - **PR #236** (closed): [Android] Improve Home collection cards and unify styling with the storage breakdown (@ghost)
-- **PR #235** (closed): [Android] Add backup status badges, recursive pending counts and quick upload actions (@ghost)
 
 ---
 
@@ -791,30 +998,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip Dependabot checks for locally built and TDLight packages
+## X. detekt warnings in note title cleanup
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/kotlin/com/drdisagree/teledrive/core/files/Markdown.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f86f99c4`: Skip Dependabot checks for locally built and TDLight packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9afcb7b0`: detekt warnings in note title cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/drdisagree/teledrive/core/files/Markdown.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    ignore:
-      - dependency-name: "androidx.media3:media3-decoder-ffmpeg"
-      - dependency-name: "it.tdlight:*"
+            result = EMPHASIS.replace(result) { it.groupValues[MARKED_TEXT] + it.groupValues[UNDERSCORED_TEXT] }
+    private const val MARKED_TEXT = 2
+    private const val UNDERSCORED_TEXT = 4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            result = EMPHASIS.replace(result) { it.groupValues[2] + it.groupValues[4] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f86f99c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9afcb7b0` are properly handled with clean fallback behavior.

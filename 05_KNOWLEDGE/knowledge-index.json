@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T11:20:30.303Z",
+  "last_updated": "2026-12-30T11:47:59.790Z",
   "total_verified_learnings": 9452,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42879,
+  "total_items": 42888,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220015,8 +220015,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "af9983c9",
-      "content_hash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
+      "source_version": "6aea7b8f",
+      "content_hash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -220174,6 +220174,11 @@
           "number": 16184,
           "title": "return an error for an empty alertmanagers entry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16616,
+          "title": "fix depguard rules for gzip and zlib",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220181,7 +220186,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T19:45:27.798Z",
+      "verified_at": "2026-12-30T11:47:43.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220223,10 +220228,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "af9983c9",
-      "content_hash": "98135680aeb84836bcbfe3af256e1d9dc011f466ce1d9e0a3bd68fc48fbe49f4",
+      "source_version": "6aea7b8f",
+      "content_hash": "3448072ea31bb7268878e0f73d916f50029de789c549e8b0e4d84fbd84bf9276",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T19:45:29.017Z"
+      "persisted_at": "2026-12-30T11:47:44.550Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -220235,10 +220240,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "af9983c9",
-      "content_hash": "5577443aee62c08f4f5a7b56a70f26fccf595f243628436ac5031ca838b9fedc",
+      "source_version": "6aea7b8f",
+      "content_hash": "ba300857f4ce4fe30c76317ac88527aca08d5f56486d5665011e564e2312bbb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:45:29.328Z"
+      "persisted_at": "2026-12-30T11:47:44.963Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -245275,8 +245280,8 @@
       "slug": "apple-foundationdb",
       "platform": "github",
       "source_url": "https://github.com/apple/foundationdb",
-      "source_version": "f47553d7",
-      "content_hash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
+      "source_version": "189ad2c8",
+      "content_hash": "8df21bf96a3858647a1b1fd24489efd1ef58eaa606a2a7345ad3b37eb7d83078",
       "dossier_path": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "promoted_rules": [
@@ -245414,6 +245419,11 @@
           "number": 15978,
           "title": "Build RocksDB trace tools only when ROCKSDB_TOOLS is ON",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16617,
+          "title": "Empirical Invariant Guard in ManagementAPI.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245421,7 +245431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:38:51.535Z",
+      "verified_at": "2026-12-30T11:47:47.347Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245463,10 +245473,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "repository": "apple/foundationdb",
-      "source_version": "f47553d7",
-      "content_hash": "1fe0df5b6d7b356fced8f257b44f552ac00a6ed8fbc969fd89c13232b769cfdf",
+      "source_version": "189ad2c8",
+      "content_hash": "f5a714833984470539859829f15153bd2dae21f2ea8b16e2800536f8c4e0514f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:38:52.854Z"
+      "persisted_at": "2026-12-30T11:47:48.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb",
@@ -245475,10 +245485,10 @@
       "relative_path": "08_VERIFICATION/apple-foundationdb-verification-protocol-empirical-defect-shield-for-apple-found.md",
       "title": "Verification Protocol: Empirical Defect Shield for apple/foundationdb",
       "repository": "apple/foundationdb",
-      "source_version": "98ec30ab",
-      "content_hash": "3426eede7a72c6e0954fd54d103ef6c36df11c829993b97c02f76f5c01d162ec",
+      "source_version": "189ad2c8",
+      "content_hash": "1904eff6c57ec8fb42483ba678d60d82bba8457652f79f0167496b94d8273584",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:53:09.472Z"
+      "persisted_at": "2026-12-30T11:47:49.053Z"
     },
     "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly": {
       "item_id": "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly",
@@ -305715,9 +305725,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3af863bd40053d2923c8ef1ce3384926d886a330e71a904805de610ef81abd88",
+      "content_hash": "30bf426740196fafd1a985ba71265d0c193562d4cf9b2b536478bed80dceb98f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:22:05.753Z"
+      "persisted_at": "2026-12-30T11:47:55.433Z"
     },
     "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -352390,8 +352400,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "e6de6975",
-      "content_hash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
+      "source_version": "adeca345",
+      "content_hash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -352464,6 +352474,11 @@
           "number": 15932,
           "title": "new `ya url` subcommand and configurable `--cwd-file`/`--chooser-file` formats",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16614,
+          "title": "Yazi as the default desktop file manager on Linux/macOS/Windows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -352471,7 +352486,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T12:26:12.000Z",
+      "verified_at": "2026-12-30T11:47:34.064Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352513,10 +352528,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "e6de6975",
-      "content_hash": "0db6d6d84413bbcd2a633ecd3a8487ccb2f89b4d60fa0651c9020467502258a4",
+      "source_version": "adeca345",
+      "content_hash": "7e896174ac94f8a070349a47d77b12243b79072b91e413fcfb298237ca445cd5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T12:26:13.058Z"
+      "persisted_at": "2026-12-30T11:47:35.565Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -352525,10 +352540,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "1c46bfbb",
-      "content_hash": "d46c7e4a2d0d95a668f35c9ce5f998740bc3fb3e4622cab40f366362f6b04814",
+      "source_version": "adeca345",
+      "content_hash": "fbbccc3b5430fb17b27560164babadbad0b429530a4d73599120f6a28e27f3b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T14:42:11.279Z"
+      "persisted_at": "2026-12-30T11:47:36.044Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -352588,9 +352603,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "95d2923c2cbfe780a2b49403ac40a7e568a8c6fe7334240dba8ae1ecd68b8246",
+      "content_hash": "9ed09b37008dfbc5615d1ad8dcf34f8a4b7efdabc7c8cadc4aeaf30989d4ad89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T14:42:20.552Z"
+      "persisted_at": "2026-12-30T11:47:54.511Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -404483,9 +404498,9 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "779445a673ccaf585c8f5ce3a4bb374a6896e1b996838579946bb58c822d2010",
+      "content_hash": "dbc6209f2c5fcb3dbe3fdbbd2e9c72ab45ba8ead7a192915a2cc3d1e6b055d79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T12:26:51.161Z"
+      "persisted_at": "2026-12-30T11:47:54.107Z"
     },
     "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
       "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
@@ -546237,8 +546252,8 @@
       "slug": "mahmud0808-teledrive",
       "platform": "github",
       "source_url": "https://github.com/Mahmud0808/TeleDrive",
-      "source_version": "f86f99c4",
-      "content_hash": "8292be38705b8908318fc2d5ac249e538778f91dab658fbf3b220836e6e7ea80",
+      "source_version": "e88ff9cc",
+      "content_hash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
       "dossier_path": "07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md",
       "promoted_rules": [
@@ -546251,6 +546266,11 @@
           "number": 15553,
           "title": "Skip Dependabot checks for locally built and TDLight packages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16615,
+          "title": "detekt warnings in note title cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -546258,7 +546278,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:36:48.952Z",
+      "verified_at": "2026-12-30T11:47:39.914Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -546312,10 +546332,10 @@
       "relative_path": "08_VERIFICATION/mahmud0808-teledrive-verification-protocol-empirical-defect-shield-for-mahmud080.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mahmud0808/TeleDrive",
       "repository": "Mahmud0808/TeleDrive",
-      "source_version": "f86f99c4",
-      "content_hash": "f7a4cb8e1e89ede32d6a6a01e3904be46f2ba085c4fc78591f7af3905d2eb224",
+      "source_version": "e88ff9cc",
+      "content_hash": "58f4ceff93e57f09af6d667cf14728db3a8942c3e14501da6a365b62a4f1c5f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:36:50.482Z"
+      "persisted_at": "2026-12-30T11:47:41.627Z"
     },
     "rule-15003": {
       "learning_id": "rule-15003",
@@ -546403,9 +546423,9 @@
       "title": "Content & Information Intelligence: mahmud0808-teledrive-learnings Core Invariants",
       "repository": "mahmud0808-teledrive-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f933100f24f797dfbd0330fa0a7ee44aa2c2f21db58af600808b26a3c04af65",
+      "content_hash": "0911a09f9ca32ad200c8256cfa9afb5fa6a5ecd5a1c064b959449957cf3ba3c8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T16:11:59.974Z"
+      "persisted_at": "2026-12-30T11:47:59.380Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mahmud0808-teledrive-learnings",
@@ -546415,9 +546435,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mahmud0808-teledrive-learnings",
       "repository": "mahmud0808-teledrive-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2aa049cadcbf4e67c16da0f5c037a1a80a34355e590a13698e4f3e4dcaa9f1a",
+      "content_hash": "964b627c0d010e8ed392f3a89724f4688ee3934e2ec87a00c77334d50547ba9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:37:05.711Z"
+      "persisted_at": "2026-12-30T11:47:59.790Z"
     },
     "candidate_directive-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore": {
       "item_id": "candidate_directive-ar-changing-depthmode-on-a-running-session-no-longer-crashes-arcore",
@@ -605063,6 +605083,122 @@
       "content_hash": "f13e6e3dd8f2c2c677aa7af58deb566a86490f21d9a505c3e4d3f878f9ed00a6",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T11:20:29.439Z"
+    },
+    "rule-16614": {
+      "learning_id": "rule-16614",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16614,
+      "title": "Yazi as the default desktop file manager on Linux/macOS/Windows",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "adeca345",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:47:34.064Z"
+    },
+    "candidate_directive-yazi-as-the-default-desktop-file-manager-on-linux-macos-windows": {
+      "item_id": "candidate_directive-yazi-as-the-default-desktop-file-manager-on-linux-macos-windows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCXN-yazi-as-the-default-desktop-file-manager-on-linux-macos-windows.md",
+      "title": "Yazi as the default desktop file manager on Linux/macOS/Windows",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "921eb3f986c6134e08ee65e9344984654afd0e6a1c6f3337605c20f7613c7baa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T11:47:53.724Z"
+    },
+    "rule-16615": {
+      "learning_id": "rule-16615",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16615,
+      "title": "detekt warnings in note title cleanup",
+      "source_url": "https://github.com/Mahmud0808/TeleDrive",
+      "source_version": "e88ff9cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:47:39.914Z"
+    },
+    "candidate_directive-detekt-warnings-in-note-title-cleanup": {
+      "item_id": "candidate_directive-detekt-warnings-in-note-title-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MGZE-detekt-warnings-in-note-title-cleanup.md",
+      "title": "detekt warnings in note title cleanup",
+      "repository": "mahmud0808-teledrive-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a6255cc736cfcf8fd6e41de766e2f1bacb55ae73adf055e3b6014dd4bb7003c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T11:47:58.970Z"
+    },
+    "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mahmud0808-teledrive-content-information-intelligence-mahmud0808-teledrive-core-.md",
+      "title": "Content & Information Intelligence: Mahmud0808/TeleDrive Core Invariants",
+      "repository": "Mahmud0808/TeleDrive",
+      "source_version": "e88ff9cc",
+      "content_hash": "29b1af9009693d2d6509ad87fb3beb8776396dd37aa5b3f4763d29931d4dcc36",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T11:47:41.185Z"
+    },
+    "rule-16616": {
+      "learning_id": "rule-16616",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16616,
+      "title": "fix depguard rules for gzip and zlib",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "6aea7b8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:47:43.019Z"
+    },
+    "candidate_directive-fix-depguard-rules-for-gzip-and-zlib": {
+      "item_id": "candidate_directive-fix-depguard-rules-for-gzip-and-zlib",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5HO-fix-depguard-rules-for-gzip-and-zlib.md",
+      "title": "fix depguard rules for gzip and zlib",
+      "repository": "prometheus/prometheus",
+      "source_version": "6aea7b8f",
+      "content_hash": "5c86eeaaeddf303aaebba23a1c5e645a8f810e16cc1a4cc92089c229e10d72e6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T11:47:44.077Z"
+    },
+    "rule-16617": {
+      "learning_id": "rule-16617",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16617,
+      "title": "Empirical Invariant Guard in ManagementAPI.cpp",
+      "source_url": "https://github.com/apple/foundationdb",
+      "source_version": "189ad2c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:47:47.347Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-managementapi-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-managementapi-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8OG-empirical-invariant-guard-in-managementapi-cpp.md",
+      "title": "Empirical Invariant Guard in ManagementAPI.cpp",
+      "repository": "apple/foundationdb",
+      "source_version": "189ad2c8",
+      "content_hash": "b7a342ffd761424d891aeebbb2b1e199c9414caa79949e2d471da5a701d79d4b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T11:47:48.209Z"
     }
   },
   "ai-builder-brain": {

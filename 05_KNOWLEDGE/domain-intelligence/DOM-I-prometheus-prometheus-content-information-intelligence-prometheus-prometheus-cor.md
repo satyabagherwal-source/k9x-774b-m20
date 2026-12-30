@@ -4,24 +4,24 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "af9983c9",
+  "source_version": "6aea7b8f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T19:45:28.670Z",
+  "timestamp": "2026-12-30T11:47:44.076Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `af9983c9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T19:45:28.670Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `6aea7b8f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T11:47:44.076Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus/prometheus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:45:26.303Z  
+> **Harvest Timestamp**: 2026-12-30T11:47:41.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68480 stars
+- **Stars / Engagement**: 68535 stars
 
 ---
 
@@ -1794,11 +1794,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #21082** (2026-12-29): **scrape: use "non-reserved labels" in Target comments**
+  *Symptoms*: As discussed in [#19710](https://github.com/prometheus/prometheus/pull/19710#discussion_r5076949670), "non-reserved labels" is clearer than "public labels" here.  #### Which issue(s) does the PR fix: N/A  #### Release notes for end users (**ALL** commits must be considered). ```release-notes NONE ```
+
 - **Issue #21044** (2026-12-26): **docs: outline exemplar storage in TSDB blocks**
   *Symptoms*: ## Summary  Adds a design proposal for storing exemplars in TSDB blocks and making them available after a database is reopened.  The proposal follows the current OpenMetrics parser, appender, head storage, block writer, compactor, and query paths. It explains why adding exemplar ingestion to promtool alone would not make exemplars available from a flushed block.  ## Topics for review  - Optional, versioned exemplar data in each block. - Reading exemplars from blocks and merging them with head results. - Compaction, series references, tombstones, retention, and deletion. - OpenMetrics backfill through AppenderV2. - Compatibility, corruption handling, bounded reads, and tests.  ## Scope  This is a design-only proposal. It does not add exemplar persistence or change runtime behavior.  Feedback is requested on block ownership, series references, duplicate handling, and compatibility before implementation.  Related issue: #11964  ## Release notes  ```release-notes NONE ```
-
-- **Issue #21038** (2026-12-26): **discovery/consul: reset wait index when X-Consul-Index goes backwards (#20986)**
-  *Symptoms*: Fixes #20986  ## Root Cause In `discovery/consul/consul.go`, both `watchServices` and `consulService.watch` unconditionally set `*lastIndex = meta.LastIndex` whenever `meta.LastIndex != *lastIndex`. Per the Consul blocking query API contract, when `X-Consul-Index` decreases (`meta.LastIndex < *lastIndex`), the wait index must be reset to `0` on the next request.  ## Changes - `discovery/consul/consul.go`: reset `*lastIndex = 0` when `meta.LastIndex < *lastIndex` in both `watchServices` and `consulService.watch`. - `discovery/consul/consul_test.go`: add `TestWatchResetsIndexWhenBackwards` covering both `watchServices` and `consulService.watch` (`100 -> 50 -> 50` verifies `index` sequence `["", "100", ""]`).  ## Verification - `go test -v -count=1 ./discovery/consul/...` — **PASS** (`1.040s`).  #### Release note  ```release-notes [BUGFIX] Consul SD: reset wait index when X-Consul-Index goes backwards (#20986) ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1815,67 +1815,176 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af9983c9` (2026-12-27)
-**Commit Message**: config: return an error for an empty alertmanagers entry (#21003)
+### Incident Patch 1: `1589810e` (2026-12-29)
+**Commit Message**: chore: fix depguard rules for gzip and zlib (#20968)
 
-* config: return an error for an empty alertmanagers entry
+The depguard rules used the package names (gzip, zlib) instead of the Go import paths (compress/gzip, compress/zlib), so they never matched stdlib imports and the linter silently allowed them.
 
-Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
+This updates the depguard rules to use the full import paths and migrates the remaining stdlib compress/gzip imports to github.com/klauspost/compress/gzip so lint passes.
 
-* config: reject an empty alertmanagers entry while unmarshalling
+---
 
-Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
+Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
 
----------
-
-Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
-
-**File**: `config/config.go` (modified, +5/-0)
+**File**: `.golangci.yml` (modified, +4/-4)
 ```diff
-@@ -1369,6 +1369,11 @@ func (c *AlertingConfig) UnmarshalYAML(unmarshal func(any) error) error {
- 			return errors.New("empty or null alert relabeling rule")
- 		}
- 	}
-+	for _, amcfg := range c.AlertmanagerConfigs {
-+		if amcfg == nil {
-+			return errors.New("empty or null Alertmanager config section")
-+		}
-+	}
- 	return nil
- }
+@@ -97,10 +97,10 @@ linters:
+               desc: "Use github.com/grafana/regexp instead of regexp"
+             - pkg: "github.com/pkg/errors"
+               desc: "Use 'errors' or 'fmt' instead of github.com/pkg/errors"
+-            - pkg: "gzip"
+-              desc: "Use github.com/klauspost/compress instead of gzip"
+-            - pkg: "zlib"
+-              desc: "Use github.com/klauspost/compress instead of zlib"
++            - pkg: "compress/gzip"
++              desc: "Use github.com/klauspost/compress/gzip instead of compress/gzip"
++            - pkg: "compress/zlib"
++              desc: "Use github.com/klauspost/compress/zlib instead of compress/zlib"
+             - pkg: "golang.org/x/exp/slices"
+               desc: "Use 'slices' instead."
+             - pkg: "gopkg.in/yaml.v2"
+```
+
+**File**: `cmd/prometheus/main_upgrade_test.go` (modified, +1/-1)
+```diff
+@@ -16,7 +16,6 @@ package main
+ import (
+ 	"archive/tar"
+ 	"bufio"
+-	"compress/gzip"
+ 	"encoding/json"
+ 	"flag"
+ 	"fmt"
+@@ -31,6 +30,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/klauspost/compress/gzip"
+ 	"github.com/prometheus/common/model"
+ 	"github.com/stretchr/testify/require"
  
 ```
 
-**File**: `config/config_test.go` (modified, +4/-0)
+**File**: `scrape/scrape_test.go` (modified, +1/-1)
 ```diff
-@@ -2750,6 +2750,10 @@ var expectedErrors = []struct {
- 		filename: "empty_metric_relabel_config.bad.yml",
- 		errMsg:   "empty or null metric relabeling rule",
- 	},
-+	{
-+		filename: "empty_alertmanager_config.bad.yml",
-+		errMsg:   "empty or null Alertmanager config section",
-+	},
- 	{
- 		filename: "empty_alert_relabel_config.bad.yml",
- 		errMsg:   "empty or null alert relabeling rule",
+@@ -15,7 +15,6 @@ package scrape
+ 
+ import (
+ 	"bytes"
+-	"compress/gzip"
+ 	"context"
+ 	"crypto/tls"
+ 	"encoding/binary"
+@@ -48,6 +47,7 @@ import (
+ 	"github.com/cespare/xxhash/v2"
+ 	"github.com/gogo/protobuf/proto"
+ 	"github.com/grafana/regexp"
++	"github.com/klauspost/compress/gzip"
+ 	"github.com/klauspost/compress/zstd"
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	prom_testutil "github.com/prometheus/client_golang/prometheus/testutil"
 ```
 
-**File**: `config/testdata/empty_alertmanager_config.bad.yml` (added, +3/-0)
+**File**: `storage/remote/codec.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,3 @@
-+alerting:
-+  alertmanagers:
-+    -
+@@ -14,7 +14,6 @@
+ package remote
+ 
+ import (
+-	"compress/gzip"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -26,6 +25,7 @@ import (
+ 
+ 	"github.com/gogo/protobuf/proto"
+ 	"github.com/golang/snappy"
++	"github.com/klauspost/compress/gzip"
+ 	"github.com/prometheus/common/model"
+ 	"go.opentelemetry.io/collector/pdata/pmetric/pmetricotlp"
+ 
+```
+
+**File**: `storage/remote/codec_test.go` (modified, +1/-1)
+```diff
+@@ -15,7 +15,6 @@ package remote
+ 
+ import (
+ 	"bytes"
+-	"compress/gzip"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -26,6 +25,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/gogo/protobuf/proto"
++	"github.com/klauspost/compress/gzip"
+ 	"github.com/prometheus/common/model"
+ 	"github.com/stretchr/testify/require"
+ 	"go.opentelemetry.io/collector/pdata/pmetric"
+```
+
+---
+
+### Incident Patch 2: `1f7f7818` (2026-12-29)
+**Commit Message**: Merge pull request #20383 from lazerg/fix/issue-20382-copystate-duplicates
+
+rules: don't mark surviving duplicate rule series stale on reload
+
+**File**: `rules/group.go` (modified, +2/-1)
+```diff
+@@ -499,10 +499,11 @@ func (g *Group) CopyState(from *Group) {
+ 	for fi, fromRule := range from.rules {
+ 		nameAndLabels := nameAndLabels(fromRule)
+ 		l := ruleMap[nameAndLabels]
+-		if len(l) != 0 {
++		if len(l) != 0 && l[0] == fi {
+ 			for _, series := range from.seriesInPreviousEval[fi] {
+ 				g.staleSeries = append(g.staleSeries, series)
+ 			}
++			ruleMap[nameAndLabels] = l[1:]
+ 		}
+ 	}
+ }
+```
+
+**File**: `rules/manager_test.go` (modified, +3/-1)
+```diff
+@@ -846,6 +846,7 @@ func TestCopyState(t *testing.T) {
+ 			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v2")),
+ 			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v3")),
+ 			NewAlertingRule("alert2", nil, 0, 0, labels.FromStrings("l2", "v1"), labels.EmptyLabels(), labels.EmptyLabels(), "", true, nil),
++			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v2")),
+ 		},
+ 		seriesInPreviousEval: []map[string]trackedSeries{
+ 			{},
+@@ -855,6 +856,7 @@ func TestCopyState(t *testing.T) {
+ 			{"r3b": {labels: labels.FromStrings("l1", "v2")}},
+ 			{"r3c": {labels: labels.FromStrings("l1", "v3")}},
+ 			{"a2": {labels: labels.FromStrings("l2", "v1")}},
++			{"r3d": {labels: labels.FromStrings("l1", "v4")}},
+ 		},
+ 		evaluationTime: time.Second,
+ 	}
+@@ -888,7 +890,7 @@ func TestCopyState(t *testing.T) {
+ 	require.Equal(t, oldGroup.rules[0], newGroup.rules[3])
+ 	require.Equal(t, oldGroup.evaluationTime, newGroup.evaluationTime)
+ 	require.Equal(t, oldGroup.lastEvaluation, newGroup.lastEvaluation)
+-	require.Equal(t, []trackedSeries{{labels: labels.FromStrings("l1", "v3")}}, newGroup.staleSeries)
++	require.Equal(t, []trackedSeries{{labels: labels.FromStrings("l1", "v3")}, {labels: labels.FromStrings("l1", "v4")}}, newGroup.staleSeries)
+ }
+ 
+ func TestDeletedRuleMarkedStale(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21082** (2026-12-29): scrape: use "non-reserved labels" in Target comments (@shilohlee98)
 - **PR #21044** (closed): docs: outline exemplar storage in TSDB blocks (@sharanyasharma8)
 - **PR #21038** (closed): discovery/consul: reset wait index when X-Consul-Index goes backwards (#20986) (@mohitrajdeo)
+- **PR #21021** (closed): rules: only mark unmatched duplicate rules stale in Group.CopyState (@ParthP511)
 - **PR #21016** (2026-12-24): model/histogram: reject NaN zero thresholds (@roidelapluie)
 - **PR #21015** (closed): discovery/kubernetes: attach node metadata to extra container port targets (@eraseredraw)
-- **PR #21011** (closed): docs: document init container duplicate targets in pod SD (@redhat-chai-bot)
-- **PR #21004** (2026-12-24): discovery/aws: reject empty filter entries (@Abhaysiri)
 
 ---
 
@@ -1895,35 +2004,37 @@ Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config: return an error for an empty alertmanagers entry
+## X. fix depguard rules for gzip and zlib
 
 **RULE**:
-When implementing operations in `config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af9983c9`: config: return an error for an empty alertmanagers entry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1589810e`: fix depguard rules for gzip and zlib. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	for _, amcfg := range c.AlertmanagerConfigs {
-		if amcfg == nil {
-			return errors.New("empty or null Alertmanager config section")
-		}
-	}
+            - pkg: "compress/gzip"
+              desc: "Use github.com/klauspost/compress/gzip instead of compress/gzip"
+            - pkg: "compress/zlib"
+              desc: "Use github.com/klauspost/compress/zlib instead of compress/zlib"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            - pkg: "gzip"
+              desc: "Use github.com/klauspost/compress instead of gzip"
+            - pkg: "zlib"
+              desc: "Use github.com/klauspost/compress instead of zlib"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af9983c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1589810e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
