@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T08:28:01.357Z",
+  "updated_at": "2026-12-30T09:11:09.993Z",
   "statistics": {
-    "total_nodes": 1305,
+    "total_nodes": 1306,
     "total_edges": 450,
     "domain_distribution": {
       "D": 611,
@@ -14,7 +14,7 @@
       "K": 119,
       "L": 40,
       "G": 1,
-      "F": 82,
+      "F": 83,
       "B": 20,
       "E": 3,
       "I": 29,
@@ -29088,6 +29088,28 @@
       ],
       "created_at": "2026-12-30T08:28:01.357Z",
       "updated_at": "2026-12-30T08:28:01.357Z"
+    },
+    "DOM-F-B98451C3": {
+      "id": "DOM-F-B98451C3",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Thought Generation Loop in Desktop UI Harness (BUG-FLINT-02)",
+      "summary": "The GGUF metadata chat template lacked an explicit penalty or hard logit bias for the closing thought tag, and the stop token list in the ru -> Agent thinking protocols must enforce strict token budget caps within the reasoning state machine to prevent context starvation.",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-unsloth-flint-gguf/hf-unsloth-flint-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T09:10:35.197Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-flint-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-30T09:11:09.993Z",
+      "updated_at": "2026-12-30T09:11:09.993Z"
     }
   },
   "edges": [

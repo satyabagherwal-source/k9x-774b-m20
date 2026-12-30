@@ -4,17 +4,17 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "fc97bc10",
+  "source_version": "cebf6ada",
   "license": "MIT",
-  "timestamp": "2026-12-27T06:37:40.465Z",
+  "timestamp": "2026-12-30T09:07:26.680Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `fc97bc10`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T06:37:40.465Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `cebf6ada`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T09:07:26.680Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T06:37:37.919Z  
+> **Harvest Timestamp**: 2026-12-30T09:07:18.521Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2674 stars
+- **Stars / Engagement**: 2675 stars
 
 ---
 

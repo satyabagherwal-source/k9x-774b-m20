@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T08:46:27.515Z",
-  "total_records": 5038,
+  "last_updated": "2026-12-30T09:11:17.562Z",
+  "total_records": 5039,
   "domains": {
     "A": {
       "total": 62,
@@ -1767,7 +1767,7 @@
       ]
     },
     "F": {
-      "total": 250,
+      "total": 251,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2018,7 +2018,8 @@
         "DOM-F-E6F2F954",
         "DOM-F-EFDF6EAA",
         "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
-        "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants",
+        "DOM-F-B98451C3"
       ]
     },
     "G": {
@@ -40308,8 +40309,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "3b6df3c5a64113ad4e584f30bd9873fe145ffe343b89607ac105bfcbebfd550d",
-      "created_at": "2026-12-27T06:37:40.978Z"
+      "content_hash": "577421c139839b39a685cb266a54b9c1003630ebf7f1a41a1cbd45aac6111b1f",
+      "created_at": "2026-12-30T09:07:27.208Z"
     },
     "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants",
@@ -42274,8 +42275,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-learnings-research-knowledge-intelligence-sfu-db-connector-x-.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "a699bcf44157c87b0dad969f3b8be2b564a8c7837dcd12e2f181046207334d68",
-      "created_at": "2026-12-27T06:37:48.454Z"
+      "content_hash": "e74a5b9b5df1434030266eb7713b4c8bb7bba75e4bfc9f70625d9cd013a38dd7",
+      "created_at": "2026-12-30T09:11:17.562Z"
     },
     "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants",
@@ -75547,8 +75548,8 @@
       "title": "Technical Construction Intelligence: unsloth/flint-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-technical-construction-intelligence-unsloth-flint-gguf-cor.md",
       "repository": "unsloth/flint-GGUF",
-      "content_hash": "fbc5a06dea9746d82a4b55d0a161690189b3880381e489c5a543b220327437b8",
-      "created_at": "2026-12-16T09:13:51.702Z"
+      "content_hash": "b03698fbc74f1cc1098c28a8fdd59d3ca4d885f8492ab2972ebc43e2111f7b0b",
+      "created_at": "2026-12-30T09:10:28.052Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria",
@@ -75556,8 +75557,8 @@
       "title": "Technical Construction Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-learnings-technical-construction-intelligence-hf-unsloth-f.md",
       "repository": "hf-unsloth-flint-gguf-learnings",
-      "content_hash": "3cec34cedf930389162f9f0209d17d7c472c4ebf377b4ea9afd76bde9f832758",
-      "created_at": "2026-12-16T09:13:56.541Z"
+      "content_hash": "b8dd4b184c18893f80008b0d19b3d78d2acdae79624e5c3760e685225cb9033b",
+      "created_at": "2026-12-30T09:11:12.333Z"
     },
     "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
@@ -82108,8 +82109,8 @@
       "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
       "repository": "patrickdevivo/askgit",
-      "content_hash": "a3b68e08acce4de3ce8a6992f7c2a11861a5d31c074e7163d1582e2503c404dc",
-      "created_at": "2026-12-25T13:02:13.226Z"
+      "content_hash": "20dbfb3186d3294f4d15fa2b8193f8c12434751af7f4931b0da2619707abd7b2",
+      "created_at": "2026-12-30T09:07:26.318Z"
     },
     "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
@@ -82117,8 +82118,8 @@
       "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-learnings-content-information-intelligence-patrickdevivo-as.md",
       "repository": "patrickdevivo-askgit-learnings",
-      "content_hash": "5c62c1b6e0e061ecff6188de6c3417352a6f45655ae69ed94785852d4b273ece",
-      "created_at": "2026-12-25T13:02:19.402Z"
+      "content_hash": "8b3beb72b462b5672a4a2d4481d69bb1a391d3884f784f84802a01a06a0ad61b",
+      "created_at": "2026-12-30T09:10:34.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
@@ -91952,6 +91953,40 @@
       "repository": "beautifulrem-tdl-next-learnings",
       "content_hash": "091f85c846905682fb7a695988298e6f8da2f3f1d6f9b78f103c764c4e608515",
       "created_at": "2026-12-30T08:46:22.342Z"
+    },
+    "DOM-F-B98451C3": {
+      "record_id": "DOM-F-B98451C3",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Thought Generation Loop in Desktop UI Harness (BUG-FLINT-02)",
+      "content": "Agent thinking protocols must enforce strict token budget caps within the reasoning state machine to prevent context starvation.",
+      "content_hash": "0b24ea3ede24b0e4c146a091848cfa44575b3e20d4238052640c03572186bb04",
+      "summary": "The GGUF metadata chat template lacked an explicit penalty or hard logit bias for the closing thought tag, and the stop token list in the ru -> Agent thinking protocols must enforce strict token budget caps within the reasoning state machine to prevent context starvation.",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-flint-gguf/hf-unsloth-flint-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T09:10:35.197Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-flint-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`: *\"See below for Flint running in Unsloth Desktop with thinking controls\"* and benchmark generation hyperparameter requirements (`temperature 1.0, top-p 0.95, and top-k 20`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T09:11:09.899Z"
     }
   }
 }

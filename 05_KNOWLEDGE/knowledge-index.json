@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T08:46:28.589Z",
+  "last_updated": "2026-12-30T09:11:18.036Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42833,
+  "total_items": 42839,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218913,26 +218913,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "f877c145",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "cc6ab832",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-28T22:54:39.427Z"
+      "verified_at": "2026-12-30T09:07:24.722Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KBXR-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-012F-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "sfu-db-connector-x-learnings",
+      "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2fea223bd7e49125d5146ba30fb058010e65ed20ac4524bf1aaaefb2b28e5cb",
+      "content_hash": "c59e64e0915ae47c8b21209bb2eaa5d9bbea6e86c246f70a6d5e21b264a64681",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T22:54:49.455Z"
+      "persisted_at": "2026-12-30T09:10:33.832Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -274237,10 +274237,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "f877c145",
-      "content_hash": "c72ee50c96964df5f79d11e05f969ee2a1c8f6ad4f4bbd1d70caebbc54e3071b",
+      "source_version": "cebf6ada",
+      "content_hash": "cb8a159cd3a1d1f285724f918dbaa49b7329e74523ab34e91b684a3b81ac3df7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:54:41.356Z"
+      "persisted_at": "2026-12-30T09:07:27.673Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -274286,9 +274286,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "aeac85d4702c4d105af0b96b715a5ab272402c0f5bea880183a145d9ac6f84ef",
+      "content_hash": "f8385177785ecde9c49e8f16aebef07eda5a409c874738351966e9991a17fbea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:54:50.417Z"
+      "persisted_at": "2026-12-30T09:11:18.036Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -304829,7 +304829,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
+      "content_hash": "2c2b44bfa4787a071118628fc0db895ad758c5c53eba87608d464875183d9e64",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "promoted_rules": [
@@ -304842,6 +304842,21 @@
           "number": 14379,
           "title": "State-Machine Guard for Asynchronous Agent Stream Reasoning Delimiters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16599,
+          "title": "Mixture-of-Experts Router Precision Floor Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16600,
+          "title": "Thinking Tag Boundary & Tokenizer Streaming Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16601,
+          "title": "GGUF Memory Alignment and Inode Page Fault Lock Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304849,7 +304864,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:40:44.815Z",
+      "verified_at": "2026-12-30T09:10:26.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -342527,10 +342542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "fc97bc10",
-      "content_hash": "3b6df3c5a64113ad4e584f30bd9873fe145ffe343b89607ac105bfcbebfd550d",
+      "source_version": "cebf6ada",
+      "content_hash": "577421c139839b39a685cb266a54b9c1003630ebf7f1a41a1cbd45aac6111b1f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:37:40.978Z"
+      "persisted_at": "2026-12-30T09:07:27.208Z"
     },
     "rule-9748": {
       "learning_id": "rule-9748",
@@ -350408,9 +350423,9 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "a699bcf44157c87b0dad969f3b8be2b564a8c7837dcd12e2f181046207334d68",
+      "content_hash": "e74a5b9b5df1434030266eb7713b4c8bb7bba75e4bfc9f70625d9cd013a38dd7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:37:48.454Z"
+      "persisted_at": "2026-12-30T09:11:17.562Z"
     },
     "rule-9926": {
       "learning_id": "rule-9926",
@@ -522581,9 +522596,9 @@
       "title": "Technical Construction Intelligence: unsloth/flint-GGUF Core Invariants",
       "repository": "unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "fbc5a06dea9746d82a4b55d0a161690189b3880381e489c5a543b220327437b8",
+      "content_hash": "b03698fbc74f1cc1098c28a8fdd59d3ca4d885f8492ab2972ebc43e2111f7b0b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T09:13:51.702Z"
+      "persisted_at": "2026-12-30T09:10:28.052Z"
     },
     "agent_contract-agent-contract-unsloth-flint-gguf-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-unsloth-flint-gguf-autonomous-specialist-persona",
@@ -522605,9 +522620,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unsloth/flint-GGUF",
       "repository": "unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "0f3b94527bc1f7a63918972b56d2784245cb3c54e197f42ef95bba853f867b12",
+      "content_hash": "accd42c38e750a84a270e1018853d7bc55f1082da2b5d3399d123fda90fc39f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:13:52.278Z"
+      "persisted_at": "2026-12-30T09:10:28.514Z"
     },
     "candidate_directive-invariant-bit-width-partitioning-in-sparse-moe-quantization": {
       "item_id": "candidate_directive-invariant-bit-width-partitioning-in-sparse-moe-quantization",
@@ -522641,9 +522656,9 @@
       "title": "Technical Construction Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-flint-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cec34cedf930389162f9f0209d17d7c472c4ebf377b4ea9afd76bde9f832758",
+      "content_hash": "b8dd4b184c18893f80008b0d19b3d78d2acdae79624e5c3760e685225cb9033b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T09:13:56.541Z"
+      "persisted_at": "2026-12-30T09:11:12.333Z"
     },
     "agent_contract-agent-contract-hf-unsloth-flint-gguf-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-hf-unsloth-flint-gguf-learnings-autonomous-specialist-persona",
@@ -522665,9 +522680,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-flint-gguf-learnings",
       "repository": "hf-unsloth-flint-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "05a05ab343dd6c79b56f767cc02b93cae0e9fadd0dcce6a2f60b0e2e68d72ccb",
+      "content_hash": "12ff4537d6d4498f7fcb58a221c0b01db722c4a9f6b17cbbbe197363ce514748",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:13:57.055Z"
+      "persisted_at": "2026-12-30T09:11:12.844Z"
     },
     "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
@@ -552318,8 +552333,8 @@
       "slug": "patrickdevivo-askgit",
       "platform": "github",
       "source_url": "https://github.com/patrickdevivo/askgit",
-      "source_version": "cd0d10e7",
-      "content_hash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
+      "source_version": "cc6ab832",
+      "content_hash": "445d8e7cd3d774491c41cadc838290f1c326621dee38074db2c8df725ca4ab1d",
       "dossier_path": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "promoted_rules": [
@@ -552331,6 +552346,11 @@
         {
           "number": 7277,
           "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -552369,7 +552389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T09:37:28.228Z",
+      "verified_at": "2026-12-30T09:07:24.722Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -552411,10 +552431,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
       "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
       "repository": "patrickdevivo/askgit",
-      "source_version": "43086dff",
-      "content_hash": "a3b68e08acce4de3ce8a6992f7c2a11861a5d31c074e7163d1582e2503c404dc",
+      "source_version": "cc6ab832",
+      "content_hash": "20dbfb3186d3294f4d15fa2b8193f8c12434751af7f4931b0da2619707abd7b2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T13:02:13.226Z"
+      "persisted_at": "2026-12-30T09:07:26.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit",
@@ -552423,10 +552443,10 @@
       "relative_path": "08_VERIFICATION/patrickdevivo-askgit-verification-protocol-empirical-defect-shield-for-patrickde.md",
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo/askgit",
       "repository": "patrickdevivo/askgit",
-      "source_version": "cd0d10e7",
-      "content_hash": "0fd5ddc57bb0652a4ec4776523e0673ace06338ba62d7121c9b60099a78166be",
+      "source_version": "cc6ab832",
+      "content_hash": "cc61ebbaf66ec731f45873fecc916b7f982ed8742ccfa2db39f60e1e88c631fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:37:31.257Z"
+      "persisted_at": "2026-12-30T09:07:26.797Z"
     },
     "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security": {
       "item_id": "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security",
@@ -552448,9 +552468,9 @@
       "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
       "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c62c1b6e0e061ecff6188de6c3417352a6f45655ae69ed94785852d4b273ece",
+      "content_hash": "8b3beb72b462b5672a4a2d4481d69bb1a391d3884f784f84802a01a06a0ad61b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T13:02:19.402Z"
+      "persisted_at": "2026-12-30T09:10:34.330Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings",
@@ -552460,9 +552480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo-askgit-learnings",
       "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3ea20893c6fe0d27b6ec488d076294ca6c0fb1206e0211cfce28611588e7de2",
+      "content_hash": "c7e0270861605f33225ab16c2473f7c0f3cb96533592a26f5b067bf02da4e087",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:39:00.518Z"
+      "persisted_at": "2026-12-30T09:10:34.789Z"
     },
     "rule-15166": {
       "learning_id": "rule-15166",
@@ -587331,13 +587351,13 @@
       "item_id": "candidate_directive-build-rust-bump-scheduled-thread-pool-in",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-80N1-build-rust-bump-scheduled-thread-pool-in.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0YDT-build-rust-bump-scheduled-thread-pool-in.md",
       "title": "build(rust): Bump scheduled-thread-pool in /",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "55ce178b9a26e68dda6b06e3d12382b5d79e7e892ae7892cf75f7834411a54fe",
+      "content_hash": "62b38e2562b56335638802f93d228662d7b958a5a1f74a02edd173ba027346e5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:37:47.968Z"
+      "persisted_at": "2026-12-30T09:11:17.010Z"
     },
     "rule-16126": {
       "learning_id": "rule-16126",
@@ -604385,6 +604405,84 @@
       "content_hash": "786f318029d2d84519a680a7d8b73637439e529721a872d3b16675769598ef5c",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T08:46:24.733Z"
+    },
+    "rule-16599": {
+      "learning_id": "rule-16599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16599,
+      "title": "Mixture-of-Experts Router Precision Floor Invariant",
+      "source_url": "https://huggingface.co/unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T09:10:26.536Z"
+    },
+    "rule-16600": {
+      "learning_id": "rule-16600",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16600,
+      "title": "Thinking Tag Boundary & Tokenizer Streaming Guard",
+      "source_url": "https://huggingface.co/unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T09:10:26.536Z"
+    },
+    "rule-16601": {
+      "learning_id": "rule-16601",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16601,
+      "title": "GGUF Memory Alignment and Inode Page Fault Lock Invariant",
+      "source_url": "https://huggingface.co/unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T09:10:26.536Z"
+    },
+    "candidate_directive-mixture-of-experts-router-precision-floor-invariant": {
+      "item_id": "candidate_directive-mixture-of-experts-router-precision-floor-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0TIC-mixture-of-experts-router-precision-floor-invariant.md",
+      "title": "Mixture-of-Experts Router Precision Floor Invariant",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b6a97922ebd2b7f9edadacaaca6e9c8a2f1dd0d90b3bca249c2ee24faff68b1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T09:11:10.693Z"
+    },
+    "candidate_directive-thinking-tag-boundary-tokenizer-streaming-guard": {
+      "item_id": "candidate_directive-thinking-tag-boundary-tokenizer-streaming-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0TIC-thinking-tag-boundary-tokenizer-streaming-guard.md",
+      "title": "Thinking Tag Boundary & Tokenizer Streaming Guard",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7747aa387b5c18af8d0b4f523dbe7d5648b77dc27369811c6c5011e597c5971",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T09:11:11.249Z"
+    },
+    "candidate_directive-gguf-memory-alignment-and-inode-page-fault-lock-invariant": {
+      "item_id": "candidate_directive-gguf-memory-alignment-and-inode-page-fault-lock-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0TID-gguf-memory-alignment-and-inode-page-fault-lock-invariant.md",
+      "title": "GGUF Memory Alignment and Inode Page Fault Lock Invariant",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86cc2f45ef21c2d7e6c8ae8453c027f8d8048455860f57e439cdce8fd64441be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T09:11:11.759Z"
     }
   },
   "ai-builder-brain": {

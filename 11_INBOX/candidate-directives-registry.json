@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T08:46:27.108Z",
+  "last_updated": "2026-12-30T09:11:17.010Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-KBXR",
+      "id": "CD-012F",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "sfu-db-connector-x-learnings",
+      "source_repo": "patrickdevivo-askgit-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KBXR-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-012F-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-28",
+      "date_staged": "2026-12-30",
       "domain_letter": "D"
     },
     {
@@ -195166,14 +195166,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-80N1",
+      "id": "CD-0YDT",
       "directive_title": "build(rust): Bump scheduled-thread-pool in /",
       "source_repo": "sfu-db-connector-x-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-80N1-build-rust-bump-scheduled-thread-pool-in.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0YDT-build-rust-bump-scheduled-thread-pool-in.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-27",
+      "date_staged": "2026-12-30",
       "domain_letter": "D"
     },
     {
@@ -206395,6 +206395,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E4192D",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "patrickdevivo-askgit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E4192D-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-0TIC",
+      "directive_title": "Thinking Tag Boundary & Tokenizer Streaming Guard",
+      "source_repo": "hf-unsloth-flint-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0TIC-thinking-tag-boundary-tokenizer-streaming-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0TID",
+      "directive_title": "GGUF Memory Alignment and Inode Page Fault Lock Invariant",
+      "source_repo": "hf-unsloth-flint-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0TID-gguf-memory-alignment-and-inode-page-fault-lock-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-344371",
+      "directive_title": "build(rust): Bump scheduled-thread-pool in /",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sfu-db-connector-x",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-344371-build-rust-bump-scheduled-thread-pool-in.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

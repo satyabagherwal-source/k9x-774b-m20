@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "f877c145",
+    "sourceVersion": "cebf6ada",
     "license": "MIT",
-    "contentHash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
-    "lastHarvestedAt": "2026-12-28T22:54:39.920Z",
+    "contentHash": "c7c4542ced4ce67e3a8951baa1c469dbf4c623f2245c19740c509abfbee750b1",
+    "lastHarvestedAt": "2026-12-30T09:07:26.135Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -10555,8 +10555,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceVersion": "hf-unsloth-flint-gguf",
     "license": "Open-Source",
-    "contentHash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
-    "lastHarvestedAt": "2026-12-22T05:40:45.349Z",
+    "contentHash": "2c2b44bfa4787a071118628fc0db895ad758c5c53eba87608d464875183d9e64",
+    "lastHarvestedAt": "2026-12-30T09:10:27.061Z",
     "learningId": "learn-huggingface-unsloth-flint-gguf"
   },
   "gauthierpiarrette-highball": {
@@ -15233,10 +15233,10 @@
     "repository": "patrickdevivo/askgit",
     "platform": "github",
     "sourceUrl": "https://github.com/patrickdevivo/askgit",
-    "sourceVersion": "cd0d10e7",
+    "sourceVersion": "cc6ab832",
     "license": "MIT",
-    "contentHash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
-    "lastHarvestedAt": "2026-12-28T09:37:28.795Z",
+    "contentHash": "445d8e7cd3d774491c41cadc838290f1c326621dee38074db2c8df725ca4ab1d",
+    "lastHarvestedAt": "2026-12-30T09:07:25.316Z",
     "learningId": "learn-github-patrickdevivo-askgit"
   },
   "hf-jesdga-mistral-5-nano-basalt": {

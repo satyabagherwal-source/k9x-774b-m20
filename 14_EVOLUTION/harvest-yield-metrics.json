@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T08:46:14.933Z",
-  "total_cycles_completed": 21376,
-  "total_learnings_persisted": 21376,
-  "total_rules_promoted": 17946,
+  "last_updated": "2026-12-30T09:10:27.068Z",
+  "total_cycles_completed": 21379,
+  "total_learnings_persisted": 21379,
+  "total_rules_promoted": 17951,
   "history": [
-    {
-      "timestamp": "2026-12-29T14:37:40.458Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T14:37:57.111Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T14:58:08.339Z",
-      "repository": "RDFLib/rdflib",
-      "learningId": "learn-github-rdflib-rdflib",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T14:58:21.487Z",
       "repository": "topoteretes/cognee",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T08:46:14.933Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:07:25.324Z",
+      "repository": "patrickdevivo/askgit",
+      "learningId": "learn-github-patrickdevivo-askgit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:07:26.143Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:10:27.068Z",
+      "repository": "unsloth/flint-GGUF",
+      "learningId": "learn-huggingface-unsloth-flint-gguf",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

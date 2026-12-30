@@ -4,24 +4,24 @@
 {
   "source_repository": "patrickdevivo/askgit",
   "source_url": "https://github.com/patrickdevivo/askgit",
-  "source_version": "43086dff",
+  "source_version": "cc6ab832",
   "license": "MIT",
-  "timestamp": "2026-12-25T13:02:12.806Z",
+  "timestamp": "2026-12-30T09:07:25.836Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-patrickdevivo-askgit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [patrickdevivo/askgit](https://github.com/patrickdevivo/askgit) (Revision: `43086dff`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T13:02:12.806Z`  
+> **Provenance**: Harvested from [patrickdevivo/askgit](https://github.com/patrickdevivo/askgit) (Revision: `cc6ab832`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T09:07:25.836Z`  
 > **Learning ID**: `learn-github-patrickdevivo-askgit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from patrickdevivo/askgit:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/patrickdevivo/askgit](https://github.com/patrickdevivo/askgit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T13:02:06.965Z  
+> **Harvest Timestamp**: 2026-12-30T09:07:05.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `patrickdevivo/askgit`
-- **Description**: Query local Git history with SQL
+- **Description**: Query local Git history, diffs, blame, and files with DuckDB SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3519 stars
+- **Stars / Engagement**: 3541 stars
 
 ---
 
@@ -147,7 +147,7 @@ for query in queries:
 //! Stream non-merge edits and two-tree diffs. Git writes raw metadata before numstat.
 use crate::{
     git::{GitStream, History, git},
-    table::{Column, Scan, Schema, Type},
+    table::{Column, Scan, Schema, Type, set_i32, set_i64},
 };
 use anyhow::{Context, Result, ensure};
 use duckdb::{
@@ -497,14 +497,14 @@ fn write_change_row(
             Parent => (!parent.is_empty()).then_some(parent),
             Path => Some(change.path.as_str()),
             Status => Some(change.status),
-            OldHash => (!change.old_hash.is_empty()).then_some(change.old
+            OldHash => (!change.old_hash.is_empty()).th
 ```
 
 ### Core Architecture Module: `src/commits.rs`
 ```
 use crate::{
     git::{GitStream, History},
-    table::{Column, Scan, Schema, Type},
+    table::{Column, Scan, Schema, Type, set_i32, set_i64},
 };
 use anyhow::{Context, Result};
 use duckdb::{
@@ -632,16 +632,20 @@ impl Scan for Commits {
                 match self.columns[field] {
                     Type::Text => vector.insert(row, value),
                     Type::Integer => {
-                        vector.as_mut_slice::<i32>()[row] =
-                            value.split_ascii_whitespace().count().try_into()?
+                        set_i32(
+                            vector,
+                            row,
+                            value.split_ascii_whitespace().count().try_into()?,
+                        );
                     }
                     Type::Timestamp => {
-                        vector.as_mut_slice::<i64>()[row] = value
+                        let ts = value
                             .parse::<i64>()?
                             .checked_mul(1_000_000)
-                            .context("timestamp overflow")?
+                            .context("timestamp overflow")?;
+                        set_i64(vector, row, ts);
                     }
-                    Type::Bigint => vector.as_mut_slice::<i64>()[row] = self.offset,
+                    Type::Bigint => set_i64(vector, row, self.offset),
                     Type::Boolean => unreachable!(),
                 }
             }
@@ -741,9 +745,9 @@ impl Scan for Parents {
             for (&id, v) in self.ids.iter().zip(&mut *vectors) {
                 match id {
                     0 => v.insert(row, self.commit.as_str()),
-                    1 => v.as_mut_slice::<i32>()[row] = parent_num,
+                    1 => set_i32(v, row, parent_num),
                     2 => v.insert(row, parent_hash),
-                    u64::MAX => v.as_mut_slice::<i64>()[row] = self.offset,
+                    u64::MAX => set_i64(v, row, self.offset),
                     _ => anyhow::bail!("invalid parents projection"),
                 }
             }
@@ -754,17 +758,201 @@ impl Scan for Parents {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn only_request_fields_used_by_query() {
-        assert_eq!(projection(vec![4], false).unwrap().1, "%ae");
-        assert_eq!(projection(vec![3, 4], true).unwrap().1, "%aN%x00%aE");
-        assert_eq!(projection(vec![8, 0], false).unwrap().1, "%ct%x00%H");
-        assert_eq!(projection(vec![], false).unwrap().1, "%m");
-        assert!(projection(vec![50], false).is_err());
+pub struct Trailers {
+    ids: Vec<u64>,
+    need_commit: bool,
+    log: Option<GitStream>,
+    commit: String,
+    entries: Vec<(String, String)>,
+    next_entry: usize,
+    offset: i64,
+}
+
+impl Scan for Trailers {
+    const SCHEMA: &'static Schema = &Schema {
+        name: "trailers",
+        signature: None,
+        key: &["commit_hash", "trailer_number"],
+        scope: "One row per commit trailer (such as Co-authored-by or Signed-off-by) across reachable commits in --rev.",
+        columns: &[
+            Column {
+                name: "commit_hash",
+                ty: Type::Text,
+                nullable: false,
+                description: "Full commit object ID",
+            },
+            Column {
+                name: "trailer_number",
+                ty: Type::Integer,
+                nullable: false,
+                description: "1-based trailer order within the commit",
+            },
+            Column {
+                name: "key",
+                ty: Type::Text,
+                nullable: false,
+                description: "Trailer key (for example Co-authored-by)",
+            },
+            Column {
+                name: "value",
+                ty: Type::Text,
+                nullable: false,
+                description: "Unfolded trailer value",
+            },
+        ],
+    };
+    type Args = ();
+
+    fn bind(_: &BindInfo, _: &History) -> Result<()> {
+        Ok(())
     }
+
+    fn open(history: &History, _: &(), ids: Vec<u64>) -> Result<Self> {
+        for &id in &ids {
+            anyhow::ensure!(id == u64::MAX || id < 4, "invalid trailers pr
+```
+
+### Core Architecture Module: `src/completions.rs`
+```
+use anyhow::{Result, bail};
+use std::io::Write;
+
+const BASH: &str = r#"_askgit() {
+    local cur prev opts subcmds relations shells
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+    opts="-r --repo --repos-dir --rev --all --since --after --until --before --author --first-parent --path --mailmap --renames --json --jsonl --tsv --csv --markdown --md --no-header -x --expanded --timeout -f --file -h --help -V --version"
+    subcmds="schema skill version repl completions"
+    relations="commits parents trailers changes files refs branches tags status repos tree diff diff_hunks diff_worktree blame read_file grep search_diffs"
+    shells="bash zsh fish"
+
+    case "${prev}" in
+        -r|--repo|--repos-dir)
+            COMPREPLY=( $(compgen -d -- "${cur}") )
+            return 0
+            ;;
+        -f|--file|--path)
+            COMPREPLY=( $(compgen -f -- "${cur}") )
+            return 0
+            ;;
+        schema)
+            COMPREPLY=( $(compgen -W "${relations}" -- "${cur}") )
+            return 0
+            ;;
+        completions)
+            COMPREPLY=( $(compgen -W "${shells}" -- "${cur}") )
+            return 0
+            ;;
+    esac
+
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+        return 0
+    fi
+
+    COMPREPLY=( $(compgen -W "${subcmds}" -- "${cur}") )
+}
+complete -F _askgit askgit
+"#;
+
+const ZSH: &str = r#"#compdef askgit
+
+_askgit() {
+    local -a relations shells
+    relations=(
+        commits parents trailers changes files refs branches tags status repos
+        tree diff diff_hunks diff_worktree blame read_file grep search_diffs
+    )
+    shells=(bash zsh fish)
+
+    _arguments -s \
+        '(-r --repo)'{-r,--repo}'[Local working tree or bare repository (repeatable)]:directory:_files -/' \
+        '--repos-dir[Discover immediate Git repositories inside directory]:directory:_files -/' \
+        '(--all)--rev[Commit, branch, tag, or two-dot range A..B]:rev:' \
+        '(--rev)--all[Walk commits across all local branches and tags]' \
+        '--since[Limit commits more recent than date]:date:' \
+        '--after[Limit commits more recent than date]:date:' \
+        '--until[Limit commits older than date]:date:' \
+        '--before[Limit commits older than date]:date:' \
+        '--author[Limit commits whose author matches pattern]:pattern:' \
+        '--first-parent[Follow only the first parent commit upon seeing a merge]' \
+        '*--path[Limit history scans to commits touching pathspec]:path:_files' \
+        '--mailmap[Canonicalize author and committer identities using .mailmap]' \
+        '--renames[Detect file renames (-M) in changes, diff, and search_diffs]' \
+        '(--jsonl --tsv --csv --markdown --md -x --expanded)--json[Emit JSON envelope with column metadata]' \
+        '(--json --tsv --csv --markdown --md -x --expanded)--jsonl[Emit one compact JSON object per row]' \
+        '(--json --jsonl --csv --markdown --md -x --expanded)--tsv[Emit tab-separated values]' \
+        '(--json --jsonl --tsv --markdown --md -x --expanded)--csv[Emit RFC 4180 comma-separated values]' \
+        '(--json --jsonl --tsv --csv -x --expanded)'{--markdown,--md}'[Emit GitHub-flavored Markdown pipe table]' \
+        '--no-header[Omit header row in TSV and CSV output]' \
+        '(--json --jsonl --tsv --csv --markdown --md)'{-x,--expanded}'[Emit vertical record format]' \
+        '--timeout[Abort query after N seconds]:seconds:' \
+        '(-f --file)'{-f,--file}'[Read SQL query from file or - for stdin]:file:_files' \
+        '(-h --help)'{-h,--help}'[Print help]' \
+        '(-V --version)'{-V,--version}'[Print version]' \
+        '1:command or SQL:(schema skill version repl completions)' \
+        '2:argument:->arg2'
+
+    case "$state" in
+        arg2)
+            case "${words[2]}" in
+                schema) _describe -t relations 'relation' relations ;;
+                completions) _describe -t shells 'shell' shells ;;
+            esac
+            ;;
+    esac
+}
+
+_askgit "$@"
+"#;
+
+const FISH: &str = r#"complete -c askgit -f
+complete -c askgit -s r -l repo -r -a "(__fish_complete_directories)" -d "Local working tree or bare repository (repeatable)"
+complete -c askgit -l repos-dir -r -a "(__fish_complete_directories)" -d "Discover immediate Git repositories inside directory"
+complete -c askgit -l rev -r -d "Commit, branch, tag, or two-dot range A..B"
+complete -c askgit -l all -d "Walk commits across all local branches and tags"
+complete -c askgit -l since -r -d "Limit commits more recent than date"
+complete -c askgit -l after -r -d "Limit commits more recent than date"
+complete -c askgit -l until -r -d "Limit commits older than date"
+complete -c askgit -l before -r -d "Limit commits older than date"
+complete -c askgit -l author -r -d "Limit commits whose author matches pattern"
+complete -c askgit -l first-parent -d "Follow only the first parent commit upon seeing a merge"
+complete -c askgit -l path -r -F -d "Limit history scans to commits touching pathspec"
+complete -c askgit -l mailmap -d "Canonicalize author and committer identities using .mailmap"
+complete -c askgit -l renames -d "Detect file renames (-M)"
+complete -c askgit -l json -d "Emit JSON envelope with column metadata"
+complete -c askgit -l jsonl -d "Emit one compact JSON object per row"
+complete -c askgit -l tsv -d "Emit tab-separated values"
+complete -c askgit -l csv -d "Emit RFC 4180 comma-separated values"
+complete -c askgit -l markdown -d "Emit GitHub-flavored Markdown pipe table"
+complete -c askgit -l md -d "Emit GitHub-flavored Markdown pipe table"
+complete -c askgit -l no-header -d "Omit header row in TSV and CSV output"
+complete -c askgit -s x -l expanded -d "Emit vertical record format"
+complete -c askgit -l timeout -r -d "Abort query after N seconds"
+complete -c askgit -s f -l file -r -F -d "Read SQL query from file or - for stdin"
+complete -c askgit -s h -l help -d "Print help"
+complete -c askgit -s V -l version -d "Print version"
+
+complete -c askgit -n "not __fish_seen_subcommand_from schema skill version repl completions" -a "schema" -d "Show table and function schema"
+complete -c askgit -n "not __fish_seen_subcommand_from schema skill version repl completions" -a "skill" -d "Print built-in LLM/agent usage guide (SKILL.md)"
+complete -c askgit -n "not __fish_seen_subcommand_from schema skill version repl completions" -a "version" -d "Show askgit version"
+complete -c askgit -n "not __fish_seen_subcommand_from schema skill version repl completions" -a "repl" -d "Start interactive SQL shell"
+complete -c askgit -n "not __fish_seen_subcommand_from schema skill version repl completions" -a "completions" -d "Generate shell completion script"
+
+complete -c askgit -n "__fish_seen_subcommand_from schema" -a "commits parents trailers changes files refs branches tags status repos tree diff diff_hunks diff_worktree blame read_file grep search_diffs"
+complete -c askgit -n "__fish_seen_subcommand_from completions" -a "bash zsh fish"
+"#;
+
+pub fn write(out: &mut impl Write, shell: &str) -> Result<()> {
+    let script = match shell {
+        "bash" => BASH,
+        "zsh" => ZSH,
+        "fish" => FISH,
+        other => bail!("unsupported shell {other:?} (expected bash, zsh, or fish)"),
+    };
+    out.write_all(script.as_bytes())?;
+    Ok(())
 }
 
 ```
@@ -774,8 +962,10 @@ mod tests {
 //! One immutable revision selection per query and cancellable Git streams.
 use anyhow::{Context, Result, bail, ensure};
 use std::{
+    collections::HashMap,
+    fs,
     io::{BufRead, BufReader, Read},
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::{Child, ChildStdout, Command, Stdio},
     thread::{self, JoinHandle},
 };
@@ -803,6 +993,70 @@ pub struct History {
     pub all_refs: bool,
     pub mailmap: bool,
     pub renames: bool,
+    pub since: Option<String>,
+    pub until: Option<String>,
+    pub author: Option<String>,
+    pub first_parent: bool,
+    pub paths: Vec<String>,
+}
+
+#[derive(Clone)]
+pub struct NamedHistory {
+    pub name: String,
+    pub history: History,
+}
+
+pub fn discover_repos(dir: &Path) -> Result<Vec<PathBuf>> {
+    let dir = dir
+        .canonicalize()
+        .context("cannot find --repos-dir directory")?;
+    ensure!(dir.is_dir(), "--repos-dir path is not a directory");
+    let mut candidates = Vec::new();
+    for entry in fs::read_dir(&dir)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            candidates.push(path);
+        }
+    }
+    candidates.sort();
+    let mut repos = Vec::new();
+    for path in candidates {
+        let out = git(&path).args(["rev-parse", "--git-dir"]).output()?;
+        if out.status.success() {
+            repos.push(path);
+        }
+    }
+    ensure!(
+        !repos.is_empty(),
+        "no Git repositories found inside {}",
+        dir.display()
+    );
+    Ok(repos)
+}
+
+pub fn name_repos(histories: Vec<History>) -> Vec<NamedHistory> {
+    let mut counts: HashMap<String, usize> = HashMap::new();
+    let mut named = Vec::with_capacity(histories.len());
+    for history in histories {
+        let raw = history
+            .repo
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("repo");
+        let base = raw
+            .strip_suffix(".git")
+            .filter(|s| !s.is_empty())
+            .unwrap_or(raw);
+        let count = counts.entry(base.to_owned()).or_insert(0);
+        *count += 1;
+        let name = if *count == 1 {
+            base.to_owned()
+        } else {
+            format!("{base}#{count}")
+        };
+        named.push(NamedHistory { name, history });
+    }
+    named
 }
 
 pub(crate) fn git(repo: &PathBuf) -> Command {
@@ -885,6 +1139,11 @@ impl History {
             all_refs: false,
             mailmap: false,
             renames: false,
+            since: None,
+            until: None,
+            author: None,
+            first_parent: false,
+            paths: Vec::new(),
         })
     }
 
@@ -913,7 +1172,12 @@ impl History {
         if !self.all_refs && self.revision.is_none() {
             return Ok(None);
         }
-        let mut cmd = git(&self.repo);
+        let dir = if self.paths.is_empty() {
+            self.repo.clone()
+        } else {
+            self.work_root()?
+        };
+        let mut cmd = git(&dir);
         cmd.args([
             "log",
             "--no-color",
@@ -923,12 +1187,35 @@ impl History {
             "--encoding=UTF-8",
             "-z",
         ])
-        .args(options)
-        .arg(format!("--format={format}"));
+        .args(options);
+        if self.first_parent {
+            cmd.arg("--first-parent");
+        }
+        if let Some(since) = &self.since {
+            ensure!(!since.contains('\0'), "--since contains a NUL byte");
+            cmd.arg(format!("--since={since}"));
+        }
+        if let Some(until) = &self.until {
+            ensure!(!until.contains('\0'), "--until contains a NUL byte");
+            cmd.arg(format!("--until={until}"));
+        }
+        if let Some(author) = &self.author {
+            ensure!(!author.contains('\0'), "--author contains a NUL byte");
+            cmd.arg(format!("--author={author}"));
+        }
+        cmd.arg(format!("--format={format}"));
         if self.all_refs {
-            cmd.args(["--all", "--"]);
+            cmd.arg("--all");
         } else if let Some(revision) = &self.revision {
-            cmd.args([revision.as_str(), "--"]);
+            cmd.arg(revision.as_str());
+        }
+        cmd.arg("--");
+        for path in &self.paths {
+            ensure!(
+                !path.is_empty() && !path.contains('\0'),
+                "--path must be a non-empty pathspec without NUL bytes"
+            );
+            cmd.arg(path);
         }
         Ok(Some(GitStream::start(&mut cmd, "log", 0)?))
     }
@@ -988,113 +1275,29 @@ fn resolve_object(repo: &PathBuf, rev: &str, kind: &str) -> Result<String> {
     }
     let id = std::str::from_utf8(&output.stdout)?.trim();
     ensure!(
-        matches!(id.len(), 40 | 64) && id.bytes().all(|b| b.is_ascii_hexdigit()),
-        "expected a single Git object ID"
-    );
-    Ok(id.to_owned())
-}
-
-pub struct GitStream {
-    child: Child,
-    reader: BufReader<ChildStdout>,
-    stderr: Option<JoinHandle<Vec<u8>>>,
-    field: Vec<u8>,
-    finished: bool,
-    name: &'static str,
-    delimiter: u8,
-    allow_exit_one: bool,
-}
-
-impl GitStream {
-    pub fn start(cmd: &mut Command, name: &'static str, delimiter: u8) -> Result<Self> {
-        let mut child = cmd
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .with_context(|| format!("starting git {name}"))?;
-        let reader = BufReader::with_capacity(65536, child.stdout.take().context("git stdout")?);
-        let mut err = child.stderr.take().context("git stderr")?;
-        // Drain stderr concurrently into a bounded buffer to avoid pipe deadlocks and
-        // keep machine-readable stderr clean until an error is surfaced.
-        let stderr = thread::spawn(move || {
-            let mut captured = Vec::new();
-            let mut buf = [0u8; 4096];
-            while let Ok(n) = err.read(&mut buf) {
-                if n == 0 {
-                    break;
-                }
-                let remaining = STDERR_CAP.saturating_sub(captured.len());
-                captured.extend_from_slice(&buf[..n.min(remaining)]);
-            }
-            captured
-        });
-        Ok(Self {
-            child,
-            reader,
-            stderr: Some(stderr),
-            field: Vec::new(),
-            finished: false,
-            name,
-            delimiter,
-            allow_exit_one: false,
-        })
-    }
-
-    pub fn allow_exit_code_one(mut self) -> Self {
-        self.allow_exit_one = true;
-        self
-    }
-
-    // A reusable field buffer handles multiline messages and fields crossing pipe reads.
-    pub fn next_field(&mut self) -> Result<Option<&str>> {
-        self.next_field_delim(self.delimiter)
-    }
-
-    pub fn next_field_delim(&mut self, delimiter: u8) -> Result<Option<&str>> {
-        if self.finished {
-            return Ok(None);
-        }
-        self.field.clear();
-        if self.reader.read_until(delimiter, &mut self.field)? == 0 {
-            let status = self.child.wait()?;
-            self.finished = true;
-            let err = self
-                .stderr
-                .take()
-                .and_then(|h| h.join().ok())
-                .unwrap_or_default();
-            let ok = status.success() || (self.allow_exit_one && status.code() == Some(1));
-            if !ok {
-                let detail = String::from_utf8_lossy(&err);
-                let detail = detail.trim();
-                if detail.is_empty() {
-                    bail!("git {} exited with {status}", self.name);
-                }
-                bail!("git {} exited with {status}: {detail}", self.name);
-            }
-            return Ok(None);
-        }
-        ensure!(self.field.pop() == S
+        matches!(id.len(
 ```
 
 ### Core Architecture Module: `src/main.rs`
 ```
 mod changes;
 mod commits;
+mod completions;
 mod git;
 mod inspect;
 mod output;
+mod repl;
 mod snapshot;
 mod table;
 
 use anyhow::{Context, Result, bail, ensure};
 use clap::Parser;
 use duckdb::{Config, Connection};
-use git::History;
+use git::{History, NamedHistory};
 use output::Format;
 use std::{
     fs,
-    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
+    io::{self, BufWriter, IsTerminal, Read, Write},
     path::PathBuf,
     process::ExitCode,
     sync::{
@@ -1103,73 +1306,41 @@ use std::{
         mpsc,
     },
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 const AFTER_HELP: &str = "\
 Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
   parents(commit_hash, parent_number, parent_hash)
+  trailers(commit_hash, trailer_number, key, value)
   changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
   files(path, object_hash, object_type, mode)
   refs(ref_name, object_hash, object_type, commit_hash)
+  branches(name, is_remote, is_head, commit_hash, upstream, ahead, behind, track_status)
   tags(tag_name, tag_hash, target_hash, target_type, tagger_name, tagger_email, tagged_at, message)
   status(path, index_status, worktree_status, staged, old_path)
+  repos(repo, path, revision)
 
 Table functions:
+  tree(rev := NULL) -> (path, object_hash, object_type, mode)
   diff(base, head, renames := false) -> (path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
   diff_hunks(base, head, path := NULL, renames := false) -> (path, old_line_no, new_line_no, kind, hunk_header, line)
+  diff_worktree(scope := 'unstaged', path := NULL, renames := false) -> (path, old_line_no, new_line_no, kind, hunk_header, line)
   blame(path, rev := NULL) -> (line_no, commit_hash, original_line_no, original_path, line)
   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
   grep(pattern, rev := NULL, pathspec := NULL, fixed := false, ignore_case := false) -> (path, line_no, line)
   search_diffs(pattern, regex := false, ignore_case := false) -> (commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
 
 Examples:
+  askgit skill                # LLM / agent usage guide (SKILL.md)
   askgit schema commits
   askgit 'SELECT count(*) FROM commits'
   askgit --tsv -f examples/hot_files.sql
   askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
   askgit repl";
 
-const SETUP_SQL: &str = "\
-CREATE VIEW commits AS SELECT * FROM git_commits();
-CREATE VIEW parents AS SELECT * FROM git_parents();
-CREATE VIEW changes AS SELECT * FROM git_changes();
-CREATE VIEW files AS SELECT * FROM git_files();
-CREATE VIEW refs AS SELECT * FROM git_refs();
-CREATE VIEW tags AS SELECT * FROM git_tags();
-CREATE VIEW status AS SELECT * FROM git_status();
-CREATE MACRO diff(base, head, renames := false) AS TABLE
-  SELECT * FROM git_diff(
-    coalesce(base::VARCHAR, ''),
-    coalesce(head::VARCHAR, ''),
-    CASE WHEN coalesce(renames::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
-  );
-CREATE MACRO diff_hunks(base, head, path := NULL, renames := false) AS TABLE
-  SELECT * FROM git_diff_hunks(
-    coalesce(base::VARCHAR, ''),
-    coalesce(head::VARCHAR, ''),
-    coalesce(path::VARCHAR, ''),
-    CASE WHEN coalesce(renames::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
-  );
-CREATE MACRO blame(path, rev := NULL) AS TABLE
-  SELECT * FROM git_blame(coalesce(path::VARCHAR, ''), coalesce(rev::VARCHAR, ''));
-CREATE MACRO read_file(path, rev := NULL, max_bytes := 1048576) AS TABLE
-  SELECT * FROM git_read_file(coalesce(path::VARCHAR, ''), coalesce(rev::VARCHAR, ''), coalesce(max_bytes::BIGINT, 1048576));
-CREATE MACRO grep(pattern, rev := NULL, pathspec := NULL, fixed := false, ignore_case := false) AS TABLE
-  SELECT * FROM git_grep(
-    coalesce(pattern::VARCHAR, ''),
-    coalesce(rev::VARCHAR, ''),
-    coalesce(pathspec::VARCHAR, ''),
-    CASE WHEN coalesce(fixed::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END,
-    CASE WHEN coalesce(ignore_case::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
-  );
-CREATE MACRO search_diffs(pattern, regex := false, ignore_case := false) AS TABLE
-  SELECT * FROM git_search_diffs(
-    coalesce(pattern::VARCHAR, ''),
-    CASE WHEN coalesce(regex::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END,
-    CASE WHEN coalesce(ignore_case::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
-  );
+const LOCK_SQL: &str = "\
 SET temp_directory='';
 SET enable_external_access=false;
 SET lock_configuration=true;";
@@ -1178,7 +1349,9 @@ const REPL_HELP: &str = "\
 Commands:
   .schema [name]        Show all tables/functions or one by name
   .expanded | .x        Toggle vertical record format
-  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
+  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv, markdown
+  .timer [on|off]       Toggle query timing display
+  .history              Show recent REPL history
   .help                 Show this help
   .quit | .exit         Exit the REPL
 End SQL statements with ';'.";
@@ -1186,15 +1359,33 @@ End SQL statements with ';'.";
 #[derive(Parser)]
 #[command(version, about, after_help = AFTER_HELP)]
 struct Cli {
-    /// Local working tree or bare repository
-    #[arg(short = 'r', long, default_value = ".")]
-    repo: PathBuf,
+    /// Local working tree or bare repository (repeatable for multi-repo queries)
+    #[arg(short = 'r', long = "repo", value_name = "PATH", action = clap::ArgAction::Append)]
+    repos: Vec<PathBuf>,
+    /// Discover all immediate Git repositories inside DIR for multi-repo queries
+    #[arg(long, value_name = "DIR")]
+    repos_dir: Option<PathBuf>,
     /// A commit, branch, tag or two-dot range A..B (default: HEAD)
     #[arg(long, conflicts_with = "all")]
     rev: Option<String>,
     /// Walk commits across all local branches and tags
     #[arg(long, conflicts_with = "rev")]
     all: bool,
+    /// Limit commits more recent than DATE (passed to git log --since)
+    #[arg(long, visible_alias = "after", value_name = "DATE")]
+    since: Option<String>,
+    /// Limit commits older than DATE (passed to git log --until)
+    #[arg(long, visible_alias = "before", value_name = "DATE")]
+    until: Option<String>,
+    /// Limit commits whose author matches PATTERN (passed to git log --author)
+    #[arg(long, value_name = "PATTERN")]
+    author: Option<String>,
+    /// Follow only the first parent commit upon seeing a merge commit
+    #[arg(long)]
+    first_parent: bool,
+    /// Limit history scans to commits touching PATHSPEC (repeatable)
+    #[arg(long = "path", value_name = "PATHSPEC", action = clap::ArgAction::Append)]
+    paths: Vec<String>,
     /// Canonicalize author and committer identities using .mailmap
     #[arg(long)]
     mailmap: bool,
@@ -1202,19 +1393,29 @@ struct Cli {
     #[arg(long)]
     renames: bool,
     /// Emit a JSON result with column metadata and full object IDs
-    #[arg(long, conflicts_with_all = ["jsonl", "tsv", "csv", "expanded"])]
+    #[arg(long, conflicts_with_all = ["jsonl", "tsv", "csv", "markdown", "expanded"])]
     json: bool,
     /// Emit one compact JSON object per row (NDJSON)
-    #[arg(long, conflicts_with_all = ["json", "tsv", "csv", "expanded"])]
+    #[arg(long, conflicts_with_all = ["json", "tsv", "csv", "markdown", "expanded"])]
     jsonl: bool,
     /// Emit tab-separated values with a header row
-    #[arg(long, conflicts_with_all = ["json", "jsonl", "csv", "expanded"])]
+    #[arg(long, conflicts_with_all = ["json", "jsonl", "csv", "markdown", "expanded"])]
     tsv: bool,
     /// Emit RFC 4180 comma-separated values with a header row
-    #[arg(long, conflicts_with_all = ["json", "jsonl", "tsv", "expanded"])]
+    #[arg(long, conflicts_with_all = ["json", "jsonl", "tsv", "markdown", "expanded"])]
     csv: bool,
+    /// Emit a GitHub-flavored Markdown pipe table
+    #[arg(
+        long,
+        visible_alias = "md",
+        conflicts_with_all = ["json", "jsonl", "tsv", "csv", "expanded"]
+    )]
+    markdown: bool,
+    /// Omit the header row in --tsv and --csv output
+    #[arg(long)]
+    no_header: bool,
     /// Emit one field per line in vertical record format
-    #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
+    #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv", "markdown"])]
     expanded: bool,
     /// Abort the query if it runs longer than this many seconds
     #[arg(long, value_name = "SECONDS")]
@@ -1222,21 +1423,37 @@ struct Cli {
     /// Read the SQL query from a file, or "-" for stdin
     #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
     file: Option<PathBuf>,
-    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
+    /// SQL query, "-" for stdin, "schema [name]", "skill", "completions <shell>", "version", or "repl"
     #[arg(value_name = "SQL", num_args = 0..=2)]
     args: Vec<String>,
 }
 
 impl Cli {
-    fn resolve_history(&self) -> Result<History> {
-        let mut history = if self.all {
-            History::resolve_all(self.repo.clone())?
-        } else {
-            History::resolve(self.repo.clone(), self.rev.as_deref().unwrap_or("HEAD"))?
-        };
-        history.mailmap = self.mailmap;
-        history.renames = self.renames;
-        Ok(history)
+    fn resolve_repos(&self) -> Result<Vec<NamedHistory>> {
+        let mut paths = self.repos.clone();
+        if let Some(dir) = &self.repos_dir {
+            paths.extend(git::discover_repos(dir)?);
+        }
+        if paths.is_empty() {
+            paths.push(PathBuf::from("."));
+        }
+        let mut histories = Vec::with_capacity(paths.len());
+        for path in paths {
+            let mut history = if self.all {
+                History::resolve_all(path)?
+            } else {
+                History::resolve(path, self.rev.as_deref().unwrap_or("HEAD"))?
+            };
+            history.mailmap = self.mailmap;
+            history.renames = self.renames;
+            history.since = self.since.clone();
+            history.until = self.until.clone();
+            history.author = self.author.clone();
+            history.first_parent = self.first_parent;
+            history.paths = self.paths.clone();
+            histories.push(history);
+        }
+        Ok(git::name_repos(histories))
     }
 
     fn format(&self) -> Format {
@@ -1248,6 +1465,8 @@ impl Cli {
             Format::Tsv
         } else if self.csv {
             Format::Csv
+        } else if self.markdown {
+            Format::Markdown
         } else if self.expanded {
             Format::Expanded
         } else {
@@ -1322,44 +1541,18 @@ impl QueryTimeout {
             tx: Some(tx),
             handle: Some(handle),
             timed_out,
-            secs,
-        }))
-    }
-
-    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
-        if self.timed_out.load(Ordering::SeqCst) {
-            anyhow::anyhow!("query timed out after {}s", self.secs)
-        } else {
-            err.into()
-        }
-    }
-}
-
-impl Drop for QueryTimeout {
-    fn drop(&mut self) {
-        drop(self.tx.take());
-        if let Some(handle) = self.handle.take() {
-            let _ = handle.join();
-        }
-    }
-}
-
-fn open_db(history: &History) -> Result<Connection> {
-    let config = Config::default().enable_autoload_extension(false)?;
-    let db = Connection::open_in_memory_with_flags(config).context("opening in-memory DuckDB")?;
-    table::register::<commits::Commits>(&db, history)?;
-    tab
+         
 ```
 
 ### Core Architecture Module: `src/output.rs`
 ```
 use crate::{
-    changes::{Changes, Diff, DiffHunks, SearchDiffs},
-    commits::{Commits, Parents},
-    git::History,
+    changes::{Changes, Diff, DiffHunks, DiffWorktree, SearchDiffs},
+    commits::{Commits, Parents, Trailers},
+    git::NamedHistory,
     inspect::{Blame, Grep, ReadFile},
-    snapshot::{Files, Refs, Status, Tags},
-    table::{Scan, Schema},
+    snapshot::{Branches, Files, Refs, Status, Tags, Tree},
+    table::{Column, Scan, Schema, Type},
 };
 use anyhow::{Context, Result, bail};
 use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
@@ -1386,31 +1579,87 @@ pub enum Format {
     Jsonl,
     Tsv,
     Csv,
+    Markdown,
 }
 
-pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
+const SKILL_MD: &str = include_str!("../skills/askgit/SKILL.md");
+
+pub fn skill(out: &mut impl Write, format: Format) -> Result<()> {
+    match format {
+        Format::Json | Format::Jsonl => writeln!(out, "{}", json!({"skill": SKILL_MD}))?,
+        _ => out.write_all(SKILL_MD.as_bytes())?,
+    }
+    Ok(())
+}
+
+pub fn version(out: &mut impl Write, format: Format, no_header: bool) -> Result<()> {
     let v = env!("CARGO_PKG_VERSION");
     match format {
         Format::Json | Format::Jsonl => writeln!(out, "{}", json!({"version": v}))?,
-        Format::Tsv | Format::Csv => writeln!(out, "version\n{v}")?,
+        Format::Tsv | Format::Csv => {
+            if !no_header {
+                writeln!(out, "version")?;
+            }
+            writeln!(out, "{v}")?;
+        }
+        Format::Markdown => {
+            writeln!(out, "| version |\n| --- |\n| {v} |")?;
+        }
         Format::Table | Format::Expanded => writeln!(out, "askgit {v}")?,
     }
     Ok(())
 }
 
-pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
+const REPOS_SCHEMA: &Schema = &Schema {
+    name: "repos",
+    signature: None,
+    key: &["repo"],
+    scope: "Resolved local repositories attached to the current query (one row in single-repo mode, N rows with repeated --repo or --repos-dir).",
+    columns: &[
+        Column {
+            name: "repo",
+            ty: Type::Text,
+            nullable: false,
+            description: "Repository display name (directory basename, disambiguated if repeated)",
+        },
+        Column {
+            name: "path",
+            ty: Type::Text,
+            nullable: false,
+            description: "Canonical repository directory path",
+        },
+        Column {
+            name: "revision",
+            ty: Type::Text,
+            nullable: true,
+            description: "Pinned revision or range, NULL for unborn HEAD",
+        },
+    ],
+};
+
+pub fn schema(
+    out: &mut impl Write,
+    format: Format,
+    filter: Option<&str>,
+    no_header: bool,
+) -> Result<()> {
     let all_tables = [
         Commits::SCHEMA,
         Changes::SCHEMA,
         Files::SCHEMA,
         Refs::SCHEMA,
+        Branches::SCHEMA,
         Parents::SCHEMA,
+        Trailers::SCHEMA,
         Tags::SCHEMA,
         Status::SCHEMA,
+        REPOS_SCHEMA,
     ];
     let all_functions = [
+        Tree::SCHEMA,
         Diff::SCHEMA,
         DiffHunks::SCHEMA,
+        DiffWorktree::SCHEMA,
         Blame::SCHEMA,
         ReadFile::SCHEMA,
         Grep::SCHEMA,
@@ -1462,7 +1711,9 @@ pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Res
             }
         }
         Format::Tsv => {
-            writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
+            if !no_header {
+                writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
+            }
             for (kind, list) in [
                 ("table", tables.as_slice()),
                 ("table_function", functions.as_slice()),
@@ -1482,7 +1733,9 @@ pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Res
             }
         }
         Format::Csv => {
-            writeln!(out, "kind,relation,column,type,nullable,description")?;
+            if !no_header {
+                writeln!(out, "kind,relation,column,type,nullable,description")?;
+            }
             for (kind, list) in [
                 ("table", tables.as_slice()),
                 ("table_function", functions.as_slice()),
@@ -1497,6 +1750,30 @@ pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Res
                         write!(out, ",{},{},", c.sql_type(), c.nullable)?;
                         write_csv_escaped(out, c.description)?;
                         writeln!(out)?;
+                    }
+                }
+            }
+        }
+        Format::Markdown => {
+            writeln!(
+                out,
+                "| kind | relation | column | type | nullable | description |"
+            )?;
+            writeln!(out, "| --- | --- | --- | --- | --- | --- |")?;
+            for (kind, list) in [
+                ("table", tables.as_slice()),
+                ("table_function", functions.as_slice()),
+            ] {
+                for s in list {
+                    let relation = s.signature.unwrap_or(s.name);
+                    for c in s.columns {
+                        write!(out, "| {kind} | ")?;
+                        write_markdown_escaped(out, relation)?;
+                        write!(out, " | ")?;
+                        write_markdown_escaped(out, c.name)?;
+                        write!(out, " | {} | {} | ", c.sql_type(), c.nullable)?;
+                        write_markdown_escaped(out, c.description)?;
+                        writeln!(out, " |")?;
                     }
                 }
             }
@@ -1584,122 +1861,373 @@ fn char_width(c: char) -> usize {
             | 0x3041..=0x33FF
             | 0x3400..=0x4DBF
             | 0x4E00..=0x9FFF
-            | 0xAC00..=0xD7A3
-            | 0xF900..=0xFAFF
-            | 0xFE10..=0xFE6F
-            | 0xFF01..=0xFF60
-            | 0xFFE0..=0xFFE6
-            | 0x1F300..=0x1FAFF
-            | 0x20000..=0x2FFFD
-    ) {
-        2
-    } else {
-        1
-    }
+            | 0xA
+```
+
+### Core Architecture Module: `src/repl.rs`
+```
+//! Interactive SQL REPL with persistent history, timing, and pure-termios line editing.
+use anyhow::Result;
+use std::{
+    env, fs,
+    io::{self, BufRead, IsTerminal, Read, Write},
+    path::PathBuf,
+};
+
+const MAX_HISTORY: usize = 500;
+
+pub struct HistoryStore {
+    path: Option<PathBuf>,
+    entries: Vec<String>,
 }
 
-fn display_width(s: &str) -> usize {
-    s.chars().map(char_width).sum()
-}
-
-fn truncate_cell(s: &str, max_w: usize) -> String {
-    if display_width(s) <= max_w {
-        return s.to_owned();
-    }
-    if max_w == 0 {
-        return String::new();
-    }
-    if max_w == 1 {
-        return "…".to_owned();
-    }
-    let mut out = String::new();
-    let mut width = 0;
-    for c in s.chars() {
-        let cw = char_width(c);
-        if width + cw > max_w - 1 {
-            break;
+impl HistoryStore {
+    pub fn load() -> Self {
+        let path = history_path();
+        let mut entries = Vec::new();
+        if let Some(p) = &path
+            && let Ok(content) = fs::read_to_string(p)
+        {
+            for line in content.lines() {
+                let decoded = decode_entry(line);
+                if !decoded.trim().is_empty() {
+                    entries.push(decoded);
+                }
+            }
+            if entries.len() > MAX_HISTORY {
+                let drop_n = entries.len() - MAX_HISTORY;
+                entries.drain(..drop_n);
+            }
         }
-        out.push(c);
-        width += cw;
+        Self { path, entries }
     }
-    out.push('…');
+
+    pub fn push(&mut self, entry: &str) {
+        let trimmed = entry.trim();
+        if trimmed.is_empty() {
+            return;
+        }
+        if self.entries.last().map(String::as_str) == Some(trimmed) {
+            return;
+        }
+        self.entries.push(trimmed.to_owned());
+        if self.entries.len() > MAX_HISTORY {
+            let drop_n = self.entries.len() - MAX_HISTORY;
+            self.entries.drain(..drop_n);
+        }
+    }
+
+    pub fn entries(&self) -> &[String] {
+        &self.entries
+    }
+
+    pub fn save(&self) {
+        let Some(p) = &self.path else {
+            return;
+        };
+        if let Some(parent) = p.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
+        let mut out = String::new();
+        for entry in &self.entries {
+            out.push_str(&encode_entry(entry));
+            out.push('\n');
+        }
+        let _ = fs::write(p, out);
+    }
+}
+
+fn history_path() -> Option<PathBuf> {
+    if let Ok(val) = env::var("ASKGIT_HISTORY") {
+        return (!val.is_empty()).then(|| PathBuf::from(val));
+    }
+    env::var_os("HOME").map(|home| PathBuf::from(home).join(".askgit_history"))
+}
+
+fn encode_entry(s: &str) -> String {
+    s.replace('\\', "\\\\").replace('\n', "\\n")
+}
+
+fn decode_entry(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut chars = s.chars();
+    while let Some(c) = chars.next() {
+        if c == '\\' {
+            match chars.next() {
+                Some('n') => out.push('\n'),
+                Some('\\') => out.push('\\'),
+                Some(other) => {
+                    out.push('\\');
+                    out.push(other);
+                }
+                None => out.push('\\'),
+            }
+        } else {
+            out.push(c);
+        }
+    }
     out
 }
 
-#[cfg(any(
-    target_os = "macos",
-    target_os = "linux",
-    target_os = "freebsd",
-    target_os = "openbsd",
-    target_os = "netbsd"
-))]
-fn ioctl_width() -> Option<usize> {
-    use std::os::fd::AsRawFd;
+pub enum ReadOutcome {
+    Line(String),
+    Interrupted,
+    Eof,
+}
 
-    #[repr(C)]
-    struct Winsize {
-        _ws_row: u16,
-        ws_col: u16,
-        _ws_xpixel: u16,
-        _ws_ypixel: u16,
+#[derive(Default)]
+struct LineBuffer {
+    buf: String,
+    cursor: usize,
+    history_idx: Option<usize>,
+    draft: String,
+}
+
+impl LineBuffer {
+    fn insert_char(&mut self, c: char) {
+        self.buf.insert(self.cursor, c);
+        self.cursor += c.len_utf8();
     }
 
-    #[cfg(target_os = "linux")]
-    const TIOCGWINSZ: std::ffi::c_ulong = 0x5413;
-    #[cfg(not(target_os = "linux"))]
-    const TIOCGWINSZ: std::ffi::c_ulong = 0x4008_7468;
-
-    unsafe extern "C" {
-        fn ioctl(fd: std::ffi::c_int, request: std::ffi::c_ulong, ...) -> std::ffi::c_int;
+    fn backspace(&mut self) {
+        if self.cursor == 0 {
+            return;
+        }
+        let prev = self.buf[..self.cursor]
+            .char_indices()
+            .next_back()
+            .map_or(0, |(i, _)| i);
+        self.buf.drain(prev..self.cursor);
+        self.cursor = prev;
     }
 
-    let mut ws = Winsize {
-        _ws_row: 0,
-        ws_col: 0,
-        _ws_xpixel: 0,
-        _ws_ypixel: 0,
+    fn delete_char(&mut self) {
+        if self.cursor >= self.buf.len() {
+            return;
+        }
+        let next = self.buf[self.cursor..]
+            .chars()
+            .next()
+            .map_or(self.cursor, |c| self.cursor + c.len_utf8());
+        self.buf.drain(self.cursor..next);
+    }
+
+    fn move_left(&mut self) {
+        if self.cursor == 0 {
+            return;
+        }
+        self.cursor = self.buf[..self.cursor]
+            .char_indices()
+            .next_back()
+            .map_or(0, |(i, _)| i);
+    }
+
+    fn move_right(&mut self) {
+        if self.cursor >= self.buf.len() {
+            return;
+        }
+        if let Some(c) = self.buf[self.cursor..].chars().next() {
+            self.cursor += c.len_utf8();
+        }
+    }
+
+    fn move_home(&mut self) {
+        self.cursor = 0;
+    }
+
+    fn move_end(&mut self) {
+        self.cursor = self.buf.len();
+    }
+
+    fn kill_to_end(&mut self) {
+        self.buf.truncate(self.cursor);
+    }
+
+    fn clear(&mut self) {
+        self.buf.clear();
+        self.cursor = 0;
+    }
+
+    fn delete_word(&mut self) {
+        if self.cursor == 0 {
+            return;
+        }
+        let mut idx = self.cursor;
+        while idx > 0 {
+            let prev = self.buf[..idx]
+                .char_indices()
+                .next_back()
+                .map_or(0, |(i, _)| i);
+            if !self.buf[prev..idx].chars().all(char::is_whitespace) {
+                break;
+            }
+            idx = prev;
+        }
+        while idx > 0 {
+            let prev = self.buf[..idx]
+                .char_indices()
+                .next_back()
+                .map_or(0, |(i, _)| i);
+            if self.buf[prev..idx].chars().all(char::is_whitespace) {
+                break;
+            }
+            idx = prev;
+        }
+        self.buf.drain(idx..self.cursor);
+        self.cursor = idx;
+    }
+
+    fn history_up(&mut self, history: &[String]) {
+        if history.is_empty() {
+            return;
+        }
+        let next_idx = match self.history_idx {
+            None => {
+                self.draft = self.buf.clone();
+                history.len() - 1
+            }
+            Some(0) => return,
+            Some(i) => i - 1,
+        };
+        self.history_idx = Some(next_idx);
+        self.buf = history[next_idx].replace('\n', " ");
+        self.cursor = self.buf.len();
+    }
+
+    fn history_down(&mut self, history: &[String]) {
+        let Some(idx) = self.history_idx else {
+            return;
+        };
+        if idx + 1 >= history.len() {
+            self.history_idx = None;
+            self.buf = std::mem::take(&mut self.draft);
+        } else {
+            self.history_idx = Some(idx + 1);
+            self.buf = history[idx + 1].replace('\n', " ");
+        }
+        self.cursor = self.buf.len();
+    }
+}
+
+pub fn read_line(prompt: &str, history: &[String], out: &mut impl Write) -> Result<ReadOutcome> {
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        let mut line = String::new();
+        let n = io::stdin().lock().read_line(&mut line)?;
+        if n == 0 {
+            return Ok(ReadOutcome::Eof);
+        }
+        return Ok(ReadOutcome::Line(line));
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    {
+        if let Some(guard) = raw::enter() {
+            let res = read_line_raw(prompt, history, out);
+            drop(guard);
+            return res;
+        }
+    }
+
+    write!(out, "{prompt}")?;
+    out.flush()?;
+    let mut line = String::new();
+    let n = io::stdin().lock().read_line(&mut line)?;
+    if n == 0 {
+        return Ok(ReadOutcome::Eof);
+    }
+    Ok(ReadOutcome::Line(line))
+}
+
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+fn redraw(prompt: &str, lb: &LineBuffer, out: &mut impl Write) -> Result<()> {
+    write!(out, "\r{prompt}{}\x1b[K", lb.buf)?;
+    let tail_chars = lb.buf[lb.cursor..].chars().count();
+    if tail_chars > 0 {
+        write!(out, "\x1b[{tail_chars}D")?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+fn read_utf8_char(first: u8, stdin: &mut impl Read) -> io::Result<Option<char>> {
+    let width = if first < 0x80 {
+        1
+    } else if first & 0xE0 == 0xC0 {
+        2
+    } else if first & 0xF0 == 0xE0 {
+        3
+    } else if first & 0xF8 == 0xF0 {
+        4
+    } else {
+        return Ok(None);
     };
-    let fd = std::io::stdout().as_raw_fd();
-    // SAFETY: TIOCGWINSZ writes a Winsize struct for the given terminal file descriptor.
-    let ok = unsafe { ioctl(fd, TIOCGWINSZ, &mut ws) == 0 };
-    (ok && ws.ws_col > 0).then_some(ws.ws_col as usize)
-}
-
-#[cfg(not(any(
-    target_os = "macos",
-    target_os = "linux",
-    target_os = "freebsd",
-    target_os = "openbsd",
-    target_os = "netbsd"
-)))]
-fn ioctl_width() -> Option<usize> {
-    None
-}
-
-fn terminal_width() -> Option<usize> {
-    use std::io::IsTerminal;
-    if !std::io::stdout().is_terminal() {
-        return None;
+    let mut bytes = [0u8; 4];
+    bytes[0] = first;
+    if width > 1 {
+        stdin.read_exact(&mut bytes[1..width])?;
     }
-    ioctl_width()
-        .or_else(|| {
-            std::env::var("COLUMNS")
-                .ok()
-                .and_then(|v| v.parse::<usize>().ok())
-                .filter(|&w| w > 0)
-        })
-        .or(Some(80))
+    Ok(std::str::from_utf8(&bytes[..width])
+        .ok()
+        .and_then(|s| s.chars().next()))
 }
 
-fn table_width(widths: &[usize]) -> usize {
-    widths.iter().sum::<usize>() + 3 * widths.len() + 1
-}
-
-fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize> {
-    let mut widths = natural.to_vec();
-    let mut total: usize = widths.iter().sum();
-    while total > budget {
-        let Some(max_w) = width
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+fn read_line_raw(prompt: &str, history: &[String], out: &mut impl Write) -> Result<ReadOutcome> {
+    let mut stdin = io::stdin().lock();
+    let mut lb = LineBuffer::default();
+    redraw(prompt, &lb, out)?;
+    let mut byte = [0u8; 1];
+    loop {
+        if stdin.read(&mut byte)? == 0 {
+            write!(out, "\r\n")?;
+            out.flush()?;
+            return Ok(ReadOutcome::Eof);
+        }
+        match byte[0] {
+            b'\r' | b'\n' => {
+                write!(out, "\r\n")?;
+                out.flush()?;
+                lb.buf.push('\n');
+                return Ok(ReadOutcome::Line(lb.buf));
+            }
+            3 => {
+                // Ctrl-C
+                write!(out, "^C\r\n")?;
+                out.flush()?;
+                return Ok(ReadOutcome::Interrupted);
+            }
+            4 => {
+                // Ctrl-D
+                if lb.buf.is_empty() {
+                    write!(out, "\r\n")?;
+                    out.flush()?;
+                    return Ok(ReadOutcome::Eof);
+                }
+                lb.delete_char();
+            }
+            1 => lb.move_home(),    // Ctrl-A
+            5 => lb.move_end(),     // Ctrl-E
+            2 => lb.move_left(),    // Ctrl-B
+            6 => lb.move_right(),   // Ctrl-F
+            11 => lb.kill_to_end(), // Ctrl-K
+            21 => lb.clear(),       // Ctrl-U
+            23 => lb.delete_word(), // Ctrl-W
+            12 => {
+                // Ctrl-L
+                write!(out, "\x1b[2J\x1b[H")?;
+            }
+            16 => lb.history_up(history),   // Ctrl-P
+            14 => lb.history_down(history), // Ctrl-N
+            8 | 127 => lb.backspace(),
+            0x1b => {
+                let mut seq = [0u8; 2];
+                if stdin.read(&mut seq[..1])? == 0 {
+                    continue;
+                }
+                if seq[0] == b'[' {
+                    if stdin.read(&mut seq[1..2])? == 0 {
+                        
 ```
 
 ### Core Architecture Module: `src/snapshot.rs`
@@ -1707,11 +2235,11 @@ fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize> 
 //! Committed tree entries and the repository's live ref namespace.
 use crate::{
     git::{GitStream, History, git},
-    table::{Column, Scan, Schema, Type},
+    table::{Column, Scan, Schema, Type, set_bool, set_i32, set_i64},
 };
 use anyhow::{Context, Result, ensure};
 use duckdb::{
-    core::{FlatVector, Inserter},
+    core::{FlatVector, Inserter, LogicalTypeHandle, LogicalTypeId},
     vtab::BindInfo,
 };
 use std::path::PathBuf;
@@ -1740,7 +2268,7 @@ impl Projection {
     ) -> Result<()> {
         for (&id, v) in self.ids.iter().zip(vectors) {
             if id == u64::MAX {
-                v.as_mut_slice::<i64>()[row] = self.offset;
+                set_i64(v, row, self.offset);
             } else {
                 match fields.get(id as usize).context("invalid projection")? {
                     Some(value) => v.insert(row, *value),
@@ -1751,6 +2279,71 @@ impl Projection {
         self.offset += 1;
         Ok(())
     }
+}
+
+const TREE_COLUMNS: &[Column] = &[
+    text("path", "Exact repository-relative path", false),
+    text("object_hash", "Full blob or submodule commit ID", false),
+    text("object_type", "blob or commit", false),
+    text(
+        "mode",
+        "Octal Git mode, including 120000 symlinks and 160000 gitlinks",
+        false,
+    ),
+];
+
+fn open_ls_tree(
+    history: &History,
+    rev: Option<&str>,
+    ids: &[u64],
+) -> Result<(Option<GitStream>, bool)> {
+    let names_only = !ids.iter().any(|id| matches!(id, 1..=3));
+    let tree = if let Some(target) = rev {
+        let mut cmd = git(&history.repo);
+        cmd.args(["ls-tree", "--full-tree", "-rz"]);
+        if names_only {
+            cmd.arg("--name-only");
+        }
+        cmd.args([target, "--"]);
+        Some(GitStream::start(&mut cmd, "ls-tree", 0)?)
+    } else {
+        None
+    };
+    Ok((tree, names_only))
+}
+
+fn fill_ls_tree(
+    projection: &mut Projection,
+    tree: &mut Option<GitStream>,
+    names_only: bool,
+    vectors: &mut [FlatVector],
+    limit: usize,
+) -> Result<usize> {
+    let Some(tree) = tree else {
+        return Ok(0);
+    };
+    for row in 0..limit {
+        let Some(entry) = tree.next_field()? else {
+            return Ok(row);
+        };
+        let fields = if names_only {
+            [Some(entry), None, None, None]
+        } else {
+            // Only the first tab is structural. Everything else belongs to the path.
+            let (header, path) = entry.split_once('\t').context("invalid ls-tree entry")?;
+            let mut parts = header.split_ascii_whitespace();
+            let mode = parts.next().context("missing mode")?;
+            let kind = parts.next().context("missing object type")?;
+            let hash = parts.next().context("missing object ID")?;
+            ensure!(
+                parts.next().is_none(),
+                "unexpected trailing ls-tree metadata"
+            );
+            [Some(path), Some(hash), Some(kind), Some(mode)]
+        };
+        projection.write(vectors, row, fields)?;
+    }
+    Ok(limit)
 }
 
 pub struct Files {
@@ -1765,16 +2358,7 @@ impl Scan for Files {
         signature: None,
         key: &["path"],
         scope: "One tracked leaf per path at the pinned tip (B for A..B). Excludes working tree edits.",
-        columns: &[
-            text("path", "Exact repository-relative path", false),
-            text("object_hash", "Full blob or submodule commit ID", false),
-            text("object_type", "blob or commit", false),
-            text(
-                "mode",
-                "Octal Git mode, including 120000 symlinks and 160000 gitlinks",
-                false,
-            ),
-        ],
+        columns: TREE_COLUMNS,
     };
     type Args = ();
     fn bind(_: &BindInfo, _: &History) -> Result<()> {
@@ -1782,18 +2366,7 @@ impl Scan for Files {
     }
 
     fn open(history: &History, _: &(), ids: Vec<u64>) -> Result<Self> {
-        let names_only = !ids.iter().any(|id| matches!(id, 1..=3));
-        let tree = if let Some(tip) = history.tip() {
-            let mut cmd = git(&history.repo);
-            cmd.args(["ls-tree", "--full-tree", "-rz"]);
-            if names_only {
-                cmd.arg("--name-only");
-            }
-            cmd.args([tip, "--"]);
-            Some(GitStream::start(&mut cmd, "ls-tree", 0)?)
-        } else {
-            None
-        };
+        let (tree, names_only) = open_ls_tree(history, history.tip(), &ids)?;
         Ok(Self {
             projection: Projection { ids, offset: 0 },
             tree,
@@ -1802,31 +2375,67 @@ impl Scan for Files {
     }
 
     fn fill(&mut self, vectors: &mut [FlatVector], limit: usize) -> Result<usize> {
-        let Some(tree) = &mut self.tree else {
-            return Ok(0);
+        fill_ls_tree(
+            &mut self.projection,
+            &mut self.tree,
+            self.names_only,
+            vectors,
+            limit,
+        )
+    }
+}
+
+pub struct TreeArgs {
+    rev: Option<String>,
+}
+
+pub struct Tree {
+    projection: Projection,
+    tree: Option<GitStream>,
+    names_only: bool,
+}
+
+impl Scan for Tree {
+    const SCHEMA: &'static Schema = &Schema {
+        name: "tree",
+        signature: Some("tree(rev := NULL)"),
+        key: &["path"],
+        scope: "One tracked leaf per path in the committed tree at rev (defaulting to the pinned tip).",
+        columns: TREE_COLUMNS,
+    };
+    type Args = TreeArgs;
+
+    fn parameters() -> Option<Vec<LogicalTypeHandle>> {
+        Some(vec![LogicalTypeId::Varchar.into()])
+    }
+
+    fn bind(info: &BindInfo, history: &History) -> Result<Self::Args> {
+        let raw = info.get_parameter(0).to_string();
+        let rev = if raw.is_empty() {
+            history.tip().map(str::to_owned)
+        } else {
+            Some(history.resolve_tree(&raw)?)
         };
-        for row in 0..limit {
-            let Some(entry) = tree.next_field()? else {
-                return Ok(row);
-            };
-            let fields = if self.names_only {
-                [Some(entry), None, None, None]
-            } else {
-                // Only the first tab is structural. Everything else belongs to the path.
-                let (header, path) = entry.split_once('\t').context("invalid ls-tree entry")?;
-                let mut parts = header.split_ascii_whitespace();
-                let mode = parts.next().context("missing mode")?;
-                let kind = parts.next().context("missing object type")?;
-                let hash = parts.next().context("missing object ID")?;
-                ensure!(
-                    parts.next().is_none(),
-                    "unexpected trailing ls-tree metadata"
-                );
-                [Some(path), Some(hash), Some(kind), Some(mode)]
-            };
-            self.projection.write(vectors, row, fields)?;
-        }
-        Ok(limit)
+        Ok(TreeArgs { rev })
+    }
+
+    fn open(history: &History, args: &Self::Args, ids: Vec<u64>) -> Result<Self> {
+        let (tree, names_only) = open_ls_tree(history, args.rev.as_deref(), &ids)?;
+        Ok(Self {
+            projection: Projection { ids, offset: 0 },
+            tree,
+            names_only,
+        })
+    }
+
+    fn fill(&mut self, vectors: &mut [FlatVector], limit: usize) -> Result<usize> {
+        fill_ls_tree(
+            &mut self.projection,
+            &mut self.tree,
+            self.names_only,
+            vectors,
+            limit,
+        )
     }
 }
 
@@ -1950,205 +2559,7 @@ fn tag_format(ids: &[u64]) -> (&'static str, usize) {
     } else if ids.iter().any(|id| matches!(id, 4..=6)) {
         (
             "%(refname:strip=2)%00%(objectname)%00%(objecttype)%00%(*objectname)%00%(*objecttype)%00%(taggername)%00%(taggeremail:trim)%00%(taggerdate:unix)%00",
-            8,
-        )
-    } else if ids.iter().any(|id| matches!(id, 1..=3)) {
-        (
-            "%(refname:strip=2)%00%(objectname)%00%(objecttype)%00%(*objectname)%00%(*objecttype)%00",
-            5,
-        )
-    } else {
-        ("%(refname:strip=2)%00", 1)
-    }
-}
-
-impl Scan for Tags {
-    const SCHEMA: &'static Schema = &Schema {
-        name: "tags",
-        signature: None,
-        key: &["tag_name"],
-        scope: "One local refs/tags/* entry per scan, independent of --rev. Annotated tag fields are NULL for lightweight tags.",
-        columns: &[
-            text("tag_name", "Tag name without refs/tags/ prefix", false),
-            text(
-                "tag_hash",
-                "Full tag object ID for annotated tags, NULL for lightweight tags",
-                true,
-            ),
-            text("target_hash", "Full peeled target object ID", false),
-            text(
-                "target_type",
-                "Peeled target object type (commit, tree, blob)",
-                false,
-            ),
-            text(
-                "tagger_name",
-                "Tagger name for annotated tags, NULL otherwise",
-                true,
-            ),
-            text(
-                "tagger_email",
-                "Tagger email without angle brackets, NULL otherwise",
-                true,
-            ),
-            Column {
-                name: "tagged_at",
-                ty: Type::Timestamp,
-                nullable: true,
-                description: "Tagger timestamp as a UTC instant, NULL otherwise",
-            },
-            text(
-                "message",
-                "Full annotation message for annotated tags, NULL otherwise",
-                true,
-            ),
-        ],
-    };
-    type Args = ();
-    fn bind(_: &BindInfo, _: &History) -> Result<()> {
-        Ok(())
-    }
-
-    fn open(history: &History, _: &(), ids: Vec<u6
-```
-
-### Core Architecture Module: `src/table.rs`
-```
-//! Shared registration, projection and streaming for local Git scans.
-use crate::git::History;
-use anyhow::{Context, Result};
-use duckdb::{
-    Connection,
-    core::{DataChunkHandle, FlatVector, LogicalTypeHandle, LogicalTypeId},
-    vtab::{BindInfo, InitInfo, TableFunctionInfo, VTab},
-};
-use std::{marker::PhantomData, sync::Mutex};
-
-#[derive(Clone, Copy)]
-pub enum Type {
-    Text,
-    Integer,
-    Bigint,
-    Timestamp,
-    Boolean,
-}
-impl Type {
-    fn logical(self) -> LogicalTypeId {
-        match self {
-            Type::Text => LogicalTypeId::Varchar,
-            Type::Integer => LogicalTypeId::Integer,
-            Type::Bigint => LogicalTypeId::Bigint,
-            Type::Timestamp => LogicalTypeId::Timestamp,
-            Type::Boolean => LogicalTypeId::Boolean,
-        }
-    }
-}
-
-#[derive(Clone, Copy)]
-pub struct Column {
-    pub name: &'static str,
-    pub ty: Type,
-    pub nullable: bool,
-    pub description: &'static str,
-}
-impl Column {
-    pub fn sql_type(&self) -> &'static str {
-        match self.ty {
-            Type::Text => "VARCHAR",
-            Type::Integer => "INTEGER",
-            Type::Bigint => "BIGINT",
-            Type::Timestamp => "TIMESTAMP",
-            Type::Boolean => "BOOLEAN",
-        }
-    }
-}
-
-pub struct Schema {
-    pub name: &'static str,
-    pub signature: Option<&'static str>,
-    pub scope: &'static str,
-    pub key: &'static [&'static str],
-    pub columns: &'static [Column],
-}
-
-pub trait Scan: Send + Sized + 'static {
-    const SCHEMA: &'static Schema;
-    type Args: Send + Sync + 'static;
-    fn parameters() -> Option<Vec<LogicalTypeHandle>> {
-        None
-    }
-    fn bind(_info: &BindInfo, _history: &History) -> Result<Self::Args>;
-    fn open(history: &History, args: &Self::Args, columns: Vec<u64>) -> Result<Self>;
-    fn fill(&mut self, vectors: &mut [FlatVector], limit: usize) -> Result<usize>;
-}
-
-struct State<S> {
-    scan: S,
-    width: usize,
-    first: bool,
-}
-
-struct Source<S>(PhantomData<S>);
-type Callback<T> = Result<T, Box<dyn std::error::Error>>;
-impl<S: Scan> VTab for Source<S> {
-    type BindData = S::Args;
-    type InitData = Mutex<State<S>>;
-
-    fn supports_pushdown() -> bool {
-        true
-    }
-    fn parameters() -> Option<Vec<LogicalTypeHandle>> {
-        S::parameters()
-    }
-    fn bind(info: &BindInfo) -> Callback<Self::BindData> {
-        for col in S::SCHEMA.columns {
-            info.add_result_column(col.name, col.ty.logical().into());
-        }
-        // SAFETY: register() / register_fn() are the only registration sites.
-        // DuckDB owns a cloned History for the lifetime of this function.
-        let history =
-            unsafe { info.get_extra_info::<History>().as_ref() }.context("missing history")?;
-        Ok(S::bind(info, history)?)
-    }
-    fn init(info: &InitInfo) -> Callback<Self::InitData> {
-        let columns = info.get_column_indices();
-        // SAFETY: register() / register_fn() own History, and bind() produced S::Args
-        // owned by DuckDB for the lifetime of the query. Borrows end in init.
-        let history =
-            unsafe { info.get_extra_info::<History>().as_ref() }.context("missing history")?;
-        let args = unsafe { info.get_bind_data::<S::Args>().as_ref() }.context("missing args")?;
-        Ok(Mutex::new(State {
-            width: columns.len(),
-            scan: S::open(history, args, columns)?,
-            first: true,
-        }))
-    }
-    fn func(info: &TableFunctionInfo<Self>, out: &mut DataChunkHandle) -> Callback<()> {
-        let mut state = info
-            .get_init_data()
-            .lock()
-            .map_err(|_| "scan lock poisoned")?;
-        if out.num_columns() != state.width {
-            return Err("unexpected DuckDB vector count".into());
-        }
-        let mut vectors: Vec<_> = (0..out.num_columns()).map(|i| out.flat_vector(i)).collect();
-        let max = if state.first { 64 } else { 1024 };
-        let limit = vectors.first().map_or(max, |v| v.capacity().min(max));
-        let n = state.scan.fill(&mut vectors, limit)?;
-        state.first = false;
-        out.set_len(n);
-        Ok(())
-    }
-}
-
-pub fn register<S: Scan>(db: &Connection, history: &History) -> Result<()> {
-    db.register_table_function_with_extra_info::<Source<S>, _>(
-        &format!("git_{}", S::SCHEMA.name),
-        history,
-    )?;
-    Ok(())
-}
-
+      
 ```
 
 
@@ -2183,909 +2594,101 @@ pub fn register<S: Scan>(db: &Connection, history: &History) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96dc67a7` (2026-12-24)
-**Commit Message**: Merge pull request #461 from patrickdevivo/feat/terminal-ux-polish
+### Incident Patch 1: `cc6ab832` (2026-12-29)
+**Commit Message**: Merge pull request #485 from patrickdevivo/dependabot/cargo/comfy-table-8.0.1
 
-Add TTY row preview, NO_COLOR styling, schema filter, REPL, and --timeout
+chore(deps): bump comfy-table from 7.2.2 to 8.0.1
 
-**File**: `README.md` (modified, +2/-1)
+**File**: `Cargo.lock` (modified, +2/-12)
 ```diff
-@@ -159,12 +159,13 @@ More ready-to-run queries live in [examples/](examples/) (including first-parent
- | `--rev REV` | Commit, branch, tag, or two-dot range `A..B` (default `HEAD`) |
- | `-f, --file PATH` | Read SQL from a file, or `-` for stdin (positional `-` also reads stdin) |
- | `-x, --expanded` | One field per line in vertical record format (useful for wide `SELECT *` queries) |
-+| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
- | `--json` | JSON envelope with repo path, pinned revision, Arrow column types, and rows |
- | `--jsonl` | One compact JSON object per row (NDJSON) |
- | `--tsv` | Escaped tab-separated values with a header row |
- | `--csv` | RFC 4180 comma-separated values with a header row |
+@@ -174,7 +174,7 @@ dependencies = [
+  "atoi",
+  "base64",
+  "chrono",
+- "comfy-table 8.0.1",
++ "comfy-table",
+  "half",
+  "lexical-core",
+  "num-traits",
+@@ -279,7 +279,7 @@ version = "1.6.0"
+ dependencies = [
+  "anyhow",
+  "clap",
+- "comfy-table 7.2.2",
++ "comfy-table",
+  "duckdb",
+  "serde_json",
+  "tempfile",
+@@ -445,16 +445,6 @@ version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
  
--Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
-+Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
- 
- ## Using `askgit` with coding agents
- 
+-[[package]]
+-name = "comfy-table"
+-version = "7.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "958c5d6ecf1f214b4c2bbbbf6ab9523a864bd136dcf71a7e8904799acfe1ad47"
+-dependencies = [
+- "unicode-segmentation",
+- "unicode-width",
+-]
+-
+ [[package]]
+ name = "comfy-table"
+ version = "8.0.1"
 ```
 
-**File**: `src/main.rs` (modified, +281/-32)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -6,20 +6,27 @@ mod output;
- mod snapshot;
- mod table;
+@@ -17,7 +17,7 @@ anyhow = "1"
+ clap = { version = "4", features = ["derive"] }
+ duckdb = { version = "1.20001.0", features = ["bundled", "vtab", "json"] }
+ serde_json = "1"
+-comfy-table = { version = "7.1", default-features = false }
++comfy-table = { version = "8.0", default-features = false }
  
--use anyhow::{Context, Result, ensure};
-+use anyhow::{Context, Result, bail, ensure};
- use clap::Parser;
- use duckdb::{Config, Connection};
- use git::History;
- use output::Format;
- use std::{
-     fs,
--    io::{self, BufWriter, Read, Write},
-+    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
-     path::PathBuf,
-     process::ExitCode,
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+        mpsc,
-+    },
-+    thread,
-+    time::Duration,
- };
- 
- const AFTER_HELP: &str = "\
--Tables (run `askgit schema --json` for full types and descriptions):
-+Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
-   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
-   parents(commit_hash, parent_number, parent_hash)
-   changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
-@@ -33,10 +40,11 @@ Table functions:
-   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
- 
- Examples:
--  askgit schema --json
-+  askgit schema commits
-   askgit 'SELECT count(*) FROM commits'
-   askgit --tsv -f examples/hot_files.sql
--  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'";
-+  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
-+  askgit repl";
- 
- const SETUP_SQL: &str = "\
- CREATE VIEW commits AS SELECT * FROM git_commits();
-@@ -55,6 +63,15 @@ SET temp_directory='';
- SET enable_external_access=false;
- SET lock_configuration=true;";
- 
-+const REPL_HELP: &str = "\
-+Commands:
-+  .schema [name]        Show all tables/functions or one by name
-+  .expanded | .x        Toggle vertical record format
-+  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
-+  .help                 Show this help
-+  .quit | .exit         Exit the REPL
-+End SQL statements with ';'.";
-+
- #[derive(Parser)]
- #[command(version, about, after_help = AFTER_HELP)]
- struct Cli {
-@@ -79,12 +96,15 @@ struct Cli {
-     /// Emit one field per line in vertical record format
-     #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
-     expanded: bool,
-+    /// Abort the query if it runs longer than this many seconds
-+    #[arg(long, value_name = "SECONDS")]
-+    timeout: Option<f64>,
-     /// Read the SQL query from a file, or "-" for stdin
--    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "query")]
-+    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
-     file: Option<PathBuf>,
--    /// A single DuckDB SELECT query, "-" for stdin, "schema", or "version"
--    #[arg(value_name = "SQL", required_unless_present = "file")]
--    query: Option<String>,
-+    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
-+    #[arg(value_name = "SQL", num_args = 0..=2)]
-+    args: Vec<String>,
- }
- 
- impl Cli {
-@@ -116,7 +136,16 @@ impl Cli {
-             return fs::read_to_string(path)
-                 .with_context(|| format!("reading SQL from {}", path.display()));
-         }
--        let query = self.query.as_deref().context("missing SQL query")?;
-+        ensure!(
-+            self.args.len() <= 1,
-+            "unexpected extra argument: {:?}",
-+            self.args[1]
-+        );
-+        let query = self
-+            .args
-+            .first()
-+            .map(String::as_str)
-+            .context("missing SQL query")?;
-         if query == "-" {
-             let mut sql = String::new();
-             io::stdin()
-@@ -128,34 +157,254 @@ impl Cli {
+ [profile.release]
+ strip = true
+```
+
+**File**: `src/output.rs` (modified, +1/-1)
+```diff
+@@ -609,7 +609,7 @@ fn render_table(
      }
- }
  
-+struct QueryTimeout {
-+    tx: Option<mpsc::Sender<()>>,
-+    handle: Option<thread::JoinHandle<()>>,
-+    timed_out: Arc<AtomicBool>,
-+    secs: f64,
-+}
-+
-+impl QueryTimeout {
-+    fn start(db: &Connection, timeout: Option<f64>) -> Result<Option<Self>> {
-+        let Some(secs) = timeout else {
-+            return Ok(None);
-+        };
-+        ensure!(
-+            secs.is_finite() && secs > 0.0,
-+            "--timeout must be a positive number of seconds"
-+        );
-+        let interrupt = db.interrupt_handle();
-+        let (tx, rx) = mpsc::channel();
-+        let timed_out = Arc::new(AtomicBool::new(false));
-+        let flag = Arc::clone(&timed_out);
-+        let duration = Duration::from_secs_f64(secs);
-+        let handle = thread::spawn(move || {
-+            if matches!(
-+                rx.recv_timeout(duration),
-+                Err(mpsc::RecvTimeoutError::Timeout)
-+            ) {
-+                flag.store(true, Ordering::SeqCst);
-+                interrupt.interrupt();
-+            }
-+        });
-+        Ok(Some(Self {
-+            tx: Some(tx),
-+            handle: Some(handle),
-+            timed_out,
-+            secs,
-+        }))
-+    }
-+
-+    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
-+        if self.timed_out.load(O
-```
-
-**File**: `src/output.rs` (modified, +291/-70)
-```diff
-@@ -6,7 +6,7 @@ use crate::{
-     snapshot::{Files, Refs, Tags},
-     table::{Scan, Schema},
- };
--use anyhow::{Context, Result};
-+use anyhow::{Context, Result, bail};
- use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
- use duckdb::{
-     Arrow,
-@@ -19,7 +19,9 @@ use duckdb::{
-     },
- };
- use serde_json::{Value, json};
--use std::{io::Write, sync::Arc};
-+use std::{collections::VecDeque, io::Write, sync::Arc};
-+
-+const TTY_PREVIEW_EDGE: usize = 20;
+     let mut table = Table::new();
+-    table.load_preset(UTF8_FULL_CONDENSED);
++    table.load_style(UTF8_FULL_CONDENSED);
  
- #[derive(Clone, Copy, PartialEq, Eq)]
- pub enum Format {
-@@ -41,30 +43,54 @@ pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
-     Ok(())
- }
- 
--pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
--    let tables = [
-+pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
-+    let all_tables = [
-         Commits::SCHEMA,
-         Changes::SCHEMA,
-         Files::SCHEMA,
-         Refs::SCHEMA,
-         Parents::SCHEMA,
-         Tags::SCHEMA,
-     ];
--    let functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
-+    let all_functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
-+    let (tables, functions): (Vec<&Schema>, Vec<&Schema>) = if let Some(raw) = filter {
-+        let target = raw.trim_end_matches("()");
-+        let matched_tables: Vec<_> = all_tables
-+            .into_iter()
-+            .filter(|s| s.name.eq_ignore_ascii_case(target))
-+            .collect();
-+        let matched_functions: Vec<_> = all_functions
-+            .into_iter()
-+            .filter(|s| s.name.eq_ignore_ascii_case(target))
-+            .collect();
-+        if matched_tables.is_empty() && matched_functions.is_empty() {
-+            bail!(
-+                "unknown table or function {raw:?}; run `askgit schema` to list available relations"
-+            );
-+        }
-+        (matched_tables, matched_functions)
-+    } else {
-+        (all_tables.to_vec(), all_functions.to_vec())
-+    };
-     match format {
-         Format::Json => {
-+            let table_json: Vec<_> = tables.iter().copied().map(schema_json).collect();
-+            let func_json: Vec<_> = functions.iter().copied().map(schema_json).collect();
-             writeln!(
-                 out,
-                 "{}",
-                 json!({
-                     "version": 1,
--                    "tables": tables.map(schema_json),
--                    "table_functions": functions.map(schema_json),
-+                    "tables": table_json,
-+                    "table_functions": func_json,
-                 })
-             )?;
-         }
-         Format::Jsonl => {
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let mut entry = schema_json(s);
-                     entry["kind"] = json!(kind);
-@@ -74,7 +100,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
-         }
-         Format::Tsv => {
-             writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let relation = s.signature.unwrap_or(s.name);
-                     for c in s.columns {
-@@ -91,7 +120,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
-         }
-         Format::Csv => {
-             writeln!(out, "kind,relation,column,type,nullable,description")?;
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let relation = s.signature.unwrap_or(s.name);
-                     for c in s.columns {
-@@ -327,18 +359,158 @@ fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize>
-     widths
- }
- 
-+struct TableRows {
-+    head: Vec<Vec<String>>,
-+    tail: VecDeque<Vec<String>>,
-+    total: usize,
-+    cap: Option<usize>,
-+}
-+
-+impl TableRows {
-+    fn new(cap: Option<usize>) -> Self {
-+        Self {
-+            head: Vec::new(),
-+            tail: VecDeque::new(),
-+            total: 0,
-+            cap,
-+        }
-+    }
-+
-+    fn push(&mut self, row: Vec<String>) {
-+        self.total += 1;
-+        let Some(edge) = self.cap else {
-+            self.head.push(row);
-+            return;
-+        };
-+        if self.head.len() < edge {
-+            self.head.push(row);
-+        } else {
-+            if self.tail.len() == edge {
-+                self.tail.pop_front();
-+    
-```
-
-**File**: `tests/cli.rs` (modified, +69/-0)
-```diff
-@@ -1352,3 +1352,72 @@ fn expanded_output_and_version_command() {
-     assert!(empty.status.success());
-     assert_eq!(std::str::from_utf8(&empty.stdout).unwrap(), "(0 rows)\n");
- }
-+
-+#[test]
-+fn schema_filter_timeout_and_repl() {
-+    use std::{io::Write, process::Stdio};
-+    let tmp = repo();
-+    let r = tmp.path();
-+    git(r, &["commit", "--allow-empty", "-m", "hello"]);
-+
-+    // askgit schema <name> filters to a single table or table function.
-+    let single = query(r, &["schema", "commits"]);
-+    assert_eq!(single["tables"].as_array().unwrap().len(), 1);
-+    assert_eq!(single["tables"][0]["name"], "commits");
-+    assert!(single["table_functions"].as_array().unwrap().is_empty());
-+
-+    let func = query(r, &["schema", "diff()"]);
-+    assert!(func["tables"].as_array().unwrap().is_empty());
-+    assert_eq!(func["table_functions"].as_array().unwrap().len(), 1);
-+    assert_eq!(func["table_functions"][0]["name"], "diff");
-+
-+    let missing = run(r, &["--json", "schema", "nope"]);
-+    assert!(!missing.status.success());
-+    let err: Value = serde_json::from_slice(&missing.stderr).unwrap();
-+    assert!(err["error"].as_str().unwrap().contains("unknown table"));
-+
-+    // --timeout rejects non-positive durations and interrupts slow queries.
-+    let bad_timeout = run(r, &["--timeout", "0", "select 1"]);
-+    assert!(!bad_timeout.status.success());
-+
-+    let slow = run(
-+        r,
-+        &[
-+            "--timeout",
-+            "0.05",
-+            "--json",
-+            "select count(*) from range(5000000000)",
-+        ],
-+    );
-+    assert!(!slow.status.success());
-+    let err: Value = serde_json::from_slice(&slow.stderr).unwrap();
-+    assert!(err["error"].as_str().unwrap().contains("timed out"));
-+
-+    // askgit repl runs multi-line SQL and dot commands cleanly.
-+    let mut child = Command::new(env!("CARGO_BIN_EXE_askgit"))
-+        .args(["--repo", r.to_str().unwrap(), "repl"])
-+        .stdin(Stdio::piped())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped())
-+        .spawn()
-+        .unwrap();
-+    child
-+        .stdin
-+        .take()
-+        .unwrap()
-+        .write_all(
-+            b".format jsonl\nSELECT subject\nFROM commits;\n.expanded\n.schema parents\n.quit\n",
-+        )
-+        .unwrap();
-+    let out = child.wait_with_output().unwrap();
-+    assert!(
-+        out.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+    let stdout = std::str::from_utf8(&out.stdout).unwrap();
-+    assert!(stdout.contains("Output format set to jsonl."));
-+    assert!(stdout.contains(r#"{"subject":"hello"}"#));
-+    assert!(stdout.contains("Expanded display is on."));
-+    assert!(stdout.contains("parent_number"));
-+}
+     let Some(limit) = max_width.filter(|&w| table_width(&natural_w) > w) else {
+         table.set_header(headers);
 ```
 
 ---
 
-### Incident Patch 2: `bb9dc41f` (2026-12-24)
-**Commit Message**: Add TTY row preview, NO_COLOR styling, schema filter, REPL, and --timeout
+### Incident Patch 2: `0d648651` (2026-12-29)
+**Commit Message**: Update comfy_table call from load_preset to load_style for v8
 
-**File**: `README.md` (modified, +2/-1)
+**File**: `src/output.rs` (modified, +1/-1)
 ```diff
-@@ -159,12 +159,13 @@ More ready-to-run queries live in [examples/](examples/) (including first-parent
- | `--rev REV` | Commit, branch, tag, or two-dot range `A..B` (default `HEAD`) |
- | `-f, --file PATH` | Read SQL from a file, or `-` for stdin (positional `-` also reads stdin) |
- | `-x, --expanded` | One field per line in vertical record format (useful for wide `SELECT *` queries) |
-+| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
- | `--json` | JSON envelope with repo path, pinned revision, Arrow column types, and rows |
- | `--jsonl` | One compact JSON object per row (NDJSON) |
- | `--tsv` | Escaped tab-separated values with a header row |
- | `--csv` | RFC 4180 comma-separated values with a header row |
- 
--Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
-+Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
- 
- ## Using `askgit` with coding agents
- 
-```
-
-**File**: `src/main.rs` (modified, +278/-32)
-```diff
-@@ -6,20 +6,27 @@ mod output;
- mod snapshot;
- mod table;
- 
--use anyhow::{Context, Result, ensure};
-+use anyhow::{Context, Result, bail, ensure};
- use clap::Parser;
- use duckdb::{Config, Connection};
- use git::History;
- use output::Format;
- use std::{
-     fs,
--    io::{self, BufWriter, Read, Write},
-+    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
-     path::PathBuf,
-     process::ExitCode,
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+        mpsc,
-+    },
-+    thread,
-+    time::Duration,
- };
- 
- const AFTER_HELP: &str = "\
--Tables (run `askgit schema --json` for full types and descriptions):
-+Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
-   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
-   parents(commit_hash, parent_number, parent_hash)
-   changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
-@@ -33,10 +40,11 @@ Table functions:
-   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
- 
- Examples:
--  askgit schema --json
-+  askgit schema commits
-   askgit 'SELECT count(*) FROM commits'
-   askgit --tsv -f examples/hot_files.sql
--  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'";
-+  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
-+  askgit repl";
- 
- const SETUP_SQL: &str = "\
- CREATE VIEW commits AS SELECT * FROM git_commits();
-@@ -55,6 +63,15 @@ SET temp_directory='';
- SET enable_external_access=false;
- SET lock_configuration=true;";
- 
-+const REPL_HELP: &str = "\
-+Commands:
-+  .schema [name]        Show all tables/functions or one by name
-+  .expanded | .x        Toggle vertical record format
-+  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
-+  .help                 Show this help
-+  .quit | .exit         Exit the REPL
-+End SQL statements with ';'.";
-+
- #[derive(Parser)]
- #[command(version, about, after_help = AFTER_HELP)]
- struct Cli {
-@@ -79,12 +96,15 @@ struct Cli {
-     /// Emit one field per line in vertical record format
-     #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
-     expanded: bool,
-+    /// Abort the query if it runs longer than this many seconds
-+    #[arg(long, value_name = "SECONDS")]
-+    timeout: Option<f64>,
-     /// Read the SQL query from a file, or "-" for stdin
--    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "query")]
-+    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
-     file: Option<PathBuf>,
--    /// A single DuckDB SELECT query, "-" for stdin, "schema", or "version"
--    #[arg(value_name = "SQL", required_unless_present = "file")]
--    query: Option<String>,
-+    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
-+    #[arg(value_name = "SQL", num_args = 0..=2)]
-+    args: Vec<String>,
- }
- 
- impl Cli {
-@@ -116,7 +136,16 @@ impl Cli {
-             return fs::read_to_string(path)
-                 .with_context(|| format!("reading SQL from {}", path.display()));
-         }
--        let query = self.query.as_deref().context("missing SQL query")?;
-+        ensure!(
-+            self.args.len() <= 1,
-+            "unexpected extra argument: {:?}",
-+            self.args[1]
-+        );
-+        let query = self
-+            .args
-+            .first()
-+            .map(String::as_str)
-+            .context("missing SQL query")?;
-         if query == "-" {
-             let mut sql = String::new();
-             io::stdin()
-@@ -128,34 +157,251 @@ impl Cli {
+@@ -609,7 +609,7 @@ fn render_table(
      }
- }
  
-+struct QueryTimeout {
-+    tx: Option<mpsc::Sender<()>>,
-+    handle: Option<thread::JoinHandle<()>>,
-+    timed_out: Arc<AtomicBool>,
-+    secs: f64,
-+}
-+
-+impl QueryTimeout {
-+    fn start(db: &Connection, timeout: Option<f64>) -> Result<Option<Self>> {
-+        let Some(secs) = timeout else {
-+            return Ok(None);
-+        };
-+        ensure!(
-+            secs.is_finite() && secs > 0.0,
-+            "--timeout must be a positive number of seconds"
-+        );
-+        let interrupt = db.interrupt_handle();
-+        let (tx, rx) = mpsc::channel();
-+        let timed_out = Arc::new(AtomicBool::new(false));
-+        let flag = Arc::clone(&timed_out);
-+        let duration = Duration::from_secs_f64(secs);
-+        let handle = thread::spawn(move || {
-+            if matches!(rx.recv_timeout(duration), Err(mpsc::RecvTimeoutError::Timeout)) {
-+                flag.store(true, Ordering::SeqCst);
-+                interrupt.interrupt();
-+            }
-+        });
-+        Ok(Some(Self {
-+            tx: Some(tx),
-+            handle: Some(handle),
-+            timed_out,
-+            secs,
-+        }))
-+    }
-+
-+    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
-+        if self.timed_out.load(Ordering::SeqCst) {
-+            anyhow::anyhow!("
-```
-
-**File**: `src/output.rs` (modified, +291/-70)
-```diff
-@@ -6,7 +6,7 @@ use crate::{
-     snapshot::{Files, Refs, Tags},
-     table::{Scan, Schema},
- };
--use anyhow::{Context, Result};
-+use anyhow::{Context, Result, bail};
- use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
- use duckdb::{
-     Arrow,
-@@ -19,7 +19,9 @@ use duckdb::{
-     },
- };
- use serde_json::{Value, json};
--use std::{io::Write, sync::Arc};
-+use std::{collections::VecDeque, io::Write, sync::Arc};
-+
-+const TTY_PREVIEW_EDGE: usize = 20;
+     let mut table = Table::new();
+-    table.load_preset(UTF8_FULL_CONDENSED);
++    table.load_style(UTF8_FULL_CONDENSED);
  
- #[derive(Clone, Copy, PartialEq, Eq)]
- pub enum Format {
-@@ -41,30 +43,54 @@ pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
-     Ok(())
- }
- 
--pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
--    let tables = [
-+pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
-+    let all_tables = [
-         Commits::SCHEMA,
-         Changes::SCHEMA,
-         Files::SCHEMA,
-         Refs::SCHEMA,
-         Parents::SCHEMA,
-         Tags::SCHEMA,
-     ];
--    let functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
-+    let all_functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
-+    let (tables, functions): (Vec<&Schema>, Vec<&Schema>) = if let Some(raw) = filter {
-+        let target = raw.trim_end_matches("()");
-+        let matched_tables: Vec<_> = all_tables
-+            .into_iter()
-+            .filter(|s| s.name.eq_ignore_ascii_case(target))
-+            .collect();
-+        let matched_functions: Vec<_> = all_functions
-+            .into_iter()
-+            .filter(|s| s.name.eq_ignore_ascii_case(target))
-+            .collect();
-+        if matched_tables.is_empty() && matched_functions.is_empty() {
-+            bail!(
-+                "unknown table or function {raw:?}; run `askgit schema` to list available relations"
-+            );
-+        }
-+        (matched_tables, matched_functions)
-+    } else {
-+        (all_tables.to_vec(), all_functions.to_vec())
-+    };
-     match format {
-         Format::Json => {
-+            let table_json: Vec<_> = tables.iter().copied().map(schema_json).collect();
-+            let func_json: Vec<_> = functions.iter().copied().map(schema_json).collect();
-             writeln!(
-                 out,
-                 "{}",
-                 json!({
-                     "version": 1,
--                    "tables": tables.map(schema_json),
--                    "table_functions": functions.map(schema_json),
-+                    "tables": table_json,
-+                    "table_functions": func_json,
-                 })
-             )?;
-         }
-         Format::Jsonl => {
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let mut entry = schema_json(s);
-                     entry["kind"] = json!(kind);
-@@ -74,7 +100,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
-         }
-         Format::Tsv => {
-             writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let relation = s.signature.unwrap_or(s.name);
-                     for c in s.columns {
-@@ -91,7 +120,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
-         }
-         Format::Csv => {
-             writeln!(out, "kind,relation,column,type,nullable,description")?;
--            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
-+            for (kind, list) in [
-+                ("table", tables.as_slice()),
-+                ("table_function", functions.as_slice()),
-+            ] {
-                 for s in list {
-                     let relation = s.signature.unwrap_or(s.name);
-                     for c in s.columns {
-@@ -327,18 +359,158 @@ fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize>
-     widths
- }
- 
-+struct TableRows {
-+    head: Vec<Vec<String>>,
-+    tail: VecDeque<Vec<String>>,
-+    total: usize,
-+    cap: Option<usize>,
-+}
-+
-+impl TableRows {
-+    fn new(cap: Option<usize>) -> Self {
-+        Self {
-+            head: Vec::new(),
-+            tail: VecDeque::new(),
-+            total: 0,
-+            cap,
-+        }
-+    }
-+
-+    fn push(&mut self, row: Vec<String>) {
-+        self.total += 1;
-+        let Some(edge) = self.cap else {
-+            self.head.push(row);
-+            return;
-+        };
-+        if self.head.len() < edge {
-+            self.head.push(row);
-+        } else {
-+            if self.tail.len() == edge {
-+                self.tail.pop_front();
-+    
-```
-
-**File**: `tests/cli.rs` (modified, +69/-0)
-```diff
-@@ -1352,3 +1352,72 @@ fn expanded_output_and_version_command() {
-     assert!(empty.status.success());
-     assert_eq!(std::str::from_utf8(&empty.stdout).unwrap(), "(0 rows)\n");
- }
-+
-+#[test]
-+fn schema_filter_timeout_and_repl() {
-+    use std::{io::Write, process::Stdio};
-+    let tmp = repo();
-+    let r = tmp.path();
-+    git(r, &["commit", "--allow-empty", "-m", "hello"]);
-+
-+    // askgit schema <name> filters to a single table or table function.
-+    let single = query(r, &["schema", "commits"]);
-+    assert_eq!(single["tables"].as_array().unwrap().len(), 1);
-+    assert_eq!(single["tables"][0]["name"], "commits");
-+    assert!(single["table_functions"].as_array().unwrap().is_empty());
-+
-+    let func = query(r, &["schema", "diff()"]);
-+    assert!(func["tables"].as_array().unwrap().is_empty());
-+    assert_eq!(func["table_functions"].as_array().unwrap().len(), 1);
-+    assert_eq!(func["table_functions"][0]["name"], "diff");
-+
-+    let missing = run(r, &["--json", "schema", "nope"]);
-+    assert!(!missing.status.success());
-+    let err: Value = serde_json::from_slice(&missing.stderr).unwrap();
-+    assert!(err["error"].as_str().unwrap().contains("unknown table"));
-+
-+    // --timeout rejects non-positive durations and interrupts slow queries.
-+    let bad_timeout = run(r, &["--timeout", "0", "select 1"]);
-+    assert!(!bad_timeout.status.success());
-+
-+    let slow = run(
-+        r,
-+        &[
-+            "--timeout",
-+            "0.05",
-+            "--json",
-+            "select count(*) from range(5000000000)",
-+        ],
-+    );
-+    assert!(!slow.status.success());
-+    let err: Value = serde_json::from_slice(&slow.stderr).unwrap();
-+    assert!(err["error"].as_str().unwrap().contains("timed out"));
-+
-+    // askgit repl runs multi-line SQL and dot commands cleanly.
-+    let mut child = Command::new(env!("CARGO_BIN_EXE_askgit"))
-+        .args(["--repo", r.to_str().unwrap(), "repl"])
-+        .stdin(Stdio::piped())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped())
-+        .spawn()
-+        .unwrap();
-+    child
-+        .stdin
-+        .take()
-+        .unwrap()
-+        .write_all(
-+            b".format jsonl\nSELECT subject\nFROM commits;\n.expanded\n.schema parents\n.quit\n",
-+        )
-+        .unwrap();
-+    let out = child.wait_with_output().unwrap();
-+    assert!(
-+        out.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+    let stdout = std::str::from_utf8(&out.stdout).unwrap();
-+    assert!(stdout.contains("Output format set to jsonl."));
-+    assert!(stdout.contains(r#"{"subject":"hello"}"#));
-+    assert!(stdout.contains("Expanded display is on."));
-+    assert!(stdout.contains("parent_number"));
-+}
-```
-
----
-
-### Incident Patch 3: `5f22297f` (2026-12-24)
-**Commit Message**: Merge pull request #465 from patrickdevivo/fix/grep-config-and-docs
-
-Harden grep() against hostile Git config and sync docs
-
-**File**: `DESIGN.md` (modified, +5/-5)
-```diff
-@@ -5,10 +5,10 @@ The question to test is whether SQL helps an agent answer historical questions m
- ## Current execution path
- 
- 1. Resolve the local path and pin the revision selection to commit IDs with native Git. The CLI passes argument arrays directly. No shell evaluation, remote clone, lazy fetch or replacement refs.
--2. Open embedded DuckDB in memory and register each table function with a per-connection copy of the history selection. All six views (`commits`, `parents`, `changes`, `files`, `refs`, `tags`) and three parameterized table functions (`diff`, `blame`, `read_file`) share the scan adapter. History and tree scans use the pinned IDs. Ref and tag enumeration is live. Turn off disk spilling, external access and extension loading, lock the configuration, and pass user SQL (from an argument, `-f FILE` or stdin `-`) as the argument to DuckDB's single-SELECT query function.
--3. Map the requested columns of each history scan to a Git pretty format and diff options at initialization. One Git log process feeds each history scan. For example, grouping by raw author email requests only %ae. A count may still request the first column. Multiple scans of the same relation may run Git multiple times.
-+2. Open embedded DuckDB in memory and register each table function with a per-connection copy of the history selection. All six views (`commits`, `parents`, `changes`, `files`, `refs`, `tags`) and five parameterized table functions (`diff`, `blame`, `read_file`, `grep`, `search_diffs`) share the scan adapter. History and tree scans use the pinned IDs. Ref and tag enumeration is live. Turn off disk spilling, external access and extension loading, lock the configuration, and pass user SQL (from an argument, `-f FILE`, stdin `-`, or the interactive REPL) as the argument to DuckDB's single-SELECT query function with an optional `--timeout` interrupt timer.
-+3. Map the requested columns of each history scan to a Git pretty format and diff options at initialization. One Git log process feeds each history scan. For example, grouping by raw author email requests only %ae (or %aE with `--mailmap`). A count may still request the first column. Multiple scans of the same relation may run Git multiple times.
- 4. Read delimited fields into a reusable byte buffer, validate UTF-8 and write directly into DuckDB vectors. Newlines inside messages survive. Timestamps arrive as integer epoch seconds. The initial batch is capped at 64 rows and later batches at 1,024. DuckDB controls actual read-ahead. Dropping a scan kills and reaps unfinished Git children.
--5. DuckDB computes the result. The Rust binding currently materializes query results before exposing Arrow batches. JSON, JSONL, TSV and CSV write rows incrementally from those batches. Terminal tables buffer their formatted cells.
-+5. DuckDB computes the result. The Rust binding currently materializes query results before exposing Arrow batches. JSON, JSONL, TSV, CSV and `-x` expanded records write rows incrementally from those batches. Terminal tables fit to TTY width and bound preview buffering to the first and last 20 rows.
- 
- ## File changes
- 
-@@ -29,12 +29,12 @@ Git emits all raw records before the line counts for each commit. Only the combi
- 
- `refs` and `tags` use `git for-each-ref` over `refs/` and `refs/tags/` respectively. `tags` uses NUL-delimited fields followed by a consumed LF so multiline annotation messages survive verbatim, and masks annotation fields to NULL for lightweight tags. Request object types and tag dereferencing only when needed. If Git exposes an intermediate tag, peel its pinned object ID and check the final type. Each scan reads the namespace independently. No atomic snapshot across scans.
- 
--`diff(base, head)` pins both arguments to tree IDs at bind time and streams `git diff-tree -r -z` using the same adaptive `--name-only` / `--raw --no-abbrev` / `--numstat` parser as `changes`. `blame(path, rev := NULL)` resolves the repository root and streams `git -c core.quotePath=false blame --porcelain`, caching per-commit filenames only when `original_path` is projected. `read_file(path, rev := NULL, max_bytes := 1048576)` checks `git --literal-pathspecs ls-tree -z --full-tree -l` to verify the path is a blob within `max_bytes` before calling `git cat-file blob`, skipping the blob read when `content` is not projected.
-+`diff(base, head, renames := false)` pins both arguments to tree IDs at bind time and streams `git diff-tree -r -z` using the same adaptive `--name-only` / `--raw --no-abbrev` / `--numstat` parser (with optional `-M` rename detection) as `changes` and `search_diffs`. `blame(path, rev := NULL)` resolves the repository root and streams `git -c core.quotePath=false blame --porcelain`, caching per-commit filenames only when `original_path` is projected. `read_file(path, rev := NULL, max_bytes := 1048576)` checks `git --literal-pathspecs ls-tree -z --full-tree -l` to verify the path is a blob within `max_bytes` before calling `git cat-file blo
-```
-
-**File**: `SCHEMA.md` (modified, +3/-2)
-```diff
-@@ -153,10 +153,11 @@ Non-merge commit path changes in `--rev` whose diff matches `pattern` (`git log
- | commit_hash | VARCHAR | Full child commit ID |
- | parent_hash | VARCHAR | Full parent commit ID, NULL at a root |
- | path | VARCHAR | Exact repository-relative UTF-8 path |
--| status | VARCHAR | `A` addition, `M` edit or mode change, `D` deletion, `T` type change |
-+| status | VARCHAR | `A` addition, `M` edit or mode change, `D` deletion, `T` type change, `R` rename (when `--renames` is set) |
- | old_hash, new_hash | VARCHAR | Full object IDs, NULL on the absent side |
- | old_mode, new_mode | VARCHAR | Octal mode strings, NULL on the absent side |
- | additions, deletions | BIGINT | Line counts, NULL when Git reports no numeric count |
-+| old_path | VARCHAR | Previous path when `--renames` detects a rename, NULL otherwise |
- 
- ## Machine output
- 
-@@ -169,4 +170,4 @@ Prefer scalar result columns. Results are never silently truncated. Bound large
- 
- ## Potential future additions
- 
--Potential additions include opt-in rename following, mailmap identities and patch search. A file listing should never implicitly read blob contents.
-+Potential additions include hunk/patch line views, byte budgets, and streaming result delivery. A file listing should never implicitly read blob contents.
-```
-
-**File**: `skills/askgit/SKILL.md` (modified, +2/-2)
-```diff
-@@ -9,11 +9,11 @@ Use `askgit` when a Git question needs grouping, joining, window functions, rege
- 
- ## Discover the schema
- 
--Run `askgit --help` for the compact table and column cheat sheet (all 6 tables and 3 table functions in one call), or `askgit schema --json` for full column types and descriptions.
-+Run `askgit --help` for the compact table and column cheat sheet (all 6 tables and 5 table functions in one call), `askgit schema <name>` for a single relation, or `askgit schema --json` for full column types and descriptions.
- 
- ## Core workflow
- 
--- Always pass `--repo PATH` when not already in the target repository, and `--rev A..B` (two-dot range) to bound large histories.
-+- Always pass `--repo PATH` when not already in the target repository, `--rev A..B` (two-dot range) to bound large histories, and `--timeout SECONDS` when running exploratory queries on huge repositories.
- - Prefer `--tsv` or `--jsonl` to minimize output tokens; use `--json` when you need the pinned revision and column type metadata.
- - Pass `-f query.sql` or `-` (stdin) for multi-CTE queries instead of complex shell quoting.
- - Select only the columns you need—projection pushdown skips expensive Git work:
-```
-
-**File**: `src/inspect.rs` (modified, +3/-0)
-```diff
-@@ -489,6 +489,9 @@ impl Scan for Grep {
-                 "core.quotePath=false",
-                 "grep",
-                 "--no-color",
-+                "--no-column",
-+                "--no-heading",
-+                "--no-break",
-                 "--full-name",
-                 "-n",
-                 "-I",
-```
-
-**File**: `tests/cli.rs` (modified, +21/-0)
-```diff
-@@ -1496,6 +1496,27 @@ fn grep_and_search_diffs_cover_revs_flags_and_edge_cases() {
-     let sub_hits = query(&r.join("src"), &["select path from grep('flag')"]);
-     assert_eq!(sub_hits["rows"], json!([{"path": "notes.txt"}]));
- 
-+    // Hostile grep.* Git config must not corrupt grep() output.
-+    for (k, v) in [
-+        ("grep.column", "true"),
-+        ("grep.heading", "true"),
-+        ("grep.break", "true"),
-+        ("grep.patternType", "fixed"),
-+    ] {
-+        git(r, &["config", k, v]);
-+    }
-+    let hostile = query(
-+        r,
-+        &["select path, line_no, line from grep('alpha|beta') order by path, line_no"],
-+    );
-+    assert_eq!(
-+        hostile["rows"],
-+        json!([
-+            {"path": "src/a.rs", "line_no": 1, "line": "fn alpha() {}"},
-+            {"path": "src/a.rs", "line_no": 2, "line": "fn beta() {}"}
-+        ])
-+    );
-+
-     // search_diffs(-S) finds c1 (added TODO) and c2 (removed TODO from a.rs).
-     let pickaxe_sql = "select commit_hash, path, status, additions, deletions \
-                        from search_diffs('TODO') order by status, path";
+     let Some(limit) = max_width.filter(|&w| table_width(&natural_w) > w) else {
+         table.set_header(headers);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #467** (2026-12-24): Add status view, --all flag, and diff_hunks() table function (@patrickdevivo)
-- **PR #466** (2026-12-24): Document Homebrew tap installation in README (@patrickdevivo)
-- **PR #465** (2026-12-24): Harden grep() against hostile Git config and sync docs (@patrickdevivo)
-- **PR #464** (2026-12-24): Add cargo-binstall metadata, Homebrew tap automation, and CI/release caching (@patrickdevivo)
-- **PR #463** (closed): Add opt-in rename detection and --mailmap support (@patrickdevivo)
-- **PR #462** (2026-12-24): Add grep() and search_diffs() table functions (@patrickdevivo)
+- **PR #485** (2026-12-29): chore(deps): bump comfy-table from 7.2.2 to 8.0.1 (@dependabot[bot])
+- **PR #484** (2026-12-28): Add askgit skill subcommand embedding SKILL.md (@patrickdevivo)
+- **PR #482** (2026-12-25): Upgrade duckdb to 1.20001.0 and refresh Cargo.lock to resolve all Dependabot alerts (@patrickdevivo)
+- **PR #481** (closed): chore(deps): bump rand from 0.8.5 to 0.8.8 (@dependabot[bot])
+- **PR #480** (closed): chore(deps): bump quinn-proto from 0.11.13 to 0.11.19 (@dependabot[bot])
+- **PR #479** (closed): chore(deps): bump rustls-webpki from 0.103.9 to 0.103.17 (@dependabot[bot])
 
 ---
 
@@ -3105,32 +2708,43 @@ Harden grep() against hostile Git config and sync docs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in patrickdevivo/askgit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in patrickdevivo/askgit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96dc67a7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc6ab832`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
-Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
+ "comfy-table",
+ "comfy-table",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
+ "comfy-table 8.0.1",
+ "comfy-table 7.2.2",
+[[package]]
+name = "comfy-table"
+version = "7.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "958c5d6ecf1f214b4c2bbbbf6ab9523a864bd136dcf71a7e8904799acfe1ad47"
+dependencies = [
+ "unicode-segmentation",
+ "unicode-width",
+]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96dc67a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc6ab832` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

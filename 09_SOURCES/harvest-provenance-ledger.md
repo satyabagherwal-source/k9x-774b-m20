@@ -22834,3 +22834,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T08:44:31.355Z |
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `561a0d32` | Multi-dimensional audit evidence | 2026-12-30T08:44:42.375Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `68ec5dcf` | Multi-dimensional audit evidence | 2026-12-30T08:46:14.927Z |
+| `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `cc6ab832` | Multi-dimensional audit evidence | 2026-12-30T09:07:25.316Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `cebf6ada` | Multi-dimensional audit evidence | 2026-12-30T09:07:26.135Z |
+| `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-30T09:10:27.061Z |
+| `learn-dom-f-b98451c3` | `project://hf-unsloth-flint-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | 2026-12-30T09:11:09.999Z |

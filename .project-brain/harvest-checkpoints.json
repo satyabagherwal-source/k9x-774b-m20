@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T08:46:14.936Z",
+  "last_updated": "2026-12-30T09:10:27.072Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
-      "verified_at": "2026-12-28T22:54:39.932Z",
+      "content_hash": "c7c4542ced4ce67e3a8951baa1c469dbf4c623f2245c19740c509abfbee750b1",
+      "verified_at": "2026-12-30T09:07:26.147Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T22:54:39.932Z"
+      "last_updated": "2026-12-30T09:07:26.147Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -15861,14 +15861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-flint-gguf",
-      "content_hash": "bb49ca0cf410dda3f376038f3b5f1cd2b955fb99c9ae94ea6775da52ec340f7f",
-      "verified_at": "2026-12-22T05:40:45.360Z",
+      "content_hash": "2c2b44bfa4787a071118628fc0db895ad758c5c53eba87608d464875183d9e64",
+      "verified_at": "2026-12-30T09:10:27.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:40:45.360Z"
+      "last_updated": "2026-12-30T09:10:27.071Z"
     },
     "gauthierpiarrette/highball": {
       "repository": "gauthierpiarrette/highball",
@@ -23061,14 +23061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-patrickdevivo-askgit",
-      "content_hash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
-      "verified_at": "2026-12-28T09:37:28.807Z",
+      "content_hash": "445d8e7cd3d774491c41cadc838290f1c326621dee38074db2c8df725ca4ab1d",
+      "verified_at": "2026-12-30T09:07:25.328Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T09:37:28.807Z"
+      "last_updated": "2026-12-30T09:07:25.328Z"
     },
     "jesdga/Mistral-5-Nano-Basalt": {
       "repository": "jesdga/Mistral-5-Nano-Basalt",

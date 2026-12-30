@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-G7DE",
-    "timestamp": "2026-12-27T21:39:57.650Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "6e63a53b7afee9ceeee7bf77960fa50aeb5d93f2d8b1c45d267eb31048f6d13c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-ZIOG",
-    "timestamp": "2026-12-27T21:54:58.768Z",
-    "repository": "Cactus-Compute/whistle",
-    "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "948a5e590bc1bafef3d65c611e51f20ea0433cdeceecb9e40cf16575cda84f19",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-ZOTS",
-    "timestamp": "2026-12-27T21:55:06.736Z",
-    "repository": "arkivanov/Decompose",
-    "learningId": "learn-github-arkivanov-decompose",
-    "contentHash": "09fe97a75caa406368dfe8097c2a78400f4bbbdb14946f70b466e66918a3474f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-I5P6",
     "timestamp": "2026-12-27T22:09:28.410Z",
     "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-VZLR",
+    "timestamp": "2026-12-30T09:07:25.311Z",
+    "repository": "patrickdevivo/askgit",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "445d8e7cd3d774491c41cadc838290f1c326621dee38074db2c8df725ca4ab1d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-W08H",
+    "timestamp": "2026-12-30T09:07:26.129Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "c7c4542ced4ce67e3a8951baa1c469dbf4c623f2245c19740c509abfbee750b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-ZVU7",
+    "timestamp": "2026-12-30T09:10:27.055Z",
+    "repository": "unsloth/flint-GGUF",
+    "learningId": "learn-huggingface-unsloth-flint-gguf",
+    "contentHash": "2c2b44bfa4787a071118628fc0db895ad758c5c53eba87608d464875183d9e64",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {
