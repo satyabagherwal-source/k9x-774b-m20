@@ -6322,3 +6322,7 @@ https://github.com/bergside/flowbite
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T23:05:41.263Z] ---
 # [AI-AGENTS] openbot-hub/openbot (11256 score) - OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Ge
 https://github.com/openbot-hub/openbot
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-30T11:19:22.186Z] ---
+# [AI-AGENTS] WuKongIM/WuKongIM (3015 score) - More than just IM — Self-hosted realtime messaging, durable AI streaming & multi
+https://github.com/WuKongIM/WuKongIM

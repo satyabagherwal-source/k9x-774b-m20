@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T10:48:38.744Z",
-  "total_verified_learnings": 9451,
+  "last_updated": "2026-12-30T11:20:30.303Z",
+  "total_verified_learnings": 9452,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42862,
+  "total_items": 42879,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244607,8 +244607,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "a502f930",
-      "content_hash": "38e34dbfce827e96b2bec876ed2b7e5822785f64b36a1dd361c122ff846bfcc9",
+      "source_version": "e0133238",
+      "content_hash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -244731,6 +244731,11 @@
           "number": 16340,
           "title": "tcp/pool: add optional max idle timeout for pooled connections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16613,
+          "title": "Bump Store test timeouts to 200ms",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244738,7 +244743,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:21:17.401Z",
+      "verified_at": "2026-12-30T11:19:46.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244780,10 +244785,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "a502f930",
-      "content_hash": "6b9cd82b4697856606af6d5692df42f8a0e68481fd9dd28e6d81a4f1a499424e",
+      "source_version": "e0133238",
+      "content_hash": "6764f51b60d36e88b0c992c64247e1bedb8f037f91cbf341c8c2530bb6b2133c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:21:18.889Z"
+      "persisted_at": "2026-12-30T11:19:48.212Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -244792,10 +244797,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "a502f930",
-      "content_hash": "796b407213212a7d9d5b85fb0ca39620b54cf18d32dd40346eecbe511913571b",
+      "source_version": "e0133238",
+      "content_hash": "add5a2401b7d22638cb8cbf86174eda84beb50cdb2be6c6a2f088f194e3509dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:19.445Z"
+      "persisted_at": "2026-12-30T11:19:48.607Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -305553,7 +305558,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
+      "content_hash": "9dbb15c78e5bca4f8fd61f8b9be6b99aa015cc2962ff4a67d6495156c2d299f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "promoted_rules": [],
@@ -305562,7 +305567,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:06:18.799Z",
+      "verified_at": "2026-12-30T11:19:31.230Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305579,9 +305584,9 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "repository": "ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "98921ee3592b140ef4a09a9653b651284362dc8cc764eac33eb891945fb87a3e",
+      "content_hash": "a643b9cfb3a5e4848ff5a4d96d38fceb2a93b0b894eaada9ed3180d293a1b6f1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:06:19.815Z"
+      "persisted_at": "2026-12-30T11:19:32.124Z"
     },
     "rule-9025": {
       "learning_id": "rule-9025",
@@ -305617,9 +305622,9 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
       "source_version": "HEAD",
-      "content_hash": "63dbb00ce816bbf799e2ea052125dfba12e150eacaffe47b8157e7647e750557",
+      "content_hash": "b2da1265829c752a8bb0dec4a665c2b7a07b7062a225171c9a115926240817f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:06:31.022Z"
+      "persisted_at": "2026-12-30T11:20:24.601Z"
     },
     "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf": {
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
@@ -533332,8 +533337,8 @@
       "slug": "kubai087-kubai-icons",
       "platform": "github",
       "source_url": "https://github.com/kubai087/kubai-icons",
-      "source_version": "abbadf7b",
-      "content_hash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
+      "source_version": "4d7b1ac6",
+      "content_hash": "b2a8519ea6dc59eac7bbc35bd7a4559e65e0f0bdc9d5b326d52d02408b6081b5",
       "dossier_path": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
       "promoted_rules": [
@@ -533346,6 +533351,11 @@
           "number": 15232,
           "title": "show search result badges only on hover",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16612,
+          "title": "draw every line icon at sharp and hold line ends evenly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -533353,7 +533363,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:54:36.682Z",
+      "verified_at": "2026-12-30T11:19:39.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -533395,10 +533405,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-technical-construction-intelligence-kubai087-kubai-icons-co.md",
       "title": "Technical Construction Intelligence: kubai087/kubai-icons Core Invariants",
       "repository": "kubai087/kubai-icons",
-      "source_version": "0a004c4b",
-      "content_hash": "bc746a79d43aeff4493ad0c3f4357c2ef8ef8b94c996bec75cb6bc95ca2d71eb",
+      "source_version": "4d7b1ac6",
+      "content_hash": "1ef3710e2f03fd099ddce7f303f08c12a8defe899c509e068f2b69a3159e40a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T19:58:18.515Z"
+      "persisted_at": "2026-12-30T11:19:40.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons",
@@ -533407,10 +533417,10 @@
       "relative_path": "08_VERIFICATION/kubai087-kubai-icons-verification-protocol-empirical-defect-shield-for-kubai087-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubai087/kubai-icons",
       "repository": "kubai087/kubai-icons",
-      "source_version": "abbadf7b",
-      "content_hash": "d35422a53dcd7d0fd69f76141edc74e9500ede264b68115066cd1b8d9ea863ef",
+      "source_version": "4d7b1ac6",
+      "content_hash": "845d213a92572a3da0678259142bf91fe624099af87570594829a96fc183ce5f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:54:38.212Z"
+      "persisted_at": "2026-12-30T11:19:40.973Z"
     },
     "rule-14655": {
       "learning_id": "rule-14655",
@@ -533522,9 +533532,9 @@
       "title": "Technical Construction Intelligence: kubai087-kubai-icons-learnings Core Invariants",
       "repository": "kubai087-kubai-icons-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad3d39417a187f2af0928d9edebb990ffd83e3df9ae7976cf760d8eed1a2b885",
+      "content_hash": "6894e2727fcc74b12275311328c78e4179d81bd71c56b7cb13aed9949582b8cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T19:58:37.862Z"
+      "persisted_at": "2026-12-30T11:20:29.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons-learnings",
@@ -533534,9 +533544,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubai087-kubai-icons-learnings",
       "repository": "kubai087-kubai-icons-learnings",
       "source_version": "HEAD",
-      "content_hash": "702bbb817036b3cd535e8f01713d181ea92130bd6dfb08311951ed628d976bf7",
+      "content_hash": "882afcb097244d5248c4c7da0b1721d0f1ad0b7b84b3cde57363310e8e18737b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:54:47.808Z"
+      "persisted_at": "2026-12-30T11:20:30.303Z"
     },
     "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -604822,6 +604832,237 @@
       "content_hash": "e026322861069e0909ddc96d6376843b14353b65063bb3a32612a4ebc7d26860",
       "domain_letter": "D",
       "persisted_at": "2026-12-30T10:48:26.694Z"
+    },
+    "learn-github-wukongim-wukongim": {
+      "learning_id": "learn-github-wukongim-wukongim",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "WuKongIM/WuKongIM",
+      "repository": "WuKongIM/WuKongIM",
+      "slug": "wukongim-wukongim",
+      "platform": "github",
+      "source_url": "https://github.com/WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
+      "dossier_path": "07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16611,
+          "title": "upgrade Go toolchain to 1.26.12, x/net to v0.65.0, and prepare v3.4.1",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-30T11:19:28.124Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16611": {
+      "learning_id": "rule-16611",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16611,
+      "title": "upgrade Go toolchain to 1.26.12, x/net to v0.65.0, and prepare v3.4.1",
+      "source_url": "https://github.com/WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:19:28.124Z"
+    },
+    "candidate_directive-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1": {
+      "item_id": "candidate_directive-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTJD-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1.md",
+      "title": "upgrade Go toolchain to 1.26.12, x/net to v0.65.0, and prepare v3.4.1",
+      "repository": "WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "1a691547b8576fbd69fec86c40f74b8410e55572769d15323e839e744cca73ce",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:28.971Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wukongim-wukongim-quality-verification-intelligence-wukongim-wukongim-core-invar.md",
+      "title": "Quality & Verification Intelligence: WuKongIM/WuKongIM Core Invariants",
+      "repository": "WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "e290ddf5b2317c2618984138a318543457006940f488ed1798a362d97cb19a6d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:29.359Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wukongim-wukongim": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wukongim-wukongim",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-wukongim-wukongim-adr-subsystem-boundary-modular-decoupling-in-wukongim-wukongim.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in WuKongIM/WuKongIM",
+      "repository": "WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "d8ca51205d1656864435b9d2862360b1b07ce513d88c7232080a348df6346e35",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:29.786Z"
+    },
+    "agent_contract-agent-contract-wukongim-wukongim-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-wukongim-wukongim-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/wukongim-wukongim-agent-contract-wukongim-wukongim-autonomous-specialist-persona.md",
+      "title": "Agent Contract: WuKongIM/WuKongIM Autonomous Specialist Persona",
+      "repository": "WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "39fda4b7a48ad054c646def6c81e985c085fd0477af646ed8a53d7004537a4dc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:30.251Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-wukongim-wukongim": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wukongim-wukongim",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/wukongim-wukongim-verification-protocol-empirical-defect-shield-for-wukongim-wuk.md",
+      "title": "Verification Protocol: Empirical Defect Shield for WuKongIM/WuKongIM",
+      "repository": "WuKongIM/WuKongIM",
+      "source_version": "6647d0de",
+      "content_hash": "320c8a017f61288d0b7b5bbb86ca169790cee89342918554590d90cc3571a123",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:30.616Z"
+    },
+    "rule-16612": {
+      "learning_id": "rule-16612",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16612,
+      "title": "draw every line icon at sharp and hold line ends evenly",
+      "source_url": "https://github.com/kubai087/kubai-icons",
+      "source_version": "4d7b1ac6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:19:39.194Z"
+    },
+    "candidate_directive-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly": {
+      "item_id": "candidate_directive-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M23Q-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly.md",
+      "title": "draw every line icon at sharp and hold line ends evenly",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "4d7b1ac6",
+      "content_hash": "49d22d04d77422fc5877c2bcd7c4bf8aa6670175e241e4b7844362c64498bd2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T11:19:40.072Z"
+    },
+    "rule-16613": {
+      "learning_id": "rule-16613",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16613,
+      "title": "Bump Store test timeouts to 200ms",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "e0133238",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T11:19:46.859Z"
+    },
+    "candidate_directive-bump-store-test-timeouts-to-200ms": {
+      "item_id": "candidate_directive-bump-store-test-timeouts-to-200ms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M82P-bump-store-test-timeouts-to-200ms.md",
+      "title": "Bump Store test timeouts to 200ms",
+      "repository": "rqlite/rqlite",
+      "source_version": "e0133238",
+      "content_hash": "016afc208603172b4f169a828a0c9d9e08ca7bc4a8a372137dd77ff94c66e7c1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:19:47.811Z"
+    },
+    "candidate_directive-security-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1": {
+      "item_id": "candidate_directive-security-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MYDO-security-upgrade-go-toolchain-to-1-26-12-x-net-to-v0-65-0-and-prepare-v3-4-1.md",
+      "title": "security): upgrade Go toolchain to 1.26.12, x/net to v0.65.0, and prepare v3.4.1",
+      "repository": "wukongim-wukongim-learnings",
+      "source_version": "HEAD",
+      "content_hash": "335ecf136d60e4f2385e2b376ccd5a3535ef46b5482aa7386c3dbf734c1e6762",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:20:21.902Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wukongim-wukongim-learnings-quality-verification-intelligence-wukongim-wukongim-.md",
+      "title": "Quality & Verification Intelligence: wukongim-wukongim-learnings Core Invariants",
+      "repository": "wukongim-wukongim-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0c02a2cd87dd2782b7a3d21b25c5b24b381924c9b942baa4a0bd7c04736c6fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:20:22.394Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wukongim-wukongim-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wukongim-wukongim-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-wukongim-wukongim-learnings-adr-subsystem-boundary-modular-decoupling-in-wukongi.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in wukongim-wukongim-learnings",
+      "repository": "wukongim-wukongim-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2e4e68415d916c920f2bb9bbff327e80f76655fa34d2c6a61c27d75adfb248c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:20:22.832Z"
+    },
+    "agent_contract-agent-contract-wukongim-wukongim-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-wukongim-wukongim-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/wukongim-wukongim-learnings-agent-contract-wukongim-wukongim-learnings-autonomou.md",
+      "title": "Agent Contract: wukongim-wukongim-learnings Autonomous Specialist Persona",
+      "repository": "wukongim-wukongim-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb445ea47bb203201b33aff606160db08463d4cc1affaca3186512164386bd19",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:20:23.229Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-wukongim-wukongim-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wukongim-wukongim-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/wukongim-wukongim-learnings-verification-protocol-empirical-defect-shield-for-wu.md",
+      "title": "Verification Protocol: Empirical Defect Shield for wukongim-wukongim-learnings",
+      "repository": "wukongim-wukongim-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4ca49bffc85cd6a7bcbe278b2151dee5660d7fa2491b3d34d819ca8f9b0ab11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T11:20:23.585Z"
+    },
+    "candidate_directive-style-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly": {
+      "item_id": "candidate_directive-style-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N472-style-draw-every-line-icon-at-sharp-and-hold-line-ends-evenly.md",
+      "title": "style): draw every line icon at sharp and hold line ends evenly",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f13e6e3dd8f2c2c677aa7af58deb566a86490f21d9a505c3e4d3f878f9ed00a6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T11:20:29.439Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T10:48:26.092Z",
+  "last_updated": "2026-12-30T11:19:47.411Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "38e34dbfce827e96b2bec876ed2b7e5822785f64b36a1dd361c122ff846bfcc9",
-      "verified_at": "2026-12-29T00:21:17.941Z",
+      "content_hash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
+      "verified_at": "2026-12-30T11:19:47.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:21:17.941Z"
+      "last_updated": "2026-12-30T11:19:47.411Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -15966,14 +15966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-      "content_hash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
-      "verified_at": "2026-12-22T07:06:19.354Z",
+      "content_hash": "9dbb15c78e5bca4f8fd61f8b9be6b99aa015cc2962ff4a67d6495156c2d299f2",
+      "verified_at": "2026-12-30T11:19:31.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:06:19.354Z"
+      "last_updated": "2026-12-30T11:19:31.722Z"
     },
     "lokoe-mehdi/scouter": {
       "repository": "lokoe-mehdi/scouter",
@@ -22746,14 +22746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubai087-kubai-icons",
-      "content_hash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
-      "verified_at": "2026-12-21T05:54:37.130Z",
+      "content_hash": "b2a8519ea6dc59eac7bbc35bd7a4559e65e0f0bdc9d5b326d52d02408b6081b5",
+      "verified_at": "2026-12-30T11:19:39.630Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:54:37.130Z"
+      "last_updated": "2026-12-30T11:19:39.630Z"
     },
     "mistralai/NemoChonk-Flash-422B-A24B-Preview": {
       "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
@@ -23879,6 +23879,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T23:05:47.960Z"
+    },
+    "WuKongIM/WuKongIM": {
+      "repository": "WuKongIM/WuKongIM",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-wukongim-wukongim",
+      "content_hash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
+      "verified_at": "2026-12-30T11:19:28.573Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-30T11:19:28.573Z"
     }
   },
   "repos": {

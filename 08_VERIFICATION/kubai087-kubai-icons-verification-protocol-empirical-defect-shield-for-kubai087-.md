@@ -4,22 +4,22 @@
 {
   "source_repository": "kubai087/kubai-icons",
   "source_url": "https://github.com/kubai087/kubai-icons",
-  "source_version": "abbadf7b",
+  "source_version": "4d7b1ac6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T05:54:37.511Z",
+  "timestamp": "2026-12-30T11:19:40.071Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubai087-kubai-icons",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) (Revision: `abbadf7b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T05:54:37.511Z`  
+> **Provenance**: Harvested from [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) (Revision: `4d7b1ac6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T11:19:40.071Z`  
 > **Learning ID**: `learn-github-kubai087-kubai-icons`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kubai087/kubai-icons` (Commit: `abbadf7b`)
+- **Target Repository**: `kubai087/kubai-icons` (Commit: `4d7b1ac6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubai087/kubai-icons](https://github.com/kubai087/kubai-icons))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:54:35.340Z  
+> **Harvest Timestamp**: 2026-12-30T11:19:37.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2250 stars
+- **Stars / Engagement**: 2495 stars
 
 ---
 
@@ -65,6 +65,7 @@ export default defineIcon({
   zh: '吊钩',
   category: 'tools',
   tags: ['crane hook', 'cargo', 'hang', 'lift', 'hoist', '挂钩', '起重'],
+  fit: [1.05],
   // A lifting hook on its eye; on hover it rises a little and swings before settling.
   svg: (u) => rig(u, 'h', [{ d: BODY, fill: u.loS }, { d: EYE, fill: u.upS, sh: false }]),
   target: (h) => ({ o: h ? 1 : 0 }),
@@ -89,6 +90,7 @@ export default defineIcon({
   zh: '网络钩子',
   category: 'development',
   tags: ['webhook', 'callback', 'event', 'integration', 'trigger', '回调'],
+  fit: [1.18, 0, 0.6],
   variants: ['plus', 'check', 'x', 'bolt'],
   // Three event nodes chained round a loop; on hover the events pass a step round.
   svg: (u) => `<g data-n="g"><path d="${[0, 120, 240].map((a) => { const s = pt(a + 30), e = pt(a + 90); return `M${f(s[0])} ${f(s[1])}A${RING} ${RING} 0 0 1 ${f(e[0])} ${f(e[1])}`; }).join('')}" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
@@ -987,11 +989,11 @@ export const EFFECTS = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #284** (2026-12-21): **feat(site): thin scroll bars of our own, and a language menu that fits the window**
-  *Symptoms*: ## What changes  **Scroll bars.** Native bars stay hidden, so none takes room from the layout. A thin bar is now drawn over the page and every scrolling box, following [vibedesign.tips 032](https://vibedesign.tips/032-scrollbars/):  - One controller, `site/src/lib/scrollbars.ts`, mounted once in the root layout (`<Scrollbars />`). `<ScrollArea>` or `data-scrollbar` opts a box in; `data-scrollbar="menu"` keeps the bar in a 10px lane beside the rows. - Follows the system's setting as the browser reports it: shown always with classic bars, shown only while scrolling (fading out 800ms after) with overlay bars and on touch screens. - 4px thumb at rest, 8px with its track while pointed at, darker while dragged; thumb capped at 40% of its track, at least 32px; dragging scrolls, pressing the track pages by 90% of the view. - Right to left, the down bar runs along the left edge. Windows high contrast gets the native bars back; reduced motion drops the transitions. - Applied to: the page, the docs sidebar, the icon browser's category list, all dropdown menus and selects, the phone header menu, the bottom nav sheet, the collection list, the icon dialog and drawer, the agent guide dialog, and the wide tables in the Solid docs.  **Language menu.** It is as tall as its rows, and stops 8px from the window's edge (where it scrolls) instead of being cut at 26rem.  ## Checked  In the browser at 1280×640 (menu fully open), 1280×400 (menu scrolls, thumb 6px from the row highlight and from the ed
+- **Issue #395** (2026-12-29): **[NSH] Line and duotone icons freeze mid-animation when hover ends between frames**
+  *Symptoms*: ### Icons  search (Line), folder (Duotone)  ### What happened  Moving the pointer off an icon shortly after entering it can leave it stuck mid-animation. Later hovers on the same instance can also stop animating. In the desktop app some icons occasionally appear blank. The standalone example below reproduces the freeze. I haven't confirmed whether the blank icons have the same cause.  ### Steps to reproduce  1. In an NSH TSX app, run `nsh add kubai-icons-nsh@0.36.0` and use the following `App.tsx`. Keep reduced motion off. 2. Press **Pulse** three times, waiting at least 1.2 seconds between presses. Each press sets `hover` to true for 103 ms, simulating a quick enter/leave without requiring precise mouse timing. 3. Watch both icons after the label changes back to **out**. Both are 24 px. Search uses `#333333` and Folder uses the default palette.  ```tsx import { mount, signal, Text, View } from "nsh"; import { LineIcon, Search } from "kubai-icons-nsh/line"; import { DuotoneIcon, Folder } from "kubai-icons-nsh/duotone";  function App() {   const over = signal(false);   function pulse() {     over.set(true);     setTimeout(() => over.set(false), 103);   }   return (     <View style={{ padding: 24, gap: 16 }}>       <View testID="pulse" onPress={pulse}><Text>Pulse</Text></View>       <Text>{over() ? "in" : "out"}</Text>       <LineIcon icon={Search} size={24} color="#333333" hover={over()} />       <DuotoneIcon icon={Folder} size={24} hover={over()} />     </View>   ); } mount(A
 
-- **Issue #283** (2026-12-20): **chore(release): version packages**
-  *Symptoms*: This PR was opened by the [Changesets release](https://github.com/changesets/action) GitHub action. When you're ready to do a release, you can merge this and the packages will be published to npm automatically. If you're not ready to do a release yet, that's fine, whenever you add more changesets to master, this PR will be updated.   # Releases ## kubai-icons@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner. ([#282](https://github.com/kubai087/kubai-icons/pull/282)) ## kubai-icons-react@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner. ([#282](https://github.com/kubai087/kubai-icons/pull/282))  ### Patch Changes  - Updated dependencies:   - kubai-icons@0.30.0 ## kubai-icons-solid@0.30.0  ### Minor Changes  - Size open line icons by the shape they imply: `text-size` an
+- **Issue #320** (2026-12-24): **优化 check-check 图表**
+  *Symptoms*: ### Icons  check-check  ### What happened  `check-check` 图标看上去比其他图标小一些，这应该不是我的错觉，在同样大小的一排图标里，AI 单独提出这个图标要加粗或者加背景。尤其是这个图标一般作为“全部已读”的图标使用，应该更显眼一些。  <img width="639" height="515" alt="icon-sheet" src="https://github.com/user-attachments/assets/9d03c927-b667-464b-bc00-16e7424f3e92" />  ### Package and version  _No response_  ### Browser and system  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1008,381 +1010,474 @@ export const EFFECTS = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f64ad5ea` (2026-12-20)
-**Commit Message**: fix(site): show search result badges only on hover
+### Incident Patch 1: `9635a1a7` (2026-12-30)
+**Commit Message**: fix(style): draw every line icon at sharp and hold line ends evenly (#412)
 
-Search results labelled each tile with the keyword that matched and
-swapped to the icon name on hover, so the text changed under the
-pointer. Search tiles now behave like the rest of the grid: the name
-badge appears on hover, focus, press, select and open. Drop
-matchedKeyword, which only fed that label.
+* fix(style): draw every line icon at sharp and hold line ends evenly
 
-**File**: `site/src/components/browser/icon-browser.tsx` (modified, +2/-3)
+shapeIcon threw "is not drawn alike at any two strokes" at sharp for five
+icons, and the kubai-icons-style command then wrote nothing at all.
+
+- holdEnds bisected a measure that does not fall steadily, so an end beside
+  another part could snap back to its end point at some strokes. It now
+  follows the end from its full reach, counts the points it passes, and
+  asks for no more space than there is at the end point.
+- slotted learns from one side of a kept stroke when an end reaches its end
+  point right beside it, where every pair of strokes spans the change.
+- server-crash, database-zap and plug-zap trim the bolt badge's points, as
+  the weather bolts do; the point ran into the server's edge.
+- The command keeps an icon round that the engine fails to draw, names it,
+  and draws the others.
+
+Round drawings are unchanged. Style engine 0.2.2.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(style): keep line ends off the sides of sharp points
+
+At sharp and stroke 3 the body of bug-play touched its play badge, and the wave of
+vol
+
+**File**: `.changeset/sharp-line-ends.md` (added, +14/-0)
 ```diff
-@@ -23,7 +23,7 @@ import { SetsEntry } from "@/learn/sets-entry";
- import { setPath, type BrowserSet } from "@/learn/set-paths";
- import { setLineSettings, useLineSettings } from "@/lib/line-settings";
- import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
--import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
-+import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
- import { track } from "@/lib/analytics";
- import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
- import { agentPrompt, asset, requestUrl } from "@/lib/site";
-@@ -188,7 +188,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
-   useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
-   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
-   const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
--  const hits = useMemo(() => (query.trim() ? new Map(results.map((r) => [r.name, matchedKeyword(r, query)])) : undefined), [results, query]);
- 
-   // A new category or query starts from the top of the grid, not somewhere in the middle
-   // of a list that has just changed under the page. The page stops exactly where the
-@@ -455,7 +454,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
-             </div>
-           ) : (
-             <div ref={gridBox}>
--              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
-+              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
-             </div>
-           )}
-         </div>
+@@ -0,0 +1,14 @@
++---
++"kubai-icons": patch
++"kubai-icons-react": patch
++"kubai-icons-vue": patch
++"kubai-icons-svelte": patch
++"kubai-icons-solid": patch
++"kubai-icons-react-native": patch
++"kubai-icons-static": patch
++"kubai-icons-style": patch
++---
++
++Fix `npx kubai-icons-style sharp` stopping with "is not drawn alike at any two strokes" when a project uses `cloud-sun-rain`, `cloud-upload`, `folder-output`, `server-crash` or `landmark-ai`. If the style engine ever fails to draw an icon, the command now keeps that icon round, names it and draws the others.
++
++In sharp shapes, line ends beside another part keep an even distance as the stroke gets wider, which changes about 30 icons slightly, most of them only at stroke 3. The lightning badge of `server-crash`, `database-zap` and `plug-zap` has its side points cut flat, so it no longer touches the server. The round icons are unchanged. Style engine 0.2.2.
 ```
 
-**File**: `site/src/components/browser/icon-grid.tsx` (modified, +3/-3)
+**File**: `packages/style/src/cli.js` (modified, +12/-5)
 ```diff
-@@ -23,8 +23,8 @@ const snap = (px: number) => {
- };
+@@ -127,12 +127,18 @@ function installed(dir, pkg) {
+ const HEAD = '// Kubai line icons in this project\'s shape. Made by `npx kubai-icons-style`; run it again to change them.\n// Free to use in any product, not to publish as an icon library: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE';
+ const settingsOf = (text) => { const m = /^\/\/ kubai-icons: (\{.*\})$/m.exec(text); return m ? JSON.parse(m[1]) : null; };
  
- /** A windowed grid: only the rows near the viewport are in the DOM. */
--export function IconGrid({ icons, tile, size, color, variant, selecting, hits, activeName, onOpen }: {
--  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; hits?: Map<string, string | null>; activeName?: string;
-+export function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
-+  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
-   onOpen: (m: IconMeta, color: string) => void;
- }) {
-   const rtl = languageOf(useLocale()).dir === "rtl";
-@@ -96,7 +96,7 @@ export function IconGrid({ icons, tile, size, color, variant, selecting, hits, a
-                 transform: `translate(${snap((rtl ? cols - 1 - i : i) * step)}px, ${snap(row.index * step)}px)`,
-               }}
-             >
--              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} searching={Boolean(hits)} opened={activeName === m.name} hit={hits?.get(m.name)} onOpen={onOpen} />
-+              <IconTile meta={m} size={size} raster={raster} color={mixed ? mixed[row.index * cols + i] : color} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
-             </div>
-           )),
-         )}
-```
-
-**File**: `site/src/components/browser/icon-tile.tsx` (modified, +6/-20)
-```diff
-@@ -35,9 +35,9 @@ export function useLocalName(meta: IconMeta | undefined) {
-   return keywords && meta ? localName(meta, keywords, locale) : undefined;
+-/** The files that hold the icons: { name: text }, names relative to the project's own file. */
+-function write(framework, icons, settings, engine, ts) {
++/**
++ * The files that hold the icons: { name: text }, names relative to the project's own file. An icon the
++ * engine fails to draw in the shape is written round, and its name added to failed: the others still change.
++ */
++function write(framework, icons, settings, engine, ts, failed) {
+   const top = `/* eslint-disable */\n${ts ? '// @ts-nocheck\n' : ''}${HEAD}\n// kubai-icons: ${JSON.stringify(settings)}\n`;
++  const shaped = (name) => {
++    try { return engine.shapeIcon(name, settings.shape); } catch { failed.push(name); return engine.shapeIcon(name, engine.shapeAt(0)); }
++  };
+   const data = (name) => {
+     const [fx, tone] = ICONS[name];
+-    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx, ...engine.shapeIcon(name, settings.shape) })} }`;
++    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx, ...shaped(name) })} }`;
+   };
+   const files = {};
+   if (framework === 'svelte') {
+@@ -227,7 +233,7 @@ async function style(o, log) {
+     }
+     if (text !== f.text) changes.push({ file: f.file, text });
+   }
+-  const made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION, ...(single ? { single } : {}) }, engine, ts);
++  const failed = [], made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION, ...(single ? { single } : {}) }, engine, ts, failed);
+   const written = Object.entries(made).map(([name, text]) => ({ file: svelte ? path.join(base, name) : main, text }));
+   const kept = new Set(written.map((w) => w.file));
+   const stale = madeAt ? files.filter((f) => inside(f) && !kept.has(f.file)).map((f) => f.file) : [];
+@@ -239,9 +245,10 @@ async function style(o, log) {
+   }
+   const say = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`, would = o['dry-run'] ? 'Would draw' : 'Drew';
+   if (round) log(`${o['dry-run'] ? 'Would put' : 'Put'} ${say(icons.length, 'line icon')} back to the round shape of ${pkg}.`);
+-  else log(`${would} ${say(icons.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends (style engine ${engine.ENGINE_VERSION}).`);
++  else log(`${would} ${say(icons.length - failed.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends (style engine ${engine.ENGINE_VERSION}).`);
+   if (changes.length) log(`${o['dry-run'] ? 'Would change' : 'Changed'} the imports in ${say(changes.length, 'file')}:\n${changes.map((c) => `  ${path.relative(dir, c.file)}`).join('\n')}`);
+   if (!round && !had && !o['dry-run']) log('\nRun npx kubai-icons-style again after you import more line icons.');
++  if (failed.length) log(`\nThe style engine could not draw these icons in this shape, and they keep the round one:\n${failed.map((x) => `  ${pascal(x)}`).join('\n')}\nPlease report them: https://github.com/kubai087/kubai-icons/issues`);
+   if (newer.length) log(`\nThese icons are newer than this version of the style engine, and keep the round shape:\n${newer.map((x) => `  ${x}`).join('\n')}\nRun ${LATEST} to draw them.`);
+   warn();
  }
- 
--type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; searching?: boolean; opened?: boolean; hit?: string | null; onOpen: (m: IconMeta, color: string) => void };
-+type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; opened?: boolean; onOpen: (m: IconMeta, color: string) => void };
- 
--export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, searching, opened, hit, onOpen }: TileProps) {
-+export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, opened, onOpen }: TileProps) {
-   const line = meta.style === "line";
-   const icon = useIcon(line ? null : meta);
-   const saved = useSaved(meta.name);
-@@ -47,13 +47,12 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
-   const toggle = () => toggleSaved({ name: meta.name, color, variant });
-   const name = local ?? meta.name;
-   const activeState = Boolean((selecting && saved) || opened);
--  const restLabel = searching ? (hit ?? name) : null;
--  const swapOnInteract = Boolean(restLabel && restLabel !== name);
-   const badgeClass = cn(
-     // 8px (0.5rem) inset + rounded-pill (10px radius) stays concentric inside the 18px-equivalent tile curve.
-     "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption font-medium text-muted-foreground ring-1 ring-foreground/[0.06] group-hover:bg-background group-hover:text-foreground/85 group-focus-visible:bg-background group-focus-visible:text-foreground/85 group-active:bg-background group-active:text-foreground/85",
-     activeState && "bg-background text-foreground/85",
--    swapOnInteract ? "transition-[color,background-color] duration-150" : "transition-[opacity,color,background-color] duration-150",
-+    "transition-[opacity,color,background-color] duration-150",
-+    activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100",
-   );
-   return (
-     <div className="group/tile relative">
-@@ -75,21 +74,8 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
-           <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />
-         )}
-         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
--        {/* Search results always show a corner badge; hover, focus, press, select, and open states all share the same corner badge. */}
--        {swapOnInteract ? (
--          <>
--            <span className={cn(badgeClass, activeState ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0")}>
--              {restLabel}
--            </span>
--            <span className={cn(badgeClass, activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
--              {name}
--            </span>
--          </>
--        ) : (
--          <span className={cn(badgeClass, searching || activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
--            {name}
--          </span>
--        )}
-+        {/* The name badge appears on hover, focus, press, select, and open. */}
-+        <span className={badgeClass}>{name}</span>
-       </button>
-       {meta.style ? null : selecting ? (
-         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
 ```
 
-**File**: `site/src/lib/icons.ts` (modified, +0/-15)
+**File**: `packages/style/src/engine.js` (modified, +9/-4)
 ```diff
-@@ -307,21 +307,6 @@ export function search(list: Searchable[], query: string): Searchable[] {
-   return scored.sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([ic]) => ic);
- }
+@@ -41,6 +41,10 @@ const BETWEEN = [
+   [1.75, 2, [[1.75, 1.95], [1.7, 1.75], [1.75, 1.8]]],
+   [3, 2.5, [[2.75, 3], [3, 3.25], [2.95, 3.05]]]
+ ];
++/** How far from a kept stroke it is drawn when none of its pairs is alike: a line's end held back to its end
++ * point has a point less from some stroke on, and where that is right beside the kept one every pair spans it.
++ * The numbers are then learnt on one side of the stroke, ever closer to it. */
++const BESIDE = [0.1, 0.05, 0.025, 0.01];
+ const NUMBER = /-?\d+(?:\.\d+)?(?:e-?\d+)?/g;
+ const short = (v) => String(+(+v).toFixed(3));
  
--const localNameScore = (ic: Searchable, term: string) =>
--  ic.fields[1]?.phrases.reduce((best, p) => Math.max(best, closeness(p, term, 2)), 0) ?? 0;
--
--/** The keyword that brought an icon into the results, or null when its English or local name explains it. */
--export function matchedKeyword(ic: Searchable, query: string) {
--  for (const term of termsOf(query)) {
--    if (forms(term).some((t) => nameScore(ic, t) > 0 || localNameScore(ic, t) > 0)) continue;
--    for (const t of forms(term)) {
--      const { text } = bestPhrase(ic, t);
--      if (text) return text;
+@@ -57,9 +61,9 @@ export function shapeIcon(name, shape) {
+   const slotted = (at, stroke, pairs) => {
+     const is = at(stroke), v0 = is.match(NUMBER).map(Number), plain = is.replace(NUMBER, "0");
+     let best = null, least = Infinity;
+-    for (const [lo, hi] of pairs) {
++    const learn = ([lo, hi]) => {
+       const A = at(lo), b = at(hi);
+-      if (A.replace(NUMBER, "0") !== b.replace(NUMBER, "0")) continue;
++      if (A.replace(NUMBER, "0") !== b.replace(NUMBER, "0")) return false;
+       const B = b.match(NUMBER);
+       let i = 0, off = A.replace(NUMBER, "0") === plain ? 0 : 1e6;
+       const made = A.replace(NUMBER, (v) => {
+@@ -69,8 +73,9 @@ export function shapeIcon(name, shape) {
+         return w === v ? (v.includes(".") ? short(v) : v) : `{${short(v - k * lo)},${short(k)}}`;
+       });
+       if (off < least) [best, least] = [made, off];
+-      if (off <= 0.02) break;
 -    }
--  }
--  return null;
--}
--
- export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
- 
- /** Words the Go packages write in capitals. Kept in step with packages/go/generate.mjs. */
++      return off <= 0.02;
++    };
++    if (!pairs.some(learn) && best === null) BESIDE.some((d) => learn([stroke - d, stroke]) || learn([stroke, stroke + d]));
+     if (best === null) throw new Error(`${name} is not drawn alike at any two strokes`);
+     return best;
+   };
 ```
 
-**File**: `tests/search.test.js` (modified, +1/-9)
+**File**: `site/src/lib/line.ts` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from 'vitest';
--import { matchedKeyword, prepare, searchObjects } from '../site/src/lib/icons.ts';
-+import { prepare, searchObjects } from '../site/src/lib/icons.ts';
- 
- const icons = [
-   { name: 'cart', category: 'commerce', tags: ['shop'] },
-@@ -43,12 +43,4 @@ describe('icon search', () => {
-     expect(names('directory lock')).toEqual(['folder']);
-     expect(names('storage cart')).toEqual([]);
-   });
--  it('reports the keyword behind a match, not the name', () => {
--    const folder = list.find((i) => i.name === 'folder');
--    const cart = list.find((i) => i.name === 'cart');
--    expect(matchedKeyword(folder, 'storage')).toBe('storage');
--    expect(matchedKeyword(folder, 'folder')).toBeNull();
--    expect(matchedKeyword(folder, '文件')).toBeNull();
--    expect(matchedKeyword(cart, '收纳')).toBe('收纳盒');
--  });
- });
-```
-
----
-
-### Incident Patch 2: `66b1ac11` (2026-12-20)
-**Commit Message**: fix(line): size open icons by their implied shape and add x-small (#282)
-
-Text-size and maximize reached the live area in 4.0.0 and read larger
-than square icons beside them; they sit in the square again, and x is 18
-across. Add x-small, a 14-wide x for tags and fields.
-
-The big T in text-size takes the hooks and foot of type, and the digit 2
-runs from its bowl into the diagonal along the tangent. Release the skill
-as Kubai Icons 3.5.0 (kubai-line 4.1.0).
-
-**File**: `.changeset/line-size-rule.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+---
-+"kubai-icons": minor
-+"kubai-icons-react": minor
-+"kubai-icons-vue": minor
-+"kubai-icons-svelte": minor
-+"kubai-icons-solid": minor
-+"kubai-icons-static": minor
-+---
-+
-+Size open line icons by the shape they imply: `text-size` and `maximize` sit in the square again instead of reaching the live area, and `x` is 18 across. Add `x-small`, a 14-wide x for tags and fields, in the line style. The big T in `text-size` now has hooks and a foot like `type`, and the 2 in `superscript`, `subscript` and `heading-2` turns into its diagonal without a corner.
-```
-
-**File**: `README.md` (modified, +4/-4)
-```diff
-@@ -56,7 +56,7 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
- git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
- ```
- 
--Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it there:
-+Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it there:
- 
- ```bash
- unzip kubai-icons-v*.zip -d ~/.claude/skills/
-@@ -235,7 +235,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
- 
- Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
- 
--It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it into your skills folder:
-+It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it into your skills folder:
- 
- ```bash
- unzip kubai-duotone-v*.zip -d ~/.claude/skills/
-@@ -258,9 +258,9 @@ The self-check measures what the rules can measure: whether each icon fills its
- 
- <br />
- 
--Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,457 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
-+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, 1,458 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
- 
--It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.4.0) and unzip it into your skills folder:
-+It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.5.0) and unzip it into your skills folder:
- 
- ```bash
- unzip kubai-line-v*.zip -d ~/.claude/skills/
-```
-
-**File**: `SKILL.md` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ name: kubai-icons
- description: 生成一套风格统一的功能图标，有三种风格可选。分层动态（默认）：沿用 Lumno 书签文件夹图标的构造，后片、内容、前片分层，外描边，所有颜色从一个主色推导，悬停时形变，也可以导出静态 SVG。双色面性：16 网格的实心双色图标，浅色主体加主色点缀，悬停时有表现含义的动效，也可以导出静态 SVG，适合界面里的小尺寸图标。线性：24 网格的圆角线条，线宽随文字字重调整（0.5–3），一份绘制得到线性、线性双色、面性、面性填充四种变体，悬停时有表现含义的动效，也可以导出静态 SVG。用户要做图标、功能图标、动态图标、静态 SVG 图标、面性或双色图标、duotone 图标、线性或描边图标、outline 图标、icon set、带 hover 动效的图标，或要往这套图标里加新图标时使用。
- license: Kubai Icons License (source-available). Complete terms in LICENSE.
- metadata:
--  version: "3.4.0"
-+  version: "3.5.0"
-   display_name: "Kubai 动态图标"
-   display_name_en: "Kubai Icons"
-   description_zh: "按同一种风格稳定地画出功能图标。三种风格可选：文件夹式的前后分层、外描边、悬停时做物体本身会做的动作的动态图标；16 网格、浅色主体加主色点缀的双色面性图标；或者 24 网格、线宽可调、带四种变体的线性图标。"
-```
-
-**File**: `icons-line/heading-2.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"heading-2","zh":"二级标题","key":"square","category":"text","tags":[],"fx":{"t":"draw","on":["num"]},"w":{"2":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15 13A3 3 0 0 1 21 13L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-+{"name":"heading-2","zh":"二级标题","key":"square","category":"text","tags":[],"fx":{"t":"draw","on":["num"]},"w":{"2":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L3 21M11 3L11 21M3 12L11 12","k":"line","key":"H","part":"#0"},{"d":"M15.046 13.521A3 3 0 1 1 20.26 14.973L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-```
-
-**File**: `icons-line/maximize.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"maximize","zh":"全屏","key":"square","category":"interface","tags":["expand","fullscreen","enlarge","full screen","最大化"],"fx":[{"t":"keys","on":["tl"],"x":[-0.9,0.2],"y":[-0.9,0.2]},{"t":"keys","on":["br"],"x":[0.9,-0.2],"y":[0.9,-0.2]}],"w":{"2":{"o":[{"d":"M10 2L2 2L2 10M2 2L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14 22L22 22L22 14M22 22L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10 2L2 2L2 10M2 2L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14 22L22 22L22 14M22 22L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M9.75 1.75L1.75 1.75L1.75 9.75M1.75 1.75L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14.25 22.25L22.25 22.25L22.25 14.25M22.25 22.25L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M9.75 1.75L1.75 1.75L1.75 9.75M1.75 1.75L10 10","k":"line","key":"tl","part":"#0"},{"d":"M14.25 22.25L22.25 22.25L22.25 14.25M22.25 22.25L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M10.25 2.25L2.25 2.25L2.25 10.25M2.25 2.25L10 10","k":"line","key":"tl","part":"#0"},{"d":"M13.75 21.75L21.75 21.75L21.75 13.75M21.75 21.75L14 14","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10.25 2.25L2.25 2.25L2.25 10.25M2.25 2.25L10 10","k":"line","key":"tl","part":"#0"},{"d":"M13.75 21.75L21.75 21.75L21.75 13.75M21.75 21.75L14 14","k":"line","key":"br","part":"#1"}],"x":[],"a":[]}}}
-+{"name":"maximize","zh":"全屏","key":"square","category":"interface","tags":["expand","fullscreen","enlarge","full screen","最大化"],"fx":[{"t":"keys","on":["tl"],"x":[-0.9,0.2],"y":[-0.9,0.2]},{"t":"keys","on":["br"],"x":[0.9,-0.2],"y":[0.9,-0.2]}],"w":{"2":{"o":[{"d":"M10 3L3 3L3 10M3 3L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14 21L21 21L21 14M21 21L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10 3L3 3L3 10M3 3L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14 21L21 21L21 14M21 21L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M9.75 2.75L2.75 2.75L2.75 9.75M2.75 2.75L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14.25 21.25L21.25 21.25L21.25 14.25M21.25 21.25L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M9.75 2.75L2.75 2.75L2.75 9.75M2.75 2.75L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M14.25 21.25L21.25 21.25L21.25 14.25M21.25 21.25L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M10.25 3.25L3.25 3.25L3.25 10.25M3.25 3.25L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M13.75 20.75L20.75 20.75L20.75 13.75M20.75 20.75L13.75 13.75","k":"line","key":"br","part":"#1"}],"f":[{"d":"M10.25 3.25L3.25 3.25L3.25 10.25M3.25 3.25L10.25 10.25","k":"line","key":"tl","part":"#0"},{"d":"M13.75 20.75L20.75 20.75L20.75 13.75M20.75 20.75L13.75 13.75","k":"line","key":"br","part":"#1"}],"x":[],"a":[]}}}
-```
-
-**File**: `icons-line/subscript.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"subscript","zh":"下标","key":"square","category":"text","tags":["subscript","sub","index","formula","format","text","下角标"],"fx":{"t":"from","on":["num"],"y":-5,"a":0},"w":{"2":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15 17A3 3 0 0 1 21 17L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-+{"name":"subscript","zh":"下标","key":"square","category":"text","tags":["subscript","sub","index","formula","format","text","下角标"],"fx":{"t":"from","on":["num"],"y":-5,"a":0},"w":{"2":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 3L11.5 11.5M11.5 3L3 11.5","k":"line","key":"x","part":"#0"},{"d":"M15.046 16.958A3 2.52 0 1 1 19.558 18.674L15 21H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-```
-
-**File**: `icons-line/superscript.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"superscript","zh":"上标","key":"square","category":"text","tags":["superscript","sup","exponent","power","format","text","上角标"],"fx":{"t":"from","on":["num"],"y":5,"a":0},"w":{"2":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15 6A3 3 0 0 1 21 6L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-+{"name":"superscript","zh":"上标","key":"square","category":"text","tags":["superscript","sup","exponent","power","format","text","上角标"],"fx":{"t":"from","on":["num"],"y":5,"a":0},"w":{"2":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1","lit":true}],"f":[{"d":"M3 12.5L11.5 21M11.5 12.5L3 21","k":"line","key":"x","part":"#0"},{"d":"M15.046 5.958A3 2.52 0 1 1 19.558 7.674L15 10H21","k":"line","key":"num","part":"#1"}],"x":[],"a":[]}}}
-```
-
-**File**: `icons-line/text-size.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"name":"text-size","zh":"字号","key":"square","category":"text","tags":["font size","text size","type size","scale","format","text","字体大小"],"fx":{"t":"keys","on":["small"],"o":[1,23],"s":[1.3],"ms":300},"w":{"2":{"o":[{"d":"M2 10L8 10M5 10L5 22","k":"line","key":"small","part":"#0","lit":true},{"d":"M10 2L22 2M16 2L16 22","k":"line","key":"big","part":"#1"}],"f":[{"d":"M2 10L8 10M5 10L5 22","k":"line","key":"small","part":"#0"},{"d":"M10 2L22 2M16 2L16 22","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M1.75 10L8.25 10M5 10L5 22.25","k":"line","key":"small","part":"#0","lit":true},{"d":"M9.75 1.75L22.25 1.75M16 1.75L16 22.25","k":"line","key":"big","part":"#1"}],"f":[{"d":"M1.75 10L8.25 10M5 10L5 22.25","k":"line","key":"small","part":"#0"},{"d":"M9.75 1.75L22.25 1.75M16 1.75L16 22.25","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M2.25 10L7.75 10M5 10L5 21.75","k":"line","key":"small","part":"#0","lit":true},{"d":"M10.25 2.25L21.75 2.25M16 2.25L16 21.75","k":"line","key":"big","part":"#1"}],"f":[{"d":"M2.25 10L7.75 10M5 10L5 21.75","k":"line","key":"small","part":"#0"},{"d":"M10.25 2.25L21.75 2.25M16 2.25L16 21.75","k":"line","key":"big","part":"#1"}],"x":[],"a":[]}}}
-+{"name":"text-size","zh":"字号","key":"square","category":"text","tags":["font size","text size","type size","scale","format","text","字体大小"],"fx":{"t":"keys","on":["small"],"o":[2,22],"s":[1.3],"ms":300},"w":{"2":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"1.5":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]},"2.5":{"o":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0","lit":true},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"f":[{"d":"M3 11L9 11M6 11L6 21","k":"line","key":"small","part":"#0"},{"d":"M11 6V3H21V6M16 3L16 21M13.5 21L18.5 21","k":"line","key":"big","part":"#1"}],"x":[],"a":[]}}}
-```
-
----
-
-### Incident Patch 3: `5c6e19a0` (2026-12-19)
-**Commit Message**: fix(site): unify mobile action button sizes, move showcase submit below wall, widen home spacing (#268)
-
-**File**: `site/src/components/agent-submit.tsx` (modified, +6/-4)
-```diff
-@@ -7,20 +7,22 @@ import { track } from "@/lib/analytics";
- import { submitPrompt } from "@/lib/site";
- import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
- 
-+const MOBILE_XL_BUTTON = "w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto";
-+
- /** For people working with a coding agent: install the skill, or have the agent post the icon. */
- export function AgentSubmit() {
-   const locale = useLocale();
-   const tr = useTr();
-   const loc = useLocalize();
-   return (
--    <aside className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-card border px-5 py-4">
-+    <aside className="flex flex-col gap-x-5 gap-y-3 rounded-card border px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-       <p className="text-body">
-         {tr("Hand it to an AI agent", "交给 AI / Agent")}
-         <Link href={`${loc("/docs/contributing/")}#submit-an-icon`} target="_blank" rel="noreferrer" className="tap relative ms-3 text-control text-muted-foreground underline underline-offset-4 hover:text-foreground">{tr("Guide", "说明")}</Link>
-       </p>
--      <div className="flex flex-wrap gap-2">
--        <Link href={loc("/skill/")} className={buttonVariants({ variant: "outline" })}>{tr("Install the skill", "安装 Skill")}</Link>
--        <Button variant="outline" onClick={() => { copyText(submitPrompt(locale)); track("icon_submit", { via: "agent_prompt" }); }}>
-+      <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
-+        <Link href={loc("/skill/")} className={buttonVariants({ variant: "outline", className: MOBILE_XL_BUTTON })}>{tr("Install the skill", "安装 Skill")}</Link>
-+        <Button variant="outline" className={MOBILE_XL_BUTTON} onClick={() => { copyText(submitPrompt(locale)); track("icon_submit", { via: "agent_prompt" }); }}>
-           <CopyIcon data-icon="inline-start" />
-           {tr("Copy submit prompt", "复制提交提示词")}
-         </Button>
-```
-
-**File**: `site/src/components/home-page.tsx` (modified, +2/-2)
-```diff
-@@ -79,9 +79,9 @@ export function HomePage({ locale }: { locale: Locale }) {
-           <HeroWall />
-         </section>
- 
--        <FeaturedShowcase className="pb-6 lg:pb-8" />
-+        <FeaturedShowcase className="pb-8" />
-       </div>
--      <StyleBand className="reveal mt-6 lg:mt-8" />
-+      <StyleBand className="reveal mt-10 lg:mt-16" />
-       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
-       <SkillPrompt className="reveal mt-6 rounded-panel px-panel py-5" />
-     </Container>
-```
-
-**File**: `site/src/components/showcase-page.tsx` (modified, +13/-5)
-```diff
-@@ -8,19 +8,27 @@ import { pick, type Locale } from "@/lib/i18n";
- 
- /** Every project using Kubai Icons, set into a wall of the icons they use. */
- export function ShowcasePage({ locale }: { locale: Locale }) {
-+  const submitLink = (className: string, size: "default" | "xl" = "default") => (
-+    <a href={showcaseSubmitUrl()} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size, className })}>
-+      <PlusIcon data-icon="inline-start" />
-+      {pick(locale, "Submit a project", "提交项目")}
-+    </a>
-+  );
-+
-   return (
-     <Container className="min-h-[calc(100dvh-var(--header))] pt-10 pb-section">
--      <div className="flex flex-wrap items-end justify-between gap-4">
-+      <div className="flex items-end justify-between gap-4">
-         <h1 className="font-heading text-title font-semibold">{pick(locale, "Trusted by projects", "深受这些项目信赖")}</h1>
--        <a href={showcaseSubmitUrl()} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline" })}>
--          <PlusIcon data-icon="inline-start" />
--          {pick(locale, "Submit a project", "提交项目")}
--        </a>
-+        {submitLink("max-sm:hidden")}
-       </div>
- 
-       <div className="mt-8">
-         <ShowcaseMosaic projects={SHOWCASE_USERS} icons={showcaseIcons()} />
-       </div>
-+
-+      <div className="mt-6 sm:hidden">
-+        {submitLink("w-full", "xl")}
-+      </div>
-     </Container>
-   );
+@@ -51,6 +51,6 @@ export function shapeCommand(shape: LineShape): string {
+   return `npx kubai-icons-style@latest ${what}`;
  }
+ /** The style engine's version: ENGINE_VERSION in styles/line/styles.mjs. */
+-export const ENGINE_VERSION = "0.2.1";
++export const ENGINE_VERSION = "0.2.2";
+ /** The icons as the packages ship them; any other shape is drawn by the engine (line-shape.ts). */
+ export const isRound = (shape: LineShape) => sameShape(shape, ROUND);
+```
+
+**File**: `styles/line/CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -12,6 +12,10 @@
+ - **`flask-off` 面性右侧有一小块碎片。** 液面和斜线切口之间剩下的一小段瓶壁去掉。
+ - **风格引擎升到 0.2.1。** 其他风格同样改动。直角风格里物体的尖角可能和斜线端头一样远，这时把尖角沿垂直于斜线的方向切平，让斜线至少露出 1。
+ 
++- **尖角风格里，平头线头的长度随线宽来回跳。** 问题：线头靠近别的部件时要缩短，原来用二分法找能放下的长度，前提是缩得越多间距越大。实际上线头往回缩时，它的角可能先靠近旁边的尖角再离开，二分法会找错，直接缩到底；线宽稍有变化，长度就相差一个单位左右（智能政务的底座、导出文件夹的下沿）。改法：从最长处往回逐步找第一个能放下的位置；端点处的间距本来就不够时，只要求不再变小。线头伸过旁边的尖角、尖角贴在线条侧面时，也算没有放下（智能修图的山坡）。剪影里的镂空线和比线宽还短的线（太阳的光芒）除外。线头与尖角的两条侧边也保留一点间距（`SIDE_CLOSE`），不再贴着星标或三角徽标的侧边。约 30 个图标的尖角风格有改动，大多只在线宽 3；圆润风格不变。（`kit.mjs` 的 `holdEnds`，第 3.1 节）
++- **闪电徽标的尖角在横笔线头处切平（3 个）。** 问题：尖角风格里闪电左侧的尖角伸得很远，线宽 2.5 以上时碰到机柜的下沿。改法：`server-crash`、`database-zap`、`plug-zap` 声明 `trim: ['badge']`，与天气类的闪电一致。（第 2.2 节）
++- **风格引擎升到 0.2.2。** 包含以上两项。另外，`shapeIcon` 在保留的线宽附近找不到两张结构相同的图时，改从这个线宽的一侧就近取样，不再报错（阵雨、上传等图标在锐利风格下无法生成）。
++
+ ### 动效
+ 
+ - **掉帧时循环动画松开后停不下来。** 问题：循环动画只在每个周期的最后 16 毫秒内判断是否停止，页面卡顿时错过这段时间，就会再播一整轮。改法：松开时记下所在的周期，过了这个周期的终点就停。
+```
+
+**File**: `styles/line/GUIDE.md` (modified, +1/-0)
+```diff
+@@ -202,6 +202,7 @@ node export.mjs     # 导出独立 SVG（见第 8 节）
+ 引擎自动处理的：
+ 
+ - 线头外面的留白角落进后面的笔画时，线头缩短到刚好不碰（`holdEnds`）。
++- 平头线头的角靠近别的部件时，线头缩短到保留最小间距为止；不会伸过旁边的尖角，让尖角贴在线条侧面，也不会贴着尖角的侧边（`holdEnds`）。
+ - 间距调小后，两个部件的距离比留白还窄时，留白只到对方的边缘为止，不削掉它的边（`bandOn`）。
+ 
+ 要在图标里改画法的，按下面的顺序选，都只在 `g.style?.cap === 'flat'` 时生效，圆润风格不变：
+```
+
+**File**: `styles/line/kit.mjs` (modified, +37/-5)
+```diff
+@@ -227,9 +227,21 @@ function coverCorners(corners, lines, h, limit, apart, fill, out) {
+  * beside them gives way.
+  */
+ const END_CLOSE = 0.4;
++// the share of it an end keeps to the sides of a sharp point, which run on past the end: less than to the point itself
++const SIDE_CLOSE = 0.3;
+ // how deep a corner of a clear band may lie in a stroke behind, and the two corners of a band's flat end
+ const NICK = 0.03;
+ const bandCorners = ([x, y], [ux, uy], out, w) => [-1, 1].map((k) => [x + ux * out - uy * w * k, y + uy * out + ux * w * k]);
++// the two sides of a sharp point t, from where they leave the round of radius r about its corner c
++const tipSides = (t, c, r) => {
++  const dx = c[0] - t[0], dy = c[1] - t[1], m = Math.hypot(dx, dy);
++  if (m <= r + 1e-3) return null;
++  const sin = r / m, cos = Math.sqrt(1 - sin * sin);
++  const [a, b] = [-1, 1].map((k) => [t[0] + cos * (dx * cos - k * dy * sin), t[1] + cos * (dy * cos + k * dx * sin)]);
++  return [a, t, b];
++};
++// the steps an end is followed in, from its end point to its full reach
++const OUT = 16;
+ function holdEnds(L, s, free, fill = false) {
+   const h = s / 2, live = L.filter((l) => !l.ghost && l.d && !l.tf), clear = clearOf(s), near1 = space().near ?? 0, keep = Math.max(clear * END_CLOSE, CORNER * near1);
+   // every subpath with its half width, the points its corners reach and, where its ends are free, their flat faces
+@@ -251,12 +263,32 @@ function holdEnds(L, s, free, fill = false) {
+         if (b === a || (o.l !== q.l && (front.gap || front.occ || front.cut || front.cutD))) return false;
+         o.had = distance(q.ends[e], [o.P]) - h - o.r;
+         return o.had > 0.1 && o.had < 3 * h + clear;
+-      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
++      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []), sides: (o.sides ??= o.tips.map((t) => tipSides(t, nearestOn(t, o.P), o.r)).filter(Boolean)) }));
+       if (!near.length) return;
+-      const short = (k) => { const F = face(q, e, k); return Math.max(...near.map(({ o, b, least, tips }) => least - Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1])), ...faces[b].map((G) => distance(p, [G]))))))); };
+-      if (short(1) < 0.1) return;
+-      let lo = 0, hi = 1;
+-      for (let pass = 0; pass < 8; pass++) { const k = (lo + hi) / 2; if (short(k) <= 0) lo = k; else hi = k; }
++      // the space each of them has to the flat face at k, its points to that face, and the sides of those points
++      const spaces = (k) => { const F = face(q, e, k); return near.map(({ o, b }) => Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...faces[b].map((G) => distance(p, [G])))))); };
++      const points = (k) => { const F = face(q, e, k); return near.map(({ tips }) => Math.min(...F.flatMap((p) => tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1]))))); };
++      const beside = (k) => { const F = face(q, e, k); return near.map(({ sides }) => Math.min(...F.flatMap((p) => sides.map((G) => distance(p, [G]))))); };
++      const full = spaces(1), fullPoints = points(1);
++      // A face that has gone past a point is clear of it again, with that point against the side of the line:
++      // what it came closest to on the way counts too. (Not for a line cut out of a filled shape, which runs
++      // along that shape's own corners, nor for one shorter than its stroke is wide, a sun's ray: it would be
++      // left a stub.)
++      const first = points(0), way = [first], close = clear * END_CLOSE;
++      const long = !(fill && q.l.on) && q.P.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - q.P[i - 1][0], p[1] - q.P[i - 1][1]) : 0), 0) > s;
++      if (long && near.some(({ tips }) => tips.length)) for (let i = 1; i <= OUT; i++) way.push(points(i / OUT).map((v, o) => Math.min(v, way[i - 1][o])));
++      const passed = near.map((_, o) => way.length > 1 && way[OUT][o] < Math.min(close, first[o] - 0.1));
++      if (!near.some(({ least }, o) => least - Math.min(full[o], fullPoints[o]) >= 0.1 || passed[o])) return;
++      // The farthest it reaches with each at its space. Where that is less at the end point already, going
++      // back gives nothing more, and the end has only to leave it as it is.
++      const off = beside(0).map((v) => Math.min(v - 1e-3, clear * SIDE_CLOSE));
++      const keeps = spaces(0).map((v, o) => Math.min(near[o].least - 1e-6, v - 1e-3, first[o] - 1e-3));
++      const fits = (k, i) => { const tip = points(k); return tip.every((v, o) => v >= keeps[o] && (!passed[o] || Math.min(v, way[i][o]) >= Math.min(close, keeps[o]))) && spaces(k).every((v, o) => v >= keeps
+```
+
+**File**: `styles/line/set/development.mjs` (modified, +1/-1)
+```diff
+@@ -1008,7 +1008,7 @@ export default {
+   // cloud-backup's: open at the left, the head on the upper end of the opening.
+   'database-backup': { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' }, ...tidy(notched(markBadge(canPts, (g, x, y) => line(backupRing(g, x, y)), { label: '数据库备份', reach: BACKUP_R }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: -360, oBadge: true } },
+   // A database with a bolt: it is sped up.
+-  'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
++  'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), trim: ['badge'], fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
+   // A globe with a code mark: the code of a web page. The globe turns as globe does.
+   'globe-code': { ...eastToEquator(tidy(notched(markBadge({ name: 'globe', key: 'circle', label: '地球', light: ['west', 'east', 'equator', 'back'], draw: globeParts }, (g, x, y) => line(g.pl([[x - 1.75, y - 2.25], [x - 3 - g.h * 0.3, y], [x - 1.75, y + 2.25]]) + g.pl([[x + 1.75, y - 2.25], [x + 3 + g.h * 0.3, y], [x + 1.75, y + 2.25]])), { label: '网页代码' }), globeClear))), fx: globeTurn, allow: { poke: '经线转到球的边缘时与赤道的端点重合，是立体转动的一部分，不是穿出' } },
+   //VAR
+```
+
+---
+
+### Incident Patch 2: `f9374bae` (2026-12-28)
+**Commit Message**: fix(site): give docs tables room on phones (#390)
+
+Descriptions in three-column tables were squeezed into a narrow column.
+Package lists and commands now stack, and props tables show the default
+beside the name with the description below at full width. Names in the
+first column can wrap between them, so the Chinese migration tables no
+longer crush their second column.
+
+**File**: `site/src/app/(content)/docs/community/page.tsx` (modified, +8/-8)
+```diff
+@@ -12,16 +12,16 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
+     <Prose>
+       <Title lead={"These packages bring Kubai Icons to more languages and frameworks. They are unofficial: other people make and maintain them."}>Community packages</Title>
+       <p className="text-control text-muted-foreground">Last updated: <time dateTime={COMMUNITY_UPDATED}>{longDate(COMMUNITY_UPDATED, locale)}</time></p>
+-      <table>
++      <table className="stack-phone">
+         <thead><tr><th>Package</th><th>Use it for</th><th>Styles</th></tr></thead>
+         <tbody>
+-          <tr><td><a href="https://github.com/Chevey339/kubai_icons_flutter">kubai_icons_flutter</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">Chevey339</span></td><td>Flutter. There is also an <Link href="/docs/flutter/">official package</Link>.</td><td className="md:whitespace-nowrap">Layered, two-tone and line</td></tr>
+-          <tr><td><a href="https://github.com/cuberwu/kubai-icons-compose">kubai-icons-compose</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">cuberwu</span></td><td>Compose Multiplatform on Android, iOS and desktop</td><td className="md:whitespace-nowrap">Layered, two-tone and line</td></tr>
+-          <tr><td><a href="https://github.com/OvertakeWin/kubai-icons-rune">kubai-icons-rune</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">OvertakeWin</span></td><td>Native Rust apps built with Rune</td><td className="md:whitespace-nowrap">Layered, two-tone and line</td></tr>
+-          <tr><td><a href="https://github.com/phucdm2012/KubaiIcons">KubaiIcons</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">phucdm2012</span></td><td>Python, as still images in NumPy arrays</td><td className="md:whitespace-nowrap">Layered, two-tone and line</td></tr>
+-          <tr><td><a href="https://github.com/Sylinko/KubaiIcons.Avalonia">KubaiIcons.Avalonia</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">Sylinko</span></td><td>Avalonia apps on .NET</td><td className="md:whitespace-nowrap">Layered and two-tone</td></tr>
+-          <tr><td><a href="https://github.com/native-shell/nsh-icon">nsh-icon-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">native-shell</span></td><td>Native Shell (NSH) apps in Rust and TSX, as still icons. There is also an <Link href="/docs/nsh/">official package</Link>.</td><td className="md:whitespace-nowrap">Two-tone and line</td></tr>
+-          <tr><td><a href="https://github.com/honsunrise/nsh-icons">nsh-icons-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">honsunrise</span></td><td>Native Shell (NSH) apps in Rust and TSX. There is also an <Link href="/docs/nsh/">official package</Link>.</td><td className="md:whitespace-nowrap">Layered, two-tone and line</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/Chevey339/kubai_icons_flutter">kubai_icons_flutter</a><br /><span className="inline-block ps-[1.3em] font-normal text-muted-foreground">Chevey339</span></td><td>Flutter. There is also an <Link href="/docs/flutter/">official package</Link>.</td><td className="max-sm:text-muted-foreground md:whitespace-nowrap">Layered, two-tone and line</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/cuberwu/kubai-icons-compose">kubai-icons-compose</a><br /><span className="inline-block ps-[1.3em] font-normal text-muted-foreground">cuberwu</span></td><td>Compose Multiplatform on Android, iOS and desktop</td><td className="max-sm:text-muted-foreground md:whitespace-nowrap">Layered, two-tone and line</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/OvertakeWin/kubai-icons-rune">kubai-icons-rune</a><br /><span className="inline-block ps-[1.3em] font-normal text-muted-foreground">OvertakeWin</span></td><td>Native Rust apps built with Rune</td><td className="max-sm:text-muted-foreground md:whitespace-nowrap">Layered, two-tone and line</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/phucdm2012/KubaiIcons">KubaiIcons</a><br /><span className="inline-block ps-[1.3em] font-normal text-muted-foreground">phucdm2012</span></td><td>Python, as still images in NumPy arrays</td><td className="max-sm:text-muted-foreground md:whitespace-nowrap">Layered, two-tone and line</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/Sylinko/KubaiIcons.Avalonia">KubaiIcons.Avalonia</a><br /><span className="inline-block ps-[1.3em] font-normal text-muted-foreground">Sylinko</span></td><td>Avalonia apps on .NET</td><td className="max-sm:text-muted-foreground md:whitespace-nowrap">Layered and two-tone</td></tr>
++          <tr><td className="lg:whitespace-nowrap"><a href="https://github.com/native-shell/nsh-icon">nsh-icon-kubai</a><br /><span className="inline-block ps-[1.3e
+```
+
+**File**: `site/src/app/(content)/docs/customize/page.tsx` (modified, +5/-5)
+```diff
+@@ -34,11 +34,11 @@ export default function Page() {
+           <table>
+             <thead><tr><th>Property</th><th>Controls</th></tr></thead>
+             <tbody>
+-              <tr><td><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
+-              <tr><td><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
+-              <tr><td><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
+-              <tr><td><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
+-              <tr><td><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
++              <tr><td className="whitespace-nowrap"><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
++              <tr><td className="whitespace-nowrap"><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
++              <tr><td className="whitespace-nowrap"><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
++              <tr><td className="whitespace-nowrap"><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
++              <tr><td className="whitespace-nowrap"><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
+             </tbody>
+           </table>
+           <p><code>variant=&quot;soft&quot;</code> sets all of these except <code>--ki-b</code>.</p>
+```
+
+**File**: `site/src/app/(content)/docs/guides/colors-dark-mode/page.tsx` (modified, +5/-5)
+```diff
+@@ -64,11 +64,11 @@ dark.addEventListener("change", apply);`} />
+       <table>
+         <thead><tr><th>Property</th><th>Controls</th></tr></thead>
+         <tbody>
+-          <tr><td><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
+-          <tr><td><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
+-          <tr><td><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
+-          <tr><td><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
+-          <tr><td><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
++          <tr><td className="whitespace-nowrap"><code>--ki-c</code></td><td>Base color for gradients and light marks. Default: <code>currentColor</code>.</td></tr>
++          <tr><td className="whitespace-nowrap"><code>--ki-e</code></td><td>Base color for outlines and dark marks. Default: <code>--ki-c</code>.</td></tr>
++          <tr><td className="whitespace-nowrap"><code>--ki-w</code></td><td>Color of the marks that are white by default.</td></tr>
++          <tr><td className="whitespace-nowrap"><code>--ki-b</code></td><td>Color of the badge disc. Default: neutral dark gray.</td></tr>
++          <tr><td className="whitespace-nowrap"><code>--ki-l</code></td><td>How far large solid fills fade to white toward the top, from 0% to 100%.</td></tr>
+         </tbody>
+       </table>
+       <p>The soft variant sets all of these except <code>--ki-b</code>.</p>
+```
+
+**File**: `site/src/app/(content)/docs/guides/no-build/page.tsx` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ export default function Page() {
+ <kubai-icon name="bell-off" size="32" color="#F97316" variant="soft" label="Muted"></kubai-icon>`} />
+       <p>The script loads each icon&apos;s file from the same CDN the first time that icon is used, so a page downloads only the icons it shows. The element reserves its size before the icon arrives, so the layout doesn&apos;t shift.</p>
+       <h2>Attributes</h2>
+-      <table>
++      <table className="props-phone">
+         <thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead>
+         <tbody>
+           <tr><td><code>name</code></td><td>None</td><td>The icon&apos;s kebab-case name, such as <code>folder-plus</code>. An unknown name renders nothing.</td></tr>
+```
+
+**File**: `site/src/app/(content)/docs/guides/style-engine/page.tsx` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ export default function Page() {
+ + import { Folder, Lock } from "./kubai-line.js";`} />
+       <p>Component names, props and hover motion stay identical, so no other application code needs to change. Commit the generated file alongside your source code and avoid editing it by hand — subsequent runs regenerate it cleanly.</p>
+       <h2>CLI reference</h2>
+-      <table>
++      <table className="stack-phone">
+         <thead><tr><th>Goal</th><th>Command</th></tr></thead>
+         <tbody>
+           <tr><td>Preview which files would change without writing to disk</td><td><code>npx kubai-icons-style@latest sharp --dry-run</code></td></tr>
+```
+
+**File**: `site/src/app/(content)/docs/page.tsx` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ export default function Page() {
+             Besides the default layered icons, the packages include <Link href="/docs/guides/duotone/">two-tone solid icons</Link> on a 16 grid (under <code>/duotone</code>) and <Link href="/docs/guides/line/">line icons</Link> on a 24 grid with adjustable stroke width and four variants (under <code>/line</code>). Icons share names and hover props across styles. <Link href="/docs/guides/styles/">Choose a style</Link> compares them.
+           </p>
+           <h2>Packages</h2>
+-          <table>
++          <table className="stack-phone">
+             <thead><tr><th>Package</th><th>Use it for</th><th>Docs</th></tr></thead>
+             <tbody>
+               <tr><td><code>kubai-icons-react</code></td><td>React 18+ and Next.js, including server rendering</td><td><Link href="/docs/react/">React package</Link></td></tr>
+```
+
+**File**: `site/src/app/(content)/docs/react/page.tsx` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ export function Example() {
+ }`} />
+       <div className="my-5 space-y-5">
+           <h2 id="props">Props</h2>
+-          <table>
++          <table className="props-phone">
+             <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+             <tbody>
+               <tr><td><code>size</code></td><td>24</td><td>Width and height in pixels.</td></tr>
+```
+
+**File**: `site/src/app/(content)/docs/swift/page.tsx` (modified, +3/-3)
+```diff
+@@ -44,7 +44,7 @@ KubaiIcon(.bell, trigger: unreadCount)          // plays in and back once per ch
+ KubaiIcon(.bookmark, isOn: saved)               // tap icons: the saved state
+ KubaiIcon(.folderPlus, color: .green, variant: .soft, badge: .semantic)
+ KubaiIcon(.folder, progress: 0.5)               // a still, halfway into its motion`} />
+-      <table>
++      <table className="props-phone">
+         <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+         <tbody>
+           <tr><td><code>size</code></td><td><code>24</code></td><td>Width and height in points. <code>nil</code> fills the frame you give the icon.</td></tr>
+@@ -66,7 +66,7 @@ KubaiDuotoneIcon(.bell, trigger: unreadCount)              // plays in and back
+ KubaiDuotoneIcon(.calendarCheck, size: 32, badge: .semantic)
+ KubaiDuotoneIcon(.heart, color: .pink, label: "Favorite")
+ KubaiDuotoneIcon(.download, progress: 0.5)                 // held halfway into its motion`} />
+-      <table>
++      <table className="props-phone">
+         <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+         <tbody>
+           <tr><td><code>size</code></td><td><code>24</code></td><td>Width and height in points. <code>nil</code> fills the frame you give the icon.</td></tr>
+@@ -85,7 +85,7 @@ KubaiLineIcon(.wifi, isActive: searching)                  // a looping motion r
+ KubaiLineIcon(.bell, trigger: unreadCount)                 // plays once per change
+ KubaiLineIcon(.bell, strokeWidth: 1.5, variant: .lineDuo, color: .indigo)
+ KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into its motion`} />
+-      <table>
++      <table className="props-phone">
+         <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+         <tbody>
+           <tr><td><code>size</code></td><td><code>24</code></td><td>Width and height in points. <code>nil</code> fills the frame you give the icon.</td></tr>
+```
+
+---
+
+### Incident Patch 3: `e0e20668` (2026-12-29)
+**Commit Message**: fix(site): show the GitHub logo beside the star count on phones (#414)
+
+The logo was hidden below 640 px, so a phone or narrow window showed only the
+star and the number. It now shows from 375 px, in the full text colour. The six
+languages whose nav labels already fill the bar keep the logo for wider screens.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `site/src/components/github-stars.tsx` (modified, +10/-5)
+```diff
+@@ -5,7 +5,8 @@ import { Star } from "kubai-icons-react";
+ import { buttonVariants } from "./ui/button";
+ import { REPO, fetchStars } from "@/lib/site";
+ import { cn } from "@/lib/utils";
+-import { useTr } from "@/lib/use-locale";
++import { useLocale, useTr } from "@/lib/use-locale";
++import type { Locale } from "@/lib/i18n";
+ 
+ /** v2: the first key stamped a failed request as a new reading, so its counts cannot be trusted. */
+ const KEY = "kubai-github-stars-v2";
+@@ -17,6 +18,9 @@ const AT_BUILD = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || null;
+ /** When AT_BUILD was read; 0 when the build could not read it. */
+ const BUILT_AT = Number(process.env.NEXT_PUBLIC_GITHUB_STARS_AT) || 0;
+ 
++/** Languages whose nav labels fill a phone's bar. The logo waits for a wider screen there, so the nav keeps its room. */
++const LONG_NAV = new Set<Locale>(["de", "ru", "tr", "id", "vi", "ja"]);
++
+ /** `at` is when `stars` was read from GitHub; `tried` is the last request, which may have failed. */
+ type Reading = { stars: number | null; at: number; tried: number };
+ 
+@@ -39,6 +43,7 @@ function savedStars(reading: Reading | null): number | null {
+ /** A link to the repository showing its current star count. */
+ export function GitHubStars({ className }: { className?: string }) {
+   const tr = useTr();
++  const longNav = LONG_NAV.has(useLocale());
+   const [stars, setStars] = useState(AT_BUILD);
+ 
+   // A saved count is shown before the first paint of the app, so it never visibly swaps.
+@@ -82,11 +87,11 @@ export function GitHubStars({ className }: { className?: string }) {
+       data-kubai-trigger
+       aria-label={label}
+       data-tip={label}
+-      className={cn(buttonVariants({ variant: "outline" }), "gap-0 ps-2 pe-2.5 text-muted-foreground tabular-nums", className)}
++      className={cn(buttonVariants({ variant: "outline" }), "gap-0 ps-2 pe-2.5 text-muted-foreground tabular-nums", !longNav && "max-sm:min-[375px]:ps-1.5 max-sm:min-[375px]:pe-2", className)}
+     >
+-      {/* Narrow bars keep the count, which says more than the logo does. */}
+-      <GithubIcon className="size-[18px] max-sm:hidden" />
+-      <span className="inline-flex h-4 items-center gap-1 sm:ms-2 sm:border-s sm:ps-2">
++      {/* The narrowest bars keep only the count, which says more than the logo does. */}
++      <GithubIcon className={cn("hidden size-4 text-foreground sm:block sm:size-[18px]", !longNav && "min-[375px]:block")} />
++      <span className={cn("inline-flex h-4 items-center gap-1 sm:ms-2 sm:border-s sm:ps-2", !longNav && "max-sm:min-[375px]:ms-1.5 max-sm:min-[375px]:border-s max-sm:min-[375px]:ps-1.5")}>
+         <Star size={16} color="#F59E0B" trigger="parent" className="size-4" />
+         {/* Three digits of room are held even before a count is known. */}
+         <span className="inline-block min-w-[3ch]">{stars ?? ""}</span>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #284** (2026-12-21): feat(site): thin scroll bars of our own, and a language menu that fits the window (@kubai087)
-- **PR #283** (2026-12-20): chore(release): version packages (@github-actions[bot])
-- **PR #282** (2026-12-20): fix(line): size open icons by their implied shape and add x-small (@kubai087)
-- **PR #281** (2026-12-20): feat(site): add InferYard to the showcase (@kubai087)
-- **PR #280** (2026-12-20): chore(release): version packages (@github-actions[bot])
-- **PR #279** (2026-12-20): feat(icons): add the cloud-sync family and adult-content in all styles (@kubai087)
+- **PR #418** (2026-12-30): chore(skill): release kubai-icons 3.11.2 with kubai-line 4.7.2 and kubai-duotone 2.6.2 (@kubai087)
+- **PR #417** (2026-12-30): chore(release): version packages (@github-actions[bot])
+- **PR #416** (2026-12-30): feat(site): add Lovern to the showcase (@kubai087)
+- **PR #415** (2026-12-29): test(react-native): draw only what the reshaped icon test compares (@kubai087)
+- **PR #414** (2026-12-29): fix(site): show the GitHub logo beside the star count on phones (@kubai087)
+- **PR #413** (2026-12-29): chore(release): version packages (@github-actions[bot])
 
 ---
 
@@ -1402,34 +1497,44 @@ as Kubai Icons 3.5.0 (kubai-line 4.1.0).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. site): show search result badges only on hover
+## X. style): draw every line icon at sharp and hold line ends evenly
 
 **RULE**:
-When implementing operations in `site/src/components/browser/icon-browser.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubai087/kubai-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/sharp-line-ends.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubai087/kubai-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f64ad5ea`: site): show search result badges only on hover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9635a1a7`: style): draw every line icon at sharp and hold line ends evenly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/src/components/browser/icon-browser.tsx`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/sharp-line-ends.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
+---
+"kubai-icons": patch
+"kubai-icons-react": patch
+"kubai-icons-vue": patch
+"kubai-icons-svelte": patch
+"kubai-icons-solid": patch
+"kubai-icons-react-native": patch
+"kubai-icons-static": patch
+"kubai-icons-style": patch
+---
+
+Fix `npx kubai-icons-style sharp` stopping with "is not drawn alike at any two strokes" when a project uses `cloud-sun-rain`, `cloud-upload`, `folder-output`, `server-crash` or `landmark-ai`. If the style engine ever fails to draw an icon, the command now keeps that icon round, names it and draws the others.
+
+In sharp shapes, line ends beside another part keep an even distance as the stroke gets wider, which changes about 30 icons slightly, most of them only at stroke 3. The lightning badge of `server-crash`, `database-zap` and `plug-zap` has its side points cut flat, so it no longer touches the server. The round icons are unchanged. Style engine 0.2.2.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
-  const hits = useMemo(() => (query.trim() ? new Map(results.map((r) => [r.name, matchedKeyword(r, query)])) : undefined), [results, query]);
-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f64ad5ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9635a1a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

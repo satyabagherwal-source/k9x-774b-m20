@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-GZ93",
-    "timestamp": "2026-12-27T23:32:32.247Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-H29L",
-    "timestamp": "2026-12-27T23:32:36.153Z",
-    "repository": "microsoft/react-native-windows",
-    "learningId": "learn-github-microsoft-react-native-windows",
-    "contentHash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-5UZO",
-    "timestamp": "2026-12-27T23:51:53.124Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "203e7839cd3f90841f539a93d74ae2fe5f32d2ea49f6b11752675a5a08f1fd84",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-5X9H",
-    "timestamp": "2026-12-27T23:51:56.069Z",
-    "repository": "pamburus/hl",
-    "learningId": "learn-github-pamburus-hl",
-    "contentHash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-61NR",
     "timestamp": "2026-12-27T23:52:01.767Z",
     "repository": "CrossPaste/crosspaste-desktop",
@@ -7490,6 +7430,66 @@
     "repository": "apache/shardingsphere",
     "learningId": "learn-github-apache-shardingsphere",
     "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LT7Z",
+    "timestamp": "2026-12-30T11:19:28.559Z",
+    "repository": "WuKongIM/WuKongIM",
+    "learningId": "learn-github-wukongim-wukongim",
+    "contentHash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-LVNG",
+    "timestamp": "2026-12-30T11:19:31.708Z",
+    "repository": "ornith-ai/Ornith-1.5-122B",
+    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+    "contentHash": "9dbb15c78e5bca4f8fd61f8b9be6b99aa015cc2962ff4a67d6495156c2d299f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-M1QU",
+    "timestamp": "2026-12-30T11:19:39.606Z",
+    "repository": "kubai087/kubai-icons",
+    "learningId": "learn-github-kubai087-kubai-icons",
+    "contentHash": "b2a8519ea6dc59eac7bbc35bd7a4559e65e0f0bdc9d5b326d52d02408b6081b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-M7R9",
+    "timestamp": "2026-12-30T11:19:47.397Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

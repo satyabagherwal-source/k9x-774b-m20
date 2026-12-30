@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "a502f930",
+    "sourceVersion": "e0133238",
     "license": "MIT",
-    "contentHash": "38e34dbfce827e96b2bec876ed2b7e5822785f64b36a1dd361c122ff846bfcc9",
-    "lastHarvestedAt": "2026-12-29T00:21:17.930Z",
+    "contentHash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
+    "lastHarvestedAt": "2026-12-30T11:19:47.401Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -10625,8 +10625,8 @@
     "sourceUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceVersion": "hf-ornith-ai-ornith-1.5-122b",
     "license": "Open-Source",
-    "contentHash": "5d90eed87ef0f433c92b7dfc325f6f3d9d9fb8bf72f350cc628e167cb5552f8e",
-    "lastHarvestedAt": "2026-12-22T07:06:19.343Z",
+    "contentHash": "9dbb15c78e5bca4f8fd61f8b9be6b99aa015cc2962ff4a67d6495156c2d299f2",
+    "lastHarvestedAt": "2026-12-30T11:19:31.713Z",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b"
   },
   "lokoe-mehdi-scouter": {
@@ -15023,10 +15023,10 @@
     "repository": "kubai087/kubai-icons",
     "platform": "github",
     "sourceUrl": "https://github.com/kubai087/kubai-icons",
-    "sourceVersion": "abbadf7b",
+    "sourceVersion": "4d7b1ac6",
     "license": "NOASSERTION",
-    "contentHash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
-    "lastHarvestedAt": "2026-12-21T05:54:37.122Z",
+    "contentHash": "b2a8519ea6dc59eac7bbc35bd7a4559e65e0f0bdc9d5b326d52d02408b6081b5",
+    "lastHarvestedAt": "2026-12-30T11:19:39.613Z",
     "learningId": "learn-github-kubai087-kubai-icons"
   },
   "hf-mistralai-nemochonk-flash-422b-a24b-preview": {
@@ -15778,5 +15778,15 @@
     "contentHash": "b0dee12d10434e08676a8a0aa54666f49d88194cb987ce9beaa2f7ef28cbf603",
     "lastHarvestedAt": "2026-12-29T23:05:47.838Z",
     "learningId": "learn-github-openbot-hub-openbot"
+  },
+  "wukongim-wukongim": {
+    "repository": "WuKongIM/WuKongIM",
+    "platform": "github",
+    "sourceUrl": "https://github.com/WuKongIM/WuKongIM",
+    "sourceVersion": "6647d0de",
+    "license": "Apache-2.0",
+    "contentHash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
+    "lastHarvestedAt": "2026-12-30T11:19:28.564Z",
+    "learningId": "learn-github-wukongim-wukongim"
   }
 }

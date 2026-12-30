@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T10:48:26.086Z",
-  "total_cycles_completed": 21392,
-  "total_learnings_persisted": 21392,
-  "total_rules_promoted": 17960,
+  "last_updated": "2026-12-30T11:19:47.408Z",
+  "total_cycles_completed": 21396,
+  "total_learnings_persisted": 21396,
+  "total_rules_promoted": 17963,
   "history": [
-    {
-      "timestamp": "2026-12-29T16:48:48.721Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T16:48:49.990Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:01:00.314Z",
-      "repository": "sozercan/kaset",
-      "learningId": "learn-github-sozercan-kaset",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T17:01:10.180Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T17:17:20.283Z",
       "repository": "ynqa/jnv",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T10:48:26.086Z",
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:19:28.570Z",
+      "repository": "WuKongIM/WuKongIM",
+      "learningId": "learn-github-wukongim-wukongim",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:19:31.719Z",
+      "repository": "ornith-ai/Ornith-1.5-122B",
+      "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:19:39.626Z",
+      "repository": "kubai087/kubai-icons",
+      "learningId": "learn-github-kubai087-kubai-icons",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T11:19:47.408Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

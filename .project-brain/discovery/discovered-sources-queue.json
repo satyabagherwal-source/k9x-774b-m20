@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T10:48:34.564Z",
+  "updated_at": "2026-12-30T11:20:28.882Z",
   "stats": {
-    "total_discovered": 24581,
-    "approved_pending_harvest": 23388,
+    "total_discovered": 24596,
+    "approved_pending_harvest": 23402,
     "harvested_count": 0,
-    "rejected_count": 1193,
+    "rejected_count": 1194,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23350,
-      "OFFICIAL_DOCUMENTATION": 709,
+      "COMMUNITY_AND_EXPERT": 23363,
+      "OFFICIAL_DOCUMENTATION": 711,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 202,
@@ -532466,6 +532466,329 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
         "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-524D4B8D6D73": {
+      "id": "SRC-524D4B8D6D73",
+      "url": "https://github.com/WuKongIM/WuKongIM",
+      "title": "https://github.com/WuKongIM/WuKongIM",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:19.792Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+        "fileName": "wukongim-wukongim-learnings.md"
+      }
+    },
+    "SRC-55C4B0D0E1AE": {
+      "id": "SRC-55C4B0D0E1AE",
+      "url": "https://goproxy.cn,direct/",
+      "title": "https://goproxy.cn,direct/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:20.052Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+        "fileName": "wukongim-wukongim-learnings.md"
+      }
+    },
+    "SRC-1B602C464F58": {
+      "id": "SRC-1B602C464F58",
+      "url": "https://docs.githubim.com/en/server/configuration",
+      "title": "https://docs.githubim.com/en/server/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:20.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+        "fileName": "wukongim-wukongim-learnings.md"
+      }
+    },
+    "SRC-1E68315E482A": {
+      "id": "SRC-1E68315E482A",
+      "url": "http://127.0.0.1:5001/message/send",
+      "title": "http://127.0.0.1:5001/message/send",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T11:20:20.545Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+        "fileName": "wukongim-wukongim-learnings.md"
+      }
+    },
+    "SRC-59B440B7EEB0": {
+      "id": "SRC-59B440B7EEB0",
+      "url": "https://docs.githubim.com/zh/server/configuration",
+      "title": "https://docs.githubim.com/zh/server/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:20.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wukongim-wukongim-learnings.md",
+        "fileName": "wukongim-wukongim-learnings.md"
+      }
+    },
+    "SRC-52DF84B48AF3": {
+      "id": "SRC-52DF84B48AF3",
+      "url": "https://github.com/user-attachments/assets/9d03c927-b667-464b-bc00-16e7424f3e92",
+      "title": "https://github.com/user-attachments/assets/9d03c927-b667-464b-bc00-16e7424f3e92",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:26.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-7AFF8F4BA3F7": {
+      "id": "SRC-7AFF8F4BA3F7",
+      "url": "https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE",
+      "title": "https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:27.134Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-48B029AA6A64": {
+      "id": "SRC-48B029AA6A64",
+      "url": "https://github.com/kubai087/kubai-icons/issues%60",
+      "title": "https://github.com/kubai087/kubai-icons/issues%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:27.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-EBAC2B67C0E5": {
+      "id": "SRC-EBAC2B67C0E5",
+      "url": "https://github.com/Chevey339/kubai_icons_flutter",
+      "title": "https://github.com/Chevey339/kubai_icons_flutter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:27.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-717ECFB90E88": {
+      "id": "SRC-717ECFB90E88",
+      "url": "https://github.com/cuberwu/kubai-icons-compose",
+      "title": "https://github.com/cuberwu/kubai-icons-compose",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:27.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-8B18BF0CDAE3": {
+      "id": "SRC-8B18BF0CDAE3",
+      "url": "https://github.com/OvertakeWin/kubai-icons-rune",
+      "title": "https://github.com/OvertakeWin/kubai-icons-rune",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:28.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-80FB689987B3": {
+      "id": "SRC-80FB689987B3",
+      "url": "https://github.com/phucdm2012/KubaiIcons",
+      "title": "https://github.com/phucdm2012/KubaiIcons",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:28.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-6194A8A93E8D": {
+      "id": "SRC-6194A8A93E8D",
+      "url": "https://github.com/Sylinko/KubaiIcons.Avalonia",
+      "title": "https://github.com/Sylinko/KubaiIcons.Avalonia",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:28.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-FDE769DF0E3F": {
+      "id": "SRC-FDE769DF0E3F",
+      "url": "https://github.com/native-shell/nsh-icon",
+      "title": "https://github.com/native-shell/nsh-icon",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:28.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
+      }
+    },
+    "SRC-19C51EF54A8F": {
+      "id": "SRC-19C51EF54A8F",
+      "url": "https://github.com/honsunrise/nsh-icons",
+      "title": "https://github.com/honsunrise/nsh-icons",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T11:20:28.882Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+        "fileName": "kubai087-kubai-icons-learnings.md"
       }
     }
   }

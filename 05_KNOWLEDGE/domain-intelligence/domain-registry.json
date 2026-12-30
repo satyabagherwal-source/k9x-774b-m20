@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T10:48:38.279Z",
-  "total_records": 5041,
+  "last_updated": "2026-12-30T11:20:29.875Z",
+  "total_records": 5044,
   "domains": {
     "A": {
       "total": 64,
@@ -4576,7 +4576,7 @@
       ]
     },
     "K": {
-      "total": 428,
+      "total": 431,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5005,7 +5005,10 @@
         "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants",
         "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants",
-        "DOM-K-C1ACE1B4"
+        "DOM-K-C1ACE1B4",
+        "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants",
+        "DOM-K-5C002975",
+        "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants"
       ]
     },
     "L": {
@@ -18918,8 +18921,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "6b9cd82b4697856606af6d5692df42f8a0e68481fd9dd28e6d81a4f1a499424e",
-      "created_at": "2026-12-29T00:21:18.889Z"
+      "content_hash": "6764f51b60d36e88b0c992c64247e1bedb8f037f91cbf341c8c2530bb6b2133c",
+      "created_at": "2026-12-30T11:19:48.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -31333,8 +31336,8 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-research-knowledge-intelligence-ornith-ai-ornith-1-.md",
       "repository": "ornith-ai/Ornith-1.5-122B",
-      "content_hash": "98921ee3592b140ef4a09a9653b651284362dc8cc764eac33eb891945fb87a3e",
-      "created_at": "2026-12-22T07:06:19.815Z"
+      "content_hash": "a643b9cfb3a5e4848ff5a4d96d38fceb2a93b0b894eaada9ed3180d293a1b6f1",
+      "created_at": "2026-12-30T11:19:32.124Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva",
@@ -31342,8 +31345,8 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-learnings-research-knowledge-intelligence-hf-ornith.md",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
-      "content_hash": "63dbb00ce816bbf799e2ea052125dfba12e150eacaffe47b8157e7647e750557",
-      "created_at": "2026-12-22T07:06:31.022Z"
+      "content_hash": "b2da1265829c752a8bb0dec4a665c2b7a07b7062a225171c9a115926240817f6",
+      "created_at": "2026-12-30T11:20:24.601Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-",
@@ -77947,8 +77950,8 @@
       "title": "Technical Construction Intelligence: kubai087/kubai-icons Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-technical-construction-intelligence-kubai087-kubai-icons-co.md",
       "repository": "kubai087/kubai-icons",
-      "content_hash": "bc746a79d43aeff4493ad0c3f4357c2ef8ef8b94c996bec75cb6bc95ca2d71eb",
-      "created_at": "2026-12-17T19:58:18.515Z"
+      "content_hash": "1ef3710e2f03fd099ddce7f303f08c12a8defe899c509e068f2b69a3159e40a5",
+      "created_at": "2026-12-30T11:19:40.467Z"
     },
     "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
@@ -77965,8 +77968,8 @@
       "title": "Technical Construction Intelligence: kubai087-kubai-icons-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-learnings-technical-construction-intelligence-kubai087-kuba.md",
       "repository": "kubai087-kubai-icons-learnings",
-      "content_hash": "ad3d39417a187f2af0928d9edebb990ffd83e3df9ae7976cf760d8eed1a2b885",
-      "created_at": "2026-12-17T19:58:37.862Z"
+      "content_hash": "6894e2727fcc74b12275311328c78e4179d81bd71c56b7cb13aed9949582b8cd",
+      "created_at": "2026-12-30T11:20:29.875Z"
     },
     "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -92007,6 +92010,66 @@
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "content_hash": "7a0b677e38ff1e597397f063863ffb0e92f899e1edf01eeb94c387a769d6d724",
       "created_at": "2026-12-30T10:27:28.406Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: WuKongIM/WuKongIM Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wukongim-wukongim-quality-verification-intelligence-wukongim-wukongim-core-invar.md",
+      "repository": "WuKongIM/WuKongIM",
+      "content_hash": "e290ddf5b2317c2618984138a318543457006940f488ed1798a362d97cb19a6d",
+      "created_at": "2026-12-30T11:19:29.359Z"
+    },
+    "DOM-K-5C002975": {
+      "record_id": "DOM-K-5C002975",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "C",
+          "id": "market_business",
+          "name": "Market & Business Intelligence"
+        }
+      ],
+      "title": "Prove authenticated bidirectional delivery across public UID Slot authority transfer with the receiver Session retained, joined receiver-owner and whole-cluster restarts, first business CONNECT and complete acknowledged history in a 256-Hash-Slot/12-Slot/three-replica cluster; emit bounded post-cleanup JSON.: WK_E2E_PRESENCE_GENERATION_REPORTabsolutepresence-generationjson GOWORKoff",
+      "content": "`WK_E2E_PRESENCE_GENERATION_REPORT=/absolute/presence-generation.json GOWORK=off go test -tags=e2e ./test/e2e/message/presence_generation -count=1 -timeout=4m -p=1 -v`",
+      "content_hash": "c2848fa35623dbd860a891b18159d89576973a2dc222c05e15a8f6d0738d3c79",
+      "summary": "`WK_E2E_PRESENCE_GENERATION_REPORT=/absolute/presence-generation.json GOWORK=off go test -tags=e2e ./test/e2e/message/presence_generation -c -> `WK_E2E_PRESENCE_GENERATION_REPORT=/absolute/presence-generation.json GOWORK=off go test -tags=e2e ./test/e2e/message/presence_generation -c",
+      "provenance": {
+        "source_uri": "project://wukongim-wukongim/wukongim-wukongim-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`message`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (wukongim-wukongim)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of wukongim-wukongim"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "C"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T11:20:19.583Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: wukongim-wukongim-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wukongim-wukongim-learnings-quality-verification-intelligence-wukongim-wukongim-.md",
+      "repository": "wukongim-wukongim-learnings",
+      "content_hash": "e0c02a2cd87dd2782b7a3d21b25c5b24b381924c9b942baa4a0bd7c04736c6fa",
+      "created_at": "2026-12-30T11:20:22.394Z"
     }
   }
 }
