@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T13:08:09.904Z",
+  "last_updated": "2026-12-30T13:56:24.385Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "2dbea68da994c6ad9e2601b3ad07c43847a8d512409975076e13a5d23ba120af",
-      "verified_at": "2026-12-24T15:00:18.965Z",
+      "content_hash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
+      "verified_at": "2026-12-30T13:56:24.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:00:18.965Z"
+      "last_updated": "2026-12-30T13:56:24.385Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
-      "verified_at": "2026-12-26T07:20:27.783Z",
+      "content_hash": "7024c3d54135713efcedb821338c675778b27f259dd824912142c590362efc53",
+      "verified_at": "2026-12-30T13:56:17.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T07:20:27.783Z"
+      "last_updated": "2026-12-30T13:56:17.935Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -16251,14 +16251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "content_hash": "c4b004331ea93f71dbf649664d730d02ee271941f23915d7e6d90ad3ada23635",
-      "verified_at": "2026-12-22T08:22:03.863Z",
+      "content_hash": "d52c68fb8a303325a2763e88cb6bb0f7223d9bd99ef2c134274848627f09c2ba",
+      "verified_at": "2026-12-30T13:56:09.281Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:22:03.863Z"
+      "last_updated": "2026-12-30T13:56:09.281Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -23894,6 +23894,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-30T11:19:28.573Z"
+    },
+    "facebook/stem-fission": {
+      "repository": "facebook/stem-fission",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-facebook-stem-fission",
+      "content_hash": "ef7657fafc5c63ccf598473354c9c3c00496dc52821d3da53867bf46eb98da45",
+      "verified_at": "2026-12-30T13:56:06.485Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-30T13:56:06.485Z"
     }
   },
   "repos": {

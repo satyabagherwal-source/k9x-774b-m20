@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T13:08:45.945Z",
+  "updated_at": "2026-12-30T13:57:09.844Z",
   "stats": {
-    "total_discovered": 24617,
-    "approved_pending_harvest": 23422,
+    "total_discovered": 24618,
+    "approved_pending_harvest": 23423,
     "harvested_count": 0,
     "rejected_count": 1195,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23383,
+      "COMMUNITY_AND_EXPERT": 23384,
       "OFFICIAL_DOCUMENTATION": 711,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -533244,6 +533244,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-58EAF3B06EB2": {
+      "id": "SRC-58EAF3B06EB2",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "title": "https://huggingface.co/facebook/stem-fission",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T13:57:09.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md",
+        "fileName": "hf-facebook-stem-fission-learnings.md"
       }
     }
   }

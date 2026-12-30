@@ -22874,3 +22874,9 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `43f9744a` | Multi-dimensional audit evidence | 2026-12-30T13:08:04.969Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `5a19a175` | Multi-dimensional audit evidence | 2026-12-30T13:08:09.894Z |
 | `learn-dom-h-3f98eef4` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-30T13:08:44.369Z |
+| `learn-huggingface-facebook-stem-fission` | `https://huggingface.co/facebook/stem-fission` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-30T13:56:06.470Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-30T13:56:09.152Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `7d6f4838` | Multi-dimensional audit evidence | 2026-12-30T13:56:17.921Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `966f90a3` | Multi-dimensional audit evidence | 2026-12-30T13:56:24.372Z |
+| `learn-dom-d-e69ec980` | `project://hf-facebook-stem-fission` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md` | 2026-12-30T13:57:09.678Z |
+| `learn-dom-h-8b28748f` | `project://react-react-native` | `7d6f4838` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-30T13:58:02.465Z |

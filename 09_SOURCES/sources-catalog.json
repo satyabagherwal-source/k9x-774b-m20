@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "bcb8b96c",
+    "sourceVersion": "966f90a3",
     "license": "AGPL-3.0",
-    "contentHash": "2dbea68da994c6ad9e2601b3ad07c43847a8d512409975076e13a5d23ba120af",
-    "lastHarvestedAt": "2026-12-24T15:00:18.953Z",
+    "contentHash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
+    "lastHarvestedAt": "2026-12-30T13:56:24.372Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "487484e8",
+    "sourceVersion": "7d6f4838",
     "license": "MIT",
-    "contentHash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
-    "lastHarvestedAt": "2026-12-26T07:20:27.771Z",
+    "contentHash": "7024c3d54135713efcedb821338c675778b27f259dd824912142c590362efc53",
+    "lastHarvestedAt": "2026-12-30T13:56:17.921Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -10815,8 +10815,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b-gguf",
     "license": "Open-Source",
-    "contentHash": "c4b004331ea93f71dbf649664d730d02ee271941f23915d7e6d90ad3ada23635",
-    "lastHarvestedAt": "2026-12-22T08:22:03.855Z",
+    "contentHash": "d52c68fb8a303325a2763e88cb6bb0f7223d9bd99ef2c134274848627f09c2ba",
+    "lastHarvestedAt": "2026-12-30T13:56:09.152Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf"
   },
   "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb": {
@@ -15788,5 +15788,15 @@
     "contentHash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
     "lastHarvestedAt": "2026-12-30T11:19:28.564Z",
     "learningId": "learn-github-wukongim-wukongim"
+  },
+  "hf-facebook-stem-fission": {
+    "repository": "facebook/stem-fission",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/facebook/stem-fission",
+    "sourceVersion": "hf-facebook-stem-fission",
+    "license": "Open-Source",
+    "contentHash": "ef7657fafc5c63ccf598473354c9c3c00496dc52821d3da53867bf46eb98da45",
+    "lastHarvestedAt": "2026-12-30T13:56:06.470Z",
+    "learningId": "learn-huggingface-facebook-stem-fission"
   }
 }

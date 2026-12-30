@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T13:08:44.365Z",
+  "updated_at": "2026-12-30T13:58:02.457Z",
   "statistics": {
-    "total_nodes": 1309,
-    "total_edges": 451,
+    "total_nodes": 1311,
+    "total_edges": 453,
     "domain_distribution": {
-      "D": 611,
+      "D": 612,
       "M": 1,
-      "H": 354,
+      "H": 355,
       "J": 44,
       "K": 120,
       "L": 40,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 435,
+      "CONSTRAINED_BY_ARCHITECTURE": 437,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 6
     }
@@ -29168,6 +29168,52 @@
       ],
       "created_at": "2026-12-30T13:08:44.364Z",
       "updated_at": "2026-12-30T13:08:44.364Z"
+    },
+    "DOM-D-E69EC980": {
+      "id": "DOM-D-E69EC980",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): facebook/stem-fission",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md`  \n> **Source**: huggingface ([https://hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md`  \n> **Source**: huggingface ([https://hugging",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-facebook-stem-fission/hf-facebook-stem-fission-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T13:56:29.200Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-facebook-stem-fission)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-30T13:57:09.655Z",
+      "updated_at": "2026-12-30T13:57:09.655Z"
+    },
+    "DOM-H-8B28748F": {
+      "id": "DOM-H-8B28748F",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "a crash when backfaceVisibility is removed on Android",
+      "summary": "Prevents defects observed in production commit `0f271974`: a crash when backfaceVisibility is removed on Android. Unvalidated execution path -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt`, engineer",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "7d6f4838",
+        "observed_at": "2026-12-30T13:56:15.422Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-30T13:58:02.457Z",
+      "updated_at": "2026-12-30T13:58:02.457Z"
     }
   },
   "edges": [
@@ -33680,6 +33726,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-5C002975 [K] with Domain C",
       "created_at": "2026-12-30T11:20:19.658Z"
+    },
+    {
+      "id": "EDGE-1DB5C998F525",
+      "sourceId": "DOM-D-E69EC980",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-E69EC980 [D] with Domain M",
+      "created_at": "2026-12-30T13:57:09.655Z"
+    },
+    {
+      "id": "EDGE-0D944E65214B",
+      "sourceId": "DOM-H-8B28748F",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8B28748F [H] with Domain G",
+      "created_at": "2026-12-30T13:58:02.457Z"
     }
   ]
 }

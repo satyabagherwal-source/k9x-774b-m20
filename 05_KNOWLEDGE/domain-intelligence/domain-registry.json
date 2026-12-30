@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T13:08:47.054Z",
-  "total_records": 5049,
+  "last_updated": "2026-12-30T13:58:05.186Z",
+  "total_records": 5053,
   "domains": {
     "A": {
       "total": 64,
@@ -155,7 +155,7 @@
       ]
     },
     "D": {
-      "total": 1600,
+      "total": 1603,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1756,7 +1756,10 @@
         "DOM-D-7275D8DB",
         "DOM-D-DDBA0475",
         "DOM-D-14611EA3",
-        "DOM-D-93BA519E"
+        "DOM-D-93BA519E",
+        "domain_intelligence-research-knowledge-intelligence-facebook-stem-fission-core-invariants",
+        "DOM-D-E69EC980",
+        "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian"
       ]
     },
     "E": {
@@ -2770,7 +2773,7 @@
       ]
     },
     "H": {
-      "total": 1379,
+      "total": 1380,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4150,7 +4153,8 @@
         "DOM-H-1DC3C722",
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
-        "DOM-H-3F98EEF4"
+        "DOM-H-3F98EEF4",
+        "DOM-H-8B28748F"
       ]
     },
     "I": {
@@ -11998,8 +12002,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "2db44b5f8e88ddb7bf0ac7ac621879f67e7ef4ea7e8564bdb2e8a54467375a14",
-      "created_at": "2026-12-26T07:20:28.760Z"
+      "content_hash": "ade8daf3186f60790a94ab7ad61b11c47ebc9a9e070599b632d8a2a83b2846c3",
+      "created_at": "2026-12-30T13:56:19.046Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -29125,8 +29129,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "1abdf02ad798410298076b85bd2026433c3cf6d5182c4b2e3b3204d226d4f10d",
-      "created_at": "2026-12-26T07:22:10.725Z"
+      "content_hash": "3e212cbc7a6338371d88691dc6ff682347789de5fc848a07cd5cf14fe270a3ef",
+      "created_at": "2026-12-30T13:58:05.186Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -29930,8 +29934,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "1f4d8d471b0396187d829d627da5b9cb8cbbd4e18e06669f5bf0ccc17efa26fa",
-      "created_at": "2026-12-24T15:00:19.820Z"
+      "content_hash": "c7c1bbcdf6e3e51de3031568a7b1444bebe08acf27a998dbdfd4411e89b4c623",
+      "created_at": "2026-12-30T13:56:25.443Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -31537,8 +31541,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "f9acb98d3bbc389247142bb27efc3829f04caeb28fe451602fa048e07bf7f348",
-      "created_at": "2026-12-22T08:22:04.235Z"
+      "content_hash": "ab7f79dec7687d1eb3c94943175581b504cb4560a8f21f91bf76248367d7f2a0",
+      "created_at": "2026-12-30T13:56:09.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -31564,8 +31568,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "7db43e0811bfbeeab7f9671c11b3a811ef0dc24946b7a5aacc922b74e0026593",
-      "created_at": "2026-12-22T08:30:36.024Z"
+      "content_hash": "52335237e5b797701fd7f92c0c32e771828f17228a5946a8a5bf0da2a3262ce8",
+      "created_at": "2026-12-30T13:57:11.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",
@@ -92145,6 +92149,108 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T13:08:44.296Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebook-stem-fission-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-stem-fission-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: facebook/stem-fission Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-stem-fission-research-knowledge-intelligence-facebook-stem-fission-c.md",
+      "repository": "facebook/stem-fission",
+      "content_hash": "225075d6609248a7890f16bf7e44ddd4b1fce7a55cd1f1d56a59b053547c4d78",
+      "created_at": "2026-12-30T13:56:07.064Z"
+    },
+    "DOM-D-E69EC980": {
+      "record_id": "DOM-D-E69EC980",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): facebook/stem-fission",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/facebook/stem-fission](https://huggingface.co/facebook/stem-fission))  \n> **Source Version**: `hf-facebook-`  \n> **License**: Open-Source  \n> **Synthesi",
+      "content_hash": "1e12103bafd719cd483328c2239c0ffa9efa6b1ece3782f96bd47b8532528535",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md`  \n> **Source**: huggingface ([https://hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md`  \n> **Source**: huggingface ([https://hugging",
+      "provenance": {
+        "source_uri": "project://hf-facebook-stem-fission/hf-facebook-stem-fission-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T13:56:29.200Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-facebook-stem-fission)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-facebook-stem-fission"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T13:57:09.571Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-facebook-stem-fission-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-stem-fission-learnings-research-knowledge-intelligence-hf-facebook-s.md",
+      "repository": "hf-facebook-stem-fission-learnings",
+      "content_hash": "fdd1a4bb249cbcbd77a29539dbd391330e2cd9af387f243abd92a097dc769bfe",
+      "created_at": "2026-12-30T13:57:10.657Z"
+    },
+    "DOM-H-8B28748F": {
+      "record_id": "DOM-H-8B28748F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "a crash when backfaceVisibility is removed on Android",
+      "content": "When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "8a36ef0754ccaead4396f030f97a379af455b67c119e39b9b5dfd05986891f07",
+      "summary": "Prevents defects observed in production commit `0f271974`: a crash when backfaceVisibility is removed on Android. Unvalidated execution path -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/ReactViewGroup.kt`, engineer",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "7d6f4838",
+        "observed_at": "2026-12-30T13:56:15.422Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T13:58:02.365Z"
     }
   }
 }

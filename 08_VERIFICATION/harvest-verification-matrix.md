@@ -22841,3 +22841,9 @@
 | `CYCLE-20261230-HHB8` | `2026-12-30T13:08:04.964Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9283` | Yes (`cc1e1c2b...`) |
 | `CYCLE-20261230-HL41` | `2026-12-30T13:08:09.889Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16625` | Yes (`eb6898f5...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:08:44.369Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3F98EEF4` [Domain H] | Yes (`49c57237...`) |
+| `CYCLE-20261230-78OV` | `2026-12-30T13:56:06.463Z` | `facebook/stem-fission` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md` | Yes (`ef7657fa...`) |
+| `CYCLE-20261230-7ARC` | `2026-12-30T13:56:09.144Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`d52c68fb...`) |
+| `CYCLE-20261230-7HIY` | `2026-12-30T13:56:17.914Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16626` | Yes (`7024c3d5...`) |
+| `CYCLE-20261230-7MI6` | `2026-12-30T13:56:24.366Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16627` | Yes (`1f4a6d4a...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:57:09.678Z` | `hf-facebook-stem-fission` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E69EC980` [Domain D] | Yes (`1e12103b...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:58:02.465Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8B28748F` [Domain H] | Yes (`8a36ef07...`) |

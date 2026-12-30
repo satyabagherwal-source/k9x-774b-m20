@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T13:08:48.429Z",
+  "last_updated": "2026-12-30T13:58:06.151Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T10:05:32.788Z",
@@ -1643,7 +1643,7 @@
       "staged_for_review": 0
     },
     "hf-xhtoken-spark-x2.6-4b-gguf-learnings.md": {
-      "processed_at": "2026-12-22T08:30:35.578Z",
+      "processed_at": "2026-12-30T13:57:11.192Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3253,7 +3253,7 @@
       "staged_for_review": 1
     },
     "react-react-native-learnings.md": {
-      "processed_at": "2026-12-26T07:22:08.011Z",
+      "processed_at": "2026-12-30T13:58:02.465Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -5516,9 +5516,14 @@
       "processed_at": "2026-12-30T11:20:19.664Z",
       "promoted_canonical": 1,
       "staged_for_review": 1
+    },
+    "hf-facebook-stem-fission-learnings.md": {
+      "processed_at": "2026-12-30T13:57:09.679Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14838,
-  "total_canonical_promoted": 1292,
+  "total_dossiers_evaluated": 14841,
+  "total_canonical_promoted": 1294,
   "total_staged_for_review": 11018
 }

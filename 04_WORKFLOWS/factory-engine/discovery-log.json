@@ -25399,5 +25399,17 @@
     "qualityScore": 3015,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-30T11:15:42.348Z"
+  },
+  {
+    "name": "facebook/stem-fission",
+    "fullName": "facebook/stem-fission",
+    "url": "https://huggingface.co/facebook/stem-fission",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: facebook/stem-fission (218 likes, 0 downloads)",
+    "likes": 218,
+    "downloads": 0,
+    "qualityScore": 2180,
+    "discoveredAt": "2026-12-30T13:53:50.831Z"
   }
 ]

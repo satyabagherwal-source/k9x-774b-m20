@@ -6326,3 +6326,7 @@ https://github.com/openbot-hub/openbot
 # --- Automatically Discovered by AI Scout Engine [2026-12-30T11:19:22.186Z] ---
 # [AI-AGENTS] WuKongIM/WuKongIM (3015 score) - More than just IM — Self-hosted realtime messaging, durable AI streaming & multi
 https://github.com/WuKongIM/WuKongIM
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-30T13:55:59.079Z] ---
+# [HUGGINGFACE-AI-MODELS] facebook/stem-fission (2180 score) - Verified Hugging Face Model: facebook/stem-fission (218 likes, 0 downloads)
+https://huggingface.co/facebook/stem-fission
