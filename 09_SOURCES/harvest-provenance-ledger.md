@@ -22972,3 +22972,6 @@ Every entry in this ledger must capture:
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `d5e90ca2` | Multi-dimensional audit evidence | 2026-12-30T21:04:18.722Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1ae1feab` | Multi-dimensional audit evidence | 2026-12-30T21:04:22.625Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8c8e6e1a` | Multi-dimensional audit evidence | 2026-12-30T21:04:24.954Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-30T21:20:34.543Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `5aaeb080` | Multi-dimensional audit evidence | 2026-12-30T21:20:45.004Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `5345f7a6` | Multi-dimensional audit evidence | 2026-12-30T21:20:50.267Z |

@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "27cee03a",
+    "sourceVersion": "5aaeb080",
     "license": "Apache-2.0",
-    "contentHash": "a880ff6b8253a3f4edf5dd36e7ac41d001cf934f6ae73b5f724cc6dd31ff6a35",
-    "lastHarvestedAt": "2026-12-29T12:28:26.611Z",
+    "contentHash": "52a044113ff35a8e3a05aa02cc9a8a3bed043b5835d3eb1bb88c82092c17e56a",
+    "lastHarvestedAt": "2026-12-30T21:20:45.004Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "eddf8b5f",
+    "sourceVersion": "5345f7a6",
     "license": "MIT",
-    "contentHash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
-    "lastHarvestedAt": "2026-12-29T08:02:42.737Z",
+    "contentHash": "2c1e542f3ab23626bf3ea1d6abd871dbfaf8b93926c09a1304b3614391c5f628",
+    "lastHarvestedAt": "2026-12-30T21:20:50.267Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -11655,8 +11655,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
-    "lastHarvestedAt": "2026-12-22T16:55:40.649Z",
+    "contentHash": "2372f6f42760f223d90cf1f9dcdff10de910bcc47254c6b0eec4db7544c2a9e3",
+    "lastHarvestedAt": "2026-12-30T21:20:34.543Z",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf"
   },
   "hf-edge0-audio8-tts-realistic-0.6b": {

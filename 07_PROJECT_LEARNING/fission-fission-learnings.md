@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `27cee03a`  
+> **Source Version**: `5aaeb080`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T12:28:24.594Z  
+> **Timestamp**: 2026-12-30T21:20:43.014Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T12:28:24.501Z  
+> **Harvest Timestamp**: 2026-12-30T21:20:43.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -946,444 +946,392 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1759b334` (2026-12-29)
-**Commit Message**: cli: bind build watches to Package UIDs and report fast failures (#3854)
+### Incident Patch 1: `815464e6` (2026-12-30)
+**Commit Message**: CLI: follow a package build observed before the first watch poll (#3863)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `docs/rfc/specs/README.md` (modified, +3/-3)
+```diff
+@@ -287,9 +287,9 @@ The negative controls overwrite active work or a result, keep an obsolete attemp
+ The model cannot distinguish identical terminal results with no change in recorded build evidence.
+ 
+ The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
+-The command can queue a build or attach to an existing one.
+-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
++The command can queue a build or observe one during lookup or polling.
++The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
++`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
+ A UID identifies an object across builder writes.
+ It cannot distinguish successive builds of that same object between polls.
+ The model excludes the shared builder log stream.
+```
+
+**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (modified, +1/-0)
+```diff
+@@ -5,4 +5,5 @@ CONSTANTS
+     CheckDeletion = TRUE
+     RememberWrite = FALSE
+     RememberPending = TRUE
++    RememberLookup = TRUE
+ INVARIANT ReportQueued
+```
+
+**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (modified, +1/-0)
+```diff
+@@ -5,4 +5,5 @@ CONSTANTS
+     CheckDeletion = FALSE
+     RememberWrite = TRUE
+     RememberPending = TRUE
++    RememberLookup = TRUE
+ INVARIANT RejectDeletion
+```
+
+**File**: `docs/rfc/specs/pkgwatch-lookup.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++    RememberLookup = FALSE
++INVARIANT FollowLookup
+```
+
+**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (modified, +1/-0)
+```diff
+@@ -5,4 +5,5 @@ CONSTANTS
+     CheckDeletion = TRUE
+     RememberWrite = TRUE
+     RememberPending = FALSE
++    RememberLookup = TRUE
+ INVARIANT FollowExisting
+```
+
+**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (modified, +1/-0)
+```diff
+@@ -5,4 +5,5 @@ CONSTANTS
+     CheckDeletion = TRUE
+     RememberWrite = TRUE
+     RememberPending = TRUE
++    RememberLookup = TRUE
+ INVARIANT RejectReplacement
+```
+
+**File**: `docs/rfc/specs/pkgwatch.cfg` (modified, +2/-1)
+```diff
+@@ -5,4 +5,5 @@ CONSTANTS
+     CheckDeletion = TRUE
+     RememberWrite = TRUE
+     RememberPending = TRUE
+-INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
++    RememberLookup = TRUE
++INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting FollowLookup IgnoreHistory KeepSuccess
+```
+
+**File**: `docs/rfc/specs/pkgwatch.checks` (modified, +1/-0)
+```diff
+@@ -2,3 +2,4 @@ pkgwatch-uid:RejectReplacement
+ pkgwatch-delete:RejectDeletion
+ pkgwatch-clock:ReportQueued
+ pkgwatch-pending:FollowExisting
++pkgwatch-lookup:FollowLookup
+```
+
+---
+
+### Incident Patch 2: `031a3e5b` (2026-12-30)
+**Commit Message**: Track package build requests across manager retries and CLI watches (#3862)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `crds/v1/fission.io_packages.yaml` (modified, +5/-0)
+```diff
+@@ -334,6 +334,11 @@ spec:
+                   BuildAttemptID identifies the manager attempt that owns a running
+                   build. A restart replaces it even when the inputs are identical.
+                 type: string
++              buildRequestID:
++                description: |-
++                  BuildRequestID identifies one queued build through manager restarts
++                  and completion. Prebuilt packages and older clusters can omit it.
++                type: string
+               buildlog:
+                 description: BuildLog stores build log during the compilation.
+                 type: string
+```
+
+**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
+```diff
+@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
+ | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
+ | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
+ | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
++| [`buildrequest.tla`](buildrequest.tla) · [checks](buildrequest.checks) | Package request identity across retries and watches | CLI and builder manager |
+ | [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
+ | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+ | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
+@@ -269,6 +270,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
+ `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
+ The model assumes one competing write and excludes explicit deletion by name.
+ 
++The `buildrequest` model holds generation, timestamp, log and conditions fixed across two failures.
++It checks that restarting a manager preserves the request and that a stale retry cannot overwrite a later failure.
++A watcher follows the request from the status response or the first read.
++Five negative controls remove ID rotation, preservation, initial binding, watch validation or retry validation.
++The model assumes the CRD stores request IDs and writers assign unique IDs.
++`TestBuildAttemptAPI` also checks older schemas that discard them.
++A CLI that has already seen an ID stops if a writer drops it.
++
+ The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
+ A builder or metadata writer can race the first read or the status commit.
+ A new failure can have the same timestamp and a newer observed generation.
+```
+
+**File**: `docs/rfc/specs/buildrequest-bind.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = TRUE
++    Preserve = TRUE
++    Bind = FALSE
++    CheckWatch = TRUE
++    CheckRetry = TRUE
++INVARIANT OwnResult
+```
+
+**File**: `docs/rfc/specs/buildrequest-checkretry.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = TRUE
++    Preserve = TRUE
++    Bind = TRUE
++    CheckWatch = TRUE
++    CheckRetry = FALSE
++INVARIANT KeepFailure
+```
+
+**File**: `docs/rfc/specs/buildrequest-checkwatch.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = TRUE
++    Preserve = TRUE
++    Bind = TRUE
++    CheckWatch = FALSE
++    CheckRetry = TRUE
++INVARIANT OwnResult
+```
+
+**File**: `docs/rfc/specs/buildrequest-preserve.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = TRUE
++    Preserve = FALSE
++    Bind = TRUE
++    CheckWatch = TRUE
++    CheckRetry = TRUE
++INVARIANT Stable
+```
+
+**File**: `docs/rfc/specs/buildrequest-rotate.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = FALSE
++    Preserve = TRUE
++    Bind = TRUE
++    CheckWatch = TRUE
++    CheckRetry = TRUE
++INVARIANT KeepFailure
+```
+
+**File**: `docs/rfc/specs/buildrequest.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    Rotate = TRUE
++    Preserve = TRUE
++    Bind = TRUE
++    CheckWatch = TRUE
++    CheckRetry = TRUE
++INVARIANT Stable OwnResult KeepFailure
+```
+
+---
+
+### Incident Patch 3: `a2787f1b` (2026-12-30)
+**Commit Message**: cli: preserve active Package builds and newer results during status retries (#3861)
+
+* spec: model Package status conflicts during CLI updates
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* cli: preserve concurrent Package builds across status conflicts
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+---------
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 **File**: `docs/rfc/specs/README.md` (modified, +9/-0)
 ```diff
-@@ -50,6 +50,7 @@ The text after the colon names the expected violation.
- | [`poollookup.tla`](poollookup.tla) · [checks](poollookup.checks) | Cancelled pool requests and late replies | Pool manager |
- | [`poollifecycle.tla`](poollifecycle.tla) · [checks](poollifecycle.checks) | Pool size zero, runtime updates and delayed requests | Pool manager |
+@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
  | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
-+| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+ | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
+ | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
++| [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
+ | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
  | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
  | [`routeedit.tla`](routeedit.tla) · [checks](routeedit.checks) | Partial HTTP trigger edits and duplicate checks on retry | CLI |
- | [`envedit.tla`](envedit.tla) · [checks](envedit.checks) | Partial Environment updates and conflicting writes | CLI |
-@@ -240,6 +241,14 @@ The model assumes atomic same-directory rename and excludes storage failure and
+@@ -268,6 +269,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
+ `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
+ The model assumes one competing write and excludes explicit deletion by name.
  
- ## Environment reconciliation
- 
-+The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
-+The command can queue a build or attach to an existing one.
-+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
-+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
-+A UID identifies an object across builder writes.
-+It cannot distinguish successive builds of that same object between polls.
-+The model excludes the shared builder log stream.
++The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
++A builder or metadata writer can race the first read or the status commit.
++A new failure can have the same timestamp and a newer observed generation.
++An older CRD may discard the attempt ID, so a changed resource version invalidates a running build in that case.
++The negative controls overwrite active work or a result, keep an obsolete attempt ID, or leave readiness stale.
++`TestPackageStatusRace` and `TestSpecWritePackageStatus` exercise both CLI paths.
++The model cannot distinguish identical terminal results with no change in recorded build evidence.
 +
- The `functionedit` model checks a timeout edit with up to one Function conflict.
- It covers concurrent scaling, a builder stamp, a new Package binding and a replacement Function in any combination.
- The five negative checks each remove one guard.
+ The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
+ The command can queue a build or attach to an existing one.
+ The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (added, +8/-0)
+**File**: `docs/rfc/specs/pkgstatus-legacy.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,10 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = TRUE
-+    RememberWrite = FALSE
-+    RememberPending = TRUE
-+INVARIANT ReportQueued
++    JoinBuild = TRUE
++    GuardResult = TRUE
++    GuardAttempt = TRUE
++    GuardLegacy = FALSE
++    ClearAttempt = TRUE
++    SetReady = TRUE
++INVARIANT KeepAttempt
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (added, +8/-0)
+**File**: `docs/rfc/specs/pkgstatus-orphan.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,10 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = FALSE
-+    RememberWrite = TRUE
-+    RememberPending = TRUE
-+INVARIANT RejectDeletion
++    JoinBuild = TRUE
++    GuardResult = TRUE
++    GuardAttempt = TRUE
++    GuardLegacy = TRUE
++    ClearAttempt = FALSE
++    SetReady = TRUE
++INVARIANT NoOrphan
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (added, +8/-0)
+**File**: `docs/rfc/specs/pkgstatus-ready.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,10 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = TRUE
-+    RememberWrite = TRUE
-+    RememberPending = FALSE
-+INVARIANT FollowExisting
++    JoinBuild = TRUE
++    GuardResult = TRUE
++    GuardAttempt = TRUE
++    GuardLegacy = TRUE
++    ClearAttempt = TRUE
++    SetReady = FALSE
++INVARIANT ReadyMatches
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (added, +8/-0)
+**File**: `docs/rfc/specs/pkgstatus-restart.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,10 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CheckUID = FALSE
-+    CheckDeletion = TRUE
-+    RememberWrite = TRUE
-+    RememberPending = TRUE
-+INVARIANT RejectReplacement
++    JoinBuild = TRUE
++    GuardResult = TRUE
++    GuardAttempt = FALSE
++    GuardLegacy = TRUE
++    ClearAttempt = TRUE
++    SetReady = TRUE
++INVARIANT KeepAttempt
 ```
 
-**File**: `docs/rfc/specs/pkgwatch.cfg` (added, +8/-0)
+**File**: `docs/rfc/specs/pkgstatus-result.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,10 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = TRUE
-+    RememberWrite = TRUE
-+    RememberPending = TRUE
-+INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
++    JoinBuild = TRUE
++    GuardResult = FALSE
++    GuardAttempt = TRUE
++    GuardLegacy = TRUE
++    ClearAttempt = TRUE
++    SetReady = TRUE
++INVARIANT KeepResult
 ```
 
-**File**: `docs/rfc/specs/pkgwatch.checks` (added, +4/-0)
+**File**: `docs/rfc/specs/pkgstatus-running.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+pkgwatch-uid:RejectReplacement
-+pkgwatch-delete:RejectDeletion
-+pkgwatch-clock:ReportQueued
-+pkgwatch-pending:FollowExisting
+@@ -0,0 +1,10 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    JoinBuild = FALSE
++    GuardResult = TRUE
++    GuardAttempt = TRUE
++    GuardLegacy = TRUE
++    ClearAttempt = TRUE
++    SetReady = TRUE
++INVARIANT FollowRunning
 ```
 
-**File**: `docs/rfc/specs/pkgwatch.tla` (added, +37/-0)
+**File**: `docs/rfc/specs/pkgstatus.cfg` (added, +10/-0)
 ```diff
-@@ -0,0 +1,37 @@
-+----------------------------- MODULE pkgwatch -----------------------------
-+(* A command knows the UID returned by its write or initial lookup.
-+   A pending observation attaches the watcher even for an existing build.
-+   The builder may complete within one timestamp tick. *)
-+CONSTANTS CheckUID, CheckDeletion, RememberWrite, RememberPending
-+VARIABLES phase, queued, attached, event, sameTick, result
-+vars == <<phase, queued, attached, event, sameTick, result>>
-+
-+Init ==
-+    /\ phase = "watch" /\ queued \in BOOLEAN /\ attached = FALSE
-+    /\ event = "none" /\ sameTick \in BOOLEAN /\ result = "none"
-+
-+ObservePending ==
-+    /\ phase = "watch" /\ ~attached
-+    /\ attached' = TRUE
-+    /\ UNCHANGED <<phase, queued, event, sameTick, result>>
-+
-+Finish ==
-+    /\ phase = "watch"
-+    /\ event' \in {"replacement", "deleting", "success", "failure"}
-+    /\ phase' = "done"
-+    /\ result' =
-+        IF (CheckUID /\ event' = "replacement") \/ (CheckDeletion /\ event' = "deleting")
-+        THEN "stop"
-+        ELSE IF (queued /\ (RememberWrite \/ ~sameTick)) \/ (attached /\ RememberPending)
-+             THEN IF event' = "failure" THEN "failed" ELSE "succeeded"
-+             ELSE "idle"
-+    /\ UNCHANGED <<queued, attached, sameTick>>
-+
-+Next == ObservePending \/ Finish
-+RejectReplacement == event = "replacement" => result = "stop"
-+RejectDeletion == event = "deleting" => result = "stop"
-+ReportQueued == queued /\ event = "failure" => result = "failed"
-+FollowExisting == ~queued /\ attached /\ event = "failure" => result = "failed"
-+IgnoreHistory == ~queued /\ ~attached /\ event \in {"failure","success"} => result = "idle"
-+KeepSuccess == (queued \/ attached) /\ event = "success" => result = "succeeded"
-+=============================================================================
-```
-
----
-
-### Incident Patch 2: `b7449214` (2026-12-28)
-**Commit Message**: cli: resolve tenants by namespace and guard writes by UID (#3848)
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `pkg/fission-cli/cmd/tenant/disable.go` (modified, +9/-1)
-```diff
-@@ -28,6 +28,14 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
- 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
- 	}
- 	ctx := input.Context()
-+	tenants := opts.Client().FissionClientSet.CoreV1().FissionTenants()
-+	ft, err := lookupTenant(ctx, tenants, namespace)
-+	if err != nil {
-+		return err
-+	}
-+	if ft == nil {
-+		return fmt.Errorf("no tenant manages namespace %q", namespace)
-+	}
- 	force := input.Bool(flagkey.TenantForce)
- 
- 	// Safe by default: refuse to stop managing a namespace that still has
-@@ -46,7 +54,7 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
- 		}
- 	}
- 
--	if err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Delete(ctx, namespace, metav1.DeleteOptions{}); err != nil {
-+	if err := tenants.Delete(ctx, ft.Name, metav1.DeleteOptions{Preconditions: &metav1.Preconditions{UID: &ft.UID}}); err != nil {
- 		return fmt.Errorf("error disabling tenant %q: %w", namespace, err)
- 	}
- 	fmt.Printf("tenant %q disabled\n", namespace)
-```
-
-**File**: `pkg/fission-cli/cmd/tenant/enable.go` (modified, +24/-15)
-```diff
-@@ -35,24 +35,33 @@ func (opts *EnableSubCommand) do(input cli.Input) error {
- 	fnNS := input.String(flagkey.TenantFunctionNamespace)
- 	builderNS := input.String(flagkey.TenantBuilderNamespace)
- 
--	// Idempotent, and consistent with the controller's own dedup: match on
--	// spec.namespace (a tenant may be named differently from the namespace it
--	// manages) rather than the CR name, so we never create a second tenant for
--	// an already-onboarded namespace.
--	list, err := tenants.List(ctx, metav1.ListOptions{})
-+	existing, err := lookupTenant(ctx, tenants, namespace)
- 	if err != nil {
--		return fmt.Errorf("error listing tenants: %w", err)
-+		return err
- 	}
--	for i := range list.Items {
--		if list.Items[i].Spec.Namespace != namespace {
--			continue
-+	if existing != nil {
-+		apply := func(cur *v1.FissionTenant) error {
-+			if cur.DeletionTimestamp != nil || cur.Spec.Namespace != namespace {
-+				return fmt.Errorf("tenant %q is being deleted or changed namespace", cur.Name)
-+			}
-+			if input.IsSet(flagkey.TenantFunctionNamespace) {
-+				cur.Spec.FunctionNamespace = fnNS
-+			}
-+			if input.IsSet(flagkey.TenantBuilderNamespace) {
-+				cur.Spec.BuilderNamespace = builderNS
-+			}
-+			return nil
- 		}
--		name := list.Items[i].Name
--		if _, err := util.UpdateOnConflict(ctx, tenants, name, func(cur *v1.FissionTenant) {
--			cur.Spec.FunctionNamespace = fnNS
--			cur.Spec.BuilderNamespace = builderNS
--		}); err != nil {
--			return fmt.Errorf("error updating tenant %q: %w", name, err)
-+		before := existing.Spec
-+		if err := apply(existing); err != nil {
-+			return err
-+		}
-+		if before == existing.Spec {
-+			fmt.Printf("tenant for namespace %q already enabled\n", namespace)
-+			return nil
-+		}
-+		if _, err := util.UpdatePrepared(ctx, tenants, existing, apply); err != nil {
-+			return fmt.Errorf("error updating tenant %q: %w", existing.Name, err)
- 		}
- 		fmt.Printf("tenant for namespace %q updated\n", namespace)
- 		return nil
-```
-
-**File**: `pkg/fission-cli/cmd/tenant/identity_test.go` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+// SPDX-FileCopyrightText: The Fission Authors
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package tenant
-+
-+import (
-+	"errors"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	ktesting "k8s.io/client-go/testing"
-+
-+	fv1 "github.com/fission/fission/pkg/apis/core/v1"
-+	"github.com/fission/fission/pkg/fission-cli/cliwrapper/driver/dummy"
-+	"github.com/fission/fission/pkg/fission-cli/cmd"
-+	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
-+	fissionfake "github.com/fission/fission/pkg/generated/clientset/versioned/fake"
-+)
-+
-+// CLI commands share the process clientset.
-+func TestTenantIdentity(t *testing.T) {
-+	target := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "custom", UID: "original"}, Spec: fv1.FissionTenantSpec{Namespace: "team", BuilderNamespace: "builders"}}
-+	other := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "team", UID: "different"}, Spec: fv1.FissionTenantSpec{Namespace: "other"}}
-+	setup := func(t *testing.T, objects ...runtime.Object) (*fissionfake.Clientset, dummy.Cli) {
-+		t.Helper()
-+		fc := fissionfake.NewSimpleClientset(objects...) //nolint:staticcheck
-+		cmd.ResetClientsetForTest()
-+		t.Cleanup(cmd.ResetClientsetForTest)
-+		cmd.SetClientset(cmd.Client{FissionClientSet: fc})
-+		in := dummy.TestFlagSetWith(dummy.String(flagkey.Namespace, "team"))
-+		in.SetBool(flagkey.TenantForce, true)
-+		return fc, in
-+	}
-+	t.Run("disable checks identity", func(t *testing.T) {
-+		fc, in := setup(t, target, other)
-+		require.NoError(t, Disable(in))
-+		actions := fc.Actions()
-+		del, ok := actions[len(actions)-1].(ktesting.DeleteAction)
-+		require.True(t, ok)
-+		assert.Equal(t, target.Name, del.GetName())
-+		pre := del.GetDeleteOptions().Preconditions
-+		require.NotNil(t, pre)
-+		assert.Equal(t, &target.UID, pre.UID)
-+	})
-+	t.Run("no match", func(t *testing.T) {
-+		fc, in := setup(t, other)
-+		require.Error(t, Status(in))
-+		require.Error(t, Disable(in))
-+		for _, a := range fc.Actions() {
-+			assert.Equal(t, "list", a.GetVerb())
-+		}
-+	})
-+	t.Run("duplicate", func(t *testing.T) {
-+		dupe := other.DeepCopy()
-+		dupe.Spec.Namespace = "team"
-+		fc, in := setup(t, target, dupe)
-+		require.Error(t, Status(in))
-+		require.Error(t, Enable(in))
-+		require.Error(t, Disable(in))
-+		for _, a := range fc.Actions() {
-+			assert.Equal(t, "list", a.GetVerb())
-+		}
-+	})
-+	t.Run("no change", func(t *testing.T) {
-+		fc, in := setup(t, target)
-+		require.NoError(t, Enable(in))
-+		require.Len(t, fc.Actions(), 1)
-+		assert.Equal(t, "list", fc.Actions()[0].GetVerb())
-+	})
-+	t.Run("replacement during update", func(t *testing.T) {
-+		fc, in := setup(t, target)
-+		in.SetString(flagkey.TenantFunctionNamespace, "functions")
-+		writes := 0
-+		fc.PrependReactor("update", "fissiontenants", func(a ktesting.Action) (bool, runtime.Object, error) {
-+			writes++
-+			next := target.DeepCopy()
-+			next.UID = "replacement"
-+			require.NoError(t, fc.Tracker().Update(a.GetResource(), next, ""))
-+			return true, nil, apierrors.NewConflict(a.GetResource().GroupResource(), target.Name, errors.New("changed"))
-+		})
-+		require.ErrorContains(t, Enable(in), "replaced")
-+		assert.Equal(t, 1, writes)
-+	})
-+	t.Run("partial update", func(t *testing.T) {
-+		fc, in := setup(t, target)
-+		require.NoError(t, Status(in))
-+		in.SetString(flagkey.TenantFunctionNamespace, "functions")
-+		require.NoError(t, Enable(in))
-+		got, err := fc.CoreV1().FissionTenants().Get(t.Context(), target.Name, metav1.GetOptions{})
-+		require.NoError(t, err)
-+		assert.Equal(t, "builders", got.Spec.BuilderNamespace)
-+		assert.Equal(t, "functions", got.Spec.FunctionNamespace)
-+	})
-+}
-```
-
-**File**: `pkg/fission-cli/cmd/tenant/lookup.go` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+// SPDX-FileCopyrightText: The Fission Authors
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package tenant
-+
-+import (
-+	"context"
-+	"fmt"
-+
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+
-+	fv1 "github.com/fission/fission/pkg/apis/core/v1"
-+	typedv1 "github.com/fission/fission/pkg/generated/clientset/versioned/typed/core/v1"
-+)
-+
-+// The immutable spec.namespace identifies the onboarded namespace.
-+// Object names can be unrelated. Never pick a winner by list order.
-+func lookupTenant(ctx context.Context, tenants typedv1.FissionTenantInterface, namespace string) (*fv1.FissionTenant, error) {
-+	list, err := tenants.List(ctx, metav1.ListOptions{})
-+	if err != nil {
-+		return nil, fmt.Errorf("error listing tenants: %w", err)
-+	}
-+	var match *fv1.FissionTenant
-+	for i := range list.Items {
-+		ft := &list.Items[i]
-+		if ft.Spec.Namespace != namespace {
-+			continue
-+		}
-+		if match != nil {
-+			return nil, fmt.Errorf("multiple tenants manage namespace %q: %q and %q", namespace, match.Name, ft.Name)
-+		}
-+		match = ft
-+	}
-+	return match, nil
-+}
-```
-
-**File**: `pkg/fission-cli/cmd/tenant/status.go` (modified, +4/-3)
-```diff
-@@ -7,8 +7,6 @@ package tenant
- import (
- 	"fmt"
- 
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--
- 	"github.com/fission/fission/pkg/fission-cli/cliwrapper/cli"
- 	"github.com/fission/fission/pkg/fission-cli/cmd"
- 	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
-@@ -29,11 +27,14 @@ func (opts *StatusSubCommand) do(input cli.Input) error {
- 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
- 	}
- 
--	ft, err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Get(input.Context(), namespace, metav1.GetOptions{})
-+	ft, err := lookupTenant(input.Context(), opts.Client().FissionClientSet.CoreV1().FissionTenants(), namespace)
- 	if err != nil {
- 		return fmt.Errorf("error getting tenant %q: %w", namespace, err)
- 	}
- 
-+	if ft == nil {
-+		return fmt.Errorf("no tenant manages namespace %q", namespace)
-+	}
- 	fnNS := ft.Spec.FunctionNamespace
- 	if fnNS == "" {
- 		fnNS = "(same as namespace)"
-```
-
-**File**: `test/integration/suites/serial/dynamic_tenant_test.go` (modified, +2/-8)
-```diff
-@@ -120,14 +120,8 @@ def main():
- 	ns.EnableTenant(t, ctx)
- 	f.WaitForTenantReady(t, ctx, tenantNS)
- 
--	// Re-enabling is idempotent: `tenant enable` matches on spec.namespace and
--	// updates the existing tenant instead of creating a duplicate. The enable does
--	// a full-object update, which can briefly 409 against the controller's status
--	// writer, so retry; then prove exactly one FissionTenant exists for the namespace.
--	require.EventuallyWithT(t, func(c *assert.CollectT) {
--		_, eerr := ns.CLICaptureStdoutBestEffort(t, ctx, "tenant", "enable", "--namespace", tenantNS)
--		assert.NoError(c, eerr, "re-enable tenant (idempotent)")
--	}, 30*time.Second, 2*time.Second)
-+	// Re-enabling with no changes only needs a lookup.
-+	ns.CLI(t, ctx, "tenant", "enable", "--namespace", tenantNS)
- 	tenants, err := f.FissionClient().CoreV1().FissionTenants().List(ctx, metav1.ListOptions{})
- 	require.NoError(t, err, "list FissionTenants")
- 	count := 0
+@@ -0,0 +1,10 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    JoinBuild = TRUE
++    GuardResult = TRUE
++    GuardAttempt = TRUE
++    GuardLegacy = TRUE
++    ClearAttempt = TRUE
++    SetReady = TRUE
++INVARIANT FollowRunning KeepResult KeepAttempt NoOrphan ReadyMatches AllowMetadata
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3855** (2026-12-29): cli: restrict spec pruning to resources owned by the deployment (@sanketsudake)
-- **PR #3854** (2026-12-29): cli: bind build watches to Package UIDs and report fast failures (@sanketsudake)
-- **PR #3851** (2026-12-29): ci: keep benchmark traffic off the containerd port-forward path (@sanketsudake)
-- **PR #3850** (2026-12-28): benchmark: bound stalled scenarios and preserve completed measurements (@sanketsudake)
-- **PR #3849** (2026-12-28): ci: pin benchmark trend reports to the tested workflow SHA (@sanketsudake)
-- **PR #3848** (2026-12-28): cli: resolve tenants by namespace and guard writes by UID (@sanketsudake)
+- **PR #3864** (2026-12-30): Keep Function readiness on the correct generation during package publication (@sanketsudake)
+- **PR #3863** (2026-12-30): Follow package builds that finish before the first CLI watch poll (@sanketsudake)
+- **PR #3862** (2026-12-30): Track package build requests across manager retries and CLI watches (@sanketsudake)
+- **PR #3861** (2026-12-30): cli: preserve active Package builds and newer results during status retries (@sanketsudake)
+- **PR #3860** (2026-12-30): cli: guard alias rollback and wait for the written generation (@sanketsudake)
+- **PR #3859** (2026-12-30): Prevent duplicate runtime loads after lost replies and redirects (@sanketsudake)
 
 ---
 
@@ -1403,13 +1351,13 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli: bind build watches to Package UIDs and report fast failures
+## X. CLI: follow a package build observed before the first watch poll
 
 **RULE**:
 When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1759b334`: cli: bind build watches to Package UIDs and report fast failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `815464e6`: CLI: follow a package build observed before the first watch poll. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
@@ -1417,22 +1365,18 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
-The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
-The command can queue a build or attach to an existing one.
-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
-A UID identifies an object across builder writes.
-It cannot distinguish successive builds of that same object between polls.
-The model excludes the shared builder log stream.
-
+The command can queue a build or observe one during lookup or polling.
+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The command can queue a build or attach to an existing one.
+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1759b334` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `815464e6` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T21:04:37.279Z",
-  "total_records": 5061,
+  "last_updated": "2026-12-30T21:20:58.313Z",
+  "total_records": 5063,
   "domains": {
     "A": {
-      "total": 64,
+      "total": 66,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -70,7 +70,9 @@
         "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants",
-        "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria"
+        "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria",
+        "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-core-invariants",
+        "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant"
       ]
     },
     "B": {
@@ -14754,8 +14756,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "8f49ac5cdce9d4de5f7b3d851e8e599e43b67216643415633384f0f40b66445f",
-      "created_at": "2026-12-22T16:55:41.234Z"
+      "content_hash": "c19156cdb0d2950a597a663f9e50959ea4b23decc13124092603e81f70db63a8",
+      "created_at": "2026-12-30T21:20:34.931Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -14814,8 +14816,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "b6483d5b0222d2056f397df6219fa6323c45a0d3f30a9c2956eb089b9fe904f8",
-      "created_at": "2026-12-22T16:56:07.346Z"
+      "content_hash": "9ec730c712d61cbb12f59665f7b8945db0e3dbc86c0b75f0162d69a8db77d632",
+      "created_at": "2026-12-30T21:20:54.935Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",
@@ -84267,8 +84269,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "7fdd52b1fb310879b910fc34bad37c905a70cbd85f98b51ff3f5cfb661a2ecbf",
-      "created_at": "2026-12-29T12:28:27.395Z"
+      "content_hash": "fbe7cd54adb115c3f2954fe95190b7b69f6471e9c1589b32b74945aa6dec5007",
+      "created_at": "2026-12-30T21:20:45.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -84285,8 +84287,8 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
       "repository": "fission-fission-learnings",
-      "content_hash": "fbeca42a73755a834eb0e621539099b235c03281f7444e060ece63f2c31ec1d6",
-      "created_at": "2026-12-29T12:32:43.515Z"
+      "content_hash": "361d9620a0d908a9fbd11d132152612301262f9e766447010dd968da99650f45",
+      "created_at": "2026-12-30T21:20:56.435Z"
     },
     "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
@@ -92455,6 +92457,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T19:58:35.520Z"
+    },
+    "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-open-source-legal-opencontracts-human-need-intelligence-open-source-legal-openco.md",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "content_hash": "8113ce2281f922be538e5e3f446904be9d28a8ce9e8adc034356acd3739069c6",
+      "created_at": "2026-12-30T21:20:51.055Z"
+    },
+    "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant": {
+      "record_id": "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-open-source-legal-opencontracts-learnings-human-need-intelligence-open-source-le.md",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "content_hash": "7be0aea3f68c0008d8be0b8e8294d27cdf90af08fdea29ca0fa5af432cf7afc8",
+      "created_at": "2026-12-30T21:20:58.313Z"
     }
   }
 }

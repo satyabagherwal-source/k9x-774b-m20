@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T21:04:24.966Z",
+  "last_updated": "2026-12-30T21:20:50.277Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
-      "verified_at": "2026-12-29T08:02:42.749Z",
+      "content_hash": "2c1e542f3ab23626bf3ea1d6abd871dbfaf8b93926c09a1304b3614391c5f628",
+      "verified_at": "2026-12-30T21:20:50.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T08:02:42.749Z"
+      "last_updated": "2026-12-30T21:20:50.277Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -3546,14 +3546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fission-fission",
-      "content_hash": "a880ff6b8253a3f4edf5dd36e7ac41d001cf934f6ae73b5f724cc6dd31ff6a35",
-      "verified_at": "2026-12-29T12:28:26.621Z",
+      "content_hash": "52a044113ff35a8e3a05aa02cc9a8a3bed043b5835d3eb1bb88c82092c17e56a",
+      "verified_at": "2026-12-30T21:20:45.015Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T12:28:26.621Z"
+      "last_updated": "2026-12-30T21:20:45.015Z"
     },
     "smallstep/cli": {
       "repository": "smallstep/cli",
@@ -17541,14 +17541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "content_hash": "ba0faa015e86b8c6aaff0b4cda507c2b29d5697a182e857d22ccc93ed69ce396",
-      "verified_at": "2026-12-22T16:55:40.661Z",
+      "content_hash": "2372f6f42760f223d90cf1f9dcdff10de910bcc47254c6b0eec4db7544c2a9e3",
+      "verified_at": "2026-12-30T21:20:34.552Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:55:40.661Z"
+      "last_updated": "2026-12-30T21:20:34.552Z"
     },
     "Edge0/Audio8-TTS-Realistic-0.6b": {
       "repository": "Edge0/Audio8-TTS-Realistic-0.6b",

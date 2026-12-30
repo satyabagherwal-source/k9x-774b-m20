@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T21:04:36.775Z",
+  "last_updated": "2026-12-30T21:20:57.947Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208049,6 +208049,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-32BP",
+      "directive_title": "follow a package build observed before the first watch poll",
+      "source_repo": "fission/fission",
+      "source_commit": "5aaeb080",
+      "staged_file": "11_INBOX/candidate-directives/CD-32BP-follow-a-package-build-observed-before-the-first-watch-poll.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3BYZ",
+      "directive_title": "Take a fixed number of queries for many people and rows",
+      "source_repo": "open-source-legal-opencontracts-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3BYZ-take-a-fixed-number-of-queries-for-many-people-and-rows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-3AIB",
+      "directive_title": "CLI: follow a package build observed before the first watch poll",
+      "source_repo": "fission-fission-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3AIB-cli-follow-a-package-build-observed-before-the-first-watch-poll.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E89188",
+      "directive_title": "Take a fixed number of queries for many people and rows",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-source-legal-opencontracts",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E89188-take-a-fixed-number-of-queries-for-many-.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }
