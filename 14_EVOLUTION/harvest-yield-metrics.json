@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T22:00:12.857Z",
-  "total_cycles_completed": 21514,
-  "total_learnings_persisted": 21514,
-  "total_rules_promoted": 18050,
+  "last_updated": "2026-12-30T22:15:25.817Z",
+  "total_cycles_completed": 21517,
+  "total_learnings_persisted": 21517,
+  "total_rules_promoted": 18052,
   "history": [
-    {
-      "timestamp": "2026-12-30T03:45:53.081Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T03:46:04.013Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T03:46:05.800Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T04:05:48.238Z",
       "repository": "google/tcmalloc",
@@ -1403,6 +1382,27 @@
       "repository": "burner22/numbat",
       "learningId": "learn-huggingface-burner22-numbat",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T22:15:11.150Z",
+      "repository": "Edge0/Audio8-TTS-Realistic-Air",
+      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T22:15:12.644Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T22:15:25.817Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

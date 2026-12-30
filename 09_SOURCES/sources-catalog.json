@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "1e195752",
+    "sourceVersion": "f58306d4",
     "license": "AGPL-3.0",
-    "contentHash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
-    "lastHarvestedAt": "2026-12-29T09:21:36.223Z",
+    "contentHash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
+    "lastHarvestedAt": "2026-12-30T22:15:25.809Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "cb32e515",
+    "sourceVersion": "029c31f8",
     "license": "MIT",
-    "contentHash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
-    "lastHarvestedAt": "2026-12-28T22:08:08.765Z",
+    "contentHash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
+    "lastHarvestedAt": "2026-12-30T22:15:12.636Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "a42b5270a1faa220ee094cecabc4877ee47cff29f3007c38bbd72af2fe4617e6",
-    "lastHarvestedAt": "2026-12-22T18:05:09.391Z",
+    "contentHash": "c1c769c0c1d3c267490166e2acd97267cc02c26e6da7e2ecd20626b00ecb8289",
+    "lastHarvestedAt": "2026-12-30T22:15:11.141Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T22:00:12.862Z",
+  "last_updated": "2026-12-30T22:15:25.822Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
-      "verified_at": "2026-12-29T09:21:36.239Z",
+      "content_hash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
+      "verified_at": "2026-12-30T22:15:25.821Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T09:21:36.239Z"
+      "last_updated": "2026-12-30T22:15:25.821Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
-      "verified_at": "2026-12-28T22:08:08.779Z",
+      "content_hash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
+      "verified_at": "2026-12-30T22:15:12.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T22:08:08.779Z"
+      "last_updated": "2026-12-30T22:15:12.648Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "content_hash": "22ebc129b8f9e14128ff31ac6df8096dd4bb107051ad94128b4ed0bb16ebb8fa",
-      "verified_at": "2026-12-30T21:35:29.622Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "content_hash": "c1c769c0c1d3c267490166e2acd97267cc02c26e6da7e2ecd20626b00ecb8289",
+      "verified_at": "2026-12-30T22:15:11.154Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T21:35:29.622Z"
+      "last_updated": "2026-12-30T22:15:11.154Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",

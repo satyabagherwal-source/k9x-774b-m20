@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-VXBB",
-    "timestamp": "2026-12-28T17:55:54.599Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "0892907a2d432613ac0ef33b8d6c25f6f750fa7e8584f2b1f0cc040ae5d68a40",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-HN77",
-    "timestamp": "2026-12-28T18:12:47.923Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-HSX6",
-    "timestamp": "2026-12-28T18:12:55.338Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-HUI9",
     "timestamp": "2026-12-28T18:12:57.393Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7447,51 @@
     "contentHash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-125B",
+    "timestamp": "2026-12-30T22:15:11.135Z",
+    "repository": "Edge0/Audio8-TTS-Realistic-Air",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+    "contentHash": "c1c769c0c1d3c267490166e2acd97267cc02c26e6da7e2ecd20626b00ecb8289",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-13AT",
+    "timestamp": "2026-12-30T22:15:12.629Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-1DGR",
+    "timestamp": "2026-12-30T22:15:25.803Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

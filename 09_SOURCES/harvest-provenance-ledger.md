@@ -22982,3 +22982,6 @@ Every entry in this ledger must capture:
 | `learn-github-kubeedge-kubeedge` | `https://github.com/kubeedge/kubeedge` | `622eb80a` | Multi-dimensional audit evidence | 2026-12-30T21:55:30.216Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8cfa47ad` | Multi-dimensional audit evidence | 2026-12-30T21:55:39.658Z |
 | `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-30T22:00:12.849Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-30T22:15:11.141Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `029c31f8` | Multi-dimensional audit evidence | 2026-12-30T22:15:12.636Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f58306d4` | Multi-dimensional audit evidence | 2026-12-30T22:15:25.809Z |

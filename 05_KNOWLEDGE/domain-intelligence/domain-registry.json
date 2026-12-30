@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T22:00:24.562Z",
+  "last_updated": "2026-12-30T22:15:37.696Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -11643,8 +11643,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "b3e076cc2174c1ea25d8e2da7e706e2ff06e3fdca6bb125e2cf04500f83f067d",
-      "created_at": "2026-12-29T09:21:37.278Z"
+      "content_hash": "a40efdf8f09988ec34b37081e6c60fc32278a14ccfd4eb4f42ce29b9db5ef4ab",
+      "created_at": "2026-12-30T22:15:26.806Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -11712,8 +11712,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "2dab78722ce2008f471a07b69c33e5c37ae285a42589101194fdf0debdfee479",
-      "created_at": "2026-12-24T21:57:30.912Z"
+      "content_hash": "f7d91830e46391b5bea3bd00aebbd03a5389ce38103c71a3f45f5af4dc65bfab",
+      "created_at": "2026-12-30T22:15:37.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -23304,10 +23304,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "f263ff6e598481e74c8b0ff0953b9e02c0b86afd164c955462a18d00fa0471e3",
-      "created_at": "2026-12-30T21:35:30.135Z"
+      "content_hash": "689718d987e47d39658d038e6e2a3b76764584bb6aa5de7feed2402d8eb4fec9",
+      "created_at": "2026-12-30T22:15:11.704Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -23375,8 +23375,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-learnings-research-knowledge-intelligence-hf-e.md",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
-      "content_hash": "fa9bc70e1939cd25af6b99191079487bfca53a6bf6aec0076a9c5da702fa59d0",
-      "created_at": "2026-12-22T18:05:32.318Z"
+      "content_hash": "903c0e7398dfb06af21b9f3c2eb42bd43436668c615570ae120fd74d77cdb3f9",
+      "created_at": "2026-12-30T22:15:33.927Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -28077,8 +28077,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "c82d122ab30b162136701a2148b75ef5821f6878dbc0f2816d1f33a530f10ce9",
-      "created_at": "2026-12-28T22:08:10.112Z"
+      "content_hash": "76b234bc620eeae37676d462d16a5e19d6f04e2f8c58d40e022c16b011403b80",
+      "created_at": "2026-12-30T22:15:13.703Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -28146,8 +28146,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "c65d5a469fde3b16981455998648e4eb5f2f01ddc699271796c6f2da43d16cbe",
-      "created_at": "2026-12-28T22:08:29.676Z"
+      "content_hash": "f12cac2cf01a7e54bd1033a959d13ff50cdc5155dd526a8a7d83450a96c10af3",
+      "created_at": "2026-12-30T22:15:31.876Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T21:22:54.056Z",
+  "timestamp": "2026-12-30T22:15:36.979Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T21:22:54.056Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T22:15:36.979Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `a5b735a4`  
+> **Source Version**: `f58306d4`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T21:22:39.044Z  
+> **Timestamp**: 2026-12-30T22:15:23.542Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T21:22:39.038Z  
+> **Harvest Timestamp**: 2026-12-30T22:15:23.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 44154 stars
+- **Stars / Engagement**: 44309 stars
 
 ---
 
@@ -1303,11 +1303,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9828** (2026-12-24): **[Bug]: v0.5.10 pgvector backend fails all semantic find/search calls with ValidationError in resolve_effective_vectordb**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After upgrading OpenViking Server from `v0.5.8` to `v0.5.10` with `storage.vectordb.backend = "pgvector"` (under `server.auth_mode = "api_key"`), the server starts and passes `/health` and `/ready` (`200 OK`), but **every semantic retrieval call (`POST /api/v1/search/find` and MCP `find`) immediately fails with a Pydantic `ValidationError`**.  This occurs regardless of whether `ov.conf` configures `storage.vectordb.pgvector` using `dsn_env` only **or** split connection fields (`host`/`port`/...) only — there is no configuration-side workaround.  ### Steps to Reproduce  1. Deploy OpenViking Server `v0.5.10` with `server.auth_mode = "api_key"` and `storage.vectordb.backend = "pgvector"` (using either `dsn_env: "OV_POSTGRES_DSN"` or split fields such as `host`/`port`/`db_name`/`user`/`password` in `ov.conf`). 2. Confirm `/health` and `/ready` return `200 OK`. 3. Call `POST /api/v1/search/find` or MCP tool `find` with a valid user API key and non-empty semantic query. 4. Observe `400 INVALID_ARGUMENT` (REST) / `UnexpectedToolError` caused by `ValidationError` (MCP).  ### Expected Behavior  Semantic retrieval (`POST /api/v1/search/find` and MCP `find`) resolves the account's effective `pgvector` configuration from the cluster `ov.conf` and returns matching search results, just as in `v0.5.8`.  ### Actual Behavior  Every semantic retrieval request fails inside `AccountEmbeddingProvider._resource_fo
+- **Issue #10067** (2026-12-30): **[Bug]: VikingDB rerank (/api/vikingdb/rerank) returns 400 "temporarily unavailable in VikingDB. Please use Knowledge Base"**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  When configuring `rerank` with `provider: "vikingdb"` (using a freshly activated Volcengine VikingDB account in `cn-beijing` and valid IAM AK/SK with `VikingdbFullAccess`), `openviking/models/rerank/volcengine_rerank.py` sends requests to `POST https://api-vikingdb.vikingdb.cn-beijing.volces.com/api/vikingdb/rerank` signed with service `"vikingdb"`.  Volcengine now rejects this endpoint with HTTP `400 InvalidParameter` ("Rerank is temporarily unavailable in VikingDB. Please use Knowledge Base if you need rerank capabilities.").  ### Steps to Reproduce  1. Activate Volcengine VikingDB in `cn-beijing` and configure a valid IAM AK/SK with `VikingdbFullAccess`. 2. Configure OpenViking `rerank` with `provider: "vikingdb"` and model `doubao-seed-rerank` (`251028`) or `bge-reranker-v2-m3`. 3. Trigger rerank via `openviking/models/rerank/volcengine_rerank.py` (sends `POST https://api-vikingdb.vikingdb.cn-beijing.volces.com/api/vikingdb/rerank` signed with `service="vikingdb"`). 4. Observe HTTP `400 InvalidParameter` error.  ### Expected Behavior  Please add support for (or migrate the Volcengine rerank client to) Volcengine Knowledge Base's `/api/knowledge/service/rerank` endpoint (`service="air"`, `rerank_model`), or make the host/path/service/payload adapter configurable under `rerank` so Volcengine users can use `doubao-seed-rerank` natively without an external proxy.  ### Actual Behavior  Volceng
 
-- **Issue #9776** (2026-12-23): **[Bug]: SuperAgent workers drop the user's own plugins, MCP servers and skills on several runtimes**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  The Codex, TraeX and Claude Code behavior below was reproduced locally with throwaway config homes. The Qoder and DSH rows come from reading the launch code; neither CLI was run.  ### Bug Description  A SuperAgent worker should keep what the user's coding agent already has: plugins, MCP servers, skills and CLI tools. Only the OpenViking pieces should go, because the daemon Core manages OpenViking. [openviking-ownership.md](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/docs/openviking-ownership.md#L33) already says so: "Only OpenViking's pieces go; the owner's other plugins stay."  Several worker launches remove much more than that:  | Worker runtime | What the user loses | Where | | --- | --- | --- | | Codex, TraeX | All plugins, with their MCP servers and skills. On Codex, ChatGPT app connectors too. Hand-written `mcp_servers` and user skills stay. | [shared launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L218) | | Qoder | User settings, plugins, MCP servers and skills, plus the built-in skills. The router can be given an MCP config file; the worker cannot. | [launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L369-L373) | | DSH | Plugins and MCP servers: the wo
+- **Issue #10040** (2026-12-28): **[Bug]: TaskTracker cleanup fails every 10 minutes with AGFSNotADirectoryError when a non-directory file exists at /local root**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  OpenViking's TaskTracker periodic cleanup logs [TaskTracker] cleanup error with AGFSNotADirectoryError every 600 seconds, indefinitely.  The scan in openviking/service/task/store_file.py::_iter_task_payloads() lists the AGFS root (/local) and treats every returned entry name as an account ID. In a stock deployment that root contains ragfs's own 0-byte backend_meta.json, created automatically when the localfs backend is mounted. For that "account", _owner_users() calls ls on <root>/backend_meta.json/..., which raises AGFSNotADirectoryError. Both _iter_task_payloads() and _owner_users() catch only AGFSNotFoundError / FileNotFoundError, so the exception escapes, aborts the cleanup scan for that cycle, and repeats on the next scheduler tick.  ### Steps to Reproduce  1. Run openviking-server 0.6.0 with the default localfs storage plugin (storage.workspace set; no encryption or multi-write settings). 2. Confirm the AGFS root contains ragfs's backend_meta.json (0 bytes) next to the account directories: ls <workspace>/viking shows _system, default, pine, and backend_meta.json. The file is created automatically when the server starts and mounts the localfs backend. 3. Let the server run. A [TaskTracker] cleanup error with error_type="AGFSNotADirectoryError" appears on every 600-second scheduler tick. 4. Delete/move backend_meta.json while the server is running — errors stop. Restart the server — the f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1324,997 +1324,648 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd001fc8` (2026-12-25)
-**Commit Message**: deps: require Volcengine Python SDK 5.0.65 for Ark (#9735)
+### Incident Patch 1: `6522a237` (2026-12-29)
+**Commit Message**: fix(gateway)!: require the management key to change upstreams and profiles (#10132)
 
-* deps: require Volcengine Python SDK 5.0.65 for Ark
+Without a management key, any authenticated user could change the account's
+shared upstreams and context profiles. Writes now need the key; with no key
+configured they are refused for everyone, root included, with 403
+management_key_not_configured. A local dev-mode OpenViking stays keyless.
 
-* chore(deps): sync uv.lock with Volcengine SDK 5.0.65
+- VLM import follows the same rule; vlm_import_forbidden is gone.
+- /access warnings carry management_key_not_configured for a caller who
+  cannot write because no key is set; the public-cloud warning is removed.
+- openviking-server init always leaves an API-key server with a key and
+  keeps the saved gateway section on "Start over"; openviking-gateway init
+  defaults to setting one; Studio's Enable card always ends with a key and
+  never overwrites an existing one.
+- Studio shows a "no management key" notice instead of an unlock prompt
+  that cannot succeed.
 
-pyproject.toml requires volcengine-python-sdk[ark]>=5.0.65, but uv.lock still locked 5.0.14 with specifier >=5.0.3. Regenerate the lockfile so uv sync --locked and --frozen both use 5.0.65.
+Model requests, key issuance, logs and management_api: false deployments
+are unchanged.
 
-* chore(deps): depend on volcengine-ark-runtime directly
-
-volcengine-python-sdk 5.0.65 is a meta-package that pulls in 155 volcenginesdk-* service packages and no longer provides the [ark] extra. OpenViking only imports volcenginesdkarkruntime, which is shipped by volcengine-ark-runtime 5.0.65, so depend on it directly to keep base installs lean. The lockfile still lists the service packages because the bot extra's agent-sandbox requires volcengine-python-sdk.
-
-* fix(deps): require volcengine-python-sdk>=5.0.65 for bot extra
-
-agent-sandbox accepts volcengine-python-sdk>=4.0.17, so an existing 5.0.14 monolithic wheel could coexist with volcengine-ark-runtime and conflict on volcenginesdkarkruntime files. Pin the meta-package to >=5.0.65 in the bot extra; base installs stay lean.
-
-**File**: `pyproject.toml` (modified, +5/-1)
+**File**: `deploy/helm/README.md` (modified, +11/-8)
 ```diff
-@@ -57,7 +57,7 @@ dependencies = [
-     "json-repair>=0.25.0",
-     "apscheduler>=3.11.0",
-     "volcengine>=1.0.216",
--    "volcengine-python-sdk[ark]>=5.0.3",
-+    "volcengine-ark-runtime>=5.0.65",
-     "fastapi>=0.128.0",
-     "uvicorn>=0.39.0",
-     "xxhash>=3.0.0",
-@@ -208,6 +208,10 @@ bot = [
-   "opensandbox>=0.1.5",
-   "opensandbox-server>=0.1.6",
-   "agent-sandbox>=0.0.23",
-+  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
-+  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
-+  # ships overlapping volcenginesdkarkruntime files.
-+  "volcengine-python-sdk>=5.0.65",
-   "fusepy>=3.0.1",
-   "opencode-ai>=0.1.0a0",
-   # Auth dependencies
+@@ -179,7 +179,7 @@ annotations for you. With NGINX:
+ ```yaml
+ gateway:
+   enabled: true
+-  existingSecret: ""  # optional: Secret with a management-key entry
++  existingSecret: openviking-gateway  # Secret with a management-key entry, created below
+ config:
+   server:
+     auth_mode: api_key
+@@ -211,13 +211,13 @@ setup guides and file upload links are built from it, with `/context` appended.
+ The gateway encrypts its stored data with the server's `config.encryption` settings; with
+ server encryption off, it stores them unencrypted.
+ 
+-`gateway.existingSecret` optionally names a Secret. Both entries are optional:
++`gateway.existingSecret` names a Secret with these entries:
+ 
+ - `management-key` (at least 32 characters) is passed as
+-  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. With it, only requests that carry this key can change
+-  upstreams and context profiles; see
++  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. Changing upstreams and context profiles requires this
++  key; without one they are read-only. See
+   [Gateway management key](https://docs.openviking.ai/en/guides/22-gateway-operations#gateway-management-key).
+-- `encryption-key` is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
++- `encryption-key` (optional) is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+   It is only read once, to migrate data stored by the v0.5.0 gateway.
+ 
+ ```bash
+@@ -246,8 +246,8 @@ setting only after switching to a remote vectordb backend such as VikingDB.
+   `/api/v1/admin/gateway/...` to `/gateway/admin/...`. The prefix is now `/context`
+   (`https://ov.example.com/context/v1` and `/context/admin/...`), and `/gateway` will be
+   removed soon; switch to `/context`.
+-- The shared admin token is gone and does not act as a management key. To restrict
+-  changes to upstreams and context profiles, add a `management-key` entry to
++- The shared admin token is gone and does not act as a management key. To change
++  upstreams and context profiles, add a `management-key` entry to
+   `gateway.existingSecret`.
+ 
+ For deployment, Studio management, backups and troubleshooting, see
+@@ -267,8 +267,11 @@ then run `PYTHONPATH=. python scripts/gateway_chart_check.py` and the gateway ki
+ (`tests/gateway/e2e`) against that release image.
+ 
+ ```bash
++kubectl create secret generic gateway-credentials \
++  --from-literal=management-key="$(openssl rand -base64 32)"
+ helm upgrade --install gateway ./deploy/helm/openviking-gateway \
+   --set-string image.tag='<gateway-image-tag>' \
++  --set-string existingSecret=gateway-credentials \
+   --set-string config.openviking_url=https://ov.example.com
+ ```
+ 
+@@ -331,7 +334,7 @@ example, shutdown timing and operations, see the [gateway operations guide](../.
+ | `extraVolumes` | Additional pod volumes | `[]` |
+ | `extraVolumeMounts` | Additional container volume mounts | `[]` |
+ | `gateway.enabled` | Run OpenViking Context API inside the server container, under `/context` on the server port | `false` |
+-| `gateway.existingSecret` | Optional Secret with optional entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
++| `gateway.existingSecret` | Secret with entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
+ 
+ ## Upgrading
+ 
 ```
 
-**File**: `scripts/check-hermes-quick-local.py` (modified, +1/-1)
+**File**: `deploy/helm/openviking-gateway/values.yaml` (modified, +3/-2)
 ```diff
-@@ -371,7 +371,7 @@ def do_POST(self):
-                 versions = json.loads(subprocess.check_output(
-                     [str(server.paths.runtime_python), "-c",
-                      "import json; from importlib.metadata import version; "
--                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-python-sdk','litellm','llama-cpp-python')}))"],
-+                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-ark-runtime','litellm','llama-cpp-python')}))"],
-                     text=True, timeout=30,
-                 ))
-                 from packaging.requirements import Requirement
+@@ -8,8 +8,9 @@ image:
+   pullPolicy: IfNotPresent
+ imagePullSecrets: []
+ 
+-# Optional management-key and redis-password entries; root-key is required for
+-# enabled local/KMS encryption. See the operations guide for generating it.
++# Secret name. Entries: management-key (32+ characters; without it upstreams and context
++# profiles are read-only), redis-password for Redis storage, and root-key for enabled
++# local/KMS encryption. See the operations guide for generating them.
+ existingSecret: ""
+ config:
+   openviking_url: http://openviking:1933
 ```
 
-**File**: `uv.lock` (modified, +2027/-14)
+**File**: `deploy/helm/openviking/values.yaml` (modified, +3/-2)
 ```diff
-@@ -3844,7 +3844,7 @@ dependencies = [
-     { name = "urllib3" },
-     { name = "uvicorn" },
-     { name = "volcengine" },
--    { name = "volcengine-python-sdk", extra = ["ark"] },
-+    { name = "volcengine-ark-runtime" },
-     { name = "xxhash" },
- ]
+@@ -5,8 +5,9 @@ replicaCount: 1
+ # OpenViking Context API (gateway) runs inside the server under /context on the same port and uses the server's encryption settings.
+ gateway:
+   enabled: false
+-  # Optional Secret name. Entries (each optional): management-key (32+ characters) and
+-  # encryption-key (the v0.5.0 gateway key, read only to migrate old data).
++  # Secret name. Entries: management-key (32+ characters; without it upstreams and context
++  # profiles are read-only) and encryption-key (the v0.5.0 gateway key, read only to migrate
++  # old data).
+   existingSecret: ""
  
-@@ -3897,6 +3897,7 @@ bot = [
-     { name = "slack-sdk" },
-     { name = "socksio" },
-     { name = "tavily-python" },
-+    { name = "volcengine-python-sdk" },
-     { name = "websocket-client" },
-     { name = "websockets" },
- ]
-@@ -4136,7 +4137,8 @@ requires-dist = [
-     { name = "uvicorn", specifier = ">=0.39.0" },
-     { name = "uvloop", marker = "sys_platform != 'win32' and extra == 'gateway-fast'", specifier = ">=0.21" },
-     { name = "volcengine", specifier = ">=1.0.216" },
--    { name = "volcengine-python-sdk", extras = ["ark"], specifier = ">=5.0.3" },
-+    { name = "volcengine-ark-runtime", specifier = ">=5.0.65" },
-+    { name = "volcengine-python-sdk", marker = "extra == 'bot'", specifier = ">=5.0.65" },
-     { name = "websocket-client", marker = "extra == 'bot'", specifier = ">=1.6.0" },
-     { name = "websockets", marker = "extra == 'bot'", specifier = ">=12.0" },
-     { name = "wheel", marker = "extra == 'build'" },
-@@ -7442,27 +7444,2038 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/73/f3/6ac704fcd1b085d99f115a774a6e9d1c14ce11966aa6fe551c062f39eecb/volcengine-1.0.216-py3-none-any.whl", hash = "sha256:b25f8d3f71321803ebf6adc211772e0c18b8352d7bd7b63b6e0a626dfa2201ab", size = 797686, upload-time = "2026-02-05T12:00:30.785Z" },
- ]
+ image:
+```
+
+**File**: `docker-compose.yml` (modified, +2/-1)
+```diff
+@@ -28,7 +28,8 @@ services:
+     volumes:
+       - ~/.openviking:/app/.openviking
+     environment:
+-      # Set OPENVIKING_GATEWAY_ENABLED=true in .env to run the gateway on this port.
++      # Set OPENVIKING_GATEWAY_ENABLED=true in .env to run the gateway on this port, and
++      # OPENVIKING_GATEWAY_MANAGEMENT_KEY (32+ characters) to change upstreams and context profiles.
+       OPENVIKING_GATEWAY_ENABLED: ${OPENVIKING_GATEWAY_ENABLED:-}
+       OPENVIKING_GATEWAY_MANAGEMENT_KEY: ${OPENVIKING_GATEWAY_MANAGEMENT_KEY:-}
+       # Only read once, to migrate data stored by the v0.5.0 gateway.
+```
+
+**File**: `docs/en/agents/gateway/operations.md` (modified, +21/-6)
+```diff
+@@ -21,21 +21,28 @@ Operations guide covering deployment, reverse proxies, management keys, encrypti
  
-+[[package]]
-+name = "volcengine-ark-runtime"
-+version = "5.0.65"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "anyio" },
-+    { name = "cryptography" },
-+    { name = "httpx" },
-+    { name = "pydantic" },
-+    { name = "typing-extensions" },
-+    { name = "volcenginesdk-ark" },
-+    { name = "volcenginesdk-core" },
-+]
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/f6/b1/9955f5509f9ca8b047f66a20028d63c0415684fb7654caccd7e653aded90/volcengine_ark_runtime-5.0.65-py3-none-any.whl", hash = "sha256:e9828bd635a72ca725c8b8c07f5403b3ed32b0178294dcddd04df264656cf570", size = 339722, upload-time = "2026-12-24T11:12:05.985Z" },
-+]
+ Disabled by default; enable via any of three ways (stores data in `<storage.workspace>/gateway`):
+ 1. **CLI wizard**: `openviking-server init` → enable same-port gateway and restart.
+-2. **Config**: add `{"gateway": {"enabled": true}}` to `ov.conf` and restart.
++2. **Config**: add `{"gateway": {"enabled": true, "management_key": "<management-key>"}}` to `ov.conf` and restart.
+ 3. **Studio**: `root` clicks **Context API → Enable gateway** (requires single worker and writable `ov.conf`).
+ 
++With API keys, the wizard and Studio generate a [management key](#gateway-management-key) if there is none and show it once. A local dev-mode server needs no key.
 +
- [[package]]
- name = "volcengine-python-sdk"
--version = "5.0.14"
-+version = "5.0.65"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "volcengine-ark-runtime" },
-+    { name = "volcenginesdk-acep" },
-+    { name = "volcenginesdk-advdefence" },
-+    { name = "volcenginesdk-advdefence20230308" },
-+    { name = "volcenginesdk-aidap" },
-+    { name = "volcenginesdk-aiotvideo" },
-+    { name = "volcenginesdk-aiotvideo20231001" },
-+    { name = "volcenginesdk-alb" },
-+    { name = "volcenginesdk-apig" },
-+    { name = "volcenginesdk-apig20221112" },
-+    { name = "volcenginesdk-apmplusserver" },
-+    { name = "volcenginesdk-ark" },
-+    { name = "volcenginesdk-arkclaw" },
-+    { name = "volcenginesdk-audiodrama" },
-+    { name = "volcenginesdk-autoscaling" },
-+    { name = "volcenginesdk-billing" },
-+    { name = "volcenginesdk-bio" },
-+    { name = "volcenginesdk-bmq" },
-+    { name = "volcenginesdk-bmq20240901" },
-+    { name = "volcenginesdk-bytehouse20250730" },
-+    { name = "volcenginesdk-bytehousece20240831" },
-+    { name = "volcenginesdk-cbr" },
-+    { name = "volcenginesdk-cdn" },
-+    { name = "volcenginesdk-cen" },
-+    { name = "volcenginesdk-certificateservice" },
-+    { name = "volcenginesdk-cfs" },
-+    { name = "volcenginesdk-clawsentry" },
-+    { name = "volcenginesdk-clb" },
-+    { name = "volcenginesdk-cloudcontrol" },
-+    { name = "volcenginesdk-clouddetect" },
-+    { name = "volcenginesdk-clouddetect20251031" },
-+    { name = "volcenginesdk-cloudidentity" },
-+    { name = "volcenginesdk-cloudmonitor" },
-+    { name = "volcenginesdk-cloudmonitor20251201" },
-+    { name = "volcenginesdk-cloudtrail" },
-+    { name = "volcenginesdk-cloudtrail20180101" },
-+    { name = "volcenginesdk-config" },
-+    { name = "volcenginesdk-core" },
-+    { name = "volcenginesdk-coze20250601" },
-+    { name = "volcenginesdk-cp" },
-+    { name = "volcenginesdk-cpaas" },
-+    { name = "volcenginesdk-cr" },
-+    { name = "volcenginesdk-cv20240606" },
-+    { name = "volcenginesdk-dataleap" },
-+    { name = "volcenginesdk-dataleap20260301" },
-+    { name = "volcenginesdk-dbw" },
-+    { name = "volcenginesdk-directconnect" },
-+    { name = "volcenginesdk-dms" },
-+    { name = "volcenginesdk-dms20250101" },
-+    { name = "volcenginesdk-dns" },
-+    { name = "volcenginesdk-dramart" },
-+    { name = "volcenginesdk-dts" },
-+    { name = "volcenginesdk-dts20180101" },
-+    { name = "volcenginesdk-ecs" },
-+    { name = "volcenginesdk-edx" },
-+    { name = "volcenginesdk-efs" },
-+    { name = "volcenginesdk-emr" },
-+    { name = "volcenginesdk-escloud" },
-+    { name = "volcenginesdk-fasttrack" },
-+    { name = "volcenginesdk-filenas" },
-+    { name = "volcenginesdk-flink20250101" },
-+    { name = "volcengi
+ ### Docker Compose and Docker {#docker-compose}
+ 
+-Set `OPENVIKING_GATEWAY_ENABLED=true` in `.env` (plus optional `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, `OPENVIKING_PUBLIC_BASE_URL`) and run `docker compose up -d` (use `up -d`, not `restart`, after editing `.env`).
++Set `OPENVIKING_GATEWAY_ENABLED=true` and `OPENVIKING_GATEWAY_MANAGEMENT_KEY` in `.env` (plus optional `OPENVIKING_PUBLIC_BASE_URL`) and run `docker compose up -d` (use `up -d`, not `restart`, after editing `.env`).
+ 
+ ### Embedded Helm chart {#embedded-helm}
+ 
+ Keep `replicaCount: 1` in `deploy/helm/openviking` (encryption inherits `config.encryption`; see [Helm README](https://github.com/volcengine/OpenViking/blob/main/deploy/helm/README.md#openviking-context-api)):
+ 
++```bash
++kubectl create secret generic openviking-gateway \
++  --from-literal=management-key="$(openssl rand -base64 32)"
++```
++
+ ```yaml
+ gateway:
+   enabled: true
+-  existingSecret: ""  # optional Secret with key: management-key
++  existingSecret: openviking-gateway
+ config:
+   gateway:
+     public_url: https://ov.example.com
+@@ -51,7 +58,8 @@ Run `openviking-gateway init` to create `~/.openviking/gateway.conf` (overridabl
+ {
+   "openviking_url": "https://ov.example.com",
+   "host": "127.0.0.1",
+-  "port": 1935
++  "port": 1935,
++  "management_key": "<management-key>"
+ }
+ ```
+ 
+@@ -64,13 +72,16 @@ docker run -d --no-healthcheck -p 1935:1935 \
+   ghcr.io/volcengine/openviking:'<gateway-image-tag>' openviking-gateway
+ ```
+ 
+-Startup checks: exits if Redis `PING` fails; rejects `trusted` auth; public binds probe OpenViking with backoff until `api_key` mode is confirmed (size K8s `startupProbe`); always set `OPENVIKING_GATEWAY_MANAGEMENT_KEY` when pointing at public cloud endpoints.
++Startup checks: exits if Redis `PING` fails; rejects `trusted` auth; public binds probe OpenViking with backoff until `api_key` mode is confirmed (size K8s `startupProbe`).
+ 
+ ### Standalone Helm chart (`deploy/helm/openviking-gateway`) {#standalone-helm}
+ 
+ ```bash
++kubectl create secret generic gateway-credentials \
++  --from-literal=management-key="$(openssl rand -base64 32)"
+ helm upgrade --install gateway ./deploy/helm/openviking-gateway \
+   --set-string image.tag='<gateway-image-tag>' \
++  --set-string existingSecret=gateway-credentials \
+   --set-string config.openviking_url=https://ov.example.com
+ ```
+ 
+@@ -96,7 +107,10 @@ Four required proxy rules ([Encryption & public access](../../operate/security/e
+ 
+ ### Gateway management key {#gateway-management-key}
+ 
+-Optional secret (≥ 32 chars, e.g. `openssl rand -base64 32`). When set, **only** requests carrying `X-OpenViking-Gateway-Management-Key` can edit upstreams and profiles (even `root`/admins). Configure via `init`, `management_key`, `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, or Helm Secret; restart to apply (rotation never affects issued keys).
++Changing upstreams and context profiles, including importing OpenViking model settings, requires this deployment-wide key in `X-OpenViking-Gateway-Management-Key`, even for `root` and admins. **Without a key configured, upstreams and profiles are read-only for everyone.** The one exception is a local dev-mode OpenViking server, which needs no key.
++
++- **Set it**: use at least 32 characters (e.g. `openssl rand -base64 32`) via `init`, `management_key`, `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, or the Helm Secret, then restart. Rotation never affects issued keys.
++- **Not needed for**: model requests, issuing keys, logs, and `management_api: false` deployments.
+ 
+ ### Encryption {#encryption}
+ 
+@@ -192,6 +206,7 @@ Check three places first: Studio **Overview → OpenViking** card, **Requests**
+ | `host_routing requires trusted_host_headers: true and management_api: false` | Set both, or turn [`host_routing`](#host-routing) off |
+ | Studio: **Gateway not enabled (404)** / **Invalid API key (401)** | Enable `gateway.enabled: true` and restart, or fix key / `openviking_url` |
+ | Read-only Upstreams/Profiles (`management_key_required`) | Click **Enter gateway management key** to unlock |
++| Read-only Upstreams/Profiles (`management_key_not_configured`) | Set a [management key](#gateway-management-key) and restart |
+ 
+ ### Key issuance and client/upstream errors {#key-an
+```
+
+**File**: `docs/en/agents/gateway/overview.md` (modified, +3/-3)
+```diff
+@@ -25,7 +25,7 @@ Within an OpenViking account, **upstreams** and **context profiles** are shared
+ | **Upstream** | Model endpoint and credential; one protocol per upstream ([Upstreams](studio-management.md#upstreams)). |
+ | **Context profile** | Named recall, saving, compaction, tool, and sealing policy ([Profiles](studio-management.md#context-profiles)). |
+ | **Gateway key (`ovgw_…`)** | Binds 1 OpenViking user + 1 context profile + selected upstreams ([Keys](studio-management.md#gateway-keys)). |
+-| **Management key (`ovgm_…`)** | Optional deployment secret gating upstream/profile edits ([Management key](operations.md#gateway-management-key)). |
++| **Management key (`ovgm_…`)** | Deployment secret required to change upstreams and profiles ([Management key](operations.md#gateway-management-key)). |
+ | **OpenViking tools** | `openviking_*` tools executed inside the gateway during replies ([Built-in tools](connect-clients.md#openviking-tools)). |
+ 
+ ## Architecture and turn lifecycle {#how-it-works}
+@@ -85,9 +85,9 @@ Prerequisite: a working OpenViking server (see [Quickstart](../../getting-starte
+ 
+ ### Remote server (API keys) {#remote-server}
+ 
+-1. Run `openviking-server init` for remote binding with gateway enabled (optionally generate a `ovgm_…` management key to lock edits) and restart.
++1. Run `openviking-server init` for remote binding with gateway enabled, copy the generated `ovgm_…` management key, and restart.
+ 2. Sign in to `https://ov.example.com/studio/` with your OpenViking API key → **Context API**.
+-3. Add and **Test** an upstream → create a recommended profile → issue a `ovgw_…` key.
++3. Click **Enter gateway management key** and paste it → add and **Test** an upstream → create a recommended profile → issue a `ovgw_…` key.
+ 
+ ### Send a test request and verify memory {#verify-memory}
+ 
+```
+
+**File**: `docs/en/agents/gateway/studio-management.md` (modified, +2/-2)
+```diff
+@@ -21,8 +21,8 @@ Sign in to Studio with your OpenViking API key (none in local dev) and open **Co
+ 
+ ### Who can change what and unlocking editing {#who-can-change-what}
+ 
+-- **No management key**: any signed-in account user can edit upstreams/profiles; users issue keys for self, admins for account users.
+-- **Management key set (`ovgm_…`)**: viewing is open, but **all edits (even for admins and `root`) require clicking Enter gateway management key** (valid for the current browser tab; grants no extra key-issuing rights).
++- **Upstreams and profiles**: every account user can view them. To edit, click **Enter gateway management key** and paste the `ovgm_…` key (even as admin or `root`; valid for the current browser tab). If the deployment has no key, they stay read-only until the operator [sets one](operations.md#gateway-management-key). Local dev mode needs no key.
++- **Gateway keys**: users issue keys for self, admins for account users. The management key plays no part here.
+ 
+ ### Get started checklist and Quick mode {#get-started-checklist}
+ 
+```
+
+**File**: `docs/en/operate/deployment/upgrade.md` (modified, +1/-0)
+```diff
+@@ -55,6 +55,7 @@ Working Memory now defaults to `working_memory.enabled=false` (commits still arc
+ | **Watch API semantics** | Re-importing with `watch_interval > 0` no longer updates/resumes an existing Watch (`409 Conflict`). Use `PATCH /api/v1/watches/{task_id}` or delete and recreate; manage shared Connector targets by `task_id`. |
+ | **OpenViking Context API (formerly OpenViking Gateway)** | The address prefix is now `/context`; `/gateway` will be removed soon, so switch clients to `/context`. Proxies that route by path must forward `/context`, which upload and download links now use. Keys, commands and config names are unchanged. |
+ | **OpenViking Context API settings** | `session_ttl_seconds` (default `86400`) replaces `session_ttl_days`; turns write immediately after reply (update alerts for `capture_issues: {"failed": n}`); omitting `disabled_tools` enables all tools; file logs rotate hourly (`requests.jsonl.YYYY-MM-DD_HH`). |
++| **OpenViking Context API management key** | Affects `api_key`-mode installs that enabled the Context API on v0.5.1–v0.6.0 without a management key. Model traffic and issued keys keep working, but editing or testing upstreams, fetching their models, editing context profiles and importing VLM settings return `403 management_key_not_configured`. Set `gateway.management_key` or `OPENVIKING_GATEWAY_MANAGEMENT_KEY` (32+ characters) and restart. Then review existing upstreams and profiles: any account user could change them before, and records carry no author. |
+ | **LangChain / LangGraph** | Removed `openviking.integrations.langchain` from the server package. Install `langchain-openviking` and import from `langchain_openviking` (use `with_openviking_memory(..., history_factory=...)` with host history). |
+ | **Coding plugins & Pi 0.4.0** | Claude Code and Codex plugins merged into `examples/agent-hook-plugin` v1.0 (re-trust hooks in Codex); workspace peers default to `git` (`peer.source: "cwd"` restores directory derivation); Pi 0.4.0 switches to `openviking_*` server MCP tools and rejects Root keys. |
+ 
 ```
 
 ---
 
-### Incident Patch 2: `a5b735a4` (2026-12-27)
-**Commit Message**: fix(superagent): preserve delivered Lark card text in OpenViking session history (#9972)
+### Incident Patch 2: `1c81c5b5` (2026-12-30)
+**Commit Message**: fix(ragfs): 修复 S3FS 负缓存未失效导致 PathLock 建目录 500 的问题 (#10192)
 
-Record the readable text of a delivered inline Lark card in the session journal, so handoff and OpenViking sync no longer see only a placeholder.
+S3 写入对象会隐式物化祖先目录前缀，但此前写路径未清理祖先目录的负向 stat_cache，
+mkdir/create/write(CreateNew) 命中 AlreadyExists 时也跳过了缓存失效，叠加
+ensure_lock_dir 兜底 stat 未绕过缓存，导致 sessions/commit 在 S3FS + FilesystemPathLock
+下并发落盘 messages.jsonl 与 .meta.json 时稳定报 failed to create lock dir: already exists。
 
-**File**: `superagent/docs/ov-session-context.md` (modified, +9/-0)
+**File**: `crates/ragfs/src/lock/provider.rs` (modified, +7/-1)
 ```diff
-@@ -121,6 +121,15 @@ file in OpenViking changed only on the owner's request; the owner's
- standing rules are the owner's preferences. Sessions created before this
- kept the server's default policy until `/new`.
- Native reasoning and arbitrary tool results are not session archives.
-+
-+When delivery of an agent's inline Lark card succeeds, the same outbound
-+journal row carries up to 4,000 characters of visible text for handoff and OV
-+sync. This includes titles, Markdown, nested panels and supported table cells
-+in one language. Callback values, image keys and local paths stay out. Cards
-+without readable text and uncertain deliveries keep the placeholder. Previously
-+synced messages are not backfilled. The outbox summary and delivery key do
-+not change.
-+
- An outbound row still `PENDING` holds the sync cursor until it settles; a
- handoff prepared meanwhile carries the rows before it.
+@@ -12,6 +12,7 @@ use futures::future::BoxFuture;
+ use futures::stream::{FuturesUnordered, StreamExt};
+ use tokio::sync::RwLock;
  
++use crate::core::context::{FsContextInner, FS_CTX};
+ use crate::core::internal_names::is_hidden_runtime_lock_name;
+ use crate::core::FileSystem;
+ use crate::crypto;
+@@ -917,7 +918,12 @@ impl FilesystemPathLockProvider {
+         }
+         for directory in missing.into_iter().rev() {
+             if let Err(error) = self.fs.mkdir(&directory, 0o755).await {
+-                match self.fs.stat(&directory).await {
++                let bypass_ctx = Arc::new(
++                    FS_CTX
++                        .try_with(|ctx| ctx.as_ref().clone().with_bypass_cache(true))
++                        .unwrap_or_else(|_| FsContextInner::new("").with_bypass_cache(true)),
++                );
++                match FS_CTX.scope(bypass_ctx, self.fs.stat(&directory)).await {
+                     Ok(info) if info.is_dir => {}
+                     _ => {
+                         return Err(PathLockError::Io(format!(
 ```
 
-**File**: `superagent/packages/daemon/src/actions/card-text.mjs` (added, +89/-0)
+**File**: `crates/ragfs/src/lock/tests/test_acquire.rs` (modified, +9/-5)
 ```diff
-@@ -0,0 +1,89 @@
-+// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
-+// SPDX-License-Identifier: AGPL-3.0
-+
-+import { localeValues } from '../lark-locales.mjs';
-+
-+// Outbound cards can carry private callback values, image aliases and layout
-+// metadata. Read only display fields, never arbitrary strings from the payload.
-+const MAX_TEXT_CHARS = 4000;
-+const list = (value) => Array.isArray(value) ? value : [];
-+const text = (value) => typeof value === 'string' ? value.trim() : '';
-+
-+function label(node) {
-+  return localeValues(node?.i18n).map(text).find(Boolean) || text(node) || text(node?.content)
-+    || localeValues(node?.i18n_content).map(text).find(Boolean) || '';
-+}
-+
-+function tableLines(table, add) {
-+  const columns = list(table.columns).filter((column) => text(column?.name)
-+    && ['text', 'lark_md', 'markdown', 'number', 'options'].includes(column.data_type ?? 'text'));
-+  if (!columns.length) return;
-+  const line = (cells) => { if (cells.some(Boolean)) add(cells.join(' | ')); };
-+  line(columns.map((column) => text(column.display_name)));
-+  for (const row of list(table.rows)) {
-+    line(columns.map(({ name, data_type }) => {
-+      const value = row?.[name];
-+      if (data_type === 'options') return list(value).map((item) => text(item?.text)).filter(Boolean).join(', ');
-+      return typeof value === 'number' ? String(value) : text(value);
-+    }));
-+  }
-+}
-+
-+export function cardJournalText(card) {
-+  // Bound the projection even when many columns reference the same cell.
-+  const chars = [];
-+  function add(line) {
-+    if (!line || chars.length > MAX_TEXT_CHARS) return;
-+    if (chars.length) chars.push('\n');
-+    for (const char of line) {
-+      chars.push(char);
-+      if (chars.length > MAX_TEXT_CHARS) break;
-+    }
-+  }
-+  const header = (node) => {
-+    add(label(node?.title));
-+    add(label(node?.subtitle));
-+  };
-+  function visit(nodes, depth = 0) {
-+    if (depth > 12) return;
-+    for (const node of list(nodes)) {
-+      switch (node?.tag) {
-+        case 'markdown': case 'plain_text': case 'lark_md':
-+          add(label(node));
-+          break;
-+        case 'div':
-+          add(label(node.text));
-+          for (const field of list(node.fields)) add(label(field?.text));
-+          break;
-+        case 'collapsible_panel':
-+          header(node.header);
-+          visit(node.elements, depth + 1);
-+          break;
-+        case 'column_set':
-+          for (const column of list(node.columns)) visit(column?.elements, depth + 1);
-+          break;
-+        case 'note': case 'form': case 'interactive_container':
-+          visit(node.elements, depth + 1);
-+          break;
-+        case 'table':
-+          tableLines(node, add);
-+          break;
-+      }
-+    }
-+  }
-+  // A global translation replaces its base field only if it yields text.
-+  function localized(map, fallback, read) {
-+    const start = chars.length;
-+    for (const value of localeValues(map)) {
-+      read(value);
-+      if (chars.length > start) return;
-+    }
-+    read(fallback);
-+  }
-+  localized(card.i18n_header, card.header, header);
-+  const body = card.schema === '2.0' ? card.body : card;
-+  localized(body.i18n_elements, body.elements, visit);
-+  if (!chars.length) return null;
-+  const bodyText = chars.length > MAX_TEXT_CHARS ? chars.slice(0, MAX_TEXT_CHARS - 1).join('') + '…' : chars.join('');
-+  return '[interactive card] ' + bodyText;
-+}
+@@ -70,11 +70,15 @@ use super::*;
+         }
+ 
+         async fn stat(&self, path: &str) -> FsResult<FileInfo> {
+-            if path == self.shared_parent
+-                && self.initial_missing_stats.fetch_add(1, Ordering::SeqCst) < 2
+-            {
+-                self.initial_stat_barrier.wait().await;
+-                return Err(Error::not_found(path));
++            if path == self.shared_parent {
++                if self.initial_missing_stats.fetch_add(1, Ordering::SeqCst) < 2 {
++                    self.initial_stat_barrier.wait().await;
++                    return Err(Error::not_found(path));
++                }
++                // Model a stale negative stat cache unless the caller bypasses cache.
++                if !crate::core::context::FsContextView::current().bypass_cache() {
++                    return Err(Error::not_found(path));
++                }
+             }
+             self.inner.stat(path).await
+         }
 ```
 
-**File**: `superagent/packages/daemon/src/actions/content.mjs` (modified, +4/-2)
+**File**: `crates/ragfs/src/plugins/s3fs/cache.rs` (modified, +16/-0)
 ```diff
-@@ -4,6 +4,7 @@
- import fs from 'node:fs';
- import path from 'node:path';
- import { createHash } from 'node:crypto';
-+import { cardJournalText } from './card-text.mjs';
- import { preparePrivateDirectory } from '../private-temp.mjs';
- import { readWorkspaceFile } from '../workspace-file.mjs';
- import { LARK_STICKER_KEY, isLarkStickerKey } from '../lark.mjs';
-@@ -62,7 +63,7 @@ function freezeCardImages(card, images, { workspace, tempDir }) {
-     const json = validateCard(card);
-     return { type: 'card', payload: { type: 'card', card: JSON.parse(json), card_images: assets },
-       canonical: ['card', json, assets.map(({ alias, digest }) => [alias, digest])],
--      summary: '[interactive card with images]', cleanup };
-+      summary: '[interactive card with images]', journalText: cardJournalText(card), cleanup };
-   } catch (error) { cleanup(); throw error; }
- }
- 
-@@ -147,5 +148,6 @@ export function resolveContent(input, { workspace, tempDir, maxTextChars }) {
-   const json = validateCard(value);
-   if (input.card_images !== undefined) return freezeCardImages(value, input.card_images, { workspace, tempDir });
-   checkCardImageTemplate(value, []);
--  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json], summary: '[interactive card]', cleanup: none };
-+  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json],
-+    summary: '[interactive card]', journalText: cardJournalText(value), cleanup: none };
- }
-```
-
-**File**: `superagent/packages/daemon/src/actions/service.mjs` (modified, +5/-5)
-```diff
-@@ -1730,7 +1730,7 @@ export class ActionService {
-   }
- 
-   async deliver({
--    caller, connector, action, input, key, summary, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
-+    caller, connector, action, input, key, summary, journalText, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
-   }) {
-     // Preparing the content may have awaited (a mention lookup), and a newer
-     // message or a runtime switch could have landed meanwhile. Re-check right
-@@ -1792,7 +1792,7 @@ export class ActionService {
-       this.store.settleOutbox(reservation.id, rejected ? 'FAILED' : 'UNCERTAIN', { error: safeError(error) });
-       throw error;
+@@ -223,6 +223,22 @@ impl S3StatCache {
+     pub async fn invalidate_parent(&self, path: &str) {
+         self.cache.invalidate_parent(path).await;
      }
--    this.store.settleOutbox(reservation.id, 'SENT', { result });
-+    this.store.settleOutbox(reservation.id, 'SENT', { result, journalText });
-     // The agent answered in this conversation: the listen gate's grace after a
-     // release ends, and the chat must be quiet again before the next one. A
-     // reaction, a retract or an interim message is not that answer.
-@@ -1862,7 +1862,7 @@ export class ActionService {
-         caller, connector, action: 'message.send',
-         input: { chat_id: input.chat_id, content: content.payload },
-         key: this.key(input.idempotency_key, 'send', connector, deliveryRef(fence), deliveryRef(responseTo), input.chat_id, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: { chatId: input.chat_id, convKey: responseTo.conv_key },
-         fence,
-         inboundSeq: responseTo.seq,
-@@ -1891,7 +1891,7 @@ export class ActionService {
-         caller, connector, action: 'message.send',
-         input: { ...owner.target, content: content.payload },
-         key: this.key(input.idempotency_key, 'notify', connector, deliveryRef(fence), deliveryRef(responseTo), owner.id, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: {},
-         fence,
-         inboundSeq: responseTo.seq,
-@@ -1932,7 +1932,7 @@ export class ActionService {
-         input: { message_id: input.message_id, content: content.payload, reply_in_thread: inThread },
-         key: this.key(input.idempotency_key, 'reply', connector, deliveryRef(fence), deliveryRef(responseTo),
-           input.message_id, inThread, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: { chatId, threadId: target?.thread_id ?? null, convKey: target ? target.conv_key : responseTo.conv_key },
-         fence,
-         inboundSeq: responseTo.seq,
-```
-
-**File**: `superagent/packages/daemon/src/connectors/lark-events.mjs` (modified, +4/-25)
-```diff
-@@ -1,6 +1,7 @@
- // Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
- // SPDX-License-Identifier: AGPL-3.0
- 
-+import { isLarkLocale, localeValues } from '../lark-locales.mjs';
- import { larkTimestampMs } from '../lark-time.mjs';
- import { normalizeEvent } from '../event.mjs';
- import { eventMessage } from './protocol.mjs';
-@@ -104,16 +105,6 @@ const AGENT_VISIBLE_MESSAGE_TYPES = new Set([
- ]);
- const IMAGE_KEY = /^img_[A-Za-z0-9_-]{8,}$/;
- 
--// A card can carry its text in up to 16 languages, and the client shows the
--// one its own language asks for. The message JSON keeps them all, so one
--// locale is read, once: English first, then Chinese, then whatever the card
--// lists first. Reading every copy would put the same sentence in the prompt
--// two or three times, in languages the reader never chose.
--const LOCALES = new Set([
--  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
--  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
--]);
--const LOCALE_PRIORITY = ['en', 'zh'];
- // A field translated per language beside the field it translates
- // (局部多语言): that field keeps the default text and stays the one read.
- const LOCAL_I18N = { i18n_content: 'content', i18n_default_value: 'default_value' };
-@@ -125,21 +116,12 @@ const GLOBAL_I18N = {
-   i18n: 'content', i18n_header: 'header', i18n_elements: 'elements', i18n_text_tag_list: 'text_tag_list',
- };
- 
--function localeRank(locale) {
--  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
--  return rank === -1 ? LOCALE_PRIORITY.length : rank;
--}
--
- // Reads the first language of a locale-keyed map ({en_us: ..., zh_cn: ...})
- // that actually yields text, into `output`. A block of its own may hold
- // nothing readable (a divider, an empty array), and then the language after
- // it is read instead, rather than nothing standing in for it.
- function readLocale(map, output, mediaKeys, depth) {
--  if (!map || typeof map !== 'object' || Array.isArray(map)) return false;
--  const filled = Object.entries(map).filter(([locale]) => LOCALES.has(locale.toLowerCase()));
--  // The sort is stable, so locales of one rank keep the card's own order.
--  filled.sort(([left], [right]) => localeRank(left) - localeRank(right));
--  for (const [, text] of filled) {
-+  for (const text of localeValues(map)) {
-     const scratch = [];
-     collectText(text, scratch, mediaKeys, depth + 1);
-     if (scratch.length === 0) continue;
-@@ -151,10 +133,7 @@ function readLocale(map, output, mediaKeys, depth) {
- 
- // The image of an i18n_img_key map in the language the card text is read in.
- function cardImageKey(map) {
--  if (!map || typeof map !== 'object' || Array.isArray(map)) return undefined;
--  return Object.entries(map)
--    .filter(([locale, key]) => LOCALES.has(locale.toLowerCase()) && typeof key === 'string' && IMAGE_KEY.test(key))
--    .sort(([left], [right]) => localeRank(left) - localeRank(right))[0]?.[1];
-+  return localeValues(map).find((key) => typeof key === 'string' && IMAGE_KEY.test(key));
++
++    /// Evict cached "not found" entries on ancestor directories of `path`.
++    pub async fn invalidate_negative_ancestors(&self, path: &str) {
++        let mut inner = self.cache.inner.write().await;
++        let mut current = path.trim_end_matches('/');
++        while let Some(pos) = current.rfind('/').filter(|&pos| pos > 0) {
++            current = &current[..pos];
++            if inner
++                .cache
++                .peek(current)
++                .is_some_and(|entry| entry.value.is_none())
++            {
++                inner.cache.pop(current);
++            }
++        }
++    }
  }
  
- function parseJson(value) {
-@@ -247,7 +226,7 @@ function collectText(value, output, mediaKeys = new Set(), depth = 0) {
-   const visited = new Set();
-   // A multi-language post carries its whole body under a locale key
-   // ({zh_cn: {...}, en_us: {...}}), so it is read through the same rule.
--  if (Object.keys(value).every((key) => LOCALES.has(key.toLowerCase()))) {
-+  if (Object.keys(value).every(isLarkLocale)) {
-     readLocale(value, output, mediaKeys, depth);
-     return;
-   }
+ #[cfg(test)]
 ```
 
-**File**: `superagent/packages/daemon/src/lark-locales.mjs` (added, +28/-0)
+**File**: `crates/ragfs/src/plugins/s3fs/mod.rs` (modified, +50/-19)
 ```diff
-@@ -0,0 +1,28 @@
-+// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
-+// SPDX-License-Identifier: AGPL-3.0
-+
-+// A card can carry its text in up to 16 languages, and the client shows the
-+// one its own language asks for. The message JSON keeps them all, so one
-+// locale is read, once: English first, then Chinese, then whatever the card
-+// lists first. Reading every copy would put the same sentence in the prompt
-+// two or three times, in languages the reader never chose.
-+const LOCALES = new Set([
-+  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
-+  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
-+]);
-+const LOCALE_PRIORITY = ['en', 'zh'];
-+
-+export const isLarkLocale = (key) => LOCALES.has(key.toLowerCase());
-+
-+function localeRank(locale) {
-+  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
-+  return rank === -1 ? LOCALE_PRIORITY.length : rank;
-+}
-+
-+export function localeValues(map) {
-+  if (!map || typeof map !== 'object' || Array.isArray(map)) return [];
-+  return Object.entries(map)
-+    .filter(([locale]) => isLarkLocale(locale))
-+    .sort(([left], [right]) => localeRank(left) - localeRank(right))
-+    .map(([, value]) => value);
-+}
-```
-
-**File**: `superagent/packages/daemon/src/store.mjs` (modified, +6/-3)
-```diff
-@@ -1490,7 +1490,7 @@ export class Store {
-     });
-   }
+@@ -494,6 +494,14 @@ impl S3FileSystem {
  
--  settleOutbox(id, status, { result = null, error = null } = {}, now = Date.now()) {
-+  settleOutbox(id, status, { result = null, error = null, journalText = null } = {}, now = Date.now()) {
-     return this.transaction(() => {
-       const row = this.db.prepare('SELECT * FROM outbox WHERE id = ?').get(id);
-       const remoteMessageId = typeof result?.message_id === 'string' ? result.message_id : null;
-@@ -1500,8 +1500,11 @@ export class Store {
-         WHERE id = ?
-       `).run(status, result === null ? null : JSON.stringify(result), remoteMessageId,
-         error === null ? null : String(error).slice(0, 4_000), now, status, now, id);
--      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id)
--        WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status, remoteMessageId, `outbox:${id}`);
-+      // Publish richer history only with confirmed delivery. The outbox and
-+      // activity feed keep their original summary, even on success.
-+      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id),
-+        text = COALESCE(?, text) WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status,
-+        remoteMessageId, status === 'SENT' ? journalText : null, `outbox:${id}`);
-       this.recordActivity({
-         eventKey: `outbox:${id}:${number(row.attempt_count)}:${status.toLowerCase()}`,
-         kind: `delivery.${status.toLowerCase()}`,
-```
-
-**File**: `superagent/packages/daemon/test/card-images.test.mjs` (modified, +42/-0)
-```diff
-@@ -108,6 +108,48 @@ for (const tool of ['send_message', 'reply_message', 'notify_owner']) {
-   });
+         Ok(final_result)
+     }
++
++    async fn invalidate_created_path(&self, normalized: &str) {
++        self.dir_cache.invalidate_parent(normalized).await;
++        self.stat_cache.invalidate(normalized).await;
++        self.stat_cache
++            .invalidate_negative_ancestors(normalized)
++            .await;
++    }
  }
  
-+test('an uncertain image card stays a placeholder until a successful retry fills its single journal row', async (t) => {
-+  const f = fixture(t, { failSend: 1 });
-+  const content = { card: { elements: [image('cover'), { tag: 'div', text: { tag: 'lark_md', content: 'Verified' } }] },
-+    card_images: { cover: 'a.png' } };
-+  const history = () => f.store.cognitionJournal().filter((row) => row.kind === 'outbound').map((row) => row.text);
-+  await assert.rejects(f.send(content), /ambiguous send failure/);
-+  assert.deepEqual(history(), ['[interactive card with images]']);
-+  await f.send(content);
-+  assert.deepEqual(history(), ['[interactive card] Verified']);
-+});
-+
-+test('card history keeps one translation, bounds Unicode text and falls back for image-only cards', () => {
-+  const history = (card) => resolveContent({ card }, {}).journalText;
-+  assert.equal(history({ elements: [{ tag: 'img', img_key: 'img_private123' }] }), null);
-+  const brief = history({ elements: [{ tag: 'markdown', content: 'default' }], i18n_elements: {
-+    en_us: [{ tag: 'hr' }], zh_cn: [{ tag: 'column_set', columns: [{ elements: [
-+      { tag: 'markdown', content: '完成', i18n_content: { en_us: 'done' } },
-+    ] }] }],
-+  } });
-+  assert.equal(brief, '[interactive card] 完成');
-+  assert.equal(history({ elements: [{ tag: 'markdown', content: '🌱'.repeat(4100) }] }),
-+    '[interactive card] ' + '🌱'.repeat(3999) + '…');
-+});
-+
-+test('card history keeps Card 2.0 markdown table columns and interactive_container text without callbacks', () => {
-+  const history = (card) => resolveContent({ card }, {}).journalText;
-+  assert.equal(history({ schema: '2.0', body: { elements: [
-+    { tag: 'interactive_container', behaviors: [{ type: 'callback', value: { secret: 'private' } }], elements: [
-+      { tag: 'markdown', content: 'Wrapped summary' },
-+      { tag: 'interactive_container', elements: [
-+        { tag: 'div', text: { tag: 'plain_text', content: 'Nested detail' } },
-+      ] },
-+    ] },
-+  ] } }), '[interactive card] Wrapped summary\nNested detail');
-+  assert.equal(history({ schema: '2.0', body: { elements: [
-+    { tag: 'table', columns: [
-+      { name: 'note', display_name: 'Note', data_type: 'markdown' },
-+      { name: 'when', display_name: 'Date', data_type: 'date' },
-+    ], rows: [{ note: 'See [doc](https://example.org/doc)', when: 1700000000000, secret: 'private' }] },
-+  ] } }), '[interactive card] Note\nSee [doc](https://example.org/doc)');
-+});
-+
- test('multiple aliases and repeated img_key nodes deduplicate by content, not by filename', async (t) => {
-   const f = fixture(t);
-   await f.send({ card: card('a', 'b', 'same', 'a'), card_images: { same: 'copy.png', b: 'b.gif', a: 'a.png' } });
+ #[async_trait]
+@@ -504,15 +512,15 @@ impl FileSystem for S3FileSystem {
+ 
+         // Check if already exists
+         if self.client.head_object(&key).await?.is_some() {
++            self.invalidate_created_path(&normalized).await;
+             return Err(Error::already_exists(&normalized));
+         }
+ 
+         // Create empty file
+         self.client.put_object(&key, Vec::new()).await?;
+ 
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
+ 
+         Ok(())
+     }
+@@ -522,15 +530,15 @@ impl FileSystem for S3FileSystem {
+ 
+         // Check if already exists
+         if self.client.directory_exists(&normalized).await? {
++            self.invalidate_created_path(&normalized).await;
+             return Err(Error::already_exists(&normalized));
+         }
+ 
+         // Create directory marker
+         self.client.create_directory_marker(&normalized).await?;
+ 
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
+ 
+         Ok(())
+     }
+@@ -642,9 +650,16 @@ impl FileSystem for S3FileSystem {
+ 
+         match flags {
+             WriteFlag::CreateNew => {
+-                self.client
++                if let Err(err) = self
++                    .client
+                     .put_object_create_new(&key, data.to_vec())
+-                    .await?;
++                    .await
++                {
++                    if matches!(err, Error::AlreadyExists(_)) {
++                        self.invalidate_created_path(&normalized).await;
++                    }
++                    return Err(err);
++                }
+             }
+             _ => {
+                 // S3 always replaces the full object for non-exclusive writes.
+@@ -653,8 +668,7 @@ impl FileSystem for S3FileSystem {
+         }
+ 
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
+ 
+         Ok(data.len() as u64)
+     }
+@@ -678,8 +692,7 @@ impl FileSystem for S3FileSystem {
+             .put_object_if_match(&key, new_data.to_vec(), &etag)
+             .await?;
+         if changed {
+-            self.dir_cache.invalidate_parent(&normalized).await;
+-            self.stat_cache.invalidate(&normalized).await;
++            self.invalidate_created_path(&normalized).await;
+         }
+         Ok(changed)
+     }
+@@ -863,9 +876,8 @@ impl FileSystem for S3FileSystem {
+                 self.client.delete_object(&old_key).await?;
+ 
+                 self.dir_cache.invalidate_parent(&old_normalized).await;
+-                self.dir_cache.invalidate_parent(&new_normalized).await;
+                 self.stat_cache.invalidate(&old_normalized).await;
+-                self.stat_cache.invalidate(&new_normalized).await;
++                self.invalidate_created_path(&new_normalized).await;
+ 
+                 return Ok(());
+             }
+@@ -906,6 +918,9 @@ impl FileSystem for S3FileSystem {
+             self.dir_cache.invalidate_parent(&new_normalized).await;
+             self.stat_cache.invalidate_prefix(&old_normalized).await;
+             self.stat_cache.invalidate_prefix(&new_normalized).await;
++            self.stat_cache
++                .invalidate_negative_ancestors(&new_normalized)
++                .await;
+ 
+             return Ok(());
+         }
+@@ -938,9 +953,8 @@ impl FileSystem for S3FileSystem {
+         self.client.delete_object(&src_key).await?;
+ 
+         self.dir_cache.invalidate_parent(&src_normalized).await;
+-        self.dir_cache.invalidate_parent(&dst_normalized).await;
+         self.stat_cache.invalidate(&src_normalized).await;
+-        self.stat_cache.invalidate(&dst_normalized).await;
++        self.invalidate_created_path(&dst_normalized).await;
+ 
+         Ok(())
+     }
+@@ -1558,7 +1572,7 @@ mod tests {
+         let requests = Arc::new(AtomicUsize::new(0));
+         let recorded = requests.clone();
+         tokio::spawn(async move {
+-            let objects = [
++            let mut objects: Vec<(String, String)> = [
+                 ("prefix/", "root marker"),
+                 ("prefix/file", "abcdef"),
+                 ("prefix/empty", ""),
+@@ -1570,7 +1584,10 @@ mod tests {
+                 ("paged/first.txt", "first\n"),
+                 ("paged/second.txt", "second\n"),
+                 ("scoped/allowed/visible.txt", "hit\n"),
 ```
 
 ---
 
-### Incident Patch 3: `53036e05` (2026-12-26)
-**Commit Message**: fix(studio): 删除用户请求受理后清理本地身份 (#9899)
+### Incident Patch 3: `0f161a87` (2026-12-29)
+**Commit Message**: fix(pathlock): avoid per-file metadata in internal directory scans (#10151)
 
-* fix(studio): forget saved user identities after confirmed deletion
+LocalFS::read_internal_dir fell back to read_dir, which called fs::metadata for every entry. Tree-lock descendant scans only need entry name and is_dir, so use DirEntry::file_type() for regular entries and keep follow-symlink metadata only for symlinks.
 
-Wait for the user deletion task before reporting success. Remove matching local data credentials from profile history and remembered workbench selections in both Studio interfaces, preserving management keys and other scopes.
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 保留清理后的配置并支持 trusted 模式查询用户删除结果
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 沿用删除请求的身份轮询任务并按最新配置清理本地凭据
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 防止旧窗口切换配置时写回已删除的工作台身份
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 过滤旧窗口写回的已移除密钥并补齐旧版模块路径
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 清理无密钥身份并保留并发编辑和重试中的有效凭据
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 保护管理密钥所属用户并同步删除后的连接和工作台身份
-
-* fix(studio): 删除受理后清理本地身份，移除轮询并修复加密保存重试
-
-* fix(studio): 用身份删除版本阻止旧窗口回写并支持本地清理重试
-
-* fix(studio): 重新验证切换身份并清理关联管理密钥，保留独立配置修改
-
-* fix(studio): 跨窗口清理失效管理密钥并保留重新验证的身份
-
-* fix(studio): 精简删除用户后的本地身份清理，复用现有凭据存储
-
-* fix(studio): 删除用户时按最新保存的配置清理身份，保留其他窗口的新记录
-
-* fix(studio): 本地清理写入失败时允许重试并保留重建用户的新密钥
-
-* fix(studio): 配置改名时仅更新名称，保留最新凭据和工作台选择
-
-* fix(studio): 改名时保留首次保存
-
-**File**: `web-studio/legacy/features/admin/users/page.tsx` (modified, +28/-6)
+**File**: `crates/ragfs/src/core/filesystem.rs` (modified, +3/-0)
 ```diff
-@@ -21,6 +21,8 @@ import { toast } from 'sonner'
- import { UserPagination } from '#legacy/features/admin/users/components/user-pagination'
- import { useUserGroupMemberships } from '#legacy/features/admin/users/lib/use-user-group-memberships'
- import { useUserList } from '#legacy/features/admin/users/lib/use-user-list'
-+import { controlKeyGuard } from '#/shared/api/user-deletion'
-+import { readServerIdentity } from '#legacy/features/connection/lib/health'
- import { useAppConnection } from '#legacy/features/connection/hooks/use-app-connection'
- import { resolveStudioManagementCapabilities } from '#legacy/features/connection/lib/studio-permissions'
- import type {
-@@ -100,10 +102,12 @@ export function UserManagementPanel() {
-   const {
-     connection,
-     connectionRole,
-+    serverHealth,
-     isConnectionRoleLoading,
-     setGeneratedCredential,
-     serverMode,
-     switchIdentity,
-+    forgetDeletedUser,
-     profiles = [],
-     activeProfileId,
-   } = useAppConnection()
-@@ -248,13 +252,29 @@ export function UserManagementPanel() {
-     },
-   })
+@@ -439,6 +439,9 @@ pub trait FileSystem: Send + Sync + Any {
  
-+  const protectsControlKey = controlKeyGuard(
-+    serverMode === 'api_key' && connectionRole === 'admin',
-+    readServerIdentity(serverHealth ?? {}),
-+  )
-   const removeUser = useMutation({
--    mutationFn: (user: AdminUser) =>
--      removeAdminUser(adminConnection, user.accountId, user.userId),
-+    mutationFn: async (user: AdminUser) => {
-+      if (protectsControlKey(user))
-+        throw new Error(t('management.cannotRemoveCurrentIdentity'))
-+      const { accountId, userId } = user
-+      const status = await removeAdminUser(adminConnection, accountId, userId)
-+      if (!status)
-+        throw new Error(t('toast.userDeletionUnconfirmed', { user: userId }))
-+      forgetDeletedUser({ ...connection, accountId, userId })
-+      return status
-+    },
-     onError: (error) => showErrorToast(error),
--    onSuccess: async (_, user) => {
-+    onSuccess: async (status, user) => {
-       setPendingRemoveUser(null)
--      toast.success(t('toast.userRemoved', { user: user.userId }))
-+      toast.success(
-+        t(status === 'deleting' ? 'toast.userDeleting' : 'toast.userRemoved', {
-+          user: user.userId,
-+        }),
-+      )
-       await queryClient.invalidateQueries({ queryKey: ['managed-users'] })
-       await queryClient.invalidateQueries({ queryKey: ['account-switcher'] })
-     },
-@@ -500,9 +520,11 @@ export function UserManagementPanel() {
-                     const isLastManager =
-                       (user.role === 'admin' || user.role === 'root') &&
-                       managerCount <= 1
-+                    const protectedIdentity =
-+                      isCurrentIdentity || protectsControlKey(user)
-                     const removeDisabled =
--                      isCurrentIdentity || isLastManager || removeUser.isPending
--                    const removeDisabledReason = isCurrentIdentity
-+                      protectedIdentity || isLastManager || removeUser.isPending
-+                    const removeDisabledReason = protectedIdentity
-                       ? t('management.cannotRemoveCurrentIdentity')
-                       : isLastManager
-                         ? t('management.cannotRemoveLastManager')
+     /// List directory contents without public internal-name filtering.
+     ///
++    /// Internal callers must treat metadata fields as best-effort: backends may
++    /// populate only `name` and `is_dir` without reading per-entry metadata.
++    ///
+     /// # Arguments
+     /// * `path` - The directory path to list
+     ///
 ```
 
-**File**: `web-studio/legacy/features/connection/hooks/use-app-connection.tsx` (modified, +35/-4)
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +110/-14)
 ```diff
-@@ -1,3 +1,4 @@
-+import { cleanupRetry, forgetUser } from '#/features/connection/lib/forget-user'
- import {
-   rememberSurface,
-   restoreSurface,
-@@ -31,6 +32,7 @@ import {
-   normalizeConnectionDraft,
-   persistConnection,
-   readInitialConnection,
-+  readStoredConnection,
-   resolveConnectionRoleProbeState,
-   resolveSwitchedIdentity,
-   shouldRedirectToLoginOnApiError,
-@@ -139,9 +141,15 @@ export function AppConnectionProvider({
-     setProfileState(next)
-   }, [])
- 
--  const [rawConnection, setConnection] = React.useState<ConnectionDraft>(
-+  const [rawConnection, setRawConnection] = React.useState<ConnectionDraft>(
-     initialConnectionRef.current,
-   )
-+  // DELETE can finish after a switch, even before React renders the new user.
-+  const live = React.useRef(rawConnection)
-+  const setConnection = React.useCallback((next: ConnectionDraft) => {
-+    live.current = next
-+    setRawConnection(next)
-+  }, [])
-   const [connectionRole, setConnectionRole] =
-     React.useState<ConnectionRole>('unknown')
-   const [isConnectionRoleLoading, setConnectionRoleLoading] = React.useState(
-@@ -307,11 +315,14 @@ export function AppConnectionProvider({
-     openConnectionSettings()
-   })
- 
-+  // Deletion already persisted both slots against their latest contents.
-+  const cleanedConnection = React.useRef<ConnectionDraft | null>(null)
-   React.useEffect(() => {
-+    if (connection === cleanedConnection.current) {
-+      cleanedConnection.current = null
-+      return
-+    }
-     persistConnection(connection)
--  }, [connection])
--
--  React.useEffect(() => {
-     storeProfiles(updateActiveProfile(profilesRef.current!, connection))
-   }, [connection, storeProfiles])
- 
-@@ -714,6 +725,26 @@ export function AppConnectionProvider({
-         storeProfiles({ ...current, activeId: id })
-         activateConnection(profile.connection)
-       },
-+      forgetDeletedUser: (target) => {
-+        // Invalidate any in-flight switch and cached pre-deletion health probe.
-+        connectionRevisionRef.current++
-+        resetServerHealthCache()
-+        const current = profilesRef.current!
-+        const fallback = readStoredConnection()
-+        const next = forgetUser(current, live.current, fallback, target)
-+        void next.persist(storage, cleanupRetry(i18n))
-+        if (next.catalog !== current) {
-+          profilesRef.current = next.catalog
-+          setProfileState(next.catalog)
-+        }
-+        if (next.active !== live.current) {
-+          connectionGenerationRef.current++
-+          queryClient.clear()
-+          setGeneratedCredential(null)
-+          cleanedConnection.current = next.active
-+          setConnection(next.active)
-+        }
-+      },
-       deleteProfile: (id) => {
-         const current = profilesRef.current!
-         if (id === current.activeId) return
-```
-
-**File**: `web-studio/legacy/features/connection/lib/connection-runtime.ts` (modified, +2/-1)
-```diff
-@@ -47,6 +47,7 @@ export type AppConnectionContextValue = {
-   activeProfileId: string
-   saveProfile: (profile: ConnectionProfile) => void
-   activateProfile: (id: string) => void
-+  forgetDeletedUser: (target: ConnectionDraft) => void
-   deleteProfile: (id: string) => void
-   clearGeneratedCredential: () => void
-   connection: ConnectionDraft
-@@ -166,7 +167,7 @@ export function readStoredConnection(): Partial<ConnectionDraft> {
-   }
- }
- 
--export function persistConnection(connection: ConnectionDraft): void {
-+export function persistConnection(connection: Partial<ConnectionDraft>): void {
-   if (!isBrowser()) {
-     return
-   }
-```
-
-**File**: `web-studio/legacy/features/connection/lib/credential-storage.ts` (modified, +17/-3)
-```diff
-@@ -4,6 +4,8 @@
-  * The non-exportable key lives in IndexedDB; plaintext only lives in memory.
-  * Same-origin code can still ask Web Crypto to decrypt with that key.
-  */
-+import { SlotUpdates } from '#/features/connection/lib/slot-updates'
-+
- export const CREDENTIAL_SLOTS = [
-   'ov_console_connection',
-   'ov_console_connection_profiles',
-@@ -30,7 +32,11 @@ function reportStorageRecovery() {
- }
- 
- /** Merges an incoming whole-slot snapshot into the newest stored record. */
--export type SlotMerger = (stored: string | null, incoming: string) => string
-+export type SlotMerger = {
-+  (stored: string | null, incoming: string): string
-+  // Only idempotent edits of the stored record opt in to retry.
-+  retryState?: 'new' | 'pending' | 'saved'
-+}
- 
- function encode(bytes: Uint8Array): string {
-   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
-@@ -115,6 +121,7 @@ export class CredentialStorage {
-   private values = new Map<Slot, string>()
-   private pending: Promise<void> = Promise.resolve()
-   private initialization?: Promise<void>
-+  private updates = new SlotUpdates()
-   private failures = new Map<Slot, unknown>()
- 
-   constructor(
-@@ -163,12 +170,16 @@ export class CredentialStorage {
- 
-   write(slot: Slot, value: string, merge?: SlotMerger): void {
-     if (!this.key) throw new Error('Credential storage not initialized')
--    this.values.set(slot, value)
-+    if (merge?.retryState !== 'pending') this.values.set(slot, value)
-     // Serialize writes, including rapid User switches, so old ciphertext cannot win.
-     this.pending = this.pending
-       .catch(() => {})
-       .then(async () => {
--        const saved = await this.encryptAndStore(slot, value, merge)
-+        // A queued save may have satisfied the retry in the meantime.
-+        if (merge?.retryState === 'saved') return
-+        const apply = this.updates.prepare(slot, merge)
-+        const saved = await this.encryptAndStore(slot, value, apply)
-+        this.updates.saved(slot)
-         if (this.values.get(slot) === value) this.values.set(slot, saved)
-         const recovered = this.failures.delete(slot)
-         if (recovered && this.failures.size === 0) this.onRecovery()
-@@ -253,6 +264,7 @@ class SessionCredentialStorage {
- 
- /** Preserve pre-encryption persistence on HTTP origins, with an explicit notice. */
- class PlaintextCredentialStorage extends SessionCredentialStorage {
-+  private updates = new SlotUpdates()
-   private failures = new Map<Slot, unknown>()
- 
-   constructor(
-@@ -264,6 +276,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
- 
-   override write(slot: Slot, value: string, merge?: SlotMerger) {
-     try {
-+      merge = this.updates.prepare(slot, merge)
-       const stored = this.disk.getItem(slot)
-       // Never downgrade a slot another window already stored encrypted.
-       if (stored && isEncrypted(stored))
-@@ -272,6 +285,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
-         )
-       const next = merge ? merge(stored, value) : value
-       this.disk.setItem(slot, next)
-+      this.updates.saved(slot)
-       super.write(slot, next)
-       const recovered = this.failures.delete(slot)
-       if (recovered && this.failures.size === 0) reportStorageRecovery()
-```
-
-**File**: `web-studio/legacy/i18n/locales/en/workspace.ts` (modified, +3/-0)
-```diff
-@@ -1587,6 +1587,9 @@ const workspace = {
-       keyRegenerated: 'API key regenerated',
-       roleUpdated: "{{user}}'s role changed to {{role}}",
-       userCreated: 'User created',
-+      userDeletionUnconfirmed:
-+        'Could not confirm deletion of {{user}}. Refresh the user list to check the result.',
-+      userDeleting: '{{user}} disabled. Data cleanup is in progress.',
-       userRemoved: '{{user}} deleted',
-     },
-   },
-```
-
-**File**: `web-studio/legacy/i18n/locales/zh-CN/workspace.ts` (modified, +3/-0)
-```diff
-@@ -1515,6 +1515,9 @@ const workspace = {
-       keyRegenerated: 'API 密钥已重新生成',
-       roleUpdated: '{{user}} 的角色已修改为 {{role}}',
-       userCreated: '用户已创建',
-+      userDeletionUnconfirmed:
-+        '无法确认 {{user}} 是否已删除，请刷新用户列表查看结果。',
-+      userDeleting: '{{user}} 已停用，后台正在清理相关数据',
-       userRemoved: '{{user}} 已删除',
-     },
-   },
-```
-
-**File**: `web-studio/legacy/shared/api/admin.ts` (modified, +4/-2)
-```diff
-@@ -1,3 +1,4 @@
-+import { deletionStatus } from '#/shared/api/user-deletion'
- import type { ApiKeyAuth } from '#legacy/shared/api/auth'
- import { createApiKeyHeaders, resolveApiKeyAuth } from '#legacy/shared/api/auth'
- import type { ServerMode } from '#legacy/shared/types/auth'
-@@ -539,8 +540,8 @@ export async function removeAdminUser(
-   connection: AdminConnection,
-   accountId: string,
-   userId: string,
--): Promise<void> {
--  await getOvResult<unknown>(
-+) {
-+  const result = await getOvResult<Record<string, unknown>>(
-     deleteAdminAccountIdUserByUserId({
-       client: createAdminClient(connection),
-       path: {
-@@ -549,6 +550,7 @@ export async function removeAdminUser(
-       },
-     }),
-   )
-+  return deletionStatus(result, accountId, userId)
- }
- 
- export async function updateAdminUserRole(
-```
-
-**File**: `web-studio/src/features/admin/users/page.test.tsx` (modified, +14/-7)
-```diff
-@@ -32,6 +32,11 @@ vi.mock('#/features/connection/hooks/use-app-connection', () => ({
-     connection: mocks.connection,
-     connectionRole: mocks.connectionRole,
-     serverMode: mocks.serverMode,
-+    serverHealth: {
-+      role: mocks.connectionRole,
-+      account_id: 'team',
-+      user_id: 'owner',
-+    },
-     isConnectionRoleLoading: false,
-     setGeneratedCredential: mocks.result,
-     switchIdentity: mocks.switchIdentity,
-@@ -90,17 +95,19 @@ it.each([
-   ['Root-only', 'root', 'api_key', '', false],
-   ['Account Admin data key', 'admin', 'api_key', 'my-key', true],
-   ['trusted asserted user', 'root', 'trusted', '', true],
-+  ['control key owner', 'admin', 'api_key', 'my-key', false, 'owner'],
-+  ['other admin', 'admin', 'api_key', 'my-key', false, 'other-admin'],
- ] as const)(
--  'marks and protects only an actual data identity for %s',
--  async (_, role, serverMode, apiKey, current) => {
-+  'marks the data identity and protects active credentials for %s',
-+  async (_, role, serverMode, apiKey, current, userId: string = 'manager') => {
-     mocks.connectionRole = role
-     mocks.serverMode = serverMode
-     mocks.connection.apiKey = apiKey
-     mocks.users = [
-       {
-         accountId: 'team',
--        userId: 'manager',
--        role: 'user',
-+        userId,
-+        role: userId === 'manager' ? 'user' : 'admin',
-         apiKey: 'member-key',
-       },
-     ]
-@@ -112,7 +119,7 @@ it.each([
-         <UserManagementPanel />
-       </QueryClientProvider>,
-     )
--    await screen.findByText('manager')
-+    await screen.findByText(userId)
-     expect(Boolean(screen.queryByText('actions.currentIdentity'))).toBe(current)
-     expect(
-       Boolean(
-@@ -130,7 +137,7 @@ it.each([
-       screen
-         .getByRole('menuitem', { name: 'actions.removeUser' })
-         .getAttribute('aria-disabled') === 'true',
--    ).toBe(current)
-+    ).toBe(current || userId === 'owner')
-     expect(
-       Boolean(
-         screen.queryByRole('menuitem', { name: 'actions.switchIdentity' }),
-@@ -142,7 +149,7 @@ it.each([
-       )
-       await waitFor(() =>
-         expect(mocks.switchIdentity).toHaveBeenCalledWith(
--          expect.objectContaining({ userId: 'manager', apiKey: 'member-key' }),
-+          expect.objectContaining({ userId, apiKey: 'member-key' }),
-         ),
-       )
+@@ -411,6 +411,61 @@ impl LocalFileSystem {
+         )))
      }
+ 
++    /// Return name and directory flag for internal scans without per-entry metadata reads.
++    ///
++    /// Symlinks still follow their target to preserve `read_dir` semantics; regular
++    /// entries use the directory entry type (d_type) directly. Metadata fields other
++    /// than `name` and `is_dir` are placeholders.
++    fn read_internal_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
++        let file_type = match entry.file_type() {
++            Ok(file_type) => file_type,
++            Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
++            Err(error) => {
++                return Err(Error::plugin(format!("failed to get file type: {}", error)));
++            }
++        };
++        if file_type.is_symlink() {
++            return Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
++                entry.file_name().to_string_lossy().to_string(),
++                metadata.len(),
++                if metadata.is_dir() { 0o755 } else { 0o644 },
++                metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
++                metadata.is_dir(),
++            )));
++        }
++        let is_dir = file_type.is_dir();
++        Ok(Some(FileInfo::new(
++            entry.file_name().to_string_lossy().to_string(),
++            0,
++            if is_dir { 0o755 } else { 0o644 },
++            std::time::SystemTime::UNIX_EPOCH,
++            is_dir,
++        )))
++    }
++
++    /// Open a local directory and collect its raw entries with stable error mapping.
++    fn open_dir_entries(
++        local_path: &Path,
++        path: &str,
++    ) -> Result<Vec<io::Result<fs::DirEntry>>> {
++        let entries = fs::read_dir(local_path).map_err(|error| {
++            if error.kind() == ErrorKind::NotFound {
++                return Error::NotFound(path.to_string());
++            }
++            if error.kind() == ErrorKind::NotADirectory {
++                return Error::NotADirectory(path.to_string());
++            }
++            match fs::metadata(local_path) {
++                Ok(metadata) if !metadata.is_dir() => Error::NotADirectory(path.to_string()),
++                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
++                    Error::NotFound(path.to_string())
++                }
++                _ => Error::plugin(format!("failed to read directory: {}", error)),
++            }
++        })?;
++        Ok(entries.collect())
++    }
++
+     fn read_file_range(path: &Path, offset: u64, size: u64) -> io::Result<Vec<u8>> {
+         let mut file = fs::File::open(path)?;
+         let is_stream = match file.seek(SeekFrom::Start(offset)) {
+@@ -1372,20 +1427,7 @@ impl FileSystem for LocalFileSystem {
+         let parallel_metadata = self.parallel_stat;
+ 
+         let listing = Self::run_metadata_io(move || {
+-            let entries = fs::read_dir(&local_path).map_err(|error| {
+-                if error.kind() == ErrorKind::NotFound {
+-                    return Error::NotFound(path);
+-                }
+-                if error.kind() == ErrorKind::NotADirectory {
+-                    return Error::NotADirectory(path);
+-                }
+-                match fs::metadata(&local_path) {
+-                    Ok(metadata) if !metadata.is_dir() => Error::NotADirectory(path),
+-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Error::NotFound(path),
+-                    _ => Error::plugin(format!("failed to read directory: {}", error)),
+-                }
+-            })?;
+-            let entries: Vec<_> = entries.collect();
++            let entries = Self::open_dir_entries(&local_path, &path)?;
+             if parallel_metadata && entries.len() > SERIAL_METADATA_THRESHOLD {
+                 return Ok(DirectoryListing::Pending(entries));
+             }
+@@ -1441,6 +1483,25 @@ impl FileSystem for LocalFileSystem {
+         ))
+     }
+ 
++    /// List internal directory entries without reading full metadata for regular files.
++    async fn read_internal_dir(&self, path: &str) -> Result<Vec<FileInfo>> {
++        let local_path = self.resolve_path(path)?;
++        let path = path.to_string();
++        Self::run_metadata_io(move || {
++            let entries = Self::open_dir_entries(&local_path, &path)?;
++            let mut files = Vec::with_capacity(entries.len());
++            for entry in entries {
++                let entry =
++                    entry.map_err(|e| Error::plugin(format!("failed to read entry: {}", e)))?;
++                if let Some(info) = Self::read_internal_entry_info(entry)? {
++                    files.push(info);
++                }
++            }
++            Ok(files)
++        })
++        .await
++    }
++
+     async fn stat(&self, path: &str) -> Result<FileInfo> {
+         let local_path = self.resolve_path(path)?;
+         let path = path.to_string();
+@@ -1998,6 +2059,41 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn te
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9972** (2026-12-27): fix(superagent): preserve delivered Lark card text in OpenViking session history (@nexw)
-- **PR #9967** (closed): fix(bot): return structuredContent when MCP tool content is empty (@noxlys)
-- **PR #9945** (2026-12-26): docs(blog): switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
-- **PR #9944** (2026-12-26): docs: switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
-- **PR #9943** (2026-12-26): docs(blog): refine reading typography (@ZaynJarvis)
-- **PR #9942** (2026-12-26): docs: refine reading typography (@ZaynJarvis)
+- **PR #10222** (2026-12-30): Backport/v0.5.9 pr10094 pr10144 (@runyunzhou)
+- **PR #10207** (closed): feat(compile): support per-schedule time zones and daylight saving transitions (@fujiajie666)
+- **PR #10206** (closed): feat(web-studio): let users choose a time zone for Compile schedules (@fujiajie666)
+- **PR #10204** (2026-12-30): fix(task): retain task records and OVPack artifacts for 30 days (@runyunzhou)
+- **PR #10194** (2026-12-30): refactor(parse): 移除 ParserRegistry 中未使用的目录路由与死方法 (@qin-ptr)
+- **PR #10193** (2026-12-30): fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名 (@qin-ptr)
 
 ---
 
@@ -2334,35 +1985,48 @@ Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: require Volcengine Python SDK 5.0.65 for Ark
+## X. gateway)!: require the management key to change upstreams and profiles
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/helm/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd001fc8`: deps: require Volcengine Python SDK 5.0.65 for Ark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6522a237`: gateway)!: require the management key to change upstreams and profiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "volcengine-ark-runtime>=5.0.65",
-  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
-  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
-  # ships overlapping volcenginesdkarkruntime files.
-  "volcengine-python-sdk>=5.0.65",
+  existingSecret: openviking-gateway  # Secret with a management-key entry, created below
+`gateway.existingSecret` names a Secret with these entries:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. Changing upstreams and context profiles requires this
+  key; without one they are read-only. See
+- `encryption-key` (optional) is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To change
+  upstreams and context profiles, add a `management-key` entry to
+kubectl create secret generic gateway-credentials \
+  --from-literal=management-key="$(openssl rand -base64 32)"
+  --set-string existingSecret=gateway-credentials \
+| `gateway.existingSecret` | Secret with entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "volcengine-python-sdk[ark]>=5.0.3",
+  existingSecret: ""  # optional: Secret with a management-key entry
+`gateway.existingSecret` optionally names a Secret. Both entries are optional:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. With it, only requests that carry this key can change
+  upstreams and context profiles; see
+- `encryption-key` is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To restrict
+  changes to upstreams and context profiles, add a `management-key` entry to
+| `gateway.existingSecret` | Optional Secret with optional entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd001fc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6522a237` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

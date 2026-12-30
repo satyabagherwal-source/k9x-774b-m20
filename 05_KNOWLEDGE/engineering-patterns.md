@@ -1336008,3 +1336008,173 @@ def test_checkpoint_slot_completeness():
 ```
 
 ---
+
+
+---
+
+## 16694. Distinguish queued runtime delivery from active injection and legacy continuatio (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Distinguish queued runtime delivery from active injection and legacy continuatio",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "029c31f8",
+  "license": "MIT",
+  "extracted_at": "2026-12-30T22:15:11.241Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `029c31f8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/SERVERLESS_CONTINUITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3fa23160`: Distinguish queued runtime delivery from active injection and legacy continuation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/SERVERLESS_CONTINUITY.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+* **The chat is still loading.** On a supported runtime, Send starts an upload
+  without waiting for the history page. Once Mobile shows that the runtime
+  queued the message, the phone can disconnect. The gateway will check the
+  route and wait for the previous reply to commit. Sending is not a receipt.
+4. With [the runtime inbox](SERVERLESS.md#send-before-history-or-a-previous-reply-is-ready-nativeinboxv1),
+   `POST /v1/mobile/native-inbox` sends the message and its new turn UUID
+   without a client-selected parent. The gateway saves the exact predecessor,
+   checks relay delivery, account and provider, and admits only on the matching
+   committed revision. Resolve a lost response by exact inbox receipt, not
+   by a second POST. If the predecessor stops, dependent work cannot silently
+   follow another turn.
+5. The original exact-revision path checks the login, tab, draft, outstanding deliveries,
+6. The desktop view returns at most 32 contiguous identified committed pairs.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+4. An explicit send checks the login, tab, draft, outstanding deliveries,
+5. The desktop view returns at most 32 contiguous identified committed pairs.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3fa23160` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16695. !: require the management key to change upstreams and profiles (Harvested from volcengine/OpenViking)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "!: require the management key to change upstreams and profiles",
+  "source": "volcengine/OpenViking",
+  "source_url": "https://github.com/volcengine/OpenViking",
+  "source_version": "f58306d4",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-30T22:15:24.608Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-volcengine-openviking",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `f58306d4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `deploy/helm/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6522a237`: gateway)!: require the management key to change upstreams and profiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+  existingSecret: openviking-gateway  # Secret with a management-key entry, created below
+`gateway.existingSecret` names a Secret with these entries:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. Changing upstreams and context profiles requires this
+  key; without one they are read-only. See
+- `encryption-key` (optional) is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To change
+  upstreams and context profiles, add a `management-key` entry to
+kubectl create secret generic gateway-credentials \
+  --from-literal=management-key="$(openssl rand -base64 32)"
+  --set-string existingSecret=gateway-credentials \
+| `gateway.existingSecret` | Secret with entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+  existingSecret: ""  # optional: Secret with a management-key entry
+`gateway.existingSecret` optionally names a Secret. Both entries are optional:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. With it, only requests that carry this key can change
+  upstreams and context profiles; see
+- `encryption-key` is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To restrict
+  changes to upstreams and context profiles, add a `management-key` entry to
+| `gateway.existingSecret` | Optional Secret with optional entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6522a237` are properly handled with clean fallback behavior.

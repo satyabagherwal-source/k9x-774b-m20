@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T22:00:25.395Z",
+  "last_updated": "2026-12-30T22:15:38.190Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43074,
+  "total_items": 43079,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "1e195752",
-      "content_hash": "b3e076cc2174c1ea25d8e2da7e706e2ff06e3fdca6bb125e2cf04500f83f067d",
+      "source_version": "f58306d4",
+      "content_hash": "a40efdf8f09988ec34b37081e6c60fc32278a14ccfd4eb4f42ce29b9db5ef4ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:21:37.278Z"
+      "persisted_at": "2026-12-30T22:15:26.806Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "1e195752",
-      "content_hash": "de6119c8758f5224e139a399e7253312c868c833031f6c66e4f3768448784eb4",
+      "source_version": "f58306d4",
+      "content_hash": "023ac3dc1c208d8ce844e5de9b4360a8458780a5e396f2b2972b32a726d3ec39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:21:37.817Z"
+      "persisted_at": "2026-12-30T22:15:27.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dab78722ce2008f471a07b69c33e5c37ae285a42589101194fdf0debdfee479",
+      "content_hash": "f7d91830e46391b5bea3bd00aebbd03a5389ce38103c71a3f45f5af4dc65bfab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T21:57:30.912Z"
+      "persisted_at": "2026-12-30T22:15:37.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "abdb190ff7eb92176d0210dd4fb50c737003bd333b9726986ac3d9afe371014b",
+      "content_hash": "4eb091684686f48652be76e934fa3151987488c25c6933a15ae9d67d85d96182",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:22:55.325Z"
+      "persisted_at": "2026-12-30T22:15:38.190Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -259110,8 +259110,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "1e195752",
-      "content_hash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
+      "source_version": "f58306d4",
+      "content_hash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -259264,6 +259264,11 @@
           "number": 16410,
           "title": "schedule daily timers on the requested minute",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16695,
+          "title": "!: require the management key to change upstreams and profiles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259271,7 +259276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T09:21:35.696Z",
+      "verified_at": "2026-12-30T22:15:25.193Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263964,8 +263969,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "cb32e515",
-      "content_hash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
+      "source_version": "029c31f8",
+      "content_hash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -264153,6 +264158,11 @@
           "number": 16326,
           "title": "Refuse a gateway overlap when host memory or swap headroom is unsafe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16694,
+          "title": "Distinguish queued runtime delivery from active injection and legacy continuatio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264160,7 +264170,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:08:08.195Z",
+      "verified_at": "2026-12-30T22:15:11.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264214,10 +264224,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "604d431a",
-      "content_hash": "35d72c5a521399c92154bed536aa807e44443ca2276ca2922434df1354170090",
+      "source_version": "029c31f8",
+      "content_hash": "fb816a0d1de780b6441c33ce085bef55caacfe6c5af15505fd92141af401abe8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T21:02:40.507Z"
+      "persisted_at": "2026-12-30T22:15:14.203Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -264226,10 +264236,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "604d431a",
-      "content_hash": "db91ba3497342ab7e68569086732f139ca40116925206d560efea016e0b44bf9",
+      "source_version": "029c31f8",
+      "content_hash": "3fa483b335de0b2b6dbeb1ca5aba33d5ada6f044f4b53bf01d921adceecb751a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:02:40.925Z"
+      "persisted_at": "2026-12-30T22:15:14.672Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -264314,9 +264324,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "2484d356620108167ca8a6fcbef360bbfd3cefe951c573aa9a250bb6d7fb12bd",
+      "content_hash": "c904f99e1d06b4f1f9eab85a77c988d668d2ea87a6111b3959fed19f56df1ca2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:08:30.118Z"
+      "persisted_at": "2026-12-30T22:15:32.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -264326,9 +264336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa13b9c524acf519a279529de6aec7bbf198dad6fc6e525b10f8311777e2ac0b",
+      "content_hash": "48d2c9475a813fadef70a85143df1f675b31f60934b41122ac5efe4be906081f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:08:30.500Z"
+      "persisted_at": "2026-12-30T22:15:32.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -265346,7 +265356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
       "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "a42b5270a1faa220ee094cecabc4877ee47cff29f3007c38bbd72af2fe4617e6",
+      "content_hash": "c1c769c0c1d3c267490166e2acd97267cc02c26e6da7e2ecd20626b00ecb8289",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "promoted_rules": [
@@ -265371,7 +265381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:05:08.853Z",
+      "verified_at": "2026-12-30T22:15:10.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265691,9 +265701,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa9bc70e1939cd25af6b99191079487bfca53a6bf6aec0076a9c5da702fa59d0",
+      "content_hash": "903c0e7398dfb06af21b9f3c2eb42bd43436668c615570ae120fd74d77cdb3f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T18:05:32.318Z"
+      "persisted_at": "2026-12-30T22:15:33.927Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -289967,10 +289977,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "cb32e515",
-      "content_hash": "c82d122ab30b162136701a2148b75ef5821f6878dbc0f2816d1f33a530f10ce9",
+      "source_version": "029c31f8",
+      "content_hash": "76b234bc620eeae37676d462d16a5e19d6f04e2f8c58d40e022c16b011403b80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:08:10.112Z"
+      "persisted_at": "2026-12-30T22:15:13.703Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -290171,9 +290181,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "c65d5a469fde3b16981455998648e4eb5f2f01ddc699271796c6f2da43d16cbe",
+      "content_hash": "f12cac2cf01a7e54bd1033a959d13ff50cdc5155dd526a8a7d83450a96c10af3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:08:29.676Z"
+      "persisted_at": "2026-12-30T22:15:31.876Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -607936,6 +607946,70 @@
       "content_hash": "94faf374aa2e76481570b005fdd50d33dc74cb634af24fd04f3d9efa806501ac",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T22:00:19.668Z"
+    },
+    "rule-16694": {
+      "learning_id": "rule-16694",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16694,
+      "title": "Distinguish queued runtime delivery from active injection and legacy continuatio",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "029c31f8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:15:11.854Z"
+    },
+    "candidate_directive-distinguish-queued-runtime-delivery-from-active-injection-and-legacy-continuatio": {
+      "item_id": "candidate_directive-distinguish-queued-runtime-delivery-from-active-injection-and-legacy-continuatio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1HQZ-distinguish-queued-runtime-delivery-from-active-injection-and-legacy-continuatio.md",
+      "title": "Distinguish queued runtime delivery from active injection and legacy continuatio",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5dcd5277eec19b61537cc3840b11ce51f3f6ec79098faaed9ceccd372d24e7c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T22:15:31.356Z"
+    },
+    "rule-16695": {
+      "learning_id": "rule-16695",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16695,
+      "title": "!: require the management key to change upstreams and profiles",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "f58306d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:15:25.193Z"
+    },
+    "candidate_directive-require-the-management-key-to-change-upstreams-and-profiles": {
+      "item_id": "candidate_directive-require-the-management-key-to-change-upstreams-and-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1DVU-require-the-management-key-to-change-upstreams-and-profiles.md",
+      "title": "!: require the management key to change upstreams and profiles",
+      "repository": "volcengine/OpenViking",
+      "source_version": "f58306d4",
+      "content_hash": "fe661d00d54ae62df17b4b3d9d6943493385fcc07216c0e273acf3038685aa74",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T22:15:26.347Z"
+    },
+    "candidate_directive-gateway-require-the-management-key-to-change-upstreams-and-profiles": {
+      "item_id": "candidate_directive-gateway-require-the-management-key-to-change-upstreams-and-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1M9G-gateway-require-the-management-key-to-change-upstreams-and-profiles.md",
+      "title": "gateway)!: require the management key to change upstreams and profiles",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e5fb3e34c5c4e7ba6ae350a3d53df6765b773ef78d7f133ea4748a3c6d51a53",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T22:15:37.205Z"
     }
   },
   "ai-builder-brain": {

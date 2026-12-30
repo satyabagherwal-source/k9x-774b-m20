@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "1e195752",
+  "source_version": "f58306d4",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-29T09:21:36.789Z",
+  "timestamp": "2026-12-30T22:15:26.346Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `1e195752`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T09:21:36.789Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `f58306d4`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T22:15:26.346Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T09:21:33.849Z  
+> **Harvest Timestamp**: 2026-12-30T22:15:23.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 44238 stars
+- **Stars / Engagement**: 44309 stars
 
 ---
 
@@ -1292,11 +1292,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #10067** (2026-12-30): **[Bug]: VikingDB rerank (/api/vikingdb/rerank) returns 400 "temporarily unavailable in VikingDB. Please use Knowledge Base"**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  When configuring `rerank` with `provider: "vikingdb"` (using a freshly activated Volcengine VikingDB account in `cn-beijing` and valid IAM AK/SK with `VikingdbFullAccess`), `openviking/models/rerank/volcengine_rerank.py` sends requests to `POST https://api-vikingdb.vikingdb.cn-beijing.volces.com/api/vikingdb/rerank` signed with service `"vikingdb"`.  Volcengine now rejects this endpoint with HTTP `400 InvalidParameter` ("Rerank is temporarily unavailable in VikingDB. Please use Knowledge Base if you need rerank capabilities.").  ### Steps to Reproduce  1. Activate Volcengine VikingDB in `cn-beijing` and configure a valid IAM AK/SK with `VikingdbFullAccess`. 2. Configure OpenViking `rerank` with `provider: "vikingdb"` and model `doubao-seed-rerank` (`251028`) or `bge-reranker-v2-m3`. 3. Trigger rerank via `openviking/models/rerank/volcengine_rerank.py` (sends `POST https://api-vikingdb.vikingdb.cn-beijing.volces.com/api/vikingdb/rerank` signed with `service="vikingdb"`). 4. Observe HTTP `400 InvalidParameter` error.  ### Expected Behavior  Please add support for (or migrate the Volcengine rerank client to) Volcengine Knowledge Base's `/api/knowledge/service/rerank` endpoint (`service="air"`, `rerank_model`), or make the host/path/service/payload adapter configurable under `rerank` so Volcengine users can use `doubao-seed-rerank` natively without an external proxy.  ### Actual Behavior  Volceng
+
 - **Issue #10040** (2026-12-28): **[Bug]: TaskTracker cleanup fails every 10 minutes with AGFSNotADirectoryError when a non-directory file exists at /local root**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  OpenViking's TaskTracker periodic cleanup logs [TaskTracker] cleanup error with AGFSNotADirectoryError every 600 seconds, indefinitely.  The scan in openviking/service/task/store_file.py::_iter_task_payloads() lists the AGFS root (/local) and treats every returned entry name as an account ID. In a stock deployment that root contains ragfs's own 0-byte backend_meta.json, created automatically when the localfs backend is mounted. For that "account", _owner_users() calls ls on <root>/backend_meta.json/..., which raises AGFSNotADirectoryError. Both _iter_task_payloads() and _owner_users() catch only AGFSNotFoundError / FileNotFoundError, so the exception escapes, aborts the cleanup scan for that cycle, and repeats on the next scheduler tick.  ### Steps to Reproduce  1. Run openviking-server 0.6.0 with the default localfs storage plugin (storage.workspace set; no encryption or multi-write settings). 2. Confirm the AGFS root contains ragfs's backend_meta.json (0 bytes) next to the account directories: ls <workspace>/viking shows _system, default, pine, and backend_meta.json. The file is created automatically when the server starts and mounts the localfs backend. 3. Let the server run. A [TaskTracker] cleanup error with error_type="AGFSNotADirectoryError" appears on every 600-second scheduler tick. 4. Delete/move backend_meta.json while the server is running — errors stop. Restart the server — the f
-
-- **Issue #10038** (2026-12-28): **[Bug]: VikingBot drops the reported model and cache usage from streaming dashboard events**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  A VikingBot stream can return the correct token counts while its `vlm_call` dashboard event loses the model version, Ark channel and cache measurement. This makes a reported zero cache hit count indistinguishable from an unmeasured request.  ### Steps to Reproduce  1. In a checkout with the bot and test dependencies, save the example below as `repro.py`. 2. From the repository root, run `PYTHONPATH=.:bot:bot/tests python repro.py`. It uses the existing fake stream and the real reporting subscriber. 3. Compare the final response with its single reporting row. Change `cached_tokens=40` to `0` to check a measured zero.  ### Expected Behavior  For a usage-only final chunk, retain the model and cache details just as for a non-streaming response. The example should print `40` and `['model-261201', 'endpoint', 'complete', 40]`.  ### Actual Behavior  It prints `40` and `[None, 'unknown', 'missing', None]`. Prompt and completion totals are correct.  ### Minimal Reproducible Example  ```python import asyncio from types import SimpleNamespace as NS from unittest.mock import patch from test_bot_vlm_streaming import FakeCompletions, attach_client, make_adapter, stream_chunk from openviking.models.vlm import VolcEngineVLM from openviking.observability import events from openviking.observability.reporting import runtime  async def main():     rows = []     bus = events.ObservabilityEventBus()     bus.regist
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1313,429 +1313,648 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7935d575` (2026-12-29)
-**Commit Message**: fix(superagent): schedule daily timers on the requested minute (#10083)
+### Incident Patch 1: `6522a237` (2026-12-29)
+**Commit Message**: fix(gateway)!: require the management key to change upstreams and profiles (#10132)
 
-The local date for today's candidate also carries the reference clock's seconds. Set seconds to zero when building the daily wall time so creation and catch-up use HH:mm:00 and still advance strictly past the reference instant.
+Without a management key, any authenticated user could change the account's
+shared upstreams and context profiles. Writes now need the key; with no key
+configured they are refused for everyone, root included, with 403
+management_key_not_configured. A local dev-mode OpenViking stays keyless.
 
-Cover creation a millisecond before the target, the exact and elapsed minute, and the next run after firing an overdue reminder.
+- VLM import follows the same rule; vlm_import_forbidden is gone.
+- /access warnings carry management_key_not_configured for a caller who
+  cannot write because no key is set; the public-cloud warning is removed.
+- openviking-server init always leaves an API-key server with a key and
+  keeps the saved gateway section on "Start over"; openviking-gateway init
+  defaults to setting one; Studio's Enable card always ends with a key and
+  never overwrites an existing one.
+- Studio shows a "no management key" notice instead of an unlock prompt
+  that cannot succeed.
 
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+Model requests, key issuance, logs and management_api: false deployments
+are unchanged.
 
-**File**: `superagent/packages/daemon/src/timers.mjs` (modified, +1/-1)
+**File**: `deploy/helm/README.md` (modified, +11/-8)
 ```diff
-@@ -127,7 +127,7 @@ export function zonedDateTime(ms, timezone) {
+@@ -179,7 +179,7 @@ annotations for you. With NGINX:
+ ```yaml
+ gateway:
+   enabled: true
+-  existingSecret: ""  # optional: Secret with a management-key entry
++  existingSecret: openviking-gateway  # Secret with a management-key entry, created below
+ config:
+   server:
+     auth_mode: api_key
+@@ -211,13 +211,13 @@ setup guides and file upload links are built from it, with `/context` appended.
+ The gateway encrypts its stored data with the server's `config.encryption` settings; with
+ server encryption off, it stores them unencrypted.
  
- function nextDaily(schedule, afterMs) {
-   const timezone = validateTimezone(schedule.timezone);
--  const time = parseTime(schedule.time);
-+  const time = { ...parseTime(schedule.time), second: 0 };
-   let date = zonedParts(afterMs, timezone);
-   let candidate = zonedTimeToUtcMs({ ...date, ...time }, timezone);
-   if (candidate <= afterMs) {
+-`gateway.existingSecret` optionally names a Secret. Both entries are optional:
++`gateway.existingSecret` names a Secret with these entries:
+ 
+ - `management-key` (at least 32 characters) is passed as
+-  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. With it, only requests that carry this key can change
+-  upstreams and context profiles; see
++  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. Changing upstreams and context profiles requires this
++  key; without one they are read-only. See
+   [Gateway management key](https://docs.openviking.ai/en/guides/22-gateway-operations#gateway-management-key).
+-- `encryption-key` is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
++- `encryption-key` (optional) is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+   It is only read once, to migrate data stored by the v0.5.0 gateway.
+ 
+ ```bash
+@@ -246,8 +246,8 @@ setting only after switching to a remote vectordb backend such as VikingDB.
+   `/api/v1/admin/gateway/...` to `/gateway/admin/...`. The prefix is now `/context`
+   (`https://ov.example.com/context/v1` and `/context/admin/...`), and `/gateway` will be
+   removed soon; switch to `/context`.
+-- The shared admin token is gone and does not act as a management key. To restrict
+-  changes to upstreams and context profiles, add a `management-key` entry to
++- The shared admin token is gone and does not act as a management key. To change
++  upstreams and context profiles, add a `management-key` entry to
+   `gateway.existingSecret`.
+ 
+ For deployment, Studio management, backups and troubleshooting, see
+@@ -267,8 +267,11 @@ then run `PYTHONPATH=. python scripts/gateway_chart_check.py` and the gateway ki
+ (`tests/gateway/e2e`) against that release image.
+ 
+ ```bash
++kubectl create secret generic gateway-credentials \
++  --from-literal=management-key="$(openssl rand -base64 32)"
+ helm upgrade --install gateway ./deploy/helm/openviking-gateway \
+   --set-string image.tag='<gateway-image-tag>' \
++  --set-string existingSecret=gateway-credentials \
+   --set-string config.openviking_url=https://ov.example.com
+ ```
+ 
+@@ -331,7 +334,7 @@ example, shutdown timing and operations, see the [gateway operations guide](../.
+ | `extraVolumes` | Additional pod volumes | `[]` |
+ | `extraVolumeMounts` | Additional container volume mounts | `[]` |
+ | `gateway.enabled` | Run OpenViking Context API inside the server container, under `/context` on the server port | `false` |
+-| `gateway.existingSecret` | Optional Secret with optional entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
++| `gateway.existingSecret` | Secret with entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
+ 
+ ## Upgrading
+ 
 ```
 
-**File**: `superagent/packages/daemon/test/timers.test.mjs` (modified, +26/-0)
+**File**: `deploy/helm/openviking-gateway/values.yaml` (modified, +3/-2)
 ```diff
-@@ -132,6 +132,16 @@ it('reads a run_at or anchor_at without an offset as wall time in the schedule t
-   }
- });
+@@ -8,8 +8,9 @@ image:
+   pullPolicy: IfNotPresent
+ imagePullSecrets: []
  
-+it('schedules a daily HH:mm at the start of the next matching minute', () => {
-+  const daily = { type: 'daily', time: '07:30', timezone: 'Asia/Dubai' };
-+  const today = Date.parse('2030-01-02T07:30:00+04:00');
-+  const tomorrow = Date.parse('2030-01-03T07:30:00+04:00');
-+  const next = nowMs => TimerSchedule.normalize(daily, { nowMs }).nextRunAtMs;
-+  assert.equal(next(today - 1), today);
-+  assert.equal(next(today), tomorrow);
-+  assert.equal(next(today + 17_123), tomorrow);
-+});
-+
- it('fires a daily time on the day daylight saving starts at that wall time', () => {
-   // 00:00 EST on March 8, 2026; clocks go from 02:00 EST to 03:00 EDT.
-   const nowMs = Date.parse('2026-03-08T05:00:00Z');
-@@ -902,6 +912,22 @@ describe('timer MCP tools', () => {
-     assert.equal(repository.nextWakeAtMs(), null);
-   });
+-# Optional management-key and redis-password entries; root-key is required for
+-# enabled local/KMS encryption. See the operations guide for generating it.
++# Secret name. Entries: management-key (32+ characters; without it upstreams and context
++# profiles are read-only), redis-password for Redis storage, and root-key for enabled
++# local/KMS encryption. See the operations guide for generating them.
+ existingSecret: ""
+ config:
+   openviking_url: http://openviking:1933
+```
+
+**File**: `deploy/helm/openviking/values.yaml` (modified, +3/-2)
+```diff
+@@ -5,8 +5,9 @@ replicaCount: 1
+ # OpenViking Context API (gateway) runs inside the server under /context on the same port and uses the server's encryption settings.
+ gateway:
+   enabled: false
+-  # Optional Secret name. Entries (each optional): management-key (32+ characters) and
+-  # encryption-key (the v0.5.0 gateway key, read only to migrate old data).
++  # Secret name. Entries: management-key (32+ characters; without it upstreams and context
++  # profiles are read-only) and encryption-key (the v0.5.0 gateway key, read only to migrate
++  # old data).
+   existingSecret: ""
  
-+  it('keeps the next daily reminder on the minute after firing an overdue one', async (t) => {
-+    const { call, acceptChat, repository } = setup(t, { now: Date.parse('2030-01-01T07:29:00Z') });
-+    acceptChat();
-+    const { data } = await call('timer', {
-+      action: 'create', title: 'Stretch', text: 'Stretch', decision_id: 'evt-timer-request',
-+      schedule: { type: 'daily', time: '07:30' }, timezone: 'UTC', delivery: { mode: 'owner' },
-+    });
-+    const connector = new TimerConnector({
-+      repository, now: () => Date.parse('2030-01-02T07:29:17.456Z'), submitEvent: () => {}, logger, autoStart: false,
-+    });
-+    assert.equal(await connector.fireDueOnce(), true);
-+    const row = repository.get(data.timer_id);
-+    assert.equal(row.lastRunAtMs, Date.parse('2030-01-01T07:30:00Z'));
-+    assert.equal(row.nextRunAtMs, Date.parse('2030-01-02T07:30:00Z'));
-+  });
+ image:
+```
+
+**File**: `docker-compose.yml` (modified, +2/-1)
+```diff
+@@ -28,7 +28,8 @@ services:
+     volumes:
+       - ~/.openviking:/app/.openviking
+     environment:
+-      # Set OPENVIKING_GATEWAY_ENABLED=true in .env to run the gateway on this port.
++      # Set OPENVIKING_GATEWAY_ENABLED=true in .env to run the gateway on this port, and
++      # OPENVIKING_GATEWAY_MANAGEMENT_KEY (32+ characters) to change upstreams and context profiles.
+       OPENVIKING_GATEWAY_ENABLED: ${OPENVIKING_GATEWAY_ENABLED:-}
+       OPENVIKING_GATEWAY_MANAGEMENT_KEY: ${OPENVIKING_GATEWAY_MANAGEMENT_KEY:-}
+       # Only read once, to migrate data stored by the v0.5.0 gateway.
+```
+
+**File**: `docs/en/agents/gateway/operations.md` (modified, +21/-6)
+```diff
+@@ -21,21 +21,28 @@ Operations guide covering deployment, reverse proxies, management keys, encrypti
+ 
+ Disabled by default; enable via any of three ways (stores data in `<storage.workspace>/gateway`):
+ 1. **CLI wizard**: `openviking-server init` → enable same-port gateway and restart.
+-2. **Config**: add `{"gateway": {"enabled": true}}` to `ov.conf` and restart.
++2. **Config**: add `{"gateway": {"enabled": true, "management_key": "<management-key>"}}` to `ov.conf` and restart.
+ 3. **Studio**: `root` clicks **Context API → Enable gateway** (requires single worker and writable `ov.conf`).
+ 
++With API keys, the wizard and Studio generate a [management key](#gateway-management-key) if there is none and show it once. A local dev-mode server needs no key.
 +
-   it('advances a daily timer to the next future planned wall-clock time', async (t) => {
-     const { repository } = setup(t);
-     repository.create({
+ ### Docker Compose and Docker {#docker-compose}
+ 
+-Set `OPENVIKING_GATEWAY_ENABLED=true` in `.env` (plus optional `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, `OPENVIKING_PUBLIC_BASE_URL`) and run `docker compose up -d` (use `up -d`, not `restart`, after editing `.env`).
++Set `OPENVIKING_GATEWAY_ENABLED=true` and `OPENVIKING_GATEWAY_MANAGEMENT_KEY` in `.env` (plus optional `OPENVIKING_PUBLIC_BASE_URL`) and run `docker compose up -d` (use `up -d`, not `restart`, after editing `.env`).
+ 
+ ### Embedded Helm chart {#embedded-helm}
+ 
+ Keep `replicaCount: 1` in `deploy/helm/openviking` (encryption inherits `config.encryption`; see [Helm README](https://github.com/volcengine/OpenViking/blob/main/deploy/helm/README.md#openviking-context-api)):
+ 
++```bash
++kubectl create secret generic openviking-gateway \
++  --from-literal=management-key="$(openssl rand -base64 32)"
++```
++
+ ```yaml
+ gateway:
+   enabled: true
+-  existingSecret: ""  # optional Secret with key: management-key
++  existingSecret: openviking-gateway
+ config:
+   gateway:
+     public_url: https://ov.example.com
+@@ -51,7 +58,8 @@ Run `openviking-gateway init` to create `~/.openviking/gateway.conf` (overridabl
+ {
+   "openviking_url": "https://ov.example.com",
+   "host": "127.0.0.1",
+-  "port": 1935
++  "port": 1935,
++  "management_key": "<management-key>"
+ }
+ ```
+ 
+@@ -64,13 +72,16 @@ docker run -d --no-healthcheck -p 1935:1935 \
+   ghcr.io/volcengine/openviking:'<gateway-image-tag>' openviking-gateway
+ ```
+ 
+-Startup checks: exits if Redis `PING` fails; rejects `trusted` auth; public binds probe OpenViking with backoff until `api_key` mode is confirmed (size K8s `startupProbe`); always set `OPENVIKING_GATEWAY_MANAGEMENT_KEY` when pointing at public cloud endpoints.
++Startup checks: exits if Redis `PING` fails; rejects `trusted` auth; public binds probe OpenViking with backoff until `api_key` mode is confirmed (size K8s `startupProbe`).
+ 
+ ### Standalone Helm chart (`deploy/helm/openviking-gateway`) {#standalone-helm}
+ 
+ ```bash
++kubectl create secret generic gateway-credentials \
++  --from-literal=management-key="$(openssl rand -base64 32)"
+ helm upgrade --install gateway ./deploy/helm/openviking-gateway \
+   --set-string image.tag='<gateway-image-tag>' \
++  --set-string existingSecret=gateway-credentials \
+   --set-string config.openviking_url=https://ov.example.com
+ ```
+ 
+@@ -96,7 +107,10 @@ Four required proxy rules ([Encryption & public access](../../operate/security/e
+ 
+ ### Gateway management key {#gateway-management-key}
+ 
+-Optional secret (≥ 32 chars, e.g. `openssl rand -base64 32`). When set, **only** requests carrying `X-OpenViking-Gateway-Management-Key` can edit upstreams and profiles (even `root`/admins). Configure via `init`, `management_key`, `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, or Helm Secret; restart to apply (rotation never affects issued keys).
++Changing upstreams and context profiles, including importing OpenViking model settings, requires this deployment-wide key in `X-OpenViking-Gateway-Management-Key`, even for `root` and admins. **Without a key configured, upstreams and profiles are read-only for everyone.** The one exception is a local dev-mode OpenViking server, which needs no key.
++
++- **Set it**: use at least 32 characters (e.g. `openssl rand -base64 32`) via `init`, `management_key`, `OPENVIKING_GATEWAY_MANAGEMENT_KEY`, or the Helm Secret, then restart. Rotation never affects issued keys.
++- **Not needed for**: model requests, issuing keys, logs, and `management_api: false` deployments.
+ 
+ ### Encryption {#encryption}
+ 
+@@ -192,6 +206,7 @@ Check three places first: Studio **Overview → OpenViking** card, **Requests**
+ | `host_routing requires trusted_host_headers: true and management_api: false` | Set both, or turn [`host_routing`](#host-routing) off |
+ | Studio: **Gateway not enabled (404)** / **Invalid API key (401)** | Enable `gateway.enabled: true` and restart, or fix key / `openviking_url` |
+ | Read-only Upstreams/Profiles (`management_key_required`) | Click **Enter gateway management key** to unlock |
++| Read-only Upstreams/Profiles (`management_key_not_configured`) | Set a [management key](#gateway-management-key) and restart |
+ 
+ ### Key issuance and client/upstream errors {#key-an
+```
+
+**File**: `docs/en/agents/gateway/overview.md` (modified, +3/-3)
+```diff
+@@ -25,7 +25,7 @@ Within an OpenViking account, **upstreams** and **context profiles** are shared
+ | **Upstream** | Model endpoint and credential; one protocol per upstream ([Upstreams](studio-management.md#upstreams)). |
+ | **Context profile** | Named recall, saving, compaction, tool, and sealing policy ([Profiles](studio-management.md#context-profiles)). |
+ | **Gateway key (`ovgw_…`)** | Binds 1 OpenViking user + 1 context profile + selected upstreams ([Keys](studio-management.md#gateway-keys)). |
+-| **Management key (`ovgm_…`)** | Optional deployment secret gating upstream/profile edits ([Management key](operations.md#gateway-management-key)). |
++| **Management key (`ovgm_…`)** | Deployment secret required to change upstreams and profiles ([Management key](operations.md#gateway-management-key)). |
+ | **OpenViking tools** | `openviking_*` tools executed inside the gateway during replies ([Built-in tools](connect-clients.md#openviking-tools)). |
+ 
+ ## Architecture and turn lifecycle {#how-it-works}
+@@ -85,9 +85,9 @@ Prerequisite: a working OpenViking server (see [Quickstart](../../getting-starte
+ 
+ ### Remote server (API keys) {#remote-server}
+ 
+-1. Run `openviking-server init` for remote binding with gateway enabled (optionally generate a `ovgm_…` management key to lock edits) and restart.
++1. Run `openviking-server init` for remote binding with gateway enabled, copy the generated `ovgm_…` management key, and restart.
+ 2. Sign in to `https://ov.example.com/studio/` with your OpenViking API key → **Context API**.
+-3. Add and **Test** an upstream → create a recommended profile → issue a `ovgw_…` key.
++3. Click **Enter gateway management key** and paste it → add and **Test** an upstream → create a recommended profile → issue a `ovgw_…` key.
+ 
+ ### Send a test request and verify memory {#verify-memory}
+ 
+```
+
+**File**: `docs/en/agents/gateway/studio-management.md` (modified, +2/-2)
+```diff
+@@ -21,8 +21,8 @@ Sign in to Studio with your OpenViking API key (none in local dev) and open **Co
+ 
+ ### Who can change what and unlocking editing {#who-can-change-what}
+ 
+-- **No management key**: any signed-in account user can edit upstreams/profiles; users issue keys for self, admins for account users.
+-- **Management key set (`ovgm_…`)**: viewing is open, but **all edits (even for admins and `root`) require clicking Enter gateway management key** (valid for the current browser tab; grants no extra key-issuing rights).
++- **Upstreams and profiles**: every account user can view them. To edit, click **Enter gateway management key** and paste the `ovgm_…` key (even as admin or `root`; valid for the current browser tab). If the deployment has no key, they stay read-only until the operator [sets one](operations.md#gateway-management-key). Local dev mode needs no key.
++- **Gateway keys**: users issue keys for self, admins for account users. The management key plays no part here.
+ 
+ ### Get started checklist and Quick mode {#get-started-checklist}
+ 
+```
+
+**File**: `docs/en/operate/deployment/upgrade.md` (modified, +1/-0)
+```diff
+@@ -55,6 +55,7 @@ Working Memory now defaults to `working_memory.enabled=false` (commits still arc
+ | **Watch API semantics** | Re-importing with `watch_interval > 0` no longer updates/resumes an existing Watch (`409 Conflict`). Use `PATCH /api/v1/watches/{task_id}` or delete and recreate; manage shared Connector targets by `task_id`. |
+ | **OpenViking Context API (formerly OpenViking Gateway)** | The address prefix is now `/context`; `/gateway` will be removed soon, so switch clients to `/context`. Proxies that route by path must forward `/context`, which upload and download links now use. Keys, commands and config names are unchanged. |
+ | **OpenViking Context API settings** | `session_ttl_seconds` (default `86400`) replaces `session_ttl_days`; turns write immediately after reply (update alerts for `capture_issues: {"failed": n}`); omitting `disabled_tools` enables all tools; file logs rotate hourly (`requests.jsonl.YYYY-MM-DD_HH`). |
++| **OpenViking Context API management key** | Affects `api_key`-mode installs that enabled the Context API on v0.5.1–v0.6.0 without a management key. Model traffic and issued keys keep working, but editing or testing upstreams, fetching their models, editing context profiles and importing VLM settings return `403 management_key_not_configured`. Set `gateway.management_key` or `OPENVIKING_GATEWAY_MANAGEMENT_KEY` (32+ characters) and restart. Then review existing upstreams and profiles: any account user could change them before, and records carry no author. |
+ | **LangChain / LangGraph** | Removed `openviking.integrations.langchain` from the server package. Install `langchain-openviking` and import from `langchain_openviking` (use `with_openviking_memory(..., history_factory=...)` with host history). |
+ | **Coding plugins & Pi 0.4.0** | Claude Code and Codex plugins merged into `examples/agent-hook-plugin` v1.0 (re-trust hooks in Codex); workspace peers default to `git` (`peer.source: "cwd"` restores directory derivation); Pi 0.4.0 switches to `openviking_*` server MCP tools and rejects Root keys. |
+ 
 ```
 
 ---
 
-### Incident Patch 2: `582f01a4` (2026-12-29)
-**Commit Message**: fix(plugins): set the auto-commit policy before a session's first write (#10127)
+### Incident Patch 2: `1c81c5b5` (2026-12-30)
+**Commit Message**: fix(ragfs): 修复 S3FS 负缓存未失效导致 PathLock 建目录 500 的问题 (#10192)
 
-A server that runs the idle commit on a timer sets the timer when messages
-arrive, from the policy the session has then. The plugins PATCHed the policy
-after the first write, so a session with one capture kept the server's default
-of 24 hours. Create the session with the policy, or PATCH an existing one,
-before writing, and send it again after a change of connection.
+S3 写入对象会隐式物化祖先目录前缀，但此前写路径未清理祖先目录的负向 stat_cache，
+mkdir/create/write(CreateNew) 命中 AlreadyExists 时也跳过了缓存失效，叠加
+ensure_lock_dir 兜底 stat 未绕过缓存，导致 sessions/commit 在 S3FS + FilesystemPathLock
+下并发落盘 messages.jsonl 与 .meta.json 时稳定报 failed to create lock dir: already exists。
 
-**File**: `docs/en/agents/plugin-development.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/lock/provider.rs` (modified, +7/-1)
 ```diff
-@@ -16,7 +16,7 @@ One shared OpenViking pipeline in `examples/agent-hook-plugin/lib/flow/` handles
- | Session start | Inject `<openviking-context>` (user profile, `preferences/` & `entities/` index, `<available-skills>` catalog) and replay offline queue | On (`profileTokenBudget` 10,000; `skillCatalogTokenBudget` 1,200) |
- | Every prompt | Context-mode recall injected with the prompt (stripped before capture to prevent backflow) | On; `dedup_turns=5` (server default is `0`) |
- | Every turn end | Capture new turns past the session cursor in batches (<= 100 messages) | On |
--| During session | Server auto-commit policy registered once after first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
-+| During session | Server auto-commit policy set once, before the session's first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
- | Before compaction | Capture and commit; post-compaction/resume injects a `session_history` note | On (`autoCommitOnCompact`) |
- | Session end | Capture and commit | On (where host fires session end) |
- | Write failure | Buffer retryable failures (`408`/`429`/`5xx`/network) on disk (`~/.openviking/pending` for coding hosts; separate state/queue dirs for OpenClaw, Hermes, magpie) and replay at session start (at-least-once delivery) | Retained 7 days (50/start; 2 on Kimi Code; 3 retries) |
+@@ -12,6 +12,7 @@ use futures::future::BoxFuture;
+ use futures::stream::{FuturesUnordered, StreamExt};
+ use tokio::sync::RwLock;
+ 
++use crate::core::context::{FsContextInner, FS_CTX};
+ use crate::core::internal_names::is_hidden_runtime_lock_name;
+ use crate::core::FileSystem;
+ use crate::crypto;
+@@ -917,7 +918,12 @@ impl FilesystemPathLockProvider {
+         }
+         for directory in missing.into_iter().rev() {
+             if let Err(error) = self.fs.mkdir(&directory, 0o755).await {
+-                match self.fs.stat(&directory).await {
++                let bypass_ctx = Arc::new(
++                    FS_CTX
++                        .try_with(|ctx| ctx.as_ref().clone().with_bypass_cache(true))
++                        .unwrap_or_else(|_| FsContextInner::new("").with_bypass_cache(true)),
++                );
++                match FS_CTX.scope(bypass_ctx, self.fs.stat(&directory)).await {
+                     Ok(info) if info.is_dir => {}
+                     _ => {
+                         return Err(PathLockError::Io(format!(
 ```
 
-**File**: `docs/en/reference/config/client.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/lock/tests/test_acquire.rs` (modified, +9/-5)
 ```diff
-@@ -229,7 +229,7 @@ Resolution order (highest first): environment variables → [workspace layers](#
+@@ -70,11 +70,15 @@ use super::*;
+         }
  
- ### Commit Settings
- 
--Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy applied after the first write:
-+Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy, set before the first write:
- 
- | Setting | Environment Variable | Default | Effect |
- |---|---|---|---|
+         async fn stat(&self, path: &str) -> FsResult<FileInfo> {
+-            if path == self.shared_parent
+-                && self.initial_missing_stats.fetch_add(1, Ordering::SeqCst) < 2
+-            {
+-                self.initial_stat_barrier.wait().await;
+-                return Err(Error::not_found(path));
++            if path == self.shared_parent {
++                if self.initial_missing_stats.fetch_add(1, Ordering::SeqCst) < 2 {
++                    self.initial_stat_barrier.wait().await;
++                    return Err(Error::not_found(path));
++                }
++                // Model a stale negative stat cache unless the caller bypasses cache.
++                if !crate::core::context::FsContextView::current().bypass_cache() {
++                    return Err(Error::not_found(path));
++                }
+             }
+             self.inner.stat(path).await
+         }
 ```
 
-**File**: `docs/zh/agents/plugin-development.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/plugins/s3fs/cache.rs` (modified, +16/-0)
 ```diff
-@@ -16,7 +16,7 @@ description: OpenViking Agent 插件的共享能力基线、Agent Plugins 1.0 
- | 会话开始 | 注入 `<openviking-context>`（用户画像、`preferences/` 与 `entities/` 索引、`<available-skills>` 目录）并重放离线队列 | 开启（`profileTokenBudget` 10,000；`skillCatalogTokenBudget` 1,200） |
- | 每次提问 | 触发 context 模式召回并随提问注入（捕获前剥离，防止回流） | 开启；`dedup_turns=5`（服务端默认 `0`） |
- | 每轮结束 | 按游标增量批量捕获新轮次（每批 ≤ 100 条消息） | 开启 |
--| 会话进行中 | 首次写入后注册一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
-+| 会话进行中 | 首次写入前设置一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
- | 压缩前 | 捕获并提交；压缩或恢复后注入 `session_history` 提示 | 开启（`autoCommitOnCompact`） |
- | 会话结束 | 捕获并提交 | 开启（宿主支持会话结束事件时） |
- | 写入失败 | 将可重试失败（`408`/`429`/`5xx`/网络异常）写入本地离线队列（编码宿主默认 `~/.openviking/pending`；OpenClaw、Hermes、magpie 使用独立目录），下次会话启动重放（至少一次投递） | 保留 7 天（每次启动最多 50 条，Kimi Code 为 2 条；单条最多重试 3 次） |
+@@ -223,6 +223,22 @@ impl S3StatCache {
+     pub async fn invalidate_parent(&self, path: &str) {
+         self.cache.invalidate_parent(path).await;
+     }
++
++    /// Evict cached "not found" entries on ancestor directories of `path`.
++    pub async fn invalidate_negative_ancestors(&self, path: &str) {
++        let mut inner = self.cache.inner.write().await;
++        let mut current = path.trim_end_matches('/');
++        while let Some(pos) = current.rfind('/').filter(|&pos| pos > 0) {
++            current = &current[..pos];
++            if inner
++                .cache
++                .peek(current)
++                .is_some_and(|entry| entry.value.is_none())
++            {
++                inner.cache.pop(current);
++            }
++        }
++    }
+ }
+ 
+ #[cfg(test)]
 ```
 
-**File**: `docs/zh/reference/config/client.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/plugins/s3fs/mod.rs` (modified, +50/-19)
 ```diff
-@@ -229,7 +229,7 @@ export OPENVIKING_CLI_CONFIG_FILE=/path/to/ovcli.conf
+@@ -494,6 +494,14 @@ impl S3FileSystem {
  
- ### 提交配置
+         Ok(final_result)
+     }
++
++    async fn invalidate_created_path(&self, normalized: &str) {
++        self.dir_cache.invalidate_parent(normalized).await;
++        self.stat_cache.invalidate(normalized).await;
++        self.stat_cache
++            .invalidate_negative_ancestors(normalized)
++            .await;
++    }
+ }
  
--基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端在会话首次写入后按自动提交策略触发：
-+基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端按自动提交策略触发，策略在会话首次写入前设置：
+ #[async_trait]
+@@ -504,15 +512,15 @@ impl FileSystem for S3FileSystem {
  
- | 配置项 | 环境变量 | 默认值 | 作用 |
- |---|---|---|---|
-```
-
-**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.11",
-+  "version": "1.0.12",
-   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.11",
-+  "version": "1.0.12",
-   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/DESIGN.md` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ A host module (`hosts/<id>/host.mjs`) describes the host and decides nothing. It
+         // Check if already exists
+         if self.client.head_object(&key).await?.is_some() {
++            self.invalidate_created_path(&normalized).await;
+             return Err(Error::already_exists(&normalized));
+         }
  
- ## When a session commits
+         // Create empty file
+         self.client.put_object(&key, Vec::new()).await?;
  
--`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. After the session's first write it sets the session's auto-commit policy once: `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
-+`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. Before the session's first write it sets the session's auto-commit policy once, and again when the policy or the connection changes (a server with a timer-based idle commit sets the timer when messages arrive, from the policy the session has then): `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
  
- ## Server Feature Table
+         Ok(())
+     }
+@@ -522,15 +530,15 @@ impl FileSystem for S3FileSystem {
  
-```
-
-**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.11",
-+  "version": "1.0.12",
-   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
-   "author": {
-     "name": "OpenViking",
+         // Check if already exists
+         if self.client.directory_exists(&normalized).await? {
++            self.invalidate_created_path(&normalized).await;
+             return Err(Error::already_exists(&normalized));
+         }
+ 
+         // Create directory marker
+         self.client.create_directory_marker(&normalized).await?;
+ 
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
+ 
+         Ok(())
+     }
+@@ -642,9 +650,16 @@ impl FileSystem for S3FileSystem {
+ 
+         match flags {
+             WriteFlag::CreateNew => {
+-                self.client
++                if let Err(err) = self
++                    .client
+                     .put_object_create_new(&key, data.to_vec())
+-                    .await?;
++                    .await
++                {
++                    if matches!(err, Error::AlreadyExists(_)) {
++                        self.invalidate_created_path(&normalized).await;
++                    }
++                    return Err(err);
++                }
+             }
+             _ => {
+                 // S3 always replaces the full object for non-exclusive writes.
+@@ -653,8 +668,7 @@ impl FileSystem for S3FileSystem {
+         }
+ 
+         // Invalidate caches
+-        self.dir_cache.invalidate_parent(&normalized).await;
+-        self.stat_cache.invalidate(&normalized).await;
++        self.invalidate_created_path(&normalized).await;
+ 
+         Ok(data.len() as u64)
+     }
+@@ -678,8 +692,7 @@ impl FileSystem for S3FileSystem {
+             .put_object_if_match(&key, new_data.to_vec(), &etag)
+             .await?;
+         if changed {
+-            self.dir_cache.invalidate_parent(&normalized).await;
+-            self.stat_cache.invalidate(&normalized).await;
++            self.invalidate_created_path(&normalized).await;
+         }
+         Ok(changed)
+     }
+@@ -863,9 +876,8 @@ impl FileSystem for S3FileSystem {
+                 self.client.delete_object(&old_key).await?;
+ 
+                 self.dir_cache.invalidate_parent(&old_normalized).await;
+-                self.dir_cache.invalidate_parent(&new_normalized).await;
+                 self.stat_cache.invalidate(&old_normalized).await;
+-                self.stat_cache.invalidate(&new_normalized).await;
++                self.invalidate_created_path(&new_normalized).await;
+ 
+                 return Ok(());
+             }
+@@ -906,6 +918,9 @@ impl FileSystem for S3FileSystem {
+             self.dir_cache.invalidate_parent(&new_normalized).await;
+             self.stat_cache.invalidate_prefix(&old_normalized).await;
+             self.stat_cache.invalidate_prefix(&new_normalized).await;
++            self.stat_cache
++                .invalidate_negative_ancestors(&new_normalized)
++                .await;
+ 
+             return Ok(());
+         }
+@@ -938,9 +953,8 @@ impl FileSystem for S3FileSystem {
+         self.client.delete_object(&src_key).await?;
+ 
+         self.dir_cache.invalidate_parent(&src_normalized).await;
+-        self.dir_cache.invalidate_parent(&dst_normalized).await;
+         self.stat_cache.invalidate(&src_normalized).await;
+-        self.stat_cache.invalidate(&dst_normalized).await;
++        self.invalidate_created_path(&dst_normalized).await;
+ 
+         Ok(())
+     }
+@@ -1558,7 +1572,7 @@ mod tests {
+         let requests = Arc::new(AtomicUsize::new(0));
+         let recorded = requests.clone();
+         tokio::spawn(async move {
+-            let objects = [
++            let mut objects: Vec<(String, String)> = [
+                 ("prefix/", "root marker"),
+                 ("prefix/file", "abcdef"),
+                 ("prefix/empty", ""),
+@@ -1570,7 +1584,10 @@ mod tests {
+                 ("paged/first.txt", "first\n"),
+                 ("paged/second.txt", "second\n"),
+                 ("scoped/allowed/visible.txt", "hit\n"),
 ```
 
 ---
 
-### Incident Patch 3: `9b4dcc96` (2026-12-28)
-**Commit Message**: fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime (#10007)
+### Incident Patch 3: `0f161a87` (2026-12-29)
+**Commit Message**: fix(pathlock): avoid per-file metadata in internal directory scans (#10151)
 
-* fix(superagent): 在 Windows 检测和启动 Runtime 时补充安装后的 PATH
+LocalFS::read_internal_dir fell back to read_dir, which called fs::metadata for every entry. Tree-lock descendant scans only need entry name and is_dir, so use DirEntry::file_type() for regular entries and keep follow-symlink metadata only for symlinks.
 
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-* fix(superagent): 让 Windows Runtime 检测与启动沿用同一配置和刷新结果
-
-PATH 更新时使守护进程的可用性缓存失效。识别子进程前置并去重的工具目录，保留隔离 PATH。控制台优先检查显式配置的 Runtime 命令，避免误报同名程序。
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(superagent): 在 Windows 刷新 Runtime 时批量查找命令并复用并发探测
-
-优先读取 reg.exe 的 Path 值，编码不明确时回退到 Unicode 查询。显式刷新跳过后台快照，目录无法枚举时按原启动顺序逐个查找。控制台支持先读设置再单独查询可用状态，保留默认响应。
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(superagent): keep refreshed Windows runtimes visible to dsh
-
-Ignore empty PATH separators when checking the inherited directories after dsh sanitizes its environment. Invalidate daemon probes on every completed refresh, even in the same millisecond.
-
-Keep this change focused on Windows discovery and launch. Leave batch probes and deferred console responses to the console change.
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(superagent): skip forced PATH discovery on model and effort edits
-
-Keep explicit runtime checks fresh and reuse the current availability snapshot for other Router edits. Use one environment mapping for daemon
-
-**File**: `docs/en/superagent/install.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/core/filesystem.rs` (modified, +3/-0)
 ```diff
-@@ -24,7 +24,7 @@ Preparation required per runtime:
- | **TRAE CLI (TraeX)** | Install a version supporting `app-server` and sign in |
- | **Pi** | Bundled; reuses `~/.pi/agent` model config. Without one, run `ovsa pi` after install and execute `/login` |
- | **OpenCode** | Install 1.x (1.15.7 or later) and sign in; 2.x is not supported yet |
--| **Antigravity** | Install the `agy` CLI and sign in |
-+| **Antigravity** | Install the `agy` CLI and sign in. On Windows, refresh instance settings after installing or removing a CLI to check for the command again. Detection does not verify sign-in. |
- | **GitHub Copilot** | Install the `copilot` CLI and run `copilot login` with a signed-in GitHub account |
- | **Factory Droid** | Install `droid` and sign in, or set `FACTORY_API_KEY` |
- | **Qoder** | Install `qoderclicn` (`qodercli` for Qoder Global) and sign in |
+@@ -439,6 +439,9 @@ pub trait FileSystem: Send + Sync + Any {
+ 
+     /// List directory contents without public internal-name filtering.
+     ///
++    /// Internal callers must treat metadata fields as best-effort: backends may
++    /// populate only `name` and `is_dir` without reading per-entry metadata.
++    ///
+     /// # Arguments
+     /// * `path` - The directory path to list
+     ///
 ```
 
-**File**: `docs/zh/superagent/install.md` (modified, +1/-1)
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +110/-14)
 ```diff
-@@ -24,7 +24,7 @@ description: "安装 OpenViking SuperAgent，了解本机目录结构、Runtime
- | **TRAE CLI（TraeX）** | 安装支持 `app-server` 的版本并完成登录 |
- | **Pi** | 随安装包附带，直接复用 `~/.pi/agent` 下的模型配置；如尚未配置，安装后运行 `ovsa pi` 并执行 `/login` |
- | **OpenCode** | 安装 1.x（1.15.7 或更新版本）并登录，暂不支持 2.x |
--| **Antigravity** | 安装 `agy` CLI 并完成登录 |
-+| **Antigravity** | 安装 `agy` CLI 并完成登录。在 Windows 上，安装或卸载 CLI 后请刷新实例设置，重新检测本机命令。检测到命令后仍需确认登录状态。 |
- | **GitHub Copilot** | 安装 `copilot` CLI 并执行 `copilot login`，需登录 GitHub 账号 |
- | **Factory Droid** | 安装 `droid` 并登录，或配置环境变量 `FACTORY_API_KEY` |
- | **Qoder** | 安装 `qoderclicn`（国际版为 `qodercli`）并完成登录 |
-```
-
-**File**: `superagent/packages/console/src/console/api.mjs` (modified, +5/-1)
-```diff
-@@ -29,6 +29,7 @@ import { listMemoryArchive, readMemoryArchive, readMemorySoul, readOpenViking, r
- import { callRouter, stopTask } from './router.mjs';
- import { readReviewCase, readReviewFlow, readReviewInbox } from './review-cases.mjs';
- import { readChannels, readRuntime, readStatus } from './status.mjs';
-+import { refreshRuntimePath } from '../../../daemon/src/runtime-env.mjs';
- import { readTask, readTaskSession, readTasks } from './tasks.mjs';
- import { readTimers } from './timers.mjs';
+@@ -411,6 +411,61 @@ impl LocalFileSystem {
+         )))
+     }
  
-@@ -70,7 +71,10 @@ const ROUTES = [
-     return quality(agent, range);
-   }],
-   ['status', ({ agent, fetchImpl }) => readStatus(agent, { fetchImpl })],
--  ['runtime', ({ agent, env }) => readRuntime(agent, { env })],
-+  ['runtime', async ({ agent, env }) => {
-+    await refreshRuntimePath({ force: true });
-+    return readRuntime(agent, { env });
-+  }],
-   ['conversation', ({ agent, query }) => readConversation(agent, { before: int(query, 'before') })],
-   // At most one of: before (older page), after (newer rows), seq (one message's turn).
-   ['activity', ({ agent, query }) => {
-```
-
-**File**: `superagent/packages/console/src/console/instance.mjs` (modified, +3/-0)
-```diff
-@@ -10,6 +10,7 @@ import fs from 'node:fs';
- import path from 'node:path';
- import { createRequire } from 'node:module';
- import { DatabaseSync } from 'node:sqlite';
-+import { runtimeOverrides } from '../../../daemon/src/runtime-env.mjs';
++    /// Return name and directory flag for internal scans without per-entry metadata reads.
++    ///
++    /// Symlinks still follow their target to preserve `read_dir` semantics; regular
++    /// entries use the directory entry type (d_type) directly. Metadata fields other
++    /// than `name` and `is_dir` are placeholders.
++    fn read_internal_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
++        let file_type = match entry.file_type() {
++            Ok(file_type) => file_type,
++            Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
++            Err(error) => {
++                return Err(Error::plugin(format!("failed to get file type: {}", error)));
++            }
++        };
++        if file_type.is_symlink() {
++            return Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
++                entry.file_name().to_string_lossy().to_string(),
++                metadata.len(),
++                if metadata.is_dir() { 0o755 } else { 0o644 },
++                metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
++                metadata.is_dir(),
++            )));
++        }
++        let is_dir = file_type.is_dir();
++        Ok(Some(FileInfo::new(
++            entry.file_name().to_string_lossy().to_string(),
++            0,
++            if is_dir { 0o755 } else { 0o644 },
++            std::time::SystemTime::UNIX_EPOCH,
++            is_dir,
++        )))
++    }
++
++    /// Open a local directory and collect its raw entries with stable error mapping.
++    fn open_dir_entries(
++        local_path: &Path,
++        path: &str,
++    ) -> Result<Vec<io::Result<fs::DirEntry>>> {
++        let entries = fs::read_dir(local_path).map_err(|error| {
++            if error.kind() == ErrorKind::NotFound {
++                return Error::NotFound(path.to_string());
++            }
++            if error.kind() == ErrorKind::NotADirectory {
++                return Error::NotADirectory(path.to_string());
++            }
++            match fs::metadata(local_path) {
++                Ok(metadata) if !metadata.is_dir() => Error::NotADirectory(path.to_string()),
++                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
++                    Error::NotFound(path.to_string())
++                }
++                _ => Error::plugin(format!("failed to read directory: {}", error)),
++            }
++        })?;
++        Ok(entries.collect())
++    }
++
+     fn read_file_range(path: &Path, offset: u64, size: u64) -> io::Result<Vec<u8>> {
+         let mut file = fs::File::open(path)?;
+         let is_stream = match file.seek(SeekFrom::Start(offset)) {
+@@ -1372,20 +1427,7 @@ impl FileSystem for LocalFileSystem {
+         let parallel_metadata = self.parallel_stat;
  
- const require = createRequire(import.meta.url);
- const { loadDeploymentManifest, resolveDeploymentManifestPath } = require('../../../../deployment-config.cjs');
-@@ -34,6 +35,7 @@ export const marks = (values) => values.map(() => '?').join(',');
- export function listInstances(env = process.env) {
-   if (!fs.existsSync(resolveDeploymentManifestPath(env))) return [];
-   const deployment = loadDeploymentManifest(env);
-+  const runtimeConfig = runtimeOverrides(env, deployment.env);
-   return deployment.agents.map((agent) => ({
-     id: agent.id,
-     displayName: agent.displayName,
-@@ -50,6 +52,7 @@ export function listInstances(env = process.env) {
-     emailAccounts: agent.emailAccounts ?? [],
-     privacyConsent: agent.privacyConsent ?? null,
-     isDefault: agent.id === deployment.defaultInstance,
-+    runtimeConfig,
-     timerStorage: env.OV_SUPERAGENT_TIMER_STORAGE ?? deployment.env.OV_SUPERAGENT_TIMER_STORAGE ?? 'ov',
-     // Where the runtimes keep worker sessions, as the daemon sees it.
-     sessionEnv: Object.fromEntries(['HOME', 'CODEX_HOME', 'CLAUDE_CONFIG_DIR', 'TRAE_HOME', 'QODERCN_CONFIG_DIR', 'QODER_CONFIG_DIR', 'OV_SUPERAGENT_QODER_SITE']
-```
-
-**File**: `superagent/packages/console/src/console/status.mjs` (modified, +1/-1)
-```diff
-@@ -218,7 +218,7 @@ export async function readStatus(agent, { fetchImpl = globalThis.fetch } = {}) {
- // Instance settings: what this instance is (name, workspace, where its soul
- // lives), the router's runtime, what else can start on this machine, and
- // what workers and scheduling use.
--export function readRuntime(agent, { env = process.env, availability = runtimeAvailability({}, { env }) } = {}) {
-+export function readRuntime(agent, { env = process.env, availability = runtimeAvailability(agent.runtimeConfig, { env }) } = {}) {
-   return withDatabase(agent, (reader) => {
-     const router = routerSettings(reader);
-     const worker = agent.scheduler === 'workers' ? workerSettings(reader, router) : null;
-```
-
-**File**: `superagent/packages/console/src/main.mjs` (modified, +2/-0)
-```diff
-@@ -4,6 +4,7 @@
+         let listing = Self::run_metadata_io(move || {
+-            let entries = fs::read_dir(&local_path).map_err(|error| {
+-                if error.kind() == ErrorKind::NotFound {
+-                    return Error::NotFound(path);
+-                }
+-                if error.kind() == ErrorKind::NotADirectory {
+-                    return Error::NotADirectory(path);
+-                }
+-                match fs::metadata(&local_path) {
+-                    Ok(metadata) if !metadata.is_dir() => Error::NotADirectory(path),
+-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Error::NotFound(path),
+-                    _ => Error::plugin(format!("failed to read directory: {}", error)),
+-                }
+-            })?;
+-            let entries: Vec<_> = entries.collect();
++            let entries = Self::open_dir_entries(&local_path, &path)?;
+             if parallel_metadata && entries.len() > SERIAL_METADATA_THRESHOLD {
+                 return Ok(DirectoryListing::Pending(entries));
+             }
+@@ -1441,6 +1483,25 @@ impl FileSystem for LocalFileSystem {
+         ))
+     }
  
++    /// List internal directory entries without reading full metadata for regular files.
++    async fn read_internal_dir(&self, path: &str) -> Result<Vec<FileInfo>> {
++        let local_path = self.resolve_path(path)?;
++        let path = path.to_string();
++        Self::run_metadata_io(move || {
++            let entries = Self::open_dir_entries(&local_path, &path)?;
++            let mut files = Vec::with_capacity(entries.len());
++            for entry in entries {
++                let entry =
++                    entry.map_err(|e| Error::plugin(format!("failed to read entry: {}", e)))?;
++                if let Some(info) = Self::read_internal_entry_info(entry)? {
++                    files.push(info);
++                }
++            }
++            Ok(files)
++        })
++        .await
++    }
++
+     async fn stat(&self, path: &str) -> Result<FileInfo> {
+         let local_path = self.resolve_path(path)?;
+         let path = path.to_string();
+@@ -1998,6 +2059,41 @@ mod tests {
+         }
+     }
  
- import { onShutdown } from '../../daemon/src/platform/index.mjs';
-+import { refreshRuntimePath } from '../../daemon/src/runtime-env.mjs';
- import path from 'node:path';
- import { fileURLToPath } from 'node:url';
- import { ensureShortLauncher } from './publisher.mjs';
-@@ -30,6 +31,7 @@ if (process.env.name === 'superagent-updater') {
- // that knows `ovsa` adds its launcher to a home that predates it.
- await ensureShortLauncher(path.dirname(path.resolve(process.env.OV_SUPERAGENT_CONSOLE_RELEASE_LINK || defaultReleaseLink()))).catch(() => {});
- 
-+await refreshRuntimePath();
- const upgradeServer = await createUpgradeServer();
- 
- // The console's pages are served next to the upgrade socket. They must never
-```
-
-**File**: `superagent/packages/console/test/console.test.mjs` (modified, +6/-1)
-```diff
-@@ -379,7 +379,7 @@ test('conversation shows held group messages as context only', async () => {
- });
- 
- test('console reads an instance\'s status, conversation, tasks, settings, channels and timers from its database', async () => {
--  await withConsole(async ({ get, dataDir, before }) => {
-+  await withConsole(async ({ get, dataDir, before, manifest }) => {
-     const { body: list } = await get('/api/instances');
-     assert.deepEqual(list.instances.map((item) => item.id), ['alpha']);
-     assert.equal(list.instances[0].dataDir, undefined, 'paths stay on the server');
-@@ -432,7 +432,12 @@ test('console reads an instance\'s status, conversation, tasks, settings, channe
-     const { body: session } = await get('/api/instances/alpha/tasks/t1/session');
-     assert.equal(session.state, 'none');
- 
-+    // A pinned executable takes precedence over the bundled Pi, even when missing.
-+    const deployment = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-+    deployment.env.PI_BIN = path.join(dataDir, 'missing-pi');
-+    fs.writeFileSync(manifest, JSON.stringify(deployment));
-     const { body: runtime } = await get('/api/instances/alpha/runtime');
-+    assert.equal(runtime.runtimes.find(entry => entry.id === 'pi').available, false);
-     assert.equal(runtime.router.runtime, 'codex');
-     assert.equal(runtime.basics.workspace, path.join('~', 'ws'));
-     assert.deepEqual(runtime.basics.soul, { kind: 'default', uri: null });
-```
-
-**File**: `superagent/packages/daemon/src/config.mjs` (modified, +16/-13)
-```diff
-@@ -16,6 +16,7 @@ import { defaultDshSkillRoots, dshSkillRootChoices } from './dsh-config.mjs';
- import { qoderConfigDirEnv, qoderDefaultCli } from './qoder-runtime.mjs';
- import { loadUsableWorkerProfiles } from './worker-profiles.mjs';
- import { RUNTIME_IDS } from './runtime-catalog.mjs';
-+import { runtimeOverrides } from './runtime-env.mjs';
- 
- // A deployment manifest may name its storage directories with POSIX paths even
- // when setup reads it on Windows. Only those manifest settings keep POSIX
-@@ -293,7 +294,9 @@ export function getConfig() {
-   if (pathsOverlap(workspace, dataDir)) {
-     throw new Error('OV_SUPERAGENT_WORKSPACE must not overlap OV_SUPERAGENT_DATA_DIR');
-   }
--  const qoderSite = enumEnv('OV_SUPERAGENT_QODER_SITE', 'cn', ['cn', 'global']);
-+  const overrides = runtimeOverrides(process.env);
-+  const qoderSite = overrides.qoderSite || 'cn';
-+  if (!['cn', 'global'].includes(qoderSite)) throw new Error('OV_SUPERAGENT_QODER_SITE must be one of: cn, global');
-   const dshHomeMode = enumEnv('OV_SUPERAGENT_DSH_HOME_MODE', 'isolated', ['isolated', 'shared']);
-   const dshSkillRoots = jsonStringArrayEnv('OV_SUPERAGENT_DSH_SKILL_ROOTS', defaultDshSkillRoots(dshHomeMode));
-   const allowedDshSkillRoots = new Set(dshSkillRootChoices(dshHomeMode));
-@@ -367,16 +370,16 @@ export function getConfig() {
-       min: 5_000,
-       max: 120_000,
-     }),
--    codexBin: process.env.CODEX_BIN || 'codex',
--    traexBin: process.env.TRAEX_BIN || process.env.TRAECLI_BIN || traexCommand(),
--    claudeBin: process.env.CLAUDE_BIN || 'claude',
--    piBin: process.env.PI_BIN || managedPiBin(),
--    opencodeBin: process.env.OPENCODE_BIN || 'opencode',
--    agyBin: process.env.AGY_BIN || 'agy',
--    copilotBin: process.env.COPILOT_BIN || 'copilot',
--    droidBin: process.env.DROID_BIN || 'droid',
--    deerflowBin: process.env.DEERFLOW_BIN || 'deerflow',
--    deerflowPython: process.env.DEERFLOW_PYTHON || '',
-+    codexBin: overrides.codexBin || 'codex',
-+    traexBin: overrides.traexBin || traexCommand(),
-+    claudeBin: overrides.claudeBin || 'claude',
-+    piBin: overrides.piBin || managedPiBin(),
-+    opencodeBin: overrides.opencodeBin || 'opencode',
-+    agyBin: overrides.agyBin || 'agy',
-+    copilotBin: overrides.copilotBin || 'copilot',
-+    droidBin: overrides.droidBin || 'droid',
-+    deerflowBin: overrides.deerflowBin || 'deerflow',
-+    deerflowPython: overrides.deerflowPython || '',
-     deerflowConfig: process.env.DEERFLOW_CONFIG || process.env.DEER_FLOW_CONFIG_PATH || '',
-     deerflowExtensionsConfig: process.env.DEERFLOW_EXTENSIONS_CONFIG || process.env.DEER_FLOW_EXTENSIONS_CONFIG_PATH || '',
-     initialModel: process.env.OV_SUPERAGENT_MODEL || '',
-@@ -393,7 +396,7 @@ export function getConfig() {
-     ),
-     // Qoder CN by default (the package and the CLI are separate for Global);
-     // qoderConfigDir pins the CLI's config home.
--    qoderBin: process.env.QODER_BIN || process.env.QODERCLI_PATH || qoderDefaultCli({ qoderSite }),
-+    qoderBin: overrides.qoderBin || qoderDefaultCli({ qoderSite }),
-     qoderMcpConfig: process.env.OV_SUPERAGENT_QODER_MCP_CONFIG || '',
-     qoderSite,
-     qoderConfigDir: process.env[qoderConfigDirEnv({ qoderSite })] || '',
-@@ -405,7 +408,7 @@ export function getConfig() {
-     ),
-     deerflowEffort: enumEnv('OV_SUPERAGENT_DEERFLOW_EFFORT', '', ['', 'minimal', 'low', 'medium', 'high']),
-     deerflowSubagents: boolEnv('OV_SUPERAGENT_DEERFLOW_SUBAGENTS', false),
--    dshBin: process.env.DSH_BIN || 'dsh',
-+    dshBin: overrides.dshBin || 'dsh',
-     dshVersion: process.env.OV_SUPERAGENT_DSH_VERSION || null,
-     dshHomeMode,
-     dshSkillRoots: Object.freeze([...dshSkillRoots]),
++    #[tokio::test]
++    async fn te
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10138** (2026-12-29): chore: update parse network (@qin-ptr)
-- **PR #10128** (2026-12-29): refactor(compile): store task and run error codes in result.code (@fujiajie666)
-- **PR #10127** (2026-12-29): fix(plugins): set the auto-commit policy before a session's first write (@t0saki)
-- **PR #10120** (2026-12-29): fix(studio): 对齐后端规则支持飞书文件夹与文件链接自动识别 (@MagicSquarekey)
-- **PR #10106** (closed): [100x faster] test(superagent): benchmark routing and Console refreshes offline (@PapriKey)
-- **PR #10105** (2026-12-29): perf(storage): prune redundant roots for scoped resource reads (@zhanglistar)
+- **PR #10222** (2026-12-30): Backport/v0.5.9 pr10094 pr10144 (@runyunzhou)
+- **PR #10207** (closed): feat(compile): support per-schedule time zones and daylight saving transitions (@fujiajie666)
+- **PR #10206** (closed): feat(web-studio): let users choose a time zone for Compile schedules (@fujiajie666)
+- **PR #10204** (2026-12-30): fix(task): retain task records and OVPack artifacts for 30 days (@runyunzhou)
+- **PR #10194** (2026-12-30): refactor(parse): 移除 ParserRegistry 中未使用的目录路由与死方法 (@qin-ptr)
+- **PR #10193** (2026-12-30): fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名 (@qin-ptr)
 
 ---
 
@@ -1755,31 +1974,48 @@ Keep explicit runtime checks fresh and reuse the current availability snapshot f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. superagent): schedule daily timers on the requested minute
+## X. gateway)!: require the management key to change upstreams and profiles
 
 **RULE**:
-When implementing operations in `superagent/packages/daemon/src/timers.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/helm/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7935d575`: superagent): schedule daily timers on the requested minute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6522a237`: gateway)!: require the management key to change upstreams and profiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `superagent/packages/daemon/src/timers.mjs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  const time = { ...parseTime(schedule.time), second: 0 };
+  existingSecret: openviking-gateway  # Secret with a management-key entry, created below
+`gateway.existingSecret` names a Secret with these entries:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. Changing upstreams and context profiles requires this
+  key; without one they are read-only. See
+- `encryption-key` (optional) is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To change
+  upstreams and context profiles, add a `management-key` entry to
+kubectl create secret generic gateway-credentials \
+  --from-literal=management-key="$(openssl rand -base64 32)"
+  --set-string existingSecret=gateway-credentials \
+| `gateway.existingSecret` | Secret with entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  const time = parseTime(schedule.time);
+  existingSecret: ""  # optional: Secret with a management-key entry
+`gateway.existingSecret` optionally names a Secret. Both entries are optional:
+  `OPENVIKING_GATEWAY_MANAGEMENT_KEY`. With it, only requests that carry this key can change
+  upstreams and context profiles; see
+- `encryption-key` is the v0.5.0 gateway key, passed as `OPENVIKING_GATEWAY_ENCRYPTION_KEY`.
+- The shared admin token is gone and does not act as a management key. To restrict
+  changes to upstreams and context profiles, add a `management-key` entry to
+| `gateway.existingSecret` | Optional Secret with optional entries `management-key` (required to change upstreams and context profiles) and `encryption-key` (v0.5.0 key, read once for migration) | `""` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7935d575` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6522a237` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

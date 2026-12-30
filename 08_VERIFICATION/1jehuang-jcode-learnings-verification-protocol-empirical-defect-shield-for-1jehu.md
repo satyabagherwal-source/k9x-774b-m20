@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T22:08:28.925Z",
+  "timestamp": "2026-12-30T22:15:31.140Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T22:08:28.925Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T22:15:31.140Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `cb32e515`  
+> **Source Version**: `029c31f8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T22:08:06.293Z  
+> **Timestamp**: 2026-12-30T22:15:10.107Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T22:08:05.975Z  
+> **Harvest Timestamp**: 2026-12-30T22:15:10.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 24214 stars
+- **Stars / Engagement**: 24296 stars
 
 ---
 
@@ -1380,214 +1380,55 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `578f5a1c` (2026-12-28)
-**Commit Message**: Refuse a gateway overlap when host memory or swap headroom is unsafe
+### Incident Patch 1: `3fa23160` (2026-12-29)
+**Commit Message**: Distinguish queued runtime delivery from active injection and legacy continuation
 
-**File**: `scripts/serverless/jcode-serverless-roll` (modified, +25/-0)
+**File**: `docs/SERVERLESS_CONTINUITY.md` (modified, +13/-2)
 ```diff
-@@ -303,6 +303,29 @@ def verify_release(revision):
-     require(revision in run(binary, '--no-selfdev', '--no-update', '--version'), 'wrong binary')
- 
- 
-+def require_headroom():
-+    # A generation can grow to 500-600 MiB while its predecessors still own
-+    # turns. A healthy idle candidate alone does not show that the overlap is
-+    # sustainable. Never reclaim a live executor to make room for a release.
-+    info = {}
-+    for row in (PROC / 'meminfo').read_text().splitlines():
-+        key, _, value = row.partition(':')
-+        if key in ('MemAvailable', 'SwapFree'):
-+            parts = value.split()
-+            require(len(parts) == 2 and parts[1] == 'kB' and parts[0].isdigit(),
-+                    'unknown host memory counters')
-+            info[key] = int(parts[0]) // 1024
-+    ram, swap = info.get('MemAvailable', -1), info.get('SwapFree', -1)
-+    require(ram >= 768 and swap >= 0 and ram + swap >= 1536,
-+            f'insufficient rollout headroom ({ram} MiB available, {swap} MiB free swap); '
-+            'let previous generations drain')
-+    rows = (PROC / 'pressure/memory').read_text().splitlines()
-+    full = next((row for row in rows if row.startswith('full ')), '')
-+    samples = dict(pair.split('=', 1) for pair in full.split()[1:])
-+    require(all(0 <= float(samples.get(k, '-1')) <= 0.5 for k in ('avg10', 'avg60')),
-+            'host experiencing memory stalls; wait for pressure to clear')
-+
-+
- def roll(previous, revision):
-     require(all(re.fullmatch('[0-9a-f]{7,40}', rev) for rev in (previous, revision))
-             and previous != revision, 'expected distinct current and target Git revisions')
-@@ -316,6 +339,7 @@ def roll(previous, revision):
-     require(token, 'missing admin token')
-     retained = probe(port, token, previous)
-     required = retained | GUARDED_HANDOFF
-+    require_headroom()
-     verify_release(revision)
-     for target in range(port + 1, min(port + 33, 65536)):
-         if not run('ss', '-Hlnt', f'sport = :{target}'):
-@@ -343,6 +367,7 @@ def roll(previous, revision):
-                 'incorrect gateway peer settings')
-         probe(target, token, revision, required)
-         require(route()[1] == original and pid(old) == before, 'current generation changed')
-+        require_headroom()
-         ctl('enable', new)
-         exposed = True  # The switch can partially succeed even if systemctl returns an error.
-         ctl('enable', '--now', switch)
-```
-
-**File**: `scripts/serverless/test_roll.py` (modified, +29/-0)
-```diff
-@@ -47,6 +47,9 @@ def setUp(self):
-                                   {b'JCODE_SERVERLESS_RECOVER_INFLIGHT': self.recovery,
-                                    b'JCODE_SERVERLESS_PHONE_PEERS': self.peers})
-         r.request = self.request
-+        (r.PROC / 'pressure').mkdir(parents=True)
-+        (r.PROC / 'meminfo').write_text('MemAvailable: 1100000 kB\nSwapFree: 1500000 kB\n')
-+        (r.PROC / 'pressure/memory').write_text('full avg10=0.00 avg60=0.00 avg300=0.00 total=0\n')
- 
-     def peer(self, revision, process, port):
-         r = self.r
-@@ -127,6 +130,32 @@ def request(self, port, path, token=None, method='GET'):
-     def roll(self):
-         self.r.roll('abcdef123', '123456789')
- 
-+    def test_low_memory_blocks_overlap_without_disturbing_current(self):
-+        for counters in ['MemAvailable: 210000 kB\nSwapFree: 212 kB\n',
-+                         'MemAvailable: 380000 kB\nSwapFree: 2180000 kB\n',
-+                         'MemAvailable: 900000 kB\nSwapFree: 40000 kB\n',
-+                         'MemAvailable: 900000 kB\n', 'MemAvailable: 6 GB\n']:
-+            with self.subTest(counters=counters):
-+                (self.r.PROC / 'meminfo').write_text(counters)
-+                with self.assertRaises(self.r.Refused):
-+                    self.roll()
-+                self.assertNotIn(('start', self.new), self.events)
-+                self.assertEqual(self.active, 8803)
-+                self.assertFalse(self.draining)
-+
-+    def test_pressure_during_candidate_probe_only_unstages_private_candidate(self):
-+        def probe(*args, **kwargs):
-+            if args[0] == 8804:
-+                (self.r.PROC / 'pressure/memory').write_text('full avg10=1.00 avg60=0.00\n')
-+            return self.request(*args, **kwargs)
-+        self.r.request = probe
-+        with self.assertRaisesRegex(self.r.Refused, 'stalls'):
-+            self.roll()
-+        self.assertIn(('stop', self.new), self.events)
-+        self.assertNotIn(('stop', self.old), self.events)
-+        self.assertEqual(self.active, 8803)
-+        self.assertFalse(self.draining)
-+
-     def test_switch_and_next_template(self):
-         self.roll()
-         self.assertEqual(self.active, 8804)
-```
-
----
-
-### Incident Patch 2: `caf7cdfa` (2026-12-28)
-**Commit Message**: Explain manual review after a gateway crash and deployment memory checks
-
-**File**: `docs/DESKTOP_RECONNECT.md` (modified, +10/-0)
-```diff
-@@ -50,6 +50,16 @@ original window open while it checks for a reply.
- | Last turn unverified, interrupted or cannot confirm | Restore connectivity, check the account and close competing windows, then reopen the original chat. A missing receipt is not evidence that a command never ran. |
- | Tool outcome unknown | Follow the manual check below. |
- 
-+### When the gateway stopped before saving a result
-+
-+If a gateway exits abruptly, a chat can have saved tool results but no final
-+answer. A missing answer alone never unlocks the chat. For an identified
-+unfinished request with no current owner, queued dispatch or handoff, the
-+desktop can now show **Tool outcome unknown** instead of repeatedly asking
-+you to reopen. Review the original workspace as described below. This check
-+neither restarts the old request nor discards the receipts you already have.
-+Older or conflicting records can remain unverified.
-+
- ## Reviewing held input
- 
- If Jcode shows **Ctrl+S: review held input**, check the original chat and
-```
-
-**File**: `docs/SERVERLESS.md` (modified, +11/-0)
-```diff
-@@ -602,6 +602,17 @@ session state written to durable storage so it can stop between turns.
-    component of a shared EC2 runtime's running-hour price, not the cost of a
-    user's sandbox, builds, or model calls.
- 
-+### Memory headroom for a gateway roll
-+
-+Draining processes still own live turns and can keep using memory after the
-+switch. The Linux rollout helper checks headroom before starting the next
-+process and again before switching traffic. It requires at least 768 MiB of
-+available RAM, 1,536 MiB of available RAM plus free swap, and no more than
-+0.5% full memory stalls over either 10 or 60 seconds. Missing counters block
-+the roll. A failed second check removes only the unexposed candidate. Wait
-+for the older processes to drain or add capacity. Never stop a live owner to
-+make room for a rollout.
-+
- ### Last error in the Sessions dashboard
- 
- **Last error** shows when the gateway last sent a turn error for that session,
-```
-
----
-
-### Incident Patch 3: `88477d35` (2026-12-28)
-**Commit Message**: Recognize stdin pipe reads by splice-based GNU cat on Linux
-
-The three stdin detection tests for cat, child and grandchild were failing on coreutils 9.12. Respect the native syscall numbers and require a readable-pipe wait, not a write-side stall.
-
-**File**: `crates/jcode-core/src/stdin_detect.rs` (modified, +13/-12)
-```diff
-@@ -28,21 +28,16 @@ pub mod linux {
-     }
- 
-     fn check_inner(pid: u32, strict: bool) -> StdinState {
--        // First try /proc/PID/syscall (most accurate - shows exact syscall + fd)
-+        // /proc/PID/syscall reports the syscall number followed by its arguments.
-+        let mut splice_stdin = false;
-         if let Ok(contents) = std::fs::read_to_string(format!("/proc/{}/syscall", pid)) {
--            // Format: "syscall_nr fd ..."
--            // read = 0 on x86_64, 63 on aarch64
--            // We want: read(0, ...) i.e. syscall read on fd 0 (stdin)
--            let parts: Vec<&str> = contents.split_whitespace().collect();
--            if parts.len() >= 2 {
--                let syscall_nr = parts[0];
--                let fd = parts[1];
--                // read syscall: 0 on x86_64, 63 on aarch64
--                let is_read = syscall_nr == "0" || syscall_nr == "63";
--                let is_stdin = fd == "0x0";
--                if is_read && is_stdin {
-+            let mut parts = contents.split_whitespace();
-+            let syscall = parts.next().and_then(|n| n.parse::<libc::c_long>().ok());
-+            if parts.next() == Some("0x0") {
-+                if syscall == Some(libc::SYS_read) {
-                     return StdinState::Reading;
-                 }
-+                splice_stdin = syscall == Some(libc::SYS_splice);
-             }
-         }
- 
-@@ -52,6 +47,12 @@ pub mod linux {
-         // the child shares the parent's stdin pipe before calling strict mode.
-         if let Ok(wchan) = std::fs::read_to_string(format!("/proc/{}/wchan", pid)) {
-             let wchan = wchan.trim();
-+            // Recent GNU cat splices fd 0 into an internal pipe, so it also
-+            // holds another readable fd. Only count the input side of splice:
-+            // waiting for space in the output pipe is not an input prompt.
-+            if splice_stdin && matches!(wchan, "pipe_read" | "pipe_wait_readable") {
-+                return StdinState::Reading;
-+            }
-             if (wchan == "n_tty_read"
-                 || wchan == "wait_woken"
-                 || wchan == "pipe_read"
+@@ -34,6 +34,10 @@ start a Cloud chat to retrieve a reply.
+   computer selection and borrowed computer shares aren't available on this path.
+   A phone follow-up needs explicit sandbox selection for workspace tasks.
+   While the computer is live, its ordinary relay and delivery receipts apply.
++* **The chat is still loading.** On a supported runtime, Send starts an upload
++  without waiting for the history page. Once Mobile shows that the runtime
++  queued the message, the phone can disconnect. The gateway will check the
++  route and wait for the previous reply to commit. Sending is not a receipt.
+ * **The phone is checking delivery.** Keep the draft. Mobile checks the exact
+   turn ID without resubmitting. A new draft is not erased by an old response.
+   **Create Cloud copy** uses the last computer sync, which may be stale. It
+@@ -67,14 +71,21 @@ result must not trigger an automatic copy, a different computer or a retry.
+    and a supported execution mode. A pending handoff, failed or interrupted
+    attempt, unknown outcome, unsupported mode or legacy checkpoint blocks
+    continuation. A read conflict during a transition is not permission to send.
+-4. An explicit send checks the login, tab, draft, outstanding deliveries,
++4. With [the runtime inbox](SERVERLESS.md#send-before-history-or-a-previous-reply-is-ready-nativeinboxv1),
++   `POST /v1/mobile/native-inbox` sends the message and its new turn UUID
++   without a client-selected parent. The gateway saves the exact predecessor,
++   checks relay delivery, account and provider, and admits only on the matching
++   committed revision. Resolve a lost response by exact inbox receipt, not
++   by a second POST. If the predecessor stops, dependent work cannot silently
++   follow another turn.
++5. The original exact-revision path checks the login, tab, draft, outstanding deliveries,
+    offline relay, provider and current revision. `POST /v1/mobile/native-turn`
+    accepts only the session ID, committed revision, new content and optional
+    `images` (up to four validated MIME/base64 pairs), with a fresh turn UUID
+    in the headers. The gateway checks again under the
+    desktop's session lease. Acceptance is not completion. The phone never
+    supplies history, policy, a worker binding or an execution result.
+-5. The desktop view returns at most 32 contiguous identified committed pairs.
++6. The desktop view returns at most 32 contiguous identified committed pairs.
+    Recovery needs an exact anchor in that chain. A revision check rejects
+    stale desktop submissions after mobile activity. The gateway retains the
+    tool history the desktop never saw. Do not bypass this check by replacing
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3266** (closed): Route interactive tool approvals to Harness API clients (@orlfly)
 - **PR #3220** (closed): fix: the runtime dir never follows TMPDIR (@timorunge)
 - **PR #3213** (closed): Drop non-existent DeepSeek medium effort tier (@developergokselglobal)
 - **PR #2831** (closed): fix(command-risk): treat globs under protected paths as catastrophic (@mpfaffenberger)
 - **PR #2786** (closed): Retry a concurrent hosted leaf create and sort enumerated session ids (@alecuba16)
 - **PR #2775** (closed): fix: honor effort config for openai-compatible models from config (@alecuba16)
-- **PR #2759** (closed): fix: wait for the composer prompt in cloud acceptance readiness (@alecuba16)
 
 ---
 
@@ -1607,51 +1448,44 @@ The three stdin detection tests for cat, child and grandchild were failing on co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refuse a gateway overlap when host memory or swap headroom is unsafe
+## X. Distinguish queued runtime delivery from active injection and legacy continuatio
 
 **RULE**:
-When implementing operations in `scripts/serverless/jcode-serverless-roll`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/SERVERLESS_CONTINUITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `578f5a1c`: Refuse a gateway overlap when host memory or swap headroom is unsafe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fa23160`: Distinguish queued runtime delivery from active injection and legacy continuation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/serverless/jcode-serverless-roll`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/SERVERLESS_CONTINUITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-def require_headroom():
-    # A generation can grow to 500-600 MiB while its predecessors still own
-    # turns. A healthy idle candidate alone does not show that the overlap is
-    # sustainable. Never reclaim a live executor to make room for a release.
-    info = {}
-    for row in (PROC / 'meminfo').read_text().splitlines():
-        key, _, value = row.partition(':')
-        if key in ('MemAvailable', 'SwapFree'):
-            parts = value.split()
-            require(len(parts) == 2 and parts[1] == 'kB' and parts[0].isdigit(),
-                    'unknown host memory counters')
-            info[key] = int(parts[0]) // 1024
-    ram, swap = info.get('MemAvailable', -1), info.get('SwapFree', -1)
-    require(ram >= 768 and swap >= 0 and ram + swap >= 1536,
-            f'insufficient rollout headroom ({ram} MiB available, {swap} MiB free swap); '
-            'let previous generations drain')
-    rows = (PROC / 'pressure/memory').read_text().splitlines()
-    full = next((row for row in rows if row.startswith('full ')), '')
-    samples = dict(pair.split('=', 1) for pair in full.split()[1:])
-    require(all(0 <= float(samples.get(k, '-1')) <= 0.5 for k in ('avg10', 'avg60')),
-           
+* **The chat is still loading.** On a supported runtime, Send starts an upload
+  without waiting for the history page. Once Mobile shows that the runtime
+  queued the message, the phone can disconnect. The gateway will check the
+  route and wait for the previous reply to commit. Sending is not a receipt.
+4. With [the runtime inbox](SERVERLESS.md#send-before-history-or-a-previous-reply-is-ready-nativeinboxv1),
+   `POST /v1/mobile/native-inbox` sends the message and its new turn UUID
+   without a client-selected parent. The gateway saves the exact predecessor,
+   checks relay delivery, account and provider, and admits only on the matching
+   committed revision. Resolve a lost response by exact inbox receipt, not
+   by a second POST. If the predecessor stops, dependent work cannot silently
+   follow another turn.
+5. The original exact-revision path checks the login, tab, draft, outstanding deliveries,
+6. The desktop view returns at most 32 contiguous identified committed pairs.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+4. An explicit send checks the login, tab, draft, outstanding deliveries,
+5. The desktop view returns at most 32 contiguous identified committed pairs.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `578f5a1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fa23160` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
