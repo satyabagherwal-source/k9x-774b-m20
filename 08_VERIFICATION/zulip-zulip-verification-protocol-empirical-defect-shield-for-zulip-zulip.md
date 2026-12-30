@@ -4,22 +4,22 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "c34b9078",
+  "source_version": "1476eb0b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T13:40:36.588Z",
+  "timestamp": "2026-12-30T19:05:15.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `c34b9078`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T13:40:36.588Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `1476eb0b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T19:05:15.040Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zulip/zulip` (Commit: `c34b9078`)
+- **Target Repository**: `zulip/zulip` (Commit: `1476eb0b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T13:40:34.207Z  
+> **Harvest Timestamp**: 2026-12-30T19:05:12.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26559 stars
+- **Stars / Engagement**: 26582 stars
 
 ---
 
@@ -1221,14 +1221,17 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #41163** (2026-12-29): **[ai] settings: Fix closing a banner disabling banners across the app.**
+  *Symptoms*: Since 32e6383779, once the user had opened the Notifications section, closing any banner in settings removed every banner container in the app. Navbar alerts and popups like the connection error then couldn't be shown until the user reloaded the page. The next window resize also hid the top of the sidebars behind the navbar.  Closing the desktop notifications banner still removes its container. Otherwise, the banner would return as soon as the user changed a notification setting.   **How changes were tested:**  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:** |Before|After| |-|-| |[Screencast from 2026-12-29 02-43-49.webm](https://github.com/user-attachments/assets/a8cf17b6-7c08-478d-9786-44d97643dd34)|[Screencast from 2026-12-29 02-44-37.webm](https://github.com/user-attachments/assets/cc6e4767-2986-4806-b7ce-6bfa5f213644)|  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-revie
+  **Post-Mortem & Fix Analysis**:
+  > Looks good.
+  > Merged. Thanks @pratik-pc.
+
 - **Issue #41141** (2026-12-25): **[ bug] IndexError when a PR title or tag name is empty · Issue #40842 · zulip/zulip during repeated runs**
   *Symptoms*: **Zulip Server and web app version:**  Local development
   **Post-Mortem & Fix Analysis**:
   > @zulipbot  claim 
   > @spacesyntaxwho You have attempted to claim an issue without the label "help wanted". To learn how to pick up issues, please work through all the "Prior to picking up your first issue" sections of the [Zulip contributor guide](https://zulip.readthedocs.io/en/latest/contributing/index.html).  Please be mindful that attempting to claim issues that aren't available wastes time for other Zulip community members.  <!-- claimBlock --> 
-
-- **Issue #41129** (2026-12-25): **[ai] echo: Fix duplicate copy of a just-sent message.**
-  *Symptoms*: <!-- claude-projects-attribution: {"github_login":"amanagr"} -->  Fixes: #21921  A message we just sent could show up twice in a view, with the same ID on both copies. The steps are:  1. The web app shows the local echo under a temporary ID, such as `1000.01`. 2. A `GET /messages` response includes the same message under its server ID, before the send response or the message event has arrived. The IDs differ, so both copies stay in the list. 3. The local echo gets its server ID, and the list now has two messages with that ID.  This drops the fetched copy in step 3. It also makes lists that only have the fetched copy use the object that `message_store` keeps, so that later edits reach them.  **Technical choices and concerns:**  - An earlier attempt, #38735, deduplicated when messages are added to a list. That can't catch this case, because the IDs still differ then. - Between steps 2 and 3, both copies are still briefly visible. We can't tell that they are the same message until we learn its server ID. - The local echo is kept, rather than the fetched copy, because `message_store` already keeps it. The message's event arrives later and updates its content and flags.  **How changes were tested:**  - [x] New node tests run all five possible orders of the fetch, the send response and the message event, using the real `echo`, `message_store` and `MessageListData` code. They fail without this fix. - [x] The existing node tests for `echo`, `compose` and the message list, event, fetc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1245,717 +1248,219 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b49387ab` (2026-11-09)
-**Commit Message**: message_edit, message_delete: Fix time limits under client clock skew.
+### Incident Patch 1: `d98e7a03` (2026-12-22)
+**Commit Message**: triage-bot: Fix crash on inline comments without a user.
 
-The web app decided whether a message was still within the realm's
-limits for editing, moving, and deleting by comparing the message's
-server-generated timestamp against the client's clock. A client
-whose clock ran fast hid these options early, even though the server
-would still accept them. One whose clock ran slow kept offering them
-past the deadline, and the server then rejected them.
+GitHub returns no user for some old inline comments, likely from
+deleted accounts. The bot crashed on any PR that had such a comment,
+or whose linked issue had an earlier PR with one, so no card was
+posted. For example, PR 33326, an earlier attempt at the issue
+PR 40587 fixes, has two of them.
 
-These checks now use the estimate of the server's clock. Locally
-echoed messages are timestamped with it too, so that a message just
-sent is held to the same limits before the server's timestamp
-arrives. Its displayed time also no longer jumps by the clock
-difference then.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Fixes #21717.
-
-Co-authored-by: VishvakR <[REDACTED_EMAIL]>
-Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/echo.ts` (modified, +2/-1)
+**File**: `tools/tests/test_triage_bot.py` (modified, +36/-18)
 ```diff
-@@ -31,6 +31,7 @@ import * as pm_list from "./pm_list.ts";
- import * as recent_view_data from "./recent_view_data.ts";
- import * as rows from "./rows.ts";
- import * as sent_messages from "./sent_messages.ts";
-+import * as server_time from "./server_time.ts";
- import {current_user} from "./state_data.ts";
- import * as stream_data from "./stream_data.ts";
- import * as stream_list from "./stream_list.ts";
-@@ -281,7 +282,7 @@ export function insert_local_message(
-         sender_email: people.my_current_email(),
-         sender_full_name: people.my_full_name(),
-         avatar_url: people.small_avatar_url_for_person(current_user),
--        timestamp: Date.now() / 1000,
-+        timestamp: server_time.now(),
-         local_id: local_id_float.toString(),
-         locally_echoed: true,
-         id: local_id_float,
-```
-
-**File**: `web/src/message_delete.ts` (modified, +2/-1)
-```diff
-@@ -8,6 +8,7 @@ import * as dialog_widget from "./dialog_widget.ts";
- import {$t, $t_html} from "./i18n.ts";
- import type {Message} from "./message_store.ts";
- import * as people from "./people.ts";
-+import * as server_time from "./server_time.ts";
- import * as settings_data from "./settings_data.ts";
- import {realm} from "./state_data.ts";
- import * as stream_data from "./stream_data.ts";
-@@ -80,7 +81,7 @@ export function get_deletability(message: Message): boolean {
+@@ -135,6 +135,27 @@ def review_event(state: str, body: str, day: int) -> dict[str, object]:
      }
  
-     if (
--        realm.realm_message_content_delete_limit_seconds + (message.timestamp - Date.now() / 1000) >
-+        realm.realm_message_content_delete_limit_seconds + (message.timestamp - server_time.now()) >
-         0
-     ) {
-         return true;
+ 
++def inline_comment(
++    requester: mock.Mock, user: dict[str, str] | None, author_association: str
++) -> PullRequestComment:
++    # As PyGithub builds it from a page of the list response.
++    return PullRequestComment(
++        requester,
++        {},
++        {
++            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
++            "user": user,
++            "author_association": author_association,
++            "body": "Typo here.",
++            "path": "web/src/compose.ts",
++            "pull_request_review_id": 7,
++            "created_at": "2026-10-02T00:00:00Z",
++            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
++        },
++        completed=False,
++    )
++
++
+ class TestFetchComments(unittest.TestCase):
+     def test_reviews_and_inline_comments(self) -> None:
+         events: list[dict[str, object]] = [
+@@ -152,25 +173,10 @@ def test_reviews_and_inline_comments(self) -> None:
+             review_event("commented", "", 5),
+         ]
+         requester = mock.Mock()
+-        # As PyGithub builds it from a page of the list response.
+-        inline_comment = PullRequestComment(
+-            requester,
+-            {},
+-            {
+-                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+-                "user": {"login": "timabbott", "type": "User"},
+-                "author_association": "MEMBER",
+-                "body": "Typo here.",
+-                "path": "web/src/compose.ts",
+-                "pull_request_review_id": 7,
+-                # Drafted before the reviews above, but sent after them.
+-                "created_at": "2026-10-02T00:00:00Z",
+-                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+-            },
+-            completed=False,
+-        )
++        # Drafted before the reviews above, but sent after them.
++        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+-            repository().get_pull().get_review_comments.return_value = [inline_comment]
++            repository().get_pull().get_review_comments.return_value = [review_comment]
+             repository().get_pull().get_reviews.return_value = [
+                 PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
+             ]
+@@ -186,6 +192,18 @@ def test_reviews_and_inline_comments(self) -> None:
+             ],
+         )
+ 
++    def test_inline_comment_without_user(self) -> None:
++        requester = mock.Mock()
++        review_comment = inline_comment(requester, None, "NONE")
++        with mock.patch("tools.triage_bot.gather.repository") as repository:
++            repository().get_pull().get_review_comments.return_value = [review_comment]
++            repository().get_pull().get_reviews.return_value = [
++                PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
++            ]
++            [comment] = fetch_comments(40000, "pr", [])
++        self.assertEqual(comment.author, "ghost")
++        self.assertFalse(comment.is_bot)
++
+     def test_issue_has_no_inline_comments(self) -> None:
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+             self.assertEqual(fetch_comments(40000, "issue", []), [])
 ```
 
-**File**: `web/src/message_edit.ts` (modified, +6/-5)
+**File**: `tools/triage_bot/gather.py` (modified, +5/-1)
 ```diff
-@@ -53,6 +53,7 @@ import * as resize from "./resize.ts";
- import * as resolved_topic from "./resolved_topic.ts";
- import * as rows from "./rows.ts";
- import * as saved_snippets_ui from "./saved_snippets_ui.ts";
-+import * as server_time from "./server_time.ts";
- import * as settings_components from "./settings_components.ts";
- import {current_user, realm} from "./state_data.ts";
- import * as stream_data from "./stream_data.ts";
-@@ -142,7 +143,7 @@ export function is_topic_editable(message: Message, edit_limit_seconds_buffer =
-     return (
-         realm.realm_move_messages_within_stream_limit_seconds +
-             edit_limit_seconds_buffer +
--            (message.timestamp - Date.now() / 1000) >
-+            (message.timestamp - server_time.now()) >
-         0
-     );
- }
-@@ -211,7 +212,7 @@ export function is_content_editable(message: Message, edit_limit_seconds_buffer
-         realm.realm_message_content_edit_limit_seconds === null ||
-         realm.realm_message_content_edit_limit_seconds +
-             edit_limit_seconds_buffer +
--            (message.timestamp - Date.now() / 1000) >
-+            (message.timestamp - server_time.now()) >
-             0
-     ) {
-         return true;
-@@ -224,7 +225,7 @@ export function remaining_content_edit_time(message: Message): number {
-         return 0;
-     }
-     const limit_seconds = realm.realm_message_content_edit_limit_seconds ?? Infinity;
--    return limit_seconds + (message.timestamp - Date.now() / 1000);
-+    return limit_seconds + (message.timestamp - server_time.now());
- }
+@@ -312,6 +312,10 @@ def named_user_login(user: NamedUser | Organization | None) -> str:
+     return user.login if user else "ghost"
  
- export function is_stream_editable(message: Message, edit_limit_seconds_buffer = 0): boolean {
-@@ -257,7 +258,7 @@ export function is_stream_editable(message: Message, edit_limit_seconds_buffer =
-     return (
-         realm.realm_move_messages_between_streams_limit_seconds +
-             edit_limit_seconds_buffer +
--            (message.timestamp - Date.now() / 1000) >
-+            (message.timestamp - server_time.now()) >
-         0
-     );
- }
-@@ -272,7 +273,7 @@ export function remaining_message_move_time(message: Message): number {
-     }
  
-     const limit_seconds = realm.realm_move_messages_within_stream_limit_seconds ?? Infinity;
--    return limit_seconds + (message.timestamp - Date.now() / 1000);
-+    return limit_seconds + (message.timestamp - server_time.now());
- }
- 
- export function stream_and_topic_exist_in_edit_history(
-```
-
-**File**: `web/tests/echo.test.cjs` (modified, +6/-1)
-```diff
-@@ -99,6 +99,7 @@ const echo = zrequire("echo");
- const echo_state = zrequire("echo_state");
- const people = zrequire("people");
- const pm_conversations = zrequire("pm_conversations");
-+const server_time = zrequire("server_time");
- const {set_current_user, set_realm} = zrequire("state_data");
- const stream_data = zrequire("stream_data");
- const stream_topic_history = zrequire("stream_topic_history");
-@@ -491,6 +492,9 @@ run_test("update_message_lists", () => {
- run_test("insert_local_message streams", ({override}) => {
-     const fake_now = 555;
-     clock.setSystemTime(new Date(fake_now * 1000));
-+    // Local echoes are timestamped by the server's clock, which here
-+    // is an hour ahead of the client's.
-+    server_time.update_offset(fake_now + 3600, server_time.get_request_start());
- 
-     const local_id_float = 101.01;
- 
-@@ -509,7 +513,7 @@ run_test("insert_local_message streams", ({override}) => {
-     const insert_new_messages = (message_data) => {
-         const [message] = message_data.raw_messages;
-         assert.equal(message.display_recipient, "general");
--        assert.equal(message.timestamp, fake_now);
-+        assert.equal(message.timestamp, fake_now + 3600);
-         assert.equal(message.sender_email, "iago@zulip.com");
-         assert.equal(message.sender_full_name, "Iago");
-         assert.equal(message.sender_id, 123);
-@@ -530,6 +534,7 @@ run_test("insert_local_message streams", ({override}) => {
-     assert.ok(render_called);
-     assert.ok(get_topic_links_called);
-     assert.ok(insert_message_called);
-+    server_time.clear_for_testing();
- });
- 
- run_test("insert_local_message direct message", ({override}) => {
-```
-
-**File**: `web/tests/message_delete.test.cjs` (modified, +25/-1)
-```diff
-@@ -6,11 +6,12 @@ const {make_user_group} = require("./lib/example_group.cjs");
- const {make_realm} = require("./lib/example_realm.cjs");
- const {make_stream} = require("./lib/example_stream.cjs");
- const {make_user, Role} = require("./lib/example_user.cjs");
--const {mock_esm, zrequire} = require("./lib/namespace.cjs");
-+const {clock, mock_esm, zrequire} = require("./lib/namespace.cjs");
- const {run_test} = require("./lib/test.cjs");
- const {page_params} = require("./lib/zpage_params.cjs");
- 
- const message_delete = zrequire("message_delete");
-+const server_time = zrequire("server_time");
- const stream_data = zrequire("stream_data");
- const people = zrequire("people");
- const {set_current_user, set_realm} = zrequire("state_data");
-@@ -221,3 +222,26 @@ run_test("get_deletability", ({override}) => {
-     message.sender_id = moderator.user_id;
-     assert.equal(message_delete.get_deletability(message), false);
- });
++def named_user_type(user: NamedUser | Organization | None) -> str | None:
++    return user.type if user else None
 +
-+run_test("get_deletability uses the server's clock", ({override}) => {
-+    override(realm, "realm_can_delete_own_message_group", everyone_group.id);
-+    override(realm, "realm_can_delete_any_message_group", nobody_group.id);
-+    override(realm, "realm_message_content_delete_limit_seconds", 600);
-+    initialize_and_override_current_user(me.user_id, override);
-+    const message = {sent_by_me: true, type: "private", timestamp: 5000};
 +
-+    // The server sent the message 50 seconds ago, by its clock, which
-+    // is an hour behind the client's.
-+    clock.setSystemTime((5050 + 3600) * 1000);
-+    server_time.update_offset(5050, server_time.get_request_start());
-+    assert.equal(message_delete.get_deletability(message), true);
-+
-+    // The server sent the message 650 seconds ago, by its clock, which
-+    // is an hour ahead of the client's.
-+    clock.setSystemTime((5650 - 3600) * 1000);
-+    server_time.update_offset(5650, server_time.get_request_start());
-+    assert.equal(message_delete.get_deletability(message), false);
-+
-+    server_time.clear_for_testing();
-+    clock.reset();
-+});
-```
-
-**File**: `web/tests/message_edit.test.cjs` (modified, +46/-1)
-```diff
-@@ -3,11 +3,12 @@
- const assert = require("node:assert/strict");
+ def json_user_login(user: JSONDict | None) -> str:
+     return (user or {}).get("login") or "ghost"
  
- const {make_realm} = require("./lib/example_realm.cjs");
--const {mock_esm, zrequire} = require("./lib/namespace.cjs");
-+const {clock, mock_esm, zrequire} = require("./lib/namespace.cjs");
- const {run_test} = require("./lib/test.cjs");
- const {$} = require("./lib/zjquery.cjs");
- 
- const message_edit = zrequire("message_edit");
-+const server_time = zrequire("server_time");
- const {set_current_user, set_realm} = zrequire("state_data");
- 
- const is_content_editable = message_edit.is_content_editable;
-@@ -190,6 +191,50 @@ run_test("is_stream_editable", ({override}) => {
-     assert.equal(message_edit.is_stream_editable(message), true);
- });
- 
-+run_test("time limits use the server's clock", ({override}) => {
-+    override(realm, "realm_allow_message_editing", true);
-+    override(realm, "realm_message_content_edit_limit_seconds", 600);
-+    override(realm, "realm_move_messages_within_stream_limit_seconds", 600);
-+    override(realm, "realm_move_messages_between_streams_limit_seconds", 600);
-+    override(current_user, "is_moderator", false);
-+    override(stream_data, "is_stream_archived_by_id", () => false);
-+    override(stream_data, "is_empty_topic_only_channel", () => false);
-+    override(stream_data, "get_sub_by_id", () => ({}));
-+    override(stream_data, "user_can_move_messages_within_channel", () => true);
-+    override(stream_data, "user_can_move_messages_out_of_channel", () => true);
-+
-+    const message = {
-+        sent_by_me: true,
-+        submessages: [],
-+        type: "stream",
-+        stream_id: 1,
-+        timestamp: 5000,
-+    };
-+
-+    // The server sent the message 50 seconds ago, by its clock, which
-+    // is an hour behind the client's.
-+    clock.setSystemTime((5050 + 3600) * 1000);
-+    server_time.update_offset(5050, server_time.get_request_start());
-+    assert.equal(is_content_editable(message), true);
-+    assert.equal(message_edit.is_topic_editable(message), true);
-+    assert.equal(message_edit.is_stream_editable(message), true);
-+    assert.equal(message_edit.remaining_content_edit_time(message), 550);
-+    assert.equal(message_edit.remaining_message_move_time(message), 550);
-+
-+    // The server sent the message 650 seconds ago, by its clock, which
-+    // is an hour ahead of the client's.
-+    clock.setSystemTime((5650 - 3600) * 1000);
-+    server_time.update_offset(5650, server_time.get_request_start());
-+    assert.equal(is_content_editable(message), false);
-+    assert.equal(message_edit.is_topic_editable(message), false);
-+    assert.equal(message_edit.is_stream_editable(message), false);
-+    assert.equal(message_edit.remaining_content_edit_time(message), 0);
-+    assert.equal(message_edit.remaining_message_move_time(message), 0);
-+
-+    server_time.clear_for_testing();
-+    clock.reset();
-+});
-+
- run_test("stream_and_topic_exist_in_edit_history", () => {
-     // A message with no edit history should always return false;
-     // the message's current stream_id and topic are not compared
+@@ -361,7 +365,7 @@ def comment_from_review_comment(review_comment: PullRequestComment, sent_at: dat
+         author=login,
+         association=review_comment.author_association,
+         is_maintainer=login in MAINTAINERS,
+-        is_bot=is_bot_user(login, user.type),
++        is_bot=is_bot_user(login, named_user_type(user)),
+         kind="inline_comment",
+         review_state=None,
+         created_at=sent_at,
 ```
 
 ---
 
-### Incident Patch 2: `7ced7cfe` (2026-12-22)
-**Commit Message**: claude: Fix a nonexistent setting in the node coverage skill.
+### Incident Patch 2: `f1ccab18` (2026-12-28)
+**Commit Message**: settings: Fix closing a banner disabling banners across the app.
 
-The skill said that COVERAGE_EXCLUDE_LINES in tools/test-js-with-node
-excludes unreachable assertions. That setting has never existed, so an
-agent following the skill would leave those lines failing the coverage
-check. They need an istanbul ignore comment.
+Since 32e6383779, once the user had opened the Notifications section,
+closing any banner in settings removed every banner container in the
+app. Navbar alerts and popups like the connection error then couldn't
+be shown until the user reloaded the page. The next window resize also
+hid the top of the sidebars behind the navbar.
+
+Closing the desktop notifications banner still removes its container.
+Otherwise, the banner would return as soon as the user changed a
+notification setting.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/debug-node-coverage/SKILL.md` (modified, +3/-5)
+**File**: `web/src/settings_notifications.ts` (modified, +4/-2)
 ```diff
-@@ -29,8 +29,8 @@ uncovered line:
- - **Testable code**: A branch or path that can be reached with the
-   right test input. Fix by adding tests.
- - **Defensive/unreachable assertion**: Code like `assert(false, ...)`
--  that exists only as a safety net. These are automatically excluded
--  by `COVERAGE_EXCLUDE_LINES` in `tools/test-js-with-node`.
-+  that exists only as a safety net. Nothing excludes these
-+  automatically; see Step 4.
- - **Code that is unreachable or otherwise not worth testing**:
-   Mark with `// istanbul ignore next` comments. Use sparingly.
+@@ -541,9 +541,11 @@ export function set_up(settings_panel: SettingsPanel): void {
+         );
+     });
  
-@@ -74,9 +74,7 @@ coverage output files to see whether it covered a target line.
- ## Key files
+-    $("#settings_content").on("click", ".banner-close-button", (e) => {
++    $container.on("click", ".desktop-notification-settings-banners .banner-close-button", (e) => {
+         e.preventDefault();
+-        $(".banner-wrapper").remove();
++        // Remove the container as well as the banner, so that
++        // rerender_ui doesn't bring back a dismissed banner.
++        $container.find(".desktop-notification-settings-banners").remove();
+     });
  
- - `tools/test-js-with-node` — Test runner, coverage enforcement,
--  `EXEMPT_FILES` list, `COVERAGE_EXCLUDE_LINES` patterns
--- `tools/coveragerc` — Python equivalent (for reference on pattern
--  style)
-+  `EXEMPT_FILES` list
- - `web/tests/*.test.cjs` — All JS test files
- - `var/node-coverage/` — Generated coverage reports (HTML viewable
-   at `http://zulipdev.com:9991/node-coverage/index.html`), but
+     set_enable_marketing_emails_visibility();
 ```
 
 ---
 
-### Incident Patch 3: `a85fa076` (2026-12-22)
-**Commit Message**: echo: Fix duplicate copy of a just-sent message.
+### Incident Patch 3: `f2b9e89a` (2026-12-22)
+**Commit Message**: triage-bot: Fix wrong verdicts on some PRs.
 
-If a view was fetched after the server had saved a message we sent,
-but before the web app learned its server ID, that message appeared
-twice. This could happen when switching views just after sending.
+The bot called a PR ready when it fixed a bug that nobody else had
+confirmed. It now asks where the author ran into the bug.
 
-The IDs still differ when the fetched copy is added, so it can't be
-recognized as a duplicate at that point. When the local echo later
-got its server ID, the list ended up with two messages with the same
-ID, and both stayed until the view was rebuilt. Fix this by dropping
-the fetched copy at that point.
+It also asked for changes on PRs that should be closed, because the
+author had added "help wanted" to their own issue, or because the
+issue already marked the work as done.
 
-Lists that only have the fetched copy also need to switch to the
-local echo's object, because that is the one that message_store
-updates for later edits. Nothing is lost by keeping the local echo,
-since the events for the message are still to come.
-
-Fixes #21921.
+These cases come from maintainers' feedback on the bot's cards. In
+evals on 26 other recent PRs, replies did not get worse.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `web/src/echo.ts` (modified, +16/-0)
+**File**: `tools/triage_bot/prompt.md` (modified, +15/-6)
 ```diff
-@@ -517,9 +517,15 @@ export let reify_message_id = (local_id: string, server_id: number): void => {
-     message.locally_echoed = false;
+@@ -105,6 +105,14 @@ close. Only if it doesn't say close, go on to the other rules.
+   details), look for it again in the input. Never say "we can't reproduce it"
+   unless a maintainer said so.
  
-     const opts = {old_id: Number.parseFloat(local_id), new_id: server_id};
-+    const already_fetched = message_store.get(server_id) !== undefined;
++## Check before you say a PR is ready
++
++- It fixes a bug that has no linked issue and no discussion, and nobody else
++  has confirmed the bug: the PR is not ready. Ask where the author ran into
++  it, and for a before and after video if the bug is in behavior.
++- The linked issue already marks this work as done: the PR is a close
++  candidate.
++
+ ## When to be firm
  
-     message_store.reify_message_id(opts);
-     update_message_lists(opts);
-+    if (already_fetched) {
-+        // message_store now has the local echo for this id, so lists
-+        // that only have the fetched copy would miss later updates.
-+        replace_message_in_lists(message);
-+    }
-     compose_notifications.reify_message_id(opts);
-     recent_view_data.reify_message_id_if_available(opts);
- 
-@@ -557,6 +563,16 @@ export function update_message_lists({old_id, new_id}: {old_id: number; new_id:
-     }
- }
- 
-+function replace_message_in_lists(message: Message): void {
-+    for (const msg_list of message_lists.all_rendered_message_lists()) {
-+        msg_list.replace_message(message);
-+    }
-+
-+    for (const msg_list_data of message_lists.non_rendered_data()) {
-+        msg_list_data.replace_message(message);
-+    }
-+}
-+
- export function process_from_server(messages: ServerMessage[]): ServerMessage[] {
-     const msgs_to_rerender_or_add_to_narrow = [];
-     // For messages that weren't locally echoed, we go through the
-```
-
-**File**: `web/src/message_list.ts` (modified, +6/-0)
-```diff
-@@ -731,6 +731,12 @@ export class MessageList {
-         }
-     }
- 
-+    replace_message(message: Message): void {
-+        if (this.data.replace_message(message)) {
-+            this.rerender_view();
-+        }
-+    }
-+
-     get_last_message_sent_by_me(): Message | undefined {
-         return this.data.get_last_message_sent_by_me();
-     }
-```
-
-**File**: `web/src/message_list_data.ts` (modified, +34/-5)
-```diff
-@@ -590,13 +590,22 @@ export class MessageListData {
-     change_message_id(old_id: number, new_id: number): boolean {
-         // Update our local cache that uses the old id to the new id
-         const msg = this._hash.get(old_id);
--        if (msg !== undefined) {
--            this._hash.delete(old_id);
--            this._hash.set(new_id, msg);
--        } else {
-+        if (msg === undefined) {
-             return false;
-         }
- 
-+        // A message we sent can be fetched before we learn its server
-+        // id, in which case both the local echo and the fetched copy
-+        // are in this list. We keep only the local echo.
-+        const fetched_copy = this._hash.get(new_id);
-+        if (fetched_copy !== undefined) {
-+            this._items = this._items.filter((item) => item !== fetched_copy);
-+            this._all_items = this._all_items.filter((item) => item !== fetched_copy);
-+        }
-+
-+        this._hash.delete(old_id);
-+        this._hash.set(new_id, msg);
-+
-         if (this._local_only.has(old_id)) {
-             if (this._is_localonly_id(new_id)) {
-                 this._local_only.add(new_id);
-@@ -608,7 +617,27 @@ export class MessageListData {
-             this._selected_id = new_id;
-         }
- 
--        return this.reorder_messages(new_id);
-+        const reordered = this.reorder_messages(new_id);
-+        return reordered || fetched_copy !== undefined;
-+    }
-+
-+    // Makes this list use the given object for the message with its id.
-+    // Returns whether the list had a different object for it.
-+    replace_message(message: Message): boolean {
-+        const old_message = this._hash.get(message.id);
-+        if (old_message === undefined || old_message === message) {
-+            return false;
-+        }
-+
-+        if (util.get_match_topic(old_message) !== undefined) {
-+            util.set_match_data(message, old_message);
-+        }
-+
-+        const replace = (item: Message): Message => (item === old_message ? message : item);
-+        this._items = this._items.map((item) => replace(item));
-+        this._all_items = this._all_items.map((item) => replace(item));
-+        this._hash.set(message.id, message);
-+        return true;
-     }
- 
-     reorder_messages(new_id: number): boolean {
-```
-
-**File**: `web/tests/echo.test.cjs` (modified, +2/-0)
-```diff
-@@ -72,6 +72,7 @@ message_lists.current = {
-         },
-     },
-     change_message_id: noop,
-+    replace_message: noop,
-     add_messages: noop,
-     remove_and_rerender: noop,
- };
-@@ -89,6 +90,7 @@ const home_msg_list = {
-     },
-     preserver_rendered_state: true,
-     change_message_id: noop,
-+    replace_message: noop,
-     add_messages: noop,
-     remove_and_rerender: noop,
- };
-```
-
-**File**: `web/tests/echo_fetch_race.test.cjs` (added, +158/-0)
-```diff
-@@ -0,0 +1,158 @@
-+"use strict";
-+
-+// These tests cover a message we sent being fetched from the server
-+// around the time that we learn its server id. They use the real
-+// message_store and MessageListData, since the interaction between
-+// those modules and echo is what matters here.
-+
-+const assert = require("node:assert/strict");
-+
-+const {make_realm} = require("./lib/example_realm.cjs");
-+const {make_stream} = require("./lib/example_stream.cjs");
-+const {make_user} = require("./lib/example_user.cjs");
-+const {mock_esm, zrequire} = require("./lib/namespace.cjs");
-+const {run_test, noop} = require("./lib/test.cjs");
-+
-+mock_esm("../src/compose_notifications", {reify_message_id: noop});
-+mock_esm("../src/drafts", {draft_model: {deleteDrafts: noop}});
-+mock_esm("../src/electron_bridge", {electron_bridge: undefined});
-+mock_esm("../src/recent_view_data", {reify_message_id_if_available: noop});
-+mock_esm("../src/sent_messages", {mark_disparity: noop, report_event_received: noop});
-+const message_lists = mock_esm("../src/message_lists", {current: undefined});
-+
-+const echo = zrequire("echo");
-+const {Filter} = zrequire("filter");
-+const message_helper = zrequire("message_helper");
-+const {MessageListData} = zrequire("message_list_data");
-+const message_store = zrequire("message_store");
-+const people = zrequire("people");
-+const {set_current_user, set_realm} = zrequire("state_data");
-+const stream_data = zrequire("stream_data");
-+const {initialize_user_settings} = zrequire("user_settings");
-+
-+set_realm(make_realm());
-+initialize_user_settings({user_settings: {}});
-+
-+const me = make_user({user_id: 7, email: "me@example.com", full_name: "Me"});
-+set_current_user(me);
-+people.add_active_user(me);
-+people.initialize_current_user(me.user_id);
-+
-+const denmark = make_stream({stream_id: 101, name: "Denmark", subscribed: true});
-+stream_data.add_sub_for_tests(denmark);
-+
-+const old_id = 1000;
-+const local_id = "1000.01";
-+const server_id = 1003;
-+
-+function make_raw_message(id) {
-+    return {
-+        id,
-+        type: "stream",
-+        stream_id: denmark.stream_id,
-+        display_recipient: denmark.name,
-+        topic: "lunch",
-+        sender_id: me.user_id,
-+        sender_full_name: me.full_name,
-+        sender_email: me.email,
-+        content: "<p>hello</p>",
-+        flags: ["read"],
-+        reactions: [],
-+        submessages: [],
-+        topic_links: [],
-+        timestamp: 1,
-+        client: "website",
-+        is_me_message: false,
-+    };
-+}
-+
-+function make_list_data() {
-+    return new MessageListData({
-+        excludes_muted_topics: false,
-+        filter: new Filter([
-+            {operator: "channel", operand: denmark.stream_id.toString()},
-+            {operator: "topic", operand: "lunch"},
-+        ]),
-+    });
-+}
-+
-+function test_race(label, steps) {
-+    run_test(label, ({override}) => {
-+        message_store.clear_for_testing();
-+
-+        // The local echo is only added to the first list. The second one
-+        // stands for a view that didn't have the newest messages yet
-+        // when the message was sent.
-+        const echoed_list = make_list_data();
-+        const fetched_only_list = make_list_data();
-+        const rendered_list = {
-+            data: echoed_list,
-+            view: {change_message_id: noop, rerender_messages: noop},
-+            change_message_id(old_id, new_id) {
-+                echoed_list.change_message_id(old_id, new_id);
-+            },
-+            replace_message(message) {
-+                echoed_list.replace_message(message);
-+            },
-+            add_messages(messages) {
-+                echoed_list.add_messages(messages);
-+            },
-+        };
-+        override(message_lists, "all_rendered_message_lists", () => [rendered_list]);
-+        override(message_lists, "non_rendered_data", () => [fetched_only_list]);
-+
-+        const local_echo = message_helper.process_new_local_message({
-+            ...make_raw_message(Number.parseFloat(local_id)),
-+            local_id,
-+            locally_echoed: true,
-+            draft_id: "draft-1",
-+            queue_id: "queue-1",
-+            to: "[101]",
-+            raw_content: "hello",
-+            resend: false,
-+            content_type: "text/html",
-+        });
-+        echoed_list.add_messages([local_echo], true);
-+        echo.track_local_message(local_echo);
-+
-+        const actions = {
-+            fetch() {
-+                const messages = [old_id, server_id].map((id) =>
-+                    message_helper.process_new_server_message(make_raw_message(id)),
-+                );
-+                echoed_list.add_messages(messages, true);
-+                fetched_only_list.add_messages(messages, true);
-+            },
-+            response() {
-+                echo.reify_message_id(local_id, server_id);
-+            },
-+            event() {
-+                echo.process_from_server([{...make_raw_message(server_id), local_id}]);
-+            },
-+        };
-+        for (const step o
-```
-
-**File**: `web/tests/message_list.test.cjs` (modified, +25/-0)
-```diff
-@@ -243,6 +243,31 @@ run_test("change_message_id", () => {
-     assert.equal(list.change_message_id(13, 15), undefined);
- });
- 
-+run_test("replace_message", ({override}) => {
-+    override(activity_ui, "rerender_user_sidebar_participants", noop);
-+    const list = new MessageList({
-+        data: new MessageListData({
-+            excludes_muted_topics: false,
-+            filter: new Filter([]),
-+        }),
-+    });
-+    list.add_messages([{id: 10}, {id: 20}], {}, true);
-+
-+    let num_rerenders = 0;
-+    list.view.rerender_preserving_scrolltop = () => {
-+        num_rerenders += 1;
-+    };
-+    list.reselect_selected_id = noop;
-+
-+    const message = {id: 20};
-+    list.replace_message(message);
-+    assert.equal(list.get(20), message);
-+    assert.equal(num_rerenders, 1);
-+
-+    list.replace_message(message);
-+    assert.equal(num_rerenders, 1);
-+});
-+
- run_test("last_sent_by_me", ({override}) => {
-     const list = new MessageList({
-         data: new MessageListData({
-```
-
-**File**: `web/tests/message_list_data.test.cjs` (modified, +49/-0)
-```diff
-@@ -144,6 +144,55 @@ run_test("basics", () => {
-     assert.equal(mld.has_unread_messages(), false);
- });
- 
-+run_test("change_message_id drops an already fetched copy", () => {
-+    const mld = new MessageListData({
-+        excludes_muted_topics: false,
-+        filter: new Filter([]),
-+    });
-+
-+    // With only the local echo in the list, the new id leaves the
-+    // order as is, so there is nothing to rerender.
-+    mld.add_messages(make_msgs([10, 10.01]), true);
-+    mld.get(10.01).id = 13;
-+    assert.equal(mld.change_message_id(10.01, 13), false);
-+    assert_contents(mld, [10, 13]);
-+
-+    // The order is also unchanged here, but dropping the fetched copy
-+    // requires a rerender.
-+    mld.clear();
-+    mld.add_messages(make_msgs([10, 10.01, 13]), true);
-+    const local_echo = mld.get(10.01);
-+    local_echo.id = 13;
-+    assert.equal(mld.change_message_id(10.01, 13), true);
-+    assert_contents(mld, [10, 13]);
-+    assert.equal(mld.get(13), local_echo);
-+    assert.equal(mld.last(), local_echo);
-+    assert.equal(mld.last_including_muted(), local_echo);
-+});
-+
-+run_test("replace_message", () => {
-+    const mld = new MessageListData({
-+        excludes_muted_topics: false,
-+        filter: new Filter([]),
-+    });
-+    const [other, fetched] = make_msgs([10, 13]);
-+    fetched.match_subject = "highlighted topic";
-+    fetched.match_content = "highlighted content";
-+    mld.add_messages([other, fetched], true);
-+
-+    const [missing, replacement] = make_msgs([12, 13]);
-+    assert.equal(mld.replace_message(missing), false);
-+    assert.equal(mld.replace_message(other), false);
-+
-+    assert.equal(mld.replace_message(replacement), true);
-+    assert.equal(mld.get(13), replacement);
-+    assert.equal(mld.last(), replacement);
-+    assert.equal(mld.last_including_muted(), replacement);
-+    assert.equal(replacement.match_subject, "highlighted topic");
-+    assert.equal(replacement.match_content, "highlighted content");
-+    assert.deepEqual(mld.all_messages_after_mute_filtering(), [other, replacement]);
-+});
-+
- run_test("muting", () => {
-     const dm_filter = new Filter([{operator: "dm", operand: [1]}]);
-     let mld = new MessageListData({
+ - A close candidate: an empty description; a PR that ignores the PR guidelines
+@@ -127,12 +135,13 @@ close. Only if it doesn't say close, go on to the other rules.
+   to work on." Otherwise keep it open.
+ - A PR from a contributor with no merged PRs that links an issue without the
+   "help wanted" label is a close candidate. (A PR with no linked issue isn't
+-  covered by this rule.) Close it at the start rather than asking for
+-  changes, even when it also has earlier attempts. This is clearest when a
+-  maintainer filed the issue or it is labeled "core team candidate". This
+-  rule doesn't apply to a PR that continues a "completion candidate" PR, or
+-  to an author with merged PRs; for them, the missing label alone is not a
+-  reason to close.
++  covered by this rule.) Close it at the start rather than asking for changes,
++  even when it also has earlier attempts. This is clearest when a maintainer
++  filed the issue or it is labeled "core team candidate". A label the author
++  added themselves, through zulipbot, doesn't count: no maintainer has looked
++  at the issue. This rule doesn't apply to a PR that continues a "completion
++  candidate" PR, or to an author with merged PRs; for them, the missing label
++  alone is not a reason to close.
+ - Earlier attempts exist (open or closed) and none of them is in maintainer
+   or integration review: the PR is not ready, not a close candidate. Add
+   "not ready" and ask how it relates to them (what it reuses, how it
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41147** (2026-12-24): [ai] message_send: Fix the wait period in bot owner notification comments. (@amanagr)
-- **PR #41137** (2026-12-24): [ai] Cover more AI agents in the outside PR guidance and check. (@amanagr)
-- **PR #41133** (2026-12-24): [ai] message_send: Send rate-limited bot owner notifications only once. (@amanagr)
-- **PR #41132** (2026-12-25): [ai] decorator: Tell bot owners when a bot uses the wrong server URL. (@amanagr)
-- **PR #41130** (2026-12-24): [ai] modals: Fix Escape closing both the user card and the modal. (@amanagr)
-- **PR #41129** (2026-12-25): [ai] echo: Fix duplicate copy of a just-sent message. (@amanagr)
+- **PR #41169** (closed): i18n: Translate search close button tooltip (@jaya030888)
+- **PR #41165** (2026-12-29): subscriptions: Do nothing when a property is set to its current value. (@prakhar1144)
+- **PR #41163** (2026-12-29): [ai] settings: Fix closing a banner disabling banners across the app. (@pratik-pc)
+- **PR #41162** (2026-12-30): docs: Clean up stale frontend file reference and testing docs. (@laurynmm)
+- **PR #41160** (closed): compose: Truncate topic names by Unicode code points. (@skx56)
+- **PR #41157** (closed): todo: Translate default 'Task list' title in widget modal. (@tushar5077070-sketch)
 
 ---
 
@@ -1975,32 +1480,76 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. message_edit, message_delete: Fix time limits under client clock skew.
+## X. triage-bot: Fix crash on inline comments without a user.
 
 **RULE**:
-When implementing operations in `web/src/echo.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/tests/test_triage_bot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b49387ab`: message_edit, message_delete: Fix time limits under client clock skew.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d98e7a03`: triage-bot: Fix crash on inline comments without a user.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/echo.ts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tests/test_triage_bot.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-import * as server_time from "./server_time.ts";
-        timestamp: server_time.now(),
+def inline_comment(
+    requester: mock.Mock, user: dict[str, str] | None, author_association: str
+) -> PullRequestComment:
+    # As PyGithub builds it from a page of the list response.
+    return PullRequestComment(
+        requester,
+        {},
+        {
+            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+            "user": user,
+            "author_association": author_association,
+            "body": "Typo here.",
+            "path": "web/src/compose.ts",
+            "pull_request_review_id": 7,
+            "created_at": "2026-10-02T00:00:00Z",
+            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+        },
+        completed=False,
+    )
+
+
+        # Drafted before the reviews above, but sent after them.
+        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+            repository().get_pull().get_review_comments.return_value = [review_comment]
+    def test_inline_comment_without_user(self) -> None:
+        requester = mock.Mock()
+        review_comment = inline_comment(requester, None, "NONE")
+        with mock.patch("tools.triage_bot.gather.repository") as repository:
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        timestamp: Date.now() / 1000,
+        # As PyGithub builds it from a page of the list response.
+        inline_comment = PullRequestComment(
+            requester,
+            {},
+            {
+                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+                "user": {"login": "timabbott", "type": "User"},
+                "author_association": "MEMBER",
+                "body": "Typo here.",
+                "path": "web/src/compose.ts",
+                "pull_request_review_id": 7,
+                # Drafted before the reviews above, but sent after them.
+                "created_at": "2026-10-02T00:00:00Z",
+                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+            },
+            completed=False,
+        )
+            repository().get_pull().get_review_comments.return_value = [inline_comment]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b49387ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d98e7a03` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

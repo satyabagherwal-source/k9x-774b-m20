@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T06:38:02.065Z",
+  "timestamp": "2026-12-30T19:05:25.184Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T06:38:02.065Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T19:05:25.184Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Skill Overview & Purpose
 Procedural playbook defining verified operational and implementation patterns for **zulip-zulip-learnings**.
-- **Canonical Domain**: Domain G (Architecture Intelligence)
+- **Canonical Domain**: Domain A (Human & Need Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
@@ -30,10 +30,10 @@ Procedural playbook defining verified operational and implementation patterns fo
 ## 3. Step-by-Step Procedural Workflow
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `15c6f9ae`  
+> **Source Version**: `1476eb0b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T10:22:07.835Z  
+> **Timestamp**: 2026-12-30T19:05:12.543Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -47,7 +47,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:22:07.829Z  
+> **Harvest Timestamp**: 2026-12-30T19:05:12.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,7 +57,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26441 stars
+- **Stars / Engagement**: 26582 stars
 
 ---
 
@@ -1240,14 +1240,17 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40964** (2026-12-11): **oidc: Fix extra_attrs dropping non-string claims.**
-  *Symptoms*: CZO: [#issues > OIDC extra_attrs drops non-string values @ 💬](https://chat.zulip.org/#narrow/channel/9-issues/topic/OIDC.20extra_attrs.20drops.20non-string.20values/near/2567585)  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [ ] Each commit is a coherent idea. - [ ] Commit message(s) explain reasoning and motivation for changes.  Completed manual rev
+- **Issue #41163** (2026-12-29): **[ai] settings: Fix closing a banner disabling banners across the app.**
+  *Symptoms*: Since 32e6383779, once the user had opened the Notifications section, closing any banner in settings removed every banner container in the app. Navbar alerts and popups like the connection error then couldn't be shown until the user reloaded the page. The next window resize also hid the top of the sidebars behind the navbar.  Closing the desktop notifications banner still removes its container. Otherwise, the banner would return as soon as the user changed a notification setting.   **How changes were tested:**  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:** |Before|After| |-|-| |[Screencast from 2026-12-29 02-43-49.webm](https://github.com/user-attachments/assets/a8cf17b6-7c08-478d-9786-44d97643dd34)|[Screencast from 2026-12-29 02-44-37.webm](https://github.com/user-attachments/assets/cc6e4767-2986-4806-b7ce-6bfa5f213644)|  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-revie
   **Post-Mortem & Fix Analysis**:
-  > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
-  > @mateuszmandera Can you take a  look?
+  > Looks good.
+  > Merged. Thanks @pratik-pc.
 
-- **Issue #40963** (2026-12-11): **[ai] left sidebar: Add accessible name and expanded state to section toggle.**
-  *Symptoms*: Fixes: #40950  The section toggle in the left sidebar was an icon-only button: screen readers announced only the icon glyph, and nothing exposed whether the section was expanded or collapsed.  This gives the toggle a translated accessible name identifying its section ("Toggle CHANNELS section", "Toggle DIRECT MESSAGES section", and likewise for channel folders) and keeps `aria-expanded` in sync whenever the section is toggled and whenever the saved collapsed state is restored after a fresh render, so the announced state cannot drift from what the user sees. The `aria-label` value goes through the standard `{{t}}` helper, so it is translated and HTML-escaped like other interpolated labels.  **How changes were tested:**  - [x] `node web/tests/lib/index.cjs web/tests/stream_list.test.cjs` — all tests pass, including two new tests: one driving the real click handler through collapse, restore, and expand, and one rendering the section container template and asserting on the toggle's attributes. - [x] `node_modules/.bin/eslint --max-warnings=0` on the changed TypeScript and test files — clean. - [x] `tools/check-templates` on the changed template — clean. - [x] `tools/run-tsc` — no errors in the changed files (the 6 remaining errors are missing generated assets from an unprovisioned environment, unrelated to this change). - [x] Verified the new tests fail without the fix (negative control: stashed the source change, the toggle test fails with `aria-expanded` stuck at `"true"`).  **
+- **Issue #41141** (2026-12-25): **[ bug] IndexError when a PR title or tag name is empty · Issue #40842 · zulip/zulip during repeated runs**
+  *Symptoms*: **Zulip Server and web app version:**  Local development
+  **Post-Mortem & Fix Analysis**:
+  > @zulipbot  claim 
+  > @spacesyntaxwho You have attempted to claim an issue without the label "help wanted". To learn how to pick up issues, please work through all the "Prior to picking up your first issue" sections of the [Zulip contributor guide](https://zulip.readthedocs.io/en/latest/contributing/index.html).  Please be mindful that attempting to claim issues that aren't available wastes time for other Zulip community members.  <!-- claimBlock --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1264,108 +1267,219 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `38eb25c5` (2026-12-12)
-**Commit Message**: stream_popover: Fix missing archive icon for archived channels.
+### Incident Patch 1: `d98e7a03` (2026-12-22)
+**Commit Message**: triage-bot: Fix crash on inline comments without a user.
 
-The channel actions menu showed a hashtag, lock, or globe icon next to
-an archived channel's name, rather than the archive icon shown in the
-channel card and elsewhere. The menu can be opened for archived
-channels from Inbox.
+GitHub returns no user for some old inline comments, likely from
+deleted accounts. The bot crashed on any PR that had such a comment,
+or whose linked issue had an earlier PR with one, so no card was
+posted. For example, PR 33326, an earlier attempt at the issue
+PR 40587 fixes, has two of them.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +2/-1)
+**File**: `tools/tests/test_triage_bot.py` (modified, +36/-18)
 ```diff
-@@ -4,7 +4,8 @@
-             <span class="stream-privacy-original-color-{{stream.stream_id}} stream-privacy filter-icon" style="color: {{stream.color}}">
-                 {{> ../../stream_privacy
-                   invite_only=stream.invite_only
--                  is_web_public=stream.is_web_public }}
-+                  is_web_public=stream.is_web_public
-+                  is_archived=stream.is_archived }}
-             </span>
-             <span class="popover-stream-name">{{stream.name}}</span>
-         </li>
+@@ -135,6 +135,27 @@ def review_event(state: str, body: str, day: int) -> dict[str, object]:
+     }
+ 
+ 
++def inline_comment(
++    requester: mock.Mock, user: dict[str, str] | None, author_association: str
++) -> PullRequestComment:
++    # As PyGithub builds it from a page of the list response.
++    return PullRequestComment(
++        requester,
++        {},
++        {
++            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
++            "user": user,
++            "author_association": author_association,
++            "body": "Typo here.",
++            "path": "web/src/compose.ts",
++            "pull_request_review_id": 7,
++            "created_at": "2026-10-02T00:00:00Z",
++            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
++        },
++        completed=False,
++    )
++
++
+ class TestFetchComments(unittest.TestCase):
+     def test_reviews_and_inline_comments(self) -> None:
+         events: list[dict[str, object]] = [
+@@ -152,25 +173,10 @@ def test_reviews_and_inline_comments(self) -> None:
+             review_event("commented", "", 5),
+         ]
+         requester = mock.Mock()
+-        # As PyGithub builds it from a page of the list response.
+-        inline_comment = PullRequestComment(
+-            requester,
+-            {},
+-            {
+-                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+-                "user": {"login": "timabbott", "type": "User"},
+-                "author_association": "MEMBER",
+-                "body": "Typo here.",
+-                "path": "web/src/compose.ts",
+-                "pull_request_review_id": 7,
+-                # Drafted before the reviews above, but sent after them.
+-                "created_at": "2026-10-02T00:00:00Z",
+-                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+-            },
+-            completed=False,
+-        )
++        # Drafted before the reviews above, but sent after them.
++        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+-            repository().get_pull().get_review_comments.return_value = [inline_comment]
++            repository().get_pull().get_review_comments.return_value = [review_comment]
+             repository().get_pull().get_reviews.return_value = [
+                 PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
+             ]
+@@ -186,6 +192,18 @@ def test_reviews_and_inline_comments(self) -> None:
+             ],
+         )
+ 
++    def test_inline_comment_without_user(self) -> None:
++        requester = mock.Mock()
++        review_comment = inline_comment(requester, None, "NONE")
++        with mock.patch("tools.triage_bot.gather.repository") as repository:
++            repository().get_pull().get_review_comments.return_value = [review_comment]
++            repository().get_pull().get_reviews.return_value = [
++                PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
++            ]
++            [comment] = fetch_comments(40000, "pr", [])
++        self.assertEqual(comment.author, "ghost")
++        self.assertFalse(comment.is_bot)
++
+     def test_issue_has_no_inline_comments(self) -> None:
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+             self.assertEqual(fetch_comments(40000, "issue", []), [])
+```
+
+**File**: `tools/triage_bot/gather.py` (modified, +5/-1)
+```diff
+@@ -312,6 +312,10 @@ def named_user_login(user: NamedUser | Organization | None) -> str:
+     return user.login if user else "ghost"
+ 
+ 
++def named_user_type(user: NamedUser | Organization | None) -> str | None:
++    return user.type if user else None
++
++
+ def json_user_login(user: JSONDict | None) -> str:
+     return (user or {}).get("login") or "ghost"
+ 
+@@ -361,7 +365,7 @@ def comment_from_review_comment(review_comment: PullRequestComment, sent_at: dat
+         author=login,
+         association=review_comment.author_association,
+         is_maintainer=login in MAINTAINERS,
+-        is_bot=is_bot_user(login, user.type),
++        is_bot=is_bot_user(login, named_user_type(user)),
+         kind="inline_comment",
+         review_state=None,
+         created_at=sent_at,
 ```
 
 ---
 
-### Incident Patch 2: `0dd08cb0` (2026-12-13)
-**Commit Message**: message_view_header: Fix stale navbar after losing access to a channel.
+### Incident Patch 2: `f1ccab18` (2026-12-28)
+**Commit Message**: settings: Fix closing a banner disabling banners across the app.
 
-Losing access to the channel being viewed, for example by being
-removed from a private channel, left the navbar showing the channel's
-name, description and settings link. Unsubscribing rerenders the
-navbar, but the stream delete event that follows didn't.
+Since 32e6383779, once the user had opened the Notifications section,
+closing any banner in settings removed every banner container in the
+app. Navbar alerts and popups like the connection error then couldn't
+be shown until the user reloaded the page. The next window resize also
+hid the top of the sidebars behind the navbar.
 
-Now the navbar shows "Unknown channel", as it does after a reload.
-This matters more once the channel name opens the channel actions
-menu, which can't be built for a channel the client doesn't know.
+Closing the desktop notifications banner still removes its container.
+Otherwise, the banner would return as soon as the user changed a
+notification setting.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `web/src/server_events_dispatch.js` (modified, +2/-0)
+**File**: `web/src/settings_notifications.ts` (modified, +4/-2)
 ```diff
-@@ -37,6 +37,7 @@ import * as message_live_update from "./message_live_update.ts";
- import * as message_reminder from "./message_reminder.ts";
- import * as message_store from "./message_store.ts";
- import * as message_view from "./message_view.ts";
-+import * as message_view_header from "./message_view_header.ts";
- import * as muted_users_ui from "./muted_users_ui.ts";
- import * as narrow_title from "./narrow_title.ts";
- import * as navbar_alerts from "./navbar_alerts.ts";
-@@ -793,6 +794,7 @@ export function dispatch_normal_event(event) {
-                 case "delete":
-                     for (const stream_id of event.stream_ids) {
-                         stream_data.delete_sub(stream_id);
-+                        message_view_header.maybe_rerender_title_area_for_stream(stream_id);
-                         stream_settings_ui.remove_stream(stream_id);
-                         if (stream_id === compose_state.selected_recipient_id) {
-                             compose_state.set_selected_recipient_id("");
-```
-
-**File**: `web/tests/dispatch_subs.test.cjs` (modified, +10/-0)
-```diff
-@@ -19,6 +19,9 @@ mock_esm("../src/inbox_ui", {
-     complete_rerender: noop,
- });
- const message_events = mock_esm("../src/message_events");
-+const message_view_header = mock_esm("../src/message_view_header", {
-+    maybe_rerender_title_area_for_stream: noop,
-+});
- const overlays = mock_esm("../src/overlays");
- const recent_view_ui = mock_esm("../src/recent_view_ui", {
-     complete_rerender: noop,
-@@ -250,6 +253,12 @@ test("stream delete (normal)", ({override, override_rewire}) => {
-         removed_stream_ids.push(stream_id);
+@@ -541,9 +541,11 @@ export function set_up(settings_panel: SettingsPanel): void {
+         );
      });
  
-+    const rerendered_title_stream_ids = [];
-+    override(message_view_header, "maybe_rerender_title_area_for_stream", (stream_id) => {
-+        assert.equal(sub_store.get(stream_id), undefined);
-+        rerendered_title_stream_ids.push(stream_id);
-+    });
+-    $("#settings_content").on("click", ".banner-close-button", (e) => {
++    $container.on("click", ".desktop-notification-settings-banners .banner-close-button", (e) => {
+         e.preventDefault();
+-        $(".banner-wrapper").remove();
++        // Remove the container as well as the banner, so that
++        // rerender_ui doesn't bring back a dismissed banner.
++        $container.find(".desktop-notification-settings-banners").remove();
+     });
+ 
+     set_enable_marketing_emails_visibility();
+```
+
+---
+
+### Incident Patch 3: `f2b9e89a` (2026-12-22)
+**Commit Message**: triage-bot: Fix wrong verdicts on some PRs.
+
+The bot called a PR ready when it fixed a bug that nobody else had
+confirmed. It now asks where the author ran into the bug.
+
+It also asked for changes on PRs that should be closed, because the
+author had added "help wanted" to their own issue, or because the
+issue already marked the work as done.
+
+These cases come from maintainers' feedback on the bot's cards. In
+evals on 26 other recent PRs, replies did not get worse.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `tools/triage_bot/prompt.md` (modified, +15/-6)
+```diff
+@@ -105,6 +105,14 @@ close. Only if it doesn't say close, go on to the other rules.
+   details), look for it again in the input. Never say "we can't reproduce it"
+   unless a maintainer said so.
+ 
++## Check before you say a PR is ready
 +
-     override(stream_list, "update_subscribe_to_more_streams_link", noop);
++- It fixes a bug that has no linked issue and no discussion, and nobody else
++  has confirmed the bug: the PR is not ready. Ask where the author ran into
++  it, and for a before and after video if the bug is in behavior.
++- The linked issue already marks this work as done: the PR is a close
++  candidate.
++
+ ## When to be firm
  
-     // Recent view is redrawn before each channel's reads are processed,
-@@ -266,6 +275,7 @@ test("stream delete (normal)", ({override, override_rewire}) => {
-     dispatch(event);
- 
-     assert.deepEqual(removed_stream_ids, [event.stream_ids[0], event.stream_ids[1]]);
-+    assert.deepEqual(rerendered_title_stream_ids, event.stream_ids);
-     assert.deepEqual(recent_view_calls, [
-         "complete_rerender",
-         "process_read_messages_event",
+ - A close candidate: an empty description; a PR that ignores the PR guidelines
+@@ -127,12 +135,13 @@ close. Only if it doesn't say close, go on to the other rules.
+   to work on." Otherwise keep it open.
+ - A PR from a contributor with no merged PRs that links an issue without the
+   "help wanted" label is a close candidate. (A PR with no linked issue isn't
+-  covered by this rule.) Close it at the start rather than asking for
+-  changes, even when it also has earlier attempts. This is clearest when a
+-  maintainer filed the issue or it is labeled "core team candidate". This
+-  rule doesn't apply to a PR that continues a "completion candidate" PR, or
+-  to an author with merged PRs; for them, the missing label alone is not a
+-  reason to close.
++  covered by this rule.) Close it at the start rather than asking for changes,
++  even when it also has earlier attempts. This is clearest when a maintainer
++  filed the issue or it is labeled "core team candidate". A label the author
++  added themselves, through zulipbot, doesn't count: no maintainer has looked
++  at the issue. This rule doesn't apply to a PR that continues a "completion
++  candidate" PR, or to an author with merged PRs; for them, the missing label
++  alone is not a reason to close.
+ - Earlier attempts exist (open or closed) and none of them is in maintainer
+   or integration review: the PR is not ready, not a close candidate. Add
+   "not ready" and ask how it relates to them (what it reuses, how it
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40994** (closed): [ai] narrow: Fix 500 for `id` operands that `int` can't convert. (@amanagr)
-- **PR #40975** (2026-12-11): dependencies: Record glob 13.0.6 deprecation in pnpm-lock.yaml. (@mateuszmandera)
-- **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
-- **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
-- **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
-- **PR #40963** (closed): [ai] left sidebar: Add accessible name and expanded state to section toggle. (@crick137)
+- **PR #41169** (closed): i18n: Translate search close button tooltip (@jaya030888)
+- **PR #41165** (2026-12-29): subscriptions: Do nothing when a property is set to its current value. (@prakhar1144)
+- **PR #41163** (2026-12-29): [ai] settings: Fix closing a banner disabling banners across the app. (@pratik-pc)
+- **PR #41162** (2026-12-30): docs: Clean up stale frontend file reference and testing docs. (@laurynmm)
+- **PR #41160** (closed): compose: Truncate topic names by Unicode code points. (@skx56)
+- **PR #41157** (closed): todo: Translate default 'Task list' title in widget modal. (@tushar5077070-sketch)
 
 ---
 
@@ -1385,32 +1499,76 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream_popover: Fix missing archive icon for archived channels.
+## X. triage-bot: Fix crash on inline comments without a user.
 
 **RULE**:
-When implementing operations in `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/tests/test_triage_bot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `38eb25c5`: stream_popover: Fix missing archive icon for archived channels.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d98e7a03`: triage-bot: Fix crash on inline comments without a user.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tests/test_triage_bot.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                  is_web_public=stream.is_web_public
-                  is_archived=stream.is_archived }}
+def inline_comment(
+    requester: mock.Mock, user: dict[str, str] | None, author_association: str
+) -> PullRequestComment:
+    # As PyGithub builds it from a page of the list response.
+    return PullRequestComment(
+        requester,
+        {},
+        {
+            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+            "user": user,
+            "author_association": author_association,
+            "body": "Typo here.",
+            "path": "web/src/compose.ts",
+            "pull_request_review_id": 7,
+            "created_at": "2026-10-02T00:00:00Z",
+            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+        },
+        completed=False,
+    )
+
+
+        # Drafted before the reviews above, but sent after them.
+        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+            repository().get_pull().get_review_comments.return_value = [review_comment]
+    def test_inline_comment_without_user(self) -> None:
+        requester = mock.Mock()
+        review_comment = inline_comment(requester, None, "NONE")
+        with mock.patch("tools.triage_bot.gather.repository") as repository:
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                  is_web_public=stream.is_web_public }}
+        # As PyGithub builds it from a page of the list response.
+        inline_comment = PullRequestComment(
+            requester,
+            {},
+            {
+                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+                "user": {"login": "timabbott", "type": "User"},
+                "author_association": "MEMBER",
+                "body": "Typo here.",
+                "path": "web/src/compose.ts",
+                "pull_request_review_id": 7,
+                # Drafted before the reviews above, but sent after them.
+                "created_at": "2026-10-02T00:00:00Z",
+                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+            },
+            completed=False,
+        )
+            repository().get_pull().get_review_comments.return_value = [inline_comment]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `38eb25c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d98e7a03` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

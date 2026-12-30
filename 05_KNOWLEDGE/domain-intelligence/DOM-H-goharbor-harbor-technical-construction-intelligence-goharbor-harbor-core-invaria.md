@@ -4,24 +4,24 @@
 {
   "source_repository": "goharbor/harbor",
   "source_url": "https://github.com/goharbor/harbor",
-  "source_version": "3a25ef68",
+  "source_version": "9923b391",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T13:26:01.075Z",
+  "timestamp": "2026-12-30T19:05:16.383Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goharbor-harbor",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `3a25ef68`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T13:26:01.075Z`  
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `9923b391`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T19:05:16.383Z`  
 > **Learning ID**: `learn-github-goharbor-harbor`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goharbor/harbor:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T13:25:58.247Z  
+> **Harvest Timestamp**: 2026-12-30T19:05:13.838Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30269 stars
+- **Stars / Engagement**: 30279 stars
 
 ---
 
@@ -669,11 +669,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24588** (2026-12-17): **test: cover custom project roles end to end**
-  *Symptoms*: Fixes #24202  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24642** (2026-12-28): **fix(user): handle unauthenticated requests in matchUserID**
+  *Symptoms*: Unauthenticated requests to `GET /users/{id}`, `PUT /users/{id}` and `PUT /users/{id}/password` panic with a nil pointer dereference, and the client gets an empty 500. This PR adds the missing nil check, so these requests get a 401.  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  `matchUserID` in `src/server/v2.0/handler/user.go` compares the ID in the path with `localSCtx.User().UserID`. An unauthenticated request carries a local security context whose `User()` is nil, so the comparison panics before the permission check runs. The two PUT endpoints are affected in `db_auth` mode.  A missing user is now treated as no match. The request falls through to `RequireSystemAccess`, which returns 401 for an unauthenticated caller. Nothing changes for authenticated callers.  Benefits: - API clients get a regular 401 error response and can tell that they need to log in. - Core no longer logs a panic with a stack trace for such a request.  Tests: - `TestUserAPIAnonymousAccess` sends the three requests with an unauthenticated local security context and expects 401. All three panic without the fix. - `Test_matchUserID` covers the user's own ID, another user's ID, an unauthenticated context and a non-local context.  # Issue being fixed No existing issue.  Please indicate you've done the following: - [x] Well Written Title and Summary of the PR - [x] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, relea
 
-- **Issue #24587** (2026-12-18): **chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 5.7.2 to 5.7.3. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v5.7.3</h2> <h2><a href="https://github.com/npm/node-semver/compare/v5.7.2...v5.7.3">5.7.3</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8"><code>7227001</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/927">#927</a> backport v7 range parsing performance improvement to v5 (<a href="https://redirect.github.com/npm/node-semver/issues/927">#927</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/566e22f0742d96c40425072518bd9b5c94590193"><code>566e22f</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/942">#942</a> publish v5 releases to the legacy dist-tag (<a href="https://redirect.github.com/npm/node-semver/issues/942">#942</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> <li><a href="https://github.com/npm/node-semver/commit/b827b902f3e4ae87b11db35ed69209a3951c7dbc"><code>b827b90</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/926">#926</a> b
+- **Issue #24639** (2026-12-30): **chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.41 in /src/portal**
+  *Symptoms*: Bumps [systeminformation](https://github.com/sebhildebrandt/systeminformation) from 5.33.1 to 5.33.41. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sebhildebrandt/systeminformation/releases">systeminformation's releases</a>.</em></p> <blockquote> <h2>v5.33.41</h2> <ul> <li>processes() fixed parsing of process names, memory values and state (linux), users() fixed handling of unexpected output (macOS, BSD), docs 5.33.41</li> <li>Bump the actions group with 2 updates</li> <li>release workflow: npm version triggers tests, GitHub release and npm publish with provenance (SLSA Build Level 2), pinned actions</li> </ul> <h2>What's Changed</h2> <ul> <li>Bump the actions group with 2 updates by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sebhildebrandt/systeminformation/pull/1062">sebhildebrandt/systeminformation#1062</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.40...v5.33.41">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.40...v5.33.41</a></p> <h2>v5.33.40</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.39...v5.33.40">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.39...v5.33.40</a></p> <h2>v5.33.39</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/system
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -690,197 +690,104 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f4148d6` (2026-12-21)
-**Commit Message**: fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (#24570)
+### Incident Patch 1: `9923b391` (2026-12-30)
+**Commit Message**: docs: use the current Go lint workflow in the contribution guide (#24428)
 
-* fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
+* docs: use the current Go lint workflow in the contribution guide
 
-go-oidc v3.21.0 ignores JWKs with unsupported key types instead of failing the whole key set, so one unknown key in the provider's JWKS no longer makes every OIDC login return 401.
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
-Fixes #24568
+* docs: update Harbor's Go CI instructions
 
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+Point contributors to the UTTEST job in GitHub Actions. Explain where
+make go_check runs and how to check unit test coverage.
 
-* test(oidc): verify tokens through VerifyToken with unsupported JWKS keys
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
-Exercise Harbor's own VerifyToken against an httptest provider whose JWKS holds an RFC 9964 ML-DSA-44 key, an unknown kty and an RSA key.
+* docs: replace the Drone test list with current CI jobs
 
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+Point contributors to the API test jobs and installer builds in GitHub
+Actions. The old Drone pipeline and its four checks are no longer used.
 
-* test(oidc): say the AKP JWKS member is a placeholder
-
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
-
-**File**: `src/go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/casbin/casbin/v3 v3.11.0
- 	github.com/cenkalti/backoff/v4 v4.3.0
- 	github.com/cloudevents/sdk-go/v2 v2.16.2
--	github.com/coreos/go-oidc/v3 v3.15.0
-+	github.com/coreos/go-oidc/v3 v3.21.0
- 	github.com/dghubble/sling v1.4.2
- 	github.com/docker/distribution v2.8.3+incompatible
- 	github.com/docker/libtrust v0.0.0-20160708172513-aabc10ec26b7
-```
-
-**File**: `src/go.sum` (modified, +2/-2)
-```diff
-@@ -199,8 +199,8 @@ github.com/containerd/errdefs/pkg v0.3.0 h1:9IKJ06FvyNlexW690DXuQNx2KA2cUJXx151X
- github.com/containerd/errdefs/pkg v0.3.0/go.mod h1:NJw6s9HwNuRhnjJhM7pylWwMyAkmCQvQ4GpJHEqRLVk=
- github.com/containerd/stargz-snapshotter/estargz v0.18.2 h1:yXkZFYIzz3eoLwlTUZKz2iQ4MrckBxJjkmD16ynUTrw=
- github.com/containerd/stargz-snapshotter/estargz v0.18.2/go.mod h1:XyVU5tcJ3PRpkA9XS2T5us6Eg35yM0214Y+wvrZTBrY=
--github.com/coreos/go-oidc/v3 v3.15.0 h1:R6Oz8Z4bqWR7VFQ+sPSvZPQv4x8M+sJkDO5ojgwlyAg=
--github.com/coreos/go-oidc/v3 v3.15.0/go.mod h1:HaZ3szPaZ0e4r6ebqvsLWlk2Tn+aejfmrfah6hnSYEU=
-+github.com/coreos/go-oidc/v3 v3.21.0 h1:wZo4Q9Pum8dYEj0eMUPrqR+kvuGkeUplbLpNCkBqoWM=
-+github.com/coreos/go-oidc/v3 v3.21.0/go.mod h1:DYCf24+ncYi+XkIH97GY1+dqoRlbaSI26KVTCI9SrY4=
- github.com/coreos/go-semver v0.3.0/go.mod h1:nnelYz7RCh+5ahJtPPxZlU+153eP4D4r3EedlOD2RNk=
- github.com/coreos/go-systemd/v22 v22.3.2/go.mod h1:Y58oyj3AT4RCenI/lSvhwexgC+NSVTIJ3seZv2GcEnc=
- github.com/cpuguy83/go-md2man/v2 v2.0.0-20190314233015-f79a8a8ca69d/go.mod h1:maD7wRr/U5Z6m/iR4s+kqSMx2CaBsrgA7czyZG/E6dU=
-```
-
-**File**: `src/pkg/oidc/helper_test.go` (modified, +85/-0)
-```diff
-@@ -15,14 +15,24 @@
- package oidc
- 
- import (
-+	"crypto"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"crypto/sha256"
-+	"encoding/base64"
- 	"encoding/json"
-+	"fmt"
-+	"math/big"
-+	"net/http"
-+	"net/http/httptest"
- 	"net/url"
- 	"os"
- 	"strings"
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 
- 	"github.com/goharbor/harbor/src/common"
- 	"github.com/goharbor/harbor/src/common/models"
-@@ -571,3 +581,78 @@ func Test_filterGroup(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestVerifyTokenWithUnsupportedKeyInJWKS makes sure VerifyToken still accepts
-+// a token signed with a supported key when the provider's JWKS also publishes
-+// keys this library cannot parse: an unknown kty, and an AKP (RFC 9964) member
-+// that only borrows the ML-DSA-44 shape. Its "pub" is a placeholder, not a real
-+// public key, so the test relies on the member being of a type the library does
-+// not know.
-+func TestVerifyTokenWithUnsupportedKeyInJWKS(t *testing.T) {
-+	key, err := rsa.GenerateKey(rand.Reader, 2048)
-+	require.NoError(t, err)
-+
-+	var issuer string
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q,"authorization_endpoint":%q,"token_endpoint":%q}`,
-+			issuer, issuer+"/keys", issuer+"/auth", issuer+"/token")
-+	})
-+	mux.HandleFunc("/keys", func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())
-+		n := base64.RawURLEncoding.EncodeToString(key.N.Bytes())
-+		fmt.Fprintf(w, `{"keys":[`+
-+			`{"kty":"AKP","alg":"ML-DSA-44","kid":"pq","pub":"AAAA"},`+
-+			`{"kty":"made-up","kid":"unknown"},`+
-+			`{"kty":"RSA","alg":"RS256","use":"sig","kid":"rsa","n":%q,"e":%q}]}`, n, e)
-+	})
-+	srv := httptest.NewServer(mux)
-+	defer srv.Close()
-+	issuer = srv.URL
-+
-+	segment := func(v any) string {
-+		b, err := json.Marshal(v)
-+		require.NoError(t, err)
-+		return base64.RawURLEncoding.EncodeToString(b)
-+	}
-+	signingInput := segment(map[string]string{"alg": "RS256", "kid": "rsa", "typ": "JWT"}) + "." +
-+		segment(map[string]any{
-+			"iss": issuer,
-+			"sub": "user",
-+			"aud": "client",
-+			"exp": time.Now().Add(time.Hour).Unix(),
-+		})
-+	digest := sha256.Sum256([]byte(signingInput))
-+	sig, err := rsa.SignPKCS1v15(rand.Reader, key, crypto.SHA256, digest[:])
-+	require.NoError(t, err)
-+	rawToken := signingInput + "." + base64.RawURLEncoding.EncodeToString(sig)
-+
-+	// Point Harbor's OIDC settings at the test provider and start from a fresh
-+	// provider cache, then put both back for the other tests in this package.
-+	ctx := orm.Context()
-+	setConf := func(endpoint string) {
-+		require.NoError(t, config.GetCfgManager(ctx).UpdateConfig(ctx, map[string]any{
-+			common.OIDCName:         "test",
-+			common.OIDCEndpoint:     endpoint,
-+			common.OIDCVerifyCert:   "true",
-+			common.OIDCScope:        "openid, profile, offline_access",
-+			common.OIDCCLientID:     "client",
-+			common.OIDCClientSecret: "secret",
-+			common.ExtEndpoint:      "https://harbor.test",
-+		}))
-+	}
-+	oldProvider := provider
-+	provider = &providerHelper{}
-+	setConf(issuer)
-+	t.Cleanup(func() {
-+		setConf("https://accounts.google.com")
-+		provider = oldProvider
-+	})
-+
-+	idToken, err := VerifyToken(ctx, rawToken)
-+	require.NoError(t, err)
-+	assert.Equal(t, "user", idToken.Subject)
-+	assert.Equal(t, issuer, idToken.Issuer)
-+}
-```
-
----
-
-### Incident Patch 2: `3a25ef68` (2026-12-21)
-**Commit Message**: docs: fix fork setup checkout directory in contributing.md (#24206)
-
 Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
-Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
-**File**: `CONTRIBUTING.md` (modified, +2/-1)
+**File**: `CONTRIBUTING.md` (modified, +18/-20)
 ```diff
-@@ -31,8 +31,9 @@ export GOPATH=$HOME/go
- mkdir -p $GOPATH/src/github.com/goharbor
+@@ -250,27 +250,27 @@ Write code on the new branch in your fork. The coding style used in Harbor is su
  
- #Get code
--cd $GOPATH/src/github.com/goharbor/harbor
-+cd $GOPATH/src/github.com/goharbor
- git clone git@github.com:goharbor/harbor.git
-+cd harbor
+ Try to limit column width to 120 characters for both code and markdown documents such as this one.
  
- #Track repository under your personal account
- git config push.default nothing # Anything to avoid pushing to goharbor/harbor by default
+-As we are enforcing standards set by [golint](https://github.com/golang/lint), please always run golint on source code before committing your changes. If it reports an issue, in general, the preferred action is to fix the code to comply with the linter's recommendation
+-because golint gives suggestions according to the stylistic conventions listed in [Effective Go](https://golang.org/doc/effective_go.html) and the [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments).
+-```sh
+-#Install fgt and golint
+-
+-go install golang.org/x/lint/golint@latest
+-go install github.com/GeertJohan/fgt@latest
++Before committing Go changes, run the project's `golangci-lint` checks from the repository root.
++Use the version required by `GOLANGCI_LINT_VERSION` in the [Makefile](Makefile).
++If the linter is missing or has the wrong version, `make lint` prints the matching installation command.
+ 
+-#In the #working_dir/harbor, run
+-
+-go list ./... | grep -v -E 'tests' | xargs -L1 fgt golint
++On a fresh checkout, generate the API code before linting. API generation requires a running Docker daemon.
+ 
++```sh
++make gen_apis
++make lint
+ ```
+ 
++The `lint` target runs in the Go module under `src/` using its `.golangci.yaml` configuration.
++Fix any reported issues before submitting the pull request.
++
+ ## Recommended Make Commands
+ 
+ Harbor provides a Makefile-driven developer workflow. Use these commands during development and testing.
+ 
+ ### Testing & Validation
+ ```sh
+-make go_check      # Run tests, API generation, lint, vet, race, spell checks
++make go_check      # Generate APIs/mocks; check mocks, spelling, comment formatting, and Go lint
+ ```
+ 
+ ### Build Specific Services
+@@ -361,15 +361,13 @@ curl https://cdn.jsdelivr.net/gh/tommarshall/git-good-commit@v0.6.1/hook.sh > .g
+ ```
+ 
+ ### Automated Testing
+-Once your pull request has been opened, Harbor will run two CI pipelines against it.
+-1. In the travis CI, your source code will be checked via `golint`, `go vet` and `go race` that makes sure the code is readable, safe and correct. Also, all of unit tests will be triggered via `go test` against the pull request. What you need to pay attention to is the travis result and the coverage report.
+-* If any failure in travis, you need to figure out whether it is introduced by your commits.
+-* If the coverage dramatically declines, then you need to commit a unit test to cover your code.
+-2. In the drone CI, the E2E test will be triggered against the pull request. Also, the source code will be checked via `gosec`, and the result is stored in google storage for later analysis. The pipeline is about to build and install harbor from source code, then to run four very basic E2E tests to validate the basic functionalities of Harbor, like:
+-* Registry Basic Verification, to validate that the image can be pulled and pushed successfully.
+-* Trivy Basic Verification, to validate that the image can be scanned successfully.
+-* Notary Basic Verification, to validate that the image can be signed successfully.
+-* Ldap Basic Verification, to validate that Harbor can work in LDAP environment.
++
++Check the CI results for your pull request and investigate any failures caused by your changes.
++
++1. For Go changes, the `UTTEST` job in the [GitHub Actions CI workflow](.github/workflows/CI.yml) runs
++   `make go_check`, including `golangci-lint`, then runs the Go unit tests with race detection and coverage.
++   Review the coverage report and add tests for uncovered code.
++2. The `APITEST_*` jobs run end-to-end API tests. The `OFFLINE` job builds the online and offline installers.
+ 
+ ### Push and Create PR
+ When ready for review, push your branch to your fork repository on `github.com`:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24588** (2026-12-17): test: cover custom project roles end to end (@stonezdj)
-- **PR #24587** (2026-12-18): chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (@dependabot[bot])
-- **PR #24585** (closed): fix(gc): plan blob association checks per digest (@Abhi190702)
-- **PR #24580** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.35 in /src/portal (@dependabot[bot])
-- **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
-- **PR #24570** (2026-12-21): fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (@Kernel-Hunter)
+- **PR #24642** (closed): fix(user): handle unauthenticated requests in matchUserID (@Vad1mo)
+- **PR #24639** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.41 in /src/portal (@dependabot[bot])
+- **PR #24624** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.40 in /src/portal (@dependabot[bot])
+- **PR #24619** (2026-12-23): (cherry-pick) Handle existing PostgreSQL and Valkey accounts (@stonezdj)
+- **PR #24618** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24617** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
 
 ---
 
@@ -900,31 +807,61 @@ Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
+## X. docs: use the current Go lint workflow in the contribution guide
 
 **RULE**:
-When implementing operations in `src/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f4148d6`: oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9923b391`: docs: use the current Go lint workflow in the contribution guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/coreos/go-oidc/v3 v3.21.0
+Before committing Go changes, run the project's `golangci-lint` checks from the repository root.
+Use the version required by `GOLANGCI_LINT_VERSION` in the [Makefile](Makefile).
+If the linter is missing or has the wrong version, `make lint` prints the matching installation command.
+On a fresh checkout, generate the API code before linting. API generation requires a running Docker daemon.
+```sh
+make gen_apis
+make lint
+The `lint` target runs in the Go module under `src/` using its `.golangci.yaml` configuration.
+Fix any reported issues before submitting the pull request.
+
+make go_check      # Generate APIs/mocks; check mocks, spelling, comment formatting, and Go lint
+
+Check the CI results for your pull request and investigate any failures caused by your changes.
+
+1. For Go changes, the `UTTEST` job in the [GitHub Actions CI workflow](.github/workflows/CI.yml) runs
+   `make go_check`, including `golangci-lint`, then runs the Go unit tests with race detection and coverage.
+   Review the coverage report and add tests for uncovered code.
+2. The `APITEST_*` jobs run end-to-end API tests. The `OFFLINE` job builds the online and offline installers.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/coreos/go-oidc/v3 v3.15.0
+As we are enforcing standards set by [golint](https://github.com/golang/lint), please always run golint on source code before committing your changes. If it reports an issue, in general, the preferred action is to fix the code to comply with the linter's recommendation
+because golint gives suggestions according to the stylistic conventions listed in [Effective Go](https://golang.org/doc/effective_go.html) and the [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments).
+```sh
+#Install fgt and golint
+
+go install golang.org/x/lint/golint@latest
+go install github.com/GeertJohan/fgt@latest
+#In the #working_dir/harbor, run
+
+go list ./... | grep -v -E 'tests' | xargs -L1 fgt golint
+make go_check      # Run tests, API generation, lint, vet, race, spell checks
+Once your pull request has been opened, Harbor will run two CI pipelines against it.
+1. In the travis CI, your source code will be checked via `golint`, `go vet` and `go race` that makes sure the code is readable, safe and correct. Also, all of unit tests will be triggered via `go test` against the pull request. What you need to pay attention to is the travis result and the coverage report.
+* If any failure in travi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f4148d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9923b391` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

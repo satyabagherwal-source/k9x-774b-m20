@@ -22940,3 +22940,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-30T18:48:18.854Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `c7ba2797` | Multi-dimensional audit evidence | 2026-12-30T18:49:05.424Z |
 | `learn-dom-k-510bd410` | `project://maotoumao-musicfree` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md` | 2026-12-30T18:49:48.702Z |
+| `learn-github-wiltodelta-remove-ai-watermarks` | `https://github.com/wiltodelta/remove-ai-watermarks` | `da53cab6` | Multi-dimensional audit evidence | 2026-12-30T19:05:03.583Z |
+| `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-30T19:05:06.510Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `1476eb0b` | Multi-dimensional audit evidence | 2026-12-30T19:05:14.599Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `9923b391` | Multi-dimensional audit evidence | 2026-12-30T19:05:15.949Z |

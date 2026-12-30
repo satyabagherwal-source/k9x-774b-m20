@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T18:49:56.441Z",
-  "total_records": 5058,
+  "last_updated": "2026-12-30T19:05:25.757Z",
+  "total_records": 5060,
   "domains": {
     "A": {
       "total": 64,
@@ -155,7 +155,7 @@
       ]
     },
     "D": {
-      "total": 1603,
+      "total": 1605,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1759,7 +1759,9 @@
         "DOM-D-93BA519E",
         "domain_intelligence-research-knowledge-intelligence-facebook-stem-fission-core-invariants",
         "DOM-D-E69EC980",
-        "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian"
+        "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian",
+        "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i"
       ]
     },
     "E": {
@@ -25857,8 +25859,8 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-research-knowledge-intelligence-liconstudio-minim.md",
       "repository": "LiconStudio/Minimax-H3-VBVR",
-      "content_hash": "39c6acdd6a7181ec5bbec5cb38ddecfd22b7806e2a96969c83560792c98ffb58",
-      "created_at": "2026-12-22T14:43:34.408Z"
+      "content_hash": "9a5186ab2947e1faa376f0557f2308af4bac78b6502b4c886e652d460f3f37ac",
+      "created_at": "2026-12-30T19:05:06.948Z"
     },
     "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants",
@@ -25926,8 +25928,8 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-learnings-research-knowledge-intelligence-hf-lico.md",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
-      "content_hash": "cc499ac5c4f7697311f4b3a5155a65fa6af2bf2945a1f7196f809de21691841e",
-      "created_at": "2026-12-22T14:43:57.165Z"
+      "content_hash": "461b474cf3528838d9810482286cdfe315cfb5957987fadc382b945e7a560d78",
+      "created_at": "2026-12-30T19:05:23.359Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -30036,8 +30038,8 @@
       "title": "Human & Need Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-human-need-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "1580c52970d1c0be0d544e2f4e64ec7a62fd44a88a754f8ed85d49cd3a7f87ad",
-      "created_at": "2026-12-23T14:58:12.498Z"
+      "content_hash": "74abd671c44ad95ce5e8621d65aec84ead19e730a48f36dffade4317d867f02f",
+      "created_at": "2026-12-30T19:05:15.455Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants",
@@ -30045,8 +30047,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d12083695f1398f6b60d26cc6c4f2e404b65bda07db1ab503aeeb89472604a0b",
-      "created_at": "2026-12-23T18:00:21.920Z"
+      "content_hash": "d65e6f81461a6453f73a465724a356a2264dd3fd9a8b793255c73ad09ac2c3d1",
+      "created_at": "2026-12-30T19:05:25.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -79641,8 +79643,8 @@
       "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
       "repository": "goharbor/harbor",
-      "content_hash": "c919f9173aea241d76193da299f6e46b286978fc91a26e907ecd6837f8dd1e39",
-      "created_at": "2026-12-22T13:26:01.770Z"
+      "content_hash": "15f8022233ccd1085ebc49163923866471cc30d9b15a6d256b670eeef1922728",
+      "created_at": "2026-12-30T19:05:16.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -92392,6 +92394,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T18:49:48.548Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: wiltodelta/remove-ai-watermarks Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-wiltodelta-remove-ai-watermarks-research-knowledge-intelligence-wiltodelta-remov.md",
+      "repository": "wiltodelta/remove-ai-watermarks",
+      "content_hash": "65f88608283149417240e200ba1f363ba1fe9c8f6dcf83b142b6162ad4bc8948",
+      "created_at": "2026-12-30T19:05:04.373Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: wiltodelta-remove-ai-watermarks-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-wiltodelta-remove-ai-watermarks-learnings-research-knowledge-intelligence-wiltod.md",
+      "repository": "wiltodelta-remove-ai-watermarks-learnings",
+      "content_hash": "3acbb43e8c270d5bc7e3bf247291ec54d970347ea7d73fc426e723587afd08fe",
+      "created_at": "2026-12-30T19:05:22.194Z"
     }
   }
 }

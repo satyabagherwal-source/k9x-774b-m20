@@ -6330,3 +6330,7 @@ https://github.com/WuKongIM/WuKongIM
 # --- Automatically Discovered by AI Scout Engine [2026-12-30T13:55:59.079Z] ---
 # [HUGGINGFACE-AI-MODELS] facebook/stem-fission (2180 score) - Verified Hugging Face Model: facebook/stem-fission (218 likes, 0 downloads)
 https://huggingface.co/facebook/stem-fission
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-30T19:04:57.116Z] ---
+# [AI-AGENTS] wiltodelta/remove-ai-watermarks (3923 score) - Remove visible and invisible AI watermarks from images, video, audio, text, and 
+https://github.com/wiltodelta/remove-ai-watermarks

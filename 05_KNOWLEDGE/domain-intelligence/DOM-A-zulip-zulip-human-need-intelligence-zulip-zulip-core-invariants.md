@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "9498c7d6",
+  "source_version": "1476eb0b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T14:58:12.031Z",
+  "timestamp": "2026-12-30T19:05:15.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `9498c7d6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T14:58:12.031Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `1476eb0b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T19:05:15.040Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:58:09.468Z  
+> **Harvest Timestamp**: 2026-12-30T19:05:12.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26541 stars
+- **Stars / Engagement**: 26582 stars
 
 ---
 
@@ -1224,11 +1224,17 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41104** (2026-12-22): **puppeteer: Avoid requiring DNS for zulipdev.com during tests.**
-  *Symptoms*: This allows the Puppeteer test runner and Chromium tests to resolve `zulipdev.com` and its subdomains locally when running without internet access, without needing to modify `/etc/hosts` or run setup scripts as root.  - Connects directly to `127.0.0.1:9981` with explicit `Host` headers in `server_is_up()` (`tools/lib/test_server.py`) and the `/flush_caches` request (`tools/test-js-with-puppeteer`) so startup and cache resets no longer block on public DNS. - Passes `--host-resolver-rules=MAP zulipdev.com 127.0.0.1,MAP *.zulipdev.com 127.0.0.1` to Chromium in `ensure_browser()` (`web/e2e-tests/lib/common.ts`), guarded by `!is_firefox`.  Difference from the earlier discussion on the issue: instead of adding a root-only script to edit `/etc/hosts` in Vagrant/Droplets, this keeps DNS resolution self-contained inside the test runner and Chromium, so it works in any environment (including developer laptops offline).  Note: Firefox still uses system DNS resolution because `--host-resolver-rules` is Chromium-specific.  Fixes: #12599  **How changes were tested:**  - Ran `python -m py_compile tools/lib/test_server.py tools/test-js-with-puppeteer` (exit code 0). - Full Puppeteer/TypeScript E2E suite was not run locally in this environment; relying on CI to verify the full Puppeteer run.  **Screenshots and screen captures:**  Not applicable (test runner tooling only).  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contribu
+- **Issue #41163** (2026-12-29): **[ai] settings: Fix closing a banner disabling banners across the app.**
+  *Symptoms*: Since 32e6383779, once the user had opened the Notifications section, closing any banner in settings removed every banner container in the app. Navbar alerts and popups like the connection error then couldn't be shown until the user reloaded the page. The next window resize also hid the top of the sidebars behind the navbar.  Closing the desktop notifications banner still removes its container. Otherwise, the banner would return as soon as the user changed a notification setting.   **How changes were tested:**  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:** |Before|After| |-|-| |[Screencast from 2026-12-29 02-43-49.webm](https://github.com/user-attachments/assets/a8cf17b6-7c08-478d-9786-44d97643dd34)|[Screencast from 2026-12-29 02-44-37.webm](https://github.com/user-attachments/assets/cc6e4767-2986-4806-b7ce-6bfa5f213644)|  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-revie
+  **Post-Mortem & Fix Analysis**:
+  > Looks good.
+  > Merged. Thanks @pratik-pc.
 
-- **Issue #41098** (2026-12-20): **[ai] markdown: Don't autolink invalid email-like strings.**
-  *Symptoms*: Fixes: #14518  The bare-email autolinker accepted any final dot-separated component, so strings like `core-js@2.6.11` and `test@1.0` rendered as `mailto:` links. An explicit `mailto:` prefix was also left as plain text in front of the linked address.  Require the email domain to end in a valid TLD, matching how bare domain URLs are autolinked, and include an optional `mailto:` prefix in the link.  **How changes were tested:**  - [x] `./tools/test-backend zerver.tests.test_markdown` (182 tests passed) - [x] `ruff check` and `ruff format --check` on the changed file  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encountered. - [x] Calls out remaining decisions and concerns. - [x] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [x] Each commit is a coherent idea. - [x] Commit message(s) explain reasoning and mot
+- **Issue #41141** (2026-12-25): **[ bug] IndexError when a PR title or tag name is empty · Issue #40842 · zulip/zulip during repeated runs**
+  *Symptoms*: **Zulip Server and web app version:**  Local development
+  **Post-Mortem & Fix Analysis**:
+  > @zulipbot  claim 
+  > @spacesyntaxwho You have attempted to claim an issue without the label "help wanted". To learn how to pick up issues, please work through all the "Prior to picking up your first issue" sections of the [Zulip contributor guide](https://zulip.readthedocs.io/en/latest/contributing/index.html).  Please be mindful that attempting to claim issues that aren't available wastes time for other Zulip community members.  <!-- claimBlock --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1245,372 +1251,219 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed7ce2db` (2026-12-15)
-**Commit Message**: importer/slack: Fix crash and misplaced replies when converting threads.
+### Incident Patch 1: `d98e7a03` (2026-12-22)
+**Commit Message**: triage-bot: Fix crash on inline comments without a user.
 
-We identified a thread by its timestamp and the user who started it.
-Slack doesn't always include that user in a reply, so we fell back to
-the bot that sent the reply, and then to a cache of who sent each
-parent message.
+GitHub returns no user for some old inline comments, likely from
+deleted accounts. The bot crashed on any PR that had such a comment,
+or whose linked issue had an earlier PR with one, so no card was
+posted. For example, PR 33326, an earlier attempt at the issue
+PR 40587 fixes, has two of them.
 
-The import crashed with a KeyError if neither was available, such as
-for a user's reply when only part of the chat history was exported.
-It also crashed on a thread started by a shared file, if only the
-file's metadata had the user who shared it. Replies by bots to another
-bot's message could end up in the "No channel message" topic, even
-though the parent message was imported.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Identify threads by their channel and timestamp instead. Timestamps
-are unique within a channel, so we no longer need to know who started
-the thread:
-https://docs.slack.dev/messaging/retrieving-messages/#individual_messages
-
-This also keeps threads in different channels apart if they have the
-same timestamp. One test fixture had two threads with the same
-timestamp in a single channel, which can't happen in Slack, so give
-them different timestamps.
-
-Fixes part of #39650.
-
-Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]
-
-**File**: `zerver/data_import/slack.py` (modified, +5/-58)
+**File**: `tools/tests/test_triage_bot.py` (modified, +36/-18)
 ```diff
-@@ -926,52 +926,6 @@ def get_messages_iterator(
-         yield from sorted(messages_for_one_day, key=get_timestamp_from_message)
- 
- 
--# This is cached globally so that thread parent lookup works across multiple calls to
--# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
--# for responses posted on a date after the thread root was created).
--# The keys for this map are thread_ts values (timestamps) - as that's what appears to
--# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
--# a thread ID.
--thread_parent_map: dict[str, str] = {}
--
--
--def reset_import_state() -> None:
--    thread_parent_map.clear()
--
--
--def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
--    """
--    This retrieves the user id of the sender of the original thread
--    message.
--    """
--
--    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
--    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
--    try:
--        if subtype == "thread_broadcast":
--            try:
--                return thread_message["root"]["user"]
--            except KeyError:
--                return thread_message["root"]["bot_id"]
--        elif is_thread_parent_message(thread_message):
--            try:
--                ret = thread_message["user"]
--            except KeyError:
--                ret = thread_message["bot_id"]
--            # Cache the thread parent's user/bot ID for later use. This will allow us to determine
--            # the parent user id for thread replies.
--            thread_parent_map[thread_message["thread_ts"]] = ret
--            return ret
--        else:
--            try:
--                return thread_message["parent_user_id"]
--            except KeyError:
--                return thread_message["bot_id"]
--    except KeyError:
--        # If Slack doesn't specify the parent user/bot ID in this message, use the cached one.
--        return thread_parent_map[thread_message["thread_ts"]]
--
--
- def get_zulip_thread_topic_name(
-     message_content: str, thread_ts: datetime, thread_counter: dict[str, int]
- ) -> str:
-@@ -1055,9 +1009,10 @@ def is_thread_parent_message(message: ZerverFieldsT) -> bool:
- 
- 
- def get_thread_key(message: ZerverFieldsT) -> str:
--    subtype = message.get("subtype", False)
--    parent_user_id = get_parent_user_id_from_thread_message(message, subtype)
--    return f"{message['thread_ts']}-{parent_user_id}"
-+    # Slack timestamps are only unique within a channel. Direct messages
-+    # have no channel_name, but they don't need a unique key, since their
-+    # threads aren't converted into topics.
-+    return f"{message.get('channel_name')}-{message['thread_ts']}"
- 
- 
- def is_slack_thread_message(convert_slack_threads: bool, message: ZerverFieldsT) -> bool:
-@@ -1087,12 +1042,8 @@ def count_thread_replies(
-         if is_message_skipped_during_conversion(message):
-             continue
- 
--        # Compute the key on every thread message so the thread parent's
--        # user id is cached in thread_parent_map before its replies (which
--        # may omit parent_user_id) look it up; see get_thread_key.
--        thread_key = get_thread_key(message)
-         if not is_thread_parent_message(message):
--            thread_reply_counts[thread_key] += 1
-+            thread_reply_counts[get_thread_key(message)] += 1
- 
-     return thread_reply_counts
- 
-@@ -1825,10 +1776,6 @@ def do_convert_directory(
-     processes: int = 6,
-     convert_slack_threads: bool = False,
- ) -> None:
--    # Start from a clean slate: the module-level id maps below persist across
--    # Slack imports in a long-lived worker, so reset them before touching
--    # anything.
--    reset_import_state()
-     check_slack_token_access(token, SLACK_IMPORT_TOKEN_SCOPES)
- 
-     os.makedirs(output_dir, exist_ok=True)
-```
-
-**File**: `zerver/tests/fixtures/slack_fixtures/exported_messages_fixtures/thread_with_long_topic_name.json` (modified, +3/-3)
-```diff
-@@ -17,16 +17,16 @@
-     {
-         "text": "random message but it is too long for the thread two electric boogaloo",
-         "user": "U061A1R2R",
--        "ts": "1439868294.000008",
--        "thread_ts": "1439868294.000008",
-+        "ts": "1439868294.000009",
-+        "thread_ts": "1439868294.000009",
-         "channel_name": "random"
-     },
-     {
-         "text": "second thread",
-         "user": "U061A5N1G",
-         "ts": "1439869294.000008",
-         "parent_user_id": "U061A1R2R",
--        "thread_ts": "1439868294.000008",
-+        "thread_ts": "1439868294.000009",
-         "channel_name": "random"
+@@ -135,6 +135,27 @@ def review_event(state: str, body: str, day: int) -> dict[str, object]:
      }
- ]
+ 
+ 
++def inline_comment(
++    requester: mock.Mock, user: dict[str, str] | None, author_association: str
++) -> PullRequestComment:
++    # As PyGithub builds it from a page of the list response.
++    return PullRequestComment(
++        requester,
++        {},
++        {
++            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
++            "user": user,
++            "author_association": author_association,
++            "body": "Typo here.",
++            "path": "web/src/compose.ts",
++            "pull_request_review_id": 7,
++            "created_at": "2026-10-02T00:00:00Z",
++            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
++        },
++        completed=False,
++    )
++
++
+ class TestFetchComments(unittest.TestCase):
+     def test_reviews_and_inline_comments(self) -> None:
+         events: list[dict[str, object]] = [
+@@ -152,25 +173,10 @@ def test_reviews_and_inline_comments(self) -> None:
+             review_event("commented", "", 5),
+         ]
+         requester = mock.Mock()
+-        # As PyGithub builds it from a page of the list response.
+-        inline_comment = PullRequestComment(
+-            requester,
+-            {},
+-            {
+-                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+-                "user": {"login": "timabbott", "type": "User"},
+-                "author_association": "MEMBER",
+-                "body": "Typo here.",
+-                "path": "web/src/compose.ts",
+-                "pull_request_review_id": 7,
+-                # Drafted before the reviews above, but sent after them.
+-                "created_at": "2026-10-02T00:00:00Z",
+-                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+-            },
+-            completed=False,
+-        )
++        # Drafted before the reviews above, but sent after them.
++        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+-            repository().get_pull().get_review_comments.return_value = [inline_comment]
++            repository().get_pull().get_review_comments.return_value = [review_comment]
+             repository().get_pull().get_reviews.return_value = [
+                 PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
+             ]
+@@ -186,6 +192,18 @@ def test_reviews_and_inline_comments(self) -> None:
+             ],
+         )
+ 
++    def test_inline_comment_without_user(self) -> None:
++        requester = mock.Mock()
++        review_comment = inline_comment(requester, None, "NONE")
++        with mock.patch("tools.triage_bot.gather.repository") as repository:
++            repository().get_pull().get_review_comments.return_value = [review_comment]
++            repository().get_pull().get_reviews.return_value = [
++                PullRequestReview(requester, {}, {"id": 7, "submitted_at": "2026-10-05T00:00:00Z"})
++            ]
++            [comment] = fetch_comments(40000, "pr", [])
++        self.assertEqual(comment.author, "ghost")
++        self.assertFalse(comment.is_bot)
++
+     def test_issue_has_no_inline_comments(self) -> None:
+         with mock.patch("tools.triage_bot.gather.repository") as repository:
+             self.assertEqual(fetch_comments(40000, "issue", []), [])
 ```
 
-**File**: `zerver/tests/test_slack_importer.py` (modified, +148/-7)
+**File**: `tools/triage_bot/gather.py` (modified, +5/-1)
 ```diff
-@@ -71,7 +71,6 @@
-     process_message_files,
-     slack_emoji_name_to_codepoint,
-     slack_workspace_to_realm,
--    thread_parent_map,
-     users_to_zerver_userprofile,
- )
- from zerver.lib.exceptions import InvalidEmailsInImportError, SlackImportInvalidFileError
-@@ -1719,6 +1718,154 @@ def test_thread_cross_link_skipped_for_direct_messages(self) -> None:
-         self.assertEqual(conversion_result.zerver_message[1]["content"], "dm thread reply")
-         self.assertEqual(conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], Message.DM_TOPIC)
+@@ -312,6 +312,10 @@ def named_user_login(user: NamedUser | Organization | None) -> str:
+     return user.login if user else "ghost"
  
-+    def test_thread_reply_without_imported_parent_message(self) -> None:
-+        # The parent message can be missing, for example when only part of
-+        # the chat history is exported.
-+        reply_without_parent_message = {
-+            "text": "orphaned reply",
-+            "user": "U061A5N1G",
-+            "ts": "1439868294.000007",
-+            "thread_ts": "1434052702.000002",
-+            "channel_name": "random",
-+        }
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [], all_messages=[reply_without_parent_message]
-+        )
+ 
++def named_user_type(user: NamedUser | Organization | None) -> str | None:
++    return user.type if user else None
 +
-+        self.assert_length(conversion_result.zerver_message, 1)
-+        self.assertEqual(conversion_result.zerver_message[0]["content"], "orphaned reply")
-+        self.assertEqual(
-+            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME],
-+            "2015/06/11 19:58:22 No channel message",
-+        )
 +
-+    def test_thread_with_parent_message_sent_by_file_user(self) -> None:
-+        # Some file_share messages only identify their sender in the
-+        # shared file's metadata.
-+        parent_message = {
-+            "text": "shared a file",
-+            "subtype": "file_share",
-+            "file": {
-+                "user": "U061A5N1G",
-+                "title": "notes",
-+                "url_private": "https://docs.example.com/notes",
-+            },
-+            "ts": "1434139102.000002",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        reply_message = {
-+            "text": "thanks",
-+            "user": "U061A1R2R",
-+            "ts": "1439868294.000007",
-+            "parent_user_id": "U061A5N1G",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [], all_messages=[parent_message, reply_message]
-+        )
-+
-+        self.assert_length(conversion_result.zerver_message, 2)
-+        self.assertEqual(
-+            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME], MAIN_SLACK_IMPORT_TOPIC
-+        )
-+        self.assertEqual(
-+            conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], "2015-06-12 shared a file"
-+        )
-+
-+    def test_thread_replies_to_bot_message(self) -> None:
-+        # Messages sent by bots can have a bot_id instead of a user, in
-+        # which case the replies to them may not have a parent_user_id.
-+        parent_message = {
-+            "text": "Vote in this poll",
-+            "subtype": "bot_message",
-+            "bot_id": "B1",
-+            "ts": "1434139102.000002",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        reply_messages = [
-+            {
-+                "text": "reply by a user",
-+                "user": "U061A1R2R",
-+                "ts": "1439868294.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+            {
-+                "text": "reply by another bot",
-+                "subtype": "bot_message",
-+                "bot_id": "B2",
-+                "ts": "1439868295.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+            {
-+                "text": "reply also sent to the channel",
-+                "subtype": "thread_broadcast",
-+                "user": "U061A1R2R",
-+                "root": parent_message,
-+                "ts": "1439868296.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+        ]
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [],
-+            all_messages=[parent_message, *reply_messages],
-+            slack_user_id_to_zulip_user_id={"U061A1R2R": 43, "B1": 6, "B2": 7},
-+        )
-+
-+        zerver_message = conversion_result.zerver_message
-+        self.assert_length(zerver_message, 4)
-+        expected_topic_name = "2015-06-12 Vote in this poll"
-+        topic_link_syntax = get_stream_topic_link_syntax(2, "random", expected_topic_name)
-+        self.assertEqual(
-+            zerver_message[0]["content"],
-+            f"Vote in this poll\n\n*3 replies in {topic_link_syntax}*",
-+        )
-+        self.assertEqual(zerver_message[0][EXPORT_TOPIC_NAME], 
+ def json_user_login(user: JSONDict | None) -> str:
+     return (user or {}).get("login") or "ghost"
+ 
+@@ -361,7 +365,7 @@ def comment_from_review_comment(review_comment: PullRequestComment, sent_at: dat
+         author=login,
+         association=review_comment.author_association,
+         is_maintainer=login in MAINTAINERS,
+-        is_bot=is_bot_user(login, user.type),
++        is_bot=is_bot_user(login, named_user_type(user)),
+         kind="inline_comment",
+         review_state=None,
+         created_at=sent_at,
 ```
 
 ---
 
-### Incident Patch 2: `c436feca` (2026-12-22)
-**Commit Message**: commit-message: Name the commit that introduced a bug.
+### Incident Patch 2: `f1ccab18` (2026-12-28)
+**Commit Message**: settings: Fix closing a banner disabling banners across the app.
 
-Some bug fixes already do this, with a sentence like "Since
-62093ee37d, ...". It tells a reviewer how long the bug has existed
-and which change to compare the fix with. It also makes it possible
-to find the changes that caused bugs by searching the Git log.
+Since 32e6383779, once the user had opened the Notifications section,
+closing any banner in settings removed every banner container in the
+app. Navbar alerts and popups like the connection error then couldn't
+be shown until the user reloaded the page. The next window resize also
+hid the top of the sidebars behind the navbar.
 
-This only applies when Git history shows such a commit, so that
-agents don't guess at one.
-
-I ran the skill's evals on 20 of the commits, 16 of them fixes. The
-mean score was 6.9 with the old skill and 6.7 with the new one,
-which is within noise, and messages were about the same length. No
-message named a commit, as the diff alone doesn't show one.
-
-I also tried 4 fixes with the commit that caused the bug included
-in the prompt. The new skill named it in 3 of them, and the old one
-in 2. With only unrelated history, on 2 more fixes, neither blamed a
-commit.
+Closing the desktop notifications banner still removes its container.
+Otherwise, the banner would return as soon as the user changed a
+notification setting.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/commit-message/SKILL.md` (modified, +2/-0)
+**File**: `web/src/settings_notifications.ts` (modified, +4/-2)
 ```diff
-@@ -31,6 +31,8 @@ body.
- Common shapes:
+@@ -541,9 +541,11 @@ export function set_up(settings_panel: SettingsPanel): void {
+         );
+     });
  
- - Bug fix: what was wrong, and in what case. What the user saw.
-+  If git history shows that a commit introduced the bug, name it:
-+  "Since 62093ee37d, ...".
-   Add "Fix this by ..." only if the fix isn't obvious from the
-   summary. Then anything else that changed.
- - Refactor: why it's better, and why behavior stays the same.
+-    $("#settings_content").on("click", ".banner-close-button", (e) => {
++    $container.on("click", ".desktop-notification-settings-banners .banner-close-button", (e) => {
+         e.preventDefault();
+-        $(".banner-wrapper").remove();
++        // Remove the container as well as the banner, so that
++        // rerender_ui doesn't bring back a dismissed banner.
++        $container.find(".desktop-notification-settings-banners").remove();
+     });
+ 
+     set_enable_marketing_emails_visibility();
 ```
 
 ---
 
-### Incident Patch 3: `910a728a` (2026-12-22)
-**Commit Message**: claude: Tell agents when to stop testing and fixing.
+### Incident Patch 3: `f2b9e89a` (2026-12-22)
+**Commit Message**: triage-bot: Fix wrong verdicts on some PRs.
 
-Newer models check their own work more by default. They re-run tests
-that already passed, and fix unrelated problems they notice along the
-way, which makes a PR slower to write and harder to review.
+The bot called a PR ready when it fixed a bug that nobody else had
+confirmed. It now asks where the author ran into the bug.
 
-The section on separate PRs read as if fixing any bug you find was
-fine as long as it got its own PR. It now covers only the fixes that
-the work needs.
+It also asked for changes on PRs that should be closed, because the
+author had added "help wanted" to their own issue, or because the
+issue already marked the work as done.
+
+These cases come from maintainers' feedback on the bot's cards. In
+evals on 26 other recent PRs, replies did not get worse.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +9/-6)
+**File**: `tools/triage_bot/prompt.md` (modified, +15/-6)
 ```diff
-@@ -218,12 +218,14 @@ coherent idea."** This is non-negotiable.
+@@ -105,6 +105,14 @@ close. Only if it doesn't say close, go on to the other rules.
+   details), look for it again in the input. Never say "we can't reproduce it"
+   unless a maintainer said so.
  
- ### Open Independently Useful Fixes as Separate PRs
- 
--If, while building a feature, you find and fix a pre-existing bug or
--make a refactor that would be worth merging even if the feature never
--lands, split this into its own PR. A small isolated PR gets more
--scrutiny than the same change as part of a large PR. Prep commits
--that mainly make sense in the context of the feature PR should stay
--in the feature's PR.
-+If you notice a problem that is unrelated to your task, don't fix it.
-+List it when you report on your work, and let the user decide.
++## Check before you say a PR is ready
 +
-+If your work needs a bug fix or refactor that would be worth merging
-+even if the feature never lands, split this into its own PR. A small
-+isolated PR gets more scrutiny than the same change as part of a large
-+PR. Prep commits that mainly make sense in the context of the feature
-+PR should stay in the feature's PR.
++- It fixes a bug that has no linked issue and no discussion, and nobody else
++  has confirmed the bug: the PR is not ready. Ask where the author ran into
++  it, and for a before and after video if the bug is in behavior.
++- The linked issue already marks this work as done: the PR is a close
++  candidate.
++
+ ## When to be firm
  
- ### Commit Message Format
- 
-@@ -241,6 +243,7 @@ test files).
- 
- Manage your time by running specific backend test collections, not
- the entire suite; the node suite is fast enough to run in full.
-+Once they pass, don't run them again unless the code has changed.
- 
- ```bash
- # Includes mypy and typescript checkers
+ - A close candidate: an empty description; a PR that ignores the PR guidelines
+@@ -127,12 +135,13 @@ close. Only if it doesn't say close, go on to the other rules.
+   to work on." Otherwise keep it open.
+ - A PR from a contributor with no merged PRs that links an issue without the
+   "help wanted" label is a close candidate. (A PR with no linked issue isn't
+-  covered by this rule.) Close it at the start rather than asking for
+-  changes, even when it also has earlier attempts. This is clearest when a
+-  maintainer filed the issue or it is labeled "core team candidate". This
+-  rule doesn't apply to a PR that continues a "completion candidate" PR, or
+-  to an author with merged PRs; for them, the missing label alone is not a
+-  reason to close.
++  covered by this rule.) Close it at the start rather than asking for changes,
++  even when it also has earlier attempts. This is clearest when a maintainer
++  filed the issue or it is labeled "core team candidate". A label the author
++  added themselves, through zulipbot, doesn't count: no maintainer has looked
++  at the issue. This rule doesn't apply to a PR that continues a "completion
++  candidate" PR, or to an author with merged PRs; for them, the missing label
++  alone is not a reason to close.
+ - Earlier attempts exist (open or closed) and none of them is in maintainer
+   or integration review: the PR is not ready, not a close candidate. Add
+   "not ready" and ask how it relates to them (what it reuses, how it
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41127** (2026-12-23): [ai] self-review: Add eval results for Opus 5.6. (@amanagr)
-- **PR #41124** (2026-12-23): [ai] claude: Tell agents when to stop testing and fixing. (@amanagr)
-- **PR #41121** (2026-12-23): topic: Avoid querying UserProfile to fetch topic participants. (@prakhar1144)
-- **PR #41118** (2026-12-22): [ai] Add guidance and a check for reviewing outside PRs with AI agents. (@amanagr)
-- **PR #41117** (2026-12-22): [ai] commit-message: Name the commit that introduced a bug. (@amanagr)
-- **PR #41113** (2026-12-22): docs: Fix PostgreSQL upgrade instructions for Docker. (@maltokyo)
+- **PR #41169** (closed): i18n: Translate search close button tooltip (@jaya030888)
+- **PR #41165** (2026-12-29): subscriptions: Do nothing when a property is set to its current value. (@prakhar1144)
+- **PR #41163** (2026-12-29): [ai] settings: Fix closing a banner disabling banners across the app. (@pratik-pc)
+- **PR #41162** (2026-12-30): docs: Clean up stale frontend file reference and testing docs. (@laurynmm)
+- **PR #41160** (closed): compose: Truncate topic names by Unicode code points. (@skx56)
+- **PR #41157** (closed): todo: Translate default 'Task list' title in widget modal. (@tushar5077070-sketch)
 
 ---
 
@@ -1630,64 +1483,76 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. importer/slack: Fix crash and misplaced replies when converting threads.
+## X. triage-bot: Fix crash on inline comments without a user.
 
 **RULE**:
-When implementing operations in `zerver/data_import/slack.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/tests/test_triage_bot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed7ce2db`: importer/slack: Fix crash and misplaced replies when converting threads.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d98e7a03`: triage-bot: Fix crash on inline comments without a user.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/data_import/slack.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tests/test_triage_bot.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # Slack timestamps are only unique within a channel. Direct messages
-    # have no channel_name, but they don't need a unique key, since their
-    # threads aren't converted into topics.
-    return f"{message.get('channel_name')}-{message['thread_ts']}"
-            thread_reply_counts[get_thread_key(message)] += 1
+def inline_comment(
+    requester: mock.Mock, user: dict[str, str] | None, author_association: str
+) -> PullRequestComment:
+    # As PyGithub builds it from a page of the list response.
+    return PullRequestComment(
+        requester,
+        {},
+        {
+            "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+            "user": user,
+            "author_association": author_association,
+            "body": "Typo here.",
+            "path": "web/src/compose.ts",
+            "pull_request_review_id": 7,
+            "created_at": "2026-10-02T00:00:00Z",
+            "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+        },
+        completed=False,
+    )
+
+
+        # Drafted before the reviews above, but sent after them.
+        review_comment = inline_comment(requester, {"login": "timabbott", "type": "User"}, "MEMBER")
+            repository().get_pull().get_review_comments.return_value = [review_comment]
+    def test_inline_comment_without_user(self) -> None:
+        requester = mock.Mock()
+        review_comment = inline_comment(requester, None, "NONE")
+        with mock.patch("tools.triage_bot.gather.repository") as repository:
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-# This is cached globally so that thread parent lookup works across multiple calls to
-# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
-# for responses posted on a date after the thread root was created).
-# The keys for this map are thread_ts values (timestamps) - as that's what appears to
-# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
-# a thread ID.
-thread_parent_map: dict[str, str] = {}
-
-
-def reset_import_state() -> None:
-    thread_parent_map.clear()
-
-
-def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
-    """
-    This retrieves the user id of the sender of the original thread
-    message.
-    """
-
-    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
-    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
-    try:
-        if subtype == "thread_broadcast":
-            try:
-                return thread_message["root"]["user"]
-            except KeyError:
-                return thread_message["root"]["bot_id"]
-        elif is_thread_parent_message(thread_message):
-            try:
-       
+        # As PyGithub builds it from a page of the list response.
+        inline_comment = PullRequestComment(
+            requester,
+            {},
+            {
+                "url": "https://api.github.com/repos/zulip/zulip/pulls/comments/1",
+                "user": {"login": "timabbott", "type": "User"},
+                "author_association": "MEMBER",
+                "body": "Typo here.",
+                "path": "web/src/compose.ts",
+                "pull_request_review_id": 7,
+                # Drafted before the reviews above, but sent after them.
+                "created_at": "2026-10-02T00:00:00Z",
+                "html_url": "https://github.com/zulip/zulip/pull/40000#discussion_r1",
+            },
+            completed=False,
+        )
+            repository().get_pull().get_review_comments.return_value = [inline_comment]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed7ce2db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d98e7a03` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

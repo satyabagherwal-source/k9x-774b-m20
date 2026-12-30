@@ -22907,3 +22907,7 @@
 | `CYCLE-20261230-N0RK` | `2026-12-30T18:48:18.848Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`de8823bc...`) |
 | `CYCLE-20261230-O0P6` | `2026-12-30T18:49:05.418Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16663, Rule 16664, Rule 16665` | Yes (`cab3848b...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T18:49:48.702Z` | `maotoumao-musicfree` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-510BD410` [Domain K] | Yes (`7e86e273...`) |
+| `CYCLE-20261230-8K0O` | `2026-12-30T19:05:03.576Z` | `wiltodelta/remove-ai-watermarks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16666` | Yes (`e6509b97...`) |
+| `CYCLE-20261230-8M9Z` | `2026-12-30T19:05:06.503Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`402b57da...`) |
+| `CYCLE-20261230-8SIO` | `2026-12-30T19:05:14.592Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16667` | Yes (`0ea69bc1...`) |
+| `CYCLE-20261230-8TK6` | `2026-12-30T19:05:15.942Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16668` | Yes (`8180b2c4...`) |

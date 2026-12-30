@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T18:49:56.897Z",
-  "total_verified_learnings": 9453,
+  "last_updated": "2026-12-30T19:05:26.386Z",
+  "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42999,
+  "total_items": 43009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "128180e0e197cb46a8b8e0f2c0da853ddbfa4cd2a9933041eafe90a06d256799",
+      "content_hash": "d645fb701cdcafb98521fbea8fab194e554a9a3c125f7b8ff84decd663f52acb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:05:34.703Z"
+      "persisted_at": "2026-12-30T19:05:26.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -217225,8 +217225,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "c34b9078",
-      "content_hash": "1da921573fcc5a891f63fc89bfbeb0b8d75270918cb38f6d3bc4011f2901d02f",
+      "source_version": "1476eb0b",
+      "content_hash": "0ea69bc1c5bca592e5c28c11b8cd6539bc6b299c74508129b0ad6c73b3432b34",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -217309,6 +217309,11 @@
           "number": 16059,
           "title": "message_edit, message_delete: Fix time limits under client clock skew.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16667,
+          "title": "Fix crash on inline comments without a user.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217316,7 +217321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T13:40:35.664Z",
+      "verified_at": "2026-12-30T19:05:14.079Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228331,8 +228336,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "d6fb13fa",
-      "content_hash": "1660e936b004f19fd4d784a9c1cf188be4b0c95cc2ffa1f4d40de0efce257e0d",
+      "source_version": "9923b391",
+      "content_hash": "8180b2c449952ac6276e9dd2e4ce7d7e5b4cc9e877aecc71eb4771a1cb72bcea",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -228440,6 +228445,11 @@
           "number": 15838,
           "title": "refresh user state for active sessions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16668,
+          "title": "use the current Go lint workflow in the contribution guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228447,7 +228457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T01:20:33.575Z",
+      "verified_at": "2026-12-30T19:05:15.507Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228501,10 +228511,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "d6fb13fa",
-      "content_hash": "fbec16803e1da143172b6332015b68dd5236b6fabc5cc2c4692ce1e983b8568c",
+      "source_version": "9923b391",
+      "content_hash": "9cdcf9963a19c8a1960973c1b719333fa34a79cec66c14d4a50a581fcd32d4b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:20:35.238Z"
+      "persisted_at": "2026-12-30T19:05:17.161Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -275304,7 +275314,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "c5406b3a688c1e37a8aea5e625771587f6e7cef90d533c7beecf1fb26695ce07",
+      "content_hash": "402b57da33f083200b5d05c2516f88c10e8ad96b4f3c0659ab218b4f3f3110ad",
       "dossier_path": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "promoted_rules": [],
@@ -275313,7 +275323,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:43:33.364Z",
+      "verified_at": "2026-12-30T19:05:06.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275330,9 +275340,9 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "repository": "LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "39c6acdd6a7181ec5bbec5cb38ddecfd22b7806e2a96969c83560792c98ffb58",
+      "content_hash": "9a5186ab2947e1faa376f0557f2308af4bac78b6502b4c886e652d460f3f37ac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T14:43:34.408Z"
+      "persisted_at": "2026-12-30T19:05:06.948Z"
     },
     "learn-github-alexpasmantier-television": {
       "learning_id": "learn-github-alexpasmantier-television",
@@ -275487,9 +275497,9 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc499ac5c4f7697311f4b3a5155a65fa6af2bf2945a1f7196f809de21691841e",
+      "content_hash": "461b474cf3528838d9810482286cdfe315cfb5957987fadc382b945e7a560d78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T14:43:57.165Z"
+      "persisted_at": "2026-12-30T19:05:23.359Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -300168,9 +300178,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d12083695f1398f6b60d26cc6c4f2e404b65bda07db1ab503aeeb89472604a0b",
+      "content_hash": "d65e6f81461a6453f73a465724a356a2264dd3fd9a8b793255c73ad09ac2c3d1",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T18:00:21.920Z"
+      "persisted_at": "2026-12-30T19:05:25.757Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -476238,10 +476248,10 @@
       "relative_path": "03_SKILLS/zulip-zulip-skill-operational-integration-playbook-for-zulip-zulip.md",
       "title": "Skill: Operational & Integration Playbook for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "15c6f9ae",
-      "content_hash": "25ccdbea90461e50f5700126cf082c75a034b1b167b0271ffd7b506ef33f27e1",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:22:11.331Z"
+      "source_version": "1476eb0b",
+      "content_hash": "3f8fd98ea919602e20c9c4828e644ce407eefa97dc5eaa67c66026c604d8c8e6",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T19:05:15.799Z"
     },
     "rule-13156": {
       "learning_id": "rule-13156",
@@ -476301,9 +476311,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae3de0a221041acb723acc191c84d2342704bd5559d0e33d2cb2543420169631",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-16T06:38:02.819Z"
+      "content_hash": "7cd76b45584a6c114d6e4f3ddff2e25f5674a972f7194a923084308047432729",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T19:05:26.099Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -541434,10 +541444,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goharbor-harbor-technical-construction-intelligence-goharbor-harbor-core-invaria.md",
       "title": "Technical Construction Intelligence: goharbor/harbor Core Invariants",
       "repository": "goharbor/harbor",
-      "source_version": "3a25ef68",
-      "content_hash": "c919f9173aea241d76193da299f6e46b286978fc91a26e907ecd6837f8dd1e39",
+      "source_version": "9923b391",
+      "content_hash": "15f8022233ccd1085ebc49163923866471cc30d9b15a6d256b670eeef1922728",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T13:26:01.770Z"
+      "persisted_at": "2026-12-30T19:05:16.765Z"
     },
     "rule-14863": {
       "learning_id": "rule-14863",
@@ -606831,6 +606841,153 @@
       "content_hash": "f060c053c7d895bdaffdf4810c7ebe012dcdf8b4fbe484e8c223d65dbc390830",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T18:49:55.864Z"
+    },
+    "learn-github-wiltodelta-remove-ai-watermarks": {
+      "learning_id": "learn-github-wiltodelta-remove-ai-watermarks",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "wiltodelta/remove-ai-watermarks",
+      "repository": "wiltodelta/remove-ai-watermarks",
+      "slug": "wiltodelta-remove-ai-watermarks",
+      "platform": "github",
+      "source_url": "https://github.com/wiltodelta/remove-ai-watermarks",
+      "source_version": "da53cab6",
+      "content_hash": "e6509b97cbb8c1e619fec7868a30f2c5d7aa6ff463e1b21ff52bc86f327fee93",
+      "dossier_path": "07_PROJECT_LEARNING/wiltodelta-remove-ai-watermarks-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/wiltodelta-remove-ai-watermarks-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16666,
+          "title": "Windows CRLF newline in native RAIW CLI API test",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-30T19:05:03.150Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16666": {
+      "learning_id": "rule-16666",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16666,
+      "title": "Windows CRLF newline in native RAIW CLI API test",
+      "source_url": "https://github.com/wiltodelta/remove-ai-watermarks",
+      "source_version": "da53cab6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:05:03.150Z"
+    },
+    "candidate_directive-windows-crlf-newline-in-native-raiw-cli-api-test": {
+      "item_id": "candidate_directive-windows-crlf-newline-in-native-raiw-cli-api-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Y2Z-windows-crlf-newline-in-native-raiw-cli-api-test.md",
+      "title": "Windows CRLF newline in native RAIW CLI API test",
+      "repository": "wiltodelta-remove-ai-watermarks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5bd95dcd190564a4950c6c6674c6469dcc1c62a03c260a7ca72c4b1c8dd8916e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T19:05:21.804Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-wiltodelta-remove-ai-watermarks-research-knowledge-intelligence-wiltodelta-remov.md",
+      "title": "Research & Knowledge Intelligence: wiltodelta/remove-ai-watermarks Core Invariants",
+      "repository": "wiltodelta/remove-ai-watermarks",
+      "source_version": "da53cab6",
+      "content_hash": "65f88608283149417240e200ba1f363ba1fe9c8f6dcf83b142b6162ad4bc8948",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T19:05:04.373Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-wiltodelta-remove-ai-watermark": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wiltodelta-remove-ai-watermark",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/wiltodelta-remove-ai-watermarks-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for wiltodelta-remove-ai-watermarks-learnings",
+      "repository": "wiltodelta-remove-ai-watermarks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2efb3db781b0d2f33c9258e04c564608e462351bee6eba55663f1d6931083ef8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T19:05:22.530Z"
+    },
+    "rule-16667": {
+      "learning_id": "rule-16667",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16667,
+      "title": "Fix crash on inline comments without a user.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "1476eb0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:05:14.079Z"
+    },
+    "rule-16668": {
+      "learning_id": "rule-16668",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16668,
+      "title": "use the current Go lint workflow in the contribution guide",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "9923b391",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T19:05:15.507Z"
+    },
+    "candidate_directive-use-the-current-go-lint-workflow-in-the-contribution-guide": {
+      "item_id": "candidate_directive-use-the-current-go-lint-workflow-in-the-contribution-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8TWF-use-the-current-go-lint-workflow-in-the-contribution-guide.md",
+      "title": "use the current Go lint workflow in the contribution guide",
+      "repository": "goharbor/harbor",
+      "source_version": "9923b391",
+      "content_hash": "0eebaea777bf1eb2ed804499da53ecf592bbfed2acbd14c42db402c8f782ecd6",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T19:05:16.384Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-wiltodelta-remove-ai-watermarks-learnings-research-knowledge-intelligence-wiltod.md",
+      "title": "Research & Knowledge Intelligence: wiltodelta-remove-ai-watermarks-learnings Core Invariants",
+      "repository": "wiltodelta-remove-ai-watermarks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3acbb43e8c270d5bc7e3bf247291ec54d970347ea7d73fc426e723587afd08fe",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T19:05:22.194Z"
+    },
+    "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user": {
+      "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-90UQ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "title": "triage-bot: Fix crash on inline comments without a user.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c520e8aa21b1268f6f7542e58f934e23fc81c345de2e542cf8d3bf620c58f845",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T19:05:25.394Z"
     }
   },
   "ai-builder-brain": {

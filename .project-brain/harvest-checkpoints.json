@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T18:49:05.436Z",
+  "last_updated": "2026-12-30T19:05:15.960Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "1da921573fcc5a891f63fc89bfbeb0b8d75270918cb38f6d3bc4011f2901d02f",
-      "verified_at": "2026-12-26T13:40:36.162Z",
+      "content_hash": "0ea69bc1c5bca592e5c28c11b8cd6539bc6b299c74508129b0ad6c73b3432b34",
+      "verified_at": "2026-12-30T19:05:14.609Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T13:40:36.162Z"
+      "last_updated": "2026-12-30T19:05:14.609Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "1660e936b004f19fd4d784a9c1cf188be4b0c95cc2ffa1f4d40de0efce257e0d",
-      "verified_at": "2026-12-25T01:20:33.992Z",
+      "content_hash": "8180b2c449952ac6276e9dd2e4ce7d7e5b4cc9e877aecc71eb4771a1cb72bcea",
+      "verified_at": "2026-12-30T19:05:15.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:20:33.992Z"
+      "last_updated": "2026-12-30T19:05:15.959Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -17331,14 +17331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "content_hash": "c5406b3a688c1e37a8aea5e625771587f6e7cef90d533c7beecf1fb26695ce07",
-      "verified_at": "2026-12-22T14:43:33.873Z",
+      "content_hash": "402b57da33f083200b5d05c2516f88c10e8ad96b4f3c0659ab218b4f3f3110ad",
+      "verified_at": "2026-12-30T19:05:06.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T14:43:33.873Z"
+      "last_updated": "2026-12-30T19:05:06.521Z"
     },
     "yuezhiai/jonex": {
       "repository": "yuezhiai/jonex",
@@ -23909,6 +23909,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-30T13:56:06.485Z"
+    },
+    "wiltodelta/remove-ai-watermarks": {
+      "repository": "wiltodelta/remove-ai-watermarks",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-wiltodelta-remove-ai-watermarks",
+      "content_hash": "e6509b97cbb8c1e619fec7868a30f2c5d7aa6ff463e1b21ff52bc86f327fee93",
+      "verified_at": "2026-12-30T19:05:03.594Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-30T19:05:03.594Z"
     }
   },
   "repos": {

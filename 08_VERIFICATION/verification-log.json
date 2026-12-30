@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-8Z0M",
-    "timestamp": "2026-12-28T08:18:11.398Z",
-    "repository": "mesamirh/MovieBox-Tui",
-    "learningId": "learn-github-mesamirh-moviebox-tui",
-    "contentHash": "d383436c99b31cb26badaaf71598b76c9ca6bc840cf9ba1ae1b303a6ab7cd83b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-9CXC",
-    "timestamp": "2026-12-28T08:18:29.424Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-9SZU",
-    "timestamp": "2026-12-28T08:18:50.250Z",
-    "repository": "jacklandrin/OnlySwitch",
-    "learningId": "learn-github-jacklandrin-onlyswitch",
-    "contentHash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-0BCX",
-    "timestamp": "2026-12-28T08:39:27.105Z",
-    "repository": "Albert-Weasker/niubigeo",
-    "learningId": "learn-github-albert-weasker-niubigeo",
-    "contentHash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-7KSJ",
     "timestamp": "2026-12-28T08:45:05.923Z",
     "repository": "Ontos-AI/knowhere",
@@ -7492,6 +7432,66 @@
     "contentHash": "cab3848b053391fa44a35bcfcfce48ef5c8f21d063891dc3afc93013a810c95c",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-8K0O",
+    "timestamp": "2026-12-30T19:05:03.576Z",
+    "repository": "wiltodelta/remove-ai-watermarks",
+    "learningId": "learn-github-wiltodelta-remove-ai-watermarks",
+    "contentHash": "e6509b97cbb8c1e619fec7868a30f2c5d7aa6ff463e1b21ff52bc86f327fee93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-8M9Z",
+    "timestamp": "2026-12-30T19:05:06.503Z",
+    "repository": "LiconStudio/Minimax-H3-VBVR",
+    "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
+    "contentHash": "402b57da33f083200b5d05c2516f88c10e8ad96b4f3c0659ab218b4f3f3110ad",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-8SIO",
+    "timestamp": "2026-12-30T19:05:14.592Z",
+    "repository": "zulip/zulip",
+    "learningId": "learn-github-zulip-zulip",
+    "contentHash": "0ea69bc1c5bca592e5c28c11b8cd6539bc6b299c74508129b0ad6c73b3432b34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-8TK6",
+    "timestamp": "2026-12-30T19:05:15.942Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "8180b2c449952ac6276e9dd2e4ce7d7e5b4cc9e877aecc71eb4771a1cb72bcea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

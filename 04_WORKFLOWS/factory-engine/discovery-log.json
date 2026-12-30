@@ -25411,5 +25411,20 @@
     "downloads": 0,
     "qualityScore": 2180,
     "discoveredAt": "2026-12-30T13:53:50.831Z"
+  },
+  {
+    "name": "remove-ai-watermarks",
+    "fullName": "wiltodelta/remove-ai-watermarks",
+    "url": "https://github.com/wiltodelta/remove-ai-watermarks",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Remove visible and invisible AI watermarks from images, video, audio, text, and SVG, and strip AI provenance metadata. CLI, Python library, MCP server, and agent skill for SynthID, C2PA, and more. By Victor Kuznetsov.",
+    "stars": 6937,
+    "forks": 655,
+    "openIssues": 4,
+    "language": "Python",
+    "qualityScore": 3923,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-30T19:01:10.745Z"
   }
 ]

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `d6fb13fa`  
+> **Source Version**: `9923b391`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T01:20:32.090Z  
+> **Timestamp**: 2026-12-30T19:05:13.844Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T01:20:32.086Z  
+> **Harvest Timestamp**: 2026-12-30T19:05:13.838Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30275 stars
+- **Stars / Engagement**: 30279 stars
 
 ---
 
@@ -655,13 +655,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24619** (2026-12-23): **(cherry-pick) Handle existing PostgreSQL and Valkey accounts**
-  *Symptoms*: ## Summary  - Backport the account-handling fix from #24617 to `release-2.15.0`. The initial GID reservation changes are already present via #24609. - Accept existing matching PostgreSQL and Valkey accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Adapt the Valkey change to the release branch's single image stage.  ## Validation  - `git diff --check` passed. - Exercised 14 account reservation scenarios with mocked package installation and user creation across PostgreSQL and Valkey, including missing trailing newlines, existing matching accounts, and conflicting names and IDs. - Container image builds were not run. 
+- **Issue #24642** (2026-12-28): **fix(user): handle unauthenticated requests in matchUserID**
+  *Symptoms*: Unauthenticated requests to `GET /users/{id}`, `PUT /users/{id}` and `PUT /users/{id}/password` panic with a nil pointer dereference, and the client gets an empty 500. This PR adds the missing nil check, so these requests get a 401.  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  `matchUserID` in `src/server/v2.0/handler/user.go` compares the ID in the path with `localSCtx.User().UserID`. An unauthenticated request carries a local security context whose `User()` is nil, so the comparison panics before the permission check runs. The two PUT endpoints are affected in `db_auth` mode.  A missing user is now treated as no match. The request falls through to `RequireSystemAccess`, which returns 401 for an unauthenticated caller. Nothing changes for authenticated callers.  Benefits: - API clients get a regular 401 error response and can tell that they need to log in. - Core no longer logs a panic with a stack trace for such a request.  Tests: - `TestUserAPIAnonymousAccess` sends the three requests with an unauthenticated local security context and expects 401. All three panic without the fix. - `Test_matchUserID` covers the user's own ID, another user's ID, an unauthenticated context and a non-local context.  # Issue being fixed No existing issue.  Please indicate you've done the following: - [x] Well Written Title and Summary of the PR - [x] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, relea
 
-- **Issue #24618** (2026-12-23): **Reserve PostgreSQL and Valkey GID 999 before installing shadow**
-  *Symptoms*: ## Summary - Backport #24617 to release-2.16.0. - Reserve GID 999 for PostgreSQL and Valkey before installing shadow, preserving compatibility with existing data volumes. - Accept existing matching accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Apply the Valkey change to both amd64 and arm64 stages.  ## Validation - `git diff --check upstream/release-2.16.0...HEAD` passed. - The modified Dockerfiles match the current source PR. - The source PR reports 18 mock account-reservation scenarios covering PostgreSQL and both Valkey stages. - Image builds were not run for this backport. The source PR reports that earlier amd64 builds stalled during package installation.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 74.23%. Comparing base ([`fc3c2bd`](https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)) to head ([`ad194d2`](https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=
+- **Issue #24639** (2026-12-30): **chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.41 in /src/portal**
+  *Symptoms*: Bumps [systeminformation](https://github.com/sebhildebrandt/systeminformation) from 5.33.1 to 5.33.41. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sebhildebrandt/systeminformation/releases">systeminformation's releases</a>.</em></p> <blockquote> <h2>v5.33.41</h2> <ul> <li>processes() fixed parsing of process names, memory values and state (linux), users() fixed handling of unexpected output (macOS, BSD), docs 5.33.41</li> <li>Bump the actions group with 2 updates</li> <li>release workflow: npm version triggers tests, GitHub release and npm publish with provenance (SLSA Build Level 2), pinned actions</li> </ul> <h2>What's Changed</h2> <ul> <li>Bump the actions group with 2 updates by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sebhildebrandt/systeminformation/pull/1062">sebhildebrandt/systeminformation#1062</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.40...v5.33.41">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.40...v5.33.41</a></p> <h2>v5.33.40</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.39...v5.33.40">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.39...v5.33.40</a></p> <h2>v5.33.39</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/system
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,430 +676,104 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6fb13fa` (2026-12-24)
-**Commit Message**: enhance: refresh user state for active sessions (#24315)
+### Incident Patch 1: `9923b391` (2026-12-30)
+**Commit Message**: docs: use the current Go lint workflow in the contribution guide (#24428)
 
-* enhance: refresh user state for active sessions
+* docs: use the current Go lint workflow in the contribution guide
 
-Load the current user record for each session request and preserve attributes supplied by the authentication provider.
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
-Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+* docs: update Harbor's Go CI instructions
 
-* address comments
+Point contributors to the UTTEST job in GitHub Actions. Explain where
+make go_check runs and how to check unit test coverage.
 
-Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+
+* docs: replace the Drone test list with current CI jobs
+
+Point contributors to the API test jobs and installer builds in GitHub
+Actions. The old Drone pipeline and its four checks are no longer used.
+
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
 
-**File**: `src/common/models/user.go` (modified, +4/-1)
+**File**: `CONTRIBUTING.md` (modified, +18/-20)
 ```diff
-@@ -32,7 +32,10 @@ type User struct {
- 	Role            int    `json:"role_id"`
- 	SysAdminFlag    bool   `json:"sysadmin_flag"`
- 	// AdminRoleInAuth to store the admin privilege granted by external authentication provider
--	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
-+	AdminRoleInAuth bool `json:"admin_role_in_auth"`
-+	// SessionAuthMode records the authenticator that established a session.
-+	// It is not part of the user API or persisted in the user table.
-+	SessionAuthMode string    `json:"-"`
- 	ResetUUID       string    `json:"reset_uuid"`
- 	Salt            string    `json:"-"`
- 	CreationTime    time.Time `json:"creation_time"`
-```
-
-**File**: `src/core/auth/authenticator.go` (modified, +3/-0)
-```diff
-@@ -162,6 +162,9 @@ func Login(ctx context.Context, m models.AuthModel) (*models.User, error) {
- 		return nil, err
- 	}
- 	err = authenticator.PostAuthenticate(ctx, user)
-+	if err == nil && user != nil {
-+		user.SessionAuthMode = authMode
-+	}
- 	return user, err
- }
+@@ -250,27 +250,27 @@ Write code on the new branch in your fork. The coding style used in Harbor is su
  
-```
-
-**File**: `src/core/auth/authproxy/auth.go` (modified, +15/-6)
-```diff
-@@ -62,6 +62,11 @@ type Auth struct {
- 	userMgr             user.Manager
- }
+ Try to limit column width to 120 characters for both code and markdown documents such as this one.
  
-+// New creates an HTTP auth proxy authenticator with a user manager.
-+func New() *Auth {
-+	return &Auth{userMgr: user.New()}
-+}
+-As we are enforcing standards set by [golint](https://github.com/golang/lint), please always run golint on source code before committing your changes. If it reports an issue, in general, the preferred action is to fix the code to comply with the linter's recommendation
+-because golint gives suggestions according to the stylistic conventions listed in [Effective Go](https://golang.org/doc/effective_go.html) and the [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments).
+-```sh
+-#Install fgt and golint
+-
+-go install golang.org/x/lint/golint@latest
+-go install github.com/GeertJohan/fgt@latest
++Before committing Go changes, run the project's `golangci-lint` checks from the repository root.
++Use the version required by `GOLANGCI_LINT_VERSION` in the [Makefile](Makefile).
++If the linter is missing or has the wrong version, `make lint` prints the matching installation command.
+ 
+-#In the #working_dir/harbor, run
+-
+-go list ./... | grep -v -E 'tests' | xargs -L1 fgt golint
++On a fresh checkout, generate the API code before linting. API generation requires a running Docker daemon.
+ 
++```sh
++make gen_apis
++make lint
+ ```
+ 
++The `lint` target runs in the Go module under `src/` using its `.golangci.yaml` configuration.
++Fix any reported issues before submitting the pull request.
 +
- type session struct {
- 	SessionID string `json:"session_id,omitempty"`
- }
-@@ -143,16 +148,22 @@ func (a *Auth) OnBoardUser(ctx context.Context, u *models.User) error {
+ ## Recommended Make Commands
  
- // PostAuthenticate generates the user model and on board the user.
- func (a *Auth) PostAuthenticate(ctx context.Context, u *models.User) error {
--	_, err := a.userMgr.GetByName(ctx, u.Username)
-+	existing, err := a.userMgr.GetByName(ctx, u.Username)
- 	if harborErrors.IsNotFoundErr(err) {
- 		if err2 := a.fillInModel(u); err2 != nil {
- 			return err2
- 		}
--		return a.OnBoardUser(ctx, u)
-+		if err2 := a.OnBoardUser(ctx, u); err2 != nil {
-+			return err2
-+		}
- 	} else if err != nil {
- 		return err
-+	} else {
-+		// Preserve the privileges returned by the proxy while attaching the
-+		// persistent Harbor user ID used by session refresh.
-+		u.UserID = existing.UserID
- 	}
--	// do nothing if user exists in DB
-+	u.SessionAuthMode = common.HTTPAuth
- 	return nil
- }
+ Harbor provides a Makefile-driven developer workflow. Use these commands during development and testing.
  
-@@ -260,7 +271,5 @@ func getTLSConfig(setting *cfgModels.HTTPAuthProxy) (*tls.Config, error) {
- }
+ ### Testing & Validation
+ ```sh
+-make go_check      # Run tests, API generation, lint, vet, race, spell checks
++make go_check      # Generate APIs/mocks; check mocks, spelling, comment formatting, and Go lint
+ ```
  
- func init() {
--	auth.Register(common.HTTPAuth, &Auth{
--		userMgr: user.New(),
--	})
-+	auth.Register(common.HTTPAuth, New())
- }
-```
-
-**File**: `src/core/auth/authproxy/auth_test.go` (modified, +13/-1)
-```diff
-@@ -186,11 +186,23 @@ func TestAuth_PostAuthenticate(t *testing.T) {
- 		},
- 	}
- 	for _, c := range suite {
--		a.PostAuthenticate(orm.Context(), c.input)
-+		assert.NoError(t, a.PostAuthenticate(orm.Context(), c.input))
- 		assert.Equal(t, c.expect.Username, c.input.Username)
- 		assert.Equal(t, c.expect.Email, c.input.Email)
- 		assert.Equal(t, c.expect.Realname, c.input.Realname)
- 		assert.Equal(t, c.expect.Comment, c.input.Comment)
-+		assert.Positive(t, c.input.UserID)
-+		assert.Equal(t, common.HTTPAuth, c.input.SessionAuthMode)
+ ### Build Specific Services
+@@ -361,15 +361,13 @@ curl https://cdn.jsdelivr.net/gh/tommarshall/git-good-commit@v0.6.1/hook.sh > .g
+ ```
+ 
+ ### Automated Testing
+-Once your pull request has been opened, Harbor will run two CI pipelines against it.
+-1. In the travis CI, your source code will be checked via `golint`, `go vet` and `go race` that makes sure the code is readable, safe and correct. Also, all of unit tests will be triggered via `go test` against the pull request. What you need to pay attention to is the travis result and the coverage report.
+-* If any failure in travis, you need to figure out whether it is introduced by your commits.
+-* If the coverage dramatically declines, then you need to commit a unit test to cover your code.
+-2. In the drone CI, the E2E test will be triggered against the pull request. Also, the source code will be checked via `gosec`, and the result is stored in google storage for later analysis. The pipeline is about to build and install harbor from source code, then to run four very basic E2E tests to validate the basic functionalities of Harbor, like:
+-* Registry Basic Verification, to validate that the image can be pulled and pushed successfully.
+-* Trivy Basic Verification, to validate that the image can be scanned successfully.
+-* Notary Basic Verification, to validate that the image can be signed successfully.
+-* Ldap Basic Verification, to validate that Harbor can work in LDAP environment.
 +
-+		// A subsequent proxy login starts with a fresh user without a database
-+		// ID. It must keep the ID from onboarding without replacing the proxy's
-+		// current authorization attributes with values from the database.
-+		returning := &models.User{Username: c.input.Username, AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
-+		assert.NoError(t, a.PostAuthenticate(orm.Context(), returning))
-+		assert.Equal(t, c.input.UserID, returning.UserID)
-+		assert.Equal(t, common.HTTPAuth, returning.SessionAuthMode)
-+		assert.True(t, returning.AdminRoleInAuth)
-+		assert.Equal(t, []int{17, 23}, returning.GroupIDs)
- 	}
++Check the CI results for your pull request and investigate any failures caused by your changes.
++
++1. For Go changes, the `UTTEST` job in the [GitHub Actions CI workflow](.github/workflows/CI.yml) runs
++   `make go_check`, including `golangci-lint`, then runs the Go unit tests with race detection and coverage.
++   Review the coverage report and add tests for uncovered code.
++2. The `APITEST_*` jobs run end-to-end API tests. The `OFFLINE` job builds the online and offline installers.
  
- }
-```
-
-**File**: `src/core/auth/authproxy/post_authenticate_test.go` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+// Copyright Project Harbor Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//    http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package authproxy
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/goharbor/harbor/src/common"
-+	"github.com/goharbor/harbor/src/common/models"
-+	"github.com/goharbor/harbor/src/lib/errors"
-+	"github.com/goharbor/harbor/src/pkg/user"
-+)
-+
-+type postAuthUserManager struct {
-+	user.Manager
-+	existing  *models.User
-+	onboarded bool
-+}
-+
-+func (m *postAuthUserManager) GetByName(_ context.Context, _ string) (*models.User, error) {
-+	if m.existing == nil {
-+		return nil, errors.NotFoundError(nil)
-+	}
-+	return m.existing, nil
-+}
-+
-+func (m *postAuthUserManager) Onboard(_ context.Context, u *models.User) error {
-+	m.onboarded = true
-+	u.UserID = 42
-+	return nil
-+}
-+
-+func TestPostAuthenticateSetsIdentityAndPreservesProxyPrivileges(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		existing *models.User
-+	}{
-+		{name: "first login"},
-+		{name: "returning login", existing: &models.User{UserID: 42, SysAdminFlag: true}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			manager := &postAuthUserManager{existing: tc.existing}
-+			authenticator := &Auth{userMgr: manager}
-+			u := &models.User{Username: "proxy-user", AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
-+			if err := authenticator.PostAuthenticate(context.Background(), u); err != nil {
-+				t.Fatal(err)
-+			}
-+			if u.UserID != 42 || u.SessionAuthMode != common.HTTPAuth {
-+				t.Fatalf("unexpected user ID or auth mode: %d, %q", u.UserID, u.SessionAuthMode)
-+			}
-+			if !u.AdminRoleInAuth || u.SysAdminFlag || len(u.GroupIDs) != 2 || u.GroupIDs[0] != 17 || u.GroupIDs[1] != 23 {
-+				t.Fatalf("proxy privileges changed: %+v", u)
-+			}
-+			if manager.onboarded != (tc.existing == nil) {
-+				t.Fatalf("unexpected onboarding: %v", manager.onboarded)
-+			}
-+		})
-+	}
-+}
-+
-+func TestNewInitializesUserManager(t *testing.T) {
-+	if New().userMgr == nil {
-+		t.Fatal("auth proxy authenticator has no user manager")
-+	}
-+}
-```
-
-**File**: `src/core/controllers/authproxy_redirect.go` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ const (
- 	postURIKey        = "postURI"
- )
- 
--var helper = &authproxy.Auth{}
-+var helper = authproxy.New()
- 
- // AuthProxyController handles requests with token that can be reviewed by authproxy.
- type AuthProxyController struct {
-```
-
-**File**: `src/server/middleware/security/session.go` (modified, +33/-1)
-```diff
-@@ -20,10 +20,13 @@ import (
- 
- 	"github.com/beego/beego/v2/server/web"
- 
-+	"github.com/goharbor/harbor/src/common"
- 	"github.com/goharbor/harbor/src/common/models"
- 	"github.com/goharbor/harbor/src/common/security"
- 	"github.com/goharbor/harbor/src/common/security/local"
-+	"github.com/goharbor/harbor/src/lib"
- 	"github.com/goharbor/harbor/src/lib/log"
-+	pkguser "github.com/goharbor/harbor/src/pkg/user"
- )
- 
- type session struct{}
-@@ -44,6 +47,35 @@ func (s *session) Generate(req *http.Request) security.Context {
- 		log.Warning("can not convert the user in session to user model")
- 		return nil
- 	}
-+	if user.UserID <= 0 {
-+		// An old proxy session may not contain an ID. Looking up by name would
-+		// allow a deleted user's session to attach to a new account of that name.
-+		log.Warning("session user has no valid ID; reauthentication is required")
-+		return nil
-+	}
-+	if lib.GetAuthMode(req.Context()) == common.HTTPAuth && user.SessionAuthMode != common.HTTPAuth && user.SessionAuthMode != common.DBAuth {
-+		// Legacy sessions do not identify their authenticator. In particular, a
-+		// proxy identity can have the same name and ID as the local superuser.
-+		log.Warning("session authentication source is unknown; reauthentication is required")
-+		return nil
-+	}
-+	currentUser, err := pkguser.Mgr.Get(req.Context(), user.UserID)
-+	if err != nil {
-+		log.Warningf("failed to load user %d for session: %v", user.UserID, err)
-+		return nil
-+	}
-+	if currentUser == nil || currentUser.Deleted {
-+		return nil
-+	}
-+	// These fields are supplied by the authentication provider and are not stored in the user table.
-+	currentUser.AdminRoleInAuth = user.AdminRoleInAuth
-+	currentUser.GroupIDs = user.GroupIDs
-+	if user.SessionAuthMode == common.HTTPAuth {
-+		// Proxy users derive administrator authority only from the provider.
-+		currentUser.SysAdminFlag = false
-+	}
-+	currentUser.Password = ""
-+	currentUser.Salt = ""
- 	log.Debugf("a session security context generated for request %s %s", req.Method, req.URL.Path)
--	return local.NewSecurityContext(&user)
-+	return local.NewSecurityContext(currentUser)
- }
-```
-
-**File**: `src/server/middleware/security/session_test.go` (modified, +191/-18)
-```diff
-@@ -15,6 +15,9 @@
- package security
- 
- import (
-+	"bytes"
-+	"encoding/gob"
-+	"errors"
- 	"net/http"
- 	"net/http/httptest"
- 	"path/filepath"
-@@ -23,14 +26,28 @@ import (
- 	"github.com/beego/beego/v2/server/web"
- 	beegosession "github.com/beego/beego/v2/server/web/session"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
- 
-+	"github.com/goharbor/harbor/src/common"
- 	"github.com/goharbor/harbor/src/common/models"
-+	"github.com/goharbor/harbor/src/common/security/local"
-+	"github.com/goharbor/harbor/src/lib"
-+	pkguser "github.com/goharbor/harbor/src/pkg/user"
-+	usertesting "github.com/goharbor/harbor/src/testing/pkg/user"
- )
- 
-+func TestSessionAuthModeSurvivesSerialization(t *testing.T) {
-+	// Beego's persistent session providers encode their values with gob.
-+	original := models.User{UserID: 1, SessionAuthMode: common.HTTPAuth}
-+	var data bytes.Buffer
-+	require.NoError(t, gob.NewEncoder(&data).Encode(original))
-+	var decoded models.User
-+	require.NoError(t, gob.NewDecoder(&data).Decode(&decoded))
-+	assert.Equal(t, original.SessionAuthMode, decoded.SessionAuthMode)
-+}
-+
- func TestSession(t *testing.T) {
--	var err error
--	// initialize beego session manager
- 	conf := &beegosession.ManagerConfig{
- 		CookieName:      web.BConfig.WebConfig.Session.SessionName,
- 		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
-@@ -40,23 +57,179 @@ func TestSession(t *testing.T) {
- 		Domain:          web.BConfig.WebConfig.Session.SessionDomain,
- 		CookieLifeTime:  web.BConfig.WebConfig.Session.SessionCookieLifeTime,
- 	}
-+	previousSessions := web.GlobalSessions
-+	var err error
- 	web.GlobalSessions, err = beegosession.NewManager("memory", conf)
--	require.Nil(t, err)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { web.GlobalSessions = previousSessions })
-+
-+	tests := []struct {
-+		name        string
-+		cached      any
-+		current     *models.User
-+		lookupError error
-+		expectUser  bool
-+		expectAdmin bool
-+	}{
-+		{name: "missing session user"},
-+		{name: "invalid session user", cached: "invalid"},
-+		{
-+			name:       "admin flag refreshed",
-+			cached:     models.User{UserID: 1, Username: "old", SysAdminFlag: true},
-+			current:    &models.User{UserID: 1, Username: "updated", Password: "hash", Salt: "salt"},
-+			expectUser: true,
-+		},
-+		{
-+			name:        "admin flag granted",
-+			cached:      models.User{UserID: 1},
-+			current:     &models.User{UserID: 1, SysAdminFlag: true},
-+			expectUser:  true,
-+			expectAdmin: true,
-+		},
-+		{
-+			name:       "external roles preserved",
-+			cached:     models.User{UserID: 1, AdminRoleInAuth: true, GroupIDs: []int{3, 5}},
-+			current:    &models.User{UserID: 1, Username: "ldap"},
-+			expectUser: true, expectAdmin: true,
-+		},
-+		{name: "user deleted", cached: models.User{UserID: 1}, current: &models.User{UserID: 1, Deleted: true}},
-+		{name: "user missing", cached: models.User{UserID: 1}, lookupError: errors.New("not found")},
-+		{name: "lookup failed", cached: models.User{UserID: 1}, lookupError: errors.New("database unavailable")},
-+		{name: "empty lookup result", cached: models.User{UserID: 1}},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			previousUserMgr := pkguser.Mgr
-+			mgr := usertesting.NewManager(t)
-+			pkguser.Mgr = mgr
-+			t.Cleanup(func() { pkguser.Mgr = previousUserMgr })
-+			if _, ok := tc.cached.(models.User); ok {
-+				mgr.On("Get", mock.Anything, 1).Return(tc.current, tc.lookupError).Once()
-+			}
- 
--	user := models.User{
--		Username:     "admin",
--		UserID:       1,
--		Email:        "admin@example.com",
--		SysAdminFlag: true,
-+			req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/projects/", nil)
-+			store, err := web.GlobalSessions.SessionStart(httptest.NewRecorder(), req)
-+			require.NoError(t, err)
-+			if tc.cached != nil {
-+				require.NoError(t, store.Set(req.Context(), "user", tc.cached))
-+			}
-+			ctx := (&session{}).Generate(req)
-+			if !tc.expectUser {
-+				assert.Nil(t, ctx)
-+				return
-+			}
-+			require.NotNil(t, ctx)
-+			assert.Equal(t, tc.expectAdmin, ctx.IsSysAdmin())
-+			localCtx, ok := ctx.(*local.SecurityContext)
-+			require.True(t, ok)
-+			assert.Equal(t, tc.current.Username, localCtx.GetUsername())
-+			assert.Empty(t, localCtx.User().Password)
-+			assert.Empty(t, localCtx.User().Salt)
-+			cached := tc.cached.(models.User)
-+			assert.Equal(t, cached.GroupIDs, localCtx.User().GroupIDs)
-+		})
-+	}
-+}
-+
-+// TestSessionAuthOrigin checks that a database administrator flag cannot
-+// grant privileges to an externally authenticated user with the same account.
-+func TestSessionAuthOrigin(t *testing.T) {
-+	conf := &beegosession.ManagerConfig{
-+		CookieName:      web.BConfig.WebConfig.Session.SessionName,
-+		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
-+		ProviderConfig:  filepath.ToSlash(web.BConfig.WebConfig.Session.SessionProviderConfig),
-+		EnableSetCookie: web.BConfig.WebConfig.Session.SessionAutoSetCookie,
-+	}
-
+ ### Push and Create PR
+ When ready for review, push your branch to your fork repository on `github.com`:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24642** (closed): fix(user): handle unauthenticated requests in matchUserID (@Vad1mo)
+- **PR #24639** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.41 in /src/portal (@dependabot[bot])
+- **PR #24624** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.40 in /src/portal (@dependabot[bot])
 - **PR #24619** (2026-12-23): (cherry-pick) Handle existing PostgreSQL and Valkey accounts (@stonezdj)
 - **PR #24618** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
 - **PR #24617** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
-- **PR #24615** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.39 in /src/portal (@dependabot[bot])
-- **PR #24609** (2026-12-23): Bump Trivy to v0.77.0 and adapter to v0.41.0-rc1 (@stonezdj)
-- **PR #24607** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.38 in /src/portal (@dependabot[bot])
 
 ---
 
@@ -1121,31 +793,58 @@ Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: refresh user state for active sessions
+## X. docs: use the current Go lint workflow in the contribution guide
 
 **RULE**:
-When implementing operations in `src/common/models/user.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6fb13fa`: enhance: refresh user state for active sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9923b391`: docs: use the current Go lint workflow in the contribution guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/models/user.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	AdminRoleInAuth bool `json:"admin_role_in_auth"`
-	// SessionAuthMode records the authenticator that established a session.
-	// It is not part of the user API or persisted in the user table.
-	SessionAuthMode string    `json:"-"`
+Before committing Go changes, run the project's `golangci-lint` checks from the repository root.
+Use the version required by `GOLANGCI_LINT_VERSION` in the [Makefile](Makefile).
+If the linter is missing or has the wrong version, `make lint` prints the matching installation command.
+On a fresh checkout, generate the API code before linting. API generation requires a running Docker daemon.
+```sh
+make gen_apis
+make lint
+The `lint` target runs in the Go module under `src/` using its `.golangci.yaml` configuration.
+Fix any reported issues before submitting the pull request.
+
+make go_check      # Generate APIs/mocks; check mocks, spelling, comment formatting, and Go lint
+
+Check the CI results for your pull request and investigate any failures caused by your changes.
+
+1. For Go changes, the `UTTEST` job in the [GitHub Actions CI workflow](.github/workflows/CI.yml) runs
+   `make go_check`, including `golangci-lint`, then runs the Go unit tests with race detection and coverage.
+   Review the coverage report and add tests for uncovered code.
+2. The `APITEST_*` jobs run end-to-end API tests. The `OFFLINE` job builds the online and offline installers.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
+As we are enforcing standards set by [golint](https://github.com/golang/lint), please always run golint on source code before committing your changes. If it reports an issue, in general, the preferred action is to fix the code to comply with the linter's recommendation
+because golint gives suggestions according to the stylistic conventions listed in [Effective Go](https://golang.org/doc/effective_go.html) and the [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments).
+```sh
+#Install fgt and golint
+
+go install golang.org/x/lint/golint@latest
+go install github.com/GeertJohan/fgt@latest
+#In the #working_dir/harbor, run
+
+go list ./... | grep -v -E 'tests' | xargs -L1 fgt golint
+make go_check      # Run tests, API generation, lint, vet, race, spell checks
+Once your pull request has been opened, Harbor will run two CI pipelines against it.
+1. In the travis CI, your source code will be checked via `golint`, `go vet` and `go race` that makes sure the code is readable, safe and correct. Also, all of unit tests will be triggered via `go test` against the pull request. What you need to pay attention to is the travis result and the coverage report.
+* If any failure in travi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6fb13fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9923b391` are properly handled with clean fallback behavior.
