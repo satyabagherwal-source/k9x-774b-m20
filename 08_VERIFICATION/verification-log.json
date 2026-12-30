@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-FJGR",
-    "timestamp": "2026-12-27T14:39:32.427Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-A3UT",
-    "timestamp": "2026-12-27T15:59:17.765Z",
-    "repository": "Qwen/Qwen3-8B",
-    "learningId": "learn-huggingface-qwen-qwen3-8b",
-    "contentHash": "110cfbb2daedece56cbb36a249ea0d39f790bd992a02d05af0ba3b81d26fd2ad",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-9F88",
-    "timestamp": "2026-12-27T16:26:45.464Z",
-    "repository": "sqldelight/sqldelight",
-    "learningId": "learn-github-sqldelight-sqldelight",
-    "contentHash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-9LGU",
     "timestamp": "2026-12-27T16:26:53.550Z",
     "repository": "StarTrail-org/LEANN",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-F3DL",
+    "timestamp": "2026-12-30T04:42:20.505Z",
+    "repository": "Comfy-Org/MOSS-Image",
+    "learningId": "learn-huggingface-comfy-org-moss-image",
+    "contentHash": "384d12423b3a674a43275157f1d210356f9d3d56142fadc67dea9722a9c7e881",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-F5ZC",
+    "timestamp": "2026-12-30T04:42:23.880Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-F9TY",
+    "timestamp": "2026-12-30T04:42:28.870Z",
+    "repository": "jithin-sabu/purge-app",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

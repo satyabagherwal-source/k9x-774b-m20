@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T04:24:02.120Z",
+  "last_updated": "2026-12-30T04:42:28.887Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
-      "verified_at": "2026-12-28T04:34:00.949Z",
+      "content_hash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
+      "verified_at": "2026-12-30T04:42:23.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T04:34:00.949Z"
+      "last_updated": "2026-12-30T04:42:23.898Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -3261,14 +3261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-moss-image",
-      "content_hash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
-      "verified_at": "2026-12-22T01:41:04.892Z",
+      "content_hash": "384d12423b3a674a43275157f1d210356f9d3d56142fadc67dea9722a9c7e881",
+      "verified_at": "2026-12-30T04:42:20.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:41:04.892Z"
+      "last_updated": "2026-12-30T04:42:20.522Z"
     },
     "bvaughn/react-virtualized": {
       "repository": "bvaughn/react-virtualized",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
-      "verified_at": "2026-12-23T04:20:55.698Z",
+      "content_hash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
+      "verified_at": "2026-12-30T04:42:28.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:20:55.698Z"
+      "last_updated": "2026-12-30T04:42:28.886Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

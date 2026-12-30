@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `6544e53b`  
+> **Source Version**: `46419d3c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T04:33:58.630Z  
+> **Timestamp**: 2026-12-30T04:42:21.777Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T04:33:58.624Z  
+> **Harvest Timestamp**: 2026-12-30T04:42:21.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64818 stars
+- **Stars / Engagement**: 64869 stars
 
 ---
 
@@ -45,7 +45,11 @@ export default async function combineFiles(files: string[], output: string) {
   const contents = await Promise.all(
     files.map(async (file) => {
       if (file.toLowerCase().endsWith('.css')) {
-        const fileContent = await fs.readFile(file, 'utf-8');
+        // A byte order mark would become part of the first selector.
+        const fileContent = (await fs.readFile(file, 'utf-8')).replace(
+          /^\uFEFF/,
+          '',
+        );
         return `window.addEventListener('DOMContentLoaded', (_event) => {
         const css = ${JSON.stringify(fileContent)};
         if (typeof window.__PAKE_INJECT_STYLE__ === 'function') {
@@ -942,1013 +946,296 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2648eebb` (2026-12-26)
-**Commit Message**: fix(runtime): deepen link routing, badges, visibility, SSO, and download proxy bypass
+### Incident Patch 1: `a79cbac2` (2026-12-29)
+**Commit Message**: fix(cli): warn about URL-encoded assets omitted from local HTML (#1496)
 
-- Sync WebView2 visibility on Windows hide/show and reveal paths to stop hidden-window CPU/GPU drain.
-- Bind Linux GTK prgname to the runtime app identifier so desktop entries and taskbar grouping match.
-- Support dot unread badges for Slack and Discord and comma-formatted numeric counts while preserving background flash stability.
-- Bypass system proxies for loopback download targets across all platforms while keeping explicit app proxies intact.
-- Preview external link origins on mouse hover without exposing paths or query tokens, and avoid blocking the pointer.
-- Isolate desktop custom CSS and JS injection IIFEs so a syntax error in user JS never disables custom CSS.
-- Separate hosted multi-tenant suffixes in link_policy.js using PSL app_domain, expand enterprise SSO tenant hosts, and probe carried extension settings promptly on launch.
+Decode URL-encoded relative asset paths after stripping query strings and fragments in findLocalReference, falling back to literal percent paths on URIError.
 
-**File**: `src-tauri/src/app/extensions/macos.rs` (modified, +3/-0)
+**File**: `bin/helpers/merge.ts` (modified, +8/-1)
 ```diff
-@@ -529,6 +529,9 @@ fn start_settings() {
-         return;
+@@ -275,8 +275,15 @@ export async function findLocalReference(
+   );
+   for (const [, reference] of references) {
+     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference)) continue;
+-    const file = reference.replace(/[?#].*$/, '');
++    let file = reference.replace(/[?#].*$/, '');
+     if (!file) continue;
++    // Strip the query and fragment first: an encoded # belongs to the filename.
++    try {
++      file = decodeURIComponent(file);
++    } catch (error) {
++      // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
++      if (!(error instanceof URIError)) throw error;
++    }
+     if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
+       return file;
      }
-     std::thread::spawn(|| {
-+        if settings::wait_initial_poll() {
-+            dispatch::Queue::main().exec_async(poll_settings);
+```
+
+**File**: `dist/cli.js` (modified, +10/-1)
+```diff
+@@ -1539,9 +1539,18 @@ async function findLocalReference(htmlPath) {
+     for (const [, reference] of references) {
+         if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference))
+             continue;
+-        const file = reference.replace(/[?#].*$/, '');
++        let file = reference.replace(/[?#].*$/, '');
+         if (!file)
+             continue;
++        // Strip the query and fragment first: an encoded # belongs to the filename.
++        try {
++            file = decodeURIComponent(file);
 +        }
-         while settings::wait_next_poll() {
-             dispatch::Queue::main().exec_async(poll_settings);
++        catch (error) {
++            // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
++            if (!(error instanceof URIError))
++                throw error;
++        }
+         if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
+             return file;
          }
 ```
 
-**File**: `src-tauri/src/app/extensions/settings.rs` (modified, +16/-0)
+**File**: `tests/unit/local-reference.test.ts` (modified, +15/-0)
 ```diff
-@@ -23,6 +23,9 @@ use tauri::{AppHandle, Manager};
+@@ -29,6 +29,21 @@ it('names a file beside the page that a single-file package leaves out', async (
+   expect(await findLocalReference(file)).toBe('css/site.css');
+ });
  
- pub const PAGE: &str = "pake-settings.html";
- pub const PRESET: &str = "pake-settings.json";
-+/// Short first settle delay so carried settings apply promptly instead of
-+/// waiting a full steady-state interval before the very first probe.
-+pub const INITIAL_PROBE_DELAY: Duration = Duration::from_millis(350);
- /// Fast interval while initial carried settings settle or a settings window is active.
- pub const INTERVAL: Duration = Duration::from_secs(2);
- /// Low-frequency background check once settled with no settings window open.
-@@ -134,6 +137,19 @@ pub fn wake_poller() {
-     condvar.notify_all();
- }
- 
-+/// Waits `INITIAL_PROBE_DELAY` once when the poller starts, waking early on
-+/// `stop_polling` or `wake_poller`. Returns `false` once polling has stopped.
-+pub fn wait_initial_poll() -> bool {
-+    if !polling() {
-+        return false;
-+    }
-+    let (lock, condvar) = poller_sync();
-+    if let Ok(state) = lock.lock() {
-+        let _ = condvar.wait_timeout(state, INITIAL_PROBE_DELAY);
-+    }
-+    polling()
-+}
++it('finds a URL-encoded asset after removing the query and fragment', async () => {
++  const asset = '主题 #1.css';
++  fs.writeFileSync(path.join(folder, asset), '');
++  const file = page(
++    `<link rel="stylesheet" href="${encodeURIComponent(asset)}?v=2#theme">`,
++  );
++  expect(await findLocalReference(file)).toBe(asset);
++});
 +
- /// Sleeps until the next scheduled settings check or an immediate `wake_poller`
- /// / `stop_polling` notification. Returns `false` once polling has stopped.
- pub fn wait_next_poll() -> bool {
-```
-
-**File**: `src-tauri/src/app/extensions/windows.rs` (modified, +9/-0)
-```diff
-@@ -317,6 +317,15 @@ fn start_settings(
-     }
-     let app = app.clone();
-     std::thread::spawn(move || {
-+        if settings::wait_initial_poll() {
-+            let poller = app.clone();
-+            if app
-+                .run_on_main_thread(move || poll_settings(&poller))
-+                .is_err()
-+            {
-+                return;
-+            }
-+        }
-         while settings::wait_next_poll() {
-             let poller = app.clone();
-             if app
-```
-
-**File**: `src-tauri/src/app/invoke.rs` (modified, +164/-36)
-```diff
-@@ -62,7 +62,14 @@ pub fn parse_title_unread_count(title: &str) -> Option<i64> {
-         _ => return None,
-     };
-     let end = rest.find(closing)?;
--    let raw = rest[..end].trim().trim_end_matches('+').trim();
-+    let raw = rest[..end].trim();
-+    let raw = raw.strip_suffix('+').unwrap_or(raw).trim_end();
-+    if raw.contains(',') {
-+        let mut groups = raw.split(',');
-+        if !(1..=3).contains(&groups.next()?.len()) || !groups.all(|g| g.len() == 3) {
-+            return None;
-+        }
-+    }
-     if raw.is_empty() {
-         return None;
-     }
-@@ -86,15 +93,45 @@ pub fn parse_title_unread_count(title: &str) -> Option<i64> {
-     Some(parsed.min(MAX_BADGE_COUNT))
- }
- 
--/// The main window's last document title, read again when the window takes focus.
--static LAST_TITLE: Mutex<String> = Mutex::new(String::new());
-+// Zero means cleared, positive values are counts. Keep the last parsed state
-+// separately so focus can clear a flashing title without storing its content.
-+const TITLE_DOT: i64 = -1;
-+static LAST_TITLE_STATE: AtomicI64 = AtomicI64::new(0);
++it('still finds a file with a literal percent sign', async () => {
++  fs.writeFileSync(path.join(folder, '100%.png'), '');
++  const file = page('<img src="100%.png">');
++  expect(await findLocalReference(file)).toBe('100%.png');
++});
 +
-+fn title_state(title: &str, host: &str) -> i64 {
-+    if let Some(n) = parse_title_unread_count(title) {
-+        return n;
-+    }
-+    let chat = ["slack.com", "discord.com"].iter().any(|site| {
-+        host == *site
-+            || host
-+                .strip_suffix(site)
-+                .is_some_and(|prefix| prefix.ends_with('.'))
-+    });
-+    if chat && title.trim().starts_with("• ") {
-+        return TITLE_DOT;
-+    }
-+    0
-+}
-+
-+fn title_label(title: i64, notifications: i64) -> Option<String> {
-+    if title == TITLE_DOT && notifications == 0 {
-+        return Some("•".into());
-+    }
-+    normalize_badge_count(Some(title.max(notifications))).map(|n| n.to_string())
-+}
-+
-+fn apply_title_badge(app: &AppHandle, notifications: i64) -> Result<(), String> {
-+    let label = title_label(TITLE_BADGE_COUNT.load(Ordering::SeqCst), notifications);
-+    apply_badge_label(app, label.as_deref())
-+}
- 
- /// The title count to keep. A page in the background often flashes its title,
- /// swapping `(1) Inbox` for `New message from ...` every second; a title
- /// without a count clears the badge only while the window is in front, where
- /// the user is reading, so the badge does not blink with the flash.
- fn next_title_count(parsed: i64, previous: i64, focused: bool) -> i64 {
--    if parsed == 0 && !focused {
-+    if !focused && (parsed == 0 || (parsed == TITLE_DOT && previous > 0)) {
-         previous
-     } else {
-         parsed
-@@ -103,12 +140,14 @@ fn next_title_count(parsed: i64, previous: i64, focused: bool) -> i64 {
- 
- /// Updates the app unread badge when the main window's document title changes,
- /// unless the page has taken explicit control via `navigator.setAppBadge`.
--pub fn sync_title_unread_badge(app: &AppHandle, title: &str, focused: bool) {
--    if let Ok(mut last) = LAST_TITLE.lock() {
--        title.clone_into(&mut last);
--    }
-+pub fn sync_title_unread_badge(app: &AppHandle, title: &str, host: &str, focused: bool) {
-+    LAST_TITLE_STATE.store(title_state(title, host), Ordering::SeqCst);
-+    update_title_badge(app, focused);
-+}
-+
-+fn update_title_badge(app: &AppHandle, focused: bool) {
-     let parsed = next_title_count(
--        parse_title_unread_count(title).unwrap_or(0),
-+        LAST_TITLE_STATE.load(Ordering::SeqCst),
-         TITLE_BADGE_COUNT.load(Ordering::SeqCst),
-         focused,
-     );
-@@ -117,17 +156,15 @@ pub fn sync_title_unread_badge(app: &AppHandle, title: &str, focused: bool) {
-         return;
-     }
-     let notif_count = BADGE_COUNT.load(Ordering::SeqCst);
--    let effective = normalize_badge_count(Some(parsed.max(notif_count)));
-     if parsed != previous || (parsed == 0 && notif_count == 0) {
--        let _ = apply_badge(app, effective);
-+        let _ = apply_title_badge(app, notif_count);
-     }
- }
- 
- /// Re-reads the main window's last title once it is in front, so a count the
- /// page dropped while in the background clears when the user comes back.
- pub fn resync_title_unread_badge(app: &AppHandle) {
--    let title = LAST_TITLE.lock().map(|t| t.clone()).unwrap_or_default();
--    sync_title_unread_badge(app, &title, true);
-+    update_title_badge(app, true);
- }
- 
- fn apply_badge(app: &AppHandle, count: Option<i64>) -> Result<(), String> {
-@@ -593,6 +630,17 @@ struct SystemProxy {
-     exclude_simple_hostnames: bool,
- }
- 
-+fn is_loopback_host(host: &str) -> bool {
-+    let host = host
-+        .trim_end_matches('.')
-+        .trim_start_matches('[')
-+        .trim_end_matches(']');
-+    host.parse::<std::net::IpAddr>()
-+        .is_ok_and(|ip| ip.is_loopback())
-+        || host.eq_ignore_ascii_case("localhost")
-+        || host.to_ascii_lowercase().ends_with(".localhost")
-+}
-+
- /// Whether a host skips the system proxy: loopback always, as in every
- /// browser, then each entry of the exceptions list the way macOS reads it: an
- /// address, a CIDR range (`169.254/16`, the default, pads the missin
-```
-
-**File**: `src-tauri/src/app/window.rs` (modified, +109/-9)
-```diff
-@@ -363,6 +363,36 @@ fn global_api_name_script(url_type: &str, custom_js: &str) -> Option<&'static st
-     }
- }
- 
-+/// Desktop builders wrap styles and user code in adjacent IIFEs. Install
-+/// them separately so a JS syntax error cannot prevent the stylesheet from
-+/// parsing. Only recognize the builder envelope, never split a CLI script.
-+fn desktop_scripts(script: &str) -> (&str, Option<&str>) {
-+    const STYLE: &str = "(function () {\n  var css = ";
-+    const START_JS: &str = "\n\n(function () {\n  function runCustom() {\n";
-+    if script.starts_with(STYLE) {
-+        if let Some(index) = script.find(START_JS) {
-+            let (css, js) = script.split_at(index);
-+            if css.ends_with("\n})();") {
-+                return (css, Some(js.trim_start()));
-+            }
-+        }
-+    }
-+    (script, None)
-+}
-+
-+#[cfg(test)]
-+#[test]
-+fn a_broken_personal_script_is_separate_from_its_style() {
-+    let style = "(function () {\n  var css = \"a{}\";\n})();";
-+    let js = "(function () {\n  function runCustom() {\nconst = ;\n  }\n})();";
-+    let combined = format!("{style}\n\n{js}");
-+    assert_eq!(desktop_scripts(&combined), (style, Some(js)));
-+    assert_eq!(desktop_scripts(js), (js, None));
-+    assert_eq!(desktop_scripts(style), (style, None));
-+    let raw = format!("// custom\n{combined}");
-+    assert_eq!(desktop_scripts(&raw), (raw.as_str(), None));
-+}
-+
- /// Whether a page's new-window request gets a window of its own: always with
- /// `--new-window`, and without it for a blank popup and for one that asks for
- /// a size.
-@@ -859,14 +889,36 @@ pub fn open_additional_window_safe(app: &AppHandle) {
-     }
- }
- 
-+// Tauri toggles the outer HWND independently of the WebView2 child. Wry maps
-+// Webview::hide/show to SetIsVisible without suspending media or the JS session.
-+pub fn sync_webview_visibility(window: &WebviewWindow, visible: bool) {
-+    if cfg!(target_os = "windows") {
-+        let webview: &tauri::Webview = window.as_ref();
-+        let result = if visible {
-+            webview.show()
-+        } else {
-+            webview.hide()
-+        };
-+        if let Err(error) = result {
-+            eprintln!("[Pake] Could not update webview visibility: {error}");
-+        }
-+    }
-+}
-+
-+pub fn show_app_window(window: &WebviewWindow) -> tauri::Result<()> {
-+    window.show()?;
-+    sync_webview_visibility(window, true);
-+    reapply_window_icon(window);
-+    Ok(())
-+}
-+
- /// Show a window that was built hidden once content is ready (or the fallback
- /// timer fires). No-ops when already visible so page-load and fallback can race.
- pub fn reveal_built_window(window: &WebviewWindow) {
-     if window.is_visible().unwrap_or(true) {
-         return;
-     }
--    let _ = window.show();
--    reapply_window_icon(window);
-+    let _ = show_app_window(window);
-     #[cfg(target_os = "macos")]
-     enter_configured_fullscreen(window);
-     let _ = window.set_focus();
-@@ -926,7 +978,9 @@ pub fn popover_visible(app: &AppHandle) -> bool {
- /// and the activation shortcut so secondary windows are not left on screen.
- pub fn hide_all_app_windows(app: &AppHandle) {
-     for window in app.webview_windows().values() {
--        let _ = window.hide();
-+        if window.hide().is_ok() {
-+            sync_webview_visibility(window, false);
-+        }
-     }
- }
- 
-@@ -954,8 +1008,7 @@ pub fn show_all_app_windows(app: &AppHandle, init_fullscreen: bool) {
-     let windows = app.webview_windows();
-     for window in windows.values() {
-         let _ = window.unminimize();
--        let _ = window.show();
--        reapply_window_icon(window);
-+        let _ = show_app_window(window);
-         #[cfg(target_os = "linux")]
-         if init_fullscreen && !window.is_fullscreen().unwrap_or(false) {
-             let _ = window.set_fullscreen(true);
-@@ -1019,7 +1072,7 @@ pub fn open_extension_window(app: &AppHandle, url: Url, title: &str) -> tauri::R
-     window.set_title(title)?;
-     window.set_size(tauri::LogicalSize::new(440.0, 640.0))?;
-     window.unminimize()?;
--    window.show()?;
-+    show_app_window(&window)?;
-     window.set_focus()
- }
- 
-@@ -1419,7 +1472,15 @@ fn build_window(
-     if let Some(script) = global_api_name_script(&window_config.url_type, custom_js) {
-         window_builder = window_builder.initialization_script(script);
-     }
--    window_builder = window_builder.initialization_script(custom_js);
-+    let (first, second) = if config.runtime_custom_js.is_some() {
-+        desktop_scripts(custom_js)
-+    } else {
-+        (custom_js, None)
-+    };
-+    window_builder = window_builder.initialization_script(first);
-+    if let Some(script) = second {
-+        window_builder = window_builder.initialization_script(script);
-+    }
- 
-     #[cfg(target_os = "windows")]
-     let mut windows_browser_args = String::from(default_windows_browser_args());
-@@ -1517,14 +1578,20 @@ fn build_window(
-         let configured_url_type = window_config.url_type.clone();
-         let default_title = effective_title.to_str
-```
-
-**File**: `src-tauri/src/inject/auth.js` (modified, +5/-0)
-```diff
-@@ -114,6 +114,11 @@ function matchesAuthUrl(url, baseUrl = window.location.href) {
-     const enterpriseHostPatterns = [
-       /^(?!www\.)[a-z0-9-]+\.okta\.com$/,
-       /^(?!www\.)[a-z0-9-]+\.onelogin\.com$/,
-+      /^(?!www\.)[a-z0-9-]+\.cloudflareaccess\.com$/,
-+      /^(?!www\.)[a-z0-9-]+\.duosecurity\.com$/,
-+      /^(?!www\.)[a-z0-9-]+\.b2clogin\.com$/,
-+      /^auth\.pingone\.(?:com|eu|asia|ca|com\.au)$/,
-+      /^(?!www\.)[a-z0-9-]+\.pingidentity\.com$/,
-     ];
-     const enterprisePathPatterns = [
-       /\/saml2?\/(sso|acs|login|metadata|consume|redirect|callback|continue)/,
-```
-
-**File**: `src-tauri/src/inject/event.js` (modified, +105/-0)
-```diff
-@@ -975,6 +975,111 @@ document.addEventListener("DOMContentLoaded", () => {
-         : window.pakeConfig?.url || window.location.href,
-     );
- 
-+  // Preview a plain click only. The new-tab targets are routed before media
-+  // and download handling in detectAnchorElementClick, not after it.
-+  if (topWindow && !forceInternalNavigation) {
-+    let timer, hint, observer, pointerY;
-+    const dismiss = () => {
-+      if (!timer && !hint) return;
-+      clearTimeout(timer);
-+      observer?.disconnect();
-+      if (hint?.parentNode) hint.remove();
-+      hint = observer = timer = undefined;
-+    };
-+    const positionHint = () => {
-+      const nearBottom =
-+        pointerY >= window.innerHeight - hint.offsetHeight - 24;
-+      if (nearBottom === (hint.style.bottom === "auto")) return;
-+      hint.style.bottom = nearBottom ? "auto" : "12px";
-+      hint.style.top = nearBottom ? "12px" : "auto";
-+    };
-+    const show = (anchor) => {
-+      timer = undefined;
-+      if (!anchor.isConnected || !document.body || document.hidden) return;
-+      if (shouldBypassPakeLinkHandling(anchor.getAttribute("href"))) return;
-+      let url;
-+      try {
-+        url = new URL(anchor.href);
-+      } catch {
-+        return;
-+      }
-+      if (!["http:", "https:"].includes(url.protocol)) return;
-+      if (anchor.target !== "_blank" && anchor.target !== "_new") {
-+        if (anchor.target && anchor.target !== "_self") return;
-+        if (
-+          isDownloadRequired(url.href, anchor) ||
-+          isPreviewableMedia(url.href)
-+        )
-+          return;
-+      }
-+      if (window.isAuthLink(url.href) || isInternalUrl(url.href)) return;
-+      // Only the origin: a path, query, or fragment may carry a private link.
-+      hint = document.createElement("div");
-+      hint.textContent = url.origin;
-+      hint.setAttribute("aria-hidden", "true");
-+      hint.style.cssText =
-+        'all:initial;position:fixed;left:12px;bottom:12px;z-index:2147483647;pointer-events:none;user-select:none;box-sizing:border-box;max-width:calc(100vw - 24px);overflow-wrap:anywhere;direction:ltr;padding:5px 10px;border-radius:9px;background:rgba(28,28,30,.9);color:#fff;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.15);';
-+      document.body.appendChild(hint);
-+      positionHint();
-+      const { target, download } = anchor;
-+      observer = new MutationObserver(() => {
-+        if (
-+          !anchor.isConnected ||
-+          anchor.href !== url.href ||
-+          anchor.target !== target ||
-+          anchor.download !== download
-+        )
-+          dismiss();
-+      });
-+      // Observe the path to this link, not every mutation in a busy feed.
-+      observer.observe(anchor, {
-+        attributeFilter: ["href", "target", "download"],
-+      });
-+      for (let node = anchor.parentElement; node; node = node.parentElement)
-+        observer.observe(node, { childList: true });
-+      if (document.head)
-+        observer.observe(document.head, {
-+          childList: true,
-+          subtree: true,
-+          attributeFilter: ["href"],
-+        });
-+    };
-+    document.addEventListener(
-+      "pointerover",
-+      (event) => {
-+        if (event.pointerType !== "mouse" || event.buttons) return;
-+        const anchor = event.target?.closest?.("a[href]");
-+        if (!anchor || anchor.contains(event.relatedTarget)) return;
-+        dismiss();
-+        pointerY = event.clientY;
-+        timer = setTimeout(() => show(anchor), 150);
-+      },
-+      true,
-+    );
-+    document.addEventListener(
-+      "pointermove",
-+      (event) => {
-+        if (!timer && !hint) return;
-+        pointerY = event.clientY;
-+        if (hint) positionHint();
-+      },
-+      true,
-+    );
-+    document.addEventListener(
-+      "pointerout",
-+      (event) => {
-+        if (!timer && !hint) return;
-+        if (event.target?.closest?.("a[href]")?.contains(event.relatedTarget))
-+          return;
-+        dismiss();
-+      },
-+      true,
-+    );
-+    for (const name of ["pointerdown", "scroll", "blur", "pagehide", "resize"])
-+      window.addEventListener(name, dismiss, true);
-+    document.addEventListener("visibilitychange", dismiss);
-+  }
-+
-   // An internal target="_blank" link clicked with --new-window, waiting for
-   // the page's own handlers to have their say.
-   let pendingBlankLink = null;
-```
-
-**File**: `src-tauri/src/inject/link_policy.js` (modified, +13/-0)
-```diff
-@@ -76,6 +76,19 @@ const MULTI_PART_PUBLIC_SUFFIXES = [
- function getRootDomain(hostname) {
-   const normalized = String(hostname || "").toLowerCase();
-   if (!normalized) return "";
-+  if (normalized.includes(":") || /^[0-9.]+$/.test(normalized))
-+    return normalized;
-+  // Use the runtime's PSL result for the app. Foreign redirects still need a
-+  // domain when the CLI is running without a configured web address.
-+  const domain = window.pakeConfig?.app_domain;
-+  if (domain === null) {
-+    const host = new URL(window.pakeConfig.url).hostname;
-+    if (normalized === host || normalized.endsWith("." + host))
-+      return normalized;
-+  }
-+  if (domain && (normalized === domain || normalized.endsWith("." + domain))) {
-+    return domain;
-+  }
-   const parts = normalized.split(".").filter(Boolean);
-   if (parts.length <= 1) return normalized;
-   const lastTwo = parts.slice(-2).join(".");
+ it('says nothing about a page that stands on its own', async () => {
+   const file = page(
+     '<a href="other.html">x</a><img src="data:image/png;base64,AA"><script src="//cdn.example/a.js"></script><img src="gone.png">',
 ```
 
 ---
 
-### Incident Patch 2: `43fe81b4` (2026-12-25)
-**Commit Message**: fix(cli): accept more names, find icons sooner and follow the proxy
+### Incident Patch 2: `7b79d629` (2026-12-29)
+**Commit Message**: fix: match internationalized hosts in --safe-domain (#1494)
 
---name refused é, ü, kana and hangul. macOS now takes any script,
-Windows what its installer's code page holds, and Linux keeps a name in
-another script that used to come out empty; every Linux name that
-already gave a package name keeps it, since that is the app's identity.
+Convert internationalized domain names to ASCII punycode before escaping them into the --safe-domain matcher so WebView URLs match properly (#1494).
 
-One blocked icon service held the next for 15 seconds each, two minutes
-in all; the next now starts after 2.5 seconds. Node's fetch ignored
-HTTP_PROXY and HTTPS_PROXY, so icons never loaded behind a proxy; it
-follows them on Node 24.14 and later. A single HTML file that loads files
-beside it now says that --use-local-file packages them. New deb packages
-no longer depend on curl and wget, which nothing calls.
-
-Verified: vitest 1080, tsc, a local proxy that saw 0 requests before and
-1 after, and a real macOS build named "ゲーム Café". Not built: Windows
-and Linux packages with such names, and the deb without its depends.
-
-**File**: `bin/cli.ts` (modified, +12/-0)
+**File**: `bin/utils/url.ts` (modified, +8/-0)
 ```diff
 @@ -1,3 +1,4 @@
-+import http from 'node:http';
- import log from 'loglevel';
- import chalk from 'chalk';
- import updateNotifier from 'update-notifier';
-@@ -82,6 +83,15 @@ function classifyError(
-   };
- }
++import { domainToASCII } from 'node:url';
+ import * as psl from 'psl';
  
-+// Node's fetch ignores HTTP_PROXY and HTTPS_PROXY by itself, so icons never
-+// loaded behind a proxy that the build's own downloads went through. Node 24.14
-+// and later can turn it on; on an older one NODE_USE_ENV_PROXY=1 may.
-+function followSystemProxy() {
-+  (
-+    http as typeof http & { setGlobalProxyFromEnv?: () => unknown }
-+  ).setGlobalProxyFromEnv?.();
-+}
-+
- async function checkUpdateTips() {
-   updateNotifier({ pkg: packageJson, updateCheckInterval: 1000 * 60 }).notify({
-     isGlobal: true,
-@@ -94,6 +104,8 @@ program.action(async (urlArg: string, options: PakeCliOptions) => {
-     enableMachineMode();
-   }
- 
-+  followSystemProxy();
-+
-   let phase: BuildPhase = 'input';
-   let appName: string | null = null;
-   let url = urlArg;
+ // Extracts the domain from a given URL.
+@@ -59,6 +60,13 @@ export function safeDomainsToRegex(domains: string): string {
+     .split(',')
+     .map((domain) => domain.trim().toLowerCase())
+     .filter(Boolean)
++    .map((domain) => {
++      // Match the ASCII host in URL.href. domainToASCII would discard a path.
++      if (/\P{ASCII}/u.test(domain) && !/[\\/?#]/.test(domain)) {
++        return domainToASCII(domain) || domain;
++      }
++      return domain;
++    })
+     .map((domain) => domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+   return escaped.length
+     ? `^https?:\\/\\/(?:[^/?#@]+\\.)*(?:${escaped.join('|')})(?::\\d+)?(?:[/?#]|$)`
 ```
 
-**File**: `bin/helpers/merge.ts` (modified, +25/-0)
+**File**: `dist/cli.js` (modified, +8/-0)
 ```diff
-@@ -249,6 +249,12 @@ export async function handleLocalFile(
-       await fsExtra.copy(distDir, distBakDir);
-     }
-     await fsExtra.copy(url, path.join(distDir, fileName));
-+    const missing = await findLocalReference(url);
-+    if (missing) {
-+      logger.warn(
-+        `✼ ${fileName} loads ${missing}, which is not packaged. Add --use-local-file to package its whole folder.`,
-+      );
-+    }
-   } else {
-     await stageLocalTree(path.dirname(url));
-   }
-@@ -257,6 +263,25 @@ export async function handleLocalFile(
-   tauriConf.pake.windows[0].url_type = 'local';
- }
- 
-+/** The first file beside a local page that the page loads, or null. */
-+export async function findLocalReference(
-+  htmlPath: string,
-+): Promise<string | null> {
-+  const html = await fsExtra.readFile(htmlPath, 'utf-8');
-+  const references = html.matchAll(
-+    /<(?:script|link|img|iframe|source|video|audio)\b[^>]*?\s(?:src|href)\s*=\s*["']([^"']+)["']/gi,
-+  );
-+  for (const [, reference] of references) {
-+    if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference)) continue;
-+    const file = reference.replace(/[?#].*$/, '');
-+    if (!file) continue;
-+    if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
-+      return file;
-+    }
-+  }
-+  return null;
-+}
-+
- export function buildLinuxDesktopContent(
-   name: string,
-   title: string | undefined,
+@@ -15,6 +15,7 @@ import { fileURLToPath } from 'url';
+ import { setTimeout as setTimeout$1 } from 'timers/promises';
+ import fs$1 from 'fs/promises';
+ import { InvalidArgumentError, program as program$1, Option } from 'commander';
++import { domainToASCII } from 'node:url';
+ import * as psl from 'psl';
+ import { dir } from 'tmp-promise';
+ import { fileTypeFromBuffer } from 'file-type';
+@@ -995,6 +996,13 @@ function safeDomainsToRegex(domains) {
+         .split(',')
+         .map((domain) => domain.trim().toLowerCase())
+         .filter(Boolean)
++        .map((domain) => {
++        // Match the ASCII host in URL.href. domainToASCII would discard a path.
++        if (/\P{ASCII}/u.test(domain) && !/[\\/?#]/.test(domain)) {
++            return domainToASCII(domain) || domain;
++        }
++        return domain;
++    })
+         .map((domain) => domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+     return escaped.length
+         ? `^https?:\\/\\/(?:[^/?#@]+\\.)*(?:${escaped.join('|')})(?::\\d+)?(?:[/?#]|$)`
 ```
 
-**File**: `bin/options/icon.ts` (modified, +51/-29)
+**File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -61,6 +61,9 @@ const ICON_CONFIG = {
-     ci: 5000,
-     default: 15000,
-   },
-+  // How long a source may keep the next one waiting. A blocked service used to
-+  // hold every later one for its whole timeout, two minutes in all.
-+  headStart: 2500,
- } as const;
+@@ -66,3 +66,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-43 | 2026-12-26 | An empty repeated `--inject` argument in pake-cli 3.23.0 discarded earlier files and hid missing-file errors (review, no user report)                                                                                                                          | 93b82c44   | c7cb432d | unit   | `keeps files across an empty repeated --inject argument`, `still reports a missing file before an empty --inject argument`                                                                                                        |
+ | I-44 | 2026-12-27 | With `--targets deb,zst`, a failed deb build could repackage a previous build under the new version. With `--targets zst`, the temporary deb overwrote and then removed an existing deb in the output directory (review, no user report)                       | unknown    | 27671191 | unit   | `does not repack a stale deb when the requested deb fails`, `cleans only the private deb after extraction fails`                                                                                                                  |
+ | I-45 | 2026-12-28 | In pake-cli 3.23.0, an injected CSS file saved with a byte order mark lost its first rule, and a `--config` file saved that way was refused as invalid JSON (review, no user report)                                                                           | unknown    | dbac4ceb | unit   | `drops a byte order mark, which would break the first CSS rule`, `loads a file saved with a byte order mark`                                                                                                                      |
++| I-46 | 2026-12-29 | In pake-cli 3.23.0, `--safe-domain` opened links to internationalized domains in the browser because the rule used the typed domain while the WebView supplied an ASCII hostname (review, no user report)                                                      | 30e35f26   | 232d1a3b | unit   | `matches internationalized domains as serialized by the browser`                                                                                                                                                                  |
+```
+
+**File**: `tests/unit/safe-domains.test.ts` (modified, +18/-0)
+```diff
+@@ -41,6 +41,24 @@ describe('safeDomainsToRegex', () => {
+     expect(pattern.test('https://example.com/dashboard')).toBe(false);
+   });
  
- const PLATFORM_CONFIG: Record<'win' | 'linux' | 'macos', PlatformIconConfig> = {
-@@ -603,24 +606,6 @@ async function detectDownloadedIconExtension(
-   return null;
- }
- 
--async function resolveIconFromUrl(
--  iconUrl: string,
--  appName: string,
--  downloadTimeout: number,
--): Promise<string | null> {
--  const iconPath = await downloadIcon(iconUrl, false, downloadTimeout);
--  if (!iconPath) {
--    return null;
--  }
--
--  const convertedPath = await convertIconFormat(iconPath, appName);
--  if (!convertedPath) {
--    return null;
--  }
--
--  return await copyWindowsIconIfNeeded(convertedPath, appName);
--}
--
- async function tryResolveIconSource(
-   source: IconSource,
-   domain: string,
-@@ -632,29 +617,66 @@ async function tryResolveIconSource(
-       ? generateDashboardIconUrls(appName)
-       : generateIconServiceUrls(domain);
- 
--  for (const iconUrl of iconUrls) {
-+  const label = source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
-+  const convert = async (
-+    download: Promise<string | null>,
-+    iconUrl: string,
-+  ): Promise<string | null> => {
-     try {
--      const resolvedPath = await resolveIconFromUrl(
--        iconUrl,
--        appName,
--        downloadTimeout,
--      );
--      if (resolvedPath) {
--        return resolvedPath;
--      }
-+      const iconPath = await download;
-+      const converted =
-+        iconPath && (await convertIconFormat(iconPath, appName));
-+      return converted
-+        ? await copyWindowsIconIfNeeded(converted, appName)
-+        : null;
-     } catch (error: unknown) {
-       throwIfBuildCancelled();
-       if (error instanceof Error) {
--        const label =
--          source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
-         logger.debug(`${label} ${iconUrl} failed: ${error.message}`);
-       }
-+      return null;
-     }
-+  };
++  it('matches internationalized domains as serialized by the browser', () => {
++    const pattern = new RegExp(safeDomainsToRegex('例子.中国, bücher.de'));
 +
-+  const slow: [Promise<string | null>, string][] = [];
-+  for (const iconUrl of iconUrls) {
-+    const download = downloadIcon(iconUrl, false, downloadTimeout);
-+    if (!(await settlesWithin(download, ICON_CONFIG.headStart))) {
-+      slow.push([download, iconUrl]);
-+      continue;
-+    }
-+    const icon = await convert(download, iconUrl);
-+    if (icon) return icon;
-+  }
-+
-+  for (const [download, iconUrl] of slow) {
-+    const icon = await convert(download, iconUrl);
-+    if (icon) return icon;
-   }
- 
-   return null;
- }
- 
-+/** Whether `task` ends, either way, before `milliseconds` pass. */
-+async function settlesWithin(
-+  task: Promise<unknown>,
-+  milliseconds: number,
-+): Promise<boolean> {
-+  let timer: NodeJS.Timeout | undefined;
-+  const waited = new Promise<false>((resolve) => {
-+    timer = setTimeout(() => resolve(false), milliseconds);
++    expect(pattern.test(new URL('https://例子.中国/').href)).toBe(true);
++    expect(pattern.test(new URL('https://shop.bücher.de:8443/').href)).toBe(
++      true,
++    );
++    expect(pattern.test(new URL('https://bücher.de.example/').href)).toBe(
++      false,
++    );
 +  });
-+  const settled = task.then(
-+    () => true,
-+    () => true,
-+  );
-+  try {
-+    return await Promise.race([settled, waited]);
-+  } finally {
-+    clearTimeout(timer);
-+  }
-+}
 +
- /**
-  * Attempts to fetch favicon from website
-  */
-```
-
-**File**: `bin/options/index.ts` (modified, +20/-4)
-```diff
-@@ -19,6 +19,14 @@ function resolveAppName(name: string, platform: NodeJS.Platform): string {
-   return platform !== 'linux' ? capitalizeFirstLetter(domain) : domain;
- }
- 
-+// The Windows installer is written in one code page, 1252 by default, which
-+// holds western accents and no kana or hangul; Chinese was accepted already.
-+const DESKTOP_NAME_REJECTS = {
-+  win32:
-+    /[^a-zA-Z0-9\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u4e00-\u9fff .-]/gu,
-+  other: /[^\p{L}\p{M}\p{N} .-]/gu,
-+};
++  it('does not turn a path into a domain rule', () => {
++    const pattern = new RegExp(safeDomainsToRegex('bücher.de/catalog'));
 +
- export function resolveLocalAppName(
-   filePath: string,
-   platform: NodeJS.Platform,
-@@ -28,7 +36,8 @@ export function resolveLocalAppName(
-     return generateLinuxPackageName(baseName) || 'pake-app';
-   }
-   const normalized = baseName
--    .replace(/[^a-zA-Z0-9\u4e00-\u9fff .-]/g, '')
-+    .normalize('NFC')
-+    .replace(DESKTOP_NAME_REJECTS[platform === 'win32' ? 'win32' : 'other'], '')
-     .replace(/^[ .-]+/, '')
-     .replace(/\s+/g, ' ')
-     .trim();
-@@ -38,9 +47,13 @@ export function resolveLocalAppName(
- export function isValidName(name: string, platform: NodeJS.Platform): boolean {
-   const reg =
-     platform === 'linux'
--      ? /^[a-z0-9\u4e00-\u9fff][a-z0-9\u4e00-\u9fff-]*$/
--      : /^[a-zA-Z0-9\u4e00-\u9fff][a-zA-Z0-9\u4e00-\u9fff .-]*$/;
--  return !!name && reg.test(name);
-+      ? /^[\p{Ll}\p{Lo}\p{Lm}\p{N}][\p{Ll}\p{Lo}\p{Lm}\p{M}\p{N}-]*$/u
-+      : /^[^ .-]/u;
-+  if (!name || !reg.test(name)) return false;
-+  if (platform === 'linux') return true;
-+  const rejects =
-+    DESKTOP_NAME_REJECTS[platform === 'win32' ? 'win32' : 'other'];
-+  return name.search(rejects) === -1;
- }
- 
- export default async function handleOptions(
-@@ -65,6 +78,9 @@ export default async function handleOptions(
-     }
-   }
- 
-+  // macOS types an accent as a letter and a mark; the app is named by the letter.
-+  name = name?.normalize('NFC');
++    expect(pattern.test(new URL('https://bücher.de/').href)).toBe(false);
++  });
 +
-   if (name && platform === 'linux') {
-     name = generateLinuxPackageName(name);
-   }
-```
-
-**File**: `bin/utils/name.ts` (modified, +10/-5)
-```diff
-@@ -11,11 +11,16 @@ export function getSafeAppName(name: string): string {
- }
+   it('does not match domains embedded in unrelated hosts or URL text', () => {
+     const pattern = new RegExp(safeDomainsToRegex('slack.com,okta.com'));
  
- export function generateLinuxPackageName(name: string): string {
--  return name
--    .toLowerCase()
--    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-')
--    .replace(/^-+|-+$/g, '')
--    .replace(/-+/g, '-');
-+  const dashed = (rejects: RegExp) =>
-+    name
-+      .toLowerCase()
-+      .replace(rejects, '-')
-+      .replace(/^-+|-+$/g, '')
-+      .replace(/-+/g, '-');
-+
-+  // Letters of other scripts are kept only when nothing else would be left:
-+  // the package name is the app's identity, so names that already had one keep it.
-+  return dashed(/[^a-z0-9\u4e00-\u9fff]+/g) || dashed(/[^\p{L}\p{M}\p{N}]+/gu);
- }
- 
- export function generateIdentifierSafeName(name: string): string {
-```
-
-**File**: `dist/cli.js` (modified, +92/-23)
-```diff
-@@ -1,4 +1,5 @@
- #!/usr/bin/env node
-+import http from 'node:http';
- import log from 'loglevel';
- import chalk from 'chalk';
- import updateNotifier from 'update-notifier';
-@@ -888,11 +889,14 @@ function getSafeAppName(name) {
-     return generateSafeFilename(name).toLowerCase();
- }
- function generateLinuxPackageName(name) {
--    return name
-+    const dashed = (rejects) => name
-         .toLowerCase()
--        .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-')
-+        .replace(rejects, '-')
-         .replace(/^-+|-+$/g, '')
-         .replace(/-+/g, '-');
-+    // Letters of other scripts are kept only when nothing else would be left:
-+    // the package name is the app's identity, so names that already had one keep it.
-+    return dashed(/[^a-z0-9\u4e00-\u9fff]+/g) || dashed(/[^\p{L}\p{M}\p{N}]+/gu);
- }
- function generateIdentifierSafeName(name) {
-     const cleaned = name.replace(/[^a-zA-Z0-9\u4e00-\u9fff]/g, '').toLowerCase();
-@@ -1507,13 +1511,33 @@ async function handleLocalFile(url, useLocalFile, tauriConf) {
-             await fsExtra.copy(distDir, distBakDir);
-         }
-         await fsExtra.copy(url, path.join(distDir, fileName));
-+        const missing = await findLocalReference(url);
-+        if (missing) {
-+            logger.warn(`✼ ${fileName} loads ${missing}, which is not packaged. Add --use-local-file to package its whole folder.`);
-+        }
-     }
-     else {
-         await stageLocalTree(path.dirname(url));
-     }
-     tauriConf.pake.windows[0].url = fileName;
-     tauriConf.pake.windows[0].url_type = 'local';
- }
-+/** The first file beside a local page that the page loads, or null. */
-+async function findLocalReference(htmlPath) {
-+    const html = await fsExtra.readFile(htmlPath, 'utf-8');
-+    const references = html.matchAll(/<(?:script|link|img|iframe|source|video|audio)\b[^>]*?\s(?:src|href)\s*=\s*["']([^"']+)["']/gi);
-+    for (const [, reference] of references) {
-+        if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference))
-+            continue;
-+        const file = reference.replace(/[?#].*$/, '');
-+        if (!file)
-+            continue;
-+        if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
-+            return file;
-+        }
-+    }
-+    return null;
-+}
- function buildLinuxDesktopContent(name, title, linuxBinaryName) {
-     const chineseName = title && /[\u4e00-\u9fa5]/.test(title) ? title : null;
-     return `[Desktop Entry]
-@@ -3351,6 +3375,9 @@ const ICON_CONFIG = {
-         ci: 5000,
-         default: 15000,
-     },
-+    // How long a source may keep the next one waiting. A blocked service used to
-+    // hold every later one for its whole timeout, two minutes in all.
-+    headStart: 2500,
- };
- const PLATFORM_CONFIG = {
-     win: { format: '.ico', sizes: [...WIN_STANDARD_ICO_SIZES] },
-@@ -3766,38 +3793,59 @@ async function detectDownloadedIconExtension(response, arrayBuffer, iconUrl) {
-     }
-     return null;
- }
--async function resolveIconFromUrl(iconUrl, appName, downloadTimeout) {
--    const iconPath = await downloadIcon(iconUrl, false, downloadTimeout);
--    if (!iconPath) {
--        return null;
--    }
--    const convertedPath = await convertIconFormat(iconPath, appName);
--    if (!convertedPath) {
--        return null;
--    }
--    return await copyWindowsIconIfNeeded(convertedPath, appName);
--}
- async function tryResolveIconSource(source, domain, appName, downloadTimeout) {
-     const iconUrls = source === 'dashboard'
-         ? generateDashboardIconUrls(appName)
-         : generateIconServiceUrls(domain);
--    for (const iconUrl of iconUrls) {
-+    const label = source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
-+    const convert = async (download, iconUrl) => {
-         try {
--            const resolvedPath = await resolveIconFromUrl(iconUrl, appName, downloadTimeout);
--            if (resolvedPath) {
--                return resolvedPath;
--            }
-+            const iconPath = await download;
-+            const converted = iconPath && (await convertIconFormat(iconPath, appName));
-+            return converted
-+                ? await copyWindowsIconIfNeeded(converted, appName)
-+                : null;
-         }
-         catch (error) {
-             throwIfBuildCancelled();
-             if (error instanceof Error) {
--                const label = source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
-                 logger.debug(`${label} ${iconUrl} failed: ${error.message}`);
-             }
-+            return null;
-+        }
-+    };
-+    const slow = [];
-+    for (const iconUrl of iconUrls) {
-+        const download = downloadIcon(iconUrl, false, downloadTimeout);
-+        if (!(await settlesWithin(download, ICON_CONFIG.headStart))) {
-+            slow.push([download, iconUrl]);
-+            continue;
-         }
-+        const icon = await convert(download, iconUrl);
-+        if (icon)
-+            return icon;
-+    }
-+    for (const [download, iconUrl] of slow) {
-+        const icon = await convert(download, iconUrl
-```
-
-**File**: `docs/cli-usage.md` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ The table lists the common options, `pake --help` shows every option, and each o
- 
- #### [name]
- 
--Specify the application name. If not provided, you will be prompted to enter it. English names work best, and names with spaces are handled per platform:
-+Specify the application name. If not provided, you will be prompted to enter it. Letters of any language work on macOS; the Windows installer takes English, western accents and Chinese. Names with spaces are handled per platform:
- 
- - **Windows/macOS**: Preserves spaces and case (e.g., `"Google Translate"`)
- - **Linux**: Converts to lowercase with hyphens (e.g., `"google-translate"`)
-```
-
-**File**: `docs/cli-usage_CN.md` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ pake ./dist --name MyTool
- 
- #### [name]
- 
--指定应用程序的名称，未指定时会提示输入，最好使用英文，名称可以带空格，不同平台的命名规范会自动处理：
-+指定应用程序的名称，未指定时会提示输入，macOS 上可以用任何文字，Windows 安装包支持英文、西欧带音标的字母和中文，名称可以带空格，不同平台的命名规范会自动处理：
- 
- - **Windows/macOS**：保持空格和大小写（如 `"Google Translate"`）
- - **Linux**：自动转换为小写并用连字符连接（如 `"google-translate"`）
 ```
 
 ---
 
-### Incident Patch 3: `6544e53b` (2026-12-28)
-**Commit Message**: fix(linux): let niri decide whether windows get a title bar (#1491)
+### Incident Patch 3: `dbac4ceb` (2026-12-29)
+**Commit Message**: fix(cli): read CSS and config files saved with a byte order mark (#1492)
 
-**File**: `src-tauri/src/app/header_bar.rs` (modified, +9/-1)
+**File**: `bin/helpers/config-file.ts` (modified, +3/-1)
 ```diff
-@@ -7,6 +7,10 @@
- // window there had no title, no buttons and nothing to drag (2026-11-19, on
- // Omarchy). A header bar set before the window first shows makes GTK draw the
- // title bar itself again, as it did before.
-+//
-+// niri is left to GTK: it answers GTK's request from the user's
-+// `prefer-no-csd` setting, so GTK draws its title bar unless the user asked for
-+// none. Forcing one here ignored that setting.
+@@ -200,7 +200,9 @@ export async function loadConfigFile(
  
- use gtk::prelude::*;
- use gtk::HeaderBar;
-@@ -22,8 +26,12 @@ fn layout(resizable: bool) -> &'static str {
- 
- /// Gives a decorated Wayland window GTK's own title bar, with the window's
- /// title and its minimize, maximize and close buttons. Call it before the
--/// window is first shown; a window that already has a title bar keeps it.
-+/// window is first shown; a window that already has a title bar keeps it, and
-+/// on niri the compositor's setting decides.
- pub fn install(window: &WebviewWindow) {
-+    if crate::in_niri_session() {
-+        return;
-+    }
-     let gtk_window = match window.gtk_window() {
-         Ok(gtk_window) => gtk_window,
-         Err(error) => {
+   let parsed: unknown;
+   try {
+-    parsed = JSON.parse(await fsExtra.readFile(configPath, 'utf8'));
++    // Windows editors and PowerShell may save UTF-8 with a byte order mark.
++    const content = await fsExtra.readFile(configPath, 'utf8');
++    parsed = JSON.parse(content.replace(/^\uFEFF/, ''));
+   } catch (error) {
+     const detail = error instanceof Error ? error.message : String(error);
+     throw new PakeError(`Config file is not valid JSON: ${detail}`, {
 ```
 
-**File**: `src-tauri/src/lib.rs` (modified, +14/-0)
+**File**: `bin/utils/combine.ts` (modified, +5/-1)
 ```diff
-@@ -281,6 +281,20 @@ fn is_niri_session(niri_socket: Option<&str>, desktop_values: &[Option<&str>]) -
-             .any(|value| contains_niri(value))
- }
+@@ -4,7 +4,11 @@ export default async function combineFiles(files: string[], output: string) {
+   const contents = await Promise.all(
+     files.map(async (file) => {
+       if (file.toLowerCase().endsWith('.css')) {
+-        const fileContent = await fs.readFile(file, 'utf-8');
++        // A byte order mark would become part of the first selector.
++        const fileContent = (await fs.readFile(file, 'utf-8')).replace(
++          /^\uFEFF/,
++          '',
++        );
+         return `window.addEventListener('DOMContentLoaded', (_event) => {
+         const css = ${JSON.stringify(fileContent)};
+         if (typeof window.__PAKE_INJECT_STYLE__ === 'function') {
+```
+
+**File**: `dist/cli.js` (modified, +5/-2)
+```diff
+@@ -853,7 +853,8 @@ function hasWindowsGnuToolchain() {
+ async function combineFiles(files, output) {
+     const contents = await Promise.all(files.map(async (file) => {
+         if (file.toLowerCase().endsWith('.css')) {
+-            const fileContent = await fs$1.readFile(file, 'utf-8');
++            // A byte order mark would become part of the first selector.
++            const fileContent = (await fs$1.readFile(file, 'utf-8')).replace(/^\uFEFF/, '');
+             return `window.addEventListener('DOMContentLoaded', (_event) => {
+         const css = ${JSON.stringify(fileContent)};
+         if (typeof window.__PAKE_INJECT_STYLE__ === 'function') {
+@@ -4434,7 +4435,9 @@ async function loadConfigFile(configPath, validKeys, loadOptions = {}) {
+     }
+     let parsed;
+     try {
+-        parsed = JSON.parse(await fsExtra.readFile(configPath, 'utf8'));
++        // Windows editors and PowerShell may save UTF-8 with a byte order mark.
++        const content = await fsExtra.readFile(configPath, 'utf8');
++        parsed = JSON.parse(content.replace(/^\uFEFF/, ''));
+     }
+     catch (error) {
+         const detail = error instanceof Error ? error.message : String(error);
+```
+
+**File**: `docs/incidents.md` (modified, +1/-0)
+```diff
+@@ -65,3 +65,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-42 | 2026-12-25 | In a Messenger app, clicking Verify during login opened facebook.com/checkpoint/start/ in the external browser where the single-use webview session expired                                                                                                    | unknown    | 8031e00e | unit   | `keeps Messenger verification checkpoints on facebook.com inside the app`                                                                                                                                                         |
+ | I-43 | 2026-12-26 | An empty repeated `--inject` argument in pake-cli 3.23.0 discarded earlier files and hid missing-file errors (review, no user report)                                                                                                                          | 93b82c44   | c7cb432d | unit   | `keeps files across an empty repeated --inject argument`, `still reports a missing file before an empty --inject argument`                                                                                                        |
+ | I-44 | 2026-12-27 | With `--targets deb,zst`, a failed deb build could repackage a previous build under the new version. With `--targets zst`, the temporary deb overwrote and then removed an existing deb in the output directory (review, no user report)                       | unknown    | 27671191 | unit   | `does not repack a stale deb when the requested deb fails`, `cleans only the private deb after extraction fails`                                                                                                                  |
++| I-45 | 2026-12-28 | In pake-cli 3.23.0, an injected CSS file saved with a byte order mark lost its first rule, and a `--config` file saved that way was refused as invalid JSON (review, no user report)                                                                           | unknown    | 8063eec8 | unit   | `drops a byte order mark, which would break the first CSS rule`, `loads a file saved with a byte order mark`                                                                                                                      |
+```
+
+**File**: `tests/unit/combine.test.ts` (modified, +11/-0)
+```diff
+@@ -74,6 +74,17 @@ describe('combineFiles', () => {
+     expect(result).toContain(JSON.stringify('body { color: red; }'));
+   });
  
-+#[cfg(target_os = "linux")]
-+pub(crate) fn in_niri_session() -> bool {
-+    let desktop_values = [
-+        "XDG_CURRENT_DESKTOP",
-+        "XDG_SESSION_DESKTOP",
-+        "DESKTOP_SESSION",
-+    ]
-+    .map(|name| std::env::var(name).ok());
-+    is_niri_session(
-+        std::env::var("NIRI_SOCKET").ok().as_deref(),
-+        &desktop_values.each_ref().map(|value| value.as_deref()),
-+    )
-+}
++  it('drops a byte order mark, which would break the first CSS rule', async () => {
++    const cssFile = path.join(dir, 'bom.css');
++    const out = path.join(dir, 'out-bom-css.js');
++    await fs.writeFile(cssFile, '\uFEFFbody { color: red; }');
 +
- /// The two WebKit workarounds have different origins and therefore different
- /// scopes, which one gate cannot express.
- ///
++    await combineFiles([cssFile], out);
++    const result = await fs.readFile(out, 'utf-8');
++
++    expect(result).toContain(JSON.stringify('body { color: red; }'));
++  });
++
+   it('returns the input file list', async () => {
+     const jsFile = path.join(dir, 'ret.js');
+     const out = path.join(dir, 'out-ret.js');
+```
+
+**File**: `tests/unit/config-file.test.ts` (modified, +9/-0)
+```diff
+@@ -94,6 +94,15 @@ describe('loadConfigFile', () => {
+     });
+   });
+ 
++  it('loads a file saved with a byte order mark', async () => {
++    const configPath = await writeConfig(
++      '\uFEFF{"url":"https://weekly.tw93.fun"}',
++      'bom.json',
++    );
++    const loaded = await loadConfigFile(configPath, validKeys);
++    expect(loaded.url).toBe('https://weekly.tw93.fun');
++  });
++
+   it('accepts a runtime download directory without resolving the build user home', async () => {
+     const configPath = await writeConfig({ downloadDir: '~/Documents/My App' });
+     const loaded = await loadConfigFile(configPath, validKeys);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1496** (2026-12-29): fix(cli): warn about URL-encoded assets omitted from local HTML (@wycoding)
+- **PR #1494** (2026-12-29): fix: match internationalized hosts in --safe-domain (@pentaoa)
+- **PR #1492** (2026-12-29): fix(cli): read CSS and config files saved with a byte order mark (@PettingFishV)
 - **PR #1491** (2026-12-28): fix(linux): let niri decide whether windows get a title bar (@untypequicode)
 - **PR #1490** (2026-12-28): fix(linux): use only the current build’s DEB for Arch packages (@wycoding)
-- **PR #1488** (2026-12-27): fix(macos): hide legacy Rust symbol exports (@uniQta)
-- **PR #1486** (2026-12-26): test(cli): isolate favicon lookups and check that requests overlap (@wycoding)
-- **PR #1485** (2026-12-26): fix(cli): keep earlier files when a repeated --inject is empty (@wycoding)
-- **PR #1484** (2026-12-26): docs: clarify window closing and Mac-only shortcuts in both READMEs (@wycoding)
+- **PR #1489** (closed): feat(nix): add a flake and support --install on Linux (@untypequicode)
 
 ---
 
@@ -1968,30 +1255,35 @@ and Linux packages with such names, and the deb without its depends.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): deepen link routing, badges, visibility, SSO, and download proxy bypas
+## X. cli): warn about URL-encoded assets omitted from local HTML
 
 **RULE**:
-When implementing operations in `src-tauri/src/app/extensions/macos.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/helpers/merge.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2648eebb`: runtime): deepen link routing, badges, visibility, SSO, and download proxy bypass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a79cbac2`: cli): warn about URL-encoded assets omitted from local HTML. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/app/extensions/macos.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/helpers/merge.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if settings::wait_initial_poll() {
-            dispatch::Queue::main().exec_async(poll_settings);
-        }
+    let file = reference.replace(/[?#].*$/, '');
+    // Strip the query and fragment first: an encoded # belongs to the filename.
+    try {
+      file = decodeURIComponent(file);
+    } catch (error) {
+      // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
+      if (!(error instanceof URIError)) throw error;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const file = reference.replace(/[?#].*$/, '');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2648eebb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a79cbac2` are properly handled with clean fallback behavior.

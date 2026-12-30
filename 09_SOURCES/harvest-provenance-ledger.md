@@ -22780,3 +22780,7 @@ Every entry in this ledger must capture:
 | `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `d661e566` | Multi-dimensional audit evidence | 2026-12-30T04:23:46.671Z |
 | `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `12c66047` | Multi-dimensional audit evidence | 2026-12-30T04:23:52.872Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7763bbd0` | Multi-dimensional audit evidence | 2026-12-30T04:24:02.107Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T04:42:20.512Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `46419d3c` | Multi-dimensional audit evidence | 2026-12-30T04:42:23.887Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `60f05622` | Multi-dimensional audit evidence | 2026-12-30T04:42:28.876Z |
+| `learn-dom-l-6a847650` | `project://jithin-sabu-purge-app` | `60f05622` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md` | 2026-12-30T04:43:13.510Z |

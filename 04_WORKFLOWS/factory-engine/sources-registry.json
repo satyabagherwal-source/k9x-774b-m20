@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T03:30:51.354Z",
-    "lastVerified": "2026-12-30T03:30:51.354Z",
+    "lastChecked": "2026-12-30T04:42:31.752Z",
+    "lastVerified": "2026-12-30T04:42:31.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T04:24:07.017Z",
-    "lastVerified": "2026-12-30T04:24:07.017Z",
+    "lastChecked": "2026-12-30T04:42:32.877Z",
+    "lastVerified": "2026-12-30T04:42:32.877Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -235,9 +235,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-29T21:00:38.371Z",
+    "lastChecked": "2026-12-30T04:42:26.763Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-29T21:00:38.371Z"
+    "lastVerified": "2026-12-30T04:42:26.763Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -3956,9 +3956,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-28T18:45:55.859Z",
+    "lastChecked": "2026-12-30T04:42:29.502Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-28T18:45:55.859Z"
+    "lastVerified": "2026-12-30T04:42:29.502Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -5403,9 +5403,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-28T21:50:29.143Z",
+    "lastChecked": "2026-12-30T04:42:24.289Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-28T21:50:29.143Z"
+    "lastVerified": "2026-12-30T04:42:24.289Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -8338,14 +8338,14 @@
     "officialUrl": "https://github.com/tw93/Pake",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T04:33:58.624Z",
-    "lastVerified": "2026-12-28T04:33:58.624Z",
+    "lastChecked": "2026-12-30T04:42:21.772Z",
+    "lastVerified": "2026-12-30T04:42:21.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-pake",
-    "contentHash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
+    "contentHash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12015,6 +12015,40 @@
     "contentHash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
     "promotedRulesCount": 1,
     "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-moss-image": {
+    "name": "Comfy-Org/MOSS-Image",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T04:42:19.394Z",
+    "lastVerified": "2026-12-30T04:42:19.394Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-moss-image",
+    "contentHash": "384d12423b3a674a43275157f1d210356f9d3d56142fadc67dea9722a9c7e881",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jithin-sabu-purge-app": {
+    "name": "jithin-sabu/purge-app",
+    "officialUrl": "https://github.com/jithin-sabu/purge-app",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T04:42:26.794Z",
+    "lastVerified": "2026-12-30T04:42:26.794Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

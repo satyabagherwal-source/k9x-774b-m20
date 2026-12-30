@@ -22747,3 +22747,7 @@
 | `CYCLE-20261230-R7XL` | `2026-12-30T04:23:46.665Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16553` | Yes (`fac0696d...`) |
 | `CYCLE-20261230-RCPT` | `2026-12-30T04:23:52.865Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16554` | Yes (`7e67fdc8...`) |
 | `CYCLE-20261230-RJUC` | `2026-12-30T04:24:02.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16555` | Yes (`3542069d...`) |
+| `CYCLE-20261230-F3DL` | `2026-12-30T04:42:20.505Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`384d1242...`) |
+| `CYCLE-20261230-F5ZC` | `2026-12-30T04:42:23.880Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16556` | Yes (`52f2c8d0...`) |
+| `CYCLE-20261230-F9TY` | `2026-12-30T04:42:28.870Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16557` | Yes (`a624d11a...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T04:43:13.510Z` | `jithin-sabu-purge-app` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-6A847650` [Domain L] | Yes (`f449bd10...`) |

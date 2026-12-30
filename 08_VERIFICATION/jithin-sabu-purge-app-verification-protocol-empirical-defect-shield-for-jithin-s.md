@@ -4,22 +4,22 @@
 {
   "source_repository": "jithin-sabu/purge-app",
   "source_url": "https://github.com/jithin-sabu/purge-app",
-  "source_version": "80d85c5e",
+  "source_version": "60f05622",
   "license": "MIT",
-  "timestamp": "2026-12-23T04:20:56.237Z",
+  "timestamp": "2026-12-30T04:42:29.301Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jithin-sabu-purge-app",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `80d85c5e`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T04:20:56.237Z`  
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `60f05622`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T04:42:29.301Z`  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jithin-sabu/purge-app` (Commit: `80d85c5e`)
+- **Target Repository**: `jithin-sabu/purge-app` (Commit: `60f05622`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:20:53.120Z  
+> **Harvest Timestamp**: 2026-12-30T04:42:26.794Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2267 stars
+- **Stars / Engagement**: 2306 stars
 
 ---
 
@@ -1078,6 +1078,10 @@ import Foundation
 /// actor. At most `width` items run at once, never more than there are cores;
 /// a walk of the disk passes a small width so a scan leaves the rest of the Mac
 /// room to work.
+///
+/// Each item runs in an autorelease pool of its own. The lanes loop over many
+/// items without returning to a run loop, so the Foundation objects one item
+/// made would otherwise stay in memory until the whole map is done.
 nonisolated enum ConcurrentMap {
     /// `outer` runs each lane on a thread of its own instead of through
     /// `concurrentPerform`, for a map whose items run maps of their own: GCD
@@ -1091,7 +1095,7 @@ nonisolated enum ConcurrentMap {
         _ transform: (T) -> R
     ) -> [R] {
         let lanes = min(max(1, width), items.count)
-        guard lanes > 1 else { return items.map(transform) }
+        guard lanes > 1 else { return items.map { item in autoreleasepool { transform(item) } } }
         var results = [R?](repeating: nil, count: items.count)
         var next = 0
         let lock = NSLock()
@@ -1104,7 +1108,7 @@ nonisolated enum ConcurrentMap {
                 next += 1
                 lock.unlock()
                 guard index < items.count else { return }
-                let value = transform(items[index])
+                let value = autoreleasepool { transform(items[index]) }
                 lock.lock()
                 results[index] = value
                 lock.unlock()
@@ -1269,7 +1273,7 @@ extension ConcurrentMap {
                 busy += 1
                 condition.unlock()
 
-                let steps = read(item)
+                let steps = autoreleasepool { read(item) }
 
                 condition.lock()
                 var resolved: [TreeStep<Value, Int>] = []
@@ -1307,23 +1311,7 @@ extension ConcurrentMap {
 /// A stop signal that work on `ConcurrentMap`'s threads can read. There
 /// `Task.isCancelled` is always false, since those threads run no task, so the
 /// caller raises this from `withTaskCancellationHandler`'s `onCancel` instead.
-nonisolated final class CancellationFlag: @unchecked Sendable {
-    private let lock = NSLock()
-    private var raised = false
-
-    var isRaised: Bool {
-        lock.lock()
-        defer { lock.unlock() }
-        return raised
-    }
-
-    func raise() {
-        lock.lock()
-        raised = true
-        lock.unlock()
-    }
-}
-
+nonisolated final class CancellationFla
 ```
 
 ### Core Architecture Module: `purge/Utilities/ContainerAccessGate.swift`
@@ -1371,11 +1359,11 @@ nonisolated enum ContainerAccessGate {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #662** (2026-12-28): **Uninstalling while the app list loads can trash files another app still uses**
+  *Symptoms*: Uninstalling an app while Purge is still loading the app list can move files to the Trash that another installed app still uses.  ## What happens  When you uninstall an app, Purge keeps any leftover another installed app shares, such as the settings two copies of one app use. It looked for those other apps in the list on screen. A scan empties that list when it starts and fills it app by app, and Stop leaves it short. An app that isn't on the list yet is missed.  ## What you would see  1. Have two copies of an app, such as one in Applications and one on an external drive. 2. Open the App Uninstaller, and uninstall one copy before the other shows up in the list. 3. The review sheet has the shared files ticked, without "Kept, still used by". They move to the Trash with the app. 4. The other copy opens without its settings.  The files are in the Trash, so you can put them back. The same can happen when you tap Retry on an app that would not move.  ## What should happen  Purge keeps the shared files, whatever the list shows at that moment.  Found in the safety review of 1.23.0 by reading the code, then confirmed with tests. Nobody has reported it.  Affected: v1.5.1 to v1.23.0. 
+
 - **Issue #579** (2026-12-19): **Uninstall Purge leaves Time Machine exclusions on build folders**
   *Symptoms*: ## What happens  Skip build folders in Time Machine (#560, shipped in 1.22.0, off by default) sets the backup exclusion that `tmutil addexclusion` sets on build folders such as `node_modules` and `target`. Purge keeps the list of folders it marked in `backup-exclusions.json`, in its Application Support folder.  Uninstall Purge (#330) turns off five background parts: the deleted-app watcher, the admin helper, the Finder right-click item, the cleanup reminder and launch at login. The exclusions are not one of them.  - With "Also move settings and history to the Trash" ticked, the list goes to the Trash and the marks stay on the folders. - With it unticked, the list and the marks both stay.  Either way the folders stay out of backups with no app left to show or undo it. The only way to see them is `tmutil isexcluded <folder>`.  ## How much it matters  Only people who turned the setting on are affected. The marked folders are ones a Safe rule names in a project with a lockfile, so nothing is lost that can't be rebuilt, and a folder that gets replaced (a fresh `npm install`) loses the mark by itself. It is still a trace Purge leaves behind after it uninstalls itself.  ## Proposed fix  Add a part to Uninstall Purge, listed only when Purge's list has entries or can't be read. It turns the setting off and runs the existing clear pass (`BuildFolderBackupExclusion.clearAll`), which takes away only Purge's own marks, and only from a folder that is still the one it marked. A mark that ca
-
-- **Issue #576** (2026-12-18): **An open file reads as closed when lsof prints its name escaped**
-  *Symptoms*: Purge asks `lsof` which files are open before it moves, deletes or evicts some things. It reads an open file as closed when the file's path has a character `lsof` prints escaped.  ## What happens  `OpenFileCheck` runs `lsof -F pcn -u <uid>` and compares each `n` line to a path as printed. `lsof` does not print every name as it is on disk:  - a byte its locale can't print becomes `\xHH` - a backslash becomes `\\` - a control character becomes `\t`, `\n` or `^X`  launchd starts Purge in the C locale, so every byte outside ASCII is escaped. A file named `café.zip` is listed as `caf\xc3\xa9.zip`. That matches no path, so the check answers "free".  The paths this hits:  - an accent or any other non-ASCII letter, such as CJK text - macOS's narrow no-break space (U+202F), which macOS puts in names like `Screenshot 2026-12-18 at 6.59.48 PM.png` - a backslash, a tab or another control character  The same goes for a folder above the file, such as a home folder or project folder with an accent in its name.  ## Who calls the check  Every caller is affected: Move to… in Large Files, Keep Only in iCloud, command-line tools, AI models, old tool versions, finished worktrees, Xcode build folders, the Cowork VM image, VM folders in Large Files, and the build-cache check in scheduled cleans.  ## How it was found  In a live run of unreleased code for #368, a file with U+202F in its name was deleted while a process held it open. That code is not on `main`, but the check it called is.  ## Fix  Rea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1392,1345 +1380,879 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc7d6d2d` (2026-12-19)
-**Commit Message**: fix: count a hard-linked file once when a folder is emptied entry by entry (#581) (#583)
+### Incident Patch 1: `0d715e1a` (2026-12-28)
+**Commit Message**: fix: stop treating bin and obj beside a lone .sln as build output (#653)
 
-* fix: count a hard-linked file once when a folder is emptied entry by entry (#581)
+dotnet build writes bin and obj beside each project file, not beside the
+solution. A bin next to a lone .sln can be the user's own scripts, and it was
+Safe, so a scheduled clean could take it. In every version since v1.4.0.
 
-A clean of the Telegram media cache said 22 GB was cleaned from a row
-that showed 11 GB. The row is one walk of the folder, which counts a
-file once. The clean summed the entries, and counted a file once for
-every name it had among them. Telegram keeps a download as
-`<name>` and `<name>_partial`, two names for one file.
+Only a .csproj, .fsproj or .vbproj unlocks them now. Skip build folders in Time
+Machine also left such folders out of backups in v1.22.0, so while it is on the
+next Dev Projects scan takes those marks off. It leaves a mark alone when it
+can't list the folder beside it, and without Full Disk Access it looks only
+where a limited scan may.
 
-contentsEntrySizes now counts a file identity (device and inode) once
-across the whole list, for files at the top and files inside folders.
-The bytes go to the first entry that holds a name of the file. The
-other names count nothing. When the first entry fails to move, its
-failed row keeps the bytes for a Retry.
-
-A folder entry now counts its 512-byte blocks without rounding up to a
-kilobyte, so the entries can't add up to more than the row.
-
-Only the numbers change. The same entries are offered, moved and
-refused as before.
-
-On one Mac's Telegram folder (3,093 entries, 1,003 files with two
-names) the row was 1,026,068,480 bytes. The entries summed to
-1,098,153,984 before and 1,026,060,288 aft
-
-**File**: `PurgeTests/ContentsHardLinkTests.swift` (added, +318/-0)
+**File**: `PurgeTests/BuildFolderBackupExclusionTests.swift` (modified, +96/-0)
 ```diff
-@@ -0,0 +1,318 @@
-+import Foundation
-+import Testing
-+@testable import Purge
-+
-+/// A folder emptied entry by entry books each file once, however many names it
-+/// has in the folder, so the clean's figure agrees with the row's (#581).
-+/// Telegram keeps much of its media under two names. Summing the names said
-+/// 22 GB was cleaned from a row that showed 11 GB.
-+@Suite("Contents hard links")
-+struct ContentsHardLinkTests {
-+    private let fm = FileManager.default
-+
-+    private func makeFolder() throws -> URL {
-+        let url = fm.temporaryDirectory
-+            .appendingPathComponent("ContentsHardLinkTests-\(UUID().uuidString)/media", isDirectory: true)
-+        try fm.createDirectory(at: url, withIntermediateDirectories: true)
-+        return url
-+    }
-+
-+    private func remove(_ folder: URL) {
-+        try? fm.removeItem(at: folder.deletingLastPathComponent())
-+    }
-+
-+    private func write(_ bytes: Int, to url: URL) throws {
-+        try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-+        try Data((0..<bytes).map { UInt8(truncatingIfNeeded: $0 &* 31) }).write(to: url)
-+    }
-+
-+    /// A second name for the same file, not a copy.
-+    private func link(_ source: URL, to destination: URL) throws {
-+        try fm.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
-+        try fm.linkItem(at: source, to: destination)
-+    }
-+
-+    private func allocated(_ url: URL) throws -> Int64 {
-+        Int64(try #require(url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize))
-+    }
-+
-+    /// What the scan shows for a row: the folder sized whole.
-+    private func scanned(_ folder: URL) throws -> Int64 {
-+        try #require(FolderSizing.directorySizes(at: [folder], split: .spread)[folder.standardizedFileURL.path])
-+    }
-+
-+    private func total(_ sizes: [URL: Int64]) -> Int64 {
-+        sizes.values.reduce(0, +)
-+    }
-+
-+    @Test("Two names at the top for one file count as one file")
-+    func twoTopLevelNamesCountOnce() throws {
-+        let media = try makeFolder()
-+        defer { remove(media) }
-+        let photo = media.appendingPathComponent("photo")
-+        let twin = media.appendingPathComponent("photo_partial")
-+        try write(200_000, to: photo)
-+        try link(photo, to: twin)
-+        let bytes = try allocated(photo)
-+
-+        let sizes = FileDeleter.contentsEntrySizes([photo, twin])
-+        #expect(total(sizes) == bytes)
-+        // The first name listed takes the bytes, whichever it is.
-+        #expect(sizes[photo] == bytes)
-+        #expect(sizes[twin] == 0)
-+        let reversed = FileDeleter.contentsEntrySizes([twin, photo])
-+        #expect(reversed[twin] == bytes)
-+        #expect(reversed[photo] == 0)
-+    }
-+
-+    @Test("A file named at the top and inside a folder counts once")
-+    func aTopLevelNameAndOneInAFolderCountOnce() throws {
-+        let media = try makeFolder()
-+        defer { remove(media) }
-+        let video = media.appendingPathComponent("video")
-+        let cache = media.appendingPathComponent("cache", isDirectory: true)
-+        try write(300_000, to: video)
-+        try link(video, to: cache.appendingPathComponent("video"))
-+        try write(50_000, to: cache.appendingPathComponent("thumbnail"))
-+        let bytes = try allocated(video)
-+        let cacheAlone = try scanned(cache)
-+
-+        let fileFirst = FileDeleter.contentsEntrySizes([video, cache])
-+        #expect(fileFirst[video] == bytes)
-+        #expect(fileFirst[cache] == cacheAlone - bytes)
-+
-+        let folderFirst = FileDeleter.contentsEntrySizes([cache, video])
-+        #expect(folderFirst[cache] == cacheAlone)
-+        #expect(folderFirst[video] == 0)
-+
-+        #expect(total(fileFirst) == cacheAlone)
-+        #expect(total(folderFirst) == cacheAlone)
-+    }
-+
-+    @Test("A file named in two folders counts once")
-+    func namesInTwoFoldersCountOnce() throws {
-+        let media = try makeFolder()
-+        defer { remove(media) }
-+        let storage = media.appendingPathComponent("storage", isDirectory: true)
-+        let cache = media.appendingPathComponent("cache", isDirectory: true)
-+        let original = storage.appendingPathComponent("deep/voice")
-+        try write(250_000, to: original)
-+        try link(original, to: cache.appendingPathComponent("voice"))
-+        try write(40_000, to: cache.appendingPathComponent("lone"))
-+        let bytes = try allocated(original)
-+        let storageAlone = try scanned(storage)
-+        let cacheAlone = try scanned(cache)
-+
-+        let sizes = FileDeleter.contentsEntrySizes([storage, cache])
-+        #expect(sizes[storage] == storageAlone)
-+        #expect(sizes[cache] == cacheAlone - bytes)
-+        #expect(total(sizes) == storageAlone + cacheAlone - bytes)
-+    }
-+
-+    /// The row's size comes from one walk of the folder, which counts a file
-+    /// once. The entries have to add up to the same figure.
-+    @Te
-```
-
-**File**: `PurgeTests/FolderWalkerTests.swift` (modified, +25/-0)
-```diff
-@@ -196,6 +196,31 @@ struct FolderWalkerTests {
-         #expect(FolderSizing.walkedSizes(at: [one, two]) == sizes)
+@@ -159,6 +159,102 @@ struct BuildFolderBackupExclusionTests {
+         #expect(try Data(contentsOf: ledger.fileURL) == garbage)
      }
  
-+    /// Kept apart, a hard-linked file is listed once per folder under one
-+    /// identity, and with the rest it adds up to what `sizes` counts (#581).
-+    @Test
-+    func linkedFilesKeptApartAddUpToTheSameSize() throws {
-+        let base = try makeTemporaryDirectory()
-+        defer { try? fm.removeItem(at: base) }
-+        let (one, two) = try makeTree(in: base)
-+        let missing = base.appendingPathComponent("missing").path
++    /// v1.22.0 took a `bin` beside a lone `.sln` for build output.
++    @Test("A listed bin that no project file vouches for goes back into backups")
++    func unprovenBuildOutputIsUnmarked() throws {
++        let fixture = try Fixture()
++        let ledger = ledger()
++        defer { try? FileManager.default.removeItem(at: ledger.fileURL) }
++        let scripts = try fixture.folder("solution/bin")
++        let output = try fixture.folder("project/bin")
++        let modules = try fixture.folder("app/node_modules")
++        let theirs = try fixture.folder("other/bin")
++        try Data().write(to: scripts.deletingLastPathComponent().appendingPathComponent("All.sln"))
++        try Data().write(to: output.deletingLastPathComponent().appendingPathComponent("App.csproj"))
++        _ = BuildFolderBackupExclusion.mark([scripts.path, output.path, modules.path], ledger: ledger)
++        try setExcluded(true, theirs)
 +
-+        let apart = FolderWalker.shared.sizesKeepingLinkedFilesApart(of: [one.path, two.path, missing])
-+        try #require(apart.count == 3)
-+        let first = try #require(apart[0])
-+        let second = try #require(apart[1])
-+        #expect(apart[2] == nil)
++        #expect(BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, access: { .full }) == [scripts.path])
 +
-+        // `one` holds two names of the file and `two` a third.
-+        #expect(first.linkedFiles.count == 1)
-+        #expect(first.linkedFiles == second.linkedFiles)
-+        for (folder, read) in [(one, first), (two, second)] {
-+            let blocks = read.blocks + read.linkedFiles.values.reduce(0, +)
-+            #expect(FolderWalker.kilobyteRounded(blocks: blocks) == du(folder.path))
++        #expect(BuildFolderBackupExclusion.isExcluded(scripts.path) == false)
++        for kept in [output, modules, theirs] {
++            #expect(BuildFolderBackupExclusion.isExcluded(kept.path) == true, "\(kept.path)")
 +        }
-+        #expect(FolderWalker.shared.sizesKeepingLinkedFilesApart(of: []).isEmpty)
++        #expect(BuildFolderBackupExclusion.listedCount(ledger: ledger) == 2)
 +    }
 +
-     // MARK: walkedSize
- 
-     /// `walkedSize` as it was before it used the walker: every regular file's
-```
-
-**File**: `purge/Services/FileDeleter.swift` (modified, +53/-14)
-```diff
-@@ -656,7 +656,8 @@ nonisolated final class FileDeleter: Sendable {
-                         // leaves out entries the policy refuses, failed moves and
-                         // hidden files instead of claiming the folder's scanned size
-                         // (#59). Measuring here also stops Crash Reports being counted
--                        // twice when it is emptied before Application Logs.
-+                        // twice when it is emptied before Application Logs. A file
-+                        // with several names among the entries counts once (#581).
-                         let offered = contents.filter { DeletionSafetyPolicy.isOfferedForCleanup($0) }
-                         let entrySizes = Self.contentsEntrySizes(offered)
-                         for contentURL in offered {
-@@ -1359,27 +1360,65 @@ nonisolated final class FileDeleter: Sendable {
-     /// On-disk size of each entry about to be moved, counted the way the scan sized
-     /// the row (#131): a file's or link's allocated size, or its share when it is a
-     /// full APFS clone (`SharedBlocks`), and the folder walk for folders.
-+    ///
-+    /// A file with several hard links counts once across the whole list, as it
-+    /// does in the row, which one walk of the folder sized (#581). Telegram keeps
-+    /// much of its media under two names, and counting every name booked up to
-+    /// twice what the row showed. The file's bytes go to the first entry in
-+    /// `entries` that holds a name of it, a file at the top or a folder with it
-+    /// inside. Its other names count nothing, whichever of them moves. So when
-+    /// that first entry stays, its failed row keeps the bytes for a Retry, and
-+    /// the total booked falls short of the row. It never passes it. For the same
-+    /// reason a folder counts its 512-byte blocks as they are, not rounded up to
-+    /// a kilobyte as a row is.
-     static func contentsEntrySizes(_ entries: [URL]) -> [URL: Int64] {
-+        let keys = Set(contentsEntryKeys)
-+        let values = entries.map { try? $0.resourceValues(forKeys: keys) }
-+        let isFolder = values.map { $0?.isDirectory == true && $0?.isSymbolicLink != true }
-+        let folders = zip(entries, isFolder).filter(\.1).map { $0.0.standardizedFileURL.path }
-+        var walked = FolderWalker.shared.sizesKeepingLinkedFilesApart(of: folders).makeIterator()
++    @Test("Without Full Disk Access, a listed bin a limited scan may not look at keeps its mark")
++    func limitedScanLeavesProtectedMarks() throws {
++        let fixture = try Fixture()
++        let ledger = ledger()
++        defer { try? FileManager.default.removeItem(at: ledger.fileURL) }
++        let home = try fixture.folder("home")
++        let open = try fixture.folder("home/Developer/solution/bin")
++        let guarded = try fixture.folder("home/Documents/solution/bin")
++        let outside = try fixture.folder("drive/solution/bin")
++        // Marked as a real folder, then moved away with a link left in its place.
++        let linked = try fixture.folder("home/Developer/moved/bin")
++        _ = BuildFolderBackupExclusion.mark([open.path, guarded.path, outside.path, linked.path], ledger: ledger)
++        let away = outside.deletingLastPathComponent().appendingPathComponent("moved")
++        try FileManager.default.moveItem(at: linked.deletingLastPathComponent(), to: away)
++        try FileManager.default.createSymbolicLink(at: linked.deletingLastPathComponent(), withDestinationURL: away)
 +
-         var sizes: [URL: Int64] = [:]
--        var folders: [URL] = []
--        for entry in entries {
--            let values = try? entry.resourceValues(forKeys: Set(contentsEntryKeys))
--            if values?.isDirectory == true, values?.isSymbolicLink != true {
--                folders.append(entry)
-+        // The files at the top and the hard-linked files in folders that an
-+        // earlier entry has counted.
-+        var counted = Set<FileKey>()
-+        for (index, entry) in entries.enumerated() {
-+            if isFolder[index] {
-+                // nil for a folder that could not be read.
-+                guard let folder = walked.next() ?? nil else {
-+                    sizes[entry] = 0
-+                    continue
-+                }
-+                var blocks = folder.blocks
-+                for (file, fileBlocks) in folder.linkedFiles where counted.insert(file).inserted {
-+                    blocks += fileBlocks
-+                }
-+                sizes[entry] = blocks * 512
-             } else {
--                let allocated = Int64(values?.totalFileAllocatedSize ?? 0)
--                sizes[entry] = allocated == 0 ? 0 : SharedBlocks.countedBytes(ofFileAt: entry.path, allocated: allocated)
--            }
--        }
--        if !folders.isEmpty {
--            let measured = FolderSizing.directorySizes(at: folders, split: .spread)
--            for folder in folders {
--                sizes[folder] = measured[folder.standardizedFileURL.path] ?? 0
-+                let allocated = Int64(values[index]?.totalFileAllocatedSize ?? 0)
-+                guard allocated != 0, isFirstName(of: entry, counted: &counted) else {
-+                    sizes[entry] = 0
-+                    continue
-+                }
-+                sizes[entry] = SharedBlocks.countedBytes(ofFileAt: entry.path, allocated: allocated)
-             }
-         }
-         return sizes
-     }
- 
-+    /// False for a file that is already in `counted`, which it joins otherwise.
-+    /// A file that can't be read is always a first name. The link itself is
-+    /// read, never its target.
-+    ///
-+    /// The link count is not asked. Telegram takes a download's `_partial` name
-+    /// away when it finishes, and a file whose other name went after an earlier
-+    /// entry counted it has one link by now. It is still the same file.
-+    static func isFirstName(of file: URL, counted: inout Set<FileKey>) -> Bool {
-+        var info = stat()
-+        guard lstat(file.path, &info) == 0 else { return true }
-+        return counted.insert(FileKey(device: info.st_dev, fileID: UInt64(info.st_ino))).ins
-```
-
-**File**: `purge/Utilities/FolderWalker.swift` (modified, +59/-2)
-```diff
-@@ -98,6 +98,29 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-         return (totals.bytes, totals.lastUsed)
-     }
- 
-+    /// What `sizes` adds up for each folder, in 512-byte blocks and not rounded
-+    /// to a kilobyte, with the files that have several hard links left out of
-+    /// the blocks and listed by identity. `sizes` counts such a file in every
-+    /// folder that holds a name of it. A caller that adds folders up, such as a
-+    /// clean that empties a folder entry by entry, counts each one once from
-+    /// this (#581). nil where a folder could not be read.
-+    func sizesKeepingLinkedFilesApart(
-+        of roots: [String],
-+        isCancelled: () -> Bool = { Task.isCancelled }
-+    ) -> [FolderBlocks?] {
-+        guard !roots.isEmpty else { return [] }
-+        let request = Request(
-+            rootCount: roots.count,
-+            counting: .du,
-+            staysOnVolume: false,
-+            known: [:],
-+            keepsLinkedFilesApart: true,
-+            onRootDone: nil
-+        )
-+        walk(roots, request: request, isCancelled: isCancelled)
-+        return request.folderBlocks()
-+    }
-+
-     private func walk(_ roots: [String], request: Request, isCancelled: () -> Bool) {
-         let startedAt = Date()
-         // Even a root's own `lstat` runs on a walker thread: inside a container
-@@ -230,6 +253,8 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-         let staysOnVolume: Bool
-         /// Folders sized elsewhere, in bytes: counted, never opened.
-         let known: [String: Int64]
-+        /// Files with several hard links go to `linkedBlocks`, not `blocks`.
-+        let keepsLinkedFilesApart: Bool
-         let onRootDone: ((Int, Int64?) -> Void)?
-         var pending: [Int]
-         /// 512-byte blocks for `.du`, bytes for `.regularFiles`.
-@@ -238,6 +263,9 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-         private var unreadable: [Bool]
-         private var finished: [Bool]
-         private var linked: [Set<FileKey>]
-+        /// Each folder's files with several hard links and their blocks, only
-+        /// with `keepsLinkedFilesApart`.
-+        private var linkedBlocks: [[FileKey: Int64]]
-         private var remaining: Int
-         /// `onRootDone` calls under way. `done` waits for them, so a caller
-         /// that finishes a stream after the walk loses no folder's report.
-@@ -258,18 +286,21 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-             counting: Counting,
-             staysOnVolume: Bool,
-             known: [String: Int64],
-+            keepsLinkedFilesApart: Bool = false,
-             onRootDone: ((Int, Int64?) -> Void)?
-         ) {
-             self.counting = counting
-             self.staysOnVolume = staysOnVolume
-             self.known = known
-+            self.keepsLinkedFilesApart = keepsLinkedFilesApart
-             self.onRootDone = onRootDone
-             pending = Array(repeating: 0, count: rootCount)
-             blocks = Array(repeating: 0, count: rootCount)
-             latest = Array(repeating: -.infinity, count: rootCount)
-             unreadable = Array(repeating: false, count: rootCount)
-             finished = Array(repeating: false, count: rootCount)
-             linked = Array(repeating: [], count: rootCount)
-+            linkedBlocks = Array(repeating: [:], count: rootCount)
-             remaining = rootCount
-         }
- 
-@@ -340,8 +371,14 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-                 directoryCount += 1
-                 blocks[root] += read.blocks
-                 latest[root] = max(latest[root], read.latest)
--                for file in read.linkedFiles where linked[root].insert(file.key).inserted {
--                    blocks[root] += file.blocks
-+                if keepsLinkedFilesApart {
-+                    for file in read.linkedFiles {
-+                        linkedBlocks[root][file.key] = file.blocks
-+                    }
-+                } else {
-+                    for file in read.linkedFiles where linked[root].insert(file.key).inserted {
-+                        blocks[root] += file.blocks
-+                    }
-                 }
-                 if known.isEmpty {
-                     children = read.folders
-@@ -394,9 +431,29 @@ nonisolated final class FolderWalker: @unchecked Sendable {
-                 return (total(index), lastUsed)
-             }
-         }
-+
-+        /// The results of a walk with `keepsLinkedFilesApart`.
-+        func folderBlocks() -> [FolderBlocks?] {
-+            lock.lock()
-+            defer { lock.unlock() }
-+            return blocks.indices.map { index in
-+                guard finished[index], !unreadable[index] else { return nil }
-+                return FolderBlocks(blocks: blocks[index], linkedFiles: linkedBlocks[index])
-+            }
++        #expect(BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, home: home, access: { .limited }) == [open.path])
++        for kept in [guarded, outside, linked] {
++            #expect(BuildFolderBackupExclusion.isExcluded(kept.path) == true, "\(kept.path)")
 +        }
++        #expect(BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, home: home, access: { .full }) == [guarded.path, outside.path, linked.path])
++    }
++
++    @Test("A mark stays when the folder beside it can't be listed, was replaced or is locked")
++    func marksTheRepairCannotJudgeOrChangeStay() throws {
++        let fixture = try Fixture()
++        let ledger = ledger()
++        defer { try? FileManager.default.removeItem(at: ledger.fileURL) }
++        let unlisted = try fixture.folder("unlisted/bin")
++        let replaced = try fixture.folder("replaced/bin")
++        let locked = try fixture.folder("locked/bin")
++        _ = BuildFolderBackupExclusion.mark([unlisted.path, replaced.path, locked.path], ledger: ledger)
++
++        let parent = unlisted.deletingLastPathComponent().path
++        try FileManager.default.setAttributes([.posixPermissions: 0o311], ofItemAtPath: parent)
++        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: parent) }
++        // The same name, marked by someone else.
++        try FileManager.default.moveItem(at: replaced, to: replaced.deletingLastPathComponent().appendingPathComponent("old"))
++        _ = try fixture.folder("replaced/bin")
++        try setExcluded(true, replaced)
++        try #require(chflags(locked.path, UInt32(UF_IMMUTABLE)) == 0)
++        defer { chflags(locked.path, 0) }
++
++        #expect(BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, access: { .full }).isEmpty)
++        for kept in [unlisted, replaced, locked] {
++            #expect(BuildFolderBackupExclusion.isExcluded(kept.path) == true, "\(kept.path)")
++        }
++        #expect(BuildFolderBackupExclusion.listedCount(ledger: ledger) == 3, "a later scan tries again")
++    }
++
++    @Test("A folder that just lost its mark isn't marked again by the same pass")
++    func clearedFolderIsNotMarkedAgain() async throws {
++        let fixture = try Fixture()
++        let ledger = ledger()
++        defer { try? FileManager.default.removeItem(at: l
+```
+
+**File**: `PurgeTests/ProjectArtifactCatalogTests.swift` (modified, +14/-0)
+```diff
+@@ -164,6 +164,20 @@ struct AnchoredArtifactTests {
+         )
      }
- }
  
-+/// One folder's 512-byte blocks with its hard-linked files kept apart, as
-+/// `FolderWalker.sizesKeepingLinkedFile
++    /// `dotnet build` writes `bin` and `obj` beside each project file. Beside a
++    /// lone solution a `bin` is as likely the user's own scripts, and it would
++    /// be Safe, so a scheduled clean would take it.
++    @Test(arguments: ["bin", "obj"])
++    func aSolutionAloneDoesNotUnlockBuildOutput(folder: String) throws {
++        let solution = try ProjectFixture(files: ["All.sln", "\(folder)/deploy.sh"], folders: ["src/App/\(folder)"])
++        defer { solution.cleanUp() }
++        #expect(!DeletionSafetyPolicy.isWhitelistedProjectArtifactPath(solution.url(folder), home: solution.containingHome))
++
++        let both = try ProjectFixture(files: ["All.sln", "App.csproj"], folders: [folder])
++        defer { both.cleanUp() }
++        #expect(DeletionSafetyPolicy.isWhitelistedProjectArtifactPath(both.url(folder), home: both.containingHome))
++    }
++
+     @Test("a nested artifact anchors on the project root, not its parent folder")
+     func nestedArtifactAnchorsOnRoot() throws {
+         let fixture = try ProjectFixture(files: ["ios/Podfile"], folders: ["ios/Pods"])
+```
+
+**File**: `purge/Models/ProjectArtifactCatalog.swift` (modified, +5/-2)
+```diff
+@@ -259,11 +259,14 @@ nonisolated enum ProjectArtifactCatalog {
+ 
+         // MARK: .NET
+ 
++        // A project file, not a solution: `dotnet build` writes `bin` and `obj`
++        // beside each project file, so a `bin` beside a lone `.sln` is as likely
++        // the user's own scripts, which no build brings back.
+         .init(kind: .dotnetBin, projectType: .dotnet, folder: "bin",
+-              rootMarkers: [], rootMarkerExtensions: ["csproj", "fsproj", "vbproj", "sln"], rebuildMarkers: [],
++              rootMarkers: [], rootMarkerExtensions: ["csproj", "fsproj", "vbproj"], rebuildMarkers: [],
+               reinstall: .command("cd \"{root}\" && dotnet build")),
+         .init(kind: .dotnetObj, projectType: .dotnet, folder: "obj",
+-              rootMarkers: [], rootMarkerExtensions: ["csproj", "fsproj", "vbproj", "sln"], rebuildMarkers: [],
++              rootMarkers: [], rootMarkerExtensions: ["csproj", "fsproj", "vbproj"], rebuildMarkers: [],
+               reinstall: .command("cd \"{root}\" && dotnet build")),
+ 
+         // MARK: PHP / Ruby
+```
+
+**File**: `purge/Services/BuildFolderBackupController.swift` (modified, +13/-3)
+```diff
+@@ -34,9 +34,14 @@ final class BuildFolderBackupController: ObservableObject {
+ 
+     private let defaults: UserDefaults
+     let ledger: BuildFolderBackupExclusion.Ledger
++    private let access: @Sendable () -> ScanAccess
+     private var lastPass: Task<Void, Never>?
+ 
+-    init(defaults: UserDefaults, ledger: BuildFolderBackupExclusion.Ledger) {
++    init(
++        defaults: UserDefaults, ledger: BuildFolderBackupExclusion.Ledger,
++        access: @escaping @Sendable () -> ScanAccess = { PermissionChecker().hasFullDiskAccess() ? .full : .limited }
++    ) {
++        self.access = access
+         self.defaults = defaults
+         self.ledger = ledger
+         isOn = defaults.bool(forKey: BuildFolderBackupExclusion.userDefaultsKey)
+@@ -112,13 +117,18 @@ final class BuildFolderBackupController: ObservableObject {
+ 
+     /// Marks the eligible folders in `artifacts` while the switch is on.
+     func markIfOn(_ artifacts: [ProjectCacheArtifact]) {
+-        enqueue { [ledger] in
++        enqueue { [ledger, access] in
+             // Read when the pass starts, so a pass queued before the switch
+             // went off marks nothing.
+             guard self.isOn else { return }
+             let result = await Task.detached(priority: .utility) {
++                let cleared = BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, access: access)
+                 // Off the main actor: the added folders may be read from disk.
+-                BuildFolderBackupExclusion.mark(BuildFolderBackupExclusion.candidates(artifacts), ledger: ledger)
++                // Not a folder that just lost its mark: its project file went
++                // after the scan listed it. Without case, as most drives compare.
++                let lost = Set(cleared.map { $0.lowercased() })
++                let candidates = BuildFolderBackupExclusion.candidates(artifacts).filter { !lost.contains($0.path.lowercased()) }
++                return BuildFolderBackupExclusion.mark(candidates, ledger: ledger)
+             }.value
+             self.failedToClearCount = 0
+             self.listUnreadable = result.listUnreadable
+```
+
+**File**: `purge/Services/BuildFolderBackupExclusion.swift` (modified, +37/-0)
+```diff
+@@ -229,6 +229,43 @@ nonisolated enum BuildFolderBackupExclusion {
+         return result
+     }
+ 
++    /// v1.22.0 also marked a `bin` or `obj` beside a lone `.sln`, which can hold
++    /// the user's own files, and those then stayed out of backups. Takes the mark
++    /// off each listed one that no project file vouches for, so Time Machine
++    /// keeps it again, and returns those. Without Full Disk Access it looks only
++    /// where a limited scan may; the rest waits for a full one. Blocking: call
++    /// it off the main actor.
++    static func clearMarksOnUnprovenBuildOutput(
++        ledger: Ledger,
++        home: URL = FileManager.default.homeDirectoryForCurrentUser,
++        access: () -> ScanAccess
++    ) -> Set<String> {
++        guard let listed = ledger.reload()?.filter({ ["bin", "obj"].contains(($0.key as NSString).lastPathComponent) }),
++              !listed.isEmpty else { return [] }
++        let access = access()
++        var cleared: [String: Mark] = [:]
++        for (path, mark) in listed {
++            let url = URL(fileURLWithPath: path, isDirectory: true)
++            let project = url.deletingLastPathComponent()
++            guard access == .full || (PathContainment.isInside(path, home.path)
++                      && ProtectedLocations.resolvedStayingInside(path, root: home) != nil),
++                  ProtectedLocations.isReadable(url, access: access, home: home),
++                  // A folder that can't be listed may still hold a project file.
++                  (try? FileManager.default.contentsOfDirectory(atPath: project.path)) != nil,
++                  let rules = ProjectArtifactCatalog.rulesByFolderName[url.lastPathComponent],
++                  !rules.contains(where: { $0.matchesRoot(project) }),
++                  case .ours(let identity) = ownership(path, mark),
++                  setExcluded(false, path: path, identity: identity) == .done else { continue }
++            cleared[path] = mark
++        }
++        guard !cleared.isEmpty else { return [] }
++        _ = ledger.update { entries in
++            for (path, mark) in cleared where entries[path] == mark { entries.removeValue(forKey: path) }
++            return true
++        }
++        return Set(cleared.keys)
++    }
++
+     struct ClearResult: Equatable, Sendable {
+         /// Marks taken away.
+         var cleared = 0
 ```
 
 ---
 
-### Incident Patch 2: `210f274e` (2026-12-19)
-**Commit Message**: feat: offer to quit the app that is using a build cache (#567) (#582)
+### Incident Patch 2: `fdacacc6` (2026-12-28)
+**Commit Message**: fix: offer DaVinci Resolve's CacheClip folder as Check First (#664)
 
-* feat: offer to quit the app that is using a build cache (#567)
+* fix: offer DaVinci Resolve's CacheClip folder as Check First
 
-The confirm sheet now names what is using each build cache you picked,
-in a note above the list. A normal app gets a Quit button, which sends
-the app's own Quit and never a force quit. A build or another tool is
-named with no button.
+~/Movies/CacheClip holds two kinds of files. Resolve renders the render
+cache again by itself. It makes optimized media again only when the user
+picks Generate Optimized Media, so the folder is not Safe.
 
-A pick in use stays unless you choose Clean Anyway. The main button
-moves and counts only the free picks, and each is checked once more
-right before it moves.
+Clean Safe Items and scheduled cleans no longer take it. The folder stays
+in the allowlist, so the user can still pick it. The explanation now says
+which part comes back by itself, in every language.
 
-Clean Safe Items, scheduled cleans and the shortcut are unchanged and
-never quit anything.
+A new test checks that the folder doesn't count as Safe cleanup. The
+safety notes have an entry for v1.8.1 to v1.23.0.
 
-* fix: show a terminal build as a build while Xcode is open (#567)
+* docs: link the CacheClip safety note to its pull request
 
-xcodebuild and swift build in a terminal run from inside Xcode.app, so
-the sheet showed them as Xcode and offered Quit Xcode, which would not
-stop them. A compiler or build driver in an app's bundle now counts as
-the app's only when the app is above it in the process tree.
-
-The feature docs now say that a confirmed clean goes ahead when Purge
-can't tell what is running.
-
-* fix: keep the in-use note short and spot late-starting builders (#567)
-
-A compiler that starts after the process list is read is see
-
-**File**: `CLAUDE.md` (modified, +2/-2)
+**File**: `PurgeTests/AllowlistAuditTests.swift` (modified, +42/-1)
 ```diff
-@@ -50,7 +50,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
- - Every cache and Dev Tools removal goes through `DeletionSafetyPolicy.evaluate(_:)`. Never add a delete path that skips it.
-   - The allowlist compares path text, so `isOfferedForCleanup` also asks `DeletionSafetyPolicy.allowlistLinkRefusesDeletion` (#420, #422). A path in an allowlist entry is refused when the entry, or any folder above the path up to home, is a link, even a link to another drive. A link below that moves to the Trash as a link, except a folder emptied entry by entry (`~/Library/Logs/DiagnosticReports`), which is refused when it is a link itself. A simulator device is left alone, because `simctl` removes it by its UDID. A new entry is covered when it is added. `AllowlistLinkTests` in `PurgeTests/AllowlistAuditTests.swift` checks each case.
-   - Ten rules in `evaluate` allow a path by its shape and have no entry: Application Support caches, Chromium caches outside it, container caches, Telegram media, gem downloads, Unity Asset Store downloads (#474), unfinished downloads, editor workspace storage, old CLI versions and Gradle leftovers. `isOfferedForCleanup` asks `DeletionSafetyPolicy.shapeLinkRefusesDeletion` for them (#424). The rule is the same, with the folder the shape names in place of the entry (`shapeMatchedFolder`): the cache folder, a container's `Data/Library/Caches`, Telegram's `media`, a gem `cache` folder, a Unity `Asset Store` folder, or the entry itself. The links macOS makes in an app container are not on the way to `Caches`, so they refuse nothing. A new shape rule, or a new shape in an old one, needs a row in `shapeMatchedFolder` and in `ShapeLinkTests`. The shape rules outside home (old browser frameworks, macOS installers, the clang module cache) and the project rules, which follow #190, have no such check.
--  - A scheduled clean and the Clean Safe Junk shortcut leave a build cache in use alone, because both can start with nobody at the Mac while a build is running. `PurgeStore.performScheduledClean` and `IntentRouter.cleanSafeJunk` pass `BuildCacheInUseCheck` to `FileDeleter.deleteItems`, which asks it about each item right before the move. A build cache stays when a process has something open in it (`lsof`), names it on its command line (`KERN_PROCARGS2`, which gives the program and arguments in one read; a running `npx` server has nothing open in `~/.npm/_npx`), or is a build tool that keeps its cache there (`toolsByCacheFolder`), and when either list, or the arguments of a running interpreter such as `node`, can't be read. Both lists hold only the user's own processes, so another account's tool using the cache is not seen. A new Safe cache of a build tool needs a row in `toolsByCacheFolder`: `everySafeToolCacheHasARow` fails without one for a fixed Dev Tools cache, and `everyKnownToolFolderInLibraryCachesHasARow` for a folder App Caches finds in `~/Library/Caches` by an alias of a Safe `packages` or `build` entry in `explanations.json`. Any other item is free without a look, because browsers and most apps keep their caches open all day. A clean the user starts in Purge (Clean Safe Items, the menu bar's Clean, the first scheduled clean's list) doesn't pass the check. A kept cache has no Retry, because a Retry doesn't look again. `PurgeTests/BuildCacheInUseCheckTests.swift` checks each rule.
-+  - A scheduled clean and the Clean Safe Junk shortcut leave a build cache in use alone, because both can start with nobody at the Mac while a build is running. `PurgeStore.performScheduledClean` and `IntentRouter.cleanSafeJunk` pass `BuildCacheInUseCheck` to `FileDeleter.deleteItems`, which asks it about each item right before the move. A build cache stays when a process has something open in it (`lsof`), names it on its command line (`KERN_PROCARGS2`, which gives the program and arguments in one read; a running `npx` server has nothing open in `~/.npm/_npx`), or is a build tool that keeps its cache there (`toolsByCacheFolder`), and when either list, or the arguments of a running interpreter such as `node`, can't be read. Both lists hold only the user's own processes, so another account's tool using the cache is not seen. A new Safe cache of a build tool needs a row in `toolsByCacheFolder`: `everySafeToolCacheHasARow` fails without one for a fixed Dev Tools cache, and `everyKnownToolFolderInLibraryCachesHasARow` for a folder App Caches finds in `~/Library/Caches` by an alias of a Safe `packages` or `build` entry in `explanations.json`. Any other item is free without a look, because browsers and most apps keep their caches open all day. A clean the user starts in Purge with one click (Clean Safe Items, the menu bar's Clean, the first scheduled clean's list) doesn't pass the check. The confirm sheet does (#567): `BuildCacheInUseOwners` names what is using each build cache on it, in a note above the list, and a normal app gets a Quit button there (a compiler or build driver inside an
+@@ -101,6 +101,47 @@ struct AllowlistNoLongerSafeTests {
+         #expect(info.level == .medium, "\(label) is \(info.level)")
+     }
+ 
++    /// DaVinci Resolve's `CacheClip` holds its render cache, which Resolve renders
++    /// again by itself, and optimized media, which it makes again only when the
++    /// user picks Generate Optimized Media. The second half forces the same row
++    /// Safe, to show the first is kept out by its level. Nothing is moved.
++    @MainActor
++    @Test
++    func resolveCacheClipIsNotSafeCleanup() throws {
++        let info = ExplanationResolver.initialSafetyForCacheFolder(
++            folderName: "CacheClip", friendlyHeadline: "CacheClip", path: AuditPaths.url("Movies/CacheClip")
++        )
++        #expect(info.level == .medium)
++
++        let scans = FakeScans()
++        defer { scans.cleanUp() }
++        scans.hasAccess = true
++        let store = scans.makeStore()
++        func row(_ safetyInfo: SafetyInfo) -> CacheItem {
++            CacheItem(
++                definitionKey: "davinci-cacheclip",
++                location: CacheLocation(
++                    path: AuditPaths.url("Movies/CacheClip"),
++                    sizeBytes: 1_000,
++                    lastModified: .distantPast,
++                    folderName: "CacheClip"
++                ),
++                appName: safetyInfo.headline,
++                safetyInfo: safetyInfo,
++                gitStatus: .clean
++            )
++        }
++
++        store.cacheItems = [row(info)]
++        #expect(store.manualSafeCleanupCandidates().isEmpty)
++        #expect(store.safeCleanupSummary.appCacheBytes == 0)
++
++        store.cacheItems = [row(SafetyInfo(
++            level: .safe, headline: "CacheClip", explanation: "", recoverySteps: "", reinstallCommand: nil
++        ))]
++        #expect(store.safeCleanupSummary.appCacheBytes == 1_000)
++    }
++
+     /// Project `.gradle` folders share the old key and stay Safe; only the global
+     /// `~/.gradle/caches` row moved.
+     @Test
+@@ -811,7 +852,7 @@ struct AllowlistAdditionTests {
+ 
+     @Test(arguments: [
+         ("Device Software Updates", SafetyLevel.safe),
+-        ("CacheClip", .safe),
++        ("CacheClip", .medium),
+         ("Aerial Wallpaper Videos", .medium),
+         ("Messages Previews", .safe),
+         ("Mail Downloads", .medium),
 ```
 
-**File**: `PurgeTests/BuildCacheInUseSheetTests.swift` (added, +527/-0)
+**File**: `PurgeTests/SafetyAllowlistSummaryTests.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,527 @@
+@@ -45,7 +45,7 @@ struct SafetyAllowlistSummaryTests {
+         }
+     }
+ 
+-    /// DaVinci Resolve's `~/Movies/CacheClip` is allowlisted and Safe, so the
++    /// DaVinci Resolve's `~/Movies/CacheClip` is allowlisted (Check First), so the
+     /// line must not say cleaning never touches movies.
+     @Test
+     func moviesIsNotNamedWhileCacheClipIsCleaned() {
+```
+
+**File**: `docs/safety-notes.md` (modified, +38/-0)
+```diff
+@@ -11,6 +11,44 @@ that belongs here, [SECURITY.md](../SECURITY.md) says how to report it.
+ 
+ Newest first.
+ 
++## 2026-12-28: DaVinci Resolve's optimized media was Safe to Clean
++
++**Found internally** while reviewing which video editors Purge covers, no report. **Fixed:** [#664](https://github.com/jithin-sabu/purge-app/pull/664), not shipped yet. **Affected:** v1.8.1 to v1.23.0.
++
++### What happened
++
++DaVinci Resolve keeps two kinds of files in `~/Movies/CacheClip`. It renders
++the render cache again by itself while caching is on. Optimized media is
++different: these are lighter copies of the user's clips, made only when the
++user picks Generate Optimized Media. The
++[Resolve 14.3 manual](https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_14_Reference_Manual.pdf)
++says both go to the same folder and that optimized media is kept until it is
++deleted. In a
++[thread on Blackmagic's forum](https://forum.blackmagicdesign.com/viewtopic.php?t=60000),
++one user deleted the folder's contents and saw clips go offline until they
++generated the media again.
++
++Purge offered the whole folder as Safe to Clean, and its explanation said
++Resolve renders everything again as you work.
++
++### Who was affected
++
++Nobody reported a loss. Anyone who ran Clean Safe Items or a scheduled clean
++with this folder present had it moved to the Trash. The original clips were
++never touched, but making optimized media again takes time on a large project.
++
++### What changed
++
++The folder is Check First, so only a clean where the user picks it can take it.
++The explanation says which part Resolve makes again only when asked.
++
++### What would have caught it earlier
++
++Checking each part of a folder against the app's own manual, not only the part
++the folder is best known for. `resolveCacheClipIsNotSafeCleanup` in
++[`PurgeTests/AllowlistAuditTests.swift`](../PurgeTests/AllowlistAuditTests.swift)
++fails if the folder counts as Safe again.
++
+ ## 2026-12-26: An audit found five removals that could take too much
+ 
+ **Found internally** in an audit of the whole code base, no report. **Fixed:** [#651](https://github.com/jithin-sabu/purge-app/pull/651), [#652](https://github.com/jithin-sabu/purge-app/pull/652), [#653](https://github.com/jithin-sabu/purge-app/pull/653), [#654](https://github.com/jithin-sabu/purge-app/pull/654) and [#655](https://github.com/jithin-sabu/purge-app/pull/655), shipped in v1.23.0. **Affected:** the versions named below, up to v1.22.0.
+```
+
+**File**: `purge/Resources/explanations.json` (modified, +2/-2)
+```diff
+@@ -3363,8 +3363,8 @@
+   {
+     "key": "davinci-cacheclip",
+     "display_name": "DaVinci Resolve Render Cache",
+-    "tag": "safe",
+-    "explanation": "Render cache and optimized media DaVinci Resolve keeps in your Movies folder. Resolve renders it again as you work, which takes time on large projects.",
++    "tag": "medium",
++    "explanation": "Render cache and optimized media from DaVinci Resolve. Resolve renders the cache again as you work, but makes optimized media again only if you ask it to.",
+     "bundle_ids": [],
+     "aliases": [
+       "CacheClip"
+```
+
+**File**: `purge/ar.lproj/Explanations.strings` (modified, +1/-1)
+```diff
+@@ -318,7 +318,7 @@
+ "Rebar3 Cache" = "ذاكرة Rebar3 المؤقتة";
+ "Records of app crashes saved by macOS. Safe to delete. These are only useful if you are reporting a bug to an app developer." = "سجلات أعطال التطبيقات التي يحفظها macOS. آمنة للحذف. لا تفيد إلا إن كنت تبلّغ مطوّر التطبيق عن خطأ.";
+ "Reminders Service" = "خدمة التذكيرات";
+-"Render cache and optimized media DaVinci Resolve keeps in your Movies folder. Resolve renders it again as you work, which takes time on large projects." = "ذاكرة العرض المؤقتة والوسائط المحسّنة من DaVinci Resolve في مجلد الأفلام. يعيد Resolve إنشاءها أثناء العمل، وهذا يستغرق وقتًا في المشاريع الكبيرة.";
++"Render cache and optimized media from DaVinci Resolve. Resolve renders the cache again as you work, but makes optimized media again only if you ask it to." = "ذاكرة العرض المؤقتة والوسائط المحسّنة من DaVinci Resolve. يعيد Resolve إنشاء الذاكرة المؤقتة أثناء العمل، أما الوسائط المحسّنة فلا يعيد إنشاءها إلا بطلب منك.";
+ "Rendered frames EffectCraft keeps so effects preview without rendering again. Safe to delete; EffectCraft renders them again when you open a project." = "إطارات معروضة يحفظها EffectCraft لمعاينة التأثيرات دون إعادة عرضها. آمنة للحذف؛ يعيد EffectCraft عرضها عند فتح مشروع.";
+ "Rendered previews and conformed audio from Premiere Pro and After Effects. The apps rebuild them on next launch, which can take minutes on large projects." = "معاينات معروضة وصوت مُطابق من Premiere Pro وAfter Effects. يعيد التطبيقان بناءها عند التشغيل التالي، وقد يستغرق ذلك دقائق في المشاريع الكبيرة.";
+ "RevenueCat Purchases" = "مشتريات RevenueCat";
+```
+
+**File**: `purge/pt-BR.lproj/Explanations.strings` (modified, +1/-1)
+```diff
+@@ -317,7 +317,7 @@
+ "Rebar3 Cache" = "Cache do Rebar3";
+ "Records of app crashes saved by macOS. Safe to delete. These are only useful if you are reporting a bug to an app developer." = "Registros de falhas de apps salvos pelo macOS. Pode apagar. Só servem para relatar um bug ao desenvolvedor do app.";
+ "Reminders Service" = "Serviço de Lembretes";
+-"Render cache and optimized media DaVinci Resolve keeps in your Movies folder. Resolve renders it again as you work, which takes time on large projects." = "Cache de render e mídia otimizada do DaVinci Resolve na pasta Filmes. O Resolve renderiza de novo ao trabalhar, o que demora em projetos grandes.";
++"Render cache and optimized media from DaVinci Resolve. Resolve renders the cache again as you work, but makes optimized media again only if you ask it to." = "Cache de render e mídia otimizada do DaVinci Resolve. O Resolve renderiza o cache de novo ao trabalhar, mas só recria a mídia otimizada se você pedir.";
+ "Rendered frames EffectCraft keeps so effects preview without rendering again. Safe to delete; EffectCraft renders them again when you open a project." = "Quadros que o EffectCraft guarda para prévias sem renderizar de novo. Pode apagar; o EffectCraft os renderiza de novo ao abrir um projeto.";
+ "Rendered previews and conformed audio from Premiere Pro and After Effects. The apps rebuild them on next launch, which can take minutes on large projects." = "Prévias renderizadas e áudio conformado do Premiere Pro e do After Effects. Os apps os recriam ao abrir, o que pode levar minutos em projetos grandes.";
+ "RevenueCat Purchases" = "Compras RevenueCat";
+```
+
+**File**: `purge/ru.lproj/Explanations.strings` (modified, +1/-1)
+```diff
+@@ -318,7 +318,7 @@
+ "Rebar3 Cache" = "Кэш Rebar3";
+ "Records of app crashes saved by macOS. Safe to delete. These are only useful if you are reporting a bug to an app developer." = "Записи macOS о сбоях приложений. Можно удалить. Они нужны, только если вы сообщаете разработчику об ошибке.";
+ "Reminders Service" = "Служба напоминаний";
+-"Render cache and optimized media DaVinci Resolve keeps in your Movies folder. Resolve renders it again as you work, which takes time on large projects." = "Кэш рендеринга и оптимизированные медиа DaVinci Resolve в «Фильмах». Resolve создаст их снова по ходу работы, это долго.";
++"Render cache and optimized media from DaVinci Resolve. Resolve renders the cache again as you work, but makes optimized media again only if you ask it to." = "Кэш рендеринга и оптимизированные медиа DaVinci Resolve. Кэш создаётся снова сам, оптимизированные медиа — только по запросу.";
+ "Rendered frames EffectCraft keeps so effects preview without rendering again. Safe to delete; EffectCraft renders them again when you open a project." = "Кадры EffectCraft для превью эффектов без рендеринга. Можно удалить: EffectCraft отрендерит их при открытии проекта.";
+ "Rendered previews and conformed audio from Premiere Pro and After Effects. The apps rebuild them on next launch, which can take minutes on large projects." = "Превью и подготовленное аудио Premiere Pro и After Effects. Создаются заново при запуске; на больших проектах это минуты.";
+ "RevenueCat Purchases" = "Покупки RevenueCat";
+```
+
+**File**: `purge/tr.lproj/Explanations.strings` (modified, +1/-1)
+```diff
+@@ -813,7 +813,7 @@
+ "iPhone, iPad or iPod updates Finder downloaded to update or restore a device, often 5 to 8 GB each. Finder downloads the current one again when needed." = "Finder'ın aygıt güncelleme veya geri yükleme için indirdiği iPhone, iPad, iPod güncellemeleri (çoğu 5 ila 8 GB). Finder gerekince en yenisini indirir.";
+ 
+ "DaVinci Resolve Render Cache" = "DaVinci Resolve Render Önbelleği";
+-"Render cache and optimized media DaVinci Resolve keeps in your Movies folder. Resolve renders it again as you work, which takes time on large projects." = "DaVinci Resolve'un Filmler klasöründeki render önbelleği ve optimize medya. Siz çalışırken Resolve yeniden işler; büyük projelerde zaman alır.";
++"Render cache and optimized media from DaVinci Resolve. Resolve renders the cache again as you work, but makes optimized media again only if you ask it to." = "DaVinci Resolve'un render önbelleği ve optimize medyası. Resolve önbelleği siz çalışırken yeniden işler, optimize medyayı ise yalnızca isterseniz.";
+ 
+ "Aerial Wallpaper Videos" = "Aerial Duvar Kâğıdı Videoları";
+ "Videos for the macOS aerial wallpapers and screen savers, often several GB. Nothing is lost, but the ones you use, and maybe others, download again." = "macOS aerial duvar kâğıtları ve ekran koruyucuları için videolar; çoğunlukla birkaç GB. Hiçbir şey kaybolmaz ancak kullandıklarınız ve belki diğerleri yeniden indirilir.";
+```
+
+---
+
+### Incident Patch 3: `aa259b04` (2026-12-28)
+**Commit Message**: fix: check the kept copy right before an extra copy goes (#652)
+
+Delete extra copies trusted the list from the scan. If the copy it keeps was
+deleted or edited after that, it moved the last good one to the Trash. Retry
+had the same gap, and so did Delete Now, which deletes permanently.
+
+The scan now stamps each copy when it compares them. DuplicateKeeperCheck looks
+at both files right before each move, again on Retry, and at the kept file
+before Delete Now deletes a copy. When only a file's change time moved, it reads
+the file again and compares the contents. On exFAT and FAT, which keep no change
+time, it always does. A copy that stays is listed with the reason.
+
+The safety notes get one entry for this and the four fixes before it (#651,
+#653, #654, #655).
+
+**File**: `CLAUDE.md` (modified, +3/-2)
+```diff
+@@ -54,6 +54,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
+   - Eleven rules in `evaluate` allow a path by its shape and have no entry: Application Support caches, Chromium caches outside it, container caches, Telegram media, gem downloads, Unity Asset Store downloads (#474), unfinished downloads, editor workspace storage, old CLI versions, Gradle leftovers and VN projects (#591). `isOfferedForCleanup` asks `DeletionSafetyPolicy.shapeLinkRefusesDeletion` for them (#424). The rule is the same, with the folder the shape names in place of the entry (`shapeMatchedFolder`): the cache folder, a container's `Data/Library/Caches`, Telegram's `media`, a gem `cache` folder, a Unity `Asset Store` folder, or the entry itself. The links macOS makes in an app container are not on the way to `Caches`, so they refuse nothing. A new shape rule, or a new shape in an old one, needs a row in `shapeMatchedFolder` and in `ShapeLinkTests`. The shape rules outside home (old browser frameworks, macOS installers, the clang module cache) and the project rules, which follow #190, have no such check.
+   - A scheduled clean and the Clean Safe Junk shortcut leave a build cache in use alone, because both can start with nobody at the Mac while a build is running. `PurgeStore.performScheduledClean` and `IntentRouter.cleanSafeJunk` pass `BuildCacheInUseCheck` to `FileDeleter.deleteItems`, which asks it about each item right before the move. A build cache stays when a process has something open in it (`lsof`), names it on its command line (`KERN_PROCARGS2`, which gives the program and arguments in one read; a running `npx` server has nothing open in `~/.npm/_npx`), or is a build tool that keeps its cache there (`toolsByCacheFolder`), and when either list, or the arguments of a running interpreter such as `node`, can't be read. Both lists hold only the user's own processes, so another account's tool using the cache is not seen. A new Safe cache of a build tool needs a row in `toolsByCacheFolder`: `everySafeToolCacheHasARow` fails without one for a fixed Dev Tools cache, and `everyKnownToolFolderInLibraryCachesHasARow` for a folder App Caches finds in `~/Library/Caches` by an alias of a Safe `packages` or `build` entry in `explanations.json`. Any other item is free without a look, because browsers and most apps keep their caches open all day. A clean the user starts in Purge with one click (Clean Safe Items, the menu bar's Clean, the first scheduled clean's list) doesn't pass the check. The confirm sheet does (#567): `BuildCacheInUseOwners` names what is using each build cache on it, in a note above the list, and a normal app gets a Quit button there (a compiler or build driver inside an app's bundle is that app's only when the app is above it in the process tree, so a terminal `xcodebuild` is a build with no button), which sends the app's own Quit and never a force quit, only on a click, and never to Purge, an app in `/System` or an app with no Dock icon. A tool outside any bundle is shown as the normal app above it in the process tree (`proc_pidinfo`; the private responsible-process call is not used), so an `npx` server Claude started reads as Claude. A tool with no app above it, or one started in a terminal app (`terminalBundles`, or any app that starts the tool's shell through `login`), gets a Stop button: `PurgeStore.askToClose` sends SIGTERM, never SIGKILL, only on a click, and only to a process that still has the program path and start time the sheet found (`BuildCacheInUseOwners.isStillRunning`), never to Purge, launchd or a program in `/System`, `/usr/libexec`, `/usr/sbin`, `/sbin` or `/Library/Apple`. A build never gets a button. The sheet's main button leaves the picks in use where they are and passes `confirmedCleanInUseCheck` for the rest, so a tool that started again keeps its cache. Clean Anyway moves every pick with no check, as before. When the lists can't be read, a clean confirmed on the sheet goes ahead. A kept cache has no Retry. The Retry of any other failed row from a clean confirmed on the sheet asks `confirmedCleanInUseCheck` again first (`DeletionSession.checksBuildCachesInUse`), and not after Clean Anyway. The command-line tool removal sheet has the same Quit and Stop buttons, through the same `askToClose`, when a process holds files in a ticked tool's folder. There the removal is refused until the files are free, with no Clean Anyway. A click on Quit or Stop never starts the removal: that takes its own click, which checks the open files again. After a refusal the sheet only watches the processes that refusal found (`updateCommandLineToolsInUse`), because the background jobs Purge started again hold the same files. There a process `lsof` listed earns a button only when it was already running before the listing began, so its id can't have changed hands, and an app earns Quit only when it opened no later than that process (`BuildCacheInUseOwners.holding`). `PurgeTests/BuildCacheIn
+```
+
+**File**: `PurgeTests/DuplicateKeeperCheckTests.swift` (added, +300/-0)
+```diff
+@@ -0,0 +1,300 @@
 +import Foundation
-+import os
 +import Testing
 +@testable import Purge
 +
-+/// The confirm sheet names what is using a build cache and offers to quit a
-+/// normal app (#567). Every process list here is made up, and cleans go through
-+/// a fake Trash that moves nothing. No test asks a real app to quit.
++/// Delete extra copies promises to keep one good copy. The list it works from can
++/// be days old, so each copy moves only while the kept one is still there and
++/// both are still the files that were compared.
 +@MainActor
-+@Suite("Build cache in use on the confirm sheet")
-+struct BuildCacheInUseSheetTests {
-+    private static let home = "/Users/a"
-+    private static let derivedData = URL(fileURLWithPath: "/Users/a/Library/Developer/Xcode/DerivedData", isDirectory: true)
-+    private static let npx = URL(fileURLWithPath: "/Users/a/.npm/_npx", isDirectory: true)
++@Suite("Delete extra copies keeps a copy that is really there")
++struct DuplicateKeeperCheckTests {
++    private let fm = FileManager.default
 +
-+    private static let xcode = BuildCacheInUseOwners.RunningApp(
-+        pid: 10, name: "Xcode", bundlePath: "/Applications/Xcode.app", canBeAskedToQuit: true
-+    )
-+    private static let xcodeOwner = InUseOwner.app(name: "Xcode", pid: 10, bundlePath: "/Applications/Xcode.app")
-+
-+    private func command(_ line: String, pid: pid_t, program: String? = nil) -> BuildCacheInUseCheck.RunningCommand {
-+        .init(line: line, program: program ?? String(line.split(separator: " ")[0]), pid: pid)
-+    }
-+
-+    private func usage(
-+        of folder: URL,
-+        commands: [BuildCacheInUseCheck.RunningCommand]?,
-+        openFiles: String? = "p1\ncNotes\nfcwd\nn/"
-+    ) -> BuildCacheInUseCheck.Usage {
-+        BuildCacheInUseCheck.usage(of: folder, home: Self.home, openFiles: { openFiles }, commands: { commands })
-+    }
-+
-+    // MARK: The processes behind the answer
-+
-+    @Test func everySignNamesItsProcess() {
-+        let found = usage(
-+            of: Self.derivedData,
-+            commands: [
-+                command("/sbin/launchd", pid: 1),
-+                command("/Applications/Xcode.app/Contents/MacOS/Xcode", pid: 10),
-+                command("/usr/bin/du -sh /Users/a/Library/Developer/Xcode/DerivedData", pid: 11),
-+            ],
-+            openFiles: "p12\ncSourceKitService\nf3\nn/Users/a/Library/Developer/Xcode/DerivedData/App/index.db"
-+        )
-+        #expect(found == .inUse([
-+            .init(pid: 10, program: "/Applications/Xcode.app/Contents/MacOS/Xcode", tool: "xcode"),
-+            .init(pid: 11, program: "/usr/bin/du", tool: nil),
-+            .init(pid: 12, program: "SourceKitService", tool: nil),
-+        ]))
-+    }
-+
-+    /// A process both lists show is named once, by the path it was started from.
-+    @Test func aProcessInBothListsIsNamedOnce() {
-+        let server = command("node /Users/a/.npm/_npx/5f/bin/serve", pid: 20, program: "node")
-+        let found = usage(
-+            of: Self.npx,
-+            commands: [server],
-+            openFiles: "p20\ncnode\nfcwd\nn/Users/a/.npm/_npx/5f"
-+        )
-+        #expect(found == .inUse([.init(pid: 20, program: "node", tool: nil)]))
-+    }
-+
-+    /// An interpreter whose arguments can't be read must not hide a process
-+    /// the open files do show. A confirmed clean goes ahead when the answer
-+    /// is "can't tell", so proof from either list has to win.
-+    @Test func openFilesStillCountWhenArgumentsCantBeRead() {
-+        let hidden = BuildCacheInUseCheck.RunningCommand(line: "/usr/bin/python3", program: "/usr/bin/python3", argumentsAreMissing: true, pid: 6)
-+        let holder = "p7\ncclang\nf3\nn/Users/a/Library/Developer/Xcode/DerivedData/x"
-+        #expect(usage(of: Self.derivedData, commands: [hidden], openFiles: holder) == .inUse([.init(pid: 7, program: "clang", tool: nil)]))
-+        #expect(BuildCacheInUseCheck.check(Self.derivedData, home: Self.home, openFiles: { holder }, commands: { [hidden] }) == .inUse)
-+        // With nothing open there it still can't be ruled out.
-+        #expect(usage(of: Self.derivedData, commands: [hidden]) == .unavailable)
-+        #expect(usage(of: Self.derivedData, commands: [hidden], openFiles: nil) == .unavailable)
-+    }
-+
-+    /// `check` and `usage` must never disagree: one feeds the sheet, the other
-+    /// decides at the move.
-+    @Test func theSheetAndTheMoveGiveTheSameAnswer() {
-+        let openInside = "p7\ncclang\nf3\nn/Users/a/Library/Developer/Xcode/DerivedData/x"
-+        let cases: [([BuildCacheInUseCheck.RunningCommand]?, String?)] = [
-+            (nil, nil),
-+            ([], "p1\ncNotes\nfcwd\nn/"),
-+            ([command("/sbin/launchd", pid: 1)], "p1\ncNotes\nfcwd\nn/"),
-+            ([command("/sbin/launchd", pid: 1)], nil),
-+            ([command("/sbin/launchd", pid: 1)], openInside),
-+            ([command("/usr/bin/xcodebuild build", pid: 5)], nil),
-+            ([command("/usr/bin/xcodebuild build", pid: 5)], openInside),
-+            ([.init(line: "/usr/bin/python3", program: "/usr/bin/python3", argumentsAreMissing: true, pid: 6)], openInside),
-+        ]
-+        for (commands, openFiles) in cases {
-+            let named = usage(of: Self.derivedData, commands: commands, openFiles: openFiles)
-+            let answer = BuildCacheInUseCheck.check(
-+                Self.derivedDa
-```
-
-**File**: `PurgeTests/PurgeStoreRetryTests.swift` (modified, +34/-0)
-```diff
-@@ -74,6 +74,40 @@ struct PurgeStoreRetryTests {
-         #expect(store.largeFiles.isEmpty)
-     }
- 
-+    /// A clean confirmed on the sheet asks whether each build cache is in use.
-+    /// Its Retry asks again, so a tool that started after a failed move keeps
-+    /// its cache. After Clean Anyway the retry doesn't ask, like the clean.
-+    @Test("A retry asks again whether a build cache is in use, unless the clean was Clean Anyway")
-+    func retryAsksAgainWhetherACacheIsInUse() async throws {
-+        let home = try Home()
-+        defer { home.remove() }
++    /// Two identical files in a throwaway home, scanned, with the review open.
++    @MainActor
++    private final class Fixture {
++        let home: URL
++        let keeper: URL
++        let copy: URL
 +        let trash = FakeTrash()
 +        let scans = FakeScans()
-+        defer { scans.cleanUp() }
-+        let store = scans.makeStore(fileDeleter: FileDeleter(home: home.url, trash: trash.trash))
-+        store.confirmedCleanInUseCheck = { _ in .inUse }
-+        let failure = Self.failure(for: home.payload, route: .cache)
++        let store: PurgeStore
 +
-+        let checked = Self.finishedRun(with: failure)
-+        checked.checksBuildCachesInUse = true
-+        #expect(await store.retryCleanFailure(failure, session: checked) == nil)
-+        #expect(checked.failedItems.map(\.reason) == [.cacheInUse])
-+        #expect(checked.failedItems.map(\.id) == [failure.id])
-+        #expect(trash.trashedPaths.isEmpty)
++        init(keeperName: String = "Movies/film.bin", copyName: String = "Downloads/film copy.bin") async throws {
++            let fm = FileManager.default
++            home = fm.temporaryDirectory.appendingPathComponent("purge-keeper-\(UUID().uuidString)", isDirectory: true)
++            keeper = home.appendingPathComponent(keeperName)
++            copy = home.appendingPathComponent(copyName)
++            let date = Date(timeIntervalSince1970: 1_700_000_000)
++            for url in [keeper, copy] {
++                try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
++                try Data(repeating: 0x5A, count: 64 * 1024).write(to: url)
++                try fm.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
++            }
++            scans.hasAccess = true
++            scans.largeFileEvents = [keeper, copy].map {
++                .file(LargeFile(path: $0, sizeBytes: 64 * 1024, lastUsed: date, category: .other))
++            }
++            store = scans.makeStore(fileDeleter: FileDeleter(home: home, trash: trash.trash))
++            await store.scanLargeFiles()
++            let store = store
++            try #require(await eventually { !store.largeFileDuplicates.isChecking && !store.largeFileDuplicates.index.isEmpty })
++            store.requestDuplicateCleanup()
++            try #require(store.pendingDuplicateCleanup?.sets.count == 1)
++        }
 +
-+        let anyway = Self.finishedRun(with: failure)
-+        _ = await store.retryCleanFailure(failure, session: anyway)
-+        #expect(anyway.failedItems.allSatisfy { $0.reason != .cacheInUse })
++        /// Confirms the review, keeping `keeper`.
++        func confirm() async throws {
++            let set = try #require(store.pendingDuplicateCleanup?.sets.first)
++            await store.confirmDuplicateCleanup(keeperByGroupID: [set.id: keeper.standardizedFileURL.path])
++        }
 +
-+        // A folder that has gone is not "in use", even with its tool running.
-+        // The row goes on to the engine, which clears it as already gone.
-+        let missing = Self.failure(for: home.url.appendingPathComponent("gone-\(UUID().uuidString)"), route: .cache)
-+        let gone = Self.finishedRun(with: missing)
-+        gone.checksBuildCachesInUse = true
-+        _ = await store.retryCleanFailure(missing, session: gone)
-+        #expect(gone.failedItems.allSatisfy { $0.reason != .cacheInUse })
++        var copyPath: String { copy.standardizedFileURL.path }
++
++        func cleanUp() {
++            scans.cleanUp()
++            try? FileManager.default.removeItem(at: home)
++        }
 +    }
 +
-     /// The same row with the cache route is what every retry used to be. The gate
-     /// refuses it, and the row now says so instead of offering Retry for good.
-     @Test("A row the gate refuses on retry becomes a safety skip and keeps its id")
++    /// Nothing moved, and the finished screen says why.
++    private func expectCopyStayed(_ fixture: Fixture, _ comment: Comment) throws {
++        #expect(fixture.trash.trashedPaths == [], comment)
++        let session = try #require(fixture.store.manualDeletionSession)
++        #expect(session.failedItems.map(\.path) == [fixture.copyPath], comment)
++        #expect(session.failedItems.first?.reason.explanation.hasPrefix("One of these copies") == true, comment)
++        #expect(session.failedItems.first?.reason.showsRetry == false, comment)
++    }
++
++    @Test func anUnchangedPairLosesItsExtraCopy() async throws {
++        let fixture = try await Fixture()
++        defer { fixture.cleanUp() }
++        try await fixture.confirm()
++        #expect(fixture.trash.trashedPaths == [fixture.copyPath])
++        #expect(fixture.store.manualDeletionSession?.failedItems.isEmpty == true)
++    }
++
++    @Test func aCopyStaysWhenTheKeptOneIsGone() async throws {
++        let fixture = try await Fixture()
++        defer { fixture.cleanUp() }
++        try fm.removeItem(at: fixture.keeper)
++        try await fixture.confirm()
++        try expectCopyStayed(fixture, "the kept file was deleted")
++    }
++
++    @Test func aCopyStaysWhenEitherFileWasEdited() async throws {
++        for editsKeeper in [true, false] {
++            let fixture = try await Fixture()
++            defer { fixture.cleanUp() }
++            // The same size, so only the date tells.
++            try Data(repeating: 0x33, count: 64 * 1024).write(to: editsKeeper ? fixture.keeper : fixture.copy)
++            try await fixture.confirm()
++            try expectCopyStayed(fixture, "edited the \(editsKeeper ? "kept file" : "copy")")
++        }
++    }
++
++    /// An app can edit a file and put its date back. Only the change time tells,
++    /// and a Finder tag moves that too, so then the contents are read again.
++    @Test func anEditThatPutsTheDateBackIsSeenAndATagIsNotAnEdit() async throws {
++        let edited = try await Fixture()
++        defer { edited.cleanUp() }
++        let date = try #require(fm.attributesOfItem(atPath: edited.keeper.path)[.modificationDate] as? Date)
++        try Data(repeating: 0x33, count: 64 * 1024).write(to: edited.keeper)
++        try fm.setAttributes([.modificationDate: date], ofItemAtPath: edited.k
 ```
 
-**File**: `docs/features.md` (modified, +1/-0)
+**File**: `PurgeTests/TrashedCopyTests.swift` (modified, +34/-0)
 ```diff
-@@ -121,6 +121,7 @@ The labels and explanations are there to be checked, not read cover to cover. Se
- ## Cleaning
- 
- - **Clean Selected**: pick specific rows, review in a confirmation sheet, then delete. Git and lockfile checks run before anything is removed
-+- **Build caches in use**: when an app or tool is using a build cache you picked, such as Xcode's build files, the confirmation sheet names it. For a normal app it offers **Quit**, the same request as choosing Quit in the app, never a force quit. A cache in use stays where it is unless you choose **Clean Anyway**, and Purge looks once more right before each move. When Purge can't tell what is running, a clean you confirm goes ahead
- - **Clean Safe Items**: on the Overview, moves every Safe to Clean item to the Trash after one confirmation
- - **Clean Safe Files**: the same safe cleanup from the menu bar
- - **Scheduled cleaning**: in **Settings → Cleaning**, turn on **Clean automatically** and choose how often (weekly, monthly, every 3 months, or a **Custom** interval you set in days, weeks, or months). Purge sends a local reminder when a clean is due and runs it the next time you open or switch to Purge, so the cleanup keeps happening without you thinking about it. The first time, Purge lists every item it would move to the Trash, with its path and size, and moves nothing until you choose Move to Trash. Not Now closes the list, and it opens again an hour later the next time you switch to Purge. It leaves a build cache alone while a build tool is using it, such as Xcode's DerivedData while Xcode is open. It never cleans in the background
-```
-
-**File**: `purge/ContentView.swift` (modified, +5/-0)
-```diff
-@@ -170,6 +170,11 @@ struct ContentView: View {
-                 DeletionConfirmSheet(
-                     candidates: store.deletionCandidatesForSheet,
-                     permanentIDs: store.permanentlyDeletedCandidateIDs(in: store.deletionCandidatesForSheet),
-+                    inUse: store.deletionSheetInUse,
-+                    quittingApps: store.deletionSheetQuittingApps,
-+                    stillOpenApps: store.deletionSheetStillOpenApps,
-+                    onQuit: { store.quitAppUsingBuildCache($0) },
-+                    onCleanAnyway: { store.userConfirmedDeletionFromPrimarySheet(cleaningAnyway: true) },
-                     onCancel: { store.dismissDeletionSheet() },
-                     onConfirm: {
-                         store.userConfirmedDeletionFromPrimarySheet()
-```
-
-**File**: `purge/Services/BuildCacheInUseCheck.swift` (modified, +66/-10)
-```diff
-@@ -25,6 +25,11 @@ import Foundation
- ///
- /// Both lists hold only the user's own processes, so another account's tool using
- /// the cache is not seen.
-+///
-+/// The confirm sheet of a clean the user starts asks `usage(of:)` for the same
-+/// answer with the processes behind it, to name what is using a build cache and
-+/// offer to quit it (#567). That clean asks `check` again before each move too,
-+/// unless the user chose Clean Anyway.
- nonisolated enum BuildCacheInUseCheck {
-     enum Result: Equatable, Sendable {
-         case free
-@@ -53,6 +58,8 @@ nonisolated enum BuildCacheInUseCheck {
-         /// True when only the program could be read. For an interpreter that hides
-         /// the script it runs, so nothing can be ruled out.
-         var argumentsAreMissing = false
-+        /// Zero in a list a test makes up.
-+        var pid: pid_t = 0
+@@ -601,6 +601,40 @@ struct TrashedCopyAccountingTests {
+         #expect(CleanupLedgerStore.HistorySnapshot(saved).bytesMovedToTrash == 5)
      }
  
-     /// Returns each of the user's processes, or nil when they could not be read.
-@@ -64,23 +71,71 @@ nonisolated enum BuildCacheInUseCheck {
-         openFiles: OpenFileCheck.Lister = OpenFileCheck.liveListing,
-         commands: CommandLister = liveCommands
-     ) -> Result {
-+        switch usage(of: folder, home: home, openFiles: openFiles, commands: commands, namingEveryUser: false) {
-+        case .free: return .free
-+        case .inUse: return .inUse
-+        case .unavailable: return .unavailable
++    /// Delete extra copies kept one file and moved the other here. Nothing deleted
++    /// from the Trash comes back, so the kept one is looked at once more.
++    @Test func anExtraCopyStaysInTheTrashOnceTheKeptOneIsGone() async throws {
++        defer { fixture.cleanUp() }
++        let scans = FakeScans()
++        defer { scans.cleanUp() }
++        let kept = ["one", "two"].map { fixture.root.appendingPathComponent($0) }
++        var sets: [DuplicateCopySet] = []
++        var copies: [TrashedCopy] = []
++        for (index, url) in kept.enumerated() {
++            try Data("same".utf8).write(to: url)
++            let stamp = try #require(DuplicateFileStamp(path: url.path))
++            let item = "/368/copy\(index)"
++            copies.append(try fixture.trashFile("copy\(index)", item: item, size: 2))
++            let files = [url, URL(fileURLWithPath: item)].map {
++                LargeFile(path: $0, sizeBytes: 4, lastUsed: Date(), category: .other)
++            }
++            sets.append(DuplicateCopySet(
++                id: "set\(index)", copies: files, suggestedKeeperID: files[0].id,
++                stamps: [files[0].id: stamp, files[1].id: stamp]
++            ))
 +        }
++        let session = session(copies, moved: 2)
++        session.duplicateKeeperCheck = DuplicateKeeperCheck(sets: sets, keeperByGroupID: [:])
++        try FileManager.default.removeItem(at: kept[0])
++
++        await scans.makeOfferingStore(trashedCopyRemover: fixture.remover).deleteTrashedCopies(of: session)
++
++        #expect(session.keptInTrash == [KeptInTrash(itemPath: "/368/copy0", reason: .keptCopyChanged)])
++        #expect(session.trashedCopies.isEmpty, "a second try would end the same way")
++        #expect(try FileManager.default.contentsOfDirectory(atPath: fixture.trash.path) == ["copy0"])
++        #expect(session.movedToTrashCount == 1 && session.removedPermanentlyCount == 1)
 +    }
 +
-+    // MARK: Who is using it
-+
-+    /// One process that is using a build cache, for a sheet that names it (#567).
-+    struct User: Equatable, Sendable {
-+        let pid: pid_t
-+        /// The path it was started from, or the short name `lsof` gives when
-+        /// only that list has it.
-+        let program: String
-+        /// The build tool it runs, from the cache's row in `toolsByCacheFolder`,
-+        /// or nil when it only has a file open there or names the folder.
-+        let tool: String?
-+    }
-+
-+    /// `Result`, with the processes behind `.inUse`.
-+    enum Usage: Equatable, Sendable {
-+        case free
-+        case inUse([User])
-+        case unavailable
-+    }
-+
-+    /// The same answer as `check`, with every process that counts. `check` stops
-+    /// at the first sign, so it reads the open files only when the command lines
-+    /// show nothing. A sheet that names the processes passes `namingEveryUser`
-+    /// and reads both lists.
-+    static func usage(
-+        of folder: URL,
-+        home: String = FileManager.default.homeDirectoryForCurrentUser.standardizedFileURL.path,
-+        openFiles: OpenFileCheck.Lister = OpenFileCheck.liveListing,
-+        commands: CommandLister = liveCommands,
-+        namingEveryUser: Bool = true
-+    ) -> Usage {
-         let tools = toolsKeepingACache(at: folder.standardizedFileURL.path, home: home)
-         guard !tools.isEmpty else { return .free }
- 
-         // An empty list is a failed read: this process is always in it.
-         guard let running = commands(), !running.isEmpty else { return .unavailable }
-         let spellings = OpenFileCheck.spellings(of: folder)
--        if running.contains(where: { names($0.line, anyOf: spellings) }) { return .inUse }
--        if running.contains(where: { !tools.isDisjoint(with: programNames(of: $0)) }) { return .inUse }
--        if running.contains(where: { $0.argumentsAreMissing && isInterpreter(lastName(of: $0.program[...])) }) {
--            return .unavailable
-+        var users: [User] = running.compactMap { command in
-+            let tool = tools.intersection(programNames(of: command)).min()
-+            guard tool != nil || names(command.line, anyOf: spellings) else { return nil }
-+            return User(pid: command.pid, program: command.program, tool: tool)
-         }
-+        if !users.isEmpty, !namingEveryUser { return .inUse(users) }
-+        // An interpreter whose arguments can't be read could be running
-+        // anything, so the folder is never free. The open files are still
-+        // read: a process they show is proof, and "in use" is the better
-+        // answer for a clean that goes ahead when it can't tell (#567).
-+        let cantRuleOut = users.isEmpty
-+            && running.contains(where: { $0.argumentsAreMissing && isInterpreter(lastName(of: $0.program[...])) })
- 
--        switch OpenFileCheck.check(folders: [folder], lister: openFiles) {
--        case .free: return .free
--        case .inUse: return .inUse
--        case .unavailable: return .unavailable
-+        guard let listing = openFiles() else { return users.isEmpty ? .unavailable : .inUse(users) }
-+        let known = Set(users.map(\.pid))
-+        for holder in OpenFileCheck.holders(in: listing, folders: Set(spellings)) where !known.contains(holder.pid) {
-+            let program = running.first { $0.pid == holder.pid }?.program ?? holder.command
-+            users.append(User(pid: holder.pid, program: program, tool: nil))
-         }
-+        if !users.isEmpty { return .inUse(users) }
-+        return cantRuleOut ? .unavailable : .free
+     /// One entry of a folder was put back and one is locked, so neither is claimed.
+     @Test func aFolderDeletedInPartIsSplitInHistory() async throws {
+         defer { fixture.cleanUp() }
 ```
 
-**File**: `purge/Services/BuildCacheInUseOwners.swift` (added, +205/-0)
+**File**: `docs/features.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,205 @@
-+import AppKit
-+import Darwin
+@@ -63,7 +63,7 @@ Find space-hogging personal files without digging through folders:
+ - Filter by **size** (5 MB to 1 GB) and **last used** (any time up to over 1 year ago)
+ - Category chips for videos, audio, images, PDFs, archives, documents, AI models, virtual machines, and other files
+ - **Installers**: the `.dmg`, `.pkg`, `.mpkg`, `.iso` and `.xip` files in Downloads and on the Desktop, at any size. The chip has a size filter of its own, which starts at **Any size**. Installers under the main size filter show only here, not under All or in the Overview's figures. Nothing is ticked for you, and it is never part of Clean Safe Items or a scheduled clean
+-- **Duplicates**: a byte-for-byte scan finds identical copies, groups them together, and shows how much you'd reclaim by keeping one. A **Duplicates** chip gathers them in one place. **Delete extra copies** clears a whole tab of duplicates in one go. It suggests a copy to keep per set and marks the rest for Trash, and you can move the keeper to a different copy before anything is deleted. Nothing is removed until you review and confirm
++- **Duplicates**: a byte-for-byte scan finds identical copies, groups them together, and shows how much you'd reclaim by keeping one. A **Duplicates** chip gathers them in one place. **Delete extra copies** clears a whole tab of duplicates in one go. It suggests a copy to keep per set and marks the rest for Trash, and you can move the keeper to a different copy before anything is deleted. Each copy goes only while the one you keep is still there and unchanged since the scan. Nothing is removed until you review and confirm
+ - Sort by size, date, or name; select files and review before deleting
+ - **Quick Look** preview and **Show in Finder** from each row
+ - Deletions move files to **Trash**, so nothing is permanently erased unless you turn on **Offer to delete cleaned items permanently** in Settings and then choose **Delete Now…** on the finished screen
+```
+
+**File**: `docs/safety-notes.md` (modified, +59/-0)
+```diff
+@@ -11,6 +11,65 @@ that belongs here, [SECURITY.md](../SECURITY.md) says how to report it.
+ 
+ Newest first.
+ 
++## 2026-12-26: An audit found five removals that could take too much
 +
-+/// Who is using a build cache, as the confirm sheet names it (#567).
-+nonisolated enum InUseOwner: Hashable, Sendable {
-+    /// A normal app. The sheet offers to quit it.
-+    case app(name: String, pid: pid_t, bundlePath: String)
-+    /// A compiler or build driver with no app of its own open.
-+    case build
-+    /// Anything else. It is named and left alone.
-+    case tool(name: String)
++**Found internally** in an audit of the whole code base, no report. **Fixed:** not yet shipped. **Affected:** the versions named below, up to v1.22.0.
++
++### What happened
++
++Everything here went to the Trash, except the Homebrew formulae and what
++Delete Now… removes, which are gone permanently.
++
++- **Xcode Archives turned Safe** (since v1.1.0). The row is Check First, but the
++  code made it Safe when the folder held no `.xcarchive`. A folder of zipped
++  archives or exported apps then went with Clean Safe Items and scheduled
++  cleans. It also read as Safe when the folder couldn't be listed.
++- **Delete extra copies trusted an old list** (since v1.5.0). It never checked
++  that the copy it keeps was still there. Delete that copy in Finder after the
++  scan, or edit it, and the review moved the last good one. A Retry had the same
++  gap. So did Delete Now… (since v1.22.0), which deletes from the Trash
++  permanently when its switch in Settings is on.
++- **A `.sln` made `bin` and `obj` Safe** (since v1.4.0). `dotnet build` writes
++  them beside each project file. Beside a lone solution, a `bin` can be the
++  user's own scripts. In v1.22.0, Skip build folders in Time Machine also left
++  such a folder out of backups when it was on.
++- **Old editor data was offered for projects on an unplugged drive** (since
++  v1.8.1). Purge checked only paths that start with `/Volumes`. A project behind
++  a link in home, or in a folder a disk is mounted on, read as deleted. A
++  project that came back after the scan wasn't noticed either. The row is Check
++  First, and the data can hold AI chats.
++- **Removing a Homebrew tool removed others** (since v1.13.0). `brew uninstall`
++  goes on to remove every formula nothing needs any more. The confirm sheet
++  named only the tools the user ticked.
++
++### What changed
++
++Xcode Archives is always Check First. `DuplicateKeeperCheck` compares both files
++with what the scan read, right before each move and again on Retry. Before
++Delete Now… deletes a copy, it compares the kept file. On exFAT and FAT, which
++keep no change time, it compares the contents every time. Only a project file
++unlocks `bin` and `obj`, and the next Dev Projects scan puts the folders v1.22.0
++marked back into backups. A missing project counts as present when a link on the
++way leads nowhere, when nothing of it is left below the top of a drive, when its
++cloud provider's folder is gone, or when the deepest folder left is empty, and
++`FileDeleter` reads it again right before the move. `brew` runs with
++`HOMEBREW_NO_AUTOREMOVE`, and not at all while one of Homebrew's own settings
++files turns that off again.
++
++### What would have caught it earlier
++
++A test for each rule in the state where it is wrong, not only where it is right:
++`xcodeArchivesAreCheckFirstWhateverTheyHold` and
++`aProjectOnAnAbsentDriveCountsAsPresent` in `PurgeTests/AllowlistAuditTests.swift`,
++`PurgeTests/DuplicateKeeperCheckTests.swift`,
++`anExtraCopyStaysInTheTrashOnceTheKeptOneIsGone` in
++`PurgeTests/TrashedCopyTests.swift`,
++`aSolutionAloneDoesNotUnlockBuildOutput` in
++`PurgeTests/ProjectArtifactCatalogTests.swift`, and the `HOMEBREW_NO_AUTOREMOVE`
++checks in `PurgeTests/PackageManagerToolScannerTests.swift`,
++`PurgeTests/HomebrewCaskCatalogTests.swift` and
++`PurgeTests/PackageManagerUninstallerTests.swift`.
++
+ ## 2026-12-18: An open file read as closed when its name had an accent or a narrow space
+ 
+ **Found internally** in a live run for [#368](https://github.com/jithin-sabu/purge-app/issues/368), no report ([#576](https://github.com/jithin-sabu/purge-app/issues/576)). **Fixed:** [#576](https://github.com/jithin-sabu/purge-app/issues/576), not yet shipped. **Affected:** v1.13.0 to v1.21.1.
+```
+
+**File**: `purge/Models/CleanFailure.swift` (modified, +10/-5)
+```diff
+@@ -52,6 +52,8 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+     case cacheInUse
+     /// A build cache left alone because Purge couldn't tell if something uses it.
+     case cacheNotChecked
++    /// An extra copy left alone because it or the one to keep is gone or has changed.
++    case extraCopyKept
+     case keptForOtherApp
+     /// Xcode was updated and its license waits to be accepted, so `simctl` won't run.
+     case xcodeLicenseNotAccepted
+@@ -83,6 +85,8 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+             String(localized: "An app or tool is using this, so Purge left it alone.")
+         case .cacheNotChecked:
+             String(localized: "Purge couldn't check whether an app or tool is using this, so it left it alone.")
++        case .extraCopyKept:
++            String(localized: "One of these copies is missing or has changed since the scan, so Purge left this one alone. Scan again to compare them.")
+         case .keptForOtherApp:
+             String(localized: "Another app you still have installed uses this too, so Purge kept it.")
+         case .xcodeLicenseNotAccepted:
+@@ -110,7 +114,7 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+             "app.badge.fill"
+         case .systemProtected:
+             "lock.shield.fill"
+-        case .safetySkipped, .cacheInUse, .cacheNotChecked:
++        case .safetySkipped, .cacheInUse, .cacheNotChecked, .extraCopyKept:
+             "hand.raised.fill"
+         case .keptForOtherApp:
+             "square.on.square"
+@@ -138,7 +142,7 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+         case .inUse, .unknown, .needsAdministrator, .needsAdministratorAccount, .xcodeLicenseNotAccepted,
+              .moveInFinder:
+             true
+-        case .needsFullDiskAccess, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .keptForOtherApp,
++        case .needsFullDiskAccess, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .extraCopyKept, .keptForOtherApp,
+              .simulatorServiceNeedsRestart, .simulatorToolsMissing:
+             false
+         }
+@@ -147,7 +151,7 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+     /// Whether Purge chose to leave the item, rather than tried and failed.
+     var isSafetySkip: Bool {
+         switch self {
+-        case .safetySkipped, .cacheInUse, .cacheNotChecked:
++        case .safetySkipped, .cacheInUse, .cacheNotChecked, .extraCopyKept:
+             true
+         case .needsFullDiskAccess, .needsAdministrator, .needsAdministratorAccount, .inUse, .systemProtected,
+              .keptForOtherApp, .xcodeLicenseNotAccepted, .simulatorServiceNeedsRestart, .simulatorToolsMissing,
+@@ -161,6 +165,7 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+         switch reasonKey {
+         case BuildCacheInUseCheck.inUseReasonKey: .cacheInUse
+         case BuildCacheInUseCheck.unavailableReasonKey: .cacheNotChecked
++        case DuplicateKeeperCheck.reasonKey: .extraCopyKept
+         default: .safetySkipped
+         }
+     }
+@@ -174,7 +179,7 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
+             String(localized: "Set Up Secure Removal")
+         case .needsAdministratorAccount:
+             String(localized: "Enter Password")
+-        case .needsFullDiskAccess, .inUse, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .keptForOtherApp,
++        case .needsFullDiskAccess, .inUse, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .extraCopyKept, .keptForOtherApp,
+              .xcodeLicenseNotAccepted, .simulatorServiceNeedsRestart, .simulatorToolsMissing,
+              .moveInFinder, .unknown:
+             String(localized: "Retry")
+@@ -356,7 +361,7 @@ struct CleanFailureItem: Identifiable, Equatable {
+         switch reason {
+         case .needsAdministratorAccount, .inUse, .moveInFinder, .unknown:
+             return true
+-        case .needsFullDiskAccess, .needsAdministrator, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .keptForOtherApp,
++        case .needsFullDiskAccess, .needsAdministrator, .systemProtected, .safetySkipped, .cacheInUse, .cacheNotChecked, .extraCopyKept, .keptForOtherApp,
+              .xcodeLicenseNotAccepted, .simulatorServiceNeedsRestart, .simulatorToolsMissing:
+             return false
+         }
+```
+
+**File**: `purge/Models/DuplicateGroup.swift` (modified, +38/-2)
+```diff
+@@ -1,5 +1,37 @@
+ import Foundation
+ 
++/// What a file looked like when its contents were compared. While all of it
++/// still matches, the comparison still holds. Not the device or inode, which can
++/// change when a drive is plugged in again.
++nonisolated struct DuplicateFileStamp: Hashable, Sendable {
++    let size: Int64
++    let modifiedSeconds: Int
++    let modifiedNanoseconds: Int
++    /// Moves on every write, and on a rename or a Finder tag too. It can't be
++    /// set back by hand, as an app that edits a file and keeps its date does
++    /// with the modified time.
++    let changedSeconds: Int
++    let changedNanoseconds: Int
++
++    /// The file at `path` now. Nil when nothing is there, when it is a link or
++    /// anything else that isn't a regular file, and when its contents are only
++    /// in the cloud.
++    init?(path: String) {
++        var info = stat()
++        guard lstat(path, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
++              info.st_flags & UInt32(SF_DATALESS) == 0 else { return nil }
++        size = Int64(info.st_size)
++        modifiedSeconds = info.st_mtimespec.tv_sec
++        modifiedNanoseconds = info.st_mtimespec.tv_nsec
++        changedSeconds = info.st_ctimespec.tv_sec
++        changedNanoseconds = info.st_ctimespec.tv_nsec
++    }
++
++    func hasSameSizeAndDate(as other: DuplicateFileStamp) -> Bool {
++        size == other.size && modifiedSeconds == other.modifiedSeconds && modifiedNanoseconds == other.modifiedNanoseconds
++    }
 +}
 +
-+/// Turns the processes `BuildCacheInUseCheck` found into what the confirm sheet
-+/// shows (#567).
-+///
-+/// "node is using this" means nothing to someone who never started node, so a
-+/// process is shown as the app it belongs to where that is certain: it is the
-+/// app's own process, or its program sits inside the app's bundle, as Xcode's
-+/// build service does. A tool an app started from somewhere else, such as an
-+/// `npx` server, is still named as itself.
-+///
-+/// A compiler or build driver inside the bundle is the app's only when the app
-+/// started it. `xcodebuild` and `swift build` in a terminal run from inside
-+/// Xcode.app too, and quitting Xcode would not stop them, so they are a build.
-+///
-+/// Only a normal app gets a Quit button. Purge, anything in `/System`, and an
-+/// app with no Dock icon are named like a tool, so nothing here can quit a
-+/// system process.
-+nonisolated enum BuildCacheInUseOwners {
-+    struct RunningApp: Equatable, Sendable {
-+        let pid: pid_t
-+        let name: String
-+        let bundlePath: String
-+        /// A normal app that is neither Purge nor part of macOS.
-+        let canBeAskedToQuit: Bool
-+    }
+ /// A set of Large Files whose contents are byte-for-byte identical.
+ ///
+ /// Membership is by `LargeFile.id` (the standardized path) rather than by value,
+@@ -21,6 +53,10 @@ nonisolated struct DuplicateGroup: Identifiable, Hashable {
+     /// and the cards inside it never quote different numbers.
+     let sizeBytes: Int64
+ 
++    /// Each copy as it was when it was read, by `LargeFile.id`. Delete extra
++    /// copies compares the kept file with it right before each move.
++    var stamps: [String: DuplicateFileStamp] = [:]
 +
-+    /// The path a process was started from, or nil when it has ended.
-+    typealias ExecutablePath = @Sendable (pid_t) -> String?
-+    /// The process that started one, or nil when it has ended.
-+    typealias ParentProcess = @Sendable (pid_t) -> pid_t?
-+
-+    /// Compilers and build drivers. Their work ends by itself, so the sheet says
-+    /// to try again, where a package runner such as `npx` can serve all day.
-+    static let builders: Set<String> = [
-+        "xcodebuild", "swbbuildservice", "xcbbuildservice", "xctest",
-+        "swift", "swiftc", "swift-build", "swift-test", "swift-run", "swift-package", "swift-frontend", "clang",
-+        "cargo", "rustc", "go", "compile", "link", "mvn", "mvnw", "maven", "sbt",
-+        "bazel", "bazelisk", "dotnet", "msbuild", "ghc", "cabal", "stack", "pod",
-+    ]
-+
-+    /// Each owner once: apps by name, then a build, then tools by name.
-+    static func owners(
-+        of users: [BuildCacheInUseCheck.User],
-+        apps: [RunningApp],
-+        executablePath: ExecutablePath = liveExecutablePath,
-+        parent: ParentProcess = liveParent
-+    ) -> [InUseOwner] {
-+        var found = Set<InUseOwner>()
-+        for user in users {
-+            // Only the kernel's path may tie a process to an app's bundle. The
-+            // program a process reports is its first argument, which it sets
-+            // itself, so it can name the process but never earn a Quit button.
-+            let resolved = executablePath(user.pid)
-+            let path = resolved ?? user.program
-+            // By its program's name too: a compiler seen only in the open files
-+            // has no tool, and would pass for a helper of the app it sits in.
-+            let isBuilder = (user.tool.map(builders.contains) ?? false)
-+                || builders.contains((path as NSString).lastPathComponent.lowercased())
-+            if let app = app(owning: user.pid, at: resolved, isBuilder: isBuilder, among: apps, parent: parent) {
-+                found.insert(app.canBeAskedToQuit
-+                    ? .app(name: app.name, pid: app.pid, bundlePath: app.bundlePath)
-+                    : .tool(name: app.name))
-+            } else if isBuilder {
-+                found.insert(.build)
-+            } else {
-+                found.insert(.tool(name: user.tool ?? (path as NSString).lastPathComponent))
-+            }
-+        }
-+        return found.sorted { rank($0) < rank($1) }
-+    }
-+
-+    /// The running app a process is, or whose bundle holds its program. The
-+    /// deepest bundle wins, so a process in Simulator, which sits inside Xcode,
-+    /// is Simulator's while Simulator is open.
-+    ///
-+    /// A builder in the bundle counts only when the app is above it in the
-+    /// process tree. A helper that is no builder needs no such proof: macOS
-+    /// starts an app's XPC services itself, so their parent is launchd.
-+    private static func app(
-+        owning pid: pid_t,
-+        at path: String?,
-+        isBuilder: Bool,
-+        among apps: [RunningApp],
-+        parent: ParentProcess
-+    ) -> RunningApp? {
-+        if let own = apps.first(where: { $0.pid == pid }) { return own }
-+        guard let path else { return nil }
-+        let holder = apps
-+            .filter { !$0.bundlePath.isEmpty && PathContainment.isInside(path, $0.bundlePath) }
-+            .max { $0.bundlePath.count
+     var copyCount: Int { fileIDs.count }
+ 
+     /// What deleting all but one copy would free. Deliberately not
+@@ -111,7 +147,7 @@ nonisolated struct DuplicateIndex: Equatable {
+         }
+         let restated = groups.map { group -> DuplicateGroup in
+             guard let size = group.fileIDs.compactMap({ sizeByFileID[$0] }).min() else { return group }
+-            return DuplicateGroup(id: group.id, fileIDs: group.fileIDs, sizeBytes: size)
++            return DuplicateGroup(id: group.id, fileIDs: group.fileIDs, sizeBytes: size, stamps: group.stamps)
+         }
+         return DuplicateIndex(groups: restated)
+     }
+@@ -126,7 +162,7 @@ nonisolated struct DuplicateIndex: Equatable {
+             let kept = group.fileIDs.filter { !removed.contains($0) }
+             guard kept.count > 1 else { return nil }
+             guard kept.count != group.fileIDs.count else { return group }
+-            return DuplicateGroup(id: group.id, fileIDs: kept, sizeBytes: group.sizeBytes)
++            return DuplicateGroup(id: group.id, fileIDs: kept, sizeBytes: group.sizeBytes, stamps: group.stamps)
+         }
+         return DuplicateIndex(groups: surviving)
+     }
 ```
 
-**File**: `purge/Services/DeletionProgress.swift` (modified, +4/-0)
+**File**: `purge/Services/DeletionProgress.swift` (modified, +3/-0)
 ```diff
-@@ -67,6 +67,10 @@ final class DeletionSession: ObservableObject, Identifiable {
-     let isLiveRun: Bool
-     /// Wall-clock anchor when the user started the cleanup (tap/confirm).
-     let startedAt: Date?
-+    /// True for a clean confirmed on the sheet without Clean Anyway (#567). Its
-+    /// Retry then asks again whether a build cache is in use, so a retry never
-+    /// moves what the clean itself would have left.
-+    var checksBuildCachesInUse = false
+@@ -74,6 +74,9 @@ final class DeletionSession: ObservableObject, Identifiable {
+     /// The folder each VN project in this clean stood for when the user picked it,
+     /// so a Retry moves that one or nothing (#591).
+     var vnProjectsByPath: [String: TrashedCopy.Identity] = [:]
++    /// Set for Delete extra copies. A Retry and Delete Now… can come long after
++    /// the clean, so they look at the kept copy again too.
++    var duplicateKeeperCheck: DuplicateKeeperCheck?
  
      @Published private(set) var phase: Phase
      @Published private(set) var bytesMovedToTrash: Int64 = 0
 ```
 
----
-
-### Incident Patch 3: `80d85c5e` (2026-12-22)
-**Commit Message**: feat: offer Quit and Stop when a command-line tool to remove is in use (#567) (#590)
-
-When a command-line tool can't be removed because something is using its files, the sheet now offers Quit for a normal app and Stop for a tool, like the clean sheet. Nothing is force quit, and a click never starts the removal.
-
-A button goes only to a process that was already running when the open files were listed, and to an app that opened no later than that process. Remove checks the files again on its own click. What can be removed does not change.
-
-**File**: `CLAUDE.md` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
- - Every cache and Dev Tools removal goes through `DeletionSafetyPolicy.evaluate(_:)`. Never add a delete path that skips it.
-   - The allowlist compares path text, so `isOfferedForCleanup` also asks `DeletionSafetyPolicy.allowlistLinkRefusesDeletion` (#420, #422). A path in an allowlist entry is refused when the entry, or any folder above the path up to home, is a link, even a link to another drive. A link below that moves to the Trash as a link, except a folder emptied entry by entry (`~/Library/Logs/DiagnosticReports`), which is refused when it is a link itself. A simulator device is left alone, because `simctl` removes it by its UDID. A new entry is covered when it is added. `AllowlistLinkTests` in `PurgeTests/AllowlistAuditTests.swift` checks each case.
-   - Ten rules in `evaluate` allow a path by its shape and have no entry: Application Support caches, Chromium caches outside it, container caches, Telegram media, gem downloads, Unity Asset Store downloads (#474), unfinished downloads, editor workspace storage, old CLI versions and Gradle leftovers. `isOfferedForCleanup` asks `DeletionSafetyPolicy.shapeLinkRefusesDeletion` for them (#424). The rule is the same, with the folder the shape names in place of the entry (`shapeMatchedFolder`): the cache folder, a container's `Data/Library/Caches`, Telegram's `media`, a gem `cache` folder, a Unity `Asset Store` folder, or the entry itself. The links macOS makes in an app container are not on the way to `Caches`, so they refuse nothing. A new shape rule, or a new shape in an old one, needs a row in `shapeMatchedFolder` and in `ShapeLinkTests`. The shape rules outside home (old browser frameworks, macOS installers, the clang module cache) and the project rules, which follow #190, have no such check.
--  - A scheduled clean and the Clean Safe Junk shortcut leave a build cache in use alone, because both can start with nobody at the Mac while a build is running. `PurgeStore.performScheduledClean` and `IntentRouter.cleanSafeJunk` pass `BuildCacheInUseCheck` to `FileDeleter.deleteItems`, which asks it about each item right before the move. A build cache stays when a process has something open in it (`lsof`), names it on its command line (`KERN_PROCARGS2`, which gives the program and arguments in one read; a running `npx` server has nothing open in `~/.npm/_npx`), or is a build tool that keeps its cache there (`toolsByCacheFolder`), and when either list, or the arguments of a running interpreter such as `node`, can't be read. Both lists hold only the user's own processes, so another account's tool using the cache is not seen. A new Safe cache of a build tool needs a row in `toolsByCacheFolder`: `everySafeToolCacheHasARow` fails without one for a fixed Dev Tools cache, and `everyKnownToolFolderInLibraryCachesHasARow` for a folder App Caches finds in `~/Library/Caches` by an alias of a Safe `packages` or `build` entry in `explanations.json`. Any other item is free without a look, because browsers and most apps keep their caches open all day. A clean the user starts in Purge with one click (Clean Safe Items, the menu bar's Clean, the first scheduled clean's list) doesn't pass the check. The confirm sheet does (#567): `BuildCacheInUseOwners` names what is using each build cache on it, in a note above the list, and a normal app gets a Quit button there (a compiler or build driver inside an app's bundle is that app's only when the app is above it in the process tree, so a terminal `xcodebuild` is a build with no button), which sends the app's own Quit and never a force quit, only on a click, and never to Purge, an app in `/System` or an app with no Dock icon. A tool outside any bundle is shown as the normal app above it in the process tree (`proc_pidinfo`; the private responsible-process call is not used), so an `npx` server Claude started reads as Claude. A tool with no app above it, or one started in a terminal app (`terminalBundles`, or any app that starts the tool's shell through `login`), gets a Stop button: `PurgeStore.stopToolUsingBuildCache` sends SIGTERM, never SIGKILL, only on a click, and only to a process that still has the program path and start time the sheet found (`BuildCacheInUseOwners.isStillRunning`), never to Purge, launchd or a program in `/System`, `/usr/libexec`, `/usr/sbin`, `/sbin` or `/Library/Apple`. A build never gets a button. The sheet's main button leaves the picks in use where they are and passes `confirmedCleanInUseCheck` for the rest, so a tool that started again keeps its cache. Clean Anyway moves every pick with no check, as before. When the lists can't be read, a clean confirmed on the sheet goes ahead. A kept cache has no Retry. The Retry of any other failed row from a clean confirmed on the sheet asks `confirmedCleanInUseCheck` again first (`DeletionSession.checksBuildCachesInUse`), and not after Clean Anyway. `PurgeTests/BuildCacheInUseC
-```
-
-**File**: `PurgeTests/BuildCacheInUseSheetTests.swift` (modified, +32/-18)
-```diff
-@@ -355,30 +355,44 @@ struct BuildCacheInUseSheetTests {
-         #expect(found == [.app(name: "Claude", pid: 200, bundlePath: "/Applications/Claude.app")])
-     }
- 
-+    /// The names in the tool-removal message. Every process started at the
-+    /// same time.
-+    private func toolRemovalNames(
-+        _ holders: [OpenFileCheck.Holder],
-+        apps: [BuildCacheInUseOwners.RunningApp],
-+        executablePath: BuildCacheInUseOwners.ExecutablePath,
-+        parent: BuildCacheInUseOwners.ParentProcess
-+    ) -> [String] {
-+        BuildCacheInUseOwners.holding(
-+            BuildCacheInUseOwners.users(for: holders, listedFrom: Date(), startTime: { _ in 1 }),
-+            apps: apps, executablePath: executablePath, parent: parent, startTime: { _ in 1 }
-+        ).names
-+    }
-+
-     /// An app that can't be asked to quit is still named like an app in the
-     /// tool-removal message, with no process id.
-     @Test func theToolRemovalMessageNamesAnAppThatCantQuitWithoutAnID() {
-         let finder = BuildCacheInUseOwners.RunningApp(
-             pid: 50, name: "Finder", bundlePath: "/System/Library/CoreServices/Finder.app", canBeAskedToQuit: false
-         )
--        let names = BuildCacheInUseOwners.names(
--            ofHolders: [OpenFileCheck.Holder(pid: 50, command: "Finder"), OpenFileCheck.Holder(pid: 700, command: "hermes")],
-+        let names = toolRemovalNames(
-+            [OpenFileCheck.Holder(pid: 50, command: "Finder"), OpenFileCheck.Holder(pid: 700, command: "hermes")],
-             apps: [finder],
-             executablePath: { [50: "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder", 700: "/Users/a/.hermes/bin/hermes"][$0] },
-             parent: { _ in 1 }
-         )
--        #expect(names == ["Finder", "hermes (700)"])
-+        #expect(names == ["Finder", "hermes"])
- 
--        // A tool that shares the name of an unrelated running app is still a
--        // tool, and keeps its id.
--        let namesake = BuildCacheInUseOwners.RunningApp(pid: 60, name: "hermes", bundlePath: "/Applications/hermes.app", canBeAskedToQuit: true)
--        let withNamesake = BuildCacheInUseOwners.names(
--            ofHolders: [OpenFileCheck.Holder(pid: 700, command: "hermes")],
-+        // A shell that shares the name of an unrelated running app is still a
-+        // shell with no button, and keeps its id.
-+        let namesake = BuildCacheInUseOwners.RunningApp(pid: 60, name: "fish", bundlePath: "/Applications/fish.app", canBeAskedToQuit: true)
-+        let withNamesake = toolRemovalNames(
-+            [OpenFileCheck.Holder(pid: 700, command: "fish")],
-             apps: [finder, namesake],
--            executablePath: { [700: "/Users/a/.hermes/bin/hermes"][$0] },
-+            executablePath: { [700: "/opt/homebrew/bin/fish"][$0] },
-             parent: { _ in 1 }
-         )
--        #expect(withNamesake == ["hermes (700)"])
-+        #expect(withNamesake == ["fish (700)"])
-     }
- 
-     /// Stop state is kept per process. When one of two node servers ends, the
-@@ -446,8 +460,8 @@ struct BuildCacheInUseSheetTests {
-     /// program, so it never reads "Quit  first." with nothing to quit.
-     @Test func theToolRemovalMessageNamesBuildsToo() {
-         let holders = [OpenFileCheck.Holder(pid: 500, command: "cargo"), OpenFileCheck.Holder(pid: 501, command: "rustc")]
--        let names = BuildCacheInUseOwners.names(
--            ofHolders: holders, apps: [Self.claude],
-+        let names = toolRemovalNames(
-+            holders, apps: [Self.claude],
-             executablePath: { [500: "/Users/a/.cargo/bin/cargo", 501: "/Users/a/.rustup/toolchains/stable/bin/rustc"][$0] },
-             parent: { [500: 1, 501: 500][$0] }
-         )
-@@ -457,12 +471,12 @@ struct BuildCacheInUseSheetTests {
-     /// The command-line tool removal message uses the same names.
-     @Test func theToolRemovalMessageNamesTheAppThatStartedATool() {
-         let holders = [OpenFileCheck.Holder(pid: 101, command: "node"), OpenFileCheck.Holder(pid: 700, command: "hermes")]
--        let names = BuildCacheInUseOwners.names(
--            ofHolders: holders, apps: [Self.claude],
-+        let names = toolRemovalNames(
-+            holders, apps: [Self.claude],
-             executablePath: { [101: "/opt/homebrew/bin/node", 700: "/Users/a/.hermes/bin/hermes"][$0] },
-             parent: { [101: 200, 700: 1][$0] }
-         )
--        #expect(names == ["Claude", "hermes (700)"])
-+        #expect(names == ["Claude", "hermes"])
-     }
- 
-     /// Stop against real processes this test starts: one that ends on SIGTERM
-@@ -909,11 +923,11 @@ struct BuildCacheInUseSheetTests {
-         defer { scans.cleanUp() }
-         let store = makeStore(scans, trash: FakeTrash(), busy: busy, free: free, owners: .init(initialState: [.build]))
- 
--        store.quitAppUsingBuildCache(Self.xcodeOwner)
-+        store.askToFreeBuildCache(Self.xcodeOwner)
-         store.presentSelectedDeletionSheet()
-         #expect(await eventually { !store.deletionSheetInUse.isEmp
-```
-
-**File**: `PurgeTests/CommandLineToolInUseTests.swift` (added, +311/-0)
-```diff
-@@ -0,0 +1,311 @@
-+import Foundation
-+import os
-+import Testing
-+@testable import Purge
-+
-+/// The Quit and Stop buttons on the command-line tool removal sheet (#567).
-+/// Stop is pressed only on processes a test starts itself, no app is asked to
-+/// quit, and no test reaches a delete.
-+@MainActor
-+@Suite("Command-line tool in use on the removal sheet")
-+struct CommandLineToolInUseTests {
-+    private typealias User = BuildCacheInUseCheck.User
-+    private typealias Owners = BuildCacheInUseOwners
-+
-+    private static let claude = Owners.RunningApp(
-+        pid: 200, name: "Claude", bundlePath: "/Applications/Claude.app", canBeAskedToQuit: true
-+    )
-+    private static let claudeOwner = InUseOwner.app(name: "Claude", pid: 200, bundlePath: "/Applications/Claude.app")
-+    private static let hermes = ToolProcess(pid: 700, path: "/Users/a/.hermes/bin/hermes", startedAt: 7)
-+
-+    // MARK: Names and buttons
-+
-+    /// The message and the buttons agree: an app and a tool with Stop go by
-+    /// name, and what has no button keeps its process id.
-+    @Test func theMessageNamesWhatTheButtonsActOn() {
-+        let paths: [pid_t: String] = [101: "/opt/homebrew/bin/node", 700: Self.hermes.path, 500: "/Users/a/.cargo/bin/cargo", 510: "/bin/zsh"]
-+        let starts: [pid_t: UInt64] = [200: 1, 101: 6, 700: 7, 500: 5, 510: 5]
-+        let found = Owners.holding(
-+            [
-+                User(pid: 101, program: "node", tool: nil, startedAt: 6),
-+                User(pid: 700, program: "hermes", tool: nil, startedAt: 7),
-+                User(pid: 500, program: "cargo", tool: nil, startedAt: 5),
-+                User(pid: 510, program: "zsh", tool: nil, startedAt: 5),
-+            ],
-+            apps: [Self.claude], executablePath: { paths[$0] },
-+            parent: { [101: 200, 700: 1, 500: 1, 510: 1][$0] }, startTime: { starts[$0] }
-+        )
-+        #expect(found.names == ["Claude", "hermes", "cargo (500)", "zsh (510)"])
-+        #expect(found.owners == [Self.claudeOwner, .build, .tool(name: "hermes", stops: [Self.hermes]), .tool(name: "zsh")])
-+    }
-+
-+    /// A tool that ends with the one that started it has no name of its own in
-+    /// the message, because it has no button of its own.
-+    @Test func aToolThatEndsWithItsParentIsLeftOut() {
-+        let paths: [pid_t: String] = [700: Self.hermes.path, 701: "/opt/homebrew/bin/node"]
-+        let found = Owners.holding(
-+            [User(pid: 701, program: "node", tool: nil, startedAt: 8), User(pid: 700, program: "hermes", tool: nil, startedAt: 7)],
-+            apps: [], executablePath: { paths[$0] }, parent: { [701: 700, 700: 1][$0] }, startTime: { [700: 7, 701: 8][$0] }
-+        )
-+        #expect(found.names == ["hermes"])
-+        #expect(found.owners == [.tool(name: "hermes", stops: [Self.hermes])])
-+
-+        // The same when the child started during the listing, so it has no
-+        // start time and would have no button of its own.
-+        let late = Owners.holding(
-+            [User(pid: 701, program: "node", tool: nil), User(pid: 700, program: "hermes", tool: nil, startedAt: 7)],
-+            apps: [], executablePath: { paths[$0] }, parent: { [701: 700, 700: 1][$0] }, startTime: { [700: 7, 701: 8][$0] }
-+        )
-+        #expect(late.names == ["hermes"])
-+        #expect(late.owners == [.tool(name: "hermes", stops: [Self.hermes])])
-+    }
-+
-+    /// A process id that changed hands during the listing may now belong to an
-+    /// app that never touched the tool. It gets no Quit, as the app itself or
-+    /// through an app above it, and the message keeps the name `lsof` gave.
-+    @Test func aProcessWithNoStartTimeEarnsNoQuit() {
-+        for (paths, parents) in [
-+            ([700: "/Applications/Claude.app/Contents/MacOS/Claude"], [:]),
-+            ([700: "/opt/homebrew/bin/node"], [700: 200]),
-+        ] as [([pid_t: String], [pid_t: pid_t])] {
-+            let app = Owners.RunningApp(
-+                pid: parents.isEmpty ? 700 : 200, name: "Claude", bundlePath: "/Applications/Claude.app", canBeAskedToQuit: true
-+            )
-+            let found = Owners.holding(
-+                [User(pid: 700, program: "hermes", tool: nil)],
-+                apps: [app], executablePath: { paths[$0] }, parent: { parents[$0] }, startTime: { _ in 9 }
-+            )
-+            #expect(found.names == ["hermes (700)"])
-+            #expect(found.owners == [.tool(name: "hermes")])
-+        }
-+    }
-+
-+    /// A helper can live on after its app quits. A copy of the app opened later
-+    /// didn't start it, so that copy is named and never asked to quit.
-+    @Test func aCopyOfTheAppOpenedLaterGetsNoQuit() {
-+        let helper = User(pid: 210, program: "Helper", tool: nil, startedAt: 5)
-+        func found(appOpened: UInt64?) -> (names: [String], owners: [InUseOwner]) {
-+            Owners.holding(
-+                [helper], apps: [Self.claude],
-+                executablePath: { [210: "/Applications/Claude.app/Contents/XPCServices/Helper"][$0]
-```
-
-**File**: `purge/ContentView.swift` (modified, +2/-1)
-```diff
-@@ -238,7 +238,8 @@ struct ContentView: View {
-                 CommandLineToolReviewSheet(
-                     plan: plan,
-                     onClose: { store.closeCommandLineToolRemoval() },
--                    onConfirm: { Task { await store.confirmCommandLineToolRemoval() } }
-+                    onConfirm: { Task { await store.confirmCommandLineToolRemoval() } },
-+                    onQuit: { store.askToFreeCommandLineTools($0) }
-                 )
-             }
-             .sheet(item: $store.removedAppLeftoverPlan) { plan in
-```
-
-**File**: `purge/Models/CommandLineTool.swift` (modified, +24/-0)
-```diff
-@@ -27,6 +27,28 @@ nonisolated struct CommandLineToolScanResult: Equatable, Sendable {
-     }
- }
- 
-+/// What is using the ticked tools' files, for the Quit and Stop buttons on the
-+/// removal sheet (#567).
-+nonisolated struct CommandLineToolsInUse: Equatable, Sendable {
-+    /// The background jobs Purge stopped for a removal that didn't start.
-+    nonisolated struct RestartedJobs: Equatable, Sendable {
-+        let text: String
-+        /// False when one is still down.
-+        let allStarted: Bool
-+    }
-+
-+    /// One refusal. A Quit still settling from an earlier one can't touch this.
-+    let id = UUID()
-+    /// The processes the refusal found, less those that have let go since.
-+    var users: [BuildCacheInUseCheck.User]
-+    var owners: [InUseOwner]
-+    var jobs: RestartedJobs?
-+    /// What was asked to quit or stop and is still settling, and what stayed
-+    /// after it was asked, by `InUseOwner.actionKeys`.
-+    var asked: Set<String> = []
-+    var stayed: Set<String> = []
-+}
-+
- /// The command-line tools the user ticked, both kinds, from review to done.
- /// Drives one sheet: script installs move to the Trash after the in-use check,
- /// then each package manager removes its own tools, one at a time.
-@@ -56,6 +78,8 @@ nonisolated struct CommandLineToolRemovalPlan: Identifiable, Equatable, Sendable
-     var phase = Phase.review
-     /// Why Purge would not start, shown in the sheet. Nothing ran.
-     var refusal: String?
-+    /// What is using the tools, when that is the refusal. Nil otherwise.
-+    var inUse: CommandLineToolsInUse?
-     /// Keyed by tool id.
-     var states: [String: ItemState] = [:]
- 
-```
-
-**File**: `purge/Services/BuildCacheInUseOwners.swift` (modified, +103/-37)
-```diff
-@@ -117,7 +117,24 @@ nonisolated enum BuildCacheInUseOwners {
-     ) -> [InUseOwner] {
-         // First what each process is by itself, then which tools another
-         // answer already covers.
--        var resolved: [(pid: pid_t, above: [pid_t], what: Resolution)] = []
-+        owners(from: resolve(users, apps: apps, executablePath: executablePath, parent: parent, startTime: startTime))
-+    }
-+
-+    /// One process that is using a file, and what it is.
-+    private struct ResolvedUser {
-+        let pid: pid_t
-+        let above: [pid_t]
-+        var what: Resolution
-+    }
-+
-+    private static func resolve(
-+        _ users: [BuildCacheInUseCheck.User],
-+        apps: [RunningApp],
-+        executablePath: ExecutablePath,
-+        parent: ParentProcess,
-+        startTime: StartTime
-+    ) -> [ResolvedUser] {
-+        var resolved: [ResolvedUser] = []
-         for user in users {
-             // A start time read with the list that no longer matches means the
-             // id now belongs to another process. The one that used the cache
-@@ -160,22 +177,29 @@ nonisolated enum BuildCacheInUseOwners {
-                     what = .tool(name, nil)
-                 }
-             }
--            resolved.append((user.pid, above, what))
-+            resolved.append(ResolvedUser(pid: user.pid, above: above, what: what))
-         }
-+        return resolved
-+    }
- 
--        // A tool is left out only when the sheet already offers something that
--        // ends it: Stop on a tool above it (`npm exec` starts node, and
--        // stopping npm ends both) or Quit on an app above it. Under a build, a
--        // shell or anything else with no button it keeps its own line, or a
--        // server started by `cargo run` would never get Stop.
--        let actionable = Set(resolved.compactMap { entry -> pid_t? in
-+    /// The processes a button on the sheet ends. A tool under one of them is
-+    /// left out, because the sheet already offers something that ends it: Stop
-+    /// on a tool above it (`npm exec` starts node, and stopping npm ends both)
-+    /// or Quit on an app above it. Under a build, a shell or anything else with
-+    /// no button it keeps its own line, or a server started by `cargo run`
-+    /// would never get Stop.
-+    private static func actionable(_ resolved: [ResolvedUser]) -> Set<pid_t> {
-+        Set(resolved.compactMap { entry -> pid_t? in
-             switch entry.what {
-             case .app: entry.pid
-             case .tool(_, let stop): stop == nil ? nil : entry.pid
-             case .named, .build: nil
-             }
-         }.filter { $0 > 0 })
-+    }
- 
-+    private static func owners(from resolved: [ResolvedUser]) -> [InUseOwner] {
-+        let actionable = actionable(resolved)
-         var found = Set<InUseOwner>()
-         var stops: [String: Set<ToolProcess>] = [:]
-         for entry in resolved {
-@@ -214,42 +238,84 @@ nonisolated enum BuildCacheInUseOwners {
-     /// or exist to outlive it, so Stop would only ever report "still running".
-     static let shells: Set<String> = ["zsh", "bash", "sh", "fish", "dash", "ksh", "tcsh", "csh", "login", "tmux", "screen"]
- 
--    /// What to call the processes holding files open, for a message that has
--    /// no buttons: the app that started each, or the tool's own name and
--    /// process id. Every holder gets a name, a build by its program, so the
--    /// message never comes out with nothing to quit.
--    static func names(
--        ofHolders holders: [OpenFileCheck.Holder],
-+    /// The processes an open-file listing found, with the start time of each
-+    /// one that was already running when the listing began. That process had
-+    /// the id for the whole listing, so it is the one that was listed. One that
-+    /// started later may have taken over the id of a process that ended, so it
-+    /// gets no start time, and `holding` offers no button for it.
-+    static func users(
-+        for holders: [OpenFileCheck.Holder],
-+        listedFrom began: Date,
-+        startTime: StartTime = liveStartTime
-+    ) -> [BuildCacheInUseCheck.User] {
-+        let limit = UInt64(max(0, began.timeIntervalSince1970) * 1_000_000)
-+        return holders.map { holder in
-+            let started = startTime(holder.pid).flatMap { $0 < limit ? $0 : nil }
-+            return BuildCacheInUseCheck.User(pid: holder.pid, program: holder.command, tool: nil, startedAt: started)
-+        }
-+    }
-+
-+    /// What the command-line tool removal sheet says about the processes
-+    /// holding a tool's files: the names for its message, and the owners its
-+    /// buttons act on. Both come from one reading of the processes, so the
-+    /// message never names something another way than its button does.
-+    ///
-+    /// An app is known by its name, and so is a tool with a Stop button. A tool
-+    /// or a build with no button keeps its process id, which is what the user
-+    /// needs to end it by hand. A tool that ends with another one on the sheet
-+    /// is le
-```
-
-**File**: `purge/Services/PurgeStore.swift` (modified, +203/-90)
-```diff
-@@ -529,6 +529,12 @@ final class PurgeStore: ObservableObject {
-     @Published var commandLineToolSelectedIDs: Set<String> = []
-     /// The ticked tools, both kinds, from review to done. Drives one sheet.
-     @Published var commandLineToolRemovalPlan: CommandLineToolRemovalPlan?
-+    typealias CommandLineToolOpenFileCheck = @Sendable (_ folders: [URL]) -> OpenFileCheck.Result
-+    /// Which processes hold files in the tools' folders. Tests set their own.
-+    var commandLineToolOpenFileCheck: CommandLineToolOpenFileCheck = { OpenFileCheck.check(folders: $0) }
-+    /// How long the removal sheet waits between two looks while a tool is in use.
-+    var commandLineToolInUseInterval: Duration = .seconds(2)
-+    private var commandLineToolInUseTask: Task<Void, Never>?
-     /// Each cache location's own git answer, by standardized path. A cache row
-     /// keeps the worst of its locations for Clean Safe Items, but the confirm
-     /// sheet names the project per location, so a clean location under a dirty
-@@ -1580,81 +1586,87 @@ final class PurgeStore: ObservableObject {
-         deletionSheetStillOpenApps = []
-     }
- 
--    /// The sheet's Quit button: the same request as choosing Quit in the app, so
--    /// the app can still ask about unsaved work. Never a force quit. It acts
--    /// only on a click, on an app the sheet lists, and only when that process is
--    /// still the same normal app.
--    func quitAppUsingBuildCache(_ owner: InUseOwner) {
--        guard showDeletionSheet, case .app(_, let pid, let bundlePath) = owner, let key = owner.actionKeys.first,
--              deletionSheetInUse.values.contains(where: { $0.contains(owner) }),
--              !deletionSheetQuittingApps.contains(key) else { return }
--        guard let app = NSRunningApplication(processIdentifier: pid),
--              BuildCacheInUseOwners.canBeAskedToQuit(app),
--              app.bundleURL?.standardizedFileURL.path == bundlePath else {
--            // It closed, or the process is another app now. Look again.
--            watchDeletionSheetInUse()
-+    /// The sheet's Quit and Stop buttons. They act only on a click, on an owner
-+    /// the open sheet lists.
-+    func askToFreeBuildCache(_ owner: InUseOwner) {
-+        guard showDeletionSheet, deletionSheetInUse.values.contains(where: { $0.contains(owner) }) else { return }
-+        switch askToClose(owner, alreadyAsked: deletionSheetQuittingApps) {
-+        case .nothingToAsk:
-             return
--        }
--        deletionSheetQuittingApps.insert(key)
--        deletionSheetStillOpenApps.remove(key)
--        app.terminate()
--        let generation = deletionSheetInUseGeneration
--        Task { [weak self] in
--            for _ in 0..<20 where !app.isTerminated {
--                try? await Task.sleep(for: .milliseconds(100))
-+        case .gone:
-+            watchDeletionSheetInUse()
-+        case .asked(let keys, let stayed):
-+            deletionSheetQuittingApps.formUnion(keys)
-+            deletionSheetStillOpenApps.subtract(keys)
-+            let generation = deletionSheetInUseGeneration
-+            Task { [weak self] in
-+                let left = await stayed()
-+                guard let self, self.showDeletionSheet, self.deletionSheetInUseGeneration == generation else { return }
-+                self.deletionSheetQuittingApps.subtract(keys)
-+                self.deletionSheetStillOpenApps.formUnion(left)
-+                self.watchDeletionSheetInUse()
-             }
--            guard let self, self.showDeletionSheet, self.deletionSheetInUseGeneration == generation,
--                  self.deletionSheetQuittingApps.contains(key) else { return }
--            self.deletionSheetQuittingApps.remove(key)
--            if !app.isTerminated { self.deletionSheetStillOpenApps.insert(key) }
--            self.watchDeletionSheetInUse()
-         }
-     }
- 
--    /// The sheet's Quit and Stop buttons.
--    func askToFreeBuildCache(_ owner: InUseOwner) {
-+    /// What came of asking an owner to close, for the clean sheet and the
-+    /// command-line tool removal sheet (#567).
-+    private enum CloseRequest {
-+        /// The request went out for these `InUseOwner.actionKeys`. `stayed`
-+        /// waits up to two seconds and gives the keys of what is still there.
-+        case asked(Set<String>, stayed: @MainActor () async -> Set<String>)
-+        /// It closed, or its process is another one now. Look again.
-+        case gone
-+        /// It has no button, or was asked and is still settling.
-+        case nothingToAsk
-+    }
-+
-+    /// Asks an app to quit or a tool to stop. The caller checks that its open
-+    /// sheet lists the owner, and calls this only on a click.
-+    ///
-+    /// Quit is the same request as choosing Quit in the app, so the app can
-+    /// still ask about unsaved work. It goes out only when that process is
-+    /// still the same normal app. Stop is for a tool with no app to quit. It
-+    /// sends SIGTERM, the request a tool can catch to finish up, and only t
-```
-
-**File**: `purge/Views/CommandLineToolsView.swift` (modified, +30/-1)
-```diff
-@@ -441,6 +441,8 @@ struct CommandLineToolReviewSheet: View {
-     let plan: CommandLineToolRemovalPlan
-     let onClose: () -> Void
-     let onConfirm: () -> Void
-+    /// Asks an app to quit, or a tool with no app to stop (#567).
-+    var onQuit: (InUseOwner) -> Void = { _ in }
- 
-     static let settingsShown = 8
- 
-@@ -485,7 +487,16 @@ struct CommandLineToolReviewSheet: View {
-             .frame(minHeight: 240)
- 
-             if let refusal = plan.refusal {
--                RemovalNotice(tone: .error, lead: refusal)
-+                let lines = Self.quitLines(for: plan)
-+                RemovalNotice(tone: .error, lead: refusal) {
-+                    if let detail = Self.inUseDetail(for: plan) {
-+                        Text(detail)
-+                            .font(AppStyle.Typography.callout)
-+                            .foregroundStyle(AppColors.textSecondary)
-+                            .fixedSize(horizontal: false, vertical: true)
-+                    }
-+                    InUseButtons(lines: lines, onQuit: onQuit)
-+                }
-             }
- 
-             footer
-@@ -508,6 +519,24 @@ struct CommandLineToolReviewSheet: View {
-         }
-     }
- 
-+    /// The Quit button of each app and the Stop button of each tool using the
-+    /// ticked tools (#567), as the clean sheet words them.
-+    static func quitLines(for plan: CommandLineToolRemovalPlan) -> [DeletionConfirmSheet.InUseLine] {
-+        guard let inUse = plan.inUse else { return [] }
-+        return DeletionConfirmSheet
-+            .inUseLines(for: inUse.owners, quittingApps: inUse.asked, stillOpenApps: inUse.stayed)
-+            .filter { $0.quits != nil }
-+    }
-+
-+    /// Under the refusal: what stayed after it was asked, then what Stop does.
-+    static func inUseDetail(for plan: CommandLineToolRemovalPlan) -> String? {
-+        guard let inUse = plan.inUse else { return nil }
-+        let lines = quitLines(for: plan)
-+        let stayed = lines.filter { $0.quits?.actionKeys.contains(where: inUse.stayed.contains) == true }.map(\.text)
-+        let sentences = stayed + [DeletionConfirmSheet.stopWarning(for: lines)].compactMap { $0 }
-+        return sentences.isEmpty ? nil : sentences.joined(separator: " ")
-+    }
-+
-     /// No Return when a package manager deletes anything permanently (#508).
-     static func returnConfirms(for plan: CommandLineToolRemovalPlan) -> Bool {
-         plan.managed.isEmpty
-```
-
 #### Recent Merged Pull Requests:
-- **PR #590** (2026-12-22): feat: offer Quit and Stop when a command-line tool to remove is in use (#567) (@jithin-sabu)
-- **PR #589** (2026-12-21): feat: show how far Delete Now is while it deletes (#368) (@obadasemary)
-- **PR #588** (2026-12-21): feat: let Settings turn off the scan when Purge opens (#366) (@obadasemary)
-- **PR #587** (2026-12-19): fix: bring the cleaned size and its caption closer on the finished screen (@jithin-sabu)
-- **PR #586** (2026-12-19): feat: show a tool as the app that started it, and offer Stop (#567) (@jithin-sabu)
-- **PR #585** (2026-12-19): feat: show command-line tools at once, group them, add pnpm and Go (#578) (@jithin-sabu)
+- **PR #667** (2026-12-29): feat: offer old Claude Code sessions in Check First (#597) (@jithin-sabu)
+- **PR #664** (2026-12-28): fix: offer DaVinci Resolve's CacheClip folder as Check First (@jithin-sabu)
+- **PR #663** (2026-12-28): docs: name the video editors Purge covers in the README (@jithin-sabu)
+- **PR #661** (2026-12-28): fix: keep files a second app uses when an uninstall runs during a scan (#662) (@jithin-sabu)
+- **PR #660** (2026-12-28): fix: keep a build cache in use when a notification starts the clean (#567) (@jithin-sabu)
+- **PR #659** (2026-12-28): perf: list leftovers and large files in batches while they scan (#643) (@jithin-sabu)
 
 ---
 
@@ -2750,50 +2272,40 @@ A button goes only to a process that was already running when the open files wer
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. count a hard-linked file once when a folder is emptied entry by entry
+## X. stop treating bin and obj beside a lone .sln as build output
 
 **RULE**:
-When implementing operations in `PurgeTests/ContentsHardLinkTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc7d6d2d`: count a hard-linked file once when a folder is emptied entry by entry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d715e1a`: stop treating bin and obj beside a lone .sln as build output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/ContentsHardLinkTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/BuildFolderBackupExclusionTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-import Foundation
-import Testing
-@testable import Purge
+    /// v1.22.0 took a `bin` beside a lone `.sln` for build output.
+    @Test("A listed bin that no project file vouches for goes back into backups")
+    func unprovenBuildOutputIsUnmarked() throws {
+        let fixture = try Fixture()
+        let ledger = ledger()
+        defer { try? FileManager.default.removeItem(at: ledger.fileURL) }
+        let scripts = try fixture.folder("solution/bin")
+        let output = try fixture.folder("project/bin")
+        let modules = try fixture.folder("app/node_modules")
+        let theirs = try fixture.folder("other/bin")
+        try Data().write(to: scripts.deletingLastPathComponent().appendingPathComponent("All.sln"))
+        try Data().write(to: output.deletingLastPathComponent().appendingPathComponent("App.csproj"))
+        _ = BuildFolderBackupExclusion.mark([scripts.path, output.path, modules.path], ledger: ledger)
+        try setExcluded(true, theirs)
 
-/// A folder emptied entry by entry books each file once, however many names it
-/// has in the folder, so the clean's figure agrees with the row's (#581).
-/// Telegram keeps much of its media under two names. Summing the names said
-/// 22 GB was cleaned from a row that showed 11 GB.
-@Suite("Contents hard links")
-struct ContentsHardLinkTests {
-    private let fm = FileManager.default
+        #expect(BuildFolderBackupExclusion.clearMarksOnUnprovenBuildOutput(ledger: ledger, access: { .full }) == [scripts.path])
 
-    private func makeFolder() throws -> URL {
-        let url = fm.temporaryDirectory
-            .appendingPathComponent("ContentsHardLinkTests-\(UUID().uuidString)/media", isDirectory: true)
-        try fm.createDirectory(at: url, withIntermediateDirectories: true)
-        return url
-    }
-
-    private func remove(_ folder: URL) {
-        try? fm.removeItem(at: folder.deletingLastPathComponent())
-    }
-
-    private func write(_ bytes: Int, to url: URL) throws {
-        try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try Data((0..<bytes).map { UInt8(truncatingIfNeeded: $0 &* 31) }).write(to: url)
-    }
-
-    /// A second name for the same file, not a copy.
-    private func link(_ source: URL,
+        #expect(BuildFolderBackupExclusion.isExcluded(scripts.path) == false)
+        for kept in [output, modules, theirs] {
+            #expect(BuildFolderBac
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2803,7 +2315,7 @@ struct ContentsHardLinkTests {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc7d6d2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d715e1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

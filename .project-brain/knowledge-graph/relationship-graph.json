@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T03:31:42.309Z",
+  "updated_at": "2026-12-30T04:43:13.504Z",
   "statistics": {
-    "total_nodes": 1301,
-    "total_edges": 449,
+    "total_nodes": 1302,
+    "total_edges": 450,
     "domain_distribution": {
       "D": 611,
       "M": 1,
       "H": 352,
       "J": 44,
       "K": 118,
-      "L": 38,
+      "L": 39,
       "G": 1,
       "F": 82,
       "B": 20,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 433,
+      "CONSTRAINED_BY_ARCHITECTURE": 434,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 6
     }
@@ -28999,6 +28999,29 @@
       ],
       "created_at": "2026-12-30T03:31:42.309Z",
       "updated_at": "2026-12-30T03:31:42.309Z"
+    },
+    "DOM-L-6A847650": {
+      "id": "DOM-L-6A847650",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "stop treating bin and obj beside a lone .sln as build output",
+      "summary": "Prevents defects observed in production commit `0d715e1a`: stop treating bin and obj beside a lone .sln as build output. Unvalidated executi -> When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, saf",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://jithin-sabu-purge-app/jithin-sabu-purge-app-learnings.md",
+        "source_version": "60f05622",
+        "observed_at": "2026-12-30T04:42:26.800Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jithin-sabu-purge-app)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-30T04:43:13.504Z",
+      "updated_at": "2026-12-30T04:43:13.504Z"
     }
   },
   "edges": [
@@ -33491,6 +33514,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-EFDF6EAA [F] with Domain G",
       "created_at": "2026-12-29T19:55:23.801Z"
+    },
+    {
+      "id": "EDGE-A4B84A61353D",
+      "sourceId": "DOM-L-6A847650",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-6A847650 [L] with Domain G",
+      "created_at": "2026-12-30T04:43:13.504Z"
     }
   ]
 }

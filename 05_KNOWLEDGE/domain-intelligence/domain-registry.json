@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T04:24:12.606Z",
-  "total_records": 5026,
+  "last_updated": "2026-12-30T04:43:17.028Z",
+  "total_records": 5027,
   "domains": {
     "A": {
       "total": 62,
@@ -4996,7 +4996,7 @@
       ]
     },
     "L": {
-      "total": 89,
+      "total": 90,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5086,7 +5086,8 @@
         "DOM-L-410BD70C",
         "DOM-L-15FE052C",
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian"
+        "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian",
+        "DOM-L-6A847650"
       ]
     },
     "M": {
@@ -20379,8 +20380,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "5eb334b4ca54a186aff70e86f971c24382f64b7410d402f13faa7a1d891241d2",
-      "created_at": "2026-12-28T04:34:01.988Z"
+      "content_hash": "ed67a8b40053d67286d8b00f89b1a7655502514aabd090b3aa16db26abdc1684",
+      "created_at": "2026-12-30T04:42:24.703Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -20397,8 +20398,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "7e9f55296527d40bec2f1caf53aa2c83414fcf6f19e46951ed7ee366bfc0aab8",
-      "created_at": "2026-12-28T04:34:20.012Z"
+      "content_hash": "972b6a24fde00af9f15f296b58ab050f35380bffc51922979f2f82d7607efc8e",
+      "created_at": "2026-12-30T04:42:35.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -30604,8 +30605,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-research-knowledge-intelligence-comfy-org-moss-image-cor.md",
       "repository": "Comfy-Org/MOSS-Image",
-      "content_hash": "02b4581a7e81fb2b1f5684a7eb1b8d37af9d6a6534777e0739d26ba074742808",
-      "created_at": "2026-12-22T01:41:05.461Z"
+      "content_hash": "3e6e84e7a76e737d8c5018b4a22a3577e9fbaafeca3ff67d994d933b3a0d8c34",
+      "created_at": "2026-12-30T04:42:20.937Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -30622,8 +30623,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-moss-image-learnings",
-      "content_hash": "97f1945d7a0f1f7c8f2f60579bdd7f2c94a14735bcb38208e24dc66e1beb7df7",
-      "created_at": "2026-12-22T01:41:21.125Z"
+      "content_hash": "b46b8e255afabf6a4c15c870ad4ea134d0710505714152ba34628e3d931bfc82",
+      "created_at": "2026-12-30T04:42:36.760Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -32057,8 +32058,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-technical-construction-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "83c47faa6df7c1850f95679078cae99cb03209bfd4379f53eee0afc7250ff29a",
-      "created_at": "2026-12-19T16:43:00.786Z"
+      "content_hash": "c35fb8f8693456b73f6ed6291e45b547707e95ac17fef10bb811bdb972c74fcf",
+      "created_at": "2026-12-30T04:42:29.694Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants",
@@ -32084,8 +32085,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-learnings-technical-construction-intelligence-jithin-sabu-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "41823de16a1fce2fe4d817727f2031a8a8acf13b8b528f7783d19ed544920a06",
-      "created_at": "2026-12-23T04:22:07.643Z"
+      "content_hash": "f4cd40601b3d5c146b22675b76800ff22ce3e606d0b98373787eeda83522f29e",
+      "created_at": "2026-12-30T04:43:17.028Z"
     },
     "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor",
@@ -91724,6 +91725,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T03:31:42.228Z"
+    },
+    "DOM-L-6A847650": {
+      "record_id": "DOM-L-6A847650",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "stop treating bin and obj beside a lone .sln as build output",
+      "content": "When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f449bd101de7af3895fa6b06ac303b6224da8e6f3297e8d2f7cfbc80d23512e2",
+      "summary": "Prevents defects observed in production commit `0d715e1a`: stop treating bin and obj beside a lone .sln as build output. Unvalidated executi -> When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://jithin-sabu-purge-app/jithin-sabu-purge-app-learnings.md",
+        "source_version": "60f05622",
+        "observed_at": "2026-12-30T04:42:26.800Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jithin-sabu-purge-app)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of jithin-sabu-purge-app"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T04:43:13.430Z"
     }
   }
 }

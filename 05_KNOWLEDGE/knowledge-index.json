@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T04:24:13.049Z",
+  "last_updated": "2026-12-30T04:43:17.429Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42734,
+  "total_items": 42739,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245534,8 +245534,8 @@
       "slug": "jithin-sabu-purge-app",
       "platform": "github",
       "source_url": "https://github.com/jithin-sabu/purge-app",
-      "source_version": "80d85c5e",
-      "content_hash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
+      "source_version": "60f05622",
+      "content_hash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
       "dossier_path": "07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md",
       "promoted_rules": [
@@ -245598,6 +245598,11 @@
           "number": 15563,
           "title": "count a hard-linked file once when a folder is emptied entry by entry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16557,
+          "title": "stop treating bin and obj beside a lone .sln as build output",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245605,7 +245610,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:20:55.076Z",
+      "verified_at": "2026-12-30T04:42:28.346Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245659,10 +245664,10 @@
       "relative_path": "08_VERIFICATION/jithin-sabu-purge-app-verification-protocol-empirical-defect-shield-for-jithin-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for jithin-sabu/purge-app",
       "repository": "jithin-sabu/purge-app",
-      "source_version": "80d85c5e",
-      "content_hash": "dd8b880ff2e92b67b94dedb34b81137328b830106c61dbf41ba7e0b2c76ae437",
+      "source_version": "60f05622",
+      "content_hash": "2023da6715e87c71040d357c8a82c4fdfa4980cb83bfe59b0c7d561915f4b129",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:20:57.166Z"
+      "persisted_at": "2026-12-30T04:42:30.040Z"
     },
     "learn-github-arangodb-arangodb": {
       "learning_id": "learn-github-arangodb-arangodb",
@@ -245902,9 +245907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jithin-sabu-purge-app-learnings",
       "repository": "jithin-sabu-purge-app-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcfab63104afc7b683a64cee4c270bd008863ce015f1a3f3d1cf333be71517a0",
+      "content_hash": "d42157c5bf0938da21525c0314666ce10d037658e20f6e06efb0ad52504619e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:22:08.058Z"
+      "persisted_at": "2026-12-30T04:43:17.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-large-en-v1-5-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-large-en-v1-5-learnings-core-invaria",
@@ -251704,8 +251709,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "6544e53b",
-      "content_hash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
+      "source_version": "46419d3c",
+      "content_hash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -251833,6 +251838,11 @@
           "number": 16234,
           "title": "deepen link routing, badges, visibility, SSO, and download proxy bypas",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16556,
+          "title": "warn about URL-encoded assets omitted from local HTML",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251840,7 +251850,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T04:34:00.397Z",
+      "verified_at": "2026-12-30T04:42:23.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251882,10 +251892,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "6544e53b",
-      "content_hash": "5eb334b4ca54a186aff70e86f971c24382f64b7410d402f13faa7a1d891241d2",
+      "source_version": "46419d3c",
+      "content_hash": "ed67a8b40053d67286d8b00f89b1a7655502514aabd090b3aa16db26abdc1684",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:34:01.988Z"
+      "persisted_at": "2026-12-30T04:42:24.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -251894,10 +251904,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "6544e53b",
-      "content_hash": "6fb641cb48b9db64137a1a0f1a0df7c27413e1d981ca11af0eb22c4a4ae58065",
+      "source_version": "46419d3c",
+      "content_hash": "83234c305ff74333ef5ca88d41ee0ae763f266f3a07c86d82174f72cced73310",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:34:02.438Z"
+      "persisted_at": "2026-12-30T04:42:25.058Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -252183,9 +252193,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e9f55296527d40bec2f1caf53aa2c83414fcf6f19e46951ed7ee366bfc0aab8",
+      "content_hash": "972b6a24fde00af9f15f296b58ab050f35380bffc51922979f2f82d7607efc8e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:34:20.012Z"
+      "persisted_at": "2026-12-30T04:42:35.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -252195,9 +252205,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "b839afa8269e0a09f4b988e2d7158d6726b23fca70f5e09cb5f0c995adf09c0b",
+      "content_hash": "a383dca17dd61cd0b4cc35f337db4edd351ac106b2898649930da776f561e302",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:34:20.463Z"
+      "persisted_at": "2026-12-30T04:42:35.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -301789,7 +301799,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
+      "content_hash": "384d12423b3a674a43275157f1d210356f9d3d56142fadc67dea9722a9c7e881",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "promoted_rules": [
@@ -301814,7 +301824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:41:04.359Z",
+      "verified_at": "2026-12-30T04:42:20.064Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301831,9 +301841,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "repository": "Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "02b4581a7e81fb2b1f5684a7eb1b8d37af9d6a6534777e0739d26ba074742808",
+      "content_hash": "3e6e84e7a76e737d8c5018b4a22a3577e9fbaafeca3ff67d994d933b3a0d8c34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:41:05.461Z"
+      "persisted_at": "2026-12-30T04:42:20.937Z"
     },
     "rule-8977": {
       "learning_id": "rule-8977",
@@ -301881,9 +301891,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "repository": "hf-comfy-org-moss-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "97f1945d7a0f1f7c8f2f60579bdd7f2c94a14735bcb38208e24dc66e1beb7df7",
+      "content_hash": "b46b8e255afabf6a4c15c870ad4ea134d0710505714152ba34628e3d931bfc82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:41:21.125Z"
+      "persisted_at": "2026-12-30T04:42:36.760Z"
     },
     "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories": {
       "item_id": "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories",
@@ -309126,10 +309136,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-technical-construction-intelligence-jithin-sabu-purge-app-.md",
       "title": "Technical Construction Intelligence: jithin-sabu/purge-app Core Invariants",
       "repository": "jithin-sabu/purge-app",
-      "source_version": "1eee1280",
-      "content_hash": "83c47faa6df7c1850f95679078cae99cb03209bfd4379f53eee0afc7250ff29a",
+      "source_version": "60f05622",
+      "content_hash": "c35fb8f8693456b73f6ed6291e45b547707e95ac17fef10bb811bdb972c74fcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T16:43:00.786Z"
+      "persisted_at": "2026-12-30T04:42:29.694Z"
     },
     "learn-huggingface-moonshotai-kimi-k3": {
       "learning_id": "learn-huggingface-moonshotai-kimi-k3",
@@ -309201,9 +309211,9 @@
       "title": "Technical Construction Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "repository": "jithin-sabu-purge-app-learnings",
       "source_version": "HEAD",
-      "content_hash": "41823de16a1fce2fe4d817727f2031a8a8acf13b8b528f7783d19ed544920a06",
+      "content_hash": "f4cd40601b3d5c146b22675b76800ff22ce3e606d0b98373787eeda83522f29e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T04:22:07.643Z"
+      "persisted_at": "2026-12-30T04:43:17.028Z"
     },
     "rule-9079": {
       "learning_id": "rule-9079",
@@ -602947,6 +602957,70 @@
       "content_hash": "b58de7818096eb3011ba3b16b687489cc4804c836ab19fa368ea1335356aee1a",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T04:24:12.084Z"
+    },
+    "rule-16556": {
+      "learning_id": "rule-16556",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16556,
+      "title": "warn about URL-encoded assets omitted from local HTML",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "46419d3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:42:23.358Z"
+    },
+    "candidate_directive-warn-about-url-encoded-assets-omitted-from-local-html": {
+      "item_id": "candidate_directive-warn-about-url-encoded-assets-omitted-from-local-html",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6BG-warn-about-url-encoded-assets-omitted-from-local-html.md",
+      "title": "warn about URL-encoded assets omitted from local HTML",
+      "repository": "tw93/Pake",
+      "source_version": "46419d3c",
+      "content_hash": "a541735bc8eb6cb5c5fb77c576a25f1ee8efbfb1e454230840a52e72ce82aa3b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:42:24.317Z"
+    },
+    "rule-16557": {
+      "learning_id": "rule-16557",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16557,
+      "title": "stop treating bin and obj beside a lone .sln as build output",
+      "source_url": "https://github.com/jithin-sabu/purge-app",
+      "source_version": "60f05622",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:42:28.346Z"
+    },
+    "candidate_directive-stop-treating-bin-and-obj-beside-a-lone-sln-as-build-output": {
+      "item_id": "candidate_directive-stop-treating-bin-and-obj-beside-a-lone-sln-as-build-output",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GANL-stop-treating-bin-and-obj-beside-a-lone-sln-as-build-output.md",
+      "title": "stop treating bin and obj beside a lone .sln as build output",
+      "repository": "jithin-sabu-purge-app-learnings",
+      "source_version": "HEAD",
+      "content_hash": "043462edda77b4a487b165c478af254de7c23aa92292ce99849fd624508067b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:43:16.594Z"
+    },
+    "candidate_directive-cli-warn-about-url-encoded-assets-omitted-from-local-html": {
+      "item_id": "candidate_directive-cli-warn-about-url-encoded-assets-omitted-from-local-html",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEPR-cli-warn-about-url-encoded-assets-omitted-from-local-html.md",
+      "title": "cli): warn about URL-encoded assets omitted from local HTML",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3041f6b8a0a5cf185a6331d3100babd4f73b6e67205e8d993530a8ed5cfeffb3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:42:35.201Z"
     }
   },
   "ai-builder-brain": {

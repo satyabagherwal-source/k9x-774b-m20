@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T04:24:02.115Z",
-  "total_cycles_completed": 21326,
-  "total_learnings_persisted": 21326,
-  "total_rules_promoted": 17904,
+  "last_updated": "2026-12-30T04:42:28.884Z",
+  "total_cycles_completed": 21329,
+  "total_learnings_persisted": 21329,
+  "total_rules_promoted": 17906,
   "history": [
-    {
-      "timestamp": "2026-12-29T07:16:34.085Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T07:16:39.222Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T07:28:41.715Z",
-      "repository": "telemt/telemt",
-      "learningId": "learn-github-telemt-telemt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T07:28:44.144Z",
       "repository": "lxml/lxml",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T04:24:02.115Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T04:42:20.519Z",
+      "repository": "Comfy-Org/MOSS-Image",
+      "learningId": "learn-huggingface-comfy-org-moss-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T04:42:23.895Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T04:42:28.884Z",
+      "repository": "jithin-sabu/purge-app",
+      "learningId": "learn-github-jithin-sabu-purge-app",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

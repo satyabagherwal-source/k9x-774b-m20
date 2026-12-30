@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "6544e53b",
+    "sourceVersion": "46419d3c",
     "license": "GPL-3.0",
-    "contentHash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
-    "lastHarvestedAt": "2026-12-28T04:34:00.937Z",
+    "contentHash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
+    "lastHarvestedAt": "2026-12-30T04:42:23.887Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -2085,8 +2085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceVersion": "hf-comfy-org-moss-image",
     "license": "Open-Source",
-    "contentHash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
-    "lastHarvestedAt": "2026-12-22T01:41:04.879Z",
+    "contentHash": "384d12423b3a674a43275157f1d210356f9d3d56142fadc67dea9722a9c7e881",
+    "lastHarvestedAt": "2026-12-30T04:42:20.512Z",
     "learningId": "learn-huggingface-comfy-org-moss-image"
   },
   "bvaughn-react-virtualized": {
@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "80d85c5e",
+    "sourceVersion": "60f05622",
     "license": "MIT",
-    "contentHash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
-    "lastHarvestedAt": "2026-12-23T04:20:55.686Z",
+    "contentHash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
+    "lastHarvestedAt": "2026-12-30T04:42:28.876Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {
