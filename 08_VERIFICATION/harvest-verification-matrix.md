@@ -22798,3 +22798,6 @@
 | `CYCLE-20261230-F8DS` | `2026-12-30T08:26:23.920Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16584, Rule 16585` | Yes (`33c72bda...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T08:27:09.822Z` | `hf-qwen-qwen3-14b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1DC3C722` [Domain H] | Yes (`6e40e97f...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T08:28:01.364Z` | `hf-qwen-qwen3-14b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-C1ACE1B4` [Domain K] | Yes (`5f518c8c...`) |
+| `CYCLE-20261230-2JG7` | `2026-12-30T08:44:31.351Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16586, Rule 16587, Rule 16588` | Yes (`e912b8ad...`) |
+| `CYCLE-20261230-2RYB` | `2026-12-30T08:44:42.371Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16593, Rule 16594, Rule 16595` | Yes (`ee0ab4e5...`) |
+| `CYCLE-20261230-4RD5` | `2026-12-30T08:46:14.921Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16596, Rule 16597, Rule 16598` | Yes (`0fb8ef49...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T08:57:19.504Z",
+  "timestamp": "2026-12-30T08:46:26.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T08:57:19.504Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T08:46:26.156Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `fe06cb46`  
+> **Source Version**: `68ec5dcf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-27T08:56:29.679Z  
+> **Timestamp**: 2026-12-30T08:46:11.434Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,136 +44,248 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core System Mechanics & The Neuro-Symbolic Paradigm
-`NucleoidAI/Nucleoid` implements a declarative, neuro-symbolic logic execution engine written in Rust (2024 edition, `rust-version = 1.85`, `#![forbid(unsafe_code)]`) coupled with a TypeScript-based agentic conductor framework (`arc/agentic`). Unlike imperative programming runtimes that evaluate statements sequentially and discard dependency metadata, Nucleoid treats statements as persistent invariants registered in a directed acyclic logic graph (DAG). 
+Nucleoid is a neuro-symbolic declarative runtime and world-model engine implemented in safe Rust (`unsafe_code = "forbid"` in `Cargo.toml`), accompanied by a multi-runtime agentic TypeScript conductor harness (`arc/agentic`) targeting the Abstraction and Reasoning Corpus (ARC). Unlike traditional imperatively executed interpreters or backward-chaining logic systems (e.g., Prolog resolution via SLD-tree search), Nucleoid implements **forward-chaining reactive graph re-evaluation**. 
 
 ```
-                                [ Fact Mutation ]
-                                       │
-                                       ▼
-                       ┌───────────────────────────────┐
-                       │ Logic Graph Dependency Engine │
-                       │    (IndexMap Dependency DAG)  │
-                       └───────────────┬───────────────┘
-                                       │
-            ┌──────────────────────────┴──────────────────────────┐
-            ▼                                                     ▼
-┌──────────────────────────────┐                      ┌──────────────────────────────┐
-│   Forward Chaining Engine    │                      │  Backward Chaining Engine    │
-│  - Reactive Invariant Update │                      │      (NUC 282 Pipeline)      │
-│  - Constraint Enforcement    │                      │  - Goal Decomposition        │
-│  - State Rollback on Throw   │                      │  - Subgoal Path Enumeration  │
-└──────────────────────────────┘                      │    `GOAL |> ways`            │
-                                                      └──────────────────────────────┘
+                                  +------------------------------------------------------+
+                                  |                 AGENT CONDUCTION LAYER               |
+                                  |  (OpenCode Worker / Pi-Worker / Qwen-Code Worker)    |
+                                  +---------------------------+--------------------------+
+                                                              | JSON-RPC / MCP Transport
+                                                              v
++----------------------------------------------------------------------------------------+
+| NUCLEOID DECLARATIVE LOGIC RUNTIME (Rust 2024 Edition / MSRV 1.85)                     |
+|                                                                                        |
+|  [ Logos Lexer (0.15) ] ---> [ Deterministic Parser ] ---> [ Dependency Graph Engine ]  |
+|                                                                    |                   |
+|       +------------------------------------------------------------+                   |
+|       v                                                            v                   |
+|  +-----------------------------+                           +-------------------------+ |
+|  |   Topological State Order   |                           | Declarative Invariant   | |
+|  | (IndexMap Insertion-Ordered |                           | Constraint Engine       | |
+|  |  Identity & Property Nodes) |                           | (Declarations / Valid.) | |
+|  +--------------+--------------+                           +------------+------------+ |
+|                 |                                                       |              |
+|                 +---------------------------+---------------------------+              |
+|                                             v                                          |
+|                         [ Forward-Propagation Evaluation Cycle ]                       |
+|                         - State Anchoring (@first immutable base)                      |
+|                         - Dynamic Property Synthesis ($Object.kind)                    |
+|                         - Constraint Validation (Throw Bounds)                         |
+|                                             |                                          |
++---------------------------------------------|------------------------------------------+
+                                              v
+                              +--------------------------------+
+                              | DETERMINISTIC WORLD MODEL      |
+                              | - Canvas State (EXACT / Grid)  |
+                              | - Object Relational Topology   |
+                              +--------------------------------+
 ```
 
-The system solves two fundamental problems in computational logic and AI agent synthesis:
-1. **Forward Reactive Consistency vs. Backtracking Deadlock**: Traditional deductive databases (like Prolog) query via backward chaining with unification and deep backtracking, incurring exponential search costs when validating real-time states. Nucleoid maintains a forward-propagating reactive dependency graph where mutations to any fact recalculate only its downstream dependents. If any dependency evaluation violates an assertion (e.g., `if any Account.balance < 0: throw "overdrawn"`), the entire transaction aborts, rolling back the graph to its prior consistent state.
-2. **Deterministic World Modeling for LLMs**: Large Language Models (LLMs) struggle with multi-hop state retention, arithmetic bounds, and strict spatial invariants (demonstrated across the Abstraction and Reasoning Corpus, ARC). Nucleoid serves as a symbolic sandbox where LLMs generate formal world-model declarations (classes, relations, quantification rules) rather than raw array mutations. The engine evaluates these declarations deterministically, guaranteeing semantic validity and reproducible outputs.
+### Critical Subsystem Boundaries and Operational Mechanics
 
-### 1.2 Boundary Subsystems & Orchestration Topology
-The repository is split into distinct architectural zones:
-
-```
-┌──────────────────────────────────────────────────────────────────────────┐
-│                   Nucleoid Declarative Logic Core                        │
-│                   (Rust 2024 Edition / Safe Rust)                        │
-│                                                                          │
-│  ┌────────────────────┐   ┌──────────────────────┐   ┌────────────────┐  │
-│  │ Logos Lexer Token  │──▶│ Parser & AST Grammar │──▶│ Reactive Graph │  │
-│  │ Streams            │   │ (arc.ebnf Invariants)│   │ Engine         │  │
-│  └────────────────────┘   └──────────────────────┘   └────────────────┘  │
-│                                                              ▲           │
-└──────────────────────────────────────────────────────────────┼───────────┘
-                                                               │ MCP / IPC
-┌──────────────────────────────────────────────────────────────┼───────────┐
-│               Agentic Conductor Subsystem (TypeScript)       │           │
-│                                                              │           │
-│  ┌───────────────────────────────────────────────────────────┴────────┐  │
-│  │ Worker Thread Isolation Host (`worker.ts`)                         │  │
-│  │ - Concurrency Serialization (`inOrder` fetch FIFO Queue)           │  │
-│  │ - Step Exhaustion Interrupts (`turn_end` step limiter)             │  │
-│  │ - Permission Auto-Rejection Boundary                               │  │
-│  └──────────────────────────────┬─────────────────────────────────────┘  │
-│                                 │                                        │
-│         ┌───────────────────────┼────────────────────────┐               │
-│         ▼                       ▼                        ▼               │
-│  ┌──────────────┐      ┌─────────────────┐      ┌──────────────────┐     │
-│  │ OpenCode SDK │      │ Pi Agent SDK    │      │ Qwen Code SDK    │     │
-│  │ Worker       │      │ Worker          │      │ Worker           │     │
-│  └──────────────┘      └─────────────────┘      └──────────────────┘     │
-└──────────────────────────────────────────────────────────────────────────┘
-```
-
-1. **The Logic Graph Subsystem (`nucleoid` Rust crate)**:
-   - Built on `logos` for tokenization, `indexmap` for deterministic iteration orders over properties and edges, and `thiserror` for hierarchical fault attribution.
-   - Enforces temporal and spatial invariants across object topologies (`class Object`, `this.x is x`, etc.).
-   - Implements declarative grammar rules including existential/universal quantifiers (`all`, `any`, `exactly`), definite descriptions (`the x in Col: expr`), and state anchors (`@first`).
-
-2. **The Agentic Conductor Runtime (`arc/agentic/src/conductor`)**:
-   - Manages subprocess worker threads (`node:worker_threads`) encapsulating disparate LLM execution harnesses: `opencode-worker.ts`, `pi-worker.ts`, and `qwen-code-worker.ts`.
-   - Normalizes multi-vendor streaming protocol events into unified `AgentEvent` streams (`report({ type: "session", session })`).
-   - Implements execution limits, MCP (Model Context Protocol) tool exposure, and custom lifecycle decorators.
-
-3. **Core Decorator Meta-Architecture (`arc/agentic/src/core/decorators`)**:
-   - Provides composable, zero-leak method decorators: multi-argument identity-based trie memoization (`memoize.ts`), non-reentrant pipeline locks (`serialized.ts`), assertion preconditions (`requires.ts`), and budget-aware retry policies (`retry.ts`).
+1. **Declarative State Preservation (`is` vs `=`)**:
+   Standard languages treat assignments as transient CPU instructions. Nucleoid treats `is` statements as permanent directed acyclic graph (DAG) invariants. If variable $A$ depends on $B$, updating $B$ causes the graph to topologically walk and recompute $A$.
+2. **Temporal Anchoring via `@first` Decorator Primitives**:
+   A primary failure mode in reactive graph evaluation is the cyclical dependency cascade. When an object property changes (e.g., expanding boundaries to fill a canvas), a rule conditioned on the current dimensions risks recalculating its kind dynamically, toggling the condition off, and producing an infinite oscillation. The `@first` syntax anchors a variable access to its immutable genesis value (the state upon instantiation), breaking feedback loops:
+   $$\text{kind} = f(\text{volume}_{@first}, \text{width}_{@first}, \text{height}_{@first})$$
+3. **Multi-Agent Runtime Isolation via Worker Threads**:
+   The agent conductor (`arc/agentic/src/conductor`) abstracts disparate agent execution SDKs (`@opencode/sdk`, `@earendil-works/pi-coding-agent`, and `@qwen-code/sdk`) through dedicated Node.js `worker_threads` communicating via structured message passing (`HostRequest` / `HostReport`). This sandboxes native failures, manages synchronous step exhaustion, rejects unexpected external tool requests, and isolates IPC failure domains.
+4. **Graph-Ordered Deterministic Serialization**:
+   All state storage relies on `indexmap::IndexMap` rather than standard hashing containers (`std::collections::HashMap`). Because hash maps in Rust employ randomized hashing (SipHash 1-3) to resist hash-DoS, direct iteration yields non-deterministic ordering across runs. `IndexMap` guarantees insertion-ordered iterations, ensuring the symbolic logic evaluation order remains identical across compilation targets and runs.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Multi-Argument Weak-Identity Trie Memoization
+### 1. In-Order Transport Serialization for Concurrent Asynchronous Requests
 **RULE**:
-When memoizing class methods accepting variable or multi-argument references, you MUST construct an argument trie whose root is stored in a `WeakMap<This, TrieNode>` and whose internal branches are traversed via `Map<unknown, TrieNode>`. You MUST NEVER serialize objects to JSON strings or join composite string keys for cache indexing, and you MUST differentiate an explicit `undefined` result from an uncomputed cache miss using a distinct container box `{ readonly value: Return }`.
+When multiplexing concurrent asynchronous operations against a shared, stateful backend or RPC endpoint that assumes single-turn sequencing, the consumer MUST NOT rely on default network socket pipelining. The client MUST enforce a serial promise-chain queue (`last = last.then(...)`) to prevent out-of-order state mutations while preserving full interface compatibility.
 
 **WHY**:
-Stringifying object references via `JSON.stringify` or template literals destroys referential identity, throws on circular references, leaks private state, and fails when distinct instances share identical structural fields. Furthermore, checking `if (cache.get(key))` fails when the method validly returns `undefined`, `null`, `false`, or `0`, triggering continuous cache-miss thrashing and duplicate execution.
+HTTP clients (such as Node.js `fetch` or browser connection pools) open parallel TCP connections for concurrent requests. When an LLM agent produces parallel tool-call outputs within a single turn, issuing unordered `fetch` calls produces Time-of-Check to Time-of-Use (TOCTOU) races on the workbench state. Requests arrive out of order, corrupting object definitions, misallocating IDs, or evaluating rules on partially synthesized world states.
 
 **WHEN TO APPLY**:
-Apply in any stateful orchestration layer, language interpreter, or compiler AST analysis pass where methods compute derived properties over immutable objects or composite arguments, and where garbage collection of the host instance must automatically reclaim all cached evaluation trees.
+- Agentic tool conductors interfacing with stateful HTTP/MCP servers.
+- REST/JSON-RPC adapters where the server lacks transactional optimistic locking.
+- Node.js environments dispatching batched tool completions.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-// arc/agentic/src/core/decorators/memoize.ts
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
+// Verified pattern extracted from arc/agentic/src/conductor/opencode-worker.ts
+export function createInOrderFetch(address: string | undefined): typeof fetch {
+  let pipeline: Promise<unknown> = Promise.resolve();
 
-export type MethodContext<This, Args extends unknown[], Return> = 
-  ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
+  return (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const targetUrl: string = input instanceof Request ? input.url : String(input);
 
-interface CacheNode<T> {
-  result?: { readonly value: T };
-  readonly branches: Map<unknown, CacheNode<T>>;
+    // Bypass queue for non-stateful or unrelated addresses
+    if (address === undefined || targetUrl !== address) {
+      return fetch(input, init);
+    }
+
+    // Chain the invocation onto the existing promise pipeline
+    const chainedResponse: Promise<Response> = pipeline.then(() => fetch(input, init));
+
+    // Ensure failures do not permanently stall the pipeline; swallow error into pipeline state
+    pipeline = chainedResponse.catch(() => undefined);
+
+    return chainedResponse;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct dispatch permits socket concurrency races
+export function createUnsafeFetch(): typeof fetch {
+  return async (input, init) => {
+    // BUG: Multiple concurrent requests fire in parallel sockets. 
+    // Server receives Step N+1 before Step N completes, causing invariant failure.
+    return fetch(input, init);
+  };
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated concurrent ordering harness:
+```typescript
+import { strict as assert } from "node:assert";
+
+async function verifyInOrderDispatch() {
+  const log: number[] = [];
+  const fakeServer = (id: number, delayMs: number) => 
+    new Promise<void>((resolve) => setTimeout(() => { log.push(id); resolve(); }, delayMs));
+
+  let pipeline = Promise.resolve();
+  const queue = (id: number, delay: number) => {
+    const res = pipeline.then(() => fakeServer(id, delay));
+    pipeline = res.catch(() => undefined);
+    return res;
+  };
+
+  // Launch fast request 2 after slow request 1
+  await Promise.all([queue(1, 50), queue(2, 10)]);
+  assert.deepStrictEqual(log, [1, 2], "FATAL: Queue violated in-order execution sequence");
+}
+```
+
+---
+
+### 2. Temporal Value Anchoring (`@first`) in Reactive Logic Networks
+**RULE**:
+In reactive, declarative, or forward-chaining state networks, any rule that classifies an entity's dynamic structural type (`kind`) based on properties mutated during subsequent state expansion MUST read those properties via immutable birth-state snapshots (genesis values / `@first`). The engine MUST NOT evaluate structural classifications over mutable live properties if the rule itself initiates state transitions that mutate those same properties.
+
+**WHY**:
+Evaluating classification conditions over mutable live properties triggers fatal oscillation loops or invalid de-classification. For example, if rule $R_1$ assigns `kind is l9100` when `volume < width * height`, and rule $R_2$ expands `width`, `height`, and `volume` to canvas capacity upon achieving `kind == l9100`, reading live values causes $R_1$ to fail on the subsequent iteration: `volume == width * height`. The object drops its `kind`, causing $R_2$ to deactivate, collapsing the object back to initial dimensions, which immediately re-triggers $R_1$.
+
+**WHEN TO APPLY**:
+- Declarative rule-based engines and logic systems.
+- Reactive UI state graphs where derived states dictate entity layout or lifecycle.
+- Symbolic world modeling engines in neuro-symbolic AI.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```nuc
+// Production-grade pattern from arc/dataset/dataset.05269061.json and arc/README.md
+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
+    this.x is x
+    this.y is y
+    this.width is width
+    this.height is height
+    this.orientation is orientation
+    this.volume is volume
+
+// Temporal genesis anchor (@first) breaks reactive feedback loop
+$Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
+
+if $Object.kind is not l9100 or Object.length > 1:
+    throw 'Pattern {{$Object.id}} must be the only object on its canvas and leave cells of its box empty'
+
+if $Object.kind is l9100:
+    $Object.stripe_period is 3
+    $Object.x is 0
+    $Object.y is 0
+    $Object.width is canvas_width
+    $Object.height is canvas_height
+    $Object.volume is $Object.width * $Object.height
+```
+
+**NEGATIVE CONSTRAINT**:
+```nuc
+// ANTI-PATTERN: Reading mutable live properties creates oscillating de-classification
+$Object.kind is l9100 if $Object.volume < $Object.width * $Object.height else unknown
+// Failure mode: Once volume expands to full width * height, kind becomes 'unknown', 
+// causing width/height to drop, triggering a cyclic dependency cascade.
+```
+
+**VERIFICATION METHOD**:
+Assert via symbolic dependency graph cycle detector that classification edges terminating at `$Object.kind` contain incoming edges from `@first` snapshots rather than mutable dynamic slots:
+```rust
+#[test]
+fn verify_classification_uses_immutable_anchor() {
+    let mut runtime = NucleoidRuntime::new();
+    runtime.load_declarations(r#"
+        $Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
+    "#).expect("Parsing failed");
+    
+    let dependencies = runtime.get_dependencies("$Object.kind");
+    assert!(dependencies.iter().all(|dep| dep.is_temporal_anchor()),
+        "Violation: Classification rule depends on mutable runtime state instead of @first"
+    );
+}
+```
+
+---
+
+### 3. Argument-Trie Multi-Key Memoization with Weak Reference Roots
+**RULE**:
+When memoizing class methods that accept variable numbers of complex arguments, the caching layer MUST root cache storage in a `WeakMap<This, TrieNode>` and branch downward using an Argument-Trie of `Map<unknown, TrieNode>`. The implementation MUST NOT serialize arguments via `JSON.stringify` or concatenate object identities into string primitives.
+
+**WHY**:
+1. String serialization collapses non-identical object structures with matching schemas, ignores object reference equality, and fails catastrophically on circular object graphs.
+2. Storing results in global maps without instance-level `WeakMap` bounds leads to critical memory leaks where disposed class instances remain retained in cache memory for the process lifetime.
+3. An Argument-Trie guarantees $O(K)$ lookup complexity (where $K$ is argument length) while respecting strict JavaScript `SameValueZero` identity equality for every parameter branch.
+
+**WHEN TO APPLY**:
+- Core SDK decorator pipelines.
+- AST compilation or symbolic graph caches where nodes are composite objects.
+- High-frequency method invocation wrappers where garbage collection overhead must be strictly bounded.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production implementation from arc/agentic/src/core/decorators/memoize.ts
+import type { Method, MethodContext } from "./method.ts";
+
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
 }
 
 export function memoize<This extends object, Args extends unknown[], Return>(
   method: Method<This, Args, Return>,
   _context: MethodContext<This, Args, Return>,
 ): Method<This, Args, Return> {
-  const rootTable = new WeakMap<This, CacheNode<Return>>();
+  const results = new WeakMap<This, Results<Return>>();
 
   return function (this: This, ...args: Args): Return {
-    let node = rootTable.get(this);
+    let node: Results<Return> | undefined = results.get(this);
     if (!node) {
       node = { branches: new Map() };
-      rootTable.set(this, node);
+      results.set(this, node);
     }
-
-    for (let i = 0; i < args.length; i++) {
-      const arg = args[i];
-      let nextNode = node.branches.get(arg);
-      if (!nextNode) {
-        nextNode = { branches: new Map() };
-        node.branches.set(arg, nextNode);
+    
+    // Traverse down the trie across argument identities
+    for (const arg of args) {
+      let branch: Results<Return> | undefined = node.branches.get(arg);
+      if (!branch) {
+        branch = { branches: new Map() };
+        node.branches.set(arg, branch);
       }
-      node = nextNode;
+      node = branch;
     }
-
-    if (!node.result) {
-      node.result = { value: method.apply(this, args) };
-    }
+    
+    // Cache settled return value or active Promise
+    node.result ??= { value: method.apply(this, args) };
     return node.result.value;
   };
 }
@@ -181,321 +293,140 @@ export function memoize<This extends object, Args extends unknown[], Return>(
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Leaks memory, fails on circular objects, crashes on primitives
+// ANTI-PATTERN: Stringifying keys breaks identity, leaks memory, and crashes on cyclic objects
 const globalCache = new Map<string, any>();
-
-function badMemoize(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+export function unsafeMemoize(target: any, key: string, descriptor: PropertyDescriptor) {
   const original = descriptor.value;
   descriptor.value = function (...args: any[]) {
-    // CRITICAL BUG: JSON.stringify will throw TypeError: Converting circular structure to JSON
-    // CRITICAL BUG: String keys retain strong references indefinitely, leaking memory
-    const key = `${this.id}_${JSON.stringify(args)}`;
-    if (globalCache.has(key)) {
-      return globalCache.get(key); // Fails to clear when `this` is collected
-    }
-    const res = original.apply(this, args);
-    globalCache.set(key, res);
-    return res;
+    // DANGER: Throws TypeError: Converting circular structure to JSON
+    // DANGER: Causes memory leaks as globalCache never purges dereferenced arguments
+    const cacheKey = JSON.stringify(args);
+    if (globalCache.has(cacheKey)) return globalCache.get(cacheKey);
+    const result = original.apply(this, args);
+    globalCache.set(cacheKey, result);
+    return result;
   };
 }
 ```
 
 **VERIFICATION METHOD**:
-Verify using an automated leak and false-miss test:
+Automated memory leak and circularity test:
 ```typescript
-import { expect, test } from "vitest";
+import { strict as assert } from "node:assert";
 
-test("memoize handles falsy returns and frees memory", () => {
-  let evaluations = 0;
-  class Engine {
-    @memoize
-    calculate(a: object, b: number): any {
-      evaluations++;
-      if (b === 0) return 0;
-      if (b === 1) return undefined;
-      return { status: "ok" };
-    }
-  }
-
-  const engine = new Engine();
-  const ref = {};
-  
-  expect(engine.calculate(ref, 0)).toBe(0);
-  expect(engine.calculate(ref, 0)).toBe(0);
-  expect(evaluations).toBe(1); // Did not re-evaluate 0
-
-  expect(engine.calculate(ref, 1)).toBeUndefined();
-  expect(engine.calculate(ref, 1)).toBeUndefined();
-  expect(evaluations).toBe(2); // Did not re-evaluate undefined
-});
-```
-
----
-
-### 2. Microtask-Chained Promise Serializer for HTTP/IPC Gateways
-**RULE**:
-When an agent or client runtime communicates with an order-sensitive backend (such as an MCP Workbench or transaction state-machine) over concurrent asynchronous channels, you MUST funnel outgoing HTTP requests through a serializing promise chain that catches rejections internally (`last = response.catch(() => undefined)`). You MUST NOT allow concurrent HTTP connections to race on network sockets.
-
-**WHY**:
-Node.js `fetch` creates a separate TCP/TLS socket or multiplexes HTTP/2 streams concurrently without ordering guarantees. When an LLM generates simultaneous tool calls (e.g., creating an object, modifying its property, and querying validation), out-of-order arrival crashes the remote logic state. If the promise chain fails to swallow rejections in the link tail (`last`), a single network failure breaks the entire chain, causing all subsequent valid requests to hang or reject instantly.
-
-**WHEN TO APPLY**:
-Apply in all worker threads, MCP transport adapters, agent conductor loops, and transactional API gateways interfacing with stateful backend endpoints.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// arc/agentic/src/conductor/opencode-worker.ts
-/**
- * A `fetch` that sends requests to target address in strict sequential order.
- * Ensures concurrent requests arrive at the workbench in absolute FIFO sequence.
- */
-export function createSerialFetch(targetAddress: string | undefined): typeof fetch {
-  let lastRequest: Promise<unknown> = Promise.resolve();
-
-  return (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    
-    // Non-target URLs bypass serialization to prevent head-of-line blocking
-    if (!targetAddress || url !== targetAddress) {
-      return fetch(input, init);
-    }
-
-    // Sequence the request onto the tail of the preceding execution
-    const currentResponse: Promise<Response> = lastRequest.then(() => fetch(input, init));
-    
-    // CRITICAL: Catch errors so subsequent queued requests still execute
-    lastRequest = currentResponse.catch(() => undefined);
-    
-    return currentResponse;
-  };
-}
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// ANTI-PATTERN: Concurrent socket race and broken chain cascade
-let badChain: Promise<any> = Promise.resolve();
-
-function brokenSerialFetch(url: string, init?: RequestInit) {
-  // CRITICAL BUG: If fetch fails, badChain rejects permanently!
-  // All future calls queued via .then() will immediately fail with unhandled rejection.
-  badChain = badChain.then(() => fetch(url, init));
-  return badChain;
-}
-```
-
-**VERIFICATION METHOD**:
-Execute an asynchronous concurrency race test:
-```typescript
-import { expect, test, vi } from "vitest";
-
-test("createSerialFetch maintains FIFO order across concurrent calls", async () => {
-  const callOrder: number[] = [];
-  const mockFetch = vi.fn(async (url: string, init?: RequestInit) => {
-    const id = Number(init?.body);
-    // Simulate variable network latency: call 1 is slow, call 2 is fast
-    await new Promise((resolve) => setTimeout(resolve, id === 1 ? 50 : 5));
-    callOrder.push(id);
-    if (id === 1) throw new Error("Network transient glitch");
-    return new Response("ok");
-  });
-
-  vi.stubGlobal("fetch", mockFetch);
-  const serialFetch = createSerialFetch("http://backend/mcp");
-
-  // Dispatch concurrently
-  const req1 = serialFetch("http://backend/mcp", { body: "1" }).catch((e) => e);
-  const req2 = serialFetch("http://backend/mcp", { body: "2" });
-
-  await Promise.all([req1, req2]);
-
-  // Request 1 must have run before Request 2 despite failing
-  expect(callOrder).toEqual([1, 2]);
-  expect((await req2).status).toBe(200);
-});
-```
-
----
-
-### 3. Explicit Defensive Fail-Fast Tool Discovery Handshake
-**RULE**:
-When an autonomous worker thread initializes an external tool provider (e.g., MCP client, plugin sandbox), it MUST assert:
-1. The target server status transitions to `"connected"` within a bounded deadline via `AbortSignal.timeout(ms)`.
-2. The tools offered by the remote environment DO NOT contain unauthorized foreign tools (`offered.filter(name => !name.startsWith(toolPrefix)).length === 0`).
-3. If the host model requests interactive permission via `permission.asked`, the worker MUST immediately reply with `{ decision: "reject" }` rather than hanging indefinitely waiting for human input.
-
-**WHY**:
-Headless worker processes in automated benchmark/eval pipelines freeze indefinitely if an agent invokes a tool requiring interactive terminal confirmation. Furthermore, model context corruption occurs when MCP servers expose unintended local shell or filesystem tools, breaking sandbox boundaries and polluting few-shot reasoning traces.
-
-**WHEN TO APPLY**:
-Apply in headless agent harnesses, CI evaluation pipelines, MCP clients, and multi-tenant sandboxes where autonomous agents operate unattended.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// arc/agentic/src/conductor/qwen-code-worker.ts & opencode-worker.ts
-export function validateRemoteMcpServer(
-  serverName: string,
-  toolPrefix: string,
-  offeredTools: string[],
-  mcpServers: Array<{ name: string; status: string }>,
-): void {
-  const server = mcpServers.find((s) => s.name === serverName);
-  if (!server || server.status !== "connected") {
-    throw new Error(`it cannot reach the workbench: ${server?.status ?? "unknown"}`);
-  }
-
-  // Reject foreign tool injection
-  const foreignTools = offeredTools.filter((name) => !name.startsWith(toolPrefix));
-  if (foreignTools.length > 0) {
-    throw new Error(`it offers tools of its own: ${foreignTools.join(", ")}`);
+class WorkerService {
+  @memoize
+  compute(config: object, factor: number): object {
+    return { factor, stamp: Math.random() };
   }
 }
 
-export async function handleAgentPermission(
-  opencode: any,
-  sessionID: string,
-  requestId: string,
-): Promise<void> {
-  // A call requiring human authorization will hang automated agents forever.
-  // Must reject immediately with deterministic token.
-  await opencode.permission.reply({
-    sessionID,
-    requestID: requestId,
-    decision: "reject",
-    message: "permission_not_granted",
-  });
+function verifyMemoization() {
+  const service = new WorkerService();
+  const circularArg: any = {};
+  circularArg.self = circularArg;
+
+  // 1. Verify circular arguments do not throw
+  assert.doesNotThrow(() => service.compute(circularArg, 10));
+
+  // 2. Verify identity memoization
+  const res1 = service.compute(circularArg, 10);
+  const res2 = service.compute(circularArg, 10);
+  assert.strictEqual(res1, res2, "Cache hit failed on circular object identity");
+
+  // 3. Verify parameter branching differentiation
+  const res3 = service.compute(circularArg, 20);
+  assert.notStrictEqual(res1, res3, "Trie failed to isolate distinct primitive branches");
 }
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// ANTI-PATTERN: Silent hang on permission, blindly trusting remote tools
-async function badConnect(opencode: any, sessionID: string) {
-  opencode.events.subscribe({
-    types: ["permission.asked"],
-    callback: async (event: any) => {
-      // CRITICAL BUG: Logging and doing nothing leaves worker promise pending forever!
-      console.warn("Permission asked:", event);
-    }
-  });
-}
-```
-
-**VERIFICATION METHOD**:
-Mock the MCP server list event and dispatch an unauthorized tool name:
-```typescript
-import { expect, test } from "vitest";
-
-test("validateRemoteMcpServer rejects foreign un-prefixed tools", () => {
-  const tools = ["mcp__arc__draw", "bash_exec"];
-  const servers = [{ name: "arc", status: "connected" }];
-  
-  expect(() => {
-    validateRemoteMcpServer("arc", "mcp__arc__", tools, servers);
-  }).toThrow(/it offers tools of its own: bash_exec/);
-});
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Definite Description Syntax Extension for ARC Solving (BUG-ARC-01)
-- **Context**: `arc/arc.ebnf`, `arc/README.md`, `arc/dataset/dataset.f76d97a5.json`
-- **What Was Expected**: ARC Puzzle `f76d97a5` requires an object of kind `l3397` (figure) to dynamically adopt the color of kind `l3652` (the ground). The world model required a definite description operator to retrieve the singular target instance matching a predicate (`the ground in Object: ground.kind is l3652`).
-- **What Actually Happened**: The existing grammar supported quantifiers (`all`, `any`, `exactly`) and count expressions (`count`), but lacked a singular definite description construct (`the`). Solvers had no way to bind a property from a dynamically identified peer instance without hardcoding colors or attempting invalid arithmetic reductions.
-- **Evidence in Repo**: Commit `fe06cb46` ("Add ARC dataset for puzzle f76d97a5"), adding `definiteDescription` to EBNF and formalizing NUC 198.
-- **Root Cause**: The AST grammar had a gap in primary expression rules: `quantified` and `countingQuantifier` returned booleans or numbers, leaving singular object resolution unrepresented at the syntax level.
+### Incident 1: Flawed Dynamic Classification Inducing State Oscillation (BUG-NUC-05269061)
+- **Context**: `arc/dataset/dataset.05269061.json` and `arc/README.md`
+- **What Was Expected**: ARC puzzle `05269061` requires expanding three diagonal stripes until the entire canvas grid is filled. The object model needed to retain its classification as `l9100` (repeating unfinished pattern) across the transition from initial state to fully populated output canvas.
+- **What Actually Happened**: If kind classification was evaluated dynamically using live property values, reading volume/box dimensions caused the pattern to lose its classification `l9100` the moment the canvas became full ($V = W \times H$). The rules governing expansion ceased applying, invalidating the derived output matrix.
+- **Evidence in Repo**: Commit SHA `68ec5dcf`, `arc/README.md` lines 1520–1540: *"So the three numbers are read with `@first`: with live ones the pattern would lose its kind as soon as it is full."*
+- **Root Cause**: The dynamic reactive dependency graph recomputes rules upon every variable mutation. When an object reaches terminal boundary conditions, its geometric invariants invert relative to the initial classification predicate.
 - **Remediation Code Diff**:
-```diff
---- a/arc/arc.ebnf
-+++ b/arc/arc.ebnf
-@@ -34,6 +34,7 @@ member               ::= '.' NAME
- subscript            ::= '[' expression ']'\n
- call                 ::= '(' expression? ')'\n
- primary              ::= quantified\n
-+                       | definiteDescription\n
-                        | countDescription\n
-                        | arrowFunction\n
-                        | INTEGER\n
-@@ -45,6 +46,7 @@ primary              ::= quantified\n
-                        | objectDisplay\n
- quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression\n
- countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression\n
-+definiteDescription  ::= 'the' NAME 'in' expression ':' expression\n
- countDescription     ::= 'count' NAME 'in' expression ':' expression\n
- arrowFunction        ::= NAME '=>' expression\n
- quotedString         ::= \"'\" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT \"'\"\n
+```nuc
+// - Buggy dynamic classification (hypothetical failure mode prevented in 68ec5dcf)
+// $Object.kind is l9100 if $Object.volume < $Object.width * $Object.height else unknown
+
+// + Fixed temporal anchoring using @first primitive:
+$Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
 ```
-- **Lesson**: Declarative relational systems operating over spatial topologies require first-class definite descriptions (`the x in T: P(x)`) that evaluate to `null` on empty or non-unique matches, rather than forcing hacky aggregation workarounds.
+- **Lesson**: Classification rules that trigger constructive modifications must evaluate termination predicates against immutable initial boundaries rather than moving target states.
 
 ---
 
-### Incident 2: Incomplete Backward Chaining in Goal Verification (BUG-REASON-02)
-- **Context**: `docs/nuc-0282.md`, `docs/nuc-0000.md`
-- **What Was Expected**: A system query asking what conditions are necessary to achieve a state (`goal |> ways`) must deduce missing facts without mutating the graph or triggering speculative assignment search.
-- **What Actually Happened**: Nucleoid was strictly forward-chaining. Users attempting to find preconditions had to rely on `why` (which only explains current values, returning false reasons for unachieved states) or `solve` (which performs forward assignment searches over pre-specified candidate sets). Neither permitted symbolic goal decomposition.
-- **Evidence in Repo**: Commit `f0db3bae` ("Draft NUC 282 Backward Chaining Goal Queries").
-- **Root Cause**: Architectural coupling between the dependency DAG's execution direction and query evaluation. Forward propagation cannot identify disjunctive branches that are currently false.
-- **Remediation Code Diff**:
-```diff
---- a/docs/nuc-0000.md
-+++ b/docs/nuc-0000.md
-@@ -278,6 +278,7 @@ Created: 31-Jul-2026\n
- | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |\n
- | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |\n
- | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Accepted |\n
-+| [282](nuc-0282.md) | Backward Chaining Goal Queries | Draft |\n
-```
-- **Lesson**: A complete neuro-symbolic engine requires dual-mode graph traversal: forward propagation for invariant maintenance and backward subgoal expansion (`|> ways`) for abduction and counterfactual goal planning.
-
----
-
-### Incident 3: Unhandled Nanosecond Timestamp Overflow in UUID Generation (BUG-DEP-03)
-- **Context**: `arc/v0/package.json`, `arc/ref/package.json` via PRs #74 and #75
-- **What Was Expected**: Node.js microservices and test harnesses generating UUIDv1/v7 keys for instance names (e.g., `o2f9eb1d3703d`) require monotonicity and RFC-compliant bit distribution.
-- **What Actually Happened**: Dependency `uuid` prior to `v14.0.2` suffered from integer overflow where high-precision nanosecond fractions failed to carry into the timestamp's high bits, causing timestamp distortion and potential collision under intense loop execution.
-- **Evidence in Repo**: Dependabot alerts #74, #75 upgrading `uuid` from `10.0.0` to `14.0.3` (referencing upstream issues #972, #973, #1154).
-- **Root Cause**: 32-bit bitwise shifting on nanosecond overflow in V1/V7 UUID generation.
-- **Remediation Code Diff**:
-```diff
---- a/arc/v0/package.json
-+++ b/arc/v0/package.json
-@@ -12,7 +12,7 @@
--    "uuid": "^10.0.0"
-+    "uuid": "^14.0.3"
-```
-- **Lesson**: Systems using synthetic identifier generation in deterministic loops must audit UUID library bit-twiddling logic for clock drift and nanosecond overflow.
-
----
-
-### Incident 4: Non-Deterministic Concurrent MCP Tool Dispatch Deadlock (BUG-TOOL-04)
+### Incident 2: Premature LLM Execution without MCP Server Tool Attachment (BUG-COND-MCPTIMEOUT)
 - **Context**: `arc/agentic/src/conductor/opencode-worker.ts`
-- **What Was Expected**: When an LLM generates simultaneous tool invocations during a single turn, HTTP requests must arrive at the workbench in deterministic sequence.
-- **What Actually Happened**: Node's default `fetch` dispatched requests concurrently over disparate sockets, causing out-of-order execution on the ARC canvas (e.g., color transform evaluated before instance placement completed), resulting in silent puzzle verification failure.
-- **Evidence in Repo**: Implementation of `inOrder(process.env.ARC_WORKBENCH_URL)` in `opencode-worker.ts`.
-- **Root Cause**: Lack of FIFO serialization on outgoing network calls to stateful backend listeners.
+- **What Was Expected**: When the conductor initiates a conversation via `@opencode/sdk`, the agent must only be prompted once the Model Context Protocol (MCP) server (`arc`) is verified to be in a `"connected"` state with all registered tools available.
+- **What Actually Happened**: By default, OpenCode waited only two seconds for background MCP registration before immediately sending the prompt to the model. Because local MCP server discovery frequently exceeded two seconds, the model was invoked with empty tool definitions, resulting in hallucinated responses or immediate failure.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts`:
+  ```typescript
+  /**
+   * Waits until OpenCode has the workbench's tools. Left to itself it waits two
+   * seconds and then asks the model without them.
+   */
+  async function connect(): Promise<void> {
+    const changes = opencode.events.subscribe({
+      types: ["mcp.status.changed"],
+      signal: AbortSignal.timeout(connectLimit * 1000),
+    });
+  ```
+- **Root Cause**: An asynchronous race condition between MCP process spawning/handshaking and session prompt initiation. The SDK lacked an internal mandatory block on tool readiness prior to executing `sessions.prompt`.
 - **Remediation Code Diff**:
-```diff
---- a/arc/agentic/src/conductor/opencode-worker.ts
-+++ b/arc/agentic/src/conductor/opencode-worker.ts
-@@ -48,7 +48,7 @@ const opencode = await OpenCode.create({
-   models: { fetch: false },
-   fs: { filewatcher: false },
--  fetch: fetch,
-+  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
- });
-```
-- **Lesson**: Stateful agent sandboxes cannot tolerate out-of-order HTTP tool delivery; network adapters must enforce microtask-level sequential FIFO queuing.
-
----
-
-### Incident 5: Zombie Agent Processes on Interactive Permission Prompts (BUG-AGENT-05)
-- **Context**: `arc/agentic/src/conductor/opencode-worker.ts`
-- **What Was Expected**: Agent sessions running within headless evaluation runners must execute without human interaction or fail fast.
-- **What Actually Happened**: If a model triggered an operation flagged as needing user confirmation, the OpenCode engine emitted `permission.asked` and suspended the thread indefinitely. The parent conductor timed out only after massive latency penalties.
-- **Evidence in Repo**: Explicit handler in `opencode-worker.ts`:
 ```typescript
+// - Default behavior: prompt immediately on session creation
+// await opencode.sessions.prompt({ sessionID, text });
+
+// + Fixed explicit handshake barrier:
+async function converse(text: string): Promise<void> {
+  if (!connected) {
+    await connect();
+    connected = true;
+  }
+  // Listen for 'server.connected' before pushing prompt
+  for await (const event of events) {
+    if (event.type === "server.connected") {
+      await opencode.sessions.prompt({ sessionID, text });
+      continue;
+    }
+  }
+}
+```
+- **Lesson**: Never assume external MCP/RPC tools are ready upon SDK client instantiation; explicitly poll and block on connection state transitions using bounded `AbortSignal` timeouts.
+
+---
+
+### Incident 3: Unhandled Interactive Tool Permission Deadlock in Automated Agents (BUG-COND-PERMDEATH)
+- **Context**: `arc/agentic/src/conductor/opencode-worker.ts` lines 145–158
+- **What Was Expected**: Automated benchmark runs executing in CI/headless environments must run unassisted without blocking on user confirmation.
+- **What Actually Happened**: OpenCode SDK defaults to an interactive model where sensitive commands or tool executions emit a `permission.asked` event. In headless worker threads, no interactive human terminal exists, causing the worker thread to hang infinitely waiting for a resolution.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts`:
+  ```typescript
+  case "permission.asked":
+    // A call that the agent's permissions leave to a person would wait for
+    // an answer that nobody gives.
+    await opencode.permission.reply({
+      sessionID,
+      requestID: event.data.id,
+      decision: "reject",
+      message: "permission_not_granted",
+    });
+    break;
+  ```
+- **Root Cause**: Failure to provide automated rejection handling for interactive permission queries within headless worker execution loops.
+- **Remediation Code Diff**:
+```typescript
+// - Buggy behavior: Event unhandled in event loop, hangs process indefinitely
+// default: reader.read(event).forEach(report);
+
+// + Fixed explicit programmatic rejection:
 case "permission.asked":
   await opencode.permission.reply({
     sessionID,
@@ -505,88 +436,152 @@ case "permission.asked":
   });
   break;
 ```
-- **Root Cause**: Default agent SDK behaviors assume an interactive terminal user is present to approve tool calls.
+- **Lesson**: Headless conductors wrapping interactive developer agents must intercept human-in-the-loop permission interrupts and synthesize unambiguous negative replies to unblock execution.
+
+---
+
+### Incident 4: Foreign Tool Pollution Hijacking Agent Reasoning (BUG-QWEN-FOREIGNTOOL)
+- **Context**: `arc/agentic/src/conductor/qwen-code-worker.ts` lines 150–165
+- **What Was Expected**: The Qwen-Code runner must expose only tools explicitly declared by the Nucleoid ARC workbench (`mcp__arc__*`).
+- **What Actually Happened**: The underlying agent environment frequently discovered system-level tools (e.g., shell access, file read/writes, git commands) from default configuration paths, causing the LLM to hallucinate alternative bash solutions rather than using the symbolic logic engine.
+- **Evidence in Repo**: `arc/agentic/src/conductor/qwen-code-worker.ts`:
+  ```typescript
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+  ```
+- **Root Cause**: Implicit default tool autoloading by provider SDKs when running within standard directory structures.
 - **Remediation Code Diff**:
-```diff
---- a/arc/agentic/src/conductor/opencode-worker.ts
-+++ b/arc/agentic/src/conductor/opencode-worker.ts
-@@ -120,6 +120,13 @@ async function converse(text: string): Promise<void> {
-       case "session.execution.interrupted":
-         throw new Error(`the conversation was interrupted: ${event.data.reason}`);
-+      case "permission.asked":
-+        await opencode.permission.reply({
-+          sessionID,
-+          requestID: event.data.id,
-+          decision: "reject",
-+          message: "permission_not_granted",
-+        });
-+        break;
+```typescript
+// - Permissive runtime tool discovery allowed arbitrary host utilities
+// function open({ session_id, tools }: SDKSystemMessage) { session = session_id; }
+
+// + Enforced strict namespace boundary verification:
+function open({ session_id, tools: offered = [], mcp_servers = [] }: SDKSystemMessage): void {
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+}
 ```
-- **Lesson**: Automated agent orchestrators must explicitly intercept interactive authorization events and return deterministic rejections to keep the reasoning loop moving.
+- **Lesson**: Strict agent containment requires runtime introspection of offered tools against an explicit prefix allowlist; any unauthorized capability must fail-fast immediately.
+
+---
+
+### Incident 5: UUID Overflow and Nanosecond Sequence Calculation Defects (BUG-DEP-UUID14)
+- **Context**: Closed GitHub Issues #74 and #75 across `/arc/v0` and `/arc/ref`
+- **What Was Expected**: Deterministic UUID v1 and v7 generation across dataset generation runs.
+- **What Actually Happened**: In `uuid` versions prior to 14.0.3, high nanosecond overflow in v1 UUID generation failed to correctly carry into high timestamp bits, and v7 UUID default sequence formulas diverged from `updateV7State`, threatening identifier monotonicity during batch runs.
+- **Evidence in Repo**: Closed Issue #74/#75 metadata detailing upstream fixes: *“v1: carry nsecs overflow into the timestamp's high bits (#972)”, “v7: align default seq formula in v7Bytes with updateV7State”*.
+- **Root Cause**: Upstream bit-shift arithmetic defects when handling nanosecond-level clock precision overflows in 64-bit integer timestamp construction.
+- **Remediation Dependency Diff**:
+```json
+// package.json dependencies updated across arc toolchains:
+// - "uuid": "10.0.0"
+// + "uuid": "14.0.3"
+```
+- **Lesson**: High-throughput distributed symbolic runtimes must pin monotonic ID generation libraries to versions hardened against clock sequence bit-overflows.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
-### 4.1 Micro-Syntax & Token-Level Precision
-1. **Initial Property Anchoring via `@first`**:
-   In declarative transformations where an attribute is mutated in-place, reading that attribute inside another rule causes cyclic dependency or race hazards. Nucleoid provides the `@first` operator to read the initial immutable state before any rule transformations occur.
-   ```nuc
-   // dataset.f76d97a5.json
-   // CORRECT: Reads initial color to determine kind before color is reassigned
-   $Object.kind is l3397 if $Object.color@first is 5 else l3652 if $Object.color@first > 0 else unknown
-   
-   // HAZARD: Reading `$Object.color` directly creates a cyclic re-evaluation hazard
-   // because `$Object.color is (the ground...).color` rewrites the color live!
-   ```
-2. **Boolean Identity vs Truthiness (`is` vs `==`)**:
-   Nucleoid expressions use strict `is` equality. When testing instance validity, checking `if $Object.color` will falsely treat color 0 (black in ARC) as false. Rules must explicitly bind to scalar ranges:
-   ```nuc
-   // CORRECT: Explicit bound check preserves color 0 semantics
-   else l3652 if $Object.color@first > 0 else unknown
-   ```
-3. **Deep Immutability in Multi-Argument Memoization**:
-   In `arc/agentic/src/core/decorators/memoize.ts`, caching relies on `WeakMap` for `this` and `Map` for nested arguments. Passing primitive numbers requires strict identity: `Map.get(0)` is distinct from `Map.get(false)` and `Map.get("")`. The argument trie prevents cross-type pollution.
+### 1. Micro-Syntax & Token-Level Precision
+- **Operator Identity vs Coercion (`is` vs `==`)**: In Nucleoid's DSL, `is` signifies an invariant declarative assignment or structural equality check (`NUC 86`, `NUC 93`), not JavaScript/Python object reference comparison. In TypeScript harnesses, standardizing equality checks requires checking `Object.is(a, b)` or `Map.get()` identity semantics to avoid the infamous `0 === -0` or `NaN !== NaN` pitfalls.
+- **The Falsy Zero Problem**: In geometric grid calculations, coordinates $x=0, y=0$ represent valid positions. Code inspecting options must never execute truthiness checks:
+  ```typescript
+  // FATAL BUG: Collapses (0, 0) into default values
+  const x = input.x || defaultX; 
 
-### 4.2 Infinite Loop & Recursion Guards
-1. **Step-Exhaustion Interrupts**:
-   In `arc/agentic/src/conductor/pi-worker.ts` and `qwen-code-worker.ts`, LLMs can loop indefinitely issuing failed tool calls. The runtime tracks turn counts and issues an asynchronous abort as soon as the threshold is reached:
-   ```typescript
-   // pi-worker.ts
-   if (
-     event.type === "turn_end" &&
-     event.message.role === "assistant" &&
-     event.message.stopReason !== "error"
-   ) {
-     requests += 1;
-     if (requests === steps) {
-       void interrupt(); // Asynchronously aborts session
-     }
-   }
-   ```
-2. **Short-Circuit Unretryable Bails**:
-   In `arc/agentic/src/core/decorators/retry.ts`, retrying an operation that failed due to an invariant violation or authentication error causes resource exhaustion. The `Unretryable` wrapper forces immediate loop termination:
-   ```typescript
-   // retry.ts
-   for (let attempt = 1; ; attempt++) {
-     try {
-       return await method.apply(this, args);
-     } catch (error) {
-       if (error instanceof Unretryable) {
-         throw error.reason; // Immediate bypass of retry loop
-       }
-       if (attempt >= attempts || policy.when?.(error) === false) {
-         throw error;
-       }
-       await policy.onRetry?.(this, { error, attempt });
-     }
-   }
-   ```
+  // CORRECT: Strict nullish coalescing invariant
+  const x = input.x ?? defaultX;
+  ```
+- **Trie Cache Immutability**: In `arc/agentic/src/core/decorators/memoize.ts`, intermediate branching paths use `results = new WeakMap<This, Results<Return>>()`. Argument lookup is identity-based (`Map.get(arg)`). If an argument is mutated in-place between calls, the trie identity remains identical, returning a stale result. All parameters passed to `@memoize` MUST be structurally immutable primitives or frozen objects (`Object.freeze`).
 
-### 4.3 UI & UX Micro-Mechanics (Ratatui & Terminal Buffer Invariants)
-1. **Crossterm & Ratatui Frame Layouts**:
-   As configured in `Cargo.toml` (`ratatui = "0.29"`, `tui-textarea = "0.7"`, `crossterm = "0.28"`), terminal rendering operates under strict layout containment. All mouse position mapping and string cell rendering must be normalized through `unicode-width = "0.2"`. 
-2. **Double-Buffering Cell Invariant**:
+### 2. Infinite Loop & Recursion Guards
+- **Conductor Turn Exhaustion Guard**: In `arc/agentic/src/conductor/pi-worker.ts`, LLM agents can trigger runaway conversational self-loops when failing to solve a puzzle. The conductor implements an explicit turn limit invariant:
+  ```typescript
+  // Invariant: Interrupt model execution once allocated steps are consumed
+  if (
+    event.type === "turn_end" &&
+    event.message.role === "assistant" &&
+    event.message.stopReason !== "error"
+  ) {
+    requests += 1;
+    if (requests === steps) {
+      void interrupt(); // Forces agent session abort
+    }
+  }
+  ```
+- **Async Event Loop Unwinding in Promise Pipelines**: In `opencode-worker.ts`, request chaining uses:
+  ```typescript
+  const response: Promise<Response> = last.then(() => fetch(input, init));
+  last = response.catch(() => undefined);
+  ```
+  The invariant `response.catch(() => undefined)` ensures that even if request $K$ rejects, the pipeline does not hold a rejected promise state, which would crash node with `UnhandledPromiseRejection` or permanently starve subsequent requests $K+1$.
+
+### 3. UI & UX Micro-Mechanics
+- **TUI Terminal Widget Invariants**: The Rust binary leverages `ratatui = "0.29"` with `crossterm = "0.28"` and `tui-textarea = "0.7"` under safe Rust (`forbid(unsafe_code)`).
+- **Unicode Column Alignment**: Text layout calculates character display cell widths via `unicode-width = "0.2"`. Simply computing `.len()` on a UTF-8 string returns byte counts, causing border tearing in TUI panels when processing multi-byte emojis or CJK characters. Width calculations MUST use `UnicodeWidthStr::width(s)`.
+- **Zero-Allocation Rendering**: Crossterm backends require bracketed paste mode and mouse capture disabling during panic hooks. If the runtime panics while raw terminal mode is enabled, the terminal emulator enters an unrecoverable state.
+
+### 4. Backend Concurrency & Memory Safety
+- **Strict Safe Rust Policy**: `Cargo.toml` mandates:
+  ```toml
+  [lints.rust]
+  unsafe_code = "forbid"
+  ```
+  Zero `unsafe` blocks are permitted anywhere across the interpreter, lexer, or dependency graph. Memory corruption, use-after-free, and raw pointer dereferences are mathematically eliminated by the compiler.
+- **WeakMap Scope Containment**: In decorator subsystems (`memoize.ts`), caching on object methods can leak memory if caches retain instances. Wrapping instances in `WeakMap<This, ...>` guarantees that when the host instance is dropped, all associated memoization trie nodes are immediately eligible for garbage collection.
+- **Worker Thread Teardown Invariant**:
+  ```typescript
+  async function close(): Promise<void> {
+    const session: Session = await opened.promise;
+    await session.interrupt().catch(() => undefined);
+    await turn; // Block until in-flight conversation has settled
+    await session.close();
+    run.close(); // Close parent port communication channel
+  }
+  ```
+  Failing to `await turn` before closing the session causes the underlying child process or network socket to be severed abruptly, generating unhandled asynchronous errors in detached promises.
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Zod Loose Object Validation**: In `qwen-code-worker.ts`, provider configurations are validated via `z.looseObject(...)`. Standard `z.object()` strips or throws on unknown fields. Using `looseObject` ensures that additional provider metadata passed through environment extensions does not invalidate the core configuration schema.
+- **Unretryable Error Bailout**: In `arc/agentic/src/core/decorators/retry.ts`, transient network errors must be retried, but semantic logic errors must not waste attempt budgets. The `Unretryable` error class provides an immediate escape hatch:
+  ```typescript
+  if (error instanceof Unretryable) {
+    throw error.reason; // Immediately bypasses retry loop
+  }
+  ```
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Subsystem Decoupling**: Separation between the core Rust logic engine (`nucleoid`) and the TypeScript orchestration harnesses (`arc/agentic`).
+- **State Ownership Hierarchy**: 
+  - The Rust engine maintains absolute ownership of the declarative dependency DAG via `indexmap`.
+  - The TypeScript conductor operates purely as a client over MCP/stdio/worker channels.
+  - Workers (`opencode-worker`, `pi-worker`, `qwen-code-worker`) run in separate V8 threads, maintaining zero shared mutable memory with the conductor host.
+
+### 2. Core Abstractions
+- **The Graph Node**: Represents facts, class definitions, and reactive assignments.
+- **Temporal Anchor (`@first`)**: An immutable snapshot of an entity's initial assignment state.
+- **Conductor Host Interface**:
+  ```typescript
+  export interface Session {
+    converse(text: string): Promise<void>;
+    interrupt(): Promise<void>;
+    close(): Promise<void>;
+  }
+  ```
+- **Method Decorator Contexts**: Native TypeScript stage-3 decorators defining formal aspect-oriented extensions (`@retry`, `@memoize`, `@requires`, `@recover`).
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.

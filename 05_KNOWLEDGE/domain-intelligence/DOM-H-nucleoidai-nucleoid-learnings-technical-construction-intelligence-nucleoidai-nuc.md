@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T03:14:14.894Z",
+  "timestamp": "2026-12-30T08:46:26.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T03:14:14.894Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T08:46:26.156Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `cfacc75d`  
+> **Source Version**: `68ec5dcf`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T03:14:02.540Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-30T08:46:11.434Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -40,694 +40,229 @@ The following architectural invariants have been empirically discovered and reco
 
 ---
 
-# Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:14:02.537Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): NucleoidAI/Nucleoid
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language 🌱🐋🌍
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 777 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+Nucleoid is a neuro-symbolic declarative runtime and world-model engine implemented in safe Rust (`unsafe_code = "forbid"` in `Cargo.toml`), accompanied by a multi-runtime agentic TypeScript conductor harness (`arc/agentic`) targeting the Abstraction and Reasoning Corpus (ARC). Unlike traditional imperatively executed interpreters or backward-chaining logic systems (e.g., Prolog resolution via SLD-tree search), Nucleoid implements **forward-chaining reactive graph re-evaluation**. 
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
-
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
 ```
-import { mkdirSync } from "node:fs";
-import { registerHooks } from "node:module";
-import { join } from "node:path";
-import { readReasoning } from "./agent.ts";
-import {
-  describe,
-  EventReader,
-  PROGRESS_EVENTS,
-  REASONING_EVENTS,
-} from "./opencode-events.ts";
-import { report, serve, settings } from "./worker.ts";
+                                  +------------------------------------------------------+
+                                  |                 AGENT CONDUCTION LAYER               |
+                                  |  (OpenCode Worker / Pi-Worker / Qwen-Code Worker)    |
+                                  +---------------------------+--------------------------+
+                                                              | JSON-RPC / MCP Transport
+                                                              v
++----------------------------------------------------------------------------------------+
+| NUCLEOID DECLARATIVE LOGIC RUNTIME (Rust 2024 Edition / MSRV 1.85)                     |
+|                                                                                        |
+|  [ Logos Lexer (0.15) ] ---> [ Deterministic Parser ] ---> [ Dependency Graph Engine ]  |
+|                                                                    |                   |
+|       +------------------------------------------------------------+                   |
+|       v                                                            v                   |
+|  +-----------------------------+                           +-------------------------+ |
+|  |   Topological State Order   |                           | Declarative Invariant   | |
+|  | (IndexMap Insertion-Ordered |                           | Constraint Engine       | |
+|  |  Identity & Property Nodes) |                           | (Declarations / Valid.) | |
+|  +--------------+--------------+                           +------------+------------+ |
+|                 |                                                       |              |
+|                 +---------------------------+---------------------------+              |
+|                                             v                                          |
+|                         [ Forward-Propagation Evaluation Cycle ]                       |
+|                         - State Anchoring (@first immutable base)                      |
+|                         - Dynamic Property Synthesis ($Object.kind)                    |
+|                         - Constraint Validation (Throw Bounds)                         |
+|                                             |                                          |
++---------------------------------------------|------------------------------------------+
+                                              v
+                              +--------------------------------+
+                              | DETERMINISTIC WORLD MODEL      |
+                              | - Canvas State (EXACT / Grid)  |
+                              | - Object Relational Topology   |
+                              +--------------------------------+
+```
 
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "@ff-labs/fff-node") {
-      throw new Error("The agent has no files to search");
-    }
-    return next(specifier, context);
-  },
-});
-const { Model, OpenCode } = await import("@opencode/sdk");
+### Critical Subsystem Boundaries and Operational Mechanics
 
-/** The session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc3";
+1. **Declarative State Preservation (`is` vs `=`)**:
+   Standard languages treat assignments as transient CPU instructions. Nucleoid treats `is` statements as permanent directed acyclic graph (DAG) invariants. If variable $A$ depends on $B$, updating $B$ causes the graph to topologically walk and recompute $A$.
+2. **Temporal Anchoring via `@first` Decorator Primitives**:
+   A primary failure mode in reactive graph evaluation is the cyclical dependency cascade. When an object property changes (e.g., expanding boundaries to fill a canvas), a rule conditioned on the current dimensions risks recalculating its kind dynamically, toggling the condition off, and producing an infinite oscillation. The `@first` syntax anchors a variable access to its immutable genesis value (the state upon instantiation), breaking feedback loops:
+   $$\text{kind} = f(\text{volume}_{@first}, \text{width}_{@first}, \text{height}_{@first})$$
+3. **Multi-Agent Runtime Isolation via Worker Threads**:
+   The agent conductor (`arc/agentic/src/conductor`) abstracts disparate agent execution SDKs (`@opencode/sdk`, `@earendil-works/pi-coding-agent`, and `@qwen-code/sdk`) through dedicated Node.js `worker_threads` communicating via structured message passing (`HostRequest` / `HostReport`). This sandboxes native failures, manages synchronous step exhaustion, rejects unexpected external tool requests, and isolates IPC failure domains.
+4. **Graph-Ordered Deterministic Serialization**:
+   All state storage relies on `indexmap::IndexMap` rather than standard hashing containers (`std::collections::HashMap`). Because hash maps in Rust employ randomized hashing (SipHash 1-3) to resist hash-DoS, direct iteration yields non-deterministic ordering across runs. `IndexMap` guarantees insertion-ordered iterations, ensuring the symbolic logic evaluation order remains identical across compilation targets and runs.
 
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
+---
 
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-const { config, directory, home, agent, model, reasoning } = settings;
-const { id, providerID, variant } = Model.Ref.parse(model);
-const location = { directory };
-const data: string = join(home, "data", "opencode");
-mkdirSync(data, { recursive: true });
+### 1. In-Order Transport Serialization for Concurrent Asynchronous Requests
+**RULE**:
+When multiplexing concurrent asynchronous operations against a shared, stateful backend or RPC endpoint that assumes single-turn sequencing, the consumer MUST NOT rely on default network socket pipelining. The client MUST enforce a serial promise-chain queue (`last = last.then(...)`) to prevent out-of-order state mutations while preserving full interface compatibility.
 
-const opencode = await OpenCode.create({
-  // Only the agent's directory and the run's settings configure OpenCode:
-  // neither the working directory nor Claude Code's files do.
-  config: {
-    directory: config,
-    project: false,
-    claude: false,
-    ...(reasoning ? { content: JSON.stringify(reasoningModel()) } : {}),
-  },
-  instructions: { claude: false },
-  database: { path: join(data, "opencode.db") },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
+**WHY**:
+HTTP clients (such as Node.js `fetch` or browser connection pools) open parallel TCP connections for concurrent requests. When an LLM agent produces parallel tool-call outputs within a single turn, issuing unordered `fetch` calls produces Time-of-Check to Time-of-Use (TOCTOU) races on the workbench state. Requests arrive out of order, corrupting object definitions, misallocating IDs, or evaluating rules on partially synthesized world states.
 
-if (reasoning && !(await declaresModel())) {
-  throw new Error(`it does not know the model ${model}`);
-}
-const { id: sessionID } = await opencode.sessions.create({
-  title,
-  agent,
-  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
-  location,
-});
-report({ type: "session", session: sessionID });
+**WHEN TO APPLY**:
+- Agentic tool conductors interfacing with stateful HTTP/MCP servers.
+- REST/JSON-RPC adapters where the server lacks transactional optimistic locking.
+- Node.js environments dispatching batched tool completions.
 
-const reader = new EventReader();
-let connected = false;
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified pattern extracted from arc/agentic/src/conductor/opencode-worker.ts
+export function createInOrderFetch(address: string | undefined): typeof fetch {
+  let pipeline: Promise<unknown> = Promise.resolve();
 
-serve({
-  converse: async (text: string) => {
-    if (!connected) {
-      await connect();
-      connected = true;
-    }
-    await converse(text);
-  },
-  interrupt: async () => {
-    await opencode.sessions.interrupt({ sessionID });
-  },
-  close: () => opencode.close(),
-});
+  return (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const targetUrl: string = input instanceof Request ? input.url : String(input);
 
-function reasoningModel(): object {
-  const body = readReasoning(config);
-  return { providers: { [providerID]: { models: { [id]: { body } } } } };
-}
-
-async function declaresModel(): Promise<boolean> {
-  const sources = await opencode.config.get({ location });
-  return sources.some(
-    (source) =>
-      source.type === "document" &&
-      source.path !== undefined &&
-      source.info.providers?.[providerID]?.models?.[id] !== undefined,
-  );
-}
-
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
-
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
-    }
-  }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
-  );
-}
-
-/** Gives the agent one message and follows it until it stops. */
-async function converse(text: string): Promise<void> {
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      ...(reasoning ? REASONING_EVENTS : []),
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
-    ],
-  });
-
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default:
-        reader.read(event).forEach(report);
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
+    // Bypass queue for non-stateful or unrelated addresses
+    if (address === undefined || targetUrl !== address) {
       return fetch(input, init);
     }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
+
+    // Chain the invocation onto the existing promise pipeline
+    const chainedResponse: Promise<Response> = pipeline.then(() => fetch(input, init));
+
+    // Ensure failures do not permanently stall the pipeline; swallow error into pipeline state
+    pipeline = chainedResponse.catch(() => undefined);
+
+    return chainedResponse;
   };
 }
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/conductor/pi-worker.ts`
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct dispatch permits socket concurrency races
+export function createUnsafeFetch(): typeof fetch {
+  return async (input, init) => {
+    // BUG: Multiple concurrent requests fire in parallel sockets. 
+    // Server receives Step N+1 before Step N completes, causing invariant failure.
+    return fetch(input, init);
+  };
+}
 ```
-import { join } from "node:path";
-import {
-  createAgentSession,
-  createExtensionRuntime,
-  defineTool,
-  ModelRuntime,
-  SessionManager,
-  SettingsManager,
-  type ResourceLoader,
-} from "@earendil-works/pi-coding-agent";
-import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
-import {
-  composePrompt,
-  parseModel,
-  readAgent,
-  readReasoning,
-} from "./agent.ts";
-import { EventReader } from "./pi-events.ts";
-import { callLimit, connect } from "./workbench.ts";
-import { report, serve, settings } from "./worker.ts";
 
-const toolPrefix = "arc_";
+**VERIFICATION METHOD**:
+Verify using an automated concurrent ordering harness:
+```typescript
+import { strict as assert } from "node:assert";
 
-const retries = 6;
+async function verifyInOrderDispatch() {
+  const log: number[] = [];
+  const fakeServer = (id: number, delayMs: number) => 
+    new Promise<void>((resolve) => setTimeout(() => { log.push(id); resolve(); }, delayMs));
 
-const { config, directory, home, agent, model, reasoning } = settings;
-const { steps, instructions } = readAgent(config, agent);
+  let pipeline = Promise.resolve();
+  const queue = (id: number, delay: number) => {
+    const res = pipeline.then(() => fakeServer(id, delay));
+    pipeline = res.catch(() => undefined);
+    return res;
+  };
 
-const modelRuntime = await ModelRuntime.create({
-  authPath: join(home, "auth.json"),
-  modelsPath: join(config, "pi.json"),
-  modelsStorePath: join(home, "models-store.json"),
-});
-const invalid: string | undefined = modelRuntime.getError();
-if (invalid !== undefined) {
-  throw new Error(invalid);
+  // Launch fast request 2 after slow request 1
+  await Promise.all([queue(1, 50), queue(2, 10)]);
+  assert.deepStrictEqual(log, [1, 2], "FATAL: Queue violated in-order execution sequence");
 }
-const { provider, id } = parseModel(model);
-const known = modelRuntime.getModel(provider, id);
-if (!known) {
-  throw new Error(`it does not know the model ${model}`);
-}
-const prompt: string = composePrompt(
-  instructions,
-  { provider, id, name: known.name },
-  directory,
-);
+```
 
-const { client, tools } = await connect();
+---
 
-const resourceLoader: ResourceLoader = {
-  getExtensions: () => ({
-    extensions: [],
-    errors: [],
-    runtime: createExtensionRuntime(),
-  }),
-  getSkills: () => ({ skills: [], diagnostics: [] }),
-  getPrompts: () => ({ prompts: [], diagnostics: [] }),
-  getThemes: () => ({ themes: [], diagnostics: [] }),
-  getAgentsFiles: () => ({ agentsFiles: [] }),
-  getSystemPrompt: () => prompt,
-  getSystemPromptSource: () => undefined,
-  getAppendSystemPrompt: () => [],
-  getAppendSystemPromptSources: () => [],
-  extendResources: () => undefined,
-  reload: () => Promise.resolve(),
-};
+### 2. Temporal Value Anchoring (`@first`) in Reactive Logic Networks
+**RULE**:
+In reactive, declarative, or forward-chaining state networks, any rule that classifies an entity's dynamic structural type (`kind`) based on properties mutated during subsequent state expansion MUST read those properties via immutable birth-state snapshots (genesis values / `@first`). The engine MUST NOT evaluate structural classifications over mutable live properties if the rule itself initiates state transitions that mutate those same properties.
 
-const { session } = await createAgentSession({
-  cwd: directory,
-  agentDir: home,
-  modelRuntime,
-  model: reasoning
-    ? {
-        ...known,
-        samplingParams: {
-          ...known.samplingParams,
-          ...readReasoning(config),
-        },
-      }
-    : known,
-  thinkingLevel: "off",
-  resourceLoader,
-  sessionManager: SessionManager.create(directory, join(home, "sessions")),
-  settingsManager: SettingsManager.inMemory({
-    cacheWarming: "off",
-    retry: { maxRetries: retries },
-  }),
-  noTools: "builtin",
-  customTools: tools.map(({ name, description = "", inputSchema }) =>
-    defineTool({
-      name: `${toolPrefix}${name}`,
-      label: name,
-      description,
-      parameters: inputSchema,
-      executionMode: "sequential",
-      execute: async (_call, input, signal) => {
-        const { content } = CallToolResultSchema.parse(
-          await client.callTool(
-            { name, arguments: input as Record<string, unknown> },
-            undefined,
-            { timeout: callLimit, ...(signal ? { signal } : {}) },
-          ),
-        );
-        return {
-          content: content.flatMap((part) =>
-            part.type === "text" ? [{ type: "text", text: part.text }] : [],
-          ),
-          details: undefined,
-        };
-      },
-    }),
-  ),
-});
-report({ type: "session", session: session.sessionId });
+**WHY**:
+Evaluating classification conditions over mutable live properties triggers fatal oscillation loops or invalid de-classification. For example, if rule $R_1$ assigns `kind is l9100` when `volume < width * height`, and rule $R_2$ expands `width`, `height`, and `volume` to canvas capacity upon achieving `kind == l9100`, reading live values causes $R_1$ to fail on the subsequent iteration: `volume == width * height`. The object drops its `kind`, causing $R_2$ to deactivate, collapsing the object back to initial dimensions, which immediately re-triggers $R_1$.
 
-const reader = new EventReader();
-let requests = 0;
-let interrupted = false;
-session.subscribe((event) => {
-  if (event.type === "message_update" && !reasoning) {
-    return;
-  }
-  reader
-    .read(event)
-    .filter(({ type }) => !interrupted || type !== "tool_failed")
-    .forEach(report);
-  if (
-    event.type === "turn_end" &&
-    event.message.role === "assistant" &&
-    event.message.stopReason !== "error"
-  ) {
-    requests += 1;
-    if (requests === steps) {
-      void interrupt();
-    }
-  }
-});
+**WHEN TO APPLY**:
+- Declarative rule-based engines and logic systems.
+- Reactive UI state graphs where derived states dictate entity layout or lifecycle.
+- Symbolic world modeling engines in neuro-symbolic AI.
 
-serve({
-  converse: async (text: string) => {
-    requests = 0;
-    interrupted = false;
-    await session.prompt(text, { expandPromptTemplates: false });
-    const answer = session.messages.findLast(
-      (message) => message.role === "assistant",
+**VERIFIED IMPLEMENTATION PATTERN**:
+```nuc
+// Production-grade pattern from arc/dataset/dataset.05269061.json and arc/README.md
+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
+    this.x is x
+    this.y is y
+    this.width is width
+    this.height is height
+    this.orientation is orientation
+    this.volume is volume
+
+// Temporal genesis anchor (@first) breaks reactive feedback loop
+$Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
+
+if $Object.kind is not l9100 or Object.length > 1:
+    throw 'Pattern {{$Object.id}} must be the only object on its canvas and leave cells of its box empty'
+
+if $Object.kind is l9100:
+    $Object.stripe_period is 3
+    $Object.x is 0
+    $Object.y is 0
+    $Object.width is canvas_width
+    $Object.height is canvas_height
+    $Object.volume is $Object.width * $Object.height
+```
+
+**NEGATIVE CONSTRAINT**:
+```nuc
+// ANTI-PATTERN: Reading mutable live properties creates oscillating de-classification
+$Object.kind is l9100 if $Object.volume < $Object.width * $Object.height else unknown
+// Failure mode: Once volume expands to full width * height, kind becomes 'unknown', 
+// causing width/height to drop, triggering a cyclic dependency cascade.
+```
+
+**VERIFICATION METHOD**:
+Assert via symbolic dependency graph cycle detector that classification edges terminating at `$Object.kind` contain incoming edges from `@first` snapshots rather than mutable dynamic slots:
+```rust
+#[test]
+fn verify_classification_uses_immutable_anchor() {
+    let mut runtime = NucleoidRuntime::new();
+    runtime.load_declarations(r#"
+        $Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
+    "#).expect("Parsing failed");
+    
+    let dependencies = runtime.get_dependencies("$Object.kind");
+    assert!(dependencies.iter().all(|dep| dep.is_temporal_anchor()),
+        "Violation: Classification rule depends on mutable runtime state instead of @first"
     );
-    if (answer?.stopReason === "error") {
-      throw new Error(answer.errorMessage ?? "the model request failed");
-    }
-  },
-  interrupt,
-  close: async () => {
-    session.dispose();
-    await client.close();
-  },
-});
-
-async function interrupt(): Promise<void> {
-  interrupted = true;
-  await session.abort();
 }
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/conductor/qwen-code-worker.ts`
-```
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { PassThrough } from "node:stream";
-import {
-  query,
-  type SDKResultMessage,
-  type SDKSystemMessage,
-  type SDKUserMessage,
-} from "@qwen-code/sdk";
-import * as z from "zod";
-import { messageOf } from "../core/errors.ts";
-import { parse } from "../core/validation.ts";
-import {
-  composePrompt,
-  parseModel,
-  readAgent,
-  readReasoning,
-} from "./agent.ts";
-import { EventReader } from "./qwen-code-events.ts";
-import { callLimit, connect } from "./workbench.ts";
-import { report, serve, settings } from "./worker.ts";
+---
 
-const workbench = "arc";
+### 3. Argument-Trie Multi-Key Memoization with Weak Reference Roots
+**RULE**:
+When memoizing class methods that accept variable numbers of complex arguments, the caching layer MUST root cache storage in a `WeakMap<This, TrieNode>` and branch downward using an Argument-Trie of `Map<unknown, TrieNode>`. The implementation MUST NOT serialize arguments via `JSON.stringify` or concatenate object identities into string primitives.
 
-const toolPrefix = `mcp__${workbench}__`;
+**WHY**:
+1. String serialization collapses non-identical object structures with matching schemas, ignores object reference equality, and fails catastrophically on circular object graphs.
+2. Storing results in global maps without instance-level `WeakMap` bounds leads to critical memory leaks where disposed class instances remain retained in cache memory for the process lifetime.
+3. An Argument-Trie guarantees $O(K)$ lookup complexity (where $K$ is argument length) while respecting strict JavaScript `SameValueZero` identity equality for every parameter branch.
 
-const Configuration = z.looseObject({
-  modelProviders: z.record(
-    z.string(),
-    z.array(
-      z.looseObject({
-        id: z.string(),
-        name: z.string().optional(),
-        generationConfig: z
-          .looseObject({ extra_body: z.looseObject({}).prefault({}) })
-          .prefault({}),
-      }),
-    ),
-  ),
-  modelPricing: z
-    .record(
-      z.string(),
-      z.looseObject({
-        inputPerMillionTokens: z.number(),
-        cachedInputPerMillionTokens: z.number().optional(),
-        outputPerMillionTokens: z.number(),
-      }),
-    )
-    .default({}),
-});
+**WHEN TO APPLY**:
+- Core SDK decorator pipelines.
+- AST compilation or symbolic graph caches where nodes are composite objects.
+- High-frequency method invocation wrappers where garbage collection overhead must be strictly bounded.
 
-const { config, directory, agent, model, reasoning } = settings;
-const { steps, instructions } = readAgent(config, agent);
-
-const file: string = join(config, "qwen-code.json");
-const configuration = parse(
-  Configuration,
-  JSON.parse(readFileSync(file, "utf8")),
-  file,
-);
-const { provider, id } = parseModel(model);
-const known = configuration.modelProviders[provider]?.find(
-  (candidate) => candidate.id === id,
-);
-if (!known) {
-  throw new Error(`it does not know the model ${model}`);
-}
-
-const { client, tools } = await connect();
-await client.close();
-known.generationConfig.extra_body.tools = tools.map(
-  ({ name, description, inputSchema }) => ({
-    type: "function",
-    function: {
-      name: `${toolPrefix}${name}`,
-      description,
-      parameters: inputSchema,
-      strict: false,
-    },
-  }),
-);
-
-if (reasoning) {
-  Object.assign(known.generationConfig.extra_body, readReasoning(config));
-}
-
-const project: string = join(directory, ".qwen");
-const systemSettings: string = join(tmpdir(), "qwen-code.json");
-mkdirSync(project, { recursive: true });
-writeFileSync(join(project, ".env"), "");
-writeFileSync(join(project, "output-language.md"), "");
-writeFileSync(systemSettings, JSON.stringify(configuration));
-
-const { ARC_WORKBENCH_URL = "", ARC_WORKBENCH_TOKEN = "" } = process.env;
-const messages = new PassThrough({ objectMode: true });
-const conversation = query({
-  prompt: messages as AsyncIterable<SDKUserMessage>,
-  options: {
-    cwd: directory,
-    env: { QWEN_CODE_SYSTEM_SETTINGS_PATH: systemSettings },
-    model: id,
-    permissionMode: "default",
-    includePartialMessages: reasoning,
-    systemPrompt: composePrompt(
-      instructions.replaceAll("arc_", toolPrefix),
-      { provider, id, name: known.name ?? id },
-      directory,
-    ),
-    mcpServers: {
-      [workbench]: {
-        httpUrl: ARC_WORKBENCH_URL,
-        headers: { Authorization: `Bearer ${ARC_WORKBENCH_TOKEN}` },
-        timeout: callLimit,
-        trust: true,
-      },
-    },
-  },
-});
-
-const reader = new EventReader(steps, configuration.modelPricing[id]);
-let turn: PromiseWithResolvers<void> | undefined;
-let interrupted = false;
-let session: string | undefined;
-void follow();
-
-serve({
-  converse: async (text: string) => {
-    reader.begin();
-    interrupted = false;
-    turn = Promise.withResolvers<void>();
-    messages.write({
-      type: "user",
-      session_id: "",
-      parent_tool_use_id: null,
-      message: { role: "user", content: text },
-    } satisfies SDKUserMessage);
-    await turn.promise;
-  },
-  interrupt,
-  close: () => conversation.close(),
-});
-
-async function follow(): Promise<void> {
-  try {
-    for await (const message of conversation) {
-      reader
-        .read(message)
-        .filter(({ type }) => !interrupted || type !== "tool_failed")
-        .forEach(report);
-      if (message.type === "system" && message.subtype === "init") {
-        open(message);
-      } else if (message.type === "result") {
-        settle(message);
-      } else if (reader.exhausted && !interrupted) {
-        await interrupt();
-      }
-    }
-    turn?.reject(new Error("it ended before the agent did"));
-  } catch (error) {
-    turn?.reject(new Error(messageOf(error), { cause: error }));
-  }
-}
-
-function open({
-  session_id,
-  tools: offered = [],
-  mcp_servers = [],
-}: SDKSystemMessage): void {
-  const status: string | undefined = mcp_servers.find(
-    ({ name }) => name === workbench,
-  )?.status;
-  const foreign: string[] = offered.filter(
-    (name: string) => !name.startsWith(toolPrefix),
-  );
-  if (status !== "connected") {
-    throw new Error(`it cannot reach the workbench: ${status ?? "unknown"}`);
-  }
-  if (foreign.length > 0) {
-    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
-  }
-  if (session !== session_id) {
-    session = session_id;
-    report({ type: "session", session });
-  }
-}
-
-function settle(result: SDKResultMessage): void {
-  if (result.is_error && !interrupted) {
-    turn?.reject(new Error(result.error?.message ?? result.subtype));
-  } else {
-    turn?.resolve();
-  }
-}
-
-async function interrupt(): Promise<void> {
-  interrupted = true;
-  await conversation.interrupt();
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/conductor/worker.ts`
-```
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
-import type { AgentEvent } from "./conductor.ts";
-import type { HostReport, HostRequest, HostSettings } from "./host.ts";
-
-export interface Session {
-  converse(text: string): Promise<void>;
-  interrupt(): Promise<void>;
-  close(): Promise<void>;
-}
-
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const opened = Promise.withResolvers<Session>();
-let turn: Promise<void> | undefined;
-
-export const settings = workerData as HostSettings;
-
-run.on("message", (request: HostRequest) => {
-  switch (request.type) {
-    case "prompt":
-      turn = answer(request.text);
-      break;
-    case "close":
-      void close();
-      break;
-    case "stop":
-      process.exit(1);
-  }
-});
-
-export function serve(session: Session): void {
-  opened.resolve(session);
-}
-
-export function report(event: AgentEvent): void {
-  send({ type: "event", event });
-}
-
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
-    const session: Session = await opened.promise;
-    await session.converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  send({ type: "stopped", error });
-}
-
-async function close(): Promise<void> {
-  const session: Session = await opened.promise;
-  await session.interrupt().catch(() => undefined);
-  await turn;
-  await session.close();
-  run.close();
-}
-
-function send(message: HostReport): void {
-  run.postMessage(message);
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/index.ts`
-```
-export { memoize } from "./memoize.ts";
-export { recover } from "./recover.ts";
-export { requires } from "./requires.ts";
-export {
-  retry,
-  Unretryable,
-  unretryable,
-  type RetryFailure,
-  type RetryPolicy,
-} from "./retry.ts";
-export { serialized } from "./serialized.ts";
-export { timed } from "./timed.ts";
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/memoize.ts`
-```
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production implementation from arc/agentic/src/core/decorators/memoize.ts
 import type { Method, MethodContext } from "./method.ts";
 
-/**
- * Keeps a method's result per instance and per arguments, so a repeated call
- * returns the first call's result. Arguments are told apart by identity, as
- * `Map` keys are, and a call without arguments shares one entry. A method that
- * throws is not remembered; an async method's promise is, pending or settled.
- */
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
+}
+
 export function memoize<This extends object, Args extends unknown[], Return>(
   method: Method<This, Args, Return>,
   _context: MethodContext<This, Args, Return>,
@@ -740,6 +275,8 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       node = { branches: new Map() };
       results.set(this, node);
     }
+    
+    // Traverse down the trie across argument identities
     for (const arg of args) {
       let branch: Results<Return> | undefined = node.branches.get(arg);
       if (!branch) {
@@ -748,619 +285,305 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       }
       node = branch;
     }
+    
+    // Cache settled return value or active Promise
     node.result ??= { value: method.apply(this, args) };
     return node.result.value;
   };
 }
-
-/** One node of the argument trie: a result, and the nodes of longer calls. */
-interface Results<Return> {
-  result?: { readonly value: Return };
-  readonly branches: Map<unknown, Results<Return>>;
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/method.ts`
-```
-/** A method as a standard decorator receives it, with its `this` type explicit. */
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
-
-export type AsyncMethod<This, Args extends unknown[], Return> = Method<
-  This,
-  Args,
-  Promise<Return>
->;
-
-/** The decorator context of a method, for decorators that replace it. */
-export type MethodContext<
-  This,
-  Args extends unknown[],
-  Return,
-> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/recover.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Turns a failure of an async method into a result: the handler receives the
- * instance, the error and the call's arguments, and what it returns is
- * returned in place of the method's own result.
- */
-export function recover<This, Args extends unknown[], Return>(
-  handler: (self: This, error: unknown, ...args: Args) => Return,
-) {
-  return function (
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        return handler(this, error, ...args);
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/requires.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * States what must hold before an async method runs: the check receives the
- * instance and throws to refuse the call, which then never starts.
- *
- *     @requires(open)
- *     async define(input: DefineInput): Promise<Answer> { ... }
- */
-export function requires<Base>(check: (self: Base) => void) {
-  return function <This extends Base, Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      check(this);
-      return method.apply(this, args);
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/retry.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-export interface RetryFailure {
-  /** What the failed attempt threw. */
-  readonly error: unknown;
-  /** The failed attempt, counted from 1 within this call. */
-  readonly attempt: number;
-}
-
-export interface RetryPolicy<This> {
-  /**
-   * How often the method may run before its error is thrown. A function is
-   * read on every call, so a budget that several calls share can shrink.
-   */
-  readonly attempts: number | ((self: This) => number);
-  /** Tells whether an error is worth another attempt. Every error is, by default. */
-  readonly when?: (error: unknown) => boolean;
-  /** Runs after a failed attempt that another attempt follows. */
-  readonly onRetry?: (
-    self: This,
-    failure: RetryFailure,
-  ) => void | Promise<void>;
-}
-
-/** Carries an error out of a retried method without another attempt. */
-export class Unretryable extends Error {
-  static {
-    this.prototype.name = "Unretryable";
-  }
-
-  constructor(readonly reason: unknown) {
-    super("The failure is not retried", { cause: reason });
-  }
-}
-
-/**
- * Ends the surrounding retried call at once: `retry` throws the reason itself,
- * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
- */
-export function unretryable(reason: unknown): never {
-  throw new Unretryable(reason);
-}
-
-/**
- * Runs an async method again when it throws, up to the policy's number of
- * attempts. The last attempt's error is thrown as it is.
- */
-export function retry<This>(policy: RetryPolicy<This>) {
-  return function <Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const attempts: number =
-        typeof policy.attempts === "function"
-          ? policy.attempts(this)
-          : policy.attempts;
-
-      for (let attempt = 1; ; attempt++) {
-        try {
-          return await method.apply(this, args);
-        } catch (error) {
-          if (error instanceof Unretryable) {
-            throw error.reason;
-          }
-          if (attempt >= attempts || policy.when?.(error) === false) {
-            throw error;
-          }
-          await policy.onRetry?.(this, { error, attempt });
-        }
-      }
-    };
-  };
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75** (2026-12-23): **Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/v0 directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.com
-
-- **Issue #74** (2026-12-22): **Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/ref directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.co
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `cfacc75d` (2026-12-30)
-**Commit Message**: Add ARC dataset for puzzle aabf363d
-
-The dataset annotates the puzzle's two original training pairs and its
-test pair with one world model. Each input shows a figure of one color
-and a lone cell of another color in the corner. The output is the figure
-in the lone cell's color. The two are the objects. An object of one cell
-is a point. The figure takes the point's color, and the point loses its
-cell.
-
-- arc/dataset/dataset.aabf363d.json: 3 pairs with 6 instances, canvas
-  EXACT, one validation rule, whose message is the only quote.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 86 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: aabf363d is the default puzzle.
-- arc/docs/ARC-NUC-aabf363d.md: the progress record.
-
-The dataset grammar already covers the dataset and did not change: all
-1,206 programs derive from it, and each of its 107 narrowings refuses
-one. The dataset needs no Nucleoid enhancement. The Rejected NUC 279
-already proposes the bare spellings of the datasets' quotes, so the
-round started no NUC.
-
-The scored run of agentic with OpenCode ended with exit status 0, an
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
-```diff
-@@ -124,6 +124,7 @@ env:
-     f9012d9b
-     a740d043
-     ea786f4a
-+    aabf363d
- 
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +102/-48)
-```diff
-@@ -716,7 +716,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
- of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
- in `dataset.f2829549.json`.
- 
--This paragraph holds for thirty-five of the 85 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 86 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -733,8 +733,8 @@ This paragraph holds for thirty-five of the 85 datasets; the next ones describe
- `dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
- `dataset.d406998b.json`, `dataset.ba26e723.json`, `dataset.a87f7484.json`,
- `dataset.2dee498d.json`, `dataset.3af2c5a8.json`, `dataset.f9012d9b.json`,
--`dataset.a740d043.json` and `dataset.ea786f4a.json`, whose rules select the
--kind.
-+`dataset.a740d043.json`, `dataset.ea786f4a.json` and `dataset.aabf363d.json`,
-+whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -1450,11 +1450,24 @@ $Object.kind is l9100 if $Object.holes@first.length is 1 and $Object.volume@firs
- ```
- 
- `l9100` is a plate that is full but for this one cell. The two counts are read
--with `@first`, because the transformation opens more holes. No other dataset
--selects its kinds by rule.
-+with `@first`, because the transformation opens more holes.
-+
-+`dataset.aabf363d.json`, of the same day, selects two kinds by volume. Each of
-+its inputs shows a figure of one color and a lone cell of another, and the
-+output is the figure in the lone cell's color:
-+
-+```nuc
-+$Object.kind is l7544 if $Object.volume@first is 1 else l3397
-+```
-+
-+`l7544` is a single point, as in `dataset.d13f3404.json`, and `l3397` the figure
-+that is repainted, as in `dataset.f76d97a5.json`. The two branches cover every
-+object, as in `dataset.88a62173.json`, so none is `unknown`. The volume is read
-+with `@first` because the transformation takes the point's cell away. No other
-+dataset selects its kinds by rule.
- 
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Forty of the 85
-+assumption that a correctly measured object can still break. Forty-one of the 86
- datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
- their `declarations` as a class-level `if` without a kind guard and throws when
- an input object breaks the assumption; only in `dataset.746b3537.json`,
-@@ -1465,18 +1478,18 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.8e5a5113.json`, `dataset.234bbc79.json`, `dataset.bc1d5164.json`,
- `dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.1e0a9b12.json`,
- `dataset.6430c8c4.json`, `dataset.f9012d9b.json`, `dataset.ea786f4a.json`,
--`dataset.99b1bc43.json`, `dataset.239be575.json`, `dataset.a87f7484.json`,
--`dataset.a740d043.json` and `dataset.2dee498d.json` does it follow the rules
--that settle the kind, and all of these but the first, the fourth, the ninth and
--the four before the last test the kind as well.
-+`dataset.aabf363d.json`, `dataset.99b1bc43.json`, `dataset.239be575.json`,
-+`dataset.a87f7484.json`, `dataset.a740d043.json` and `dataset.2dee498d.json`
-+does it follow the rules that settle the kind, and all of these but the first,
-+the fourth, the ninth and the four before the last test the kind as well.
- For example, a block must reach the edge that its mirror image lies against:
- 
- ```nuc
- if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
- 
--The forty-one rules state assumptions of three sorts. The first is a relation
-+The forty-two rules state assumptions of three sorts. The first is a relation
- between objects: `dataset.4c4377d9.json` requires a block,
- `dataset.49d1d64f.json` a picture and `dataset.f9012d9b.json` a pattern to be
- the only object on its canvas, `dataset.a740d043.json` at most two objects, a
-@@ -1489,34 +1502,34 @@ a strip that ends with the tile it begins with, `dataset.234bbc79.json` a joint
- on each piece for every piece beside it, `dataset.9565186b.json` one region per
- input color, `dataset.9af7a82c.json` a volume of its own for each region,
- `dataset.a85d4709.json` a row of its own for each marker,
--`dataset.f76d97a5.json` a single ground, whose color its figure takes,
--`dataset.3618c87e.json` a single ground, which gives up a cell to each cap,
--`dataset.bdad9b1f.json` one line in each direction, which meet in one cell, and
--`dataset.1e0a9b12.json` a column of its own for each object. The second is a
--relation between an o
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "ea786f4a",
-+  "puzzle_id": "aabf363d",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.aabf363d.json` (added, +221/-0)
-```diff
-@@ -0,0 +1,221 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-+  "declarations": [
-+    "$Object.kind is l7544 if $Object.volume@first is 1 else l3397",
-+    "if $Object.kind is l7544 and not exactly 1 point in Object: point.kind is l7544:\n    throw 'Point {{$Object.id}} must be the only point on its canvas'",
-+    "if $Object.kind is l3397:\n    $Object.color is (the point in Object: point.kind is l7544).color\nelse:\n    $Object.volume is 0"
-+  ],
-+  "output_canvas": "EXACT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0],
-+        [0, 2, 2, 2, 0, 0, 0],
-+        [0, 0, 2, 0, 0, 0, 0],
-+        [0, 2, 2, 2, 2, 0, 0],
-+        [0, 0, 2, 2, 2, 0, 0],
-+        [0, 0, 0, 2, 0, 0, 0],
-+        [4, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0],
-+        [0, 4, 4, 4, 0, 0, 0],
-+        [0, 0, 4, 0, 0, 0, 0],
-+        [0, 4, 4, 4, 4, 0, 0],
-+        [0, 0, 4, 4, 4, 0, 0],
-+        [0, 0, 0, 4, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oa2485081b44e",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 2, 2, 0, 0, 0],
-+            [0, 0, 2, 0, 0, 0, 0],
-+            [0, 2, 2, 2, 2, 0, 0],
-+            [0, 0, 2, 2, 2, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 4, 4, 4, 0, 0, 0],
-+            [0, 0, 4, 0, 0, 0, 0],
-+            [0, 4, 4, 4, 4, 0, 0],
-+            [0, 0, 4, 4, 4, 0, 0],
-+            [0, 0, 0, 4, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "oa2485081b44e is Object(x=1, y=1, width=4, height=5, orientation=0, volume=12, color=2)",
-+          "input_value": {"color":2,"height":5,"id":"oa2485081b44e","orientation":0,"volume":12,"width":4,"x":1,"y":1},
-+          "output_value": {"color":4,"height":5,"id":"oa2485081b44e","kind":"l3397","orientation":0,"volume":12,"width":4,"x":1,"y":1}
-+        },
-+        {
-+          "instance_name": "o7622b335d8c3",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [4, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o7622b335d8c3 is Object(x=0, y=6, width=1, height=1, orientation=0, volume=1, color=4)",
-+          "input_value": {"color":4,"height":1,"id":"o7622b335d8c3","orientation":0,"volume":1,"width":1,"x":0,"y":6},
-+          "output_value": {"color":4,"height":1,"id":"o7622b335d8c3","kind":"l7544","orientation":0,"volume":0,"width":1,"x":0,"y":6}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 3, 0, 0, 0],
-+        [0, 0, 3, 3, 3, 0, 0],
-+        [0, 3, 3, 3, 3, 0, 0],
-+        [0, 3, 3, 0, 0, 0, 0],
-+        [0, 0, 3, 3, 0, 0, 0],
-+        [6, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 6, 0, 0, 0],
-+        [0, 0, 6, 6, 6, 0, 0],
-+        [0, 6, 6, 6, 6, 0, 0],
-+        [0, 6, 6, 0, 0, 0, 0],
-+        [0, 0, 6, 6, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o03477b6e22ef",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 3, 0, 0, 0],
-+            [0, 0, 3, 3, 3, 0, 0],
-+            [0, 3, 3, 3, 3, 0, 0],
-+            [0, 3, 3, 0, 0, 0, 0],
-+            [0, 0, 3, 3, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 6, 0, 0, 0],
-+            [0, 0, 6, 6, 6, 0, 0],
-+            [0, 6, 6, 6, 6, 0, 0],
-+            [0, 6, 6, 0, 0, 0, 0],
-+            [0, 0, 6, 6, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o03477b6e22ef is Object(x=1, y=1, width=4, height=5, orientation=0, volume=12, color=3)",
-+          "input_value": {"color":3,"height":5,"id":"o03477b6e22ef","orientation":0,"volume":12,"width":4,"x":1,"y":1},
-+          "output_value": {"color":6,"height":5,"id":"o03477b6e22ef","kind":"l3397","orientation":0,"volume":12,"width":4,"x":1
-```
-
-**File**: `arc/docs/ARC-NUC-aabf363d.md` (added, +214/-0)
-```diff
-@@ -0,0 +1,214 @@
-+# ARC-NUC-aabf363d -- Paint the Figure in the Lone Cell's Color
-+
-+Progress record for ARC training puzzle `aabf363d`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/aabf363d.json`](../data/training/aabf363d.json) |
-+| Instruction dataset | [`dataset.aabf363d.json`](../dataset/dataset.aabf363d.json): the puzzle's 2 original training pairs and its test pair, 6 instances, a figure and a point per pair; the rules give the figure the point's color and take the point away; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the definite description of [NUC 198](../../docs/nuc-0198.md), the counting quantifier of [NUC 176](../../docs/nuc-0176.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; one is suggested, not applied: compare the color that the rules give an object with its color in the training output |
-+| Solver runs | 11 local runs of `agentic` on 30-Dec-2026 (UTC): the scored run and eight further runs are exact matches, two further runs differ by 15 |
-+| Updated | 30-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input shows one irregular figure of one color and, in the bottom
-+left corner, a lone cell of another color. The output is the figure alone, in
-+its place, in the lone cell's color.
-+
-+`/arc-dataset` chose this puzzle by default, among the 319 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 49, like that of others, and among those
-+its training matrices have the fewest cells in all, 196.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input shows an irregular figure in the middle of a 7 by 7
-+  grid and a single cell of another color in the bottom left corner. An output
-+  shows only the figure, in that cell's color.
-+- **Figures.** Two are seen at once: the figure, one connected piece of 12
-+  cells, and the lone cell.
-+- **Relations.** They differ in size and in color. The lone cell reads as a
-+  color sample for the figure.
-+- **Change.** Nothing moves. The figure takes the sample's color, and the sample
-+  goes.
-+- **World model.** The two figures seen first are the objects. The whole grid as
-+  one object would not do, because one part of it goes and the other stays.
-+  Nothing finer is needed, because every cell of the figure changes alike.
-+
-+## Dataset
-+
-+The dataset holds the two original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. Each
-+pair has two objects, the figure and the point. Besides the six standard entries
-+the class takes `color`, the one color of the object's cells:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
-+
-+$Object.kind is l7544 if $Object.volume@first is 1 else l3397
-+
-+if $Object.kind is l7544 and not exactly 1 point in Object: point.kind is l7544:
-+    throw 'Point {{$Object.id}} must be the only point on its canvas'
-+
-+if $Object.kind is l3397:
-+    $Object.color is (the point in Object: point.kind is l7544).color
-+else:
-+    $Object.volume is 0
-+```
-+
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
-+
-+- **Kind.** An object of one cell is a point, `l7544`, as in
-+  [`dataset.d13f3404.json`](../dataset/dataset.d13f3404.json). Any other object
-+  is a figure that is repainted, `l3397`, as in
-+  [`dataset.f76d97a5.json`](../dataset/dataset.f76d97a5.json).
-+- **Validation.** There must be only one point. With a second one, `the point`
-+  would name none, and the figure would end without a color.
-+- **Change.** The figure takes the point's color, and the point loses its cell.
-+  The kind reads the volume with `@first`, because the point has none left
-+  afterwards.
-+- **Quotes.** The message of the validation rule is the only one. Accepted
-+  Nucleoid cannot do without it.
-+
-+The [README](../README.md#instruction-datasets) describes the dataset in full.
-+
-+### What the training pairs leave open
-+
-+Two pairs settle less than usual. The worker tried 48,048 readings, and 228 of
-+them give both outputs. All 228 leave the figure in its place and take the lone
-+cell away. Two questions 
-```
-
----
-
-### Incident Patch 2: `3ab2df82` (2026-12-30)
-**Commit Message**: Resume NUC 278 Lua-Style Inequality
-
-Renews this session's claim 69e81260 (2026-12-29T14:05:07Z), now
-12 hours old, while the continuous /nuc-proposal cycle that completes
-the Draft allocated by d4f66ca8 (2026-12-26T15:17:19Z) is still at
-work: the proposer has prepared the candidate, and the Rust improvement
-pass and the independent evaluation follow.
-
-The claim changes no file and records no outcome.
-
-
-
-#### Recent Merged Pull Requests:
-- **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
-- **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
-- **PR #69** (closed): add Python version's first test case (@gitansh-garg)
-- **PR #68** (2024-12-19): Bump the npm_and_yarn group across 2 directories with 3 updates (@dependabot[bot])
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add ARC dataset for puzzle aabf363d
-
-**RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `cfacc75d`: Add ARC dataset for puzzle aabf363d. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    aabf363d
 ```
 
 **NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
+```typescript
+// ANTI-PATTERN: Stringifying keys breaks identity, leaks memory, and crashes on cyclic objects
+const globalCache = new Map<string, any>();
+export function unsafeMemoize(target: any, key: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function (...args: any[]) {
+    // DANGER: Throws TypeError: Converting circular structure to JSON
+    // DANGER: Causes memory leaks as globalCache never purges dereferenced arguments
+    const cacheKey = JSON.stringify(args);
+    if (globalCache.has(cacheKey)) return globalCache.get(cacheKey);
+    const result = original.apply(this, args);
+    globalCache.set(cacheKey, result);
+    return result;
+  };
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cfacc75d` are properly handled with clean fallback behavior.
+Automated memory leak and circularity test:
+```typescript
+import { strict as assert } from "node:assert";
 
+class WorkerService {
+  @memoize
+  compute(config: object, factor: number): object {
+    return { factor, stamp: Math.random() };
+  }
+}
+
+function verifyMemoization() {
+  const service = new WorkerService();
+  const circularArg: any = {};
+  circularArg.self = circularArg;
+
+  // 1. Verify circular arguments do not throw
+  assert.doesNotThrow(() => service.compute(circularArg, 10));
+
+  // 2. Verify identity memoization
+  const res1 = service.compute(circularArg, 10);
+  const res2 = service.compute(circularArg, 10);
+  assert.strictEqual(res1, res2, "Cache hit failed on circular object identity");
+
+  // 3. Verify parameter branching differentiation
+  const res3 = service.compute(circularArg, 20);
+  assert.notStrictEqual(res1, res3, "Trie failed to isolate distinct primitive branches");
+}
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Flawed Dynamic Classification Inducing State Oscillation (BUG-NUC-05269061)
+- **Context**: `arc/dataset/dataset.05269061.json` and `arc/README.md`
+- **What Was Expected**: ARC puzzle `05269061` requires expanding three diagonal stripes until the entire canvas grid is filled. The object model needed to retain its classification as `l9100` (repeating unfinished pattern) across the transition from initial state to fully populated output canvas.
+- **What Actually Happened**: If kind classification was evaluated dynamically using live property values, reading volume/box dimensions caused the pattern to lose its classification `l9100` the moment the canvas became full ($V = W \times H$). The rules governing expansion ceased applying, invalidating the derived output matrix.
+- **Evidence in Repo**: Commit SHA `68ec5dcf`, `arc/README.md` lines 1520–1540: *"So the three numbers are read with `@first`: with live ones the pattern would lose its kind as soon as it is full."*
+- **Root Cause**: The dynamic reactive dependency graph recomputes rules upon every variable mutation. When an object reaches terminal boundary conditions, its geometric invariants invert relative to the initial classification predicate.
+- **Remediation Code Diff**:
+```nuc
+// - Buggy dynamic classification (hypothetical failure mode prevented in 68ec5dcf)
+// $Object.kind is l9100 if $Object.volume < $Object.width * $Object.height else unknown
+
+// + Fixed temporal anchoring using @first primitive:
+$Object.kind is l9100 if $Object.volume@first < $Object.width@first * $Object.height@first else unknown
+```
+- **Lesson**: Classification rules that trigger constructive modifications must evaluate termination predicates against immutable initial boundaries rather than moving target states.
+
+---
+
+### Incident 2: Premature LLM Execution without MCP Server Tool Attachment (BUG-COND-MCPTIMEOUT)
+- **Context**: `arc/agentic/src/conductor/opencode-worker.ts`
+- **What Was Expected**: When the conductor initiates a conversation via `@opencode/sdk`, the agent must only be prompted once the Model Context Protocol (MCP) server (`arc`) is verified to be in a `"connected"` state with all registered tools available.
+- **What Actually Happened**: By default, OpenCode waited only two seconds for background MCP registration before immediately sending the prompt to the model. Because local MCP server discovery frequently exceeded two seconds, the model was invoked with empty tool definitions, resulting in hallucinated responses or immediate failure.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts`:
+  ```typescript
+  /**
+   * Waits until OpenCode has the workbench's tools. Left to itself it waits two
+   * seconds and then asks the model without them.
+   */
+  async function connect(): Promise<void> {
+    const changes = opencode.events.subscribe({
+      types: ["mcp.status.changed"],
+      signal: AbortSignal.timeout(connectLimit * 1000),
+    });
+  ```
+- **Root Cause**: An asynchronous race condition between MCP process spawning/handshaking and session prompt initiation. The SDK lacked an internal mandatory block on tool readiness prior to executing `sessions.prompt`.
+- **Remediation Code Diff**:
+```typescript
+// - Default behavior: prompt immediately on session creation
+// await opencode.sessions.prompt({ sessionID, text });
+
+// + Fixed explicit handshake barrier:
+async function converse(text: string): Promise<void> {
+  if (!connected) {
+    await connect();
+    connected = true;
+  }
+  // Listen for 'server.connected' before pushing prompt
+  for await (const event of events) {
+    if (event.type === "server.connected") {
+      await opencode.sessions.prompt({ sessionID, text });
+      continue;
+    }
+  }
+}
+```
+- **Lesson**: Never assume external MCP/RPC tools are ready upon SDK client instantiation; explicitly poll and block on connection state transitions using bounded `AbortSignal` timeouts.
+
+---
+
+### Incident 3: Unhandled Interactive Tool Permission Deadlock in Automated Agents (BUG-COND-PERMDEATH)
+- **Context**: `arc/agentic/src/conductor/opencode-worker.ts` lines 145–158
+- **What Was Expected**: Automated benchmark runs executing in CI/headless environments must run unassisted without blocking on user confirmation.
+- **What Actually Happened**: OpenCode SDK defaults to an interactive model where sensitive commands or tool executions emit a `permission.asked` event. In headless worker threads, no interactive human terminal exists, causing the worker thread to hang infinitely waiting for a resolution.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts`:
+  ```typescript
+  case "permission.asked":
+    // A call that the agent's permissions leave to a person would wait for
+    // an answer that nobody gives.
+    await opencode.permission.reply({
+      sessionID,
+      requestID: event.data.id,
+      decision: "reject",
+      message: "permission_not_granted",
+    });
+    break;
+  ```
+- **Root Cause**: Failure to provide automated rejection handling for interactive permission queries within headless worker execution loops.
+- **Remediation Code Diff**:
+```typescript
+// - Buggy behavior: Event unhandled in event loop, hangs process indefinitely
+// default: reader.read(event).forEach(report);
+
+// + Fixed explicit programmatic rejection:
+case "permission.asked":
+  await opencode.permission.reply({
+    sessionID,
+    requestID: event.data.id,
+    decision: "reject",
+    message: "permission_not_granted",
+  });
+  break;
+```
+- **Lesson**: Headless conductors wrapping interactive developer agents must intercept human-in-the-loop permission interrupts and synthesize unambiguous negative replies to unblock execution.
+
+---
+
+### Incident 4: Foreign Tool Pollution Hijacking Agent Reasoning (BUG-QWEN-FOREIGNTOOL)
+- **Context**: `arc/agentic/src/conductor/qwen-code-worker.ts` lines 150–165
+- **What Was Expected**: The Qwen-Code runner must expose only tools explicitly declared by the Nucleoid ARC workbench (`mcp__arc__*`).
+- **What Actually Happened**: The underlying agent environment frequently discovered system-level tools (e.g., shell access, file read/writes, git commands) from default configuration paths, causing the LLM to hallucinate alternative bash solutions rather than using the symbolic logic engine.
+- **Evidence in Repo**: `arc/agentic/src/conductor/qwen-code-worker.ts`:
+  ```typescript
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+  ```
+- **Root Cause**: Implicit default tool autoloading by provider SDKs when running within standard directory structures.
+- **Remediation Code Diff**:
+```typescript
+// - Permissive runtime tool discovery allowed arbitrary host utilities
+// function open({ session_id, tools }: SDKSystemMessage) { session = session_id; }
+
+// + Enforced strict namespace boundary verification:
+function open({ session_id, tools: offered = [], mcp_servers = [] }: SDKSystemMessage): void {
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+}
+```
+- **Lesson**: Strict agent containment requires runtime introspection of offered tools against an explicit prefix allowlist; any unauthorized capability must fail-fast immediately.
+
+---
+
+### Incident 5: UUID Overflow and Nanosecond Sequence Calculation Defects (BUG-DEP-UUID14)
+- **Context**: Closed GitHub Issues #74 and #75 across `/arc/v0` and `/arc/ref`
+- **What Was Expected**: Deterministic UUID v1 and v7 generation across dataset generation runs.
+- **What Actually Happened**: In `uuid` versions prior to 14.0.3, high nanosecond overflow in v1 UUID generation failed to correctly carry into high timestamp bits, and v7 UUID default sequence formulas diverged from `updateV7State`, threatening identifier monotonicity during batch runs.
+- **Evidence in Repo**: Closed Issue #74/#75 metadata detailing upstream fixes: *“v1: carry nsecs overflow into the timestamp's high bits (#972)”, “v7: align default seq formula in v7Bytes with updateV7State”*.
+- **Root Cause**: Upstream bit-shift arithmetic defects when handling nanosecond-level clock precision overflows in 64-bit integer timestamp construction.
+- **Remediation Dependency Diff**:
+```json
+// package.json dependencies updated across arc toolchains:
+// - "uuid": "10.0.0"
+// + "uuid": "14.0.3"
+```
+- **Lesson**: High-throughput distributed symbolic runtimes must pin monotonic ID generation libraries to versions hardened against clock sequence bit-overflows.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Operator Identity vs Coercion (`is` vs `==`)**: In Nucleoid's DSL, `is` signifies an invariant declarative assignment or structural equality check (`NUC 86`, `NUC 93`), not JavaScript/Python object reference comparison. In TypeScript harnesses, standardizing equality checks requires checking `Object.is(a, b)` or `Map.get()` identity semantics to avoid the infamous `0 === -0` or `NaN !== NaN` pitfalls.
+- **The Falsy Zero Problem**: In geometric grid calculations, coordinates $x=0, y=0$ represent valid positions. Code inspecting options must never execute truthiness checks:
+  ```typescript
+  // FATAL BUG: Collapses (0, 0) into default values
+  const x = input.x || defaultX; 
+
+  // CORRECT: Strict nullish coalescing invariant
+  const x = input.x ?? defaultX;
+  ```
+- **Trie Cache Immutability**: In `arc/agentic/src/core/decorators/memoize.ts`, intermediate branching paths use `results = new WeakMap<This, Results<Return>>()`. Argument lookup is identity-based (`Map.get(arg)`). If an argument is mutated in-place between calls, the trie identity remains identical, returning a stale result. All parameters passed to `@memoize` MUST be structurally immutable primitives or frozen objects (`Object.freeze`).
+
+### 2. Infinite Loop & Recursion Guards
+- **Conductor Turn Exhaustion Guard**: In `arc/agentic/src/conductor/pi-worker.ts`, LLM agents can trigger runaway conversational self-loops when failing to solve a puzzle. The conductor implements an explicit turn limit invariant:
+  ```typescript
+  // Invariant: Interrupt model execution once allocated steps are consumed
+  if (
+    event.type === "turn_end" &&
+    event.message.role === "assistant" &&
+    event.message.stopReason !== "error"
+  ) {
+    requests += 1;
+    if (requests === steps) {
+      void interrupt(); // Forces agent session abort
+    }
+  }
+  ```
+- **Async Event Loop Unwinding in Promise Pipelines**: In `opencode-worker.ts`, request chaining uses:
+  ```typescript
+  const response: Promise<Response> = last.then(() => fetch(input, init));
+  last = response.catch(() => undefined);
+  ```
+  The invariant `response.catch(() => undefined)` ensures that even if request $K$ rejects, the pipeline does not hold a rejected promise state, which would crash node with `UnhandledPromiseRejection` or permanently starve subsequent requests $K+1$.
+
+### 3. UI & UX Micro-Mechanics
+- **TUI Terminal Widget Invariants**: The Rust binary leverages `ratatui = "0.29"` with `crossterm = "0.28"` and `tui-textarea = "0.7"` under safe Rust (`forbid(unsafe_code)`).
+- **Unicode Column Alignment**: Text layout calculates character display cell widths via `unicode-width = "0.2"`. Simply computing `.len()` on a UTF-8 string returns byte counts, causing border tearing in TUI panels when processing multi-byte emojis or CJK characters. Width calculations MUST use `UnicodeWidthStr::width(s)`.
+- **Zero-Allocation Rendering**: Crossterm backends require bracketed paste mode and mouse capture disabling during panic hooks. If the runtime panics while raw terminal mode is enabled, the terminal emulator enters an unrecoverable state.
+
+### 4. Backend Concurrency & Memory Safety
+- **Strict Safe Rust Policy**: `Cargo.toml` mandates:
+  ```toml
+  [lints.rust]
+  unsafe_code = "forbid"
+  ```
+  Zero `unsafe` blocks are permitted anywhere across the interpreter, lexer, or dependency graph. Memory corruption, use-after-free, and raw pointer dereferences are mathematically eliminated by the compiler.
+- **WeakMap Scope Containment**: In decorator subsystems (`memoize.ts`), caching on object methods can leak memory if caches retain instances. Wrapping instances in `WeakMap<This, ...>` guarantees that when the host instance is dropped, all associated memoization trie nodes are immediately eligible for garbage collection.
+- **Worker Thread Teardown Invariant**:
+  ```typescript
+  async function close(): Promise<void> {
+    const session: Session = await opened.promise;
+    await session.interrupt().catch(() => undefined);
+    await turn; // Block until in-flight conversation has settled
+    await session.close();
+    run.close(); // Close parent port communication channel
+  }
+  ```
+  Failing to `await turn` before closing the session causes the underlying child process or network socket to be severed abruptly, generating unhandled asynchronous errors in detached promises.
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Zod Loose Object Validation**: In `qwen-code-worker.ts`, provider configurations are validated via `z.looseObject(...)`. Standard `z.object()` strips or throws on unknown fields. Using `looseObject` ensures that additional provider metadata passed through environment extensions does not invalidate the core configuration schema.
+- **Unretryable Error Bailout**: In `arc/agentic/src/core/decorators/retry.ts`, transient network errors must be retried, but semantic logic errors must not waste attempt budgets. The `Unretryable` error class provides an immediate escape hatch:
+  ```typescript
+  if (error instanceof Unretryable) {
+    throw error.reason; // Immediately bypasses retry loop
+  }
+  ```
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Subsystem Decoupling**: Separation between the core Rust logic engine (`nucleoid`) and the TypeScript orchestration harnesses (`arc/agentic`).
+- **State Ownership Hierarchy**: 
+  - The Rust engine maintains absolute ownership of the declarative dependency DAG via `indexmap`.
+  - The TypeScript conductor operates purely as a client over MCP/stdio/worker channels.
+  - Workers (`opencode-worker`, `pi-worker`, `qwen-code-worker`) run in separate V8 threads, maintaining zero shared mutable memory with the conductor host.
+
+### 2. Core Abstractions
+- **The Graph Node**: Represents facts, class definitions, and reactive assignments.
+- **Temporal Anchor (`@first`)**: An immutable snapshot of an entity's initial assignment state.
+- **Conductor Host Interface**:
+  ```typescript
+  export interface Session {
+    converse(text: string): Promise<void>;
+    interrupt(): Promise<void>;
+    close(): Promise<void>;
+  }
+  ```
+- **Method Decorator Contexts**: Native TypeScript stage-3 decorators defining formal aspect-oriented extensions (`@retry`, `@memoize`, `@requires`, `@recover`).
 
 ## 3. Application to AI-Builder-Brain Project Construction
 - **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`

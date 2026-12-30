@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T08:26:23.935Z",
-  "total_cycles_completed": 21373,
-  "total_learnings_persisted": 21373,
-  "total_rules_promoted": 17937,
+  "last_updated": "2026-12-30T08:46:14.933Z",
+  "total_cycles_completed": 21376,
+  "total_learnings_persisted": 21376,
+  "total_rules_promoted": 17946,
   "history": [
-    {
-      "timestamp": "2026-12-29T13:54:07.427Z",
-      "repository": "aio-libs/aiohttp",
-      "learningId": "learn-github-aio-libs-aiohttp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T13:54:15.603Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T13:54:20.064Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T14:37:40.458Z",
       "repository": "yvgude/lean-ctx",
@@ -1403,6 +1382,27 @@
       "repository": "Qwen/Qwen3-14B",
       "learningId": "learn-huggingface-qwen-qwen3-14b",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T08:44:31.463Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T08:44:42.381Z",
+      "repository": "beautifulrem/tdl-next",
+      "learningId": "learn-github-beautifulrem-tdl-next",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T08:46:14.933Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

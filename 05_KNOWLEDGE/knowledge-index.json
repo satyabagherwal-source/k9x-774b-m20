@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T08:28:10.939Z",
+  "last_updated": "2026-12-30T08:46:28.589Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42812,
+  "total_items": 42833,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240233,8 +240233,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4211da0f",
-      "content_hash": "5907fc085d0185a46309dd241a877c150f3bbae3655b356ce51eb87327278c8a",
+      "source_version": "68ec5dcf",
+      "content_hash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241452,6 +241452,21 @@
           "number": 16571,
           "title": "Add ARC dataset for puzzle 67a3c6ac",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16596,
+          "title": "In-Order Transport Serialization for Concurrent Asynchronous Requests",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16597,
+          "title": "Temporal Value Anchoring (`@first`) in Reactive Logic Networks",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16598,
+          "title": "Argument-Trie Multi-Key Memoization with Weak Reference Roots",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241459,7 +241474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T06:23:06.912Z",
+      "verified_at": "2026-12-30T08:46:14.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241513,10 +241528,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a6e1cd8a",
-      "content_hash": "4749bf647c3dc9088e5e34295d25e59e1c4bc25eb64215ffd5e3da48dd6df792",
+      "source_version": "68ec5dcf",
+      "content_hash": "22993150b445b799f3a7a9d16294b8c4d71df795b561d3d51b64bf82f0ce3748",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:28:10.082Z"
+      "persisted_at": "2026-12-30T08:46:17.588Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243257,9 +243272,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "045bce2cf713a0c6f22a8f4a2777a91cf221f2d436c8e6ad24d30b40040ecf30",
+      "content_hash": "9738de8bf3f924702dd1f52add3be0f5c3caabfacc54a556e0484de6030c4437",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:14:16.229Z"
+      "persisted_at": "2026-12-30T08:46:28.589Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243849,10 +243864,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a6e1cd8a",
-      "content_hash": "4e69c4c17ec26736984dd04bce8d858d56f22fd14d9a18c17faeb35bddd46f01",
+      "source_version": "68ec5dcf",
+      "content_hash": "4810d460bf7ca7931e957fe48b8ccc74cac3b2de7677a00ad9487dcdc726b9f1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T07:28:09.147Z"
+      "persisted_at": "2026-12-30T08:46:16.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243874,9 +243889,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7c7244de8235ba14be6c63302288a4527dc5bb6e2132ca4f77d1a18eae2ca40",
+      "content_hash": "be0db69691378964ab3ac4d9bb767c317dc30bcf2a382b18235b9c3aab6a2109",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T03:14:15.508Z"
+      "persisted_at": "2026-12-30T08:46:27.515Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -304599,7 +304614,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "ee247768c4f50bbaec5a6864706ca985b061597a89d975aeddf56217b46f571a",
+      "content_hash": "e912b8adeaf5cae8e7e563e7960be62cdf9ea5003cf6e562c670a27ad0382d80",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "promoted_rules": [
@@ -304612,6 +304627,21 @@
           "number": 14375,
           "title": "Heterogeneous Safetensors Layout Partitioning",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16586,
+          "title": "Invariant Key Prefix Normalization for Modular Weight Ingestion",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16587,
+          "title": "Block-Wise Quantization Scale Alignment for NVFP4/FP8 Interoperability",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16588,
+          "title": "Latent VAE Channel Scaling and Bias Invariant Enforcement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304619,7 +304649,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:27:33.567Z",
+      "verified_at": "2026-12-30T08:44:30.904Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -347779,10 +347809,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6f49b529",
-      "content_hash": "ce5c427563607b75f277708b8c7c569cb2a760b1e5cc8a7051ce20aba5c57af6",
+      "source_version": "68ec5dcf",
+      "content_hash": "b592ae0544862c2bee16af806db36890204e87f02c4f3f56b2aebb57e1e2288c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T23:59:36.601Z"
+      "persisted_at": "2026-12-30T08:46:17.312Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -347792,9 +347822,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "65a528995739599f3c67b6be45c979fbf77831e5e77c17b6f28d3c226d2b5718",
+      "content_hash": "66caaa311f3e438ba13242155ebc6ffbe1258d17594cd5ac8e1e1dfe6d4492db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T08:57:23.499Z"
+      "persisted_at": "2026-12-30T08:46:28.244Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -378191,10 +378221,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a6e1cd8a",
-      "content_hash": "205ddcba09d1ee4fcba7d4f15ec5a4eb8703d0ccdd8482de88a7e1232b90e1f5",
+      "source_version": "68ec5dcf",
+      "content_hash": "60a8e642995586c18058dba96fbdf32baf78db180080bb7959e67e208e7ef362",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T07:28:09.651Z"
+      "persisted_at": "2026-12-30T08:46:16.970Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -512406,8 +512436,8 @@
       "slug": "beautifulrem-tdl-next",
       "platform": "github",
       "source_url": "https://github.com/beautifulrem/tdl-next",
-      "source_version": "f1845e4e",
-      "content_hash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
+      "source_version": "561a0d32",
+      "content_hash": "ee0ab4e5c4b1f3c1b1ea1ca147ccee4044359cd8977359ea83658c781238e195",
       "dossier_path": "07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
       "promoted_rules": [
@@ -512435,6 +512465,21 @@
           "number": 16261,
           "title": "Verification Preconditions on Local-Purge vs Remote-Revocation State Operations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16593,
+          "title": "Inode-Verified Non-Mutating Storage Preflight Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16594,
+          "title": "Disjoint Union Bitmap for Network Byte-Range Resumability",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16595,
+          "title": "Cursor-Preserving Stream Pagination Over Filtered Remote Sets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -512442,7 +512487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T09:14:27.287Z",
+      "verified_at": "2026-12-30T08:44:41.937Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -512496,10 +512541,10 @@
       "relative_path": "08_VERIFICATION/beautifulrem-tdl-next-verification-protocol-empirical-defect-shield-for-beautifu.md",
       "title": "Verification Protocol: Empirical Defect Shield for beautifulrem/tdl-next",
       "repository": "beautifulrem/tdl-next",
-      "source_version": "f1845e4e",
-      "content_hash": "d8a95285fb8b43cbe47fdb109d5bc737c1d7a2c01e05d7126bcf3a23e02331d0",
+      "source_version": "561a0d32",
+      "content_hash": "c73c7e93d0af9d115b42833d0a9e7bd37fba879c91d0fadc68c3196d082e1ae5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:14:30.666Z"
+      "persisted_at": "2026-12-30T08:44:44.852Z"
     },
     "rule-14102": {
       "learning_id": "rule-14102",
@@ -512559,9 +512604,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beautifulrem-tdl-next-learnings",
       "repository": "beautifulrem-tdl-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "9aa9835cafccd870b1cbd4f9b74f4b9a227b831eafee012ebc7058aafa455e61",
+      "content_hash": "ca604d659d1a8fe79c35d65e872b2a43380327d131313f586053c4a8d7c2edcc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:16:58.235Z"
+      "persisted_at": "2026-12-30T08:46:23.084Z"
     },
     "rule-14103": {
       "learning_id": "rule-14103",
@@ -522273,9 +522318,9 @@
       "title": "Technical Construction Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "66639dea08f3b1d10c59fc938c11f414877246a08b5d4af329f43c2983113fbb",
+      "content_hash": "3af1ab9734f736bbe1ca9c4e4bf30b04d0ba687e3cc4e8ef151965ab19aac058",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:51:16.536Z"
+      "persisted_at": "2026-12-30T08:44:32.879Z"
     },
     "agent_contract-agent-contract-comfy-org-z-image-turbo-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-comfy-org-z-image-turbo-autonomous-specialist-persona",
@@ -522297,9 +522342,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Comfy-Org/Z-Image-Turbo",
       "repository": "Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "a2cdfd83292068a6132e749253e1d63340952931884a5c8c19a3a4b8b7dd4bdc",
+      "content_hash": "7bb080930504d6a837a90c747348d0383d307d5228d483743cb91bc22279af46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:51:17.385Z"
+      "persisted_at": "2026-12-30T08:44:33.260Z"
     },
     "candidate_directive-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant": {
       "item_id": "candidate_directive-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant",
@@ -522333,9 +522378,9 @@
       "title": "Technical Construction Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4d7ef7bd54422fe07d5e6e5e5b0eedae3b84b7d4d547ae9ba6bbc318bfbf883",
+      "content_hash": "5068d7849b5bf5cd65ec4f79a30ecabd8875a5391da60da8c04432722ecedd11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:56:50.271Z"
+      "persisted_at": "2026-12-30T08:46:25.135Z"
     },
     "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person",
@@ -522357,9 +522402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-comfy-org-z-image-turbo-learnings",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8285936818cc5468cb3fe865a34ce10ffcaafb5c03df844bf8a4e6af66fc94ee",
+      "content_hash": "5159f96491331bb34f1a6e3861eb274b486ad6507a33bbb1f3bb8c90e6e46479",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:56:51.026Z"
+      "persisted_at": "2026-12-30T08:46:25.518Z"
     },
     "learn-github-kubeshark-kubeshark": {
       "learning_id": "learn-github-kubeshark-kubeshark",
@@ -548800,9 +548845,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9dfad583ce47673ee21ea75c92e100c7abcde0f5176ead0d8ac7a3b2f2f91e9",
+      "content_hash": "adf7bee90f6b19d076ca16e1cfd6bce7eb3033d43e87626e2b87a45d9fa0befd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T03:14:15.879Z"
+      "persisted_at": "2026-12-30T08:46:27.899Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -592185,10 +592230,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/beautifulrem-tdl-next-agent-contract-beautifulrem-tdl-next-autonomous-specialist.md",
       "title": "Agent Contract: beautifulrem/tdl-next Autonomous Specialist Persona",
       "repository": "beautifulrem/tdl-next",
-      "source_version": "f1845e4e",
-      "content_hash": "c72c570a2e938a01a2712dbc23a44f2f4a351c74e161ce2d21ca2f20b073dbe1",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-28T09:14:30.290Z"
+      "source_version": "561a0d32",
+      "content_hash": "ae44b0d9f9801fc66d922bfe520c7d94c80ddacfb6a9f1c1428ccc3b889cc44e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:44:44.478Z"
     },
     "rule-16262": {
       "learning_id": "rule-16262",
@@ -592276,9 +592321,9 @@
       "title": "Agent Contract: beautifulrem-tdl-next-learnings Autonomous Specialist Persona",
       "repository": "beautifulrem-tdl-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ba4db48a434472c0883ef8969050c9896e34528fd2dee3277758ead9ae67c4e",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-28T09:16:57.824Z"
+      "content_hash": "f8b9e6d034d5f3446260ce823642b136c8576f259806d200529acecc43c4105f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:22.731Z"
     },
     "candidate_directive-qdrant-check-the-lock-and-collection-before-repeating-a-project-write": {
       "item_id": "candidate_directive-qdrant-check-the-lock-and-collection-before-repeating-a-project-write",
@@ -604070,6 +604115,276 @@
       "content_hash": "373a7a7b34651e303d7d5cfddb08bbbcb10875119420a79397ea37213d1492e9",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T08:28:03.279Z"
+    },
+    "rule-16586": {
+      "learning_id": "rule-16586",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16586,
+      "title": "Invariant Key Prefix Normalization for Modular Weight Ingestion",
+      "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:30.904Z"
+    },
+    "rule-16587": {
+      "learning_id": "rule-16587",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16587,
+      "title": "Block-Wise Quantization Scale Alignment for NVFP4/FP8 Interoperability",
+      "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:30.904Z"
+    },
+    "rule-16588": {
+      "learning_id": "rule-16588",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16588,
+      "title": "Latent VAE Channel Scaling and Bias Invariant Enforcement",
+      "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:30.904Z"
+    },
+    "engineering_pattern-3-ui-ux-micro-mechanics": {
+      "item_id": "engineering_pattern-3-ui-ux-micro-mechanics",
+      "artifact_type": "engineering_pattern",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "title": "3 UI & UX Micro-Mechanics",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "89f9d7e89e2ec8efcd1fac6153f4b1ad691d2287216447653719cd1cfefffb92",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:44:32.535Z"
+    },
+    "rule-16593": {
+      "learning_id": "rule-16593",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16593,
+      "title": "Inode-Verified Non-Mutating Storage Preflight Invariant",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "561a0d32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:41.938Z"
+    },
+    "rule-16594": {
+      "learning_id": "rule-16594",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16594,
+      "title": "Disjoint Union Bitmap for Network Byte-Range Resumability",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "561a0d32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:41.938Z"
+    },
+    "rule-16595": {
+      "learning_id": "rule-16595",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16595,
+      "title": "Cursor-Preserving Stream Pagination Over Filtered Remote Sets",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "561a0d32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:44:41.938Z"
+    },
+    "candidate_directive-inode-verified-non-mutating-storage-preflight-invariant": {
+      "item_id": "candidate_directive-inode-verified-non-mutating-storage-preflight-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4W5B-inode-verified-non-mutating-storage-preflight-invariant.md",
+      "title": "Inode-Verified Non-Mutating Storage Preflight Invariant",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea75e5eabac69a3f8016b00b83be1325f15735e967f5299a9fd83db95c10fbfa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T08:46:21.121Z"
+    },
+    "candidate_directive-disjoint-union-bitmap-for-network-byte-range-resumability": {
+      "item_id": "candidate_directive-disjoint-union-bitmap-for-network-byte-range-resumability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4W5C-disjoint-union-bitmap-for-network-byte-range-resumability.md",
+      "title": "Disjoint Union Bitmap for Network Byte-Range Resumability",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "84e229c1ce979e965f7460b15d44bbdec32bca89bb142c390545ec75a0f0d23b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:21.508Z"
+    },
+    "candidate_directive-cursor-preserving-stream-pagination-over-filtered-remote-sets": {
+      "item_id": "candidate_directive-cursor-preserving-stream-pagination-over-filtered-remote-sets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4W5C-cursor-preserving-stream-pagination-over-filtered-remote-sets.md",
+      "title": "Cursor-Preserving Stream Pagination Over Filtered Remote Sets",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc1a2a45b88666869efa94c1f34dd73365353a005d3e7daacde0702fa08c5bea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:21.938Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-technical-construction-intelligence-beautifulrem-tdl-next-.md",
+      "title": "Technical Construction Intelligence: beautifulrem/tdl-next Core Invariants",
+      "repository": "beautifulrem/tdl-next",
+      "source_version": "561a0d32",
+      "content_hash": "5dfc7ce7d5011731d60f054108a846c5d2a151aed8c6d93d7043937e049e9e2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:44:44.106Z"
+    },
+    "rule-16596": {
+      "learning_id": "rule-16596",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16596,
+      "title": "In-Order Transport Serialization for Concurrent Asynchronous Requests",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "68ec5dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:46:14.461Z"
+    },
+    "rule-16597": {
+      "learning_id": "rule-16597",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16597,
+      "title": "Temporal Value Anchoring (`@first`) in Reactive Logic Networks",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "68ec5dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:46:14.461Z"
+    },
+    "rule-16598": {
+      "learning_id": "rule-16598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16598,
+      "title": "Argument-Trie Multi-Key Memoization with Weak Reference Roots",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "68ec5dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:46:14.461Z"
+    },
+    "candidate_directive-in-order-transport-serialization-for-concurrent-asynchronous-requests": {
+      "item_id": "candidate_directive-in-order-transport-serialization-for-concurrent-asynchronous-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-505L-in-order-transport-serialization-for-concurrent-asynchronous-requests.md",
+      "title": "In-Order Transport Serialization for Concurrent Asynchronous Requests",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cd140b0a966d14942bbe7108848f39e697de3bf9f510b14fcc27cb36a98d99c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:26.314Z"
+    },
+    "candidate_directive-temporal-value-anchoring-first-in-reactive-logic-networks": {
+      "item_id": "candidate_directive-temporal-value-anchoring-first-in-reactive-logic-networks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-505L-temporal-value-anchoring-first-in-reactive-logic-networks.md",
+      "title": "Temporal Value Anchoring (`@first`) in Reactive Logic Networks",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a296d58a9c2d568733d336cd1dd92d408038a00e306dd7511c2b627beb66c99",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:26.699Z"
+    },
+    "candidate_directive-argument-trie-multi-key-memoization-with-weak-reference-roots": {
+      "item_id": "candidate_directive-argument-trie-multi-key-memoization-with-weak-reference-roots",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-505M-argument-trie-multi-key-memoization-with-weak-reference-roots.md",
+      "title": "Argument-Trie Multi-Key Memoization with Weak Reference Roots",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e6c5604c046986c1e899eeebfb766d0bc5181155467626be0784afcfcb604349",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:27.108Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-learnings-technical-construction-intelligence-beautifulrem.md",
+      "title": "Technical Construction Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "091f85c846905682fb7a695988298e6f8da2f3f1d6f9b78f103c764c4e608515",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:22.342Z"
+    },
+    "candidate_directive-invariant-key-prefix-normalization-for-modular-weight-ingestion": {
+      "item_id": "candidate_directive-invariant-key-prefix-normalization-for-modular-weight-ingestion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4YAZ-invariant-key-prefix-normalization-for-modular-weight-ingestion.md",
+      "title": "Invariant Key Prefix Normalization for Modular Weight Ingestion",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91d859c20dff205a79048f83a89eadbff2630c5e8fd6f049a9043d206410ad7e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T08:46:23.916Z"
+    },
+    "candidate_directive-block-wise-quantization-scale-alignment-for-nvfp4-fp8-interoperability": {
+      "item_id": "candidate_directive-block-wise-quantization-scale-alignment-for-nvfp4-fp8-interoperability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4YAZ-block-wise-quantization-scale-alignment-for-nvfp4-fp8-interoperability.md",
+      "title": "Block-Wise Quantization Scale Alignment for NVFP4/FP8 Interoperability",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc01fc9679e0f01e72aab3cfeb11c39b95eb8a07863f1f944a3565a667f47ed4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T08:46:24.287Z"
+    },
+    "candidate_directive-latent-vae-channel-scaling-and-bias-invariant-enforcement": {
+      "item_id": "candidate_directive-latent-vae-channel-scaling-and-bias-invariant-enforcement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4YB0-latent-vae-channel-scaling-and-bias-invariant-enforcement.md",
+      "title": "Latent VAE Channel Scaling and Bias Invariant Enforcement",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "786f318029d2d84519a680a7d8b73637439e529721a872d3b16675769598ef5c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T08:46:24.733Z"
     }
   },
   "ai-builder-brain": {

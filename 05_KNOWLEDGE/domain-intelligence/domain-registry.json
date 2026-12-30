@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T08:28:10.430Z",
-  "total_records": 5036,
+  "last_updated": "2026-12-30T08:46:27.515Z",
+  "total_records": 5038,
   "domains": {
     "A": {
       "total": 62,
@@ -2765,7 +2765,7 @@
       ]
     },
     "H": {
-      "total": 1376,
+      "total": 1378,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4142,7 +4142,9 @@
         "DOM-H-44356B54",
         "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants",
-        "DOM-H-1DC3C722"
+        "DOM-H-1DC3C722",
+        "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria"
       ]
     },
     "I": {
@@ -18799,8 +18801,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4e69c4c17ec26736984dd04bce8d858d56f22fd14d9a18c17faeb35bddd46f01",
-      "created_at": "2026-12-30T07:28:09.147Z"
+      "content_hash": "4810d460bf7ca7931e957fe48b8ccc74cac3b2de7677a00ad9487dcdc726b9f1",
+      "created_at": "2026-12-30T08:46:16.600Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18859,8 +18861,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "a7c7244de8235ba14be6c63302288a4527dc5bb6e2132ca4f77d1a18eae2ca40",
-      "created_at": "2026-12-30T03:14:15.508Z"
+      "content_hash": "be0db69691378964ab3ac4d9bb767c317dc30bcf2a382b18235b9c3aab6a2109",
+      "created_at": "2026-12-30T08:46:27.515Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -75450,8 +75452,8 @@
       "title": "Technical Construction Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-technical-construction-intelligence-comfy-org-z-image.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "66639dea08f3b1d10c59fc938c11f414877246a08b5d4af329f43c2983113fbb",
-      "created_at": "2026-12-16T08:51:16.536Z"
+      "content_hash": "3af1ab9734f736bbe1ca9c4e4bf30b04d0ba687e3cc4e8ef151965ab19aac058",
+      "created_at": "2026-12-30T08:44:32.879Z"
     },
     "DOM-H-69AF0801": {
       "record_id": "DOM-H-69AF0801",
@@ -75493,8 +75495,8 @@
       "title": "Technical Construction Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-learnings-technical-construction-intelligence-hf-comf.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "f4d7ef7bd54422fe07d5e6e5e5b0eedae3b84b7d4d547ae9ba6bbc318bfbf883",
-      "created_at": "2026-12-22T01:56:50.271Z"
+      "content_hash": "5068d7849b5bf5cd65ec4f79a30ecabd8875a5391da60da8c04432722ecedd11",
+      "created_at": "2026-12-30T08:46:25.135Z"
     },
     "DOM-H-1475D0FD": {
       "record_id": "DOM-H-1475D0FD",
@@ -91932,6 +91934,24 @@
       "repository": "hf-qwen-qwen3-14b-learnings",
       "content_hash": "373a7a7b34651e303d7d5cfddb08bbbcb10875119420a79397ea37213d1492e9",
       "created_at": "2026-12-30T08:28:03.279Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: beautifulrem/tdl-next Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-technical-construction-intelligence-beautifulrem-tdl-next-.md",
+      "repository": "beautifulrem/tdl-next",
+      "content_hash": "5dfc7ce7d5011731d60f054108a846c5d2a151aed8c6d93d7043937e049e9e2e",
+      "created_at": "2026-12-30T08:44:44.106Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-learnings-technical-construction-intelligence-beautifulrem.md",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "content_hash": "091f85c846905682fb7a695988298e6f8da2f3f1d6f9b78f103c764c4e608515",
+      "created_at": "2026-12-30T08:46:22.342Z"
     }
   }
 }

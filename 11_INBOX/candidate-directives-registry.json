@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T08:28:09.882Z",
+  "last_updated": "2026-12-30T08:46:27.108Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206291,6 +206291,110 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DA6167-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-2JHH",
+      "directive_title": "3 UI & UX Micro-Mechanics",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "Comfy-Org/Z-Image-Turbo",
+      "source_commit": "hf-comfy-org",
+      "date_staged": "2026-12-30",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **WHY** technical rationale",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "candidateDomain": "UNASSIGNED",
+      "candidateDomainName": null,
+      "secondaryDomains": [],
+      "classificationConfidence": 0,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-4W5B",
+      "directive_title": "Inode-Verified Non-Mutating Storage Preflight Invariant",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4W5B-inode-verified-non-mutating-storage-preflight-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4W5C",
+      "directive_title": "Cursor-Preserving Stream Pagination Over Filtered Remote Sets",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4W5C-cursor-preserving-stream-pagination-over-filtered-remote-sets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2S9V",
+      "directive_title": "Cursor-Preserving Stream Pagination Over Filtered Remote Sets",
+      "source_repo": "beautifulrem/tdl-next",
+      "source_commit": "561a0d32",
+      "staged_file": "11_INBOX/candidate-directives/CD-2S9V-cursor-preserving-stream-pagination-over-filtered-remote-sets.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-505L",
+      "directive_title": "Temporal Value Anchoring (`@first`) in Reactive Logic Networks",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-505L-temporal-value-anchoring-first-in-reactive-logic-networks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-505M",
+      "directive_title": "Argument-Trie Multi-Key Memoization with Weak Reference Roots",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-505M-argument-trie-multi-key-memoization-with-weak-reference-roots.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9154CD",
+      "directive_title": "Distillation LoRA Step-Skip Trajectory Divergence (BUG-ZIT-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-comfy-org-z-image-turbo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9154CD-distillation-lora-step-skip-trajectory-d.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-4YAZ",
+      "directive_title": "Block-Wise Quantization Scale Alignment for NVFP4/FP8 Interoperability",
+      "source_repo": "hf-comfy-org-z-image-turbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4YAZ-block-wise-quantization-scale-alignment-for-nvfp4-fp8-interoperability.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4YB0",
+      "directive_title": "Latent VAE Channel Scaling and Bias Invariant Enforcement",
+      "source_repo": "hf-comfy-org-z-image-turbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4YB0-latent-vae-channel-scaling-and-bias-invariant-enforcement.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
     }
   ]
 }

@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T08:26:28.743Z",
-    "lastVerified": "2026-12-30T08:26:28.743Z",
+    "lastChecked": "2026-12-30T08:46:20.481Z",
+    "lastVerified": "2026-12-30T08:46:20.481Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,13 +310,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T07:28:05.313Z",
-    "lastVerified": "2026-12-30T07:28:05.313Z",
+    "lastChecked": "2026-12-30T08:41:46.075Z",
+    "lastVerified": "2026-12-30T08:41:46.075Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ad8e82e9dfaf7d565c1a32a6f37c05c01c48e7228c6fef055319992665af5899",
-    "promotedRulesCount": 1,
+    "contentHash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1428,9 +1428,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-30T00:42:01.583Z",
+    "lastChecked": "2026-12-30T08:41:36.855Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-30T00:42:01.583Z"
+    "lastVerified": "2026-12-30T08:41:36.855Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4848,9 +4848,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-28T22:39:31.894Z",
+    "lastChecked": "2026-12-30T08:41:39.316Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-28T22:39:31.894Z"
+    "lastVerified": "2026-12-30T08:41:39.316Z"
   },
   "xiaochangxu-avbox": {
     "name": "XiaochangXu/AVBox",
@@ -6342,9 +6342,9 @@
   "open-policy-agent-opa": {
     "name": "opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
-    "lastChecked": "2026-12-29T02:03:17.263Z",
+    "lastChecked": "2026-12-30T08:41:34.363Z",
     "revisionIdentifier": "229de473",
-    "lastVerified": "2026-12-29T02:03:17.263Z"
+    "lastVerified": "2026-12-30T08:41:34.363Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -8938,14 +8938,14 @@
     "officialUrl": "https://github.com/beautifulrem/tdl-next",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T09:11:49.783Z",
-    "lastVerified": "2026-12-28T09:11:49.783Z",
+    "lastChecked": "2026-12-30T08:41:33.410Z",
+    "lastVerified": "2026-12-30T08:41:33.410Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beautifulrem-tdl-next",
-    "contentHash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
+    "contentHash": "ee0ab4e5c4b1f3c1b1ea1ca147ccee4044359cd8977359ea83658c781238e195",
     "promotedRulesCount": 3,
-    "recentFixesCount": 11,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12492,5 +12492,29 @@
     "lastChecked": "2026-12-30T08:20:43.158Z",
     "revisionIdentifier": "14a99762",
     "lastVerified": "2026-12-30T08:20:43.158Z"
+  },
+  "hf-comfy-org-z-image-turbo": {
+    "name": "Comfy-Org/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T08:41:29.583Z",
+    "lastVerified": "2026-12-30T08:41:29.583Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+    "contentHash": "e912b8adeaf5cae8e7e563e7960be62cdf9ea5003cf6e562c670a27ad0382d80",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mhss1-mybrain": {
+    "name": "MyBrain",
+    "officialUrl": "https://github.com/mhss1/MyBrain",
+    "lastChecked": "2026-12-30T08:41:31.808Z",
+    "revisionIdentifier": "36b27267",
+    "lastVerified": "2026-12-30T08:41:31.808Z"
   }
 }

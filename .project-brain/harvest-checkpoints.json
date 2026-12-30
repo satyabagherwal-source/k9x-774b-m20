@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T08:26:23.940Z",
+  "last_updated": "2026-12-30T08:46:14.936Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ad8e82e9dfaf7d565c1a32a6f37c05c01c48e7228c6fef055319992665af5899",
-      "verified_at": "2026-12-30T07:28:08.115Z",
+      "content_hash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
+      "verified_at": "2026-12-30T08:46:14.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T07:28:08.115Z"
+      "last_updated": "2026-12-30T08:46:14.936Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "d1170b87e38e5d357fa1a99f6fad9a8aab9232f46e96fb037bf1933860b039bd",
-      "verified_at": "2026-12-30T04:55:13.941Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "e912b8adeaf5cae8e7e563e7960be62cdf9ea5003cf6e562c670a27ad0382d80",
+      "verified_at": "2026-12-30T08:44:31.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T04:55:13.941Z"
+      "last_updated": "2026-12-30T08:44:31.466Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
@@ -22536,14 +22536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
-      "verified_at": "2026-12-28T09:14:27.808Z",
+      "content_hash": "ee0ab4e5c4b1f3c1b1ea1ca147ccee4044359cd8977359ea83658c781238e195",
+      "verified_at": "2026-12-30T08:44:42.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T09:14:27.808Z"
+      "last_updated": "2026-12-30T08:44:42.384Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",

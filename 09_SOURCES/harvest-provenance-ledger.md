@@ -22831,3 +22831,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-30T08:26:23.927Z |
 | `learn-dom-h-1dc3c722` | `project://hf-qwen-qwen3-14b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | 2026-12-30T08:27:09.822Z |
 | `learn-dom-k-c1ace1b4` | `project://hf-qwen-qwen3-14b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | 2026-12-30T08:28:01.364Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T08:44:31.355Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `561a0d32` | Multi-dimensional audit evidence | 2026-12-30T08:44:42.375Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `68ec5dcf` | Multi-dimensional audit evidence | 2026-12-30T08:46:14.927Z |
