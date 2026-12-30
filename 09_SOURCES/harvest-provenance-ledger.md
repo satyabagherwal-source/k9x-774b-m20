@@ -22776,3 +22776,7 @@ Every entry in this ledger must capture:
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `d2e17e88` | Multi-dimensional audit evidence | 2026-12-30T04:05:53.350Z |
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `6b5ac4ec` | Multi-dimensional audit evidence | 2026-12-30T04:06:01.210Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `47a3d6fe` | Multi-dimensional audit evidence | 2026-12-30T04:06:01.257Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-30T04:23:43.191Z |
+| `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `d661e566` | Multi-dimensional audit evidence | 2026-12-30T04:23:46.671Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `12c66047` | Multi-dimensional audit evidence | 2026-12-30T04:23:52.872Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7763bbd0` | Multi-dimensional audit evidence | 2026-12-30T04:24:02.107Z |

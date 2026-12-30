@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T04:06:16.629Z",
+  "updated_at": "2026-12-30T04:24:11.398Z",
   "stats": {
-    "total_discovered": 24495,
-    "approved_pending_harvest": 23303,
+    "total_discovered": 24497,
+    "approved_pending_harvest": 23305,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23267,
+      "COMMUNITY_AND_EXPERT": 23269,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 279,
       "ENGINEERING_BLOGS": 16,
@@ -530581,6 +530581,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-4C6FA94EC7AC": {
+      "id": "SRC-4C6FA94EC7AC",
+      "url": "https://github.com/lingyired/status-trio/pull/471",
+      "title": "https://github.com/lingyired/status-trio/pull/471",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T04:24:11.114Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
+        "fileName": "lingyired-status-trio-learnings.md"
+      }
+    },
+    "SRC-9A3672B57987": {
+      "id": "SRC-9A3672B57987",
+      "url": "https://developer.apple.com/documentation/network/nwpath/availableinterfaces",
+      "title": "https://developer.apple.com/documentation/network/nwpath/availableinterfaces",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T04:24:11.398Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
+        "fileName": "lingyired-status-trio-learnings.md"
       }
     }
   }

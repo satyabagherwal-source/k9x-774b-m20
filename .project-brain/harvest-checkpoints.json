@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T04:06:01.270Z",
+  "last_updated": "2026-12-30T04:24:02.120Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2316,14 +2316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nguyenphutrong-quotio",
-      "content_hash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
-      "verified_at": "2026-12-28T04:14:53.520Z",
+      "content_hash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
+      "verified_at": "2026-12-30T04:23:46.684Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T04:14:53.520Z"
+      "last_updated": "2026-12-30T04:23:46.684Z"
     },
     "pathwaycom/serviette": {
       "repository": "pathwaycom/serviette",
@@ -3231,14 +3231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autogluon-chronos-2",
-      "content_hash": "587b7327b290729f8c9caba1c09d1f506f76e00514141968522ff3686702b3d0",
-      "verified_at": "2026-12-22T01:25:31.639Z",
+      "content_hash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
+      "verified_at": "2026-12-30T04:23:43.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:25:31.639Z"
+      "last_updated": "2026-12-30T04:23:43.203Z"
     },
     "deeplethe/solid-glass": {
       "repository": "deeplethe/solid-glass",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
-      "verified_at": "2026-12-30T03:14:04.240Z",
+      "content_hash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
+      "verified_at": "2026-12-30T04:24:02.119Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:14:04.240Z"
+      "last_updated": "2026-12-30T04:24:02.119Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18831,14 +18831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingyired-status-trio",
-      "content_hash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
-      "verified_at": "2026-12-23T04:05:34.792Z",
+      "content_hash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
+      "verified_at": "2026-12-30T04:23:52.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:05:34.792Z"
+      "last_updated": "2026-12-30T04:23:52.884Z"
     },
     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",

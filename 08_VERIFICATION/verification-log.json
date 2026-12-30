@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-N8JE",
-    "timestamp": "2026-12-27T14:17:31.898Z",
-    "repository": "intfloat/multilingual-e5-small",
-    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-    "contentHash": "5f4acb374399acbe13f16f9c7f26f8da1c69f0db8f5e875ce9532c8eb0b2d6be",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-F5GD",
-    "timestamp": "2026-12-27T14:39:14.269Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "c4bf0f83b299ba2f412d1f0b2966c4a7f279099e5cd0a04106a17a81f93890f3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-FE0J",
-    "timestamp": "2026-12-27T14:39:25.363Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-FJ59",
-    "timestamp": "2026-12-27T14:39:32.013Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-FJGR",
     "timestamp": "2026-12-27T14:39:32.427Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7430,66 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-R58W",
+    "timestamp": "2026-12-30T04:23:43.184Z",
+    "repository": "autogluon/chronos-2",
+    "learningId": "learn-huggingface-autogluon-chronos-2",
+    "contentHash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-R7XL",
+    "timestamp": "2026-12-30T04:23:46.665Z",
+    "repository": "nguyenphutrong/quotio",
+    "learningId": "learn-github-nguyenphutrong-quotio",
+    "contentHash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-RCPT",
+    "timestamp": "2026-12-30T04:23:52.865Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-RJUC",
+    "timestamp": "2026-12-30T04:24:02.101Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

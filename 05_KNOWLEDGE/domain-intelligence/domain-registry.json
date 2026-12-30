@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T04:06:17.759Z",
+  "last_updated": "2026-12-30T04:24:12.606Z",
   "total_records": 5026,
   "domains": {
     "A": {
@@ -17331,8 +17331,8 @@
       "title": "Technical Construction Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-technical-construction-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "6f162704c117ceb33f71872b931fdb1f1e56fbc8e1980a5d11074637d28c44c1",
-      "created_at": "2026-12-16T05:05:37.188Z"
+      "content_hash": "2caedfa268e68e3ffa2beaaac78bbf04229a567e4cc08413cd02646746ec2e18",
+      "created_at": "2026-12-30T04:23:53.958Z"
     },
     "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants",
@@ -17349,8 +17349,8 @@
       "title": "Technical Construction Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-learnings-technical-construction-intelligence-lingyired-st.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "fd874653ef08b67951e9bc17329430066ebbb1bd63fa64d29f7eca29c9598254",
-      "created_at": "2026-12-16T05:05:55.746Z"
+      "content_hash": "5f4da2b61120a63f869bf0c9539e7aeb939da855e8277ee97f2791a6f5eac3fd",
+      "created_at": "2026-12-30T04:24:12.606Z"
     },
     "DOM-H-87566B56": {
       "record_id": "DOM-H-87566B56",
@@ -18789,8 +18789,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "fe217f1f99a226c9d07fce598082328ff89070267efad8c4741b1c05b187bf69",
-      "created_at": "2026-12-30T02:00:15.422Z"
+      "content_hash": "13f95fcd4e2b3af1165814be1b353dd66de8b677fe70be55e568a514f9935027",
+      "created_at": "2026-12-30T04:24:03.160Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26965,8 +26965,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "repository": "nguyenphutrong/quotio",
-      "content_hash": "a8c219b34dbdaa9200f65dfd6f5ae33ec0e1fb987378c0a96b7bdf1bb4cc2ee6",
-      "created_at": "2026-12-28T04:14:54.468Z"
+      "content_hash": "61ec55d463f3cf92d10f47256b49224d4f3aa4605ae73516b54b33eb6242b76d",
+      "created_at": "2026-12-30T04:23:47.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria",
@@ -26974,8 +26974,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-learnings-technical-construction-intelligence-nguyenphutro.md",
       "repository": "nguyenphutrong-quotio-learnings",
-      "content_hash": "35d968379543f38f381e8d94bcadb7652c2430f1d0697da506b4b6f633c1ccf0",
-      "created_at": "2026-12-28T04:14:59.811Z"
+      "content_hash": "b27b05551b47621c1645e3d3c1c7e708e152a0f1bbcc1d01e914f0d936700445",
+      "created_at": "2026-12-30T04:24:08.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants",
@@ -30586,8 +30586,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "eed59e7576570bf8e2882eb1c2d9ffed09816b07743bf216e5120f961bf45285",
-      "created_at": "2026-12-22T01:25:32.243Z"
+      "content_hash": "848844d4d0d1bc7e6193e77613b0660dbe857b75730f4d8d39939995f897925d",
+      "created_at": "2026-12-30T04:23:43.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -30595,8 +30595,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "2e2f42d4508a8f7c8fe180acd43bc8524f9af3eb8bbbe6054b741f1f10411425",
-      "created_at": "2026-12-22T01:25:58.705Z"
+      "content_hash": "26b1d2047ca566bc863066496bd016bfb6c020354e8eac0c10e115e317102b94",
+      "created_at": "2026-12-30T04:24:10.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",

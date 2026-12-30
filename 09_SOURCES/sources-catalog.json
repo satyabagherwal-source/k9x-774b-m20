@@ -1493,10 +1493,10 @@
     "repository": "nguyenphutrong/quotio",
     "platform": "github",
     "sourceUrl": "https://github.com/nguyenphutrong/quotio",
-    "sourceVersion": "d0d919ea",
+    "sourceVersion": "d661e566",
     "license": "MIT",
-    "contentHash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
-    "lastHarvestedAt": "2026-12-28T04:14:53.509Z",
+    "contentHash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
+    "lastHarvestedAt": "2026-12-30T04:23:46.671Z",
     "learningId": "learn-github-nguyenphutrong-quotio"
   },
   "pathwaycom-serviette": {
@@ -2065,8 +2065,8 @@
     "sourceUrl": "https://huggingface.co/autogluon/chronos-2",
     "sourceVersion": "hf-autogluon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "587b7327b290729f8c9caba1c09d1f506f76e00514141968522ff3686702b3d0",
-    "lastHarvestedAt": "2026-12-22T01:25:31.626Z",
+    "contentHash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
+    "lastHarvestedAt": "2026-12-30T04:23:43.191Z",
     "learningId": "learn-huggingface-autogluon-chronos-2"
   },
   "deeplethe-solid-glass": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "cfacc75d",
+    "sourceVersion": "7763bbd0",
     "license": "Apache-2.0",
-    "contentHash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
-    "lastHarvestedAt": "2026-12-30T03:14:04.232Z",
+    "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
+    "lastHarvestedAt": "2026-12-30T04:24:02.107Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "4a735f1e",
+    "sourceVersion": "12c66047",
     "license": "Apache-2.0",
-    "contentHash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
-    "lastHarvestedAt": "2026-12-23T04:05:34.778Z",
+    "contentHash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
+    "lastHarvestedAt": "2026-12-30T04:23:52.872Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {

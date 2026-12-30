@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T04:06:05.859Z",
-    "lastVerified": "2026-12-30T04:06:05.859Z",
+    "lastChecked": "2026-12-30T04:24:07.017Z",
+    "lastVerified": "2026-12-30T04:24:07.017Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,9 +145,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-29T20:42:38.257Z",
+    "lastChecked": "2026-12-30T04:23:49.649Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-29T20:42:38.257Z"
+    "lastVerified": "2026-12-30T04:23:49.649Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -310,12 +310,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T03:14:02.537Z",
-    "lastVerified": "2026-12-30T03:14:02.537Z",
+    "lastChecked": "2026-12-30T04:23:59.771Z",
+    "lastVerified": "2026-12-30T04:23:59.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
+    "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3901,9 +3901,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-28T18:32:09.472Z",
+    "lastChecked": "2026-12-30T04:23:51.876Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-28T18:32:09.472Z"
+    "lastVerified": "2026-12-30T04:23:51.876Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -5348,9 +5348,9 @@
   "diggerhq-digger": {
     "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
-    "lastChecked": "2026-12-28T21:33:22.941Z",
+    "lastChecked": "2026-12-30T04:23:47.756Z",
     "revisionIdentifier": "46af362b",
-    "lastVerified": "2026-12-28T21:33:22.941Z"
+    "lastVerified": "2026-12-30T04:23:47.756Z"
   },
   "arangodb-arangodb": {
     "name": "arangodb/arangodb",
@@ -8297,14 +8297,14 @@
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T04:14:51.359Z",
-    "lastVerified": "2026-12-28T04:14:51.359Z",
+    "lastChecked": "2026-12-30T04:23:44.017Z",
+    "lastVerified": "2026-12-30T04:23:44.017Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nguyenphutrong-quotio",
-    "contentHash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
+    "contentHash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11981,6 +11981,40 @@
     "contentHash": "56592b8f24a23b324ff03511e290e96222ff6058ce49946da9dbb8244fb88e35",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autogluon-chronos-2": {
+    "name": "autogluon/chronos-2",
+    "officialUrl": "https://huggingface.co/autogluon/chronos-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T04:23:41.899Z",
+    "lastVerified": "2026-12-30T04:23:41.899Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autogluon-chronos-2",
+    "contentHash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lingyired-status-trio": {
+    "name": "lingyired/status-trio",
+    "officialUrl": "https://github.com/lingyired/status-trio",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T04:23:50.422Z",
+    "lastVerified": "2026-12-30T04:23:50.422Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

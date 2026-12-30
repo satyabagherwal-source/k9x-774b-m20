@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T04:06:18.219Z",
+  "last_updated": "2026-12-30T04:24:13.049Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42726,
+  "total_items": 42734,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237152,8 +237152,8 @@
       "slug": "lingyired-status-trio",
       "platform": "github",
       "source_url": "https://github.com/lingyired/status-trio",
-      "source_version": "4a735f1e",
-      "content_hash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
+      "source_version": "12c66047",
+      "content_hash": "7e67fdc8e5c94d7af0ec7a9b16b5bdedabc191cc54865aa4364c13f6a0295e50",
       "dossier_path": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "promoted_rules": [
@@ -237221,6 +237221,11 @@
           "number": 15559,
           "title": "Merge origin/main into visibility compatibility fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16554,
+          "title": "limit physical link inference to tunnel paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237228,7 +237233,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:05:34.229Z",
+      "verified_at": "2026-12-30T04:23:52.264Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237270,10 +237275,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-technical-construction-intelligence-lingyired-status-trio-.md",
       "title": "Technical Construction Intelligence: lingyired/status-trio Core Invariants",
       "repository": "lingyired/status-trio",
-      "source_version": "066c15c4",
-      "content_hash": "6f162704c117ceb33f71872b931fdb1f1e56fbc8e1980a5d11074637d28c44c1",
+      "source_version": "12c66047",
+      "content_hash": "2caedfa268e68e3ffa2beaaac78bbf04229a567e4cc08413cd02646746ec2e18",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:05:37.188Z"
+      "persisted_at": "2026-12-30T04:23:53.958Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingyired-status-trio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingyired-status-trio",
@@ -237282,10 +237287,10 @@
       "relative_path": "08_VERIFICATION/lingyired-status-trio-verification-protocol-empirical-defect-shield-for-lingyire.md",
       "title": "Verification Protocol: Empirical Defect Shield for lingyired/status-trio",
       "repository": "lingyired/status-trio",
-      "source_version": "9b19c7c7",
-      "content_hash": "1b57f6d463e11844373999e32558d6c59895fedb6f4f11b291b9ce1bbdc10274",
+      "source_version": "12c66047",
+      "content_hash": "7bdef4cc16bb1d5dc6c0b73a4674e62622d21fd5393cdf080648bd32fb41e9af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:25:27.547Z"
+      "persisted_at": "2026-12-30T04:23:54.430Z"
     },
     "learn-huggingface-naiveai-naive-n0-5-flash": {
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
@@ -237416,9 +237421,9 @@
       "title": "Technical Construction Intelligence: lingyired-status-trio-learnings Core Invariants",
       "repository": "lingyired-status-trio-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd874653ef08b67951e9bc17329430066ebbb1bd63fa64d29f7eca29c9598254",
+      "content_hash": "5f4da2b61120a63f869bf0c9539e7aeb939da855e8277ee97f2791a6f5eac3fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:05:55.746Z"
+      "persisted_at": "2026-12-30T04:24:12.606Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingyired-status-trio-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingyired-status-trio-learning",
@@ -237428,9 +237433,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lingyired-status-trio-learnings",
       "repository": "lingyired-status-trio-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea315a80646799472f6616110ac07adce15d4ed93c9f02b4f907bb2bf24a8b9f",
+      "content_hash": "edb8528135f9cfcc3948601aed6c5a836ea9afa94045d704b8606129a8584b75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:05:49.765Z"
+      "persisted_at": "2026-12-30T04:24:13.049Z"
     },
     "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers": {
       "item_id": "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers",
@@ -240203,8 +240208,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "cfacc75d",
-      "content_hash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
+      "source_version": "7763bbd0",
+      "content_hash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241407,6 +241412,11 @@
           "number": 16544,
           "title": "Add ARC dataset for puzzle aabf363d",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16555,
+          "title": "Add ARC dataset for puzzle 68b16354",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241414,7 +241424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T03:14:03.794Z",
+      "verified_at": "2026-12-30T04:24:01.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241468,10 +241478,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cfacc75d",
-      "content_hash": "80308cf2ae36613dffcb3efb207ccbc69a9192ca886523df658953d07a3c793c",
+      "source_version": "7763bbd0",
+      "content_hash": "3ecafe03f3fedea46b4e10dfe810251651f9b3b6c7272ef775372625d4d4ec7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:14:05.842Z"
+      "persisted_at": "2026-12-30T04:24:04.069Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243804,10 +243814,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "709b55b4",
-      "content_hash": "fe217f1f99a226c9d07fce598082328ff89070267efad8c4741b1c05b187bf69",
+      "source_version": "7763bbd0",
+      "content_hash": "13f95fcd4e2b3af1165814be1b353dd66de8b677fe70be55e568a514f9935027",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:00:15.422Z"
+      "persisted_at": "2026-12-30T04:24:03.160Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -281909,8 +281919,8 @@
       "slug": "nguyenphutrong-quotio",
       "platform": "github",
       "source_url": "https://github.com/nguyenphutrong/quotio",
-      "source_version": "d0d919ea",
-      "content_hash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
+      "source_version": "d661e566",
+      "content_hash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
       "dossier_path": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "promoted_rules": [
@@ -281928,6 +281938,11 @@
           "number": 16233,
           "title": "patch UDP, filesystem and JSON advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16553,
+          "title": "drop the doubled period from the provider-unavailable error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281935,7 +281950,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T04:14:52.902Z",
+      "verified_at": "2026-12-30T04:23:45.945Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281977,10 +281992,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "d0d919ea",
-      "content_hash": "a8c219b34dbdaa9200f65dfd6f5ae33ec0e1fb987378c0a96b7bdf1bb4cc2ee6",
+      "source_version": "d661e566",
+      "content_hash": "61ec55d463f3cf92d10f47256b49224d4f3aa4605ae73516b54b33eb6242b76d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:14:54.468Z"
+      "persisted_at": "2026-12-30T04:23:47.878Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio",
@@ -281989,10 +282004,10 @@
       "relative_path": "08_VERIFICATION/nguyenphutrong-quotio-verification-protocol-empirical-defect-shield-for-nguyenph.md",
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong/quotio",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "d0d919ea",
-      "content_hash": "7d9c793c588204605cc556d0015fad867ad2b3acbd4a3aaa17d46bd017422077",
+      "source_version": "d661e566",
+      "content_hash": "181788ab907aef419b1b3cfe7abdb80481419119bcce4ab3ba5fd5113ec54f43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:14:54.928Z"
+      "persisted_at": "2026-12-30T04:23:48.327Z"
     },
     "rule-8752": {
       "learning_id": "rule-8752",
@@ -282040,9 +282055,9 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "35d968379543f38f381e8d94bcadb7652c2430f1d0697da506b4b6f633c1ccf0",
+      "content_hash": "b27b05551b47621c1645e3d3c1c7e708e152a0f1bbcc1d01e914f0d936700445",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:14:59.811Z"
+      "persisted_at": "2026-12-30T04:24:08.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning",
@@ -282052,9 +282067,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong-quotio-learnings",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "901f96d8638040bd2bcdae4abd8dac4966d92d1fe2175fba683c991f47a5a5a0",
+      "content_hash": "489ea7e4184a6f2b5f3c4378f11a3b3c49c530711ae4263f17699c4bf8c795c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:15:00.267Z"
+      "persisted_at": "2026-12-30T04:24:09.242Z"
     },
     "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully": {
       "item_id": "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully",
@@ -301711,7 +301726,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "587b7327b290729f8c9caba1c09d1f506f76e00514141968522ff3686702b3d0",
+      "content_hash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "promoted_rules": [],
@@ -301720,7 +301735,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:25:31.139Z",
+      "verified_at": "2026-12-30T04:23:42.664Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301737,9 +301752,9 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "repository": "autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "eed59e7576570bf8e2882eb1c2d9ffed09816b07743bf216e5120f961bf45285",
+      "content_hash": "848844d4d0d1bc7e6193e77613b0660dbe857b75730f4d8d39939995f897925d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:25:32.243Z"
+      "persisted_at": "2026-12-30T04:23:43.798Z"
     },
     "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest": {
       "item_id": "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest",
@@ -301761,9 +301776,9 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "repository": "hf-autogluon-chronos-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e2f42d4508a8f7c8fe180acd43bc8524f9af3eb8bbbe6054b741f1f10411425",
+      "content_hash": "26b1d2047ca566bc863066496bd016bfb6c020354e8eac0c10e115e317102b94",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:25:58.705Z"
+      "persisted_at": "2026-12-30T04:24:10.329Z"
     },
     "learn-huggingface-comfy-org-moss-image": {
       "learning_id": "learn-huggingface-comfy-org-moss-image",
@@ -378056,10 +378071,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cfacc75d",
-      "content_hash": "8f19d1b92988b1751c35816bac21581125358adfcda82cb6b193259426cb6c76",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-30T03:14:05.502Z"
+      "source_version": "7763bbd0",
+      "content_hash": "f8a9d827ecfa4f96a4d097e0230ae726d48fc4aff897dbe42aeb984b679dbdad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:24:03.690Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -602830,6 +602845,108 @@
       "content_hash": "05d0bf1d701b745b58f9fec202d839da7aea5a3a6adb339547653a62e663495b",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T04:06:17.281Z"
+    },
+    "rule-16553": {
+      "learning_id": "rule-16553",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16553,
+      "title": "drop the doubled period from the provider-unavailable error",
+      "source_url": "https://github.com/nguyenphutrong/quotio",
+      "source_version": "d661e566",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:23:45.945Z"
+    },
+    "candidate_directive-drop-the-doubled-period-from-the-provider-unavailable-error": {
+      "item_id": "candidate_directive-drop-the-doubled-period-from-the-provider-unavailable-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R8HB-drop-the-doubled-period-from-the-provider-unavailable-error.md",
+      "title": "drop the doubled period from the provider-unavailable error",
+      "repository": "nguyenphutrong/quotio",
+      "source_version": "d661e566",
+      "content_hash": "86c4894024a3ae2c8b6ff3b673949cc35a4e7b3ca0465eea056d90e5fa931fad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:23:47.376Z"
+    },
+    "rule-16554": {
+      "learning_id": "rule-16554",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16554,
+      "title": "limit physical link inference to tunnel paths",
+      "source_url": "https://github.com/lingyired/status-trio",
+      "source_version": "12c66047",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:23:52.264Z"
+    },
+    "candidate_directive-limit-physical-link-inference-to-tunnel-paths": {
+      "item_id": "candidate_directive-limit-physical-link-inference-to-tunnel-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RD5T-limit-physical-link-inference-to-tunnel-paths.md",
+      "title": "limit physical link inference to tunnel paths",
+      "repository": "lingyired/status-trio",
+      "source_version": "12c66047",
+      "content_hash": "c5c3fd8de680e2a4dcd1258e6a87a61d8de39ed9d937cf82cb16877087651fae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:23:53.443Z"
+    },
+    "rule-16555": {
+      "learning_id": "rule-16555",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16555,
+      "title": "Add ARC dataset for puzzle 68b16354",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7763bbd0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T04:24:01.588Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-68b16354": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-68b16354",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKAE-add-arc-dataset-for-puzzle-68b16354.md",
+      "title": "Add ARC dataset for puzzle 68b16354",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "7763bbd0",
+      "content_hash": "c98fef65d38deda0359817241f07ff9326c1d58e4923ea769cd5bcd50807173d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:24:02.680Z"
+    },
+    "candidate_directive-desktop-drop-the-doubled-period-from-the-provider-unavailable-error": {
+      "item_id": "candidate_directive-desktop-drop-the-doubled-period-from-the-provider-unavailable-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RON0-desktop-drop-the-doubled-period-from-the-provider-unavailable-error.md",
+      "title": "desktop): drop the doubled period from the provider-unavailable error",
+      "repository": "nguyenphutrong-quotio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4b564b1640ea57af1307f09b744bccdf833a3d8201fb56e51595b125cbb5855",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:24:08.317Z"
+    },
+    "candidate_directive-network-limit-physical-link-inference-to-tunnel-paths": {
+      "item_id": "candidate_directive-network-limit-physical-link-inference-to-tunnel-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RRJN-network-limit-physical-link-inference-to-tunnel-paths.md",
+      "title": "network): limit physical link inference to tunnel paths",
+      "repository": "lingyired-status-trio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b58de7818096eb3011ba3b16b687489cc4804c836ab19fa368ea1335356aee1a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T04:24:12.084Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source**: github ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
-> **Source Version**: `4a735f1e`  
+> **Source Version**: `12c66047`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T04:05:32.395Z  
+> **Timestamp**: 2026-12-30T04:23:50.429Z  
 > **Learning ID**: `learn-github-lingyired-status-trio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:05:32.388Z  
+> **Harvest Timestamp**: 2026-12-30T04:23:50.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2537 stars
+- **Stars / Engagement**: 2655 stars
 
 ---
 
@@ -1369,17 +1369,17 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #445** (2026-12-16): **[Bug] 内存占用与活动监视器不一致（新反馈）**
-  *Symptoms*: ## 现象 用户反馈 Status Trio 显示的内存占用与 macOS「活动监视器」不一致。  ## 期望 内存占用数值/百分比应与活动监视器口径一致，或在界面上说明统计口径差异。  ## 需要补充的信息 - 两边分别显示多少（最好截图对比）； - 不一致的是内存占用百分比，还是已用/应用内存的具体数值； - 是状态面板卡片、内存详情页还是菜单栏实例； - Status Trio 版本与 macOS 版本； - 是否在升级后出现（之前正常吗）。  ## 备注 此前 #363 修过一次「应用内存」的口径问题，这次需要确认是同一问题回归，还是另一个统计项不一致。  ## 影响 用户无法用 App 的数据判断真实内存占用。
+- **Issue #461** (2026-12-25): **[Bug] Wi-Fi 右侧展开小箭头点击无响应，必须点击名称文字才能展开**
+  *Symptoms*: ### 环境信息 - **Status Trio 版本**：`1.13.0`（Build `132`） - **macOS 版本**：`27.2`（`26B123`） - **机型**：`MacBookPro18,1`  ### 问题描述 面板里 Wi-Fi 项右侧的展开小箭头（`>` / chevron）点击无响应，无法展开 Wi-Fi 列表；必须点击 Wi-Fi 名称文字区域才能正常展开。  ### 复现步骤 1. 打开 Status Trio 菜单栏状态面板。 2. 点击 Wi-Fi 条目右侧的小箭头。 3. 观察无任何反应；改为点击 Wi-Fi 名称文字则可以正常展开。  ### 预期行为 点击 Wi-Fi 名称以及右侧展开小箭头（整个可交互区域）均应能正常展开 Wi-Fi 列表。
   **Post-Mortem & Fix Analysis**:
-  > 已验收通过，合并并推送到 `main`（commit `04567fb4`）。  **修复内容** - 「已使用内存」改为活动监视器实际口径：物理内存 − 空闲 − 非 speculative 文件缓存（90 秒内 6 组配对，残差 ≤0.2 GB）。 - 明细项（应用内存/联动/压缩/缓存文件）保持与活动监视器一致。 - 内存详情页「已用」优先使用实时采样，不再显示恢复的缓存值。 - 新增「已用内存包含可清除内存」开关（默认关闭），开启后与活动监视器口径一致。  **验证**：全量 1470 个测试通过（`verify-local full`）。  按流程标 `status: pending-release`，等正式发布版本包含该修复后再关闭。
-  > 已随 **Status Trio v1.13.0（Build 132）** 正式发布：已使用内存的口径已与活动监视器对齐，并在内存详情页新增「已用内存包含可清除内存」开关。请升级后确认；如仍有差异，欢迎带上对比截图重新打开。感谢反馈！
+  > 感谢分享，这个会在下个版本修复 
+  > 已在 v1.13.1（Build 133）正式发布。Wi‑Fi 行右侧展开箭头的点击热区已纳入整行按钮，点击箭头或名称都能正常展开。感谢反馈。
 
-- **Issue #434** (2026-12-16): **[Bug] AirPods 聆听模式有概率不显示**
-  *Symptoms*: ## 现象 用户反馈 AirPods 的聆听模式（Noise Cancellation / Transparency / Adaptive 这一组）有概率不出现；有时正常，有时整组不见了。  ## 期望 AirPods 连接后聆听模式应稳定显示，不应随机消失。  ## 需要补充的信息 - AirPods 型号（Pro 2 / AirPods 4 等）； - Status Trio 版本与 macOS 版本； - 出现频率（偶尔/经常/特定操作后）； - 不显示时：整组消失，还是只显示「聆听模式不可用」？ - 关闭再打开面板、重新连接 AirPods、切换输出设备后能否恢复； - 是否同时连接了多副 AirPods 或其它蓝牙耳机； - 截图或录屏。  ## 影响 用户无法切换降噪/通透模式，功能随机不可用。
+- **Issue #459** (2026-12-25): **[Bug] 盒盖睡眠次日唤醒后 App 假死，首次打开状态面板底部留白**
+  *Symptoms*: ## 现象 用户反馈：休眠启动后，App 会假死。  ## 期望 休眠启动后 App 能正常响应。  ## 需要补充的信息 - Status Trio 版本、macOS 版本、机型或芯片 - 「休眠启动」具体指系统睡眠唤醒、显示器休眠唤醒，还是休眠后启动 App？ - 假死是整个 App 无响应，还是菜单栏图标／状态面板点击无反应？右键菜单还能打开吗？ - 是否必现、唤醒后多久出现？有没有截图、录屏或 `sample` 日志？ 
   **Post-Mortem & Fix Analysis**:
-  > 初步排查（代码层面）：聆听模式整组消失，说明 `lstm`/`lsms` 没能在发现窗口内就绪，或端点身份没解析出来。最可疑的是时序问题：CoreAudio 经常在蓝牙连接之后才公开这两个属性，而且之后不再有通知触发重新发现；原来 150ms/450ms/1s 三次重试用完后就会放弃，只能重新打开面板才会再发现，表现就是「有时正常、有时整组不见」。  已在分支 `dsh-5872f3b8-894b` 上做有界恢复（本地 full 验证通过）： - 占位布局在 1.6 秒后释放，行回落到「不可用/内联」布局，不再一直撑骨架； - 之后 2 秒、4 秒再做两次探测，控制一旦出现就恢复显示，无需重开面板； - 关面板、切预览、新的刷新都会立即取消；不写入模式、不轮询、不放宽端点匹配。  要确认是否命中同一个原因，还缺：AirPods 型号、macOS 版本、出现频率、不显示时是整组消失还是显示「不可用」，以及重开面板能否恢复。
-  > 按 review 计划补了一轮调整（分支 `dsh-5872f3b8-894b`，最新 `4c7b6337`，已推送）：  - `.settled` 现在只表示 UI 占位释放：不再因为「硬件可能支持聆听模式」保留灰色骨架胶囊或空披露箭头；有空间音频/对话感知时回退为内联显示，没有时显示不可用说明。 - 行高估算跟随同一判断，settled 回退不再预留胶囊高度。 - 补了 Fake HAL 的 `lstm` / `lsms` 晚就绪、读取失败后恢复的测试，并断言发现阶段零写入、恢复成功后停止探测。 - 补了 View 级测试：settled 回退没有空 chevron，快速发现阶段才保留占位箭头。 - `verify-local.sh full` 本地通过。  真实硬件验证仍是 **NOT RUN**：Fake HAL 只能证明状态机、重试、取消和 UI 映射，不能证明真实 CoreAudio 一定会在 2s / 4s 内公开属性。等连接真 AirPods 后再确认。
+  > 补充信息：  - 环境：macOS 15.8.3；Status Trio 1.13.0 (132)。 - 用户不确定是否与 12 点有关；反馈是每次盒盖睡眠，第二天起来就会假死。 - 假死后第一次点开状态面板，底部会出现明显空白：截图里麦克风列表与「设置… / 1.13.0 (132)」页脚之间留有大块空白；后续再打开就恢复正常。 
+  > 已在 v1.13.1（Build 133）正式发布。修复首次打开状态面板时摘要贴顶、底部大片留白的高度异常，并补充系统唤醒/显示器延迟点亮后的菜单栏与面板刷新路径。感谢补充信息。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1396,1156 +1396,1370 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77f175c2` (2026-12-22)
-**Commit Message**: Merge origin/main into visibility compatibility fix
+### Incident Patch 1: `6d5bafaa` (2026-12-28)
+**Commit Message**: fix(network): limit physical link inference to tunnel paths (#471)
 
-**File**: `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift` (modified, +22/-14)
-```diff
-@@ -26,11 +26,9 @@ struct ApplicationGPUClientReader: Sendable {
-     }
- 
-     static func supportsGPUUsageClients() -> Bool {
--        #if arch(arm64)
-+        // Capability is detected from the registry fields, not the CPU
-+        // architecture. Unsupported drivers still return .unsupported below.
-         return true
--        #else
--        return false
--        #endif
-     }
- 
-     func read() -> Outcome {
-@@ -55,7 +53,12 @@ struct ApplicationGPUClientReader: Sendable {
-             defer { IOObjectRelease(service) }
- 
-             var children: io_iterator_t = 0
--            guard IORegistryEntryGetChildIterator(accelerator, kIOServicePlane, &children) == kIOReturnSuccess else {
-+            guard IORegistryEntryCreateIterator(
-+                accelerator,
-+                kIOServicePlane,
-+                IOOptionBits(kIORegistryIterateRecursively),
-+                &children
-+            ) == KERN_SUCCESS else {
-                 return .failed
-             }
-             defer { IOObjectRelease(children) }
-@@ -67,7 +70,10 @@ struct ApplicationGPUClientReader: Sendable {
-                 if IORegistryEntryGetRegistryEntryID(child, &entryID) == kIOReturnSuccess,
-                    IORegistryEntryCreateCFProperties(child, &properties, kCFAllocatorDefault, 0) == kIOReturnSuccess,
-                    let dictionary = properties?.takeRetainedValue() as? [String: Any] {
--                    if dictionary["AppUsage"] != nil { sawUsageField = true }
-+                    if dictionary["AppUsage"] != nil
-+                        || dictionary["accumulatedGPUTime"] != nil {
-+                        sawUsageField = true
-+                    }
-                     if let client = Self.parseClient(properties: dictionary, entryID: entryID),
-                        seenEntryIDs.insert(entryID).inserted {
-                         clients.append(client)
-@@ -85,16 +91,18 @@ struct ApplicationGPUClientReader: Sendable {
-     }
- 
-     static func parseClient(properties: [String: Any], entryID: UInt64) -> RawGPUClient? {
--        guard let usage = properties["AppUsage"] as? [Any] else { return nil }
-         var totalTime: UInt64 = 0
-         var queueCount = 0
--        for element in usage {
--            guard let entry = element as? [String: Any] else { continue }
--            if let value = numberValue(entry["accumulatedGPUTime"]) {
--                totalTime &+= value
--            }
--            if let value = numberValue(entry["accumulatedGPUQueueCount"]) {
--                queueCount += Int(clamping: value)
-+        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
-+            totalTime = directTime
-+        } else {
-+            guard let usage = properties["AppUsage"] as? [Any] else { return nil }
-+            for element in usage {
-+                guard let entry = element as? [String: Any] else { continue }
-+                if let value = numberValue(entry["accumulatedGPUTime"]) {
-+                    totalTime &+= value
-+                    queueCount += 1
-+                }
-             }
-         }
-         guard totalTime > 0 || queueCount > 0 else { return nil }
-```
+Keep the first physical interface in NWPath preference order when a tunnel hides the link. Preserve explicit interface reports and leave bridges and other non-tunnel paths unchanged.
 
-**File**: `Sources/StatusTrioCore/Monitoring/TopAppGPUReader.swift` (modified, +54/-33)
+**File**: `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift` (modified, +24/-12)
 ```diff
-@@ -15,6 +15,11 @@ struct GPUClientCounter: Equatable, Sendable {
- /// A client that disappears, changes owner or has a counter reset must not
- /// carry its old baseline forward.
- struct GPUAppUsageTracker: Sendable {
-+    /// The top-apps cadence is user-configurable up to 20 seconds. Keep enough
-+    /// margin for scheduling jitter and slow reads, while still dropping a
-+    /// baseline after a long suspension.
-+    private static let maximumSampleIntervalNanoseconds: UInt64 = 60_000_000_000
+@@ -1,6 +1,12 @@
+ import Foundation
+ import Network
+ 
++/// One interface `NWPath` reports as usable for the current path.
++struct NetworkPathInterface: Equatable, Sendable {
++    let name: String
++    let type: NWInterface.InterfaceType
++}
 +
-     private struct Baseline: Sendable {
-         let identity: ProcessIdentity
-         let gpuTime: UInt64
-@@ -36,7 +41,6 @@ struct GPUAppUsageTracker: Sendable {
+ struct NetworkPathSnapshot: Equatable, Sendable {
+     let connected: Bool
+     let wired: Bool
+@@ -34,18 +40,20 @@ struct NetworkPathSnapshot: Equatable, Sendable {
  
-         var next: [UInt64: Baseline] = [:]
-         for client in clients {
--            guard client.metadata.identity.isStable else { continue }
-             next[client.entryID] = Baseline(identity: client.metadata.identity,
-                                             gpuTime: client.gpuTime,
-                                             queueCount: client.queueCount)
-@@ -49,7 +53,7 @@ struct GPUAppUsageTracker: Sendable {
-             return nil
+     /// Resolves a snapshot from `NWPath` signals.
+     ///
+-    /// When a TUN/VPN interface claims the default route, `NWPath` reports
+-    /// `usesInterfaceType(.other) == true` and `false` for both `.wiredEthernet`
+-    /// and `.wifi` even though the underlying physical interface is active in
+-    /// `availableInterfaces`. Falling back to the first physical interface in
+-    /// `availableInterfaces` preserves macOS service priority while keeping
+-    /// non-tunnel paths unchanged.
++    /// Explicit `.wiredEthernet` and `.wifi` reports from the system are
++    /// authoritative and are returned unchanged. When neither is reported but
++    /// `usesOther` is true, a tunnel may still be carrying the path over a
++    /// physical link. Only when the first `.other` interface is tunnel-like
++    /// does the resolver infer one physical type, choosing the first
++    /// `.wiredEthernet` or `.wifi` in `availableInterfaces` order and setting
++    /// only its corresponding flag. Non-tunnel `.other` paths keep the existing
++    /// fallback, as do tunnel paths without a physical interface.
+     static func resolve(
+         connected: Bool,
+         usesWired: Bool,
+         usesWireless: Bool,
+         usesOther: Bool,
+-        availableInterfaceTypes: [NWInterface.InterfaceType],
++        availableInterfaces: [NetworkPathInterface],
+         constrained: Bool = false
+     ) -> NetworkPathSnapshot {
+         guard connected else {
+@@ -67,13 +75,15 @@ struct NetworkPathSnapshot: Equatable, Sendable {
          }
-         let elapsed = uptimeNanoseconds - previousTimestamp
--        guard elapsed <= 3_000_000_000 else {
-+        guard elapsed <= Self.maximumSampleIntervalNanoseconds else {
-             timestamp = uptimeNanoseconds
-             baselines = next
-             return nil
-@@ -61,8 +65,7 @@ struct GPUAppUsageTracker: Sendable {
  
-         var samples: [ProcessUsageSample] = []
-         for client in clients {
--            guard client.metadata.identity.isStable,
--                  let baseline = previous[client.entryID],
-+            guard let baseline = previous[client.entryID],
-                   baseline.identity == client.metadata.identity,
-                   baseline.queueCount == client.queueCount,
-                   client.gpuTime >= baseline.gpuTime else { continue }
-@@ -88,24 +91,32 @@ enum GPUClientParser {
-               let parsed = parseCreator(creator) else {
-             return .noCreator
-         }
--        guard let usage = properties["AppUsage"] as? [Any], !usage.isEmpty else {
--            return .noUsage
--        }
- 
--        var totalTime: UInt64 = 0
--        var queueCount = 0
--        var sawTime = false
--        for element in usage {
--            guard let entry = element as? [String: Any] else { continue }
--            if let value = numberValue(entry["accumulatedGPUTime"]) {
--                totalTime &+= value
--                sawTime = true
-+        let totalTime: UInt64
-+        let queueCount: Int
-+        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
-+            // Some macOS versions expose one cumulative value directly on the
-+            // client node instead of per-queue entries in AppUsage.
-+            totalTime = directTime
-+            queueCount = 0
-+        } else {
-+            guard let usage = properties["AppUsage"] as? [Any], !usage.isEmpty else {
-+                return .noUsage
-             }
--            if let queues = numberValue(entry["accumulatedGPUQueueCount"]) {
--                queueCount += Int(queues)
-+
-+            var summedTime: UInt64 = 0
-+            var countedQueues = 0
-+            for element in usage {
-+                guard let entry = element as? [String: Any] else { continue }
-+                if let value = numberValue(entry["accumulatedGPUTime"]) {
-+                    summedTime &+= value
-+                    countedQueues += 1
-+                }
-             }
-+            guard countedQueues > 0 else { return .noUsage }
-+            totalTime = summedTime
-+            queueCount = countedQueues
-         }
--        guard sawTime else { return .noUsage }
- 
-         let metadata = metadataReader.metadata(for: parsed.pid, fallbackName: parsed.name)
-             ?? ProcessMetadata(identity: ProcessIdentity(pid: parsed.pid, startedAt: nil),
-@@ -146,11 +157,10 @@ struct TopAppGPUReader: Sendable {
-     }
- 
-     static func supportsGPUUsageClients() -> Bool {
--        #if arch(arm64)
-+        // Whether a driver publishes GPU client counters is a runtime
-+        // capability, not an architecture guarantee. The read path still
-+        // returns .unsupported when no accelerator child exposes them.
-         return true
--        #else
--        return false
--        #endif
-     }
- 
-     func read() -> Result<[GPUClientCounter], TopAppReadError> {
-@@ -168,6 +178,7 @@ struct TopAppGPUReader: Sendable {
-         defer { IOObjectRelease(iterator) }
- 
-         var clients: [GPUClientCounter] = []
-+        var seenEntryIDs: Set<UInt64> = []
-         var sawAccelerator = false
-         var sawUsageField = false
-         var accelerator = IOIteratorNext(iterator)
-@@ -176,7 +187,12 @@ struct TopAppGPUReader: Sendable {
-             let service = accelerator
-             defer { IOObjectRelease(service) }
-             var children: io_iterator_t = 0
--            guard IORegistryEntryGetChildIterator(accelerator
-```
-
-**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +19/-1)
-```diff
-@@ -348,6 +348,10 @@ final class SystemStatusStore: ObservableObject {
-     /// that macOS can leave stale across a full sleep, independent of the
-     /// display-sleep flag.
-     @Published private(set) var systemWakeGeneration: UInt64 = 0
-+    /// Bumped on every real screen wake, even when `isDisplayAsleep` was
-+    /// already cleared by an earlier system wake. A late external display must
-+    /// still get its post-wake check.
-+    @Published private(set) var displayWakeGeneration: UInt64 = 0
-     private var isSettingsVisible = false
-     private var isBrightnessSettingsVisible = false
-     private var isBluetoothMonitoringSuspendedForPower = false
-@@ -585,6 +589,11 @@ final class SystemStatusStore: ObservableObject {
-         ) { [weak self] _ in
-             Task { @MainActor [weak self] in
-                 guard let self else { return }
-+                // A real screen wake, even when the display-sleep flag was
-+                // already cleared by an earlier system wake. UI owners use this
-+                // to redo the final post-wake check once the screen topology is
-+                // actually ready.
-+                self.displayWakeGeneration &+= 1
-                 self.isDisplayAsleep = false
-                 self.isApplicationEnergyDisplayAsleep = false
-                 // System wake remains the primary path; a display wake can
-@@ -2149,8 +2158,17 @@ final class SystemStatusStore: ObservableObject {
-     }
- 
-     private func applyWiFi(_ value: WiFiStatus) {
-+        let associationChanged = snapshot.wifi.state.isNetworkAssociated != value.state.isNetworkAssociated
-+            || snapshot.wifi.ssid != value.ssid
-         publish(snapshot.replacingWiFi(value))
--        wifiNetworks.refresh(nameAccess: value.nameAccess)
-+        if associationChanged {
-+            // A cached scan carries the BSSID from the previous association.
-+            // Bypass its cadence floor when the system reports a new Wi-Fi
-+            // association so the details page cannot mark the old network.
-+            wifiNetworks.refreshNow(nameAccess: value.nameAccess)
-+        } else {
-+            wifiNetworks.refresh(nameAccess: value.nameAccess)
-+        }
-     }
- 
-     private func applyConnection(_ path: NetworkPathSnapshot) {
-```
-
-**File**: `Sources/StatusTrioCore/UI/AnchoredStatusPanel.swift` (modified, +31/-7)
-```diff
-@@ -244,7 +244,16 @@ final class AnchoredStatusPanel: NSPanel {
-             // A replaced host can still finish a delayed layout pass. Only the
-             // content that is installed now may drive the window (issue #259).
-             guard self.isCurrentContentHost(hostingController) else { return }
--            self.requestContentSize(NSSize(width: size.width, height: self.layoutMetrics.contentHeight ?? size.height))
-+            // The fills-window scroll area accepts any proposed height, so an
-+            // unbounded `sizeThatFits` can report infinity. Never pass that to
-+            // the window: `cappedContentSize` would clamp it to the whole
-+            // screen budget and leave the summary top-aligned above a blank
-+            // area on its first open. Use the measured natural height when we
-+            // have one; otherwise wait for `measure(contentHeight:)`.
-+            guard let height = self.layoutMetrics.contentHeight ?? Self.finiteHeight(size.height) else {
-+                return
-+            }
-+            self.requestContentSize(NSSize(width: size.width, height: height))
-         }
-         invalidateContentMeasurement = { [weak hostingController] in
-             guard let hostingController else { return }
-@@ -584,12 +593,12 @@ final class AnchoredStatusPanel: NSPanel {
-         var size = content.intrinsicContentSize
-         size.height = layoutMetrics.contentHeight ?? size.height
-         if let floor = detailHeightFloor { size.height = max(size.height, floor) }
--        guard size.width > 0, size.height > 0 else { return }
-+        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
-         applyContentFrame(cappedContentSize(size))
-     }
- 
-     private func applyContentSize(_ size: NSSize) {
--        guard size.width > 0, size.height > 0 else { return }
-+        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
-         let capped = cappedContentSize(size)
-         let scale = max(backingScaleFactor, 1)
-         let rounded = NSSize(width: ceil(capped.width * scale) / scale, height: ceil(capped.height * scale) / scale)
-@@ -601,6 +610,8 @@ final class AnchoredStatusPanel: NSPanel {
-     /// displayed synchronously: forcing a display here re-enters layout while a
-     /// layout pass is still running (issue #259).
-     private func applyContentFrame(_ contentSize: NSSize) {
-+        guard Self.isFinitePositive(contentSize.width),
-+              Self.isFinitePositive(contentSize.height) else { return }
-         // Content already presents its intermediate disclosure height. Starting
-         // another window animation here would put layout and chrome on different
-         // clocks. Apply only the latest coalesced measurement, once per pixel.
-@@ -729,10 +740,20 @@ final class AnchoredStatusPanel: NSPanel {
-     /// measurement on a later main-actor turn instead of resizing during the
-     /// layout pass that produced it (issue #259).
-     private func requestContentSize(_ size: NSSize) {
--        guard isVisible, size.width > 0, size.height > 0 else { return }
-+        guard isVisible,
-+              Self.isFinitePositive(size.width),
-+              Self.isFinitePositive(size.height) else { return }
-         layoutCoordinator.requestContentSize(size)
-     }
- 
-+    private static func isFinitePositive(_ value: CGFloat) -> Bool {
-+        value.isFinite && value > 0
-+    }
-+
-+    private static func finiteHeight(_ value: CGFloat) -> CGFloat? {
-+        isFinitePositive(value) ? value : nil
-+    }
-+
-     private func handleWindowResize() {
-         guard isVisible, lockedResizeFrame == nil, !detailResizeCoordinator.isAnimating else { return }
-         layoutCoordinator.windowDidResize()
-@@ -1059,8 +1080,10 @@ final class StatusPanelHostingController<Content: View>: NSHostingController<Con
-         let width = view.bounds.width > 0 ? view.bounds.width : view.fittingSize.width
-         let proposed = NSSize(width: max(width, 1), height: .greatestFiniteMagnitude)
-         let measured = sizeThatFits(in: proposed)
--        let size = measured.width > 0 && measured.height > 0 ? measured : view.fittingSize
--        guard size.width > 0, size.height > 0 else { return }
-+        let candidates = [measured, view.fittingSize]
-+        guard let size = candidates.first(where: {
-+            $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
-+        }) else { return }
-         // Compare with a display-pixel tolerance: a re-layout that differs only
-         // by a fraction of a physical pixel is the same presented size. Without
-         // it a sub-point wobble republishes on every pass and fights the window
-@@ -1264,7 +1287,8 @@ final class StatusPanelContentViewController: NSViewController {
-     var intrinsicContentSize: NSSize {
-         hostingController.view.layoutSubtreeIfNeeded()
-         let fitting = hostingController.view.fittingSize
--        if fitting.width > 0, fittin
-```
-
-**File**: `Sources/StatusTrioCore/UI/BluetoothStatusView.swift` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ enum BluetoothSummaryActionLayout {
-         showsPowerButton: Bool
-     ) -> [BluetoothSummaryAction] {
-         if showsPowerControl && showsPowerButton {
--            return [.radioPower, .refresh, .settings]
-+            return [.refresh, .radioPower, .settings]
-         }
-         return [.refresh, .settings]
-     }
-```
-
-**File**: `Sources/StatusTrioCore/UI/NetworkStatusView.swift` (modified, +14/-16)
-```diff
-@@ -56,6 +56,20 @@ struct NetworkStatusView: View {
-                         subtitle
-                     }
-                     Spacer()
-+
-+                    // The chevron is the row's own affordance: it opens the
-+                    // same page as the row text, so it lives inside this
-+                    // button like the battery row's chevron instead of being
-+                    // a second hover target for one action.
-+                    if showsDisclosureChevron {
-+                        PanelActionGlyph(
-+                            systemName: "chevron.right",
-+                            font: .caption.weight(.semibold),
-+                            size: PanelSummaryActionMetrics.actionSlot
-+                        )
-+                        .foregroundStyle(.tertiary)
-+                        .accessibilityHidden(true)
-+                    }
-                 }
-                 .contentShape(Rectangle())
-             }
-@@ -67,22 +81,6 @@ struct NetworkStatusView: View {
-                 powerToggle
-             }
- 
--            // The row already opens the page from its text; the chevron is its
--            // visual affordance. It stays a sibling so the power control can sit
--            // between the row content and it.
--            if showsDisclosureChevron {
--                Button(action: { activateRow() }) {
--                    PanelActionGlyph(
--                        systemName: "chevron.right",
--                        font: .caption.weight(.semibold),
--                        size: PanelSummaryActionMetrics.actionSlot
--                    )
--                }
--                .buttonStyle(.panelHover)
--                .foregroundStyle(.tertiary)
--                .accessibilityHidden(true)
--            }
--
-             if state.showsSettings {
-                 Button(action: isWired ? onOpenNetworkSettings : onOpenWiFiSettings) {
-                     PanelActionGlyph(systemName: "gearshape", size: PanelSummaryActionMetrics.actionSlot)
-```
-
-**File**: `Sources/StatusTrioCore/UI/PanelPresentationStyle.swift` (modified, +5/-1)
-```diff
-@@ -38,7 +38,9 @@ enum PanelSummaryActionMetrics {
- 
- /// One optical and hit-target container for every trailing status-panel action.
- /// Keeping the image centered inside a square target prevents SF Symbols with
--/// different intrinsic bounds from drifting vertically between rows.
-+/// different intrinsic bounds from drifting vertically between rows. The
-+/// rectangle content shape makes the whole slot clickable instead of only the
-+/// glyph's ink bounds.
- struct PanelActionGlyph: View {
-     let systemName: String
-     var font: Font = .body
-@@ -57,13 +59,15 @@ struct PanelActionGlyph: View {
-                 Image(systemName: systemName)
-                     .font(font)
-                     .frame(width: size, height: size, alignment: .center)
-+                    .contentShape(Rectangle())
-             } else {
-                 // Natural glyph width with one shared inset: a narrow chevron
-                 // and a wide gear then read the same distance apart.
-                 Image(systemName: systemName)
-                     .font(font)
-                     .padding(.horizontal, PanelSummaryActionMetrics.iconInset)
-                     .frame(height: PanelSummaryActionMetrics.hitTarget)
-+                    .contentShape(Rectangle())
-             }
-         }
-         .offset(y: verticalOpticalOffset ?? defaultOpticalOffsetY)
-```
-
-**File**: `Sources/StatusTrioCore/UI/StatusBarController.swift` (modified, +45/-13)
-```diff
-@@ -354,6 +354,7 @@ final class StatusBarController: NSObject {
-     private static let asleepRenderInterval: TimeInterval = 60
-     private var displayAsleepCancellable: AnyCancellable?
-     private var systemWakeCancellable: AnyCancellable?
-+    private var displayWakeCancellable: AnyCancellable?
-     private lazy var wakeRepairScheduler = StatusItemWakeRepairScheduler(
-         shouldRepair: { [weak self] in
-             guard let self else { return false }
-@@ -559,6 +560,16 @@ final class StatusBarController: NSObject {
-             .sink { [weak self] _ in
-                 self?.scheduleStatusItemRepairAfterWake()
-             }
-+        // The system wake can clear `isDisplayAsleep` while an external display
-+        // is still dark, so the display flag may not change again when that
-+        // screen finally wakes. The generation does, and re-arms the final
-+        // repair check instead of leaving the only check at a moment when the
-+        // screen topology was not ready yet.
-+        displayWakeCancellable = store.$displayWakeGeneration
-+            .dropFirst()
-+            .sink { [weak self] _ in
-+                self?.scheduleStatusItemRepairAfterWake()
-+            }
-         scheduleInitialRender()
- 
-         iconPresentationCancellable = iconPresentation.$output
-@@ -1018,7 +1029,10 @@ final class StatusBarController: NSObject {
-     @objc private func handleClick(_ sender: NSStatusBarButton) {
-         switch Self.resolvedClickKind(event: NSApp.currentEvent) {
-         case .left:
--            togglePopover()
-+            // Anchor this click to the button that was actually pressed and to
-+            // the click's own location, not to an older status-item geometry
-+            // that a display handoff may have left behind.
-+            togglePopover(anchorButton: sender, pointerLocation: NSEvent.mouseLocation)
-         case .right:
-             popover.performClose(nil)
-             performRightClickAction()
-@@ -1737,7 +1751,11 @@ final class StatusBarController: NSObject {
-         }
-     }
- 
--    func togglePopover() {
-+    /// `anchorButton`/`pointerLocation` come from the click that opened the
-+    /// panel. Other entry points (instance "follow main icon", hover) keep the
-+    /// default main-item anchor.
-+    func togglePopover(anchorButton: NSStatusBarButton? = nil,
-+                       pointerLocation: NSPoint? = nil) {
-         // Issue #224 follow-up 2: if this same click's mouse-down already closed
-         // the panel (the outside-click monitor, or a focus-loss close while the
-         // button was held), the click intended to close — never reopen on the
-@@ -1746,7 +1764,6 @@ final class StatusBarController: NSObject {
-             return
-         }
-         guard popoverToggleGate.shouldAccept(at: Date()) else { return }
--        guard let button = statusItem.button else { return }
-         switch Self.statusItemClickAction(
-             isShown: popover.isShown,
-             presentedByHover: popoverPresentedByHover
-@@ -1761,11 +1778,17 @@ final class StatusBarController: NSObject {
-             // The panel is nonactivating and becomes key on its own. Forcing
-             // activation here lets the next status-item press deactivate and
-             // close it before mouse-up, which would reopen it (#224).
--            presentPopover(
--                relativeTo: button.bounds,
--                of: button,
--                preferredEdge: .minY,
--                activatesApplication: false
-+            // During a display handoff AppKit can briefly report an obsolete
-+            // menu-bar frame. Prefer this click's own button and coordinates;
-+            // fall back to the clicked screen only when that anchor is unusable
-+            // or belongs to another screen. The temporarily expanded menu bar
-+            // of a fullscreen space is still a valid anchor.
-+            presentPopoverFromShortcut(
-+                pointerLocation: pointerLocation ?? NSEvent.mouseLocation,
-+                activatesApplication: false,
-+                preferredButton: anchorButton,
-+                allowsTemporaryMenuBar: anchorButton != nil,
-+                requiresMenuBarOnPointerScreen: anchorButton != nil
+         if usesOther,
+-           let underlying = availableInterfaceTypes.first(where: {
+-               $0 == .wiredEthernet || $0 == .wifi
++           let preferredOther = availableInterfaces.first(where: { $0.type == .other }),
++           TunnelInterfaceClassifier.isTunnelInterface(preferredOther.name),
++           let inferredPhysical = availableInterfaces.first(where: {
++               $0.type == .wiredEthernet || $0.type == .wifi
+            }) {
+             return NetworkPathSnapshot(
+                 connected: true,
+-                wired: underlying == .wiredEthernet,
+-                wireless: underlying == .wifi,
++                wired: inferredPhysical.type == .wiredEthernet,
++                wireless: inferredPhysical.type == .wifi,
+                 constrained: constrained
              )
          }
+@@ -121,7 +131,9 @@ final class NWPathConnectionMonitor: @unchecked Sendable, NetworkPathMonitoring
+                 usesWired: path.usesInterfaceType(.wiredEthernet),
+                 usesWireless: path.usesInterfaceType(.wifi),
+                 usesOther: path.usesInterfaceType(.other),
+-                availableInterfaceTypes: path.availableInterfaces.map(\.type),
++                availableInterfaces: path.availableInterfaces.map {
++                    NetworkPathInterface(name: $0.name, type: $0.type)
++                },
+                 constrained: path.isConstrained
+             )
+             let handler = self.lock.withLock { self.handler }
+```
+
+**File**: `Tests/StatusTrioCoreTests/NetworkConnectionMonitorTests.swift` (modified, +158/-6)
+```diff
+@@ -53,7 +53,10 @@ final class NetworkConnectionMonitorTests: XCTestCase {
+             usesWired: false,
+             usesWireless: false,
+             usesOther: true,
+-            availableInterfaceTypes: [.other, .wiredEthernet],
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ],
+             constrained: false
+         )
+ 
+@@ -62,24 +65,165 @@ final class NetworkConnectionMonitorTests: XCTestCase {
+         XCTAssertEqual(snapshot.connection, .ethernet)
      }
-@@ -1978,9 +2001,14 @@ final class StatusBarController: NSObject {
-         pointerLocation: NSPoint = NSEvent.mouseLocation,
-         activatesApplication: Bool = true,
-         makesKeyWindow: Bool = true,
--        prefersMenuBarAnchor: Bool = true
-+        prefersMenuBarAnchor: Bool = true,
-+        preferredButton: NSStatusBarButton? = nil,
-+        allowsTemporaryMenuBar: Bool = false,
-+        requiresMenuBarOnPointerScreen: Bool = false
-     ) {
--        let menuBarAnchor = prefersMenuBarAnchor ? visibleMenuBarAnchor() : nil
-+        let menuBarAnchor = prefersMenuBarAnchor
-+            ? visibleMenuBarAnchor(preferredButton: preferredButton)
-+            : nil
-         let screens = NSScreen.screens.map {
-             Statu
+ 
+-    func testTunnelPathRespectsAvailableInterfaceOrderWhenWiredAndWiFiAreBothPresent() {
++    func testTunnelPathFallsBackToAvailableWiFiInterface() {
++        let snapshot = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ]
++        )
++
++        XCTAssertFalse(snapshot.wired)
++        XCTAssertTrue(snapshot.wireless)
++        XCTAssertEqual(snapshot.connection, .wifi)
++    }
++
++    func testTunnelPathRespectsPhysicalInterfaceOrder() {
+         let wiredFirst = NetworkPathSnapshot.resolve(
+             connected: true,
+             usesWired: false,
+             usesWireless: false,
+             usesOther: true,
+-            availableInterfaceTypes: [.other, .wiredEthernet, .wifi]
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ],
++            constrained: true
+         )
+         XCTAssertEqual(wiredFirst.connection, .ethernet)
++        XCTAssertTrue(wiredFirst.wired)
++        XCTAssertFalse(wiredFirst.wireless)
++        XCTAssertTrue(wiredFirst.constrained)
+ 
+         let wifiFirst = NetworkPathSnapshot.resolve(
+             connected: true,
+             usesWired: false,
+             usesWireless: false,
+             usesOther: true,
+-            availableInterfaceTypes: [.other, .wifi, .wiredEthernet]
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
+         )
+         XCTAssertEqual(wifiFirst.connection, .wifi)
++        XCTAssertFalse(wifiFirst.wired)
++        XCTAssertTrue(wifiFirst.wireless)
++    }
++
++    func testNonTunnelOtherPathDoesNotFallBackToPhysicalInterface() {
++        let bridgeAndWired = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let bridgeAndWiFi = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ]
++        )
++        let bridgeBeforeTunnelAndWired = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let missingOther = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "en0", type: .wifi),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let notUsingOther = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: false,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++
++        for (name, snapshot) in [
++            ("bridge + wired", bridgeAndWired),
++            ("bridge + Wi-Fi", bridgeAndWiFi),
++            ("bridge before tunnel + wir
+```
+
+**File**: `docs/ethernet-link-status.md` (modified, +19/-1)
+```diff
+@@ -88,6 +88,22 @@ comes from the system configuration store instead:
+    wired interfaces, otherwise the first wired interface that has a service. The
+    display name of whichever interface it resolved travels with the result.
+ 
++The connection kind itself treats system reports and tunnel inference
++differently. When `NWPath` explicitly reports `.wiredEthernet` or `.wifi`,
++`NetworkPathSnapshot.resolve` keeps those flags unchanged, even if `.other` is
++also present. A tunnel can instead hide the physical link: when a connected path
++has neither physical report, `usesInterfaceType(.other)` is true, and the first
++`.other` interface is a tunnel name
++([`TunnelInterfaceClassifier`](../Sources/StatusTrioCore/Models/VPNStatus.swift)),
++the resolver infers the underlying type from the first `.wiredEthernet` or
++`.wifi` in `availableInterfaces` order. `availableInterfaces` order therefore
++decides which type is reported, and only that type's flag is set.
++
++A non-tunnel `.other` path, such as a bridge preceding a tunnel and a physical
++interface, keeps its existing `.other` result. A tunnel path whose available
++interfaces contain no physical type (some `includeAllNetworks` configurations)
++also stays `.other`.
++
+ The third step is what keeps a VPN honest. A tunnel claims the primary service
+ while it is up, so reading "whatever is primary" would print the tunnel's address
+ under an Ethernet title. The wired interface's own service is reported instead,
+@@ -233,6 +249,8 @@ nothing has to be mirrored by hand.
+ - `SystemStatusStoreTests` — when the read starts and stops, and that a restricted
+   path reaches `isNetworkConstrained`.
+ - `NetworkConnectionMonitorTests` — that the whole `NWPathSnapshot` is forwarded,
+-  not just the connection derived from it.
++  not just the connection derived from it, that explicit physical reports take
++  precedence, and that tunnel inference respects `availableInterfaces` order
++  without reclassifying non-tunnel `.other` paths.
+ - `StatusIconRendererTests` — that the Ethernet row's Wi-Fi icon is full whatever
+   the Wi-Fi radio reports.
+```
+
+**File**: `docs/superpowers/plans/2026-12-28-pr-471-tunnel-interface-order.md` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++# PR #471 隧道下的网卡优先级修复计划
++
++> 原 PR 已按偏好顺序选择网卡。本计划修正评审期间一度引入的固定有线优先行为，并保留对非隧道接口的保护。
++
++**目标**　当 TUN 隐藏底层连接类型时，按系统偏好顺序推断物理网卡，避免把优先的 Wi-Fi 显示成有线。
++
++**方案**　沿用 Swift、Network.framework 和 XCTest。只在 `NetworkPathSnapshot.resolve` 的隧道分支选取第一个物理接口，保留现有名称检查。偏好顺序只能用于推断，无法证明实际流量路径。
++
++**依据**　[PR #471](https://github.com/lingyired/status-trio/pull/471) 和 [Apple 对 availableInterfaces 的说明](https://developer.apple.com/documentation/network/nwpath/availableinterfaces)。工作区基于 `c95a82a2`，保留已有的桥接保护。
++
++## Global Constraints
++
++- 支持 macOS 13 及以上。
++- 不改全局有线优先规则、权限、采样、设置和 UI。直接报告的物理类型优先于推断。
++
++## Review Focus
++
++1. TUN 与两块物理网卡共存时，两种顺序分别选中对应的第一块。
++2. 首个 other 是桥接时，即使后面有隧道也不回退。
++3. 未使用 other 或列表缺少 other 时，不推断网卡。
++4. 断网时不凭可用接口补出连接，显式物理信号不被隧道覆盖。
++5. 低数据模式随快照保留，无物理接口时仍为 other。
++
++### Task 1: 恢复隧道下的接口顺序并补回归测试
++
++**文件与接口**　先读 `.agents/rules/network.md`。测试改 `Tests/StatusTrioCoreTests/NetworkConnectionMonitorTests.swift`，实现改 `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift`，同步 `docs/ethernet-link-status.md`。保留 `NetworkPathSnapshot.resolve(connected:usesWired:usesWireless:usesOther:availableInterfaces:constrained:)` 的签名和返回类型。
++
++- [x] 1. 将双网卡测试改名为 `testTunnelPathRespectsPhysicalInterfaceOrder`。断言有线在前返回 `.ethernet` 和 `(true, false)`，Wi-Fi 在前返回 `.wifi` 和 `(false, true)`，两个布尔值依次为 wired、wireless。至少一例传入并断言 `constrained: true`。
++- [x] 2. 扩展普通 other 测试，覆盖 `bridge0 + Wi-Fi`、`bridge0 + utun4 + Ethernet`、缺少 other、`usesOther == false` 但有 utun4 和物理网卡。均断言 `.other` 及两个标志为 false。显式物理信号测试增加 `usesOther == true` 的交叉情况。断网测试同时断言两个标志为 false，保留原有单网卡和无物理网卡用例。
++- [x] 3. 执行 `bash scripts/test.sh 'NetworkConnectionMonitorTests'`。确认中间版本把 Wi-Fi 在前的场景判成有线，记录失败断言。
++- [x] 4. 仅在已联网、无显式物理信号、使用 other 且第一个 other 名称通过 `TunnelInterfaceClassifier.isTunnelInterface` 时，按列表顺序取第一个 wiredEthernet 或 wifi，仅置对应标志。保留 constrained 和原有兜底。修改英文注释与文档，区分系统显式报告和隧道推断。
++- [x] 5. 重跑 `bash scripts/test.sh 'NetworkConnectionMonitorTests'` 并执行 `git diff --check`，均应成功。由主会话复核差异、执行网络与展示相关 quick 和 docs 验证，记录未实测项。
++
++## 验证结果
++
++- 评审期间的中间版本中，双网卡测试的 3 个断言失败，包括 Wi-Fi 排在前面时返回有线。修复后网络监控器的 9 个测试全部通过。
++- `quick` 覆盖网络、状态面板、图标和菜单，共 63 项通过（含上述 9 项）。另跑 `PrimaryLinkResolverTests|PrimaryLinkControllerTests`，22 项通过。`docs` 和 `git diff --check` 通过。
++- 真实 TUN 与双网卡切换、macOS 13 运行情况仍需实机验证。
 ```
 
 ---
 
-### Incident Patch 2: `8623e5ea` (2026-12-21)
-**Commit Message**: Merge branch 'codex/fix-459-wake-panel': fix first-open panel height and overnight wake recovery (#459)
+### Incident Patch 2: `98820c53` (2026-12-26)
+**Commit Message**: fix(menubar): cache grouped menu-bar rendering to cut idle CPU
 
-# Conflicts:
-#	Support/Info.plist
+- reuse unchanged group member bitmaps, composed layers, and main-icon base/overlay
+- pre-render steady charging frames for the main icon and animated ring instance
+- cache menu-bar fonts and compose group layers directly into DeviceRGB bitmaps
+- document measurements and keep only the single-ring frame cache
 
-**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +9/-0)
+**File**: `Sources/StatusTrioCore/App/AppEnvironment.swift` (modified, +1/-0)
 ```diff
-@@ -348,6 +348,10 @@ final class SystemStatusStore: ObservableObject {
-     /// that macOS can leave stale across a full sleep, independent of the
-     /// display-sleep flag.
-     @Published private(set) var systemWakeGeneration: UInt64 = 0
-+    /// Bumped on every real screen wake, even when `isDisplayAsleep` was
-+    /// already cleared by an earlier system wake. A late external display must
-+    /// still get its post-wake check.
-+    @Published private(set) var displayWakeGeneration: UInt64 = 0
-     private var isSettingsVisible = false
-     private var isBrightnessSettingsVisible = false
-     private var isBluetoothMonitoringSuspendedForPower = false
-@@ -585,6 +589,11 @@ final class SystemStatusStore: ObservableObject {
-         ) { [weak self] _ in
-             Task { @MainActor [weak self] in
-                 guard let self else { return }
-+                // A real screen wake, even when the display-sleep flag was
-+                // already cleared by an earlier system wake. UI owners use this
-+                // to redo the final post-wake check once the screen topology is
-+                // actually ready.
-+                self.displayWakeGeneration &+= 1
-                 self.isDisplayAsleep = false
-                 self.isApplicationEnergyDisplayAsleep = false
-                 // System wake remains the primary path; a display wake can
+@@ -479,6 +479,7 @@ final class AppEnvironment {
+     private func releaseRebuildableResources() {
+         appIconController.releaseCachedImages()
+         statusBarController.trimForMemoryPressure()
++        menuBarInstancesRuntime?.trimForMemoryPressure()
+         dockChargingAnimationPresenter?.trimForMemoryPressure()
+         previewResourceLifecycle.releaseIfIdle()
+         IconImageDecodeCache.shared.reset()
 ```
 
-**File**: `Sources/StatusTrioCore/UI/AnchoredStatusPanel.swift` (modified, +31/-7)
+**File**: `Sources/StatusTrioCore/App/MenuBarInstancesRuntime.swift` (modified, +438/-82)
 ```diff
-@@ -244,7 +244,16 @@ final class AnchoredStatusPanel: NSPanel {
-             // A replaced host can still finish a delayed layout pass. Only the
-             // content that is installed now may drive the window (issue #259).
-             guard self.isCurrentContentHost(hostingController) else { return }
--            self.requestContentSize(NSSize(width: size.width, height: self.layoutMetrics.contentHeight ?? size.height))
-+            // The fills-window scroll area accepts any proposed height, so an
-+            // unbounded `sizeThatFits` can report infinity. Never pass that to
-+            // the window: `cappedContentSize` would clamp it to the whole
-+            // screen budget and leave the summary top-aligned above a blank
-+            // area on its first open. Use the measured natural height when we
-+            // have one; otherwise wait for `measure(contentHeight:)`.
-+            guard let height = self.layoutMetrics.contentHeight ?? Self.finiteHeight(size.height) else {
-+                return
-+            }
-+            self.requestContentSize(NSSize(width: size.width, height: height))
-         }
-         invalidateContentMeasurement = { [weak hostingController] in
-             guard let hostingController else { return }
-@@ -584,12 +593,12 @@ final class AnchoredStatusPanel: NSPanel {
-         var size = content.intrinsicContentSize
-         size.height = layoutMetrics.contentHeight ?? size.height
-         if let floor = detailHeightFloor { size.height = max(size.height, floor) }
--        guard size.width > 0, size.height > 0 else { return }
-+        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
-         applyContentFrame(cappedContentSize(size))
-     }
- 
-     private func applyContentSize(_ size: NSSize) {
--        guard size.width > 0, size.height > 0 else { return }
-+        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
-         let capped = cappedContentSize(size)
-         let scale = max(backingScaleFactor, 1)
-         let rounded = NSSize(width: ceil(capped.width * scale) / scale, height: ceil(capped.height * scale) / scale)
-@@ -601,6 +610,8 @@ final class AnchoredStatusPanel: NSPanel {
-     /// displayed synchronously: forcing a display here re-enters layout while a
-     /// layout pass is still running (issue #259).
-     private func applyContentFrame(_ contentSize: NSSize) {
-+        guard Self.isFinitePositive(contentSize.width),
-+              Self.isFinitePositive(contentSize.height) else { return }
-         // Content already presents its intermediate disclosure height. Starting
-         // another window animation here would put layout and chrome on different
-         // clocks. Apply only the latest coalesced measurement, once per pixel.
-@@ -729,10 +740,20 @@ final class AnchoredStatusPanel: NSPanel {
-     /// measurement on a later main-actor turn instead of resizing during the
-     /// layout pass that produced it (issue #259).
-     private func requestContentSize(_ size: NSSize) {
--        guard isVisible, size.width > 0, size.height > 0 else { return }
-+        guard isVisible,
-+              Self.isFinitePositive(size.width),
-+              Self.isFinitePositive(size.height) else { return }
-         layoutCoordinator.requestContentSize(size)
-     }
- 
-+    private static func isFinitePositive(_ value: CGFloat) -> Bool {
-+        value.isFinite && value > 0
+@@ -36,6 +36,43 @@ final class MenuBarInstancesRuntime: NSObject {
+     private var menuBarGroups = MenuBarGroupsConfiguration.empty
+     /// Last composed layout per group: the two ink layers plus the click map.
+     private var groupCompositions: [UUID: MenuBarGroupComposition] = [:]
++    /// Last rendered input and composited layers per group. A data frame with
++    /// the same inputs reuses both layers instead of rasterizing every member
++    /// and composing the item again; a phase-only change repaints just the
++    /// layer whose member bitmap changed.
++    private struct CachedGroupRender {
++        var layout: MenuBarGroupLayout
++        var layers: MenuBarCompositedLayers
 +    }
-+
-+    private static func finiteHeight(_ value: CGFloat) -> CGFloat? {
-+        isFinitePositive(value) ? value : nil
++    private var groupRenderCache: [UUID: CachedGroupRender] = [:]
++    /// Per-member bitmaps for grouped members, keyed by the same fingerprint
++    /// the standalone paths use. A charging main icon changes its overlay on
++    /// every 20-Hz phase frame; the text and ring siblings around it keep their
++    /// already-rasterized bitmaps.
++    private struct CachedGroupTextInk {
++        var fingerprint: RenderFingerprint
++        var system: CGImage?
++        var custom: CGImage?
++        var size: NSSize
 +    }
-+
-     private func handleWindowResize() {
-         guard isVisible, lockedResizeFrame == nil, !detailResizeCoordinator.isAnimating else { return }
-         layoutCoordinator.windowDidResize()
-@@ -1059,8 +1080,10 @@ final class StatusPanelHostingController<Content: View>: NSHostingController<Con
-         let width = view.bounds.width > 0 ? view.bounds.width : view.fittingSize.width
-         let proposed = NSSize(width: max(width, 1), height: .greatestFiniteMagnitude)
-         let measured = sizeThatFits(in: proposed)
--        let size = measured.width > 0 && measured.height > 0 ? measured : view.fittingSize
--        guard size.width > 0, size.height > 0 else { return }
-+        let candidates = [measured, view.fittingSize]
-+        guard let size = candidates.first(where: {
-+            $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
-+        }) else { return }
-         // Compare with a display-pixel tolerance: a re-layout that differs only
-         // by a fraction of a physical pixel is the same presented size. Without
-         // it a sub-point wobble republishes on every pass and fights the window
-@@ -1264,7 +1287,8 @@ final class StatusPanelContentViewController: NSViewController {
-     var intrinsicContentSize: NSSize {
-         hostingController.view.layoutSubtreeIfNeeded()
-         let fitting = hostingController.view.fittingSize
--        if fitting.width > 0, fittin
-```
-
-**File**: `Sources/StatusTrioCore/UI/StatusBarController.swift` (modified, +45/-13)
-```diff
-@@ -354,6 +354,7 @@ final class StatusBarController: NSObject {
-     private static let asleepRenderInterval: TimeInterval = 60
-     private var displayAsleepCancellable: AnyCancellable?
-     private var systemWakeCancellable: AnyCancellable?
-+    private var displayWakeCancellable: AnyCancellable?
-     private lazy var wakeRepairScheduler = StatusItemWakeRepairScheduler(
-         shouldRepair: { [weak self] in
-             guard let self else { return false }
-@@ -559,6 +560,16 @@ final class StatusBarController: NSObject {
-             .sink { [weak self] _ in
-                 self?.scheduleStatusItemRepairAfterWake()
-             }
-+        // The system wake can clear `isDisplayAsleep` while an external display
-+        // is still dark, so the display flag may not change again when that
-+        // screen finally wakes. The generation does, and re-arms the final
-+        // repair check instead of leaving the only check at a moment when the
-+        // screen topology was not ready yet.
-+        displayWakeCancellable = store.$displayWakeGeneration
-+            .dropFirst()
-+            .sink { [weak self] _ in
-+                self?.scheduleStatusItemRepairAfterWake()
-+            }
-         scheduleInitialRender()
- 
-         iconPresentationCancellable = iconPresentation.$output
-@@ -1018,7 +1029,10 @@ final class StatusBarController: NSObject {
-     @objc private func handleClick(_ sender: NSStatusBarButton) {
-         switch Self.resolvedClickKind(event: NSApp.currentEvent) {
-         case .left:
--            togglePopover()
-+            // Anchor this click to the button that was actually pressed and to
-+            // the click's own location, not to an older status-item geometry
-+            // that a display handoff may have left behind.
-+            togglePopover(anchorButton: sender, pointerLocation: NSEvent.mouseLocation)
-         case .right:
-             popover.performClose(nil)
-             performRightClickAction()
-@@ -1737,7 +1751,11 @@ final class StatusBarController: NSObject {
++    private struct CachedGroupRingInk {
++        var fingerprint: RenderFingerprint
++        var custom: CGImage
++        var size: NSSize
++    }
++    private struct RingRaster {
++        var image: CGImage
++        var size: NSSize
++    }
++    private var groupTextInks: [UUID: CachedGroupTextInk] = [:]
++    private var groupRingInks: [UUID: CachedGroupRingInk] = [:]
++    /// Pre-rendered steady frames for the one animated ring instance. The
++    /// cache is keyed by the same static state as the main icon, bounded by
++    /// `StatusBarChargingFrameCache.maximumVariants`, and dropped as soon as
++    /// the instance stops animating or the runtime stops.
++    private var ringFrameCaches: [UUID: StatusBarChargingFrameCache] = [:]
++    private var ringFrameSizes: [UUID: NSSize] = [:]
++    private var ringFrameKeys: [UUID: StatusBarRenderKey] = [:]
+     /// Group buttons by group id, so a right-click or a gap click can be routed
+     /// without a scan over every status item.
+     private var groupButtons: [UUID: NSStatusBarButton] = [:]
+@@ -156,6 +193,13 @@ final class MenuBarInstancesRuntime: NSObject {
+     /// menu-bar-off / Dock-on setup leaves instances without the effect too.
+     /// Only these repaint for a phase frame.
+     private(set) var chargingRingInstanceIDs: Set<UUID> = []
++    /// Test-visible: steady frame sets rasterized for animated ring instances.
++    var ringFrameRebuildCount: Int {
++        ringFrameCaches.values.reduce(0) { $0 + $1.rebuildCount }
++    }
++    var ringFrameRasterizedCount: Int {
++        ringFrameCaches.values.reduce(0) { $0 + $1.rasterizedFrameCount }
++    }
+     /// The menu-bar charging-effect preference, mirrored from its publisher.
+     ///
+     /// `@Published` emits inside `willSet`, so reading the store from inside the
+@@ -606,6 +650,9 @@ final class MenuBarInstancesRuntime: NSObject {
+             visibility: currentAppIconVisibility
+         )
+         renderedFingerprints.removeAll()
++        groupRenderCache.removeAll()
++        groupTextInks.removeAll()
++        groupRingInks.removeAll()
+         let currentIDs = Set(items.itemIDs)
+         // Buttons of removed instances are not reused (ids are UUIDs); drop
+         // them so long editing sessions cannot accumulate stale references.
+@@ -688,6 +735,9 @@ final class MenuBarInstancesRuntime: NSObject {
+         for id in groupCompositions.keys where !activeGroupIDs.contains(id) {
+             groupCompositions[id] = nil
          }
-     }
- 
--    func togglePopover() {
-+    /// `anchorButton`/`pointerLocation` come from the click that opened the
-+    /// panel. Other entry points (instance "follow main icon", hover) keep the
-+    /// default main-item anchor.
-+    func togglePopover(anchorButton: NSStatusBarButton? = nil,
-+                       pointerLocation: NSPoint? = nil) {
-         // Issue #224 follow-up 2: if this same click's mouse-down already closed
-         // the panel (the outside-click monitor, or a focus-loss close while the
-         // button was held), the click intended to close — never reopen on the
-@@ -1746,7 +1764,6 @@ final class StatusBarController: NSObject {
-             return
-         }
-         guard popoverToggleGate.shouldAccept(at: Date()) else { return }
--        guard let button = statusItem.button else { return }
-         switch Self.statusItemClickAction(
-             isShown: popover.isShown,
-             presentedByHover: popoverPresentedByHover
-@@ -1761,11 +1778,17 @@ final class StatusBarController: NSObject {
-             // The panel is nonactivating and becomes key on its own. Forcing
-             // activation here lets the next status-item press deactivate and
-             // close it before mouse-up, which would reopen it (#224).
--            presentPopover(
--                relativeTo: button.bounds,
--                of: button,
--                preferredEdge: .minY,
--                activatesApplication: false
-+            // During a display handoff AppKit can briefly report an obsolete
-+            // menu-bar frame. Prefer this click's own button and coordinates;
-+            // fall back to the clicked screen only when that anchor is unusable
-+            // or belongs to another screen. The temporarily expanded menu bar
-+            // of a fullscreen space is still a valid anchor.
-+            presentPopoverFromShortcut(
-+                pointerLocation: pointerLocation ?? NSEvent.mouseLocation,
-+                activatesApplication: false,
-+                preferredButton: anchorButton,
-+                allowsTemporaryMenuBar: anchorButton != nil,
-+                requiresMenuBarOnPointerScreen: anchorButton != nil
-             )
-         }
-     }
-@@ -1978,9 +2001,14 @@ final class StatusBarController: NSObject {
-         pointerLocation: NSPoint = NSEvent.mouseLocation,
-         activatesApplication: Bool = true,
-         makesKeyWindow: Bool = true,
--        prefersMenuBarAnchor: Bool = true
-+        prefersMenuBarAnchor: Bool = true,
-+        preferredButton: NSStatusBarButton? = nil,
-+        allowsTemporaryMenuBar: Bool = false,
-+        requiresMenuBarOnPointerScreen: Bool = false
-     ) {
--        let menuBarAnchor = prefersMenuBarAnchor ? visibleMenuBarAnchor() : nil
-+        let menuBarAnchor = prefersMenuBarAnchor
-+            ? visibleMenuBarAnchor(preferredButton: preferredButton)
-+            : nil
-         let screens = NSScreen.screens.map {
-             Statu
-```
-
-**File**: `Sources/StatusTrioCore/UI/StatusPanelShortcutPresentation.swift` (modified, +42/-3)
-```diff
-@@ -27,16 +27,33 @@ enum StatusPanelShortcutPresentationPolicy {
-         return isPopoverShown ? .close : .open
-     }
- 
-+    /// - Parameters:
-+    ///   - allowsTemporaryMenuBar: accept a status-item rect even when the
-+    ///     screen reserves no menu-bar height. In a fullscreen space, or with
-+    ///     the menu bar set to hide automatically, the bar is only temporarily
-+    ///     expanded for this click, but the item geometry is still real.
-+    ///   - requiresMenuBarOnPointerScreen: reject an otherwise valid item rect
-+    ///     that belongs to a different screen than the click. Used by the
-+    ///     status-item click, where the click location is the trustworthy
-+    ///     screen; the keyboard shortcut keeps preferring the item anchor.
-     static func anchor(
-         menuBarRect: NSRect?,
-         isMenuBarVisible: Bool,
-         pointerLocation: NSPoint,
-         screens: [StatusPanelShortcutScreen],
-+        allowsTemporaryMenuBar: Bool = false,
-+        requiresMenuBarOnPointerScreen: Bool = false,
-         fallbackInset: CGFloat = 1
-     ) -> StatusPanelShortcutAnchor {
-         if isMenuBarVisible,
-            let menuBarRect,
--           isUsableMenuBarRect(menuBarRect, screens: screens) {
-+           isUsableMenuBarRect(
-+               menuBarRect,
-+               screens: screens,
-+               allowsTemporaryMenuBar: allowsTemporaryMenuBar
-+           ),
-+           !requiresMenuBarOnPointerScreen
-+            || isOnPointerScreen(menuBarRect, pointerLocation: pointerLocation, screens: screens) {
-             return .menuBar
-         }
- 
-@@ -73,7 +90,8 @@ enum StatusPanelShortcutPresentationPolicy {
-     /// context menu guard (#302), which must reject the same transient geometry.
-     static func isUsableMenuBarRect(
-         _ rect: NSRect,
--        screens: [StatusPanelShortcutScreen]
-+        screens: [StatusPanelShortcutScreen],
-+        allowsTemporaryMenuBar: Bool = false
-     ) -> Bool {
-         guard rect.width > 0,
-               rect.height > 0,
-@@ -90,13 +108,34 @@ enum StatusPanelShortcutPresentationPolicy {
-         // A status item is small. Reject a stale bottom-left frame and the
-         // whole menu-bar window that AppKit briefly reports during lifecycle
-         // churn; both produce a plausible but wrong keyboard anchor.
-+        //
-+        // A zero menu-bar height is normal in a fullscreen space or with an
-+        // automatically hidden menu bar: the bar is only expanded for the
-+        // click. Keep the same top-edge and size checks with a fixed tolerance
-+        // in that case instead of rejecting the real item.
-         let menuBarHeight = screen.frame.maxY - screen.visibleFrame.maxY
--        guard menuBarHeight > 0,
-+        guard menuBarHeight > 0 || allowsTemporaryMenuBar,
-               rect.width <= screen.frame.width / 2,
-               rect.height <= max(menuBarHeight * 1.5, 32),
-               abs(rect.maxY - screen.frame.maxY) <= max(menuBarHeight, 8) else {
-             return false
-         }
-         return true
-     }
-+
-+    /// Whether the menu-bar rect and the pointer land on the same screen. An
-+    /// unknown pointer screen cannot disprove the anchor, so it keeps it.
-+    private static func isOnPointerScreen(
-+        _ rect: NSRect,
-+        pointerLocation: NSPoint,
-+        screens: [StatusPanelShortcutScreen]
-+    ) -> Bool {
-+        guard let pointerScreen = screens.first(where: { $0.frame.contains(pointerLocation) }) else {
-+            return true
++        for id in groupRenderCache.keys where !activeGroupIDs.contains(id) {
++            groupRenderCache[id] = nil
 +        }
-+        guard let rectScreen = screens.first(where: { $0.frame.intersects(rect) }) else {
-+            return false
-+        }
-+        return rectScreen.frame.equalTo(pointerScreen.frame)
+         for id in overlayPresenters.keys where !activeGroupIDs.contains(id) {
+             overlayPresenters.removeValue(forKey: id)?.clear()
+         }
+@@ -706,6 +756,7 @@ final class MenuBarInstancesRuntime: NSObject {
+             overlayPresenters.removeValue(forKey: id)?.clear()
+             systemLayerPresenters.removeValue(forKey: id)?.clear()
+             groupCompositions[id] = nil
++            groupRenderCache[id] = nil
+         }
+         for id in liveIDs {
+             guard let button = items.groupItem(for: id)?.button else { continue }
+@@ -820,6 +871,7 @@ final class MenuBarInstancesRuntime: NSObject {
+         // surface and calls back in.
+         guard anyMenuBarInstanceVisible || mainIconShowsInMenuBar else {
+             chargingRingInstanceIDs = []
++            pruneRingFrameCaches(keeping: [])
+             refreshChargingClockClaim()
+             // Release the demand once, not on every repaint that reaches this
+             // path while the surface stays hidden.
+@@ -871,6 +923,11 @@ final class MenuBarInstancesRuntime: NSObject {
+             now: frameNow
+         )
+         chargingRingInstanceIDs = menuBarChargingEffectEnabled ?
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarFontCatalog.swift` (modified, +37/-0)
+```diff
+@@ -5,6 +5,15 @@ import AppKit
+ /// non-empty value is treated as an installed font family.
+ enum MenuBarFontCatalog {
+     static let designFamilies = ["rounded", "serif", "monospaced"]
++    private struct Key: Hashable {
++        var family: String?
++        var size: CGFloat
++        var bold: Bool
++        var monospacedDigits: Bool
 +    }
++    private static let cacheLock = NSLock()
++    nonisolated(unsafe) private static var cache: [Key: NSFont] = [:]
++    private static let cacheLimit = 64
+ 
+     static var installedFamilies: [String] {
+         NSFontManager.shared.availableFontFamilies
+@@ -17,6 +26,34 @@ enum MenuBarFontCatalog {
+         size: CGFloat,
+         bold: Bool,
+         monospacedDigits: Bool
++    ) -> NSFont {
++        let key = Key(family: family, size: size, bold: bold, monospacedDigits: monospacedDigits)
++        cacheLock.lock()
++        if let cached = cache[key] {
++            cacheLock.unlock()
++            return cached
++        }
++        cacheLock.unlock()
++        let font = makeFont(
++            family: family,
++            size: size,
++            bold: bold,
++            monospacedDigits: monospacedDigits
++        )
++        cacheLock.lock()
++        if cache.count >= cacheLimit {
++            cache.removeAll(keepingCapacity: true)
++        }
++        cache[key] = font
++        cacheLock.unlock()
++        return font
++    }
++
++    private static func makeFont(
++        family: String?,
++        size: CGFloat,
++        bold: Bool,
++        monospacedDigits: Bool
+     ) -> NSFont {
+         let weight: NSFont.Weight = bold ? .bold : .regular
+         let system = monospacedDigits
+```
+
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarGroupRenderer.swift` (modified, +129/-47)
+```diff
+@@ -1,26 +1,48 @@
+ import AppKit
++import CoreGraphics
+ 
+ /// One group member's already-rendered ink, ready to be placed inside the
+ /// merged status item.
+ ///
+ /// The runtime renders members exactly like standalone instances (same
+-/// measurement, colour resolution and ring raster), then hands the results
+-/// here. Keeping this compositor pixel-only means a group never needs a second
+-/// rendering pipeline that could drift from the standalone one.
++/// measurement, colour resolution and ring raster), then hands the resulting
++/// bitmaps here. Keeping the compositor pixel-only means a group never needs a
++/// second rendering pipeline that could drift from the standalone one.
+ struct MenuBarGroupMemberInk {
+     var member: MenuBarGroupMember
+-    /// System ink (default label colour) rendered for the current menu-bar
+-    /// appearance. A member with no default-coloured content leaves it nil.
+-    var system: NSImage?
++    /// Monochrome/default-label ink for the current appearance.
++    var system: CGImage?
+     /// Explicitly coloured ink: per-element colours and whole ring rasters.
+-    var custom: NSImage?
++    var custom: CGImage?
++    var size: NSSize
++}
++
++/// The two composited group layers. Both are device-space bitmaps at the
++/// requested backing scale, the same pixel format the status layers accept.
++struct MenuBarCompositedLayers {
++    var system: CGImage?
++    var custom: CGImage?
++    var size: NSSize
++}
++
++/// Where every visible member sits inside the merged item. Layout is kept
++/// separate from rasterization so the runtime can reuse an unchanged layer
++/// while the other layer (for example a charging overlay) is repainted.
++struct MenuBarGroupLayout {
++    struct Placement {
++        var ink: MenuBarGroupMemberInk
++        var x: CGFloat
++    }
++
++    var placements: [Placement]
++    var memberRanges: [(member: MenuBarGroupMember, range: Range<CGFloat>)]
+     var size: NSSize
  }
-```
-
-**File**: `Support/Info.plist` (modified, +2/-2)
-```diff
-@@ -19,9 +19,9 @@
- 	<key>CFBundlePackageType</key>
- 	<string>APPL</string>
- 	<key>CFBundleShortVersionString</key>
--	<string>1.13.0</string>
-+	<string>1.13.1</string>
- 	<key>CFBundleVersion</key>
--	<string>132</string>
-+	<string>133</string>
- 	<key>LSMinimumSystemVersion</key>
- 	<string>13.0</string>
- 	<key>LSUIElement</key>
-```
-
-**File**: `Tests/StatusTrioCoreTests/StatusPanelContentTests.swift` (modified, +26/-0)
-```diff
-@@ -20,6 +20,14 @@ final class StatusPanelContentTests: XCTestCase {
+ 
+ /// A composed group: the two ink layers plus the horizontal ranges that route
+ /// clicks back to their member.
+ struct MenuBarGroupComposition {
+-    var layers: MenuBarRenderedLayers
++    var layers: MenuBarCompositedLayers
+     /// Start-inclusive, end-exclusive x ranges in points, measured from the
+     /// left edge of the composed image. The gap between two members belongs to
+     /// neither; clicks in a gap go to the nearest visible member.
+@@ -52,69 +74,129 @@ struct MenuBarGroupComposition {
+ /// 24 pt ring) and are centred vertically, so the group looks like one row of
+ /// items rather than a baseline-aligned text line.
+ enum MenuBarGroupRenderer {
+-    static func compose(_ inks: [MenuBarGroupMemberInk], gap: CGFloat) -> MenuBarGroupComposition? {
++    /// Resolves member positions and the total size without rasterizing.
++    static func layout(_ inks: [MenuBarGroupMemberInk], gap: CGFloat) -> MenuBarGroupLayout? {
+         // A member that measured to nothing (an empty text row, a ring whose
+         // raster failed) contributes neither width nor a clickable range, but
+         // must not collapse the whole group when it is the only member.
+         let visible = inks.filter { $0.size.width > 0 && $0.size.height > 0 }
+         guard !visible.isEmpty else { return nil }
+ 
+         let spacing = max(0, gap)
+-        var placements: [(ink: MenuBarGroupMemberInk, x: CGFloat)] = []
++        var placements: [MenuBarGroupLayout.Placement] = []
+         var x: CGFloat = 0
+         for ink in visible {
+-            placements.append((ink, x))
++            placements.append(MenuBarGroupLayout.Placement(ink: ink, x: x))
+             x += ink.size.width + spacing
          }
-     }
- 
-+    /// Matches the panel's fills-window scroll area: the root accepts any
-+    /// proposed height, so an unbounded `sizeThatFits` returns infinity.
-+    private struct GreedyFillsWindowContent: View {
-+        var body: some View {
-+            GeometryReader { _ in Color.clear }
-+        }
-+    }
-+
-     func testHostingControllerReportsTheFitSizeOnLayout() {
-         let host = StatusPanelHostingController(rootView: FixedContent())
-         var reported: [NSSize] = []
-@@ -34,6 +42,24 @@ final class StatusPanelContentTests: XCTestCase {
-         XCTAssertEqual(reported.first, host.view.fittingSize)
-     }
- 
-+    func testHostingControllerNeverReportsNonFiniteSizeWhenContentFillsTheWindow() {
-+        let host = StatusPanelHostingController(rootView: GreedyFillsWindowContent())
-+        var reported: [NSSize] = []
-+        host.onLayout = { reported.append($0) }
-+
-+        host.view.frame = NSRect(x: 0, y: 0, width: 330, height: 10)
-+        host.view.layoutSubtreeIfNeeded()
-+        host.viewDidLayout()
-+
-+        XCTAssertFalse(reported.isEmpty)
-+        XCTAssertTrue(
-+            reported.allSatisfy {
-+                $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
-+            },
-+            "an unbounded measurement must never reach the window sizing path"
+         let totalWidth = placements.last.map { $0.x + $0.ink.size.width } ?? 0
+         let totalHeight = visible.reduce(0) { max($0, $1.size.height) }
+         guard totalWidth > 0, totalHeight > 0 else { return nil }
+-        let size = NSSize(width: totalWidth, height: totalHeight)
+-
+-        let system = draw(placements, size: size) { $0.system }
+-        system?.isTemplate = true
+-        let custom = draw(placements, size: size) { $0.custom }
+-
+         let ranges: [(member: MenuBarGroupMember, range: Range<CGFloat>)] = placements.map { placement in
+             let start = placement.x
+             return (placement.ink.member, start..<(start + placement.ink.size.width))
+         }
+-        return MenuBarGroupComposition(
+-            layers: MenuBarRenderedLayers(system: system, custom: custom, size: size),
++        return MenuBarGroupLayout(
++            placements: placements,
+             memberRanges: ranges,
+-            size: size
++            size: NSSize(width: totalWidth, height: totalHeight)
 +        )
 +    }
 +
- 
-     /// Issue #259: a hosting controller that has been replaced must stop driving
-     /// the panel, even if it finishes a delayed layout pass afterwards.
++    /// Composes both ink layers into one device-RGB bitmap each.
++    static func compose(
++        _ inks: [MenuBarGroupMemberInk],
++        gap: CGFloat,
++        scale: CGFloat = 2
++    ) -> MenuBarGroupComposition? {
++        guard let layout = layout(inks, gap: gap) else { return nil }
++     
 ```
 
-**File**: `Tests/StatusTrioCoreTests/StatusPanelShortcutPresentationPolicyTests.swift` (modified, +95/-0)
+**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceRenderer.swift` (modified, +49/-4)
 ```diff
-@@ -167,4 +167,99 @@ struct StatusPanelShortcutPresentationPolicyTests {
+@@ -350,13 +350,60 @@ enum MenuBarInstanceRenderer {
+         return MenuBarRenderedLayers(system: system, custom: custom, size: size)
+     }
+ 
++    /// Rasterizes both ink layers straight to `CGImage`s for callers that
++    /// composite or present pixels directly (merged menu-bar groups). Avoids
++    /// wrapping each bitmap in `NSImage` and converting it back on presentation.
++    static func renderLayerCGImages(
++        _ input: MenuBarRenderInput,
++        appearance: NSAppearance,
++        scale: CGFloat,
++        measurement: MenuBarInstanceMeasurement
++    ) -> (system: CGImage?, custom: CGImage?) {
++        let system = renderCGImage(
++            input,
++            appearance: appearance,
++            scale: scale,
++            layer: .system,
++            measurement: measurement
++        )
++        let custom = renderCGImage(
++            input,
++            appearance: appearance,
++            scale: scale,
++            layer: .custom,
++            measurement: measurement
++        )
++        return (system, custom)
++    }
++
+     private static func renderImage(
+         _ input: MenuBarRenderInput,
+         appearance: NSAppearance,
+         scale: CGFloat,
+         layer: MenuBarInkLayer,
+         measurement measurementOverride: MenuBarInstanceMeasurement?
+     ) -> NSImage? {
++        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
++        let size = NSSize(width: CGFloat(measurement.totalWidth), height: CGFloat(measurement.totalHeight))
++        guard let cgImage = renderCGImage(
++            input,
++            appearance: appearance,
++            scale: scale,
++            layer: layer,
++            measurement: measurement
++        ) else { return nil }
++        // Point size stays `size` so callers keep using it as the item's
++        // measurement; at `scale` it maps onto whole device pixels.
++        return NSImage(cgImage: cgImage, size: size)
++    }
++
++    private static func renderCGImage(
++        _ input: MenuBarRenderInput,
++        appearance: NSAppearance,
++        scale: CGFloat,
++        layer: MenuBarInkLayer,
++        measurement measurementOverride: MenuBarInstanceMeasurement?
++    ) -> CGImage? {
+         let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
+         let size = NSSize(width: CGFloat(measurement.totalWidth), height: CGFloat(measurement.totalHeight))
+         guard size.width > 0, size.height > 0, scale.isFinite, scale > 0 else { return nil }
+@@ -401,10 +448,8 @@ enum MenuBarInstanceRenderer {
+                 darkAppearance: darkAppearance
              )
+         }
+-        guard didDraw, let cgImage = context.makeImage() else { return nil }
+-        // Point size stays `size` so callers keep using it as the item's
+-        // measurement; at `scale` it maps onto whole device pixels.
+-        return NSImage(cgImage: cgImage, size: size)
++        guard didDraw else { return nil }
++        return context.makeImage()
+     }
+ 
+ 
+```
+
+**File**: `Sources/StatusTrioCore/UI/StatusBarController.swift` (modified, +148/-13)
+```diff
+@@ -276,6 +276,16 @@ final class StatusBarController: NSObject {
+     private var staticOverlay: CGImage?
+     private var staticOverlayIsPending = false
+     private var baseIsCustomRaster = false
++    /// Grouped main-icon ink. While the default group hosts the status item,
++    /// the group runtime asks for this on every data and phase frame; caching
++    /// the phase-free base and overlay (plus the pre-rendered steady frames)
++    /// keeps that path on the same frame budget as the standalone icon.
++    private var groupInkStaticKey: StatusBarRenderKey?
++    private var groupInkBase: CGImage?
++    private var groupInkStaticOverlay: CGImage?
++    private var groupInkStaticOverlayIsPending = false
++    private(set) var groupInkBaseRasterCount = 0
++    private(set) var groupInkOverlayRasterCount = 0
+     private(set) var renderCounters = RenderCounters()
+     var cachedChargingFrameCount: Int { chargingFrameCache.frameCount }
+     var hasLayerBackedAnimation: Bool { animationLayerPresenter.isInstalled }
+@@ -776,12 +786,14 @@ final class StatusBarController: NSObject {
+         desiredDefaultGroupVisibility = isStatusItemVisible
+         resetStaticPresentation()
+         clearAnimationPresentation()
++        resetGroupInkCache()
+     }
+ 
+     func endDefaultGroupHosting() {
+         guard isDefaultGroupHosted else { return }
+         isDefaultGroupHosted = false
+         desiredDefaultGroupVisibility = nil
++        resetGroupInkCache()
+         configureButton()
+         applyStandaloneVisibility(force: true)
+     }
+@@ -911,7 +923,17 @@ final class StatusBarController: NSObject {
+     /// this item as its system surface, so the button reference also supplies
+     /// the menu bar's live scale and appearance. Returns nil until the first
+     /// scene exists; the group then simply leaves the slot out of that frame.
+-    func menuBarInkForGroup(phase: ChargingEffectPhase? = nil) -> (system: NSImage?, custom: NSImage?, size: NSSize)? {
++    private struct MenuBarGroupPresentation {
++        var scene: IconSceneState
++        var iconSize: CGFloat
++        var scale: CGFloat
++        var appearance: NSAppearance?
++        var menuBarHeight: CGFloat
++        var size: NSSize
++        var staticKey: StatusBarRenderKey
++    }
++
++    private func menuBarGroupPresentation() -> MenuBarGroupPresentation? {
+         let scene = (latestIconOutput.menuBarTestScene ?? latestIconOutput.scene)
+             .withChargingEffectEnabled(isMenuBarChargingEffectEnabled)
+         let iconSize = latestIconOutput.menuBarSize
+@@ -921,22 +943,134 @@ final class StatusBarController: NSObject {
+             ?? 2
+         let appearance = appearanceProvider?() ?? statusItem.button?.effectiveAppearance
+         let menuBarHeight = StatusIconRenderer.currentMenuBarHeight()
+-        guard let layers = StatusIconRenderer.menuBarLayers(
+-            scene: scene,
+-            size: iconSize,
+-            scale: scale,
+-            appearance: appearance,
+-            phase: isMenuBarChargingEffectEnabled ? phase : nil,
+-            menuBarHeight: menuBarHeight
+-        ) else {
+-            return nil
+-        }
+         let size = StatusIconRenderer.menuBarPresentationSize(
+             for: iconSize,
+             menuBarHeight: menuBarHeight
+         )
+-        let custom = layers.overlay.map { NSImage(cgImage: $0, size: size) }
+-        return (layers.base, custom, size)
++        let staticKey = StatusBarRenderKey(
++            scene: scene,
++            iconSize: iconSize,
++            backingScale: scale,
++            appearanceName: appearance?.name.rawValue ?? "",
++            phase: nil
++        )
++        return MenuBarGroupPresentation(
++            scene: scene,
++            iconSize: iconSize,
++            scale: scale,
++            appearance: appearance,
++            menuBarHeight: menuBarHeight,
++            size: size,
++            staticKey: staticKey
++        )
++    }
++
++    func menuBarInkForGroup(
++        phase: ChargingEffectPhase? = nil
++    ) -> (system: CGImage?, custom: CGImage?, size: NSSize)? {
++        guard let presentation = menuBarGroupPresentation() else { return nil }
++        let scene = presentation.scene
++        let iconSize = presentation.iconSize
++        let scale = presentation.scale
++        let appearance = presentation.appearance
++        let menuBarHeight = presentation.menuBarHeight
++        let size = presentation.size
++        let staticKey = presentation.staticKey
++        if groupInkStaticKey != staticKey {
++            groupInkStaticKey = staticKey
++            groupInkBase = nil
++            groupInkStaticOverlay = nil
++            groupInkStaticOverlayIsPending = true
++            chargingFrameCache.reset()
++        }
++
++        if groupInkBase == nil {
++            let base = StatusIconRenderer.menuBarTemplateBase(
++                scene: scene,
++                size: iconSize,
++                scale: scale,
++                appearance: appearance,
++                menuBarHeight: menuB
+```
+
+**File**: `Tests/StatusTrioCoreTests/MenuBarGroupTests.swift` (modified, +117/-7)
+```diff
+@@ -210,12 +210,122 @@ final class MenuBarGroupTests: XCTestCase {
+         XCTAssertNil(MenuBarGroupRenderer.compose([], gap: 4))
+     }
+ 
+-    private func image(width: CGFloat, height: CGFloat) -> NSImage {
+-        let image = NSImage(size: NSSize(width: width, height: height))
+-        image.lockFocus()
+-        NSColor.white.setFill()
+-        NSRect(x: 0, y: 0, width: width, height: height).fill()
+-        image.unlockFocus()
+-        return image
++    func testCompositionDrawsCustomInkIntoOneDeviceRGBLayer() throws {
++        let first = MenuBarGroupMember.instance(UUID())
++        let second = MenuBarGroupMember.instance(UUID())
++        let inks = [
++            MenuBarGroupMemberInk(
++                member: first,
++                system: nil,
++                custom: image(width: 10, height: 12, red: 1, green: 0, blue: 0),
++                size: NSSize(width: 10, height: 12)
++            ),
++            MenuBarGroupMemberInk(
++                member: second,
++                system: nil,
++                custom: image(width: 20, height: 8, red: 0, green: 1, blue: 0),
++                size: NSSize(width: 20, height: 8)
++            ),
++        ]
++        let composition = try XCTUnwrap(MenuBarGroupRenderer.compose(inks, gap: 4, scale: 2))
++        XCTAssertNil(composition.layers.system)
++        let layer = try XCTUnwrap(composition.layers.custom)
++        XCTAssertEqual(layer.width, 68)
++        XCTAssertEqual(layer.height, 24)
++
++        let pixels = try PixelBuffer(image: layer)
++        let firstPixel = pixels.rgba(x: 10, y: 12)
++        XCTAssertGreaterThan(firstPixel.red, 240)
++        // CoreGraphics applies a slight colour conversion even between two
++        // DeviceRGB contexts; the dominant channel still identifies the ink.
++        XCTAssertLessThan(firstPixel.green, 64)
++        XCTAssertEqual(firstPixel.alpha, 255)
++
++        let gapPixel = pixels.rgba(x: 24, y: 12)
++        XCTAssertEqual(gapPixel.alpha, 0)
++
++        let secondPixel = pixels.rgba(x: 48, y: 12)
++        XCTAssertGreaterThan(secondPixel.green, 240)
++        XCTAssertLessThan(secondPixel.red, 64)
++        XCTAssertEqual(secondPixel.alpha, 255)
++    }
++
++    func testSingleFullSizeLayerReusesTheMemberBitmapWithoutCompositing() throws {
++        let member = MenuBarGroupMember.instance(UUID())
++        let ink = image(width: 20, height: 24, red: 1, green: 0, blue: 0)
++        let layout = try XCTUnwrap(MenuBarGroupRenderer.layout([
++            MenuBarGroupMemberInk(
++                member: member,
++                system: nil,
++                custom: ink,
++                size: NSSize(width: 10, height: 12)
++            ),
++        ], gap: 4))
++
++        let layer = MenuBarGroupRenderer.composeLayer(layout, scale: 2) { $0.custom }
++
++        XCTAssertTrue(
++            layer === ink,
++            "a sole layer filling the group must present its cached bitmap directly"
++        )
++    }
++
++    func testSingleSmallerContributorIsStillCentredInTheGroupLayer() throws {
++        let systemMember = MenuBarGroupMember.instance(UUID())
++        let customMember = MenuBarGroupMember.instance(UUID())
++        let small = image(width: 20, height: 16, red: 0, green: 1, blue: 0)
++        let layout = try XCTUnwrap(MenuBarGroupRenderer.layout([
++            MenuBarGroupMemberInk(
++                member: systemMember,
++                system: image(width: 20, height: 24),
++                custom: nil,
++                size: NSSize(width: 10, height: 12)
++            ),
++            MenuBarGroupMemberInk(
++                member: customMember,
++                system: nil,
++                custom: small,
++                size: NSSize(width: 10, height: 8)
++            ),
++        ], gap: 4))
++
++        let layer = try XCTUnwrap(
++            MenuBarGroupRenderer.composeLayer(layout, scale: 2) { $0.custom }
++        )
++        XCTAssertFalse(layer === small)
++        XCTAssertEqual(layer.width, 48)
++        XCTAssertEqual(layer.height, 24)
++        let pixels = try PixelBuffer(image: layer)
++        let centred = pixels.rgba(x: 38, y: 12)
++        XCTAssertGreaterThan(centred.green, 240)
++        XCTAssertEqual(centred.alpha, 255)
++        XCTAssertEqual(pixels.rgba(x: 4, y: 12).alpha, 0)
++    }
++
++    private func image(width: CGFloat, height: CGFloat) -> CGImage {
++        image(width: width, height: height, red: 1, green: 1, blue: 1)
++    }
++
++    private func image(
++        width: CGFloat,
++        height: CGFloat,
++        red: CGFloat,
++        green: CGFloat,
++        blue: CGFloat
++    ) -> CGImage {
++        let pixelWidth = Int(width)
++        let pixelHeight = Int(height)
++        let context = CGContext(
++            data: nil,
++            width: pixelWidth,
++            height: pixelHeight,
++            bitsPerComponent: 8,
++            bytesPerRow: pixelWidth * 4,
++            space: CGColorSpaceCreateDeviceRGB(),
++            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
++        )!
++        context.set
+```
+
+**File**: `Tests/StatusTrioCoreTests/RingIconInstancesRuntimeTests.swift` (modified, +192/-3)
+```diff
+@@ -575,6 +575,110 @@ final class RingIconInstancesRuntimeTests: XCTestCase {
+         )
+     }
+ 
++    /// A merged item is composed every data frame unless its inputs are
++    /// fingerprinted like standalone instances. Re-rendering identical text
++    /// rasterizes fonts and rewrites the item's layer at the refresh cadence.
++    func testUnchangedGroupWithTextDoesNotRerasterizeOnRepeatRender() throws {
++        let text = textInstance(name: "Text")
++        let group = MenuBarGroup(name: "Merged", members: [.instance(text.id)])
++        settings.menuBarInstances = MenuBarInstancesConfiguration(instances: [text])
++        settings.menuBarGroups = MenuBarGroupsConfiguration(groups: [group])
++        bar = RingRuntimeFakeBar(appearance: NSAppearance(named: .aqua)!)
++        makeRuntime()
++        runtime.start(statusBar: bar, seedPresets: false)
++
++        let updates = runtime.groupLayerContentsUpdateCount(for: group.id)
++        XCTAssertGreaterThan(updates, 0, "the first frame must still draw the group")
++
++        runtime.renderAll()
++        runtime.renderAll()
++
++        XCTAssertEqual(
++            runtime.groupLayerContentsUpdateCount(for: group.id),
++            updates,
++            "an unchanged group must not recompose or rewrite its ink layers"
++        )
++    }
++
++    /// Caching must still notice a real reading change: the composed pixels
++    /// follow the new sample instead of freezing the first frame.
++    func testGroupTextRepaintsWhenReadingChanges() throws {
++        let text = textInstance(name: "Text")
++        let group = MenuBarGroup(name: "Merged", members: [.instance(text.id)])
++        settings.menuBarInstances = MenuBarInstancesConfiguration(instances: [text])
++        settings.menuBarGroups = MenuBarGroupsConfiguration(groups: [group])
++        bar = RingRuntimeFakeBar(appearance: NSAppearance(named: .aqua)!)
++        makeRuntime()
++        runtime.start(statusBar: bar, seedPresets: false)
++
++        let updates = runtime.groupLayerContentsUpdateCount(for: group.id)
++        let before = try pixels(
++            of: try XCTUnwrap(runtime.groupLayerImageForDiagnostics(for: group.id))
++        ).bytes
++
++        var hardware = HardwareMetricsSnapshot.empty
++        hardware.samples[.cpuUsage] = HardwareMetricSample(
++            value: 42,
++            unit: .percent,
++            sampledAt: now,
++            source: .mach,
++            availability: .measured
++        )
++        store.hardwareMetrics.observable.update(hardware, now: now)
++        runtime.renderAll()
++
++        XCTAssertGreaterThan(
++            runtime.groupLayerContentsUpdateCount(for: group.id),
++            updates,
++            "a changed reading must repaint the merged item"
++        )
++        let after = try pixels(
++            of: try XCTUnwrap(runtime.groupLayerImageForDiagnostics(for: group.id))
++        ).bytes
++        XCTAssertNotEqual(before, after, "the composed pixels must follow the new reading")
++    }
++
++    /// The default group hosts the main icon. Repeating a frame with the same
++    /// scene must reuse the composed layers instead of rasterizing the main
++    /// icon again on every data tick.
++    func testUnchangedDefaultGroupWithMainIconDoesNotRerasterizeOnRepeatRender() throws {
++        let group = MenuBarGroup(
++            id: MenuBarGroup.defaultID,
++            name: "",
++            members: [.mainIcon]
++        )
++        settings.menuBarGroups = MenuBarGroupsConfiguration(groups: [group])
++        statusBarController.setVisible(true)
++        bar = RingRuntimeFakeBar(appearance: NSAppearance(named: .aqua)!)
++        makeRuntime()
++        runtime.start(statusBar: bar, seedPresets: false)
++
++        let updates = runtime.groupLayerContentsUpdateCount(for: MenuBarGroup.defaultID)
++        XCTAssertGreaterThan(updates, 0, "the first frame must still draw the main icon")
++        let baseRasters = statusBarController.groupInkBaseRasterCount
++        let overlayRasters = statusBarController.groupInkOverlayRasterCount
++        XCTAssertEqual(baseRasters, 1, "the first frame rasterizes the template base once")
++
++        runtime.renderAll()
++        runtime.renderAll()
++
++        XCTAssertEqual(
++            runtime.groupLayerContentsUpdateCount(for: MenuBarGroup.defaultID),
++            updates,
++            "an unchanged default group must reuse its composed main-icon layers"
++        )
++        XCTAssertEqual(
++            statusBarController.groupInkBaseRasterCount,
++            baseRasters,
++            "a grouped main icon must not rasterize its base again on unchanged frames"
++        )
++        XCTAssertEqual(
++            statusBarController.groupInkOverlayRasterCount,
++            overlayRasters,
++            "a grouped main icon must not rasterize its overlay again on unchanged frames"
++        )
++    }
++
+     func testLinesInstanceStillRendersImageAndWidth() throws {
+         let instance = MenuBarInstance(
+             top: MenuBarLine(segments: [.metric(.cpuUsage)])
+@
+```
+
+---
+
+### Incident Patch 3: `0fe18ee0` (2026-12-28)
+**Commit Message**: Merge pull request #471 from frankie1024/fix/wired-detection-with-tun
+
+Thanks @frankie1024 for the fix and the Surge path sample.
+
+Infer the physical link in system preference order only when a tunnel hides its type. Preserve bridge paths and explicit network signals, and cover these cases in tests.
+
+**File**: `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift` (modified, +71/-3)
+```diff
+@@ -1,6 +1,12 @@
+ import Foundation
+ import Network
+ 
++/// One interface `NWPath` reports as usable for the current path.
++struct NetworkPathInterface: Equatable, Sendable {
++    let name: String
++    let type: NWInterface.InterfaceType
++}
++
+ struct NetworkPathSnapshot: Equatable, Sendable {
+     let connected: Bool
+     let wired: Bool
+@@ -31,6 +37,64 @@ struct NetworkPathSnapshot: Equatable, Sendable {
+             wireless: wireless
          )
      }
 +
-+    @Test func aDisconnectedDisplayAnchorFallsBackToTheScreenUnderThePointer() {
-+        let activeDisplay = StatusPanelShortcutScreen(
-+            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
-+            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 875)
-+        )
-+        let remainingExternalDisplay = StatusPanelShortcutScreen(
-+            frame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_080),
-+            visibleFrame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_055)
-+        )
-+
-+        let anchor = StatusPanelShortcutPresentationPolicy.anchor(
-+            menuBarRect: NSRect(x: -400, y: 1_055, width: 24, height: 25),
-+            isMenuBarVisible: true,
-+            pointerLocation: NSPoint(x: 2_000, y: 1_069),
-+            screens: [activeDisplay, remainingExternalDisplay]
-+        )
-+
-+        #expect(anchor == .fallback(
-+            origin: NSPoint(x: 2_400, y: 1_054),
-+            preferredEdge: .minY
-+        ))
-+    }
-+
-+    /// In a fullscreen space (or with the menu bar hidden automatically) the
-+    /// screen reserves no menu-bar height, but the temporarily expanded bar
-+    /// still holds a real status item. A status-item click must keep it.
-+    @Test func aTemporarilyExpandedMenuBarKeepsItsStatusItemAnchor() {
-+        let fullscreenSpace = StatusPanelShortcutScreen(
-+            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
-+            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 900)
-+        )
-+
-+        let clickAnchor = StatusPanelShortcutPresentationPolicy.anchor(
-+            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
-+            isMenuBarVisible: true,
-+            pointerLocation: NSPoint(x: 712, y: 887),
-+            screens: [fullscreenSpace],
-+            allowsTemporaryMenuBar: true,
-+            requiresMenuBarOnPointerScreen: true
-+        )
-+        #expect(clickAnchor == .menuBar)
-+
-+        // Other entries (keyboard shortcut, right-click menu) keep the old
-+        // fallback behavior for a screen with no reserved menu bar.
-+        let shortcutAnchor = StatusPanelShortcutPresentationPolicy.anchor(
-+            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
-+            isMenuBarVisible: true,
-+            pointerLocation: NSPoint(x: 712, y: 887),
-+            screens: [fullscreenSpace]
-+        )
-+        #expect(
-+            shortcutAnchor == .fallback(
-+                origin: NSPoint(x: 720, y: 899),
-+                preferredEdge: .minY
++    /// Resolves a snapshot from `NWPath` signals.
++    ///
++    /// Explicit `.wiredEthernet` and `.wifi` reports from the system are
++    /// authoritative and are returned unchanged. When neither is reported but
++    /// `usesOther` is true, a tunnel may still be carrying the path over a
++    /// physical link. Only when the first `.other` interface is tunnel-like
++    /// does the resolver infer one physical type, choosing the first
++    /// `.wiredEthernet` or `.wifi` in `availableInterfaces` order and setting
++    /// only its corresponding flag. Non-tunnel `.other` paths keep the existing
++    /// fallback, as do tunnel paths without a physical interface.
++    static func resolve(
++        connected: Bool,
++        usesWired: Bool,
++        usesWireless: Bool,
++        usesOther: Bool,
++        availableInterfaces: [NetworkPathInterface],
++        constrained: Bool = false
++    ) -> NetworkPathSnapshot {
++        guard connected else {
++            return NetworkPathSnapshot(
++                connected: false,
++                wired: usesWired,
++                wireless: usesWireless,
++                constrained: constrained
 +            )
-+        )
-+    }
++        }
 +
-+    /// The click's own location is the trustworthy screen. A valid item rect on
-+    /// another screen (stale AppKit geometry after a display handoff) must fall
-+    /// back to the clicked screen instead of anchoring to the wrong display.
-+    @Test func aClickOnAnotherScreenRejectsTheStatusItemAnchor() {
-+        let primary = StatusPanelShortcutScreen(
-+            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
-+            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 875)
-+        )
-+        let secondary = StatusPanelShortcutScreen(
-+            frame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_080),
-+            visibleFrame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_055)
-+        )
-+
-+        let clickAnchor = StatusPanelShortcutPresentationPolicy.anchor(
-+            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
-+            isMenuBarVisible: true,
-+            pointerLocation: NSPoint(x: 2_000, y: 500),
-+            screens: [primary, secondary],
-+            requiresMenuBarOnPointerScreen: true
-+        )
-+        #expect(
-+            clickAnchor == .fallback(
-+                origin: NSPoint(x: 2_400, y: 1_054),
-+                preferredEdge: .minY
++        if usesWired || usesWireless {
++            return NetworkPathSnapshot(
++                connected: true,
++                wired: usesWired,
++                wireless: usesWireless,
++                constrained: constrained
 +            )
-+        )
++        }
 +
-+        // The keyboard shortcut is not tied to the pointer and keeps the item.
-+        let shortcutAnchor = StatusPanelShortcutPresentationPolicy.anchor(
-+            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
-+            isMenuBarVisible: true,
-+            pointerLocation: NSPoint(x: 2_000, y: 500),
-+            screens: [primary, secondary]
++        if usesOther,
++           let preferredOther = availableInterfaces.first(where: { $0.type == .other }),
++           TunnelInterfaceClassifier.isTunnelInterface(preferredOther.name),
++           let inferredPhysical = availableInterfaces.first(where: {
++               $0.type == .wiredEthernet || $0.type == .wifi
++           }) {
++            return NetworkPathSnapshot(
++                connected: true,
++                wired: inferredPhysical.type == .wiredEthernet,
++                wireless: inferredPhysical.type == .wifi,
++                constrained: constrained
++            )
++        }
++
++        return NetworkPathSnapshot(
++            connected: true,
++            wired: false,
++            wireless: false,
++            constrained: constrained
 +        )
-+        #expect(shortcutAnchor == .menuBar)
 +    }
  }
+ 
+ protocol NetworkPathMonitoring: AnyObject {
+@@ -62,10 +126,14 @@ final class NWPathConnectionMonitor: @unchecked Sendable, NetworkPathMonitoring
+                 self.lock.withLock({ self.monitor === monitor })
+             else { return }
+ 
+-            let snapshot = NetworkPathSnapshot(
++            let snapshot = NetworkPathSnapshot.resolve(
+                 connected: path.status == .satisfied,
+-                wired: path.usesInterfaceType(.wiredEthernet),
+-                wireless: path.usesInterfaceType(.wifi),
++                usesWired: path.usesInterfaceType(.wiredEthernet),
++                usesWireless: path.usesInterfaceType(.wifi),
++                usesOther: path.usesInterfaceType(.other),
++                availableInterfaces: path.availableInterfaces.map {
++                    NetworkPathInterface(name: $0.name, type: $0.type)
++                },
+                 constrained: path.isConstrained
+             )
+             let handler = self.lock.withLock { self.handler }
 ```
 
-**File**: `Tests/StatusTrioCoreTests/SystemStatusStoreTests.swift` (modified, +26/-0)
+**File**: `Tests/StatusTrioCoreTests/NetworkConnectionMonitorTests.swift` (modified, +212/-0)
 ```diff
-@@ -2479,6 +2479,32 @@ final class SystemStatusStoreTests: XCTestCase {
-         XCTAssertFalse(store.isPopoverVisible)
-     }
+@@ -1,3 +1,4 @@
++import Network
+ import XCTest
+ @testable import StatusTrioCore
  
-+    /// The screen-wake generation must advance even when an earlier system wake
-+    /// already cleared `isDisplayAsleep`: a late external display still needs
-+    /// its final post-wake check.
-+    func testScreenWakeBumpsItsGenerationAfterTheSystemWakeClearedTheFlag() async {
-+        let center = NotificationCenter()
-+        let store = SystemStatusStore(
-+            batteryMonitor: FakeBatteryMonitor(),
-+            wifiMonitor: FakeWiFiMonitor(),
-+            volumeMonitor: FakeVolumeMonitor(),
-+            wakeNotificationCenter: center
-+        )
-+        store.start()
-+        defer { store.stop() }
+@@ -45,6 +46,217 @@ final class NetworkConnectionMonitorTests: XCTestCase {
+         XCTAssertEqual(pathMonitor.cancelCount, 1)
+         monitor.stop()
+     }
 +
-+        center.post(name: NSWorkspace.didWakeNotification, object: nil)
-+        await waitUntil { store.systemWakeGeneration == 1 && !store.isDisplayAsleep }
-+
-+        center.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
-+        await waitUntil { store.displayWakeGeneration == 1 }
-+        XCTAssertEqual(
-+            store.displayWakeGeneration,
-+            1,
-+            "a late screen wake must still be observable after the flag was cleared"
++    func testTunnelPathFallsBackToAvailableWiredInterface() {
++        let snapshot = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ],
++            constrained: false
 +        )
++
++        XCTAssertTrue(snapshot.wired)
++        XCTAssertFalse(snapshot.wireless)
++        XCTAssertEqual(snapshot.connection, .ethernet)
 +    }
 +
-     func testFallbackTickSkipsWhileTheDisplayIsAsleepAndRefreshesOnDisplayWake() async {
-         let battery = FakeBatteryMonitor()
-         let wifi = FakeWiFiMonitor()
-```
-
----
-
-### Incident Patch 3: `5664ded2` (2026-12-21)
-**Commit Message**: fix(wifi): refresh details checkmark immediately after switching networks (#460)
-
-**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +10/-1)
-```diff
-@@ -2149,8 +2149,17 @@ final class SystemStatusStore: ObservableObject {
-     }
- 
-     private func applyWiFi(_ value: WiFiStatus) {
-+        let associationChanged = snapshot.wifi.state.isNetworkAssociated != value.state.isNetworkAssociated
-+            || snapshot.wifi.ssid != value.ssid
-         publish(snapshot.replacingWiFi(value))
--        wifiNetworks.refresh(nameAccess: value.nameAccess)
-+        if associationChanged {
-+            // A cached scan carries the BSSID from the previous association.
-+            // Bypass its cadence floor when the system reports a new Wi-Fi
-+            // association so the details page cannot mark the old network.
-+            wifiNetworks.refreshNow(nameAccess: value.nameAccess)
-+        } else {
-+            wifiNetworks.refresh(nameAccess: value.nameAccess)
-+        }
-     }
- 
-     private func applyConnection(_ path: NetworkPathSnapshot) {
-```
-
-**File**: `Tests/StatusTrioCoreTests/WiFiNetworkScanCadenceTests.swift` (modified, +47/-1)
-```diff
-@@ -100,6 +100,45 @@ final class WiFiNetworkScanCadenceTests: XCTestCase {
-         controller.deactivate()
-     }
- 
-+    func testSSIDChangeRescansImmediatelyInsideTheAutomaticScanInterval() async {
-+        let scanner = FakeWiFiNetworkScanner()
-+        let wifiMonitor = CadenceWiFiMonitor()
-+        let controller = WiFiNetworkController(
-+            scanWorker: scanner,
-+            minimumScanInterval: 120
-+        )
-+        let store = SystemStatusStore(
-+            batteryMonitor: CadenceBatteryMonitor(),
-+            wifiMonitor: wifiMonitor,
-+            volumeMonitor: CadenceVolumeMonitor(),
-+            wifiNetworks: controller,
-+            initialSnapshot: StatusSnapshot(
-+                battery: .placeholder,
-+                wifi: WiFiStatus(
-+                    state: .connected,
-+                    rssi: -50,
-+                    ssid: "Studio",
-+                    nameAccess: .authorized
-+                ),
-+                volume: .placeholder
-+            )
++    func testTunnelPathFallsBackToAvailableWiFiInterface() {
++        let snapshot = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ]
 +        )
 +
-+        store.start()
-+        store.activateWiFiPanel()
-+        await waitUntil { scanner.scanCount == 1 }
-+
-+        wifiMonitor.send(WiFiStatus(
-+            state: .connected,
-+            rssi: -55,
-+            ssid: "Guest",
-+            nameAccess: .authorized
-+        ))
-+
-+        await waitUntil { scanner.scanCount == 2 }
-+        store.stop()
++        XCTAssertFalse(snapshot.wired)
++        XCTAssertTrue(snapshot.wireless)
++        XCTAssertEqual(snapshot.connection, .wifi)
 +    }
 +
-     /// A scan that is still in flight must never be started twice.
-     func testAScanInFlightIsNotDuplicated() async {
-         let scanner = FakeWiFiNetworkScanner()
-@@ -411,7 +450,14 @@ private final class CadenceBatteryMonitor: BatteryMonitoring {
- 
- @MainActor
- private final class CadenceWiFiMonitor: WiFiMonitoring {
--    let updates = AsyncStream<WiFiStatus> { $0.finish() }
-+    let updates: AsyncStream<WiFiStatus>
-+    private let continuation: AsyncStream<WiFiStatus>.Continuation
++    func testTunnelPathRespectsPhysicalInterfaceOrder() {
++        let wiredFirst = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ],
++            constrained: true
++        )
++        XCTAssertEqual(wiredFirst.connection, .ethernet)
++        XCTAssertTrue(wiredFirst.wired)
++        XCTAssertFalse(wiredFirst.wireless)
++        XCTAssertTrue(wiredFirst.constrained)
 +
-+    init() {
-+        (updates, continuation) = AsyncStream.makeStream()
++        let wifiFirst = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        XCTAssertEqual(wifiFirst.connection, .wifi)
++        XCTAssertFalse(wifiFirst.wired)
++        XCTAssertTrue(wifiFirst.wireless)
 +    }
 +
-+    func send(_ value: WiFiStatus) { continuation.yield(value) }
-     func start() {}
-     func stop() {}
-     func refresh() {}
++    func testNonTunnelOtherPathDoesNotFallBackToPhysicalInterface() {
++        let bridgeAndWired = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let bridgeAndWiFi = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "en0", type: .wifi)
++            ]
++        )
++        let bridgeBeforeTunnelAndWired = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "bridge0", type: .other),
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let missingOther = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: true,
++            availableInterfaces: [
++                NetworkPathInterface(name: "en0", type: .wifi),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++        let notUsingOther = NetworkPathSnapshot.resolve(
++            connected: true,
++            usesWired: false,
++            usesWireless: false,
++            usesOther: false,
++            availableInterfaces: [
++                NetworkPathInterface(name: "utun4", type: .other),
++                NetworkPathInterface(name: "en5", type: .wiredEthernet)
++            ]
++        )
++
++        for (name, snapshot) in [
++            ("bridge + wired", bridgeAndWired),
++            ("bridge + Wi-Fi", bridgeAndWiFi),
++            ("b
 ```
 
-**File**: `release-notes/1.3.0/en.md` (modified, +1/-0)
+**File**: `docs/ethernet-link-status.md` (modified, +19/-1)
 ```diff
-@@ -23,6 +23,7 @@
- - Clicking the menu bar icon now opens the panel while another app is full screen.
- - Power readings in the battery details are more accurate: "System power (estimate)" on power, "Battery discharge (estimate)" on battery.
- - A location permission refused for Wi-Fi can be requested again instead of staying stuck at network names unavailable.
-+- The Wi-Fi details list now refreshes its connected-network checkmark immediately after you switch networks, instead of briefly showing the previous connection.
- - With the system's Reduce Motion turned on, the settings interface no longer plays transition animations.
+@@ -88,6 +88,22 @@ comes from the system configuration store instead:
+    wired interfaces, otherwise the first wired interface that has a service. The
+    display name of whichever interface it resolved travels with the result.
  
- ## Thanks
++The connection kind itself treats system reports and tunnel inference
++differently. When `NWPath` explicitly reports `.wiredEthernet` or `.wifi`,
++`NetworkPathSnapshot.resolve` keeps those flags unchanged, even if `.other` is
++also present. A tunnel can instead hide the physical link: when a connected path
++has neither physical report, `usesInterfaceType(.other)` is true, and the first
++`.other` interface is a tunnel name
++([`TunnelInterfaceClassifier`](../Sources/StatusTrioCore/Models/VPNStatus.swift)),
++the resolver infers the underlying type from the first `.wiredEthernet` or
++`.wifi` in `availableInterfaces` order. `availableInterfaces` order therefore
++decides which type is reported, and only that type's flag is set.
++
++A non-tunnel `.other` path, such as a bridge preceding a tunnel and a physical
++interface, keeps its existing `.other` result. A tunnel path whose available
++interfaces contain no physical type (some `includeAllNetworks` configurations)
++also stays `.other`.
++
+ The third step is what keeps a VPN honest. A tunnel claims the primary service
+ while it is up, so reading "whatever is primary" would print the tunnel's address
+ under an Ethernet title. The wired interface's own service is reported instead,
+@@ -233,6 +249,8 @@ nothing has to be mirrored by hand.
+ - `SystemStatusStoreTests` — when the read starts and stops, and that a restricted
+   path reaches `isNetworkConstrained`.
+ - `NetworkConnectionMonitorTests` — that the whole `NWPathSnapshot` is forwarded,
+-  not just the connection derived from it.
++  not just the connection derived from it, that explicit physical reports take
++  precedence, and that tunnel inference respects `availableInterfaces` order
++  without reclassifying non-tunnel `.other` paths.
+ - `StatusIconRendererTests` — that the Ethernet row's Wi-Fi icon is full whatever
+   the Wi-Fi radio reports.
 ```
 
-**File**: `release-notes/1.3.0/zh-Hans.md` (modified, +1/-0)
+**File**: `docs/superpowers/plans/2026-12-28-pr-471-tunnel-interface-order.md` (added, +38/-0)
 ```diff
-@@ -23,6 +23,7 @@
- - 其他 App 全屏时，点菜单栏图标现在能正常弹出面板。
- - 电池详情的功率读数更准：接电显示「系统功耗（估算）」，拔电显示「电池放电（估算）」。
- - Wi-Fi 定位授权被拒后可以重新发起，不再卡在「无法显示网络名」。
-+- Wi-Fi 详情列表在切换网络后会立即刷新当前连接勾选，不再短暂显示上一个网络。
- - 系统开启「减弱动态效果」后，设置界面也不再播放过渡动画。
- 
- ## 致谢
+@@ -0,0 +1,38 @@
++# PR #471 隧道下的网卡优先级修复计划
++
++> 原 PR 已按偏好顺序选择网卡。本计划修正评审期间一度引入的固定有线优先行为，并保留对非隧道接口的保护。
++
++**目标**　当 TUN 隐藏底层连接类型时，按系统偏好顺序推断物理网卡，避免把优先的 Wi-Fi 显示成有线。
++
++**方案**　沿用 Swift、Network.framework 和 XCTest。只在 `NetworkPathSnapshot.resolve` 的隧道分支选取第一个物理接口，保留现有名称检查。偏好顺序只能用于推断，无法证明实际流量路径。
++
++**依据**　[PR #471](https://github.com/lingyired/status-trio/pull/471) 和 [Apple 对 availableInterfaces 的说明](https://developer.apple.com/documentation/network/nwpath/availableinterfaces)。工作区基于 `c95a82a2`，保留已有的桥接保护。
++
++## Global Constraints
++
++- 支持 macOS 13 及以上。
++- 不改全局有线优先规则、权限、采样、设置和 UI。直接报告的物理类型优先于推断。
++
++## Review Focus
++
++1. TUN 与两块物理网卡共存时，两种顺序分别选中对应的第一块。
++2. 首个 other 是桥接时，即使后面有隧道也不回退。
++3. 未使用 other 或列表缺少 other 时，不推断网卡。
++4. 断网时不凭可用接口补出连接，显式物理信号不被隧道覆盖。
++5. 低数据模式随快照保留，无物理接口时仍为 other。
++
++### Task 1: 恢复隧道下的接口顺序并补回归测试
++
++**文件与接口**　先读 `.agents/rules/network.md`。测试改 `Tests/StatusTrioCoreTests/NetworkConnectionMonitorTests.swift`，实现改 `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift`，同步 `docs/ethernet-link-status.md`。保留 `NetworkPathSnapshot.resolve(connected:usesWired:usesWireless:usesOther:availableInterfaces:constrained:)` 的签名和返回类型。
++
++- [x] 1. 将双网卡测试改名为 `testTunnelPathRespectsPhysicalInterfaceOrder`。断言有线在前返回 `.ethernet` 和 `(true, false)`，Wi-Fi 在前返回 `.wifi` 和 `(false, true)`，两个布尔值依次为 wired、wireless。至少一例传入并断言 `constrained: true`。
++- [x] 2. 扩展普通 other 测试，覆盖 `bridge0 + Wi-Fi`、`bridge0 + utun4 + Ethernet`、缺少 other、`usesOther == false` 但有 utun4 和物理网卡。均断言 `.other` 及两个标志为 false。显式物理信号测试增加 `usesOther == true` 的交叉情况。断网测试同时断言两个标志为 false，保留原有单网卡和无物理网卡用例。
++- [x] 3. 执行 `bash scripts/test.sh 'NetworkConnectionMonitorTests'`。确认中间版本把 Wi-Fi 在前的场景判成有线，记录失败断言。
++- [x] 4. 仅在已联网、无显式物理信号、使用 other 且第一个 other 名称通过 `TunnelInterfaceClassifier.isTunnelInterface` 时，按列表顺序取第一个 wiredEthernet 或 wifi，仅置对应标志。保留 constrained 和原有兜底。修改英文注释与文档，区分系统显式报告和隧道推断。
++- [x] 5. 重跑 `bash scripts/test.sh 'NetworkConnectionMonitorTests'` 并执行 `git diff --check`，均应成功。由主会话复核差异、执行网络与展示相关 quick 和 docs 验证，记录未实测项。
++
++## 验证结果
++
++- 评审期间的中间版本中，双网卡测试的 3 个断言失败，包括 Wi-Fi 排在前面时返回有线。修复后网络监控器的 9 个测试全部通过。
++- `quick` 覆盖网络、状态面板、图标和菜单，共 63 项通过（含上述 9 项）。另跑 `PrimaryLinkResolverTests|PrimaryLinkControllerTests`，22 项通过。`docs` 和 `git diff --check` 通过。
++- 真实 TUN 与双网卡切换、macOS 13 运行情况仍需实机验证。
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #471** (2026-12-28): fix(network): resolve underlying physical link when TUN claims default route (@frankie1024)
 - **PR #456** (2026-12-18): fix(menu): keep status-item menus below the menu bar on macOS 26+ (@JimMoen)
 - **PR #447** (2026-12-15): fix(hardware): keep CPU frequency visible and weight it by core count (@lingyired)
 - **PR #444** (closed): Place new menu-bar instances near the main icon on first show (@lingyired)
 - **PR #442** (2026-12-14): Reduce disk sampling, menu bar rebuilds, and settings writes (@lingyired)
 - **PR #441** (2026-12-14): Fix search verification and resume menu-bar sampling on display wake (@lingyired)
-- **PR #440** (2026-12-14): Improve Settings search relevance and metric navigation (@lingyired)
 
 ---
 
@@ -2565,62 +2779,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge origin/main into visibility compatibility fix
+## X. network): limit physical link inference to tunnel paths
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77f175c2`: Merge origin/main into visibility compatibility fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d5bafaa`: network): limit physical link inference to tunnel paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/NetworkConnectionMonitor.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Capability is detected from the registry fields, not the CPU
-        // architecture. Unsupported drivers still return .unsupported below.
-            guard IORegistryEntryCreateIterator(
-                accelerator,
-                kIOServicePlane,
-                IOOptionBits(kIORegistryIterateRecursively),
-                &children
-            ) == KERN_SUCCESS else {
-                    if dictionary["AppUsage"] != nil
-                        || dictionary["accumulatedGPUTime"] != nil {
-                        sawUsageField = true
-                    }
-        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
-            totalTime = directTime
-        } else {
-            guard let usage = properties["AppUsage"] as? [Any] else { return nil }
-            for element in usage {
-                guard let entry = element as? [String: Any] else { continue }
-                if let value = numberValue(entry["accumulatedGPUTime"]) {
-                    totalTime &+= value
-                    queueCount += 1
-                }
+/// One interface `NWPath` reports as usable for the current path.
+struct NetworkPathInterface: Equatable, Sendable {
+    let name: String
+    let type: NWInterface.InterfaceType
+}
+
+    /// Explicit `.wiredEthernet` and `.wifi` reports from the system are
+    /// authoritative and are returned unchanged. When neither is reported but
+    /// `usesOther` is true, a tunnel may still be carrying the path over a
+    /// physical link. Only when the first `.other` interface is tunnel-like
+    /// does the resolver infer one physical type, choosing the first
+    /// `.wiredEthernet` or `.wifi` in `availableInterfaces` order and setting
+    /// only its corresponding flag. Non-tunnel `.other` paths keep the existing
+    /// fallback, as do tunnel paths without a physical interface.
+        availableInterfaces: [NetworkPathInterface],
+           let preferredOther = availableInterfaces.first(where: { $0.type == .other }),
+           TunnelInterfaceClassifier.isTunnelInterface(preferredOther.name),
+           let inferredPhysical = availableInterfaces.first(where: {
+               $0.type == .wiredEthernet || $0.type == .wifi
+                wired: inferredPhysical.type == .wiredEthernet,
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        #if arch(arm64)
-        #else
-        return false
-        #endif
-            guard IORegistryEntryGetChildIterator(accelerator, kIOServicePlane, &children) == kIOReturnSuccess else {
-                    if dictionary["AppUsage"] != nil { sawUsageField = true }
-        guard let usage = properties["AppUsage"] as? [Any] else { return nil }
-        for element in usage {
-            guard let entry = element as? [String: Any] else { continue }
-            if let value = numberValue(entry["accumulatedGPUTime"]) {
-                totalTime &+= value
-            }
-            if let value = numberValue(entry["accumulatedGPUQueueCount"]) {
-                queueCount += Int(clamping: value)
+    /// When a TUN/VPN interface claims the default route, `NWPath` reports
+    /// `usesInterfaceType(.other) == true` and `false` for both `.wiredEthernet`
+    /// and `.wifi` even though the underlying physical interface is active in
+    /// `availableInterfaces`. Falling back to the first physical interface in
+    /// `availableInterfaces` preserves macOS service priority while keeping
+    /// non-tunnel paths unchanged.
+        availableInterfaceTypes: [NWInterface.InterfaceType],
+           let underlying = availableInterfaceTypes.first(where: {
+               $0 == .wiredEthernet || $0 == .wifi
+                wired: underlying == .wiredEthernet,
+                wireless: underlying == .wifi,
+                availableInterfaceTypes: path.availableInterfaces.map(\.type),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77f175c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d5bafaa` are properly handled with clean fallback behavior.
