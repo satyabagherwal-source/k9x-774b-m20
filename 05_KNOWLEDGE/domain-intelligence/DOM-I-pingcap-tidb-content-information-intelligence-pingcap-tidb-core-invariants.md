@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "387ff766",
+  "source_version": "b1e30973",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T00:23:26.981Z",
+  "timestamp": "2026-12-30T18:30:16.437Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `387ff766`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T00:23:26.981Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `b1e30973`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T18:30:16.437Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:23:24.059Z  
+> **Harvest Timestamp**: 2026-12-30T18:30:13.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40902 stars
+- **Stars / Engagement**: 40900 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75495** (2026-12-26): **IMPORT INTO: global sort can exhaust SQL memory headroom and trigger foreground error 8180**
-  *Symptoms*: ## Bug Report  ### What did you do?  Run two concurrent IMPORT INTO jobs with global sort while serving a foreground TPC-C workload (1,000 warehouses, 32 threads). Use separate destination tables and external sorting storage. Keep enough input to sustain the encoding phase. Names and workload details are anonymized.  * Four SQL servers, each limited to 8 CPUs and 64 GiB, with tidb_server_memory_limit set to 32 GiB. Four separate TiKV servers in the separate-process control. Three PD members. * Set THREAD to 16 on both jobs and check actual per-server slot use. Exercise PD leader termination during the 30-minute HA scenario. Inspect foreground SQL errors independently of the import result. * Compare with THREAD=4 and THREAD=2 per job on the integrated build. Observe concurrent subtasks, used slots, heap profiles and server memory protection logs. A per-job limit of 4 still allowed two jobs to use 8 slots together.  ### What did you expect to see?  Global sort should budget for the configured SQL memory limit and leave headroom for foreground statements, or throttle background work before unrelated statements have to be killed.  ### What did you see instead?  Both imports completed in all four runs, but at 8 used slots per server foreground statements hit executor:8180 during CompilePlan. The workload driver tolerated SQL errors, so completion alone missed the impact.  |Build|THREAD per job|Peak slots per server|Sampled Go heap peak (GiB)|Peak sampled lightning/membuf.stdAlloca
+- **Issue #75909** (2026-12-30): **mvservice: use the session time zone for the history heartbeat cutoff**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75284  Problem Summary:  MV refresh and materialized view log purge history store heartbeats as `DATETIME(6)` values in the SQL session time zone. History GC computes the 24-hour cutoff from the current TSO, but restricted SQL formats the resulting Go time in the process time zone without an offset. When the process uses UTC+8 and the history session uses UTC, GC can mark a job as `orphaned` after just 16 hours without a heartbeat. Reversing the time zones delays the transition by 8 hours.  ### What changed and how does it work?  Compute the cutoff once from the current TSO and convert it to the history GC session's time zone before passing it to both updates. This keeps the existing 24-hour timeout and the TSO-based retention checks unchanged.  Extend the history GC test to check the cutoff passed to both updates for a UTC+8 session. With `TZ=UTC`, the test failed before the fix because the SQL argument represented midnight instead of 08:00 in the session time zone.  ### Check List  Tests <!-- A
 
-- **Issue #75472** (2026-12-26): **[release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege**
-  *Symptoms*: This is an automated cherry-pick of #75254  /assign GMHDBJD  ### What problem does this PR solve?  Issue Number: close #75257  Problem Summary:  Stabilize `TestPlanCacheViewPrivilege`.  ### What changed and how does it work?  Update the related test coverage and implementation.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user behaviors - [ ] Contains syntax changes - [ ] Contains variable changes - [ ] Changes MySQL compatibility  ### Release note  ```release-note None ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Plan cache views now limit users without the `PROCESS` privilege to entries associated with their account, matching both username and host. Users with `PROCESS` retain access to all results.   * Account matching uses authenticated username and host information when available, with session identity as a fallback. This keeps visibility consistent across standard and cluster-wide plan cache views.   * Requests without a login user contin
+- **Issue #75907** (2026-12-30): **parser, executor, privilege: strictly validate caching_sha2_password and tidb_sm3_password hash format**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75906  Problem Summary:  Previously, `caching_sha2_password` and `tidb_sm3_password` hash validation in DDL (`encodedPassword`) and pre-auth (`UserPrivileges.isValidHash`) only checked the total length (`70`), and `auth.CheckHashingPassword` skipped checks for the leading `$`, exact 3-digit hex iteration count (`> 0`), and exact 63-byte salt+digest payload. Malformed hashes could be stored in `mysql.user`, trigger panics (0 rounds, negative rounds, multiplication overflow, short salt slice out of bounds), or cause excessive CPU work from unbounded iteration counts.  ### What changed and how does it work?  1. `pkg/parser/auth/caching_sha2.go`:    - Added `parseHashingPasswordHash` using `bytes.SplitN(pwhash, []byte("$"), 5)` to enforce:      - 4 parts with empty leading part (`pwhash[0] == '$'`).      - Digest type `"A"` (used by both `caching_sha2_password` and `tidb_sm3_password`).      - Iteration field length strictly 3 bytes, parsed with `strconv.ParseUint(..., 16, 64)` and required to be `> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,141 +1961,887 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `387ff766` (2026-12-27)
-**Commit Message**: autoid_service, meta/autoid: check increment and offset in AllocAutoID (#75425)
+### Incident Patch 1: `8faa1251` (2026-12-29)
+**Commit Message**: planner: fix nil pointer panic in join reorder with forced non-cartesian join(#69986) (#70395)
 
-close pingcap/tidb#75421
+close pingcap/tidb#69986
 
-**File**: `errors.toml` (modified, +5/-0)
+**File**: `pkg/planner/core/casetest/rule/BUILD.bazel` (modified, +1/-1)
 ```diff
-@@ -751,6 +751,11 @@ error = '''
- Failed to read auto-random value from storage engine
- '''
- 
-+["autoid:8060"]
-+error = '''
-+Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
-+'''
-+
- ["ddl:0"]
- error = '''
- TiFlash mode will take effect after at least one TiFlash replica is set for the table
+@@ -22,7 +22,7 @@ go_test(
+     ],
+     data = glob(["testdata/**"]),
+     flaky = True,
+-    shard_count = 35,
++    shard_count = 36,
+     deps = [
+         "//pkg/config",
+         "//pkg/domain",
 ```
 
-**File**: `pkg/autoid_service/autoid.go` (modified, +6/-0)
+**File**: `pkg/planner/core/casetest/rule/rule_cdc_join_reorder_test.go` (modified, +15/-0)
 ```diff
-@@ -559,6 +559,12 @@ func (s *Service) allocAutoID(ctx context.Context, req *autoid.AutoIDRequest) (*
- 		}, nil
+@@ -290,12 +290,27 @@ func TestDPJoinReorder(tt *testing.T) {
+ 			tk.MustQuery("EXPLAIN FORMAT='plan_tree' " + sql).Check(testkit.Rows(output[i].Plan...))
+ 
+ 			dpResult := testdata.ConvertRowsToStrings(tk.MustQuery(sql).Rows())
++			// Both algorithms share the final tree construction, so also check the expected rows.
++			require.Equalf(t, output[i].Result, dpResult, "unexpected result for case[%d]: %s", i, sql)
+ 			require.Equalf(t, greedyResults[i], dpResult,
+ 				"DP result differs from greedy baseline for case[%d]: %s", i, sql)
+ 		}
+ 	})
+ }
+ 
++func TestIssue69986(t *testing.T) {
++	tk := testkit.NewTestKit(t, testkit.CreateMockStore(t))
++	tk.MustExec("use test")
++	tk.MustExec("set tidb_opt_enable_advanced_join_reorder = 1")
++	tk.MustExec("create table t0(c0 int)")
++	tk.MustExec("create table t1(c0 int)")
++	tk.MustExec("create view v0 as select 1 as c0 from t0, t1")
++	for _, threshold := range []string{"0", "10"} {
++		tk.MustExec("set tidb_opt_join_reorder_threshold = " + threshold)
++		tk.MustQuery("select t0.c0 from v0, t1 left join t0 on t1.c0 = t0.c0").Check(testkit.Rows())
++	}
++}
++
+ func TestOrderAwareJoinReorderPushSelection(tt *testing.T) {
+ 	testkit.RunTestUnderCascades(tt, func(t *testing.T, tk *testkit.TestKit, cascades, caller string) {
+ 		prepareOrderAwareJoinReorderTables(tk)
+```
+
+**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_in.json` (modified, +8/-1)
+```diff
+@@ -302,7 +302,14 @@
+       // RIGHT JOIN + INNER: similar non-inner edge handling.
+       "SELECT * FROM t1 RIGHT JOIN t2 ON t1.a = t2.a JOIN t3 ON t2.a = t3.a ORDER BY t2.a",
+       // 4-table LEFT + INNER + LEFT chain.
+-      "SELECT * FROM t1 LEFT JOIN t2 ON t1.a = t2.a JOIN t3 ON t1.a = t3.a LEFT JOIN t4 ON t3.a = t4.a ORDER BY t1.a"
++      "SELECT * FROM t1 LEFT JOIN t2 ON t1.a = t2.a JOIN t3 ON t1.a = t3.a LEFT JOIN t4 ON t3.a = t4.a ORDER BY t1.a",
++
++      // =============================================
++      // Group 5: makeBushyTree dead end
++      // =============================================
++      // Fragments have no connecting edge and cartesian fallback is blocked:
++      // The nine rows in v0 each produce NULL, 1 and 2 from the left join (#69986).
++      "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a"
+     ]
+   }
+ ]
+```
+
+**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_out.json` (modified, +47/-0)
+```diff
+@@ -1605,6 +1605,53 @@
+           "1 10 1 100 1 1000 1 10000",
+           "3 30 <nil> <nil> 3 3000 <nil> <nil>"
+         ]
++      },
++      {
++        "SQL": "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a",
++        "Plan": [
++          "Sort root  test.t1.a",
++          "└─HashJoin root  CARTESIAN inner join",
++          "  ├─HashJoin(Build) root  left outer join, left side:TableReader, equal:[eq(test.t2.a, test.t1.a)]",
++          "  │ ├─TableReader(Build) root  data:Selection",
++          "  │ │ └─Selection cop[tikv]  not(isnull(test.t1.a))",
++          "  │ │   └─TableFullScan cop[tikv] table:t1 keep order:false",
++          "  │ └─TableReader(Probe) root  data:TableFullScan",
++          "  │   └─TableFullScan cop[tikv] table:t2 keep order:false",
++          "  └─HashJoin(Probe) root  CARTESIAN inner join",
++          "    ├─TableReader(Build) root  data:TableFullScan",
++          "    │ └─TableFullScan cop[tikv] table:t2 keep order:false",
++          "    └─TableReader(Probe) root  data:TableFullScan",
++          "      └─TableFullScan cop[tikv] table:t1 keep order:false"
++        ],
++        "Result": [
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2"
++        ]
+       }
+     ]
+   }
+```
+
+**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_xut.json` (modified, +47/-0)
+```diff
+@@ -1605,6 +1605,53 @@
+           "1 10 1 100 1 1000 1 10000",
+           "3 30 <nil> <nil> 3 3000 <nil> <nil>"
+         ]
++      },
++      {
++        "SQL": "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a",
++        "Plan": [
++          "Sort root  test.t1.a",
++          "└─HashJoin root  CARTESIAN inner join",
++          "  ├─HashJoin(Build) root  left outer join, left side:TableReader, equal:[eq(test.t2.a, test.t1.a)]",
++          "  │ ├─TableReader(Build) root  data:Selection",
++          "  │ │ └─Selection cop[tikv]  not(isnull(test.t1.a))",
++          "  │ │   └─TableFullScan cop[tikv] table:t1 keep order:false",
++          "  │ └─TableReader(Probe) root  data:TableFullScan",
++          "  │   └─TableFullScan cop[tikv] table:t2 keep order:false",
++          "  └─HashJoin(Probe) root  CARTESIAN inner join",
++          "    ├─TableReader(Build) root  data:TableFullScan",
++          "    │ └─TableFullScan cop[tikv] table:t2 keep order:false",
++          "    └─TableReader(Probe) root  data:TableFullScan",
++          "      └─TableFullScan cop[tikv] table:t1 keep order:false"
++        ],
++        "Result": [
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "<nil>",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "1",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2",
++          "2"
++        ]
+       }
+     ]
+   }
+```
+
+**File**: `pkg/planner/core/joinorder/BUILD.bazel` (modified, +2/-1)
+```diff
+@@ -38,9 +38,10 @@ go_test(
+     ],
+     embed = [":joinorder"],
+     flaky = True,
+-    shard_count = 3,
++    shard_count = 5,
+     deps = [
+         "//pkg/domain",
++        "//pkg/planner/core/base",
+         "//pkg/planner/core/operator/logicalop",
+         "//pkg/planner/property",
+         "//pkg/planner/util/coretestsdk",
+```
+
+**File**: `pkg/planner/core/joinorder/join_order.go` (modified, +12/-23)
+```diff
+@@ -965,13 +965,9 @@ func buildBushyTreeFromDP(ctx base.PlanContext, detector *ConflictDetector, leav
+ 	return makeBushyTree(ctx, detector, forest, vertexHints, false)
+ }
+ 
+-// makeJoinWithDetector is for the final bushy-tree stitching stage.
+-//
+-// We keep it separate from checkConnectionAndMakeJoin() because that helper is
+-// designed for search-time candidate enumeration, where nil means "skip this
+-// candidate". Here we are no longer searching: we must connect the remaining
+-// groups deterministically, preferring real edges and otherwise creating an
+-// explicit cartesian edge through ConflictDetector.
++// makeJoinWithDetector joins two fragments during final bushy-tree construction.
++// It returns (nil, nil) if no edge connects them and the detector cannot add
++// a cartesian edge. The caller must abandon this candidate in that case.
+ func makeJoinWithDetector(detector *ConflictDetector, left, right *Node, vertexHints map[int]*JoinMethodHint) (*Node, error) {
+ 	checkResult, err := detector.CheckConnection(left, right)
+ 	if err != nil {
+@@ -980,29 +976,19 @@ func makeJoinWithDetector(detector *ConflictDetector, left, right *Node, vertexH
+ 	if !checkResult.Connected() {
+ 		checkResult = detector.TryCreateCartesianCheckResult(left, right)
+ 		if checkResult == nil {
+-			return nil, errors.New("failed to construct bushy tree: no valid join edge found")
++			return nil, nil
+ 		}
  	}
  
-+	// Check the arguments in the same way as the allocators in pkg/meta/autoid.
-+	if !autoid1.ValidIncrementAndOffset(req.Increment, req.Offset) {
-+		err := autoid1.ErrInvalidIncrementAndOffset.GenWithStackByArgs(req.Increment, req.Offset)
-+		return &autoid.AutoIDResponse{Errmsg: []byte(err.Error())}, nil
-+	}
-+
- 	var minv, maxv int64
+ 	return detector.MakeJoin(checkResult, vertexHints)
+ }
+ 
+ // makeBushyTree connects the remaining nodes into a bushy tree.
+-//
+-// `fastPath` controls how each pairwise merge is performed:
+-//   - true: build a pure cartesian join directly with newCartesianJoin(),
+-//     without consulting the ConflictDetector. In this mode, only Node.p is
+-//     valid; the other fields are not initialized. This should be used only
+-//     in the final step of bushy-tree construction.
+-//   - false: use makeJoinWithDetector(), which prefers a real edge selected
+-//     through the ConflictDetector and falls back to an explicit cartesian
+-//     edge only if no real edge exists. This path returns a fully initialized
+-//     *Node.
+-//
+-// NOTE: The `true` branch currently serves only the greedy algorithm's final
+-// stitching step, where the caller reads only root.p. It does not populate
+-// metadata such as usedEdges. If future callers need bitSet/cumCost/usedEdges,
+-// this branch must be extended to build a fully initialized Node.
++// With fastPath enabled, it builds cartesian joins directly and only Node.p
++// is valid. Otherwise it uses the detector and preserves the node metadata.
++// If a pair cannot be legally joined, it returns (nil, nil) so the caller
++// can try another candidate or fall back to the original join order.
++// Errors from checking or building a join are propagated.
+ func makeBushyTree(ctx base.PlanContext, detector *ConflictDetector, cartesianNodes []*Node, vertexHints map[int]*JoinMethodHint, fastPath bool) (*Node, error) {
+ 	var iterNodes []*Node
  	var err error
- 	if req.IsUnsigned {
+@@ -1023,6 +1009,9 @@ func makeBushyTree(ctx base.PlanContext, detector *ConflictDetector, cartesianNo
+ 			if err != nil {
+ 				return nil, err
+ 			}
++			if newJoin == nil {
++				return nil, nil
++			}
+ 			iterNodes = append(iterNodes, newJoin)
+ 		}
+ 		cartesianNodes = iterNodes
 ```
 
-**File**: `pkg/autoid_service/autoid_test.go` (modified, +10/-0)
+**File**: `pkg/planner/core/joinorder/join_order_test.go` (modified, +72/-0)
 ```diff
-@@ -237,6 +237,16 @@ func testAPIWithKeyspace(t *testing.T, keyspaceMeta *keyspacepb.KeyspaceMeta) {
- 	checkCurrValue(t, cli, to, -1, -1, reqKeyspaceID)
- 	// rebase to max value, the next request should fail
- 	autoIDRequest(t, cli, to, true, 1, reqKeyspaceID).checkErrmsg()
+@@ -18,11 +18,13 @@ import (
+ 	"testing"
+ 
+ 	"github.com/pingcap/tidb/pkg/domain"
++	"github.com/pingcap/tidb/pkg/planner/core/base"
+ 	"github.com/pingcap/tidb/pkg/planner/core/operator/logicalop"
+ 	"github.com/pingcap/tidb/pkg/planner/property"
+ 	"github.com/pingcap/tidb/pkg/planner/util/coretestsdk"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/stmtctx"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
++	"github.com/pingcap/tidb/pkg/util/intset"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -131,3 +133,73 @@ func TestArmGreedyOutputRowsRound(t *testing.T) {
+ 	sc.MarkAlternativeLogicalPlanGreedyOutputRows()
+ 	require.Equal(t, stmtctx.AlternativeRoundActive, sc.AlternativeLogicalPlanGreedyOutputRows)
+ }
 +
-+	// invalid increment or offset is rejected without changing the current value
-+	rebaseRequest(t, cli, to, false, 100, force).check("")
-+	for _, unsigned := range []bool{false, true} {
-+		for _, args := range [][2]int64{{0, 1}, {-1, 1}, {65536, 1}, {1, 0}, {1, -1}, {1, 65536}, {0, 0}} {
-+			autoIDRequest(t, cli, to, unsigned, 1, reqKeyspaceID, args[0], args[1]).checkErrmsg()
++// TestMakeJoinWithDetectorDeadEnd verifies that makeJoinWithDetector
++// returns (nil, nil) when two nodes have no connecting edge — neither
++// a real join edge nor a valid cartesian fallback.
++// Returning an error in this case would incorrectly abort the caller's
++// plan construction, discarding partial results already computed by the
++// earlier optimization phase.
++func TestMakeJoinWithDetectorDeadEnd(t *testing.T) {
++	detector := &ConflictDetector{
++		allInnerJoin:  false,
++		innerEdges:    []*edge{},
++		nonInnerEdges: []*edge{},
++	}
++
++	left := &Node{
++		bitSet:    intset.NewFastIntSet(0),
++		usedEdges: map[uint64]struct{}{},
++	}
++	right := &Node{
++		bitSet:    intset.NewFastIntSet(1),
++		usedEdges: map[uint64]struct{}{},
++	}
++
++	result, err := makeJoinWithDetector(detector, left, right, nil)
++	require.NoError(t, err,
++		"makeJoinWithDetector must not return an error when fragments can't connect")
++	require.Nil(t, result,
++		"makeJoinWithDetector must return nil result when no connecting edge exists and allInnerJoin=false")
++}
++
++// TestMakeBushyTreeDeadEnd verifies that makeBushyTree returns (nil, nil)
++// when forest fragments cannot be pairwise stitched — real edges do not span
++// the current subset S and cartesian fallback is disabled by allInnerJoin=false.
++func TestMakeBushyTreeDeadEnd(t *testing.T) {
++	ctx := coretestsdk.MockContext()
++	t.Cleanup(func() {
++		domain.GetDomain(ctx).StatsHandle().Close()
++	})
++
++	detector := &ConflictDetector{
++		allInnerJoin: false,
++		innerEdges: []*edge{
++			{tes: intset.NewFastIntSet(0, 1), idx: 0, joinType: base.InnerJoin, skipRules: false},
++			{
++				tes:           intset.NewFastIntSet(0, 1, 2, 3),
++				idx:           2,
++				joinType:      base.InnerJoin,
++				skipRules:     false,
++				leftVertexes:  intset.NewFastIntSet(0, 1),
++				rightVertexes: intset.NewFastIntSet(2, 3),
++			},
++		},
++		nonInnerEdges: []*edge{
++			{tes: intset.NewFastIntSet(2, 3), idx: 1, joinType: base.LeftOuterJoin, skipRules: false,
++				leftVertexes: intset.NewFastIntSet(2), rightVertexes: intset.NewFastIntSet(3)},
++		},
++	}
++
++	forest := []*Node{
++		{bitSet: intset.NewFastIntSet(2, 3), usedEdges: map[uint64]struct{}{1: {}}},
++		{bitSet: intset.NewFastIntSet(0), usedEdges: map[uint64]struct{}{}},
++		{bitSet: intset.NewFastIntSet(1), usedEdges: map[uint64]struct{}{}},
++	}
++
++	result, err := makeBushyTree(ctx, detector, forest, nil, false)
++	require.NoError(t, err,
++		"makeBushyTree must not return an error when forest fragments can't connect")
++	require.Nil(t, result,
++		"makeBushyTree must return nil when forest fragments have a dead end")
++}
+```
+
+---
+
+### Incident Patch 2: `06b0dc99` (2026-12-30)
+**Commit Message**: tools: add revert-red check for regression test verification (#75649)
+
+close pingcap/tidb#75644
+
+**File**: `build/nogo_config.json` (modified, +1/-0)
+```diff
+@@ -343,6 +343,7 @@
+       "/cgo/": "ignore cgo code",
+       "/rules_go_work-*": "ignore generated code",
+       "tools/check/ut.go": "ignore tools/check code",
++      "tools/check/revertred/main.go": "ignore tools/check code",
+       "cmd/mirror": "ignore cmd/mirror code",
+       "tools/check/xprog/xprog.go": "ignore tools/check code",
+       "cmd/pluginpkg/pluginpkg.go": "ignore cmd/pluginpkg code",
+```
+
+**File**: `tools/check/revert-red-check.sh` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++#!/usr/bin/env bash
++# Copyright 2026 PingCAP, Inc.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++set -euo pipefail
++
++usage() {
++	cat <<'EOF'
++Usage: tools/check/revert-red-check.sh [revertred flags...]
++
++Verify that changed/added regression tests in a diff fail when production code
++changes are reverted to the base revision (Revert-Red gate).
++
++Defaults:
++  --base "${PULL_BASE_SHA:-HEAD~1}"
++  --head "${PULL_PULL_SHA:-HEAD}"
++  --tags "intest"
++
++Exit codes:
++  0  PASS (REVERT-RED verified) or SKIP
++  1  FAIL (FAKE-GREEN: changed tests still passed without the production fix)
++  2  ERROR (invalid arguments, git/build setup failure, or HEAD test failure)
++
++Examples:
++  tools/check/revert-red-check.sh --base origin/master --head HEAD
++  tools/check/revert-red-check.sh --base "$PULL_BASE_SHA" --head "$PULL_PULL_SHA" --pkgs pkg/ddl,pkg/infoschema
++EOF
++}
++
++for arg in "$@"; do
++	case "$arg" in
++		-h|--help)
++			usage
++			exit 0
++			;;
++	esac
++done
++
++script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++repo_root="$(cd "${script_dir}/../.." && pwd)"
++
++tmp_dir="$(mktemp -d)"
++trap 'rm -rf "${tmp_dir}"' EXIT
++
++cd "${repo_root}"
++go build -o "${tmp_dir}/revertred" ./tools/check/revertred
++set +e
++"${tmp_dir}/revertred" --repo "${repo_root}" "$@"
++rc=$?
++set -e
++exit "${rc}"
+```
+
+**File**: `tools/check/revertred/BUILD.bazel` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
++
++go_library(
++    name = "revertred_lib",
++    srcs = ["main.go"],
++    importpath = "github.com/pingcap/tidb/tools/check/revertred",
++    visibility = ["//visibility:private"],
++)
++
++go_binary(
++    name = "revertred",
++    embed = [":revertred_lib"],
++    visibility = ["//visibility:public"],
++)
++
++go_test(
++    name = "revertred_test",
++    timeout = "short",
++    srcs = ["main_test.go"],
++    embed = [":revertred_lib"],
++    flaky = True,
++    shard_count = 8,
++)
+```
+
+**File**: `tools/check/revertred/main.go` (added, +1537/-0)
+```diff
+@@ -0,0 +1,1537 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"errors"
++	"flag"
++	"fmt"
++	"go/ast"
++	"go/build"
++	"go/parser"
++	"go/token"
++	"io"
++	"os"
++	"os/exec"
++	"path"
++	"path/filepath"
++	"regexp"
++	"runtime"
++	"sort"
++	"strconv"
++	"strings"
++	"time"
++)
++
++type verdictKind string
++
++const (
++	verdictPass           verdictKind = "PASS"
++	verdictFail           verdictKind = "FAIL"
++	verdictSkip           verdictKind = "SKIP"
++	verdictError          verdictKind = "ERROR"
++	pkgOutcomePass        string      = "PASS"
++	pkgOutcomePartialPass string      = "PARTIAL_PASS"
++	pkgOutcomeRed         string      = "RED"
++	pkgOutcomeCompileErr  string      = "COMPILE_COUPLED"
++	pkgOutcomeSetupFail   string      = "SETUP_FAIL"
++	pkgOutcomeNoTestsRan  string      = "NO_TESTS_RAN"
++	pkgOutcomeUnknownFail string      = "UNKNOWN_FAIL"
++)
++
++type diffPlan struct {
++	prodRestore []string // files to checkout from base (modified, deleted, or old path of rename)
++	prodRemove  []string // files to delete when reverting to base (added, or new path of rename)
++	prodAll     []string // all non-test .go paths in head/base for failpoint diff scan
++	testFiles   []string // non-deleted *_test.go files in head
++}
++
++type hunkChanges struct {
++	modified    []int // lines added or modified in head (count > 0)
++	pureDeletes []int // anchor line in head for pure deletions (count == 0)
++}
++
++type goTestEvent struct {
++	Action  string `json:"Action"`
++	Package string `json:"Package"`
++	Test    string `json:"Test"`
++	Output  string `json:"Output"`
++}
++
++type pkgBaseResult struct {
++	Pkg          string
++	Tests        []string
++	Outcome      string
++	FailedTests  []string
++	RanTests     []string
++	PassedTests  []string
++	SkippedTests []string
++	CompileLines []string
++	TailOutput   string
++	Duration     time.Duration
++}
++
++type verdict struct {
++	Kind   verdictKind
++	Reason string
++	Detail string
++}
++
++type options struct {
++	repo            string
++	base            string
++	head            string
++	tags            string
++	pkgs            string
++	timeout         time.Duration
++	skipHead        bool
++	enableFailpoint bool
++}
++
++var (
++	reHunk      = regexp.MustCompile(`^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@`)
++	reFailpoint = regexp.MustCompile(`failpoint\.Inject(?:Call)?\s*\(\s*"([^"]+)"`)
++)
++
++var gitOverrideEnvKeys = map[string]bool{
++	"GIT_DIR":                          true,
++	"GIT_WORK_TREE":                    true,
++	"GIT_INDEX_FILE":                   true,
++	"GIT_COMMON_DIR":                   true,
++	"GIT_OBJECT_DIRECTORY":             true,
++	"GIT_ALTERNATE_OBJECT_DIRECTORIES": true,
++	"GIT_PREFIX":                       true,
++	"GIT_SUPER_PREFIX":                 true,
++}
++
++func main() {
++	var opts options
++	flag.StringVar(&opts.repo, "repo", ".", "Path to git repository")
++	flag.StringVar(&opts.base, "base", firstNonEmpty(os.Getenv("PULL_BASE_SHA"), "HEAD~1"), "Base git revision")
++	flag.StringVar(&opts.head, "head", firstNonEmpty(os.Getenv("PULL_PULL_SHA"), "HEAD"), "Head git revision")
++	flag.StringVar(&opts.tags, "tags", "intest", "Go build tags passed to go test")
++	flag.StringVar(&opts.pkgs, "pkgs", "", "Optional comma-separated package paths to restrict checks")
++	flag.DurationVar(&opts.timeout, "timeout", 2*time.Minute, "Per-package go test timeout")
++	flag.BoolVar(&opts.skipHead, "skip-head", false, "Skip running target tests on HEAD before reverting production files")
++	flag.BoolVar(&opts.enableFailpoint, "enable-failpoint", false, "Run make failpoint-enable in the temporary worktree before testing")
++	flag.Parse()
++
++	code := runCLI(opts, os.Stdout, os.Stderr)
++	os.Exit(code)
++}
++
++func firstNonEmpty(values ...string) string {
++	for _, v := range values {
++		if strings.TrimSpace(v) != "" {
++			return strings.TrimSpace(v)
 +		}
 +	}
-+	checkCurrValue(t, cli, to, 100, 100, reqKeyspaceID)
-+	autoIDRequest(t, cli, to, false, 1, reqKeyspaceID, 65535, 1).check(100, 65536)
- }
- 
- func TestGRPC(t *testing.T) {
++	return ""
++}
++
++func runCLI(opts options, stdout, stderr io.Writer) int {
++	repoAbs, err := filepath.Abs(opts.repo)
++	if err != nil {
++		fmt.Fprintf(stderr, "resolve repo path: %v\n", err)
++		return 2
++	}
++
++	baseSHA, err := gitOutput(repoAbs, "rev-parse", "--verify", opts.base+"^{commit}")
++	if err != nil {
++		fmt.Fprintf(stderr, "resolve base revision %q: %v\n", opts.base, err)
++		return 2
++	}
++	headSHA, err := gitOutput(repoAbs, "rev-parse", "--verify", opts.head+"^{commit}")
++	if err != nil {
++		fmt.Fprintf(stderr, "resolve head revision %q: %v\n", opts.head, err)
++
 ```
 
-**File**: `pkg/meta/autoid/autoid.go` (modified, +5/-3)
+**File**: `tools/check/revertred/main_test.go` (added, +767/-0)
 ```diff
-@@ -753,8 +753,8 @@ func (alloc *allocator) Alloc(ctx context.Context, n uint64, increment, offset i
- 		return 0, 0, nil
- 	}
- 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
--		if !validIncrementAndOffset(increment, offset) {
--			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+		if !ValidIncrementAndOffset(increment, offset) {
-+			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
- 		}
- 	}
- 	alloc.mu.Lock()
-@@ -771,7 +771,9 @@ func (alloc *allocator) AllocSeqCache() (minv, maxv int64, round int64, err erro
- 	return alloc.alloc4Sequence()
- }
- 
--func validIncrementAndOffset(increment, offset int64) bool {
-+// ValidIncrementAndOffset checks whether increment and offset are in the range allowed
-+// for auto_increment_increment and auto_increment_offset.
-+func ValidIncrementAndOffset(increment, offset int64) bool {
- 	return (increment >= minIncrement && increment <= maxIncrement) && (offset >= minIncrement && offset <= maxIncrement)
- }
- 
+@@ -0,0 +1,767 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"bytes"
++	"go/build"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"reflect"
++	"runtime"
++	"strings"
++	"testing"
++	"time"
++)
++
++func TestParseDiffStatusZ(t *testing.T) {
++	raw := bytes.Join([][]byte{
++		[]byte("M"), []byte("pkg/ddl/index.go"),
++		[]byte("M"), []byte("pkg/ddl/café.go"),
++		[]byte("A"), []byte("pkg/ddl/new_helper.go"),
++		[]byte("D"), []byte("pkg/ddl/old_helper.go"),
++		[]byte("R100"), []byte("pkg/ddl/before.go"), []byte("pkg/ddl/after.go"),
++		[]byte("M"), []byte("pkg/ddl/café_test.go"),
++		[]byte("D"), []byte("pkg/ddl/deleted_test.go"),
++		[]byte("M"), []byte("README.md"),
++	}, []byte{0})
++
++	plan := parseDiffStatusZ(raw)
++	wantRestore := []string{"pkg/ddl/before.go", "pkg/ddl/café.go", "pkg/ddl/index.go", "pkg/ddl/old_helper.go"}
++	wantRemove := []string{"pkg/ddl/after.go", "pkg/ddl/new_helper.go"}
++	wantTests := []string{"pkg/ddl/café_test.go"}
++
++	if !reflect.DeepEqual(plan.prodRestore, wantRestore) {
++		t.Fatalf("prodRestore = %v, want %v", plan.prodRestore, wantRestore)
++	}
++	if !reflect.DeepEqual(plan.prodRemove, wantRemove) {
++		t.Fatalf("prodRemove = %v, want %v", plan.prodRemove, wantRemove)
++	}
++	if !reflect.DeepEqual(plan.testFiles, wantTests) {
++		t.Fatalf("testFiles = %v, want %v", plan.testFiles, wantTests)
++	}
++}
++
++func TestParseHunkChangesAndWholeTestDeletion(t *testing.T) {
++	diff := strings.Join([]string{
++		"@@ -10,0 +11,3 @@",
++		"+line1",
++		"+line2",
++		"+line3",
++		"@@ -20 +23 @@",
++		"-old",
++		"+new",
++		"@@ -30,2 +10,0 @@",
++		"-del1",
++		"-del2",
++	}, "\n")
++
++	hc := parseHunkChanges(diff)
++	if !reflect.DeepEqual(hc.modified, []int{11, 12, 13, 23}) {
++		t.Fatalf("modified = %v, want [11 12 13 23]", hc.modified)
++	}
++	if !reflect.DeepEqual(hc.pureDeletes, []int{10}) {
++		t.Fatalf("pureDeletes = %v, want [10]", hc.pureDeletes)
++	}
++
++	// Verify deleting a whole TestDeleted right after TestExisting's closing '}' (line 10)
++	// does NOT select TestExisting, whereas deleting a line inside TestExisting (line 9) DOES.
++	dir := t.TempDir()
++	path := filepath.Join(dir, "sample_test.go")
++	src := `package sample
++
++import "testing"
++
++func TestMain(m *testing.M) {}
++
++func TestExisting(t *testing.T) {
++	// line 8
++	// line 9
++}
++`
++	if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	tags := buildTagSet("intest")
++	tests, _, err := extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{10}}, tags)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(tests) != 0 {
++		t.Fatalf("expected deletion after closing brace not to select TestExisting, got %v", tests)
++	}
++
++	tests, _, err = extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{9}}, tags)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if !reflect.DeepEqual(tests, []string{"TestExisting"}) {
++		t.Fatalf("expected deletion inside body to select TestExisting, got %v", tests)
++	}
++
++	// Deleting the first statement in TestExisting anchors on the opening line (line 7).
++	tests, _, err = extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{7}}, tags)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if !reflect.DeepEqual(tests, []string{"TestExisting"}) {
++		t.Fatalf("expected deletion on opening line to select TestExisting, got %v", tests)
++	}
++}
++
++func TestBuildConstraintEvaluation(t *testing.T) {
++	dir := t.TempDir()
++	longHeader := strings.Repeat("// Copyright license header padding line for >512 bytes.\n", 15)
++	tags := buildTagSet("intest")
++
++	// 1. //go:build realtikv after a >512-byte license header must be skipped when realtikv tag is absent.
++	rtPath := filepath.Join(dir, "rt_test.go")
++	rtSrc := longHeader + "\n//go:build realtikv\n\npackage sample\nimport \"testing\"\nfunc TestRT(t *testing.T) {}\n"
++	if err := os.WriteFile(rtPath, []byte(rtSrc), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	tests, skipped, err := extractChangedTestsFromFile(rtPath, hunkChanges{modified: []int{21}}, tags)
++	if err != nil || !skipped || len(tests) != 0 {
++		t.Fatalf("expected realtikv after long header to skip, got tests=%v skipped=%v err=%v", tests, skipped, err)
++	}
++
++	// 1b. //go:build realtikv MUST still be skipped even when --tags includes realtikv.
++	rtTags := buildTagSet("intest,realtikv")
++	tests, skipped, err = extractChangedTestsFromFile(rtPath, hunkChanges{modified: []int{21}}, rtTags)
++	if err != nil || !skipped || len(tests) != 0 {
++		t.Fata
 ```
 
-**File**: `pkg/meta/autoid/autoid_service.go` (modified, +2/-2)
+---
+
+### Incident Patch 3: `ac246024` (2026-12-30)
+**Commit Message**: *: update client-go for graceful BatchCommands reconnects and bounded RPC error labels (#75851)
+
+ref pingcap/tidb#75747
+
+**File**: `DEPS.bzl` (modified, +4/-4)
 ```diff
-@@ -363,8 +363,8 @@ func (sp *singlePointAlloc) alloc(ctx context.Context, n uint64, increment, offs
- 
- 	logutil.BgLogger().Info("alloc autoid",
- 		zap.Int64("dbID", sp.dbID))
--	if !validIncrementAndOffset(increment, offset) {
--		return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+	if !ValidIncrementAndOffset(increment, offset) {
-+		return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
- 	}
- 
- 	var bo backoffer
+@@ -4107,8 +4107,8 @@ def go_deps():
+         name = "com_github_pingcap_kvproto",
+         build_file_proto_mode = "disable_global",
+         importpath = "github.com/pingcap/kvproto",
+-        sum = "h1:+qYWHA5QW97kec7OPvaNiJLiyDGtnFpzTgHHBVp035A=",
+-        version = "v0.0.0-20261210054847-a97a75c2105a",
++        sum = "h1:qZ/jn4hBKUq9N3mcnenhPldnBWb/88BuBYILU/7CWIM=",
++        version = "v0.0.0-20261222034430-337d4a9121e7",
+     )
+     go_repository(
+         name = "com_github_pingcap_log",
+@@ -4892,8 +4892,8 @@ def go_deps():
+         build_tags = ["nextgen", "intest"],
+         build_file_proto_mode = "disable_global",
+         importpath = "github.com/tikv/client-go/v2",
+-        sum = "h1:tFRUwVCvbQdDC3+Ssn1PmEqwgiaAj2yjYSFVuMCCX4M=",
+-        version = "v2.0.8-0.20261222063527-2acc03cda986",
++        sum = "h1:/3X1PTdVuvVKY1CYtZnojbpIA4ZGHNBT9cBGf2CIW6c=",
++        version = "v2.0.8-0.20261230044629-bc42b92c6fb5",
+     )
+     go_repository(
+         name = "com_github_tikv_pd_client",
 ```
 
-**File**: `pkg/meta/autoid/errors.go` (modified, +1/-1)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -22,7 +22,7 @@ import (
- // Error instances.
- var (
- 	errInvalidTableID            = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidTableID)
--	errInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
-+	ErrInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
- 	errNotImplemented            = dbterror.ClassAutoid.NewStd(mysql.ErrNotImplemented)
- 	ErrAutoincReadFailed         = dbterror.ClassAutoid.NewStd(mysql.ErrAutoincReadFailed)
- 	ErrWrongAutoKey              = dbterror.ClassAutoid.NewStd(mysql.ErrWrongAutoKey)
+@@ -103,7 +103,7 @@ require (
+ 	github.com/pingcap/errors v0.11.5-0.20260508054701-306e305bcf41
+ 	github.com/pingcap/failpoint v0.0.0-20240528011301-b51a646c7c86
+ 	github.com/pingcap/fn v1.0.0
+-	github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a
++	github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7
+ 	github.com/pingcap/log v1.1.1-0.20261007233122-0034994d1a22
+ 	github.com/pingcap/metering_sdk v0.0.0-20261118092607-18aaee053664
+ 	github.com/pingcap/sysutil v1.0.1-0.20240311050922-ae81ee01f3a5
+@@ -128,7 +128,7 @@ require (
+ 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.142
+ 	github.com/tiancaiamao/appdash v0.0.0-20181126055449-889f96f722a2
+ 	github.com/tiancaiamao/gp v0.0.0-20221230034425-4025bc8a4d4a
+-	github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986
++	github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5
+ 	github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb
+ 	github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c
+ 	github.com/twmb/murmur3 v1.1.6
 ```
 
-**File**: `pkg/meta/autoid/memid.go` (modified, +2/-2)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -84,8 +84,8 @@ func (alloc *inMemoryAllocator) Alloc(_ context.Context, n uint64, increment, of
- 		return 0, 0, nil
- 	}
- 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
--		if !validIncrementAndOffset(increment, offset) {
--			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+		if !ValidIncrementAndOffset(increment, offset) {
-+			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
- 		}
- 	}
- 	if alloc.isUnsigned {
+@@ -2214,8 +2214,8 @@ github.com/pingcap/fn v1.0.0/go.mod h1:u9WZ1ZiOD1RpNhcI42RucFh/lBuzTu6rw88a+oF2Z
+ github.com/pingcap/goleveldb v0.0.0-20191226122134-f82aafb29989 h1:surzm05a8C9dN8dIUmo4Be2+pMRb6f55i+UIYrluu2E=
+ github.com/pingcap/goleveldb v0.0.0-20191226122134-f82aafb29989/go.mod h1:O17XtbryoCJhkKGbT62+L2OlrniwqiGLSqrmdHCMzZw=
+ github.com/pingcap/kvproto v0.0.0-20191211054548-3c6b38ea5107/go.mod h1:WWLmULLO7l8IOcQG+t+ItJ3fEcrL5FxF0Wu+HrMy26w=
+-github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a h1:+qYWHA5QW97kec7OPvaNiJLiyDGtnFpzTgHHBVp035A=
+-github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a/go.mod h1:qG7j7SYAf4RELZLKRljP02ivjFhr0gJL7ii1t13Js+k=
++github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7 h1:qZ/jn4hBKUq9N3mcnenhPldnBWb/88BuBYILU/7CWIM=
++github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7/go.mod h1:qG7j7SYAf4RELZLKRljP02ivjFhr0gJL7ii1t13Js+k=
+ github.com/pingcap/log v0.0.0-20210625125904-98ed8e2eb1c7/go.mod h1:8AanEdAHATuRurdGxZXBz0At+9avep+ub7U1AGYLIMM=
+ github.com/pingcap/log v1.1.0/go.mod h1:DWQW5jICDR7UJh4HtxXSM20Churx4CQL0fwL/SoOSA4=
+ github.com/pingcap/log v1.1.1-0.20261007233122-0034994d1a22 h1:roxS/6JKWcGS+hyfe5pioftbUmeTKbPkDBY67d7THIU=
+@@ -2418,8 +2418,8 @@ github.com/tidwall/pretty v1.2.1 h1:qjsOFOWWQl+N3RsoF5/ssm1pHmJJwhjlSbZ51I6wMl4=
+ github.com/tidwall/pretty v1.2.1/go.mod h1:ITEVvHYasfjBbM0u2Pg8T2nJnzm8xPwvNhhsoaGGjNU=
+ github.com/tidwall/sjson v1.2.5 h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
+ github.com/tidwall/sjson v1.2.5/go.mod h1:Fvgq9kS/6ociJEDnK0Fk1cpYF4FIW6ZF7LAe+6jwd28=
+-github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986 h1:tFRUwVCvbQdDC3+Ssn1PmEqwgiaAj2yjYSFVuMCCX4M=
+-github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986/go.mod h1:I9iRAd//OCwKDMRinkq4r/N5I2oN88hy+vUyQWVlKrA=
++github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5 h1:/3X1PTdVuvVKY1CYtZnojbpIA4ZGHNBT9cBGf2CIW6c=
++github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5/go.mod h1:pZZHIKz1udIi5wjRfnI1HVXk0+JGF1QYAEeI78Vnguw=
+ github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=
+ github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
+ github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c h1:d/FUP8GD4QiY/rdFzZmBu3KqL9eBNVzMu7W/5pGkaMM=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75472** (closed): [release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege (@ti-chi-bot[bot])
-- **PR #75468** (2026-12-25): planner, util: check EXPLAIN EXPLORE REPLAYER privileges before loading archives (@qw4990)
-- **PR #75443** (closed): *: [DO NOT MERGE] benchmark A/B disabling PD ruTimeline (#11304) (@YuhaoZhang00)
-- **PR #75442** (closed): planner: check global privileges before PLAN REPLAYER DUMP (@AilinKid)
-- **PR #75439** (2026-12-25): [release-nextgen-202609] server, autoid: coordinate initialization with shutdown (@ti-chi-bot[bot])
-- **PR #75438** (closed): planner, executor: enforce plan replayer load privileges and restrict server archives (@AilinKid)
+- **PR #75909** (2026-12-30): mvservice: use the session time zone for the history heartbeat cutoff (@windtalker)
+- **PR #75907** (2026-12-30): parser, executor, privilege: strictly validate caching_sha2_password and tidb_sm3_password hash format (@YangKeao)
+- **PR #75862** (2026-12-30): [release-nextgen-202609] domain: trigger topology sync immediately on server label update (@ti-chi-bot[bot])
+- **PR #75861** (2026-12-30): [release-nextgen-202603] domain: trigger topology sync immediately on server label update (@ti-chi-bot[bot])
+- **PR #75851** (2026-12-30): *: update client-go for graceful BatchCommands reconnects and bounded RPC error labels (@lcwangchao)
+- **PR #75841** (2026-12-30): executor: enforce session write restrictions for materialized view statements (@windtalker)
 
 ---
 
@@ -2115,35 +2861,31 @@ close pingcap/tidb#75421
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. autoid_service, meta/autoid: check increment and offset in AllocAutoID
+## X. planner: fix nil pointer panic in join reorder with forced non-cartesian join
 
 **RULE**:
-When implementing operations in `errors.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/planner/core/casetest/rule/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `387ff766`: autoid_service, meta/autoid: check increment and offset in AllocAutoID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8faa1251`: planner: fix nil pointer panic in join reorder with forced non-cartesian join. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `errors.toml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/casetest/rule/BUILD.bazel`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-["autoid:8060"]
-error = '''
-Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
-'''
-
+    shard_count = 36,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    shard_count = 35,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `387ff766` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8faa1251` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

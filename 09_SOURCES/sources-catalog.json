@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fb345cbc",
+    "sourceVersion": "eb688789",
     "license": "Apache-2.0",
-    "contentHash": "8f47edc24ca2df9ad345c5ba05af0322472345402df0c9f5110de087fe5b2f72",
-    "lastHarvestedAt": "2026-12-30T17:12:16.482Z",
+    "contentHash": "2e3e644f4a80cee73817a45f11f6cbcb113a61578070697de2581bd3148c0531",
+    "lastHarvestedAt": "2026-12-30T18:30:21.275Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "2cc28986",
+    "sourceVersion": "641b3e59",
     "license": "AGPL-3.0",
-    "contentHash": "d64a09aef1e858bd944051a499a9e03608dba5f1b6ff45a732480cb50091b382",
-    "lastHarvestedAt": "2026-12-26T12:54:06.324Z",
+    "contentHash": "1eeccc3cfc20ebbe40e315c0db20595cd4d0fb070f80b8fbcc24b14e02e190d5",
+    "lastHarvestedAt": "2026-12-30T18:30:12.948Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "3bc34d9d",
+    "sourceVersion": "3627b31f",
     "license": "NOASSERTION",
-    "contentHash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
-    "lastHarvestedAt": "2026-12-28T19:02:54.745Z",
+    "contentHash": "a772c1991b07754595b8afb36e2e3c3f713109ba6b0529347a0b9cb7397331b1",
+    "lastHarvestedAt": "2026-12-30T18:30:07.478Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "7e2a19af",
+    "sourceVersion": "ea08c37e",
     "license": "Apache-2.0",
-    "contentHash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
-    "lastHarvestedAt": "2026-12-30T07:10:24.720Z",
+    "contentHash": "6513a5b28b127a2989a8eab06e8347f5510fd5bd11d7ecc09a0354d518c50131",
+    "lastHarvestedAt": "2026-12-30T18:30:18.413Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -5823,10 +5823,10 @@
     "repository": "MariaDB/server",
     "platform": "github",
     "sourceUrl": "https://github.com/MariaDB/server",
-    "sourceVersion": "cc534b00",
+    "sourceVersion": "a31c18c2",
     "license": "GPL-2.0",
-    "contentHash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
-    "lastHarvestedAt": "2026-12-29T05:28:41.579Z",
+    "contentHash": "9727fbd959b37cc8c3d1d9e2eb0c1bfd8d97729809a16420574608fc7ae0fcd2",
+    "lastHarvestedAt": "2026-12-30T18:30:20.312Z",
     "learningId": "learn-github-mariadb-server"
   },
   "ng-zorro-ng-zorro-antd": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "9446c338",
+    "sourceVersion": "b1e30973",
     "license": "Apache-2.0",
-    "contentHash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
-    "lastHarvestedAt": "2026-12-29T08:59:29.900Z",
+    "contentHash": "58097d714e02bf5edb73e1aae4621a380808add7ce1173730858e2f8ae7a8c54",
+    "lastHarvestedAt": "2026-12-30T18:30:15.901Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -11485,8 +11485,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceVersion": "hf-mistralai-mistral-large-4-1t-a52b",
     "license": "Open-Source",
-    "contentHash": "42f4ef6ac78b804a0a2228d6d4d35d7c20304628d99019473eda27ed9d61cc82",
-    "lastHarvestedAt": "2026-12-22T13:51:13.632Z",
+    "contentHash": "24f583071a39fa1ca49da1c18f92d9b01ddad8663dbe31d5a22204c0abcd00a8",
+    "lastHarvestedAt": "2026-12-30T18:30:03.170Z",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b"
   },
   "jakeschincariol-arena-skill": {

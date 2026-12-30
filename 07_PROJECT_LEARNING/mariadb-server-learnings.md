@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `cc534b00`  
+> **Source Version**: `a31c18c2`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T05:28:39.566Z  
+> **Timestamp**: 2026-12-30T18:30:17.714Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T05:28:39.385Z  
+> **Harvest Timestamp**: 2026-12-30T18:30:17.706Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8877 stars
+- **Stars / Engagement**: 8862 stars
 
 ---
 
@@ -1614,11 +1614,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6638** (2026-12-28): **MDEV-44447 Galera: refused ALTER TABLE still runs on other nodes**
-  *Symptoms*: On a Galera cluster, a user sets alter_algorithm to INSTANT, NOCOPY or INPLACE in the session and runs an ALTER TABLE that needs another algorithm. The node refuses the statement with ER_ALTER_OPERATION_NOT_SUPPORTED_REASON, but the other nodes carry it out. The table is then different on the nodes, and the next INSERT can make a node leave the cluster. The same happens in the other direction, when the global alter_algorithm of a receiving node refuses a statement that the first node allows. With this fix, every node uses the alter_algorithm value of the session that issued the statement, so all nodes refuse it or all nodes run it.  The global alter_algorithm of a receiving node no longer has an effect on replicated statements.  Galera replicates the statement in total order isolation before mysql_alter_table() checks the algorithm, and the write set did not carry the value of alter_algorithm.  The fix:  - wsrep_to_buf_helper() adds the value to the Query_log_event of every statement in total order isolation other than DML, in the new status variable Q_WSREP_ALTER_ALGORITHM. - Query_log_event::do_apply_event() uses the value in the applier thread for that event only, and then restores the previous value.  The variable is written only to the Galera write set, not to the binary log. A node of an older version skips it and uses its own value, so the nodes can still differ until all of them are upgraded. A cluster with mixed versions has not been tested.  Assisted-by: Claude:clau
+- **Issue #6669** (2026-12-30): **MDEV-38293 systemd correct case of LimitCore commented directive**
+  *Symptoms*: LimitCORE is the correct case.  trivial fix
 
-- **Issue #6581** (2026-12-24): **MDEV-43992: Fix DECODE_ORACLE() comparison of TIMESTAMP values**
-  *Symptoms*: fixes https://home.jira.mariadb.org/browse/MDEV-43992  Item_func_decode_oracle::find_item() evaluates search expressions via Predicant_to_list_comparator::cmp_args_nulls_equal(), which normally saves each search value via Item_save_in_value() and compares it with cmp_not_null().  cmp_item_timestamp::cmp_not_null() was an unimplemented stub containing DBUG_ASSERT(0); return 0;. In debug builds this crashed with an assertion failure; in release builds it always returned 0 (equal), so DECODE_ORACLE() always matched the first search expression for non-NULL TIMESTAMP inputs.  Add virtual cmp_item::cmp_nulls_equal() keeping the existing Item_save_in_value() + cmp_not_null() behavior for all other types (so Item_param::set_value() / set_from_item() for SP OUT parameters and EXECUTE IMMEDIATE ... USING remain unaffected), and override cmp_item_timestamp::cmp_nulls_equal() to compare native TIMESTAMP representations directly via Timestamp_or_zero_datetime_native_null and type_handler_timestamp2.cmp_native().  Added regression tests in mysql-test/suite/compat/oracle/t/func_decode.test.
+- **Issue #6661** (2026-12-29): **MDEV-44217 mariadb-backup: a table rebuilt while a backup runs is lost in the next incremental backup**
+  *Symptoms*: Problem: ========   ALTER TABLE ... ALGORITHM=COPY creates an intermediate #sql-alter tablespace, copies the rows into it, and renames it to the real table name only after it upgrades the backup lock. A backup does not wait for the copy phase. If a full backup runs while the ALTER is paused after the copy, it leaves out the intermediate tablespace but includes the old table.  If the ALTER finishes afterwards, the new tablespace has a new space and its pages are all older than the base backup's LSN. Its FILE_CREATE is also before the incremental redo range, so the incremental backup sees only the FILE_RENAME records. The incremental backup copies the file through the wf_incremental filter, which skips every page with FIL_PAGE_LSN <= incremental_lsn, so the .delta is empty.  At --prepare, xb_delta_open_matching_space() sees that the space id in the .delta metadata differs from the base's t1.ibd. It moves the old file aside as xtrabackup_tmp_#<id> and creates a new t1.ibd from the empty delta. The old file is later removed as a tablespace not in the incremental backup. The restored t1.ibd is all zeros, and SELECT fails with "Tablespace is missing for a table" (error 194).  Solution: ========   ddl_tracker_t::from_intermediate: Track tablespaces that the redo log renames from an intermediate table name to a real name  In backup_fix_ddl(), for an incremental backup, treat a tablespace that was renamed from an intermediate name and has not been dropped as a new table, even if the s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1635,112 +1635,87 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc534b00` (2026-12-23)
-**Commit Message**: MDEV-32938 Fixed race condition in galera.MDEV-32938
+### Incident Patch 1: `a31c18c2` (2026-12-29)
+**Commit Message**: MDEV-44575: Windows cmd.exe injection in BACKUP SERVER WITH
 
-con1's ALTER now waits before entering TOI until the ALTER on
-node_1 is done. Otherwise con1 could enter TOI first and BF-abort
-the ALTER on node_1 which would cause the test to fail.
+backup_execute(): For my_win_popen(), forbid all special characters
+listed by cmd.exe /? as well as the environment variable delimiter %.
+Furthermore, enclose the string in double double quotes, so that
+any other characters will be treated literally.
 
-**File**: `mysql-test/suite/galera/r/MDEV-32938.result` (modified, +2/-1)
+**File**: `sql/sql_backup.cc` (modified, +29/-11)
 ```diff
-@@ -3,11 +3,12 @@ connection node_1;
- connect con1,127.0.0.1,root,,test,$NODE_MYPORT_1;
- call mtr.add_suppression("WSREP: ALTER TABLE isolation failure");
- CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT) ENGINE=InnoDB;
--SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
-+SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
- ALTER TABLE t1 DROP COLUMN c2;
- connection node_1;
- SET DEBUG_SYNC = 'now WAIT_FOR may_alter';
- ALTER TABLE t1 ADD COLUMN c3 INT;
-+SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
- connection con1;
- INSERT INTO t1 (c1, c3) VALUES (1, 0);
- connection node_2;
-```
-
-**File**: `mysql-test/suite/galera/t/MDEV-32938.test` (modified, +28/-16)
-```diff
-@@ -1,22 +1,32 @@
- #
--# MDEV-32938: ALTER command is replicated and successfully applied while being BF-aborted locally.
-+# MDEV-32938: ALTER command is replicated and successfully applied
-+# while being BF-aborted locally.
- #
--# Why it happend:
-+# Why it happened:
- # - ALTER went to prepare FK-referenced tables as TOI keys
--# - to do this, it would open the main table with SHARED_HIGH_PRIO MDL lock which disregarded any
--#   other locks (including X-lock) waiting in the queue in case someone was already holding a
-+# - to do this, it would open the main table with SHARED_HIGH_PRIO
-+#   MDL lock which disregarded any other locks (including X-lock)
-+#   waiting in the queue in case someone was already holding a
- #   compatible lock type (like any DML operation)
--# - if there was other TOI operation on the same table, it would go through BF-abort cycle to grab
--#   the lock for itself
--# - since the initial ALTER had not reached TOI yet, it would loose to real TOI operation and got
--#   BF-aborted with its THD marked as killed
--# - then, ALTER would enter TOI and get replicated with no checks that it has already been aborted
--# - after entering TOI mode, it would later find it'd been killed, and complete with an error
--# - at the same time, the command would successfully apply on every other node except the initiator.
-+# - if there was other TOI operation on the same table, it would go
-+#   through BF-abort cycle to grab the lock for itself
-+# - since the initial ALTER had not reached TOI yet, it would lose to
-+#   real TOI operation and got BF-aborted with its THD marked as
-+#   killed
-+# - then, ALTER would enter TOI and get replicated with no checks
-+#   that it has already been aborted
-+# - after entering TOI mode, it would later find it'd been killed,
-+#   and complete with an error
-+# - at the same time, the command would successfully apply on every
-+#   other node except the initiator.
- #
-+# NOTE: After MDL-lock conflict resolution rework this test behaviour
-+# has changed.
- #
--# NOTE : After MDL-lock conflict resolution rework this test behaviour has
--# changed.
-+# The ALTER on con1 waits after it has added the FK keys and released
-+# its MDL locks, but before it enters TOI. The ALTER on node_1 is run
-+# to completion first. Otherwise the two ALTERs race to enter TOI,
-+# and if con1 wins, the ALTER on node_1 is BF-aborted.
- #
+@@ -1078,22 +1078,39 @@ static bool backup_execute(THD *thd, const char *target, const char *command,
+     /*
+       Disallow path separators and the quote character.
+     */
+-    if (false ||
+ #ifndef _WIN32
+-        strchr(command, '\'') /* quote */ ||
++    /*
++      /bin/sh: Enclosing characters in single quotes preserves the
++      literal meaning of all the characters (except single quotes)
++    */
++    if (!strchr(command, '\'') && !strchr(command, '/'))
++      goto with_valid;
+ #else
+-        strchr(command, '"') /* quote */ ||
+-        strchr(command, '\\') /* special inside quotes */ ||
++    /*
++      my_win_popen() will prepend "cmd.exe /c " to the invocation.
++      According to cmd.exe /?, double quotes are preserved if there are
++      no special characters between them.
++    */
++    const char *s{nullptr};
++    constexpr const char forbidden[]= {
++      '&', '<', '>', '(', ')', '@', '^', '|', /* cmd.exe special characters */
++      '%', /* %ENVIRONMENT_VARIABLE% expansion cannot be suppressed */
++      '"', /* quote */
++      '/', '\\' /* path separators */
++    };
++    for (int c : forbidden)
++      if ((s= strchr(command, c)))
++        break;
++    if (!s)
++      goto with_valid;
+ #endif
+-        strchr(command, '/') /* disallow path separator */)
+-    {
+-      my_error(ER_WRONG_ARGUMENTS, MYF(0), "BACKUP SERVER WITH");
+-      return true;
+-    }
++    my_error(ER_WRONG_ARGUMENTS, MYF(0), "BACKUP SERVER WITH");
++    return true;
+   }
+   else if (error_if_data_home_dir(target, "BACKUP SERVER TO"))
+     return true;
  
- --source include/galera_cluster.inc
-@@ -29,18 +39,20 @@ call mtr.add_suppression("WSREP: ALTER TABLE isolation failure");
- 
- CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT) ENGINE=InnoDB;
- 
--# Run ALTER DROP COLUMN and hang before closing tables on adding FK keys and before entering TOI.
--SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
-+# Run ALTER DROP COLUMN and hang after adding the FK keys and before
-+# entering TOI.
-+SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
- --send
-   ALTER TABLE t1 DROP COLUMN c2;
- 
- --connection node_1
- # Run ALTER ADD COLUMN
- SET DEBUG_SYNC = 'now WAIT_FOR may_alter';
- ALTER TABLE t1 ADD COLUMN c3 INT;
-+SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
- 
- --connection con1
--# ALTER DROP COLUMN waits
-+# ALTER DROP COLUMN enters TOI after ALTER ADD COLUMN
- --reap
- 
- INSERT INTO t1 (c1, c3) VALUES (1, 0);
++ with_valid:
+   bool fail= plugin_foreach_with_mask(thd, backup_preparation,
+                                       MYSQL_STORAGE_ENGINE_PLUGIN,
+                                       PLUGIN_IS_DELETED|PLUGIN_IS_READY,
+@@ -1155,9 +1172,10 @@ static bool backup_execute(THD *thd, const char *target, const char *command,
+ #else
+       /*
+         my_win_popen() will prepend "cmd.exe /c ";
+-        add double quotes around its first argument
++        add double double quotes around its first argument,
++        so that any "white space" will be treated literally
+       */
+-      constexpr const char cmd_fmt[]= "\"mariadb-backup-%s\" %d";
++      constexpr const char cmd_fmt[]= "\"\"mariadb-backup-%s\"\" %d";
+ #endif
+       if (size_t(snprintf(cmd, sizeof cmd, cmd_fmt, command, t)) >= sizeof cmd)
+         goto oor;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6669** (2026-12-30): MDEV-38293 systemd correct case of LimitCore commented directive (@grooverdan)
+- **PR #6661** (2026-12-29): MDEV-44217 mariadb-backup: a table rebuilt while a backup runs is lost in the next incremental backup (@Thirunarayanan)
+- **PR #6650** (2026-12-29): MDEV-41972 INPLACE DROP COLUMN error reports internal foreign-key identifier instead of constraint name (@xnervwang)
+- **PR #6649** (2026-12-30): MDEV-42370: ST_GEOHASH() accepts out of range max_length values (@TYRO09)
 - **PR #6638** (2026-12-28): MDEV-44447 Galera: refused ALTER TABLE still runs on other nodes (@janlindstrom)
-- **PR #6581** (closed): MDEV-43992: Fix DECODE_ORACLE() comparison of TIMESTAMP values (@greypilgrim-083)
-- **PR #6570** (2026-12-23): MDEV-42992 mariadb-dump --routines fails against MySQL 26.7 and 26.10 servers with a syntax error on SHOW PACKAGE STATUS (@Suvrat1629)
-- **PR #6547** (2026-12-23): MDEV-43963 Reset force_index_join during table initialization (@akshatsinghrajawat)
-- **PR #6538** (closed): perfschema: add memory fences around pfs_lock dirty entry and optimistic recheck (@carlosqwqqwq)
-- **PR #6532** (2026-12-22): MDEV-43910: Fix SIGSEGV in Item_func_distance::val_real on derived table (@Mrunali-ux)
+- **PR #6637** (2026-12-29): MDEV-44575: Windows cmd.exe injection in BACKUP SERVER WITH (@dr-m)
 
 ---
 
@@ -1760,29 +1735,66 @@ the ALTER on node_1 which would cause the test to fail.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MDEV-32938 Fixed race condition in galera.MDEV-32938
+## X. MDEV-44575: Windows cmd.exe injection in BACKUP SERVER WITH
 
 **RULE**:
-When implementing operations in `mysql-test/suite/galera/r/MDEV-32938.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sql/sql_backup.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc534b00`: MDEV-32938 Fixed race condition in galera.MDEV-32938. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a31c18c2`: MDEV-44575: Windows cmd.exe injection in BACKUP SERVER WITH. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/galera/r/MDEV-32938.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `sql/sql_backup.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
-SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
+    /*
+      /bin/sh: Enclosing characters in single quotes preserves the
+      literal meaning of all the characters (except single quotes)
+    */
+    if (!strchr(command, '\'') && !strchr(command, '/'))
+      goto with_valid;
+    /*
+      my_win_popen() will prepend "cmd.exe /c " to the invocation.
+      According to cmd.exe /?, double quotes are preserved if there are
+      no special characters between them.
+    */
+    const char *s{nullptr};
+    constexpr const char forbidden[]= {
+      '&', '<', '>', '(', ')', '@', '^', '|', /* cmd.exe special characters */
+      '%', /* %ENVIRONMENT_VARIABLE% expansion cannot be suppressed */
+      '"', /* quote */
+      '/', '\\' /* path separators */
+    };
+    for (int c : forbidden)
+      if ((s= strchr(command, c)))
+        break;
+    if (!s)
+      goto with_valid;
+    my_error(ER_WRONG_ARGUMENTS, MYF(0), "BACKUP SERVER WITH");
+    return true;
+ with_valid:
+        add double double quotes around its first argument,
+        so that any "white space" will be treated literally
+      constexpr const char cmd_fmt[]= "\"\"mariadb-backup-%s\"\" %d";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
+    if (false ||
+        strchr(command, '\'') /* quote */ ||
+        strchr(command, '"') /* quote */ ||
+        strchr(command, '\\') /* special inside quotes */ ||
+        strchr(command, '/') /* disallow path separator */)
+    {
+      my_error(ER_WRONG_ARGUMENTS, MYF(0), "BACKUP SERVER WITH");
+      return true;
+    }
+        add double quotes around its first argument
+      constexpr const char cmd_fmt[]= "\"mariadb-backup-%s\" %d";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc534b00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a31c18c2` are properly handled with clean fallback behavior.

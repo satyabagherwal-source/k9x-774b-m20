@@ -22893,3 +22893,10 @@
 | `CYCLE-20261230-TV8P` | `2026-12-30T17:57:39.049Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16654` | Yes (`44e148d5...`) |
 | `CYCLE-20261230-CR2O` | `2026-12-30T18:12:20.112Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`55f2399b...`) |
 | `CYCLE-20261230-CT15` | `2026-12-30T18:12:22.649Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16655` | Yes (`1393a7e2...`) |
+| `CYCLE-20261230-ZJBV` | `2026-12-30T18:30:03.163Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`24f58307...`) |
+| `CYCLE-20261230-ZMNJ` | `2026-12-30T18:30:07.471Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16656` | Yes (`a772c199...`) |
+| `CYCLE-20261230-ZQVH` | `2026-12-30T18:30:12.941Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16657` | Yes (`1eeccc3c...`) |
+| `CYCLE-20261230-ZT5I` | `2026-12-30T18:30:15.894Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16658` | Yes (`58097d71...`) |
+| `CYCLE-20261230-ZV39` | `2026-12-30T18:30:18.405Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10129` | Yes (`6513a5b2...`) |
+| `CYCLE-20261230-ZWJZ` | `2026-12-30T18:30:20.303Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16659` | Yes (`9727fbd9...`) |
+| `CYCLE-20261230-ZXAR` | `2026-12-30T18:30:21.267Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`2e3e644f...`) |

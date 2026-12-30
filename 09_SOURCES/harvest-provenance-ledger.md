@@ -22926,3 +22926,10 @@ Every entry in this ledger must capture:
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `9f9683d3` | Multi-dimensional audit evidence | 2026-12-30T17:57:39.057Z |
 | `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-30T18:12:20.119Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `2c6b4631` | Multi-dimensional audit evidence | 2026-12-30T18:12:22.655Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-30T18:30:03.170Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `3627b31f` | Multi-dimensional audit evidence | 2026-12-30T18:30:07.478Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `641b3e59` | Multi-dimensional audit evidence | 2026-12-30T18:30:12.948Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `b1e30973` | Multi-dimensional audit evidence | 2026-12-30T18:30:15.901Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ea08c37e` | Multi-dimensional audit evidence | 2026-12-30T18:30:18.413Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `a31c18c2` | Multi-dimensional audit evidence | 2026-12-30T18:30:20.312Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eb688789` | Multi-dimensional audit evidence | 2026-12-30T18:30:21.275Z |

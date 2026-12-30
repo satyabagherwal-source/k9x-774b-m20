@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T18:12:36.977Z",
+  "last_updated": "2026-12-30T18:30:32.737Z",
   "total_records": 5057,
   "domains": {
     "A": {
@@ -11161,10 +11161,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "f91339aeb27a2cbf0bf7787cf7ba4aed3b44efa3ab51b841f1d909dc8fd3ca0a",
-      "created_at": "2026-12-30T13:08:05.807Z"
+      "content_hash": "46a9985f8a0b41ffd95c37595b5bbb290424dcdb3cdae872ed199a6811b32cb6",
+      "created_at": "2026-12-30T18:30:19.487Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -13176,8 +13176,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "bc7286673d46d562268ff157856316ca6156262ca68addfa1467ec59cfc77b6f",
-      "created_at": "2026-12-23T14:26:29.017Z"
+      "content_hash": "83a30f969ad0841a02ef05d8fadd50469596b24695c7ebdf7460b2f03e26dd47",
+      "created_at": "2026-12-30T18:30:14.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -13194,8 +13194,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "eb103f685a9fb10699e6ae4b3144d485ecf2187195830c01cdc75557776a86ab",
-      "created_at": "2026-12-23T14:26:45.239Z"
+      "content_hash": "4b07944e0f4795b519b9693fbc2d937252e0fdc532ea05b3542ea453053a526e",
+      "created_at": "2026-12-30T18:30:32.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -15105,8 +15105,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "7510de46f4fd9f20a0a7ac8580f1031fd75362244de632e3380338f409b08664",
-      "created_at": "2026-12-28T00:23:27.479Z"
+      "content_hash": "229db349a28e14f2e121dbaca261aa8e016a2b18684a76a149f90c0b8ca5f0e5",
+      "created_at": "2026-12-30T18:30:17.032Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -18820,8 +18820,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "580a4fd5c97e66dc1f6394d08d52580171f1b88067292414899a4ce4b9d665b6",
-      "created_at": "2026-12-30T17:12:17.590Z"
+      "content_hash": "883eaa2bf17462e4f661130afd7f1f082e22f322ed48cb2e5c2bd06e9799e935",
+      "created_at": "2026-12-30T18:30:22.603Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -24645,8 +24645,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "8bfb1079ca58a6729e2d2a09b6b4f79c0804ea059df2bd4e8eeb5864c2d5b7a6",
-      "created_at": "2026-12-22T13:51:14.178Z"
+      "content_hash": "571aebf900394ca7a0f9683bb3b1f78b6aae6dd740b8265fa4065b86cd3582ce",
+      "created_at": "2026-12-30T18:30:03.740Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -24696,8 +24696,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "b21bfb9297f9cb813e26497a25dec1c8af7dce09be93483b3105ed5a369296f7",
-      "created_at": "2026-12-22T13:51:25.773Z"
+      "content_hash": "7b81288a9688ae22376f9c2e41b98960ec5e4166986b12dd1e788463a73b46c7",
+      "created_at": "2026-12-30T18:30:30.379Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",
@@ -27699,8 +27699,8 @@
       "title": "Quality & Verification Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-quality-verification-intelligence-falkordb-falkordb-core-invar.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "c4038bb04165d42edecaf4e2d78313b96cf6a473f88f79cbeabf76371ca85f32",
-      "created_at": "2026-12-13T11:03:36.782Z"
+      "content_hash": "a86896826b8668720a0c2ca1d30a8c861bd7aa38facb5e0b753de5ee6cc8934c",
+      "created_at": "2026-12-30T18:30:08.702Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants",
@@ -27726,8 +27726,8 @@
       "title": "Quality & Verification Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-learnings-quality-verification-intelligence-falkordb-falkordb-.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "4d03f390d3d9988dca478fb7f3718b0dfeb6150e77af308113b0ba23095bada4",
-      "created_at": "2026-12-13T11:07:05.784Z"
+      "content_hash": "f8174c8768b3e0bd6d8b54a5c1e95199e28fc6d5f738ba23dda1ca2d03398001",
+      "created_at": "2026-12-30T18:30:28.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear",
@@ -57798,8 +57798,8 @@
       "title": "Deployment & Operations Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mariadb-server-deployment-operations-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "e7db659dd99318430ae431728379ed3458050031cfa6cf3a1bdbd594d439e4f3",
-      "created_at": "2026-12-03T20:36:51.991Z"
+      "content_hash": "ac782af49ecaafdf1e0db2bd483b9cc38003fc026a8ad660ce8ee2afe906bb22",
+      "created_at": "2026-12-30T18:30:21.502Z"
     },
     "DOM-D-72BA340E": {
       "record_id": "DOM-D-72BA340E",

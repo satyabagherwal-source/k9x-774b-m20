@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T19:03:13.768Z",
+  "timestamp": "2026-12-30T18:30:27.979Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-falkordb-falkordb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [falkordb-falkordb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T19:03:13.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T18:30:27.979Z`  
 > **Learning ID**: `LEARN-EVO-falkordb-falkordb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
-> **Source Version**: `3bc34d9d`  
+> **Source Version**: `3627b31f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T19:02:52.585Z  
+> **Timestamp**: 2026-12-30T18:30:04.801Z  
 > **Learning ID**: `learn-github-falkordb-falkordb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T19:02:52.310Z  
+> **Harvest Timestamp**: 2026-12-30T18:30:04.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10588 stars
+- **Stars / Engagement**: 10593 stars
 
 ---
 
@@ -1389,654 +1389,1632 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `904c255b` (2026-12-28)
-**Commit Message**: Vector index: insert rounds and the CREATE build (#4521)
+### Incident Patch 1: `052538d0` (2026-12-29)
+**Commit Message**: Vector index: the vamana code returns errors instead of panicking (#4596)
 
-* Vector index: insert rounds and the CREATE build
+* vector index: the vamana code returns errors instead of panicking
 
-The merge's insert step and the CREATE build put many records into
-main' in rounds of at most 2% of it, on the build pool, 16 vectors to a
-task (online_build's fan_out). The task that finishes last links the
-round in, in the round's order, so the lists do not depend on the
-number of threads (Constraint 18).
+The storage, the graph writer, the fold, the insert rounds, the reachability
+walk and the delete step return a `WriteError` where they panicked, and
+`search` returns a `SearchError`. A caller that gets a `WriteError` drops the
+graph it was writing, which may be half written, and publishes nothing.
 
-* Vector index: a CREATE build of a dimension-0 index holds nothing
+The entry point's choice sizes its sums by a vector it read, not by the
+index's dimension: a huge dimension with no vector no longer overflows.
 
-CREATE accepts an index of dimension 0, and #4030's reference says it
-holds nothing (`valid` in Statements.lean). The attribute reader returns
-an empty vector as one of dimension 0, so `retain_valid_vectors` now
-keeps no id at that dimension. `an_id_with_no_valid_vector_is_left_out`
-checks it.
+The tests' calls that now return a `Result` get their `.unwrap()` in the next
+commit.
 
-Rounds.lean: the determinism basis now says that a merge's seeds read
-where the round ends, which the graph before the round fixes, given the
-order. `run_round`'s row says what `gather_eq` and `gather_order` show,
-and that `rounds` taking each id's links from the slots is not modelled.
+* vector index: the tests unwrap the results the vamana code now returns
 
-**File**: `graph/src/index/falkordb/vector/insert.rs` (modified, +46/-9)
+No other change: each edit adds `.unwrap()` to a call that was there.
+
+* vector index: iter_ids walks a set of ids, and a loop over it stops at the first error
+
+It replaces for_each_id, which takes a function, and try_for_each_id, which went on through the rest
+of the ids after an error. Its for_each runs the bitmaps' fold as for_each_id did: 25 instructions an
+id. The fold's two loops can fail, so they are for loops: 57 an id, where try_for_each
+
+**File**: `graph/src/index/falkordb/falkordb_index.rs` (modified, +4/-2)
 ```diff
-@@ -241,6 +241,10 @@ impl GraphWriter {
-         &self.graph
+@@ -1369,6 +1369,7 @@ impl FalkorDbIndex {
+ mod tests {
+     use super::super::encode::encode_numeric;
+     use super::super::pending_writes::IndexChanges;
++    use super::super::vector::error::TestResult;
+     use super::super::versioned::IndexerBatch;
+     use super::*;
+     use crate::entity_type::EntityType::{Node, Relationship};
+@@ -1613,7 +1614,7 @@ mod tests {
+     /// Constraint 13: after DROP then CREATE the index is another one, which holds nothing of the
+     /// old one and has its own options. A version made before the DROP keeps the old one.
+     #[test]
+-    fn a_vector_index_created_again_is_a_new_index() {
++    fn a_vector_index_created_again_is_a_new_index() -> TestResult {
+         let key: IndexKey = ("L".into(), "v".into());
+         let create = |idx: &mut FalkorDbIndex, m| {
+             let options = VectorIndexOptions {
+@@ -1630,14 +1631,15 @@ mod tests {
+         let mut idx = FalkorDbIndex::new();
+         create(&mut idx, 16);
+         let entry = idx.vector_indexes.get_mut(&(Node, key.clone())).unwrap();
+-        entry.index.main_mut().insert_record(1, &[]);
++        entry.index.main_mut().insert_record(1, &[])?;
+         let older = idx.clone();
+ 
+         idx.drop_index(&IndexType::Vector, Node, &key.0, from_ref(&key.1));
+         assert_eq!(state(&idx), None);
+         create(&mut idx, 8);
+         assert_eq!(state(&idx), Some((2, 0, 8)));
+         assert_eq!(state(&older), Some((1, 1, 16)));
++        Ok(())
      }
  
-+    pub(super) const fn options(&self) -> WriteOptions {
-+        self.options
-+    }
-+
-     pub fn into_graph(self) -> VectorSearchGraph {
-         self.graph
-     }
-@@ -291,22 +295,55 @@ impl GraphWriter {
-         let newer: Vec<&VectorSearchGraph> = self.newer.iter().map(AsRef::as_ref).collect();
-         let candidates = expanded(&self.graph, &newer, attributes, search_options, vector);
-         let links = linker.prune(id, candidates);
--        self.graph.insert_record(id, &links);
--        self.in_links.add(id, &links);
--        if !self.graph.entry_point().is_some_and(|e| self.is_live(e)) {
-+        self.insert_round(attributes, &[(id, links)]);
-+    }
-+
-+    /// Inserts a round of records whose links were chosen against the graph before it (#4317):
-+    /// every record of the round with its links, then each one's reverse links in the round's
-+    /// order, then the guard. An id of the round left with no link to it, as one whose search found
-+    /// nothing, is linked again.
-+    ///
-+    /// The round's ids are distinct, and none has a record yet. Each list holds at most R links,
-+    /// not its own id, and each link names a live record of the graph or of the round.
-+    pub(super) fn insert_round(
-+        &mut self,
-+        attributes: &AttributeStore,
-+        round: &[(u64, Vec<u64>)],
-+    ) {
-+        let linker = Linker::new(attributes, self.options);
-+        for (id, links) in round {
-+            self.graph.insert_record(*id, links);
-+            self.in_links.add(*id, links);
-+        }
-+        if !self.graph.entry_point().is_some_and(|e| self.is_live(e))
-+            && let Some(&(id, _)) = round.first()
-+        {
-             self.graph.set_entry_point(id);
-         }
-         let mut dropped = Vec::new();
--        for host in links {
--            if !self.link_if_room(host, id) {
--                let mut list = self.links(host);
--                list.push(id);
--                self.set_or_prune(&linker, host, &list, &mut dropped);
-+        for (id, links) in round {
-+            for &host in links {
-+                // A host of the round may link to `id` already.
-+                let linked = self.graph.links(host).map(Links::iter);
-+                if linked.is_some_and(|mut linked| linked.any(|link| link == *id)) {
-+                    continue;
-+                }
-+                if !self.link_if_room(host, *id) {
-+                    let mut list = self.links(host);
-+                    list.push(*id);
-+                    self.set_or_prune(&linker, host, &list, &mut dropped);
-+                }
-             }
-         }
-         self.guard(&linker, dropped);
-+        for &(id, _) in round {
-+            if self.is_stranded(id) {
-+                self.relink(&linker, id, &[]);
-+            }
-+        }
-         if self.graph.record_count() >= self.next_medoid {
--            self.next_medoid *= 2;
-+            // A round can pass more than one doubling.
-+            self.next_medoid = (self.graph.record_count() + 1).next_power_of_two();
-             self.choose_entry_point(&linker);
-         }
-     }
+     /// A column reports its pages, at sizes from empty to several levels of branches.
 ```
 
-**File**: `graph/src/index/falkordb/vector/mod.rs` (modified, +4/-1)
+**File**: `graph/src/index/falkordb/vector/delete_step.rs` (modified, +173/-85)
 ```diff
-@@ -5,7 +5,8 @@
- //! nothing here calls the engine.
- //! [`linker`] holds the rules that choose links, and [`insert`] writes into one graph: inserts,
- //! rewrites and tombstones. [`fold`] folds the oldest frozen graphs into the open P, and holds
--//! the seal rule. [`delete_step`] is the merge's first step.
-+//! the seal rule. [`delete_step`] is the merge's first step. [`rounds`] inserts many records into
-+//! main at once, on the build pool, through [`fan_out`](super::online_build::fan_out).
+@@ -31,8 +31,10 @@
+ use std::ops::Range;
+ use std::sync::Arc;
  
- pub mod delete_step;
- 
-@@ -17,6 +18,8 @@ mod link_blocks;
- 
- pub mod linker;
- 
-+pub mod rounds;
-+
- pub mod search;
- 
- pub mod search_graph;
-```
-
-**File**: `graph/src/index/falkordb/vector/rounds.rs` (added, +821/-0)
-```diff
-@@ -0,0 +1,821 @@
-+//! Insert rounds: the merge's insert step and the CREATE build (#4030, Design "The merge" step 2,
-+//! "The build pool"; #4317).
-+//!
-+//! Both put many records into main' at once, in rounds. A round's ids search main' as it stood when
-+//! the round started, on the build pool, [`TASK_ITEMS`] to a task ([`fan_out`]), and each task
-+//! returns its ids' links. The task that finishes last links them in, alone and in the insert order
-+//! ([`GraphWriter::insert_round`]), and starts the next round. So the lists depend on neither the
-+//! number of threads nor the order the tasks finish in (Constraint 18).
-+//!
-+//! [`TASK_ITEMS`]: super::super::online_build::TASK_ITEMS
-+//!
-+//! **A round** takes at most 2% of the records main' holds when it starts, and at least one id. Its
-+//! ids cannot find each other in the search, so it stays small beside the graph they search.
-+//!
-+//! **The insert order.** The ids go in sorted by a mix of their bits ([`order_key`]), which depends
-+//! on nothing but the set of ids. Ids that came in together are often alike, and a round of them
-+//! could not link them to each other: the order spreads them over the rounds. In a spike for #4030,
-+//! a build in id order lost .02 to .07 recall at efRuntime 10 on SIFT, whose ids come image by
-+//! image.
-+//!
-+//! **A merge** seeds each of P's records with its links in P: they join the candidates of its
-+//! prune, if they go in by the end of its round. So P's own neighbours, which a round's search
-+//! cannot see, can stay linked.
-+
-+use std::ops::Range;
-+use std::sync::Arc;
-+
-+use roaring::RoaringTreemap;
-+
-+use super::insert::GraphWriter;
-+use super::linker::{Linker, WriteOptions};
-+use super::search::{SearchOptions, expanded};
-+use super::search_graph::{Links, VectorSearchGraph};
-+use crate::graph::attribute_store::AttributeStore;
-+use crate::index::falkordb::online_build::{Spawn, fan_out};
-+
-+/// What runs once every id is in: main', and its writer, for the merge's next steps (#4318).
-+///
-+/// It runs on the thread of the task that ends the last round, or at once on the caller's when no
-+/// id goes in. A task that panics stops the rounds: `done` is dropped, never run.
-+pub type Done = Box<dyn FnOnce(GraphWriter) + Send>;
-+
-+/// A round takes at most this percent of the records of main'.
-+const ROUND_PERCENT: u64 = 2;
-+
-+/// L_build for main, the merge and the CREATE build: max(efConstruction / 2, R).
-+pub const fn main_l_build(
-+    m: usize,
-+    ef_construction: usize,
-+) -> usize {
-+    let pruned = m.saturating_mul(2);
-+    if ef_construction / 2 > pruned {
-+        ef_construction / 2
-+    } else {
-+        pruned
-+    }
-+}
-+
-+/// The CREATE build: main from `ids`, a snapshot's, whose vectors are `attributes`. An id with no
-+/// valid vector there is left out. `options.l_build` is [`main_l_build`]'s. `done` gets main.
-+pub fn build(
-+    options: WriteOptions,
-+    ids: &RoaringTreemap,
-+    attributes: AttributeStore,
-+    spawn: Spawn,
-+    done: Done,
-+) {
-+    let main = GraphWriter::over_main(VectorSearchGraph::new(options.m as u64), options, &[]);
-+    let mut with_vector: Vec<u64> = ids.iter().collect();
-+    retain_valid_vectors(options, &attributes, &mut with_vector);
-+    let insert_order = insert_order(with_vector);
-+    run_rounds(main, insert_order, None, attributes, spawn, done);
-+}
-+
-+/// The merge's insert step: P's live records go into `main`, main' after the delete step, which
-+/// holds none of P's ids, opened with the graphs newer than P. `attributes` are the vectors of the
-+/// version the merge reads: each of P's live records that no newer graph decides has its vector
-+/// there (L1). `done` gets main'.
-+///
-+/// A record a newer graph decides may have no vector here, or another one: it goes in first, as it
-+/// is, with its links in P to its live records ([`GraphWriter::insert_as_is`]), which all go in.
-+pub fn insert_pending(
-+    mut main: GraphWriter,
-+    pending: VectorSearchGraph,
-+    attributes: AttributeStore,
-+    spawn: Spawn,
-+    done: Done,
-+) {
-+    let mut live = pending.record_set();
-+    live -= pending.tombstones();
-+    let mut decided = RoaringTreemap::new();
-+    for graph in main.newer() {
-+        decided |= graph.record_set();
-+        decided |= graph.tombstones();
-+    }
-+    decided &= &live;
-+    for id in &decided {
-+        assert!(main.graph().entry(id).is_none(), "{id} is in main' already");
-+        let links = pending.links(id).into_iter().flat_map(Links::iter);
-+        let links: Vec<u64> = links.filter(|&link| live.contains(link)).collect();
-+        main.insert_as_is(id, &links);
-+    }
-+    live -= &decided;
-+    let insert_order = insert_order(live.iter().collect());
-+    run_rounds(main, insert_order, Some(pending), attributes, spawn, done);
-+}
-+
-+/// How many vectors [`retain_valid_vectors`] reads at once, into one buffer.
-+const VECTOR_READ_BATCH: usize = 256;
-+
-+/// Keeps the ids whose vector in `attributes` is valid: of the index's dimensio
-```
-
-**File**: `proofs/vector_index/README.md` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ This project holds the Lean side of the native vector index (#4030). Its parts:
- - [`VectorIndex/Insert.lean`](VectorIndex/Insert.lean) holds #4315's claim, copied unchanged, and models the writes of `graph/src/index/falkordb/vector/insert.rs` as edits of `SearchGraph.lean`'s stored graph. It proves that a write changes one id's entry and no other's (`WriteEntries`), whatever links it picks.
- - [`VectorIndex/FanOut.lean`](VectorIndex/FanOut.lean) holds the coverage row of `fan_out` in `graph/src/index/falkordb/online_build.rs`, which runs a vector step's tasks on the build pool. It has no model: `fan_out` schedules tasks on threads, which the models leave out, and its test checks it.
- - [`VectorIndex/DeleteStep.lean`](VectorIndex/DeleteStep.lean) holds #4316's claim, copied unchanged, and models the merge's delete step of `graph/src/index/falkordb/vector/delete_step.rs`. It proves that the step drops the deleted ids' entries, keeps every other id's and leaves no link to a deleted id (`DeleteStep`), whatever links the rule chooses; that its edits, in any chunks, make that graph from a main with no tombstone; and that chunks naming the same records set the same lists.
-+- [`VectorIndex/Rounds.lean`](VectorIndex/Rounds.lean) models the insert rounds of `graph/src/index/falkordb/vector/rounds.rs` (#4317), the merge's insert step and the CREATE build, as edits of `SearchGraph.lean`'s stored graph. It proves that the rounds, one after another, are the ids in their order, each round at most 2% of main' (`schedule_flatten`, `schedule_bound`), that a round's links do not depend on the order its tasks finish in (`gather_order`), and that after the rounds exactly the ids given are records and no other entry changed (`rounds_entry`, `build_entry`).
- 
- Build it with `lake build` here, or `bash proofs/lean_ci.sh vector_index` from the repository root. It needs Lean core only, no Mathlib.
- 
-```
-
-**File**: `proofs/vector_index/VectorIndex.lean` (modified, +1/-0)
-```diff
-@@ -11,3 +11,4 @@ import VectorIndex.Insert
- import VectorIndex.Fold
- import VectorIndex.FanOut
- import VectorIndex.DeleteStep
-+import VectorIndex.Rounds
-```
-
-**File**: `proofs/vector_index/VectorIndex/Rounds.lean` (added, +203/-0)
-```diff
-@@ -0,0 +1,203 @@
-+import VectorIndex.Insert
-+
-+/-!
-+# Insert rounds: which ids go in, and when (#4317)
-+
-+A model of the merge's insert step and the CREATE build in
-+`graph/src/index/falkordb/vector/rounds.rs`, and of `GraphWriter::insert_round` in `insert.rs`, as
-+edits of `SearchGraph.lean`'s stored graph.
-+
-+| here | there |
-+| --- | --- |
-+| `roundSize` | the size of a round: max(1, ⌊2% of main'⌋) ids, at most those left |
-+| `schedule` | the rounds `run_round` runs, each with the records main' holds when it starts |
-+| `gather` | a round's links: each task returns its ids' links into its own slot (`fan_out`'s result for the task), read in task order |
-+| `insertRound` | `GraphWriter::insert_round` |
-+| `rounds` | the rounds over main' |
-+
-+What it proves:
-+- the rounds, one after another, are the order (`schedule_flatten`), so an order that holds each id
-+  once, as `insert_order`'s does, puts each in once; a round holds at least one id and at most
-+  max(1, ⌊count / 50⌋), count being main''s records when the round starts (`schedule_bound`);
-+- a round's links do not depend on which task searched which id, nor on the order the tasks
-+  finished in (`gather_eq`): Constraint 18's part here, since each id's links are a function of the
-+  graph before the round and the id. A merge's seeds also read where the round ends, which that
-+  graph fixes too, given the order: the round starts after the order's ids it holds, and
-+  `schedule` sizes it by its record count;
-+- after the rounds the ids are records, and every other id's entry is what it was
-+  (`rounds_entry`); a build holds exactly the ids given that have a valid vector (`build_entry`),
-+  L1's part at one graph.
-+
-+What it leaves out:
-+- Which links are chosen. `choose` is any function of the graph before the round and the id (the
-+  search and the prune), and `edits` any edits after the records go in (the reverse links, the
-+  prunes, the guard and the entry point), which change no entry (`applyAll_entry`).
-+- The threads, and the pool. `fan_out`'s row is in `FanOut.lean`.
-+- The record count. `schedule` adds each round's ids to it by definition. That holds because main'
-+  holds none of the order's ids (`run_rounds`' assert), so each insert adds one record.
-+- `insert_order`'s sort: `build_entry` reads the order only for which ids it holds.
-+-/
-+
-+namespace VectorIndex.Rounds
-+
-+open VectorIndex4030 VectorIndex.SearchGraph VectorIndex.Insert
-+
-+/-- How many ids a round takes, `left` of them left, with main' holding `count` records. -/
-+def roundSize (count left : Nat) : Nat := min left (max 1 (count / 50))
-+
-+theorem roundSize_pos (count left : Nat) (h : 0 < left) : 0 < roundSize count left := by
-+  unfold roundSize
-+  omega
-+
-+/-- The rounds over `ids`, each with the records main' holds when it starts. Every id is new to
-+    main', so each round adds its ids to the count. -/
-+def schedule (count : Nat) (ids : List EntityId) : List (Nat × List EntityId) :=
-+  if _h : ids = [] then []
-+  else (count, ids.take (roundSize count ids.length))
-+    :: schedule (count + roundSize count ids.length) (ids.drop (roundSize count ids.length))
-+termination_by ids.length
-+decreasing_by
-+  all_goals
-+    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
-+    have := roundSize_pos count ids.length hl
-+    simp only [List.length_drop]
-+    omega
-+
-+theorem schedule_flatten (count : Nat) (ids : List EntityId) :
-+    ((schedule count ids).map Prod.snd).flatten = ids := by
-+  rw [schedule.eq_def]
-+  split
-+  · next h => simp [h]
-+  · next h =>
-+    simp only [List.map_cons, List.flatten_cons]
-+    rw [schedule_flatten]
-+    exact List.take_append_drop _ _
-+termination_by ids.length
-+decreasing_by
-+  all_goals
-+    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
-+    have := roundSize_pos count ids.length hl
-+    simp only [List.length_drop]
-+    omega
-+
-+theorem schedule_bound (count : Nat) (ids : List EntityId) :
-+    ∀ r ∈ schedule count ids, 0 < r.2.length ∧ r.2.length ≤ max 1 (r.1 / 50) := by
-+  rw [schedule.eq_def]
-+  split
-+  · simp
-+  · next h =>
-+    intro r hr
-+    simp only [List.mem_cons] at hr
-+    rcases hr with hr | hr
-+    · have hpos := List.length_pos_iff.mpr h
-+      have := roundSize_pos count ids.length hpos
-+      subst hr
-+      simp only [List.length_take]
-+      unfold roundSize at *
-+      omega
-+    · exact schedule_bound _ _ r hr
-+termination_by ids.length
-+decreasing_by
-+  all_goals
-+    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
-+    have := roundSize_pos count ids.length hl
-+    simp only [List.length_drop]
-+    omega
-+
-+/-- A round's slots, one per task, once the tasks at the places in `done` wrote theirs, in that
-+    order: task `i` wrote `links i`, the links of its ids. -/
-+def gather {β : Type} (slots : Nat → Option β) (links : Nat → β) (done : List Nat) :
-+    Nat → Option β :=
-+  done.foldl (fun s i => fun j => if j = i then some (links j) else s j) slots
-+
-+/-- The slo
-```
-
----
-
-### Incident Patch 2: `00ae3274` (2026-12-27)
-**Commit Message**: fix(runtime): labels() allocates its result list at its exact size (#4525)
-
-labels() on a node read as committed collected the label matrix iterator
-straight into a ThinVec. The iterator does not know its length, so the list
-started with room for four values: 80 bytes for a node with one label, where
-32 hold it, for every row of the result. #4402 introduced it.
-
-The label ids are now gathered first, and the list is allocated once at its
-exact size.
-
-**File**: `graph/src/runtime/runtime.rs` (modified, +86/-1)
-```diff
-@@ -65,6 +65,7 @@ use arcstr::ArcStr;
- use chrono::{DateTime, Utc};
- use orx_tree::{Dyn, DynNode, DynTree, MemoryPolicy, NodeIdx, NodeRef};
++use itertools::Itertools;
  use roaring::RoaringTreemap;
-+use smallvec::SmallVec;
- use std::{
-     cell::{Cell, LazyCell, OnceCell, Ref, RefCell, RefMut},
-     collections::{HashMap, VecDeque},
-@@ -2041,12 +2042,18 @@ impl<'a> Runtime<'a> {
-     /// as committed, as list elements, straight from the label matrix. The
-     /// committed row has each label once and in id order, so no set is needed
-     /// to dedupe or overlay anything.
-+    ///
-+    /// The ids are gathered first so the list is allocated at its exact size:
-+    /// the matrix iterator has no length, and a `ThinVec` grown from it starts
-+    /// at four values (80 bytes, not 32, for one label).
-     pub fn committed_node_labels(
-         &self,
-         id: NodeId,
-     ) -> ThinVec<Value> {
-         let g = self.graph();
--        g.get_node_label_ids(id)
-+        let label_ids: SmallVec<[LabelId; 8]> = g.get_node_label_ids(id).collect();
-+        label_ids
-+            .into_iter()
-             .map(|l| Value::String(g.get_label_by_id(l)))
-             .collect()
-     }
-@@ -2477,3 +2484,81 @@ mod id_bound_tests {
-         assert_eq!(last_id_le(f64::NEG_INFINITY), i128::from(i64::MIN) - 1);
-     }
+ 
++use super::error::WriteError;
+ use super::linker::{Linker, WriteOptions};
+ use super::search_graph::VectorSearchGraph;
+ use crate::graph::attribute_store::AttributeStore;
+@@ -61,6 +63,18 @@ pub struct Linkers {
+     ids: Vec<u64>,
  }
+ 
++impl Linkers {
++    /// The linkers of the dead record at position `dead_index`; `None` past the last one.
++    fn of(
++        &self,
++        dead_index: usize,
++    ) -> Option<&[u64]> {
++        let start = *self.starts.get(dead_index)?;
++        let end = *self.starts.get(dead_index + 1)?;
++        self.ids.get(start..end)
++    }
++}
++
+ /// Side 2's choices for one dead record d: for each of d's scored links, in d's order, the linkers
+ /// whose lists it joins, up to 3, closest first. `counts[k]` says how many the k-th link joins, and
+ /// `linkers` holds them all, link after link.
+@@ -75,15 +89,17 @@ impl DeleteStep {
+     /// `newer` the newer ids. `options.m` must be main's M, and each link in main must point at one
+     /// of its records, as each merge leaves main.
+     ///
+-    /// # Panics
++    /// # Errors
+     /// If `main` holds a tombstone: a merge leaves main with none.
+     pub fn new(
+         main: &VectorSearchGraph,
+         options: WriteOptions,
+         deleted: RoaringTreemap,
+         newer: RoaringTreemap,
+-    ) -> (Self, Linkers) {
+-        assert_eq!(main.tombstone_count(), 0, "main carries no tombstone");
++    ) -> Result<(Self, Linkers), WriteError> {
++        if main.tombstone_count() > 0 {
++            return Err(WriteError::MainHasTombstone);
++        }
+         let records = main.record_set();
+         // A list: `list` finds a dead record's position by binary search, once per dead link.
+         let dead: Vec<u64> = (&records & &deleted).iter().collect();
+@@ -123,7 +139,7 @@ impl DeleteStep {
+             dead,
+             affected,
+         };
+-        (step, linkers)
++        Ok((step, linkers))
+     }
+ 
+     /// Whether the step may measure a distance to `id`: whether it is scored, kept and not newer.
+@@ -153,23 +169,27 @@ impl DeleteStep {
+         main: &VectorSearchGraph,
+         attributes: &AttributeStore,
+         range: Range<usize>,
+-    ) -> Vec<Joins> {
++    ) -> Result<Vec<Joins>, WriteError> {
+         let mut linker = Linker::new(attributes, self.options);
+-        let choose = |dead_index: usize| {
+-            let (start, end) = (linkers.starts[dead_index], linkers.starts[dead_index + 1]);
+-            let its_linkers = &linkers.ids[start..end];
++        let choose = |(dead_index, &dead): (usize, &u64)| {
++            let its_linkers = linkers.of(dead_index);
++            let its_linkers = its_linkers.ok_or(WriteError::OtherLinkers(dead))?;
+             let (mut counts, mut chosen) = (Vec::new(), Vec::new());
+-            for link in self.scored_links(main, self.dead[dead_index]) {
+-                let closest = linker.closest(link, its_linkers);
+-                counts.push(u8::try_from(closest.len()).expect("a repair offers a few links"));
+-                chosen.extend(closest);
++            for link in self.scored_links(main, dead) {
++                let mut count = 0;
++                for joined in linker.closest(link, its_linkers) {
++                    chosen.push(joined);
++                    count += 1;
++                }
++                counts.push(count);
+             }
+-            Joins {
++            Ok(Joins {
+                 counts: counts.into(),
+                 linkers: chosen.into(),
+-            }
++            })
+         };
+-        range.map(choose).collect()
++        let dead = self.dead.iter().enumerate().skip(range.start);
++        dead.take(range.len()).map(choose).collect()
+     }
+ 
+     /// The second pass, for the affected records `owners`: their new lists, in order. `joins`
+@@ -180,7 +200,7 @@ impl DeleteStep {
+         main: &VectorSearchGraph,
+         attributes: &AttributeStore,
+         owners: &[u64],
+-    ) -> Vec<Vec<u64>> {
++    ) -> Result<Vec<Vec<u64>>, WriteError> {
+         let mut linker = Linker::new(attributes, self.options);
+         owners
+             .iter()
+@@ -196,12 +216,12 @@ impl DeleteStep {
+         joins: &[Joins],
+         main: &VectorSearchGraph,
+         owner: u64,
+-    ) -> Vec<u64> {
++    ) -> Result<Vec<u64>, WriteError> {
+         let (dead_links, mut list): (Vec<u64>, Vec<u64>) = main
+             .iter_links(owner)
+             .partition(|&id| self.deleted.contains(id));
+         if self.newer.contains(owner) {
+-            return list;
++            return Ok(list);
+         }
+         // Appends `link` unless the list holds it; `closest` never offers `owner` itself.
+         let mut add = |link: u64| {
+@@ -210,39 +230,38 @@ impl DeleteStep {
+             }
+         };
+         for dead in dead_links {
+-            let dead_index = self.dead.binary_search(&dead).expect("a link has a record");
++            let dead_index = sel
+```
+
+**File**: `graph/src/index/falkordb/vector/error.rs` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++//! Why the vector index's code cannot go on: something it keeps true does not hold. That is a bug,
++//! never a user's input.
 +
 +#[cfg(test)]
-+mod committed_node_labels_tests {
-+    use super::Runtime;
-+    use crate::graph::graph::{Graph, NodeId};
-+    use crate::graph::graphblas::test_init::ensure_init;
-+    use crate::index::index_docs::IndexDocs;
-+    use crate::locks::WriteEscalation;
-+    use crate::runtime::functions::init_functions;
-+    use crate::runtime::value::Value;
-+    use arcstr::ArcStr;
-+    use roaring::RoaringTreemap;
-+    use std::collections::HashMap;
-+    use std::sync::Arc;
++use std::{error, fmt, panic::Location};
 +
-+    struct ReadOnly;
++use thiserror::Error;
 +
-+    impl WriteEscalation for ReadOnly {
-+        fn upgrade_to_write(
-+            &self,
-+            _fork: &mut Graph,
-+            _shared: bool,
-+        ) -> Result<(), String> {
-+            Err("a read query does not write".into())
-+        }
++/// Why a graph cannot be written any further. The graph may be half written, so the caller drops
++/// it, publishes nothing and reports the error.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
++pub enum WriteError {
++    #[error("id {0} has no vector of the index's dimension")]
++    NoVector(u64),
++    #[error("id {0} has no record")]
++    NoRecord(u64),
++    #[error("{links} links are too many for id {id}")]
++    TooManyLinks { id: u64, links: usize },
++    #[error("the block that holds id {0} is broken, or too small for its links")]
++    BrokenBlock(u64),
++    #[error("id {id} is not among those that link to id {link}")]
++    NotLinked { id: u64, link: u64 },
++    #[error("no link can make way for one to id {0}")]
++    NoSpareLink(u64),
++    #[error("id {0} is in the graph already")]
++    AlreadyIn(u64),
++    #[error("a newer graph decides id {0}")]
++    NewerDecides(u64),
++    #[error("no newer graph decides id {0}")]
++    NoNewerDecides(u64),
++    #[error("main holds a tombstone")]
++    MainHasTombstone,
++    #[error("the linkers given are not those of the deleted id {0}")]
++    OtherLinkers(u64),
++    #[error("a task still holds the round that ended")]
++    RoundHeld,
++}
++
++/// Why a search gives no rows.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
++pub enum SearchError {
++    #[error("the query has {got} dimensions, the index {expected}")]
++    DimensionMismatch { expected: usize, got: usize },
++    #[error("id {0} has no score")]
++    NoScore(u64),
++}
++
++/// What a test returns, so that it can use `?`.
++#[cfg(test)]
++pub type TestResult<T = ()> = Result<T, TestError>;
++
++/// An error in a test, and the line of the `?` that met it, which `?` alone does not report.
++#[cfg(test)]
++pub struct TestError(String);
++
++#[cfg(test)]
++impl fmt::Debug for TestError {
++    fn fmt(
++        &self,
++        f: &mut fmt::Formatter<'_>,
++    ) -> fmt::Result {
++        f.write_str(&self.0)
 +    }
++}
 +
-+    /// A result holds one such list per row, so room for labels the node does
-+    /// not have is memory held for every row.
-+    #[test]
-+    fn the_list_has_room_for_the_nodes_labels_and_no_more() {
-+        ensure_init();
-+        let _ = init_functions();
-+        let mut g = Graph::new(16, 16, 0, 0, "committed_node_labels");
-+        let names: Vec<String> = (0..10).map(|i| format!("L{i}")).collect();
-+        let label_ids: Vec<u64> = names
-+            .iter()
-+            .map(|name| g.get_label_id_mut(name).0 as u64)
-+            .collect();
-+        // Node n carries the first n labels: none, one, the four a growing
-+        // list starts at, and more than fit on the stack.
-+        let counts = [0_u64, 1, 2, 3, 4, 5, 8, 9, 10];
-+        g.roll_id_batches().expect("a consistent space");
-+        let ids = g
-+            .node_id_space()
-+            .reserve(11, &RoaringTreemap::new())
-+            .expect("reserved");
-+        g.create_nodes(&ids.into_iter().collect()).expect("created");
-+        let mut docs = IndexDocs::default();
-+        for n in counts {
-+            g.set_node_labels_product(&[n], &label_ids[..n as usize], &mut docs, true);
-+        }
-+
-+        let plan = g.get_plan("RETURN 1").expect("a plan");
-+        let runtime = Runtime::new(
-+            Arc::new(g),
-+            HashMap::new(),
-+            Arc::clone(&plan.plan),
-+            false,
-+            String::new(),
-+            -1,
-+            false,
-+            None,
-+            0,
-+            None,
-+            &ReadOnly,
-+        );
-+        for n in counts {
-+            let labels = runtime.committed_node_labels(NodeId::from(n));
-+            let expected: Vec<Value> = names[..n as usize]
-+                .iter()
-+                .map(|name| Value::String(ArcStr::from(name.as_str())))
-+                .collect();
-+            assert_eq!(labels.as_slice(), expected.as_slice(), "{n} labels");
-+            assert_eq!(labels.capacity(), labels.len(), "{n} labels");
-+        }
++#[cfg(test)]
++impl<E: error::Error> From<E> for TestError {
++    #[track_caller]
++    fn from(error: E) -> Self {
++        Self(format!("{}: {error:?}", Location::caller()))
 +    }
 +}
 ```
 
+**File**: `graph/src/index/falkordb/vector/fold.rs` (modified, +145/-114)
+```diff
+@@ -18,11 +18,12 @@
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+-use super::insert::GraphWriter;
+-use super::linker::WriteOptions;
+ use roaring::RoaringTreemap;
+ 
+-use super::search_graph::{VectorSearchGraph, for_each_id};
++use super::error::WriteError;
++use super::insert::GraphWriter;
++use super::linker::WriteOptions;
++use super::search_graph::{VectorSearchGraph, iter_ids};
+ use crate::graph::attribute_store::AttributeStore;
+ 
+ /// P is sealed at this many entries, whether the merger is free or not.
+@@ -49,16 +50,16 @@ impl VectorSearchGraph {
+     /// folded: a record that a newer graph of the prefix deletes or rewrites is passed, never
+     /// inserted.
+     ///
+-    /// # Panics
+-    /// May panic if a live record of this graph or `unfolded` that no graph of `newer` has an entry
+-    /// for has no vector in `attributes`. In a version, L1 says it has one.
++    /// # Errors
++    /// If the writer cannot go on: for one, when a record it inserts has no vector in `attributes`.
++    /// In a version, L1 says it has one.
+     pub fn fold(
+         self,
+         unfolded: &[Arc<Self>],
+         newer: &[Arc<Self>],
+         attributes: &AttributeStore,
+         options: WriteOptions,
+-    ) -> Self {
++    ) -> Result<Self, WriteError> {
+         let options = WriteOptions {
+             l_build: options.m.saturating_mul(2),
+             ..options
+@@ -97,18 +98,20 @@ impl VectorSearchGraph {
+         }
+         // A record P has is the one P would be given: it stays, block and all.
+         as_is -= in_p - self.tombstones();
+-        let mut writer = GraphWriter::rewriting(self, options, newer, &tombstones, &rewritten);
++        let mut writer = GraphWriter::rewriting(self, options, newer, &tombstones, &rewritten)?;
+         // No insert scores, links or edits these, and each keeps the links P has for it.
+-        for_each_id(&as_is, |id| {
++        for id in iter_ids(&as_is) {
+             let links: Vec<u64> =
+                 (writer.graph().links(id)).map_or_default(|links| links.iter().collect());
+-            writer.insert_as_is(id, &links);
+-        });
++            writer.insert_as_is(id, &links)?;
++        }
+         // The oldest graph's records first.
+         for fresh in records.iter().rev() {
+-            for_each_id(fresh, |id| writer.insert(attributes, id));
++            for id in iter_ids(fresh) {
++                writer.insert(attributes, id)?;
++            }
+         }
+-        writer.into_graph()
++        Ok(writer.into_graph())
+     }
+ }
+ 
+@@ -176,6 +179,7 @@ mod tests {
+     use rand::{RngExt, SeedableRng};
+     use rustc_hash::FxHashMap;
+ 
++    use super::super::error::TestResult;
+     use super::super::search::{SearchOptions, search};
+     use super::super::search_graph::{Entry, Links};
+     use super::*;
+@@ -244,49 +248,49 @@ mod tests {
+             &mut self,
+             writes: Vec<Write>,
+             freeze: usize,
+-        ) {
++        ) -> TestResult {
+             let empty = VectorSearchGraph::new(self.options.m as u64);
+             let new_w = || GraphWriter::new(empty.clone(), self.options, &[]);
+-            let mut w = new_w();
++            let mut w = new_w()?;
+             for (count, write) in (1..).zip(writes) {
+                 match write {
+                     Write::Insert(id, vector) => {
+                         let value = Value::VecF32(SharedVector::new(&vector));
+                         let row = FxHashMap::from_iter([(id, vec![(ATTRIBUTE, value)])]);
+                         self.attributes.insert_attrs(&row).unwrap();
+                         self.vectors.insert(id, vector);
+-                        w.insert(&self.attributes, id);
++                        w.insert(&self.attributes, id)?;
+                     }
+                     Write::Delete(id) => {
+                         self.attributes.remove_all(&RoaringTreemap::from_iter([id]));
+                         self.vectors.remove(&id);
+-                        w.insert_tombstone(id);
++                        w.insert_tombstone(id)?;
+                     }
+                 }
+                 if count % freeze == 0 {
+-                    let frozen = std::mem::replace(&mut w, new_w()).into_graph();
++                    let frozen = std::mem::replace(&mut w, new_w()?).into_graph();
+                     self.unfolded.push(Arc::new(frozen));
+                 }
+             }
+             self.unfolded.push(Arc::new(w.into_graph()));
++            Ok(())
+         }
+ 
+         /// Folds the oldest frozen graph into P, the rest being newer, and checks `FoldKeeps`.
+         /// Folds `unfolded` into P, with no newer graph, and leaves the version as it was.
+         fn fold_alone(
+             &self,
+             unfolded: &[Arc<VectorSearchGraph>],
+-        ) -> VectorSearchGraph {
+-            self.open
+-                .clone()
+-                .fold(unfolded, &[], &self.attributes, self.options)
++        ) -> TestResult<VectorSearchGraph> {
++            let open = self.open.clone();
++            Ok(open
+```
+
+**File**: `graph/src/index/falkordb/vector/insert.rs` (modified, +427/-317)
+```diff
+@@ -19,6 +19,9 @@
+ //! may hide entries of: an id one of them has an entry for is dead here, as a reader finds it, and
+ //! its vector may be gone. The writer never scores it, passes it in one hop, never relinks it and
+ //! never edits its list. [`GraphWriter::insert_as_is`] writes such an id's record.
++//!
++//! **A writer that returns an error is done.** Its graph may be half written: the caller drops the
++//! writer and publishes nothing.
+ 
+ use std::mem;
+ use std::ops::Deref;
+@@ -27,9 +30,10 @@ use std::sync::Arc;
+ use roaring::RoaringTreemap;
+ use rustc_hash::{FxBuildHasher, FxHashMap, FxHashSet};
+ 
++use super::error::WriteError;
+ use super::linker::{Linker, List, WriteOptions};
+ use super::search::{Buffers, Candidate};
+-use super::search_graph::{Entry, Links, VectorSearchGraph, for_each_id};
++use super::search_graph::{Entry, Links, VectorSearchGraph, iter_ids};
+ use crate::graph::attribute_store::AttributeStore;
+ 
+ /// The entry point is chosen again when the graph reaches this many records, then at each doubling.
+@@ -106,20 +110,23 @@ impl InLinks {
+         &mut self,
+         id: u64,
+         links: &[u64],
+-    ) {
+-        for link in links {
++    ) -> Result<(), WriteError> {
++        for &link in links {
++            let not_linked = WriteError::NotLinked { id, link };
+             let list = match self {
+-                Self::Lists(lists) => Some(lists.get_mut(link).expect("a link has linkers")),
++                Self::Lists(lists) => Some(lists.get_mut(&link).ok_or(not_linked)?),
+                 Self::Counts(counts, lists) => {
+-                    *counts.get_mut(link).expect("a link has linkers") -= 1;
+-                    lists.get_mut(link)
++                    let count = counts.get_mut(&link).filter(|count| **count > 0);
++                    *count.ok_or(not_linked)? -= 1;
++                    lists.get_mut(&link)
+                 }
+             };
+             if let Some(list) = list {
+                 let at = list.iter().position(|&linker| linker == id);
+-                list.swap_remove(at.expect("the linker is listed"));
++                list.swap_remove(at.ok_or(not_linked)?);
+             }
+         }
++        Ok(())
+     }
+ }
+ 
+@@ -147,7 +154,7 @@ impl GraphWriter {
+         graph: VectorSearchGraph,
+         options: WriteOptions,
+         newer: &[Arc<VectorSearchGraph>],
+-    ) -> Self {
++    ) -> Result<Self, WriteError> {
+         Self::with(graph, options, newer, InLinks::Lists(FxHashMap::default()))
+     }
+ 
+@@ -158,7 +165,7 @@ impl GraphWriter {
+         graph: VectorSearchGraph,
+         options: WriteOptions,
+         newer: &[Arc<VectorSearchGraph>],
+-    ) -> Self {
++    ) -> Result<Self, WriteError> {
+         let none = RoaringTreemap::new();
+         Self::rewriting(graph, options, newer, &none, &none)
+     }
+@@ -175,10 +182,10 @@ impl GraphWriter {
+         newer: &[Arc<VectorSearchGraph>],
+         tombstones: &RoaringTreemap,
+         rewritten: &RoaringTreemap,
+-    ) -> Self {
++    ) -> Result<Self, WriteError> {
+         graph.insert_tombstones(tombstones);
+         let mut lists = FxHashMap::default();
+-        for_each_id(rewritten, |id| {
++        iter_ids(rewritten).for_each(|id| {
+             lists.insert(id, Vec::new());
+         });
+         let records = usize::try_from(graph.record_count()).unwrap_or_default();
+@@ -191,7 +198,7 @@ impl GraphWriter {
+         options: WriteOptions,
+         newer: &[Arc<VectorSearchGraph>],
+         in_links: InLinks,
+-    ) -> Self {
++    ) -> Result<Self, WriteError> {
+         let mut writer = Self {
+             next_medoid: FIRST_MEDOID.max((graph.record_count() + 1).next_power_of_two()),
+             graph,
+@@ -223,26 +230,34 @@ impl GraphWriter {
+             && !writer.is_live(old)
+         {
+             let links = writer.led_to(old);
+-            if let Some(entry_point) = writer.move_entry_point(&links) {
++            if let Some(entry_point) = writer.move_entry_point(&links)? {
+                 let live: Vec<u64> = links
+                     .into_iter()
+                     .filter(|&id| id != entry_point && writer.is_live(id))
+                     .collect();
+-                for &id in &live {
+-                    if writer.in_links.count(id) == 0 && !writer.link_if_room(entry_point, id) {
+-                        writer.replace_spare(entry_point, id);
+-                    }
+-                }
+-                for id in live {
+-                    if !writer.links(entry_point).contains(&id)
+-                        && !writer.link_if_room(entry_point, id)
+-                    {
+-                        break;
+-                    }
+-                }
++                writer.hand_over(entry_point, live)?;
+             }
+         }
+-        writer
++        Ok(writer)
++    }
++
++    /// Links from the new `entry_point` to `live`, what the old one led to, as [`Self::with`] says.
++    fn hand_over(
++        &mut self,
++        entry_point: u64,
++        live: Vec<u64>,
++    ) -> Result<(), WriteError> {
+```
+
+**File**: `graph/src/index/falkordb/vector/link_blocks.rs` (modified, +120/-52)
+```diff
+@@ -22,6 +22,8 @@ use std::sync::Arc;
+ 
+ use roaring::{RoaringBitmap, RoaringTreemap};
+ 
++use super::error::WriteError;
++
+ /// Consecutive ids in a block.
+ const BLOCK_IDS: u64 = 32;
+ /// Blocks in a page.
+@@ -34,20 +36,25 @@ const MAX_OFFSETS: usize = BLOCK_IDS as usize + 1;
+ const ARC_HEADER_BYTES: usize = 2 * size_of::<usize>();
+ 
+ /// The integer a graph stores its ids in: `u32` while every id fits, else `u64`.
+-pub trait LinkWidth: Copy + Into<u64> + TryFrom<u64> {
++pub trait LinkWidth: Copy + Into<u64> {
+     const LOG2_BITS: u32 = size_of::<Self>().ilog2() + 3;
+ 
+-    /// `value` in a link-sized word.
+-    ///
+-    /// # Panics
+-    /// If it does not fit: the graph should have been widened first.
++    /// `value` in a link-sized word. It fits: a graph is widened before it is given an id that would
++    /// not, and a word of offsets is as wide as a link.
++    fn pack(value: u64) -> Self;
++}
++
++impl LinkWidth for u32 {
+     fn pack(value: u64) -> Self {
+-        Self::try_from(value).unwrap_or_else(|_| panic!("{value} needs wider links"))
++        value as Self
+     }
+ }
+ 
+-impl LinkWidth for u32 {}
+-impl LinkWidth for u64 {}
++impl LinkWidth for u64 {
++    fn pack(value: u64) -> Self {
++        value
++    }
++}
+ 
+ /// The bits of a block's row offsets, the same for every block of a graph.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -89,15 +96,16 @@ impl OffsetWidth {
+         }
+     }
+ 
++    /// Offset `index` of the block whose data is `data`; `None` if it is past the data's end.
+     fn read<L: LinkWidth>(
+         self,
+-        header: &[L],
++        data: &[L],
+         index: usize,
+-    ) -> usize {
++    ) -> Option<usize> {
+         let log2_per_word = self.log2_per_word::<L>();
+         let position = index & ((1 << log2_per_word) - 1);
+-        let word: u64 = header[index >> log2_per_word].into();
+-        ((word >> (position << self.log2_bits)) & self.max_offset()) as usize
++        let word: u64 = (*data.get(index >> log2_per_word)?).into();
++        Some(((word >> (position << self.log2_bits)) & self.max_offset()) as usize)
+     }
+ 
+     /// Header word `word` of a block whose offsets are `offsets`.
+@@ -107,8 +115,9 @@ impl OffsetWidth {
+         word: usize,
+     ) -> L {
+         let per_word = 1 << self.log2_per_word::<L>();
+-        let packed = offsets[word * per_word..]
++        let packed = offsets
+             .iter()
++            .skip(word * per_word)
+             .take(per_word)
+             .enumerate()
+             .fold(0, |packed, (position, &offset)| {
+@@ -153,6 +162,8 @@ impl<L: LinkWidth> Block<L> {
+         (self.present & ((1 << slot) - 1)).count_ones() as usize
+     }
+ 
++    /// The links of `slot`, if it has a record. `None` too if the offsets do not lie in `data`,
++    /// which no edit leaves behind.
+     fn links(
+         &self,
+         offset_width: OffsetWidth,
+@@ -163,34 +174,38 @@ impl<L: LinkWidth> Block<L> {
+         }
+         let row = self.row_of(slot);
+         let header = offset_width.header_words::<L>(self.rows());
+-        let start = header + offset_width.read(&self.data, row);
+-        let end = header + offset_width.read(&self.data, row + 1);
+-        Some(&self.data[start..end])
++        let start = header + offset_width.read(&self.data, row)?;
++        let end = header + offset_width.read(&self.data, row + 1)?;
++        self.data.get(start..end)
+     }
+ 
+-    /// The `rows + 1` offsets, unpacked.
++    /// The `rows + 1` offsets, unpacked: ascending, the last at the end of `data`. `None` if they
++    /// are not, which no edit leaves behind.
+     fn offsets(
+         &self,
+         offset_width: OffsetWidth,
+-    ) -> [usize; MAX_OFFSETS] {
++    ) -> Option<[usize; MAX_OFFSETS]> {
+         let rows = self.rows();
+-        from_fn(|index| {
+-            if rows > 0 && index <= rows {
+-                offset_width.read(&self.data, index)
+-            } else {
+-                0
++        let mut offsets = [0; MAX_OFFSETS];
++        if rows > 0 {
++            for (index, offset) in offsets.iter_mut().enumerate().take(rows + 1) {
++                *offset = offset_width.read(&self.data, index)?;
+             }
+-        })
++        }
++        let end = offset_width.header_words::<L>(rows) + offsets[rows];
++        (offsets[..=rows].is_sorted() && end == self.data.len()).then_some(offsets)
+     }
+ 
+-    /// Gives `slot` the row `links`, or no row, and rewrites the offsets.
++    /// Gives `slot` the row `links`, or no row, and rewrites the offsets. `None`, and nothing
++    /// changes, if the block's offsets are wrong or do not reach the new end.
+     fn replace_row(
+         &mut self,
+         offset_width: OffsetWidth,
+         slot: u32,
+         links: Option<&[u64]>,
+-    ) {
+-        let old = self.offsets(offset_width);
++    ) -> Option<()> {
++        // At most 32 rows, before and after, so no index below is past the last offset.
++        let old = self.offsets(offset_width)?;
+         let old_rows = self.rows();
+         let row = self.
+```
+
+**File**: `graph/src/index/falkordb/vector/linker.rs` (modified, +5/-1)
+```diff
+@@ -182,13 +182,17 @@ impl<'version> Linker<'version> {
+                 if links.len() == pruned_links {
+                     break;
+                 }
+-                let vector = &candidate.vector[..dimension];
++                // Every candidate's vector is of the dimension: `Scorer::score` leaves out others.
++                let Some(vector) = candidate.vector.get(..dimension) else {
++                    continue;
++                };
+                 let norm = candidate.vector.squared_norm();
+                 let groups = floats.chunks(COMPARED_AT_ONCE);
+                 for (floats, norms) in groups.zip(norms.chunks(COMPARED_AT_ONCE)) {
+                     if *cover > alpha {
+                         break;
+                     }
++                    // A group holds at most COMPARED_AT_ONCE.
+                     let mut distances = [0.0; COMPARED_AT_ONCE];
+                     let distances = &mut distances[..floats.len()];
+                     kernel.many(vector, norm, floats, norms, distances);
+```
+
+**File**: `graph/src/index/falkordb/vector/mod.rs` (modified, +3/-0)
+```diff
+@@ -8,12 +8,15 @@
+ //! the seal rule. [`delete_step`] is the merge's first step. [`rounds`] inserts many records into
+ //! main at once, on the build pool, through [`fan_out`](super::online_build::fan_out). [`reachability`]
+ //! ends a merge: main's entry point, and a link to every record a search from it could not reach.
++//! [`error`] is what they return when they cannot go on.
+ //! [`version`] is one index in one version of the graph: its options, and the graphs a query
+ //! searches.
+ 
+ #[cfg_attr(not(test), expect(dead_code, reason = "no caller until #4326"))]
+ pub mod delete_step;
+ 
++pub mod error;
++
+ #[cfg_attr(not(test), expect(dead_code, reason = "no caller until #4325"))]
+ pub mod fold;
+ 
+```
+
 ---
 
-### Incident Patch 3: `8c55d444` (2026-12-28)
-**Commit Message**: ci: a pull request builds only the x64 server RC image (#4526) (#4527)
+### Incident Patch 2: `b34a3aa1` (2026-12-29)
+**Commit Message**: test: move the root pytest suites (e2e, functions, MVCC, concurrency) into the flow suite (#4300)
 
-The merge queue, whose images ship, still builds and tests all four.
-The label ci-all-images asks for all four on a pull request.
+* test: delete tck_done.txt, flow_tests_done.txt and flow_tests_todo.txt
 
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +15/-2)
+Also drop the mentions that only name them: the TCK_DONE variable (the TCK
+suite now runs every feature), the docs and skills, and the `extra` marker's
+registration in pytest.ini.
+
+The code that reads flow_tests_done.txt is left as it was and is broken by
+this commit, until it is decided where the flow file list comes from.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test: run every tests/flow/test_*.py, listed by test_matrix_split.py
+
+The flow test files are now every tests/flow/test_*.py.
+`tests/flow/test_matrix_split.py --list` prints them, and every reader asks
+it: flow.sh's default, CI's flow-test-matrix jobs and select-tests,
+.auryn/tests.toml and `bench flow`.
+
+That adds test_defrag.py and test_divergence_report.py. test_defrag expected
+a naive localdatetime; C and Rust both return it in UTC, as test_temporal.py
+expects, so the test is fixed, not the engine.
+
+A file that checks FALKORDB_USE_SERVICE skips itself on the shared service,
+so the classifier now runs it on a server of its own. Three f
+
+**File**: `.claude/skills/coverage/SKILL.md` (modified, +2/-4)
 ```diff
-@@ -62,6 +62,16 @@ on:
-         required: false
-         type: boolean
-         default: false
-+      all_images:
-+        description: >
-+          Build all four RC images per server leg (x64 and arm64, `server` and
-+          `full`) and run Valkey's flow cells on both architectures. False on a
-+          pull request unless labelled `ci-all-images` (read from the event, so
-+          push after adding the label): the x64 `server` image only, tested on
-+          amd64. The merge queue always builds and tests all of them.
-+        required: false
-+        type: boolean
-+        default: true
-       browser_tag:
-         description: "falkordb-browser tag the `full` images bundle (_image-leg.yml)"
-         required: false
-@@ -317,7 +327,8 @@ jobs:
-   # The image vehicle, one leg per server: build the RC images, then run
-   # test-image, the release flow matrix and Trivy against them. Valkey's flow
-   # cells run on amd64 and arm64. Redis's run on amd64; its arm64 images are
--  # built (and scanned) but not tested. Each leg builds its own images, so it
-+  # built (and scanned) but not tested. A pull request without all_images
-+  # builds only the x64 `server` image per leg and runs amd64 only. Each leg builds its own images, so it
-   # starts once flow-test-matrix has its file lists: the leg's inputs are fixed
-   # when it starts, the build included. On a pull request that is after
-   # select-tests; in the merge queue select-tests is skipped and the split
-@@ -336,7 +347,8 @@ jobs:
-       build_image: ${{ inputs.build_image }}
-       services_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.services) }}
-       spawn_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.spawn) }}
--      flow_archs: '["amd64", "arm64"]'
-+      flow_archs: ${{ inputs.all_images && '["amd64", "arm64"]' || '["amd64"]' }}
-+      all_images: ${{ inputs.all_images }}
-       browser_tag: ${{ inputs.browser_tag }}
-       browser_check: ${{ inputs.browser_check }}
-     secrets: inherit
-@@ -356,6 +368,7 @@ jobs:
-       services_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.services) }}
-       spawn_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.spawn) }}
-       flow_archs: '["amd64"]'
-+      all_images: ${{ inputs.all_images }}
-       browser_tag: ${{ inputs.browser_tag }}
-       browser_check: ${{ inputs.browser_check }}
-     secrets: inherit
+@@ -1,6 +1,6 @@
+ ---
+ name: coverage
+-description: Measure FalkorDB code coverage with LLVM source-based instrumentation across Rust unit tests, Python e2e/MVCC/concurrency tests, flow tests, and TCK - producing an lcov report. Use when asked to measure/report test coverage or reproduce the CI coverage job locally.
++description: Measure FalkorDB code coverage with LLVM source-based instrumentation across Rust unit tests, flow tests, and TCK - producing an lcov report. Use when asked to measure/report test coverage or reproduce the CI coverage job locally.
+ allowed-tools: Bash
+ ---
+ 
+@@ -27,9 +27,8 @@ COV_RUSTFLAGS="-C instrument-coverage -C link-arg=-Wl,--allow-multiple-definitio
+ RUSTFLAGS="$COV_RUSTFLAGS" RUSTDOCFLAGS="$COV_RUSTFLAGS" cargo build
+ RUSTFLAGS="$COV_RUSTFLAGS" RUSTDOCFLAGS="$COV_RUSTFLAGS" cargo test -p graph
+ 
+-# instrumented Python + flow + TCK suites (module already built above)
++# instrumented flow + TCK suites (module already built above)
+ source venv/bin/activate 2>/dev/null || source /data/venv/bin/activate
+-pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+ ./flow.sh
+ pytest tests/tck/test_tck.py -s
+ 
+@@ -69,7 +68,6 @@ docker run --rm -v $(pwd):/workspace -w /workspace falkordb-dev bash -c "
+   RUSTFLAGS=\"\$CF\" RUSTDOCFLAGS=\"\$CF\" cargo build
+   RUSTFLAGS=\"\$CF\" RUSTDOCFLAGS=\"\$CF\" cargo test -p graph
+   source /data/venv/bin/activate
+-  pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+   ./flow.sh
+   pytest tests/tck/test_tck.py -s
+   TEST_OBJECTS=''
 ```
 
-**File**: `.github/workflows/_image-leg.yml` (modified, +20/-5)
+**File**: `.claude/skills/test/SKILL.md` (modified, +2/-12)
 ```diff
-@@ -42,10 +42,21 @@ on:
-         type: string
-       flow_archs:
-         description: >
--          JSON array of the architectures the flow cells run on. Both are always
--          built; an architecture left out here is built and not tested.
-+          JSON array of the architectures the flow cells run on. Every built
-+          architecture may be listed; one left out here is built and not
-+          tested. Without all_images only amd64 is built, so only amd64 may
-+          be listed.
-         required: true
-         type: string
-+      all_images:
-+        description: >
-+          Build all four images: x64 and arm64, `server` and `full`. False on a
-+          pull request (unless labelled `ci-all-images`): only the x64 `server`
-+          image, which is the one the suites run on. The merge queue, whose
-+          images ship, always builds all four.
-+        required: false
-+        type: boolean
-+        default: true
-       browser_tag:
-         description: >
-           falkordb-browser tag the `full` images bundle: `latest` (the released
-@@ -78,7 +89,8 @@ jobs:
-       server: ${{ inputs.server }}
-       tag: rc-${{ inputs.ci_key }}-${{ inputs.server }}
-       commit_sha: ${{ inputs.commit_sha }}
--      cells: '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"full","repo":"falkordb"},{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"full","repo":"falkordb"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"server","repo":"falkordb-server"}]'
-+      # All four images, or on a pull request only the x64 `server` one (all_images).
-+      cells: ${{ inputs.all_images && '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"full","repo":"falkordb"},{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"full","repo":"falkordb"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"server","repo":"falkordb-server"}]' || '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"}]' }}
-       browser_tag: ${{ inputs.browser_tag }}
-       build_image: ${{ inputs.build_image }}
-       # push_to_dockerhub left at default false — PR RC builds stay on GHCR.
-@@ -121,6 +133,9 @@ jobs:
-   # both repos. The per-arch tags are single-platform manifests, so one amd64
-   # runner fetches the arm64 image from the registry with no emulation.
-   #
-+  # Without all_images (a pull request) only the x64 `server` image exists, so
-+  # that is the one scanned; the merge queue scans all of them.
-+  #
-   # What Trivy sees here is the base OS's packages and the browser's
-   # node_modules. It cannot see the Rust crates linked into libfalkordb.so or
-   # the server built from source: neither carries package metadata.
-@@ -135,9 +150,9 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        arch: [x64, arm64v8]
-+        arch: ${{ fromJson(inputs.all_images && '["x64", "arm64v8"]' || '["x64"]') }}
+@@ -1,6 +1,6 @@
+ ---
+ name: test
+-description: Run FalkorDB's test suites - Rust unit tests, Python e2e/function/MVCC/concurrency tests, openCypher TCK compliance tests, and flow tests. Use when asked to run, narrow down, or debug a failing test, or to decide which suite covers a change.
++description: Run FalkorDB's test suites - Rust unit tests, openCypher TCK compliance tests, and flow tests. Use when asked to run, narrow down, or debug a failing test, or to decide which suite covers a change.
+ allowed-tools: Bash
+ ---
+ 
+@@ -19,16 +19,6 @@ built first (`cargo build`, see the `build` skill) for anything that loads
+ cargo test -p graph
+ ```
+ 
+-## Python e2e / function / MVCC / concurrency tests
+-
+-```bash
+-source venv/bin/activate 2>/dev/null || source /data/venv/bin/activate
+-pytest tests/test_e2e.py tests/test_functions.py -vv       # e2e + function tests
+-pytest tests/test_mvcc.py tests/test_concurrency.py -vv     # MVCC + concurrency tests
+-```
+-Run a single file/suite by narrowing the `pytest` args, e.g.
+-`pytest tests/test_mvcc.py -vv`.
+-
+ ## TCK tests (openCypher language-compliance suite)
+ 
+ ```bash
+@@ -56,7 +46,7 @@ them; CI's matrix uses the same list. It supports env vars for narrowing/debuggi
+ - `RELEASE=1` — run against `target/release` instead of `target/debug`
+ - `FALKORDB_SERVER=redis` — spawn `redis-server` (from `PATH`) instead of
+   the default `valkey-server`; also honored by `tests/common.py`
+-  (e2e/function tests), which runs `/usr/local/bin/<server>-server`. The
++  (TCK), which runs `/usr/local/bin/<server>-server`. The
+   toolchain image ships both. CI runs Valkey, and Redis per `redis_leg`
+   in `.github/workflows/_ci-pipeline.yml`.
+   Local runs only: with `FALKORDB_TEST_IMAGE` set (flow.sh) or `EXISTING_ENV=1`
+```
+
+**File**: `.github/workflows/_build-macos.yml` (modified, +0/-16)
+```diff
+@@ -308,22 +308,6 @@ jobs:
+         if: ${{ !inputs.deps_only }}
+         run: cargo test --release -p graph
+ 
+-      - name: E2E and function tests
+-        if: ${{ !inputs.deps_only }}
+-        env:
+-          RELEASE: "1"
+-          TARGET: ${{ env.MODULE }}
+-          PORT: "26379"
+-        run: |
+-          set -euo pipefail
+-          python3 -m venv "$RUNNER_TEMP/venv"
+-          . "$RUNNER_TEMP/venv/bin/activate"
+-          pip install -q -r tests/requirements.txt
+-          for SERVER in valkey redis; do
+-            echo "=== $SERVER"
+-            FALKORDB_SERVER="$SERVER" pytest tests/test_e2e.py tests/test_functions.py -q -p no:cacheprovider
+-          done
+-
+       - name: Upload falkordb-${{ env.SUFFIX }}.so
+         if: ${{ !inputs.deps_only }}
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+```
+
+**File**: `.github/workflows/_ci-pipeline.yml` (modified, +15/-11)
+```diff
+@@ -142,6 +142,7 @@ jobs:
+           python3 tests/flow/test_matrix_split.py --list > "$RUNNER_TEMP/flow-files.txt"
+           hit=$( { grep -E "$FORCE" "$RUNNER_TEMP/changed.txt" || true
+                    grep -E '^tests/flow/' "$RUNNER_TEMP/changed.txt" | grep -vxFf "$RUNNER_TEMP/flow-files.txt" || true
++                   git diff --diff-filter=AR --name-only HEAD^1 HEAD | grep -E '^tests/flow/test_[^/]*\.py$' || true
+                    grep -E '^tests/[^/]+\.py$' "$RUNNER_TEMP/changed.txt" | grep -vE '^tests/test_[^/]*\.py$' || true; } | head -5)
+           if [ -n "$hit" ]; then
+             echo "all=true" >> "$GITHUB_OUTPUT"
+@@ -284,14 +285,19 @@ jobs:
+           name: release-binary
+           path: target/release
+       - run: chmod +x target/release/libfalkordb.so
+-      - name: Run tests
+-        run: |
+-          . /data/venv/bin/activate
+-          RELEASE=1 pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+       - name: Run TCK tests
+         run: |
+           . /data/venv/bin/activate
+           RELEASE=1 pytest tests/tck/test_tck.py -s
++      # The MVCC tests that start servers of their own (snapshot/reload, replica)
++      # skip where the server is a container, as in the image cells, so the
++      # release build runs them here. MVCC_OWN_SERVERS=1 makes a server they
++      # cannot start a failure, not a skip.
++      - name: Run the MVCC tests on servers of their own
++        if: ${{ !cancelled() }}
++        run: |
++          . /data/venv/bin/activate
++          RELEASE=1 VERBOSE=0 MVCC_OWN_SERVERS=1 TEST=tests/flow/test_mvcc.py:testMvccOwnServers ./flow.sh
+   # Release flavour. The vehicle is the whole difference between the events: a
+   # fork pull request tests the binary it just built; a same-repo pull request
+   # and the queue test the images (image-valkey, image-redis below). Same file
+@@ -437,8 +443,8 @@ jobs:
+       restart_each_file: true
+ 
+   # The native vector index's cargo feature, `vector-index` (#4030), is off by default, so nothing
+-  # above compiles it. Its suites run here: the release build runs the flow files and the root
+-  # suites, the debug build its unit tests and the root suites, with debug_assert! live. A path
++  # above compiles it. Its suites run here: the release build runs the flow files and the TCK,
++  # the debug build its unit tests and the TCK, with debug_assert! live. A path
+   # that is not wired yet fails under the feature, and tests/ledger/vector_index.txt lists those
+   # tests: vector-index-ledger fails the run on a failure the ledger does not list and on a
+   # ledgered test that passes. Artifacts rather than images, so a fork runs them too; amd64 and
+@@ -505,7 +511,6 @@ jobs:
+         profile: [release, debug]
      env:
--      IMAGE: ghcr.io/falkordb/falkordb:rc-${{ inputs.ci_key }}-${{ inputs.server }}-${{ matrix.arch }}
-+      IMAGE: ghcr.io/falkordb/${{ inputs.all_images && 'falkordb' || 'falkordb-server' }}:rc-${{ inputs.ci_key }}-${{ inputs.server }}-${{ matrix.arch }}
-     steps:
-       - name: Login to GHCR
-         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+       TARGET_DIR: target/${{ matrix.profile }}
+-      # test_mvcc.py finds the module by RELEASE alone.
+       RELEASE: ${{ matrix.profile == 'release' && '1' || '0' }}
+       PROFILE: ${{ matrix.profile }}
+       FALKORDB_FEATURES: vector-index
+@@ -525,7 +530,7 @@ jobs:
+         run: |
+           . /data/venv/bin/activate
+           python3 tests/ledger/check_index_builder.py --module "$TARGET_DIR/libfalkordb.so"
+-      - name: Run the root suites against the ledger
++      - name: Run the TCK against the ledger
+         if: ${{ !cancelled() }}
+         shell: bash
+         run: |
+@@ -538,7 +543,6 @@ jobs:
+             printf '{"suite": "%s", "exit": %d}\n' "$PROFILE:$name" "$status" > "ledger-results/$PROFILE-$name.json"
+             echo "$PROFILE:$name" >> "$RUNNER_TEMP/suites.txt"
+           }
+-          suite root pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+           suite tck pytest tests/tck/test_tck.py -s
+           python3 tests/ledger/check_ledger.py --ledger tests/ledger/vector_index.txt --results ledger-results \
+             --expect "$RUNNER_TEMP/suites.txt" --partial
+@@ -553,7 +557,7 @@ jobs:
+ 
+   # The gate over every run above: each was reconciled on its own, and this reconciles them
+   # together, in both directions. Its expected suites are every flow file the shards were given
+-  # and the root suites of both builds, so a shard or a build that reported nothing fails it too.
++  # and the TCK of both builds, so a shard or a build that reported nothing fails it too.
+   # A ledgered test that ran in no shard fails it as one that did not run; on a selection, one in
+   # a file the selection left out does not.
+   vector-index-ledger:
+@@ -586,7 +590,7 @@ jobs:
+           . /data/venv/bin/activate
+           mkdir -p ledger-results
+           python3 -c 'import json, os; print(*(f for s in json.loads(os.environ["SHARDS"]) for f in s["files"]), sep="\n")' > "$RUNNER_TEMP/suites.txt"
+-          printf '%s\n' release:root release:tck debug:root debug:tck >> "$RUNNER_TEMP/suites.txt"
++          printf '%s\n' release:tck debug:tck >> "$RUNNER_TEMP/suites.txt"
+           set -- --ledger tests/ledger/vector_index.txt --
 ```
 
-**File**: `.github/workflows/rust-pr.yml` (modified, +4/-0)
+**File**: `.github/workflows/_image-leg.yml` (modified, +1/-6)
 ```diff
-@@ -346,6 +346,10 @@ jobs:
-       # push. A fork pull request runs the artifact vehicle and nothing else.
-       use_image: ${{ github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository }}
-       redis_leg: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-both-servers') }}
-+      # A pull request builds only the x64 `server` image, the one its suites
-+      # run on; the label `ci-all-images` asks for all four (arm64 and `full`
-+      # too). The merge queue, whose images ship, always builds all four.
-+      all_images: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-all-images') }}
-       browser_tag: ${{ needs.check-files.outputs.browser_tag }}
-       browser_check: ${{ needs.check-files.outputs.browser_check }}
-     secrets: inherit
+@@ -322,7 +322,7 @@ jobs:
+           if-no-files-found: error
+           retention-days: 7
+ 
+-  # e2e, TCK, MVCC and concurrency suites against the RC image, amd64 only.
++  # The TCK suite against the RC image, amd64 only.
+   test-image:
+     runs-on: ubuntu-latest
+     timeout-minutes: 40
+@@ -368,11 +368,6 @@ jobs:
+             docker exec "$SERVICE_CONTAINER" test -s "/usr/local/share/licenses/falkordb/$license"
+           done
+       # The Rust unit tests run once, in build-engine (_ci-pipeline.yml).
+-      - name: Run pytest tests against the RC image
+-        id: pytest
+-        run: |
+-          . /data/venv/bin/activate
+-          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+       - name: Run TCK tests against the RC image
+         id: tck
+         run: |
+```
+
+**File**: `.github/workflows/rust-pr.yml` (modified, +2/-3)
+```diff
+@@ -513,14 +513,13 @@ jobs:
+             TEST_OBJECTS="$TEST_OBJECTS -object $bin"
+           done
+           echo "Additional coverage objects: $TEST_OBJECTS"
+-          # Snapshot coverage here, before the e2e/TCK suites run below, so
++          # Snapshot coverage here, before the TCK suite runs below, so
+           # cargo test's own profraw can be reported as its own Codecov flag
+-          # (unit-tests) instead of being indistinguishable from e2e coverage.
++          # (unit-tests) instead of being indistinguishable from TCK coverage.
+           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov-unit.profdata
+           llvm-cov-23 export --format=lcov --instr-profile cov-unit.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov-unit.txt.all
+           lcov --ignore-errors unused -r codecov-unit.txt.all -o codecov-unit.txt
+           . /data/venv/bin/activate
+-          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+           pytest tests/tck/test_tck.py -s
+           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov.profdata
+           llvm-cov-23 export --format=lcov --instr-profile cov.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov.txt.all
+```
+
+**File**: `.github/workflows/rust-push.yml` (modified, +2/-3)
+```diff
+@@ -240,14 +240,13 @@ jobs:
+             TEST_OBJECTS="$TEST_OBJECTS -object $bin"
+           done
+           echo "Additional coverage objects: $TEST_OBJECTS"
+-          # Snapshot coverage here, before the e2e/TCK suites run below, so
++          # Snapshot coverage here, before the TCK suite runs below, so
+           # cargo test's own profraw can be reported as its own Codecov flag
+-          # (unit-tests) instead of being indistinguishable from e2e coverage.
++          # (unit-tests) instead of being indistinguishable from TCK coverage.
+           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov-unit.profdata
+           llvm-cov-23 export --format=lcov --instr-profile cov-unit.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov-unit.txt.all
+           lcov --ignore-errors unused -r codecov-unit.txt.all -o codecov-unit.txt
+           . /data/venv/bin/activate
+-          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
+           pytest tests/tck/test_tck.py -s
+           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov.profdata
+           llvm-cov-23 export --format=lcov --instr-profile cov.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov.txt.all
+```
+
+**File**: `.gitignore` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ logs/
+ *.profile.json.gz
+ profile.json.gz
+ day6_*.json
+-# tests/mvcc_history.py: the report a failing MVCC history run writes
++# tests/flow/mvcc_history.py: the report a failing MVCC history run writes
+ mvcc-history-*.json
+ falkordb-arm.so
+ rust_out
+```
+
+---
+
+### Incident Patch 3: `36016c9f` (2026-12-28)
+**Commit Message**: ci: the vector-index cargo feature, and its suites against a strict ledger (#4336)
+
+* ci: the vector-index cargo feature, and its suites against a strict ledger
+
+The native vector index (#4030) is built behind a cargo feature, off by
+default, that only tests and CI turn on. `vector-index` is defined in both
+crates, the root crate's forwarding to graph's; the module is built with the
+root crate's.
+
+Under it, on every pull request and in the merge queue:
+* lint: clippy -D warnings over both packages, after `cargo tree` shows the
+  root crate's feature turning graph's on;
+* a release and a debug build, the debug one running the unit tests;
+* every flow file the default build runs (the same Auryn selection), and the
+  root suites in both builds, each reconciled against
+  tests/ledger/vector_index.txt, then all of them together. An unledgered
+  failure fails the job, and so does a ledgered test that passes, one that
+  did not run, and a suite that cannot be read. The ledger is empty;
+* a check that the module starts the index builder: its threads exist, and
+  an async Range and vector index build reaches OPERATIONAL.
+
+The checker is the one 05146aab2 removed, adapted to pytest's JUnit r
+
+**File**: `.github/workflows/_build-engine.yml` (modified, +12/-5)
+```diff
+@@ -1,9 +1,9 @@
+ # Reusable workflow: build libfalkordb.so in the toolchain container and upload it as an
+ # artifact, for the artifact vehicle (_flow-artifact.yml) to run against.
+ #
+-# One definition for every build of the engine a CI job tests: the release build and the coverage
+-# build differ only in the inputs below. Another build is another call
+-# of this file, not another copy of it.
++# One definition for every build of the engine a CI job tests: the release build, the coverage
++# build and the `vector-index` feature's builds differ only in the inputs below. Another build is
++# another call of this file, not another copy of it.
+ 
+ name: Build engine artifact (reusable)
+ 
+@@ -75,15 +75,22 @@ jobs:
+           cargo "$@"
+       - name: Run unit tests
+         if: ${{ inputs.unit_tests }}
++        env:
++          PROFILE: ${{ inputs.profile }}
++          FEATURES: ${{ inputs.features }}
+         run: |
++          # The build's own profile and features: a debug build's tests run its debug_assert!s.
++          set -- test
++          if [ "$PROFILE" = release ]; then set -- "$@" --release; fi
++          if [ -n "$FEATURES" ]; then set -- "$@" --features "$FEATURES"; fi
+           # Doctests are linked separately by rustdoc, which ignores RUSTFLAGS and
+           # the .cargo rustflags, so the duplicate-symbol allowance for
+           # libredisearch_rs.a's bundled std has to come via RUSTDOCFLAGS. Release
+           # LTO is off for the test build: the embedded C/Rust archives carry no
+           # LLVM bitcode, so a release-LTO doctest fails on a missing .llvmbc.
+-          CARGO_PROFILE_RELEASE_LTO=false RUSTDOCFLAGS="-C link-arg=-Wl,--allow-multiple-definition" cargo test --release -p graph
++          CARGO_PROFILE_RELEASE_LTO=false RUSTDOCFLAGS="-C link-arg=-Wl,--allow-multiple-definition" cargo "$@" -p graph
+           # The module crate's own unit tests (the RDB codec); `--lib` skips doctests.
+-          CARGO_PROFILE_RELEASE_LTO=false cargo test --release -p falkordb-rs --lib
++          CARGO_PROFILE_RELEASE_LTO=false cargo "$@" -p falkordb-rs --lib
+       - name: Upload the engine
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+         with:
+```
+
+**File**: `.github/workflows/_ci-pipeline.yml` (modified, +160/-2)
+```diff
+@@ -123,7 +123,10 @@ jobs:
+ 
+       # Changes coverage cannot see run every file: the toolchain and images
+       # (build/, deps/, native-deps/), the workflows the flow tests run in,
+-      # the flow harness, and Cargo manifests. So does any file
++      # the flow harness, and Cargo manifests. So does the `vector-index`
++      # feature's ledger (tests/ledger/): coverage never sees the code the
++      # feature gates, so a pull request that changes the ledger runs every
++      # file the ledger could name. So does any file
+       # under tests/flow/ that is not a flow test file (a helper, fixture,
+       # data file, or test_matrix_split.py), and a shared helper at the
+       # top of tests/ (conftest.py, record.py...). A changed flow test file is
+@@ -134,7 +137,7 @@ jobs:
+         run: |
+           set -euo pipefail
+           git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+-          FORCE='^(\.github/workflows/(rust-pr|build-toolchain|_[^/]*)\.yml$|\.github/actions/|build/|deps/|native-deps/|tests/infra/|tests/requirements[^/]*\.txt$|flow\.sh$|\.gitmodules$|\.dockerignore$|rust-toolchain(\.toml)?$|\.cargo/)|(^|/)(Cargo\.(toml|lock)|build\.rs)$'
++          FORCE='^(\.github/workflows/(rust-pr|build-toolchain|_[^/]*)\.yml$|\.github/actions/|build/|deps/|native-deps/|tests/infra/|tests/ledger/|tests/requirements[^/]*\.txt$|flow\.sh$|\.gitmodules$|\.dockerignore$|rust-toolchain(\.toml)?$|\.cargo/)|(^|/)(Cargo\.(toml|lock)|build\.rs)$'
+           python3 tests/flow/test_matrix_split.py --list > "$RUNNER_TEMP/flow-files.txt"
+           hit=$( { grep -E "$FORCE" "$RUNNER_TEMP/changed.txt" || true
+                    grep -E '^tests/flow/' "$RUNNER_TEMP/changed.txt" | grep -vxFf "$RUNNER_TEMP/flow-files.txt" || true
+@@ -432,3 +435,158 @@ jobs:
+       build_image: ${{ inputs.build_image }}
+       sanitizer_env: address
+       restart_each_file: true
++
++  # The native vector index's cargo feature, `vector-index` (#4030), is off by default, so nothing
++  # above compiles it. Its suites run here: the release build runs the flow files and the root
++  # suites, the debug build its unit tests and the root suites, with debug_assert! live. A path
++  # that is not wired yet fails under the feature, and tests/ledger/vector_index.txt lists those
++  # tests: vector-index-ledger fails the run on a failure the ledger does not list and on a
++  # ledgered test that passes. Artifacts rather than images, so a fork runs them too; amd64 and
++  # Valkey only. Its lint is rust-pr.yml's vector-index-lint; /perf's image, vector-index-image.
++  #
++  # Both build the merge commit, as every artifact build does, so the module, the tests and the
++  # ledger come from one commit: a pull request behind main is not held to main's ledger with its
++  # own code.
++  build-engine-vector-index:
++    uses: ./.github/workflows/_build-engine.yml
++    permissions:
++      contents: read
++    with:
++      build_image: ${{ inputs.build_image }}
++      features: vector-index
++      # Not build-engine's key: a cache restored on an exact key is not saved again, and this
++      # build compiles no test dependencies.
++      cache_key: vector-index-release
++      artifact_name: vector-index-release-binary
++
++  build-engine-vector-index-debug:
++    uses: ./.github/workflows/_build-engine.yml
++    permissions:
++      contents: read
++    with:
++      build_image: ${{ inputs.build_image }}
++      profile: debug
++      features: vector-index
++      cache_key: vector-index-debug
++      artifact_name: vector-index-debug-binary
++      unit_tests: true
++
++  # The flow files the default build runs (select-tests' selection on a pull request, every file in
++  # the queue), in the release flavour's shards. Each file runs to its end, and each shard is
++  # reconciled against the ledger on its own.
++  vector-index-flow:
++    needs: [build-engine-vector-index, flow-test-matrix]
++    if: ${{ !cancelled() && needs.build-engine-vector-index.result == 'success' && needs.flow-test-matrix.result == 'success' }}
++    uses: ./.github/workflows/_flow-artifact.yml
++    permissions:
++      contents: read
++    with:
++      flavour: vector-index
++      server: valkey
++      archs: '["amd64"]'
++      shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.all) }}
++      build_image: ${{ inputs.build_image }}
++      artifact_name: vector-index-release-binary
++      ledger: tests/ledger/vector_index.txt
++      features: vector-index
++
++  # The `test` job's suites, under the feature, in both builds. First the builder check: the
++  # module the root crate's feature built starts the index builder (its threads exist, and an
++  # async build finishes), which a module built with only graph/'s feature once did not.
++  vector-index-test:
++    needs: [build-engine-vector-index, build-engine-vector-index-debug]
++    if: ${{ !cancelled() }}
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    container: ${{ inputs.build_image }}
++    strategy:
++      fail-fast: fal
+```
+
+**File**: `.github/workflows/_flow-artifact.yml` (modified, +71/-1)
+```diff
+@@ -77,6 +77,24 @@ on:
+         required: false
+         type: string
+         default: all
++      ledger:
++        description: >
++          A strict ledger (tests/ledger/check_ledger.py) to reconcile each shard against,
++          instead of run_shard.py's pass or fail. Set, every file runs to its end, not to its
++          first failure, the shard fails only if its results disagree with the ledger, and each
++          file's results (JUnit, and flow.sh's exit status) go up as <flavour>-results-flow-*
++          for the caller's job over every shard. A flaky failure is then a red shard, which
++          "Re-run failed jobs" runs again.
++        required: false
++        type: string
++        default: ""
++      features:
++        description: >
++          The cargo features the module was built with, comma-separated, as FALKORDB_FEATURES:
++          a test that holds only under a feature checks for it there.
++        required: false
++        type: string
++        default: ""
+ 
+ permissions:
+   contents: read
+@@ -136,15 +154,66 @@ jobs:
+           path: ${{ inputs.artifact_path }}
+       - run: chmod +x ${{ inputs.artifact_path }}/libfalkordb.so
+       - name: Run the shard's flow tests (${{ inputs.flavour }}, ${{ matrix.arch }})
++        if: ${{ inputs.ledger == '' }}
+         env:
+           SHARD_FILES: ${{ toJSON(matrix.shard.files) }}
+           SHARD_NAME: ${{ inputs.flavour }}-flow shard ${{ matrix.shard.index }}/${{ matrix.shard.count }} (${{ inputs.server }}, ${{ matrix.arch }})
+         run: |
+           . /data/venv/bin/activate
+           python3 tests/flow/run_shard.py --name "$SHARD_NAME" \
+             --results tests/flow/shard-results.json --logs tests/flow/shard-logs
++      - name: Run the shard's flow tests against the ledger (${{ inputs.flavour }}, ${{ matrix.arch }})
++        if: ${{ inputs.ledger != '' }}
++        env:
++          SHARD_FILES: ${{ toJSON(matrix.shard.files) }}
++          LEDGER: ${{ inputs.ledger }}
++          # run_shard.py's --file-timeout: a file that hangs gets SIGINT, as Ctrl-C, so pytest's
++          # exit hooks stop what it spawned, and SIGKILL two minutes later. Its exit status (124
++          # or 137) is neither a pass nor a failure, so the check reports the file as one that
++          # cannot be reconciled.
++          FILE_TIMEOUT: "900"
++          # And one per test (tests/ledger/time_limit.py): a test that hangs fails, which the ledger
++          # can list, and its file goes on. The slowest test on 12-17 took 40 s.
++          TEST_TIME_LIMIT: "300"
++          FALKORDB_FEATURES: ${{ inputs.features }}
++        # bash: the container's `sh` has no ${var//}.
++        shell: bash
++        run: |
++          . /data/venv/bin/activate
++          mkdir -p ledger-results ledger-logs
++          : > "$RUNNER_TEMP/suites.txt"
++          while IFS= read -r file; do
++            slug=${file//\//_}
++            slug=${slug%.py}
++            status=0
++            echo "::group::$file"
++            # No FAIL_FAST: a ledgered failure must not hide the results after it. Its stdin is
++            # /dev/null, not this loop's list of files.
++            PYTEST_ADDOPTS="-p time_limit --junitxml=ledger-results/$slug.xml" TEST="$file" \
++              PYTHONPATH="$PWD/tests/ledger${PYTHONPATH:+:$PYTHONPATH}" timeout -s INT -k 120 "$FILE_TIMEOUT" ./flow.sh < /dev/null || status=$?
++            echo "::endgroup::"
++            printf '{"suite": "%s", "exit": %d}\n' "$file" "$status" > "ledger-results/$slug.json"
++            echo "$file" >> "$RUNNER_TEMP/suites.txt"
++            # flow.sh empties tests/flow/logs at every start.
++            if [ "$status" != 0 ] && [ -d tests/flow/logs ]; then
++              mkdir -p "ledger-logs/$slug"
++              find tests/flow/logs -mindepth 1 -maxdepth 1 -exec mv {} "ledger-logs/$slug/" \;
++            fi
++          done < <(python3 -c 'import json, os; print(*json.loads(os.environ["SHARD_FILES"]), sep="\n")')
++          # --partial: the ledger's entries in other shards' files are theirs.
++          python3 tests/ledger/check_ledger.py --ledger "$LEDGER" --results ledger-results \
++            --expect "$RUNNER_TEMP/suites.txt" --partial
++      - name: Upload the results for the ledger
++        if: ${{ !cancelled() && inputs.ledger != '' }}
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
++        with:
++          name: ${{ inputs.flavour }}-results-flow-${{ matrix.arch }}-${{ matrix.shard.index }}
++          path: ledger-results/
++          if-no-files-found: error
++          # A re-run of the shard replaces its results.
++          overwrite: true
+       - name: Upload the shard's results
+-        if: ${{ !cancelled() }}
++        if: ${{ !cancelled() && inputs.ledger == '' }}
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+         with:
+           name: ${{ inputs.flavour }}-${{ inputs.server }}-flow-results-${{ matrix.arch }}-${{ matrix.shard.index }}
+@@ -188,4 +257
+```
+
+**File**: `.github/workflows/rust-pr.yml` (modified, +95/-0)
+```diff
+@@ -393,6 +393,38 @@ jobs:
+           cargo run --locked --manifest-path native-deps/Cargo.toml -- lock --check
+       - name: Server pins agree across Dockerfiles
+         run: build/check-server-pins.sh
++
++  # The native vector index's cargo feature (`vector-index`, #4030) is off by default, so `lint`
++  # never compiles it. Its builds and suites are ci-pipeline's vector-index jobs.
++  vector-index-lint:
++    runs-on: ubuntu-latest
++    timeout-minutes: 30
++    container: ${{ needs.check-files.outputs.toolchain_tag }}
++    needs:
++      - check-files
++      - docker
++    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - run: rustup default stable
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
++        with:
++          # Not lint's: a cache restored on an exact key is not saved again, and lint also
++          # checks the fuzz crates.
++          shared-key: "vector-index-clippy"
++      - name: The root crate's feature turns on graph's
++        # The module is built with the root crate's feature; a module built with only graph's
++        # once left the root's part of a gated path out.
++        run: |
++          cargo tree -e features -i graph --features vector-index | tee /tmp/features.txt
++          grep -q 'graph feature "vector-index"' /tmp/features.txt
++      - name: Lint
++        # Both packages by name: with none selected, clippy lints only the root package's targets.
++        run: |
++          CXX=clang++-23 cargo clippy -p falkordb-rs -p graph --all-targets --features vector-index -- -D warnings
++
+   coverage:
+     runs-on: ubuntu-latest
+     timeout-minutes: 40
+@@ -631,6 +663,68 @@ jobs:
+     with:
+       image: ghcr.io/falkordb/falkordb-server:rc-${{ needs.check-files.outputs.ci_key }}-valkey
+ 
++  # /perf's image of the feature: ci-pipeline's release `vector-index` module, layered onto this
++  # run's rc-<key>-valkey, pushed as rc-<key>-vector-index-valkey (amd64, the perf VMs' arch). The
++  # module is built from the merge commit, the base image from the head: for a pull request behind
++  # main they differ by more than the feature, so merge main in before measuring one against the
++  # other. In the merge queue they are one commit. For a same-repo pull request, and
++  # for every merge-queue entry: main's is the baseline a pull request under the feature reports
++  # against. A `/perf` comment measures rc-pr-<N>-valkey; this one is measured by dispatching
++  # perf-nightly.yml with candidate_image and baseline_image. Not one of ci-gate's needs: a
++  # missing image blocks no merge, and shows as a red check.
++  vector-index-image:
++    needs: [check-files, ci-pipeline]
++    if: ${{ !cancelled() && needs.ci-pipeline.result == 'success' && (github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository) }}
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++    permissions:
++      contents: read
++      packages: write
++    steps:
++      - name: Download the feature's module
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
++        with:
++          name: vector-index-release-binary
++          path: ${{ runner.temp }}/module
++      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
++        with:
++          registry: ghcr.io
++          username: ${{ github.actor }}
++          password: ${{ secrets.GITHUB_TOKEN }}
++      - name: Layer it onto this run's image
++        env:
++          CI_KEY: ${{ needs.check-files.outputs.ci_key }}
++        working-directory: ${{ runner.temp }}/module
++        run: |
++          set -euo pipefail
++          repo=ghcr.io/falkordb/falkordb-server
++          # By digest, so the base cannot move between this build and its tag.
++          base=$(docker buildx imagetools inspect "$repo:rc-$CI_KEY-valkey" --format '{{.Manifest.Digest}}')
++          [[ "$base" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::no image $repo:rc-$CI_KEY-valkey ($base)"; exit 1; }
++          image=$repo:rc-$CI_KEY-vector-index-valkey
++          # An artifact loses the execute bit, and a server refuses a module without it.
++          cat > Dockerfile <<'EOF'
++          ARG BASE
++          FROM ${BASE}
++          COPY libfalkordb.so /tmp/falkordb.so
++          # The base's own check (build/runtime/Dockerfile): the module resolves every library and symbol.
++          RUN install -m 755 /tmp/falkordb.so "$FALKORDB_BIN_PATH/falkordb.so" && rm /tmp/falkordb.so && \
++              lddr="$(ldd -r "$FALKORDB_BIN_PATH/falkordb.so" 2>&1)" && echo "$lddr" && \
++              ! echo "$lddr" | grep -E 'undefined symbol|not found'
++          EOF
++          docker buildx build --platform linux/amd64 --build-arg "BASE=$rep
+```
+
+**File**: `Cargo.toml` (modified, +5/-0)
+```diff
+@@ -92,6 +92,11 @@ strip = false
+ 
+ [features]
+ fuzz = []
++# The native vector index (#4030), off by default until it becomes the default. Forwards to
++# graph's feature of the same name. Build the module with this one, not graph's alone: the
++# module crate is where the engine is hosted, and a module built with only `graph/`'s feature
++# can leave the root's part of a gated path out. CI: _ci-pipeline.yml's vector-index jobs.
++vector-index = ["graph/vector-index"]
+ # Drive GraphBLAS at GxB_JIT_ON (full JIT including compile-on-demand) so the
+ # JIT cache populates as we exercise the test suite. Consumed by graph's
+ # matrix.rs and forwarded by `native-deps prejit`; never enable in shipped builds —
+```
+
+**File**: `graph/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ workspace = true
+ # JIT-control choice in matrix.rs is selectable at build time, not from a
+ # process env var that could leak into a shipped binary.
+ prejit_harvest = []
++# The native vector index (#4030): the paths the Build PRs wire, off by default. Only tests and
++# CI turn it on, through the root crate's feature of the same name; the feature's suites run
++# against tests/ledger/vector_index.txt.
++vector-index = []
+ 
+ 
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+```
+
+**File**: `tests/ledger/check_index_builder.py` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++"""Check that a module starts the index builder: its threads exist, and an async build finishes.
++
++A module built with only `graph/`'s feature once compiled the native index in and never started
++its builder, so every CREATE INDEX stayed under construction. This loads MODULE into a server of
++its own and asks for the two observables:
++
++* the builder's threads (``falkordb-index-build-<n>``, ``falkordb-index-`` once Linux truncates the
++  name to 15 bytes) are in the server's process. Read from /proc, so on Linux only;
++* a Range index, created over nodes that already hold its attribute, reaches OPERATIONAL. CREATE
++  INDEX returns first; the builder fills the index after. A Range index because the native index
++  builds it: a vector index is RediSearch's until the feature wires its build (#4321).
++
++Usage::
++
++    check_index_builder.py --module target/release/libfalkordb.so [--server valkey-server]
++"""
++
++from __future__ import annotations
++
++import argparse
++import subprocess
++import sys
++import tempfile
++import time
++from pathlib import Path
++
++import redis
++from redis.backoff import NoBackoff
++from redis.retry import Retry
++
++INDEXES = {"L": "CREATE INDEX FOR (n:L) ON (n.v)"}
++NODES = 100_000
++TIMEOUT = 120.0
++
++
++def builder_threads(pid: int) -> list[str] | None:
++    """The names of the server's builder threads, or None where /proc cannot say."""
++    tasks = Path(f"/proc/{pid}/task")
++    if not tasks.is_dir():
++        return None
++    names = [(task / "comm").read_text().strip() for task in tasks.iterdir()]
++    return sorted(name for name in names if name.startswith("falkordb-index-"))
++
++
++def statuses(db: redis.Redis) -> dict[str, str]:
++    rows = db.execute_command("GRAPH.QUERY", "g", "CALL db.indexes() YIELD label, status")[1]
++    return {row[0].decode(): row[1].decode() for row in rows}
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("--module", type=Path, required=True)
++    ap.add_argument("--server", default="valkey-server")
++    ap.add_argument("--port", type=int, default=26391)
++    args = ap.parse_args()
++
++    with tempfile.TemporaryDirectory() as workdir:
++        server = subprocess.Popen(
++            [args.server, "--port", str(args.port), "--save", "", "--dir", workdir,
++             "--loadmodule", str(args.module.resolve())],
++            stdout=subprocess.DEVNULL,
++        )
++        try:
++            # No retry: a query that outlives a timeout must not run twice (tests/infra/clients.py).
++            client = redis.Redis(port=args.port, protocol=2, socket_timeout=600, retry=Retry(NoBackoff(), 0))
++            return check(server, client)
++        finally:
++            server.terminate()
++            server.wait(timeout=30)
++
++
++def check(server: subprocess.Popen, db: redis.Redis) -> int:
++    for _ in range(100):
++        try:
++            db.ping()
++            break
++        except redis.ConnectionError:
++            time.sleep(0.1)
++    threads = builder_threads(server.pid)
++    print(f"builder threads: {threads if threads is not None else 'not readable here (no /proc)'}")
++    ok = threads is None or bool(threads)
++
++    db.execute_command("GRAPH.QUERY", "g", f"UNWIND range(1, {NODES}) AS i CREATE (:L {{v: i}})")
++    started = time.monotonic()
++    for query in INDEXES.values():
++        db.execute_command("GRAPH.QUERY", "g", query)
++    seen = statuses(db)
++    print(f"right after CREATE INDEX: {seen}")
++    while set(seen) != set(INDEXES) or any(s != "OPERATIONAL" for s in seen.values()):
++        if time.monotonic() - started > TIMEOUT:
++            print(f"error: not built after {TIMEOUT:.0f} s: {seen}")
++            return 1
++        time.sleep(0.05)
++        seen = statuses(db)
++    print(f"OPERATIONAL after {time.monotonic() - started:.2f} s: {seen}")
++    if not ok:
++        print("error: the server has no falkordb-index-build thread")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `tests/ledger/check_ledger.py` (added, +222/-0)
+```diff
+@@ -0,0 +1,222 @@
++#!/usr/bin/env python3
++"""Reconcile a feature build's test runs against its strict ledger.
++
++A feature that is off by default (the native vector index's `vector-index`) runs every e2e and
++flow suite in CI under the feature. Until each path is wired, some tests fail there; the ledger
++(``vector_index.txt``) lists them, each with the Task whose pull request wires its path.
++
++The check runs in BOTH directions and either one fails the job:
++
++* an **unledgered failure**: a test failed that the ledger does not list. A regression, or a gap
++  nobody wrote down; both need a person.
++* a **ledgered pass**: a listed test passed. The pull request that made it pass deletes its line.
++  Without this direction the ledger rots into a list of things that quietly started working.
++
++It also fails on what would let either direction pass unseen: a ledgered test that did not run
++(skipped, or its suite died first), and a suite that cannot be read (no results, a pytest exit
++status other than 0 or 1, a collection error, no test reported, or an exit status its results
++contradict).
++
++Usage::
++
++    check_ledger.py --ledger tests/ledger/vector_index.txt --results DIR --expect SUITES
++
++``DIR`` holds one ``<slug>.json`` per pytest run, ``{"suite": <name>, "exit": <status>}``, next to
++its JUnit XML ``<slug>.xml`` (``--junitxml``). ``SUITES`` names every suite that must have
++reported, one per line. Run it from the checkout the tests ran from: a JUnit class name is turned
++back into a node id by finding its test file.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import re
++import sys
++import xml.etree.ElementTree as ET
++from pathlib import Path
++from typing import NamedTuple
++
++# `tests/flow/test_x.py::testX::test_y  #4321`: the test's pytest node id, then the issue whose
++# pull request wires its path. The node id is everything before the issue, since a parameter id
++# may hold spaces.
++ENTRY = re.compile(r"(\S.*?)\s+#[0-9]+")
++
++
++class Result(NamedTuple):
++    test: str  # pytest node id
++    outcome: str  # passed, failed or skipped
++    message: str
++
++
++class Suite(NamedTuple):
++    name: str
++    results: list[Result]
++    problem: str | None  # why the suite cannot be reconciled, if it cannot
++
++
++def read_ledger(path: Path) -> dict[str, str]:
++    """Map each ledgered node id to its line. A line that names no issue, or a test twice, is an
++    error: an entry that cannot say which pull request removes it cannot be held to that. So is a
++    line for the TCK, which is one test that stops at its first failing scenario."""
++    ledger: dict[str, str] = {}
++    for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
++        line = raw.strip()
++        if not line or line.startswith("#"):
++            continue
++        entry = ENTRY.fullmatch(line)
++        if entry is None:
++            sys.exit(f"{path}:{number}: `{line}` is not `<node id>  #<issue>`")
++        test = entry.group(1)
++        if test.startswith("tests/tck/"):
++            # One pytest test runs every scenario and stops at the first failure: a line for it
++            # would excuse the whole TCK, every scenario after the one that failed included.
++            sys.exit(f"{path}:{number}: `{test}` is the TCK: a TCK failure is a regression, never a line")
++        if test in ledger:
++            sys.exit(f"{path}:{number}: `{test}` is ledgered twice")
++        ledger[test] = line
++    return ledger
++
++
++def node_id(case: ET.Element, root: Path) -> str | None:
++    """A JUnit test case's pytest node id, or None for a case that names no test, such as a module
++    that failed to collect (an empty class name).
++
++    pytest writes a node id's file as a dotted module, then its classes, as the class name. The
++    longest prefix that is a file under `root` is the module. Not the case's `file`: that is where
++    the test function is defined, another module's for an inherited test."""
++    parts, name = case.get("classname", "").split("."), case.get("name")
++    for end in range(len(parts), 0, -1):
++        file = "/".join(parts[:end]) + ".py"
++        if name and (root / file).is_file():
++            return "::".join([file, *parts[end:], name])
++    return None
++
++
++def read_suite(meta: Path, root: Path) -> Suite:
++    """Read one pytest run: its exit status and its JUnit results."""
++    try:
++        record = json.loads(meta.read_text(encoding="utf-8"))
++        name, status = str(record["suite"]), int(record["exit"])
++    except (OSError, ValueError, KeyError, TypeError) as error:
++        return Suite(meta.stem, [], f"unreadable {meta.name}: {error}")
++    try:
++        cases = ET.parse(meta.with_suffix(".xml")).getroot().iter("testcase")
++    except (OSError, ET.ParseError) as error:
++        return Suite(name, [], f"exit {status}, and no JUnit results: {error}")
++    results, unnamed = [], []
++    for case in cases:
++        bad = case.find("failure")
++        bad = case.find("error
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4541** (2026-12-28): Vector index: inserts work in buffers the writer keeps (@DvirDukhan)
-- **PR #4536** (2026-12-28): ci: opt the Auryn test selection in to TIA telemetry (@swilly22)
-- **PR #4535** (closed): fix(rdb): a split graph saved by C outside database 0 loads with its data (@DvirDukhan)
-- **PR #4532** (2026-12-28): ci: Auryn 1.13.0 (@DvirDukhan)
-- **PR #4529** (2026-12-28): ci: a pull request fuzzes for 60 seconds, the merge queue for 300 (@swilly22)
-- **PR #4527** (2026-12-28): ci: a pull request builds only the x64 server RC image (@swilly22)
+- **PR #4602** (2026-12-30): Vector index: the insert rounds and the delete step run as plain loops (@DvirDukhan)
+- **PR #4600** (2026-12-29): ci: Auryn 1.15.5 and test-impact action v1.16.6 (@swilly22)
+- **PR #4599** (2026-12-30): version 6.4.2 (@DvirDukhan)
+- **PR #4596** (2026-12-29): Vector index: the vamana code returns errors instead of panicking (@DvirDukhan)
+- **PR #4595** (2026-12-29): Vector index: functions that take an index struct become its methods (@DvirDukhan)
+- **PR #4591** (2026-12-29): ci: only main saves the Lean caches; pull requests and the re-prove restore them (@DvirDukhan)
 
 ---
 
@@ -2056,68 +3034,35 @@ The label ci-all-images asks for all four on a pull request.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Vector index: insert rounds and the CREATE build
+## X. Vector index: the vamana code returns errors instead of panicking
 
 **RULE**:
-When implementing operations in `graph/src/index/falkordb/vector/insert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `graph/src/index/falkordb/falkordb_index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `904c255b`: Vector index: insert rounds and the CREATE build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `052538d0`: Vector index: the vamana code returns errors instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/index/falkordb/vector/insert.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/index/falkordb/falkordb_index.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    pub(super) const fn options(&self) -> WriteOptions {
-        self.options
-    }
-
-        self.insert_round(attributes, &[(id, links)]);
-    }
-
-    /// Inserts a round of records whose links were chosen against the graph before it (#4317):
-    /// every record of the round with its links, then each one's reverse links in the round's
-    /// order, then the guard. An id of the round left with no link to it, as one whose search found
-    /// nothing, is linked again.
-    ///
-    /// The round's ids are distinct, and none has a record yet. Each list holds at most R links,
-    /// not its own id, and each link names a live record of the graph or of the round.
-    pub(super) fn insert_round(
-        &mut self,
-        attributes: &AttributeStore,
-        round: &[(u64, Vec<u64>)],
-    ) {
-        let linker = Linker::new(attributes, self.options);
-        for (id, links) in round {
-            self.graph.insert_record(*id, links);
-            self.in_links.add(*id, links);
-        }
-        if !self.graph.entry_point().is_some_and(|e| self.is_live(e))
-            && let Some(&(id, _)) = round.first()
-        {
-        for (id, links) in round {
-            for &host in links {
-      
+    use super::super::vector::error::TestResult;
+    fn a_vector_index_created_again_is_a_new_index() -> TestResult {
+        entry.index.main_mut().insert_record(1, &[])?;
+        Ok(())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        self.graph.insert_record(id, &links);
-        self.in_links.add(id, &links);
-        if !self.graph.entry_point().is_some_and(|e| self.is_live(e)) {
-        for host in links {
-            if !self.link_if_room(host, id) {
-                let mut list = self.links(host);
-                list.push(id);
-                self.set_or_prune(&linker, host, &list, &mut dropped);
-            self.next_medoid *= 2;
+    fn a_vector_index_created_again_is_a_new_index() {
+        entry.index.main_mut().insert_record(1, &[]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `904c255b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `052538d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T12:54:23.768Z",
+  "timestamp": "2026-12-30T18:30:31.959Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karakeep-app-karakeep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karakeep-app-karakeep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T12:54:23.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T18:30:31.959Z`  
 > **Learning ID**: `LEARN-EVO-karakeep-app-karakeep-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source**: github ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
-> **Source Version**: `2cc28986`  
+> **Source Version**: `641b3e59`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T12:54:04.286Z  
+> **Timestamp**: 2026-12-30T18:30:10.344Z  
 > **Learning ID**: `learn-github-karakeep-app-karakeep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:54:04.281Z  
+> **Harvest Timestamp**: 2026-12-30T18:30:10.338Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 31511 stars
+- **Stars / Engagement**: 31618 stars
 
 ---
 
@@ -304,7 +304,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const { settings } = usePluginSettings();
 
   return (
-    <TRPCSettingsProvider settings={settings}>
+    <TRPCSettingsProvider client="extension" settings={settings}>
       <ThemeProvider>{children}</ThemeProvider>
     </TRPCSettingsProvider>
   );
@@ -503,7 +503,7 @@ export async function uploadSingleFileAsset(
   const formData = new FormData();
   formData.append("file", file);
 
-  const apiUrl = `${settings.address}/api/assets`;
+  const apiUrl = `${settings.address}/api/assets?client=extension`;
 
   const headers: HeadersInit = {
     Authorization: `Bearer ${settings.apiKey}`,
@@ -702,7 +702,7 @@ export async function initializeClients() {
     apiClient = createTRPCClient<AppRouter>({
       links: [
         httpBatchLink({
-          url: `${address}/api/trpc`,
+          url: `${address}/api/trpc?client=extension`,
           headers() {
             return {
               Authorization: `Bearer ${apiKey}`,
@@ -743,11 +743,11 @@ export function cleanupApiClient() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3649** (2026-12-25): **Handle chunked message.content arrays from Mistral.**
-  *Symptoms*: ### Describe the Bug  I described the bug here with my fix but  I guess the PR review flow is extremely strict. https://github.com/karakeep-app/karakeep/pull/3647  With the new Mistral 5 models, the OpenAI-compatible endpoint returns choices[0].message.content as this array: ([{"type":"thinking",...},{"type":"text","text":"..."}]) rather than a str. extractOpenAIMessageContent would return that as-is, causing parsing issues downstream.  Add a normalizeMessageContent() function that handles the chunking and skips the reasoning block and combines text chunks to return a str.  ### Steps to Reproduce  1. Add mistral-5-nano as the inference model 2. try to generate tags/summary 3. no profit  ### Expected Behaviour  The tags/summary are generated.  ### Screenshots or Additional Context  _No response_  ### Device Details  _No response_  ### Exact Karakeep Version  v0.36.0  ### Environment Details  docker behind caddy  ### Debug Logs  _No response_  ### Have you checked the troubleshooting guide?  - [x] I have checked the troubleshooting guide and I haven't found a solution to my problem
+- **Issue #3716** (2026-12-29): **karakeep-chrome: zombie (defunct) processes accumulate over time — Chrome runs as PID 1 without init reaper**
+  *Symptoms*: ### Describe the Bug  The karakeep-chrome container accumulates defunct (zombie) processes over time. On the host they appear as Z-state `cat` processes whose PPID is the container's Chrome process (~12 new pairs per day, roughly every 2 hours; ~36 pairs after 36h in my setup).  Root cause: the image execs Chrome directly as PID 1 (/proc/1/status: Name: chrome, PPid: 0) with no init/reaper (no tini/dumb-init). The `cat` processes themselves come from Google Chrome's standard wrapper script, which sanitizes std{in,out,err} via process substitution (`exec > >(exec cat)`). When those children exit, Chrome-as-PID-1 does not reap them, so zombies accumulate. Restarting the container clears them temporarily; accumulation resumes immediately after.  Impact is currently cosmetic (PID slots only, no CPU/memory), but accumulation is unbounded in long-running containers, so PID exhaustion is an eventual risk.  Suggested fix: run an init/reaper as PID 1 (e.g. add tini/dumb-init and use it as entrypoint before chrome-entrypoint.sh).   ### Steps to Reproduce  1. Run ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r2 continuously (24/7). 2. After several hours, count defunct processes on the host: `ps -eo stat,args | grep -c defunct` — all have the container's Chrome process as PPID. 3. Observe the count grow over time (~12/day in my setup); restart the container and observe the count reset, then grow again.  ### Expected Behaviour  The container should maintain a stable process count du
 
-- **Issue #3588** (2026-12-22): **List bookmark count includes archived bookmarks when they are set to be hidden**
-  *Symptoms*: ## Describe the Bug  With Settings > Preferences > Archived bookmarks set to "Hide in tags and lists", a list page hides its archived bookmarks, but the count under the list name (and the count next to the list in the sidebar) still includes them. The list says "3 bookmarks" and shows 2, so it looks like a bookmark is missing.  ## Steps to Reproduce  1. In Settings > Preferences, set "Archived bookmarks" to "Hide in tags and lists". 2. Create a manual list and add three bookmarks to it. 3. Archive one of the three. 4. Open the list. The header says "3 bookmarks", but only 2 bookmarks are shown.  ## Expected Behaviour  When archived bookmarks are hidden in lists, the list count only counts the bookmarks the list shows (2 here).  ## Screenshots or Additional Context  The list header says "3 bookmarks" while two bookmarks are shown; the third is archived.  <img width="560" alt="The list header says '3 bookmarks' while two bookmarks are shown; the third is archived." src="https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/08-list-count-includes-hidden-archived--list-says-3-shows-2.png" />  Likely cause: the count comes from `lists.stats`, which calls `getSize()` in `packages/trpc/models/lists.ts:1162` (smart lists) and `:1232` (manual lists). Neither looks at the user's `archiveDisplayBehaviour`, while the list page (`apps/web/app/dashboard/lists/[listId]/page.tsx:48-51`) passes `archived: false` when it is set to hide. Likely 1 or 2 files, abou
+- **Issue #3707** (2026-12-28): **Unhandled patchright rejection (Network.setCacheDisabled) during a bot challenge crashes the workers process**
+  *Symptoms*: ### Describe the Bug  When the crawler waits for a bot challenge to clear, patchright can raise a promise rejection that nothing handles. Node then ends the whole workers process, not just the crawl job.  For me this happened five times with one forbes.com article. The bookmark then stayed on "AI tagging..." for good, because its status remained pending.  ``` node:internal/process/promises:394     triggerUncaughtException(err, true /* fromPromise */);     ^ ProtocolError: Protocol error (Network.setCacheDisabled): Internal server error, session closed.   type: 'closed', ```  ### Steps to Reproduce  1. Use Karakeep with the karakeep-chrome container. 2. Bookmark a page that answers with status 403 and a bot challenge. For me it was https://www.forbes.com/sites/daveywinder/2026/04/24/bitwarden-confirms-compromise-here-are-the-facts-for-10-million-users/ 3. Wait for "The page looks like a bot challenge, waiting up to 15s for it to clear" in the log. 4. On some attempts the workers process crashes during that wait. It is intermittent: in a later test the error came up twice in 6 attempts.  ### Expected Behaviour  Only the crawl job fails. The workers process keeps running, and the bookmark does not stay pending.  ### Screenshots or Additional Context  Workaround: with `NODE_OPTIONS=--unhandled-rejections=warn` on the Karakeep container, the error is only logged. The job then ends normally with "Received status code 403".  Possible cause, from reading the code in the image (not pr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -764,447 +764,858 @@ export function cleanupApiClient() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `057dc702` (2026-12-25)
-**Commit Message**: fix(inference) Handle chunked message.content arrays from Mistral. (#3662)
+### Incident Patch 1: `7c1c0f41` (2026-12-29)
+**Commit Message**: perf(web,workers,docker): cut post-usage memory usage by over 50% (#3736)
 
-* Handle chunked message.content arrays from Mistral.
+* perf(web,workers,docker): cut post-usage memory usage by over 50%
 
-With the new Mistral 5 models, the OpenAI-compatible endpoint
-returns `choices[0].message.content` as this array:
-`([{"type":"thinking",...},{"type":"text","text":"..."}])` rather than a
-str. `extractOpenAIMessageContent` would return that as-is, causing
-parsing issues downstream.
+- Run workers with jemalloc (background purging) and --max-semi-space-size=4, and pass --optimize-for-size to both web and workers.
+- Cap liteque's SQLite cache_size on queue.db from 64MB to 4MB per process.
+- Lazy-load patchright, @ghostery/adblocker-playwright, and @duckduckgo/autoconsent only when a browser is configured and used, and evict adblocker/autoconsent bundles after 5 minutes of crawl idle.
+- Split pure reader-view assessment helpers so @mozilla/readability stays out of the main workers process, and enable minification in workers tsdown builds.
+- Stop eagerly preloading all 36 i18n locale bundles on web SSR, reuse a single shared server i18next instance, disable experimental.preloadEntriesOnStart, dynamically load Prism syntax highlighting client-side, share better-auth on globalThis, and lazy-load MCP auth plugins when disabled.
+- Lazy-load optional plugins (turbopuffer, meilisearch), cheerio-based import parsers, and heavy optional SDKs (openai, ollama, undici, nodemailer, stripe, turndown).
 
-Add a `normalizeMessageContent()` function that handles the chunking
-and skips the reasoning block and combines text chunks to return a str.
+* fix: address PR review comments
 
-* Parse OpenAI message content with zod schemas
+**File**: `apps/web/app/api/bookmarks/export/route.tsx` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ import {
+   toExportListFormat,
+   toNetscapeFormat,
+   zExportSchema,
+-} from "@karakeep/shared/import-export";
++} from "@karakeep/shared/import-export/exporters";
+ import { MAX_NUM_BOOKMARKS_PER_PAGE } from "@karakeep/shared/types/bookmarks";
+ 
+ export const dynamic = "force-dynamic";
+```
+
+**File**: `apps/web/app/layout.tsx` (modified, +2/-0)
+```diff
+@@ -7,6 +7,7 @@ import "@karakeep/tailwind-config/globals.css";
+ import type { Viewport } from "next";
+ import React from "react";
+ import { Toaster } from "@/components/ui/sonner";
++import { ensureServerLocaleLoaded } from "@/lib/i18n/server";
+ import Providers from "@/lib/providers";
+ import { THEME_COLORS } from "@/lib/themeColors";
+ import { getUserLocalSettings } from "@/lib/userLocalSettings/userLocalSettings";
+@@ -64,6 +65,7 @@ export default async function RootLayout({
+ }>) {
+   const session = await getServerAuthSession();
+   const userSettings = await getUserLocalSettings();
++  await ensureServerLocaleLoaded(userSettings.lang);
+   const isRTL = userSettings.lang === "ar";
+   return (
+     <html
+```
+
+**File**: `apps/web/components/settings/ImportExport.tsx` (modified, +3/-2)
+```diff
+@@ -20,8 +20,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
+ import { cn } from "@/lib/utils";
+ import { AlertCircle, Download, ListFilter, Upload } from "lucide-react";
+ 
+-import type { ImportSource } from "@karakeep/shared/import-export";
+-import { parseImportFiles } from "@karakeep/shared/import-export";
++import type { ImportSource } from "@karakeep/shared/import-export/parsers";
+ 
+ import { Label } from "../ui/label";
+ import { ImportSessionsSection } from "./ImportSessionsSection";
+@@ -237,6 +236,8 @@ function ImportSection() {
+     // parser's own message is about the syntax of the file.
+     let parsed;
+     try {
++      const { parseImportFiles } =
++        await import("@karakeep/shared/import-export/parsers");
+       parsed = parseImportFiles(
+         source,
+         await Promise.all(files.map((file) => file.text())),
+```
+
+**File**: `apps/web/components/ui/markdown/markdown-readonly.tsx` (modified, +60/-61)
+```diff
+@@ -2,63 +2,65 @@ import React from "react";
+ import CopyBtn from "@/components/ui/copy-button";
+ import { cn } from "@/lib/utils";
+ import Markdown from "react-markdown";
+-import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+-import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
+-import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
+-import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
+-import csharp from "react-syntax-highlighter/dist/esm/languages/prism/csharp";
+-import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
+-import diff from "react-syntax-highlighter/dist/esm/languages/prism/diff";
+-import docker from "react-syntax-highlighter/dist/esm/languages/prism/docker";
+-import go from "react-syntax-highlighter/dist/esm/languages/prism/go";
+-import java from "react-syntax-highlighter/dist/esm/languages/prism/java";
+-import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
+-import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
+-import jsx from "react-syntax-highlighter/dist/esm/languages/prism/jsx";
+-import kotlin from "react-syntax-highlighter/dist/esm/languages/prism/kotlin";
+-import markdownLang from "react-syntax-highlighter/dist/esm/languages/prism/markdown";
+-import markup from "react-syntax-highlighter/dist/esm/languages/prism/markup";
+-import php from "react-syntax-highlighter/dist/esm/languages/prism/php";
+-import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+-import ruby from "react-syntax-highlighter/dist/esm/languages/prism/ruby";
+-import rust from "react-syntax-highlighter/dist/esm/languages/prism/rust";
+-import sql from "react-syntax-highlighter/dist/esm/languages/prism/sql";
+-import swift from "react-syntax-highlighter/dist/esm/languages/prism/swift";
+-import toml from "react-syntax-highlighter/dist/esm/languages/prism/toml";
+-import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
+-import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
+-import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
+-import dracula from "react-syntax-highlighter/dist/esm/styles/prism/dracula";
+ import remarkBreaks from "remark-breaks";
+ import remarkGfm from "remark-gfm";
+ 
+-// The full Prism build bundles ~300 languages. Register only the common ones;
+-// code blocks in other languages render unhighlighted.
+-SyntaxHighlighter.registerLanguage("bash", bash);
+-SyntaxHighlighter.registerLanguage("c", c);
+-SyntaxHighlighter.registerLanguage("cpp", cpp);
+-SyntaxHighlighter.registerLanguage("csharp", csharp);
+-SyntaxHighlighter.registerLanguage("css", css);
+-SyntaxHighlighter.registerLanguage("diff", diff);
+-SyntaxHighlighter.registerLanguage("docker", docker);
+-SyntaxHighlighter.registerLanguage("go", go);
+-SyntaxHighlighter.registerLanguage("java", java);
+-SyntaxHighlighter.registerLanguage("javascript", javascript);
+-SyntaxHighlighter.registerLanguage("json", json);
+-SyntaxHighlighter.registerLanguage("jsx", jsx);
+-SyntaxHighlighter.registerLanguage("kotlin", kotlin);
+-SyntaxHighlighter.registerLanguage("markdown", markdownLang);
+-SyntaxHighlighter.registerLanguage("markup", markup);
+-SyntaxHighlighter.registerLanguage("php", php);
+-SyntaxHighlighter.registerLanguage("python", python);
+-SyntaxHighlighter.registerLanguage("ruby", ruby);
+-SyntaxHighlighter.registerLanguage("rust", rust);
+-SyntaxHighlighter.registerLanguage("sql", sql);
+-SyntaxHighlighter.registerLanguage("swift", swift);
+-SyntaxHighlighter.registerLanguage("toml", toml);
+-SyntaxHighlighter.registerLanguage("tsx", tsx);
+-SyntaxHighlighter.registerLanguage("typescript", typescript);
+-SyntaxHighlighter.registerLanguage("yaml", yaml);
++type HighlighterComponent = React.ComponentType<{
++  language: string;
++  code: string;
++}>;
++
++let cachedHighlighter: HighlighterComponent | null = null;
++let highlighterPromise: Promise<HighlighterComponent | null> | null = null;
++
++function loadHighlighter(): Promise<HighlighterComponent | null> {
++  highlighterPromise ??= import("./syntax-highlighter")
++    .then((mod) => {
++      cachedHighlighter = mod.default;
++      return mod.default;
++    })
++    .catch(() => {
++      highlighterPromise = null;
++      return null;
++    });
++  return highlighterPromise;
++}
++
++// Render plain <code> during SSR and while the Prism chunk loads so server-
++// rendered pages (e.g. public lists) and the copy button always have the code
++// text without loading Prism grammars on the server.
++function DeferredCodeBlock({
++  language,
++  className,
++  code,
++}: {
++  language: string;
++  className?: string;
++  code: string;
++}) {
++  const [Highlighter, setHighlighter] =
++    React.useState<HighlighterComponent | null>(() => cachedHighlighter);
++
++  React.useEffect(() => {
++    if (Highlighter) {
++      return;
++    }
++    let cancelled = false;
++    void loadHighlighter().then((Comp) => {
++      if (!can
+```
+
+**File**: `apps/web/components/ui/markdown/syntax-highlighter.tsx` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++"use client";
++
++import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
++import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
++import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
++import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
++import csharp from "react-syntax-highlighter/dist/esm/languages/prism/csharp";
++import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
++import diff from "react-syntax-highlighter/dist/esm/languages/prism/diff";
++import docker from "react-syntax-highlighter/dist/esm/languages/prism/docker";
++import go from "react-syntax-highlighter/dist/esm/languages/prism/go";
++import java from "react-syntax-highlighter/dist/esm/languages/prism/java";
++import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
++import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
++import jsx from "react-syntax-highlighter/dist/esm/languages/prism/jsx";
++import kotlin from "react-syntax-highlighter/dist/esm/languages/prism/kotlin";
++import markdownLang from "react-syntax-highlighter/dist/esm/languages/prism/markdown";
++import markup from "react-syntax-highlighter/dist/esm/languages/prism/markup";
++import php from "react-syntax-highlighter/dist/esm/languages/prism/php";
++import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
++import ruby from "react-syntax-highlighter/dist/esm/languages/prism/ruby";
++import rust from "react-syntax-highlighter/dist/esm/languages/prism/rust";
++import sql from "react-syntax-highlighter/dist/esm/languages/prism/sql";
++import swift from "react-syntax-highlighter/dist/esm/languages/prism/swift";
++import toml from "react-syntax-highlighter/dist/esm/languages/prism/toml";
++import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
++import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
++import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
++import dracula from "react-syntax-highlighter/dist/esm/styles/prism/dracula";
++
++// The full Prism build bundles ~300 languages. Register only the common ones;
++// code blocks in other languages render unhighlighted.
++SyntaxHighlighter.registerLanguage("bash", bash);
++SyntaxHighlighter.registerLanguage("c", c);
++SyntaxHighlighter.registerLanguage("cpp", cpp);
++SyntaxHighlighter.registerLanguage("csharp", csharp);
++SyntaxHighlighter.registerLanguage("css", css);
++SyntaxHighlighter.registerLanguage("diff", diff);
++SyntaxHighlighter.registerLanguage("docker", docker);
++SyntaxHighlighter.registerLanguage("go", go);
++SyntaxHighlighter.registerLanguage("java", java);
++SyntaxHighlighter.registerLanguage("javascript", javascript);
++SyntaxHighlighter.registerLanguage("json", json);
++SyntaxHighlighter.registerLanguage("jsx", jsx);
++SyntaxHighlighter.registerLanguage("kotlin", kotlin);
++SyntaxHighlighter.registerLanguage("markdown", markdownLang);
++SyntaxHighlighter.registerLanguage("markup", markup);
++SyntaxHighlighter.registerLanguage("php", php);
++SyntaxHighlighter.registerLanguage("python", python);
++SyntaxHighlighter.registerLanguage("ruby", ruby);
++SyntaxHighlighter.registerLanguage("rust", rust);
++SyntaxHighlighter.registerLanguage("sql", sql);
++SyntaxHighlighter.registerLanguage("swift", swift);
++SyntaxHighlighter.registerLanguage("toml", toml);
++SyntaxHighlighter.registerLanguage("tsx", tsx);
++SyntaxHighlighter.registerLanguage("typescript", typescript);
++SyntaxHighlighter.registerLanguage("yaml", yaml);
++
++export default function MarkdownCodeBlock({
++  language,
++  code,
++}: {
++  language: string;
++  code: string;
++}) {
++  return (
++    <SyntaxHighlighter PreTag="div" language={language} style={dracula}>
++      {code}
++    </SyntaxHighlighter>
++  );
++}
+```
+
+**File**: `apps/web/lib/hooks/useBookmarkImport.ts` (modified, +10/-6)
+```diff
+@@ -7,12 +7,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
+ 
+ import { useCreateBookmarkList } from "@karakeep/shared-react/hooks/lists";
+ import { useTRPC } from "@karakeep/shared-react/trpc";
+-import {
+-  importBookmarksFromFile,
++import type {
+   ImportSource,
+-  parseImportFile,
+-} from "@karakeep/shared/import-export";
+-import type { ParsedImportFile } from "@karakeep/shared/import-export";
++  ParsedImportFile,
++} from "@karakeep/shared/import-export/parsers";
+ 
+ import { useCreateImportSession } from "./useImportSessions";
+ 
+@@ -56,7 +54,11 @@ export function useBookmarkImport() {
+       setQuotaError(null);
+ 
+       // First, parse the file to count bookmarks
+-      const parsedImport = parsed ?? parseImportFile(source, await file.text());
++      const parsedImport =
++        parsed ??
++        (
++          await import("@karakeep/shared/import-export/parsers")
++        ).parseImportFile(source, await file.text());
+       const bookmarkCount = parsedImport.bookmarks.length;
+ 
+       // Check quota before proceeding
+@@ -81,6 +83,8 @@ export function useBookmarkImport() {
+       }
+ 
+       // Proceed with import if quota check passes
++      const { importBookmarksFromFile } =
++        await import("@karakeep/shared/import-export/importer");
+       const result = await importBookmarksFromFile(
+         {
+           file,
+```
+
+**File**: `apps/web/lib/i18n/client.ts` (modified, +41/-2)
+```diff
+@@ -8,10 +8,49 @@ import {
+   useTranslation as useTranslationOrg,
+ } from "react-i18next";
+ 
+-import { getOptions, languages } from "./settings";
++import {
++  defaultNS,
++  fallbackLng,
++  getOptions,
++  resolveSupportedLang,
++} from "./settings";
+ 
+ const runsOnServerSide = typeof window === "undefined";
+ 
++// Server components populate this map with only the locales requested so SSR
++// doesn't eagerly preload all 36 locale bundles into the server heap.
++const SERVER_I18N_CACHE_KEY = "__karakeep_server_i18n_resources__";
++type ServerI18nResourceCache = Map<string, Record<string, unknown>>;
++
++function getServerResourceCache(): ServerI18nResourceCache | undefined {
++  if (!runsOnServerSide) {
++    return undefined;
++  }
++  return (
++    globalThis as typeof globalThis & {
++      [SERVER_I18N_CACHE_KEY]?: ServerI18nResourceCache;
++    }
++  )[SERVER_I18N_CACHE_KEY];
++}
++
++export function syncServerI18nResources(lang: string): void {
++  const cache = getServerResourceCache();
++  if (!cache) {
++    return;
++  }
++  const resolved = resolveSupportedLang(lang);
++  for (const lng of resolved === fallbackLng
++    ? [fallbackLng]
++    : [fallbackLng, resolved]) {
++    if (!i18next.hasResourceBundle(lng, defaultNS)) {
++      const resource = cache.get(`${lng}:${defaultNS}`);
++      if (resource) {
++        i18next.addResourceBundle(lng, defaultNS, resource, true, false);
++      }
++    }
++  }
++}
++
+ i18next
+   .use(initReactI18next)
+   .use(
+@@ -27,7 +66,7 @@ i18next
+     interpolation: {
+       escapeValue: false, // not needed for react as it escapes by default
+     },
+-    preload: runsOnServerSide ? languages : [],
++    preload: runsOnServerSide ? [fallbackLng] : [],
+   });
+ 
+ export const useTranslation = useTranslationOrg;
+```
+
+**File**: `apps/web/lib/i18n/provider.tsx` (modified, +4/-1)
+```diff
+@@ -1,4 +1,4 @@
+-import { i18n } from "@/lib/i18n/client";
++import { i18n, syncServerI18nResources } from "@/lib/i18n/client";
+ import { I18nextProvider } from "react-i18next";
+ 
+ const CustomI18nextProvider = ({
+@@ -8,6 +8,9 @@ const CustomI18nextProvider = ({
+   lang: string;
+   children: React.ReactNode;
+ }) => {
++  if (typeof window === "undefined") {
++    syncServerI18nResources(lang);
++  }
+   if (i18n.language !== lang) {
+     i18n.changeLanguage(lang);
+   }
+```
+
+---
+
+### Incident Patch 2: `e23e03e2` (2026-12-29)
+**Commit Message**: fix(crawler): block popups and keep request checks on after an abort (#3723)
+
+* fix(crawler): don't let crawled pages open popups
+
+Popups aren't covered by the crawler's request routing or redirect guard,
+so they could reach internal addresses. Patchright used to give pages user
+activation when evaluating scripts, which let them past Chrome's popup
+blocker. 1.66 no longer does, but browsers without a popup blocker, such
+as the old headless mode, still open them.
+
+Take any page in our own contexts that the crawler didn't create offline
+and close it as it opens, and add a test that pages can't open
+popups.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(crawler): keep blocking a page's requests after an abort
+
+Aborting a crawl removed the page's request routing and redirect guard
+while the page was still running, so its scripts could reach internal
+addresses until the page closed.
+
+Keep both in place until then. The route already rejects every request
+once the crawl is aborted.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(e2e): make the popup test fail if the page's script didn't run
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: pullfrog[bot] <226033991+pullfrog[bot]@users.noreply.github.com>
+Co-authored
 
-**File**: `packages/shared-server/src/inference.test.ts` (modified, +47/-1)
+**File**: `apps/workers/workers/crawler/localCrawler.ts` (modified, +4/-24)
 ```diff
-@@ -153,7 +153,7 @@ describe("OpenAIInferenceClient reasoning_effort", () => {
- });
+@@ -417,7 +417,6 @@ export const crawlPage = traced(
  
- function completionWith(
--  message: { content: string | null; refusal?: string | null },
-+  message: { content: unknown; refusal?: string | null },
-   finishReason: string,
- ) {
-   return {
-@@ -219,6 +219,52 @@ describe("OpenAIInferenceClient response handling", () => {
-       client.inferFromImage("ocr", "image/png", "BASE64", { schema: null }),
-     ).rejects.toThrow(/refused the request: I can't help with that/);
-   });
-+
-+  const thinkingBlock = {
-+    type: "thinking",
-+    thinking: [{ type: "text", text: "internal reasoning" }],
-+  };
-+
-+  it("extracts text chunks from array content and skips thinking blocks", async () => {
-+    nextResponse = completionWith(
-+      {
-+        content: [
-+          thinkingBlock,
-+          { type: "text", text: "Part one. " },
-+          { type: "text", text: "Part two." },
-+        ],
-+      },
-+      "stop",
-+    );
-+    const client = new OpenAIInferenceClient(makeConfig("plain"));
-+
-+    const res = await client.inferFromText("summarize", { schema: null });
-+
-+    expect(res.response).toBe("Part one. Part two.");
-+  });
-+
-+  it("reports the output token limit when array content only has thinking blocks", async () => {
-+    nextResponse = completionWith({ content: [thinkingBlock] }, "length");
-+    const client = new OpenAIInferenceClient(makeConfig("plain"));
-+
-+    await expect(
-+      client.inferFromText("summarize", { schema: null }),
-+    ).rejects.toThrow(/INFERENCE_MAX_OUTPUT_TOKENS/);
-+  });
-+
-+  it("handles thinking-only array content with finish_reason stop", async () => {
-+    nextResponse = completionWith({ content: [thinkingBlock] }, "stop");
-+    const client = new OpenAIInferenceClient(makeConfig("plain"));
-+
-+    const img = await client.inferFromImage("ocr", "image/png", "BASE64", {
-+      schema: null,
-+    });
-+    expect(img.response).toBe("");
-+
-+    await expect(
-+      client.inferFromText("summarize", { schema: null }),
-+    ).rejects.toThrow(/no message content/);
-+  });
- });
+     trackContext(jobId, context);
+     let page: Page | undefined;
+-    let cleanupAbortListener: (() => void) | undefined;
+     try {
+       const globalCookies = getGlobalCookies();
+       if (globalCookies.length > 0) {
+@@ -427,7 +426,6 @@ export const crawlPage = traced(
  
- describe("OllamaInferenceClient abort handling", () => {
-```
-
-**File**: `packages/shared-server/src/inference.ts` (modified, +22/-1)
-```diff
-@@ -286,6 +286,27 @@ export class OpenAIEmbeddingClient implements EmbeddingClient {
-   }
+       const setup = await setupPage(ctx, context, proxyConfig);
+       page = setup.page;
+-      cleanupAbortListener = setup.cleanupAbortListener;
+ 
+       // page is guaranteed to be assigned here; alias to a const for
+       // TypeScript narrowing so the rest of the try block sees `Page`.
+@@ -517,7 +515,6 @@ export const crawlPage = traced(
+         url: activePage.url(),
+       };
+     } finally {
+-      cleanupAbortListener?.();
+       await closePageAndContext(ctx, page, context, browser);
+     }
+   },
+@@ -676,7 +673,7 @@ async function renderPrecrawledArchiveScreenshot(
+ 
+ /**
+  * Creates and configures the page: redirect guard, adblocking, dialog
+- * auto-dismissal, media/SSRF request blocking, and abort wiring.
++ * auto-dismissal and media/SSRF request blocking.
+  */
+ async function setupPage(
+   ctx: CrawlContext,
+@@ -685,7 +682,6 @@ async function setupPage(
+ ): Promise<{
+   page: Page;
+   autoconsent: AutoconsentState | undefined;
+-  cleanupAbortListener: () => void;
+ }> {
+   const { jobId, abortSignal, log } = ctx;
+   // Create a new page in the context
+@@ -713,6 +709,8 @@ async function setupPage(
+ 
+   // Block audio/video resources and disallowed sub-requests
+   await nextPage.route("**/*", async (route) => {
++    // The page keeps running until it's closed, so keep blocking its requests
++    // after an abort instead of removing this route.
+     if (abortSignal.aborted) {
+       await route.abort("aborted");
+       return;
+@@ -757,25 +755,7 @@ async function setupPage(
+   // enabled and the bundle loaded.
+   const autoconsent = await installAutoconsent(nextPage, cdpSession, jobId);
+ 
+-  // On abort, immediately stop intercepting requests so that
+-  // in-flight route handlers don't block page/context closure.
+-  const onAbort = () => {
+-    cdpSession?.detach().catch(() => {
+-      // Ignore errors — the session may already be detached.
+-    });
+-    nextPage.unrouteAll({ behavior: "ignoreErrors" }).catch(() => {
+-      // Ignore errors — the page may already be closed.
+-    });
+-  };
+-  abortSignal.addEventListener("abort", onAbort, { once: true });
+-
+-  return {
+-    page: nextPage,
+-    autoconsent,
+-    cleanupAbortListener: () => {
+-      abortSignal.removeEventListener("abort", onAbort);
+-    },
+-  };
++  return { page: nextPage, autoconsent };
  }
  
-+const messageContentPartSchema = z
-+  .union([
-+    z.string(),
-+    z.object({
-+      type: z.literal("text"),
-+      text: z.string(),
-+    }),
-+  ])
-+  .transform((part) => (typeof part === "string" ? part : part.text));
+ /**
+```
+
+**File**: `packages/e2e_tests/setup/html/popup.html` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++<!doctype html>
++<html>
++  <head>
++    <meta charset="utf-8" />
++    <title>Just a moment...</title>
++  </head>
++  <body>
++    <article>
++      <h1>Popup test page</h1>
++      <p id="status">Popups not tried</p>
++    </article>
++    <script>
++      // Popups need user activation, which script evaluations can grant. Posing
++      // as a bot challenge makes the crawler evaluate scripts repeatedly before
++      // it captures the page.
++      setTimeout(() => {
++        document.title = "Popup test page";
++      }, 5000);
++      const status = document.getElementById("status");
++      const timer = setInterval(() => {
++        if (window.open("about:blank")) {
++          status.textContent = "Popup opened";
++          clearInterval(timer);
++        } else {
++          status.textContent = "No popup opened";
++        }
++      }, 10);
++    </script>
++  </body>
++</html>
+```
+
+**File**: `packages/e2e_tests/tests/workers/crawlerTests.ts` (modified, +13/-0)
+```diff
+@@ -145,6 +145,19 @@ export function crawlerTests(port: number) {
+     ).toBeDefined();
+   });
+ 
++  // Popups aren't covered by the crawler's request checks.
++  it.concurrent("should not let a page open popups", async ({ crawler }) => {
++    const { createLinkBookmark, waitForBookmark } = crawler;
++    const created = await createLinkBookmark("http://nginx:80/popup.html");
++    const bookmark = await waitForBookmark(
++      created.id,
++      "Popup test page is crawled",
++      (b) => b.content.type === "link" && b.content.crawledAt !== null,
++    );
++    assert(bookmark.content.type === "link");
++    expect(bookmark.content.htmlContent).toContain("No popup opened");
++  });
 +
-+const messageContentSchema = z
-+  .union([z.string(), z.array(messageContentPartSchema.catch(""))])
-+  .transform((content) =>
-+    typeof content === "string" ? content : content.join(""),
-+  )
-+  .catch("");
-+
-+function normalizeMessageContent(content: unknown): string {
-+  return messageContentSchema.parse(content);
-+}
-+
- function extractOpenAIMessageContent(
-   chatCompletion: OpenAI.Chat.Completions.ChatCompletion,
-   opts: { allowEmpty: boolean },
-@@ -294,7 +315,7 @@ function extractOpenAIMessageContent(
-   if (!choice) {
-     throw new Error(`Got no choices in the response from OpenAI`);
-   }
--  const content = choice.message.content;
-+  const content = normalizeMessageContent(choice.message.content);
-   if (content) {
-     return content;
-   }
+   it.concurrent.for(["dom", "api"])(
+     "opts out via %s without exposing autoconsent globals",
+     async (mode, { crawler }) => {
+```
+
+**File**: `patches/patchright-core@1.66.1.patch` (modified, +45/-2)
+```diff
+@@ -1,5 +1,5 @@
+ diff --git a/lib/coreBundle.js b/lib/coreBundle.js
+-index 6edbaad79d7cd17ff5571083fc0ac8af260caba8..e2040c857b839e81dcf07171a3bec35391d0d3fa 100644
++index 6edbaad79d7cd17ff5571083fc0ac8af260caba8..46bebe9e49303e1e73de213a082db5091db5df18 100644
+ --- a/lib/coreBundle.js
+ +++ b/lib/coreBundle.js
+ @@ -42223,9 +42223,9 @@ var init_crPage = __esm({
+@@ -25,7 +25,7 @@ index 6edbaad79d7cd17ff5571083fc0ac8af260caba8..e2040c857b839e81dcf07171a3bec353
+          browser._isConnecting = true;
+          try {
+            await Promise.all([
+-@@ -42913,8 +42916,32 @@ var init_crBrowser = __esm({
++@@ -42913,8 +42916,49 @@ var init_crBrowser = __esm({
+            });
+            return;
+          }
+@@ -45,6 +45,23 @@ index 6edbaad79d7cd17ff5571083fc0ac8af260caba8..e2040c857b839e81dcf07171a3bec353
+ +          return;
+ +        }
+          let context = this._contexts.get(targetInfo.browserContextId) || null;
+++        if (context && !context._pendingNewPages && (targetInfo.type === "page" || targetInfo.type === "other")) {
+++          // Karakeep patch: a page in one of our contexts that we didn't create was
+++          // opened by a crawled page. The crawler's request checks don't cover it,
+++          // so close it. Not every popup has an openerId (e.g. ctrl+click), and
+++          // picture-in-picture windows are "other". The opener can script an
+++          // about:blank popup before it's closed, so this only backs up the
+++          // browser's popup blocker.
+++          // It's still paused on start. Resume it before closing, or older Chromes
+++          // (e.g. 124) hang the opener, but take it offline first.
+++          for (const [method, params] of [
+++            ["Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }],
+++            ["Runtime.runIfWaitingForDebugger"],
+++            ["Page.close"]
+++          ]) session.send(method, params).catch(() => {
+++          });
+++          return;
+++        }
+          if (!context) {
+ +          if (this._defaultBrowserContextId && targetInfo.browserContextId !== this._defaultBrowserContextId) {
+ +            // Karakeep patch: the target belongs to a browser context another CDP
+@@ -58,3 +75,29 @@ index 6edbaad79d7cd17ff5571083fc0ac8af260caba8..e2040c857b839e81dcf07171a3bec353
+            context = this._defaultContext;
+          }
+          if (targetInfo.type === "other" && targetInfo.url.startsWith("devtools://devtools") && this._devtools) {
++@@ -43092,12 +43136,19 @@ var init_crBrowser = __esm({
++         return this._crPages().map((crPage) => crPage._page);
++       }
++       async doCreateNewPage(options) {
++-        const { targetId } = await this._browser._session.send("Target.createTarget", {
++-          url: "about:blank",
++-          browserContextId: this._browserContextId,
++-          background: options.background
++-        });
++-        return this._browser._crPages.get(targetId)._page;
+++        // Karakeep patch: tells our own pages from popups in _onAttachedToTarget,
+++        // which runs before createTarget returns.
+++        this._pendingNewPages = (this._pendingNewPages || 0) + 1;
+++        try {
+++          const { targetId } = await this._browser._session.send("Target.createTarget", {
+++            url: "about:blank",
+++            browserContextId: this._browserContextId,
+++            background: options.background
+++          });
+++          return this._browser._crPages.get(targetId)._page;
+++        } finally {
+++          this._pendingNewPages--;
+++        }
++       }
++       async doGetCookies(urls) {
++         const { cookies } = await this._browser._session.send("Storage.getCookies", {
+```
+
+**File**: `pnpm-lock.yaml` (modified, +3/-3)
+```diff
+@@ -206,7 +206,7 @@ pnpmfileChecksum: sha256-J+6n4x0NfmeI3bQzuxBQYsMm7bx5AnvKT4Qr56FgGoU=
+ patchedDependencies:
+   '@react-native-menu/menu@2.0.0': 6dd0aa63e24fcd6cbc3e458eb8dc7e82a2a9a2ba426b6ce9b9ecd84542ff600d
+   expo-share-intent@9.0.0: 7a77009406d73f95d574ad39bece24ba765ae7cf262cf3e9767321e416b81f02
+-  patchright-core@1.66.1: 762df99329fb87a2707b0c1d007ab61000fd9b5eae74f13c8168117c85db52cc
++  patchright-core@1.66.1: fe202edbec03c8afa4c7295149790b17a1869b21c935e883d010a05db63dc21e
+   react-native-blob-util@0.21.2: af2bf8bc31749190e68d9ec920b4466ba11875e4a2443b275401bce60a0d72f7
+   react-native@0.88.1: 491ba7dc2b54e34aae156987bef5916ac91c2440b53b0659f7504aea21f9f361
+ 
+@@ -28229,11 +28229,11 @@ snapshots:
+       no-case: 3.0.4
+       tslib: 2.8.1
+ 
+-  patchright-core@1.66.1(patch_hash=762df99329fb87a2707b0c1d007ab61000fd9b5eae74f13c8168117c85db52cc): {}
++  patchright-core@1.66.1(patch_hash=fe202edbec03c8afa4c7295149790b17a1869b21c935e883d010a05db63dc21e): {}
+ 
+   patchright@1.66.1:
+     dependencies:
+-      patchright-core: 1.66.1(patch_hash=762df99329fb87a2707b0c1d007ab61000fd9b5eae74f13c8168117c85db52cc)
++      patchright-core: 1.66.1(patch_hash=fe202edbec03c8afa4c7295149790b17a1869b21c935e883d010a05db63dc21e)
+ 
+   path-browserify@1.0.1: {}
+ 
+```
+
+**File**: `pnpm-workspace.yaml` (modified, +1/-0)
+```diff
+@@ -51,6 +51,7 @@ patchedDependencies:
+   expo-share-intent@9.0.0: patches/expo-share-intent@9.0.0.patch
+   # Close shared workers started in our contexts: request routing doesn't cover
+   # them, so they could reach internal addresses.
++  # Close popups opened by crawled pages for the same reason.
+   # Leave targets in browser contexts created by other CDP clients alone, instead
+   # of adopting them and e.g. dismissing their dialogs.
+   # Don't override the user agent in web workers: the override lacks client hint
 ```
 
 ---
 
-### Incident Patch 2: `2cc28986` (2026-12-26)
-**Commit Message**: fix(trpc): require bookmarks:read for list calls that expose bookmarks (#3691)
+### Incident Patch 3: `157660d5` (2026-12-30)
+**Commit Message**: fix(web): don't show the previous account's data after switching accounts (#3741)
 
-An API key with only a lists scope could read bookmark data that every
-bookmark route refuses it, or make it readable by others.
+* fix(web): don't show the previous account's data after switching accounts
 
-These calls now also need bookmarks:read when made with an API key:
-- previewSmartQuery, getRssToken and regenRssToken
-- making any list public, manual or smart
-- addCollaborator and merge, which can also expose a private list
-- setting a smart list's query on create or edit. It can change what a
-  shared list exposes, and list sizes tell which bookmarks match it.
+Logging out and in navigated with the router, so the page never reloaded and
+the in-memory query cache kept serving the previous user's lists and bookmarks
+to the next one. Do a full page load whenever the signed in user changes,
+unless better-auth is already navigating to the OAuth provider's logout page.
 
-Sessions and full access keys are unaffected. Clearing an RSS token and
-making a list private still only need lists:readwrite.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(e2e): wait for the dashboard to hydrate after signing in
+
+Signing in now does a full page load, so tests could interact with the
+dashboard before React had attached to it.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `apps/web/lib/i18n/locales/en/translation.json` (modified, +1/-1)
+**File**: `apps/web/app/logout/page.tsx` (modified, +6/-5)
 ```diff
-@@ -534,7 +534,7 @@
-           },
-           "lists": {
-             "label": "Lists",
--            "description": "Manage lists and list membership."
-+            "description": "Manage lists and list membership. Sharing and smart lists also need read access to bookmarks."
-           },
-           "prompts": {
-             "label": "Prompts",
-```
-
-**File**: `packages/trpc/routers/lists.test.ts` (modified, +137/-1)
-```diff
-@@ -13,10 +13,11 @@ import {
-   tagsOnBookmarks,
- } from "@karakeep/db/schema";
- import { isArchiveOnlyQuery } from "@karakeep/shared/searchQueryParser";
-+import type { ZApiKeyScope } from "@karakeep/shared/types/apiKeys";
- import { zNewBookmarkListSchema } from "@karakeep/shared/types/lists";
+@@ -1,22 +1,23 @@
+ "use client";
  
- import type { APICallerType, CustomTestContext } from "../testUtils";
--import { defaultBeforeEach } from "../testUtils";
-+import { defaultBeforeEach, getApiKeyCallerForPlainKey } from "../testUtils";
+ import { useEffect } from "react";
+-import { useRouter } from "next/navigation";
+-import { signOut } from "@/lib/auth/client";
++import { reloadTo, signOut } from "@/lib/auth/client";
  
- async function createTestBookmark(api: APICallerType) {
-   const newBookmarkInput: z.infer<typeof zNewBookmarkRequestSchema> = {
-@@ -1843,3 +1844,138 @@ describe("lists.stats", () => {
-     expect(b5.id).toBeDefined();
+ import { useSearchHistory } from "@karakeep/shared-react/hooks/search-history";
+ 
+ export default function Logout() {
+-  const router = useRouter();
+   const { clearHistory } = useSearchHistory({
+     getItem: (k: string) => localStorage.getItem(k),
+     setItem: (k: string, v: string) => localStorage.setItem(k, v),
+     removeItem: (k: string) => localStorage.removeItem(k),
    });
- });
-+
-+describe("API key scopes", () => {
-+  const MATCH_ALL = "is:fav OR -is:fav";
-+
-+  async function setup({ apiCallers, db }: CustomTestContext) {
-+    const owner = apiCallers[0];
-+    const bookmarkId = await createTestBookmark(owner);
-+    const [manual, target, smart] = await Promise.all([
-+      owner.lists.create({ name: "Manual", icon: "📋", type: "manual" }),
-+      owner.lists.create({ name: "Target", icon: "📋", type: "manual" }),
-+      owner.lists.create({
-+        name: "Smart",
-+        icon: "🧠",
-+        type: "smart",
-+        query: "is:fav",
-+      }),
-+    ]);
-+    await owner.lists.addToList({ listId: manual.id, bookmarkId });
-+    const { email } = await apiCallers[1].users.whoami();
-+
-+    const withScopes = async (scopes: ZApiKeyScope[]) => {
-+      const { key } = await owner.apiKeys.create({
-+        name: scopes.join(),
-+        scopes,
-+      });
-+      return (await getApiKeyCallerForPlainKey(db, key)).lists;
-+    };
-+
-+    // Everything that reads bookmark data or lets others see it.
-+    const reads = {
-+      previewSmartQuery: (api: APICallerType["lists"]) =>
-+        api.previewSmartQuery({ query: MATCH_ALL }),
-+      getRssToken: (api: APICallerType["lists"]) =>
-+        api.getRssToken({ listId: manual.id }),
-+    };
-+    const writes = {
-+      regenRssToken: (api: APICallerType["lists"]) =>
-+        api.regenRssToken({ listId: manual.id }),
-+      "publish a manual list": (api: APICallerType["lists"]) =>
-+        api.edit({ listId: manual.id, public: true }),
-+      "publish a smart list": (api: APICallerType["lists"]) =>
-+        api.edit({ listId: smart.id, public: true }),
-+      "change a query": (api: APICallerType["lists"]) =>
-+        api.edit({ listId: smart.id, query: MATCH_ALL }),
-+      "create a smart list": (api: APICallerType["lists"]) =>
-+        api.create({
-+          name: "All",
-+          icon: "🧠",
-+          type: "smart",
-+          query: MATCH_ALL,
-+        }),
-+      addCollaborator: (api: APICallerType["lists"]) =>
-+        api.addCollaborator({
-+          listId: manual.id,
-+          email: email!,
-+          role: "viewer",
-+        }),
-+      merge: (api: APICallerType["lists"]) =>
-+        api.merge({
-+          sourceId: manual.id,
-+          targetId: target.id,
-+          deleteSourceAfterMerge: false,
-+        }),
-+    };
-+    return { owner, bookmarkId, manual, smart, withScopes, reads, writes };
-+  }
-+
-+  test<CustomTestContext>("lists scopes alone can't read or expose bookmarks", async (ctx) => {
-+    const { owner, manual, smart, withScopes, reads, writes } =
-+      await setup(ctx);
-+    const readKey = await withScopes(["lists:read"]);
-+    const writeKey = await withScopes(["lists:readwrite"]);
-+
-+    for (const [name, call] of Object.entries(reads)) {
-+      await expect(call(readKey), name).rejects.toThrow(/bookmarks:read/);
-+    }
-+    for (const [name, call] of Object.entries({ ...reads, ...writes })) {
-+      await expect(call(writeKey), name).rejects.toThrow(/bookmarks:read/);
-+    }
-+
-+    // Nothing was written before the calls were rejected.
-+    const { lists } = await owner.lists.list();
-+    expect(lists).toHaveLength(3);
-+    expect(lists.some((l) => l.public)).toBe(false);
-+    expect(lists.find((l) => l.id === smart.id)?.query).toBe("is:fav");
-+    expect(await owner.lists.getRssToken({ listId: manual.id })).toEqual({
-+      token: null,
-+    });
-+  });
-+
-+  test<CustomTestContext>("bookmarks:read on top of the lists scope is enough", async (ctx) => {
-+    const { withScopes, reads, writes } = await setup(ctx);
-+    const readKey = await withScopes(["lists:read", "bookmarks:read"]);
-+    const writeKey = await withScopes(["lists:readwrite", "bookmarks:read"]);
-+
-+    for (const [name, call] of Object.entries(reads)) {
-+      await expect(call(readKey), name).resolves.toBeDefined();
-+    }
-+    for (const [name, call] of Object.entries(writes)) {
-+      await expect(call(readKey), name).rejects.toThrow(/lists:readwrite/);
-+      await expect(call(writeKey), name).resolves.not.toThrow();
-+    }
-+  });
-+
-+  test<CustomTestContext>("full access keys and sessions aren't affected", async (ctx) => {
-+    const { owner, withScopes, reads, writes } = await setup(ctx);
-+    const fullKey = await withSco
+   useEffect(() => {
+-    signOut().then(() => {
++    signOut().then((resp) => {
+       clearHistory();
+-      router.push("/");
++      // Reloading would cancel the navigation to the OAuth provider's logout.
++      if (!resp.redirected) {
++        reloadTo("/");
++      }
+     });
+   }, []);
+   return <span />;
 ```
 
-**File**: `packages/trpc/routers/lists.ts` (modified, +34/-7)
+**File**: `apps/web/components/invite/InviteAcceptForm.tsx` (modified, +2/-2)
 ```diff
-@@ -1,6 +1,7 @@
--import { experimental_trpcMiddleware } from "@trpc/server";
-+import { experimental_trpcMiddleware, TRPCError } from "@trpc/server";
- import { z } from "zod";
+@@ -23,7 +23,7 @@ import {
+ } from "@/components/ui/form";
+ import { Input } from "@/components/ui/input";
+ import { PasswordInput } from "@/components/ui/password-input";
+-import { signIn } from "@/lib/auth/client";
++import { reloadTo, signIn } from "@/lib/auth/client";
+ import { zodResolver } from "@hookform/resolvers/zod";
+ import { useMutation, useQuery } from "@tanstack/react-query";
+ import { TRPCClientError } from "@trpc/client";
+@@ -221,7 +221,7 @@ export default function InviteAcceptForm({ token }: InviteAcceptFormProps) {
+                   return;
+                 }
  
-+import { apiKeyScopesGrantScope } from "@karakeep/shared/types/apiKeys";
- import {
-   zBookmarkListSchema,
-   zEditBookmarkListSchemaWithValidation,
-@@ -10,7 +11,7 @@ import {
+-                router.replace("/");
++                reloadTo("/");
+               } catch (e) {
+                 if (e instanceof TRPCClientError) {
+                   setErrorMessage(e.message);
+```
+
+**File**: `apps/web/components/signin/CredentialsForm.tsx` (modified, +2/-2)
+```diff
+@@ -15,7 +15,7 @@ import {
+ } from "@/components/ui/form";
+ import { Input } from "@/components/ui/input";
+ import { PasswordInput } from "@/components/ui/password-input";
+-import { signIn } from "@/lib/auth/client";
++import { reloadTo, signIn } from "@/lib/auth/client";
+ import { useClientConfig } from "@/lib/clientConfig";
+ import { zodResolver } from "@hookform/resolvers/zod";
+ import { AlertCircle, Lock } from "lucide-react";
+@@ -106,7 +106,7 @@ export default function CredentialsForm({
+             } else if (isMobileAppRedirect(redirectUrl)) {
+               window.location.href = redirectUrl;
+             } else {
+-              router.replace(redirectUrl);
++              reloadTo(redirectUrl);
+             }
+           })}
+           className="space-y-4"
+```
+
+**File**: `apps/web/components/signup/SignUpForm.tsx` (modified, +2/-2)
+```diff
+@@ -25,7 +25,7 @@ import {
+ } from "@/components/ui/form";
+ import { Input } from "@/components/ui/input";
+ import { PasswordInput } from "@/components/ui/password-input";
+-import { signUp } from "@/lib/auth/client";
++import { reloadTo, signUp } from "@/lib/auth/client";
+ import { useClientConfig } from "@/lib/clientConfig";
+ import { useTranslation } from "@/lib/i18n/client";
+ import { zodResolver } from "@hookform/resolvers/zod";
+@@ -164,7 +164,7 @@ export default function SignUpForm({
+               if (isMobileAppRedirect(redirectUrl)) {
+                 window.location.href = redirectUrl;
+               } else {
+-                router.replace(redirectUrl);
++                reloadTo(redirectUrl);
+               }
+             })}
+             className="space-y-4"
+```
+
+**File**: `apps/web/lib/auth/client.ts` (modified, +15/-2)
+```diff
+@@ -74,7 +74,7 @@ export interface AuthResult {
+   // better-auth's error code, e.g. "EMAIL_NOT_VERIFIED".
+   code?: string;
+   // Whether better-auth is navigating away, e.g. to continue authorizing an
+-  // MCP client after signing in or up.
++  // MCP client after signing in or up, or to the OAuth provider's logout page.
+   redirected?: boolean;
+ }
  
- import { addLogFields, logEvent } from "@karakeep/shared-server";
+@@ -117,8 +117,21 @@ export async function signIn(
+   );
+ }
  
--import type { AuthedContext } from "../index";
-+import type { AuthedContext, RequestAuth } from "../index";
- import {
-   createEventLogMiddleware,
-   createRateLimitMiddleware,
-@@ -23,6 +24,25 @@ import { ensureBookmarkOwnership } from "../middlewares/bookmarkAuth";
- 
- const listsProcedure = createScopedAuthedProcedure("lists");
- 
-+function ensureCanReadBookmarks(auth: RequestAuth) {
-+  if (
-+    auth?.type === "apiKey" &&
-+    !apiKeyScopesGrantScope(auth.scopes, "bookmarks:read")
-+  ) {
-+    throw new TRPCError({
-+      code: "FORBIDDEN",
-+      message: "API key is missing required scope: bookmarks:read",
-+    });
-+  }
++// Use this instead of the router after the signed in user changes. A full page
++// load drops everything held in memory (the query and router caches, stores),
++// which would otherwise show the previous user's data to the next one.
++export function reloadTo(url: string) {
++  window.location.replace(url);
 +}
 +
-+// For procedures that return bookmark data, or let others see the bookmarks in
-+// a list. A lists scope alone must not be a way around the bookmarks scope.
-+const listContentsProcedure = listsProcedure.use((opts) => {
-+  ensureCanReadBookmarks(opts.ctx.auth);
-+  return opts.next();
-+});
-+
- export const ensureListAtLeastViewer = experimental_trpcMiddleware<{
-   ctx: AuthedContext;
-   input: { listId: string };
-@@ -79,6 +99,10 @@ export const listsAppRouter = router({
-     .input(zNewBookmarkListSchema)
-     .output(zBookmarkListSchema)
-     .mutation(async ({ input, ctx }) => {
-+      // The size of a smart list tells which bookmarks match its query.
-+      if (input.query !== undefined) {
-+        ensureCanReadBookmarks(ctx.auth);
-+      }
-       const list = await List.create(ctx, input);
-       addLogFields<"list.create">({ "list.id": list.id });
-       return list.asZBookmarkList();
-@@ -89,6 +113,9 @@ export const listsAppRouter = router({
-     .use(ensureListAtLeastViewer)
-     .use(ensureListAtLeastOwner)
-     .mutation(async ({ input, ctx }) => {
-+      if (input.public || input.query !== undefined) {
-+        ensureCanReadBookmarks(ctx.auth);
-+      }
-       await ctx.list.update(input);
-       if (input.public !== undefined) {
-         logEvent({
-@@ -100,7 +127,7 @@ export const listsAppRouter = router({
-       }
-       return ctx.list.asZBookmarkList();
-     }),
--  merge: listsProcedure
-+  merge: listContentsProcedure
-     .input(zMergeListSchema)
-     .mutation(async ({ input, ctx }) => {
-       const [sourceList, targetList] = await Promise.all([
-@@ -197,7 +224,7 @@ export const listsAppRouter = router({
-     .query(async ({ ctx }) => {
-       return { stats: await List.getAllSizes(ctx) };
-     }),
--  previewSmartQuery: listsProcedure
-+  previewSmartQuery: listContentsProcedure
-     .input(z.object({ query: z.string().min(1) }))
-     .output(
-       z.object({
-@@ -212,7 +239,7 @@ export const listsAppRouter = router({
-     }),
+ export async function signOut(): Promise<AuthResult> {
+-  return toAuthResult(await authClient.signOut());
++  const result = await authClient.signOut();
++  return {
++    ...toAuthResult(result),
++    // Not part of the type, since only the OAuth provider's logout returns it.
++    redirected:
++      !!result.data && "redirect" in result.data && !!result.data.redirect,
++  };
+ }
  
-   // Rss endpoints
--  regenRssToken: listsProcedure
-+  regenRssToken: listContentsProcedure
-     .input(
-       z.object({
-         listId: z.string(),
-@@ -240,7 +267,7 @@ export const listsAppRouter = router({
-     .mutation(async ({ ctx }) => {
-       await ctx.list.clearRssToken();
-     }),
--  getRssToken: listsProcedure
-+  getRssToken: listContentsProcedure
-     .input(
-       z.object({
-         listId: z.string(),
-@@ -258,7 +285,7 @@ export const listsAppRouter = router({
-     }),
- 
-   // Collaboration endpoints
--  addCollaborator: listsProcedure
-+  addCollaborator: listContentsProcedure
-     .input(
-       z.object({
-         listId: z.string(),
+ export async function signUp(input: {
 ```
 
----
-
-### Incident Patch 3: `7d3e842d` (2026-12-26)
-**Commit Message**: fix(web): return to the password form after signing in from a change-password link (#3688)
-
-**File**: `apps/web/app/.well-known/change-password/route.ts` (modified, +3/-1)
+**File**: `packages/e2e_tests/utils/browser.ts` (modified, +3/-0)
 ```diff
-@@ -1,4 +1,6 @@
--const CHANGE_PASSWORD_PATH = "/settings/info#security";
-+// Goes through the sign-in page, which sends signed in users straight on and
-+// brings everyone else back here after signing in.
-+const CHANGE_PASSWORD_PATH = `/signin?redirectUrl=${encodeURIComponent("/settings/info#security")}`;
+@@ -94,6 +94,9 @@ export async function signIn(page: Page, email: string, password = "test1234") {
+   // dashboard. While other test files are hashing passwords for their users,
+   // this can take well over the default 5s expect timeout.
+   await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30000 });
++  // The dashboard is a full page load, so it can't be used right away.
++  await waitForHydration(bookmarkEditor(page));
++  await waitForStreamedContent(page);
+ }
  
- export function GET() {
-   return new Response(null, {
-```
-
-**File**: `apps/web/app/.well-known/well-known.test.ts` (modified, +3/-1)
-```diff
-@@ -25,7 +25,9 @@ describe("well-known routes", () => {
-     const response = getChangePassword();
- 
-     expect(response.status).toBe(302);
--    expect(response.headers.get("Location")).toBe("/settings/info#security");
-+    expect(response.headers.get("Location")).toBe(
-+      "/signin?redirectUrl=%2Fsettings%2Finfo%23security",
-+    );
-     expect(response.headers.get("Cache-Control")).toBe("no-store");
-   });
- 
+ // The bookmark cards on screen. Hidden card elements can still be in the DOM,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3698** (2026-12-26): fix(web): don't clear a webhook's token when submitting it empty (@MohamedBassem)
-- **PR #3691** (2026-12-26): fix(trpc): require bookmarks:read for list calls that expose bookmarks (@MohamedBassem)
-- **PR #3690** (2026-12-26): fix(trpc): require full access to delete the account (@MohamedBassem)
-- **PR #3688** (2026-12-26): fix(web): return to the password form after signing in from a change-password link (@MohamedBassem)
-- **PR #3687** (2026-12-26): fix(mobile): stop the iPad app closing when sharing a file from Edit Details (@MohamedBassem)
-- **PR #3685** (2026-12-26): feat(mobile): upload attachments, save files and play videos (@MohamedBassem)
+- **PR #3750** (2026-12-30): i18n: fill missing translations and fix existing mistakes (@MohamedBassem)
+- **PR #3749** (2026-12-30): feat(web,mobile): archive and favourite bookmarks instantly (@MohamedBassem)
+- **PR #3748** (2026-12-30): fix(mobile): don't keep an account's data after signing out (@MohamedBassem)
+- **PR #3747** (2026-12-30): fix(mobile): keep saved data when a refetch can't reach the server (@MohamedBassem)
+- **PR #3746** (2026-12-30): feat(web,mobile): share a highlight as an image (@MohamedBassem)
+- **PR #3745** (2026-12-30): fix(mobile): don't open bookmarks to a blank screen (@MohamedBassem)
 
 ---
 
@@ -1224,66 +1635,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. inference) Handle chunked message.content arrays from Mistral.
+## X. web,workers,docker): cut post-usage memory usage by over 50%
 
 **RULE**:
-When implementing operations in `packages/shared-server/src/inference.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/web/app/api/bookmarks/export/route.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `057dc702`: inference) Handle chunked message.content arrays from Mistral.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c1c0f41`: web,workers,docker): cut post-usage memory usage by over 50%. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/shared-server/src/inference.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/app/api/bookmarks/export/route.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  message: { content: unknown; refusal?: string | null },
-
-  const thinkingBlock = {
-    type: "thinking",
-    thinking: [{ type: "text", text: "internal reasoning" }],
-  };
-
-  it("extracts text chunks from array content and skips thinking blocks", async () => {
-    nextResponse = completionWith(
-      {
-        content: [
-          thinkingBlock,
-          { type: "text", text: "Part one. " },
-          { type: "text", text: "Part two." },
-        ],
-      },
-      "stop",
-    );
-    const client = new OpenAIInferenceClient(makeConfig("plain"));
-
-    const res = await client.inferFromText("summarize", { schema: null });
-
-    expect(res.response).toBe("Part one. Part two.");
-  });
-
-  it("reports the output token limit when array content only has thinking blocks", async () => {
-    nextResponse = completionWith({ content: [thinkingBlock] }, "length");
-    const client = new OpenAIInferenceClient(makeConfig("plain"));
-
-    await expect(
-      client.inferFromText("summarize", { schema: null }),
-    ).rejects.toThrow(/INFERENCE_MAX_OUTPUT_TOKENS/);
-  });
-
-  it("handles thinking-only array content with finish_reason stop", async () => {
-    nextResponse = completionWith({ content: [thi
+} from "@karakeep/shared/import-export/exporters";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  message: { content: string | null; refusal?: string | null },
+} from "@karakeep/shared/import-export";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `057dc702` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c1c0f41` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
