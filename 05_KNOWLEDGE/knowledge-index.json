@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T12:39:00.506Z",
+  "last_updated": "2026-12-30T13:08:47.491Z",
   "total_verified_learnings": 9452,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42905,
+  "total_items": 42909,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "f619311f",
-      "content_hash": "01bc4c56e04f47feda23b9c390bf644105050692fa0d33dcccf2138230c04619",
+      "source_version": "5a19a175",
+      "content_hash": "2b52ff236344a31cbf9a27f71d64c00173fcb156170aaee5b65b27f8e15f733f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:31:02.029Z"
+      "persisted_at": "2026-12-30T13:08:11.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7e2a19af",
-      "content_hash": "c9f3711d4cd710655c100aae0e1373a9966f4a0c7977b82b2d37be7acf4a196a",
+      "source_version": "43f9744a",
+      "content_hash": "f91339aeb27a2cbf0bf7787cf7ba4aed3b44efa3ab51b841f1d909dc8fd3ca0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T07:10:25.727Z"
+      "persisted_at": "2026-12-30T13:08:05.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7e2a19af",
-      "content_hash": "084e17503dc6d72e6c7930abd82b5fdc0a647134d4130a445c598f5febea63d7",
+      "source_version": "43f9744a",
+      "content_hash": "1e6d47a142a3d87bb35563488d8985e9ffbaadd40aff715d9a6f77c9b6b6b7da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:10:26.203Z"
+      "persisted_at": "2026-12-30T13:08:06.200Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218635,13 +218635,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "7e2a19af",
-      "content_hash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "43f9744a",
+      "content_hash": "cc1e1c2b8f6869477e275dc3ca3f599feb0939d2d4a51dbf24d1647027980c4b",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218909,7 +218909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T07:10:24.049Z",
+      "verified_at": "2026-12-30T13:08:04.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225043,8 +225043,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "eddce439",
-      "content_hash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
+      "source_version": "5a19a175",
+      "content_hash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225767,6 +225767,11 @@
           "number": 16548,
           "title": "quote arguments in the dry-run output",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16625,
+          "title": "sort CSV mode column by column, in the same order as sort",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225774,7 +225779,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T04:55:29.736Z",
+      "verified_at": "2026-12-30T13:08:09.352Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227637,10 +227642,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "f619311f",
-      "content_hash": "3b4eb1796b46b7f93abfc533a9f8e1e5398b9994e9bfe1e6012031c543fdec52",
+      "source_version": "5a19a175",
+      "content_hash": "0cc5fbf0439619a33f44a7d9ffd162c923c8b22d0946dca2915ec8a28e92091d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T01:31:01.696Z"
+      "persisted_at": "2026-12-30T13:08:10.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -279098,9 +279103,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "773fdf3f145675ce052c4df1cb9c1bedc9351376cc88e8124b068eb075df63bc",
+      "content_hash": "43a4dd4a51b0ce1a948faa851115ee958b6d471c40fdf00ca1b5a18e44e6d838",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T03:31:54.942Z"
+      "persisted_at": "2026-12-30T13:08:47.054Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -279110,9 +279115,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f1298bb1e76f9d87168444a8ea615ab156be70584c2996af00d1ed7c0b37d7f",
+      "content_hash": "9a2fb1c3cb3cdacb7183051c992b3678217704303e7a5f264ea375f31fd07d0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:31:55.423Z"
+      "persisted_at": "2026-12-30T13:08:47.491Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -306387,7 +306392,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "7e3df9c9063088426fc93065ad65e18addf24a7ae710c99d410f6e73fdc04b34",
+      "content_hash": "dd0e8eec6d353a2a6d591cc6b6a6de418c8d23781a3ce482a191115eefa63319",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "promoted_rules": [],
@@ -306396,7 +306401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T08:03:59.316Z",
+      "verified_at": "2026-12-30T13:07:51.696Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306413,9 +306418,9 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "repository": "briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "73101ce8cf79274a90ae3915982bea622da45a594dffd8725deea22566b64c11",
+      "content_hash": "6c19195ffe6f51bbb8924e9c3cb3b2bc1edfc36f81525328e5a4826faab0a11a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T08:04:00.154Z"
+      "persisted_at": "2026-12-30T13:07:52.673Z"
     },
     "rule-9034": {
       "learning_id": "rule-9034",
@@ -306451,9 +306456,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "858781eb5ac78d5f71e5701de643f5ff6cb1151b5f7c0ec629441a123fec0152",
+      "content_hash": "d2ff7f2c0de6380a35cf3316462f43a223e3f38f194ec328672f26c800dbe5a1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T08:06:28.198Z"
+      "persisted_at": "2026-12-30T13:08:14.710Z"
     },
     "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup": {
       "item_id": "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup",
@@ -321154,26 +321159,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9283,
       "title": "Empirical Invariant Guard in ledger.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "b2a26d2e",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "43f9744a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-25T02:20:27.248Z"
+      "verified_at": "2026-12-30T13:08:04.445Z"
     },
     "candidate_directive-empirical-invariant-guard-in-ledger-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-ledger-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XZ7Q-empirical-invariant-guard-in-ledger-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IDGF-empirical-invariant-guard-in-ledger-rs.md",
       "title": "Empirical Invariant Guard in ledger.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5874ff1d67b1592bfcabe04ca1a9408ee7200fd3f3de61bf40d60c33c7ebb7ae",
+      "content_hash": "ec494393098e8d87b4be5a373564fb175a7afda5e2aea17cf94a6bc8b6bcc1e2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T02:20:35.081Z"
+      "persisted_at": "2026-12-30T13:08:46.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-20b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-20b-learnings-core-invariants",
@@ -339945,13 +339950,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "256da46a",
-      "content_hash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "69814355",
+      "content_hash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -340152,6 +340157,11 @@
           "number": 16481,
           "title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16624,
+          "title": "data cache invalidation and cache stored settings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -340159,7 +340169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:54:45.249Z",
+      "verified_at": "2026-12-30T13:08:03.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340264,9 +340274,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "f313b85e4b254fc6dc92791be36b6295c1bb1a57a5d042d70bbb53e340686c9c",
+      "content_hash": "5f4345a7bd84177a9e62b94a58207ac832b451f0f68bfcb8dd642d38959b573e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:51:50.189Z"
+      "persisted_at": "2026-12-30T13:08:16.816Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -348200,13 +348210,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "f628a5ae",
-      "content_hash": "7004e800d9a3c15965fd83e60535ac8c92169ddb90912bd5f26bf2a41713963b",
+      "source_version": "69814355",
+      "content_hash": "de0f40a367922bc31c1351f8c0d6a0a97c695ae03623890b9adc79f36e5be75a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T10:40:43.746Z"
+      "persisted_at": "2026-12-30T13:08:04.831Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -348990,9 +349000,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7c8432fafc8b45403b7bd12a145b72a3a14d86eed0966317e76e094bf237bb0",
+      "content_hash": "c670a71446c0a8e61d6bbd42ccf3414a07d09915505770c7cd98a786ccd384b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T20:35:44.370Z"
+      "persisted_at": "2026-12-30T13:08:16.432Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -605445,6 +605455,58 @@
       "content_hash": "22cd7d5e1966a9b6f916c5074da7058c273fd865f73ec33c4899c602764ff749",
       "domain_letter": "F",
       "persisted_at": "2026-12-30T12:38:59.590Z"
+    },
+    "rule-16624": {
+      "learning_id": "rule-16624",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16624,
+      "title": "data cache invalidation and cache stored settings",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "69814355",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T13:08:03.298Z"
+    },
+    "rule-16625": {
+      "learning_id": "rule-16625",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16625,
+      "title": "sort CSV mode column by column, in the same order as sort",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "5a19a175",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T13:08:09.352Z"
+    },
+    "candidate_directive-sort-csv-mode-column-by-column-in-the-same-order-as-sort": {
+      "item_id": "candidate_directive-sort-csv-mode-column-by-column-in-the-same-order-as-sort",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HLF9-sort-csv-mode-column-by-column-in-the-same-order-as-sort.md",
+      "title": "sort CSV mode column by column, in the same order as sort",
+      "repository": "dathere/qsv",
+      "source_version": "5a19a175",
+      "content_hash": "3eeeb7dea34ec993f633d8cef1c361e432767b4e3459d46a3bb5724c252a8efb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T13:08:10.294Z"
+    },
+    "candidate_directive-data-cache-invalidation-and-cache-stored-settings": {
+      "item_id": "candidate_directive-data-cache-invalidation-and-cache-stored-settings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HPTQ-data-cache-invalidation-and-cache-stored-settings.md",
+      "title": "data cache invalidation and cache stored settings",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f493f282414070ad0eb6f4135e5f20b12e4704c8815bb8d6827d56d5b49374a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T13:08:15.999Z"
     }
   },
   "ai-builder-brain": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T11:20:19.658Z",
+  "updated_at": "2026-12-30T13:08:44.365Z",
   "statistics": {
-    "total_nodes": 1308,
+    "total_nodes": 1309,
     "total_edges": 451,
     "domain_distribution": {
       "D": 611,
       "M": 1,
-      "H": 353,
+      "H": 354,
       "J": 44,
       "K": 120,
       "L": 40,
@@ -29146,6 +29146,28 @@
       "tags": [],
       "created_at": "2026-12-30T11:20:19.657Z",
       "updated_at": "2026-12-30T11:20:19.657Z"
+    },
+    "DOM-H-3F98EEF4": {
+      "id": "DOM-H-3F98EEF4",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "The memory pool is full, and the priority fee is too low to evict another transaction.: Retry after Retry-After or resubmit with a higher priority fee",
+      "summary": "Retry after `Retry-After`, or resubmit with a higher priority fee. -> Retry after `Retry-After`, or resubmit with a higher priority fee.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aleo-labs-protocol-snarkos/aleo-labs-protocol-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "503",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aleo-labs-protocol-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-30T13:08:44.364Z",
+      "updated_at": "2026-12-30T13:08:44.364Z"
     }
   },
   "edges": [

@@ -22869,3 +22869,8 @@ Every entry in this ledger must capture:
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `4748bc9f` | Multi-dimensional audit evidence | 2026-12-30T12:38:38.264Z |
 | `learn-github-jordond-materialkolor` | `https://github.com/jordond/MaterialKolor` | `d4c5faf5` | Multi-dimensional audit evidence | 2026-12-30T12:38:43.634Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `fa3e4677` | Multi-dimensional audit evidence | 2026-12-30T12:38:51.346Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-30T13:07:52.185Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `69814355` | Multi-dimensional audit evidence | 2026-12-30T13:08:03.909Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `43f9744a` | Multi-dimensional audit evidence | 2026-12-30T13:08:04.969Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `5a19a175` | Multi-dimensional audit evidence | 2026-12-30T13:08:09.894Z |
+| `learn-dom-h-3f98eef4` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-30T13:08:44.369Z |

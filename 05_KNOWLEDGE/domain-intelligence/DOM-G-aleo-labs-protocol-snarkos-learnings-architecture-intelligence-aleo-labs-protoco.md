@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T03:31:54.146Z",
+  "timestamp": "2026-12-30T13:08:46.454Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T03:31:54.146Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T13:08:46.454Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `7e2a19af`  
+> **Source Version**: `43f9744a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T03:30:50.276Z  
+> **Timestamp**: 2026-12-30T13:08:03.465Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:30:50.268Z  
+> **Harvest Timestamp**: 2026-12-30T13:08:03.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4528 stars
+- **Stars / Engagement**: 4527 stars
 
 ---
 
@@ -1715,13 +1715,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4953** (2026-12-29): **Keep the payer of a transaction that is sent again while the worker checks it**
-  *Symptoms*: ## Motivation  Follow-up to #4910, from [this comment](https://github.com/aleo-labs-protocol/snarkOS/pull/4910#issuecomment-8188025568).  A payer has at most one pending transaction whose fee a signature authorizes. When the primary discards that transaction, consensus releases the payer on its next run over the memory pool. The release looked only at the queue. If the sender sent the same bytes again, the second copy could already be with the BFT worker, and the payer was released anyway. Then the memory pool admitted another transaction of the same payer.  Now the payer stays reserved while the second copy is on its way to the worker:  - If the worker accepts the copy, it keeps the payer. - If the worker rejects the copy, the payer is free. - If the primary discards the copy too, the next run releases the payer.  Consensus counts the transactions that it hands to the worker (`HandOffs`). The report of a discarded transaction waits while the same transaction is in a hand-off. After that, consensus releases the payer only if neither the memory pool nor a worker holds the transaction. The same applies to a vote while it is tallied before it is sent, and to the transactions that consensus reinserts after a failed block advance.  This is node policy. It does not change consensus rules.  The primary gives no reports while it builds a batch, and while it inserts its certified batch into storage. In both states it has transactions that no worker reports. The reports wait for the ne
-  **Post-Mortem & Fix Analysis**:
-  > ### PR overview  No security issues were found in this pull request.  ### Reviews  - [`cef3972`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/cef39729ebdd969df8fb3042946c66979a8c1225) — No new issues - [`7d411b0`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/7d411b0d0468753db816462a6b93cc6a35c5dc2e) — No new issues - [`0ec7b2f`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/0ec7b2f6acb5229d2635464c9f1332ad40ffc95c) — No new issues
+- **Issue #4956** (2026-12-30): **Answer 503 to a broadcast while the commitments tree is behind, and follow-ups to #4943**
+  *Symptoms*: ## Motivation  This pull request applies six findings from the reviews of #4943. #4923 brought the change of #4943 to `staging`. The first six commits each apply one finding. Two more commits follow. The commits are in the order below.  1. `transaction/broadcast` answers `503` while the node builds its record commitments tree. The lookup of the roots fails with `CommitmentsTreeError::Behind` at that time, and the route answered `500`. The route now maps the failure with `commitments_tree_error`, as the commitments routes do. The answer has the code `commitments_tree_behind` (commit 7) and no `Retry-After`. 2. `admit_broadcast` looks up the roots once per poll. Before, a broadcast whose roots are known ran the lookup twice. 3. The consensus queue logs a failed root lookup. The level is `debug` for `CommitmentsTreeError::Behind` and `warn` for every other error. 4. The deployment queue of the client loses a check that never ran. Only `Transaction::Deploy` enters that queue, and a deployment always has a fee. 5. The doc comments of `contains_transaction_roots` point at `Ledger::contains_transaction_roots` in snarkVM. They no longer restate its rule. 6. The root lookup of the mock ledger uses the root directly, and fails with `bail!` and the prefix of the mock. 7. The `503` for a commitments tree that is behind carries the code `commitments_tree_behind`, on `transaction/broadcast` and on the commitments routes. 8. The tests of `snarkos-node-rest` enable the `rocks` feature of sna
 
-- **Issue #4937** (2026-12-29): **Key the seen cache on the transaction ID and the checksum**
-  *Symptoms*: ## Motivation  A validator keeps a cache of the transactions that it saw on the gossip path (`SeenTransactions`, 65,536 IDs). The cache was keyed by the transaction ID only. `Consensus::queue_unconfirmed_transaction` records the ID before any check, and drops a transaction whose ID is already there. A transaction ID does not cover the proofs or the signature of a transaction. A third party can thus build an invalid copy of a transaction: the same ID, other bytes.  **Case 1.** The copy fails the fee check, for example because its fee proof bytes are changed. A transaction that fails the fee check stays seen. The valid transaction arrives later by gossip, and the validator drops it as recently seen.  **Case 2.** The copy passes the fee check and fails the full check of the BFT worker, for example because its execution proof bytes are changed and its fee is intact. The copy is queued under the ID, because the queue is keyed by the ID. While the copy is queued, the valid transaction is answered `AlreadyQueued`. After the worker rejects the copy, the ID is still seen, and the valid transaction is dropped.  ### The fix  "Seen" now means this transaction ID with this checksum. The checksum is the second half of `TransmissionID::Transaction(id, checksum)`, and the function already computes it before the seen check.  - The LRU stays keyed by the transaction ID. For each ID it keeps the deployment flag and the checksums that it saw. - A transaction with a seen ID and other bytes is not
+- **Issue #4955** (2026-12-30): **Stop the record commitments tree build at node shutdown**
+  *Symptoms*: ## Motivation  snarkVM builds the record commitments tree on a background thread of the ledger ([snarkVM #4077](https://github.com/aleo-labs-protocol/snarkVM/pull/4077)). The first block of `ConsensusVersion::V25` waits for this thread. Only [`Ledger::stop_commitments_build`](https://github.com/aleo-labs-protocol/snarkVM/blob/1dd625916d1c2a628bf5cde4fd288c7fe815ebda/ledger/src/lib.rs#L996) ends the wait early. snarkOS does not call this function, so a node that waits does not shut down:  - **Validator.** [`Sync::shut_down`](https://github.com/aleo-labs-protocol/snarkOS/blob/f4bafe27ca9959397aac05c60d9da2ad3108abdc/node/bft/src/sync/mod.rs#L1154) waits for the lock on the pending blocks. The task of the waiting block holds this lock. - **Client.** The abort of the sync task does not end its blocking task. The runtime then waits for the blocking task. - **Startup CDN sync.** The constructor waits for the block. The shutdown never starts.  This pull request makes these changes:  - The validator and the client stop the build while they shut down the router and consensus. - The wait for the startup CDN sync checks each 250 ms whether the node is stopped. It then stops the build.  If the last step of the build makes the tree ready, a waiting block is added as usual. Otherwise the block fails before the ledger writes it. The node does not ban the peer that sent the block. The next start resumes the build.  The build finishes its step in progress before it stops. This step can take m
+  **Post-Mortem & Fix Analysis**:
+  > ### PR overview  No security issues were found in this pull request.  ### Reviews  - [`9ea933e`](https://github.com/aleo-labs-protocol/snarkOS/pull/4955/commits/9ea933e903dd18696e28c2ad351223e921faffec) — No new issues
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1738,913 +1738,734 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e69b40d` (2026-12-29)
-**Commit Message**: Merge branch 'staging' into fix/seen-cache-checksum
+### Incident Patch 1: `43f9744a` (2026-12-30)
+**Commit Message**: Merge pull request #4956 from aleo-labs-protocol/fix/root-lookup-review-followups
 
-`staging` holds the admission policy of the proof switch (#4911) now.
-Both sides change the seen cache, the queue and the admission.
-
-- The seen cache keeps the admission class of a transaction beside its
-  checksums and its verified mark. A freeze and disabled proofs forget
-  by class.
-- A transaction that the admission policy refuses is forgotten by ID,
-  with its verified mark. A transaction that is dropped before the
-  worker's check is forgotten as one copy: a held-back vote that
-  expires or fails its fee check, a held vote that no longer passes or
-  whose tally fails, and a transaction that a queued vote evicts.
-- When the worker accepts a transaction, the admission policy is read
-  under the lock of the seen cache, for a deployment freeze and for
-  disabled proofs alike, before the ID is marked as verified.
-- The queue answers `IdTaken` for a vote whose ID the memory pool holds
-  with other bytes.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `.ci/test_devnet.sh` (modified, +19/-0)
+**File**: `node/bft/ledger-service/src/ledger.rs` (modified, +2/-4)
 ```diff
-@@ -172,8 +172,27 @@ if (( broadcast_status != 200 )); then
- fi
- 
- log "✅ Static-query transfer_public verified: $(<"$broadcast_body")"
-+static_query_tx=$(jq --raw-output '.' "$broadcast_body")
- rm -f "$broadcast_body"
- 
-+# A node admits one pending transaction with a signed fee for each payer, and answers 429 to the next one.
-+# The deployment below pays from the same key, so wait until the transfer is in a block. The endpoint also
-+# answers 200 for a rejected transaction, so check the status.
-+static_query_tx_status=""
-+for ((attempt = 0; attempt < 60; attempt++)); do
-+  static_query_tx_confirmed=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx")
-+  static_query_tx_status=$(jq --raw-output '.status // empty' <<< "$static_query_tx_confirmed" 2>/dev/null || true)
-+  if [[ -n "$static_query_tx_status" ]]; then
-+    break
-+  fi
-+  sleep 0.5
-+done
-+if [[ "$static_query_tx_status" != "accepted" ]]; then
-+  log "❌ Test failed! Static-query transfer_public '$static_query_tx' was not accepted in 30 seconds (status: '${static_query_tx_status:-not confirmed}')."
-+  exit 1
-+fi
-+log "✅ Static-query transfer_public accepted"
-+
- # Creates a test program.
- mkdir -p program
- program_name="test_program.aleo"
-```
-
-**File**: `Cargo.lock` (modified, +62/-61)
-```diff
-@@ -6281,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6300,7 +6300,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6327,7 +6327,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6341,7 +6341,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6355,7 +6355,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6365,7 +6365,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6375,7 +6375,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6385,7 +6385,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6405,12 +6405,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6421,7 +6421,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe6
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "63d2d4ccfb4a5d72f9747e74fe0d82366c876c32" #staging
-+rev = "20bd0af14c23fe62d8202023498621e31968f66f" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
-**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +39/-21)
-```diff
-@@ -18,7 +18,7 @@ use crate::commands::aleo_literal_to_fields;
- 
- use snarkvm::{
-     ledger::committee::Committee,
--    prelude::{Address, ConsensusVersion, Literal, Network, Plaintext, Signature, Value},
-+    prelude::{Address, ConsensusVersion, Field, Literal, Network, Plaintext, Signature, Value},
-     synthesizer::process::aleo_protocol_controls::{
-         ACTION_FREEZE,
-         ACTION_THAW,
-@@ -74,21 +74,21 @@ enum Action {
- 
- /// The node to query.
- #[derive(Debug, Args)]
--struct EndpointArgs {
-+pub(super) struct EndpointArgs {
-     /// The base URL of the node to query.
-     #[clap(short, long, alias = "query", default_value = DEFAULT_ENDPOINT)]
--    endpoint: String,
-+    pub(super) endpoint: String,
- }
- 
- /// The collected votes.
- #[derive(Debug, Args)]
--struct VoteArgs {
-+pub(super) struct VoteArgs {
-     /// A file with one `<address> <signature>` per line, as validators returned them.
-     #[clap(long)]
--    signatures: String,
-+    pub(super) signatures: String,
-     /// The payload the validators signed, as `payload` printed it.
-     #[clap(long)]
--    payload: String,
-+    pub(super) payload: String,
- }
- 
- #[derive(Debug, Subcommand)]
-@@ -192,7 +192,7 @@ struct Tally<N: Network> {
-     vote: FreezeVote,
-     committee: Committee<N>,
-     /// The valid signatures from committee members, with each member's stake.
--    signed: IndexMap<Address<N>, (Signature<N>, u64)>,
-+    signed: SignedStake<N>,
-     /// One line per signature that does not count, saying why.
-     problems: Vec<String>,
- }
-@@ -231,7 +231,7 @@ impl<N: Network> Tally<N> {
- }
- 
- /// Parses `<address> <signature>` lines. Blank lines and lines starting with `#` are skipped.
--fn parse_signature_lines<N: Network>(text: &str) -> Result<Vec<(Address<N>, Signature<N>)>> {
-+pub(super) fn parse_signature_lines<N: Network>(text: &str) -> Result<Vec<(Address<N>, Signature<N>)>> {
-     text.lines()
-         .map(str::trim)
-         .enumerate()
-@@ -258,6 +258,21 @@ fn tally<N: Network>(
- ) -> Result<Tally<N>> {
-     // The fields `snarkos account sign --message` signs for the payload.
-     let fields = aleo_literal_to_fields::<N>(&vote.literal())?;
-+    let (signed, problems) = check_signatures(&committee, &fields, entries);
-+    Ok(Tally { vote, committee, signed, problems })
-+}
-+
-+/// The valid signatures from committee members, with each member's stake.
-+pub(super) type SignedStake<N> = IndexMap<Address<N>, (Signature<N>, u64)>;
-+
-+/// Checks each signature over `fields` against `committee`: it must come from a committee member and
-+/// verify; a member counts once. Returns the valid signatures, and one line per signature that does not
-+/// count, saying why.
-+pub(super) fn check_signatures<N: Network>(
-+    committee: &Committee<N>,
-+    fields: &[Field<N>],
-+    entries: Vec<(Address<N>, Signature<N>)>,
-+) -> (SignedStake<N>, Vec<String>) {
-     let mut signed = IndexMap::new();
-     let mut problems = vec![];
-     for (address, signature) in entries {
-@@ -269,13 +284,13 @@ fn tally<N: Network>(
-             problems.push(format!("{address}: not in the committee"));
-             continue;
-         };
--        if signature.verify(&address, &fields) {
-+        if signature.verify(&address, fields) {
-             signed.insert(address, (signature, *stake));
-         } else {
-             problems.push(format!("{address}: the signature does not match the payload"));
-         }
-     }
--    Ok(Tally { vote, committee, signed, problems })
-+    (signed, problems)
- }
- 
- /// Parses the payload, checks it against the node's nonce and height, reads the signatures file, and
-@@ -287,7 +302,7 @@ fn tally_from_node<N: Network>(endpoint: &str, votes: &VoteArgs) -> Result<Tally
-         std::fs::read_to_string(&votes.signatures).with_context(|| format!("Failed to read {}", votes.signatures))?;
-     let entries = parse_signature_lines::<N>(&text)?;
-     let endpoint = endpoint_uri::<N>(endpoint)?;
--    let nonce = fetch_nonce::<N>(&endpoint)?;
-+    let nonce = fetch_nonce::<N>(&endpoint, "0u8")?;
-     ensure!(vote.nonce == nonce, "The payload is for nonce {}, but the current nonce is {nonce}", vote.nonce);
-     let next_height = fetch_height::<N>(&endpoint)?.saturating_add(1);
-     ensure!(
-@@ -319,22 +334,24 @@ fn payload<N: Network>(endpoint: &str, action: Action, duration: u32, expires_in
-         "--expires-in must be at least {MIN_EXPIRES_IN} blocks, to leave time to collect and submit the signatures"
-     );
-     let endpoint = endpoint_uri::<N>(endpoint)?;
--    let nonce = fetch_nonce::<N>(&endpoint)?;
-+    let nonce = fetch_nonce::<N>(&endpoint, "0u8")?;
-     let height = fetch_height::<N>(&endpoint)?;
-     let expires = height.checked_add(expires_in).ok_or_else(|| anyhow!("--expires-in is too large"))?;
-     let vote = FreezeVote { network_id: N::ID, action, duration, nonce, expires };
-     Ok(payload_instructions(&vote.literal(), N::ID))
- }
- 
--/// The payload, and how a validator signs it.
--fn payload_instructions(literal: &str, network: u16)
-```
-
-**File**: `cli/src/commands/developer/mod.rs` (modified, +28/-1)
-```diff
-@@ -25,6 +25,9 @@ pub use deployment_freeze::*;
- mod execute;
- pub use execute::*;
- 
-+mod proof_switch;
-+pub use proof_switch::*;
-+
- mod scan;
- pub use scan::*;
- 
-@@ -106,6 +109,9 @@ pub enum DeveloperCommand {
-     DeploymentFreeze(DeploymentFreeze),
-     /// Execute a program function.
-     Execute(Execute),
-+    /// Vote on, or show, the proof switch: the validator vote that stops the acceptance of the proofs of a
-+    /// named proof system.
-+    ProofSwitch(ProofSwitch),
-     /// Scan the node for records.
-     Scan(Scan),
-     /// Open or close a validator to new stakers with a signed execution: one signature, no proof. Runs
-@@ -259,6 +265,7 @@ impl Developer {
-             Deploy(deploy) => deploy.parse::<N>(),
-             DeploymentFreeze(deployment_freeze) => deployment_freeze.parse::<N>(),
-             Execute(execute) => execute.parse::<N>(),
-+            ProofSwitch(proof_switch) => proof_switch.parse::<N>(),
-             Scan(scan) => scan.parse::<N>(),
-             SetValidatorState(set_validator_state) => set_validator_state.parse::<N>(),
-             TransferPrivate(transfer_private) => transfer_private.parse::<N>(),
-@@ -512,7 +519,8 @@ impl Developer {
-         match confirmed {
-             ConfirmedTransaction::AcceptedDeploy(..)
-             | ConfirmedTransaction::AcceptedExecute(..)
--            | ConfirmedTransaction::AcceptedSignedExecution(..) => Ok(()),
-+            | ConfirmedTransaction::AcceptedSignedExecution(..)
-+            | ConfirmedTransaction::AcceptedBuiltin(..) => Ok(()),
-             ConfirmedTransaction::RejectedDeploy(..) => {
-                 bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
-             }
-@@ -522,6 +530,9 @@ impl Developer {
-             ConfirmedTransaction::RejectedSignedExecution(..) => {
-                 bail!("❌ Signed execution {transaction_id} was rejected, and only its fee was paid")
-             }
-+            ConfirmedTransaction::RejectedBuiltin(..) => {
-+                bail!("❌ Built-in transaction {transaction_id} was rejected, and only its fee was paid")
-+            }
+@@ -426,10 +426,8 @@ impl<N: Network, C: ConsensusStorage<N>> LedgerService<N> for CoreLedgerService<
          }
      }
  
-@@ -657,6 +668,13 @@ impl Developer {
-                                 broadcast_endpoint
-                             )
-                         }
-+                        Transaction::Builtin(..) => {
-+                            println!(
-+                                "⌛ Built-in transaction {transaction_id} ('{}') has been broadcast to {}.",
-+                                operation.bold(),
-+                                broadcast_endpoint
-+                            )
-+                        }
-                         Transaction::Fee(..) => unreachable!(),
-                     }
+-    /// Returns `true` if the ledger holds each root that the execution and the fee of `transaction` carry, as a
+-    /// root that a transaction for the next block can carry: a record commitments root if that block verifies
+-    /// inclusion V2, and a global state root otherwise. If that block verifies inclusion V2, an execution or a
+-    /// fee that spends no record can also carry a global state root.
++    /// Returns `true` if the ledger contains each root that the transaction refers to, as a root that a transaction
++    /// for the next block can carry (see `Ledger::contains_transaction_roots`).
+     fn contains_transaction_roots(&self, transaction: &Transaction<N>) -> Result<bool> {
+         self.ledger.contains_transaction_roots(transaction)
+     }
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +5/-7)
+```diff
+@@ -564,17 +564,15 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
  
-@@ -679,6 +697,9 @@ impl Developer {
-                             Transaction::SignedExecution(..) => {
-                                 println!("✅ Signed execution {transaction_id} ('{}') confirmed!", operation.bold())
-                             }
-+                            Transaction::Builtin(..) => {
-+                                println!("✅ Built-in transaction {transaction_id} ('{}') confirmed!", operation.bold())
-+                            }
-                             Transaction::Fee(..) => unreachable!(),
-                         }
-                     }
-@@ -702,6 +723,12 @@ impl Developer {
-                             op = operation.bold()
-                         )));
-                     }
-+                    Transaction::Builtin(..) => {
-+                        return Err(error.context(anyhow!(
-+                            "Failed to broadcast built-in transaction '{op}' to {broadcast_endpoint}",
-+                            op = operation.bold()
-+                        )));
-+                    }
-                     Transaction::Fee(..) => unreachable!(),
-                 },
+     /// Returns `true`, unless the mock was configured not to know a root of the transaction.
+     fn contains_transaction_roots(&self, transaction: &Transaction<N>) -> Result<bool> {
+-        anyhow::ensure!(
+-            !self.root_lookup_fails.load(Ordering::Relaxed),
+-            "The lookup of the roots of a transaction failed"
+-        );
++        if self.root_lookup_fails.load(Ordering::Relaxed) {
++            bail!("[MockLedgerService] Unable to read the roots of transaction {}", fmt_id(transaction.id()));
++        }
+         for state_root in transaction.global_state_roots() {
+-            let state_root = &state_root;
+-            let contains = !self.unknown_state_roots.lock().contains(state_root);
++            let contains = !self.unknown_state_roots.lock().contains(&state_root);
+             let barrier = {
+                 let mut paused = self.paused_state_root.lock();
+                 match paused.as_ref() {
+-                    Some((paused_root, _)) if paused_root == state_root => paused.take().map(|(_, barrier)| barrier),
++                    Some((paused_root, _)) if *paused_root == state_root => paused.take().map(|(_, barrier)| barrier),
+                     _ => None,
+                 }
              };
 ```
 
-**File**: `cli/src/commands/developer/proof_switch.rs` (added, +1183/-0)
+**File**: `node/bft/ledger-service/src/traits.rs` (modified, +2/-4)
 ```diff
-@@ -0,0 +1,1183 @@
-+// Copyright (c) 2019-2026 Provable Inc.
-+// This file is part of the snarkOS library.
-+
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at:
-+
-+// http://www.apache.org/licenses/LICENSE-2.0
-+
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use super::{
-+    deployment_freeze::{
-+        DEFAULT_EXPIRES_IN,
-+        EndpointArgs,
-+        MIN_EXPIRES_IN,
-+        SignedStake,
-+        VoteArgs,
-+        activation,
-+        check_signatures,
-+        endpoint_uri,
-+        fetch_committee,
-+        fetch_height,
-+        fetch_nonce,
-+        get_mapping_value,
-+        parse_signature_lines,
-+        payload_instructions,
-+    },
-+    transfer_public::{MIN_TRANSACTION_EXPIRES_IN, SignedOptions},
-+};
-+
-+use snarkvm::{
-+    ledger::{
-+        block::{BuiltinAction, PROOF_SWITCH_CONSENSUS_VERSION},
-+        committee::Committee,
-+    },
-+    prelude::{Address, Network, Signature},
-+    synthesizer::process::aleo_protocol_controls::{
-+        FREEZE_MAPPING,
-+        FreezeWindow,
-+        MAX_PROTOCOL_VOTE_ENTRIES,
-+        NONCE_MAPPING,
-+        PROTOCOL_CONTROLS_PROGRAM_ID,
-+        ProofSwitchVote,
-+        ProofSystem,
-+        ProtocolVote,
-+        control_key,
-+        is_proof_switch_enforced,
-+    },
-+};
-+
-+use anyhow::{Context, Result, anyhow, bail, ensure};
-+use clap::{Parser, Subcommand, ValueEnum};
-+use ureq::http::Uri;
-+
-+/// The name the submission is reported under.
-+const OPERATION: &str = "aleo_protocol_controls.aleo/protocol_vote";
-+/// The help of `--payload`. A payload holds the name of its proof system in single quotes, so a shell
-+/// takes it whole only inside double quotes.
-+const PAYLOAD_HELP: &str = "The payload the validators signed, as `payload` printed it. Put it inside double quotes, because it holds the name of the proof system in single quotes: \"{ aleo_proof_switch: true, network_id: 0u16, system: 'varuna', action: 1u8, nonce: 0u64, expires: 25000000u32 }\"";
-+/// The help of `--transaction-expires-in`, which `submit` gives the `--expires-in` of the options it shares.
-+const TRANSACTION_EXPIRES_IN_HELP: &str = "The number of blocks, from the latest block, after which the submission can no longer be included. The submission never outlives the payload";
-+
-+/// Prepares, tallies and submits signed votes on the switch of one proof system, or shows the switch of
-+/// every proof system. A disable that passes stops the acceptance of every proof of that system from
-+/// the next block, until an enable passes.
-+///
-+/// Validators do not send transactions. Each signs the payload printed by `payload` with
-+/// `snarkos account sign`; anyone collects the signatures, checks them with `tally`, and submits them
-+/// in one built-in transaction with `submit`, paying its fee. The submission carries no proof.
-+#[derive(Debug, Parser)]
-+pub struct ProofSwitch {
-+    #[clap(subcommand)]
-+    command: ProofSwitchCommand,
-+}
-+
-+/// The action of a vote.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
-+enum Action {
-+    /// Stop the acceptance of the proofs of the system, until an enable vote passes.
-+    Disable,
-+    /// Restore the acceptance of the proofs of the system.
-+    Enable,
-+}
-+
-+impl Action {
-+    const fn code(self) -> u8 {
-+        match self {
-+            Self::Disable => ProofSwitchVote::ACTION_DISABLE,
-+            Self::Enable => ProofSwitchVote::ACTION_ENABLE,
-+        }
-+    }
-+}
-+
-+#[derive(Debug, Subcommand)]
-+enum ProofSwitchCommand {
-+    /// Print the switch and the vote nonce of every proof system, and the committee's quorum threshold.
-+    Status {
-+        #[clap(flatten)]
-+        endpoint: EndpointArgs,
-+    },
-+    /// Print the payload validators sign for a vote on the current nonce of a proof system, and the
-+    /// command to sign it.
-+    Payload {
-+        /// The name of the proof system to vote on. `status` lists the names.
-+        #[clap(long, default_value = ProofSystem::Varuna.name(), value_parser = parse_proof_system)]
-+        system: ProofSystem,
-+        /// The action to vote on.
-+        #[clap(long, value_enum)]
-+        action: Action,
-+        /// The number of blocks, from the latest block, for which the signatures stay valid. At least 100.
-+        #[clap(long, default_value_t = DEFAULT_EXPIRES_IN)]
-+        expires_in: u32,
-+        #[clap(flatten)]
-+        endpoint: EndpointArgs,
-+    },
-+    /// Check collected signatures against the latest committee, and sum their stake. Sends nothing.
-+    #[command(mut_arg("payload", |arg| arg.help(PAYLOAD_HELP)))]
-+    Tally {
-+        #[clap(flatten)]
-+        votes
+@@ -186,10 +186,8 @@ pub trait LedgerService<N: Network>: std::fmt::Debug + Send + Sync {
+     /// Returns `true` if the ledger contains the given transmission ID.
+     fn contains_transmission(&self, transmission_id: &TransmissionID<N>) -> Result<bool>;
+ 
+-    /// Returns `true` if the ledger holds each root that the execution and the fee of `transaction` carry, as a
+-    /// root that a transaction for the next block can carry: a record commitments root if that block verifies
+-    /// inclusion V2, and a global state root otherwise. If that block verifies inclusion V2, an execution or a
+-    /// fee that spends no record can also carry a global state root.
++    /// Returns `true` if the ledger contains each root that the transaction refers to, as a root that a transaction
++    /// for the next block can carry (see `Ledger::contains_transaction_roots`).
+     fn contains_transaction_roots(&self, transaction: &Transaction<N>) -> Result<bool>;
+ 
+     /// Ensures that the given transmission is not a fee and matches the given transmission ID.
 ```
 
-**File**: `cli/src/commands/developer/transfer_public.rs` (modified, +84/-31)
+**File**: `node/consensus/src/lib.rs` (modified, +43/-6)
 ```diff
-@@ -26,7 +26,17 @@ use crate::{
- use snarkvm::{
-     circuit::{Aleo, AleoTestnetV0, AleoV0},
-     console::network::{MainnetV0, Network, TestnetV0},
--    ledger::block::{Block, SignedCall, SignedExecution, SignedExecutionBody, SignedFunction, Transaction},
-+    ledger::block::{
-+        Block,
-+        BuiltinAction,
-+        BuiltinBody,
-+        SignedBuiltin,
-+        SignedCall,
-+        SignedExecution,
-+        SignedExecutionBody,
-+        SignedFunction,
-+        Transaction,
-+    },
-     prelude::{Address, Identifier, Literal, Plaintext, PrivateKey, Process, ProgramID, U64},
-     synthesizer::program::StackTrait,
- };
-@@ -41,9 +51,10 @@ use zeroize::Zeroize;
+@@ -67,7 +67,7 @@ use snarkvm::{
+         block::Transaction,
+         narwhal::{BatchHeader, Data, Subdag, Transmission, TransmissionID},
+         puzzle::{Solution, SolutionID},
+-        store::StorageMode,
++        store::{CommitmentsTreeError, StorageMode},
+     },
+     prelude::*,
+     synthesizer::process::aleo_protocol_controls::{ProtocolVote, ProtocolVoteMessage},
+@@ -239,6 +239,12 @@ fn verify_vote_signatures<N: Network>(vote: &ProtocolVote<N>) -> bool {
+     vote.entries.iter().all(|(address, signature)| signature.verify(address, &fields))
+ }
  
- /// The default number of blocks, from the latest block, before the transaction expires (about 15 minutes).
- const DEFAULT_EXPIRES_IN: u32 = 300;
--/// The smallest `--expires-in`, in blocks: the transaction can enter the block after the latest one
--/// only if it expires later than that block.
--const MIN_EXPIRES_IN: u32 = 2;
-+/// The smallest expiry of a signed transaction, in blocks from the latest block (`--expires-in`, and
-+/// `--transaction-expires-in` of a vote submission): the transaction can enter the block after the latest
-+/// one only if it expires later than that block.
-+pub(super) const MIN_TRANSACTION_EXPIRES_IN: u32 = 2;
- /// The edition of `credits.aleo` that the commands call.
- const CREDITS_EDITION: u16 = 0;
++/// Returns `true` if `error` is the failure of a read of the record commitments tree while the ledger still
++/// builds the tree.
++fn is_commitments_tree_behind<N: Network>(error: &anyhow::Error) -> bool {
++    matches!(error.downcast_ref(), Some(CommitmentsTreeError::<N>::Behind))
++}
++
+ type BftRunArgs<N> = Arc<Mutex<Option<(ConsensusSender<N>, PrimaryReceiver<N>)>>>;
  
-@@ -137,7 +148,7 @@ impl Drop for SignedOptions {
+ /// Wrapper around `BFT` that adds additional functionality, such as a mempool.
+@@ -1525,13 +1531,22 @@ impl<N: Network> Consensus<N> {
+         debug!("Dropped {} queued {reason}", dropped.len());
+     }
  
- impl SignedOptions {
-     /// Returns the key that signs the transaction. Unlike [`parse_private_key`], this prints no key.
--    fn private_key<N: Network>(&self) -> Result<PrivateKey<N>> {
-+    pub(super) fn private_key<N: Network>(&self) -> Result<PrivateKey<N>> {
-         match self.dev_key {
-             Some(index) => get_development_key(index),
-             None => parse_private_key::<N>(self.private_key.clone(), self.private_key_file.clone(), None),
-@@ -150,26 +161,48 @@ impl SignedOptions {
-     /// The command refuses a call that the network refuses for this signer whatever the ledger state
-     /// is. It does so before it queries the node.
-     pub(super) fn send<N: Network>(&self, call: SignedCall<N>) -> Result<String> {
--        ensure!(self.expires_in >= MIN_EXPIRES_IN, "--expires-in must be at least {MIN_EXPIRES_IN} blocks");
-+        ensure!(
-+            self.expires_in >= MIN_TRANSACTION_EXPIRES_IN,
-+            "--expires-in must be at least {MIN_TRANSACTION_EXPIRES_IN} blocks"
-+        );
-         let endpoint = endpoint_uri::<N>(&self.endpoint)?;
-         let private_key = self.private_key::<N>()?;
--        let signer = Address::try_from(&private_key)?;
-         let operation = format!("{}/{}", call.program_id, call.function_name);
--        ensure_call_is_valid(&call, &signer)?;
-+        ensure_call_is_valid(&call, &Address::try_from(&private_key)?)?;
+-    /// Returns `false` if the ledger does not contain a root that the execution or the fee of the transaction
+-    /// refers to. The root is a record commitments root if the next block verifies inclusion V2, and a global
+-    /// state root otherwise.
++    /// Returns `true` if the ledger contains each root that the transaction refers to (see
++    /// `LedgerService::contains_transaction_roots`).
+     /// A failed lookup counts as unknown, so that the transaction waits. The ledger fails the lookup while it
+     /// builds its record commitments tree, and a fee check at that time would refuse a valid transaction.
+     fn knows_state_roots(&self, transaction: &Transaction<N>) -> bool {
+-        self.ledger.contains_transaction_roots(transaction).unwrap_or(false)
++        self.ledger.contains_transaction_roots(transaction).unwrap_or_else(|err| {
++            let is_behind = is_commitments_tree_behind::<N>(&err);
++            let err = err.context(format!("Unable to look up the roots of transaction '{}'", fmt_id(transaction.id())));
++            // A lookup that fails while the ledger builds its record commitments tree is expected, and repeats at
++            // each block for each transaction that is held back.
++            match is_behind {
++                true => debug!("{}", flatten_error(err)),
++                false => warn!("{}", flatten_error(err)),
++            }
++            false
++        })
+     }
  
--        // Read the latest height, the genesis hash and the latest global state root.
-+        // Read the latest height.
-         let height = fetch_height::<N>(&endpoint)?;
-         ensure_signed_executions_accepted(&call, height)?;
-         let expires_at = height.checked_add(self.expires_in).ok_or_else(|| anyhow!("--expires-in is too large"))?;
--        let genesis = fetch_genesis_hash::<N>(&endpoint)?;
--        let state_root = Developer::http_get_json::<N, N::StateRoot>(&endpoint, "stateRoot/latest")?
--            .ok_or_else(|| anyhow!("The node returned 404 for the latest state root"))?;
+     /// Forgets a transaction that the admission policy refused: the seen cache forgets its ID, with every copy seen
+@@ -2664,18 +2679,26 @@ mod tests {
+     }
  
-         println!("📦 Creating signed execution for '{}'...\n", operation.bold());
--        let debit = debit_of(&call)?;
-+        self.sign_and_send(&endpoint, &private_key, call, expires_at, operation)
+     #[tokio::test]
++    #[tracing_test::traced_test]
+     async fn a_transaction_waits_while_the_root_lookup_fails() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+         let ledger = Arc::new(MockLedgerService::new(sample_committee(&mut rng)));
+         ledger.set_root_lookup_fails(true);
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+ 
+-        // The transaction is held back, without a fee check.
++        // The transaction is held back, without a fee check, and the failure is a warning.
+         consensus.admit_unconfirmed_transaction(waiting.clone(), noop()).await.unwrap();
+         assert!(!consensus.contains_transaction(&waiting.id()));
+         assert_eq!(ledger.num_fee_checks(), 0);
+         assert_eq!(consensus.awaiting_state_root.lock().entries.len(), 1);
++        logs_assert(|lines| {
++            let message = format!("Unable to look up the roots of transaction '{}'", fmt_id(waiting.id()));
++            match lines.iter().any(|line| line.contains(" WARN ") && line.contains(&message)) {
++                true => Ok(()),
++                false => Err(format!("no warning with '{message}'")),
++            }
++        });
+ 
+         // It is released once, after the lookup succeeds.
+         ledger.advance_height();
+@@ -2690,6 +2713,20 @@ mod tests {
+         assert!(consensus.take_awaited_transactions(10).is_empty());
+     }
+ 
++    #[test]
++    fn a_lookup_fails_as_behind_only_while_the_commitments_tree_is_behind() {
++        type Cause = CommitmentsTreeError<CurrentNetwork>;
++
++        let behind = || anyhow::Error::new(Cause::Behind);
++        assert!(is_commitments_tree_behind::<CurrentNetwork>(&behind()));
++        assert!(is_commitments_tree_behind::<CurrentNetwork>(&behind().context("Failed to look up a root")));
++
++        let not_anchor =
++            Cause::RootNotAnchor { root: Field::<CurrentNetwork>::from_u64(1).into(), anchor_height: None };
++        assert!(!is_commitments_tree_behind::<CurrentNetwork>(&anyhow::Error::new(not_anchor)));
++        assert!(!is_commitments_tree_behind::<CurrentNetwork>(&anyhow::anyhow!("Failed to read the storage")));
 +    }
 +
-+    /// Builds a signed transaction for `payload` with the minimum base fee, for the genesis
-+    /// hash and the latest global state root of the node at `endpoint`. Checks that the public balance of
-+    /// the signer covers the fee and what the payload takes. Then stores, prints or broadcasts the
-+    /// transaction as `operation`.
-+    pub(super) fn sign_and_send<N: Network>(
-+        &self,
-+        endpoint: &Uri,
-+        private_key: &PrivateKey<N>,
-+        payload: impl Into<Payload<N>>,
-+        expires_at: u32,
-+        operation: String,
-+    ) -> Result<String> {
-+        let payload = payload.into();
-+        let genesis = fetch_genesis_hash::<N>(endpoint)?;
-+        let state_root = Developer::http_get_json::<N, N::StateRoot>(endpoint, "stateRoot/latest")?
-+            .ok_or_else(|| anyhow!("The node returned 404 for the latest state root"))?;
-+        let signer = Address::try_from(private_key)?;
-+        let (kind, debit) = match &payload {
-+            Payload::Call(call) => ("signed execution", debit_of(call)?),
-+            Payload::Builtin(_) => ("built-in transaction", 0),
+     #[tokio::test]
+     async fn held_back_transac
+```
+
+**File**: `node/rest/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -140,7 +140,7 @@ features = [ "test-helpers" ]
+ 
+ [dev-dependencies.snarkvm]
+ workspace = true
+-features = [ "test-helpers" ]
++features = [ "rocks", "test-helpers" ]
+ 
+ [[bench]]
+ name = "handlers"
+```
+
+**File**: `node/rest/README.md` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ An error carries a `code` in its JSON body:
+ | 503 | `pool_full` | The memory pool is full, and the priority fee is too low to evict another transaction. | Retry after `Retry-After`, or resubmit with a higher priority fee. |
+ | 503 | `no_peers` | This client could not send the transaction to any peer. | Retry later, or use another node. |
+ | 503 | `node_syncing` | The node is behind, and the check failed. | Retry later, or use another node. |
++| 503 | `commitments_tree_behind` | The node is still building its record commitments tree, and cannot look up a root of the transaction. | Retry later, or use another node. |
+ 
+ The `check_transaction=true` query parameter changes one thing only: a node outside sync leniency answers 203 instead of 200. The route checks every transaction, with or without the parameter.
+ 
+```
+
+**File**: `node/rest/src/helpers/error.rs` (modified, +2/-0)
+```diff
+@@ -56,6 +56,8 @@ pub mod codes {
+     pub const PAYER_PENDING: &str = "payer_pending";
+     /// 503: the node is syncing and cannot verify against the latest state.
+     pub const NODE_SYNCING: &str = "node_syncing";
++    /// 503: the node is still building its record commitments tree, and cannot read it.
++    pub const COMMITMENTS_TREE_BEHIND: &str = "commitments_tree_behind";
+     /// 503: the memory pool is full. Retry after `Retry-After`.
+     pub const POOL_FULL: &str = "pool_full";
+     /// 503: the node could not send the transaction to any peer.
+```
+
+**File**: `node/rest/src/lib.rs` (modified, +99/-6)
+```diff
+@@ -866,7 +866,7 @@ mod route_tests {
+     };
+     use snarkvm::{
+         ledger::{
+-            block::{Execution, Header, Transaction, Transactions},
++            block::{Block, Execution, Header, Transaction, Transactions},
+             committee::test_helpers::sample_committee,
+             query::{QueryTrait, RestQuery},
+             store::{
+@@ -901,6 +901,9 @@ mod route_tests {
+         utilities::TestRng,
+     };
+ 
++    #[cfg(feature = "dev-network")]
++    use snarkvm::ledger::store::helpers::rocksdb::{BlockDB, ConsensusDB};
++
+     use axum::body::to_bytes;
+     use std::str::FromStr;
+     use tower::ServiceExt; // for `oneshot`
+@@ -936,7 +939,9 @@ mod route_tests {
+     }
+ 
+     /// Builds a `Rest` over the given ledger, as `sample_rest` does.
+-    async fn sample_rest_with(ledger: Ledger<CurrentNetwork, ConsensusMemory<CurrentNetwork>>) -> CurrentRest {
++    async fn sample_rest_with<C: ConsensusStorage<CurrentNetwork>>(
++        ledger: Ledger<CurrentNetwork, C>,
++    ) -> Rest<CurrentNetwork, C, TestRouter<CurrentNetwork>> {
+         let rng = &mut TestRng::default();
+ 
+         let ledger_service = Arc::new(MockLedgerService::new(sample_committee(rng)));
+@@ -2242,7 +2247,11 @@ mod route_tests {
+     }
+ 
+     /// Posts `body` to `transaction/broadcast` on v2, with the given query string.
+-    async fn broadcast(rest: &CurrentRest, query: &str, body: String) -> (StatusCode, http::HeaderMap, String) {
++    async fn broadcast<C: ConsensusStorage<CurrentNetwork>>(
++        rest: &Rest<CurrentNetwork, C, TestRouter<CurrentNetwork>>,
++        query: &str,
++        body: String,
++    ) -> (StatusCode, http::HeaderMap, String) {
+         let mut request = Request::builder()
+             .method(Method::POST)
+             .uri(format!("/v2/mainnet/transaction/broadcast{query}"))
+@@ -2279,16 +2288,21 @@ mod route_tests {
+ 
+     /// Returns the transitions of a genesis execution under a global state root that the ledger does not contain.
+     fn sample_transaction_with_unknown_state_root() -> Transaction<CurrentNetwork> {
+-        let genesis = sample_genesis_block::<CurrentNetwork>();
+-        let execution = genesis
++        transaction_with_unknown_state_root(&sample_genesis_block::<CurrentNetwork>())
++    }
++
++    /// Returns the transitions of an execution of `block` under a root that no ledger contains.
++    fn transaction_with_unknown_state_root(block: &Block<CurrentNetwork>) -> Transaction<CurrentNetwork> {
++        let execution = block
+             .transactions()
+             .iter()
+             .find_map(|confirmed| match confirmed.transaction() {
+                 Transaction::Execute(_, _, execution, _) => Some(execution.clone()),
+                 _ => None,
+             })
+             .unwrap();
+-        let state_root = Field::<CurrentNetwork>::from_u64(1).into();
++        // Not `1field`, which is the global state root of the genesis block under `dev-network`.
++        let state_root = Field::<CurrentNetwork>::from_u64(2).into();
+         let execution =
+             Execution::from(execution.transitions().cloned(), state_root, execution.proof().cloned()).unwrap();
+         Transaction::from_execution(execution, None).unwrap()
+@@ -2338,6 +2352,85 @@ mod route_tests {
+         assert_eq!(error_code(&body).as_deref(), Some(codes::INVALID_TRANSACTION), "{body}");
+     }
+ 
++    /// Returns a RocksDB ledger whose next block is the first of `ConsensusVersion::V25`, and whose record
++    /// commitments tree is behind until `release_commitments_build`.
++    #[cfg(feature = "dev-network")]
++    fn sample_ledger_with_commitments_tree_behind() -> Ledger<CurrentNetwork, ConsensusDB<CurrentNetwork>> {
++        use snarkvm::{
++            ledger::store::{BlockMetadataKey, BlockStorage, helpers::Map},
++            prelude::ConsensusVersion,
 +        };
-         let transaction = build_transaction::<N, _>(
--            &private_key,
--            call,
-+            private_key,
-+            payload,
-             self.priority_fee,
-      
-```
-
-**File**: `node/bft/ledger-service/src/admission_policy.rs` (added, +764/-0)
-```diff
-@@ -0,0 +1,764 @@
-+// Copyright (c) 2019-2026 Provable Inc.
-+// This file is part of the snarkOS library.
 +
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at:
++        let rng = &mut TestRng::default();
++        let (private_keys, genesis) = sample_genesis_committee();
++        let storage_mode = StorageMode::new_test(None);
 +
-+// http://www.apache.org/licenses/LICENSE-2.0
++        let ledger = Ledger::<_, ConsensusDB<_>>::load(genesis.clone(), storage_mode.clone()).unwrap();
++        let mut next_block =
++            || ledger.prepare_advance_to_next_beacon_block(&private_keys[0], vec![], vec![], vec![], rng).unwrap();
++        while ledger.latest_height() + 1 < CurrentNetwork::CONSENSUS_HEIGHT(ConsensusVersion::V25).unwrap() {
++            ledger.advance_to_next_block(&next_block()).unwrap();
++        }
++        let next_block = next_block();
++        drop(ledger);
 +
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! Node admission policy for the controls of `aleo_protocol_controls.aleo`: the deployment freeze
-+//! and the proof switch of the `varuna` proof system.
-+//!
-+//! From the block after a freeze passes until its `end`, a node turns every deployment away before it
-+//! checks the fee or the proofs, before it admits the deployment to its mempool, and before it
-+//! forwards it. Consensus rejects (and charges) a frozen deployment that still reaches a block; this
-+//! policy keeps honest deployments from getting that far.
-+//!
-+//! Each proof system has a switch of its own. `varuna` is the only proof system, so every transaction
-+//! that carries a proof rests on it: deployments, executions and fee transactions. From the block after
-+//! a disable of `varuna` passes until an enable passes, a node turns every such transaction away in the
-+//! same way. A signed execution or a built-in transaction carries no proof, and is admitted
-+//! throughout.
-+//!
-+//! Hazard: this policy does not ask which proof system a transaction rests on. With a second
-+//! `ProofSystem`, it must.
-+
-+use snarkvm::{
-+    ledger::{Transaction, narwhal::Data},
-+    prelude::{Identifier, Literal, Network, Plaintext, Result, Value, bail},
-+    synthesizer::process::aleo_protocol_controls::{
-+        FreezeWindow,
-+        NONCE_MAPPING,
-+        ProofSwitchVote,
-+        ProofSystem,
-+        control_key,
-+        is_proof_switch_enforced,
-+        protocol_controls_program_id,
-+    },
-+};
-+
-+use std::{
-+    str::FromStr,
-+    sync::RwLock,
-+    time::{Duration, Instant},
-+};
-+
-+/// How often a failed read of the admission policy is logged as a warning. Others are logged at debug.
-+const FAILURE_WARNING_INTERVAL: Duration = Duration::from_secs(60);
-+
-+/// The error for a deployment that arrives while deployments are frozen.
-+///
-+/// It is a type of its own, so that callers can tell a policy refusal from a failed check, for
-+/// example to answer a REST request with 422 whatever the sync status.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error(
-+    "Deployments are frozen by validator vote (aleo_protocol_controls.aleo) until block {end}; from that block, create the deployment transaction again and send the new one"
-+)]
-+pub struct DeploymentsFrozen {
-+    /// The first height after the freeze.
-+    pub end: u32,
-+}
-+
-+impl DeploymentsFrozen {
-+    /// Returns `true` if `error`, or an error it wraps, is a [`DeploymentsFrozen`].
-+    pub fn is_in(error: &anyhow::Error) -> bool {
-+        error.chain().any(|cause| cause.is::<Self>())
-+    }
-+}
-+
-+/// The error for a transaction that carries a proof and arrives while proofs are disabled, that is,
-+/// while the `varuna` proof system is disabled.
-+///
-+/// It is a type of its own for the same reason as [`DeploymentsFrozen`]. It names no end height: the
-+/// state lasts until validators vote to enable proofs.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error(
-+    "Proofs are disabled by validator vote (aleo_protocol_controls.aleo): deployments, executions and fee transactions are refused until validators vote to enable proofs; built-in transactions are accepted"
-+)]
-+pub struct ProofsDisabled;
-+
-+impl ProofsDisabled {
-+    /// Returns `true` if `error`, or an error it wraps, is a [`ProofsDisabled`].
-+    pub fn is_in(error: &anyhow::Error) -> bool {
-+        error.chain().any(|cause| cause.is::<Self>())
-+    }
-+}
-+
-+/// Returns `true` if `error`, or an error it wraps, is a refusal by the admission policy.
-+pub fn is_policy_refusal(error: &anyhow::Error) -> bool {
-+    DeploymentsFrozen::is_in(error) || ProofsDisabled::is_in(error)
-+}
-+
-+/// How the admission policy treats a transaction.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum AdmissionClass {
-+    /// A deployment: turned away during a deployment freeze, and while proofs are disabled.
-+    Deployment,
-+    /// An execution or a fee transaction: turned away while proofs are disabled.
-+    Proof,
-+    /// A transaction without a proof (a signed execution or a built-in): never turned away.
-+    Signed,
-+}
-+
-+impl AdmissionClass {
-+    /// Returns the class of a transaction.
-+    pub fn of<N: Network>(transaction: &Transaction<N>) -> Self {
-+        match transaction {
-+            Transaction::Deploy(..) => Self::Deployment,
-+   
++        // The build cannot end while a block is between its insert and its commit. It can end before the insert
++        // below, so this tries again until the insert comes first.
++        for _ in 0..100 {
++            // Without the watermark, the next load builds the tree from the first block.
++            let storage = BlockDB::<CurrentNetwork>::open(storage_mode.clone()).unwrap();
++            storage.block_metadata_map().remove(&BlockMetadataKey::CommitmentsTree).unwrap();
++     
 ```
 
 ---
 
-### Incident Patch 2: `8a814853` (2026-12-29)
-**Commit Message**: Merge branch 'feat/proof-switch-policy' into feat/freeze-vote-builtin
+### Incident Patch 2: `9e512f63` (2026-12-30)
+**Commit Message**: Merge pull request #4955 from aleo-labs-protocol/fix/stop-commitments-build-at-shutdown
 
-snarkVM#4082 is merged. The pin moves from the head of its branch to the
-merge commit on snarkVM `staging` (`1cc0ea236`). The only conflicts were
-the pin lines of `Cargo.toml` and `Cargo.lock`.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `Cargo.lock` (modified, +62/-61)
+**File**: `.github/workflows/ci.yml` (modified, +3/-3)
 ```diff
-@@ -6281,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6300,7 +6300,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6327,7 +6327,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6341,7 +6341,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6355,7 +6355,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6365,7 +6365,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6375,7 +6375,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6385,7 +6385,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6405,12 +6405,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6421,7 +6421,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "bbeff975dd9ffa1e53977429e7cd8e332b50de49" #feat/freeze-vote-builtin
-+rev = "1cc0ea236d6d808806d072b7e4d435626d3bf293" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
----
-
-### Incident Patch 3: `c6054549` (2026-12-29)
-**Commit Message**: Merge branch 'staging' into fix/seen-cache-checksum
-
-`staging` holds the deployment freeze vote in the `protocol_vote`
-built-in (#4924) now. The only conflict was one doc comment of
-`await_state_root`. #4924 does not change how the seen cache forgets a
-transaction or how the queue inserts one.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `.ci/test_deployment_freeze.sh` (modified, +3/-2)
-```diff
-@@ -2,10 +2,11 @@
- 
- ####################################################
- # Runs a devnet of four validators through a deployment freeze and a thaw (ARC-0048). The dev
--# consensus heights put the freeze version, V24, at block 27.
-+# consensus heights put the freeze version, V24, at block 27, and V25, from which a `protocol_vote`
-+# built-in transaction carries the votes, at block 28.
- #
- # 1. Validators 0, 1 and 2 sign a freeze vote with `snarkos account sign`, `tally` checks the
--#    signatures, and `submit` sends them, paid by validator 3.
-+#    signatures, and `submit` sends them in a built-in transaction, paid by validator 3.
- # 2. A deployment is turned away (HTTP 422) while the freeze waits out FREEZE_DELAY, and again once
- #    it is in force.
- # 3. A thaw passes the same way, and the same deployment is then accepted.
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +7/-2)
-```diff
-@@ -355,8 +355,13 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
-+          # The second line runs the CLI tests with the heights of `dev-network`,
-+          # under which a block accepts a protocol vote, and `V25` starts one
-+          # block after `V24`. It rebuilds the snarkvm crates.
-           - name: services
--            runs: nextest run -p snarkos-node-consensus -p snarkos-cli
-+            runs: |
-+              nextest run -p snarkos-node-consensus -p snarkos-cli
-+              nextest run -p snarkos-cli --features dev-network
-           # The first two lines name the same packages, so they share one build, and
-           # the filters split the run in two. A package named in `-p` but in neither
+@@ -367,13 +367,13 @@ jobs:
            # filter is built and never tested. `--no-tests=fail` makes a filter
-@@ -555,7 +560,7 @@ jobs:
-               # Testnet (network 1), where the latest release and this build share a dev genesis.
-               ./.ci/test_full_upgrade.sh 4 2 1
-               ./.ci/test_partial_upgrade.sh 4 1
--          # Each `submit` synthesizes and proves `submit_votes` (693K constraints).
-+          # Each `submit` sends a `protocol_vote` built-in transaction, which carries no proof.
-           - name: deployment-freeze
-             timeout: 45
-             runs: ./.ci/test_deployment_freeze.sh
+           # that stops matching fail. Builds RocksDB, whose bindings need
+           # libclang, which hosted runners lack. The third line runs the tests whose
+-          # ledger reaches the inclusion upgrade height or V25, which need the
+-          # heights of `dev-network`.
++          # ledger reaches the inclusion upgrade height, V25 or the block below
++          # V25, which need the heights of `dev-network`.
+           - name: node-rest-distribution
+             runs: |
+               nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node)|package(=snarkos-node-bft-storage-service) --no-tests=fail
+               nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node-rest)|package(=snarkos-ledger-distribution) --no-tests=fail
+-              nextest run -p snarkos-node-rest --features dev-network -E test(transaction_broadcast_admits_one)|test(commitment) --no-tests=fail
++              nextest run -p snarkos-node -p snarkos-node-rest --lib --features dev-network -E test(transaction_broadcast_admits_one)|test(commitment) --no-tests=fail
+           # Both lines use `metrics`, which the `snarkos` binary enables by
+           # default. `helpers::telemetry` compiles only under it, and a line
+           # without it rebuilds the snarkvm and bft crates. nextest skips the
 ```
+
+**File**: `CI.md` (modified, +3/-3)
+```diff
+@@ -85,7 +85,7 @@ jobs run on every event.
+ | `test (cdn)` | hosted | all | 90 | `snarkos-node-cdn` |
+ | `test (messages)` | hosted | all | 90 | `snarkos-node-bft-events`, `-node-router-messages`, `-node-bft-ledger-service` |
+ | `test (services)` | `cpu` | all | 90 | `snarkos-node-consensus`, `-cli` |
+-| `test (node-rest-distribution)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service`; then `-node-rest`, `snarkos-ledger-distribution`; one build |
++| `test (node-rest-distribution)` | `cpu` | all | 90 | `snarkos-node`, `-node-bft-storage-service`; then `-node-rest`, `snarkos-ledger-distribution`; one build; then a filter for the tests of `snarkos-node` and `-node-rest` that need the heights of `dev-network`, with that feature |
+ | `test (bft)` | `cpu` | all | 90 | `snarkos-node-bft` with `metrics` |
+ | `test (router-sync)` | `cpu` | all | 90 | `snarkos-node-router`; then `-node-sync` |
+ | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
+@@ -112,7 +112,7 @@ A pull request that changes only Markdown files starts no run.
+ ## Test groups
+ 
+ Each line of a `test` entry is one cargo command. Lines with the same `-p` set
+-and cargo flags share one build, as the two lines of
++and cargo flags share one build, as the first two lines of
+ `test (node-rest-distribution)` do: nextest's `-E` filters split that build's
+ tests between them. `cargo test -p a -p b` unifies the features of `a` and
+ `b`, and several crates enable features on their
+@@ -127,7 +127,7 @@ this before moving a crate between lines, for example by comparing
+ 
+ `test (bft)` runs with `metrics`, which the `snarkos` binary enables by
+ default, so the tests in `helpers::telemetry` compile. The `each-feature` job
+-checks the crate without `metrics`. The `simple_node` line and the two
++checks the crate without `metrics`. The `simple_node` line and the three
+ `node-rest-distribution` lines pass `--no-tests=fail`, because the step
+ otherwise lets a command match no tests.
+ 
+```
+
+**File**: `node/src/client/mod.rs` (modified, +37/-10)
+```diff
+@@ -291,14 +291,15 @@ impl<N: Network, C: ConsensusStorage<N>> Client<N, C> {
+         }
+ 
+         // Set up everything else after CDN sync is done.
+-        let cdn_fallback = match crate::finish_cdn_sync(cdn_sync, &ledger, &node.sync, &node.ping).await {
+-            Ok(cdn_fallback) => cdn_fallback,
+-            Err(error) => {
+-                crate::log_clean_error(&storage_mode);
+-                node.shut_down().await;
+-                return Err(error);
+-            }
+-        };
++        let cdn_fallback =
++            match crate::finish_cdn_sync(cdn_sync, &ledger, &node.sync, &node.ping, &node.signal_handler).await {
++                Ok(cdn_fallback) => cdn_fallback,
++                Err(error) => {
++                    crate::log_clean_error(&storage_mode);
++                    node.shut_down().await;
++                    return Err(error);
++                }
++            };
+ 
+         // Initialize the routing.
+         node.initialize_routing().await;
+@@ -766,9 +767,35 @@ impl<N: Network, C: ConsensusStorage<N>> NodeInterface<N> for Client<N, C> {
+         trace!("Shutting down the client...");
+         self.handles.lock().iter().for_each(|handle| handle.abort());
+ 
+-        // Shut down the router.
+-        self.router.shut_down().await;
++        // Shut down the router. The abort of a sync task does not end the check or the advance of a block that
++        // waits for the record commitments tree, but the stop of the build does.
++        crate::stop_commitments_build_during(&self.ledger, self.router.shut_down()).await;
+ 
+         info!("Node has shut down.");
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::{router::tests::sample_client_with, *};
++    use crate::tests::BuildingLedger;
++
++    /// Tests that the shutdown of a client stops the build of the record commitments tree.
++    #[tokio::test]
++    async fn shut_down_stops_the_commitments_build() {
++        let building = BuildingLedger::new(0).await;
++        let mut client = sample_client_with(building.genesis.clone()).await;
++        client.ledger = building.ledger.clone();
++        building.check_shut_down_stops_build(client.shut_down()).await;
++    }
++
++    /// Tests that the shutdown of a client ends the wait of a block for the record commitments tree.
++    #[cfg(feature = "dev-network")]
++    #[tokio::test]
++    async fn shut_down_ends_a_wait_for_the_commitments_tree() {
++        let building = BuildingLedger::below_v25().await;
++        let mut client = sample_client_with(building.genesis.clone()).await;
++        client.ledger = building.ledger.clone();
++        building.check_shut_down_ends_wait(client.shut_down()).await;
++    }
++}
+```
+
+**File**: `node/src/client/router.rs` (modified, +10/-3)
+```diff
+@@ -355,7 +355,7 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Client<N, C> {
+ }
+ 
+ #[cfg(test)]
+-mod tests {
++pub(super) mod tests {
+     use super::*;
+     use crate::{NodeInterface, rest::RestVerificationLimits};
+     use snarkos_account::Account;
+@@ -379,11 +379,18 @@ mod tests {
+     const DISABLED: FreezeWindow = FreezeWindow { start: 20, end: u32::MAX };
+ 
+     async fn sample_client() -> Client<CurrentNetwork, ConsensusMemory<CurrentNetwork>> {
++        sample_client_with(Block::from_bytes_le(CurrentNetwork::genesis_bytes()).unwrap()).await
++    }
++
++    /// Returns a client on a new ledger with the given genesis block.
++    pub(in crate::client) async fn sample_client_with<C: ConsensusStorage<CurrentNetwork>>(
++        genesis: Block<CurrentNetwork>,
++    ) -> Client<CurrentNetwork, C> {
+         Client::new(
+             "127.0.0.1:0".parse().unwrap(),
+             None,
+             10,
+-            RestVerificationLimits::max::<CurrentNetwork, ConsensusMemory<CurrentNetwork>>(),
++            RestVerificationLimits::max::<CurrentNetwork, C>(),
+             None,   // No history compatibility mode.
+             false,  // Do not write JSON history.
+             vec![], // Do not record program finalize history.
+@@ -392,7 +399,7 @@ mod tests {
+             AuthorityRetention::default(),
+             Account::<CurrentNetwork>::from_str("APrivateKey1zkp2oVPTci9kKcUprnbzMwq95Di1MQERpYBhEeqvkrDirK1").unwrap(),
+             &[],
+-            Block::<CurrentNetwork>::from_bytes_le(CurrentNetwork::genesis_bytes()).unwrap(),
++            genesis,
+             None,
+             StorageMode::new_test(None),
+             NodeDataDir::new_test(None),
+```
+
+**File**: `node/src/lib.rs` (modified, +234/-4)
+```diff
+@@ -70,6 +70,9 @@ use snarkvm::{
+ use anyhow::{Context, Result};
+ use std::{net::SocketAddr, sync::Arc, time::Duration};
+ 
++/// How often [`wait_for_advances`] checks whether the node is stopped.
++const STOP_POLL_INTERVAL: Duration = Duration::from_millis(250);
++
+ /// How many recent blocks' authority data this node keeps (see `--prune-authority-data`). The
+ /// default keeps all of it.
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+@@ -101,21 +104,74 @@ pub enum CdnFallback {
+     Failed,
+ }
+ 
++/// Stops the thread that builds the record commitments tree of `ledger`, and waits until it has ended.
++///
++/// This also ends every wait for the tree, with an error unless the last step makes the tree ready. The step
++/// in progress finishes first, which can take minutes on a large ledger. The next start of the node resumes
++/// a build that is not complete.
++async fn stop_commitments_build<N: Network, C: ConsensusStorage<N>>(ledger: &Ledger<N, C>) {
++    let ledger = ledger.clone();
++    if let Err(error) = tokio::task::spawn_blocking(move || ledger.stop_commitments_build()).await {
++        error!("Failed to stop the build of the record commitments tree - {error}");
++    }
++}
++
++/// Runs `shut_down`, which shuts down the parts of a node that add blocks to `ledger`, and meanwhile stops
++/// the build of the record commitments tree. Returns once both have ended.
++///
++/// Hazard: `shut_down` can wait for a block, and a block can wait until the build has ended. So the stop must
++/// not come after `shut_down`.
++async fn stop_commitments_build_during<N: Network, C: ConsensusStorage<N>>(
++    ledger: &Ledger<N, C>,
++    shut_down: impl Future<Output = ()>,
++) {
++    tokio::join!(stop_commitments_build(ledger), shut_down);
++}
++
++/// Waits for `advances`, which adds blocks to `ledger` before the node can be shut down.
++///
++/// A block from `ConsensusVersion::V25` on waits for the build of the record commitments tree, and does
++/// not see that the node is stopped meanwhile. So this stops the build once `stoppable` is stopped.
++async fn wait_for_advances<N: Network, C: ConsensusStorage<N>, T>(
++    advances: impl Future<Output = T>,
++    ledger: &Ledger<N, C>,
++    stoppable: &impl Stoppable,
++) -> T {
++    let stop_build = async {
++        while !stoppable.is_stopped() {
++            tokio::time::sleep(STOP_POLL_INTERVAL).await;
++        }
++        stop_commitments_build(ledger).await;
++        // Only `advances` ends the wait.
++        std::future::pending().await
++    };
++    tokio::select! {
++        output = advances => output,
++        output = stop_build => output,
++    }
++}
++
+ /// Waits for the startup CDN sync, if any, then records the ledger height in `sync` and advertises
+ /// it through `ping`. Returns whether a restart could repeat the CDN sync.
+ async fn finish_cdn_sync<N: Network, C: ConsensusStorage<N>>(
+     cdn_sync: Option<Arc<CdnBlockSync>>,
+     ledger: &Ledger<N, C>,
+     sync: &BlockSync<N>,
+     ping: &Ping<N>,
++    signal_handler: &SignalHandler,
+ ) -> Result<CdnFallback> {
+     let cdn_fallback = match cdn_sync {
+         None => CdnFallback::Disabled,
+         // A failed sync was logged by the CDN sync task.
+-        Some(cdn_sync) => match cdn_sync.wait().await.with_context(|| "Failed to synchronize from the CDN")? {
+-            Ok(_) => CdnFallback::Available,
+-            Err(_) => CdnFallback::Failed,
+-        },
++        Some(cdn_sync) => {
++            match wait_for_advances(cdn_sync.wait(), ledger, signal_handler)
++                .await
++                .with_context(|| "Failed to synchronize from the CDN")?
++            {
++                Ok(_) => CdnFallback::Available,
++                Err(_) => CdnFallback::Failed,
++            }
++        }
+     };
+     // Blocks added by CDN sync do not pass through block sync.
+     sync.set_sync_height(ledger.latest_height());
+@@ -298,8 +354,182 @@ pub fn notification_message() -> String {
+ mod tests {
+     use super::*;
+ 
++    use snarkvm::{
++        ledger::test_helpers::sample_genesis_block_and_components,
++        prelude::{
++            TestRng,
++            block::Block,
++            store::{
++                BlockMetadataKey,
++                BlockStorage,
++                helpers::{
++                    Map,
++                    rocksdb::{BlockDB, ConsensusDB},
++                },
++            },
++        },
++    };
++    #[cfg(feature = "dev-network")]
++    use snarkvm::{
++        ledger::{CheckBlockError, CommitmentsBuildError},
++        prelude::ConsensusVersion,
++    };
++
+     type CurrentNetwork = snarkvm::prelude::MainnetV0;
+ 
++    /// The time after which a test fails instead of waiting for a shutdown.
++    const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(60);
++
++    /// A ledger that builds its record commitments tree. The build runs, and cannot end by itself before
++    /// [`Self::release`].
++    pub(crate) struct BuildingLedger {
++        pub(crate) ledger: Ledger<CurrentNetwork, ConsensusDB<CurrentNetwork>>,
+```
+
+**File**: `node/src/validator/mod.rs` (modified, +78/-43)
+```diff
+@@ -201,8 +201,8 @@ impl<N: Network, C: ConsensusStorage<N>> Validator<N, C> {
+         node.initialize_upgrade_check(signal_handler.clone());
+ 
+         // Perform sync with CDN (if enabled).
+-        let stuck_signal_handler = signal_handler.clone();
+-        let cdn_sync = cdn.map(|base_url| Arc::new(CdnBlockSync::new(base_url, ledger.clone(), signal_handler)));
++        let cdn_sync =
++            cdn.map(|base_url| Arc::new(CdnBlockSync::new(base_url, ledger.clone(), signal_handler.clone())));
+ 
+         // Initialize the transaction pool.
+         node.initialize_transaction_pool(dev, dev_txs)?;
+@@ -227,21 +227,22 @@ impl<N: Network, C: ConsensusStorage<N>> Validator<N, C> {
+         }
+ 
+         // Set up everything else after CDN sync is done.
+-        let cdn_fallback = match crate::finish_cdn_sync(cdn_sync, &ledger, &node.sync, &node.ping).await {
+-            Ok(cdn_fallback) => cdn_fallback,
+-            Err(error) => {
+-                crate::log_clean_error(&storage_mode);
+-                node.shut_down().await;
+-                return Err(error);
+-            }
+-        };
++        let cdn_fallback =
++            match crate::finish_cdn_sync(cdn_sync, &ledger, &node.sync, &node.ping, &signal_handler).await {
++                Ok(cdn_fallback) => cdn_fallback,
++                Err(error) => {
++                    crate::log_clean_error(&storage_mode);
++                    node.shut_down().await;
++                    return Err(error);
++                }
++            };
+ 
+         // Start the BFT and consensus handlers now that CDN sync is complete. This ensures that
+         // committed subdags are only processed after the initial sync from the CDN has finished.
+         node.start_consensus_handlers().await?;
+         // Initialize the routing.
+         node.initialize_routing().await;
+-        node.spawn(crate::monitor_stuck_sync(node.sync.clone(), stuck_signal_handler, cdn_fallback));
++        node.spawn(crate::monitor_stuck_sync(node.sync.clone(), signal_handler, cdn_fallback));
+         // Initialize the notification message loop.
+         node.handles.lock().push(crate::start_notification_message_loop());
+ 
+@@ -586,12 +587,17 @@ impl<N: Network, C: ConsensusStorage<N>> NodeInterface<N> for Validator<N, C> {
+         trace!("Shutting down the validator...");
+         self.handles.lock().iter().for_each(|handle| handle.abort());
+ 
+-        // Shut down the router.
+-        self.router.shut_down().await;
++        // `Consensus::shut_down` waits for the block sync, and a block of that sync can wait for the build of
++        // the record commitments tree.
++        crate::stop_commitments_build_during(&self.ledger, async {
++            // Shut down the router.
++            self.router.shut_down().await;
+ 
+-        // Shut down consensus.
+-        trace!("Shutting down consensus...");
+-        self.consensus.shut_down().await;
++            // Shut down consensus.
++            trace!("Shutting down consensus...");
++            self.consensus.shut_down().await;
++        })
++        .await;
+ 
+         info!("Node has shut down.");
+     }
+@@ -600,6 +606,7 @@ impl<N: Network, C: ConsensusStorage<N>> NodeInterface<N> for Validator<N, C> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::tests::BuildingLedger;
+     use snarkvm::prelude::{
+         FromBytes,
+         MainnetV0,
+@@ -617,6 +624,60 @@ mod tests {
+ 
+     type CurrentNetwork = MainnetV0;
+ 
++    /// Returns a validator on the ledger at `storage_mode`.
++    async fn sample_validator(
++        genesis: Block<CurrentNetwork>,
++        storage_mode: StorageMode,
++        allow_history_change: bool,
++    ) -> Result<Validator<CurrentNetwork, ConsensusDB<CurrentNetwork>>> {
++        Validator::new(
++            SocketAddr::from_str("127.0.0.1:0")?,
++            Some(SocketAddr::from_str("127.0.0.1:0")?),
++            None,
++            10,
++            RestVerificationLimits::max::<CurrentNetwork, ConsensusDB<CurrentNetwork>>(),
++            None,
++            false,
++            allow_history_change,
++            Default::default(),
++            Account::from_str("APrivateKey1zkp2oVPTci9kKcUprnbzMwq95Di1MQERpYBhEeqvkrDirK1")?,
++            &[],
++            &[],
++            genesis,
++            None,
++            storage_mode,
++            NodeDataDir::new_test(None),
++            false,
++            false,
++            None,
++            None,
++            1,
++            SignalHandler::new(None),
++        )
++        .await
++    }
++
++    /// Tests that the shutdown of a validator stops the build of the record commitments tree.
++    #[tokio::test]
++    async fn shut_down_stops_the_commitments_build() -> Result<()> {
++        let building = BuildingLedger::new(0).await;
++        let mut validator = sample_validator(building.genesis.clone(), StorageMode::new_test(None), false).await?;
++        validator.ledger = building.ledger.clone();
++        building.check_shut_down_stops_build(validator.shut_down()).await;
++        Ok(())
++ 
+```
+
+---
+
+### Incident Patch 3: `f3ed5d69` (2026-12-30)
+**Commit Message**: Merge remote-tracking branch 'origin/staging' into fix/stop-commitments-build-at-shutdown
 
 **File**: `Cargo.lock` (modified, +61/-61)
 ```diff
@@ -2652,8 +2473,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "anyhow",
   "rand 0.10.3",
@@ -2661,8 +2482,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-algorithms"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "ahash",
   "anyhow",
@@ -2670,8 +2491,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-algorithms-cuda"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "anyhow",
   "blst",
@@ -2679,8 +2500,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "snarkvm-circuit-account",
   "snarkvm-circuit-algorithms",
@@ -2688,8 +2509,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-account"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "snarkvm-circuit-network",
   "snarkvm-circuit-types",
@@ -2697,8 +2518,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-algorithms"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "snarkvm-circuit-types",
   "snarkvm-console-algorithms",
@@ -2706,8 +2527,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-collections"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "snarkvm-circuit-algorithms",
   "snarkvm-circuit-types",
@@ -2715,8 +2536,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-environment"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "anyhow",
   "indexmap 2.14.2",
@@ -2724,14 +2545,14 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-environment-witness"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  
  [[package]]
  name = "snarkvm-circuit-network"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
  dependencies = [
   "snarkvm-circuit-algorithms",
   "snarkvm-circuit-collections",
@@ -2739,8 +2560,8 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [[package]]
  name = "snarkvm-circuit-program"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1dd625916d1c2a628bf5cde4fd288c7fe815ebda#1dd625916d1c2a628bf5cde4fd288c7fe815ebda"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10af
 ```
 
 **File**: `Cargo.toml` (modified, +1/-1)
@@ -2749,429 +2570,20 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
  [workspace.dependencies.snarkvm]
  #path = "../snarkVM"
  git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "20bd0af14c23fe62d8202023498621e31968f66f" #staging
-+rev = "1cc0ea236d6d808806d072b7e4d435626d3bf293" #staging
+-rev = "1dd625916d1c2a628bf5cde4fd288c7fe815ebda" #staging
++rev = "5fc54e418dd10afbd52a5ba76f29d20d98bad387" #staging
  #version = "=4.12.0"
  default-features = false
  
 ```
 
-**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +480/-226)
-```diff
-@@ -13,21 +13,42 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use super::{DEFAULT_ENDPOINT, Developer, Execute, ExecuteOptions};
--use crate::commands::aleo_literal_to_fields;
-+use super::{
-+    Execute,
-+    ExecuteOptions,
-+    protocol_vote::{
-+        DEFAULT_EXPIRES_IN,
-+        EndpointArgs,
-+        MIN_EXPIRES_IN,
-+        SubmissionForm,
-+        TRANSACTION_EXPIRES_IN_HELP,
-+        Tally,
-+        VoteArgs,
-+        activation,
-+        endpoint_uri,
-+        fetch_committee,
-+        fetch_height,
-+        fetch_nonce,
-+        get_mapping_value,
-+        parse_signature_lines,
-+        payload_instructions,
-+        submit_protocol_vote,
-+    },
-+    transfer_public::{DEFAULT_TRANSACTION_EXPIRES_IN, SignedOptions, ensure_transaction_expires_in},
-+};
- 
- use snarkvm::{
-     ledger::committee::Committee,
--    prelude::{Address, ConsensusVersion, Field, Literal, Network, Plaintext, Signature, Value},
-+    prelude::{Address, Network, Signature},
-     synthesizer::process::aleo_protocol_controls::{
-         ACTION_FREEZE,
-         ACTION_THAW,
-         DEPLOYMENT_FREEZE_CONSENSUS_VERSION,
-+        DEPLOYMENT_FREEZE_VOTE_CONSENSUS_VERSION,
-         FREEZE_DELAY,
-         FREEZE_MAPPING,
-         FreezeVote,
-         FreezeWindow,
--        NONCE_MAPPING,
-         PROTOCOL_CONTROLS_PROGRAM_ID,
-         SUBMIT_VOTES_FUNCTION,
-         committee_list,
-@@ -37,26 +58,21 @@ use snarkvm::{
-     },
- };
- 
--use anyhow::{Context, Result, anyhow, bail, ensure};
--use clap::{Args, Parser, Subcommand, ValueEnum};
--use indexmap::IndexMap;
--use std::str::FromStr;
-+use anyhow::{Context, Result, anyhow, ensure};
-+use clap::{Parser, Subcommand, ValueEnum};
- use ureq::http::Uri;
- 
- /// The default freeze duration, in blocks (about one day), counted from the block that passes the vote.
- pub const DEFAULT_FREEZE_DURATION: u32 = 28_800;
--/// The default number of blocks a signed vote stays valid for (about one day).
--pub const DEFAULT_EXPIRES_IN: u32 = 28_800;
--/// The smallest `--expires-in`, in blocks (a few minutes): the signatures have to be collected and
--/// submitted before the payload expires.
--pub const MIN_EXPIRES_IN: u32 = 100;
- 
- /// Prepares, tallies and submits signed votes on the deployment freeze (`aleo_protocol_controls.aleo`),
- /// or shows it.
- ///
- /// Validators do not send transactions. Each signs the payload printed by `payload` with
- /// `snarkos account sign`; anyone collects the signatures, checks them with `tally`, and submits them
--/// in one transaction with `submit`, paying its fee.
-+/// in one transaction with `submit`, paying its fee. The transaction is an execution of `submit_votes`
-+/// while the next block is before consensus version V25. From V25 it is a `protocol_vote` built-in
-+/// transaction, which carries no proof.
- #[derive(Debug, Parser)]
- pub struct DeploymentFreeze {
-     #[clap(subcommand)]
-@@ -72,25 +88,6 @@ enum Action {
-     Thaw,
- }
- 
--/// The node to query.
--#[derive(Debug, Args)]
--pub(super) struct EndpointArgs {
--    /// The base URL of the node to query.
--    #[clap(short, long, alias = "query", default_value = DEFAULT_ENDPOINT)]
--    pub(super) endpoint: String,
--}
--
--/// The collected votes.
--#[derive(Debug, Args)]
--pub(super) struct VoteArgs {
--    /// A file with one `<address> <signature>` per line, as validators returned them.
--    #[clap(long)]
--    pub(super) signatures: String,
--    /// The payload the validators signed, as `payload` printed it.
--    #[clap(long)]
--    pub(super) payload: String,
--}
--
- #[derive(Debug, Subcommand)]
- enum DeploymentFreezeCommand {
-     /// Print the freeze, the vote nonce, and the committee's quorum threshold.
-@@ -121,10 +118,15 @@ enum DeploymentFreezeCommand {
-         #[clap(flatten)]
-         endpoint: EndpointArgs,
-     },
--    /// Submit collected signatures that reach the quorum threshold, in one transaction you pay for.
-+    /// Submit collected signatures that reach the quorum threshold, in one transaction you pay for: an
-+    /// execution of `submit_votes` while the next block is before consensus version V25, and a built-in
-+    /// transaction from V25.
-+    #[command(mut_arg("record", |arg| arg.help("The record to spend the fee from. Refused from consensus version V25: a built-in transaction pays its fee from the public balance")))]
-     Submit {
-         #[clap(flatten)]
-         votes: VoteArgs,
-+        #[clap(long, default_value_t = DEFAULT_TRANSACTION_EXPIRES_IN, help = format!("{TRANSACTION_EXPIRES_IN_HELP}. It has no effect while the next block is before consensus version V25"))]
-+        transaction_expires_in: u32,
-         #[clap(flatten)]
-         options: Box<ExecuteOptions>,
-     },
-@@ -139,32 +141,41 @@ impl DeploymentFreeze {
-                 payload::<N>(&endpoint.endpoint, action, duration, expires_in)
-             }
-             DeploymentFreezeCommand::Tally { votes, endpoint } => {
--                Ok(tally_from_node::<N>(&endpoint.en
-```
-
-**File**: `cli/src/commands/developer/mod.rs` (modified, +10/-1)
-```diff
-@@ -28,6 +28,9 @@ pub use execute::*;
- mod proof_switch;
- pub use proof_switch::*;
- 
-+mod protocol_vote;
-+pub use protocol_vote::*;
-+
- mod scan;
- pub use scan::*;
- 
-@@ -216,6 +219,9 @@ struct RestError {
-     error_type: String,
-     /// The top-level error message.
-     message: String,
-+    /// A machine-readable refinement of the type of error, if the node gave one.
-+    #[serde(default)]
-+    code: Option<String>,
-     /// The chain of errors that led to the top-level error.
-     /// Default to an empty vector if no error chain was given.
-     #[serde(default)]
-@@ -234,7 +240,10 @@ impl RestError {
-             }
-         }
- 
--        let toplevel = format!("{}: {}", self.error_type, self.message);
-+        let toplevel = match self.code {
-+            Some(code) => format!("{} ({code}): {}", self.error_type, self.message),
-+            None => format!("{}: {}", self.error_type, self.message),
-+        };
-         if let Some(error) = error { error.context(toplevel) } else { anyhow!(toplevel) }
-     }
- }
-```
-
-**File**: `cli/src/commands/developer/proof_switch.rs` (modified, +23/-239)
-```diff
-@@ -14,40 +14,37 @@
- // limitations under the License.
- 
- use super::{
--    deployment_freeze::{
-+    protocol_vote::{
-         DEFAULT_EXPIRES_IN,
-         EndpointArgs,
-         MIN_EXPIRES_IN,
--        SignedStake,
-+        SubmissionForm,
-+        TRANSACTION_EXPIRES_IN_HELP,
-+        Tally,
-         VoteArgs,
-         activation,
--        check_signatures,
-         endpoint_uri,
-         fetch_committee,
-         fetch_height,
-         fetch_nonce,
-         get_mapping_value,
-         parse_signature_lines,
-         payload_instructions,
-+        submit_protocol_vote,
-     },
--    transfer_public::{MIN_TRANSACTION_EXPIRES_IN, SignedOptions},
-+    transfer_public::{SignedOptions, ensure_transaction_expires_in},
- };
- 
- use snarkvm::{
--    ledger::{
--        block::{BuiltinAction, PROOF_SWITCH_CONSENSUS_VERSION},
--        committee::Committee,
--    },
-+    ledger::{block::PROOF_SWITCH_CONSENSUS_VERSION, committee::Committee},
-     prelude::{Address, Network, Signature},
-     synthesizer::process::aleo_protocol_controls::{
-         FREEZE_MAPPING,
-         FreezeWindow,
--        MAX_PROTOCOL_VOTE_ENTRIES,
-         NONCE_MAPPING,
-         PROTOCOL_CONTROLS_PROGRAM_ID,
-         ProofSwitchVote,
-         ProofSystem,
--        ProtocolVote,
-         control_key,
-         is_proof_switch_enforced,
-     },
-@@ -57,13 +54,9 @@ use anyhow::{Context, Result, anyhow, bail, ensure};
- use clap::{Parser, Subcommand, ValueEnum};
- use ureq::http::Uri;
- 
--/// The name the submission is reported under.
--const OPERATION: &str = "aleo_protocol_controls.aleo/protocol_vote";
- /// The help of `--payload`. A payload holds the name of its proof system in single quotes, so a shell
- /// takes it whole only inside double quotes.
- const PAYLOAD_HELP: &str = "The payload the validators signed, as `payload` printed it. Put it inside double quotes, because it holds the name of the proof system in single quotes: \"{ aleo_proof_switch: true, network_id: 0u16, system: 'varuna', action: 1u8, nonce: 0u64, expires: 25000000u32 }\"";
--/// The help of `--transaction-expires-in`, which `submit` gives the `--expires-in` of the options it shares.
--const TRANSACTION_EXPIRES_IN_HELP: &str = "The number of blocks, from the latest block, after which the submission can no longer be included. The submission never outlives the payload";
- 
- /// Prepares, tallies and submits signed votes on the switch of one proof system, or shows the switch of
- /// every proof system. A disable that passes stops the acceptance of every proof of that system from
-@@ -205,96 +198,14 @@ fn describe(vote: &ProofSwitchVote) -> String {
-     }
- }
- 
--/// The result of checking collected signatures against a committee.
--#[derive(Debug)]
--struct Tally<N: Network> {
--    vote: ProofSwitchVote,
--    committee: Committee<N>,
--    /// The valid signatures from committee members, with each member's stake.
--    signed: SignedStake<N>,
--    /// One line per signature that does not count, saying why.
--    problems: Vec<String>,
--}
--
--impl<N: Network> Tally<N> {
--    /// Returns the entries a submission carries: the valid signatures, largest stake first, and at
--    /// most `MAX_PROTOCOL_VOTE_ENTRIES` of them. The node rejects a submission in which one entry is
--    /// a duplicate, not a member, or does not verify, so the signatures that do not count are left out.
--    fn entries(&self) -> Vec<(Address<N>, Signature<N>, u64)> {
--        let mut entries: Vec<_> =
--            self.signed.iter().map(|(address, (signature, stake))| (*address, *signature, *stake)).collect();
--        // The sort is stable, so members with equal stake keep the order of the signatures file.
--        entries.sort_by_key(|(_, _, stake)| std::cmp::Reverse(*stake));
--        entries.truncate(MAX_PROTOCOL_VOTE_ENTRIES);
--        entries
--    }
--
--    /// Returns the stake of the entries a submission carries, summed as the node sums it.
--    fn signed_stake(&self) -> u64 {
--        self.entries().iter().fold(0u64, |sum, (_, _, stake)| sum.saturating_add(*stake))
--    }
--
--    fn reaches_quorum(&self) -> bool {
--        self.signed_stake() >= self.committee.quorum_threshold()
--    }
--
--    fn report(&self) -> String {
--        let mut lines = vec![format!(
--            "Vote: {} (nonce {}, valid before block {})",
--            describe(&self.vote),
--            self.vote.nonce,
--            self.vote.expires
--        )];
--        for (address, (_, stake)) in &self.signed {
--            lines.push(format!("  signed: {address} ({stake} microcredits)"));
--        }
--        for problem in &self.problems {
--            lines.push(format!("  ignored: {problem}"));
--        }
--        if self.signed.len() > MAX_PROTOCOL_VOTE_ENTRIES {
--            lines.push(format!(
--                "  A submission carries at most {MAX_PROTOCOL_VOTE_ENTRIES} signatures: the {MAX_PROTOCOL_VOTE_ENTRIES} with the largest stake are counted"
--            ));
--        }
--        lines.push(format!(
--            "Signed stake: {} of {} (threshold 
-```
-
-**File**: `cli/src/commands/developer/protocol_vote.rs` (added, +547/-0)
-```diff
-@@ -0,0 +1,547 @@
-+// Copyright (c) 2019-2026 Provable Inc.
-+// This file is part of the snarkOS library.
-+
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at:
-+
-+// http://www.apache.org/licenses/LICENSE-2.0
-+
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use super::{DEFAULT_ENDPOINT, Developer, transfer_public::SignedOptions};
-+
-+use snarkvm::{
-+    ledger::{block::BuiltinAction, committee::Committee},
-+    prelude::{Address, ConsensusVersion, Field, Literal, Network, Plaintext, Signature, Value},
-+    synthesizer::process::aleo_protocol_controls::{
-+        MAX_PROTOCOL_VOTE_ENTRIES,
-+        NONCE_MAPPING,
-+        PROTOCOL_CONTROLS_PROGRAM_ID,
-+        ProtocolVote,
-+        ProtocolVoteMessage,
-+    },
-+};
-+
-+use anyhow::{Context, Result, anyhow, bail, ensure};
-+use clap::Args;
-+use indexmap::IndexMap;
-+use std::str::FromStr;
-+use ureq::http::Uri;
-+
-+/// The default number of blocks a signed vote stays valid for (about one day).
-+pub const DEFAULT_EXPIRES_IN: u32 = 28_800;
-+/// The smallest `--expires-in`, in blocks (a few minutes): the signatures have to be collected and
-+/// submitted before the payload expires.
-+pub const MIN_EXPIRES_IN: u32 = 100;
-+/// The name a submission in a `protocol_vote` built-in transaction is reported under.
-+const PROTOCOL_VOTE_OPERATION: &str = "aleo_protocol_controls.aleo/protocol_vote";
-+/// The help of `--transaction-expires-in`, the expiry of a submission in a built-in transaction.
-+pub(super) const TRANSACTION_EXPIRES_IN_HELP: &str = "The number of blocks, from the latest block, after which the submission can no longer be included. The submission never outlives the payload";
-+
-+/// The node to query.
-+#[derive(Debug, Args)]
-+pub(super) struct EndpointArgs {
-+    /// The base URL of the node to query.
-+    #[clap(short, long, alias = "query", default_value = DEFAULT_ENDPOINT)]
-+    pub(super) endpoint: String,
-+}
-+
-+/// The collected votes.
-+#[derive(Debug, Args)]
-+pub(super) struct VoteArgs {
-+    /// A file with one `<address> <signature>` per line, as validators returned them.
-+    #[clap(long)]
-+    pub(super) signatures: String,
-+    /// The payload the validators signed, as `payload` printed it.
-+    #[clap(long)]
-+    pub(super) payload: String,
-+}
-+
-+/// The transaction that carries a submission of collected signatures.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(super) enum SubmissionForm {
-+    /// An execution of `aleo_protocol_controls.aleo/submit_votes`. It lists the committee, and counts every
-+    /// valid signature of a member.
-+    Execution,
-+    /// A `protocol_vote` built-in transaction. It carries the signatures that it counts, and at most
-+    /// `MAX_PROTOCOL_VOTE_ENTRIES` of them.
-+    Builtin,
-+}
-+
-+/// Returns the nonce and the expiry height of a vote message.
-+const fn nonce_and_expiry(message: &ProtocolVoteMessage) -> (u64, u32) {
-+    match message {
-+        ProtocolVoteMessage::DeploymentFreeze(vote) => (vote.nonce, vote.expires),
-+        ProtocolVoteMessage::ProofSwitch(vote) => (vote.nonce, vote.expires),
-+    }
-+}
-+
-+/// The result of checking collected signatures over a vote against a committee.
-+#[derive(Debug)]
-+pub(super) struct Tally<N: Network> {
-+    pub(super) vote: ProtocolVoteMessage,
-+    /// What the vote does, for the report.
-+    description: String,
-+    /// The transaction that carries the submission. It decides which of the valid signatures count.
-+    form: SubmissionForm,
-+    pub(super) committee: Committee<N>,
-+    /// The valid signatures from committee members, with each member's stake.
-+    pub(super) signed: SignedStake<N>,
-+    /// One line per signature that does not count, saying why.
-+    pub(super) problems: Vec<String>,
-+}
-+
-+impl<N: Network> Tally<N> {
-+    /// Checks each signature over the vote against `committee`, as the node and the program do: it must
-+    /// come from a committee member and verify over the fields of the vote message; a member counts once,
-+    /// with the stake the committee gives it. `description` says what the vote does.
-+    pub(super) fn new(
-+        committee: Committee<N>,
-+        vote: impl Into<ProtocolVoteMessage>,
-+        description: String,
-+        form: SubmissionForm,
-+        entries: Vec<(Address<N>, Signature<N>)>,
-+    ) -> Result<Self> {
-+        let vote = vote.into();
-+        // The fields `snarkos account sign --message` signs for the payload.
-+        let fields = vote.to_fields::<N>()?;
-+        let (signed, problems) = check_signatures(&committee, &fields, entries);
-+        Ok(Self { vote, description, form, committee, signed, prob
-```
-
 #### Recent Merged Pull Requests:
+- **PR #4956** (2026-12-30): Answer 503 to a broadcast while the commitments tree is behind, and follow-ups to #4943 (@cbeck88)
+- **PR #4955** (2026-12-30): Stop the record commitments tree build at node shutdown (@cbeck88)
 - **PR #4954** (2026-12-30): Bump snarkVM to aleo-labs-protocol/snarkVM@5fc54e418 (@aleo-labs-merge-bot[bot])
 - **PR #4953** (2026-12-29): Keep the payer of a transaction that is sent again while the worker checks it (@cbeck88)
 - **PR #4952** (2026-12-29): Wait for the static-query transfer before the deployment in the devnet test (@cbeck88)
 - **PR #4943** (2026-12-29): Look up the root of a transaction among record commitments roots from ConsensusVersion::V25 (@snarkworld)
-- **PR #4939** (2026-12-28): build(deps): bump the github-actions group with 3 updates (@dependabot[bot])
-- **PR #4937** (2026-12-29): Key the seen cache on the transaction ID and the checksum (@cbeck88)
 
 ---
 
@@ -3191,49 +2603,35 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'staging' into fix/seen-cache-checksum
+## X. Empirical Invariant Guard in ledger.rs
 
 **RULE**:
-When implementing operations in `.ci/test_devnet.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/ledger-service/src/ledger.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e69b40d`: Merge branch 'staging' into fix/seen-cache-checksum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43f9744a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_devnet.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/ledger-service/src/ledger.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-static_query_tx=$(jq --raw-output '.' "$broadcast_body")
-# A node admits one pending transaction with a signed fee for each payer, and answers 429 to the next one.
-# The deployment below pays from the same key, so wait until the transfer is in a block. The endpoint also
-# answers 200 for a rejected transaction, so check the status.
-static_query_tx_status=""
-for ((attempt = 0; attempt < 60; attempt++)); do
-  static_query_tx_confirmed=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx")
-  static_query_tx_status=$(jq --raw-output '.status // empty' <<< "$static_query_tx_confirmed" 2>/dev/null || true)
-  if [[ -n "$static_query_tx_status" ]]; then
-    break
-  fi
-  sleep 0.5
-done
-if [[ "$static_query_tx_status" != "accepted" ]]; then
-  log "❌ Test failed! Static-query transfer_public '$static_query_tx' was not accepted in 30 seconds (status: '${static_query_tx_status:-not confirmed}')."
-  exit 1
-fi
-log "✅ Static-query transfer_public accepted"
-
+    /// Returns `true` if the ledger contains each root that the transaction refers to, as a root that a transaction
+    /// for the next block can carry (see `Ledger::contains_transaction_roots`).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Returns `true` if the ledger holds each root that the execution and the fee of `transaction` carry, as a
+    /// root that a transaction for the next block can carry: a record commitments root if that block verifies
+    /// inclusion V2, and a global state root otherwise. If that block verifies inclusion V2, an execution or a
+    /// fee that spends no record can also carry a global state root.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e69b40d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43f9744a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "7e2a19af",
+    "sourceVersion": "43f9744a",
     "license": "Apache-2.0",
-    "contentHash": "8f10d4623f54f952321edc6024c8d40ce9b20d8143102c9f2c8f73ec7926e928",
-    "lastHarvestedAt": "2026-12-30T03:30:52.025Z",
+    "contentHash": "cc1e1c2b8f6869477e275dc3ca3f599feb0939d2d4a51dbf24d1647027980c4b",
+    "lastHarvestedAt": "2026-12-30T13:08:04.969Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "eddce439",
+    "sourceVersion": "5a19a175",
     "license": "NOASSERTION",
-    "contentHash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
-    "lastHarvestedAt": "2026-12-30T04:55:30.287Z",
+    "contentHash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
+    "lastHarvestedAt": "2026-12-30T13:08:09.894Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "7e3df9c9063088426fc93065ad65e18addf24a7ae710c99d410f6e73fdc04b34",
-    "lastHarvestedAt": "2026-12-22T08:03:59.778Z",
+    "contentHash": "dd0e8eec6d353a2a6d591cc6b6a6de418c8d23781a3ce482a191115eefa63319",
+    "lastHarvestedAt": "2026-12-30T13:07:52.185Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "8faae1b3",
+    "sourceVersion": "69814355",
     "license": "Apache-2.0",
-    "contentHash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
-    "lastHarvestedAt": "2026-12-29T04:51:35.707Z",
+    "contentHash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
+    "lastHarvestedAt": "2026-12-30T13:08:03.909Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

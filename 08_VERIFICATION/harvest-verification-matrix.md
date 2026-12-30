@@ -22836,3 +22836,8 @@
 | `CYCLE-20261230-FM40` | `2026-12-30T12:38:38.256Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16621` | Yes (`6024ab68...`) |
 | `CYCLE-20261230-FQ97` | `2026-12-30T12:38:43.627Z` | `jordond/MaterialKolor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16622` | Yes (`e93b4730...`) |
 | `CYCLE-20261230-FW7E` | `2026-12-30T12:38:51.338Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16623` | Yes (`61f39149...`) |
+| `CYCLE-20261230-H7G3` | `2026-12-30T13:07:52.179Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`dd0e8eec...`) |
+| `CYCLE-20261230-HGHS` | `2026-12-30T13:08:03.904Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16624` | Yes (`db0b93ec...`) |
+| `CYCLE-20261230-HHB8` | `2026-12-30T13:08:04.964Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9283` | Yes (`cc1e1c2b...`) |
+| `CYCLE-20261230-HL41` | `2026-12-30T13:08:09.889Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16625` | Yes (`eb6898f5...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:08:44.369Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3F98EEF4` [Domain H] | Yes (`49c57237...`) |

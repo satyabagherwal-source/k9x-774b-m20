@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T12:39:00.063Z",
-  "total_records": 5048,
+  "last_updated": "2026-12-30T13:08:47.054Z",
+  "total_records": 5049,
   "domains": {
     "A": {
       "total": 64,
@@ -2770,7 +2770,7 @@
       ]
     },
     "H": {
-      "total": 1378,
+      "total": 1379,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4149,7 +4149,8 @@
         "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants",
         "DOM-H-1DC3C722",
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
+        "DOM-H-3F98EEF4"
       ]
     },
     "I": {
@@ -11152,10 +11153,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "c9f3711d4cd710655c100aae0e1373a9966f4a0c7977b82b2d37be7acf4a196a",
-      "created_at": "2026-12-30T07:10:25.727Z"
+      "content_hash": "f91339aeb27a2cbf0bf7787cf7ba4aed3b44efa3ab51b841f1d909dc8fd3ca0a",
+      "created_at": "2026-12-30T13:08:05.807Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -15105,8 +15106,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3b4eb1796b46b7f93abfc533a9f8e1e5398b9994e9bfe1e6012031c543fdec52",
-      "created_at": "2026-12-30T01:31:01.696Z"
+      "content_hash": "0cc5fbf0439619a33f44a7d9ffd162c923c8b22d0946dca2915ec8a28e92091d",
+      "created_at": "2026-12-30T13:08:10.679Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -26570,8 +26571,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "773fdf3f145675ce052c4df1cb9c1bedc9351376cc88e8124b068eb075df63bc",
-      "created_at": "2026-12-30T03:31:54.942Z"
+      "content_hash": "43a4dd4a51b0ce1a948faa851115ee958b6d471c40fdf00ca1b5a18e44e6d838",
+      "created_at": "2026-12-30T13:08:47.054Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -31518,8 +31519,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "73101ce8cf79274a90ae3915982bea622da45a594dffd8725deea22566b64c11",
-      "created_at": "2026-12-22T08:04:00.154Z"
+      "content_hash": "6c19195ffe6f51bbb8924e9c3cb3b2bc1edfc36f81525328e5a4826faab0a11a",
+      "created_at": "2026-12-30T13:07:52.673Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -31527,8 +31528,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "858781eb5ac78d5f71e5701de643f5ff6cb1151b5f7c0ec629441a123fec0152",
-      "created_at": "2026-12-22T08:06:28.198Z"
+      "content_hash": "d2ff7f2c0de6380a35cf3316462f43a223e3f38f194ec328672f26c800dbe5a1",
+      "created_at": "2026-12-30T13:08:14.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",
@@ -41750,10 +41751,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "7004e800d9a3c15965fd83e60535ac8c92169ddb90912bd5f26bf2a41713963b",
-      "created_at": "2026-12-28T10:40:43.746Z"
+      "content_hash": "de0f40a367922bc31c1351f8c0d6a0a97c695ae03623890b9adc79f36e5be75a",
+      "created_at": "2026-12-30T13:08:04.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41978,8 +41979,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "f7c8432fafc8b45403b7bd12a145b72a3a14d86eed0966317e76e094bf237bb0",
-      "created_at": "2026-12-27T20:35:44.370Z"
+      "content_hash": "c670a71446c0a8e61d6bbd42ccf3414a07d09915505770c7cd98a786ccd384b5",
+      "created_at": "2026-12-30T13:08:16.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -92110,6 +92111,40 @@
       "repository": "lapce-lapce-learnings",
       "content_hash": "7f1791c68a9a34393e16a56fca530036307ff356531e1804435a3ac4143e7f93",
       "created_at": "2026-12-30T12:38:56.908Z"
+    },
+    "DOM-H-3F98EEF4": {
+      "record_id": "DOM-H-3F98EEF4",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "The memory pool is full, and the priority fee is too low to evict another transaction.: Retry after Retry-After or resubmit with a higher priority fee",
+      "content": "Retry after `Retry-After`, or resubmit with a higher priority fee.",
+      "content_hash": "49c572375e9ad87343db037aa806f50bebd6badb98a7fdfc4071d8019ad91ca6",
+      "summary": "Retry after `Retry-After`, or resubmit with a higher priority fee. -> Retry after `Retry-After`, or resubmit with a higher priority fee.",
+      "provenance": {
+        "source_uri": "project://aleo-labs-protocol-snarkos/aleo-labs-protocol-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "503",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aleo-labs-protocol-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aleo-labs-protocol-snarkos"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T13:08:44.296Z"
     }
   }
 }
