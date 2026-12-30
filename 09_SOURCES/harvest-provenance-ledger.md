@@ -22843,3 +22843,7 @@ Every entry in this ledger must capture:
 | `learn-github-mengangs-ipadn` | `https://github.com/mengangs/ipadn` | `4df8790a` | Multi-dimensional audit evidence | 2026-12-30T09:40:00.841Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-30T10:05:19.804Z |
 | `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `f306c98c` | Multi-dimensional audit evidence | 2026-12-30T10:05:24.012Z |
+| `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-30T10:27:03.780Z |
+| `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `210ae069` | Multi-dimensional audit evidence | 2026-12-30T10:27:06.266Z |
+| `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `5d7ccc9c` | Multi-dimensional audit evidence | 2026-12-30T10:27:11.060Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e32a7a13` | Multi-dimensional audit evidence | 2026-12-30T10:27:17.363Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T10:05:34.247Z",
-  "total_records": 5039,
+  "last_updated": "2026-12-30T10:27:28.406Z",
+  "total_records": 5041,
   "domains": {
     "A": {
-      "total": 62,
+      "total": 64,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -68,7 +68,9 @@
         "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants",
         "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants",
-        "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants",
+        "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria"
       ]
     },
     "B": {
@@ -10782,8 +10784,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "4349e1bc44579a1513e0bdbd7b7306522de54da821e5805a01c8a962de9ada83",
-      "created_at": "2026-12-30T01:45:49.481Z"
+      "content_hash": "7b39a7a6df5f589a91b97e30e1cae58f2c1a2498495a77693dc16104cca4c957",
+      "created_at": "2026-12-30T10:27:18.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -31268,8 +31270,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "67c00371d0fcdbdc9c00004e3278710f60d533f75130f921a3f7c551fc99607d",
-      "created_at": "2026-12-22T06:39:17.156Z"
+      "content_hash": "6cb78bc637288965f7973f83c766f2e0e60dbda426befecad1634418cd518a4f",
+      "created_at": "2026-12-30T10:27:04.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -31277,8 +31279,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "635ec0add95aa7bb4c05ff75337f29c62cf1cbbf2ffe415e014d133a8adf841a",
-      "created_at": "2026-12-22T06:39:35.952Z"
+      "content_hash": "def90d0a4f9ae57056911dfe8be5c950a63ae2f3e78cdd6f9ba73a2569f37fda",
+      "created_at": "2026-12-30T10:27:26.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",
@@ -87964,8 +87966,8 @@
       "title": "Design Intelligence: sheprd-labs/sheprd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-design-intelligence-sheprd-labs-sheprd-core-invariants.md",
       "repository": "sheprd-labs/sheprd",
-      "content_hash": "d49e91400f411519399bbe679bcccafedb52dc42c87bce7fd1cca75e8b5abebd",
-      "created_at": "2026-12-26T05:06:44.407Z"
+      "content_hash": "fd2ba57ea335800237dd0f757c69639e0edec0e3d24cae604cbf9c5c27af4b8f",
+      "created_at": "2026-12-30T10:27:07.258Z"
     },
     "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
@@ -87973,8 +87975,8 @@
       "title": "Design Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-learnings-design-intelligence-sheprd-labs-sheprd-learnings-co.md",
       "repository": "sheprd-labs-sheprd-learnings",
-      "content_hash": "2e516ce1c78d0fedb5419205de5b4c9676875431ec15c956392378647e9222ed",
-      "created_at": "2026-12-26T05:06:56.861Z"
+      "content_hash": "17d4507e75964e1d147c6c16e4b34058758747febebde334a8da1fbc09da4986",
+      "created_at": "2026-12-30T10:27:24.573Z"
     },
     "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -91987,6 +91989,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T09:11:09.899Z"
+    },
+    "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: pierridotite/mobile-agent-testers Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pierridotite-mobile-agent-testers-human-need-intelligence-pierridotite-mobile-ag.md",
+      "repository": "pierridotite/mobile-agent-testers",
+      "content_hash": "f60675ba69e918e04e77ff1fde2bf583c4d8773ae580fa22f0b3783e4b68aee4",
+      "created_at": "2026-12-30T10:27:12.075Z"
+    },
+    "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria": {
+      "record_id": "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pierridotite-mobile-agent-testers-learnings-human-need-intelligence-pierridotite.md",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "content_hash": "7a0b677e38ff1e597397f063863ffb0e92f899e1edf01eeb94c387a769d6d724",
+      "created_at": "2026-12-30T10:27:28.406Z"
     }
   }
 }

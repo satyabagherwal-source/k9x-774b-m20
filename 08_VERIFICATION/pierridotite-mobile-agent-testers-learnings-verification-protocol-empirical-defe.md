@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T10:01:11.601Z",
+  "timestamp": "2026-12-30T10:27:27.714Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pierridotite-mobile-agent-testers-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pierridotite-mobile-agent-testers-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T10:01:11.601Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T10:27:27.714Z`  
 > **Learning ID**: `LEARN-EVO-pierridotite-mobile-agent-testers-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md`  
 > **Source**: github ([https://github.com/pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers))  
-> **Source Version**: `5ade1d31`  
+> **Source Version**: `5d7ccc9c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T10:01:03.220Z  
+> **Timestamp**: 2026-12-30T10:27:08.891Z  
 > **Learning ID**: `learn-github-pierridotite-mobile-agent-testers`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T09:52:33.849Z  
+> **Harvest Timestamp**: 2026-12-30T10:27:08.884Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5255 stars
+- **Stars / Engagement**: 5869 stars
 
 ---
 
@@ -696,13 +696,29 @@ Flags two things a screen reader user or a shaky thumb runs into:
 Elements cut by the edge of a scrolling list or of the screen are skipped,
 and so are big containers, keyboards and system switches. Returns one line,
 or None when the screen passes."""
+import math
 import re
 
 MAX_LISTED = 4
 
 
 def _is_number(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _valid_screen(w, h):
+    return _is_number(w) and _is_number(h) and w > 0 and h > 0
+
+
+def _clean_text(v):
+    return " ".join(v.split()) if isinstance(v, str) else ""
+
+
+def _box(x, y, w, h):
+    if not (_is_number(x) and _is_number(y) and _is_number(w) and _is_number(h) and w > 0 and h > 0):
+        return None
+    x2, y2 = x + w, y + h
+    return (x, y, x2, y2) if math.isfinite(x2) and math.isfinite(y2) else None
 
 
 def _line(noname, small, unit, minimum):
@@ -741,7 +757,7 @@ def _bounds(n):
 
 def _name(n):
     for m in n.iter("node"):
-        t = (m.get("text") or "").strip() or (m.get("content-desc") or "").strip()
+        t = _clean_text(m.get("text")) or _clean_text(m.get("content-desc"))
         if t:
             return t
     return ""
@@ -749,6 +765,8 @@ def _name(n):
 
 def android(root, density, w, h):
     """root: <hierarchy> element of `uiautomator dump`; density: dpi from `wm density`; w, h: screen in pixels."""
+    if root is None or not _valid_screen(w, h):
+        return None
     noname, small, seen = [], [], set()
     screen = (0, 0, w, h)
     valid_density = _is_number(density) and density > 0
@@ -760,17 +778,18 @@ def android(root, density, w, h):
         active = n.get("clickable") == "true" or n.get("long-clickable") == "true" or n.get("checkable") == "true"
         if b and active and n.get("enabled") != "false":
             x1, y1, x2, y2 = b
-            if x2 > x1 and y2 > y1 and (b, "a") not in seen:
-                seen.add((b, "a"))
+            if x2 > x1 and y2 > y1:
                 cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-                name = _name(n)
-                big = (x2 - x1) * (y2 - y1) > 0.4 * w * h
-                if not name and not big:
-                    noname.append((cx, cy))
-                if valid_density:
-                    wdp, hdp = round((x2 - x1) * 160 / density), round((y2 - y1) * 160 / density)
-                    if min(wdp, hdp) < 48 and not _cut(b, scrolls + [screen], hdp <= wdp):
-                        small.append((name[:30], wdp, hdp, cx, cy))
+                if 0 <= cx <= w and 0 <= cy <= h and (b, "a") not in seen:
+                    seen.add((b, "a"))
+                    name = _name(n)
+                    big = (x2 - x1) * (y2 - y1) > 0.4 * w * h
+                    if not name and not big:
+                        noname.append((cx, cy))
+                    if valid_density:
+                        wdp, hdp = round((x2 - x1) * 160 / density), round((y2 - y1) * 160 / density)
+                        if min(wdp, hdp) < 48 and not _cut(b, scrolls + [screen], hdp <= wdp):
+                            small.append((name[:30], wdp, hdp, cx, cy))
         for c in n:
             if c.tag == "node":
                 visit(c, scrolls)
@@ -788,23 +807,27 @@ SCROLLING = ("ScrollView", "Table", "CollectionView", "List", "WebView")
 
 
 def _ios_kind(n):
-    return (n.get("type") or n.get("role_description") or "").strip()
+    return _clean_text(n.get("type")) or _clean_text(n.get("role_description"))
 
 
 def _ios_name(n):
-    label = (n.get("AXLabel") or n.get("title") or "").strip()
+    label = _clean_text(n.get("AXLabel")) or _clean_text(n.get("title"))
     if label:
         return label
-    for c in n.get("children") or []:
-        if isinstance(c, dict):
-            label = _ios_name(c)
-            if label:
-                return label
+    children = n.get("children")
+    if isinstance(children, list):
+        for c in children:
+            if isinstance(c, dict):
+                label = _ios_name(c)
+                if label:
+                    return label
     return ""
 
 
 def ios(tree, wpt, hpt):
     """tree: JSON of `axe describe-ui`; wpt, hpt: screen size in points."""
+    if not _valid_screen(wpt, hpt):
+        return None
     noname, small, seen = [], [], set()
     screen = (0, 0, wpt, hpt)
 
@@ -819,28 +842,27 @@ def ios(tree, wpt, hpt):
         if "Keyboard" in kind or kind == "Key":
             return
         f = n.get("frame")
-        box = None
-        if isinstance(f, dict):
-            x, y, fw, fh = f.get("x"), f.get("y"), f.get("width"), f.get("height")
-            if _is_number(x) and _is_number(y) and _is_number(fw) and _is_number(fh) and fw > 0 and fh > 0:
-                box = (x, y, x + fw, y + fh)
+        box = _box(f.get("x"), f.get("y"), f.get("width"), f.get("height")) if isinstance(f, dict) else None
         if box and kind in SCROLLING:
             scrolls = scrolls + [box]
         if box and kind in ACTIVE and n.get("enabled", True) is not False:
             x1, y1, x2, y2 = box
-            cx, cy = round((x1 + x2) / 2), round((y1 + y2) / 2)
+            fw, fh = x2 - x1, y2 - y1
+            cx, cy = round(x1 + fw / 2), round(y1 + fh / 2)
             on_screen = 0 <= cx <= wpt and 0 <= cy <= hpt
             if on_screen and (cx, cy, kind) not in seen:
                 seen.add((cx, cy, kind))
                 name = _ios_name(n)
-                big = (x2 - x1) * (y2 - y1) > 0.4 * wpt * hpt
+                big = fw * fh > 0.4 * wpt * hpt
                 if not name and not big:
                     noname.append((cx, cy))
-                wd, hd = round(x2 - x1), round(y2 - y1)
+                wd, hd = round(fw), round(fh)
                 if kind not in ("Switch", "Cell", "Slider") and min(wd, hd) < 44 \
                         and not _cut(box, scrolls + [screen], hd <= wd):
                     small.append((name[:30], wd, hd, cx, cy))
-        visit(n.get("children") or [], scrolls)
+        children = n.get("children")
+        if isinstance(children, list):
+            visit(children, scrolls)
 
     visit(tree, [])
     return _line(noname, small, "pt", 44)
@@ -851,18 +873,31 @@ def ios(tree, wpt, hpt):
 def web(elements, w, h):
     """elements: dicts with kind, name, x, y, w, h, inline (CSS px); w, h: viewport in CSS px.
     Targets under 24 px follow WCAG 2.5.8; links inside a line of text are left out, as it allows."""
+    if not _valid_screen(w, h) or isinstance(elements, (str, bytes, dict)):
+        return None
+    try:
+        items = iter(elements)
+    except TypeError:
+        return None
     noname, small = [], []
     screen = (0, 0, w, h)
-    for e in elements:
-        if e["kind"] not in ("button", "field"):
+    for e in items:
+        if not isinstance(e, dict) or e.get("kind") not in ("button", "field"):
             continue
-        box = (e["x"], e["y"], e["x"] + e["w"], e["y"] + e["h"])
-        cx, cy = round(e["x"] + e["w"] / 2), round(e["y"] + e["h"] / 2)
-        if not e["name"] and e["w"] * e["h"] <= 0.4 * w * h:
+        box = _box(e.get("x"), e.get("y"), e.get("w"), e.get("h"))
+        if box is None:
+            continue
+        x1, y1, x2, y2 = box
+        ew, eh = x2 - x1, y2 - y1
+        cx, cy = round(x1 + ew / 2), round(y1 + eh / 2)
+        if not (0 <= cx <= w and 0 <= cy <= h):
+            continue
+        name = _clean_text(e.get("name"))
+        if not name and ew * eh <= 0.4 * w * h:
             noname.append((cx, cy))
-        wd, hd = round(e["w"]), round(e["h"])
+        wd, hd = round(ew), round(eh)
         if min(wd, hd) < 24 and not e.get("inline") and not _cut(box, [screen], hd <= wd):
-            small.append((e["name"][:30], wd, hd, cx, cy))
+            small.append((name[:30], wd, hd, cx, cy))
     return _line(noname, small, "px", 24)
 
 ```
@@ -880,7 +915,7 @@ On GitHub Actions (GITHUB_ACTIONS=true) it adds an annotation for each problem,
 shown on the run page, and one row to the job summary. Elsewhere, like in
 scripts/collect.sh, it prints one plain line.
 Usage: python3 scripts/agent_status.py <agent-output.json> <agent-errors.txt> <persona>"""
-import json, os, re, sys
+import json, math, os, re, sys
 
 # (status, regex on the agent's final message and its stderr), first match wins
 PATTERNS = [
@@ -922,30 +957,71 @@ def read(path):
         return ""
 
 
+def _result_dict(value):
+    """Extract the result dict from a decoded JSON object or event list, or None."""
+    if isinstance(value, list):   # some versions print every message: the result comes last
+        value = next((m for m in reversed(value) if isinstance(m, dict) and m.get("type") == "result"), None)
+    return value if isinstance(value, dict) else None
+
+
+def _parse_output(raw):
+    """Parse `claude -p --output-format json` stdout into its result dict, or None."""
+    if not raw:
+        return None
+    try:
+        return _result_dict(json.loads(raw))
+    except ValueError:
+        pass
+    decoder, found, fallback, i = json.JSONDecoder(), None, None, 0
+    while i < len(raw):
+        starts = [pos for pos in (raw.find("{", i), raw.find("[", i)) if pos >= 0]
+        if not starts:
+            break
+        pos = min(starts)
+        try:
+            value, end = decoder.raw_decode(raw, pos)
+        except ValueError:
+            i = pos + 1
+            continue
+        cand = _result_dict(value)
+        if cand is not None:
+            if cand.get("type") == "result":
+                found = cand
+            elif cand.get("type") is None and ("subtype" in cand or "is_error" in cand):
+                fallback = cand
+        i = end
+    return found if found is not None else fallback
+
+
 def classify(output_path, errors_path):
     """(status, details) where details has the number of turns and the cost when known."""
     raw, errors = read(output_path).strip(), read(errors_path)
-    try:
-        data = json.loads(raw) if raw else None
-    except ValueError:
-        data = None
-    if isinstance(data, list):   # some versions print every message: the result comes last
-        data = next((m for m in reversed(data) if isinstance(m, dict) and m.get("type") == "result"), None)
+    data = _parse_output(raw)
     details = {}
     if isinstance(data, dict):
         for key in ("num_turns", "total_cost_usd"):
-            if isinstance(data.get(key), (int, float)) and not isinstance(data.get(key), bool):
-                details[key] = data[key]
+            val = data.get(key)
+            if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val):
+                details[key] = val
         if data.get("subtype") == "success" and not data.get("is_error"):
             return "finished", details
         if data.get("subtype") == "error_max_turns":
             return "max_turns", details
         if data.get("subtype") == "error_max_budget_usd":
             return "max_budget", details
-    result = data.get("result") if isinstance(data, dict) else raw
-    text = ("" if result is None else str(result)) + "\n" + errors
+    if isinstance(data, dict):
+        result = data.get("result")
+        parts = [] if result is None else [str(result)]
+        extra = data.get("errors")
+        if isinstance(extra, list):
+            parts.extend(str(item) for item in extra if item is not None)
+        elif extra is not None:
+            parts.append(str(extra))
+        text = "\n".join(parts + [errors])
+    else:
+        text = raw + "\n" + errors
     for status, pattern in PATTERNS:
-        if re.search(pattern, str(text), re.I):
+        if re.search(pattern, text, re.I):
             return status, details
     if not isinstance(data, dict):
         return "no_output", details
@@ -1565,487 +1641,506 @@ def main(argv=None):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2feb4752` (2026-12-23)
-**Commit Message**: Merge pull request #147 from brixtonpham/fix/opencode-agent-traversal-and-summary
+### Incident Patch 1: `018c0583` (2026-12-23)
+**Commit Message**: Add optional pre-run setup stage via fixtures setup_brief (#151)
 
-fix(opencode): block '..' path traversal in permissions and harden summary parsing
+Allow fixtures/*.json (or the optional SETUP_BRIEF / START_AT repository
+variables, with 0 new workflow inputs) to run a silent text-only setup
+pass before screen recording, trace logging and the tester's 01.png
+begin.
 
-**File**: `scripts/opencode_agent.py` (modified, +26/-6)
+- scripts/fixtures.py: validate optional top-level setup_brief under
+  briefs/ (plain path, regular file, no symlinks or '..') and expose a
+  setup-brief stage checked in the plan job before builds run.
+- scripts/setup_ctl.py & scripts/setup_prompt.md: drive Android
+  (uiautomator + adb) and iOS (AXe + simctl) through accessibility trees
+  in one call per action, keeping results/<persona>/ empty when ready.
+- scripts/setup_stage.sh & briefs/sign_in.md: support Claude Code, Codex
+  CLI, Gemini CLI and OpenCode; print step counts only to public logs,
+  and capture a single diagnostic results/<persona>/setup-blocked.png on
+  failure before spending the tester's turn budget.
+- docs & tests: document setup_brief in docs/fixtures.md and add offline
+  tests in tests/test_setup_stage.py and tests/test_run_control.py.
+
+Closes #151
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/agent-testers.yml` (modified, +11/-2)
 ```diff
-@@ -37,6 +37,7 @@
- import argparse
- import fnmatch
- import json
-+import math
- import os
- import re
- import shutil
-@@ -47,13 +48,17 @@
- import time
- from pathlib import Path
- 
--from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
-+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
-+if _SCRIPTS_DIR not in sys.path:
-+    sys.path.insert(0, _SCRIPTS_DIR)
-+from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
- 
- ROOT = Path(__file__).resolve().parent.parent
- AGENT = "tester"
- NOT_FOR_OPENCODE = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "LLM_API_KEY",
-                     "GITHUB_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "ARTIFACT_PASSPHRASE")
- REFUSED = (">", "<", "$", "`")   # redirections, variables, command substitution: see the docstring
-+TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
- SKIP = ("ls", "mkdir")   # their paths are not checked: see the docstring
- ADB = ("shell", "exec-out", "logcat", "devices")   # they touch no file of this machine: see the docstring
- # SYSTEM_PROMPT.md names Claude Code's tools: what they are called here
-@@ -81,6 +86,8 @@ def permissions(commands, reads, writes):
-             rules += [{"action": action, "resource": p, "effect": "allow"},
-                       {"action": action, "resource": p + "/*", "effect": "allow"}]
-     rules += [{"action": "shell", "resource": f"*{c}*", "effect": "deny"} for c in REFUSED]
-+    for action in ("read", "edit"):
-+        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
-     return rules
- 
- 
-@@ -117,12 +124,25 @@ def summary(events, model, stopped, code, errors, seconds):
-                             ("cache_creation_input_tokens", cache.get("write"))):
-                 if isinstance(n, int) and not isinstance(n, bool):
-                     usage[mine] += n
--            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
--                cost += part["cost"]
-+            step_cost = part.get("cost")
-+            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
-+                cost += step_cost
-         elif kind == "error":
--            err = e.get("error") if isinstance(e.get("error"), dict) else {}
--            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
--            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
-+            raw_err = e.get("error")
-+            err = raw_err if isinstance(raw_err, dict) else {}
-+            raw_status = err.get("status")
-+            status = (
-+                f", HTTP {raw_status}"
-+                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
-+                else ""
-+            )
-+            msg = err.get("message")
-+            if not msg:
-+                msg = (
-+                    raw_err if isinstance(raw_err, str)
-+                    else (e.get("message") if isinstance(e.get("message"), str) else "")
-+                )
-+            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {msg}"
-     if not failure and not turns and not last:
-         failure = errors[-2000:] or "OpenCode ended with no command and no answer"
-     finished = any(e.get("type") == "step_finish" for e in events)
+@@ -115,8 +115,13 @@ jobs:
+           [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$GITHUB_REPOSITORY" = pierridotite/mobile-agent-testers ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
+       # Before any build: a typing error in FAIL_ON or fixtures/ must not cost a run
+       - name: Check FAIL_ON and fixtures/
+-        env: { FAIL_ON: "${{ vars.FAIL_ON }}" }
+-        run: python3 scripts/run_facts.py --check "$FAIL_ON" && python3 scripts/fixtures.py check
++        env:
++          FAIL_ON: "${{ vars.FAIL_ON }}"
++          SETUP_BRIEF: "${{ vars.SETUP_BRIEF }}"
++        run: |
++          python3 scripts/run_facts.py --check "$FAIL_ON"
++          python3 scripts/fixtures.py check
++          python3 scripts/fixtures.py setup-brief --brief "$SETUP_BRIEF" >/dev/null
+       - id: m
+         env:
+           A: ${{ inputs.android_personas }}
+@@ -372,6 +377,8 @@ jobs:
+           MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD }}
+           LOOP_LIMIT: ${{ vars.LOOP_LIMIT }}
+           FAIL_ON: ${{ vars.FAIL_ON }}
++          SETUP_BRIEF: ${{ vars.SETUP_BRIEF }}
++          START_AT: ${{ vars.START_AT }}
+           TEST_ACCOUNT: ${{ inputs.replay_traces == '' && secrets.TEST_ACCOUNT || '' }}
+           RECORD_VIDEO: ${{ inputs.record_video }}
+           REPLAY_PATH: ${{ inputs.replay_path }}
+@@ -526,6 +533,8 @@ jobs:
+           MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD }}
+           LOOP_LIMIT: ${{ vars.LOOP_LIMIT }}
+           FAIL_ON: ${{ vars.FAIL_ON }}
++          SETUP_BRIEF: ${{ vars.SETUP_BRIEF }}
++          START_AT: ${{ vars.START_AT }}
+           TEST_ACCOUNT: ${{ secrets.TEST_ACCOUNT }}
+           RECORD_VIDEO: ${{ inputs.record_video }}
+         run: bash scripts/ios/run_agent.sh
 ```
 
-**File**: `tests/test_opencode_agent.py` (modified, +58/-2)
+**File**: `briefs/sign_in.md` (added, +35/-0)
 ```diff
-@@ -129,8 +129,11 @@ def test_same_commands_and_files_as_claude(self):
-         # the refusals come after every allow rule, so none can lift them
-         last_allow = max(i for i, r in enumerate(rules) if r["effect"] == "allow")
-         refusals = rules[last_allow + 1:]
--        self.assertTrue(all(r["effect"] == "deny" and r["action"] == "shell" for r in refusals))
--        self.assertEqual([r["resource"] for r in refusals], ["*>*", "*<*", "*$*", "*`*"])
-+        self.assertTrue(all(r["effect"] == "deny" for r in refusals))
-+        self.assertEqual([r["resource"] for r in refusals if r["action"] == "shell"], ["*>*", "*<*", "*$*", "*`*"])
-+        for action in ("read", "edit"):
-+            self.assertEqual([r["resource"] for r in refusals if r["action"] == action],
-+                             ["..", "../*", "*/..", "*/../*"], action)
- 
-     def test_what_the_rules_let_through(self):
-         rules = self.rules()
-@@ -193,11 +196,22 @@ def test_what_the_rules_let_through(self):
-             ("read", "AGENT_BRIEF.md", "allow"),
-             ("read", "briefs/reproduce.md", "allow"),
-             ("read", "results/anna/01.png", "allow"),
-+            ("read", "results/anna/01..02.png", "allow"),
-             ("read", ".git/config", "deny"),
-             ("read", "scripts/llm_env.sh", "deny"),
-+            ("read", "results/../.git/config", "deny"),
-+            ("read", "briefs/../.git/config", "deny"),
-+            ("read", "results/anna/../../.git/config", "deny"),
-+            ("read", "results/..", "deny"),
-+            ("read", "../.git/config", "deny"),
-+            ("read", "..", "deny"),
-             ("edit", "results/anna/report.md", "allow"),
-+            ("edit", "results/anna/step..1.md", "allow"),
-             ("edit", "scripts/android/screen.py", "deny"),
-             ("edit", "AGENT_BRIEF.md", "deny"),
-+            ("edit", "results/../scripts/android/screen.py", "deny"),
-+            ("edit", "results/anna/../../AGENT_BRIEF.md", "deny"),
-+            ("edit", "results/..", "deny"),
-             ("webfetch", "https://example.com", "deny"),
-             ("subagent", "general", "deny"),
-             ("skill", "anything", "deny"),
-@@ -354,6 +368,48 @@ def test_an_error_after_a_step_still_fails(self):
-         out, _ = self.run_agent(scenario, LLM_API_KEY="k")
-         self.assertEqual(json.loads(out.stdout)["subtype"], "error")
- 
-+    def test_summary_handles_non_dict_errors_bool_status_and_non_finite_cost(self):
-+        for event, expected_status, needle in (
-+            ({"type": "error", "error": "API error: 401 unauthorized"}, "auth", "401 unauthorized"),
-+            ({"type": "error", "message": "HTTP 429 too many requests"}, "rate_limit", "HTTP 429"),
-+        ):
-+            res = opencode_agent.summary([event], "openrouter/m", False, 1, "", 0.5)
-+            self.assertEqual(res["subtype"], "error")
-+            self.assertIn(needle, res["result"])
-+            output = self.tmp / "agent-output.json"
-+            output.write_text(json.dumps(res), encoding="utf-8")
-+            self.assertEqual(agent_status.classify(output, self.tmp / "none.txt")[0], expected_status)
+@@ -0,0 +1,35 @@
++# Pre-run setup: reach the signed-in home screen
 +
-+        bool_status = opencode_agent.summary(
-+            [{"type": "error", "error": {"type": "provider.api", "message": "boom", "status": True}}],
-+            "openrouter/m", False, 1, "", 0.5,
-+        )
-+        self.assertNotIn("HTTP True", bool_status["result"])
-+        self.assertIn("boom", bool_status["result"])
++Move the open app past first-launch dialogs, consent screens, sign-in and any
++post-login onboarding wizard or modal so the QA tester's `01.png` starts on the
++signed-in main screen. Do not evaluate UX or write any report.
 +
-+        mixed_cost = opencode_agent.summary(
-+            [
-+                {"type": "tool_use"},
-+                {"type": "step_finish", "part": {"cost": 0.25}},
-+                {"type": "step_finish", "part": {"cost": float("nan")}},
-+                {"type": "step_finish", "part": {"cost": float("inf")}},
-+                {"type": "text", "part": {"text": "done"}},
-+            ],
-+            "openrouter/m", False, 0, "", 1.0,
-+        )
-+        self.assertEqual(mixed_cost["total_cost_usd"], 0.25)
++## Controller (one command per call, full script path as given in your prompt)
++Every action command prints the updated visible UI elements (`centre=(X,Y)` and
++`bounds=(x,y,w,h)`):
++- Inspect current screen once at start:
++  `python3 scripts/setup_ctl.py --platform <android|ios> inspect`
++- Tap at `(X, Y)`:
++  `python3 scripts/setup_ctl.py --platform <android|ios> tap X Y`
++- Tap a field at `(X, Y)` and type text in one call:
++  `python3 scripts/setup_ctl.py --platform <android|ios> tap-type X Y "text"`
++- Type into the focused field:
++  `python3 scripts/setup_ctl.py --platform <android|ios> type "text"`
++- Scroll, navigate or wait:
++  `python3 scripts/setup_ctl.py --platform <android|ios> scroll down` (or `scroll up` | `back` | `dismiss-sheet` | `enter` | `wait 2`)
++- Hand off as soon as the target screen is open and unobstructed:
++  `python3 scripts/setup_ctl.py --platform <android|ios> done "Home"`
++- Stop if blocked after 4 distinct attempts:
++  `python3 scripts/setup_ctl.py --platform <android|ios> blocked "short reason"`
 +
-+        only_bad_cost = opencode_agent.summary(
-+            [{"type": "tool_use"}, {"type": "step_finish", "part": {"cost": float("inf")}}],
-+            "openrouter/m", False, 0, "", 1.0,
-+        )
-+        self.assertNotIn("total_cost_usd", only_bad_cost)
-+
-+    def test_importable_from_repo_root(self):
-+        out = subprocess.run([sys.executable, "-c", "import scripts.opencode_agent"], cwd=ROOT,
-+                             capture_output=True, text=True, timeout=30)
-+        self.assertEqual(out.returncode, 0, out.stderr)
-+
-     def test_opencode_that_prints_nothing(self):
-         out, _ = self.run_agent("\n---\nError: Not logged in\n---\n1", LLM_API_KEY="k")
-         result = json.loads(out.stdout)
++## Steps
++1. Run `inspect` to read the first screen.
++2. Accept or dismiss system permission prompts, privacy consent checkboxes and
++   first-launch intro screens (`scroll down` when a continue button or checkbox
++   sits below the fold at large text sizes).
++3. If the app shows a sign-in screen, read `test_account.md` and sign in with
++   `tap-type` (including any OTP / verification code listed there).
++4. Complete or skip any first-login setup wizard and close promotional or
++   informational overlays until the main screen is clear.
++5. If your prompt specifies an extra starting screen after sign-in, navigate to
++   that screen too, then run `done` and stop immediately.
 ```
 
----
-
-### Incident Patch 2: `d53a8f01` (2026-12-23)
-**Commit Message**: fix(opencode): block '..' path traversal in permissions and harden summary parsing
-
-**File**: `scripts/opencode_agent.py` (modified, +26/-6)
+**File**: `docs/fixtures.md` (modified, +21/-0)
 ```diff
-@@ -37,6 +37,7 @@
- import argparse
- import fnmatch
- import json
-+import math
- import os
- import re
- import shutil
-@@ -47,13 +48,17 @@
- import time
- from pathlib import Path
+@@ -44,6 +44,27 @@ gh secret set TEST_ACCOUNT --body "E-mail: tester@example.com, password: ..."
  
--from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
-+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
-+if _SCRIPTS_DIR not in sys.path:
-+    sys.path.insert(0, _SCRIPTS_DIR)
-+from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
+ The agent reads it from a file and is told never to write the password in its report. The model provider sees it and screenshots may show it, so use an account that exists only for tests, never a real one. Never put a password in `fixtures/`, which is in your repository.
  
- ROOT = Path(__file__).resolve().parent.parent
- AGENT = "tester"
- NOT_FOR_OPENCODE = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "LLM_API_KEY",
-                     "GITHUB_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "ARTIFACT_PASSPHRASE")
- REFUSED = (">", "<", "$", "`")   # redirections, variables, command substitution: see the docstring
-+TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
- SKIP = ("ls", "mkdir")   # their paths are not checked: see the docstring
- ADB = ("shell", "exec-out", "logcat", "devices")   # they touch no file of this machine: see the docstring
- # SYSTEM_PROMPT.md names Claude Code's tools: what they are called here
-@@ -81,6 +86,8 @@ def permissions(commands, reads, writes):
-             rules += [{"action": action, "resource": p, "effect": "allow"},
-                       {"action": action, "resource": p + "/*", "effect": "allow"}]
-     rules += [{"action": "shell", "resource": f"*{c}*", "effect": "deny"} for c in REFUSED]
-+    for action in ("read", "edit"):
-+        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
-     return rules
++## Past sign-in and first-launch screens (`setup_brief`)
++
++When the screens you want to test sit behind an in-app consent flow, a staging environment toggle, sign-in + OTP or a first-login setup wizard, put a pre-run setup brief in your fixture:
++
++```json
++{
++  "app_id": ["com.example.app"],
++  "setup_brief": "briefs/sign_in.md",
++  "android": {"permissions": ["android.permission.POST_NOTIFICATIONS"]},
++  "ios": {"permissions": ["location"]}
++}
++```
++
++Right after the app opens — and before screen recording, trace logging and the tester's `01.png` start — `scripts/setup_stage.sh` runs a short positioning pass through `scripts/setup_ctl.py` (Android and iOS, with whichever model `model` selects):
++
++- Each `setup_ctl.py` action (`tap`, `tap-type`, `type`, `scroll`, `back`, `enter`, `wait`) acts on the phone and prints the updated accessibility tree (`uiautomator` on Android, `axe describe-ui` on iOS) in one call, with no intermediate PNG screenshots and no accessibility checks.
++- Once the target screen is open, `done` ends the setup pass with `results/<persona>/` still empty: the QA tester starts with a clean context and `01.png` directly on that screen. The public log prints only the step count (`setup: ready (N steps)`).
++- If setup gets stuck before reaching the target screen, it captures **one** diagnostic screenshot (`results/<persona>/setup-blocked.png`, encrypted with the results in CI) and stops the session before spending the tester's turn budget.
++
++[briefs/sign_in.md](../briefs/sign_in.md) handles common consent, `TEST_ACCOUNT` sign-in and post-login modals; copy it to `briefs/<your_app>_setup.md` when your app needs custom setup steps (such as enabling an in-app staging toggle first). Optional repository variables `SETUP_BRIEF` (`none` skips it) and `START_AT` (an extra screen to navigate to after the base setup brief) override or extend it without changing the file.
++
+ ## Limits
  
- 
-@@ -117,12 +124,25 @@ def summary(events, model, stopped, code, errors, seconds):
-                             ("cache_creation_input_tokens", cache.get("write"))):
-                 if isinstance(n, int) and not isinstance(n, bool):
-                     usage[mine] += n
--            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
--                cost += part["cost"]
-+            step_cost = part.get("cost")
-+            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
-+                cost += step_cost
-         elif kind == "error":
--            err = e.get("error") if isinstance(e.get("error"), dict) else {}
--            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
--            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
-+            raw_err = e.get("error")
-+            err = raw_err if isinstance(raw_err, dict) else {}
-+            raw_status = err.get("status")
-+            status = (
-+                f", HTTP {raw_status}"
-+                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
-+                else ""
-+            )
-+            msg = err.get("message")
-+            if not msg:
-+                msg = (
-+                    raw_err if isinstance(raw_err, str)
-+                    else (e.get("message") if isinstance(e.get("message"), str) else "")
-+                )
-+            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {msg}"
-     if not failure and not turns and not last:
-         failure = errors[-2000:] or "OpenCode ended with no command and no answer"
-     finished = any(e.get("type") == "step_finish" for e in events)
+ - Android push notifications are not covered: they go through your own Firebase project.
 ```
 
-**File**: `tests/test_opencode_agent.py` (modified, +58/-2)
+**File**: `docs/self-tests.md` (modified, +1/-1)
 ```diff
-@@ -129,8 +129,11 @@ def test_same_commands_and_files_as_claude(self):
-         # the refusals come after every allow rule, so none can lift them
-         last_allow = max(i for i, r in enumerate(rules) if r["effect"] == "allow")
-         refusals = rules[last_allow + 1:]
--        self.assertTrue(all(r["effect"] == "deny" and r["action"] == "shell" for r in refusals))
--        self.assertEqual([r["resource"] for r in refusals], ["*>*", "*<*", "*$*", "*`*"])
-+        self.assertTrue(all(r["effect"] == "deny" for r in refusals))
-+        self.assertEqual([r["resource"] for r in refusals if r["action"] == "shell"], ["*>*", "*<*", "*$*", "*`*"])
-+        for action in ("read", "edit"):
-+            self.assertEqual([r["resource"] for r in refusals if r["action"] == action],
-+                             ["..", "../*", "*/..", "*/../*"], action)
+@@ -21,7 +21,7 @@ python3 -m unittest discover -s tests -q
+ | Personas and matrix | `test_matrix`, `test_color_filter`, `test_a11y` | every persona becomes a valid job, devices and settings are applied, the accessibility checks |
+ | Build | `test_build_args`, `test_setup` | framework detection, build arguments with quotes, with stand-ins for `flutter` and the other build tools |
+ | Run status and costs | `test_agent_status`, `test_request_size`, `test_map_stats`, `test_compare` | how a run ended (finished, out of actions, usage limit, refused key, no credit, rate limit, overloaded) without printing what the agent wrote |
+-| Run control | `test_run_control` | loops are told then stopped, the spending limit reaches Claude Code, `FAIL_ON` never reads what an agent wrote, fixtures with a shell character, a link or a path outside `/sdcard/` are refused, the test account leaves the environment, at most 25 workflow inputs |
++| Run control | `test_run_control`, `test_setup_stage` | loops are told then stopped, the spending limit reaches Claude Code, `FAIL_ON` never reads what an agent wrote, fixtures with a shell character, a link or a path outside `/sdcard/` or `briefs/` are refused, the pre-run setup stage leaves `results/` empty when ready, saves `setup-blocked.png` on failure without leaking app text to the log, and keeps at most 25 workflow inputs |
+ | Reports out | `test_summarize`, `test_triage`, `test_draft_issues`, `test_notify`, `test_bug_report` | duplicates merged as measured on two published runs, evidence of each issue, severities and titles escaped, issues drafted in dry-run by default, the webhook gets counts and titles only |
+ | Repo hygiene | `test_i18n_links`, `test_skill_copy`, `test_gitlab_ci` | every relative link resolves in all 14 languages, the two copies of the skill are identical, the GitLab file runs the same offline checks and reuses the same scripts |
  
-     def test_what_the_rules_let_through(self):
-         rules = self.rules()
-@@ -193,11 +196,22 @@ def test_what_the_rules_let_through(self):
-             ("read", "AGENT_BRIEF.md", "allow"),
-             ("read", "briefs/reproduce.md", "allow"),
-             ("read", "results/anna/01.png", "allow"),
-+            ("read", "results/anna/01..02.png", "allow"),
-             ("read", ".git/config", "deny"),
-             ("read", "scripts/llm_env.sh", "deny"),
-+            ("read", "results/../.git/config", "deny"),
-+            ("read", "briefs/../.git/config", "deny"),
-+            ("read", "results/anna/../../.git/config", "deny"),
-+            ("read", "results/..", "deny"),
-+            ("read", "../.git/config", "deny"),
-+            ("read", "..", "deny"),
-             ("edit", "results/anna/report.md", "allow"),
-+            ("edit", "results/anna/step..1.md", "allow"),
-             ("edit", "scripts/android/screen.py", "deny"),
-             ("edit", "AGENT_BRIEF.md", "deny"),
-+            ("edit", "results/../scripts/android/screen.py", "deny"),
-+            ("edit", "results/anna/../../AGENT_BRIEF.md", "deny"),
-+            ("edit", "results/..", "deny"),
-             ("webfetch", "https://example.com", "deny"),
-             ("subagent", "general", "deny"),
-             ("skill", "anything", "deny"),
-@@ -354,6 +368,48 @@ def test_an_error_after_a_step_still_fails(self):
-         out, _ = self.run_agent(scenario, LLM_API_KEY="k")
-         self.assertEqual(json.loads(out.stdout)["subtype"], "error")
- 
-+    def test_summary_handles_non_dict_errors_bool_status_and_non_finite_cost(self):
-+        for event, expected_status, needle in (
-+            ({"type": "error", "error": "API error: 401 unauthorized"}, "auth", "401 unauthorized"),
-+            ({"type": "error", "message": "HTTP 429 too many requests"}, "rate_limit", "HTTP 429"),
-+        ):
-+            res = opencode_agent.summary([event], "openrouter/m", False, 1, "", 0.5)
-+            self.assertEqual(res["subtype"], "error")
-+            self.assertIn(needle, res["result"])
-+            output = self.tmp / "agent-output.json"
-+            output.write_text(json.dumps(res), encoding="utf-8")
-+            self.assertEqual(agent_status.classify(output, self.tmp / "none.txt")[0], expected_status)
-+
-+        bool_status = opencode_agent.summary(
-+            [{"type": "error", "error": {"type": "provider.api", "message": "boom", "status": True}}],
-+            "openrouter/m", False, 1, "", 0.5,
-+        )
-+        self.assertNotIn("HTTP True", bool_status["result"])
-+        self.assertIn("boom", bool_status["result"])
-+
-+        mixed_cost = opencode_agent.summary(
-+            [
-+                {"type": "tool_use"},
-+                {"type": "step_finish", "part": {"cost": 0.25}},
-+                {"type": "step_finish", "part": {"cost": float("nan")}},
-+                {"type": "step_finish", "part": {"cost": float("inf")}},
-+                {"type": "text", "part": {"text": "done"}},
-+            ],
-+            "openrouter/m", False, 0, "", 1.0,
-+        )
-+        self.assertEqual(mixed_cost["total_cost_usd"], 0.25)
-+
-+        only_bad_cost = opencode_agent.summary(
-+            [{"type": "tool_use"}, {"type": "step_finish", "part": {"cost": float("inf")}}],
-+            "openrouter/m", False, 0, "", 1.0,
-+        )
-+        self.assertNotIn("total_cost_usd", only_bad_cost)
-+
-+    def test_importable_from_repo_root(self):
-+        out = subprocess.run([sys.executable, "-c", "import scripts.opencode_agent"], cwd=ROOT,
-+                             capture_output=True, text=True, timeout=30)
-+        self.assertEqual(out.returncode, 0, out.stderr)
-+
-     def test_opencode_that_prints_nothing(self):
-         out, _ = self.run_agent("\n---\nError: Not logged in\n---\n1", LLM_API_KEY="k")
-         result = json.loads(out.stdout)
 ```
 
----
-
-### Incident Patch 3: `5ade1d31` (2026-12-23)
-**Commit Message**: Merge pull request #149 from brixtonpham/fix/ecr-trace-adb-text-parsing
-
-fix(ecr-trace): parse display flags and POSIX shell quoting in adb input text
-
-**File**: `scripts/ecr_trace.py` (modified, +22/-6)
+**File**: `scripts/android/run_agent.sh` (modified, +4/-0)
 ```diff
-@@ -27,6 +27,7 @@
- import json
- import os
- import re
-+import shlex
- import stat
- import sys
- import tempfile
-@@ -234,11 +235,14 @@ def ends_of(direction, x1, y1, x2, y2, width, height):
+@@ -97,6 +97,10 @@ if [ -n "${REPLAY_TRACES:-}" ]; then
+   python3 scripts/run_facts.py "results/$PERSONA" --persona "$PERSONA" --platform android --app-id "$APP_ID"
+   exit $?
+ fi
++# Optional pre-run positioning (docs/fixtures.md): skipped when map=robot runs with no model
++if [ "${MAP:-none}" != robot ] && [ -f scripts/setup_stage.sh ]; then
++  ECR_REAL_ADB="$(command -v adb)" bash scripts/setup_stage.sh android || exit 1
++fi
+ # 4. Optional screen recording, kept in results/ (encrypted like the rest)
+ REC=""
+ if [ "${RECORD_VIDEO:-false}" = true ]; then
+```
+
+**File**: `scripts/fixtures.py` (modified, +41/-13)
+```diff
+@@ -1,14 +1,16 @@
+ """Puts the phone in the state your app needs before a tester opens it: permissions, files, a deep
+-link, a text message, an iOS push.
++link, a text message, an iOS push, and an optional pre-run setup brief.
  
- COMMANDS = {"tap", "swipe", "text", "keyevent", "draganddrop", "press", "roll", "motionevent", "keycombination"}
- SOURCES = {"touchscreen", "keyboard", "mouse", "touchpad", "stylus", "dpad", "gamepad", "trackball", "joystick", "touchnavigation"}
-+INPUT_TEXT = re.compile(r"^\s*input\s+(?:(?:%s|-d\s+\S+)\s+)*text\s+(.*)$" % "|".join(sorted(SOURCES)), re.S)
+ Usage:
+   python3 scripts/fixtures.py check                                        every fixtures/*.json is valid
+   python3 scripts/fixtures.py state --app-id ID --platform android|ios     before the app opens
+   python3 scripts/fixtures.py start --app-id ID --platform android|ios     right after it opened
++  python3 scripts/fixtures.py setup-brief --app-id ID [--brief PATH]       the setup brief to run, if any
+ 
+ The file is the first fixtures/*.json whose app_id is this app's (docs/fixtures.md):
+ {
+   "app_id": ["com.example.app"],
++  "setup_brief": "briefs/sign_in.md",
+   "android": {
+     "permissions": ["android.permission.POST_NOTIFICATIONS"],
+     "appops": {"MANAGE_EXTERNAL_STORAGE": "allow"},
+@@ -41,6 +43,7 @@
+ WORD = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,150}")
+ MODES = ("allow", "deny", "ignore", "default")
+ PHONE_PATH = re.compile(r"/sdcard/[A-Za-z0-9 _./-]{1,200}")
++BRIEF_PATH = re.compile(r"briefs/[A-Za-z0-9_./-]{1,180}\.md")
+ NUMBER = re.compile(r"\+?[0-9]{3,15}")
+ URL = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:[^\s'\"\\`$<>]{1,2000}")
+ KEYS = {"android": {"permissions", "appops", "files", "start_url", "sms"}, "ios": {"permissions", "start_url", "push"}}
+@@ -74,15 +77,31 @@ def _source(folder, name):
+     return path
  
  
- def input_args(fields):
-     """['shell', 'input', 'tap', '1', '2'] or ['shell', 'input tap 1 2'] -> ['tap', '1', '2'].
-     A source before the command (`input touchscreen tap`) and a display (`-d 0`) are dropped."""
-+    if fields[:1] != ["shell"]:
-+        return []
-     words = " ".join(fields[1:]).split()
-     if words[:1] != ["input"]:
-         return []
-@@ -268,12 +272,20 @@ def launch_of(fields, app_id):
- 
- def text_typed_with_adb(fields):
-     """The text of `adb shell input text ...`, as the phone got it: %s is a space, quotes and backslashes are the shell's."""
-+    if fields[:1] != ["shell"]:
-+        return ""
-     raw = " ".join(fields[1:])
--    found = re.search(r"\binput\s+(?:(?:%s)\s+)?text\s+(.*)$" % "|".join(sorted(SOURCES)), raw, re.S)
-+    found = INPUT_TEXT.match(raw)
-     text = found.group(1).strip() if found else ""
--    if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"":
--        text = text[1:-1]
--    return re.sub(r"\\(.)", r"\1", text).replace("%s", " ")
-+    if not text:
-+        return ""
+-def parse(data, folder):
+-    """The fixture, checked: {"apps": [...], "android": {...}, "ios": {...}}. Raises Invalid."""
++def brief_path(name, root=ROOT):
++    """A regular brief file under briefs/, plain path, reached through no link."""
++    _need(isinstance(name, str) and BRIEF_PATH.fullmatch(name) and ".." not in Path(name).parts,
++          "setup_brief must be a plain path like briefs/<name>.md")
++    path = Path(root)
++    for part in Path(name).parts:
++        path = path / part
++        _need(not path.is_symlink(), "setup_brief goes through a link")
 +    try:
-+        unquoted = " ".join(shlex.split(text, comments=False, posix=True))
-+    except ValueError:
-+        if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"":
-+            text = text[1:-1]
-+        unquoted = re.sub(r"\\(.)", r"\1", text)
-+    return unquoted.replace("%s", " ")
++        _need(stat.S_ISREG(path.lstat().st_mode), "setup_brief is not a file")
++    except OSError:
++        raise Invalid("setup_brief is missing in briefs/") from None
++    return "/".join(Path(name).parts)
++
++
++def parse(data, folder, root=ROOT):
++    """The fixture, checked: {"apps": [...], "setup_brief": ..., "android": {...}, "ios": {...}}. Raises Invalid."""
+     _need(isinstance(data, dict), "the file must hold a JSON object")
+-    unknown = sorted(set(data) - {"app_id", "android", "ios"})
+-    _need(not unknown, "unknown entry at the top: only app_id, android and ios")
++    unknown = sorted(set(data) - {"app_id", "setup_brief", "android", "ios"})
++    _need(not unknown, "unknown entry at the top: only app_id, setup_brief, android and ios")
+     apps = data.get("app_id")
+     apps = [apps] if isinstance(apps, str) else apps
+     _need(isinstance(apps, list) and apps and all(isinstance(a, str) and APP_ID.fullmatch(a) for a in apps), "app_id must be an app id or a list of them")
+-    out = {"apps": apps}
++    setup = data.get("setup_brief")
++    out = {"apps": apps, "setup_brief": brief_path(setup, root) if setup is not None else None}
+     for platform, known in KEYS.items():
+         part = data.get(platform, {})
+         _need(isinstance(part, dict), f"{platform} must be an object")
+@@ -116,20 +135,20 @@ def parse(data, folder):
+     return out
  
  
- def left_out(lines):
-@@ -420,8 +432,12 @@ def named(text):
-                         add({"kind": "hideKeyboard"})
-                     else:
-                         add({"kind": "pressKey", "key": KEYS[key]})
--            elif args[:1] == ["text"] and text_typed_with_adb(fields[2:]):
--                add({"kind": "inputText", "text": {"param": named(text_typed_with_adb(fields[2:]))}})   # adb adds to the field
-+            elif args[:1] == ["text"]:
-+                typed = text_typed_with_adb(fields[2:])
-+                if typed:
-+                    add({"kind": "inputText", "text": {"param": named(typed)}})   # adb adds to the field
-+                else:
-+                    skipped.append(line.strip())
-             elif args:
-                 skipped.append(line.strip())
+-def load(path):
++def load(path, root=ROOT):
+     path = Path(path)
+     try:
+         data = json.loads(path.read_text(encoding="utf-8"))
+     except (OSError, ValueError):
+         raise Invalid("not readable as JSON") from None
+-    return parse(data, path.parent)
++    return parse(data, path.parent, root)
+ 
+ 
+-def find(app_id, folder=None):
++def find(app_id, folder=None, root=ROOT):
+     """The fixture of this app, or None. Raises Invalid when a file of the folder is not valid."""
+     for path in sorted(Path(folder or os.environ.get("FIXTURES_DIR") or ROOT / "fixtures").glob("*.json")):
+         try:
+-            fixture = load(path)
++            fixture = load(path, root)
+         except Invalid as problem:
+             raise Invalid(f"{path.name}: {problem}") from None
+         if app_id in fixture["apps"]:
+@@ -186,17 +205,26 @@ def run_tool(command, env=None):
+         return 1, ""
+ 
+ 
+-def main(argv=None, run=run_tool):
++def main(argv=None, run=run_tool, root=ROOT):
+     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+-    parser.add_argument("stage", choices=("check", "state", "start"))
++    parser.add_argument("stage", choices=("check", "state", "start", "setup-brief"))
+     parser.add_argument("--app-id", default="")
+     parser.add_argument("--platform", choices=("android", "ios"), default="android")
+     parser.add_argument("--folder")
++    parser.add_argument("--brief", default="")
+     args = parser.parse_args(argv)
+     try:
+-        fixture = find(args.app_id, args.folder)
++        if args.stag
+```
+
+**File**: `scripts/ios/run_agent.sh` (modified, +2/-0)
+```diff
+@@ -39,6 +39,8 @@ xcrun simctl launch "$UDID" "$APP_ID"; sleep 8
+ python3 scripts/fixtures.py start --app-id "$APP_ID" --platform ios
+ # First capture stores the screen width in points for gesture.sh
+ python3 scripts/ios/screen.py "$RUNNER_TEMP/warmup" 00 >/dev/null 2>&1 || true
++# Optional pre-run positioning (docs/fixtures.md): leaves results/$PERSONA empty when ready
++[ ! -f scripts/setup_stage.sh ] || bash scripts/setup_stage.sh ios || exit 1
+ # Optional screen recording, kept in results/ (encrypted like the rest)
+ REC=""
+ if [ "${RECORD_VIDEO:-false}" = true ]; then
+```
+
+**File**: `scripts/setup_ctl.py` (added, +374/-0)
+```diff
+@@ -0,0 +1,374 @@
++"""Text-only phone controller for the optional pre-run setup stage (docs/fixtures.md).
++
++Runs one gesture or input action on the Android emulator or iOS Simulator and immediately
++prints the visible accessibility tree elements (centres and bounds), with no PNG screenshots,
++no accessibility checks and no progress log entries.
++
++Usage:
++  python3 scripts/setup_ctl.py --platform android|ios inspect
++  python3 scripts/setup_ctl.py --platform android|ios tap X Y
++  python3 scripts/setup_ctl.py --platform android|ios tap-type X Y "TEXT"
++  python3 scripts/setup_ctl.py --platform android|ios type "TEXT"
++  python3 scripts/setup_ctl.py --platform android|ios scroll down|up
++  python3 scripts/setup_ctl.py --platform android|ios back | dismiss-sheet | enter | wait [SEC]
++  python3 scripts/setup_ctl.py --platform android|ios done [SCREEN]
++  python3 scripts/setup_ctl.py --platform android|ios blocked [REASON]
++"""
++import argparse
++import contextlib
++import io
++import json
++import math
++import os
++import re
++import subprocess
++import sys
++import time
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++import ecr_trace  # noqa: E402
++from android import type as android_type  # noqa: E402
++from ios import screen as ios_screen  # noqa: E402
++from ios import type as ios_type  # noqa: E402
++
++MAX_ELEMENTS = 65
++COMMANDS = ("inspect", "tap", "tap-type", "type", "scroll", "back", "dismiss-sheet", "enter", "wait", "done", "blocked")
++
++
++def _coord(raw):
++    try:
++        val = float(raw)
++    except (TypeError, ValueError):
++        raise ValueError("coordinates must be finite numbers") from None
++    if not math.isfinite(val):
++        raise ValueError("coordinates must be finite numbers")
++    return int(round(val))
++
++
++def _update_state(extra=None):
++    """Increments the setup step counter in SETUP_STATE_FILE and merges optional status fields."""
++    target = os.environ.get("SETUP_STATE_FILE")
++    if not target:
++        return
++    path = Path(target)
++    data = {}
++    try:
++        loaded = json.loads(path.read_text(encoding="utf-8"))
++        if isinstance(loaded, dict):
++            data = loaded
++    except (OSError, ValueError):
++        data = {}
++    steps = data.get("steps")
++    data["steps"] = (steps if isinstance(steps, int) and not isinstance(steps, bool) else 0) + 1
++    if extra:
++        data.update(extra)
++    ecr_trace._write_text_atomic(path, json.dumps(data, ensure_ascii=False) + "\n")
++
++
++def _print_elements(unit, w, h, lines):
++    print(f"UI ({w}x{h} {unit}, {len(lines)} elements):")
++    if not lines:
++        print("(no accessible elements visible yet — try `wait 2`)")
++        return
++    if len(lines) > MAX_ELEMENTS:
++        controls = [line for line in lines if line.startswith(("- button ", "- field ", "- switch "))]
++        texts = [line for line in lines if not line.startswith(("- button ", "- field ", "- switch "))]
++        kept = (controls + texts)[:MAX_ELEMENTS]
++        for line in kept:
++            print(line)
++        print(f"... ({len(lines) - len(kept)} more elements omitted; scroll if what you need is below)")
++    else:
++        for line in lines:
++            print(line)
++
++
++# ---------- iOS (AXe + simctl) ----------
++
++def _ios_axe(*args, udid, runner=subprocess.run):
++    return runner(["axe", *args, "--udid", udid], capture_output=True, text=True, timeout=30)
++
++
++def _ios_walk(node, acc):
++    if isinstance(node, list):
++        for child in node:
++            _ios_walk(child, acc)
++        return
++    if not isinstance(node, dict):
++        return
++    frame = node.get("frame")
++    label = ios_screen._one_line(node.get("AXLabel")) or ios_screen._one_line(node.get("title"))
++    value = ios_screen._one_line(node.get("AXValue") or "")
++    kind = ios_screen._one_line(node.get("type")) or ios_screen._one_line(node.get("role_description"))
++    interactive = any(k in kind for k in ("Field", "Switch", "CheckBox", "Toggle")) or kind in ("Button", "TextArea", "Link", "Tab")
++    if isinstance(frame, dict) and frame and (label or value or interactive):
++        acc.append((kind, label, value, frame))
++    _ios_walk(node.get("children") or [], acc)
++
++
++def _ios_viewport(tree):
++    root = tree[0] if isinstance(tree, list) and tree else tree
++    frame = root.get("frame") if isinstance(root, dict) else None
++    w = int(frame["width"]) if isinstance(frame, dict) and ios_screen._finite_number(frame.get("width")) else 0
++    h = int(frame["height"]) if isinstance(frame, dict) and ios_screen._finite_number(frame.get("height")) else 0
++    if w >= 300 and h >= 400:
++        return w, h
++    memo = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "width_points"
++    try:
++        w = int(memo.read_text(encoding="utf-8").strip())
++    except (OSError, ValueError):
++        w = 390
++    w = max(w, 320)
++    return w, max(h, round(w * 2.16))
++
++
++def _ios_describe(udid, runner=subprocess.run, sleeper=time.sleep):
+
+```
+
+---
+
+### Incident Patch 2: `3d2217c7` (2026-12-24)
+**Commit Message**: Merge pull request #166 from rafiferdos/fix/draft-issue-screenshot-numbers
+
+fix(draft-issues): name numbered screenshots as the runs save them
+
+**File**: `scripts/draft_issues.py` (modified, +3/-0)
+```diff
+@@ -147,6 +147,9 @@ def normalize_screenshot_name(raw):
+     text = str(raw or "").strip()
+     if not text or any(c in text for c in ("/", "\\", ":")) or text.startswith(".") or ".." in text:
+         return ""
++    number = re.fullmatch(r"(\d+)(?:\.png)?", text, re.I)
++    if number:  # the runs save 05.png; triage.cited reads 5 the same way
++        return f"{number[1].zfill(2)}.png"
+     return text if Path(text).suffix else f"{text}.png"
+ 
  
 ```
 
-**File**: `tests/test_ecr_trace.py` (modified, +50/-0)
+**File**: `tests/test_draft_issues.py` (modified, +7/-0)
 ```diff
-@@ -2,6 +2,7 @@
- screen trees written by hand, no phone."""
- import json
- import os
-+import shlex
- import stat
- import subprocess
- import sys
-@@ -344,6 +345,55 @@ def test_long_press_text_typed_with_adb_and_several_keys(self):
-         self.assertEqual(tracer.left_out(skipped), "keyevent KEYCODE_TAB, draganddrop")
-         self.assertEqual(tracer.left_out(["0\tadb\tshell\tinput\tsecret words here"]), "other")   # never a text
+@@ -249,6 +249,13 @@ def test_walkthrough_summary_ignores_non_issue_tables(self):
+             parsed = draft_issues.parse_summary(md)
+             self.assertEqual([(p["title"], p["personas"]) for p in parsed], [("Typo on home", ["noah"])])
  
-+    def test_adb_input_text_handles_display_flag_and_shell_quoting(self):
-+        quoted_name = shlex.quote("O'Brien")
-+        actions, values, skipped = self.actions(
-+            "0\tadb\tshell\tinput\t-d\t0\ttext\tBuy%smilk",
-+            f"0\tadb\tshell\tinput\ttouchscreen\t-d\t0\ttext\t{quoted_name}",
-+            "0\tadb\tshell\tinput\t-d\t0\tkeyboard\ttext\t'it'\\''s%sok'",
-+            "0\tadb\tshell\tinput\ttext\t'C:\\tmp\\a'",
-+            '0\tadb\tshell\tinput\ttext\t"say \\"hi\\""',
-+            "0\tadb\tshell\tinput\ttext\tdon't",
-+            "0\tadb\tshell\tinput\t-d\ttext\tfoo",
-+        )
-+        self.assertEqual(actions, [
-+            {"kind": "inputText", "text": {"param": "TEXT_1"}},
-+            {"kind": "inputText", "text": {"param": "TEXT_2"}},
-+            {"kind": "inputText", "text": {"param": "TEXT_3"}},
-+            {"kind": "inputText", "text": {"param": "TEXT_4"}},
-+            {"kind": "inputText", "text": {"param": "TEXT_5"}},
-+            {"kind": "inputText", "text": {"param": "TEXT_6"}},
-+        ])
-+        self.assertEqual(values, {
-+            "TEXT_1": "Buy milk",
-+            "TEXT_2": "O'Brien",
-+            "TEXT_3": "it's ok",
-+            "TEXT_4": r"C:\tmp\a",
-+            "TEXT_5": 'say "hi"',
-+            "TEXT_6": "don't",
-+        })
-+        self.assertEqual(len(skipped), 1)
-+        self.assertEqual(tracer.text_typed_with_adb(["shell", "input", "-d", "text", "foo"]), "")
-+        self.assertEqual(tracer.input_args(["logcat", "input", "tap", "1", "2"]), [])
-+        self.assertEqual(tracer.text_typed_with_adb(["logcat", "input", "text", "secret"]), "")
++    def test_a_screenshot_given_as_a_number_names_the_file_the_run_saved(self):
++        for raw in (5, "5", "05", "5.png", "05.png"):
++            self.assertEqual(draft_issues.normalize_screenshot_name(raw), "05.png", raw)
++        self.assertEqual(draft_issues.normalize_screenshot_name(112), "112.png")
++        self.assertEqual(draft_issues.normalize_screenshot_name("setup-blocked"), "setup-blocked.png")
++        self.assertEqual(draft_issues.normalize_screenshot_name("Home.PNG"), "Home.PNG")
 +
-+    def test_adb_quoted_typed_text_is_parameterized_when_tapped_on_screen(self):
-+        (self.dir / "02.xml").write_text(
-+            LOGIN.replace('text="Sign in" resource-id="app:id/submit"', 'text="O\'Brien" resource-id="app:id/submit"'),
-+            encoding="utf-8",
-+        )
-+        quoted = shlex.quote("O'Brien")
-+        trace, values, skipped = tracer.build([
-+            self.screen,
-+            f"0\tadb\tshell\tinput\ttext\t{quoted}",
-+            f"0\tscreen\t{self.dir / '02.xml'}\t1080\t2400",
-+            "0\tadb\tshell\tinput\ttap\t500\t660",
-+        ], PERSONA, "com.example.todo", NOW)
-+        self.assertEqual(skipped, [])
-+        self.assertEqual(values, {"TEXT_1": "O'Brien"})
-+        self.assertEqual(trace["steps"][-1]["action"]["target"], {"text": {"param": "TEXT_1"}})
-+        self.assertNotIn("O'Brien", json.dumps(trace))
+     def test_path_traversal_in_findings_screenshots_is_sanitized(self):
+         with tempfile.TemporaryDirectory() as d:
+             run_dir = Path(d)
+```
+
+---
+
+### Incident Patch 3: `66a4cb2e` (2026-12-24)
+**Commit Message**: fix(draft-issues): name numbered screenshots as the runs save them
+
+**File**: `scripts/draft_issues.py` (modified, +3/-0)
+```diff
+@@ -147,6 +147,9 @@ def normalize_screenshot_name(raw):
+     text = str(raw or "").strip()
+     if not text or any(c in text for c in ("/", "\\", ":")) or text.startswith(".") or ".." in text:
+         return ""
++    number = re.fullmatch(r"(\d+)(?:\.png)?", text, re.I)
++    if number:  # the runs save 05.png; triage.cited reads 5 the same way
++        return f"{number[1].zfill(2)}.png"
+     return text if Path(text).suffix else f"{text}.png"
+ 
+ 
+```
+
+**File**: `tests/test_draft_issues.py` (modified, +7/-0)
+```diff
+@@ -249,6 +249,13 @@ def test_walkthrough_summary_ignores_non_issue_tables(self):
+             parsed = draft_issues.parse_summary(md)
+             self.assertEqual([(p["title"], p["personas"]) for p in parsed], [("Typo on home", ["noah"])])
+ 
++    def test_a_screenshot_given_as_a_number_names_the_file_the_run_saved(self):
++        for raw in (5, "5", "05", "5.png", "05.png"):
++            self.assertEqual(draft_issues.normalize_screenshot_name(raw), "05.png", raw)
++        self.assertEqual(draft_issues.normalize_screenshot_name(112), "112.png")
++        self.assertEqual(draft_issues.normalize_screenshot_name("setup-blocked"), "setup-blocked.png")
++        self.assertEqual(draft_issues.normalize_screenshot_name("Home.PNG"), "Home.PNG")
 +
-     def test_emptying_a_field_is_a_step_of_the_path(self):
-         actions, values, skipped = self.actions(
-             "0\ttype\tApples", "0\ttype\t",                                  # type.py "" empties the field
+     def test_path_traversal_in_findings_screenshots_is_sanitized(self):
+         with tempfile.TemporaryDirectory() as d:
+             run_dir = Path(d)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #149** (2026-12-23): fix(ecr-trace): parse display flags and POSIX shell quoting in adb input text (@brixtonpham)
-- **PR #148** (2026-12-23): fix(codex): harden summary parsing and provider URL validation (@brixtonpham)
-- **PR #147** (2026-12-23): fix(opencode): block '..' path traversal in permissions and harden summary parsing (@brixtonpham)
-- **PR #146** (2026-12-23): fix(flutter): validate FVM version ref and use fixed-string match (@RobinALG87)
-- **PR #145** (2026-12-23): fix(bug-report): reject dot-segment owner/repo paths in gh api lookup (@RobinALG87)
-- **PR #144** (2026-12-23): fix(ios): propagate non-zero exit code from type.py CLI (@RobinALG87)
+- **PR #169** (2026-12-25): setup.ps1: check an API key with Anthropic, as setup.sh does (@YuranStephan)
+- **PR #168** (2026-12-25): docs(pt-BR): bring the Portuguese pages up to date with the English ones (@YuranStephan)
+- **PR #167** (2026-12-25): docs: add Marathi (mr) translation of the README and docs (#19) (@yashnimde-ship-it)
+- **PR #166** (2026-12-24): fix(draft-issues): name numbered screenshots as the runs save them (@rafiferdos)
+- **PR #164** (2026-12-24): fix(compare): write COMPARE.md as UTF-8 on Windows (@eyverop)
+- **PR #162** (2026-12-24): fix(a11y): guard non-finite bounds, malformed inputs, and multiline labels (@brixtonpham)
 
 ---
 
@@ -2065,59 +2160,42 @@ fix(ecr-trace): parse display flags and POSIX shell quoting in adb input text
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in opencode_agent.py
+## X. Add optional pre-run setup stage via fixtures setup_brief
 
 **RULE**:
-When implementing operations in `scripts/opencode_agent.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pierridotite/mobile-agent-testers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/agent-testers.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pierridotite/mobile-agent-testers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2feb4752`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `018c0583`: Add optional pre-run setup stage via fixtures setup_brief. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/opencode_agent.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/agent-testers.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-import math
-_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPTS_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPTS_DIR)
-from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
-TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
-    for action in ("read", "edit"):
-        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
-            step_cost = part.get("cost")
-            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
-                cost += step_cost
-            raw_err = e.get("error")
-            err = raw_err if isinstance(raw_err, dict) else {}
-            raw_status = err.get("status")
-            status = (
-                f", HTTP {raw_status}"
-                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
-                else ""
-            )
-            msg = err.get("message")
-            if not msg:
-                msg = (
-                    raw_err if isinstance(raw_err, str)
-                    else (e.get("message") if isinstance(e.get("message"), str) e
+        env:
+          FAIL_ON: "${{ vars.FAIL_ON }}"
+          SETUP_BRIEF: "${{ vars.SETUP_BRIEF }}"
+        run: |
+          python3 scripts/run_facts.py --check "$FAIL_ON"
+          python3 scripts/fixtures.py check
+          python3 scripts/fixtures.py setup-brief --brief "$SETUP_BRIEF" >/dev/null
+          SETUP_BRIEF: ${{ vars.SETUP_BRIEF }}
+          START_AT: ${{ vars.START_AT }}
+          SETUP_BRIEF: ${{ vars.SETUP_BRIEF }}
+          START_AT: ${{ vars.START_AT }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
-            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
-                cost += part["cost"]
-            err = e.get("error") if isinstance(e.get("error"), dict) else {}
-            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
-            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
+        env: { FAIL_ON: "${{ vars.FAIL_ON }}" }
+        run: python3 scripts/run_facts.py --check "$FAIL_ON" && python3 scripts/fixtures.py check
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2feb4752` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `018c0583` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

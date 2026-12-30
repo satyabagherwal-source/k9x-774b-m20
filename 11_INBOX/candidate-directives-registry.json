@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T10:05:33.732Z",
+  "last_updated": "2026-12-30T10:27:27.912Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206518,6 +206518,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E5B531-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-QUBP",
+      "directive_title": "ci(release): cancel a main beta when any build job fails",
+      "source_repo": "sheprd-labs-sheprd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QUBP-ci-release-cancel-a-main-beta-when-any-build-job-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-QXBB",
+      "directive_title": "Add optional pre-run setup stage via fixtures setup_brief",
+      "source_repo": "pierridotite-mobile-agent-testers-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QXBB-add-optional-pre-run-setup-stage-via-fixtures-setup_brief.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-QPK3",
+      "directive_title": "remove pkg/datapath/linux/config",
+      "source_repo": "cilium/cilium",
+      "source_commit": "e32a7a13",
+      "staged_file": "11_INBOX/candidate-directives/CD-QPK3-remove-pkg-datapath-linux-config.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-B0DBA9",
+      "directive_title": "ci(release): cancel a main beta when any build job fails",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sheprd-labs-sheprd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B0DBA9-ci-release-cancel-a-main-beta-when-any-b.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-D4A20A",
+      "directive_title": "Add optional pre-run setup stage via fixtures setup_brief",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pierridotite-mobile-agent-testers",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D4A20A-add-optional-pre-run-setup-stage-via-fix.md",
       "staged_date": "2026-12-30"
     }
   ]

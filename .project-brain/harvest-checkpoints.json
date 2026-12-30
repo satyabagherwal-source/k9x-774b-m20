@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T10:05:24.027Z",
+  "last_updated": "2026-12-30T10:27:17.375Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
-      "verified_at": "2026-12-30T01:45:48.486Z",
+      "content_hash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
+      "verified_at": "2026-12-30T10:27:17.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T01:45:48.486Z"
+      "last_updated": "2026-12-30T10:27:17.374Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -15951,14 +15951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
-      "content_hash": "52fb31a411ec96900d8581e6d8a2e2f7e5888b75265e50fde36e0b592cf68e8b",
-      "verified_at": "2026-12-22T06:39:16.760Z",
+      "content_hash": "2fc5e3009510963a74b8ad95666e719c0ad348312fc35c05a48c2ae14b3830cd",
+      "verified_at": "2026-12-30T10:27:03.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:39:16.760Z"
+      "last_updated": "2026-12-30T10:27:03.791Z"
     },
     "ornith-ai/Ornith-1.5-122B": {
       "repository": "ornith-ai/Ornith-1.5-122B",
@@ -22296,14 +22296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pierridotite-mobile-agent-testers",
-      "content_hash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
-      "verified_at": "2026-12-23T10:01:05.273Z",
+      "content_hash": "c144168797dec6e64c1db079aa1c7ca3490fe04f45998373aac3bf4015941fa0",
+      "verified_at": "2026-12-30T10:27:11.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T10:01:05.273Z"
+      "last_updated": "2026-12-30T10:27:11.071Z"
     },
     "kuratlielia/uiarc": {
       "repository": "kuratlielia/uiarc",
@@ -23586,14 +23586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sheprd-labs-sheprd",
-      "content_hash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
-      "verified_at": "2026-12-28T11:16:16.760Z",
+      "content_hash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
+      "verified_at": "2026-12-30T10:27:06.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T11:16:16.760Z"
+      "last_updated": "2026-12-30T10:27:06.277Z"
     },
     "Zyphra/ZONOS3-Small": {
       "repository": "Zyphra/ZONOS3-Small",

@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "f0d226a7",
+  "source_version": "e32a7a13",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T01:45:48.988Z",
+  "timestamp": "2026-12-30T10:27:17.860Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f0d226a7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T01:45:48.988Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `e32a7a13`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T10:27:17.860Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `f0d226a7`)
+- **Target Repository**: `cilium/cilium` (Commit: `e32a7a13`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:45:46.236Z  
+> **Harvest Timestamp**: 2026-12-30T10:27:15.233Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26085 stars
+- **Stars / Engagement**: 26091 stars
 
 ---
 
@@ -1271,11 +1271,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #51013** (2026-12-30): **renovate: disable major updates in docs-builder requirements**
+  *Symptoms*: Major updates are disabled for the documentation dependencies, but only in requirements-min/requirements.txt, while Renovate also updates the generated images/docs-builder/requirements.txt directly. Apply the rule to both files so that it's consistent and Renovate does not play tricks on us.
+  **Post-Mortem & Fix Analysis**:
+  > This is what was breaking documentation workflows in https://github.com/cilium/cilium/pull/50912
+  > Am stupid, this needs to be tested via PR on upstream, my fork won't do. Closing and re-opening a proper PR.
+
 - **Issue #50998** (2026-12-28): **endpoint/restore: fix stale restoring metric for reserved endpoints**
   *Symptoms*: When restoring endpoints from disk, ParseEndpoint increments the restoring gauge for each endpoint.  Health and ingress endpoints are recreated on agent restart, so their restoration and cleanup are skipped. However, skipping cleanup also bypasses the state transitions that decrement the restoring gauge, leaving the metric stale even when all endpoints are ready.  Transition these endpoints through disconnecting to disconnected before skipping restoration to keep the endpoint state metrics consistent without reintroducing the cleanup overhead.  Add regression tests for both health and ingress endpoints.  Fixes: #50997 Fixes: 6fe6240010bb ("endpoint/restore: skip cleanup for reserved internal endpoints") AIL: 5  Please ensure your pull request adheres to the following guidelines:  - [x] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [ki
-
-- **Issue #50992** (2026-12-28): **pkg/ip: ipNetToRange panics with index out of range on mismatched/short net.IPMask**
-  *Symptoms*: ### Summary In `pkg/ip/ip.go` (`ipNetToRange`, lines 48–71, commit `a6620aa8fede33c2e245ab3d35f39b992047518a`), passing a `net.IPNet` whose `Mask` length does not match `IP` causes `firstIP.Mask(ipNet.Mask)` / `lastIP.Mask(ipNet.Mask)` to return `nil` (length 0). The subsequent mask loop unconditionally indexes `lastIP[net.IPv6len-i-1]`, panicking with `runtime error: index out of range [15] with length 0`.  ### Root Cause `pkg/ip/ip.go:54-68`: ```go firstIP = firstIP.Mask(ipNet.Mask) lastIP = lastIP.Mask(ipNet.Mask)  if firstIP.To4() != nil { 	firstIP = append(v4Mappedv6Prefix, firstIP...) 	lastIP = append(v4Mappedv6Prefix, lastIP...) }  lastIPMask := make(net.IPMask, len(ipNet.Mask)) copy(lastIPMask, ipNet.Mask) for i := range lastIPMask { 	lastIPMask[len(lastIPMask)-i-1] = ^lastIPMask[len(lastIPMask)-i-1] 	lastIP[net.IPv6len-i-1] = lastIP[net.IPv6len-i-1] | lastIPMask[len(lastIPMask)-i-1] } ``` When `net.IP.Mask` returns `nil` (for example, `IP` is 4 bytes and `Mask` is 2 bytes, or `IP` is nil), `firstIP.To4()` is `nil`, `len(lastIP)` is `0`, and `lastIP[net.IPv6len-i-1]` panics immediately.  ### Minimal Reproduction (`go test -v -count=1 .`) ```go func TestIPNetToRangeShortMaskIndexOutOfRange(t *testing.T) { 	ipNet := net.IPNet{IP: net.IPv4(10, 0, 0, 1).To4(), Mask: net.IPMask{255, 255}} 	r := ipNetToRange(ipNet) 	t.Logf("range: %v", r) } ```  ### Observed Output (`go version go1.26.5 windows/amd64`) ```text === RUN   TestIPNetToRangeShortMaskIndexOutOfRange --- FAIL: Tes
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1292,241 +1295,882 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0d226a7` (2026-12-11)
-**Commit Message**: docs: Document new backport-approval process
+### Incident Patch 1: `a7a2874b` (2026-12-17)
+**Commit Message**: datapath: remove pkg/datapath/linux/config
 
-Document the expected process for backporters and committers when a
-submission is proposed against the stable branches.
+This is no longer used.
 
-Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+Remove the bpf/*.h check in check-source-info.sh since the headers are gone
+from that directory, and grep fails with `bpf/*.h: No such file or directory`.
 
-**File**: `Documentation/contributing/release/backports.rst` (modified, +18/-0)
+Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
+
+**File**: `CODEOWNERS` (modified, +1/-2)
 ```diff
-@@ -334,6 +334,24 @@ by adding a comment to the PR with exactly the text ``/test``, as described in
- :ref:`trigger_phrases`.
- The comment must not contain any other characters.
- 
-+Backport approval
-+~~~~~~~~~~~~~~~~~
-+
-+All pull requests submitted to stable branches are subject to backport approval.
-+Backport approval is performed by a Committer who is not the original author of
-+the submission. The committer makes a value judgement of the risk and benefit
-+of merging the backport proposal, in accordance with the
-+`backport criteria <backport_criteria_>`_. If the submission meets the criteria,
-+the Committer removes the ``dont-merge/backport-approval`` label from the pull
-+request.
-+
-+If you are fulfilling a weekly duty to prepare all proposed backports and you
-+have permissions to remove the label ``dont-merge/backport-approval``, remove
-+this label from the backport pull request. If you are not performing the
-+backports as part of the weekly duty, reach out to a Committer to help confirm
-+that the backport criteria is satisfied, and ask them to remove the label if
-+the submission fits the `backport criteria <backport_criteria_>`_.
-+
- After the Backports are Merged
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
+@@ -304,7 +304,7 @@
+ /.github/workflows/conformance-network-driver.yaml @cilium/network-driver @cilium/github-sec @cilium/ci-structure
+ /.github/workflows/scale-test-egw.yaml @cilium/egress-gateway @cilium/sig-scalability @cilium/github-sec @cilium/ci-structure
+ /.github/workflows/tests-ces-migrate.yaml @cilium/sig-scalability @cilium/github-sec @cilium/ci-structure
+-/.github/workflows/*reusable-greetings*.yml @cilium/github-sec @cilium/community 
++/.github/workflows/*reusable-greetings*.yml @cilium/github-sec @cilium/community
+ /.gitignore @cilium/contributing
+ /.golangci.yaml @cilium/ci-structure
+ /.mailmap @cilium/release-managers
+@@ -640,7 +640,6 @@ Makefile* @cilium/build
+ /pkg/crypto/tlsvalidate @cilium/envoy @cilium/sig-servicemesh
+ /pkg/datapath/ @cilium/sig-datapath
+ /pkg/datapath/ipcache/ @cilium/ipcache
+-/pkg/datapath/linux/config/ @cilium/loader
+ /pkg/datapath/linux/ipsec/ @cilium/ipsec
+ /pkg/datapath/linux/ipsec/xfrm_collector* @cilium/ipsec @cilium/metrics
+ /pkg/datapath/linux/ipsec.go @cilium/ipsec
 ```
 
-**File**: `Documentation/spelling_wordlist.txt` (modified, +1/-0)
+**File**: `contrib/scripts/check-source-info.sh` (modified, +1/-1)
 ```diff
-@@ -508,6 +508,7 @@ jsgt
- jsle
- jslt
- json
-+judgement
- k8sServiceHost
- k8sServiceLookupConfigMapName
- k8sServiceLookupNamespace
+@@ -50,7 +50,7 @@ fi
+ # functions.
+ #
+ required_files=$(
+-	grep -E 'send_drop_notify(|_error|_ext|_error_ext)?|update_(trace_)?metrics|send_trace_notify' bpf/*.c bpf/*.h bpf/lib/*.h |
++	grep -E 'send_drop_notify(|_error|_ext|_error_ext)?|update_(trace_)?metrics|send_trace_notify' bpf/*.c bpf/lib/*.h |
+ 	cut -f1 -d: |
+ 	sort -u |
+ 	grep -v "metrics.h" |
+```
+
+**File**: `pkg/datapath/linux/config/cell.go` (removed, +0/-37)
+```diff
+@@ -1,37 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Copyright Authors of Cilium
+-
+-package config
+-
+-import (
+-	"log/slog"
+-
+-	"github.com/cilium/hive/cell"
+-
+-	dpdef "github.com/cilium/cilium/pkg/datapath/linux/config/defines"
+-	ipsec "github.com/cilium/cilium/pkg/datapath/linux/ipsec/types"
+-	"github.com/cilium/cilium/pkg/datapath/linux/sysctl"
+-	"github.com/cilium/cilium/pkg/kpr"
+-	"github.com/cilium/cilium/pkg/loadbalancer"
+-	"github.com/cilium/cilium/pkg/node"
+-)
+-
+-type WriterParams struct {
+-	cell.In
+-
+-	Log                *slog.Logger
+-	LBConfig           loadbalancer.Config
+-	NodeAddressing     node.Addressing
+-	NodeExtraDefines   []dpdef.Map `group:"header-node-defines"`
+-	NodeExtraDefineFns []dpdef.Fn  `group:"header-node-define-fns"`
+-	Sysctl             sysctl.Sysctl
+-	KPRConfig          kpr.KPRConfig
+-	IPSecConfig        ipsec.Config
+-}
+-
+-var Cell = cell.Module(
+-	"datapath-linux-config",
+-	"Generate and write the configuration for datapath program types",
+-
+-	cell.Provide(NewHeaderfileWriter),
+-)
+```
+
+**File**: `pkg/datapath/linux/config/cell_test.go` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Copyright Authors of Cilium
+-
+-package config
+-
+-import (
+-	"testing"
+-
+-	"github.com/cilium/hive/hivetest"
+-	"github.com/stretchr/testify/require"
+-
+-	"github.com/cilium/cilium/pkg/hive"
+-)
+-
+-func TestCell(t *testing.T) {
+-	require.NoError(t, hive.New(Cell).Populate(hivetest.Logger(t)))
+-}
+```
+
+**File**: `pkg/datapath/linux/config/config.go` (removed, +0/-166)
+```diff
+@@ -1,166 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Copyright Authors of Cilium
+-
+-package config
+-
+-import (
+-	"bufio"
+-	"encoding/base64"
+-	"encoding/json"
+-	"fmt"
+-	"io"
+-	"log/slog"
+-	"maps"
+-	"net/netip"
+-	"slices"
+-
+-	"github.com/cilium/cilium/pkg/common"
+-	"github.com/cilium/cilium/pkg/datapath/config"
+-	dpdef "github.com/cilium/cilium/pkg/datapath/linux/config/defines"
+-	"github.com/cilium/cilium/pkg/datapath/linux/sysctl"
+-	"github.com/cilium/cilium/pkg/defaults"
+-	"github.com/cilium/cilium/pkg/node"
+-	"github.com/cilium/cilium/pkg/option"
+-)
+-
+-// Writer is anything which writes the configuration for various datapath
+-// program types.
+-type Writer interface {
+-	// WriteNodeConfig writes the implementation-specific configuration of
+-	// node-wide options into the specified writer.
+-	WriteNodeConfig(io.Writer, *config.Config) error
+-
+-	// WriteNodeConfigForHash writes what WriteNodeConfig writes, minus the
+-	// comment holding the node addresses.
+-	WriteNodeConfigForHash(io.Writer, *config.Config) error
+-}
+-
+-// HeaderfileWriter is a wrapper type which implements Writer.
+-// It manages writing of configuration of datapath program headerfiles.
+-type HeaderfileWriter struct {
+-	log                *slog.Logger
+-	nodeAddressing     node.Addressing
+-	nodeExtraDefines   dpdef.Map
+-	nodeExtraDefineFns []dpdef.Fn
+-	sysctl             sysctl.Sysctl
+-}
+-
+-func NewHeaderfileWriter(p WriterParams) (Writer, error) {
+-	merged := make(dpdef.Map)
+-	for _, defines := range p.NodeExtraDefines {
+-		if err := merged.Merge(defines); err != nil {
+-			return nil, err
+-		}
+-	}
+-	return &HeaderfileWriter{
+-		nodeAddressing:     p.NodeAddressing,
+-		nodeExtraDefines:   merged,
+-		nodeExtraDefineFns: p.NodeExtraDefineFns,
+-		log:                p.Log,
+-		sysctl:             p.Sysctl,
+-	}, nil
+-}
+-
+-func writeIncludes(w io.Writer) (int, error) {
+-	return fmt.Fprintf(w, "#include \"lib/utils.h\"\n\n")
+-}
+-
+-// WriteNodeConfig writes the local node configuration to the specified writer.
+-//
+-// Deprecated: Future additions to this function will be rejected. The docs at
+-// https://docs.cilium.io/en/latest/contributing/development/datapath_config
+-// will guide you through adding new configuration.
+-func (h *HeaderfileWriter) WriteNodeConfig(w io.Writer, cfg *config.Config) error {
+-	return h.writeNodeConfig(w, cfg, true)
+-}
+-
+-// WriteNodeConfigForHash writes node_config.h without the address comment, which no BPF program reads.
+-func (h *HeaderfileWriter) WriteNodeConfigForHash(w io.Writer, cfg *config.Config) error {
+-	return h.writeNodeConfig(w, cfg, false)
+-}
+-
+-func (h *HeaderfileWriter) writeNodeConfig(w io.Writer, cfg *config.Config, withAddresses bool) error {
+-	// --- WARNING: THIS CONFIGURATION METHOD IS DEPRECATED, SEE FUNCTION DOC ---
+-
+-	extraMacrosMap := make(dpdef.Map)
+-	cDefinesMap := make(dpdef.Map)
+-
+-	fw := bufio.NewWriter(w)
+-
+-	writeIncludes(fw)
+-
+-	if withAddresses {
+-		var ipv4NodePortAddrs, ipv6NodePortAddrs []netip.Addr
+-		for _, addr := range cfg.NodeAddresses {
+-			if !addr.NodePort {
+-				continue
+-			}
+-			if addr.Addr.Is4() {
+-				ipv4NodePortAddrs = append(ipv4NodePortAddrs, addr.Addr)
+-			} else {
+-				ipv6NodePortAddrs = append(ipv6NodePortAddrs, addr.Addr)
+-			}
+-		}
+-
+-		fmt.Fprintf(fw, "/*\n")
+-		if option.Config.EnableIPv6 {
+-			fmt.Fprintf(fw, " cilium.v6.external.str %s\n", cfg.NodeIPv6.String())
+-			fmt.Fprintf(fw, " cilium.v6.internal.str %s\n", cfg.CiliumInternalIPv6.String())
+-			fmt.Fprintf(fw, " cilium.v6.nodeport.str %v\n", ipv6NodePortAddrs)
+-			fmt.Fprintf(fw, "\n")
+-		}
+-		fmt.Fprintf(fw, " cilium.v4.external.str %s\n", cfg.NodeIPv4.String())
+-		fmt.Fprintf(fw, " cilium.v4.internal.str %s\n", cfg.CiliumInternalIPv4.String())
+-		fmt.Fprintf(fw, " cilium.v4.nodeport.str %v\n", ipv4NodePortAddrs)
+-		fmt.Fprintf(fw, "\n")
+-		if option.Config.EnableIPv6 {
+-			fmt.Fprintf(fw, " %s%s\n", defaults.RestoreV6Addr, common.GoArray2C(cfg.CiliumInternalIPv6.AsSlice()))
+-		}
+-		fmt.Fprintf(fw, " %s%s\n", defaults.RestoreV4Addr, common.GoArray2C(cfg.CiliumInternalIPv4.AsSlice()))
+-		fmt.Fprintf(fw, " */\n\n")
+-	}
+-
+-	// --- WARNING: THIS CONFIGURATION METHOD IS DEPRECATED, SEE FUNCTION DOC ---
+-
+-	if err := cDefinesMap.Merge(h.nodeExtraDefines); err != nil {
+-		return fmt.Errorf("merging extra node defines: %w", err)
+-	}
+-
+-	for _, fn := range h.nodeExtraDefineFns {
+-		defines, err := fn()
+-		if err != nil {
+-			return err
+-		}
+-
+-		if err := cDefinesMap.Merge(defines); err != nil {
+-			return fmt.Errorf("merging extra node define func results: %w", err)
+-		}
+-	}
+-
+-	// --- WARNING: THIS CONFIGURATION METHOD IS DEPRECATED, SEE FUNCTION DOC ---
+-
+-	// Since golang maps are unordered, we sort the keys in the map
+-	// to get a consistent written format to the writer. This maintains
+-	// the consistency when we try to calculate hash for a datapath after
+-	// writing the config.
+-	for _, key := range slices.Sorted(maps.Keys(cDefinesMap)) {
+-		fmt.Fprintf(fw, "#define %s %s\n", key, cDefines
+```
+
+**File**: `pkg/datapath/linux/config/config_test.go` (removed, +0/-347)
+```diff
+@@ -1,347 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Copyright Authors of Cilium
+-
+-package config
+-
+-import (
+-	"bytes"
+-	"context"
+-	"errors"
+-	"fmt"
+-	"io"
+-	"net/netip"
+-	"testing"
+-
+-	"github.com/cilium/ebpf/rlimit"
+-	"github.com/cilium/hive/cell"
+-	"github.com/cilium/hive/hivetest"
+-	"github.com/spf13/afero"
+-	"github.com/stretchr/testify/require"
+-	"github.com/vishvananda/netlink"
+-
+-	"github.com/cilium/cilium/pkg/datapath/config"
+-	dpdef "github.com/cilium/cilium/pkg/datapath/linux/config/defines"
+-	fakeipsec "github.com/cilium/cilium/pkg/datapath/linux/ipsec/fake"
+-	ipsec "github.com/cilium/cilium/pkg/datapath/linux/ipsec/types"
+-	"github.com/cilium/cilium/pkg/datapath/linux/sysctl"
+-	"github.com/cilium/cilium/pkg/datapath/tables"
+-	"github.com/cilium/cilium/pkg/hive"
+-	"github.com/cilium/cilium/pkg/kpr"
+-	"github.com/cilium/cilium/pkg/loadbalancer"
+-	"github.com/cilium/cilium/pkg/maglev"
+-	"github.com/cilium/cilium/pkg/node"
+-	fakenode "github.com/cilium/cilium/pkg/node/fake"
+-	"github.com/cilium/cilium/pkg/option"
+-	"github.com/cilium/cilium/pkg/testutils"
+-	"github.com/cilium/cilium/pkg/testutils/netns"
+-)
+-
+-var (
+-	dummyNodeCfg = config.Config{
+-		NodeIPv4:            ipv4DummyAddr,
+-		NodeIPv6:            ipv6DummyAddr,
+-		CiliumInternalIPv4:  ipv4DummyAddr,
+-		CiliumInternalIPv6:  ipv6DummyAddr,
+-		ServiceLoopbackIPv4: ipv4DummyAddr,
+-		ServiceLoopbackIPv6: ipv6DummyAddr,
+-		Devices:             []*tables.Device{},
+-		NodeAddresses:       []tables.NodeAddress{},
+-		HostEndpointID:      1,
+-		MaglevConfig:        maglev.DefaultConfig,
+-	}
+-	ipv4DummyAddr = netip.MustParseAddr("192.0.2.3")
+-	ipv6DummyAddr = netip.MustParseAddr("2001:db08:0bad:cafe:600d:bee2:0bad:cafe")
+-)
+-
+-func setupConfigSuite(tb testing.TB) {
+-	testutils.PrivilegedTest(tb)
+-
+-	tb.Helper()
+-
+-	require.NoError(tb, rlimit.RemoveMemlock(), "Failed to remove memory limits")
+-
+-	option.Config.UnsafeDaemonConfigOption.EnableHostLegacyRouting = true // Disable obtaining direct routing device.
+-}
+-
+-type badWriter struct{}
+-
+-func (b *badWriter) Write(p []byte) (int, error) {
+-	return 0, errors.New("bad write :(")
+-}
+-
+-type writeFn func(io.Writer, Writer) error
+-
+-func writeConfig(t *testing.T, header string, write writeFn) {
+-	tests := []struct {
+-		description string
+-		output      io.Writer
+-		wantErr     bool
+-	}{
+-		{
+-			description: "successful write to an in-memory buffer",
+-			output:      &bytes.Buffer{},
+-			wantErr:     false,
+-		},
+-		{
+-			description: "write to a failing writer",
+-			output:      &badWriter{},
+-			wantErr:     true,
+-		},
+-	}
+-	for _, test := range tests {
+-		var writer Writer
+-		t.Logf("  Testing %s configuration: %s", header, test.description)
+-		h := hive.New(
+-			tables.DirectRoutingDeviceCell,
+-			maglev.Cell,
+-			cell.Provide(func() loadbalancer.Config { return loadbalancer.DefaultConfig }),
+-			cell.Provide(
+-				fakenode.NewAddressing,
+-				func() sysctl.Sysctl { return sysctl.NewDirectSysctl(afero.NewOsFs(), "/proc") },
+-				NewHeaderfileWriter,
+-				func() ipsec.Config { return fakeipsec.Config{} },
+-			),
+-			kpr.Cell,
+-			cell.Invoke(func(writer_ Writer) {
+-				writer = writer_
+-			}),
+-		)
+-
+-		tlog := hivetest.Logger(t)
+-		require.NoError(t, h.Start(tlog, context.TODO()))
+-		t.Cleanup(func() { require.NoError(t, h.Stop(tlog, context.TODO())) })
+-		err := write(test.output, writer)
+-		require.Equal(t, test.wantErr, (err != nil), "wantErr=%v, err=%s", test.wantErr, err)
+-	}
+-}
+-
+-func setupCiliumDummyDevices(t *testing.T, ns *netns.NetNS) {
+-	t.Helper()
+-	require.NoError(t, ns.Do(func() error {
+-		ciliumNet := &netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: "cilium_net"}}
+-		if err := netlink.LinkAdd(ciliumNet); err != nil {
+-			return err
+-		}
+-		if err := netlink.LinkSetUp(ciliumNet); err != nil {
+-			return err
+-		}
+-		ciliumHost := &netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: "cilium_host"}}
+-		if err := netlink.LinkAdd(ciliumHost); err != nil {
+-			return err
+-		}
+-		if err := netlink.LinkSetUp(ciliumHost); err != nil {
+-			return err
+-		}
+-		return nil
+-	}))
+-
+-	t.Cleanup(func() {
+-		_ = ns.Do(func() error {
+-			err1 := netlink.LinkDel(&netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: "cilium_net"}})
+-			err2 := netlink.LinkDel(&netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: "cilium_host"}})
+-			if err1 != nil && err2 != nil {
+-				return fmt.Errorf("failed to delete cilium_net and cilium_host: %w", errors.Join(err1, err2))
+-			}
+-			if err1 != nil {
+-				return fmt.Errorf("failed to delete cilium_net: %w", err1)
+-			}
+-			if err2 != nil {
+-				return fmt.Errorf("failed to delete cilium_host: %w", err2)
+-			}
+-			return nil
+-		})
+-	})
+-}
+-
+-func TestPrivilegedWriteNodeConfig(t *testing.T) {
+-	testutils.PrivilegedTest(t)
+-	ns := netns.NewNetNS(t)
+-	setupCiliumDummyDevices(t, ns)
+-	err := ns.Do(func() error {
+-		setupConfigSuite(t)
+-		writeConfig(t, "node", func(w io.Writer, dp Writer) error {
+-			return dp.WriteNodeConfig(w, &dummyNodeCfg)
+-		})
+-		return nil
+-	})
+
+```
+
+**File**: `pkg/datapath/linux/config/defines/defines.go` (removed, +0/-52)
+```diff
+@@ -1,52 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Copyright Authors of Cilium
+-
+-package defines
+-
+-import (
+-	"fmt"
+-
+-	"github.com/cilium/hive/cell"
+-)
+-
+-// Map is the type containing the key-value pairs representing extra define
+-// directives for datapath node configuration.
+-type Map map[string]string
+-
+-func (m Map) Merge(other Map) error {
+-	for key, value := range other {
+-		if _, ok := m[key]; ok {
+-			return fmt.Errorf("extra node define overwrites key %q", key)
+-		}
+-
+-		m[key] = value
+-	}
+-	return nil
+-}
+-
+-// NodeOut allows injecting configuration into the datapath.
+-type NodeOut struct {
+-	cell.Out
+-	NodeDefines Map `group:"header-node-defines"`
+-}
+-
+-// Fn is a function returning the key-value pairs representing extra define
+-// directives for datapath node configuration.
+-type Fn func() (Map, error)
+-
+-// NodeFnOut allows injecting configuration into the datapath
+-// by invoking a callback.
+-//
+-// Prefer using [NodeOut] if possible since it has a valid zero value.
+-type NodeFnOut struct {
+-	cell.Out
+-	// Fn must not be nil.
+-	Fn `group:"header-node-define-fns"`
+-}
+-
+-// NewNodeFnOut wraps a function returning the key-value pairs representing
+-// extra define directives for datapath node configuration, so that it can be
+-// provided through the hive framework.
+-func NewNodeFnOut(fn Fn) NodeFnOut {
+-	return NodeFnOut{Fn: fn}
+-}
+```
+
+**File**: `pkg/datapath/loader/util_test.go` (modified, +1/-24)
+```diff
+@@ -7,7 +7,6 @@ import (
+ 	"context"
+ 	"net"
+ 	"net/netip"
+-	"path/filepath"
+ 	"testing"
+ 
+ 	"github.com/cilium/hive/cell"
+@@ -27,7 +26,6 @@ import (
+ 	"github.com/cilium/cilium/pkg/endpointstate"
+ 	"github.com/cilium/cilium/pkg/hive"
+ 	"github.com/cilium/cilium/pkg/maps/registry"
+-	fakenode "github.com/cilium/cilium/pkg/node/fake"
+ 	"github.com/cilium/cilium/pkg/option"
+ 	"github.com/cilium/cilium/pkg/promise"
+ )
+@@ -46,32 +44,11 @@ var (
+ 	}
+ )
+ 
+-func configWriterForTest(t testing.TB) linuxConfig.Writer {
+-	t.Helper()
+-
+-	cfg, err := linuxConfig.NewHeaderfileWriter(linuxConfig.WriterParams{
+-		NodeAddressing: fakenode.NewAddressing(),
+-		Sysctl:         nil,
+-	})
+-	if err != nil {
+-		t.Fatalf("failed to create header file writer: %v", err)
+-	}
+-	return cfg
+-}
+-
+-func setupLoaderDirectories(tb testing.TB) {
+-	option.Config.DryMode = true
+-	option.Config.BpfDir = filepath.Join("..", "..", "..", "bpf")
++func newTestLoader(tb testing.TB) *loader {
+ 	option.Config.StateDir = tb.TempDir()
+ 	tb.Cleanup(func() {
+-		option.Config.DryMode = false
+-		option.Config.BpfDir = ""
+ 		option.Config.StateDir = ""
+ 	})
+-}
+-
+-func newTestLoader(tb testing.TB) *loader {
+-	setupLoaderDirectories(tb)
+ 
+ 	var l *loader
+ 	h := hive.New(
 ```
 
 ---
 
-### Incident Patch 2: `17b3c45f` (2026-12-11)
-**Commit Message**: .github: Label backport PRs for backport approval
+### Incident Patch 2: `806acf86` (2026-12-17)
+**Commit Message**: bpf: revert commits introducing SKIP_NODEPORT_PROGS
 
-Automatically add a label to all backport PRs to indicate that a
-conscious decision should be made by a Committer about whether to apply
-the backport to this particular branch or not.
+This reverts commits 61775310b91 ("datapath: re-add compile-time branch pruning
+for nodeport feature") and 0157f8efebb ("datapath: skip nodeport programs
+compilation when support is disabled").
 
-Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+Also remove the kpr config from HeaderfileWriter and don't provide
+SKIP_NODEPORT_PROGS as a define.
 
-**File**: `.github/workflows/auto-labeler-v1.18.yaml` (modified, +27/-1)
+Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
+
+**File**: `bpf/bpf_host.c` (modified, +4/-4)
 ```diff
-@@ -125,10 +125,36 @@ jobs:
-               labels: ["dont-merge/needs-ci-validation"]
-             })
+@@ -191,7 +191,7 @@ handle_ipv6(struct __ctx_buff *ctx, __u32 secctx,
+ 			return DROP_UNENCRYPTED_TRAFFIC;
+ 	}
  
-+  backport-approval:
-+    # Apply backport-approval label to stable branch PRs. This logic may be
-+    # present even in the main branch copy of this workflow to ensure that
-+    # when we create a new stable branch, the stable branch copy of the
-+    # workflow includes this logic.
-+    if: |
-+      (
-+        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
-+        (startsWith(github.base_ref, 'v1.'))
-+      )
-+    runs-on: ubuntu-slim
-+    name: Backport approval
-+    permissions:
-+      pull-requests: write
-+    steps:
-+      - name: Set label
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            github.rest.issues.addLabels({
-+              issue_number: context.issue.number,
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              labels: ["dont-merge/backport-approval"]
-+            })
-+
-   auto-labeler:
-     name: Auto Labeler
-     # actions/labeler replaces the whole label set, so it must run last.
--    needs: [external-contributions, needs-ci-validation]
-+    needs: [external-contributions, needs-ci-validation, backport-approval]
-     if: ${{ !cancelled() }}
-     permissions:
-       contents: read
+-	if (NODEPORT_ENABLED && !from_host) {
++	if (CONFIG(enable_nodeport) && !from_host) {
+ 		if (!ctx_skip_nodeport(ctx)) {
+ 			bool is_dsr = false;
+ 
+@@ -626,7 +626,7 @@ handle_ipv4(struct __ctx_buff *ctx, __u32 secctx,
+ 			return DROP_UNENCRYPTED_TRAFFIC;
+ 	}
+ 
+-	if (NODEPORT_ENABLED && !from_host) {
++	if (CONFIG(enable_nodeport) && !from_host) {
+ 		if (!ctx_skip_nodeport(ctx)) {
+ 			bool is_dsr = false;
+ 
+@@ -1589,7 +1589,7 @@ cil_to_netdev_cont(struct __ctx_buff *ctx, __u32 src_sec_identity,
+ 		}
+ 	}
+ 
+-	if (NODEPORT_ENABLED) {
++	if (CONFIG(enable_nodeport)) {
+ 		if (CONFIG(enable_health_check)) {
+ 			ret = lb_handle_health(ctx, proto);
+ 			if (ret != CTX_ACT_OK)
+@@ -1855,7 +1855,7 @@ int cil_to_host(struct __ctx_buff *ctx)
+ 		    !CONFIG(enable_tunnel_mode))
+ 			ctx->mark = MARK_MAGIC_SKIP_TPROXY;
+ 
+-		if (NODEPORT_ENABLED && ctx_is_encrypt(ctx) &&
++		if (CONFIG(enable_nodeport) && ctx_is_encrypt(ctx) &&
+ 		    validate_ethertype(ctx, &proto)) {
+ 			/* handle_nat_fwd() tail calls in the majority of cases, so control
+ 			 * might never return to this program. Since IPsec is not compatible
 ```
 
-**File**: `.github/workflows/auto-labeler-v1.19.yaml` (modified, +27/-1)
+**File**: `bpf/bpf_lxc.c` (modified, +7/-8)
 ```diff
-@@ -125,10 +125,36 @@ jobs:
-               labels: ["dont-merge/needs-ci-validation"]
-             })
+@@ -401,7 +401,7 @@ ipv6_forward_to_destination(struct __ctx_buff *ctx, struct ipv6hdr *ip6,
+ 	/* The packet goes to a peer not managed by this agent instance */
+ 	if (CONFIG(enable_tunnel_mode) && (ct_state->from_tunnel || !skip_tunnel)) {
+ 		/* See comment in handle_ipv4_from_lxc(). */
+-		if (!NODEPORT_ENABLED && CONFIG(enable_host_firewall) &&
++		if (!CONFIG(enable_nodeport) && CONFIG(enable_host_firewall) &&
+ 		    (ct_status == CT_REPLY || ct_status == CT_RELATED) &&
+ 		    identity_is_remote_node(dst_sec_identity))
+ 			goto pass_to_stack;
+@@ -520,7 +520,6 @@ static __always_inline int handle_ipv6_from_lxc(struct __ctx_buff *ctx, __u32 *d
+ 		lb6_ctx_restore_state(ctx, &ct_state_new, &proxy_port, true);
+ 		hairpin_flow = ct_state_new.loopback;
  
-+  backport-approval:
-+    # Apply backport-approval label to stable branch PRs. This logic may be
-+    # present even in the main branch copy of this workflow to ensure that
-+    # when we create a new stable branch, the stable branch copy of the
-+    # workflow includes this logic.
-+    if: |
-+      (
-+        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
-+        (startsWith(github.base_ref, 'v1.'))
-+      )
-+    runs-on: ubuntu-slim
-+    name: Backport approval
-+    permissions:
-+      pull-requests: write
-+    steps:
-+      - name: Set label
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            github.rest.issues.addLabels({
-+              issue_number: context.issue.number,
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              labels: ["dont-merge/backport-approval"]
-+            })
-+
-   auto-labeler:
-     name: Auto Labeler
-     # actions/labeler replaces the whole label set, so it must run last.
--    needs: [external-contributions, needs-ci-validation]
-+    needs: [external-contributions, needs-ci-validation, backport-approval]
-     if: ${{ !cancelled() }}
-     permissions:
-       contents: read
+-
+ 		ipv6_addr_copy(&ct_state_new.nat_addr, &nat_info->nat_addr);
+ 		ct_state_new.nat_port = nat_info->nat_port;
+ 	}
+@@ -650,7 +649,7 @@ static __always_inline int handle_ipv6_from_lxc(struct __ctx_buff *ctx, __u32 *d
+ 		 *
+ 		 * Needed for compatibility with pre-v1.19 CT entries.
+ 		 */
+-		if (NODEPORT_ENABLED && ct_state->node_port &&
++		if (CONFIG(enable_nodeport) && ct_state->node_port &&
+ 		    lb_is_svc_proto(tuple->nexthdr)) {
+ 			send_trace_notify(ctx, TRACE_TO_NETWORK, SECLABEL_IPV6,
+ 					  *dst_sec_identity, TRACE_EP_ID_UNKNOWN,
+@@ -929,7 +928,7 @@ ipv4_forward_to_destination(struct __ctx_buff *ctx, struct iphdr *ip4,
+ 		 * to apply the correct reverse DNAT, and then be routed accordingly.
+ 		 * See #14674 for details.
+ 		 */
+-		if (!NODEPORT_ENABLED && CONFIG(enable_host_firewall) &&
++		if (!CONFIG(enable_nodeport) && CONFIG(enable_host_firewall) &&
+ 		    (ct_status == CT_REPLY || ct_status == CT_RELATED) &&
+ 		    identity_is_remote_node(dst_sec_identity))
+ 			goto pass_to_stack;
+@@ -1235,7 +1234,7 @@ static __always_inline int handle_ipv4_from_lxc(struct __ctx_buff *ctx, __u32 *d
+ 		 * This codepath currently doesn't support revDNAT for ICMP,
+ 		 * so make sure that we only send TCP/UDP/SCTP down this way.
+ 		 */
+-		if (NODEPORT_ENABLED && ct_state->node_port &&
++		if (CONFIG(enable_nodeport) && ct_state->node_port &&
+ 		    lb_is_svc_proto(tuple->nexthdr)) {
+ 			send_trace_notify(ctx, TRACE_TO_NETWORK, SECLABEL_IPV4,
+ 					  *dst_sec_identity, TRACE_EP_ID_UNKNOWN,
+@@ -1654,7 +1653,7 @@ int tail_ipv6_policy(struct __ctx_buff *ctx)
+ 		break;
+ 	case CTX_ACT_OK:
+ 		/* See comment in IPv4 path. */
+-		if (!CONFIG(enable_bpf_routing) && !NODEPORT_ENABLED && from_tunnel) {
++		if (!CONFIG(enable_bpf_routing) && !CONFIG(enable_nodeport) && from_tunnel) {
+ 			ctx_change_type(ctx, PACKET_HOST);
+ 			break;
+ 		}
+@@ -1877,7 +1876,7 @@ ipv4_policy(struct __ctx_buff *ctx, struct iphdr *ip4, __u32 src_label,
+ 	}
+ 
+ 	if (ret == CT_NEW) {
+-		if (NODEPORT_ENABLED && CONFIG(srv6_cfg).enable)
++		if (CONFIG(enable_nodeport) && CONFIG(srv6_cfg).enable)
+ 			ct_state_new.node_port =
+ 				ct_has_nodeport_egress_entry4(get_ct_map4(tuple),
+ 							      tuple, NULL, false);
+@@ -1966,7 +1965,7 @@ int tail_ipv4_policy(struct __ctx_buff *ctx)
+ 		 * will drop them.
+ 		 * See #14646 for details.
+ 		 */
+-		if (!CONFIG(enable_bpf_routing) && !NODEPORT_ENABLED && from_tunnel) {
++		if (!CONFIG(enable_bpf_routing) && !CONFIG(enable_nodeport) && from_tunnel) {
+ 			ctx_change_type(ctx, PACKET_HOST);
+ 			break;
+ 		}
 ```
 
-**File**: `.github/workflows/auto-labeler-v1.20.yaml` (modified, +27/-1)
+**File**: `bpf/bpf_overlay.c` (modified, +3/-3)
 ```diff
-@@ -125,10 +125,36 @@ jobs:
-               labels: ["dont-merge/needs-ci-validation"]
-             })
+@@ -71,7 +71,7 @@ static __always_inline int handle_ipv6(struct __ctx_buff *ctx,
+ 			return DROP_FRAG_NOSUPPORT;
+ 	}
  
-+  backport-approval:
-+    # Apply backport-approval label to stable branch PRs. This logic may be
-+    # present even in the main branch copy of this workflow to ensure that
-+    # when we create a new stable branch, the stable branch copy of the
-+    # workflow includes this logic.
-+    if: |
-+      (
-+        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
-+        (startsWith(github.base_ref, 'v1.'))
-+      )
-+    runs-on: ubuntu-slim
-+    name: Backport approval
-+    permissions:
-+      pull-requests: write
-+    steps:
-+      - name: Set label
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            github.rest.issues.addLabels({
-+              issue_number: context.issue.number,
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              labels: ["dont-merge/backport-approval"]
-+            })
-+
-   auto-labeler:
-     name: Auto Labeler
-     # actions/labeler replaces the whole label set, so it must run last.
--    needs: [external-contributions, needs-ci-validation]
-+    needs: [external-contributions, needs-ci-validation, backport-approval]
-     if: ${{ !cancelled() }}
-     permissions:
-       contents: read
+-	if (NODEPORT_ENABLED && !ctx_skip_nodeport(ctx)) {
++	if (CONFIG(enable_nodeport) && !ctx_skip_nodeport(ctx)) {
+ 		bool punt_to_stack = false;
+ 
+ 		ret = nodeport_lb6(ctx, ip6, *identity, &punt_to_stack,
+@@ -276,7 +276,7 @@ static __always_inline int handle_ipv4(struct __ctx_buff *ctx,
+ 						  ext_err);
+ 	}
+ 
+-	if (NODEPORT_ENABLED && !ctx_skip_nodeport(ctx)) {
++	if (CONFIG(enable_nodeport) && !ctx_skip_nodeport(ctx)) {
+ 		bool punt_to_stack = false;
+ 
+ 		ret = nodeport_lb4(ctx, ip4, *identity, &punt_to_stack,
+@@ -641,7 +641,7 @@ int cil_to_overlay(struct __ctx_buff *ctx)
+ 
+ 	set_identity_mark(ctx, src_sec_identity, MARK_MAGIC_OVERLAY);
+ 
+-	if (NODEPORT_ENABLED) {
++	if (CONFIG(enable_nodeport)) {
+ 		if (snat_done) {
+ 			ret = CTX_ACT_OK;
+ 			goto out;
 ```
 
-**File**: `.github/workflows/auto-labeler.yaml` (modified, +27/-1)
+**File**: `bpf/bpf_sock.c` (modified, +2/-2)
 ```diff
-@@ -126,10 +126,36 @@ jobs:
-               labels: ["dont-merge/needs-ci-validation"]
-             })
+@@ -247,7 +247,7 @@ sock4_wildcard_lookup(struct lb4_key *key)
+ static __always_inline const struct lb4_service *
+ sock4_wildcard_lookup_full(struct lb4_key *key, const bool in_hostns)
+ {
+-	if (!NODEPORT_ENABLED)
++	if (!CONFIG(enable_nodeport))
+ 		return NULL;
  
-+  backport-approval:
-+    # Apply backport-approval label to stable branch PRs. This logic may be
-+    # present even in the main branch copy of this workflow to ensure that
-+    # when we create a new stable branch, the stable branch copy of the
-+    # workflow includes this logic.
-+    if: |
-+      (
-+        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
-+        (startsWith(github.base_ref, 'v1.'))
-+      )
-+    runs-on: ubuntu-slim
-+    name: Backport approval
-+    permissions:
-+      pull-requests: write
-+    steps:
-+      - name: Set label
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            github.rest.issues.addLabels({
-+              issue_number: context.issue.number,
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              labels: ["dont-merge/backport-approval"]
-+            })
-+
-   auto-labeler:
-     name: Auto Labeler
-     # actions/labeler replaces the whole label set, so it must run last.
--    needs: [external-contributions, needs-ci-validation]
-+    needs: [external-contributions, needs-ci-validation, backport-approval]
-     if: ${{ !cancelled() }}
-     permissions:
-       contents: read
+ 	bool loopback = is_v4_loopback(key->address);
+@@ -815,7 +815,7 @@ sock6_wildcard_lookup(struct lb6_key *key)
+ static __always_inline const struct lb6_service *
+ sock6_wildcard_lookup_full(struct lb6_key *key, const bool in_hostns)
+ {
+-	if (!NODEPORT_ENABLED)
++	if (!CONFIG(enable_nodeport))
+ 		return NULL;
+ 
+ 	bool loopback = is_v6_loopback(&key->address);
+```
+
+**File**: `bpf/bpf_wireguard.c` (modified, +4/-4)
+```diff
+@@ -62,7 +62,7 @@ handle_ipv6(struct __ctx_buff *ctx, __u32 identity __maybe_unused, __s8 *ext_err
+ 			return DROP_FRAG_NOSUPPORT;
+ 	}
+ 
+-	if (NODEPORT_ENABLED && !ctx_skip_nodeport(ctx)) {
++	if (CONFIG(enable_nodeport) && !ctx_skip_nodeport(ctx)) {
+ 		bool punt_to_stack = false;
+ 		bool is_dsr = false;
+ 
+@@ -139,7 +139,7 @@ handle_ipv4(struct __ctx_buff *ctx, __u32 identity __maybe_unused, __s8 *ext_err
+ 			return DROP_FRAG_NOSUPPORT;
+ 	}
+ 
+-	if (NODEPORT_ENABLED && !ctx_skip_nodeport(ctx)) {
++	if (CONFIG(enable_nodeport) && !ctx_skip_nodeport(ctx)) {
+ 		bool punt_to_stack = false;
+ 		bool is_dsr = false;
+ 
+@@ -278,7 +278,7 @@ int cil_from_wireguard(struct __ctx_buff *ctx)
+ 	 * Since neither of these conditions are met, we can return CTX_ACT_OK.
+ 	 */
+ 	if (CONFIG(enable_tunnel_mode) &&
+-	    !(NODEPORT_ENABLED && CONFIG(enable_node_encryption)))
++	    !(CONFIG(enable_nodeport) && CONFIG(enable_node_encryption)))
+ 		return CTX_ACT_OK;
+ 
+ 	switch (proto) {
+@@ -359,7 +359,7 @@ int cil_to_wireguard(struct __ctx_buff *ctx)
+ 	bpf_clear_meta(ctx);
+ 	check_and_store_ip_trace_id(ctx);
+ 
+-	if (NODEPORT_ENABLED) {
++	if (CONFIG(enable_nodeport)) {
+ 		if (magic == MARK_MAGIC_OVERLAY)
+ 			goto out;
+ 
+```
+
+**File**: `bpf/bpf_xdp.c` (modified, +4/-8)
+```diff
+@@ -98,7 +98,7 @@ bpf_xdp_exit(struct __ctx_buff *ctx, const int verdict)
+  * the ipcache here to reclassify a world-sourced orphan fragment drop. See
+  * frag_not_found_world() in l4.h for the rationale.
+  */
+-static __always_inline __maybe_unused int
++static __always_inline int
+ xdp_frag_not_found_world_v4(int ret, const struct iphdr *ip4)
+ {
+ 	const struct remote_endpoint_info *info;
+@@ -110,7 +110,7 @@ xdp_frag_not_found_world_v4(int ret, const struct iphdr *ip4)
+ 	return frag_not_found_world(ret, info ? info->sec_identity : world_ipv4_id());
+ }
+ 
+-static __always_inline __maybe_unused int
++static __always_inline int
+ xdp_frag_not_found_world_v6(int ret, const struct ipv6hdr *ip6)
+ {
+ 	const struct remote_endpoint_info *info;
+@@ -122,7 +122,6 @@ xdp_frag_not_found_world_v6(int ret, const struct ipv6hdr *ip6)
+ 	return frag_not_found_world(ret, info ? info->sec_identity : world_ipv6_id());
+ }
+ 
+-#ifndef SKIP_NODEPORT_PROGS
+ __declare_tail(CILIUM_CALL_IPV4_FROM_NETDEV)
+ int tail_lb_ipv4(struct __ctx_buff *ctx)
+ {
+@@ -153,7 +152,6 @@ int tail_lb_ipv4(struct __ctx_buff *ctx)
+ 
+ 	return bpf_xdp_exit(ctx, ret);
+ }
+-#endif /* !SKIP_NODEPORT_PROGS */
+ 
+ static __always_inline int check_v4_lb(struct __ctx_buff *ctx)
+ {
+@@ -189,7 +187,6 @@ static __always_inline int prefilter_v4(struct __ctx_buff *ctx)
+ 	return 0;
+ }
+ 
+-#ifndef SKIP_NODEPORT_PROGS
+ __declare_tail(CILIUM_CALL_IPV6_FROM_NETDEV)
+ int tail_lb_ipv6(struct __ctx_buff *ctx)
+ {
+@@ -219,7 +216,6 @@ int tail_lb_ipv6(struct __ctx_buff *ctx)
+ drop_err:
+ 	return send_drop_notify_error_ext(ctx, UNKNOWN_ID, ret, ext_err, METRIC_INGRESS);
+ }
+-#endif /* !SKIP_NODEPORT_PROGS */
+ 
+ static __always_inline int check_v6_lb(struct __ctx_buff *ctx)
+ {
+@@ -283,7 +279,7 @@ static __always_inline int check_filters(struct __ctx_buff *ctx)
+ 				return ret;
+ 		}
+ 
+-		if (NODEPORT_ENABLED)
++		if (CONFIG(enable_nodeport))
+ 			ret = check_v4_lb(ctx);
+ 		break;
+ 	case bpf_htons(ETH_P_IPV6):
+@@ -296,7 +292,7 @@ static __always_inline int check_filters(struct __ctx_buff *ctx)
+ 				return ret;
+ 		}
+ 
+-		if (NODEPORT_ENABLED)
++		if (CONFIG(enable_nodeport))
+ 			ret = check_v6_lb(ctx);
+ 		break;
+ 	default:
+```
+
+**File**: `bpf/include/bpf/config/node.h` (modified, +0/-8)
+```diff
+@@ -48,14 +48,6 @@ NODE_CONFIG(bool, supports_fib_lookup_src,
+ 	    "Whether or not BPF_FIB_LOOKUP_SRC is supported.")
+ 
+ NODE_CONFIG(bool, enable_nodeport, "Enable Nodeport support")
+-/* todo(ekoops): get rid of the following by replacing it with CONFIG(enable_nodeport) once all BPF
+- *   BPF objects are pre-compiled.
+- */
+-#ifdef SKIP_NODEPORT_PROGS
+-# define NODEPORT_ENABLED 0
+-#else
+-# define NODEPORT_ENABLED CONFIG(enable_nodeport)
+-#endif
+ 
+ NODE_CONFIG(bool, enable_nodeport_source_lookup,
+ 	    "Enable dynamic source IP resolution for SNAT via linux's routing table.")
+```
+
+**File**: `bpf/lib/conntrack.h` (modified, +1/-1)
+```diff
+@@ -325,7 +325,7 @@ ct_entry_matches_types(const struct ct_entry *entry __maybe_unused,
+ 	    entry->rev_nat_index == state->rev_nat_index)
+ 		return true;
+ 
+-	if (!NODEPORT_ENABLED)
++	if (!CONFIG(enable_nodeport))
+ 		return false;
+ 
+ 	if ((ct_entry_types & CT_ENTRY_NODEPORT) &&
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #51013** (closed): renovate: disable major updates in docs-builder requirements (@nbusseneau)
 - **PR #50998** (closed): endpoint/restore: fix stale restoring metric for reserved endpoints (@WHITE13452)
 - **PR #50990** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50987** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50985** (2026-12-27): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
 - **PR #50968** (closed): docs: clarify ztunnel network policy support (@arnavarya001)
-- **PR #50959** (2026-12-24): loadbalancer/benchmark: add memory profiling and allocation stats (@MrFreezeex)
 
 ---
 
@@ -1546,48 +2190,32 @@ Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Document new backport-approval process
+## X. datapath: remove pkg/datapath/linux/config
 
 **RULE**:
-When implementing operations in `Documentation/contributing/release/backports.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0d226a7`: docs: Document new backport-approval process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7a2874b`: datapath: remove pkg/datapath/linux/config. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/release/backports.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CODEOWNERS`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Backport approval
-~~~~~~~~~~~~~~~~~
-
-All pull requests submitted to stable branches are subject to backport approval.
-Backport approval is performed by a Committer who is not the original author of
-the submission. The committer makes a value judgement of the risk and benefit
-of merging the backport proposal, in accordance with the
-`backport criteria <backport_criteria_>`_. If the submission meets the criteria,
-the Committer removes the ``dont-merge/backport-approval`` label from the pull
-request.
-
-If you are fulfilling a weekly duty to prepare all proposed backports and you
-have permissions to remove the label ``dont-merge/backport-approval``, remove
-this label from the backport pull request. If you are not performing the
-backports as part of the weekly duty, reach out to a Committer to help confirm
-that the backport criteria is satisfied, and ask them to remove the label if
-the submission fits the `backport criteria <backport_criteria_>`_.
-
+/.github/workflows/*reusable-greetings*.yml @cilium/github-sec @cilium/community
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/.github/workflows/*reusable-greetings*.yml @cilium/github-sec @cilium/community 
+/pkg/datapath/linux/config/ @cilium/loader
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0d226a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7a2874b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

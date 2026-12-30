@@ -22810,3 +22810,7 @@
 | `CYCLE-20261230-1WHU` | `2026-12-30T09:40:00.834Z` | `mengangs/ipadn` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16603` | Yes (`19ddb1fc...`) |
 | `CYCLE-20261230-YGJA` | `2026-12-30T10:05:19.798Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`e8780756...`) |
 | `CYCLE-20261230-YJS6` | `2026-12-30T10:05:24.006Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16604` | Yes (`88e02bd3...`) |
+| `CYCLE-20261230-QEOV` | `2026-12-30T10:27:03.775Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`2fc5e300...`) |
+| `CYCLE-20261230-QGLW` | `2026-12-30T10:27:06.260Z` | `sheprd-labs/sheprd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16605` | Yes (`6e3eafbb...`) |
+| `CYCLE-20261230-QKB2` | `2026-12-30T10:27:11.054Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16606` | Yes (`c1441687...`) |
+| `CYCLE-20261230-QP65` | `2026-12-30T10:27:17.357Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16607` | Yes (`f30abad3...`) |

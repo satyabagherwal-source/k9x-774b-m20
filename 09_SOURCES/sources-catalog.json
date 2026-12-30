@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "f0d226a7",
+    "sourceVersion": "e32a7a13",
     "license": "Apache-2.0",
-    "contentHash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
-    "lastHarvestedAt": "2026-12-30T01:45:48.474Z",
+    "contentHash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
+    "lastHarvestedAt": "2026-12-30T10:27:17.363Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -10615,8 +10615,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
     "sourceVersion": "hf-comfy-org-fibo-2.0",
     "license": "Open-Source",
-    "contentHash": "52fb31a411ec96900d8581e6d8a2e2f7e5888b75265e50fde36e0b592cf68e8b",
-    "lastHarvestedAt": "2026-12-22T06:39:16.749Z",
+    "contentHash": "2fc5e3009510963a74b8ad95666e719c0ad348312fc35c05a48c2ae14b3830cd",
+    "lastHarvestedAt": "2026-12-30T10:27:03.780Z",
     "learningId": "learn-huggingface-comfy-org-fibo-2-0"
   },
   "hf-ornith-ai-ornith-1.5-122b": {
@@ -14723,10 +14723,10 @@
     "repository": "pierridotite/mobile-agent-testers",
     "platform": "github",
     "sourceUrl": "https://github.com/pierridotite/mobile-agent-testers",
-    "sourceVersion": "5ade1d31",
+    "sourceVersion": "5d7ccc9c",
     "license": "MIT",
-    "contentHash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
-    "lastHarvestedAt": "2026-12-23T10:01:05.262Z",
+    "contentHash": "c144168797dec6e64c1db079aa1c7ca3490fe04f45998373aac3bf4015941fa0",
+    "lastHarvestedAt": "2026-12-30T10:27:11.060Z",
     "learningId": "learn-github-pierridotite-mobile-agent-testers"
   },
   "kuratlielia-uiarc": {
@@ -15583,10 +15583,10 @@
     "repository": "sheprd-labs/sheprd",
     "platform": "github",
     "sourceUrl": "https://github.com/sheprd-labs/sheprd",
-    "sourceVersion": "d9e6f1d9",
+    "sourceVersion": "210ae069",
     "license": "Apache-2.0",
-    "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
-    "lastHarvestedAt": "2026-12-28T11:16:16.749Z",
+    "contentHash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
+    "lastHarvestedAt": "2026-12-30T10:27:06.266Z",
     "learningId": "learn-github-sheprd-labs-sheprd"
   },
   "hf-zyphra-zonos3-small": {

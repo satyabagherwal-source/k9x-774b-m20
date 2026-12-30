@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T10:05:34.703Z",
+  "last_updated": "2026-12-30T10:27:28.878Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42848,
+  "total_items": 42856,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "f0d226a7",
-      "content_hash": "4349e1bc44579a1513e0bdbd7b7306522de54da821e5805a01c8a962de9ada83",
+      "source_version": "e32a7a13",
+      "content_hash": "7b39a7a6df5f589a91b97e30e1cae58f2c1a2498495a77693dc16104cca4c957",
       "domain_letter": "B",
-      "persisted_at": "2026-12-30T01:45:49.481Z"
+      "persisted_at": "2026-12-30T10:27:18.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "f0d226a7",
-      "content_hash": "b9de0089c14a9cbed75f8451fa5e13ac9e18eca6caccd6ea72735563e0e72234",
+      "source_version": "e32a7a13",
+      "content_hash": "2dfeb59f85c73bd6b94b2312241d60bb1c65c4cf182a686634e9677c929cf479",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:45:49.976Z"
+      "persisted_at": "2026-12-30T10:27:18.770Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -215634,8 +215634,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f0d226a7",
-      "content_hash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
+      "source_version": "e32a7a13",
+      "content_hash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -216083,6 +216083,11 @@
           "number": 16532,
           "title": "Document new backport-approval process",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16607,
+          "title": "remove pkg/datapath/linux/config",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216090,7 +216095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T01:45:47.810Z",
+      "verified_at": "2026-12-30T10:27:16.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305259,7 +305264,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "52fb31a411ec96900d8581e6d8a2e2f7e5888b75265e50fde36e0b592cf68e8b",
+      "content_hash": "2fc5e3009510963a74b8ad95666e719c0ad348312fc35c05a48c2ae14b3830cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "promoted_rules": [],
@@ -305268,7 +305273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:39:16.321Z",
+      "verified_at": "2026-12-30T10:27:03.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305285,9 +305290,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "repository": "Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "67c00371d0fcdbdc9c00004e3278710f60d533f75130f921a3f7c551fc99607d",
+      "content_hash": "6cb78bc637288965f7973f83c766f2e0e60dbda426befecad1634418cd518a4f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:39:17.156Z"
+      "persisted_at": "2026-12-30T10:27:04.309Z"
     },
     "rule-9022": {
       "learning_id": "rule-9022",
@@ -305323,9 +305328,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "635ec0add95aa7bb4c05ff75337f29c62cf1cbbf2ffe415e014d133a8adf841a",
+      "content_hash": "def90d0a4f9ae57056911dfe8be5c950a63ae2f3e78cdd6f9ba73a2569f37fda",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:39:35.952Z"
+      "persisted_at": "2026-12-30T10:27:26.489Z"
     },
     "learn-huggingface-krafton-raon-1-mini-preview": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
@@ -493787,8 +493792,8 @@
       "slug": "pierridotite-mobile-agent-testers",
       "platform": "github",
       "source_url": "https://github.com/pierridotite/mobile-agent-testers",
-      "source_version": "5ade1d31",
-      "content_hash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
+      "source_version": "5d7ccc9c",
+      "content_hash": "c144168797dec6e64c1db079aa1c7ca3490fe04f45998373aac3bf4015941fa0",
       "dossier_path": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "promoted_rules": [
@@ -493821,6 +493826,11 @@
           "number": 15599,
           "title": "Empirical Invariant Guard in opencode_agent.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16606,
+          "title": "Add optional pre-run setup stage via fixtures setup_brief",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -493828,7 +493838,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T10:01:04.696Z",
+      "verified_at": "2026-12-30T10:27:10.447Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -493883,9 +493893,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pierridotite-mobile-agent-testers-learnings",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "1237b931dbe1278878a2cc7672bbc86232834ebb98b212b155dfa508f93a6d45",
+      "content_hash": "660db051b02c7e3b6286b01f5e5b74f2412cebca8983f59f1462a10d1d90ee47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:01:12.687Z"
+      "persisted_at": "2026-12-30T10:27:28.878Z"
     },
     "learn-github-someengineering-fixinventory": {
       "learning_id": "learn-github-someengineering-fixinventory",
@@ -582545,8 +582555,8 @@
       "slug": "sheprd-labs-sheprd",
       "platform": "github",
       "source_url": "https://github.com/sheprd-labs/sheprd",
-      "source_version": "d9e6f1d9",
-      "content_hash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
+      "source_version": "210ae069",
+      "content_hash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
       "dossier_path": "07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
       "promoted_rules": [
@@ -582569,6 +582579,11 @@
           "number": 16273,
           "title": "Non-Destructive Folding Invariant for Rich Agent Artifacts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16605,
+          "title": "ci(release): cancel a main beta when any build job fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -582576,7 +582591,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T11:16:16.225Z",
+      "verified_at": "2026-12-30T10:27:05.713Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -582618,10 +582633,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-design-intelligence-sheprd-labs-sheprd-core-invariants.md",
       "title": "Design Intelligence: sheprd-labs/sheprd Core Invariants",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "00bc2391",
-      "content_hash": "d49e91400f411519399bbe679bcccafedb52dc42c87bce7fd1cca75e8b5abebd",
+      "source_version": "210ae069",
+      "content_hash": "fd2ba57ea335800237dd0f757c69639e0edec0e3d24cae604cbf9c5c27af4b8f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-26T05:06:44.407Z"
+      "persisted_at": "2026-12-30T10:27:07.258Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd",
@@ -582642,10 +582657,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/sheprd-labs-sheprd-agent-contract-sheprd-labs-sheprd-autonomous-specialist-perso.md",
       "title": "Agent Contract: sheprd-labs/sheprd Autonomous Specialist Persona",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "d9e6f1d9",
-      "content_hash": "c56d694954d1e34b282e6dc59c1678b099032842ae4db4cac31f40fa8c3e6526",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-28T11:16:18.994Z"
+      "source_version": "210ae069",
+      "content_hash": "094d513a4b1e2eb6a3621778f842b7143fa52038b54734248be903803d322367",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T10:27:07.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd",
@@ -582654,10 +582669,10 @@
       "relative_path": "08_VERIFICATION/sheprd-labs-sheprd-verification-protocol-empirical-defect-shield-for-sheprd-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for sheprd-labs/sheprd",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "d9e6f1d9",
-      "content_hash": "ed345d1f494a09a613b42626790e2478762ca04bbb77ca21c88357f242661844",
+      "source_version": "210ae069",
+      "content_hash": "440d32e95c90ce6822aeeae47a6ee2e901d225f35ccd7276c7a19a76afd4004f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:16:19.360Z"
+      "persisted_at": "2026-12-30T10:27:08.311Z"
     },
     "candidate_directive-android-delete-a-computer-s-chat-drafts-when-it-unpairs-this-phone": {
       "item_id": "candidate_directive-android-delete-a-computer-s-chat-drafts-when-it-unpairs-this-phone",
@@ -582679,9 +582694,9 @@
       "title": "Design Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e516ce1c78d0fedb5419205de5b4c9676875431ec15c956392378647e9222ed",
+      "content_hash": "17d4507e75964e1d147c6c16e4b34058758747febebde334a8da1fbc09da4986",
       "domain_letter": "F",
-      "persisted_at": "2026-12-26T05:06:56.861Z"
+      "persisted_at": "2026-12-30T10:27:24.573Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd-learnings",
@@ -582703,9 +582718,9 @@
       "title": "Agent Contract: sheprd-labs-sheprd-learnings Autonomous Specialist Persona",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "b215c5d370559d96455073a531d914fc783eb495526498ca6714855c0936553d",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-28T11:16:24.991Z"
+      "content_hash": "2fa3d2f82f9e248663e262c121b16073811c935b4b0f2b6646a3a24b5bb1015c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T10:27:25.032Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd-learnings",
@@ -582715,9 +582730,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sheprd-labs-sheprd-learnings",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "465b06a047b9ac28a4aaf9d542fe40d0de4756a20b78867dd3298fd98a5b8044",
+      "content_hash": "6c74c436a6be68a13264ac4357c428a5048e4a49fc9c8678aa3d2702fb1a38d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:16:25.322Z"
+      "persisted_at": "2026-12-30T10:27:25.438Z"
     },
     "rule-16002": {
       "learning_id": "rule-16002",
@@ -604612,6 +604627,108 @@
       "content_hash": "6762f79980ee1d5df2c5bd26526336d3b0b0ac25f1af89b1f3bc7014eaad9ce1",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T10:05:31.291Z"
+    },
+    "rule-16605": {
+      "learning_id": "rule-16605",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16605,
+      "title": "ci(release): cancel a main beta when any build job fails",
+      "source_url": "https://github.com/sheprd-labs/sheprd",
+      "source_version": "210ae069",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T10:27:05.713Z"
+    },
+    "candidate_directive-ci-release-cancel-a-main-beta-when-any-build-job-fails": {
+      "item_id": "candidate_directive-ci-release-cancel-a-main-beta-when-any-build-job-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUBP-ci-release-cancel-a-main-beta-when-any-build-job-fails.md",
+      "title": "ci(release): cancel a main beta when any build job fails",
+      "repository": "sheprd-labs-sheprd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0725775dab7d49685717c783a9f7de2af9ff73cbabd7c0951f1bbff4d6601b4",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T10:27:24.039Z"
+    },
+    "rule-16606": {
+      "learning_id": "rule-16606",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16606,
+      "title": "Add optional pre-run setup stage via fixtures setup_brief",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "5d7ccc9c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T10:27:10.447Z"
+    },
+    "candidate_directive-add-optional-pre-run-setup-stage-via-fixtures-setup_brief": {
+      "item_id": "candidate_directive-add-optional-pre-run-setup-stage-via-fixtures-setup_brief",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QXBB-add-optional-pre-run-setup-stage-via-fixtures-setup_brief.md",
+      "title": "Add optional pre-run setup stage via fixtures setup_brief",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6b6988be75483a52da5b223f679f926a45af443347e39e56a3c0d52807ddeb8",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T10:27:27.912Z"
+    },
+    "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pierridotite-mobile-agent-testers-human-need-intelligence-pierridotite-mobile-ag.md",
+      "title": "Human & Need Intelligence: pierridotite/mobile-agent-testers Core Invariants",
+      "repository": "pierridotite/mobile-agent-testers",
+      "source_version": "5d7ccc9c",
+      "content_hash": "f60675ba69e918e04e77ff1fde2bf583c4d8773ae580fa22f0b3783e4b68aee4",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T10:27:12.075Z"
+    },
+    "rule-16607": {
+      "learning_id": "rule-16607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16607,
+      "title": "remove pkg/datapath/linux/config",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "e32a7a13",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T10:27:16.774Z"
+    },
+    "candidate_directive-remove-pkg-datapath-linux-config": {
+      "item_id": "candidate_directive-remove-pkg-datapath-linux-config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QPK3-remove-pkg-datapath-linux-config.md",
+      "title": "remove pkg/datapath/linux/config",
+      "repository": "cilium/cilium",
+      "source_version": "e32a7a13",
+      "content_hash": "fd67b4b43f78d3707a5e5cbb31cab36d8325d255f5b42f695bb5c6da8d51cc45",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-30T10:27:17.861Z"
+    },
+    "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria": {
+      "item_id": "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pierridotite-mobile-agent-testers-learnings-human-need-intelligence-pierridotite.md",
+      "title": "Human & Need Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a0b677e38ff1e597397f063863ffb0e92f899e1edf01eeb94c387a769d6d724",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T10:27:28.406Z"
     }
   },
   "ai-builder-brain": {

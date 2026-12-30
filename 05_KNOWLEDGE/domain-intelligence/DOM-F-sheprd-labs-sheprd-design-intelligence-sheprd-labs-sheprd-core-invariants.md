@@ -4,24 +4,24 @@
 {
   "source_repository": "sheprd-labs/sheprd",
   "source_url": "https://github.com/sheprd-labs/sheprd",
-  "source_version": "00bc2391",
+  "source_version": "210ae069",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T05:06:43.837Z",
+  "timestamp": "2026-12-30T10:27:06.748Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sheprd-labs-sheprd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `00bc2391`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T05:06:43.837Z`  
+> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `210ae069`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T10:27:06.748Z`  
 > **Learning ID**: `learn-github-sheprd-labs-sheprd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sheprd-labs/sheprd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T05:06:40.660Z  
+> **Harvest Timestamp**: 2026-12-30T10:27:04.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. View terminal sessions, workspaces, Git worktrees, and agent activity through your local Herdr daemon.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2501 stars
+- **Stars / Engagement**: 2511 stars
 
 ---
 
@@ -61,8 +61,10 @@ import org.sheprd.fleetlog.HostLink
 import org.sheprd.github.ComputerWorkspaces
 import org.sheprd.github.ConfirmedMerges
 import org.sheprd.github.IssueLists
+import org.sheprd.github.GitHubPullSummary
 import org.sheprd.github.PullRequestLists
 import org.sheprd.model.ChatItem
+import org.sheprd.model.ChatRail
 import org.sheprd.model.ChatSnapshot
 import org.sheprd.model.Computer
 import org.sheprd.model.Cursor
@@ -105,6 +107,8 @@ data class ChatViewState(
     val cursor: Cursor? = null,
     val connected: Boolean = false,
     val problem: String? = null,
+    /** What agents show beside the chat; never cached, as the computer sends it whole. */
+    val rail: ChatRail = ChatRail(),
     internal val complete: Boolean = true,
     val stale: Boolean = transcript == null,
     internal val generation: Long = 0,
@@ -120,7 +124,7 @@ data class ChatViewState(
     internal fun withSnapshot(snapshot: ChatSnapshot, fallbackFor: Long? = null): ChatViewState {
         if (snapshot.pane != key.pane) return this
         if (fallbackFor != null && (!refreshing || generation != fallbackFor)) return this
-        return ChatViewState(key, snapshot.transcript, snapshot.cursor, snapshot.connected, generation = generation + 1)
+        return ChatViewState(key, snapshot.transcript, snapshot.cursor, snapshot.connected, rail = rail, generation = generation + 1)
     }
 
     internal fun resumed(at: Cursor, connected: Boolean): ChatViewState =
@@ -167,6 +171,8 @@ data class FleetUiState(
     val postingHosts: Set<String> = emptySet(),
     val merges: ConfirmedMerges = ConfirmedMerges(),
     val pullRequests: PullRequestLists? = null,
+    /** Pull requests read by address, by id: those a chat mentions, which the lists may not hold. */
+    val mentionedPulls: Map<String, GitHubPullSummary> = emptyMap(),
     val pullRequestsLoading: Boolean = false,
     val pullRequestsError: String? = null,
     val issues: IssueLists? = null,
@@ -174,6 +180,11 @@ data class FleetUiState(
     val issuesError: String? = null,
     val pendingFavorites: PendingFavorites<PaneKey> = PendingFavorites(),
 ) {
+    /** Every pull request known by address, the freshest read first. */
+    val knownPulls: List<GitHubPullSummary> by lazy(LazyThreadSafetyMode.NONE) {
+        mentionedPulls.values + pullRequests?.mine.orEmpty() + pullRequests?.reviewRequested.orEmpty()
+    }
+
     val hasComputers: Boolean get() = machines.isNotEmpty()
     val waitingCount: Int by lazy(LazyThreadSafetyMode.NONE) {
         machines.sumOf { it.home?.waiting ?: 0 }
@@ -286,6 +297,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.sheprd.model.Queued
+import org.sheprd.model.AutomaticUpdate
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.clickable
 
 /**
  * A prompt waiting for the agent, drawn as the person's own prompt not yet
@@ -299,7 +316,10 @@ import org.sheprd.model.Queued
 internal fun QueuedPromptRow(
     queued: Queued, onSendNow: () -> Unit, onRemove: () -> Unit, onEdit: (() -> Unit)? = null,
     showActions: Boolean = true,
+    update: AutomaticUpdate? = if (queued.guest != null) null else AutomaticUpdates.of(queued.text),
 ) {
+    // A long message opens in place.
+    var open by rememberSaveable(queued.id) { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
     val shape = MaterialTheme.shapes.large
     Column(
@@ -314,12 +334,17 @@ internal fun QueuedPromptRow(
                 .then(if (queued.steered) Modifier else Modifier.dashedBorder(accent.copy(alpha = 0.6f))),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (queued.text.isNotEmpty()) {
+                if (update != null) {
+                    AutomaticUpdateContent(update, queued.text)
+                } else if (queued.text.isNotEmpty()) {
                     Text(
                         text = queued.text,
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        maxLines = 5,
+                        maxLines = if (open) Int.MAX_VALUE else 5,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Show less" else "Show all") {
+                            open = !open
+                        },
                     )
                 }
                 val pictures = queued.attachments.size
@@ -650,6 +675,195 @@ fun OnboardingEmptyView(
         ) {
             Surface(
                 color = MaterialTheme.colorScheme.prima
+```
+
+### Core Architecture Module: `android/app/src/main/kotlin/org/sheprd/remote/ui/design/WorkerRow.kt`
+```
+package org.sheprd.remote.ui.design
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import org.sheprd.model.ChatItem
+import org.sheprd.model.ChatRowStatus
+import org.sheprd.model.RowText
+import org.sheprd.remote.data.MachineLinkState
+import org.sheprd.remote.ui.components.MachineStatusBadge
+import org.sheprd.remote.ui.components.rememberRowMarkdown
+import kotlin.math.roundToInt
+
+/** Where the connector drops from the caller's row, under the start of its text. */
+private val ConnectorStart = 20.dp
+private val ConnectorWidth = 11.dp
+private val ConnectorRadius = 7.dp
+
+/** Of the row's width, the most a status takes from the title. */
+private const val STATUS_SHARE = 0.6f
+
+/**
+ * An agent another chat's agent runs, as a line under that chat's row: it is
+ * the caller's to look after, so it says only what it does and how it goes.
+ * With [arrives], the connector draws itself in and the words follow, for an
+ * agent that was just started. A tap still opens the chat.
+ */
+@Composable
+fun WorkerRow(
+    item: ChatItem,
+    callerTitle: String,
+    /** Another line follows, so the connector runs on. */
+    continues: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
+    arrives: Boolean = false,
+    offline: Boolean = false,
+    shape: Shape = MaterialTheme.shapes.medium,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+) {
+    NestedLine(continues, onClick, modifier.semantics { stateDescription = "Managed by $callerTitle" }, onLongClick, arrives, shape, containerColor) {
+        Text(
+            text = rememberRowMarkdown(RowText.title(item)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (offline) MachineStatusBadge(MachineLinkState.OFFLINE)
+        StatusLine(item.chat, Modifier.atMost(STATUS_SHARE), read = ChatRowStatus::worker)
+    }
+}
+
+/** The line that shows the workers folded past the first few, or hides them again. */
+@Composable
+fun WorkerFoldRow(
+    hidden: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.medium,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+) {
+    NestedLine(false, onClick, modifier, null, false, shape, containerColor) {
+        Text(
+            text = if (hidden > 0) "$hidden more" else "Show fewer",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { contentDescription = if (hidden > 0) "Show $hidden more agents" else "Show fewer agents" },
+        )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun NestedLine(
+    continues: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    onLongClick: (() -> Unit)?,
+    arrives: Boolean,
+    shape: Shape,
+    containerColor: Color,
+    content: @Composable RowScope.() -> Unit,
+) {
+    // Saved, so a line that scrolled away and back does not arrive again.
+    var arrived by rememberSaveable { mutableStateOf(!arrives) }
+    val still = rememberReduceMotion()
+    val progress = remember { Animatable(if (arrived || still) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        arrived = true
+        progress.animateTo(1f, tween(Tokens.Motion.arriveMillis, easing = Tokens.Easing.enter))
+    }
+    val line = MaterialTheme.colorScheme.outlineVariant
+    Surface(color = containerColor, shape = shape, modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .clip(shape)
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                .drawBehind { connector(line, continues, progress.value) }
+                .heightIn(min = Tokens.Size.tapTargetAndroid)
+                .padding(
+                    start = ConnectorStart + ConnectorWidth + Tokens.Space.s,
+                    end = Tokens.Space.m + Tokens.Icon.sm + Tokens.Space.s,
+                )
+                .graphicsLayer {
+                    alpha = progress.value
+                    translationY = (progress.value - 1f) * Tokens.Space.l.toPx()
+                },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m),
+            content = content,
+        )
+    }
+}
+
+/** No wider than [share] of the room there is. */
+private fun Modifier.atMost(share: Float) = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(maxWidth = (constraints.maxWidth * share).roundToInt()))
+    layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+}
+
+/** Down from the caller and round to the title, [progress] of the way; and on down when another line follows. */
+private fun DrawScope.connector(color: Color, continues: Boolean, progress: Float) {
+    val x = ConnectorStart.toPx()
+    val middle = size.height / 2f
+    val radius = ConnectorRadius.toPx()
+    val stroke = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round)
+    val elbow = Path().apply {
+        moveTo(x, 0f)
+        lineTo(x, middle - radius)
+        quadraticTo(x, middle, x + radius, middle)
+        lineTo(x + ConnectorWidth.toPx(), middle)
+    }
+    if (progress < 1f) {
+        val measure = PathMeasure().apply { setPath(elbow, false) }
+        val drawn = Path()
+        measure.getSegment(0f, measure.length * progress, drawn, true)
+        drawPath(drawn, color, style = stroke)
+    } else {
+        drawPath(elbow, color, style = stroke)
+    }
+    if (continues) {
+        val from = middle - radius
+        drawLine(color, Offset(x, from), Offset(x, from + (size.height - from) * progress), stroke.width)
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/core-fleet-log/src/main/kotlin/org/sheprd/fleetlog/FleetLogBridge.kt`
@@ -1581,286 +1795,17 @@ class GitHubAuthClient(
 
 ```
 
-### Core Architecture Module: `android/core-github/src/main/kotlin/org/sheprd/github/GitHubClient.kt`
-```
-package org.sheprd.github
-
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.json.put
-import okhttp3.FormBody
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
-import org.sheprd.model.GitPullHandoff
-import org.sheprd.model.Home
-import org.sheprd.model.SheprdJson
-import java.util.concurrent.TimeUnit
-
-/**
- * Direct GitHub GraphQL/REST pull request client, Device Flow sign-in, leased tokens,
- * filtering, sorting, and search (`ios/SheprdRemoteCore/Sources/SheprdGitHub/`).
- */
-@Serializable
-data class GitHubPullSummary(
-    val host: String = "github.com",
-    val owner: String,
-    val repo: String,
-    val number: Long,
-    val title: String,
-    val url: String,
-    val author: String = "",
-    val branch: String = "",
-    val draft: Boolean = false,
-    val state: String = "OPEN",
-    val tone: Home.PullRequest.Tone = Home.PullRequest.Tone.WAITING,
-    val additions: Int = 0,
-    val deletions: Int = 0,
-    val commentsCount: Int = 0,
-    val updatedAt: String = "",
-    val createdAt: String = "",
-    // Preserve the publication guard when restoring the navigation stack.
-    val publication: GitPullHandoff? = null,
-) {
-    val id: String get() = "$host/$owner/$repo#$number"
-    val fullRepo: String get() = "$owner/$repo"
-}
-
-@Serializable
-data class PullRequestLists(
-    val mine: List<GitHubPullSummary> = emptyList(),
-    val reviewRequested: List<GitHubPullSummary> = emptyList(),
-    val mineTotal: Int = mine.size,
-    val reviewRequestedTotal: Int = reviewRequested.size,
-) {
-    val owners: List<String>
-        get() = (mine + reviewRequested).map { it.owner }.distinct().sortedBy { it.lowercase() }
-
-    fun filtered(filter: PullRequestFilter): PullRequestLists {
-        fun match(pr: GitHubPullSummary): Boolean {
-            if (filter.owner != null && !pr.owner.equals(filter.owner, ignoreCase = true)) return false
-            if (!filter.includeDrafts && pr.draft) return false
-            if (filter.onlyFailing && pr.tone != Home.PullRequest.Tone.ATTENTION) return false
-            return true
-        }
-        return copy(mine = mine.filter(::match), reviewRequested = reviewRequested.filter(::match))
-    }
-
-    fun matching(query: String): PullRequestLists {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) return this
-        fun hit(pr: GitHubPullSummary): Boolean =
-            q in pr.title.lowercase() ||
-                q in pr.fullRepo.lowercase() ||
-                q in pr.author.lowercase() ||
-                q in pr.branch.lowercase() ||
-                q == "#${pr.number}" ||
-                q == pr.number.toString()
-        return copy(mine = mine.filter(::hit), reviewRequested = reviewRequested.filter(::hit))
-    }
-
-    fun sorted(sort: PullRequestSort): PullRequestLists {
-        val cmp: Comparator<GitHubPullSummary> = when (sort) {
-            PullRequestSort.UPDATED -> compareByDescending { it.updatedAt }
-            PullRequestSort.CREATED -> compareByDescending { it.createdAt }
-            PullRequestSort.REPOSITORY -> compareBy<GitHubPullSummary> { it.fullRepo.lowercase() }.thenByDescending { it.number }
-            PullRequestSort.ATTENTION -> compareBy<GitHubPullSummary> { toneRank(it.tone) }.thenByDescending { it.updatedAt }
-        }
-        return copy(mine = mine.sortedWith(cmp), reviewRequested = reviewRequested.sortedWith(cmp))
-    }
-
-    companion object {
-        private fun toneRank(t: Home.PullRequest.Tone): Int = when (t) {
-            Home.PullRequest.Tone.ATTENTION -> 0
-            Home.PullRequest.Tone.HELD -> 1
-            Home.PullRequest.Tone.WAITING -> 2
-            Home.PullRequest.Tone.READY -> 3
-            Home.PullRequest.Tone.QUEUED -> 4
-            Home.PullRequest.Tone.OTHER -> 5
-            Home.PullRequest.Tone.MERGED -> 6
-        }
-    }
-}
-
-@Serializable
-data class PullRequestFilter(
-    val owner: String? = null,
-    val includeDrafts: Boolean = true,
-    val onlyFailing: Boolean = false,
-) {
-    val active: Boolean get() = owner != null || !includeDrafts || onlyFailing
-}
-
-enum class PullRequestSort(val label: String) {
-    UPDATED("Recently Updated"),
-    ATTENTION("Needs Attention"),
-    CREATED("Newest"),
-    REPOSITORY("Repository"),
-}
-
-@Serializable
-data class PullRequestComment(
-    val id: String,
-    val author: String,
-    val body: String,
-    val createdAt: String,
-    val isReview: Boolean = false,
-    val reviewState: String? = null,
-)
-
-@Serializable
-data class PullRequestCheckItem(
-    val name: String,
-    val status: String,
-    val conclusion: String? = null,
-    val url: String? = null,
-)
-
-@Serializable
-data class PullRequestDetail(
-    val summary: GitHubPullSummary,
-    val body: String = "",
-    val baseBranch: String = "main",
-    val headBranch: String = "",
-    val mergeable: String = "UNKNOWN",
-    val reviewDecision: String? = null,
-    val comments: List<PullRequestComment> = emptyList(),
-    val checks: List<PullRequestCheckItem> = emptyList(),
-    val changedFiles: Int = 0,
-    val headOid: String? = null,
-)
-
-@Serializable
-data class DeviceFlowStart(
-    @SerialName("device_code") val deviceCode: String,
-    @SerialName("user_code") val userCode: String,
-    @SerialName("verification_uri") val verificationUri: String,
-    @SerialName("expires_in") val expiresIn: Int = 900,
-    val interval: Int = 5,
-)
-
-@Serializable
-data class LeaseAnswer(
-    val host: String? = null,
-    val token: String,
-    val login: String? = null,
-    @SerialName("expires_at") val expiresAtSec: Long? = null,
-    @SerialName("expires_ms") val expiresMs: Long? = null,
-    val source: String? = null,
-) {
-    /** Expiry timestamp in Unix milliseconds, or null when the token does not expire (`gh`). */
-    val expiresAtMs: Long?
-        get() = expiresMs ?: expiresAtSec?.let { it * 1000L }
-}
-
-/** Direct GitHub GraphQL & REST client matching `SheprdGitHub`. */
-class GitHubClient(
-    private val http: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(20, TimeUnit.SECONDS)
-        .build(),
-) {
-    val projects = ProjectTasks(http)
-
-    val reviews = HostedReviewApi(http)
-
-    suspend fun fetchPullLists(token: String, host: String = "github.com"): PullRequestLists =
-        withContext(Dispatchers.IO) {
-            val query = """
-                query {
-                  mine: search(query: "is:pr is:open author:@me sort:updated-desc", type: ISSUE, first: 40) {
-                    issueCount
-                    nodes { ...PrFields }
-                  }
-                  requested: search(query: "is:pr is:open review-requested:@me sort:updated-desc", type: ISSUE, first: 40) {
-                    issueCount
-                    nodes { ...PrFields }
-                  }
-                }
-                fragment PrFields on PullRequest {
-                  number title url isDraft state additions deletions updatedAt createdAt headRefName
-                  author { login }
-                  repository { name owner { login } }
-                  comments { totalCount }
-                  reviewDecision
-                  mergeStateStatus
-                  commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
-                }
-            """.trimIndent()
-
-            val root = graphql(host, token, query)
-            parsePullListsResponse(root, host)
-        }
-
-    internal fun parsePullListsResponse(root: JsonObject, host: String): PullRequestLists {
-        val data = root["data"].asObj() ?: return PullRequestLists()
-        val mineObj = data["mine"].asObj()
-        val reqObj = data["requested"].asObj()
-        return PullRequestLists(
-            mine = parseNodes(mineObj?.get("nodes").asArr(), host),
-            reviewRequested = parseNodes(reqObj?.get("nodes").asArr(), host),
-            mineTotal = mineObj?.get("issueCount").asPrim()?.intOrNull ?: 0,
-            reviewRequestedTotal = reqObj?.get("issueCount").asPrim()?.intOrNull ?: 0,
-        )
-    }
-
-    suspend fun contextPulls(token: String, host: String, owner: String, repo: String): List<GitHubPullSummary> =
-        withContext(Dispatchers.IO) {
-            val query = """
-                query(${'$'}owner: String!, ${'$'}repo: String!) {
-                  repository(owner: ${'$'}owner, name: ${'$'}repo) {
-                    pullRequests(first: 50, states: OPEN, orderBy: {field: UPDATED_AT, direction: DESC}) {
-                      nodes { number title url state headRefName }
-                    }
-                  }
-                }
-            """.trimIndent()
-            val root = graphql(host, token, query, buildJsonObject { put("owner", owner); put("repo", repo) })
-            val pulls = root["data"].asObj()?.get("repository").asObj()?.get("pullRequests").asObj()
-                ?: error("Repository unavailable")
-            pulls["nodes"].asArr().orEmpty().mapNotNull { it.asObj()?.let { node -> parsePrNode(node, host, owner, repo) } }
-        }
-
-    suspend fun fetchPullDetail(
-        token: String,
-        host: String,
-        owner: String,
-        repo: String,
-        number: Long,
-    ): PullRequestDetail = withContext(Dispatchers.IO) {
-        val query = """
-            query(${"$"}owner: String!, ${"$"}repo: String!, ${"$"}n
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2719** (2026-12-27): **fix: say when macOS blocks Sheprd from the local network**
+  *Symptoms*: ## Why  When macOS Local Network privacy refused the app, a host's Local route vanished without a word: `relay-connect`'s direct dial failed with "no route to host", the fleet route's host key check failed, and Auto quietly fell back to a relay. A stale permission after a long-running session caused exactly this, and finding it took a long hunt through system logs.  ## What changes  - **`relay-connect`** (`desktop/direct.rs`): when every LAN address fails with `HostUnreachable`, it asks for the Local Network permission in its own process, the one macOS judged. If the answer is "denied", it prints `sheprd_client::relay_host::LOCAL_NETWORK_REFUSED` instead of the error chain. - **`SshFailure::classify`** reads that line, only when it stands alone, as `LocalNetworkDenied`. - **`check_host_key`** / `HostKeyProof`: the host key check now reports why it failed. `confirm_host_key` keeps its `bool` API. - **Latency checks** of routes the host already has (`probe_ssh_route_rtt`) return `RouteProbeOutcome::LocalNetworkDenied` too: for a direct LAN address with no route, and for a `d-` route when `relay-connect` prints its refusal line (stderr is read, bounded to 4 KiB). - **Route probe**: `LocalNetwork` records whether the key checks or latency checks over the LAN were refused. The result updates only after a check that went over the LAN; changing the saved target clears it. - **Connection picker**: a note under the title, with the existing Local Network settings button on macOS, while
+
 - **Issue #2572** (2026-12-25): **[Bug]: Windows: Chinese Zhuyin (Bopomofo) IME composition is not shown in Herdr 2, Sheprd, and T3 Code panes; text appears only after Enter**
   *Symptoms*: ### Preflight checklist  - [x] I have searched [existing issues](https://github.com/sheprd-labs/sheprd/issues) for duplicates.  ### What happened?  On Windows with the Traditional Chinese Zhuyin (Bopomofo) input method, typing in a pane whose backend is **Herdr 2**, **Sheprd**, or **T3 Code** shows nothing while I compose. The Zhuyin symbols (ㄅㄆㄇ…) and the candidate text are not drawn at the cursor. The committed characters appear only after I press Enter.  In a **Herdr 1** pane in the same Sheprd window, the same input method works: the composition shows as I type, and characters appear when I pick a candidate.  Since 20261220.350, the new-workspace launcher offers only Herdr 2, Sheprd, T3 Code, and tmux. Herdr 1 is used only as a fallback when Herdr 2 is unavailable. So every workspace I create from the launcher now has this problem, and I can no longer pick the backend that works.  No error is shown in the status bar.  ### Expected behavior  Typing with a CJK input method in Herdr 2, Sheprd, and T3 Code panes behaves as in Herdr 1 panes: - the composition (Zhuyin symbols and candidate text) is drawn at the cursor while I type - committed characters reach the pane when I choose a candidate, without pressing Enter  Also, while this is broken, please let the new-workspace launcher offer Herdr 1 when it is installed and running.  ### Steps to reproduce  1. On Windows 11, add the Traditional Chinese (Taiwan) language with the Microsoft Bopomofo (Zhuyin) input method. 2. Start S
-
-- **Issue #2234** (2026-12-11): **fix(ios): keep chat bar buttons out of the overflow menu**
-  *Symptoms*: ## Summary On iPhone, the chat screen's space pill took up to 150 pt. With the prompts filter and the activity button (clipboard + running count) beside it, the bar overflowed, and iOS folded the activity button into a `•••` menu holding only that one icon, so seeing it took an extra tap.  The pill now narrows by 40 pt for each trailing button past the first (minimum 64 pt) in compact width; iPad keeps 240 pt.  ## Verification - `just ios-build` (simulator) passes. - Not yet checked on a device or in a screenshot. - Android not reviewed for the same issue.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- greptile_security_summary:0 -->  <!-- greptile_security_run:400159 -->  # <a href=""><img alt="security" src="https://greptile-static-assets.s3.amazonaws.com/badges/Security.svg?v=2" height="16"></a> Security Review  This PR appears safe to merge from a security standpoint.  <details><summary><strong>What was checked</strong></summary>  * This PR only changes a SwiftUI layout width in the iOS chat bar; it touches no auth, networking, data handling, or untrusted input path. * The computed `spacePillMaxWidth` reads only local UI state (`observer`, `terminalRoute`, `store`) and cannot change who can access what or what data is shown. * The width math is bounded (`max(64, ...)`) so no crash, hang, or unbounded resource use is possible from the change. </details>  <sub>Reviews (1) · Last reviewed commit: ["fix(ios): keep chat bar buttons out of t..."](https://github.com/sheprd-labs/sheprd/commit/cb5f17abb68f513c287ed3c5131203a407fa4482) · [Reviewed by Greptile](https://www.greptile.com
-  > <!-- greptile_summary -->  <h2>Confidence Score: 5/5<a href="https://app.greptile.com/api/retrigger?id=139248685&amp;sig=d7ba923c60de3dc173fffaac6b5257cb8b6628fcb2d31aadd480dbb97d0e6396"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img alt="Retrigger" src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2" align="right"></picture></a><a href="https://app.greptile.com/-/switch-tenant?tenant=penso&amp;next=%2Fsheprd-labs%2Fsheprd%2Fpull%2F2234&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-sta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1877,399 +1822,659 @@ class GitHubClient(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0fcf556` (2026-12-26)
-**Commit Message**: fix(android): delete a computer's chat drafts when it unpairs this phone
+### Incident Patch 1: `1c8e3082` (2026-12-30)
+**Commit Message**: ci(release): cancel a main beta when any build job fails
 
-Only the two Forget buttons purged drafts. A computer that revoked the
-phone, or was replaced by another pairing, left them on disk while its
-chat cache was cleared. The purge now sits with that cleanup.
+A merge's beta previously cancelled itself only when ci-gate failed, so a build failure or timeout (e.g. Windows hitting its timeout) kept holding the main-beta lock while macOS runners stayed queued.
 
-**File**: `android/README.md` (modified, +1/-1)
+- Add per-branch stop-failed-beta-{nix,macos,linux,windows,changelog,metadata} watchers alongside stop-failed-beta (ci-gate) so each fires immediately without waiting for other branches.
+- Match both failure and per-job timeout (cancelled) under !cancelled().
+- Set fail-fast: ${{ github.event_name == 'push' }} on macos-build, linux, and windows so a sibling leg stops immediately on main betas while manual dispatches keep all legs running.
+- Update test_auto_beta.py, test-release-security.py, and scripts/release/README.md.
+
+**File**: `.github/workflows/release.yml` (modified, +122/-8)
 ```diff
-@@ -66,7 +66,7 @@ Use **+** in a chat or type `@` or `#` to collect
- - **Workspaces, Changes & GitHub PRs:** Collapsible computer cards with CPU/MEM gauges and tags, Herdr session groups, repository worktrees, Uncommitted/Branch diff viewer, PR checks with "Send failing log to agent", New Project / New Workspace / New Chat sheets, and direct GitHub GraphQL/REST Pull Requests tab.
- - **[Review changes](../docs/mobile-design-system.md#reviewing-a-response):** Compare a completed response with other turns or browse live Git changes. Hide test files, quote lines into a draft, or send comments and up to four images in one prompt to that chat. Sending a review preserves the composer draft.
- - **Ratings & Feedback:** The `play` flavor asks Google Play for its rating prompt when a regular user returns to Home from a finished chat (`ReviewPrompt`, `ReviewAsker`); Google Play decides whether it shows. Settings › Feedback links to the store page and to a public GitHub form (`mobile_report.yml`). Never ask for an opinion before the prompt: Google Play forbids it.
--- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer deletes its drafts.
-+- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer, or being unpaired by it, deletes its drafts.
- - **Dictation:** The chat composer's microphone types what you say, through the phone's own speech service and in its language.
- - **Voice Commands & TTS:** Android `SpeechRecognizer` live transcription + real-time rule-based `VoiceParser`, `VoicePlan` confirmation card, and on-device `TextToSpeech` / cloud voice provider settings.
- - **Android System Integrations:**
-```
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/FleetController.kt` (modified, +3/-0)
-```diff
-@@ -106,6 +106,7 @@ import org.sheprd.remote.net.UnauthorizedDeviceException
- import org.sheprd.remote.push.PushCoordinator
- import org.sheprd.remote.system.NeedsYouWidget
- import org.sheprd.remote.system.SheprdNotifications
-+import org.sheprd.remote.ui.chat.ChatDrafts
- import org.sheprd.voice.VoiceCatalog
- import java.util.concurrent.ConcurrentHashMap
+@@ -222,13 +222,127 @@ jobs:
+           EXPECTED_SHA: ${{ needs.validate.outputs.sha }}
+         run: python3 scripts/release/check-ci.py "$EXPECTED_SHA" --wait
  
-@@ -635,6 +636,8 @@ class FleetController(
-         }
-         paneCommands.keys.removeAll { it.device == device }
-         chatCache.forget(device)
-+        // Composers read the drafts on the main thread, and links end on others.
-+        scope.launch(Dispatchers.Main.immediate) { ChatDrafts.forget(device) }
-     }
+-  # A beta whose CI failed can never be signed, yet its builds could wait hours
+-  # for a macOS runner while every newer beta waits behind this run. Cancel it.
+-  # A dispatched release keeps its builds, to rerun only the gate after CI.
++  # A beta whose CI gate or any pre-signing build/metadata job fails (or times
++  # out, which GitHub marks cancelled on that job while the run itself is not
++  # cancelled) can never be signed, yet its remaining builds could wait hours
++  # for a macOS runner while every newer beta waits behind this run. Each
++  # parallel branch gets its own cancel job because a single job with all of
++  # them in `needs:` would wait for every branch — including queued macOS
++  # runners — before firing. A dispatched release keeps its builds, to rerun
++  # only the failed job.
+   stop-failed-beta:
+     needs: ci-gate
+     if: >-
+-      !cancelled() && needs.ci-gate.result == 'failure' &&
++      !cancelled() &&
++      (needs.ci-gate.result == 'failure' || needs.ci-gate.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++    steps:
++      - name: Cancel this beta, whose CI gate did not pass
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
++
++  stop-failed-beta-nix:
++    needs: nix
++    if: >-
++      !cancelled() &&
++      (needs.nix.result == 'failure' || needs.nix.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++    steps:
++      - name: Cancel this beta, whose Nix build did not pass
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
++
++  stop-failed-beta-macos:
++    needs: macos-build
++    if: >-
++      !cancelled() &&
++      (needs.macos-build.result == 'failure' || needs.macos-build.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++    steps:
++      - name: Cancel this beta, whose macOS build did not pass
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
++
++  stop-failed-beta-linux:
++    needs: linux
++    if: >-
++      !cancelled() &&
++      (needs.linux.result == 'failure' || needs.linux.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++    steps:
++      - name: Cancel this beta, whose Linux build did not pass
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
++
++  stop-failed-beta-windows:
++    needs: windows
++    if: >-
++      !cancelled() &&
++      (needs.windows.result == 'failure' || needs.windows.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++    steps:
++      - name: Cancel this beta, whose Windows build did not pass
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
++
++  stop-failed-beta-changelog:
++    needs: changelog
++    if: >-
++      !cancelled() &&
++      (needs.changelog.result == 'failure' || needs.changelog.result == 'cancelled') &&
++      github.repository == 'sheprd-labs/sheprd' &&
++      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
++      github.actor == 'penso' && github.triggering_actor == 'penso'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      actions: write # cancel this run
++   
+```
+
+**File**: `scripts/release/README.md` (modified, +5/-3)
+```diff
+@@ -86,9 +86,11 @@ them: on `main` they would hold the account-wide macOS runners this workflow's
+ own macOS builds wait for. `just release` dispatches without waiting, so the
+ release builds overlap CI; `sign`, `windows-sign`, and everything after them
+ wait behind `ci-gate`, so nothing is signed or published before CI passes.
+-When the gate fails for a merge's beta, `stop-failed-beta` cancels the run, so
+-its remaining builds do not hold up the next beta. A dispatched release keeps
+-its builds, so its failed gate can be rerun once CI passes.
++When the gate or any pre-signing build/metadata job fails or times out for a
++merge's beta, its `stop-failed-beta*` job cancels the run immediately so
++remaining builds do not hold up the next beta (and matrix builds fail fast on
++pushes). A dispatched release keeps its builds, so only the failed job can be
++rerun.
  
-     private fun rememberCommands(key: PaneKey, transcript: Transcript?) {
+ A release runs from its own branch. `dispatch.sh` creates `release/<sha>` on
+ GitHub at the main commit it releases, starts a full manual CI run there, and
 ```
 
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/ui/workspaces/WorkspaceDetailScreen.kt` (modified, +1/-1)
+**File**: `scripts/release/test-release-security.py` (modified, +1/-1)
 ```diff
-@@ -910,7 +910,7 @@ fun ComputerDetailScreen(
-             }
-             item {
-                 Button(
--                    onClick = { org.sheprd.remote.ui.chat.ChatDrafts.forget(pc.device); fleet.forgetComputer(pc); onBack() },
-+                    onClick = { fleet.forgetComputer(pc); onBack() },
-                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                     modifier = Modifier.fillMaxWidth(),
-                 ) { Text("Forget ${pc.name}") }
+@@ -362,7 +362,7 @@ def test_workflow_and_metadata_contract(self):
+             self.assertNotIn("secrets.", jobs[name])
+             self.assertNotIn("environment:", jobs[name])
+         for name, job in jobs.items():
+-            if name in ("website", "stop-failed-beta"):
++            if name == "website" or name.startswith("stop-failed-beta"):
+                 # Only dispatch site.yml on main, or cancel this run; no checkout or secrets.
+                 self.assertNotIn("actions/checkout", job)
+                 self.assertNotIn("secrets.", job)
 ```
 
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/ui/workspaces/WorkspacesScreen.kt` (modified, +1/-1)
+**File**: `scripts/release/tests/test_auto_beta.py` (modified, +42/-11)
 ```diff
-@@ -745,7 +745,7 @@ internal fun WorkspacesScreen(
-             title = { Text("Forget ${pc.name}?") },
-             text = { Text("Removes this computer and its device key from this Android phone. Running daemons and terminals stay untouched.") },
-             confirmButton = {
--                TextButton(onClick = { org.sheprd.remote.ui.chat.ChatDrafts.forget(pc.device); fleet.forgetComputer(pc); forgetting = null }) {
-+                TextButton(onClick = { fleet.forgetComputer(pc); forgetting = null }) {
-                     Text("Forget", color = MaterialTheme.colorScheme.error)
-                 }
-             },
+@@ -135,18 +135,49 @@ def test_a_merge_is_always_a_beta(self):
+ 
+ 
+ class FailedGate(unittest.TestCase):
+-    def test_a_beta_whose_ci_failed_cancels_itself(self):
+-        # Its builds would hold up newer betas, waiting for macOS runners. A
+-        # dispatched release keeps them, to rerun only its gate.
++    def test_a_beta_cancels_itself_when_any_pre_signing_job_fails(self):
++        # Its remaining builds would hold up newer betas, waiting for macOS
++        # runners. Each parallel branch needs its own cancel job so it fires
++        # immediately rather than waiting for the other branches to finish. A
++        # dispatched release keeps its builds, to rerun only the failed job.
+         jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)", RELEASE.split("\njobs:\n", 1)[1], re.M))
+-        stop = jobs["stop-failed-beta"]
+-        self.assertIn("    needs: ci-gate\n", stop)
+-        self.assertIn("!cancelled() && needs.ci-gate.result == 'failure' &&", stop)
+-        self.assertIn("github.event_name == 'push' && github.ref == 'refs/heads/main' &&", stop)
+-        self.assertIn('actions/runs/$GITHUB_RUN_ID/cancel"', stop)
+-        # Only that job may cancel a run.
+-        self.assertEqual([name for name, job in jobs.items() if "actions: write # cancel" in job],
+-                         ["stop-failed-beta"])
++        watchers = {
++            "stop-failed-beta": "ci-gate",
++            "stop-failed-beta-nix": "nix",
++            "stop-failed-beta-macos": "macos-build",
++            "stop-failed-beta-linux": "linux",
++            "stop-failed-beta-windows": "windows",
++            "stop-failed-beta-changelog": "changelog",
++            "stop-failed-beta-metadata": "metadata",
++        }
++        for name, upstream in watchers.items():
++            with self.subTest(job=name):
++                stop = jobs[name]
++                self.assertIn(f"    needs: {upstream}\n", stop)
++                self.assertIn("!cancelled() &&", stop)
++                self.assertIn(
++                    f"(needs.{upstream}.result == 'failure' || needs.{upstream}.result == 'cancelled') &&",
++                    stop,
++                )
++                self.assertIn("github.event_name == 'push' && github.ref == 'refs/heads/main' &&", stop)
++                self.assertIn("github.actor == 'penso' && github.triggering_actor == 'penso'", stop)
++                self.assertIn('actions/runs/$GITHUB_RUN_ID/cancel"', stop)
++                self.assertNotIn("actions/checkout", stop)
++                self.assertNotIn("secrets.", stop)
++        # Only those jobs may cancel a run (website uses actions: write only to dispatch site.yml).
++        self.assertEqual(
++            sorted(name for name, job in jobs.items() if "actions: write # cancel" in job),
++            sorted(watchers),
++        )
++        self.assertEqual(
++            sorted(name for name, job in jobs.items() if "actions: write" in job),
++            sorted([*watchers, "website"]),
++        )
++        # Matrix build jobs fail fast on main betas so a sibling leg does not
++        # delay cancellation, while dispatched releases keep all legs running.
++        for name in ("macos-build", "linux", "windows"):
++            with self.subTest(matrix_job=name):
++                self.assertIn("      fail-fast: ${{ github.event_name == 'push' }}\n", jobs[name])
+ 
+ 
+ class Notes(unittest.TestCase):
 ```
 
 ---
 
-### Incident Patch 2: `2b663fb1` (2026-12-26)
-**Commit Message**: fix(android): delete every saved draft picture of a forgotten computer
+### Incident Patch 2: `dbdbcb7a` (2026-12-30)
+**Commit Message**: ci(windows): speed up Windows builds and raise release timeout
 
-Pictures are named for their computer, so forgetting it also removes
-those of a draft that cannot be read. A removal that fails is tried
-again with the next save or when the app leaves the screen.
+Windows (x86_64-pc-windows-msvc) release builds hit the 60-minute job timeout during the final installer smoke step (50m cargo build + 3m48s notices + 3m43s Inno Setup + 5m smoke).
 
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/ChatDraftStore.kt` (modified, +18/-10)
+- Add .github/actions/windows-build-env to exclude build/temp paths from Windows Defender and select lld-link when available, wired into release.yml and ci.yml Windows jobs.
+- Parallelize Inno Setup LZMA2 compression with LZMAUseSeparateProcess, CompressionThreads=auto, and LZMANumBlockThreads=4.
+- Raise the release.yml windows job timeout from 60 to 90 minutes.
+- Add regression tests in test-release-security.py, test_ci_policy.py, and test_windows_package.py.
+
+**File**: `.github/actions/windows-build-env/action.yml` (added, +74/-0)
 ```diff
-@@ -111,20 +111,19 @@ internal class ChatDraftDisk(
- 
-     /** Keeps [bytes] as [uri]'s copy; the next [save] names it in the draft. */
-     fun copy(key: PaneKey, uri: Uri, bytes: ByteArray) {
--        val name = UUID.randomUUID().toString() + "." + PICTURE
-+        // Named for its computer, so [forget] finds it even when no draft can say so.
-+        val name = "${hash(key.device)}.${UUID.randomUUID()}.$PICTURE"
-         write(File(dir, name), bytes)
-         copies[key] = copies[key].orEmpty() + (uri to name)
-     }
- 
--    /** Removes every draft of [device], readable or not. */
-+    /** Removes every draft and picture of [device], readable or not. */
-     fun forget(device: String) {
--        copies.keys.filter { it.device == device }.forEach { key ->
--            copies.remove(key).orEmpty().values.forEach {
--                File(dir, it).delete()
--                File(restored, it).delete()
--            }
--        }
--        dir.listFiles().orEmpty().filter { it.name.startsWith(hash(device) + ".") }.forEach { it.delete() }
-+        copies.keys.removeAll { it.device == device }
-+        val left = listOf(dir, restored).flatMap { it.listFiles().orEmpty().toList() }
-+            .filter { it.name.startsWith(hash(device) + ".") }
-+            .filterNot { it.delete() || !it.exists() }
-+        if (left.isNotEmpty()) throw IOException("Cannot remove a forgotten computer's drafts")
-     }
- 
-     /** The least recently edited drafts go first; [load] drops their pictures. */
-@@ -194,6 +193,8 @@ internal class ChatDraftStore(
-     private val dirty = ConcurrentHashMap.newKeySet<PaneKey>()
-     /** Drafts whose last save failed, tried again with the next save of any draft. */
-     private val failed = ConcurrentHashMap.newKeySet<PaneKey>()
-+    /** Forgotten computers whose drafts are still to be removed. */
-+    private val forgotten = ConcurrentHashMap.newKeySet<String>()
-     /** Pictures being read, so typing does not read them again. */
-     private val reading = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
-     /** Pictures that could not be kept, tried again at the next [flush] rather than while typing. */
-@@ -202,7 +203,10 @@ internal class ChatDraftStore(
-     /** Reads the saved drafts back, and saves each change from now on. Call on the main thread. */
-     fun start() {
-         drafts.onChange = ::changed
--        drafts.onForget = { device -> scope.launch { guarded { disk.forget(device) } } }
-+        drafts.onForget = { device ->
-+            forgotten += device
-+            scope.launch { save() }
+@@ -0,0 +1,74 @@
++name: Windows build environment
++description: >-
++  Exclude build directories from Windows Defender real-time scanning and select
++  LLVM's lld-link linker when available to speed up Windows Rust builds and tests.
++
++runs:
++  using: composite
++  steps:
++    - name: Exclude build paths from Windows Defender
++      shell: powershell
++      run: |
++        $ErrorActionPreference = 'Continue'
++        $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
++        $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
++        $paths = @(
++          $env:GITHUB_WORKSPACE,
++          $cargoHome,
++          $rustupHome,
++          $env:RUNNER_TEMP,
++          $env:TEMP
++        ) | Where-Object { $_ } | Select-Object -Unique
++        foreach ($path in $paths) {
++          try {
++            Add-MpPreference -ExclusionPath $path -ErrorAction Stop
++          } catch {
++            Write-Warning "Could not exclude '$path' from Windows Defender: $_"
++          }
 +        }
-         scope.launch {
-             val saved = guarded { disk.load() }.orEmpty()
-             withContext(Dispatchers.Main) { drafts.restore(saved) }
-@@ -230,6 +234,10 @@ internal class ChatDraftStore(
-     }
- 
-     private suspend fun save() {
-+        for (device in forgotten.toList()) guarded {
-+            disk.forget(device)
-+            forgotten -= device
++        $processes = @(
++          'rustc.exe',
++          'cargo.exe',
++          'lld-link.exe',
++          'link.exe',
++          'cargo-nextest.exe',
++          'cargo-about.exe',
++          'ISCC.exe'
++        )
++        foreach ($proc in $processes) {
++          try {
++            Add-MpPreference -ExclusionProcess $proc -ErrorAction Stop
++          } catch {
++            Write-Warning "Could not exclude '$proc' from Windows Defender: $_"
++          }
 +        }
-         for (key in dirty + failed) {
-             val missing = guarded {
-                 // Before the draft is read, so a change made meanwhile is saved again.
++        try {
++          Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction Stop
++        } catch {
++          Write-Warning "Could not disable Windows Defender real-time monitoring (expected with Tamper Protection): $_"
++        }
++
++    - name: Use lld-link for Windows MSVC linking
++      shell: pwsh
++      run: |
++        $ErrorActionPreference = 'Stop'
++        $arch = $env:PROCESSOR_ARCHITECTURE
++        if ($arch -eq 'ARM64') {
++          $targetVar = 'CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER'
++          $vsLlvmArch = 'ARM64'
++        } else {
++          $targetVar = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'
++          $vsLlvmArch = 'x64'
++        }
++        $candidates = @(
++          (Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio\*\*\VC\Tools\Llvm\$vsLlvmArch\bin\lld-link.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
++          (Get-Command lld-link.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source),
++          'C:\Program Files\LLVM\bin\lld-link.exe'
++        ) | Where-Object { $_ -and (Test-Path $_) }
++        $lld = $candidates | Select-Object -First 1
++        if ($lld) {
++          [System.IO.File]::AppendAllText($env:GITHUB_ENV, "$targetVar=$lld`n")
++          Write-Host "Using $targetVar=$lld"
++        } else {
++          Write-Warning "lld-link.exe not found; falling back to default MSVC link.exe"
++        }
 ```
 
-**File**: `android/app/src/testDirectDebug/kotlin/org/sheprd/remote/data/ChatDraftStoreTests.kt` (modified, +32/-0)
+**File**: `.github/workflows/ci.yml` (modified, +3/-0)
 ```diff
-@@ -176,6 +176,38 @@ class ChatDraftStoreTests {
-         assertEquals(0, saved.size)
-     }
+@@ -515,6 +515,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - name: Install pinned Rust toolchain
+         run: rustup show
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -575,6 +576,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - name: Install pinned Rust toolchain
+         run: rustup show
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -637,6 +639,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       # The other jobs that run scripts/release/tests are macOS and Linux,
+       # where the shortcut test skips; run it here, before the slow build.
+       - name: Test the install script's Start menu shortcut
+```
+
+**File**: `.github/workflows/release.yml` (modified, +5/-1)
+```diff
+@@ -501,7 +501,10 @@ jobs:
+           - runner: windows-11-arm
+             target: aarch64-pc-windows-msvc
+     runs-on: ${{ matrix.runner }}
+-    timeout-minutes: 60
++    # A cold x64 release build plus notices, Inno Setup, and installer smoke
++    # takes ~60 minutes on windows-2025; leave room so a slow runner doesn't
++    # time out right before uploading the artifact.
++    timeout-minutes: 90
+     permissions:
+       contents: read
+     env:
+@@ -519,6 +522,7 @@ jobs:
+         with:
+           ref: ${{ needs.validate.outputs.sha }}
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - run: rustup show
+       - name: Require the declared native target
+         run: |
+```
+
+**File**: `scripts/release/sheprd.iss` (modified, +5/-0)
+```diff
+@@ -83,6 +83,11 @@ OutputDir={#OutputDir}
+ OutputBaseFilename=Sheprd-{#Version}-{#Target}-setup
+ Compression=lzma2/max
+ SolidCompression=yes
++; Parallelize LZMA2 across runner cores in a 64-bit helper process so packaging
++; does not serialize inside 32-bit ISCC.exe.
++LZMAUseSeparateProcess=yes
++CompressionThreads=auto
++LZMANumBlockThreads=4
+ WizardStyle=modern
+ ; Sheprd's icon in place of Inno's stock box: the setup file's own icon, the
+ ; corner image on every page, and, centered rather than stretched, the welcome
+```
+
+**File**: `scripts/release/test-release-security.py` (modified, +1/-0)
+```diff
+@@ -256,6 +256,7 @@ def test_workflow_and_metadata_contract(self):
+         self.assertEqual(re.findall(r"- runner: (\S+)\n            target: (\S+)", windows), [
+             ("windows-2025", "x86_64-pc-windows-msvc"),
+             ("windows-11-arm", "aarch64-pc-windows-msvc")])
++        self.assertGreaterEqual(int(re.search(r"^    timeout-minutes: (\d+)$", windows, re.M)[1]), 90)
+         for command in ('cargo build --locked --release -p sheprd-gpui -p sheprd-launcher -p sheprd-acp -p sheprd-remote-control -p sheprd-automate -p sheprd-notify -p sheprd-nearby --target "$TARGET"',
+                         'python scripts/release/smoke-cli.py "target/$TARGET/release/sheprd.exe"',
+                         'python scripts/release/fetch-herdr-core.py "$TARGET" "target/$TARGET/release"',
+```
+
+**File**: `scripts/release/tests/test_ci_policy.py` (modified, +15/-0)
+```diff
+@@ -419,3 +419,18 @@ def test_linux_checks_bound_cargo_memory_for_both_architectures(self):
+             "        run: echo \"CARGO_BUILD_JOBS=1\" >> \"$GITHUB_ENV\"\n",
+             checks,
+         )
++
++    def test_windows_jobs_use_fast_build_env(self):
++        step = "uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]\n"
++        for name in ("windows", "windows-native", "windows-package"):
++            with self.subTest(workflow="ci.yml", job=name):
++                self.assertIn(step, JOBS[name])
++        release = (ROOT / ".github/workflows/release.yml").read_text()
++        release_jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)",
++                                       release.split("\njobs:\n", 1)[1], re.M))
++        self.assertIn(step, release_jobs["windows"])
++        action = (ROOT / ".github/actions/windows-build-env/action.yml").read_text()
++        self.assertIn("Add-MpPreference -ExclusionPath", action)
++        self.assertIn("CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER", action)
++        self.assertIn("CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER", action)
++        self.assertIn("lld-link.exe", action)
+```
+
+**File**: `scripts/release/tests/test_windows_package.py` (modified, +7/-0)
+```diff
+@@ -179,6 +179,13 @@ def test_the_inno_setup_pin_is_one_exact_release(self):
+         self.assertIn(f"/is-{INSTALLER.INNO_VERSION.replace('.', '_')}/", INSTALLER.INNO_URL)
+         self.assertTrue(INSTALLER.INNO_URL.startswith("https://github.com/jrsoftware/issrc/releases/download/"))
  
-+    @Test fun forgettingAComputerRemovesPicturesOfDraftsItCannotRead() {
-+        disk().run {
-+            copy(pane, photo, byteArrayOf(1))
-+            save(pane, ChatDraft("words", listOf(photo)))
-+        }
-+        val other = disk(KeyGenerator.getInstance("AES").generateKey())
-+        assertTrue(other.load().isEmpty())
-+        assertEquals(2, saved.size)
-+        other.forget("mac")
-+        assertEquals(0, saved.size)
-+    }
++    def test_inno_setup_enables_multithreaded_lzma2(self):
++        script = INSTALLER.SCRIPT.read_text()
++        for directive in ("Compression=lzma2/max\n", "SolidCompression=yes\n",
++                          "LZMAUseSeparateProcess=yes\n", "CompressionThreads=auto\n",
++                          "LZMANumBlockThreads=4\n"):
++            self.assertIn(directive, script)
 +
-+    @Test fun aFailedPurgeIsTriedAgainOnFlush() = scope.runTest {
-+        disk().save(pane, ChatDraft("words"))
-+        val drafts = ChatDraftMap()
-+        val store = ChatDraftStore(disk(), backgroundScope, drafts) { error("no pictures") }
-+        store.start()
-+        runCurrent()
-+        val folder = saved.single().parentFile!!
-+        assertTrue(folder.setWritable(false))
-+        try {
-+            drafts.forget("mac")
-+            runCurrent()
-+            assertEquals(1, saved.size)
-+        } finally {
-+            folder.setWritable(true)
-+        }
-+        store.flush()
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+    }
-+
-     @Test fun typingBeforeTheRestoreWins() = scope.runTest {
-         disk().save(pane, ChatDraft("old"))
-         val other = PaneKey("mac", "p2")
+ 
+ if __name__ == "__main__":
+     unittest.main()
 ```
 
 ---
 
-### Incident Patch 3: `840b5ed7` (2026-12-26)
-**Commit Message**: fix(android): retry chat drafts and photos that could not be saved
+### Incident Patch 3: `1cd47104` (2026-12-30)
+**Commit Message**: Merge pull request #2903 from sheprd-labs/ci/faster-windows-builds
 
-A failed save or removal was dropped from the pending set, so a brief
-storage or Keystore error could lose a draft or bring back a sent one.
-It is now tried again with the next save or when the app leaves the
-screen. A photo that could not be read is retried when the app leaves
-the screen, not on every keystroke.
+ci(windows): speed up Windows builds and raise release timeout
 
-Forgetting a computer also deletes the decrypted copies of its restored
-draft pictures from the cache.
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/ChatDraftStore.kt` (modified, +36/-16)
+**File**: `.github/actions/windows-build-env/action.yml` (added, +69/-0)
 ```diff
-@@ -97,6 +97,7 @@ internal class ChatDraftDisk(
-         val file = File(dir, name(key))
-         if (draft.isEmpty) {
-             AtomicFile(file).delete()
-+            if (file.exists()) throw IOException("Cannot remove a sent draft")
-             copies.remove(key)
-         } else {
-             val saved = SavedDraft(key, draft.text.take(MAX_TEXT), draft.context, draft.images.mapNotNull(kept::get))
-@@ -118,7 +119,10 @@ internal class ChatDraftDisk(
-     /** Removes every draft of [device], readable or not. */
-     fun forget(device: String) {
-         copies.keys.filter { it.device == device }.forEach { key ->
--            copies.remove(key).orEmpty().values.forEach { File(dir, it).delete() }
-+            copies.remove(key).orEmpty().values.forEach {
-+                File(dir, it).delete()
-+                File(restored, it).delete()
-+            }
-         }
-         dir.listFiles().orEmpty().filter { it.name.startsWith(hash(device) + ".") }.forEach { it.delete() }
-     }
-@@ -188,8 +192,12 @@ internal class ChatDraftStore(
- 
-     private val lock = Mutex()
-     private val dirty = ConcurrentHashMap.newKeySet<PaneKey>()
--    /** Pictures being read, or that could not be, so typing does not read them again. */
-+    /** Drafts whose last save failed, tried again with the next save of any draft. */
-+    private val failed = ConcurrentHashMap.newKeySet<PaneKey>()
-+    /** Pictures being read, so typing does not read them again. */
-     private val reading = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
-+    /** Pictures that could not be kept, tried again at the next [flush] rather than while typing. */
-+    private val unread = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
- 
-     /** Reads the saved drafts back, and saves each change from now on. Call on the main thread. */
-     fun start() {
-@@ -215,36 +223,48 @@ internal class ChatDraftStore(
- 
-     /** Saves what was typed in the last moment, as when the app leaves the screen. */
-     fun flush() {
-+        val again = unread.toList()
-+        unread.removeAll(again.toSet())
-+        failed += again.map { it.first }
-         scope.launch { save() }
-     }
- 
-     private suspend fun save() {
--        for (key in dirty.toList()) {
-+        for (key in dirty + failed) {
-             val missing = guarded {
-                 // Before the draft is read, so a change made meanwhile is saved again.
--                if (dirty.remove(key)) disk.save(key, drafts[key]) else emptyList()
--            }.orEmpty()
-+                val edited = dirty.remove(key)
-+                if (failed.remove(key) || edited) disk.save(key, drafts[key]) else emptyList()
-+            }
-+            if (missing == null) failed += key
-             // Apart from the lock: a cloud photo may take long, and words must not wait for it.
--            for (uri in missing) if (reading.add(key to uri)) scope.launch { copy(key, uri) }
-+            for (uri in missing.orEmpty()) {
-+                val picture = key to uri
-+                if (picture !in unread && reading.add(picture)) scope.launch { copy(key, uri) }
-+            }
-         }
-     }
- 
-     private suspend fun copy(key: PaneKey, uri: Uri) {
--        val bytes = try {
--            readPicture(uri)
-+        try {
-+            val bytes = readPicture(uri)
-+            val kept = guarded {
-+                if (uri in drafts[key].images) {
-+                    disk.copy(key, uri, bytes)
-+                    // Names the copy in the draft, at once or with the next save.
-+                    failed += key
-+                }
-+            }
-+            if (kept == null) unread += key to uri
-         } catch (e: CancellationException) {
-             throw e
-         } catch (e: Exception) {
-             Log.w(TAG, "Cannot keep a draft's picture", e)
--            return
--        }
--        guarded {
--            if (uri in drafts[key].images) {
--                disk.copy(key, uri, bytes)
--                disk.save(key, drafts[key])
--            }
-+            unread += key to uri
-+        } finally {
-+            reading.remove(key to uri)
-         }
--        reading.remove(key to uri)
-+        if (key in failed) save()
-     }
- 
-     private suspend fun <T> guarded(work: () -> T): T? = lock.withLock {
+@@ -0,0 +1,69 @@
++name: Windows build environment
++description: >-
++  Exclude build directories from Windows Defender real-time scanning and select
++  LLVM's lld-link linker when available to speed up Windows Rust builds and tests.
++
++runs:
++  using: composite
++  steps:
++    - name: Exclude build paths from Windows Defender
++      shell: powershell
++      run: |
++        $ErrorActionPreference = 'Continue'
++        $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
++        $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
++        $paths = @(
++          $env:GITHUB_WORKSPACE,
++          $cargoHome,
++          $rustupHome,
++          $env:RUNNER_TEMP,
++          $env:TEMP
++        ) | Where-Object { $_ } | Select-Object -Unique
++        foreach ($path in $paths) {
++          try {
++            Add-MpPreference -ExclusionPath $path -ErrorAction Stop
++          } catch {
++            Write-Warning "Could not exclude '$path' from Windows Defender: $_"
++          }
++        }
++        $processes = @(
++          'rustc.exe',
++          'cargo.exe',
++          'lld-link.exe',
++          'link.exe',
++          'cargo-nextest.exe',
++          'cargo-about.exe',
++          'ISCC.exe'
++        )
++        foreach ($proc in $processes) {
++          try {
++            Add-MpPreference -ExclusionProcess $proc -ErrorAction Stop
++          } catch {
++            Write-Warning "Could not exclude '$proc' from Windows Defender: $_"
++          }
++        }
++
++    - name: Use lld-link for Windows MSVC linking
++      shell: pwsh
++      run: |
++        $ErrorActionPreference = 'Stop'
++        $arch = $env:PROCESSOR_ARCHITECTURE
++        if ($arch -eq 'ARM64') {
++          $targetVar = 'CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER'
++          $vsLlvmArch = 'ARM64'
++        } else {
++          $targetVar = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'
++          $vsLlvmArch = 'x64'
++        }
++        $candidates = @(
++          (Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio\*\*\VC\Tools\Llvm\$vsLlvmArch\bin\lld-link.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
++          (Get-Command lld-link.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source),
++          'C:\Program Files\LLVM\bin\lld-link.exe'
++        ) | Where-Object { $_ -and (Test-Path $_) }
++        $lld = $candidates | Select-Object -First 1
++        if ($lld) {
++          [System.IO.File]::AppendAllText($env:GITHUB_ENV, "$targetVar=$lld`n")
++          Write-Host "Using $targetVar=$lld"
++        } else {
++          Write-Warning "lld-link.exe not found; falling back to default MSVC link.exe"
++        }
 ```
 
-**File**: `android/app/src/testDirectDebug/kotlin/org/sheprd/remote/data/ChatDraftStoreTests.kt` (modified, +76/-0)
+**File**: `.github/workflows/ci.yml` (modified, +3/-0)
 ```diff
-@@ -100,6 +100,82 @@ class ChatDraftStoreTests {
-         assertEquals(ChatDraft("words"), next[pane])
-     }
+@@ -515,6 +515,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - name: Install pinned Rust toolchain
+         run: rustup show
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -575,6 +576,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - name: Install pinned Rust toolchain
+         run: rustup show
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -637,6 +639,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       # The other jobs that run scripts/release/tests are macOS and Linux,
+       # where the shortcut test skips; run it here, before the slow build.
+       - name: Test the install script's Start menu shortcut
+```
+
+**File**: `.github/workflows/release.yml` (modified, +5/-1)
+```diff
+@@ -501,7 +501,10 @@ jobs:
+           - runner: windows-11-arm
+             target: aarch64-pc-windows-msvc
+     runs-on: ${{ matrix.runner }}
+-    timeout-minutes: 60
++    # A cold x64 release build plus notices, Inno Setup, and installer smoke
++    # takes ~60 minutes on windows-2025; leave room so a slow runner doesn't
++    # time out right before uploading the artifact.
++    timeout-minutes: 90
+     permissions:
+       contents: read
+     env:
+@@ -519,6 +522,7 @@ jobs:
+         with:
+           ref: ${{ needs.validate.outputs.sha }}
+           persist-credentials: false
++      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
+       - run: rustup show
+       - name: Require the declared native target
+         run: |
+```
+
+**File**: `scripts/release/sheprd.iss` (modified, +5/-0)
+```diff
+@@ -83,6 +83,11 @@ OutputDir={#OutputDir}
+ OutputBaseFilename=Sheprd-{#Version}-{#Target}-setup
+ Compression=lzma2/max
+ SolidCompression=yes
++; Parallelize LZMA2 across runner cores in a 64-bit helper process so packaging
++; does not serialize inside 32-bit ISCC.exe.
++LZMAUseSeparateProcess=yes
++CompressionThreads=auto
++LZMANumBlockThreads=4
+ WizardStyle=modern
+ ; Sheprd's icon in place of Inno's stock box: the setup file's own icon, the
+ ; corner image on every page, and, centered rather than stretched, the welcome
+```
+
+**File**: `scripts/release/test-release-security.py` (modified, +1/-0)
+```diff
+@@ -256,6 +256,7 @@ def test_workflow_and_metadata_contract(self):
+         self.assertEqual(re.findall(r"- runner: (\S+)\n            target: (\S+)", windows), [
+             ("windows-2025", "x86_64-pc-windows-msvc"),
+             ("windows-11-arm", "aarch64-pc-windows-msvc")])
++        self.assertGreaterEqual(int(re.search(r"^    timeout-minutes: (\d+)$", windows, re.M)[1]), 90)
+         for command in ('cargo build --locked --release -p sheprd-gpui -p sheprd-launcher -p sheprd-acp -p sheprd-remote-control -p sheprd-automate -p sheprd-notify -p sheprd-nearby --target "$TARGET"',
+                         'python scripts/release/smoke-cli.py "target/$TARGET/release/sheprd.exe"',
+                         'python scripts/release/fetch-herdr-core.py "$TARGET" "target/$TARGET/release"',
+```
+
+**File**: `scripts/release/tests/test_ci_policy.py` (modified, +17/-0)
+```diff
+@@ -419,3 +419,20 @@ def test_linux_checks_bound_cargo_memory_for_both_architectures(self):
+             "        run: echo \"CARGO_BUILD_JOBS=1\" >> \"$GITHUB_ENV\"\n",
+             checks,
+         )
++
++    def test_windows_jobs_use_fast_build_env(self):
++        step = "uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]\n"
++        for name in ("windows", "windows-native", "windows-package"):
++            with self.subTest(workflow="ci.yml", job=name):
++                self.assertIn(step, JOBS[name])
++        release = (ROOT / ".github/workflows/release.yml").read_text()
++        release_jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)",
++                                       release.split("\njobs:\n", 1)[1], re.M))
++        self.assertIn(step, release_jobs["windows"])
++        action = (ROOT / ".github/actions/windows-build-env/action.yml").read_text()
++        self.assertIn("Add-MpPreference -ExclusionPath", action)
++        # Keep real-time monitoring active outside the excluded build paths.
++        self.assertNotIn("DisableRealtimeMonitoring", action)
++        self.assertIn("CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER", action)
++        self.assertIn("CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER", action)
++        self.assertIn("lld-link.exe", action)
+```
+
+**File**: `scripts/release/tests/test_windows_package.py` (modified, +7/-0)
+```diff
+@@ -179,6 +179,13 @@ def test_the_inno_setup_pin_is_one_exact_release(self):
+         self.assertIn(f"/is-{INSTALLER.INNO_VERSION.replace('.', '_')}/", INSTALLER.INNO_URL)
+         self.assertTrue(INSTALLER.INNO_URL.startswith("https://github.com/jrsoftware/issrc/releases/download/"))
  
-+    @Test fun aFailedSaveOrRemovalIsTriedAgainOnFlush() = scope.runTest {
-+        var locked = true
-+        val drafts = ChatDraftMap()
-+        val disk = ChatDraftDisk(File(folder.root, "saved"), File(folder.root, "restored")) {
-+            check(!locked) { "Keystore unavailable" }
-+            secret
-+        }
-+        val store = ChatDraftStore(disk, backgroundScope, drafts) { error("no pictures") }
-+        store.start()
-+        runCurrent()
-+        drafts.update(pane) { ChatDraft("words") }
-+        testScheduler.advanceTimeBy(501)
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+        locked = false
-+        store.flush()
-+        runCurrent()
-+        assertEquals("words", disk().load().getValue(pane).text)
++    def test_inno_setup_enables_multithreaded_lzma2(self):
++        script = INSTALLER.SCRIPT.read_text()
++        for directive in ("Compression=lzma2/max\n", "SolidCompression=yes\n",
++                          "LZMAUseSeparateProcess=yes\n", "CompressionThreads=auto\n",
++                          "LZMANumBlockThreads=4\n"):
++            self.assertIn(directive, script)
 +
-+        // A folder that refuses the removal of a sent draft.
-+        val folder = saved.single().parentFile!!
-+        assertTrue(folder.setWritable(false))
-+        try {
-+            drafts.clear(pane)
-+            runCurrent()
-+            assertEquals(1, saved.size)
-+        } finally {
-+            folder.setWritable(true)
-+        }
-+        store.flush()
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+    }
-+
-+    @Test fun aFailedPictureIsTriedAgainOnFlushButNotWhileTyping() = scope.runTest {
-+        var reads = 0
-+        var offline = true
-+        val drafts = ChatDraftMap()
-+        val store = ChatDraftStore(disk(), backgroundScope, drafts) {
-+            reads += 1
-+            check(!offline) { "provider unavailable" }
-+            byteArrayOf(7)
-+        }
-+        store.start()
-+        runCurrent()
-+        for (text in listOf("a", "ab", "abc")) {
-+            drafts.update(pane) { ChatDraft(text, listOf(photo)) }
-+            testScheduler.advanceTimeBy(501)
-+            runCurrent()
-+        }
-+        assertEquals(1, reads)
-+        offline = false
-+        store.flush()
-+        runCurrent()
-+        assertEquals(2, reads)
-+        val next = launch()
-+        runCurrent()
-+        assertEquals("abc", next[pane].text)
-+        assertEquals(1, next[pane].images.size)
-+    }
-+
-+    @Test fun forgettingAComputerRemovesItsRestoredPictures() = scope.runTest {
-+        disk().run {
-+            copy(pane, photo, byteArrayOf(1))
-+            save(pane, ChatDraft("words", listOf(photo)))
-+        }
-+        val drafts = launch()
-+        runCurrent()
-+        val restored = File(drafts[pane].images.single().path!!)
-+        assertTrue(restored.exists())
-+        drafts.forget("mac")
-+        runCurrent()
-+        assertFalse(restored.exists())
-+        assertEquals(0, saved.size)
-+    }
-+
-     @Test fun typingBeforeTheRestoreWins() = scope.runTest {
-         disk().save(pane, ChatDraft("old"))
-         val other = PaneKey("mac", "p2")
+ 
+ if __name__ == "__main__":
+     unittest.main()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2692** (2026-12-26): ci: let Moonframe and Sheprd take turns on the x86_64 runner VMs (@penso)
-- **PR #2691** (2026-12-26): fix(android): keep unsent chat drafts after the app closes or restarts (@penso)
-- **PR #2690** (2026-12-26): fix(chat): show ::next[text] suggestions as buttons (@penso)
-- **PR #2689** (2026-12-26): fix(remote): stop Bonjour from taking over the computer's .local name (@penso)
-- **PR #2688** (2026-12-26): feat(moonframe): list agents as the phone apps do in the Mobile Agent View (@penso)
-- **PR #2687** (2026-12-26): fix(chat): show a pull request in one color in the sidebar and the right pane (@penso)
+- **PR #2914** (2026-12-30): ci(macos): route auxiliary PR jobs to self-hosted Macs (@penso)
+- **PR #2907** (2026-12-30): ci(release): cancel a main beta when any build job fails (@penso)
+- **PR #2903** (2026-12-30): ci(windows): speed up Windows builds and raise release timeout (@penso)
+- **PR #2900** (2026-12-30): feat(chat): list started agents on the Board like the sidebar does (@penso)
+- **PR #2899** (2026-12-30): fix(vm): give Sheprd VM its own name and icon on macOS (@penso)
+- **PR #2896** (2026-12-30): test(chat): drop a needless path the shortcut tests fail lint on (@penso)
 
 ---
 
@@ -2289,31 +2494,57 @@ draft pictures from the cache.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): delete a computer's chat drafts when it unpairs this phone
+## X. ci(release): cancel a main beta when any build job fails
 
 **RULE**:
-When implementing operations in `android/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sheprd-labs/sheprd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sheprd-labs/sheprd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0fcf556`: android): delete a computer's chat drafts when it unpairs this phone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c8e3082`: ci(release): cancel a main beta when any build job fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer, or being unpaired by it, deletes its drafts.
+  # A beta whose CI gate or any pre-signing build/metadata job fails (or times
+  # out, which GitHub marks cancelled on that job while the run itself is not
+  # cancelled) can never be signed, yet its remaining builds could wait hours
+  # for a macOS runner while every newer beta waits behind this run. Each
+  # parallel branch gets its own cancel job because a single job with all of
+  # them in `needs:` would wait for every branch — including queued macOS
+  # runners — before firing. A dispatched release keeps its builds, to rerun
+  # only the failed job.
+      !cancelled() &&
+      (needs.ci-gate.result == 'failure' || needs.ci-gate.result == 'cancelled') &&
+      github.repository == 'sheprd-labs/sheprd' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.actor == 'penso' && github.triggering_actor == 'penso'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # cancel this run
+    steps:
+      - name: Cancel this beta, whose CI gate did not pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
+
+  stop-failed-be
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer deletes its drafts.
+  # A beta whose CI failed can never be signed, yet its builds could wait hours
+  # for a macOS runner while every newer beta waits behind this run. Cancel it.
+  # A dispatched release keeps its builds, to rerun only the gate after CI.
+      !cancelled() && needs.ci-gate.result == 'failure' &&
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0fcf556` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c8e3082` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

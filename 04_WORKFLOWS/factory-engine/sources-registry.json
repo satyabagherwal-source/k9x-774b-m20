@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T10:05:28.599Z",
-    "lastVerified": "2026-12-30T10:05:28.599Z",
+    "lastChecked": "2026-12-30T10:27:21.753Z",
+    "lastVerified": "2026-12-30T10:27:21.753Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -306,12 +306,12 @@
     "lastVerified": "2026-12-29T13:18:01.231Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T08:41:46.075Z",
-    "lastVerified": "2026-12-30T08:41:46.075Z",
+    "lastChecked": "2026-12-30T10:27:15.162Z",
+    "lastVerified": "2026-12-30T10:27:15.162Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -320,7 +320,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "68ec5dcf"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1750,14 +1751,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T01:45:46.236Z",
-    "lastVerified": "2026-12-30T01:45:46.236Z",
+    "lastChecked": "2026-12-30T10:27:15.233Z",
+    "lastVerified": "2026-12-30T10:27:15.233Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
+    "contentHash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5119,9 +5120,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-12-28T23:47:49.589Z",
+    "lastChecked": "2026-12-30T10:27:12.896Z",
     "revisionIdentifier": "11147ab5",
-    "lastVerified": "2026-12-28T23:47:49.589Z"
+    "lastVerified": "2026-12-30T10:27:12.896Z"
   },
   "async-rs-async-std": {
     "name": "async-std",
@@ -6597,9 +6598,9 @@
   "temporalio-temporal": {
     "name": "temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
-    "lastChecked": "2026-12-29T03:12:25.224Z",
+    "lastChecked": "2026-12-30T10:27:07.882Z",
     "revisionIdentifier": "3d5633b0",
-    "lastVerified": "2026-12-29T03:12:25.224Z"
+    "lastVerified": "2026-12-30T10:27:07.882Z"
   },
   "redisearch-redisearch": {
     "name": "RediSearch/RediSearch",
@@ -9078,14 +9079,14 @@
     "officialUrl": "https://github.com/sheprd-labs/sheprd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T11:13:07.171Z",
-    "lastVerified": "2026-12-28T11:13:07.171Z",
+    "lastChecked": "2026-12-30T10:27:04.103Z",
+    "lastVerified": "2026-12-30T10:27:04.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sheprd-labs-sheprd",
-    "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 11,
+    "contentHash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12612,6 +12613,40 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
     "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-fibo-2.0": {
+    "name": "Comfy-Org/Fibo-2.0",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T10:27:02.531Z",
+    "lastVerified": "2026-12-30T10:27:02.531Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
+    "contentHash": "2fc5e3009510963a74b8ad95666e719c0ad348312fc35c05a48c2ae14b3830cd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pierridotite-mobile-agent-testers": {
+    "name": "pierridotite/mobile-agent-testers",
+    "officialUrl": "https://github.com/pierridotite/mobile-agent-testers",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-30T10:27:08.884Z",
+    "lastVerified": "2026-12-30T10:27:08.884Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers",
+    "contentHash": "c144168797dec6e64c1db079aa1c7ca3490fe04f45998373aac3bf4015941fa0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
