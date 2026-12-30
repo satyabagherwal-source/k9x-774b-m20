@@ -65,12 +65,12 @@
     "lastVerified": "2026-12-29T12:08:58.676Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T01:13:45.922Z",
-    "lastVerified": "2026-12-30T01:13:45.922Z",
+    "lastChecked": "2026-12-30T02:18:02.854Z",
+    "lastVerified": "2026-12-30T02:18:02.854Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -79,15 +79,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "428d6620"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T02:00:18.953Z",
-    "lastVerified": "2026-12-30T02:00:18.953Z",
+    "lastChecked": "2026-12-30T02:18:06.298Z",
+    "lastVerified": "2026-12-30T02:18:06.298Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1908,9 +1909,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-29T18:48:27.650Z",
+    "lastChecked": "2026-12-30T02:17:58.022Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-29T18:48:27.650Z"
+    "lastVerified": "2026-12-30T02:17:58.022Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3512,9 +3513,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-28T16:16:21.033Z",
+    "lastChecked": "2026-12-30T02:18:00.248Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-28T16:16:21.033Z"
+    "lastVerified": "2026-12-30T02:18:00.248Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -4898,11 +4899,21 @@
     "lastVerified": "2026-12-27T06:37:26.970Z"
   },
   "crossplane-crossplane": {
-    "name": "crossplane",
+    "name": "crossplane/crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
-    "lastChecked": "2026-12-28T19:50:31.762Z",
-    "revisionIdentifier": "4c7e56e0",
-    "lastVerified": "2026-12-28T19:50:31.762Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-30T02:18:00.196Z",
+    "lastVerified": "2026-12-30T02:18:00.196Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "f962d737b77344e5975ddb3a992f302b81d40c8c8a4514a7c4cb1287a00196b6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sfu-db-connector-x": {
     "name": "sfu-db/connector-x",
@@ -7977,14 +7988,14 @@
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T02:16:54.642Z",
-    "lastVerified": "2026-12-28T02:16:54.642Z",
+    "lastChecked": "2026-12-30T02:17:52.062Z",
+    "lastVerified": "2026-12-30T02:17:52.062Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
+    "contentHash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11793,5 +11804,39 @@
     "lastChecked": "2026-12-30T01:59:57.361Z",
     "revisionIdentifier": "254006ae",
     "lastVerified": "2026-12-30T01:59:57.361Z"
+  },
+  "fastify-fastify": {
+    "name": "fastify/fastify",
+    "officialUrl": "https://github.com/fastify/fastify",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-30T02:17:55.237Z",
+    "lastVerified": "2026-12-30T02:17:55.237Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fastify-fastify",
+    "contentHash": "ae3eb2033ef5472550fcad0eeff57ae7251e629ca5de12e13f9da30598c78c0b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kirillzyusko-react-native-keyboard-controller": {
+    "name": "kirillzyusko/react-native-keyboard-controller",
+    "officialUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-30T02:17:59.202Z",
+    "lastVerified": "2026-12-30T02:17:59.202Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+    "contentHash": "63e9272360e6fdc514d16b806c9baf234d324c4dcc22339492f5b0dd4d77cc44",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

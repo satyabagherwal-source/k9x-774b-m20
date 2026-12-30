@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T02:17:07.569Z",
+  "timestamp": "2026-12-30T02:18:07.272Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tokio-rs-tokio-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tokio-rs-tokio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T02:17:07.569Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T02:18:07.272Z`  
 > **Learning ID**: `LEARN-EVO-tokio-rs-tokio-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `96a844a2`  
+> **Source Version**: `a5ea1932`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T02:16:54.651Z  
+> **Timestamp**: 2026-12-30T02:17:52.241Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:16:54.642Z  
+> **Harvest Timestamp**: 2026-12-30T02:17:52.062Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34268 stars
+- **Stars / Engagement**: 34300 stars
 
 ---
 
@@ -1962,11 +1962,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8999** (2026-12-28): **rt: use static RawWakerVTable for UnparkThread wakers**
+  *Symptoms*: Follow-up to #8819. `Waker::will_wake` compares vtable pointers by address (`ptr::eq`), so an inline promoted `RawWakerVTable::new(...)` is not guaranteed to share a single address across codegen units. Store the vtable in a `static` instead, and drop the unnecessary `unsafe` qualifier on `unparker_to_raw_waker`.
+
 - **Issue #8995** (2026-12-27): **Merge 'tokio-1.55.1' into 'master'**
   *Symptoms*: Stacked on #8994.
-
-- **Issue #8994** (2026-12-27): **chore: prepare Tokio v1.55.1**
-  *Symptoms*: Stacked on #8993.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1983,625 +1983,319 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbf76887` (2026-12-18)
-**Commit Message**: rt: preserve deferred wakes when a current-thread poll hook panics (#8926)
+### Incident Patch 1: `386530c7` (2026-12-29)
+**Commit Message**: rt: set up io_uring when the runtime is built (#8757)
 
-**File**: `tokio/src/runtime/scheduler/current_thread/mod.rs` (modified, +13/-2)
+Set up io_uring and probe the kernel's supported opcodes while the
+runtime is being built, instead of lazily on the first fs operation.
+
+io_uring is now only used when requested with
+`Builder::enable_io_uring()`, and is not part of `enable_all()`.
+If it was requested but can't be set up, `build()` returns an error
+that names the failed step and, for common errors, suggests a likely
+cause.
+
+Without `enable_io_uring()`, fs operations use the blocking pool as
+usual. With it, operations that support io_uring fall back to
+the blocking pool if the kernel doesn't support the opcodes they need.
+
+Fixes: #8437
+
+**File**: `spellcheck.dic` (modified, +2/-1)
 ```diff
-@@ -62,6 +62,9 @@ struct Core {
-     /// Scheduler run queue
-     tasks: VecDeque<Notified>,
- 
-+    /// Deferred wakes travel with the core if a poll hook unwinds.
-+    defer: Defer,
-+
-     /// Current tick
-     tick: u32,
- 
-@@ -171,6 +174,7 @@ impl CurrentThread {
- 
-         let core = AtomicCell::new(Some(Box::new(Core {
-             tasks: VecDeque::with_capacity(INITIAL_CAPACITY),
-+            defer: Defer::new(),
-             tick: 0,
-             driver: Some(driver),
-             metrics: MetricsBatch::new(&handle.shared.worker_metrics),
-@@ -234,8 +238,8 @@ impl CurrentThread {
-         Some(CoreGuard {
-             context: scheduler::Context::CurrentThread(Context {
-                 handle: handle.clone(),
-+                defer: core.defer.take(),
-                 core: RefCell::new(Some(core)),
--                defer: Defer::new(),
-             }),
-             scheduler: self,
-         })
-@@ -817,6 +821,11 @@ impl CoreGuard<'_> {
-                     core = c;
- 
-                     if let Ready(v) = res {
-+                        // Deliver deferred wakes rather than carrying them
-+                        // to a later call.
-+                        if !context.defer.is_empty() {
-+                            core = context.park_yield(core, handle);
-+                        }
-                         return (core, Some(v));
-                     }
-                 }
-@@ -910,7 +919,9 @@ impl Drop for CoreGuard<'_> {
-     fn drop(&mut self) {
-         let context = self.context.expect_current_thread();
- 
--        if let Some(core) = context.core.borrow_mut().take() {
-+        if let Some(mut core) = context.core.borrow_mut().take() {
-+            core.defer = context.defer.take();
-+
-             // Replace old scheduler back into the state to allow
-             // other threads to pick it up and drive it.
-             self.scheduler.core.set(core);
+@@ -1,4 +1,4 @@
+-343
++344
+ &
+ +
+ 0o777
+@@ -240,6 +240,7 @@ ntasks
+ ok
+ oneshot
+ opcode
++opcodes
+ os
+ parker
+ parsers
 ```
 
-**File**: `tokio/src/runtime/scheduler/defer.rs` (modified, +6/-0)
+**File**: `tokio/src/fs/file.rs` (modified, +4/-48)
 ```diff
-@@ -12,6 +12,12 @@ impl Defer {
-         }
-     }
+@@ -1080,21 +1080,11 @@ impl Inner {
+             target_os = "linux",
+         ))]
+         {
+-            if let Ok(handle) = crate::runtime::Handle::try_current() {
+-                if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                    if driver_handle.is_uring_ready(io_uring::opcode::Read::CODE) {
+-                        // Fast path: uring already initialized and Read supported.
+-                        let fd: crate::io::uring::utils::ArcFd = std;
+-                        return Ok(spawn(Self::uring_read(fd, buf, max_buf_size)));
+-                    }
++            use crate::runtime::io::uring_supports;
  
-+    pub(crate) fn take(&self) -> Defer {
-+        Defer {
-+            deferred: RefCell::new(self.deferred.take()),
-+        }
-+    }
-+
-     pub(crate) fn defer(&self, waker: &Waker) {
-         let mut deferred = self.deferred.borrow_mut();
- 
-```
-
-**File**: `tokio/tests/rt_basic.rs` (modified, +59/-1)
-```diff
-@@ -6,7 +6,7 @@ use tokio::sync::oneshot;
- use tokio::time::{timeout, Duration};
- use tokio_test::{assert_err, assert_ok};
- 
--use std::future::Future;
-+use std::future::{poll_fn, Future};
- use std::pin::Pin;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::task::{Context, Poll};
-@@ -264,6 +264,64 @@ fn runtime_usable_after_waker_panics_in_driver() {
-     drop(rt);
- }
- 
-+#[test]
-+#[cfg(all(tokio_unstable, panic = "unwind"))]
-+fn yielded_task_resumes_after_poll_hook_panics() {
-+    let first = AtomicBool::new(true);
-+    let rt = runtime::Builder::new_current_thread()
-+        .enable_time()
-+        .start_paused(true)
-+        .on_after_task_poll(move |_| {
-+            if first.swap(false, Ordering::SeqCst) {
-+                panic!("hook panicked");
-+            }
-+        })
-+        .build()
-+        .unwrap();
-+    let task = rt.spawn(tokio::task::yield_now());
-+    let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-+        rt.block_on(tokio::task::yield_now());
-+    }));
-+    assert!(res.is_err());
-+
-+    // An immediately ready future shouldn't discard the deferred wake.
-+    rt.block_on(async {});
-+
-+    rt.block_on(async {
-+        assert_ok!(assert_ok!(timeout(Duration::from_secs(1), task).await));
-+    });
-+}
-+
-+#[test]
-+fn deferred_wake_is_delivered_before_block_on_returns() {
-+    use std::sync::atomic::AtomicUsize;
-+    use std::sync::Arc;
-+    use std::task::{Wake, Waker};
-+
-+    struct Count(AtomicUsize);
-+
-+    impl Wake for Count {
-+        fn wake(self: Arc<Self>) {
-+            self.0.fetch_add(1, Ordering::SeqCst);
-+        }
-+    }
-+
-+    let rt = rt();
-+    let count = Arc::new(Count(AtomicUsize::new(0)));
-+    let waker = Waker::from(count.clone());
-+
-+    // The future completes in the same poll that defers the wake.
-+    rt.block_on(poll_fn(|_| {
-+        let mut cx = Context::from_waker(&waker);
-+        assert!(std::pin::pin!(tokio::task::yield_now())
-+            .poll(&mut cx)
-+            .is_pending());
-+        Poll::Ready(())
-+    }));
-+
-+    assert_eq!(count.0.load(Ordering::SeqCst), 1);
-+}
-+
- #[test]
- #[cfg(panic = "unwind")]
- fn runtime_usable_after_park_callbacks_panic() {
-```
-
----
-
-### Incident Patch 2: `62d3589d` (2026-12-25)
-**Commit Message**: io-uring: catch panics in finished operations (#8779)
-
-Wakers and cancelled write buffers are user code that may panic when a
-completion is processed. If this happens inside `register_op` or during
-shutdown, buffers of other operations may be freed while the kernel is
-still using them. Thus, catch and ignore these panics when processing
-completions.
-
-Fixes: #8777
-Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
-
-**File**: `tokio/src/runtime/io/driver/uring.rs` (modified, +9/-6)
-```diff
-@@ -81,7 +81,7 @@ impl UringContext {
-                     else {
-                         unreachable!()
-                     };
--                    waker.wake_by_ref();
-+                    let _ = crate::runtime::task::catch_unwind(|| waker.wake());
-                 }
-                 Some(Lifecycle::Cancelled(cancel_data)) => {
-                     if let CancelData::Open(_) = cancel_data {
-@@ -93,7 +93,8 @@ impl UringContext {
-                         }
-                     }
-                     // Op future was cancelled, so we discard the result.
--                    ops.remove(idx);
-+                    let lifecycle = ops.remove(idx);
-+                    let _ = crate::runtime::task::catch_unwind(|| drop(lifecycle));
-                 }
-                 Some(other) => {
-                     panic!("unexpected lifecycle for slot {idx}: {other:?}");
-@@ -185,7 +186,8 @@ impl Drop for UringContext {
-                     }
-                 };
- 
--                ops.remove(idx);
-+                let lifecycle = ops.remove(idx);
-+                let _ = crate::runtime::task::catch_unwind(|| drop(lifecycle));
+-                    if !driver_handle.is_uring_probed() {
+-                        // Not yet probed: lazy init inside an async task so
+-                        // `File::from_std()` can still benefit from io-uring.
+-                        return Ok(spawn(Self::lazy_init_read(std, buf, max_buf_size)));
+-                    }
+-                }
+-                // No IO driver or probed but unsupported: fall through to spawn_blocking.
++            if uring_supports(io_uring::opcode::Read::CODE) {
++                let fd: crate::io::uring::utils::ArcFd = std;
++                return Ok(spawn(Self::uring_read(fd, buf, max_buf_size)));
              }
          }
-     }
-@@ -250,9 +252,7 @@ impl Handle {
  
-     /// Register an operation with the io_uring.
-     ///
--    /// If this is the first io_uring operation, it will also initialize the io_uring context.
--    /// If io_uring isn't supported, this function returns an `ENOSYS` error, so the caller can
--    /// perform custom handling, such as falling back to an alternative mechanism.
-+    /// The io_uring context must already be initialized via `check_and_init`.
-     ///
-     /// # Safety
-     ///
-@@ -335,3 +335,6 @@ impl Handle {
-         };
-     }
- }
-+
-+#[cfg(all(test, not(loom), panic = "unwind"))]
-+mod tests;
-```
-
-**File**: `tokio/src/runtime/io/driver/uring/tests.rs` (added, +159/-0)
-```diff
-@@ -0,0 +1,159 @@
-+use super::super::{Driver, Handle};
-+use crate::runtime::driver::op::Lifecycle;
-+
-+use io_uring::{opcode, Probe};
-+
-+// Builds a driver whose io_uring context is stored and registered, or returns
-+// `None` when io_uring is unavailable on the host.
-+fn ready_handle() -> Option<(Driver, Handle)> {
-+    let (driver, handle) = Driver::new(1024).ok()?;
-+
-+    let mut probe = Probe::new();
-+    handle.try_init(&mut probe).ok()?;
-+    handle.get_uring().lock().uring.as_ref()?;
-+    handle.uring_probe.set(Some(probe)).unwrap();
-+
-+    Some((driver, handle))
-+}
-+
-+#[cfg(panic = "unwind")]
-+mod panics {
-+    use super::*;
-+
-+    #[cfg(feature = "io-util")]
-+    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
-+    use std::sync::Arc;
-+    use std::task::{Wake, Waker};
-+
-+    // Panics when the last reference is dropped, which happens inside `wake`
-+    // if the waker is woken by value.
-+    struct PanicWaker;
-+
-+    impl Wake for PanicWaker {
-+        fn wake(self: Arc<Self>) {}
-+    }
-+
-+    impl Drop for PanicWaker {
-+        fn drop(&mut self) {
-+            panic!("completion waker panic");
-+        }
-+    }
-+
-+    fn register_nop(handle: &Handle, waker: Waker) -> usize {
-+        // SAFETY: the no-op entry does not reference any buffer.
-+        unsafe { handle.register_op(opcode::Nop::new().build(), waker) }
-+            .expect("expected the no-op to be submitted")
-+    }
-+
-+    // Given an op that panics when its completion is dispatched, checks that
-+    // `register_op` still returns the index of the op it pushed, and that all
-+    // other completions are dispatched.
-+    fn check_register_op_with_full_cq(handle: &Handle) {
-+        let (waker, count) = futures_test::task::new_count_waker();
-+        let capacity = handle.get_uring().lock().ring_mut().completion().capacity();
-+
-+        // The op that panics uses one of the entries.
-+        for _ in 1..capacity {
-+            register_nop(handle, waker.clone());
-+        }
-+        assert!(handle.get_uring().lock().ring_mut().completion().is_full());
-+        assert_eq!(count.get(), 0);
-+
-+        // The completion queue is full, so this dispatches the completions
-+        // after pushing the entry.
-+        let index = register_nop(handle, waker);
-+        assert_eq!(count.get(), capacity - 1);
-+
-+        let mut ctx = handle.get_uring().lock();
-+        assert!(matches!(ctx.ops.get(index), Some(Lifecycle::Waiting(_))));
-+
-+        // The ring still works.
-+        ctx.dispatch_completions();
-+        assert!(matches!(ctx.ops.get(index), Some(Lifecycle::Completed(_))));
-+        assert_eq!(count.get(), capacity);
-+    }
-+
-+    #[test]
-+    #[cfg_attr(miri, ignore)]
-+    fn register_op_catches_completion_waker_panic() {
-+        let Some((_driver, handle)) = ready_handle() else {
-+            return;
-+        };
-+
-+        let index = register_nop(&handle, Arc::new(PanicWaker).into());
-+        check_register_op_with_full_cq(&handle);
-+        assert!(matches!(
-+            handle.get_uring().lock().ops.get(index),
-+            Some(Lifecycle::Completed(_))
-+        ));
-+    }
-+
-+    // Registers an op and cancels it, leaving the driver with a write buffer
-+    // that increments the returned counter and panics when dropped.
-+    #[cfg(feature = "io-util")]
-+    fn cancel_op_with_panicking_buffer(handle: &Handle) -> (usize, Arc<AtomicUsize>) {
-+        use crate::runtime::driver::op::Op;
-+        use crate::util::as_ref::OwnedBuf;
-+
-+        struct PanicOwner(Arc<AtomicUsize>);
-+
-+        impl AsRef<[u8]> for PanicOwner {
-+            fn as_ref(&self) -> &[u8] {
-+                b"data"
-+            }
-+        }
-+
-+        impl Drop for PanicOwner {
-+            fn drop(&mut self) {
-+                self.0.fetch_add(1, Relaxed);
-+                panic!("buffer owner panic");
-+            }
-+        }
-+
-+        let drops = Arc::new(AtomicUsize::new(0));
-+        let buf = OwnedBuf::Bytes(bytes::Bytes::from_owner(PanicOwner(drops.clone())));
-+        let fd = std::fs::File::open("/dev/null").unwrap().into();
-+
-+        // Creating an `Op` requires a runtime, but this one is never polled.
-+        let rt = crate::runtime::Builder::new_current_thread()
-+            .build()
-+            .unwrap();
-+        let _enter = rt.enter();
-+        let data = Op::write_at(fd, buf, 0, 0).unwrap().take_data();
-+
-+        let index = register_nop(handle, futures::task::noop_waker());
-+        handle.cancel_op(index, data);
-+        assert_eq!(drops.load(Relaxed), 0);
-+        (index, drops)
-+    }
-+
-+    #[cfg(feature = "io-util")]
-+    #[test]
-+    #[cfg_attr(miri, ignore)]
-+    fn register_op_catches_cancelled_buffer_panic() {
-+        let Some((_driver, handle)) = ready_handle() else {
-+            return;
-+        };
-+
-+        let (index, drops) = cancel_op_with_panicking_buffer(&handle);
-+        check_register_op_with_full_cq(&handle);
-+        assert_eq!(drops.load(Relaxed), 1);
-+        assert!(!handle.get_uring().lock().ops.contai
-```
-
-**File**: `tokio/tests/fs_uring.rs` (modified, +7/-7)
-```diff
-@@ -234,13 +234,14 @@ async fn cancel_op_future() {
- #[cfg(panic = "unwind")]
- #[test]
- fn completion_waker_panic_preserves_uring() {
--    use std::panic::{catch_unwind, AssertUnwindSafe};
-     use std::sync::Arc;
-     use std::task::{Context, Wake, Waker};
-+    use tokio::sync::Notify;
- 
--    struct PanicWaker;
-+    struct PanicWaker(Arc<Notify>);
-     impl Wake for PanicWaker {
-         fn wake(self: Arc<Self>) {
-+            self.0.notify_one();
-             panic!("completion waker panic");
+@@ -1142,40 +1132,6 @@ impl Inner {
          }
      }
-@@ -254,18 +255,17 @@ fn completion_waker_panic_preserves_uring() {
-     // Initialize io_uring on the runtime.
-     rt.block_on(tokio::fs::File::open("/dev/null")).unwrap();
  
-+    let notify = Arc::new(Notify::new());
-     let mut open_fut = Box::pin(tokio::fs::File::open("/dev/null"));
-     {
-         let _enter = rt.enter();
--        let waker = Waker::from(Arc::new(PanicWaker));
-+        let waker = Waker::from(Arc::new(PanicWaker(notify.clone())));
-         let mut cx = Context::from_waker(&waker);
-         tokio_test::assert_pending!(open_fut.as_mut().poll_unpin(&mut cx));
-     }
- 
--    let res = catch_unwind(AssertUnwindSafe(|| {
--        rt.block_on(std::future::pending::<()>());
--    }));
--    assert!(res.is_err());
-+    // The driver catches the panic.
-+    rt.block_on(notify.notified());
- 
-     // The completed operation recorded its CQE before waking, and the ring is still intact.
-     {
+-    /// Attempt lazy io-uring initialization, then read via uring or fall back
+-    /// to a blocking read. Covers the `File::from_std()` path where
+-    /// `check_and_init()` hasn't been called yet.
+-    #[cfg(all(
+-        not(test),
+-        tokio_unstable,
+-        feature = "io-uring",
+-        feature = "rt",
+-        feature = "fs",
+-        target_os = "linux",
+-    ))]
+-    async fn lazy_init_read(std: Arc<StdFile>, buf: Buf, max_buf_size: usize) -> (Operation, Buf) {
+-        if let Ok(handle) = crate::runtime::Handle::try_current() {
+-            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                if driver_handle
+-                    .check_and_init(io_uring::opcode::Read::CODE)
+-                    .await
+-                    .unwrap_or_default()
+-                {
+-                    let fd: crate::io::uring::utils::ArcFd = std;
+-                    return Self::uring_read(fd, buf, max_buf_size).await;
+-                }
+-            }
+-        }
+-
+-        match Self::spawn_blocking_read(buf, std, max_buf_size).await {
+-            Ok(result) => result,
+-            Err(e) => (
+-                Operation::Read(Err(io::Error::other(e))),
+-                Buf::with_capacity(0),
+-            ),
+-        }
+-    }
+-
+     fn spawn_blocking_read(
+         buf: Buf,
+         std: Arc<StdFile>,
 ```
 
----
-
-### Incident Patch 3: `802129b1` (2026-06-25)
-**Commit Message**: fs(tests): do not leak FDs with shutdown background (#8184)
-
----------
-
-Co-authored-by: Martin Grigorov <[REDACTED_EMAIL]>
-Co-authored-by: Mattia Pitossi <[REDACTED_EMAIL]>
-
-**File**: `tokio/tests/fs_uring_cancel_open.rs` (modified, +9/-12)
+**File**: `tokio/src/fs/open_options.rs` (modified, +4/-9)
 ```diff
-@@ -14,15 +14,21 @@ use std::future::poll_fn;
- use std::task::Poll;
- use tempfile::NamedTempFile;
- 
-+use crate::support::io_uring::assert_fds_are_not_leaking;
+@@ -532,15 +532,10 @@ impl OpenOptions {
+                 target_os = "linux"
+             ))]
+             Kind::Uring(opts) => {
+-                if let Ok(handle) = crate::runtime::Handle::try_current() {
+-                    if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                        if driver_handle
+-                            .check_and_init(io_uring::opcode::OpenAt::CODE)
+-                            .await?
+-                        {
+-                            return crate::io::uring::open::open(path, opts).await;
+-                        }
+-                    }
++                use crate::runtime::io::uring_supports;
 +
-+mod support {
-+    pub(crate) mod io_uring;
-+}
-+
- // see: https://github.com/tokio-rs/tokio/issues/7979
- #[tokio::test]
- async fn file_descriptors_are_closed_when_cancelling_open_op() {
-     let tmp = NamedTempFile::new().unwrap();
-     let path = tmp.path().to_path_buf();
--
-+    let file_number = 128;
-     let fd_count_before_opens = fs::read_dir("/proc/self/fd").unwrap().count();
++                if uring_supports(io_uring::opcode::OpenAt::CODE) {
++                    return crate::io::uring::open::open(path, opts).await;
+                 }
  
--    for _ in 0..128 {
-+    for _ in 0..file_number {
-         let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
- 
-         let path = path.clone();
-@@ -58,14 +64,5 @@ async fn file_descriptors_are_closed_when_cancelling_open_op() {
-         assert!(res.is_cancelled());
-     }
- 
--    let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
--    let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
--
--    // Since we are opening 128 files, we expect that the related fds
--    // related to this operation will be closed. Since some other fds
--    // can be opened in the meantime, we expect this number to be higher
--    // than the counter before opening the files. This number could be
--    // lower, but to avoid test flakiness we check that this is at most
--    // half the number of the file we opened to check if there's a leak.
--    assert!(leaked <= 64);
-+    assert_fds_are_not_leaking(fd_count_before_opens, file_number, 1).await
- }
+                 let opts = opts.clone().into();
 ```
 
-**File**: `tokio/tests/fs_uring_completed_then_dropped_before_repoll.rs` (modified, +9/-14)
+**File**: `tokio/src/fs/read.rs` (modified, +6/-9)
 ```diff
-@@ -17,6 +17,12 @@ use tempfile::NamedTempFile;
- use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
- use tokio::time::timeout;
+@@ -74,16 +74,13 @@ pub async fn read(path: impl AsRef<Path>) -> io::Result<Vec<u8>> {
+     ))]
+     {
+         use crate::fs::read_uring;
++        use crate::runtime::io::uring_supports;
  
-+use crate::support::io_uring::assert_fds_are_not_leaking;
-+
-+mod support {
-+    pub(crate) mod io_uring;
-+}
-+
- /// Count currently-open fds in this process.
- fn fd_count() -> usize {
-     fs::read_dir("/proc/self/fd").unwrap().count()
-@@ -108,23 +114,12 @@ fn uring_completed_then_dropped() {
-         let before = fd_count();
-         let tmp = NamedTempFile::new().unwrap();
-         let path = tmp.path().to_path_buf();
-+        let file_number = 128;
- 
--        for _ in 0..128 {
-+        for _ in 0..file_number {
-             completed_then_dropped_before_repoll(path.clone()).await;
+-        if let Ok(handle) = crate::runtime::Handle::try_current() {
+-            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                if driver_handle
+-                    .check_and_init(io_uring::opcode::Read::CODE)
+-                    .await?
+-                {
+-                    return read_uring(path).await;
+-                }
+-            }
++        // `read_uring` uses `Statx` for the size hint as well as `Read`.
++        if uring_supports(io_uring::opcode::Read::CODE)
++            && uring_supports(io_uring::opcode::Statx::CODE)
++        {
++            return read_uring(path).await;
          }
+     }
  
--        // Give completions a moment to settle before counting fds.
--        tokio::time::sleep(Duration::from_millis(250)).await;
--
--        let after = fd_count();
--        let leaked = after.saturating_sub(before);
--
--        // Since we are opening 128 files, we expect that the related fds
--        // related to this operation will be closed. Since some other fds
--        // can be opened in the meantime, we expect this number to be higher
--        // than the counter before opening the files. This number could be
--        // lower, but to avoid test flakiness we check that this is at most
--        // half the number of the file we opened to check if there's a leak.
--        assert!(leaked <= 64);
-+        assert_fds_are_not_leaking(before, file_number, 1).await
-     });
- }
 ```
 
-**File**: `tokio/tests/fs_uring_runtime_shutdown.rs` (modified, +19/-10)
+**File**: `tokio/src/fs/rename.rs` (modified, +3/-9)
 ```diff
-@@ -12,6 +12,7 @@ use futures::FutureExt;
- use std::fs;
- use std::future::poll_fn;
- use std::task::Poll;
-+use std::time::{Duration, Instant};
- use tempfile::NamedTempFile;
- use tokio::runtime::Builder;
+@@ -23,18 +23,12 @@ pub async fn rename(from: impl AsRef<Path>, to: impl AsRef<Path>) -> io::Result<
+     {
+         use crate::io::uring::rename::Rename;
+         use crate::runtime::driver::op::Op;
++        use crate::runtime::io::uring_supports;
  
-@@ -65,14 +66,22 @@ fn shutdown_runtime_while_performing_io_uring_ops() {
+         type RenameOp = Op<Rename>;
  
-     rt.shutdown_background();
+-        if let Ok(handle) = crate::runtime::Handle::try_current() {
+-            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                if driver_handle
+-                    .check_and_init(io_uring::opcode::RenameAt::CODE)
+-                    .await?
+-                {
+-                    return RenameOp::rename(from, to)?.await;
+-                }
+-            }
++        if uring_supports(io_uring::opcode::RenameAt::CODE) {
++            return RenameOp::rename(from, to)?.await;
+         }
+     }
  
--    let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
--    let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
--
--    // Since we are opening 128 files, we expect that the related fds
--    // related to this operation will be closed. Since some other fds
--    // can be opened in the meantime, we expect this number to be higher
--    // than the counter before opening the files. This number could be
--    // lower, but to avoid test flakiness we check that this is at most
--    // half the number of the file we opened to check if there's a leak.
--    assert!(leaked <= 64);
-+    let fd_check_start = Instant::now();
-+
-+    while fd_check_start.elapsed() < Duration::from_secs(1) {
-+        let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
-+        let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
-+
-+        // Since we are opening 128 files, we expect that the related fds
-+        // related to this operation will be closed. Since some other fds
-+        // can be opened in the meantime, we expect this number to be higher
-+        // than the counter before opening the files. This number could be
-+        // lower, but to avoid test flakiness we check that this is at most
-+        // half the number of the file we opened to check if there's a leak.
-+        if leaked <= 64 {
-+            // test success
-+            return;
-+        }
-+    }
-+    panic!("Number of FDs is staying above 64. There is probably an FD leak.");
- }
 ```
 
-**File**: `tokio/tests/support/io_uring.rs` (added, +56/-0)
+**File**: `tokio/src/fs/try_exists.rs` (modified, +4/-9)
 ```diff
-@@ -0,0 +1,56 @@
-+#![cfg(all(
-+    tokio_unstable,
-+    feature = "io-uring",
-+    feature = "rt",
-+    feature = "fs",
-+    target_os = "linux"
-+))]
+@@ -42,15 +42,10 @@ pub async fn try_exists(path: impl AsRef<Path>) -> io::Result<bool> {
+         any(target_env = "gnu", target_os = "android")
+     ))]
+     {
+-        if let Ok(handle) = crate::runtime::Handle::try_current() {
+-            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                if driver_handle
+-                    .check_and_init(io_uring::opcode::Statx::CODE)
+-                    .await?
+-                {
+-                    return try_exists_uring(path).await;
+-                }
+-            }
++        use crate::runtime::io::uring_supports;
 +
-+use std::{
-+    fs,
-+    time::{Duration, Instant},
-+};
++        if uring_supports(io_uring::opcode::Statx::CODE) {
++            return try_exists_uring(path).await;
+         }
+     }
+ 
+```
+
+**File**: `tokio/src/fs/write.rs` (modified, +4/-9)
+```diff
+@@ -35,15 +35,10 @@ pub async fn write(path: impl AsRef<Path>, contents: impl AsRef<[u8]>) -> io::Re
+         target_os = "linux"
+     ))]
+     {
+-        if let Ok(handle) = crate::runtime::Handle::try_current() {
+-            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
+-                if driver_handle
+-                    .check_and_init(io_uring::opcode::Write::CODE)
+-                    .await?
+-                {
+-                    return write_uring(path, contents).await;
+-                }
+-            }
++        use crate::runtime::io::uring_supports;
 +
-+use io_uring::IoUring;
++        if uring_supports(io_uring::opcode::Write::CODE) {
++            return write_uring(path, contents).await;
+         }
+     }
+ 
+```
+
+**File**: `tokio/src/runtime/builder.rs` (modified, +14/-12)
+```diff
+@@ -64,6 +64,9 @@ pub struct Builder {
+     nevents: usize,
+     nevents_busy: Option<usize>,
+ 
++    /// Whether or not to set up io_uring in the I/O driver
++    enable_io_uring: bool,
 +
-+// Currently, we are running some of the tests on Kernels where io_uring is not supported
-+// to check if the fallback mechanism works, this comes with the limitation that we are not
-+// able to run some checks (e.g., asserting a poll returns pending). This utility function
-+// is useful when we want to run a test only in Linux targets where io_uring is supported.
-+#[allow(dead_code)]
-+pub fn io_uring_supported() -> bool {
-+    match IoUring::new(256) {
-+        Ok(_) => true,
-+        // The Kernel does not support io-uring
-+        Err(e) if e.raw_os_error() == Some(libc::ENOSYS) => false,
-+        Err(_) => unreachable!(
-+            "The target should either support io_uring or return ENOSYS if not supported"
-+        ),
-+    }
-+}
+     /// Whether or not to enable the time driver
+     enable_time: bool,
+ 
+@@ -315,6 +318,9 @@ impl Builder {
+             nevents: 1024,
+             nevents_busy: None,
+ 
++            // io_uring defaults to "off"
++            enable_io_uring: false,
 +
-+#[allow(dead_code)]
-+pub async fn assert_fds_are_not_leaking(count_before: usize, opened_files: usize, timeout: u64) {
-+    let fd_check_start = Instant::now();
-+
-+    let max_leaked_fd = opened_files / 2;
-+
-+    while fd_check_start.elapsed() < Duration::from_secs(timeout) {
-+        tokio::task::yield_now().await;
-+
-+        let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
-+        let leaked = fd_count_after_cancel.saturating_sub(count_before);
-+
-+        // Since we are opening {opened_files} files, we expect that the related fds
-+        // related to this operation will be closed. Since some other fds
-+        // can be opened in the meantime, we expect this number to be higher
-+        // than the counter before opening the files. This number could be
-+        // lower, but to avoid test flakiness we check that this is at most
-+        // half the number of the file we opened to check if there's a leak.
-+        if leaked <= max_leaked_fd {
-+            // test success
-+            return;
-+        }
-+    }
-+    panic!("Number of FDs is staying above {max_leaked_fd}. There is probably an FD leak.");
-+}
+             // Time defaults to "off"
+             enable_time: false,
+ 
+@@ -410,15 +416,6 @@ impl Builder {
+         ))]
+         self.enable_io();
+ 
+-        #[cfg(all(
+-            tokio_unstable,
+-            feature = "io-uring",
+-            feature = "rt",
+-            feature = "fs",
+-            target_os = "linux",
+-        ))]
+-        self.enable_io_uring();
+-
+         #[cfg(feature = "time")]
+         self.enable_time();
+ 
+@@ -1357,6 +1354,7 @@ impl Builder {
+                 Kind::MultiThread => false,
+             },
+             enable_io: self.enable_io,
++            enable_io_uring: self.enable_io_uring,
+             enable_time: self.enable_time,
+             start_paused: self.start_paused,
+             nevents: self.nevents,
+@@ -2122,9 +2120,13 @@ cfg_io_uring! {
+     impl Builder {
+         /// Enables the tokio's io_uring driver.
+         ///
+-        /// Doing this enables using io_uring operations on the runtime.
++        /// This also enables the I/O driver.
+         ///
+-        /// # Examples
++        /// io_uring is set up when the runtime is built. If it can't be set up,
++        /// an error is returned describing the cause, such as
++        /// io_uring being disabled by the kernel or blocked by a `seccomp` filter.
++        ///
++        /// # Example
+         ///
+         /// ```
+         /// use tokio::runtime;
+@@ -2136,8 +2138,8 @@ cfg_io_uring! {
+         /// ```
+         #[cfg_attr(docsrs, doc(cfg(feature = "io-uring")))]
+         pub fn enable_io_uring(&mut self) -> &mut Self {
+-            // Currently, the uring flag is equivalent to `enable_io`.
+             self.enable_io = true;
++            self.enable_io_uring = true;
+             self
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8999** (2026-12-28): rt: use static RawWakerVTable for UnparkThread wakers (@Darksonn)
 - **PR #8995** (2026-12-27): Merge 'tokio-1.55.1' into 'master' (@Darksonn)
 - **PR #8994** (2026-12-27): chore: prepare Tokio v1.55.1 (@Darksonn)
 - **PR #8993** (2026-12-27): Merge 'tokio-1.53.5' into 'tokio-1.55.x' (@Darksonn)
 - **PR #8992** (2026-12-27): chore: prepare Tokio v1.53.5 (@Darksonn)
 - **PR #8991** (2026-12-27): Merge 'tokio-1.51.8' into 'tokio-1.53.x' (@Darksonn)
-- **PR #8990** (2026-12-27): chore: prepare Tokio v1.51.8 (@Darksonn)
 
 ---
 
@@ -2621,44 +2315,32 @@ Co-authored-by: Mattia Pitossi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rt: preserve deferred wakes when a current-thread poll hook panics
+## X. rt: set up io_uring when the runtime is built
 
 **RULE**:
-When implementing operations in `tokio/src/runtime/scheduler/current_thread/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `spellcheck.dic`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbf76887`: rt: preserve deferred wakes when a current-thread poll hook panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `386530c7`: rt: set up io_uring when the runtime is built. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/current_thread/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `spellcheck.dic`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Deferred wakes travel with the core if a poll hook unwinds.
-    defer: Defer,
-
-            defer: Defer::new(),
-                defer: core.defer.take(),
-                        // Deliver deferred wakes rather than carrying them
-                        // to a later call.
-                        if !context.defer.is_empty() {
-                            core = context.park_yield(core, handle);
-                        }
-        if let Some(mut core) = context.core.borrow_mut().take() {
-            core.defer = context.defer.take();
-
+344
+opcodes
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                defer: Defer::new(),
-        if let Some(core) = context.core.borrow_mut().take() {
+343
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbf76887` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `386530c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

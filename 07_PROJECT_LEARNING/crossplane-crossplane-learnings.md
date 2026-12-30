@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source**: github ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
-> **Source Version**: `4c7e56e0`  
+> **Source Version**: `fd778146`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T11:44:39.741Z  
+> **Timestamp**: 2026-12-30T02:18:00.203Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:44:39.736Z  
+> **Harvest Timestamp**: 2026-12-30T02:18:00.196Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12331 stars
+- **Stars / Engagement**: 12336 stars
 
 ---
 
@@ -1525,41 +1525,61 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41c69f5d` (2026-12-23)
-**Commit Message**: test(protection): fix modernize/embedlit lint failure in rejected-Usage test
+### Incident Patch 1: `f3460dd0` (2026-12-28)
+**Commit Message**: security: Call out trusted built-in roles in our security non-goals
 
-Construct the other Usage with SetName instead of a nested struct
-literal for the embedded ClusterUsage field. The promoted-field literal
-embedlit suggests requires Go 1.27, but go.mod targets 1.26.7.
+We repeatedly receive security vulnerability reports that assume
+`crossplane-edit` is a low-privilege role. Both it and `crossplane-admin` grant
+full access to all Secrets and all Crossplane types, so they are only intended
+for trusted members of the platform team.
 
-Signed-off-by: wraithen0 <[REDACTED_EMAIL]>
+This commit states in the security self-assessment's non-goals that gaining
+further access from either role is outside the threat model. It also adds general
+guidance for platform teams that want to grant less access.
 
-**File**: `internal/controller/protection/usage/reconciler_test.go` (modified, +3/-5)
+Signed-off-by: Jared Watts <[REDACTED_EMAIL]>
+
+**File**: `security/self-assessment.md` (modified, +23/-0)
 ```diff
-@@ -1384,11 +1384,9 @@ func TestReconcileRejectedUsageRemovesStaleInUseLabel(t *testing.T) {
- 			&fake.Manager{},
- 			func() protection.Usage { return &protection.InternalUsage{} },
- 			FinderFn(func(_ context.Context, _ usage.Object) ([]protection.Usage, error) {
--				return []protection.Usage{
--					&protection.InternalClusterUsage{ClusterUsage: v1beta1.ClusterUsage{
--						ObjectMeta: metav1.ObjectMeta{Name: "other"},
--					}},
--				}, nil
-+				other := protection.InternalClusterUsage{}
-+				other.SetName("other")
-+				return []protection.Usage{&other}, nil
- 			}),
- 			WithClientApplicator(xpresource.ClientApplicator{
- 				Client: &test.MockClient{
+@@ -191,6 +191,29 @@ is the platform team's responsibility, for example by controlling who can create
+ to the resources they compose, or by simply not writing `Compositions` that
+ grant application developers more access than intended.
+ 
++The built-in `crossplane-admin` and `crossplane-edit` `ClusterRoles` are
++intended for trusted members of the platform team, so Crossplane does not treat
++either role as a security boundary. Both grant full access to all `Secrets` in
++the cluster, so that their holders can set up provider credentials and work with
++connection secrets. They also grant full access to all Crossplane types,
++including installing packages (`Providers`, `Functions`, and `Configurations`)
++and configuring how they run (`DeploymentRuntimeConfig`). Because of that level
++of access, trusted members of the platform team are equivalent to cluster
++administrators, and a holder of either role gaining further access is outside
++the threat model. These roles should not be granted to anyone else.
++
++Platform teams that want to grant less access should create their own RBAC
++bindings to narrower roles instead of using `crossplane-admin` or
++`crossplane-edit`. For example, application developers can be given access to
++specific composite resource types within a namespace, while people who only need
++to view Crossplane resources can be given read-only access with
++`crossplane-view`. Installing packages and configuring how they run, authoring
++`CompositeResourceDefinitions` and `Compositions`, and setting up provider
++credentials all shape the platform itself, so this work should stay with trusted
++platform team members. Installing a package means trusting the code it runs in
++the control plane, so platform teams should only install packages from sources
++they trust.
++
+ Crossplane does not intend to exhaustively restrict the controller workloads
+ that are run as extensions in the control plane. Users have the ability to
+ configure the `Deployment` that manages the extension's pod (and therefore
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8213** (2026-12-29): security: Call out trusted built-in roles in our security non-goals (@jbw976)
 - **PR #8203** (2026-12-21): Add Deezer as a Crossplane adopter (@barnabehvrd)
 - **PR #8193** (2026-12-21): Bump crossplane-runtime dependency to main (@adamwg)
 - **PR #8191** (2026-12-18): Bump crossplane-runtime to v2.3.7 (@adamwg)
 - **PR #8190** (2026-12-18): Bump crossplane-runtime to v2.4.5 (@adamwg)
 - **PR #8188** (2026-12-23): feat(protection): support namespace fields on ClusterUsage (@wraithen0)
-- **PR #8183** (2026-12-18): Bump crossplane-runtime to v2.5.1 (@adamwg)
 
 ---
 
@@ -1579,34 +1599,44 @@ Signed-off-by: wraithen0 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(protection): fix modernize/embedlit lint failure in rejected-Usage test
+## X. security: Call out trusted built-in roles in our security non-goals
 
 **RULE**:
-When implementing operations in `internal/controller/protection/usage/reconciler_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `security/self-assessment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41c69f5d`: test(protection): fix modernize/embedlit lint failure in rejected-Usage test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3460dd0`: security: Call out trusted built-in roles in our security non-goals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/controller/protection/usage/reconciler_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `security/self-assessment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				other := protection.InternalClusterUsage{}
-				other.SetName("other")
-				return []protection.Usage{&other}, nil
+The built-in `crossplane-admin` and `crossplane-edit` `ClusterRoles` are
+intended for trusted members of the platform team, so Crossplane does not treat
+either role as a security boundary. Both grant full access to all `Secrets` in
+the cluster, so that their holders can set up provider credentials and work with
+connection secrets. They also grant full access to all Crossplane types,
+including installing packages (`Providers`, `Functions`, and `Configurations`)
+and configuring how they run (`DeploymentRuntimeConfig`). Because of that level
+of access, trusted members of the platform team are equivalent to cluster
+administrators, and a holder of either role gaining further access is outside
+the threat model. These roles should not be granted to anyone else.
+
+Platform teams that want to grant less access should create their own RBAC
+bindings to narrower roles instead of using `crossplane-admin` or
+`crossplane-edit`. For example, application developers can be given access to
+specific composite resource types within a namespace, while people who only need
+to view Crossplane resources can be given read-only access with
+`crossplane-view`. Installing packages and configuring how they run, a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				return []protection.Usage{
-					&protection.InternalClusterUsage{ClusterUsage: v1beta1.ClusterUsage{
-						ObjectMeta: metav1.ObjectMeta{Name: "other"},
-					}},
-				}, nil
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41c69f5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3460dd0` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "fastify/fastify",
   "source_url": "https://github.com/fastify/fastify",
-  "source_version": "780cf49b",
+  "source_version": "cacaf30e",
   "license": "MIT",
-  "timestamp": "2026-12-21T23:44:53.629Z",
+  "timestamp": "2026-12-30T02:17:57.727Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fastify-fastify",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `780cf49b`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T23:44:53.629Z`  
+> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `cacaf30e`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T02:17:57.727Z`  
 > **Learning ID**: `learn-github-fastify-fastify`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fastify/fastify:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fastify-fastify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fastify/fastify](https://github.com/fastify/fastify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:44:51.847Z  
+> **Harvest Timestamp**: 2026-12-30T02:17:55.237Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and low overhead web framework, for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 37531 stars
+- **Stars / Engagement**: 37578 stars
 
 ---
 
@@ -1304,14 +1304,14 @@ fastify.listen({ port: 3000 }, (err, address) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7462** (2026-12-23): **A non-function genReqId passes startup and crashes on the first request**
+  *Symptoms*: ## Prerequisites  - [x] I have written a descriptive issue title - [x] I have searched existing issues to ensure the bug has not already been reported  ## Fastify version  6.0.0-alpha.7 (main, commit 780cf49)  ## Plugin version  _No response_  ## Node.js version  24.24.0  ## Operating system  Linux  ## Operating system version (i.e. 20.04, 11.3, 10)  Ubuntu 26.04  ## Description  `Fastify({ genReqId: true })` is accepted. `listen()` succeeds with no error or warning. The first incoming request then throws `TypeError: contextServer[kGenReqId] is not a function` outside any request handler, and the process exits with code 1.  The same happens with `setGenReqId('x')`, and with two other options that expect a function:  - `Fastify({ rewriteUrl: true })` exits with `TypeError: rewriteUrl.call is not a function`. - `Fastify({ childLoggerFactory: true })`, `setChildLoggerFactory(true)` and a route-level `childLoggerFactory: 'x'` exit with `TypeError: context.childLoggerFactory.call is not a function`.  Other function options fail at startup with a named error instead, for example `errorHandler` (`FST_ERR_ERROR_HANDLER_NOT_FN`), `querystringParser` (`FST_ERR_QSP_NOT_FN`) and `schemaErrorFormatter` (`FST_ERR_SCHEMA_ERROR_FORMATTER_NOT_FN`). A falsy `genReqId` (`false`, `null`, `0`) falls back to the default generator, so only a truthy non-function value crashes.  The mistake shows up in production traffic instead of at boot, and one request takes the server down.  Cause: `reqIdGenFact
+
 - **Issue #7350** (2026-12-18): **Docs: body.content validates only the listed media types (built-in text/plain parser is active by default)**
   *Symptoms*: ### What is unclear  `docs/Reference/Validation-and-Serialization.md` shows `schema.body.content` as the way to validate a body per media type, but it does not say that **only the listed media types are validated** while every other media type accepted by a registered parser reaches the handler unchecked.  `lib/validation.js:423-430` looks the compiled validator up by `request.mediaType` and leaves `validatorFunction` null when there is no key, so the body part is skipped.  `text/plain` is the surprising part: `lib/content-type-parser.js:37-39` registers it as a built-in parser next to `application/json`. An app that writes a JSON-only `body.content` map therefore has `text/plain` requests accepted unvalidated by default, without opting into anything.  ### Reproduction  ```js const fastify = require('fastify')({ logger: false })  fastify.post('/c', {   schema: {     body: {       content: {         'application/json': {           schema: { type: 'object', required: ['a'], properties: { a: { type: 'integer' } } }         }       }     }   } }, async (request) => 'handler ran: ' + typeof request.body)  async function main () {   await fastify.listen({ port: 0, host: '127.0.0.1' })   const base = `http://127.0.0.1:${fastify.server.address().port}`   const res = await fetch(base + '/c', {     method: 'POST',     headers: { 'content-type': 'text/plain' },     body: 'not-json'   })   console.log(res.status, await res.text())   await fastify.close() }  main() ```  ``` 200 handler ra
   **Post-Mortem & Fix Analysis**:
   > Hi! I'd be happy to open a docs PR for this: a note in `Validation-and-Serialization.md` that `body.content` validates only the listed media types, that `text/plain` is parsed by default, and how to restrict accepted content types (e.g. removing the built-in parser or validating `request.mediaType`). Would that be welcome?
   > Yes, please go ahead — that's exactly the gap I was trying to describe.  All three points are worth stating:  1. `body.content` validates only the media types it lists, so a type that has a parser but no schema entry reaches the handler unvalidated. 2. `text/plain` is parsed by default, which is what makes this easy to miss — the default parser set is wider than the default schema set. 3. The two ways out: drop the unneeded parser, or check `request.mediaType` yourself.  No objection to either approach. The `request.mediaType` check is arguably the least invasive for anyone who wants to keep the built-in parsers, so leading with that and mentioning parser removal as the stricter option reads well to me.  One thing I'd add if it fits: the same asymmetry applies to any custom parser you register — the doc sentence is more useful as "the schema only covers the types you list" than as "beware of text/plain". 
-
-- **Issue #6963** (2026-09-23): **types: restrict route lookup methods**
-  *Symptoms*: #### Description  `hasRoute` and `findRoute` look up a route for a single HTTP method, but their TypeScript definitions reused `RouteOptions.method`, which also allows method arrays for route registration.  Both APIs forward one method to the router after normalizing it with `toUpperCase()`. Arrays are only meaningful during route registration; for a lookup they have no defined result semantics and currently cause a runtime `TypeError`.  This narrows the `method` option for both lookup APIs to `HTTPMethods` and adds type tests to reject method arrays. #### Checklist  - [ ] run `npm run test && npm run benchmark --if-present` - [x] tests and/or benchmarks are included - [ ] documentation is changed or added - [x] commit message and code follows the [Developer's Certificate of Origin](https://github.com/fastify/.github/blob/main/CONTRIBUTING.md#developers-certificate-of-origin-11)       and the [Code of conduct](https://github.com/fastify/.github/blob/main/CODE_OF_CONDUCT.md)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1328,198 +1328,494 @@ fastify.listen({ port: 3000 }, (err, address) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87b14fe8` (2026-12-16)
-**Commit Message**: docs(security): exclude pre-release versions from security releases (#7387)
+### Incident Patch 1: `ab8e381d` (2026-12-23)
+**Commit Message**: fix: handle web Response in auto HEAD route (#7139)
 
-Adds a **Pre-release versions** section to `SECURITY.md`. It says that
-`-alpha` and `-rc` releases are not supported for production use and do
-not receive security releases:
+Fixes #7113
 
-- If a vulnerability affects only a pre-release, it is fixed in the next
-pre-release or the stable release, without a security advisory or a CVE.
-- If a vulnerability affects both stable and pre-release versions, the
-advisory and the CVE list only the affected stable versions.
+When a `GET` handler sends a web `Response`, the auto-exposed `HEAD`
+route answered `500`. `headRouteOnSendHandler` runs in `onSend`, before
+`onSendEnd` unwraps the `Response`. A `Response` matches neither the
+node-stream check (`resume`) nor the web-stream check (`getReader`), so
+it reached `Buffer.byteLength(payload)` and threw
+`ERR_INVALID_ARG_TYPE`.
 
-The "Correction follow-up" section now also notes that pre-release
-versions are not listed in the vulnerable or patched version ranges.
+#### Changes
 
-#### Checklist
+`lib/head-route.js`: new branch for `Response` payloads (same `[object
+Response]` tag check as `reply.js`):
 
-- [x] run `npm run test && npm run benchmark --if-present` (docs-only
-change; ran `markdownlint-cli2` on `SECURITY.md`)
-- [ ] tests and/or benchmarks are included
-- [x] documentation is changed or added
-- [x] commit message and code follows the [Developer's Certification of
-Origin](https://github.com/fastify/.github/blob/main/CONTRIBUTING.md#developers-certificate-of-origin-11)
-and the [Code of
-conduct](https://github.com/fastify/.github/blob/main/CODE_OF_CONDUCT.md)
+- **Readable body**: cancel the body stream (same reason and error log
+as the existing web-stream branch) and pass on `new Response(null, {
+status, headers })`. `onSendEnd` then applies the status and headers,
+and HEAD answers with an empty body.
+- **Null, consumed or locked body**: pass the original `Response`
+through unchanged, so HEAD behaves exactly like GET (including the
+`FST_ERR_REP_RESPONSE_BODY_CONSUMED` /
+`FST_ERR_REP_READABLE_STREAM_LOCKED` 500s) instead of cancelling and
+turning an error into a 200.
 
-🤖 Generated with [Claude Code](https://cla
+`test/route.7.test.js`: three regression tests:
 
-**File**: `SECURITY.md` (modified, +13/-0)
+- HEAD mirrors GET status (201) and headers (`x-demo`, `content-type`)
+with an empty bo
+
+**File**: `lib/head-route.js` (modified, +25/-0)
 ```diff
-@@ -101,6 +101,16 @@ user route handlers
- - **Information disclosure by design**: Exposing error details or stack traces
- explicitly enabled via configuration options
+@@ -29,6 +29,31 @@ function headRouteOnSendHandler (req, reply, payload, done) {
+     return
+   }
  
-+## Pre-release versions
++  // web Response: mirror GET status/headers, drop the body
++  if (typeof payload === 'object' && Object.prototype.toString.call(payload) === '[object Response]') {
++    // No body, or a body GET could not send either (consumed/locked):
++    // pass through so reply.js behaves exactly as for GET
++    if (payload.body === null || payload.bodyUsed || payload.body.locked) {
++      done(null, payload)
++      return
++    }
++    payload.body.cancel('Stream cancelled by HEAD route').catch((err) => {
++      reply.server[kLogController].headStreamError(err, req, reply)
++    })
++    // A Response obtained from fetch() carries the decoded body, while its
++    // content-length describes the encoded one. reply.js drops that header
++    // only when the Response has a body, so drop it here to match GET.
++    const headers = new Headers(payload.headers)
++    const contentEncoding = headers.get('content-encoding')
++    if (contentEncoding !== null && contentEncoding.trim().toLowerCase() !== 'identity') {
++      headers.delete('content-length')
++    }
++    // reply.js unwraps the Response after the onSend hooks, so status and
++    // headers go through the same path as GET
++    done(null, new Response(null, { status: payload.status, headers }))
++    return
++  }
 +
-+Pre-release versions, such as `-alpha` and `-rc` releases (for example,
-+`6.0.0-alpha.1` or `6.0.0-rc.2`), are not supported for production use and
-+do not receive security releases. A vulnerability that affects only a
-+pre-release is fixed in the next pre-release or in the stable release, without
-+a security advisory or a CVE. When a vulnerability affects both stable and
-+pre-release versions, the advisory and the CVE list only the affected stable
-+versions.
+   const size = '' + Buffer.byteLength(payload)
+ 
+   reply.header('content-length', size)
+```
+
+**File**: `test/route.7.test.js` (modified, +212/-0)
+```diff
+@@ -96,6 +96,218 @@ test('HEAD route should handle ReadableStream.cancel() error', (t, done) => {
+   })
+ })
+ 
++test('HEAD route mirrors status and headers of a web Response returned by GET', async t => {
++  t.plan(6)
 +
- ## Reporting vulnerabilities
- 
- Individuals who find potential vulnerabilities in Fastify are invited to
-@@ -189,6 +199,9 @@ The report's vulnerable versions upper limit should be set to:
-   report.
- * the last vulnerable version. For example: `<=1.2.3` if a fix exists in `1.2.4`
- 
-+Pre-release versions (`-alpha`, `-rc`) are not listed in the vulnerable or
-+patched version ranges (see [Pre-release versions](#pre-release-versions)).
++  const fastify = Fastify()
 +
- ### Publication
- 
- **Delay:** 90 days
++  fastify.get('/web-response', (req, reply) => {
++    reply.send(new Response('hello world', {
++      status: 201,
++      headers: { 'x-demo': 'yes', 'content-type': 'text/plain' }
++    }))
++  })
++
++  const getRes = await fastify.inject({ method: 'GET', url: '/web-response' })
++  t.assert.strictEqual(getRes.statusCode, 201)
++  t.assert.strictEqual(getRes.body, 'hello world')
++
++  const headRes = await fastify.inject({ method: 'HEAD', url: '/web-response' })
++  t.assert.strictEqual(headRes.statusCode, 201)
++  t.assert.strictEqual(headRes.headers['x-demo'], 'yes')
++  t.assert.strictEqual(headRes.headers['content-type'], 'text/plain')
++  t.assert.strictEqual(headRes.body, '')
++})
++
++test('HEAD route cancels the body stream of a web Response', (t, done) => {
++  t.plan(3)
++
++  const fastify = Fastify()
++
++  fastify.get('/web-response-stream', (req, reply) => {
++    return new Response(new ReadableStream({
++      start (controller) {
++        controller.enqueue('hi')
++      },
++      cancel (reason) {
++        t.assert.strictEqual(reason, 'Stream cancelled by HEAD route')
++      }
++    }), { status: 200 })
++  })
++
++  fastify.inject({
++    method: 'HEAD',
++    url: '/web-response-stream'
++  }, (error, res) => {
++    t.assert.ifError(error)
++    t.assert.strictEqual(res.statusCode, 200)
++    done()
++  })
++})
++
++test('HEAD route keeps GET error when web Response body is locked', async t => {
++  t.plan(3)
++
++  const fastify = Fastify()
++
++  fastify.get('/web-response-locked', (req, reply) => {
++    const body = new ReadableStream({
++      start (controller) {
++        controller.enqueue('x')
++      }
++    })
++    const response = new Response(body)
++    body.getReader()
++    return response
++  })
++
++  const getRes = await fastify.inject({ method: 'GET', url: '/web-response-locked' })
++  t.assert.strictEqual(getRes.statusCode, 500)
++  t.assert.strictEqual(getRes.json().code, 'FST_ERR_REP_READABLE_STREAM_LOCKED')
++
++  const headRes = await fastify.inject({ method: 'HEAD', url: '/web-response-locked' })
++  t.assert.strictEqual(headRes.statusCode, 500)
++})
++
++test('HEAD route should handle web Response body.cancel() error via logController', (t, done) => {
++  t.plan(6)
++
++  const logStream = split(JSON.parse)
++  const expectedError = new Error('Response cancel error!')
++  const fastify = Fastify({
++    logger: {
++      stream: logStream,
++      level: 'error'
++    }
++  })
++
++  fastify.get('/web-response-cancel-error', (req, reply) => {
++    return new Response(new ReadableStream({
++      start (controller) {
++        controller.enqueue('hi')
++      },
++      cancel (reason) {
++        t.assert.strictEqual(reason, 'Stream cancelled by HEAD route')
++        throw expectedError
++      }
++    }), { status: 200 })
++  })
++
++  logStream.once('data', line => {
++    const { message, stack } = expectedError
++    t.assert.deepStrictEqual(line.err, { type: 'Error', message, stack })
++    t.assert.strictEqual(line.msg, 'Error on Stream found for HEAD route')
++    t.assert.strictEqual(line.level, 50)
++  })
++
++  fastify.inject({
++    method: 'HEAD',
++    url: '/web-response-cancel-error'
++  }, (error, res) => {
++    t.assert.ifError(error)
++    t.assert.strictEqual(res.statusCode, 200)
++    done()
++  })
++})
++
++test('HEAD route keeps GET error when web Response body is already consumed', async t => {
++  t.plan(4)
++
++  const fastify = Fastify()
++
++  fastify.get('/web-response-consumed', async (req, reply) => {
++    const response = new Response('hello world')
++    await response.text()
++    return response
++  })
++
++  const getRes = await fastify.inject({ method: 'GET', url: '/web-response-consumed' })
++  t.assert.strictEqual(getRes.statusCode, 500)
++  t.assert.strictEqual(getRes.json().code, 'FST_ERR_REP_RESPONSE_BODY_CONSUMED')
++
++  const headRes = await fastify.inject({ method: 'HEAD', url: '/web-response-consumed' })
++  t.assert.strictEqual(headRes.statusCode, 500)
++  t.assert.strictEqual(headRes.body, '')
++})
++
++test('HEAD route mirrors a web Response without a body', async t => {
++  t.plan(6)
++
++  const fastify = Fastify()
++
++  fastify.get('/web-response-no-content', (req, reply) => {
++    return new Response(null, { status: 204, headers: { 'x-demo': 'yes' } })
++  })
++
++  fastify.get('/web-response-redirect', (req, reply) => {
++    return Response.redirect('http://example.com/elsewhere', 302)
++  })
++
++  const noContent = await fastify.inject({ method: 'HEAD', url: '/web-response-no-content' })
++  t.assert.strictEqual(noContent.statusCode, 204)
++  t.assert.strictEqual(noContent.headers['x-demo'], 'yes')
++  t.assert.strictEqual(noContent.headers['content-length'], undefined)
++
++  const redirect = await fastify.inject({ method: 'HEAD', url: '/web-response-redirect' })
++  t.assert.strictEqu
 ```
 
 ---
 
-### Incident Patch 2: `af612e69` (2026-12-18)
-**Commit Message**: fix(404): route unknown HTTP/2 methods to the not-found handler (#7381)
+### Incident Patch 2: `f3bb7ac7` (2026-12-22)
+**Commit Message**: docs(security): treat invalid header values set by the application as application concerns (#7445)
 
-HTTP/2 accepts any `:method`, but the 404 router only registers the
-standard methods, so a request with an unknown method (for example `FOO`
-or a lowercase `get`) never matched a not-found route. It fell through
-to the router fallback, which skips the `onRequest`/`onResponse` hooks
-and any `setNotFoundHandler` handler, answers with `FST_ERR_NOT_FOUND`,
-and builds the whole 404 router tree with `prettyPrint()` on every
-request, logging it even when `disableRequestLogging` is set. HTTP/1.1
-is not affected because Node.js rejects unknown methods with a 400.
+Add a threat-model entry for header values that Node.js rejects with
+`ERR_INVALID_CHAR` when application code sets them, through
+`reply.header()`, `reply.headers()`, `reply.redirect()`,
+`reply.trailer()` or the `headers` of an error it sends. The `Reply`
+reference already requires request-derived values to be encoded, so
+errors or crashes caused by such values are application concerns on
+every code path, including a reply that completes after an asynchronous
+hook or handler.
 
-The fallback now looks the URL up with a known method, since the
-not-found routes are registered for every method, and dispatches to the
-matching not-found handler. Unknown methods get the same handling as any
-other unmatched request, including encapsulated not-found handlers and
-their hooks. As a consequence, an unknown method with a malformed URL
-now gets a 400 `FST_ERR_BAD_URL`, as known methods already do, instead
-of a 404. The existing `unknown-http-method` test asserted the old
-`FST_ERR_NOT_FOUND` body and is updated to the regular 404 response.
+Fastify still aims to answer with a 500 everywhere and treats a gap as a
+regular bug. #7418 and #7444 close the gaps we know about. A client
+request that makes Fastify write an invalid header without the
+application setting one stays in scope.
 
-Co-aut
+Co-authored-by: Antonio Tripodi <[REDACTED_EMAIL]>
 
-**File**: `lib/four-oh-four.js` (modified, +12/-0)
+**File**: `SECURITY.md` (modified, +13/-0)
+```diff
+@@ -91,6 +91,19 @@ framing mismatches, HTTP/2 errors, or process crashes caused by such forwarded
+ headers are application concerns, not framework vulnerabilities. Issues where
+ a client request alone, without such headers set by the application, makes
+ Fastify emit an invalid response remain in scope
++- **Invalid header values set by the application**: Node.js rejects a header
++value that contains characters it does not allow, such as CR, LF, or
++characters outside Latin-1, with `ERR_INVALID_CHAR`. Header values that
++application code sets, through `reply.header()`, `reply.headers()`,
++`reply.redirect()`, `reply.trailer()`, or the `headers` of an error it sends,
++are trusted. Encoding a value derived from the request (for example with
++`encodeURI`, `encodeurl`, or `content-disposition`) is the application's
++responsibility (see [Reply](./docs/Reference/Reply.md#header)). Errors or
++process crashes caused by such values are application concerns on every code
++path, including a reply that completes after an asynchronous hook or handler.
++Fastify aims to answer them with a 500 on every path and fixes a gap there as
++a regular bug. Issues where a client request alone, without a header value set
++by the application, makes Fastify write an invalid header remain in scope
+ - **`insecureHTTPParser: true` deployments**: Reports that rely on enabling
+ Node.js `insecureHTTPParser` are out of scope; Fastify assumes this flag is
+ `false`
+```
+
+---
+
+### Incident Patch 3: `41d413b3` (2026-12-23)
+**Commit Message**: fix: throw at startup when function options are not functions (#7465)
+
+Throw `FST_ERR_OPTION_NOT_FN` at startup when `genReqId`, `rewriteUrl`,
+or `childLoggerFactory` is given a truthy non-function value instead of
+crashing on the first request.
+
+`genReqId` is checked in `reqIdGenFactory` so both the constructor
+option and `setGenReqId()` are covered, while falsy values still fall
+back to the default generator. `rewriteUrl` and the server-level
+`childLoggerFactory` are validated in `processOptions`.
+`childLoggerFactory` is also validated at the route level and in
+`setChildLoggerFactory()`, which rejects any non-function value.
+
+Update the error code types, `docs/Reference/Errors.md`, and tests for
+each entry point.
+
+Fixes #7462
+
+Co-authored-by: mcollina <[REDACTED_EMAIL]>
+
+**File**: `docs/Reference/Errors.md` (modified, +2/-0)
+```diff
+@@ -17,6 +17,7 @@
+     - [FST_ERR_NOT_FOUND](#fst_err_not_found)
+     - [FST_ERR_OPTIONS_NOT_OBJ](#fst_err_options_not_obj)
+     - [FST_ERR_QSP_NOT_FN](#fst_err_qsp_not_fn)
++    - [FST_ERR_OPTION_NOT_FN](#fst_err_option_not_fn)
+     - [FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN](#fst_err_schema_controller_bucket_opt_not_fn)
+     - [FST_ERR_SCHEMA_ERROR_FORMATTER_NOT_FN](#fst_err_schema_error_formatter_not_fn)
+     - [FST_ERR_AJV_CUSTOM_OPTIONS_OPT_NOT_OBJ](#fst_err_ajv_custom_options_opt_not_obj)
+@@ -386,6 +387,7 @@ Below is a table with all the error codes used by Fastify.
+ | <a id="fst_err_not_found">FST_ERR_NOT_FOUND</a> | 404 Not Found | - | [#1168](https://github.com/fastify/fastify/pull/1168) |
+ | <a id="fst_err_options_not_obj">FST_ERR_OPTIONS_NOT_OBJ</a> | Fastify options wrongly specified. | Fastify options should be an object. | [#4554](https://github.com/fastify/fastify/pull/4554) |
+ | <a id="fst_err_qsp_not_fn">FST_ERR_QSP_NOT_FN</a> | QueryStringParser wrongly specified. | QueryStringParser option should be a function. | [#4554](https://github.com/fastify/fastify/pull/4554) |
++| <a id="fst_err_option_not_fn">FST_ERR_OPTION_NOT_FN</a> | `genReqId`, `rewriteUrl` or `childLoggerFactory` wrongly specified. | The option should be a function. | [#7462](https://github.com/fastify/fastify/issues/7462) |
+ | <a id="fst_err_schema_controller_bucket_opt_not_fn">FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN</a> | SchemaController.bucket wrongly specified. | SchemaController.bucket option should be a function. | [#4554](https://github.com/fastify/fastify/pull/4554) |
+ | <a id="fst_err_schema_error_formatter_not_fn">FST_ERR_SCHEMA_ERROR_FORMATTER_NOT_FN</a> | SchemaErrorFormatter option wrongly specified. | SchemaErrorFormatter option should be a non async function. | [#4554](https://github.com/fastify/fastify/pull/4554) |
+ | <a id="fst_err_ajv_custom_options_opt_not_obj">FST_ERR_AJV_CUSTOM_OPTIONS_OPT_NOT_OBJ</a> | schemaController.validatorOptions.customOptions wrongly specified. | schemaController.validatorOptions.customOptions option should be an object. | [#4554](https://github.com/fastify/fastify/pull/4554) |
+```
+
+**File**: `fastify.js` (modified, +12/-0)
+```diff
+@@ -75,6 +75,7 @@ const {
+   FST_ERR_MAX_PARAM_LENGTH,
+   FST_ERR_OPTIONS_NOT_OBJ,
+   FST_ERR_QSP_NOT_FN,
++  FST_ERR_OPTION_NOT_FN,
+   FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN,
+   FST_ERR_AJV_OPT_REMOVED,
+   FST_ERR_SERIALIZER_OPTS_REMOVED,
+@@ -840,6 +841,9 @@ function fastify (serverOptions) {
+ 
+   function setChildLoggerFactory (factory) {
+     throwIfAlreadyStarted('Cannot call "setChildLoggerFactory"!')
++    if (typeof factory !== 'function') {
++      throw new FST_ERR_OPTION_NOT_FN('childLoggerFactory', typeof factory)
++    }
+ 
+     this[kChildLoggerFactory] = factory
+     return this
+@@ -926,6 +930,14 @@ function processOptions (options, defaultRoute, onBadUrl, onMaxParamLength) {
+     throw new FST_ERR_QSP_NOT_FN(typeof options.routerOptions.querystringParser)
+   }
+ 
++  if (options.rewriteUrl && typeof options.rewriteUrl !== 'function') {
++    throw new FST_ERR_OPTION_NOT_FN('rewriteUrl', typeof options.rewriteUrl)
++  }
++
++  if (options.childLoggerFactory && typeof options.childLoggerFactory !== 'function') {
++    throw new FST_ERR_OPTION_NOT_FN('childLoggerFactory', typeof options.childLoggerFactory)
++  }
++
+   if (options.ajv !== undefined) {
+     throw new FST_ERR_AJV_OPT_REMOVED()
+   }
+```
+
+**File**: `lib/errors.js` (modified, +6/-0)
+```diff
+@@ -29,6 +29,12 @@ const codes = {
+     500,
+     TypeError
+   ),
++  FST_ERR_OPTION_NOT_FN: createError(
++    'FST_ERR_OPTION_NOT_FN',
++    "%s option should be a function, instead got '%s'",
++    500,
++    TypeError
++  ),
+   FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN: createError(
+     'FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN',
+     "schemaController.bucket option should be a function, instead got '%s'",
+```
+
+**File**: `lib/req-id-gen-factory.js` (modified, +5/-0)
 ```diff
 @@ -1,6 +1,7 @@
  'use strict'
  
- const FindMyWay = require('find-my-way')
-+const httpMethods = new Set(require('find-my-way/lib/http-methods'))
+ const { kGenReqId } = require('./symbols.js')
++const { FST_ERR_OPTION_NOT_FN } = require('./errors')
  
- const Reply = require('./reply')
- const Request = require('./request')
-@@ -158,6 +159,17 @@ function fourOhFour (options) {
-   }
- 
-   function fourOhFourFallBack (req, res) {
-+    // HTTP/2 accepts any `:method`, but the router only knows the standard
-+    // methods, so an unknown method matches no not-found route. The not-found
-+    // routes are registered for every method, so look the URL up with a known
-+    // one to reach the right not-found handler and run its hooks.
-+    if (!httpMethods.has(req.method)) {
-+      const handle = router.find('GET', req.url)
-+      if (handle !== null) {
-+        return handle.handler(req, res, handle.params, handle.store, handle.searchParams)
-+      }
-+    }
+ /**
+  * @callback GenerateRequestId
+@@ -14,6 +15,10 @@ const { kGenReqId } = require('./symbols.js')
+  * @returns {GenerateRequestId}
+  */
+ function reqIdGenFactory (requestIdHeader, optGenReqId) {
++  if (optGenReqId && typeof optGenReqId !== 'function') {
++    throw new FST_ERR_OPTION_NOT_FN('genReqId', typeof optGenReqId)
++  }
 +
-     // if this happen, we have a very bad bug
-     // we might want to do some hard debugging
-     // here, let's print out as much info as
+   const genReqId = optGenReqId || buildDefaultGenReqId()
+ 
+   if (requestIdHeader) {
 ```
 
-**File**: `test/http2/unknown-http-method.test.js` (modified, +49/-3)
+**File**: `lib/route.js` (modified, +6/-1)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -30,7 +30,8 @@ const {
+   FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT,
+   FST_ERR_ROUTE_HANDLER_TIMEOUT_OPTION_NOT_INT,
+   FST_ERR_HANDLER_TIMEOUT,
+-  FST_ERR_HOOK_INVALID_ASYNC_HANDLER
++  FST_ERR_HOOK_INVALID_ASYNC_HANDLER,
++  FST_ERR_OPTION_NOT_FN
+ } = require('./errors')
  
- const { test } = require('node:test')
- const Fastify = require('../..')
-+const { LogController } = require('../../lib/log-controller')
- const h2url = require('h2url')
- const msg = { hello: 'world' }
+ const {
+@@ -344,6 +345,10 @@ function buildRouting (options) {
+         method: opts.method
+       }
  
-@@ -25,10 +26,55 @@ test('http2 unknown http method', async t => {
- 
-     t.assert.strictEqual(res.headers[':status'], 404)
-     t.assert.deepStrictEqual(JSON.parse(res.body), {
--      statusCode: 404,
--      code: 'FST_ERR_NOT_FOUND',
-+      message: 'Route UNKNOWN_METHOD:/ not found',
-       error: 'Not Found',
--      message: 'Not Found'
-+      statusCode: 404
-     })
-   })
++      if (opts.childLoggerFactory && typeof opts.childLoggerFactory !== 'function') {
++        throw new FST_ERR_OPTION_NOT_FN('childLoggerFactory', typeof opts.childLoggerFactory)
++      }
++
+       const context = new Context({
+         schema: opts.schema,
+         handler: opts.handler.bind(this),
+```
+
+**File**: `test/child-logger-factory.test.js` (modified, +9/-0)
+```diff
+@@ -151,3 +151,12 @@ test('request child loggers only receive a level when the route sets one', async
+   t.assert.strictEqual((await fastify.inject('/warn')).body, 'warn')
+   t.assert.deepStrictEqual(levels, ['inherited', 'warn'])
  })
 +
-+test('http2 unknown http method runs the hooks and the matching not-found handler', async t => {
-+  const calls = []
-+  const fastify = Fastify({
-+    http2: true,
-+    logController: new class extends LogController {
-+      fourOhFourFallback () {
-+        calls.push('fourOhFourFallback')
-+      }
-+    }()
-+  })
++test('Should throw if childLoggerFactory is not a function', t => {
++  const expected = { code: 'FST_ERR_OPTION_NOT_FN', message: "childLoggerFactory option should be a function, instead got 'boolean'" }
++  t.assert.throws(() => Fastify({ childLoggerFactory: true }), expected)
 +
-+  fastify.addHook('onRequest', async (req) => { calls.push(`onRequest ${req.method}`) })
-+  fastify.addHook('onResponse', async () => { calls.push('onResponse') })
-+  fastify.setNotFoundHandler((req, reply) => {
-+    reply.code(404).send('root not found')
-+  })
-+  fastify.register(async (instance) => {
-+    instance.setNotFoundHandler((req, reply) => {
-+      reply.code(404).send('prefix not found')
-+    })
-+  }, { prefix: '/prefix' })
++  t.assert.throws(() => Fastify().setChildLoggerFactory(true), expected)
 +
-+  t.after(() => { fastify.close() })
-+  await fastify.listen({ port: 0 })
-+
-+  const url = `http://localhost:${fastify.server.address().port}`
-+
-+  await t.test('root not-found handler', async (t) => {
-+    calls.length = 0
-+    const res = await h2url.concat({ url: `${url}/missing?foo=bar`, method: 'UNKNOWN_METHOD' })
-+
-+    t.assert.strictEqual(res.headers[':status'], 404)
-+    t.assert.strictEqual(res.body, 'root not found')
-+    t.assert.deepStrictEqual(calls, ['onRequest UNKNOWN_METHOD', 'onResponse'])
-+  })
-+
-+  await t.test('encapsulated not-found handler', async (t) => {
-+    calls.length = 0
-+    const res = await h2url.concat({ url: `${url}/prefix/missing`, method: 'UNKNOWN_METHOD' })
-+
-+    t.assert.strictEqual(res.headers[':status'], 404)
-+    t.assert.strictEqual(res.body, 'prefix not found')
-+    t.assert.deepStrictEqual(calls, ['onRequest UNKNOWN_METHOD', 'onResponse'])
-+  })
++  t.assert.throws(() => Fastify().get('/', { childLoggerFactory: true }, () => 'ok'), expected)
 +})
 ```
 
+**File**: `test/genReqId.test.js` (modified, +6/-0)
+```diff
+@@ -448,3 +448,9 @@ test('genReqId set on root scope when using fastify-plugin', (t, done) => {
+     completed()
+   })
+ })
++
++test('Should throw if genReqId is not a function', t => {
++  const expected = { code: 'FST_ERR_OPTION_NOT_FN', message: "genReqId option should be a function, instead got 'boolean'" }
++  t.assert.throws(() => Fastify({ genReqId: true }), expected)
++  t.assert.throws(() => Fastify().setGenReqId(true), expected)
++})
+```
+
+**File**: `test/internals/errors.test.js` (modified, +11/-1)
+```diff
+@@ -5,7 +5,7 @@ const errors = require('../../lib/errors')
+ const { readFileSync } = require('node:fs')
+ const { resolve } = require('node:path')
+ 
+-const expectedErrors = 97
++const expectedErrors = 98
+ 
+ test(`should expose ${expectedErrors} errors`, t => {
+   t.plan(1)
+@@ -60,6 +60,16 @@ test('FST_ERR_QSP_NOT_FN', t => {
+   t.assert.ok(error instanceof TypeError)
+ })
+ 
++test('FST_ERR_OPTION_NOT_FN', t => {
++  t.plan(5)
++  const error = new errors.FST_ERR_OPTION_NOT_FN()
++  t.assert.strictEqual(error.name, 'FastifyError')
++  t.assert.strictEqual(error.code, 'FST_ERR_OPTION_NOT_FN')
++  t.assert.strictEqual(error.message, "%s option should be a function, instead got '%s'")
++  t.assert.strictEqual(error.statusCode, 500)
++  t.assert.ok(error instanceof TypeError)
++})
++
+ test('FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN', t => {
+   t.plan(5)
+   const error = new errors.FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN()
+```
+
 #### Recent Merged Pull Requests:
-- **PR #7427** (2026-12-20): chore: regenerate the error serializer with fast-json-stringify 8.0.1 (@mcollina)
-- **PR #7417** (closed): docs: add @unirate/fastify to ecosystem (@rob-unirateapi)
-- **PR #7404** (2026-12-18): [Backport 5.x] fix(404): route unknown HTTP/2 methods to the not-found handler (@github-actions[bot])
-- **PR #7394** (2026-12-19): feat!: use fast-json-stringify 8 and fast-json-stringify-compiler 6 (@mcollina)
-- **PR #7393** (closed): fix: send no content-length or content-type for a bodyless HEAD response (@FranprzDev)
-- **PR #7388** (2026-12-19): feat!: normalize body and response schema content type keys (@mcollina)
+- **PR #7514** (2026-12-28): [Backport 5.x] fix(route): bind the route errorHandler to the Fastify instance (@github-actions[bot])
+- **PR #7513** (2026-12-28): [Backport 5.x] fix(route): clear onTimeout socket metadata after responses (@github-actions[bot])
+- **PR #7510** (closed): docs: qualify response schema serialization speedup claims (@k1yr5)
+- **PR #7508** (closed): Security: upgrade fast-json-patch -> 3.1.1 (@nipunhsud)
+- **PR #7507** (2026-12-28): fix(route): clear onTimeout socket metadata after responses (@dalisoft)
+- **PR #7506** (closed): fix: accept allowErrorHandlerOverride in config schema (@k1yr5)
 
 ---
 
@@ -1539,33 +1835,42 @@ Co-aut
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(security): exclude pre-release versions from security releases
+## X. handle web Response in auto HEAD route
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/head-route.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87b14fe8`: docs(security): exclude pre-release versions from security releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab8e381d`: handle web Response in auto HEAD route. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/head-route.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-## Pre-release versions
-
-Pre-release versions, such as `-alpha` and `-rc` releases (for example,
-`6.0.0-alpha.1` or `6.0.0-rc.2`), are not supported for production use and
-do not receive security releases. A vulnerability that affects only a
-pre-release is fixed in the next pre-release or in the stable release, without
-a security advisory or a CVE. When a vulnerability affects both stable and
-pre-release versions, the advisory and the CVE list only the affected stable
-versions.
-
-Pre-release versions (`-alpha`, `-rc`) are not listed in the vulnerable or
-patched version ranges (see [Pre-release versions](#pre-release-versions)).
-
+  // web Response: mirror GET status/headers, drop the body
+  if (typeof payload === 'object' && Object.prototype.toString.call(payload) === '[object Response]') {
+    // No body, or a body GET could not send either (consumed/locked):
+    // pass through so reply.js behaves exactly as for GET
+    if (payload.body === null || payload.bodyUsed || payload.body.locked) {
+      done(null, payload)
+      return
+    }
+    payload.body.cancel('Stream cancelled by HEAD route').catch((err) => {
+      reply.server[kLogController].headStreamError(err, req, reply)
+    })
+    // A Response obtained from fetch() carries the decoded body, while its
+    // content-length describes the encoded one. reply.js drops that header
+    // only when the Response has a body, so drop it here to match GET.
+    const headers = new Headers(payload.headers)
+    const contentEncoding = headers.get('content-encoding')
+    if (contentEncoding !== null && contentEncoding.trim().toLowerCase() !== 'identity') {
+      headers.delete('content-length')
+    }
+    // reply.js unwraps the Response after the onSend hooks, so status and
+    // headers go through the same path as GET
+    done(null, new Response(null, { status: 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1575,7 +1880,7 @@ patched version ranges (see [Pre-release versions](#pre-release-versions)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87b14fe8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab8e381d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

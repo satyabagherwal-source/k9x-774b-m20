@@ -4,24 +4,24 @@
 {
   "source_repository": "kirillzyusko/react-native-keyboard-controller",
   "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-  "source_version": "3f90ecb0",
+  "source_version": "cebb315f",
   "license": "MIT",
-  "timestamp": "2026-12-19T13:58:42.982Z",
+  "timestamp": "2026-12-30T02:18:01.629Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `3f90ecb0`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T13:58:42.982Z`  
+> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `cebb315f`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T02:18:01.629Z`  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kirillzyusko/react-native-keyboard-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:58:40.871Z  
+> **Harvest Timestamp**: 2026-12-30T02:17:59.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⌨️ Keyboard manager which works in identical way on both iOS and Android
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3772 stars
+- **Stars / Engagement**: 3774 stars
 
 ---
 
@@ -346,11 +346,11 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1872** (2026-12-18): **chore: add `.git-blame-ignore-revs` with formatting commits**
-  *Symptoms*: ## 📜 Description  Added `.git-blame-ignore-revs` with commits that only reformat code, so `git blame` (and GitHub's blame view) shows the commit that actually wrote a line.  ## 💡 Motivation and Context  Formatter and linter commits own a large part of the code in `git blame`: 2408 lines in `src`, `ios`, `android`, `common`, `cpp`, example apps and docs point to 11 such commits. To find when and why a line was added, you have to step over these commits by hand every time.  The list was built by scanning every commit on `main`: for each commit I counted how many changed lines disappear with `-w` and how many git marks as moved, then read the remaining diff of each candidate to make sure it keeps every line in its file and doesn't change behavior. With the file, 349 of the 2408 lines still point to these commits: these are lines the formatter really rewrote (for example `{ return x }` -> `= x` from ktlint).  Commits that move code to other files (#1071, #1860 and similar) are not in the list on purpose:  - for files created by a split (#1071) the ignore list changes nothing: a new file has no previous version, so git has nowhere to pass the lines to; - for code moved between existing files (#1860) it makes blame wrong: git matches the lines of an ignored commit only against the same file, so for example `// Under damped` from #412 gets blamed on #1852.  For such commits `git blame -C -C` follows the moved lines to their real commits.  Commits that wrap code into a block and re
+- **Issue #1893** (2026-12-28): **fix: keep KeyboardAwareScrollView in place when content grows without scrolling**
+  *Symptoms*: ## 📜 Description  Fixed a jump in `KeyboardAwareScrollView` on iOS when the keyboard closes after more content has loaded.  ## 💡 Motivation and Context  Fixes #1888  I used [the iOS example from #1888](https://github.com/erayaras/react-native-keyboard-controller-scroll-state/blob/301afac77130690ca4fa44fda6c05b0cce517e15/ContentGrows.js) in `FabricExample` (RN 0.87.1, Reanimated 4.7.1). Open `1 grows`, wait for the rows, tap `Field` without scrolling and press `Close keyboard`. The field is already visible, but the offset goes from `-62` to `0` and the field ends up under the status bar. On `1 control` all 40 rows are there from the start and the offset stays at `-62`.  [#1892](https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1892) fixed the other case in the same repro, where Android replaces the scroll view. Here the view stays mounted. The last scroll event on `1 grows` reported a content height of `80`. A second later the height was `2133`, but iOS didn’t send another scroll event. On keyboard hide we calculated `-62 + 776 - 80 = 634` and tried to scroll back by that much.  `useScrollState` already exposes both callbacks we need. I tried wiring up just `onContentSizeChange` first. That works for the original example, but the same jump happens if the viewport shrinks too. To reproduce it, change the row count to 10 and render `{rows.length > 0 && <View style={{ height: 240 }} />}` right after `</KeyboardAwareScrollView>`. With the old viewport height 
 
-- **Issue #1871** (2026-12-18): **fix(ios): limit `progress` of `onMove` to 1 when a shown keyboard gets smaller**
-  *Symptoms*: ## 📜 Description  On iOS `progress` of `onMove` is limited to `1`, as `onEnd` already is. When a text keyboard replaces a number pad with a **Done** bar on iOS 26, `KeyboardAvoidingView` goes down with the keyboard instead of jumping 41–49 pt up.  ## 💡 Motivation and Context  Fixes #1867.  **Steps** (the snippet below, iPhone Air simulator, iOS 26.5):  1. Tap **Text**. 2. Tap **Number**: the number pad with the **Done** bar replaces the text keyboard. 3. Tap **Text**.  Observed: **Continue** goes 41–49 pt up and comes back in 121–145 ms. Expected: it goes 21 pt down with the keyboard.  <details> <summary>Snippet: replace <code>FabricExample/src/App.tsx</code></summary>  ```tsx import React from "react"; import { StyleSheet, Text, TextInput, View } from "react-native"; import {   KeyboardAvoidingView,   KeyboardProvider, } from "react-native-keyboard-controller";  export default function App() {   return (     <KeyboardProvider>       <KeyboardAvoidingView behavior="padding" style={styles.container}>         <View style={styles.content}>           <TextInput             placeholder="Text"             placeholderTextColor="#7C7C7C"             style={styles.input}             testID="text"           />           <TextInput             keyboardType="number-pad"             placeholder="Number"             placeholderTextColor="#7C7C7C"             returnKeyType="done"             style={styles.input}             testID="number"           />           <TextInput             aut
+- **Issue #1892** (2026-12-28): **fix: track the new scroll view when refreshControl changes on Android**
+  *Symptoms*: ## 📜 Description  Fix `KeyboardAwareScrollView` jumping back when `refreshControl` is added or removed on Android. The scroll handler now follows the new native view so the focused input stays above the keyboard.  ## 💡 Motivation and Context  Fixes #1889  I used the [reproduction from #1889](https://github.com/erayaras/react-native-keyboard-controller-scroll-state/tree/301afac77130690ca4fa44fda6c05b0cce517e15) in `FabricExample` (RN 0.87.1, Reanimated 4.7.1) and `example` (RN 0.81.4, Reanimated 3.19.2) on Android 14.  Open `2 arrives`, wait for `refresh on`, scroll to the end and tap `Field`. The list jumps up and the input disappears. I also ran the same steps with the control removed a second after mount and with `2 control`, where only `enabled` changes.  Android wraps the native `ScrollView` in a `SwipeRefreshLayout` when `refreshControl` appears. In `FabricExample` the scroll view tag changed from `302` to `440`. `syncScrollViewTarget` picked up `440` on layout, so the focused input passed the parent check and `scrollTo` reached the new view. The scroll handler was still registered on `302`. The app's `onScroll` reported `883` while `useScrollState` still had `0`. The list scrolled to `0 + 231`. With the current offset the target is `883 + 231`.  | App | At the end | Before the fix | After the fix | | --- | ---: | ---: | ---: | | `FabricExample` | 883 | 231 | 1114 | | `example` | 910 | 206 | 1115 |  The offsets are rounded. Adding and removing the control gave the same
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -367,271 +367,382 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f90ecb0` (2026-12-19)
-**Commit Message**: fix(ios): report the part of the keyboard that covers the app window (#1841)
+### Incident Patch 1: `a6d38df9` (2026-12-25)
+**Commit Message**: fix: iOS interactive back swipe (#1773)
 
 ## 📜 Description
 
-On iPad a window can be smaller than the screen (windowed apps, Stage
-Manager), and the keyboard covers only a part of it. The keyboard
-`height` is now the height of that part instead of the full keyboard
-height, so `KeyboardToolbar`, `KeyboardAvoidingView` and the hooks move
-exactly as far as the keyboard reaches into the window.
+Keep the layout in sync with the keyboard when a screen is swiped back
+or pushed over a focused input on iOS. The library detects what the
+transition does with the keyboard, so nothing has to be configured in
+JS.
 
 ## 💡 Motivation and Context
 
-Fixes #1680. #1223 was the same bug seen through `KeyboardToolbar`.
+Reproduction: the chat playground with the back swipe modes from #1779
+([`FabricExample/src/screens/Examples/KeyboardChatScrollView`](https://github.com/kirillzyusko/react-native-keyboard-controller/tree/5bdfff34d4/FabricExample/src/screens/Examples/KeyboardChatScrollView),
+the same in `example`). Steps for every mode (`Chat Kit` → any chat →
+`Open config` → `Back swipe`, then back to the list of chats): open the
+chat → focus the composer → open the profile (tap the header) → swipe
+back partially and return → focus the name → swipe back partially and
+return → swipe back → focus the composer → swipe back partially and
+return → swipe back.
 
-**Steps** (`FabricExample`, no code changes):
+When a screen is swiped back, the keyboard is a part of the transition.
+UIKit posts `keyboardWillHide` as soon as the gesture starts, and we
+handled it as a regular keyboard animation. Besides, everything that is
+changed in the handler of this notif
 
-1. On an iPad select **Windowed Apps** (iPadOS 26+) or **Stage Manager**
-(iPadOS 16–18) in Settings → Multitasking & Gestures.
-2. Resize the app window so that it ends a little below the top of the
-keyboard.
-3. Open **Toolbar** and focus the first input.
-
-Observed: the toolbar hangs above the keyboard. On iPad Pro 11" (iPadOS
-26.5) the keyboard covers 190.5 pt of a 377×1028.5 window, and every
-component gets `340`. Expected: `190.5`.
-
-UIKit reports the keyboard frame in the coordinate space of the screen,
-and we used its height. The components count from the bottom of the
-window, and the views that we track for ever
-
-**File**: `ios/KeyboardControllerSwift.h` (modified, +6/-0)
+**File**: `ios/extensions/Notification.swift` (modified, +17/-0)
 ```diff
-@@ -429,6 +429,12 @@ SWIFT_CLASS_NAMED("KeyboardMovementObserver")
- + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
- @end
+@@ -14,6 +14,23 @@ extension Notification {
  
-+@interface KeyboardMovementObserver (SWIFT_EXTENSION(react_native_keyboard_controller))
-+/// UIKit posts no keyboard notification when the window gets resized, though the keyboard covers
-+/// another part of it then. We report it as a keyboard that has instantly changed its height
-+- (void)windowDidResize;
-+@end
-+
- @interface KeyboardMovementObserver (SWIFT_EXTENSION(react_native_keyboard_controller))
- - (void)mount;
- - (void)unmount;
-```
-
-**File**: `ios/observers/movement/KeyboardTrackingView.swift` (modified, +30/-4)
-```diff
-@@ -16,7 +16,14 @@ public final class KeyboardTrackingView: UIView {
-     KeyboardViewLocator.shared.resolve()
+     return (duration, keyboardFrame)
    }
- 
--  private var keyboardHeight = 0.0
-+  /// Frame of the keyboard in the coordinate space of the screen
-+  private var keyboardFrame = CGRect.zero
-+  private var keyboardHeight: CGFloat {
-+    keyboardHeight(for: keyboardFrame)
++
++  /// The same keyboard notification, but with zero animation duration.
++  var withoutAnimation: Notification {
++    var notification = self
++    notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] = 0.0
++    return notification
 +  }
 +
-+  /// The window of `KeyboardProvider`
-+  private weak var providerWindow: UIWindow?
-   /// The view whose `keyboardLayoutGuide` we track. It's the only guide we can modify: creating
-   /// a guide of another view while keyboard is visible resets the tracked one on iOS 26.0
-   weak static var currentAttachedView: UIView?
-@@ -71,6 +78,8 @@ public final class KeyboardTrackingView: UIView {
-   }
- 
-   @objc public func attachToTopmostView(toWindow window: UIWindow? = nil) {
-+    providerWindow = window ?? providerWindow
++  /// The same keyboard notification, but the keyboard is lower by `height`.
++  func withKeyboard(loweredBy height: CGFloat) -> Notification {
++    guard let frame = keyboardMetaData().1?.cgRectValue else { return self }
++    let lowered = CGRect(x: frame.minX, y: frame.minY + height, width: frame.width, height: frame.height - height)
 +
-     guard KeyboardControllerConfiguration.usesKeyboardLayoutGuideTracking else { return }
- 
-     var topViewController = window?.rootViewController
-@@ -120,9 +129,25 @@ public final class KeyboardTrackingView: UIView {
-   private func updateHeightFromNotification(_ notification: Notification) {
-     let (_, frame) = notification.keyboardMetaData()
-     if let keyboardFrame = frame {
--      let keyboardHeight = keyboardFrame.cgRectValue.size.height
--      self.keyboardHeight = keyboardHeight
-+      self.keyboardFrame = keyboardFrame.cgRectValue
-+    }
++    var notification = self
++    notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] = NSValue(cgRect: lowered)
++    return notification
 +  }
-+
-+  /// Height of the keyboard part that covers the window of `KeyboardProvider`. `frame` of the keyboard
-+  /// is in the coordinate space of the screen, and a window of an iPad app can be smaller than the screen
-+  func keyboardHeight(for frame: CGRect) -> CGFloat {
-+    guard let window = providerWindow else { return frame.height }
-+
-+    let screen = window.screen.coordinateSpace
-+
-+    // a window that fills the screen is covered by the whole keyboard
-+    if window.convert(window.bounds, to: screen) == screen.bounds {
-+      return frame.height
-     }
-+
-+    let coveredArea = window.bounds.intersection(window.convert(frame, from: screen))
-+
-+    return coveredArea.isEmpty ? 0 : window.bounds.maxY - coveredArea.minY
-   }
- 
-   @objc var view: UIView? {
-@@ -182,6 +207,7 @@ public final class KeyboardTrackingView: UIView {
-       currentValue: keyboardPosition
-     )
- 
--    return position - KeyboardAreaExtender.shared.offset
-+    // a keyboard that covers the window partly keeps moving after it has left the window
-+    return max(position - KeyboardAreaExtender.shared.offset, 0)
-   }
  }
+ 
+ extension Notification.Name {
 ```
 
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Lifecycle.swift` (modified, +2/-0)
+**File**: `ios/extensions/UINavigationController.swift` (added, +25/-0)
 ```diff
-@@ -29,6 +29,8 @@ public extension KeyboardMovementObserver {
- 
-   @objc func unmount() {
-     isMounted = false
-+    // the keyboard can be hidden while we don't listen, and `windowDidResize` must not repeat its last show
-+    notification = nil
-     // swiftlint:disable:next notification_center_detachment
-     NotificationCenter.default.removeObserver(self)
-   }
-```
-
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Listeners.swift` (modified, +7/-5)
-```diff
-@@ -12,7 +12,7 @@ extension KeyboardMovementObserver {
-     let (duration, frame) = notification.keyboardMetaData()
-     if let keyboardFrame = frame {
-       tag = UIResponder.current.reactViewTag
--      let keyboardHeight = keyboardFrame.cgRectValue.size.height
-+      let keyboardHeight = keyboardTrackingView.keyboardHeight(for: keyboardFrame.cgRectValue)
-       self.keyboardHeight = keyboardHeight
-       self.notification = notification
- 
-@@ -42,7 +42,10 @@ extension KeyboardMovementObserver {
- 
-       setupKeyboardWatcher()
-       initializeAnimation(fromValue: prevKeyboardPosition, toValue: self.keyboardHeight)
--      scheduleDidEvent(height: self.keyboardHeight, duration: animation?.duration ?? CGFloat(duration) / 1000)
-+      // the keyboard is shown even when it doesn't cover the window
-+      scheduleDidEvent(
-+        height: keyboardFrame.cgRectValue.height, duration: animation?.duration ?? CGFloat(duration) / 1000
-+      )
-     }
-   }
- 
-@@ -72,13 +75,12 @@ extension KeyboardMovementObserver {
- 
-     let (duration, frame) = notification.keyboardMetaData()
-     if let keyboardFrame = frame {
--      let keyboardHeight = keyboardFrame.cgRectValue.size.height
-+      let keyboardHeight = keyboardTrackingView.keyboardHeight(for: keyboardFrame.cgRectValue)
-       tag = UIResponder.current.reactViewTag
-       self.keyboardHeight = keyboardHeight
- 
-       let height = self.keyboardHeight
--      // always limit progress to the maximum possible value
--      let progress = min(height / self.keyboardHeight, 1.0)
-+      let progress = height > 0 ? 1.0 : 0.0
- 
-       onEvent("onKeyboardMoveEnd", height as NSNumber, progress as NSNumber, duration as NSNumber, tag)
-       onNotify("KeyboardController::keyboardDidShow", buildEventParams(height, duration, tag))
-```
-
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Watcher.swift` (modified, +3/-2)
-```diff
-@@ -68,8 +68,9 @@ extension KeyboardMovementObserver {
-       animation.lastValue = keyboardPosition
-     }
- 
--    // a shown keyboard that gets smaller is above its new height, and `progress` is limited to `1` as in `onEnd`
--    let progress = min(keyboardPosition / CGFloat(keyboardHeight), 1)
-+    // a shown keyboard that gets smaller is above its new height, and `progress` is limited to `1` as in `onEnd`.
-+    // A keyboard that stops covering the window gets `0`, as in `onStart`
-+    let progress = keyboardHeight > 0 ? min(keyboardPosition / CGFloat(keyboardHeight), 1) : 0
- 
-     onEvent(
-       "onKeyboardMove",
-```
-
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Window.swift` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,25 @@
 +//
-+//  KeyboardMovementObserver+Window.swift
++//  UINavigationController.swift
 +//  Pods
 +//
-+//  Created by Kiryl Ziusko on 18/12/2026.
++//  Created by Kiryl Ziusko on 18/11/2026.
 +//
 +
-+public extension KeyboardMovementObserver {
-+  /// UIKit posts no keyboard notification when the window gets resized, though the keyboard covers
-+  /// another part of it then. We report it as a keyboard that has instantly changed its height
-+  @objc func windowDidResize() {
-+    guard var notification = notification, notification.name == UIResponder.keyboardWillShowNotification,
-+          let keyboardFrame = notification.keyboardMetaData().1,
-+          keyboardTrackingView.keyboardHeight(for: keyboardFrame.cgRectValue) != keyboardHeightWithOffset
-+    else { return }
++extension UINavigationController {
++  /// System gestures that pop a screen.
++  var swipeBackGestureRecognizers: [UIGestureRecognizer] {
++    var recognizers = [interactivePopGestureRecognizer]
++    if #available(iOS 26.0, *) {
++      recognizers.append(safeValue(forKey: "interactiveContentPopGestureRecognizer") as? UIGestureRecognizer)
++    }
++    return recognizers.compactMap { $0 }
++  }
 +
-+    notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] = 0
-+    keyboardWillAppear(notification)
++  /// Gestures that pop a screen with a custom transition: a navigation library (i. e. `react-native-screens`)
++  /// attaches them to the container of the navigation controller and handles them by the same delegate.
++  var customSwipeBackGestureRecognizers: [UIGestureRecognizer] {
++    guard let delegate = interactivePopGestureRecognizer?.delegate else { return [] }
++
++    return view.superview?.gestureRecognizers?.filter { $0 is UIPanGestureRecognizer && $0.delegate === delegate } ?? []
 +  }
 +}
 ```
 
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver.swift` (modified, +4/-3)
+**File**: `ios/extensions/UIResponder.swift` (modified, +7/-0)
 ```diff
-@@ -23,10 +23,11 @@ public class KeyboardMovementObserver: NSObject {
-   var interactiveKeyboardObserver: NSKeyValueObservation?
-   var isMounted = false
-   // state variables
--  private var _keyboardHeight: CGFloat = 0.0
-+  private(set) var keyboardHeightWithOffset: CGFloat = 0.0
-   var keyboardHeight: CGFloat {
--    get { _keyboardHeight - KeyboardAreaExtender.shared.offset }
--    set { _keyboardHeight = newValue }
-+    // the invisible `inputAccessoryView` of `KeyboardGestureArea` can be the only part of the keyboard in the window
-+    get { max(keyboardHeightWithOffset - KeyboardAreaExtender.shared.offset, 0) }
-+    set { keyboardHeightWithOffset = newValue }
+@@ -17,6 +17,13 @@ public extension UIResponder {
    }
- 
-   var duration = 0
-```
-
-**File**: `ios/views/KeyboardControllerView.mm` (modified, +1/-0)
-```diff
-@@ -238,6 +238,7 @@ - (void)layoutSubviews
-   NSDictionary *data = @{@"width" : @(screenSize.width), @"height" : @(screenSize.height)};
- 
-   [KeyboardController.shared sendEvent:@"KeyboardController::windowDidResize" body:data];
-+  [keyboardObserver windowDidResize];
  }
  
- - (void)updateProps:(Props::Shared const &)props oldProps:(Props::Shared const &)oldProps
++extension UIResponder {
++  /// The closest view controller in the responder chain.
++  var viewController: UIViewController? {
++    return (self as? UIViewController) ?? next?.viewController
++  }
++}
++
+ public extension Optional where Wrapped: UIResponder {
+   var reactViewTag: NSNumber {
+     return ((self as? UIView)?.superview).reactNativeTag
+```
+
+**File**: `ios/extensions/UIWindow.swift` (modified, +7/-0)
+```diff
+@@ -53,3 +53,10 @@ public extension UIWindow {
+     return sharedKeyboardWindowObserver.getTopWindow()
+   }
+ }
++
++extension UIWindow {
++  /// The keyboard itself, i. e. its view in `keyboardWindow` (see `KeyboardView.find(in:)`)
++  static var keyboardView: UIView? {
++    return keyboardWindow.flatMap(KeyboardView.find(in:))
++  }
++}
+```
+
+**File**: `ios/interactive/KeyboardAreaExtender.swift` (modified, +14/-0)
+```diff
+@@ -47,6 +47,20 @@ class KeyboardAreaExtender: NSObject {
+     currentInputAccessoryView = nil
+   }
+ 
++  /// Removes the accessory view from `input` right now.
++  ///
++  /// - Returns: `false` if `input` doesn't have this view.
++  func detach(from input: UIView) -> Bool {
++    guard let input = input as? TextInput, input.inputAccessoryView is InvisibleInputAccessoryView else {
++      return false
++    }
++
++    input.inputAccessoryView = nil
++    remove()
++
++    return true
++  }
++
+   func updateHeight(to newHeight: CGFloat, for nativeID: String) {
+     if UIResponder.current.nativeID == nativeID {
+       currentInputAccessoryView?.updateHeight(to: newHeight)
+```
+
+**File**: `ios/interactive/KeyboardSwipeBackObserver.swift` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++//
++//  KeyboardSwipeBackObserver.swift
++//  Pods
++//
++//  Created by Kiryl Ziusko on 18/11/2026.
++//
++
++/// `react-native-screens` can dismiss the keyboard when a screen is swiped back (`hideKeyboardOnSwipe`), but
++/// it does that when the transition is already running. In this case UIKit remembers that the keyboard was
++/// visible and puts it back without animation if the gesture gets cancelled.
++///
++/// To have regular animations in both directions we dismiss the keyboard right before the transition
++/// (when the gesture is recognized) and return the focus if the transition gets cancelled.
++final class KeyboardSwipeBackObserver {
++  static let shared = KeyboardSwipeBackObserver()
++
++  private var observations = [NSKeyValueObservation]()
++  /// The gesture that has dismissed the keyboard, but hasn't started the transition yet.
++  private weak var pendingRecognizer: UIGestureRecognizer?
++  /// The input that has lost the keyboard because of this gesture.
++  private weak var dismissedInput: UIView?
++
++  private init() {}
++
++  /// Starts to observe "swipe back" gestures of the screens that contain `input`.
++  ///
++  /// - Note: It's called in the middle of a gesture too: the input of the revealed screen takes the focus
++  ///   as soon as the transition begins, so the gesture that has dismissed the keyboard is not forgotten.
++  func observe(_ input: UIView) {
++    let navigationControllers = sequence(first: input as UIResponder, next: { $0.next })
++      .compactMap { $0 as? UINavigationController }
++
++    observations = navigationControllers.flatMap { navigationController in
++      let recognizers = navigationController.swipeBackGestureRecognizers
++        + navigationController.customSwipeBackGestureRecognizers
++
++      return recognizers.map { recognizer in
++        recognizer.observe(\.state) { [weak input, weak navigationController] recognizer, _ in
++          guard let navigationController = navigationController else { return }
++
++          if recognizer.state == .began, let input = input {
++            self.dismissKeyboard(of: input, by: recognizer, in: navigationController)
++          } else if recognizer === self.pendingRecognizer {
++            self.returnKeyboard(after: recognizer, in: navigationController)
++          }
++        }
++      }
++    }
++  }
++
++  /// Stops to observe the gestures (i. e. when the library gets disabled).
++  func stop() {
++    observations = []
++    pendingRecognizer = nil
++    dismissedInput = nil
++  }
++
++  private func dismissKeyboard(
++    of input: UIView, by recognizer: UIGestureRecognizer, in navigationController: UINavigationController
++  ) {
++    guard
++      input.isFirstResponder,
++      let screen = navigationController.topViewController?.viewIfLoaded,
++      input.isDescendant(of: screen),
++      screen.safeValue(forKey: "hideKeyboardOnSwipe") as? Bool == true
++    else { return }
++
++    if resign(input) {
++      pendingRecognizer = recognizer
++      dismissedInput = input
++    }
++  }
++
++  /// The keyboard has to be gone before the transition begins, but an input with the accessory view is
++  /// resigned with a delay. So this view is removed here, and since the removal moves the keyboard, the
++  /// position of the keyboard is ignored in the meantime (it's not an interactive dismissal).
++  private func resign(_ input: UIView) -> Bool {
++    guard KeyboardAreaExtender.shared.detach(from: input) else {
++      return input.resignFirstResponder()
++    }
++
++    KeyboardEventsIgnorer.shared.shouldIgnoreKeyboardEvents = true
++    defer { KeyboardEventsIgnorer.shared.shouldIgnoreKeyboardEvents = false }
++
++    return input.resignFirstResponder()
++  }
++
++  /// A recognized gesture starts the transition, but not necessarily at once. The focus has to be returned
++  /// if this transition gets cancelled (or if the gesture is over and the transition hasn't been started).
++  private func returnKeyboard(after recognizer: UIGestureRecognizer, in navigationController: UINavigationController) {
++    let focus = { [weak input = dismissedInput] in
++      // nobody else has taken the focus
++      if !(UIResponder.current is TextInput) {
++        input?.becomeFirstResponder()
++      }
++    }
++
++    if let coordinator = navigationController.transitionCoordinator {
++      pendingRecognizer = nil
++      coordinator.animate(alongsideTransition: nil) { context in
++        if context.isCancelled {
++          focus()
++        }
++      }
++    } else if recognizer.state != .changed {
++      pendingRecognizer = nil
++      DispatchQueue.main.async(execute: focus)
++    }
++  }
++}
+```
+
+**File**: `ios/observers/FocusedInputObserver.swift` (modified, +6/-0)
+```diff
+@@ -78,6 +78,10 @@ public class FocusedInputObserver: NSObject {
+     }
+ 
+     isMounted = true
++    // an input that has kept the focus doesn't announce itself again
++    if let responder = currentResponder {
++      KeyboardSwipeBackObserver.shared.observe(responder)
++    }
+ 
+     NotificationCenter.default.addObserver(
+       self,
+@@ -113,6 +117,7 @@ public class FocusedInputObserver: NSObject {
+ 
+   @objc public func unmount() {
+     isMounted = false
++    KeyboardSwipeBackObserver.shared.stop()
+     // swiftlint:disable:next notification_center_detachment
+     NotificationCenter.default.removeObserver(self)
+   }
+@@ -163,6 +168,7 @@ public class FocusedInputObserver: NSObject {
+     syncUpLayout()
+ 
+     FocusedInputHolder.shared.set(currentResponder as? TextInput)
++    KeyboardSwipeBackObserver.shared.observe(responder)
+ 
+     let groupAncestor = ViewHierarchyNavigator.findGroupAncestor(currentResponder)
+     let allInputFields = ViewHierarchyNavigator.getAllInputFields(root: groupAncestor)
+```
+
+**File**: `ios/observers/movement/KeyboardTrackingView.swift` (modified, +1/-3)
+```diff
+@@ -162,9 +162,7 @@ public final class KeyboardTrackingView: UIView {
+   /// A keyboard that only changes its height (i. e. loses its suggestion bar) stays on this edge
+   private var isKeyboardUnderGesture: Bool {
+     // if the keyboard can't be found, we don't know: keep the events as they were
+-    guard let keyboardView = UIWindow.keyboardWindow.flatMap(KeyboardView.find(in:)),
+-          let window = keyboardView.window
+-    else { return true }
++    guard let keyboardView = UIWindow.keyboardView, let window = keyboardView.window else { return true }
+ 
+     return round(keyboardView.frame.maxY) > round(window.bounds.height)
+   }
 ```
 
 ---
 
-### Incident Patch 2: `ea7affbe` (2026-12-18)
-**Commit Message**: fix(ios): limit `progress` of `onMove` to 1 when a shown keyboard gets smaller (#1871)
+### Incident Patch 2: `c4905ced` (2026-12-28)
+**Commit Message**: fix(ios): don't animate the revealed screen with the back swipe on the old architecture (#1886)
 
 ## 📜 Description
 
-On iOS `progress` of `onMove` is limited to `1`, as `onEnd` already is.
-When a text keyboard replaces a number pad with a **Done** bar on iOS
-26, `KeyboardAvoidingView` goes down with the keyboard instead of
-jumping 41–49 pt up.
+Dispatch the keyboard of a screen revealed by a back swipe without
+animation on the old architecture too, so the screen is ready before it
+becomes visible (as #1773 does on the new architecture).
 
 ## 💡 Motivation and Context
 
-Fixes #1867.
+Follow-up for #1773. That PR was verified in `FabricExample` only, and
+the e2e test for the back swipe (#1883, it runs the old architecture
+`example` app) has shown that one of its cases doesn't work on the old
+architecture.
 
-**Steps** (the snippet below, iPhone Air simulator, iOS 26.5):
+Reproduction: `example` app, `Chat Kit` → any chat → focus the composer
+→ open the profile (tap the header) → swipe back and hold the screen in
+the middle. The default mode of the playground (`Back swipe: slide`, the
+system transition) is enough.
 
-1. Tap **Text**.
-2. Tap **Number**: the number pad with the **Done** bar replaces the
-text keyboard.
-3. Tap **Text**.
+- Observed: the keyboard of the chat is back at once, but the content of
+the chat goes up together with the swipe, and the composer stays behind
+the keyboard until the swipe is finished (the picture from #1082).
+- Expected: the chat is ready before it becomes visible, as on the new
+architecture.
 
-Observed: **Continue** goes 41–49 pt up and comes back in 121–145 ms.
-Expected: it goes 21 pt down with the keyboard.
+When the swipe begins, UIKit announces the keyboard of the revealed
+screen before its
+
+**File**: `ios/observers/FocusedInputObserver.swift` (modified, +5/-1)
+```diff
+@@ -167,7 +167,11 @@ public class FocusedInputObserver: NSObject {
+ 
+     syncUpLayout()
+ 
+-    FocusedInputHolder.shared.set(currentResponder as? TextInput)
++    // a responder that the keyboard can't type into (i. e. `RCTRootView`, which takes the focus on the old
++    // architecture when no input has it) doesn't replace the last focused input
++    if responder is UIKeyInput {
++      FocusedInputHolder.shared.set(currentResponder as? TextInput)
++    }
+     KeyboardSwipeBackObserver.shared.observe(responder)
+ 
+     let groupAncestor = ViewHierarchyNavigator.findGroupAncestor(currentResponder)
+```
+
+---
+
+### Incident Patch 3: `88639de2` (2026-12-26)
+**Commit Message**: fix(ios): don't dispatch `onInteractive` when a keyboard with `inputAccessoryView` hides on iOS 26 (#1873)
+
+## 📜 Description
+
+On iOS 26+ a keyboard with `inputAccessoryView` that is closed without a
+gesture doesn't dispatch `onInteractive` any more.
+`KeyboardChatScrollView` returns its content after a number pad with a
+**Done** bar is closed.
+
+## 💡 Motivation and Context
+
+**Steps** (the snippet below: `KeyboardChatScrollView` and an input with
+a number pad and `returnKeyType="done"`):
+
+1. Tap **Amount**: the list lifts by the height of the keyboard.
+2. Tap **Done**.
+3. Repeat 1–2.
+
+Observed (iOS 26.0–27.0): the list stays lifted after every closing, its
+offset goes 0 → 356 → 712 → 1068 pt until the content ends. Expected:
+the list returns to 0 every time.
 
 <details>
 <summary>Snippet: replace
@@ -641,154 +752,47 @@ Expected: it goes 21 pt down with the keyboard.
 import React from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import {
-  KeyboardAvoidingView,
+  KeyboardChatScrollView,
   KeyboardProvider,
+  KeyboardStickyView,
 } from "react-native-keyboard-controller";
+
+const MESSAGES = Array.from({ length: 30 }, (_, i) => i + 1);
 
 export default function App() {
   return (
-    <KeyboardProvider>
-      <KeyboardAvoidingView behavior="padding" style={styles.container}>
-        <View style={styles.content}>
-          <TextInput
-            placeholder="Text"
-     
+    <KeyboardProvi
 
-**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Watcher.swift` (modified, +4/-1)
+**File**: `ios/observers/movement/KeyboardTrackingView.swift` (modified, +5/-3)
 ```diff
-@@ -68,10 +68,13 @@ extension KeyboardMovementObserver {
-       animation.lastValue = keyboardPosition
+@@ -158,13 +158,15 @@ public final class KeyboardTrackingView: UIView {
      }
+   }
  
-+    // a shown keyboard that gets smaller is above its new height, and `progress` is limited to `1` as in `onEnd`
-+    let progress = min(keyboardPosition / CGFloat(keyboardHeight), 1)
-+
-     onEvent(
-       "onKeyboardMove",
-       keyboardPosition as NSNumber,
--      keyboardPosition / CGFloat(keyboardHeight) as NSNumber,
-+      progress as NSNumber,
-       duration as NSNumber,
-       tag
-     )
-```
-
----
-
-### Incident Patch 3: `7dc79067` (2026-12-17)
-**Commit Message**: fix: `KeyboardAvoidingView` jumps when the keyboard changes its height (#1842)
-
-## 📜 Description
-
-`KeyboardAvoidingView` goes to a new height of a shown keyboard in 250
-ms, 25 ms after the event, instead of taking it in the same frame, on
-iOS and Android. On iOS it removes the jump when focus moves to a
-password input or to the input in front of it, where UIKit hides the
-suggestion bar for a few frames.
-
-## 💡 Motivation and Context
-
-Fixes #987. The `KeyboardAvoidingView` snippet of #828 has the same
-cause.
-
-The native part is merged as #1864 and #1865, so this PR only changes
-`KeyboardAvoidingView`.
-
-**Steps** (`FabricExample`, the **KeyboardAvoidingView** screen as it
-is):
-
-1. Tap **Username**.
-2. Tap **Password**, then **Username** again.
-
-Observed: on every tap the inputs and **Submit** drop by the height of
-the suggestion bar and return 1–3 frames later. Expected: nothing moves.
-
-**Cause.** UIKit removes the suggestion bar and puts it back. It is
-reproducible in a UIKit-only app (iOS 16.4, 18.5, 26.0, 26.2, 26.5 and
-27.0 simulators):
-
-1. `becomeFirstResponder` of the new input drops the candidates of the
-previous one.
-2. A login input (a secure one, or the input right in fron
-
-**File**: `src/components/KeyboardAvoidingView/hooks.ts` (modified, +35/-3)
-```diff
-@@ -1,8 +1,15 @@
- import { Platform } from "react-native";
--import { useSharedValue } from "react-native-reanimated";
-+import {
-+  Easing,
-+  useSharedValue,
-+  withDelay,
-+  withTiming,
-+} from "react-native-reanimated";
+-  /// `true` when a gesture moves the keyboard: it pushes the keyboard below the bottom edge of its window.
+-  /// A keyboard that only changes its height (i. e. loses its suggestion bar) stays on this edge
++  /// `true` when a gesture moves the keyboard: it pushes a part of the keyboard below the bottom edge of its window.
++  /// A keyboard that only changes its height (i. e. loses its suggestion bar) stays on this edge,
++  /// and a keyboard that UIKit hides is below this edge as a whole
+   private var isKeyboardUnderGesture: Bool {
+     // if the keyboard can't be found, we don't know: keep the events as they were
+     guard let keyboardView = UIWindow.keyboardView, let window = keyboardView.window else { return true }
++    let bottomEdge = round(window.bounds.height)
  
- import { useKeyboardHandler } from "../../hooks";
+-    return round(keyboardView.frame.maxY) > round(window.bounds.height)
++    return round(keyboardView.frame.minY) < bottomEdge && round(keyboardView.frame.maxY) > bottomEdge
+   }
  
-+import type { NativeEvent } from "../../types";
-+
- const OS = Platform.OS;
- 
- export const useKeyboardAnimation = () => {
-@@ -11,6 +18,31 @@ export const useKeyboardAnimation = () => {
-   const progress = useSharedValue(0);
-   const isClosed = useSharedValue(true);
- 
-+  const resize = (e: NativeEvent) => {
-+    "worklet";
-+
-+    // the keyboard is fully shown and changes its height: emoji or numeric keyboard, the suggestion bar that
-+    // iOS hides for a few frames when focus moves to a login field. We animate the change instead of a jump
-+    const isResized =
-+      progress.value === 1 && e.height !== heightWhenOpened.value;
-+
-+    if (!isResized) {
-+      heightWhenOpened.value = e.height;
-+
-+      return;
-+    }
-+
-+    // iOS hides the suggestion bar in an instant and brings it back in 20-80 ms, so the view starts 25 ms later
-+    // and slowly: when the bar is back, the view hasn't moved yet
-+    heightWhenOpened.value = withDelay(
-+      25,
-+      withTiming(e.height, {
-+        duration: 250,
-+        easing: Easing.inOut(Easing.cubic),
-+      }),
-+    );
-+  };
-+
-   useKeyboardHandler(
-     {
-       onSync: (e) => {
-@@ -27,7 +59,7 @@ export const useKeyboardAnimation = () => {
- 
-         if (e.height > 0) {
-           isClosed.value = false;
--          heightWhenOpened.value = e.height;
-+          resize(e);
-         }
-       },
-       onMove: (e) => {
-@@ -49,7 +81,7 @@ export const useKeyboardAnimation = () => {
- 
-         // `onStart` is not received if the view was mounted during keyboard appearance
-         if (e.height > 0) {
--          heightWhenOpened.value = e.height;
-+          resize(e);
-         }
- 
-         height.value = e.height;
+   func interactive(point: CGPoint) -> CGFloat {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1872** (2026-12-18): chore: add `.git-blame-ignore-revs` with formatting commits (@kirillzyusko)
-- **PR #1871** (2026-12-18): fix(ios): limit `progress` of `onMove` to 1 when a shown keyboard gets smaller (@kirillzyusko)
-- **PR #1865** (2026-12-16): fix(ios): don't dispatch `onMove` with the previous position after an instant keyboard transition (@kirillzyusko)
-- **PR #1864** (2026-12-16): fix(ios): don't dispatch `onInteractive` when the keyboard only changes its height on iOS 26 (@kirillzyusko)
-- **PR #1860** (2026-12-15): refactor: move Newton-Raphson search from `KeyboardAnimation` to `SpringAnimation` (@kirillzyusko)
-- **PR #1859** (2026-12-14): chore: check `1.x` docs in release pull requests (@kirillzyusko)
+- **PR #1893** (2026-12-28): fix: keep KeyboardAwareScrollView in place when content grows without scrolling (@kirillzyusko)
+- **PR #1892** (2026-12-28): fix: track the new scroll view when refreshControl changes on Android (@kirillzyusko)
+- **PR #1887** (closed): feat!: remove react-native-reanimated dependency (@DublikuntMux)
+- **PR #1886** (2026-12-28): fix(ios): don't animate the revealed screen with the back swipe on the old architecture (@kirillzyusko)
+- **PR #1885** (2026-12-26): fix(ios): attach the accessory view again after a cancelled back swipe on iOS 15 (@kirillzyusko)
+- **PR #1880** (2026-12-26): docs: use KeyboardToolbar.Done in the Done custom-button example (@zeyadsleem)
 
 ---
 
@@ -808,26 +812,37 @@ previous one.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): report the part of the keyboard that covers the app window
+## X. iOS interactive back swipe
 
 **RULE**:
-When implementing operations in `ios/KeyboardControllerSwift.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ios/extensions/Notification.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f90ecb0`: ios): report the part of the keyboard that covers the app window. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6d38df9`: iOS interactive back swipe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/KeyboardControllerSwift.h`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/extensions/Notification.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-@interface KeyboardMovementObserver (SWIFT_EXTENSION(react_native_keyboard_controller))
-/// UIKit posts no keyboard notification when the window gets resized, though the keyboard covers
-/// another part of it then. We report it as a keyboard that has instantly changed its height
-- (void)windowDidResize;
-@end
 
+  /// The same keyboard notification, but with zero animation duration.
+  var withoutAnimation: Notification {
+    var notification = self
+    notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] = 0.0
+    return notification
+  }
+
+  /// The same keyboard notification, but the keyboard is lower by `height`.
+  func withKeyboard(loweredBy height: CGFloat) -> Notification {
+    guard let frame = keyboardMetaData().1?.cgRectValue else { return self }
+    let lowered = CGRect(x: frame.minX, y: frame.minY + height, width: frame.width, height: frame.height - height)
+
+    var notification = self
+    notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] = NSValue(cgRect: lowered)
+    return notification
+  }
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -837,7 +852,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f90ecb0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6d38df9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

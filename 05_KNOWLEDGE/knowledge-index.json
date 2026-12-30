@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T02:00:26.298Z",
+  "last_updated": "2026-12-30T02:18:13.488Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42676,
+  "total_items": 42685,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "4c7e56e0",
-      "content_hash": "2dcfa6b5043e34fa22713a37ed505e22980458e6fa96e0820f10bc878d2c555f",
+      "source_version": "fd778146",
+      "content_hash": "101deee713b6e851de3018978c6f17f193184b87dcfdc4e92354a1d610d5530b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T11:44:42.250Z"
+      "persisted_at": "2026-12-30T02:18:03.121Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "4c7e56e0",
-      "content_hash": "36131cf4907078e4b7bdc1b8b9c5f14646556847e00ed80691011e342ed8134a",
+      "source_version": "fd778146",
+      "content_hash": "68a573e5887ddc51472fffc317e7771b74b802d3f58bd97467a5680a27cae0d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T11:44:42.628Z"
+      "persisted_at": "2026-12-30T02:18:03.467Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -113979,9 +113979,9 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "16c9f25bf6cfc3d4f73485d28b4909eabf775c6e7559249a4edf8756e14e43ca",
+      "content_hash": "520f6b4aaebe65d310db6dec1524380c455b1325420695c1bfa435afc74ed711",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T13:58:54.946Z"
+      "persisted_at": "2026-12-30T02:18:13.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb",
@@ -113991,9 +113991,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kirillzyusko-react-native-keyboard-controller-learnings",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a1757b3a004706d5940e689408effa61d1cb662af0007ceb702e372f4de80a6",
+      "content_hash": "951bb7a3397e58c181cc6c3539f981ed8871ac6a8a1a6ef58bb02332cfdef895",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:58:55.235Z"
+      "persisted_at": "2026-12-30T02:18:13.488Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -247423,8 +247423,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "96a844a2",
-      "content_hash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
+      "source_version": "a5ea1932",
+      "content_hash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -247532,6 +247532,11 @@
           "number": 15859,
           "title": "cancel timeout when the stream ends",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16536,
+          "title": "set up io_uring when the runtime is built",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247539,7 +247544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T02:16:55.983Z",
+      "verified_at": "2026-12-30T02:17:53.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247581,10 +247586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "96a844a2",
-      "content_hash": "7a7d76d23bce02cc7916966c023abe278dd8ee510c172fa1812d050a8b7a205e",
+      "source_version": "a5ea1932",
+      "content_hash": "8947cbb3f9ac28726ad66ac1cc28a7a23bc3322fb7edbc6f81136cd57350c124",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:16:57.597Z"
+      "persisted_at": "2026-12-30T02:17:55.064Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -247593,10 +247598,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "96a844a2",
-      "content_hash": "3da555a58cebb6b4ae3244e706391bc5d3a634f8f0bf307cc0ab5af7b58f6d2e",
+      "source_version": "a5ea1932",
+      "content_hash": "14d189e6a80768fe7a8d873d28327f2eab67a84265a65da92ff7a0a7fdf6175b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:16:58.024Z"
+      "persisted_at": "2026-12-30T02:17:55.453Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -247986,9 +247991,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ec52a45dcef2d844c5979affc7eb354697631b1298c08416ab4745c08dc2641",
+      "content_hash": "8a34d93e555fa57781ae8036e09933352f8ff0144e67a98e7112c25eac5d0cd3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:17:08.294Z"
+      "persisted_at": "2026-12-30T02:18:07.854Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -247998,9 +248003,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "99c846fbbe1d58d214f77ebe1e2b68b0c7e43b173d06a4c098a16c0cfb8cf0f7",
+      "content_hash": "2cf2c801b21b80c45c0c63412b457619a0e6a366f052715837ae2fbf9867b415",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:17:08.738Z"
+      "persisted_at": "2026-12-30T02:18:08.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -277456,8 +277461,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "4c7e56e0",
-      "content_hash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
+      "source_version": "fd778146",
+      "content_hash": "f962d737b77344e5975ddb3a992f302b81d40c8c8a4514a7c4cb1287a00196b6",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -277510,6 +277515,11 @@
           "number": 15754,
           "title": "test(protection): fix modernize/embedlit lint failure in rejected-Usage test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16539,
+          "title": "Call out trusted built-in roles in our security non-goals",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277517,7 +277527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T11:44:41.105Z",
+      "verified_at": "2026-12-30T02:18:01.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295485,8 +295495,8 @@
       "slug": "kirillzyusko-react-native-keyboard-controller",
       "platform": "github",
       "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-      "source_version": "3f90ecb0",
-      "content_hash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
+      "source_version": "cebb315f",
+      "content_hash": "63e9272360e6fdc514d16b806c9baf234d324c4dcc22339492f5b0dd4d77cc44",
       "dossier_path": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "promoted_rules": [
@@ -295529,6 +295539,11 @@
           "number": 14990,
           "title": "report the part of the keyboard that covers the app window",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16538,
+          "title": "iOS interactive back swipe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295536,7 +295551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T13:58:42.245Z",
+      "verified_at": "2026-12-30T02:18:00.776Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300682,8 +300697,8 @@
       "slug": "fastify-fastify",
       "platform": "github",
       "source_url": "https://github.com/fastify/fastify",
-      "source_version": "b7b06cf4",
-      "content_hash": "726d5e37878b398eb0acecd05038b36803051295a0772165efbf8d27299fe3bb",
+      "source_version": "cacaf30e",
+      "content_hash": "ae3eb2033ef5472550fcad0eeff57ae7251e629ca5de12e13f9da30598c78c0b",
       "dossier_path": "07_PROJECT_LEARNING/fastify-fastify-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fastify-fastify-learnings.md",
       "promoted_rules": [
@@ -300721,6 +300736,11 @@
           "number": 14296,
           "title": "release stream payloads sent after the http2 stream closed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16537,
+          "title": "handle web Response in auto HEAD route",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -300728,7 +300748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:37:59.096Z",
+      "verified_at": "2026-12-30T02:17:56.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300770,10 +300790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-technical-construction-intelligence-fastify-fastify-core-invaria.md",
       "title": "Technical Construction Intelligence: fastify/fastify Core Invariants",
       "repository": "fastify/fastify",
-      "source_version": "780cf49b",
-      "content_hash": "84feaa8315d4e6f31cd17ec83ad7401ed769cabd7561255d144c9d4ef098ffaf",
+      "source_version": "cacaf30e",
+      "content_hash": "e4d6286c7dee8c279462b3224d0db310eab774a0dd94b47ee59a7d1caea4c9f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:44:54.096Z"
+      "persisted_at": "2026-12-30T02:17:58.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify",
@@ -300782,10 +300802,10 @@
       "relative_path": "08_VERIFICATION/fastify-fastify-verification-protocol-empirical-defect-shield-for-fastify-fastif.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastify/fastify",
       "repository": "fastify/fastify",
-      "source_version": "780cf49b",
-      "content_hash": "7c8d6581b9757a14c9b2f1d0a361f9002e7dbcb21ce0d73efdc43d8438e0b922",
+      "source_version": "cacaf30e",
+      "content_hash": "c7e3b30571b6cd702f5cb68cb10e83f410cb83e74dfe381e96d2b3ca3500e502",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:44:54.553Z"
+      "persisted_at": "2026-12-30T02:17:58.510Z"
     },
     "rule-8966": {
       "learning_id": "rule-8966",
@@ -300821,9 +300841,9 @@
       "title": "Technical Construction Intelligence: fastify-fastify-learnings Core Invariants",
       "repository": "fastify-fastify-learnings",
       "source_version": "HEAD",
-      "content_hash": "be159f08b003a124e9901f33ced1b06a5b6af011bc55b3abafa64a7e297479a5",
+      "content_hash": "a19a2017f3649b08b3cde02a1c0e5f09ca07df33b4a5954c37ad6ace4fd9a1b8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:45:14.191Z"
+      "persisted_at": "2026-12-30T02:18:10.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastify-fastify-learnings",
@@ -300833,9 +300853,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fastify-fastify-learnings",
       "repository": "fastify-fastify-learnings",
       "source_version": "HEAD",
-      "content_hash": "21dc30f38947a67cc6006b49fe8bd414f725cd45d4e7fe2f0318d8dddbe77401",
+      "content_hash": "fea0ed1f75996dd3c2fba5cc997d1e5f7bf7a56bd95c87776b77e71e24593451",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:45:14.640Z"
+      "persisted_at": "2026-12-30T02:18:10.825Z"
     },
     "rule-8967": {
       "learning_id": "rule-8967",
@@ -602102,6 +602122,122 @@
       "content_hash": "67801ab513cc20f95abaf35907bc39bc9ac975639ae6fc1b14fde61c7f168a32",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T02:00:23.005Z"
+    },
+    "rule-16536": {
+      "learning_id": "rule-16536",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16536,
+      "title": "set up io_uring when the runtime is built",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "a5ea1932",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:17:53.765Z"
+    },
+    "candidate_directive-set-up-io_uring-when-the-runtime-is-built": {
+      "item_id": "candidate_directive-set-up-io_uring-when-the-runtime-is-built",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9CRW-set-up-io_uring-when-the-runtime-is-built.md",
+      "title": "set up io_uring when the runtime is built",
+      "repository": "tokio-rs/tokio",
+      "source_version": "a5ea1932",
+      "content_hash": "266dd83b98cbf879bcc7506f69970e442942f2ed7830a866d7a817cccdaa9feb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T02:17:54.670Z"
+    },
+    "rule-16537": {
+      "learning_id": "rule-16537",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16537,
+      "title": "handle web Response in auto HEAD route",
+      "source_url": "https://github.com/fastify/fastify",
+      "source_version": "cacaf30e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:17:56.854Z"
+    },
+    "candidate_directive-handle-web-response-in-auto-head-route": {
+      "item_id": "candidate_directive-handle-web-response-in-auto-head-route",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9OP7-handle-web-response-in-auto-head-route.md",
+      "title": "handle web Response in auto HEAD route",
+      "repository": "fastify-fastify-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31184ff3805991530c94e5d4ed5fb307735567f809eba763e6abcf813d36d70a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T02:18:10.124Z"
+    },
+    "rule-16538": {
+      "learning_id": "rule-16538",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16538,
+      "title": "iOS interactive back swipe",
+      "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+      "source_version": "cebb315f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:18:00.776Z"
+    },
+    "rule-16539": {
+      "learning_id": "rule-16539",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16539,
+      "title": "Call out trusted built-in roles in our security non-goals",
+      "source_url": "https://github.com/crossplane/crossplane",
+      "source_version": "fd778146",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:18:01.732Z"
+    },
+    "candidate_directive-call-out-trusted-built-in-roles-in-our-security-non-goals": {
+      "item_id": "candidate_directive-call-out-trusted-built-in-roles-in-our-security-non-goals",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9J04-call-out-trusted-built-in-roles-in-our-security-non-goals.md",
+      "title": "Call out trusted built-in roles in our security non-goals",
+      "repository": "crossplane/crossplane",
+      "source_version": "fd778146",
+      "content_hash": "4959ae856e8a87813eb2640f6a53d47846f1ae5b5fbe58c54520c452d27f9c3c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T02:18:02.741Z"
+    },
+    "candidate_directive-rt-set-up-io_uring-when-the-runtime-is-built": {
+      "item_id": "candidate_directive-rt-set-up-io_uring-when-the-runtime-is-built",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9MNU-rt-set-up-io_uring-when-the-runtime-is-built.md",
+      "title": "rt: set up io_uring when the runtime is built",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d55928214b91ab334f49d89d4160dfadc4999dc341865dab60b8fe3e7f137ed5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T02:18:07.484Z"
+    },
+    "candidate_directive-ios-interactive-back-swipe": {
+      "item_id": "candidate_directive-ios-interactive-back-swipe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QQN-ios-interactive-back-swipe.md",
+      "title": "iOS interactive back swipe",
+      "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "509577c842d89f03ddb00fc18d508551320b3b0cf390c4b80f14db67d1eabe4f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T02:18:12.767Z"
     }
   },
   "ai-builder-brain": {

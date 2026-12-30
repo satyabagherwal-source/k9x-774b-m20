@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T02:00:26.589Z",
+  "last_updated": "2026-12-30T02:18:13.792Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -2018,7 +2018,7 @@
       "staged_for_review": 0
     },
     "kirillzyusko-react-native-keyboard-controller-learnings.md": {
-      "processed_at": "2026-12-19T13:58:54.090Z",
+      "processed_at": "2026-12-30T02:18:11.188Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2658,7 +2658,7 @@
       "staged_for_review": 0
     },
     "tokio-rs-tokio-learnings.md": {
-      "processed_at": "2026-12-28T02:17:06.324Z",
+      "processed_at": "2026-12-30T02:18:06.584Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3308,7 +3308,7 @@
       "staged_for_review": 1
     },
     "fastify-fastify-learnings.md": {
-      "processed_at": "2026-12-21T23:45:12.175Z",
+      "processed_at": "2026-12-30T02:18:08.547Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5508,7 +5508,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14736,
+  "total_dossiers_evaluated": 14739,
   "total_canonical_promoted": 1283,
-  "total_staged_for_review": 10943
+  "total_staged_for_review": 10946
 }

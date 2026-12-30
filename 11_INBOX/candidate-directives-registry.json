@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T02:00:25.586Z",
+  "last_updated": "2026-12-30T02:18:12.767Z",
   "directives": [
     {
       "id": "CD-001",
@@ -205180,6 +205180,79 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5AB96D-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-9CRW",
+      "directive_title": "set up io_uring when the runtime is built",
+      "source_repo": "tokio-rs/tokio",
+      "source_commit": "a5ea1932",
+      "staged_file": "11_INBOX/candidate-directives/CD-9CRW-set-up-io_uring-when-the-runtime-is-built.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9OP7",
+      "directive_title": "handle web Response in auto HEAD route",
+      "source_repo": "fastify-fastify-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9OP7-handle-web-response-in-auto-head-route.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9QQN",
+      "directive_title": "iOS interactive back swipe",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9QQN-ios-interactive-back-swipe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9J04",
+      "directive_title": "Call out trusted built-in roles in our security non-goals",
+      "source_repo": "crossplane/crossplane",
+      "source_commit": "fd778146",
+      "staged_file": "11_INBOX/candidate-directives/CD-9J04-call-out-trusted-built-in-roles-in-our-security-non-goals.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-9MNU",
+      "directive_title": "rt: set up io_uring when the runtime is built",
+      "source_repo": "tokio-rs-tokio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9MNU-rt-set-up-io_uring-when-the-runtime-is-built.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-70AD3E",
+      "directive_title": "handle web Response in auto HEAD route",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fastify-fastify",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-70AD3E-handle-web-response-in-auto-head-route.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-E64A32",
+      "directive_title": "iOS interactive back swipe",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E64A32-ios-interactive-back-swipe.md",
       "staged_date": "2026-12-30"
     }
   ]

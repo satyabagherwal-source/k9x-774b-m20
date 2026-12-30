@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T01:46:00.356Z",
+  "updated_at": "2026-12-30T02:18:12.267Z",
   "stats": {
-    "total_discovered": 24422,
-    "approved_pending_harvest": 23233,
+    "total_discovered": 24429,
+    "approved_pending_harvest": 23239,
     "harvested_count": 0,
-    "rejected_count": 1189,
+    "rejected_count": 1190,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23215,
+      "COMMUNITY_AND_EXPERT": 23222,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -528996,6 +528996,153 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
         "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-F1CE1E3352E5": {
+      "id": "SRC-F1CE1E3352E5",
+      "url": "http://example.com/elsewhere",
+      "title": "http://example.com/elsewhere",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T02:18:09.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-4C1074D5587E": {
+      "id": "SRC-4C1074D5587E",
+      "url": "https://github.com/fastify/fastify/pull/1168",
+      "title": "https://github.com/fastify/fastify/pull/1168",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:09.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-4A6BA0CB15E6": {
+      "id": "SRC-4A6BA0CB15E6",
+      "url": "https://github.com/fastify/fastify/issues/7462",
+      "title": "https://github.com/fastify/fastify/issues/7462",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:09.629Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-557823391492": {
+      "id": "SRC-557823391492",
+      "url": "https://github.com/erayaras/react-native-keyboard-controller-scroll-state/blob/301afac77130690ca4fa44fda6c05b0cce517e15/ContentGrows.js",
+      "title": "https://github.com/erayaras/react-native-keyboard-controller-scroll-state/blob/301afac77130690ca4fa44fda6c05b0cce517e15/ContentGrows.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:11.618Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-DEF051D6B8B4": {
+      "id": "SRC-DEF051D6B8B4",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1892",
+      "title": "https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1892",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:11.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-0B9911C5869E": {
+      "id": "SRC-0B9911C5869E",
+      "url": "https://github.com/erayaras/react-native-keyboard-controller-scroll-state/tree/301afac77130690ca4fa44fda6c05b0cce517e15",
+      "title": "https://github.com/erayaras/react-native-keyboard-controller-scroll-state/tree/301afac77130690ca4fa44fda6c05b0cce517e15",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:12.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-4B06790BE887": {
+      "id": "SRC-4B06790BE887",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller/tree/5bdfff34d4/FabricExample/src/screens/Examples/KeyboardChatScrollView",
+      "title": "https://github.com/kirillzyusko/react-native-keyboard-controller/tree/5bdfff34d4/FabricExample/src/screens/Examples/KeyboardChatScrollView",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:18:12.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
       }
     }
   }

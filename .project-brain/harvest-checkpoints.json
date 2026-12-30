@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T02:00:14.633Z",
+  "last_updated": "2026-12-30T02:18:02.300Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3141,14 +3141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastify-fastify",
-      "content_hash": "5d6ff087b3092edbb4fd8e57a85011a2ddf7c040d7bb7432b72e1c4d7feeaa19",
-      "verified_at": "2026-12-21T23:44:53.165Z",
+      "content_hash": "ae3eb2033ef5472550fcad0eeff57ae7251e629ca5de12e13f9da30598c78c0b",
+      "verified_at": "2026-12-30T02:17:57.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:44:53.165Z"
+      "last_updated": "2026-12-30T02:17:57.311Z"
     },
     "expressjs/express": {
       "repository": "expressjs/express",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
-      "verified_at": "2026-12-24T11:44:41.535Z",
+      "content_hash": "f962d737b77344e5975ddb3a992f302b81d40c8c8a4514a7c4cb1287a00196b6",
+      "verified_at": "2026-12-30T02:18:02.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:44:41.535Z"
+      "last_updated": "2026-12-30T02:18:02.299Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
-      "verified_at": "2026-12-28T02:16:56.543Z",
+      "content_hash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
+      "verified_at": "2026-12-30T02:17:54.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T02:16:56.543Z"
+      "last_updated": "2026-12-30T02:17:54.268Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -17046,14 +17046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "content_hash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
-      "verified_at": "2026-12-19T13:58:42.642Z",
+      "content_hash": "63e9272360e6fdc514d16b806c9baf234d324c4dcc22339492f5b0dd4d77cc44",
+      "verified_at": "2026-12-30T02:18:01.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:58:42.642Z"
+      "last_updated": "2026-12-30T02:18:01.219Z"
     },
     "margelo/react-native-blur": {
       "repository": "margelo/react-native-blur",

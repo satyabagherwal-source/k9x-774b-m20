@@ -2003,10 +2003,10 @@
     "repository": "fastify/fastify",
     "platform": "github",
     "sourceUrl": "https://github.com/fastify/fastify",
-    "sourceVersion": "780cf49b",
+    "sourceVersion": "cacaf30e",
     "license": "MIT",
-    "contentHash": "5d6ff087b3092edbb4fd8e57a85011a2ddf7c040d7bb7432b72e1c4d7feeaa19",
-    "lastHarvestedAt": "2026-12-21T23:44:53.026Z",
+    "contentHash": "ae3eb2033ef5472550fcad0eeff57ae7251e629ca5de12e13f9da30598c78c0b",
+    "lastHarvestedAt": "2026-12-30T02:17:57.299Z",
     "learningId": "learn-github-fastify-fastify"
   },
   "expressjs-express": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "4c7e56e0",
+    "sourceVersion": "fd778146",
     "license": "Apache-2.0",
-    "contentHash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
-    "lastHarvestedAt": "2026-12-24T11:44:41.527Z",
+    "contentHash": "f962d737b77344e5975ddb3a992f302b81d40c8c8a4514a7c4cb1287a00196b6",
+    "lastHarvestedAt": "2026-12-30T02:18:02.288Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "96a844a2",
+    "sourceVersion": "a5ea1932",
     "license": "MIT",
-    "contentHash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
-    "lastHarvestedAt": "2026-12-28T02:16:56.531Z",
+    "contentHash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
+    "lastHarvestedAt": "2026-12-30T02:17:54.257Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "3f90ecb0",
+    "sourceVersion": "cebb315f",
     "license": "MIT",
-    "contentHash": "8689d06e539ab706d7ba746503a74322aa579375be795691ead0c41c4237c2ed",
-    "lastHarvestedAt": "2026-12-19T13:58:42.633Z",
+    "contentHash": "63e9272360e6fdc514d16b806c9baf234d324c4dcc22339492f5b0dd4d77cc44",
+    "lastHarvestedAt": "2026-12-30T02:18:01.209Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {
