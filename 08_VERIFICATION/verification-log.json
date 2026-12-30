@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-2OE7",
-    "timestamp": "2026-12-27T22:25:25.759Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "cc206d3e73f84f865f93e9ea6342a5deb9eb5f984d2757ff8302d96c2bf0de03",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-N3BB",
-    "timestamp": "2026-12-27T22:41:18.215Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-NDAK",
     "timestamp": "2026-12-27T22:41:31.148Z",
     "repository": "datalevin/datalevin",
@@ -7490,6 +7460,36 @@
     "repository": "mengangs/ipadn",
     "learningId": "learn-github-mengangs-ipadn",
     "contentHash": "19ddb1fc62aeb74714fbff0a3320a7460b0f6b0cb6ad6be339e0e4037ae08ae7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-YGJA",
+    "timestamp": "2026-12-30T10:05:19.798Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+    "contentHash": "e878075613d99c33b26d5ffead814b8a4510267d6535ee3338f9fa25c46736e3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-YJS6",
+    "timestamp": "2026-12-30T10:05:24.006Z",
+    "repository": "anshpay/simbox",
+    "learningId": "learn-github-anshpay-simbox",
+    "contentHash": "88e02bd3c8fed454879a7371743b3f7e1fcb7298bfd215510693f8274c57dace",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

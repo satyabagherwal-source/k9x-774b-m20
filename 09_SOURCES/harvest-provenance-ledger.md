@@ -22841,3 +22841,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-30T09:39:52.002Z |
 | `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `8f0e950f` | Multi-dimensional audit evidence | 2026-12-30T09:39:55.554Z |
 | `learn-github-mengangs-ipadn` | `https://github.com/mengangs/ipadn` | `4df8790a` | Multi-dimensional audit evidence | 2026-12-30T09:40:00.841Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-30T10:05:19.804Z |
+| `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `f306c98c` | Multi-dimensional audit evidence | 2026-12-30T10:05:24.012Z |

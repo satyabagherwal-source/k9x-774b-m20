@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T09:40:00.850Z",
-  "total_cycles_completed": 21382,
-  "total_learnings_persisted": 21382,
-  "total_rules_promoted": 17953,
+  "last_updated": "2026-12-30T10:05:24.022Z",
+  "total_cycles_completed": 21384,
+  "total_learnings_persisted": 21384,
+  "total_rules_promoted": 17954,
   "history": [
-    {
-      "timestamp": "2026-12-29T15:13:53.730Z",
-      "repository": "Ataraxy-Labs/sem",
-      "learningId": "learn-github-ataraxy-labs-sem",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T15:30:08.325Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T15:30:08.819Z",
       "repository": "karmada-io/karmada",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T09:40:00.850Z",
       "repository": "mengangs/ipadn",
       "learningId": "learn-github-mengangs-ipadn",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:05:19.813Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:05:24.022Z",
+      "repository": "anshpay/simbox",
+      "learningId": "learn-github-anshpay-simbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

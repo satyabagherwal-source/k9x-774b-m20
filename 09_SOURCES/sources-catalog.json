@@ -10605,8 +10605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "8fc352d14770cae6ff395ffc9fb47cf402786ba5d765490e4029faa806bee87f",
-    "lastHarvestedAt": "2026-12-22T06:26:12.312Z",
+    "contentHash": "e878075613d99c33b26d5ffead814b8a4510267d6535ee3338f9fa25c46736e3",
+    "lastHarvestedAt": "2026-12-30T10:05:19.804Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf"
   },
   "hf-comfy-org-fibo-2.0": {
@@ -14713,10 +14713,10 @@
     "repository": "anshpay/simbox",
     "platform": "github",
     "sourceUrl": "https://github.com/anshpay/simbox",
-    "sourceVersion": "15ebc442",
+    "sourceVersion": "f306c98c",
     "license": "MIT",
-    "contentHash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
-    "lastHarvestedAt": "2026-12-23T09:33:34.777Z",
+    "contentHash": "88e02bd3c8fed454879a7371743b3f7e1fcb7298bfd215510693f8274c57dace",
+    "lastHarvestedAt": "2026-12-30T10:05:24.012Z",
     "learningId": "learn-github-anshpay-simbox"
   },
   "pierridotite-mobile-agent-testers": {

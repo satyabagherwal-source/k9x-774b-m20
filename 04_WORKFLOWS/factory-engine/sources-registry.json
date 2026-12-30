@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T09:40:05.252Z",
-    "lastVerified": "2026-12-30T09:40:05.252Z",
+    "lastChecked": "2026-12-30T10:05:28.599Z",
+    "lastVerified": "2026-12-30T10:05:28.599Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T08:20:53.141Z",
+    "lastChecked": "2026-12-30T10:05:27.982Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T08:20:53.141Z"
+    "lastVerified": "2026-12-30T10:05:27.982Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1663,12 +1663,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T01:30:53.770Z",
-    "lastVerified": "2026-12-30T01:30:53.770Z",
+    "lastChecked": "2026-12-30T10:05:23.027Z",
+    "lastVerified": "2026-12-30T10:05:23.027Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1677,7 +1677,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ce4ad9d2"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -5060,12 +5061,12 @@
     "revisionIdentifier": "3def99d2"
   },
   "etcd-io-etcd": {
-    "name": "etcd-io/etcd",
+    "name": "etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T23:31:15.076Z",
-    "lastVerified": "2026-12-28T23:31:15.076Z",
+    "lastChecked": "2026-12-30T10:05:25.830Z",
+    "lastVerified": "2026-12-30T10:05:25.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
@@ -5074,7 +5075,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ebc79446"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -6527,12 +6529,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "opentofu-opentofu": {
-    "name": "opentofu/opentofu",
+    "name": "opentofu",
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T02:58:28.598Z",
-    "lastVerified": "2026-12-29T02:58:28.598Z",
+    "lastChecked": "2026-12-30T10:05:20.569Z",
+    "lastVerified": "2026-12-30T10:05:20.569Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
@@ -6541,7 +6543,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bccaba56"
   },
   "genkit-ai-genkit": {
     "name": "genkit-ai/genkit",
@@ -9039,12 +9042,12 @@
     "lastVerified": "2026-12-28T10:02:20.414Z"
   },
   "xingkongliang-skills-manager": {
-    "name": "xingkongliang/skills-manager",
+    "name": "skills-manager",
     "officialUrl": "https://github.com/xingkongliang/skills-manager",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T10:38:21.575Z",
-    "lastVerified": "2026-12-28T10:38:21.575Z",
+    "lastChecked": "2026-12-30T10:05:12.775Z",
+    "lastVerified": "2026-12-30T10:05:12.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xingkongliang-skills-manager",
@@ -9053,7 +9056,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "28c9f62e"
   },
   "serpapi-google-search-results-python": {
     "name": "google-search-results-python",
@@ -12574,6 +12578,40 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T10:05:15.436Z",
+    "lastVerified": "2026-12-30T10:05:15.436Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+    "contentHash": "e878075613d99c33b26d5ffead814b8a4510267d6535ee3338f9fa25c46736e3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "anshpay-simbox": {
+    "name": "anshpay/simbox",
+    "officialUrl": "https://github.com/anshpay/simbox",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-30T10:05:21.606Z",
+    "lastVerified": "2026-12-30T10:05:21.606Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-anshpay-simbox",
+    "contentHash": "88e02bd3c8fed454879a7371743b3f7e1fcb7298bfd215510693f8274c57dace",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T09:40:13.037Z",
+  "last_updated": "2026-12-30T10:05:34.703Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42845,
+  "total_items": 42848,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a83b4f097598f81e20c1f5d2686fe847eca5da99b0b655b75047fff8db64c8cf",
+      "content_hash": "349ecae22f2ba10a07a3e175fa6c2b50456b948dd63ee71ecb48e21e561cdf79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T06:40:58.350Z"
+      "persisted_at": "2026-12-30T10:05:34.247Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4b90fcf07694a5b75557621b68857c5977bcc69382000a5879329d866fbc316",
+      "content_hash": "128180e0e197cb46a8b8e0f2c0da853ddbfa4cd2a9933041eafe90a06d256799",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T06:40:58.895Z"
+      "persisted_at": "2026-12-30T10:05:34.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -305147,7 +305147,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "8fc352d14770cae6ff395ffc9fb47cf402786ba5d765490e4029faa806bee87f",
+      "content_hash": "e878075613d99c33b26d5ffead814b8a4510267d6535ee3338f9fa25c46736e3",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -305167,7 +305167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:26:11.817Z",
+      "verified_at": "2026-12-30T10:05:19.285Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305184,9 +305184,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "cd5b223032e0a137ac6971055d1cb377c6492ea877ce308b776bc10b0e489564",
+      "content_hash": "100836c7fa8dfe1104af9ce707d2ea29fa856e71c887fe3c9a3228a7e8c3e6a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:26:12.876Z"
+      "persisted_at": "2026-12-30T10:05:20.451Z"
     },
     "rule-9021": {
       "learning_id": "rule-9021",
@@ -305218,13 +305218,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea73ba12827dd6966c7e37b9413b21a7ff4e9e55c32e810b293f73f0185e3b7b",
+      "content_hash": "dc46b590899492e129a4d9a876ffbb6c2b31ff9f159539d30e4f857ee6f1de2c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:55:38.285Z"
+      "persisted_at": "2026-12-30T10:05:29.631Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -492926,8 +492926,8 @@
       "slug": "anshpay-simbox",
       "platform": "github",
       "source_url": "https://github.com/anshpay/simbox",
-      "source_version": "15ebc442",
-      "content_hash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
+      "source_version": "f306c98c",
+      "content_hash": "88e02bd3c8fed454879a7371743b3f7e1fcb7298bfd215510693f8274c57dace",
       "dossier_path": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "promoted_rules": [
@@ -492950,6 +492950,11 @@
           "number": 15595,
           "title": "v0.4.0 coordinated multi-participant worlds and snapshot crash recovery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16604,
+          "title": "reduce peak memory when restoring large app files",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -492957,7 +492962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T09:33:34.260Z",
+      "verified_at": "2026-12-30T10:05:23.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -492999,10 +493004,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "repository": "anshpay/simbox",
-      "source_version": "15ebc442",
-      "content_hash": "a45db21158682715a00646ab5ca7dae045b082bb3d9e8e76b62d01a398f5cbb2",
+      "source_version": "f306c98c",
+      "content_hash": "99874294f9826188dba5fcec2783f3ac0e481c8c76586b08f2b87ac24176d1a1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T09:33:35.817Z"
+      "persisted_at": "2026-12-30T10:05:25.089Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox",
@@ -493023,10 +493028,10 @@
       "relative_path": "08_VERIFICATION/anshpay-simbox-verification-protocol-empirical-defect-shield-for-anshpay-simbox.md",
       "title": "Verification Protocol: Empirical Defect Shield for anshpay/simbox",
       "repository": "anshpay/simbox",
-      "source_version": "15ebc442",
-      "content_hash": "399984550b6f67ffefa752d8daa22f925fd4a990b4c65b1400c312a0c5650c32",
+      "source_version": "f306c98c",
+      "content_hash": "92a6a45c92cb9bb5390bd24aa8f021ad3045a8dcfe1fe4940d01496c2dfb822a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T09:33:36.294Z"
+      "persisted_at": "2026-12-30T10:05:25.658Z"
     },
     "rule-13603": {
       "learning_id": "rule-13603",
@@ -493100,9 +493105,9 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5ce7096ae01fee0bb7a46a7b827a99f21dfbfbe13e036548828c8d4519818fa",
+      "content_hash": "c3fc3939ba16f0c933d84b99309693532a8381e4fa702ab805098e31ffdfd80f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T09:33:47.993Z"
+      "persisted_at": "2026-12-30T10:05:31.811Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings",
@@ -493124,9 +493129,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anshpay-simbox-learnings",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "f63896e9ef2af1720df6672b6202fb6a175e9346b240d94a1b52d68fb96932d7",
+      "content_hash": "e42b883d8a375b39cb8abf8a429c77afa9653ab89cc23a4a55d7bcd5071f67c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T09:33:48.412Z"
+      "persisted_at": "2026-12-30T10:05:32.268Z"
     },
     "candidate_directive-build-bump-go-to-1-27-5": {
       "item_id": "candidate_directive-build-bump-go-to-1-27-5",
@@ -584785,13 +584790,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NN31-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YRAB-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab7d9641d687d6c1279b7defced5686d315ca00185439c487226a6a2e930df5e",
+      "content_hash": "7864e8af43b4153c13f34f0a7c4ad985cbebae47dfa0e693883c5132c067c417",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T06:40:57.757Z"
+      "persisted_at": "2026-12-30T10:05:33.732Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -604569,6 +604574,44 @@
       "content_hash": "e04c740c47ebeafa95d03c1060d8d6a1ac7ee8717c8fb36f66a128854796fc7d",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T09:40:12.109Z"
+    },
+    "rule-16604": {
+      "learning_id": "rule-16604",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16604,
+      "title": "reduce peak memory when restoring large app files",
+      "source_url": "https://github.com/anshpay/simbox",
+      "source_version": "f306c98c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T10:05:23.480Z"
+    },
+    "candidate_directive-reduce-peak-memory-when-restoring-large-app-files": {
+      "item_id": "candidate_directive-reduce-peak-memory-when-restoring-large-app-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YK8F-reduce-peak-memory-when-restoring-large-app-files.md",
+      "title": "reduce peak memory when restoring large app files",
+      "repository": "anshpay/simbox",
+      "source_version": "f306c98c",
+      "content_hash": "e05605d6f3f538e7c84a41971f7c1ee8ede7ff34c787240b8bff1713f8da6b13",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T10:05:24.593Z"
+    },
+    "candidate_directive-android-reduce-peak-memory-when-restoring-large-app-files": {
+      "item_id": "candidate_directive-android-reduce-peak-memory-when-restoring-large-app-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YPEI-android-reduce-peak-memory-when-restoring-large-app-files.md",
+      "title": "android): reduce peak memory when restoring large app files",
+      "repository": "anshpay-simbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6762f79980ee1d5df2c5bd26526336d3b0b0ac25f1af89b1f3bc7014eaad9ce1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T10:05:31.291Z"
     }
   },
   "ai-builder-brain": {

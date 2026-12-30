@@ -22808,3 +22808,5 @@
 | `CYCLE-20261230-1POB` | `2026-12-30T09:39:51.995Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`a35d6ee7...`) |
 | `CYCLE-20261230-1SEZ` | `2026-12-30T09:39:55.547Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16602` | Yes (`3a3ae553...`) |
 | `CYCLE-20261230-1WHU` | `2026-12-30T09:40:00.834Z` | `mengangs/ipadn` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16603` | Yes (`19ddb1fc...`) |
+| `CYCLE-20261230-YGJA` | `2026-12-30T10:05:19.798Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`e8780756...`) |
+| `CYCLE-20261230-YJS6` | `2026-12-30T10:05:24.006Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16604` | Yes (`88e02bd3...`) |
