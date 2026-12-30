@@ -22891,3 +22891,5 @@
 | `CYCLE-20261230-TOPE` | `2026-12-30T17:57:30.578Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`f1fee866...`) |
 | `CYCLE-20261230-TP16` | `2026-12-30T17:57:31.002Z` | `cachix/devenv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cachix-devenv-learnings.md` | Yes (`3e1a8189...`) |
 | `CYCLE-20261230-TV8P` | `2026-12-30T17:57:39.049Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16654` | Yes (`44e148d5...`) |
+| `CYCLE-20261230-CR2O` | `2026-12-30T18:12:20.112Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`55f2399b...`) |
+| `CYCLE-20261230-CT15` | `2026-12-30T18:12:22.649Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16655` | Yes (`1393a7e2...`) |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-K757",
-    "timestamp": "2026-12-28T06:34:56.683Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-    "contentHash": "c9478981399c0b5b4ebe2131c9d4c11b379a8fdd3a2f75a81c042be75c9d04b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-K8IW",
-    "timestamp": "2026-12-28T06:34:58.472Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-KBUT",
     "timestamp": "2026-12-28T06:35:02.789Z",
     "repository": "momenbasel/PureMac",
@@ -7490,6 +7460,36 @@
     "repository": "NervJS/taro",
     "learningId": "learn-github-nervjs-taro",
     "contentHash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-CR2O",
+    "timestamp": "2026-12-30T18:12:20.112Z",
+    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+    "contentHash": "55f2399bde69c42f90ab7219e90a8da4d8e6fbfd09f34c69388ae032960de2c7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-CT15",
+    "timestamp": "2026-12-30T18:12:22.649Z",
+    "repository": "watchexec/watchexec",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

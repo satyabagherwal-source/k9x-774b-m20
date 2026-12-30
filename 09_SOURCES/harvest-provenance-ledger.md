@@ -22924,3 +22924,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T17:57:30.586Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `f1c52ba4` | Multi-dimensional audit evidence | 2026-12-30T17:57:31.010Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `9f9683d3` | Multi-dimensional audit evidence | 2026-12-30T17:57:39.057Z |
+| `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-30T18:12:20.119Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `2c6b4631` | Multi-dimensional audit evidence | 2026-12-30T18:12:22.655Z |

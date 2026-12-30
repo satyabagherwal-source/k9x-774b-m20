@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T17:57:39.066Z",
-  "total_cycles_completed": 21459,
-  "total_learnings_persisted": 21459,
-  "total_rules_promoted": 18008,
+  "last_updated": "2026-12-30T18:12:22.663Z",
+  "total_cycles_completed": 21461,
+  "total_learnings_persisted": 21461,
+  "total_rules_promoted": 18009,
   "history": [
-    {
-      "timestamp": "2026-12-29T23:05:47.957Z",
-      "repository": "openbot-hub/openbot",
-      "learningId": "learn-github-openbot-hub-openbot",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T23:05:57.488Z",
-      "repository": "jestjs/jest",
-      "learningId": "learn-github-jestjs-jest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T23:05:58.587Z",
       "repository": "wcandillon/react-native-skia",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T17:57:39.066Z",
       "repository": "NervJS/taro",
       "learningId": "learn-github-nervjs-taro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T18:12:20.126Z",
+      "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T18:12:22.663Z",
+      "repository": "watchexec/watchexec",
+      "learningId": "learn-github-watchexec-watchexec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,22 +4,22 @@
 {
   "source_repository": "watchexec/watchexec",
   "source_url": "https://github.com/watchexec/watchexec",
-  "source_version": "a0582801",
+  "source_version": "2c6b4631",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T18:45:50.651Z",
+  "timestamp": "2026-12-30T18:12:23.155Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-watchexec-watchexec",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `a0582801`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T18:45:50.651Z`  
+> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `2c6b4631`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T18:12:23.155Z`  
 > **Learning ID**: `learn-github-watchexec-watchexec`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `watchexec/watchexec` (Commit: `a0582801`)
+- **Target Repository**: `watchexec/watchexec` (Commit: `2c6b4631`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T18:45:47.717Z  
+> **Harvest Timestamp**: 2026-12-30T18:12:20.373Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7438 stars
+- **Stars / Engagement**: 7444 stars
 
 ---
 
@@ -614,9 +614,19 @@ impl CommandState {
 		}
 	}
 
-	pub(crate) async fn wait(&mut self) -> std::io::Result<bool> {
+	/// Wait for the command to end.
+	///
+	/// While the command is being stopped, `stopping_group` is its process group. Then this waits for
+	/// everything in the group: a shell usually dies of the signal at once, but what it runs can take
+	/// longer.
+	pub(crate) async fn wait(&mut self, stopping_group: Option<u32>) -> std::io::Result<bool> {
 		if let Self::Running { child, started } = self {
 			let end = child.wait().await?;
+			if let Some(group) = stopping_group {
+				trace!(%group, "command ended, waiting for the rest of its group");
+				#[cfg(unix)]
+				crate::group::wait_until_empty(group).await;
+			}
 			*self = Self::Finished {
 				status: end.into(),
 				started: *started,
@@ -1017,13 +1027,19 @@ pub struct GitInfo {
 #[cfg(feature = "git")]
 impl GitInfo {
 	fn gather() -> Result<Self, String> {
-		let git_root = Self::find_git_dir(Path::new("."))
-			.ok_or_else(|| "no git repository found".to_string())?;
+		Self::gather_from(Path::new("."))
+	}
 
-		let hash =
-			Self::resolve_head(&git_root).ok_or_else(|| "could not resolve HEAD".to_string())?;
+	fn gather_from(start: &Path) -> Result<Self, String> {
+		let git_root =
+			Self::find_git_dir(start).ok_or_else(|| "no git repository found".to_string())?;
 
-		let timestamp = Self::read_commit_timestamp(&git_root, &hash)
+		let common_dir = Self::find_common_dir(&git_root);
+
+		let hash = Self::resolve_head(&git_root, &common_dir)
+			.ok_or_else(|| "could not resolve HEAD".to_string())?;
+
+		let timestamp = Self::read_commit_timestamp(&common_dir, &hash)
 			.ok_or_else(|| "could not read commit timestamp".to_string())?;
 
 		let timestamp = OffsetDateTime::from_unix_timestamp(timestamp).err_string()?;
@@ -1046,11 +1062,12 @@ impl GitInfo {
 			if git_dir.is_dir() {
 				return Some(git_dir);
 			}
-			// Handle git worktrees: .git can be a file containing "gitdir: <path>"
+			// In linked worktrees and submodules, .git is a file containing "gitdir: <path>", where
+			// the path can be relative to the folder that the file is in
 			if git_dir.is_file() {
 				let content = fs::read_to_string(&git_dir).ok()?;
 				if let Some(path) = content.strip_prefix("gitdir: ") {
-					return Some(PathBuf::from(path.trim()));
+					return Some(current.join(path.trim()));
 				}
 			}
 			if !current.pop() {
@@ -1059,31 +1076,41 @@ impl GitInfo {
 		}
 	}
 
-	fn resolve_head(git_dir: &Path) -> Option<String> {
+	/// Finds the folder with the objects and branches.
+	///
+	/// A linked worktree has its own git dir, with its own `HEAD`, but shares most of the rest with
+	/// the main worktree. Its `commondir` file has the path to that, which can be relative.
+	fn find_common_dir(git_dir: &Path) -> PathBuf {
+		std::fs::read_to_string(git_dir.join("commondir"))
+			.map_or_else(|_| git_dir.to_owned(), |path| git_dir.join(path.trim()))
+	}
+
+	fn resolve_head(git_dir: &Path, common_dir: &Path) -> Option<String> {
 		use std::fs;
 
 		let head_content = fs::read_to_string(git_dir.join("HEAD")).ok()?;
 		let head_content = head_content.trim();
 
 		if let Some(ref_path) = head_content.strip_prefix("ref: ") {
-			Self::resolve_ref(git_dir, ref_path)
+			Self::resolve_ref(git_dir, common_dir, ref_path)
 		} else {
 			// Detached HEAD - direct commit hash
 			Some(head_content.to_string())
 		}
 	}
 
-	fn resolve_ref(git_dir: &Path, ref_path: &str) -> Option<String> {
+	fn resolve_ref(git_dir: &Path, common_dir: &Path, ref_path: &str) -> Option<String> {
 		use std::fs;
 
-		// Try loose ref first
-		let ref_file = git_dir.join(ref_path);
-		if let Ok(content) = fs::read_to_string(&ref_file) {
-			return Some(content.trim().to_string());
+		// Try loose ref first. A few kinds are specific to a worktree, but branches are shared
+		for dir in [git_dir, common_dir] {
+			if let Ok(content) = fs::read_to_string(dir.join(ref_path)) {
+				return Some(content.trim().to_string());
+			}
 		}
 
 		// Try packed-refs
-		let packed_refs = git_dir.join("packed-refs");
+		let packed_refs = common_dir.join("packed-refs");
 		if let Ok(content) = fs::read_to_string(&packed_refs) {
 			for line in content.lines() {
 				if line.starts_with('#') || line.starts_with('^') {
@@ -1166,38 +1193,7 @@ impl GitInfo {
 			io::{Read, Seek, SeekFrom},
 		};
 
-		let mut file = File::open(idx_path).ok()?;
-		let mut header = [0u8; 8];
-		file.read_exact(&mut header).ok()?;
-
-		// Check for v2 index magic: 0xff744f63
-		if header[0..4] != [0xff, 0x74, 0x4f, 0x63] {
-			return None; // Only support v2 index
-		}
-
-		let version = u32::from_be_bytes([header[4], header[5], header[6], header[7]]);
-		if version != 2 {
-			return None;
-		}
-
-		// Read fanout table (256 * 4 bytes)
-		let mut fanout = [0u32; 256];
-		for entry in &mut fanout {
-			let mut buf = [0u8; 4];
-			file.read_exact(&mut buf).ok()?;
-			*entry = u32::from_be_bytes(buf);
-		}
-
-		let total_objects = fanout[255] as usize;
-		let first_byte = hash[0] as usize;
-
-		// Find range of objects with this first byte
-		let start = if first_byte == 0 {
-			0
-		} else {
-			fanout[first_byte - 1] as usize
-		};
-		let end = fanout[first_byt
+		let mut file = File::open(idx_p
 ```
 
 
@@ -1227,512 +1223,482 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0a6bfe4` (2026-12-28)
-**Commit Message**: fix(lib): keep filesystem events which arrive in large bursts
+### Incident Patch 1: `82125dad` (2026-12-29)
+**Commit Message**: fix(lib): don't lose FSEvents events when the pathset changes just after a file is created
 
-Events were dropped, with only a debug message, whenever they arrived faster
-than the worker could take them. After creating 3000 .txt files and then one .rs
-file, `watchexec -e rs` often didn't run.
+A path waiting to be looked at counted as one that had failed, so changing the pathset meanwhile replaced the watcher. The new one starts from now, and loses what the previous one had yet to deliver.
 
-Keep the events which don't fit in the callback channel in an overflow. It
-holds the latest event of each kind for each path, so its size is limited by
-how many paths change and not by how often they do. When the main event channel
-is full, wait for room instead of dropping the event.
-
-Assisted-by: Claude Opus 5.6
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `crates/lib/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
- 
- ## Next (YYYY-MM-DD)
- - Fix: use far less CPU when many files are created or removed, or in a rescan, where directories are watched separately.
-+- Fix: keep filesystem events which arrive faster than they can be handled, instead of dropping them.
+@@ -8,6 +8,7 @@
+ - Add `Config::fs_every_event` to limit the memory that large bursts of changes take, when it only matters that something changed.
+ - Fix: report files created in a new directory before it's watched, and files changed while the initial watches are being added, on platforms where each directory is watched separately.
+ - Fix: skip a path which we aren't allowed to watch without recreating the watcher, and try it again when its permissions change.
++- Fix: keep the `FSEvents` watcher when the pathset changes while a new file is still being looked at, instead of losing pending events.
  ## v8.5.1 (2026-12-28)
  - Fix: ignore path events without a file event kind when reporting environment variables.
  - Fix: keep the `FSEvents` watcher when the pathset changes, preserving pending events on roots which stay watched ([#1185](https://github.com/watchexec/watchexec/issues/1185))
 ```
 
-**File**: `crates/lib/src/config.rs` (modified, +2/-1)
+**File**: `crates/lib/src/sources/fs.rs` (modified, +8/-4)
 ```diff
-@@ -170,7 +170,8 @@ pub struct Config {
- 	/// The buffer size of the channel which carries events.
- 	///
- 	/// The default (4096) is usually fine. If you expect a much larger throughput of events,
--	/// adjusting this value may help.
-+	/// adjusting this value may help. Filesystem events which don't fit are kept until there's
-+	/// room, but repeated events of the same kind for the same path may be merged.
- 	///
- 	/// This is unchangeable at runtime and must be set before Watchexec instantiation.
- 	pub event_channel_size: usize,
+@@ -136,14 +136,14 @@ const fn recursion_strategy(kind: notify::WatcherKind) -> RecursionStrategy {
+ const fn strategy_requires_recreation(
+ 	strategy: RecursionStrategy,
+ 	roots_changed: bool,
+-	needs_retry: bool,
++	needs_new_watcher: bool,
+ ) -> bool {
+ 	match strategy {
+ 		RecursionStrategy::PerDirectory => false,
+ 		// Keep the watcher when the roots change: a new one would start from now, and lose the
+ 		// events that the previous one had yet to deliver for the roots which stay.
+-		RecursionStrategy::RecursiveRoots => needs_retry,
+-		RecursionStrategy::NotifyOwned => roots_changed || needs_retry,
++		RecursionStrategy::RecursiveRoots => needs_new_watcher,
++		RecursionStrategy::NotifyOwned => roots_changed || needs_new_watcher,
+ 	}
+ }
+ 
+@@ -422,10 +422,14 @@ impl WorkerState {
+ 			self.retained_generations.clear();
+ 		}
+ 		let needs_retry = self.recursor.as_ref().map_or(false, Recursor::needs_retry);
++		let needs_new_watcher = self
++			.recursor
++			.as_ref()
++			.map_or(false, Recursor::needs_new_watcher);
+ 		let recreate = self.applied.is_none()
+ 			|| watcher_changed
+ 			|| options_changed
+-			|| strategy_requires_recreation(strategy, roots_changed, needs_retry);
++			|| strategy_requires_recreation(strategy, roots_changed, needs_new_watcher);
+ 
+ 		self.applied = Some(AppliedConfig {
+ 			pathset: normalized_pathset,
 ```
 
-**File**: `crates/lib/src/sources/fs.rs` (modified, +152/-47)
+**File**: `crates/lib/src/sources/fs/recursor.rs` (modified, +22/-1)
 ```diff
-@@ -20,13 +20,13 @@ mod backend;
- mod recursor;
+@@ -474,10 +474,17 @@ impl Recursor {
+ 	}
  
- use std::{
--	collections::{HashMap, HashSet, VecDeque},
-+	collections::{BTreeMap, HashMap, HashSet, VecDeque},
- 	fs::metadata,
- 	mem::take,
- 	path::PathBuf,
+ 	pub(super) fn needs_retry(&self) -> bool {
++		self.needs_new_watcher() || !self.retry_candidates.is_empty()
++	}
++
++	/// Whether something failed that a new watcher could fix, if the backend can't be kept.
++	///
++	/// This leaves out candidates. They're also in `retry_candidates` while they're queued, and
++	/// aren't registered with the backends that this matters to, which only watch the roots.
++	pub(super) fn needs_new_watcher(&self) -> bool {
+ 		// Coverage which is still queued hasn't failed, and doesn't need a new watcher.
+ 		(self.coverage_pending && !self.coverage_work_pending)
+ 			|| !self.retry_roots.is_empty()
+-			|| !self.retry_candidates.is_empty()
+ 			|| !self.replay_desired.is_empty()
+ 			|| self.resource_latched
+ 	}
+@@ -4266,6 +4273,20 @@ mod tests {
+ 		assert!(!recursor.needs_retry());
+ 	}
+ 
++	#[test]
++	fn fsevents_a_queued_candidate_does_not_need_a_new_watcher() {
++		let (mut recursor, _backend, scanner) =
++			fixture_with_backend_kind(notify::WatcherKind::Fsevent);
++		directory(&scanner, "/root");
++		recursor.reconcile(&[WatchedPath::recursive("/root")], filter([]));
++		drain(&mut recursor);
++
++		// The pathset can change before the new file has been looked at.
++		recursor.topology_create("/root/file".into());
++		assert!(recursor.has_work());
++		assert!(!recursor.needs_new_watcher());
++	}
++
+ 	#[test]
+ 	fn fsevents_a_failed_removal_rebuilds_the_backend() {
+ 		let (mut recursor, backend, scanner) =
+```
+
+---
+
+### Incident Patch 2: `be6862c5` (2026-12-29)
+**Commit Message**: fix(cli): don't run again for changes that a run already covers (#1266)
+
+**File**: `crates/cli/src/config.rs` (modified, +133/-51)
+```diff
+@@ -7,7 +7,7 @@ use std::{
+ 	fs::File,
+ 	io::{IsTerminal, Write},
+ 	iter::once,
+-	mem::take,
++	mem::{replace, take},
+ 	path::Path,
+ 	process::{ExitCode, Stdio},
  	sync::{
- 		atomic::{AtomicU64, Ordering},
--		Arc, Mutex,
-+		Arc, Mutex, MutexGuard,
- 	},
- 	time::Duration,
- };
-@@ -175,18 +175,66 @@ struct OrdinaryMessage {
- 	event: notify::Event,
- }
+@@ -319,9 +319,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 			.collect(),
+ 	);
  
-+/// The events which arrive while the ordinary channel is full.
-+///
-+/// Only the latest event of each kind is kept for each set of paths, so the size is limited by how
-+/// many paths change and not by how often they do.
-+#[derive(Default)]
-+struct Overflow {
-+	next: u64,
-+	messages: BTreeMap<u64, OrdinaryMessage>,
-+	latest: HashMap<(EventKind, Vec<PathBuf>), u64>,
-+}
-+
-+impl Overflow {
-+	fn is_empty(&self) -> bool {
-+		self.messages.is_empty()
-+	}
-+
-+	fn push(&mut self, message: OrdinaryMessage) {
-+		let key = (message.event.kind, message.event.paths.clone());
-+		if let Some(superseded) = self.latest.insert(key, self.next) {
-+			self.messages.remove(&superseded);
-+		}
-+		self.messages.insert(self.next, message);
-+		self.next += 1;
-+	}
-+
-+	fn pop(&mut self) -> Option<OrdinaryMessage> {
-+		let (_, message) = self.messages.pop_first()?;
-+		if self.messages.is_empty() {
-+			// Also release the memory that a large burst needed.
-+			*self = Self::default();
-+		} else {
-+			self.latest
-+				.remove(&(message.event.kind, message.event.paths.clone()));
-+		}
-+		Some(message)
-+	}
-+}
-+
- #[derive(Default)]
- struct CallbackFence {
- 	generation: AtomicU64,
- 	topology_enqueued: AtomicU64,
- 	serial: Mutex<()>,
-+	/// Ordinary events which didn't fit in the channel, to be handled once it's empty.
-+	overflow: Mutex<Overflow>,
- }
+-	let queued = Arc::new(AtomicBool::new(false));
+-	// In the queue mode, events that no run has been told about yet.
+-	let untold = Arc::new(Mutex::new(Vec::<Event>::new()));
++	let changes = Arc::new(Mutex::new(Changes::default()));
++	// Only in the modes where every change leads to a run, and if runs are told about them.
++	let keep_events = matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart)
++		&& !matches!(emit_events_to, EmitEvents::None);
+ 	let quit_again = Arc::new(AtomicU8::new(0));
+ 	let paused = Arc::new(AtomicBool::new(false));
+ 	let should_quit = Arc::new(AtomicBool::new(false));
+@@ -332,8 +333,7 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 		let add_envs = add_envs.clone();
+ 		let command = command.clone();
+ 		let state = state.clone();
+-		let queued = queued.clone();
+-		let untold = untold.clone();
++		let changes = changes.clone();
+ 		let quit_again = quit_again.clone();
+ 		let paused = paused.clone();
+ 		let should_quit = should_quit.clone();
+@@ -346,7 +346,6 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
  
- #[derive(Clone, Copy, Debug)]
- struct PendingReady {
- 	topology_fence: Option<u64>,
- }
+ 				let add_envs = add_envs.clone();
+ 				let command = command.clone();
+-				let queued = queued.clone();
+ 				let quit_again = quit_again.clone();
+ 				let paused = paused.clone();
+ 				let should_quit = should_quit.clone();
+@@ -358,13 +357,13 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 				let events = action.events.clone();
+ 				job.set_spawn_hook({
+ 					let state = state.clone();
+-					let untold = untold.clone();
++					let changes = changes.clone();
+ 					let initial_display = initial_display.clone();
+ 					move |command, _| {
+ 						let add_envs = add_envs.clone();
+ 						let state = state.clone();
+-						// A queued run stands for every action since the last one started.
+-						let untold = take(&mut *untold.lock().unwrap());
++						// A run stands for every action since the last one started.
++						let untold = changes.lock().unwrap().starts();
+ 						let events = if untold.is_empty() {
+ 							events.clone()
+ 						} else {
+@@ -677,9 +676,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 				show_events();
+ 				state.rerun_timer.cancel();
  
-+impl CallbackFence {
-+	fn overflow(&self) -> MutexGuard<'_, Overflow> {
-+		self.overflow
-+			.lock()
-+			.unwrap_or_else(std::sync::PoisonError::into_inner)
-+	}
-+}
-+
- fn dispatch_callback_event(
- 	generation: u64,
- 	watcher: Watcher,
-@@ -233,13 +281,21 @@ fn dispatch_callback_event(
- 				}
- 				sequence
- 			};
--			match ordinary.try_send(OrdinaryMessage {
-+			let message = OrdinaryMessage {
- 				generation,
- 				topology_sequence,
- 				event,
--			}) {
--				Err(mpsc::error::TrySendError::Full(_)) => {
--					debug!("filesystem callback event lane is full; dropping ordinary event");
-+			};
-+			let mut overflow = callback_fence.overflow();
-+			if !overflow.is_empty() {
-+				// Stay behind the events which are already there.
-+				overflow.push(message);
-+				return;
-+			}
-+			match ordinary.try_send(message) {
-+				Err(mpsc::error::TrySendError::Full(message)) => {
-+					debug!("filesystem callback event lane is full; using the overflow");
-+					overflow.push(message);
- 				}
- 				Ok(()) | Err(mpsc::error::TrySendError::Closed(_)) => {}
- 			}
-@@ -266,6 +322,8 @@ struct WorkerState {
- 	ordinary: mpsc::Sender<OrdinaryMessage>,
- 	callback_fence: Arc<CallbackFence>,
- 	events: priority::Sender<Event, Priority>,
-+	/// The next event to send, if the events channel was full.
-+	undelivered: Option<Event>,
- 	processed_topology: u64,
- 	retained_generations: HashSet<u64>,
- 	pending_ready: Option<PendingReady>,
-@@ -289,6 +347,7 @@ impl WorkerState {
- 			ordinary,
- 			callback_fence,
- 			events,
-+			undelivered: None,
- 			processed_topology: 0,
- 			retained_generations: HashSet::new(),
- 			pending_ready: None,
-@@ -593,8 +652,9 @@ impl WorkerState {
- 			.applied
- 			.as_ref()
- 			.map_or_else(Watcher::default, |applied| applied.watcher);
--		if let Err(error) = process_event(Ok(message.event), watcher, &self.events) {
--			errors.push_back(error);
-+		match process_event(Ok(message.event), watcher, &self.events) {
-+			Ok(undelivered) => self.undelivered = undelivered,
-+			Err(error) => errors.push_back(error),
- 		}
- 	}
- }
-@@ -762,7 +822,15 @@ async fn run_worker(
- 			}
- 		}
- 
--		if state.pending_ready.is_none() {
-+		if let Some(event) = state.undelivered.take() {
-+			match try_deliver(event, &state.events) {
-+				Ok(None) => progressed = true,
-+				Ok(undelivered) => state.undelivered = undelivered,
-+				Err(error) => runtime_errors.push_back(error),
-+			}
-+		}
-+
-+		if state.pending_ready.is_none() && state.undelivered.is_none() {
- 			if let Some(message) = pending_ordinary.take() {
- 				if state.ordinary_ready(&message) {
- 					state.handle_ordinary(message, &mut runtime_errors);
-@@ -772,15 +840,11 @@ async fn run_worker(
- 				}
- 			}
- 			if pending_ordinary.is_none() {
--				match ordinary_rx.try_recv() {
--					Ok(message) => {
--						pending_ordinary = Some(message);
--						progressed = true;
--					}
--					Err(
--						mpsc::error::TryRecvError::Empty | mpsc::error::TryRecvError::Disconnected,
--					) => {}
+-				if matches!(on_busy, OnBusyUpdate::Queue) {
+-					untold.lock().unwrap().extend(action.events.iter().cloned());
 -				}
-+				// Later events also go to the overflow until it's empty, so while it's locked, the
-+				// channel only has events which are older than those in it.
-+				let mut overflow = state.callback_fence.overflow();
-+				pending_ordi
++				changes
++					.lock()
++					.unwrap()
++					.add(if keep_events { &action.events } else { &[] });
+ 
+ 				if let Some(delay) = delay_run {
+ 					trace!("delaying run by sleeping inside the job");
+@@ -695,15 +695,23 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 					let job = job.clone();
+ 					let should_quit = should_quit.clone();
+ 					let state = state.clone();
++					let changes = changes.clone();
+ 					move |context| {
+ 						let job = job.clone();
++						let changes = changes.clone();
+ 						let should_quit = should_quit.clone();
+ 						let state = state.clone();
+ 						let is_running = matches!(context.current, CommandState::Running { .. });
+ 						Box::new(async move {
+ 							let innerjob = job.clone();
+ 							let should_quit = should_quit.clone();
+ 							let state = state.clone();
++							let starts_another = !is_running
++								|| matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart);
++							if starts_another && !changes.lock().unwrap().need_a_run() {
++								debug!("a run that started since, or is about to, covers this");
++								return;
++							}
+ 							if is_running {
+ 								trace!(?on_busy, "job is running, decide what to do");
+ 								match on_busy {
+@@ -720,7 +728,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 										job.run({
+ 											let should_quit = should_quit.clone();
+ 											let state = state.clone();
++											let changes = changes.clone();
+ 											move |context| {
++												changes.lock().unwrap().tried_to_start();
+ 												clear_screen(true);
+ 												setup_process(
+ 													innerjob.clone(),
+@@ -742,7 +752,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 										job.run({
+ 											let should_quit = should_quit.clone();
+ 											let state = state.clone();
++											let changes = changes.clone();
+ 											move |context| {
++												changes.lock().unwrap().tried_to_start();
+ 												clear_screen(true);
+ 												setup_process(
+ 													innerjob.clone(),
+@@ -758,44 +770,37 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 									}
+ 									OnBusyUpdate::Queue => {
+ 										let job = job.clone();
+-										let already_queued =
+-											queued.fetch_or(true, Ordering::SeqCst);
+-										if already_queued {
+-											debug!("next
 ```
 
-**File**: `crates/lib/tests/fs_worker_real.rs` (modified, +56/-1)
+**File**: `crates/cli/tests/queue.rs` (modified, +38/-0)
 ```diff
-@@ -114,7 +114,17 @@ impl FsHarness {
- 		follow_symlinks: bool,
- 		filterer: impl Filterer + 'static,
- 	) -> Self {
--		let config = Arc::new(Config::default());
-+		Self::start_with_config(case, paths, follow_symlinks, filterer, Config::default()).await
-+	}
-+
-+	async fn start_with_config(
-+		case: WatcherCase,
-+		paths: Vec<WatchedPath>,
-+		follow_symlinks: bool,
-+		filterer: impl Filterer + 'static,
-+		config: Config,
-+	) -> Self {
-+		let config = Arc::new(config);
- 		config.file_watcher(case.watcher);
- 		config.follow_symlinks(follow_symlinks);
- 		config.filterer(filterer);
-@@ -680,6 +690,51 @@ async fn a_change_just_before_a_pathset_change_is_reported_for_a_root_that_stays
- 	}
+@@ -52,3 +52,41 @@ async fn a_queued_run_is_told_about_every_change_since_the_last() {
+ 		.collect();
+ 	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
  }
- 
-+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+async fn a_burst_larger_than_the_event_channel_is_reported_in_full() {
-+	for case in managed_watcher_cases() {
-+		let temp = make_tempdir(case, "burst");
-+		let mut config = Config::default();
-+		config.event_channel_size = 4;
-+		let mut harness = FsHarness::start_with_config(
-+			case,
-+			vec![WatchedPath::recursive(temp.path())],
-+			true,
-+			(),
-+			config,
++
++#[tokio::test]
++async fn changes_during_a_slow_restart_lead_to_one_run() {
++	let dir = tempfile::tempdir().unwrap();
++	let watched = dir.path().join("watched");
++	let log = dir.path().join("log");
++	fs::create_dir(&watched).unwrap();
++	let _child = Command::new(env!("CARGO_BIN_EXE_watchexec"))
++		.current_dir(dir.path())
++		.args(["--restart", "--emit-events-to=file"])
++		.args(["--watch", "watched", "-n", "--", "sh", "-c"])
++		.arg(
++			"trap 'sleep 1; exit' TERM; echo start >>log; cat $WATCHEXEC_EVENTS_FILE >>log; \
++			for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 0.1; done; echo end >>log",
 +		)
-+		.await;
++		.stderr(fs::File::create(dir.path().join("stderr")).unwrap())
++		.kill_on_drop(true)
++		.spawn()
++		.unwrap();
++	wait_for(&log, "start", 1).await;
 +
-+		let files: Vec<_> = (0..500)
-+			.map(|index| temp.path().join(format!("file-{index}")))
-+			.collect();
-+		for file in &files {
-+			write_file(file, "content");
-+		}
-+		// Let the events pile up before any is received.
-+		tokio::time::sleep(QUIET_TIMEOUT).await;
-+
-+		let mut missing: std::collections::HashSet<_> = files.into_iter().collect();
-+		let deadline = Instant::now() + TEST_TIMEOUT;
-+		while !missing.is_empty() {
-+			let received = timeout(
-+				deadline.saturating_duration_since(Instant::now()),
-+				harness.events.recv(),
-+			)
-+			.await;
-+			let Ok(Ok((event, _))) = received else {
-+				panic!("{}: {} files weren't reported", case.name, missing.len());
-+			};
-+			for path in event_paths(&event) {
-+				for alias in harness.aliases_for(&path) {
-+					missing.remove(&alias);
-+				}
-+			}
-+		}
-+		harness.shutdown().await;
++	// While the first run is stopping, and far enough apart to be separate actions.
++	for name in ["one", "two", "three"] {
++		fs::write(watched.join(name), "").unwrap();
++		sleep(Duration::from_millis(150)).await;
 +	}
++
++	let log = wait_for(&log, "end", 1).await;
++	let told: BTreeSet<_> = log
++		.lines()
++		.filter_map(|line| line.rsplit_once("/watched/"))
++		.map(|(_, name)| name)
++		.collect();
++	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
++	// Including runs that are stopped before they write anything.
++	let stderr = fs::read_to_string(dir.path().join("stderr")).unwrap();
++	assert_eq!(stderr.matches("[Running: ").count(), 2, "{stderr}");
 +}
-+
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
- async fn configured_root_is_reacquired_after_delete_and_recreate() {
- 	for case in managed_watcher_cases() {
 ```
 
 ---
 
-### Incident Patch 2: `153f3c60` (2026-12-28)
-**Commit Message**: fix(lib): merge the backlog of filesystem events in the worker
+### Incident Patch 3: `a1383808` (2026-12-29)
+**Commit Message**: fix(cli): don't run again for changes that a run already covers
 
-Merging events in the callback made it slow enough for the kernel's queue to overflow in bursts of more than about 150,000 files. The rescan after that could then keep a core busy for minutes, and the command didn't run.
+With --restart, changes that arrived while the command was being stopped each
+restarted it again, even though the next run had started after all of them. Those
+runs were killed and repeated for nothing, and told about the last changes only,
+so the others could be lost.
 
-The callback now only sends the event to an unbounded channel, like it does for topology changes. The worker takes the events from it and merges the repeated ones.
+Start one run for all the changes before it, tell it about each, and only start
+another for changes since. The queue mode already did so for a running command.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `crates/lib/src/sources/fs.rs` (modified, +46/-66)
+**File**: `crates/cli/src/config.rs` (modified, +133/-51)
 ```diff
-@@ -26,7 +26,7 @@ use std::{
- 	path::PathBuf,
+@@ -7,7 +7,7 @@ use std::{
+ 	fs::File,
+ 	io::{IsTerminal, Write},
+ 	iter::once,
+-	mem::take,
++	mem::{replace, take},
+ 	path::Path,
+ 	process::{ExitCode, Stdio},
  	sync::{
- 		atomic::{AtomicU64, Ordering},
--		Arc, Mutex, MutexGuard,
-+		Arc, Mutex,
- 	},
- 	time::Duration,
- };
-@@ -175,22 +175,21 @@ struct OrdinaryMessage {
- 	event: notify::Event,
- }
+@@ -319,9 +319,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 			.collect(),
+ 	);
  
--/// The events which arrive while the ordinary channel is full.
-+/// How many events the worker takes from the callback before it does something else.
-+const MAX_RECEIVED_AT_ONCE: usize = 1024;
-+
-+/// The events which arrived but haven't been handled yet.
- ///
- /// Only the latest event of each kind is kept for each set of paths, so the size is limited by how
- /// many paths change and not by how often they do.
- #[derive(Default)]
--struct Overflow {
-+struct Backlog {
- 	next: u64,
- 	messages: BTreeMap<u64, OrdinaryMessage>,
- 	latest: HashMap<(EventKind, Vec<PathBuf>), u64>,
- }
+-	let queued = Arc::new(AtomicBool::new(false));
+-	// In the queue mode, events that no run has been told about yet.
+-	let untold = Arc::new(Mutex::new(Vec::<Event>::new()));
++	let changes = Arc::new(Mutex::new(Changes::default()));
++	// Only in the modes where every change leads to a run, and if runs are told about them.
++	let keep_events = matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart)
++		&& !matches!(emit_events_to, EmitEvents::None);
+ 	let quit_again = Arc::new(AtomicU8::new(0));
+ 	let paused = Arc::new(AtomicBool::new(false));
+ 	let should_quit = Arc::new(AtomicBool::new(false));
+@@ -332,8 +333,7 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 		let add_envs = add_envs.clone();
+ 		let command = command.clone();
+ 		let state = state.clone();
+-		let queued = queued.clone();
+-		let untold = untold.clone();
++		let changes = changes.clone();
+ 		let quit_again = quit_again.clone();
+ 		let paused = paused.clone();
+ 		let should_quit = should_quit.clone();
+@@ -346,7 +346,6 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
  
--impl Overflow {
--	fn is_empty(&self) -> bool {
--		self.messages.is_empty()
--	}
--
-+impl Backlog {
- 	fn push(&mut self, message: OrdinaryMessage) {
- 		let key = (message.event.kind, message.event.paths.clone());
- 		if let Some(superseded) = self.latest.insert(key, self.next) {
-@@ -218,28 +217,18 @@ struct CallbackFence {
- 	generation: AtomicU64,
- 	topology_enqueued: AtomicU64,
- 	serial: Mutex<()>,
--	/// Ordinary events which didn't fit in the channel, to be handled once it's empty.
--	overflow: Mutex<Overflow>,
- }
+ 				let add_envs = add_envs.clone();
+ 				let command = command.clone();
+-				let queued = queued.clone();
+ 				let quit_again = quit_again.clone();
+ 				let paused = paused.clone();
+ 				let should_quit = should_quit.clone();
+@@ -358,13 +357,13 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 				let events = action.events.clone();
+ 				job.set_spawn_hook({
+ 					let state = state.clone();
+-					let untold = untold.clone();
++					let changes = changes.clone();
+ 					let initial_display = initial_display.clone();
+ 					move |command, _| {
+ 						let add_envs = add_envs.clone();
+ 						let state = state.clone();
+-						// A queued run stands for every action since the last one started.
+-						let untold = take(&mut *untold.lock().unwrap());
++						// A run stands for every action since the last one started.
++						let untold = changes.lock().unwrap().starts();
+ 						let events = if untold.is_empty() {
+ 							events.clone()
+ 						} else {
+@@ -677,9 +676,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 				show_events();
+ 				state.rerun_timer.cancel();
  
- #[derive(Clone, Copy, Debug)]
- struct PendingReady {
- 	topology_fence: Option<u64>,
- }
- 
--impl CallbackFence {
--	fn overflow(&self) -> MutexGuard<'_, Overflow> {
--		self.overflow
--			.lock()
--			.unwrap_or_else(std::sync::PoisonError::into_inner)
--	}
--}
--
- fn dispatch_callback_event(
- 	generation: u64,
- 	watcher: Watcher,
- 	control: &mpsc::UnboundedSender<ControlMessage>,
--	ordinary: &mpsc::Sender<OrdinaryMessage>,
-+	ordinary: &mpsc::UnboundedSender<OrdinaryMessage>,
- 	callback_fence: &CallbackFence,
- 	event: Result<notify::Event, notify::Error>,
- ) {
-@@ -281,24 +270,13 @@ fn dispatch_callback_event(
- 				}
- 				sequence
- 			};
--			let message = OrdinaryMessage {
-+			// Only queue the event. The kernel's queue overflows if the callback is slow, which
-+			// loses events, so the worker does everything else.
-+			let _ = ordinary.send(OrdinaryMessage {
- 				generation,
- 				topology_sequence,
- 				event,
--			};
--			let mut overflow = callback_fence.overflow();
--			if !overflow.is_empty() {
--				// Stay behind the events which are already there.
--				overflow.push(message);
--				return;
--			}
--			match ordinary.try_send(message) {
--				Err(mpsc::error::TrySendError::Full(message)) => {
--					debug!("filesystem callback event lane is full; using the overflow");
--					overflow.push(message);
+-				if matches!(on_busy, OnBusyUpdate::Queue) {
+-					untold.lock().unwrap().extend(action.events.iter().cloned());
 -				}
--				Ok(()) | Err(mpsc::error::TrySendError::Closed(_)) => {}
--			}
-+			});
- 		}
- 		Err(error) => {
- 			let _ = control.send(ControlMessage::Error { watcher, error });
-@@ -319,7 +297,7 @@ struct WorkerState {
- 	generation: u64,
- 	cwd: PathBuf,
- 	control: mpsc::UnboundedSender<ControlMessage>,
--	ordinary: mpsc::Sender<OrdinaryMessage>,
-+	ordinary: mpsc::UnboundedSender<OrdinaryMessage>,
- 	callback_fence: Arc<CallbackFence>,
- 	events: priority::Sender<Event, Priority>,
- 	/// The next event to send, if the events channel was full.
-@@ -334,7 +312,7 @@ impl WorkerState {
- 	fn new(
- 		cwd: PathBuf,
- 		control: mpsc::UnboundedSender<ControlMessage>,
--		ordinary: mpsc::Sender<OrdinaryMessage>,
-+		ordinary: mpsc::UnboundedSender<OrdinaryMessage>,
- 		callback_fence: Arc<CallbackFence>,
- 		events: priority::Sender<Event, Priority>,
- 	) -> Self {
-@@ -727,7 +705,7 @@ pub async fn worker(
- 		err,
- 	})?;
- 	let (control_tx, control_rx) = mpsc::unbounded_channel();
--	let (ordinary_tx, ordinary_rx) = mpsc::channel(config.event_channel_size.max(1));
-+	let (ordinary_tx, ordinary_rx) = mpsc::unbounded_channel();
- 	let callback_fence = Arc::new(CallbackFence::default());
- 	let state = WorkerState::new(cwd, control_tx, ordinary_tx, callback_fence, events);
- 	run_worker(config, errors, state, control_rx, ordinary_rx).await
-@@ -738,14 +716,15 @@ async fn run_worker(
- 	errors: mpsc::Sender<RuntimeError>,
- 	mut state: WorkerState,
- 	mut control_rx: mpsc::UnboundedReceiver<ControlMessage>,
--	mut ordinary_rx: mpsc::Receiver<OrdinaryMessage>,
-+	mut ordinary_rx: mpsc::UnboundedReceiver<OrdinaryMessage>,
- ) -> Result<(), CriticalError> {
- 	state.initial_paths = config
- 		.initial_paths_handler
- 		.as_ref()
- 		.map(|_| Default::default());
- 	let mut config_watch = config.watch();
- 	let mut runtime_errors = VecDeque::new();
-+	let mut backlog = Backlog::default();
- 	let mut pending_ordinary = None;
++				changes
++					.lock()
++					.unwrap()
++					.add(if keep_events { &action.events } else { &[] });
  
- 	let revision = config_watch.next().await;
-@@ -822,6 +801,14 @@ async fn run_worker(
- 			}
- 		}
- 
-+		// Take events from the channel even when they can't be handled yet, to merge repeated ones.
-+		for _ in 0..MAX_RECEIVED_AT_ONCE {
-+			match ordinary_rx.try_recv() {
-+				Ok(message) => backlog.push(message),
-+				Err(_) => break,
-+			}
-+		}
-+
- 		if let Some(event) = state.undelivered.take() {
- 			match try_deliver(event, &state.events) {
- 	
+ 				if let Some(delay) = delay_run {
+ 					trace!("delaying run by sleeping inside the job");
+@@ -695,15 +695,23 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 					let job = job.clone();
+ 					let should_quit = should_quit.clone();
+ 					let state = state.clone();
++					let changes = changes.clone();
+ 					move |context| {
+ 						let job = job.clone();
++						let changes = changes.clone();
+ 						let should_quit = should_quit.clone();
+ 						let state = state.clone();
+ 						let is_running = matches!(context.current, CommandState::Running { .. });
+ 						Box::new(async move {
+ 							let innerjob = job.clone();
+ 							let should_quit = should_quit.clone();
+ 							let state = state.clone();
++							let starts_another = !is_running
++								|| matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart);
++							if starts_another && !changes.lock().unwrap().need_a_run() {
++								debug!("a run that started since, or is about to, covers this");
++								return;
++							}
+ 							if is_running {
+ 								trace!(?on_busy, "job is running, decide what to do");
+ 								match on_busy {
+@@ -720,7 +728,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 										job.run({
+ 											let should_quit = should_quit.clone();
+ 											let state = state.clone();
++											let changes = changes.clone();
+ 											move |context| {
++												changes.lock().unwrap().tried_to_start();
+ 												clear_screen(true);
+ 												setup_process(
+ 													innerjob.clone(),
+@@ -742,7 +752,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 										job.run({
+ 											let should_quit = should_quit.clone();
+ 											let state = state.clone();
++											let changes = changes.clone();
+ 											move |context| {
++												changes.lock().unwrap().tried_to_start();
+ 												clear_screen(true);
+ 												setup_process(
+ 													innerjob.clone(),
+@@ -758,44 +770,37 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+ 									}
+ 									OnBusyUpdate::Queue => {
+ 										let job = job.clone();
+-										let already_queued =
+-											queued.fetch_or(true, Ordering::SeqCst);
+-										if already_queued {
+-											debug!("next
 ```
 
----
-
-### Incident Patch 3: `896c81ba` (2026-12-28)
-**Commit Message**: fix(lib): allow for the coarse clock of file times outside Linux
-
-On Windows, a file written just after the walk began could have an earlier time, and wasn't reported.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `crates/lib/src/sources/fs/recursor.rs` (modified, +5/-4)
+**File**: `crates/cli/tests/queue.rs` (modified, +38/-0)
 ```diff
-@@ -114,10 +114,10 @@ fn unix_time(secs: i64, nanos: i64) -> Option<SystemTime> {
- 	SystemTime::UNIX_EPOCH.checked_add(since_epoch)
+@@ -52,3 +52,41 @@ async fn a_queued_run_is_told_about_every_change_since_the_last() {
+ 		.collect();
+ 	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
  }
- 
--/// The current time, as the filesystem would record it.
-+/// The current time, or slightly earlier, as the filesystem would record it.
- ///
--/// Linux stamps files from a clock which only advances on each timer tick, so a file written just
--/// after reading the precise clock can have an earlier time.
-+/// Files are stamped from a clock which only advances on each timer tick, so a file written just
-+/// after reading the precise clock can have an earlier time. Linux lets us read that clock.
- fn filesystem_now() -> SystemTime {
- 	#[cfg(any(target_os = "linux", target_os = "android"))]
- 	{
-@@ -138,7 +138,8 @@ fn filesystem_now() -> SystemTime {
- 			}
- 		}
- 	}
--	SystemTime::now()
-+	// The longest tick is that of Windows, at 15.6 milliseconds.
-+	SystemTime::now() - Duration::from_millis(20)
- }
- 
- type Root = WatchedPath;
++
++#[tokio::test]
++async fn changes_during_a_slow_restart_lead_to_one_run() {
++	let dir = tempfile::tempdir().unwrap();
++	let watched = dir.path().join("watched");
++	let log = dir.path().join("log");
++	fs::create_dir(&watched).unwrap();
++	let _child = Command::new(env!("CARGO_BIN_EXE_watchexec"))
++		.current_dir(dir.path())
++		.args(["--restart", "--emit-events-to=file"])
++		.args(["--watch", "watched", "-n", "--", "sh", "-c"])
++		.arg(
++			"trap 'sleep 1; exit' TERM; echo start >>log; cat $WATCHEXEC_EVENTS_FILE >>log; \
++			for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 0.1; done; echo end >>log",
++		)
++		.stderr(fs::File::create(dir.path().join("stderr")).unwrap())
++		.kill_on_drop(true)
++		.spawn()
++		.unwrap();
++	wait_for(&log, "start", 1).await;
++
++	// While the first run is stopping, and far enough apart to be separate actions.
++	for name in ["one", "two", "three"] {
++		fs::write(watched.join(name), "").unwrap();
++		sleep(Duration::from_millis(150)).await;
++	}
++
++	let log = wait_for(&log, "end", 1).await;
++	let told: BTreeSet<_> = log
++		.lines()
++		.filter_map(|line| line.rsplit_once("/watched/"))
++		.map(|(_, name)| name)
++		.collect();
++	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
++	// Including runs that are stopped before they write anything.
++	let stderr = fs::read_to_string(dir.path().join("stderr")).unwrap();
++	assert_eq!(stderr.matches("[Running: ").count(), 2, "{stderr}");
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1261** (2026-12-28): ci: strip PR promos without `pull_request_target` (@passcod)
-- **PR #1260** (2026-12-28): feat(cli): warn when a filter relies on `*/file` matching `file` (@passcod)
-- **PR #1259** (2026-12-28): feat(filterer/globset): make filters which name a folder match its contents (@passcod)
-- **PR #1258** (2026-12-28): fix: carry on when refused permission to watch a path (@passcod)
-- **PR #1257** (2026-12-28): fix(cli): tell queued runs about every change since the last run (@passcod)
-- **PR #1256** (2026-12-28): ci: strip Blacksmith's promotional footer from PRs (@passcod)
+- **PR #1271** (2026-12-30): fix(bosion): find git info in linked worktrees and submodules (@Sprayer115)
+- **PR #1270** (2026-12-30): feat(ignore-files): read the ignore files of Mercurial, Bazaar, Darcs, and Fossil (@passcod)
+- **PR #1269** (2026-12-30): fix(supervisor): wait for the whole process group when stopping a command (@passcod)
+- **PR #1268** (2026-12-30): feat(ignore-files): read ignore files with gix-ignore, like Git does (@passcod)
+- **PR #1267** (2026-12-30): fix(ignore-files): find all ignore files (@passcod)
+- **PR #1266** (2026-12-29): fix(cli): don't run again for changes that a run already covers (@passcod)
 
 ---
 
@@ -1752,13 +1718,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lib): keep filesystem events which arrive in large bursts
+## X. lib): don't lose FSEvents events when the pathset changes just after a file is c
 
 **RULE**:
 When implementing operations in `crates/lib/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0a6bfe4`: lib): keep filesystem events which arrive in large bursts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82125dad`: lib): don't lose FSEvents events when the pathset changes just after a file is created. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/lib/CHANGELOG.md`.
@@ -1766,7 +1732,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix: keep filesystem events which arrive faster than they can be handled, instead of dropping them.
+- Fix: keep the `FSEvents` watcher when the pathset changes while a new file is still being looked at, instead of losing pending events.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1776,7 +1742,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0a6bfe4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82125dad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

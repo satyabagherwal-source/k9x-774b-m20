@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T17:57:52.007Z",
+  "last_updated": "2026-12-30T18:12:37.433Z",
   "total_verified_learnings": 9453,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42974,
+  "total_items": 42977,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -269521,7 +269521,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
+      "content_hash": "55f2399bde69c42f90ab7219e90a8da4d8e6fbfd09f34c69388ae032960de2c7",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "promoted_rules": [
@@ -269546,7 +269546,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T13:25:49.880Z",
+      "verified_at": "2026-12-30T18:12:19.549Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269563,9 +269563,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "48dd00b3a2e796ee2a320f9ee6c07cce64f255005f3e340e24e5736521f49761",
+      "content_hash": "b04f7bfad618800fdec1d8df85f1dd1e054574c4f1d4860d02c48beafc2ddd51",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T13:25:50.893Z"
+      "persisted_at": "2026-12-30T18:12:20.645Z"
     },
     "learn-github-tableproapp-tablepro": {
       "learning_id": "learn-github-tableproapp-tablepro",
@@ -269728,9 +269728,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca607aa16e10be65b349656e4bdb4267e29b0729a9af555e2901943b6c853be",
+      "content_hash": "45586777fb99339bf6e40bbc7905fbcc63ee3fb982aa7c049e1405edb13364ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T13:26:13.999Z"
+      "persisted_at": "2026-12-30T18:12:34.599Z"
     },
     "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on": {
       "item_id": "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on",
@@ -344192,8 +344192,8 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "a0582801",
-      "content_hash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
+      "source_version": "2c6b4631",
+      "content_hash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
@@ -344236,6 +344236,11 @@
           "number": 16302,
           "title": "keep filesystem events which arrive in large bursts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16655,
+          "title": "don't lose FSEvents events when the pathset changes just after a file is c",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -344243,7 +344248,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T18:45:49.583Z",
+      "verified_at": "2026-12-30T18:12:22.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -344285,10 +344290,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "a0582801",
-      "content_hash": "355171c8aa5f790deea0a5044a5e6b74738d12acf3e95fbe355d5d9ceff80fdb",
+      "source_version": "2c6b4631",
+      "content_hash": "1281ce2dec422de95305410d13eb74544817831d3e1f644a234d503d591e55b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T18:45:51.166Z"
+      "persisted_at": "2026-12-30T18:12:23.671Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -344297,10 +344302,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "a0582801",
-      "content_hash": "efad5017a8a54b3d5322d3606467c4ba38c74a554120f9b78c9ff4fcae6ab079",
+      "source_version": "2c6b4631",
+      "content_hash": "35d2fd0140ef23d5b0ca12fda755f7580af19c31d5f6809369b3ad1096664269",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:45:51.625Z"
+      "persisted_at": "2026-12-30T18:12:24.148Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -344400,9 +344405,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1ba9620df2104301e0672c9fe986bb40e1e61d91dde6677245fdb1075424800",
+      "content_hash": "3362b2717c6368fa149a27dc2e48d7f588a2cdcaa7bd7968810783dbc14f97b2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T18:46:07.868Z"
+      "persisted_at": "2026-12-30T18:12:33.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -344412,9 +344417,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6d63c851369793b1b7d3c480e37b21880d6d8e1636684a453976dee6eb40dac",
+      "content_hash": "4593d0dbadf3ef8fd43e94493dca568e9c48e20917c357784112c5ee3232e0b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:46:08.301Z"
+      "persisted_at": "2026-12-30T18:12:33.576Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -549230,9 +549235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcb8f9b5b043a52acc430671714f45b1a87775bde214b1af2811fd4eefdb7eb9",
+      "content_hash": "81e3423add8a86f6d3604a2221e87b790aedc4dbe15d7802da654e449d3cdf9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T12:08:26.460Z"
+      "persisted_at": "2026-12-30T18:12:37.433Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -605442,13 +605447,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CRJF-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D3Q0-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ee49bde5941158fc4bafb3e13e941bccbb72c68ed51c23a8a84ac2afef2780e",
+      "content_hash": "6c9cebd75b6618971dcebe61dd79513c813145f024a7f2f823079f5faf298733",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T12:08:25.708Z"
+      "persisted_at": "2026-12-30T18:12:36.505Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -605458,9 +605463,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bb2c9ec34f3c9a5fa74ac8460fcadc5e1798fb79a5d94fd7a039651359c468a",
+      "content_hash": "b02cc825ff0d15c24cca596260b7f3e22b793aebdb7ff2e57d635dc3b5a7f57d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T12:08:26.089Z"
+      "persisted_at": "2026-12-30T18:12:36.977Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -606468,6 +606473,44 @@
       "content_hash": "7a31b5b4312c93299f1a85f5fdcd19be586601157f9c5d329540736c37bbd298",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T17:57:51.031Z"
+    },
+    "rule-16655": {
+      "learning_id": "rule-16655",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16655,
+      "title": "don't lose FSEvents events when the pathset changes just after a file is c",
+      "source_url": "https://github.com/watchexec/watchexec",
+      "source_version": "2c6b4631",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T18:12:22.021Z"
+    },
+    "candidate_directive-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c": {
+      "item_id": "candidate_directive-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CTF7-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c.md",
+      "title": "don't lose FSEvents events when the pathset changes just after a file is c",
+      "repository": "watchexec/watchexec",
+      "source_version": "2c6b4631",
+      "content_hash": "f8636c237fa330665eb8f9180c2544c9b9b37b8b5ea8b51e31024851ae3bd512",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T18:12:23.156Z"
+    },
+    "candidate_directive-lib-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c": {
+      "item_id": "candidate_directive-lib-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D0PM-lib-don-t-lose-fsevents-events-when-the-pathset-changes-just-after-a-file-is-c.md",
+      "title": "lib): don't lose FSEvents events when the pathset changes just after a file is c",
+      "repository": "watchexec-watchexec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "360003ffc26ececc18faf3a875761de1b18bcdb16d73596fdefa0aa19779e7cd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T18:12:32.603Z"
     }
   },
   "ai-builder-brain": {

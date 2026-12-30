@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "a0582801",
+    "sourceVersion": "2c6b4631",
     "license": "Apache-2.0",
-    "contentHash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
-    "lastHarvestedAt": "2026-12-28T18:45:50.199Z",
+    "contentHash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
+    "lastHarvestedAt": "2026-12-30T18:12:22.655Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -11465,8 +11465,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceVersion": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
     "license": "Open-Source",
-    "contentHash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
-    "lastHarvestedAt": "2026-12-22T13:25:50.365Z",
+    "contentHash": "55f2399bde69c42f90ab7219e90a8da4d8e6fbfd09f34c69388ae032960de2c7",
+    "lastHarvestedAt": "2026-12-30T18:12:20.119Z",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf"
   },
   "liketrek-trek": {
