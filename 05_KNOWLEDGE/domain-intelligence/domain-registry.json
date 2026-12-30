@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T03:31:54.942Z",
+  "last_updated": "2026-12-30T03:46:16.790Z",
   "total_records": 5026,
   "domains": {
     "A": {
@@ -15152,8 +15152,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "b5dc7759d0762c1425df8104c3595c9f9607c4451ecb7e03f73a6cab2ba4dc5c",
-      "created_at": "2026-12-30T00:28:00.586Z"
+      "content_hash": "cf45cf708f5056ffd47c4c2bacd0eeef6ceecdf56cda04ff25f497315c6e0f07",
+      "created_at": "2026-12-30T03:46:16.790Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -24935,8 +24935,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "cfc12c535bccf376cbe22bd48113bb85d7a1707a8d35dae1ce54dde8463214ac",
-      "created_at": "2026-12-27T01:50:51.558Z"
+      "content_hash": "29359eeb503e96812a872f3b58f66fd05e9fc223f579e17689624d5e7c45484a",
+      "created_at": "2026-12-30T03:46:04.850Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -24944,8 +24944,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "63b08aa0bcf4e9f70981c382552278b593948ed69511bb3a18bc0c7acd560865",
-      "created_at": "2026-12-27T01:50:59.966Z"
+      "content_hash": "74cf3e32473f206f0e987f335038b5c5807dde2d4ccbbd25880532b570c159ee",
+      "created_at": "2026-12-30T03:46:12.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -26902,8 +26902,8 @@
       "title": "Content & Information Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-facebook-folly-content-information-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "ae3dcd1e56f6aab1de0fbb6dbf495091e3815d06504baa11da8c15870f30a647",
-      "created_at": "2026-11-16T15:00:36.066Z"
+      "content_hash": "161dc4c63e05cfb695152bfb86234221bb52fc0b16e6b32aaf6c338652a6a23d",
+      "created_at": "2026-12-30T03:45:53.882Z"
     },
     "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-core-invariants",
@@ -26920,8 +26920,8 @@
       "title": "Content & Information Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-facebook-folly-learnings-content-information-intelligence-facebook-folly-learnin.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "1caaa302abb574d02a7862d81111b104a8f9a944f3e2bca2f4e1175b090d242d",
-      "created_at": "2026-11-16T15:00:50.564Z"
+      "content_hash": "6eb17b280278c3dea673650189876c5021118ab87c8830455cc051238287cfed",
+      "created_at": "2026-12-30T03:46:09.978Z"
     },
     "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-learnings-core-invariants",

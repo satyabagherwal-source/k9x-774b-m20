@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `f619311f`  
+> **Source Version**: `eddce439`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T01:30:58.918Z  
+> **Timestamp**: 2026-12-30T03:46:03.666Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:30:58.913Z  
+> **Harvest Timestamp**: 2026-12-30T03:46:03.660Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,28 +2224,14 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f619311f` (2026-12-30)
-**Commit Message**: feat(writestat): read value labels and number types from standard JSON Schemas (#5287)
+### Incident Patch 1: `f3ebbd9b` (2026-12-30)
+**Commit Message**: fix(foreach): quote arguments in the dry-run output (#5281)
 
-* feat(writestat): read value labels and number types from standard JSON Schemas
-
---dictionary takes value labels from `oneOf` branches with a `const` and a
-`title`, in the column or in the `$defs` entry its `$ref` names, unless
-`x-qsv.value_labels` is present. Columns without an `x-qsv.qsv_type` are
-written as numbers if their schema allows only numbers.
-
-Labels the output can't hold, including number codes on a text column, are
-refused before --output is created.
-
-Part of #5269
+* fix(foreach): quote arguments in the dry-run output
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(writestat): find number types and labels in enum, anyOf and shared definitions
-
-A schema that allows only numbers through `enum`, `const`, `anyOf` or a
-branch's `$ref` types its column as a number too, and a nullable shared code
-list keeps its labels. `x-qsv` metadata in the `$defs` entry is also used.
+* docs(changelog): add PR number
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2253,337 +2239,239 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Breaking Changes
+ ### Changed
  
-+- `writestat --dictionary`: a column without an `x-qsv.qsv_type` is now written as a number if its schema (such as one from `qsv schema`) allows only `integer` or `number` values (and null). It used to be written as text. A cell that isn't such a number, like `N/A`, or `1.0` in an `integer` column, is now an error, and leading zeros are dropped, so declare codes like `007` as `string`. Dictionaries from `readstat` and `describegpt` record `qsv_type`, so they aren't affected ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-+- `writestat --dictionary`: the `title`s of `oneOf` and `anyOf` coded values, which used to be ignored, are now value labels. Where they can't be written (SAS transport and SPSS portable files, and text or true/false codes in any format), the command now fails unless `--lossy` is passed, as it already did for `x-qsv.value_labels` ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
- - `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
-@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Added
- 
-+- `writestat --dictionary` takes value labels from any JSON Schema that lists coded values as `oneOf` or `anyOf` branches with a `const` and a `title`, in the column itself or in the `$defs` entry its `$ref` names, so a standard or FAIR data schema gives labeled SPSS and Stata files. `x-qsv.value_labels`, which `readstat` writes, takes precedence ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `diff --check-keys auto|on|off` controls the new duplicate key check (see Breaking Changes). `auto`, the default, only uses an existing stats cache. `on` also checks every key of both CSVs while diffing, so it finds duplicates without a cache and names the line that repeats a key. It takes more time, and 28 to 52 bytes of memory per row. `off` skips the check ([#5240](https://github.com/dathere/qsv/pull/5240)).
- - `geoconvert -z, --elevation <col>` adds a Z (elevation) column to CSV latitude/longitude input. An empty cell gives a 2D point; a value that isn't a number skips the row. GeoJSON and GeoJSONL output Z as a third position value, and CSV output as ISO WKT (`POINT Z (1 2 3)`), which `geoconvert` reads back. Reprojection leaves Z unchanged, as PROJ does for a horizontal CRS (including across datums and in feet); only a geocentric CRS such as EPSG:4978 transforms it. Vertical datums (geoid grids) aren't supported ([#5203](https://github.com/dathere/qsv/pull/5203), closes [#2689](https://github.com/dathere/qsv/issues/2689)).
- - `geoconvert --from-crs`/`--to-crs` reproject coordinates between coordinate reference systems, for every input and output format. A CRS is an EPSG code (nearly 6,000 are built in; ones that need datum-shift grid files, such as NAD27, are not supported), a PROJ string or WKT. For example, `--from-crs EPSG:2263` turns NY State Plane easting/northing columns into GeoJSON longitude/latitude. For SHP input, `--to-crs` alone reprojects from the shapefile's `.prj`. Reprojection uses the pure-Rust `proj4rs` crate (a port of PROJ.4), so it needs no PROJ install, works offline and is in every prebuilt. Within a CRS's area of use it agrees with PROJ to within millimetres. Datum shifts use PROJ.4 para
++- `foreach --dry-run` quotes arguments that have spaces or other special characters, so the preview shows where each argument ends. It printed `rm my file.txt` for a file named `my file.txt`, and a saved dry run used as a script deleted `my` and `file.txt`. It now prints `rm 'my file.txt'`. The quoting is for a POSIX shell (`sh`), also on Windows. Arguments that need no quotes are printed as before. ([#5281](https://github.com/dathere/qsv/pull/5281))
+ - `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `diff` now uses [`qsv-diff`](https://crates.io/crates/qsv-diff) 0.2, our fork of `csv-diff`, which has the speedup and several of the `diff` fixes in this release ([#5244](https://github.com/dathere/qsv/pull/5244)).
+ - `diff` compares CSVs faster, because `qsv-diff` passes rows between threads in batches of 256. In its own benchmarks, comparing two 1M-row, 9-column CSVs took 13 to 29% less time, with the same peak memory. Output is unchanged ([qsv-diff#13](https://github.com/dathere/qsv-diff/pull/13), [#5243](https://github.com/dathere/qsv/pull/5243)).
 ```
 
-**File**: `docs/help/writestat.md` (modified, +12/-6)
+**File**: `docs/help/foreach.md` (modified, +1/-1)
 ```diff
-@@ -32,12 +32,18 @@ other character, such as an accented letter or a line break, is an error.
- The variable metadata comes from a JSON Schema data dictionary (--dictionary).
- One written by 'qsv readstat --dictionary' brings a converted file back with its
- variable labels, value labels, missing values & display settings; one written
--by 'qsv describegpt --dictionary' gives its labels as variable labels. Without
--a dictionary, the column types are inferred from the CSV: numbers from its stats
--cache (created beside it if missing, so later runs are faster), and dates, times
--& true/false values as Polars recognises them. Set QSV_STATSCACHE_MODE to none
--to have Polars infer every type itself instead, reading the whole file on a
--single thread, which is much slower.
-+by 'qsv describegpt --dictionary' gives its labels as variable labels. In any
-+other JSON Schema, a column's "title" is its variable label, and the codes it
-+lists in a "oneOf" or "anyOf", each a "const" with a "title", are its value
-+labels, whether in the column itself or in the "$defs" entry its "$ref" names.
-+Its columns that allow only numbers are written as numbers, "date" ones as
-+dates, and all others as text.
-+
-+Without a dictionary, the column types are inferred from the CSV: numbers from
-+its stats cache (created beside it if missing, so later runs are faster), and
-+dates, times & true/false values as Polars recognises them. Set
-+QSV_STATSCACHE_MODE to none to have Polars infer every type itself instead,
-+reading the whole file on a single thread, which is much slower.
+@@ -73,7 +73,7 @@ qsv foreach --help
+ |--------|------|-------------|--------|
+ | &nbsp;`‑u,`<br>`‑‑unify`&nbsp; | flag | If the output of the executed command is a CSV, unify the result by skipping headers on each subsequent command. Does not work when --dry-run is true. The first child's CSV header row becomes canonical; later children are expected to produce the same schema. |  |
+ | &nbsp;`‑c,`<br>`‑‑new‑column`&nbsp; | string | If unifying, add a new column with given name and copying the value of the current input file line. |  |
+-| &nbsp;`‑‑dry‑run`&nbsp; | string | If set to true (the default for safety reasons), the commands are sent to stdout instead of executing them. If set to a file, the commands will be written to the specified text file instead of executing them. The file is only created after all flag validation succeeds, so a conflicting flag combination will not truncate an existing file. Only if set to false will the commands be actually executed. | `true` |
++| &nbsp;`‑‑dry‑run`&nbsp; | string | If set to true (the default for safety reasons), the commands are sent to stdout instead of executing them. If set to a file, the commands will be written to the specified text file instead of executing them. The file is only created after all flag validation succeeds, so a conflicting flag combination will not truncate an existing file. Arguments with spaces or other special characters are quoted for a POSIX shell (sh), so the file can be run as a script. Only if set to false will the commands be actually executed. | `true` |
  
- The dictionary also says how readstat wrote the CSV, and that is undone: the
- values decoded by the option --value-labels go back to their codes, and the
+ <a name="common-options"></a>
+ 
 ```
 
-**File**: `src/cmd/writestat.rs` (modified, +158/-13)
+**File**: `src/cmd/foreach.rs` (modified, +35/-6)
 ```diff
-@@ -16,12 +16,18 @@ other character, such as an accented letter or a line break, is an error.
- The variable metadata comes from a JSON Schema data dictionary (--dictionary).
- One written by 'qsv readstat --dictionary' brings a converted file back with its
- variable labels, value labels, missing values & display settings; one written
--by 'qsv describegpt --dictionary' gives its labels as variable labels. Without
--a dictionary, the column types are inferred from the CSV: numbers from its stats
--cache (created beside it if missing, so later runs are faster), and dates, times
--& true/false values as Polars recognises them. Set QSV_STATSCACHE_MODE to none
--to have Polars infer every type itself instead, reading the whole file on a
--single thread, which is much slower.
-+by 'qsv describegpt --dictionary' gives its labels as variable labels. In any
-+other JSON Schema, a column's "title" is its variable label, and the codes it
-+lists in a "oneOf" or "anyOf", each a "const" with a "title", are its value
-+labels, whether in the column itself or in the "$defs" entry its "$ref" names.
-+Its columns that allow only numbers are written as numbers, "date" ones as
-+dates, and all others as text.
-+
-+Without a dictionary, the column types are inferred from the CSV: numbers from
-+its stats cache (created beside it if missing, so later runs are faster), and
-+dates, times & true/false values as Polars recognises them. Set
-+QSV_STATSCACHE_MODE to none to have Polars infer every type itself instead,
-+reading the whole file on a single thread, which is much slower.
+@@ -69,6 +69,8 @@ foreach options:
+                                text file instead of executing them. The file is only created
+                                after all flag validation succeeds, so a conflicting flag
+                                combination will not truncate an existing file.
++                               Arguments with spaces or other special characters are quoted
++                               for a POSIX shell (sh), so the file can be run as a script.
+                                Only if set to false will the commands be actually executed.
+                                [default: true]
  
- The dictionary also says how readstat wrote the CSV, and that is undone: the
- values decoded by the option --value-labels go back to their codes, and the
-@@ -281,6 +287,116 @@ fn text(value: &Value) -> Option<String> {
-         .map(ToString::to_string)
+@@ -84,6 +86,7 @@ Common options:
+ #[cfg(target_family = "unix")]
+ use std::os::unix::ffi::OsStringExt;
+ use std::{
++    borrow::Cow,
+     ffi::OsString,
+     io::{self, BufReader, BufWriter, Write},
+     process::{Command, Stdio},
+@@ -114,6 +117,31 @@ struct Args {
+     flag_progressbar: bool,
  }
  
-+/// A property & the local definitions (`#/$defs/...`) its `$ref`s lead to.
-+fn definitions<'a>(doc: &'a Value, prop: &'a Value) -> Vec<&'a Value> {
-+    let mut defs = vec![prop];
-+    while let Some(target) = defs
-+        .last()
-+        .and_then(|def| def["$ref"].as_str()?.strip_prefix('#'))
-+        .and_then(|pointer| doc.pointer(pointer))
-+        && !defs.iter().any(|def| std::ptr::eq(*def, target))
-+    {
-+        defs.push(target);
++/// Quote an argument for a POSIX shell, so dry-run output shows where each argument ends and
++/// can be run as a script. Arguments that need no quotes are returned as they are.
++fn sh_quote(arg: &[u8], is_program: bool) -> Cow<'_, [u8]> {
++    let is_plain = |b: &u8| {
++        b.is_ascii_alphanumeric()
++            || b"_-./:@%+,".contains(b)
++            // `A=b` in place of the program would be a variable assignment
++            || (*b == b'=' && !is_program)
++    };
++    if !arg.is_empty() && arg.iter().all(is_plain) {
++        return Cow::Borrowed(arg);
 +    }
-+    defs
++    let mut quoted = Vec::with_capacity(arg.len() + 2);
++    quoted.push(b'\'');
++    for &b in arg {
++        if b == b'\'' {
++            quoted.extend_from_slice(br"'\''");
++        } else {
++            quoted.push(b);
++        }
++    }
++    quoted.push(b'\'');
++    Cow::Owned(quoted)
 +}
 +
-+/// The `oneOf` & `anyOf` branches of `defs`.
-+fn branches<'a>(defs: &[&'a Value]) -> impl Iterator<Item = &'a Value> {
-+    defs.iter()
-+        .flat_map(|def| [&def["oneOf"], &def["anyOf"]])
-+        .filter_map(Value::as_array)
-+        .flatten()
-+}
-+
-+/// Add the codes `prop` lists as `const`s with a `title`. `path` holds the
-+/// branches being followed, as `$ref`s can form a cycle.
-+fn add_coded_labels<'a>(
-+    doc: &'a Value,
-+    prop: &'a Value,
-+    path: &mut Vec<&'a Value>,
-+    labels: &mut Vec<(Value, String)>,
-+) {
-+    if path.iter().any(|p| std::ptr::eq(*p, prop)) {
-+        return;
-+    }
-+    path.push(prop);
-+    for branch in branches(&definitions(doc, prop)) {
-+        let code = &branch["const"];
-+        if code.is_null() {
-+            add_coded_labels(doc, branch, path, labels);
-+        } else if let Some(label) = text(&branch["title"]) {
-+            // 1 & 1.0 are the same code
-+            let listed = labels
+ /// Strip outer matching quotes if present. The splitter regex guarantees that
+ /// quoted tokens have the same opening and closing quote character, so a
+ /// one-byte check on each end is enough — no second regex pass.
+@@ -245,7 +273,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         }
+         let current_value = &record[column_index];
+ 
+-        let mut command_pieces: Vec<Vec<u8>> = if value_is_command {
++        let command_pieces: Vec<Vec<u8>> = if value_is_command {
+             splitter_pattern
+                 .find_iter(current_value)
+                 .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
+@@ -276,11 +304,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         }
+ 
+         if is_dry_run {
+-            // a command without arguments still gets the space after the program
+-            if command_pieces.len() == 1 {
+-                command_pieces.push(Vec::new());
+-            }
+-            dry_run_file.write_all(&command_pieces.join(&b' '))?;
++            let quoted: Vec<Cow<[u8]>> = command_pieces
 +                .iter()
-+                .any(|(c, _)| c == code || (code.is_number() && c.as_f64() == code.as_f64()));
-+            if !listed {
-+                labels.push((code.clone(), label));
-+            }
-+        }
-+    }
-+    path.pop();
-+}
-+
-+/// Add the JSON types `prop` allows: those of its `type`, else of the values
-+/// it lists, else of its branches. "any" if nothing limits them.
-+fn add_json_types<'a>(
-+    doc: &'a Value,
-+    prop: &'a Value,
-+    path: &mut Vec<&'a Value>,
-+    types: &mut Vec<&'a str>,
-+) {
-+    if path.iter().any(|p| std::ptr::eq(*p, prop)) {
-+        types.push("any");
-+        return;
-+    }
-+    let defs = definitions(doc, prop);
-+    if let Some(def) = defs.iter().find_map(|def| def.get("type")) {
-+        match def {
-+            Value::Array(list) => types.extend(list.iter().filter_map(Value::as_str)),
-+            def => types.extend(def.as_str()),
-+        }
-+        return;
-+    }
-+    let values = defs.iter().find_map(|def| {
-+        def.get("const")
-+            .map(std::slice::from_ref)
-+            .or_else(|| def["enum"].as_array().map(Vec::as_slice))
-+    });
-+    if let Some(values) = values {
-+        types.extend(values.iter().map(|value| match value {
-+            Value::Null => "null",
-+            Value::Number(n) if n.is_f64() => "number",
-+            Value::Number(_) => "integer",
-+            _ => "any",
-+        }));
-+        return;
-+    }
-+    let mut branches = branches(&defs).peekable();
-+    if branches.peek().is_none() {
-+        types.push("any");
-+    }
-+    path.push(prop);
-+    for branch in branches {
-+        add_json_types(doc, branch, path, types);
-+    }
-+    path.pop();
-+}
-+
-+/// The qsv type of a property that allows only numbers 
++                .enumerate()
++                .map(|(i, piece)| sh_quote(piece, i == 0))
++                .collect();
++            dry_run_file.write_all(&quoted.join(&b' '))?;
+             dry_run_file.write_all(b"\n")?;
+             continue;
+         }
 ```
 
-**File**: `tests/test_writestat.rs` (modified, +301/-0)
+**File**: `tests/test_foreach.rs` (modified, +76/-9)
 ```diff
-@@ -1344,3 +1344,304 @@ fn writestat_toggle_headers_skips_stats() {
-     wrk.assert_success(&mut cmd);
-     assert_eq!(var(&metadata(&wrk, "out.sav"), "n")["type"], "Numeric");
+@@ -30,8 +30,8 @@ fn foreach_dry_run() {
+     cmd.arg("name").arg("echo 'NAME = {}'").arg("data.csv");
+ 
+     let got: String = wrk.stdout(&mut cmd);
+-    let expected = r#"echo NAME = John
+-echo NAME = Mary"#;
++    let expected = r#"echo 'NAME = John'
++echo 'NAME = Mary'"#;
+     assert_eq!(got, expected);
+ }
+ 
+@@ -71,8 +71,8 @@ fn foreach_multiple_braces_dry_run() {
+         .args(["--dry-run", "true"]);
+ 
+     let got: String = wrk.stdout(&mut cmd);
+-    let expected = r#"echo NAME = John, John, John
+-echo NAME = Mary, Mary, Mary"#;
++    let expected = r#"echo 'NAME = John, John, John'
++echo 'NAME = Mary, Mary, Mary'"#;
+     assert_eq!(got, expected);
+ }
+ 
+@@ -126,10 +126,10 @@ fn foreach_special_chars_1171_dry_run() {
+         .args(["--dry-run", "true"]);
+ 
+     let got: String = wrk.stdout(&mut cmd);
+-    let expected = r#"echo dig +short omadhina.co.NA a
+-echo dig +short https://www.google.com a
+-echo dig +short www.apple.com a
+-echo dig +short https://civic-data-ecosystem.github.io a"#;
++    let expected = r#"echo 'dig +short omadhina.co.NA a'
++echo 'dig +short https://www.google.com a'
++echo 'dig +short www.apple.com a'
++echo 'dig +short https://civic-data-ecosystem.github.io a'"#;
+ 
+     assert_eq!(got, expected);
+ }
+@@ -545,7 +545,7 @@ fn foreach_value_is_the_command() {
+     let mut cmd = wrk.command("foreach");
+     cmd.arg("cmd").arg("{}").arg("data.csv");
+     let got: String = wrk.stdout_on_success(&mut cmd);
+-    assert_eq!(got, "echo a b c");
++    assert_eq!(got, "echo 'a b' c");
+ }
+ 
+ // The empty value used to be left out, so "last" became the first argument.
+@@ -563,3 +563,70 @@ fn foreach_empty_value_is_an_empty_argument() {
+     let got: String = wrk.stdout(&mut cmd);
+     assert_eq!(got, "[][last]");
  }
 +
-+/// Write `csv` by a dictionary of `properties` (& the rest of the schema).
-+fn write_schema(name: &str, schema: &str, csv: &str, out: &str) -> (Workdir, Value) {
-+    let wrk = Workdir::new(name);
-+    wrk.create_from_string("dict.json", schema);
-+    wrk.create_from_string("orig.csv", csv);
-+    writestat(&wrk, out, &[]);
-+    let meta = metadata(&wrk, out);
-+    (wrk, meta)
-+}
-+
-+/// The error of writing `csv` by `schema` to `out`, which isn't created.
-+fn schema_refused(wrk: &Workdir, schema: &str, csv: &str, out: &str) -> String {
-+    wrk.create_from_string("dict.json", schema);
-+    wrk.create_from_string("orig.csv", csv);
-+    let mut cmd = wrk.command("writestat");
-+    cmd.args(["--dictionary", "dict.json", "orig.csv", "-o", out]);
-+    let err = wrk.stderr_on_error(&mut cmd);
-+    assert!(!wrk.path(out).exists(), "{out} was created");
-+    err
-+}
-+
-+// A standard JSON Schema: coded values in a oneOf, no x-qsv
-+const ONE_OF_SCHEMA: &str = r#"{
-+  "type": "object",
-+  "properties": {
-+    "station": {"type": "string"},
-+    "status": {
-+      "title": "Operational status",
-+      "type": ["integer", "null"],
-+      "oneOf": [
-+        {"const": 1, "title": "Active"},
-+        {"const": 2, "title": "Offline"},
-+        {"const": 2.0, "title": "Offline again"},
-+        {"const": 3},
-+        {"const": null, "title": "Not reported"},
-+        {"type": "null"}
-+      ]
-+    }
-+  }
-+}"#;
-+
-+const ONE_OF_CSV: &str = "station,status\nA,1\nB,2\nC,\n";
-+
++// A saved dry run has to do the same as the real run when it's used as a script.
 +#[test]
-+fn writestat_one_of_value_labels() {
-+    for (out, number) in [("out.sav", "Numeric"), ("out.dta", "Numeric(Byte)")] {
-+        let (_wrk, meta) = write_schema(
-+            &format!("writestat_one_of_value_labels_{}", &out[4..]),
-+            ONE_OF_SCHEMA,
-+            ONE_OF_CSV,
-+            out,
-+        );
-+        let status = var(&meta, "status");
-+        assert_eq!(status["type"], number, "{out}");
-+        assert_eq!(status["label"], "Operational status", "{out}");
-+        assert_eq!(
-+            status["value_labels"],
-+            serde_json::json!({"1": "Active", "2": "Offline"}),
-+            "{out}"
-+        );
-+        assert!(var(&meta, "station")["value_labels"].is_null(), "{out}");
-+    }
-+}
-+
-+// Without a `type`, the codes give the column's type
-+#[test]
-+fn writestat_one_of_types_from_codes() {
-+    let (wrk, meta) = write_schema(
-+        "writestat_one_of_types_from_codes",
-+        r#"{"properties": {
-+          "i": {"oneOf": [{"const": 1, "title": "One"}, {"type": "null"}]},
-+          "f": {"oneOf": [{"const": 1, "title": "One"}, {"const": 2.5}, {"const": null}]}
-+        }}"#,
-+        "i,f\n1,2.5\n,1\n",
-+        "out.sav",
++#[cfg(target_family = "unix")]
++fn foreach_dry_run_file_runs_as_script() {
++    let wrk = Workdir::new("foreach_dry_run_file_runs_as_script");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["v"],
++            svec!["my file.txt"],
++            svec!["it's"],
++            svec![""],
++            svec!["$HOME `id` $(id)"],
++            svec!["a; echo b > c & d | e"],
++            svec!["*"],
++            svec!["~"],
++            svec!["#x"],
++            svec!["say \"hi\" \\"],
++            svec!["café"],
++            svec!["two\nlines"],
++            svec!["k=v"],
++        ],
 +    );
-+    let one = serde_json::json!({"1": "One"});
-+    for name in ["i", "f"] {
-+        assert_eq!(var(&meta, name)["type"], "Numeric", "{name}");
-+        assert_eq!(var(&meta, name)["value_labels"], one, "{name}");
-+    }
-+    assert_eq!(read_back(&wrk, "out.sav", &[]), "i,f\n1.0,2.5\n,1.0\n");
-+}
++    let command = r#"printf '[%s]' {} "a b" x{}y end"#;
 +
-+// Columns sharing one code list in $defs, one through another definition
-+#[test]
-+fn writestat_one_of_shared_definition() {
-+    let (_wrk, meta) = write_schema(
-+        "writestat_one_of_shared_definition",
-+        r##"{
-+          "$defs": {
-+            "YesNo": {"type": "integer", "oneOf": [
-+              {"const": 1, "title": "Yes"}, {"const": 2, "title": "No"}
-+            ]},
-+            "Alias": {"$ref": "#/$defs/YesNo"},
-+            "Cycle": {"$ref": "#/$defs/Back"},
-+            "Back": {"$ref": "#/$defs/Cycle"}
-+          },
-+          "properties": {
-+            "satisfied": {"title": "Satisfied?", "$ref": "#/$defs/YesNo"},
-+            "completed": {"$ref": "#/$defs/Alias"},
-+            "looped": {"$ref": "#/$defs/Cycle"}
-+          }
-+        }"##,
-+        "satisfied,completed,looped\n1,2,x\n",
-+        "out.sav",
-+    );
-+    let yes_no = serde_json::json!({"1": "Yes", "2": "No"});
-+    assert_eq!(var(&meta, "satisfied")["label"], "Satisfied?");
-+    assert_eq!(var(&meta, "satisfied")["value_labels"], yes_no);
-+    assert_eq!(var(&meta, "completed")["value_labels"], yes_no);
-+    assert!(var(&meta, "looped")["value_labels"].is_null());
++    let mut cmd = wrk.command("foreach");
++    cmd.args(["v", command, "data.csv", "--dry-run", "false"]);
++    let real: String = wrk.stdout(&mut cmd);
++
++    let mut cmd = wrk.command("foreach");
++    cmd.args(["v", command, "data.csv", "--dry-run", "dryrun.sh"]);
++    wrk.assert_success(&mut cmd);
++
++    let mut sh = std::process::Command::new("sh");
++    sh.arg("dryrun.sh").current_dir(wrk.path("."));
++    let script: String = wrk.stdout(&mut sh);
++
++    assert!(real.starts_with("[my file.txt][a b][xmy file.txty][end]"));
++    assert_eq!(script, real);
 +}
 +
 +#[test]
-+fn writestat_x_qsv_value_labels_win_over_one_of() {
-+    let (_wrk, meta) = write_schema(
-+        "writestat_x_qsv_value_labels_win_over_one_of",
-+        r#"{"properties": {"x": {
-+          "type": "integer",
-+          "oneOf": [{"const": 1, "title": "Standard"}, {"const": 2, "title": "Only here"}],
-+          "x-qsv": {"value_labels": [{"value": 1, "label": "qsv"}]}
-+        }}}"#,
-+        "x\n1\n2\n",
-+        "out.sav",
++fn foreach_dry_run_quotes_only_when_needed() {
++    let wrk = Workdir::new("foreach_dry_run_quotes_only_when_needed");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["v"],
++            svec!["file.txt"],
++            svec!["my file.txt"],
++            svec!["k=v"],
++            svec![""],
++        ],
 +    );
-+    assert_eq!(
-+        var(&meta, "x")["value_labels"],
-+        serde_json::json!({"1": "qsv"})
-+    );
-+}
++    let mut cmd = wrk.command("foreach");
++    cmd.args(["v", "rm {}", "data.csv"]);
 +
-+// The ways a standard schema allows only numbers, & ones that allow more
-+#[test]
-+fn write
++    let got: String = wrk.stdout(&mut cmd);
++    assert_eq!(got, "rm file.txt\nrm 'my file.txt'\nrm k=v\nrm ''");
++
++    // `A=b` as the program would be a variable assignment
++    let mut cmd = wrk.command("foreach");
++    cmd.args(["v", "{} x", "data.csv"]);
++    let got = wrk.output(&mut cmd);
++    assert!(String::from_utf8_lossy(&got.stdout).contains("'k=v' x"));
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 - **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
+- **PR #5281** (2026-12-30): fix(foreach): quote arguments in the dry-run output (@prygw)
 - **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
 - **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
 - **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
-- **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
-- **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
 
 ---
 
@@ -2603,13 +2491,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. writestat): read value labels and number types from standard JSON Schemas
+## X. foreach): quote arguments in the dry-run output
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f619311f`: writestat): read value labels and number types from standard JSON Schemas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3ebbd9b`: foreach): quote arguments in the dry-run output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2617,9 +2505,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `writestat --dictionary`: a column without an `x-qsv.qsv_type` is now written as a number if its schema (such as one from `qsv schema`) allows only `integer` or `number` values (and null). It used to be written as text. A cell that isn't such a number, like `N/A`, or `1.0` in an `integer` column, is now an error, and leading zeros are dropped, so declare codes like `007` as `string`. Dictionaries from `readstat` and `describegpt` record `qsv_type`, so they aren't affected ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-- `writestat --dictionary`: the `title`s of `oneOf` and `anyOf` coded values, which used to be ignored, are now value labels. Where they can't be written (SAS transport and SPSS portable files, and text or true/false codes in any format), the command now fails unless `--lossy` is passed, as it already did for `x-qsv.value_labels` ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-- `writestat --dictionary` takes value labels from any JSON Schema that lists coded values as `oneOf` or `anyOf` branches with a `const` and a `title`, in the co
+- `foreach --dry-run` quotes arguments that have spaces or other special characters, so the preview shows where each argument ends. It printed `rm my file.txt` for a file named `my file.txt`, and a saved dry run used as a script deleted `my` and `file.txt`. It now prints `rm 'my file.txt'`. The quoting is for a POSIX shell (`sh`), also on Windows. Arguments that need no quotes are printed as before. ([#5281](https://github.com/dathere/qsv/pull/5281))
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2629,4 +2515,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f619311f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3ebbd9b` are properly handled with clean fallback behavior.

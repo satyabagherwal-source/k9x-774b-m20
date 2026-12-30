@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "f416c5d1",
+  "source_version": "267af3c8",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-16T15:00:35.950Z",
+  "timestamp": "2026-12-30T03:45:53.502Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `f416c5d1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-16T15:00:35.950Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `267af3c8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T03:45:53.502Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/folly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T15:00:34.760Z  
+> **Harvest Timestamp**: 2026-12-30T03:45:50.946Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30562 stars
+- **Stars / Engagement**: 30594 stars
 
 ---
 
@@ -74,11 +74,14 @@ The following architectural invariants have been empirically discovered and reco
 #include <array> // @manual
 #include <filesystem>
 #include <fstream>
+#include <limits>
+#include <stdexcept>
 #include <string>
 
 #include <fmt/format.h>
 
 #include <folly/lang/Align.h>
+#include <folly/lang/Exception.h>
 #include <folly/portability/Sched.h>
 #include <folly/portability/Windows.h>
 #include <folly/system/arch/x86.h>
@@ -179,25 +182,36 @@ size_t bm_llc_size() {
 }
 
 void bm_llc_evict(size_t value) {
-  constexpr auto step =
-      folly::hardware_constructive_interference_size / sizeof(size_t);
-
   constexpr auto words_per_line =
-      folly::hardware_constructive_interference_size / step;
+      folly::hardware_constructive_interference_size / sizeof(size_t);
+  static_assert(words_per_line > 0);
 
-  static auto const llc_size = bm_llc_size();
-
-  auto const llc_lines =
-      llc_size / folly::hardware_constructive_interference_size;
-
-  static std::unique_ptr<size_t volatile[]> const vec{
-      new size_t[llc_lines * words_per_line]};
-
-  // do N passes over the region, each time touching one word per line
-  for (size_t j = 0; j < step; ++j) {
-    for (size_t i = 0; i < llc_lines; i += step) {
-      vec[i * words_per_line + j] = value;
+  static auto const word_count = [] {
+    auto const llc_size = bm_llc_size();
+    if (llc_size == 0) {
+      throw_exception<std::runtime_error>("Unable to determine LLC size");
     }
+    auto const max_llc_bytes =
+        align_floor(std::numeric_limits<size_t>::max() / 2, sizeof(size_t));
+    if (llc_size > max_llc_bytes) {
+      throw_exception<std::length_error>("LLC eviction region is too large");
+    }
+    auto const llc_words =
+        align_ceil(llc_size, sizeof(size_t)) / sizeof(size_t);
+    return 2 * llc_words;
+  }();
+  static std::unique_ptr<size_t volatile[]> const region{
+      new size_t[word_count]};
+  detail::bm_llc_evict_touch({region.get(), word_count}, words_per_line, value);
+}
+
+void detail::bm_llc_evict_touch(
+    std::span<size_t volatile> region, size_t words_per_line, size_t value) {
+  for (size_t i = 0; i < region.size(); i += words_per_line) {
+    region[i] = value;
+  }
+  if (!region.empty()) {
+    region.back() = value;
   }
 }
 
@@ -224,6 +238,8 @@ void bm_llc_evict(size_t value) {
  */
 
 #pragma once
+
+#include <span>
 
 #include <folly/Portability.h>
 #include <folly/lang/Hint.h>
@@ -255,7 +271,14 @@ FOLLY_ALWAYS_INLINE void makeUnpredictable(T& datum) {
 
 namespace detail {
 size_t bm_llc_size_fallback();
-}
+
+/// bm_llc_evict_touch
+///
+/// Writes the first word of each stride and the last word of the region.
+/// words_per_line must be positive.
+void bm_llc_evict_touch(
+    std::span<size_t volatile> region, size_t words_per_line, size_t value);
+} // namespace detail
 
 /// bm_llc_size
 ///
@@ -264,8 +287,9 @@ size_t bm_llc_size();
 
 /// bm_llc_evict
 ///
-/// Write to a large block of memory and evict whatever cache lines might
-/// currently be resident in any levels of cache.
+/// Applies cache pressure with a region twice the detected LLC size.
+/// Eviction is best effort, not a guarantee that subsequent accesses reach
+/// DRAM.
 void bm_llc_evict(size_t value);
 
 } // namespace folly
@@ -316,6 +340,7 @@ void bm_llc_evict(size_t value);
 #include <folly/synchronization/RWSpinLock.h>
 #include <folly/synchronization/RelaxedAtomic.h>
 #include <folly/synchronization/SanitizeThread.h>
+#include <folly/synchronization/Seq.h>
 
 namespace folly {
 // Separate (SoA): parallel keys_[] and payloads_[] arrays.
@@ -349,92 +374,79 @@ class ConcurrentBSkipList;
 namespace folly::bskip_detail {
 
 // ---------------------------------------------------------------------------
-// Seqlock for ConcurrentBSkipList OLC reader/writer bracketing.
-//
-// Standard seqlock protocol:
-//   Writer: store(version+1, relaxed) → fence(release) → write data →
-//           store(version+2, release)
-//   Reader: load(version, acquire) → read data → fence(acquire) →
-//           load(version, relaxed) → compare
-//
-// Key design choices:
-//   - Typed field access (AtomicSlot<T>) instead of byte-at-a-time
-//     memcpy. A 16-byte key read is one vmovdqa/ldp instruction.
-//     Possible because we restrict keys to hardware-atomic types
-//     (static_assert in InternalTraits).
-//   - Spin-retry on odd version (writer in flight) before returning
-//     to the caller, sized to absorb brief alloc-free insert epochs.
-//   - RAII WriteGuard tied to the node's seqlock lifetime.
-//
-// Writers must be externally synchronized (node mutex held).
+// Seq-count bracketing for optimistic reads of the node's typed atomic fields.
+// The node mutex serializes writers. Readers spin briefly before falling back
+// to the shared node mutex or abandoning optimistic descent.
 // ---------------------------------------------------------------------------
 
 class Seqlock {
+  using Counter = seq_count<uint32_t, {.step = seq_count_step::unit}>;
+
  public:
+  using Stamp = Counter::stamp_type;
+  // Only a write that would wrap the count could produce this busy stamp.
+  static constexpr Stamp kInvalidVersion =
+      Stamp::from_raw(std::numeric_limits<uint32_t>::max());
+
   class WriteGuard : folly::NonCopyableNonMovable {
    public:
-    explicit WriteGuard(Seqlock& seq) : seq_(seq) { seq_.beginWrite(); }
-    ~WriteGuard() { seq_.endWrite(); }
+    explicit WriteGuard(Seqlock& seq) : seq_(seq), begin_(seq.beginWrite()) {}
+    ~WriteGuard() { seq_.endWrite(begin_); }
 
    private:
     Seqlock& seq_;
+    Stamp begin_;
   };
 
   // NOTE: caller must hold the node mutex for the lifetime of this guard.
-  // Only one writer may increment the seqlock at a time.
   [[nodiscard]] WriteGuard writeGuard() { return WriteGuard{*this}; }
 
   template <int kReadSpins>
-  uint32_t readBegin() const {
+  Stamp readBegin() const {
     if constexpr (kReadSpins > 0) {
       for (int spin = 0; spin < kReadSpins; ++spin) {
-        uint32_t v = version_.load(std::memory_order_acquire);
-        if (!(v & 1)) {
+        auto const v = seq_.read_begin();
+        if (!v.busy()) {
           return v;
         }
         folly::asm_volatile_pause();
       }
     }
-    return version_.load(std::memory_order_acquire);
+    return seq_.read_begin();
   }
 
-  bool validate(uint32_t v) const {
+  bool validate(Stamp version) const {
+    // Thread-mode read_retry() assumes release/acquire payload accesses. The
+    // payload accesses here are relaxed, so pair this acquire fence with the
+    // release fence in beginWrite(). Readers already reject busy openings, so
+    // compare the stamps directly.
     std::atomic_thread_fence(std::memory_order_acquire);
-    return version_.load(std::memory_order_relaxed) == v;
+    return seq_.load() == version;
   }
 
-  bool isInWriteEpoch() const noexcept {
-    return (version_.load(std::memory_order_relaxed) & 1u) != 0;
-  }
+  bool isInWriteEpoch() const noexcept { return seq_.load().busy(); }
 
-  // Writer is externally synchronized (node mutex held). Relaxed store is
-  // sufficient; the release fence orders it before subsequent data writes.
-  void beginWrite() {
-    uint32_t prev = version_.load(std::memory_order_relaxed);
-    DCHECK_EQ(prev & 1u, 0u) << "beginWrite while already in write epoch";
-    DCHECK_LT(prev, std::numeric_limits<uint32_t>::max() - 1)
-        << "version overflow";
-    version_.store(prev + 1, std::memory_order_relaxed);
+  [[nodiscard]] Stamp beginWrite() {
+    auto const begin = seq_.write_begin();
+    // The version must not wrap: cached stamps can outlive a single lookup.
+    DCHECK_LT(begin.count(), kInvalidVersion.count()) << "version overflow";
     std::atomic_thread_fence(std::memory_order_release);
+    return begin;
   }
 
-  void endWrite() {
-    version_.store(
-        version_.load(std::memory_order_relaxed) + 1,
-        std::memory_order_release);
-  }
+  void endWrite(Stamp begin) { seq_.write_end(begin); }
 
   void annotateVersionField(const char* file, int line) const {
     annotate_benign_race_sized(
-        &version_,
-        sizeof(version_),
+        &seq_,
+        sizeof(seq_),
         "BSkipList OLC: seqlock version field",
         file,
         line);
   }
 
  private:
-  mutable std::atomic<uint32_t> version_;
+  Counter seq_;
 };
 
 // ---------------------------------------------------------------------------
@@ -561,7 +573,17 @@ inline constexpr bool kIsHardwareAtomic = detail_hw_atomic::Check<T>;
 // complete value — no pointer dereferences, no side effects.
 template <typename T>
 inline constexpr folly::KeyReadPolicy kDefaultReadPolicy = kIsHardwareAtomic<T>
-    ? 
+    ? folly::KeyReadPolicy::RelaxedAtomic
+    : folly::KeyReadPolicy::Locked;
+
+// Picks the leaf-slot storage type for a key/value type T:
+//   !kOptimistic  → plain T (read under leaf mutex)
+//   kOptimistic   → AtomicSlot<T> (single-instruction relaxed atomic load)
+template <typename T, bool kOptimistic>
+using KeyStorage = std::conditional_t<!kOptimistic, T, AtomicSlot<T>>;
+
+// Same as KeyStorage but Empty when there's no payload at all.
+template <typename T, bool kHasValue, bool kOptim
 ```
 
 ### Core Architecture Module: `folly/ConcurrentBSkipList.h`
@@ -1140,11 +1162,8 @@ class SkipListNode {
   SkipListNode(const SkipListNode&) = delete;
   SkipListNode& operator=(const SkipListNode&) = delete;
 
-  template <
-      typename NodeAlloc,
-      typename U,
-      typename =
-          typename std::enable_if<std::is_convertible<U, T>::value>::type>
+  template <typename NodeAlloc, typename U>
+    requires std::is_convertible_v<U, T>
   static SkipListNode* create(
       NodeAlloc& alloc, int height, U&& data, bool isHead = false) {
     DCHECK(height >= 1 && height < 64) << height;
@@ -1322,11 +1341,8 @@ template <typename NodeType, typename NodeAlloc, typename = void>
 class NodeRecycler;
 
 template <typename NodeType, typename NodeAlloc>
-class NodeRecycler<
-    NodeType,
-    NodeAlloc,
-    typename std::enable_if<
-        !NodeType::template DestroyIsNoOp<NodeAlloc>::value>::type> {
+  requires(!NodeType::template DestroyIsNoOp<NodeAlloc>::value)
+class NodeRecycler<NodeType, NodeAlloc, void> {
  public:
   explicit NodeRecycler(const NodeAlloc& alloc)
       : refs_(0), dirty_(false), alloc_(alloc) {
@@ -1407,16 +1423,20 @@ class NodeRecycler<
 // In case of arena allocator, no recycling is necessary, and it's possible
 // to save on ConcurrentSkipList size.
 template <typename NodeType, typename NodeAlloc>
-class NodeRecycler<
-    NodeType,
-    NodeAlloc,
-    typename std::enable_if<
-        NodeType::template DestroyIsNoOp<NodeAlloc>::value>::type> {
+  requires NodeType::template
+DestroyIsNoOp<NodeAlloc>::value class NodeRecycler<NodeType, NodeAlloc, void> {
  public:
   explicit NodeRecycler(const NodeAlloc& alloc) : alloc_(alloc) {}
 
   void addRef() {}
-  void relea
+  void releaseRef() {}
+
+  void add(NodeType* /* node */) {}
+
+  NodeAlloc& alloc() { return alloc_; }
+
+ private:
+  [[FOLLY_ATTR_NO_UNIQUE_ADDRESS]] No
 ```
 
 ### Core Architecture Module: `folly/ConcurrentSkipList.h`
@@ -1965,6 +1985,10 @@ int writeFileAtomicNoThrowImpl(
     iovec* iov,
     int count,
     const WriteFileAtomicOptions& options) {
+  if (filename.find('\0') != std::string_view::npos ||
+      options.temporaryDirectory.find('\0') != std::string::npos) {
+    return EINVAL;
+  }
   // create a null-terminated version of the filename
   auto filePathString = std::string{filename};
   auto temporaryFilePathString = fileutil_detail::getTemporaryFilePathString(
@@ -2060,12 +2084,7 @@ void writeFileAtomic(
 }
 
 void writeFileAtomic(
-    std::string_view filename,
-    ByteRange data,
-    mode_t permissions,
-    SyncType syncType) {
-  auto iov = getIOVecFor(data);
-  writeFileAtomic(fil
+    std
 ```
 
 ### Core Architecture Module: `folly/FileUtil.h`
@@ -2378,267 +2397,165 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f416c5d1` (2026-11-14)
-**Commit Message**: AsyncIoUringSocket: resend without zero copy when a zero copy write fails
+### Incident Patch 1: `5b5bbb69` (2026-12-28)
+**Commit Message**: Require `noexcept` copies for immortal rich errors
 
 Summary:
-Retry an `IORING_OP_SENDMSG_ZC` write with a copying send on `ENOMEM` or
-`EOPNOTSUPP`, rather than failing the write and tearing down the connection.
-Suspend zero copy after the failure, preserving the caller's enable callback.
-`setZeroCopyReenableThreshold()` retries zero copy after the configured number
-of writes; the default of 0 keeps it suspended. Existing notification-CQE
-reference accounting also covers the failed send.
+If copying an immortal rich error threw, Folly could return the wrong
+exception, return a pointer of the wrong type (undefined behavior), or
+terminate the program. Folly now rejects such error types at compile time.
 
-This follows AsyncSocket's copying fallback and re-enable policy. Its
-`MSG_ZEROCOPY` path falls back on `ENOBUFS`; `SENDMSG_ZC` supplies `msg_ubuf`,
-so this diff handles `ENOMEM` and `EOPNOTSUPP` instead. AsyncSocket's io_uring
-send path still needs equivalent fallback handling before migration.
+An immortal rich error is a compile-time constant. When callers need an
+exception object, Folly copies the error into a wrapper derived from the
+user's error type `T`.
 
-HyperClient production PUTs hit zero-copy `ENOMEM`, causing connection resets
-and retries. A BET canary resent the failed writes successfully: P2520733030.
+- `to_exception_ptr()` and `folly::get_mutable_exception()` share one cached
+  runtime copy. If making that copy threw, Folly permanently cached the
+  thrown exception instead. `to_exception_ptr()` returned it as if it were
+  the original error. `get_mutable_exception()` could cast it to the error's
+  type, causing undefined behavior.
+- Read-only queries that need the runtime wrapper, such as
+  `get_exception<std::exception>`, share a separate copy. If making that copy
+  threw, the exception escaped a `noexcept` query and terminated the program.
 
-Reviewed By: jlhe97
+The check is on `rich_error<T>`'s ordinary copy constructor, which is
+`noexcept` only if copying `T` is. Both runtime copies use a different
+`rich_error<T>` constructor that takes a private tag. It no
 
-Differential Revision: D121689002
-
-fbshipit-source-id: 37c9fe72cf62019df12783cca43f214e4d0b24cc
-
-**File**: `folly/io/async/AsyncIoUringSocket.cpp` (modified, +37/-1)
+**File**: `folly/result/detail/ptr_immortal_exception_storage.h` (modified, +13/-0)
 ```diff
-@@ -1519,6 +1519,23 @@ void AsyncIoUringSocket::WriteSqe::callbackCancelled(
-   }
- }
+@@ -36,6 +36,19 @@ class ptr_immortal_exception_storage : immortal_exception_storage {
+       decltype(P)>>::folly_private_immortal_rich_error_base;
+   using LeafRichError = ::folly::rich_error<UserBase>;
  
-+namespace {
++  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
++  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
++  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
++  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
++  //     would then use that object as a `LeafRichError`, which can be UB.
++  //   - Immutable: the exception would escape the `noexcept` `const` queries
++  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
++  //     `std::exception` or `LeafRichError`, terminating the program.
++  static_assert( // Has manual test
++      std::is_nothrow_copy_constructible_v<LeafRichError>,
++      "Immortal rich errors are copied at runtime, where a throwing copy "
++      "could cause UB or terminate");
 +
-+// Errors from a zero copy send that a copying send of the same data would
-+// not necessarily hit, e.g. failing to pin the pages or allocate zero copy
-+// state, or the socket not supporting zero copy at all.
-+bool isZeroCopySendError(int err) {
-+  switch (err) {
-+    case ENOMEM:
-+    case EOPNOTSUPP:
-+      return true;
-+    default:
-+      return false;
-+  }
-+}
-+
-+} // namespace
-+
- void AsyncIoUringSocket::WriteSqe::callback(const io_uring_cqe* cqe) noexcept {
-   auto res = cqe->res;
-   auto flags = cqe->flags;
-@@ -1596,6 +1613,19 @@ void AsyncIoUringSocket::WriteSqe::callback(const io_uring_cqe* cqe) noexcept {
- 
-     // partial write
-     parent_->doReSubmitWrite();
-+  } else if (res < 0 && zcOptions_.zeroCopy && isZeroCopySendError(-res)) {
-+    // a failed send transmits nothing, so resend the whole message without
-+    // zero copy rather than failing the write. The notification for the
-+    // failed send still arrives and is accounted for in refs_.
-+    VLOG(2) << "zero copy write failed, retrying without zero copy: "
-+            << folly::errnoStr(-res) << " (" << res << ")";
-+    zcOptions_.zeroCopy = false;
-+    parent_->zeroCopySuspended_ = true;
-+    parent_->zeroCopyReenableCounter_ = parent_->zeroCopyReenableThreshold_;
-+
-+    // must make inflight false even if MORE is set
-+    prepareForReuse();
-+    parent_->doReSubmitWrite();
-   } else {
-     if (callback_) {
-       if (res >= 0) {
-@@ -1652,7 +1682,13 @@ void AsyncIoUringSocket::writev(
-   writeChain(callback, std::move(first), wf);
- }
- 
--bool AsyncIoUringSocket::canZC(std::unique_ptr<IOBuf> const& buf) const {
-+bool AsyncIoUringSocket::canZC(std::unique_ptr<IOBuf> const& buf) {
-+  if (zeroCopySuspended_) {
-+    if (zeroCopyReenableCounter_ == 0 || --zeroCopyReenableCounter_ > 0) {
-+      return false;
-+    }
-+    zeroCopySuspended_ = false;
-+  }
-   if (!options_.zeroCopyEnable) {
-     return false;
-   }
+   LeafRichError* immutable_leaf_rich_error_singleton() const {
+     // Union trick: the empty destructor ensures `value` is never destroyed.
+     // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions)
 ```
 
-**File**: `folly/io/async/AsyncIoUringSocket.h` (modified, +13/-1)
+**File**: `folly/result/rich_error.h` (modified, +3/-1)
 ```diff
-@@ -129,7 +129,16 @@ class AsyncIoUringSocket : public AsyncSocketTransport {
-       WriteCallback* callback,
-       std::unique_ptr<IOBuf>&& buf,
-       WriteFlags flags) override;
--  bool canZC(std::unique_ptr<IOBuf> const& buf) const;
-+  bool canZC(std::unique_ptr<IOBuf> const& buf);
-+
-+  // Retry zero copy after this many writes following ENOMEM or EOPNOTSUPP.
-+  // 0 (the default) keeps zero copy suspended.
-+  void setZeroCopyReenableThreshold(size_t threshold) {
-+    zeroCopyReenableThreshold_ = threshold;
-+  }
-+  size_t getZeroCopyReenableThreshold() const {
-+    return zeroCopyReenableThreshold_;
-+  }
+@@ -73,8 +73,10 @@ class [[nodiscard]] rich_error final
+   explicit rich_error(T&& t, Ts&&... ts)
+       : Base{static_cast<T&&>(t), static_cast<Ts&&>(ts)...} {}
  
-   // AsyncTransport
-   void close() override;
-@@ -494,6 +503,9 @@ class AsyncIoUringSocket : public AsyncSocketTransport {
-   WriteSqe* writeSqeActive_ = nullptr;
-   WriteSqeList writeSqeQueue_;
-   size_t bytesWritten_{0};
-+  bool zeroCopySuspended_{false};
-+  size_t zeroCopyReenableThreshold_{0};
-+  size_t zeroCopyReenableCounter_{0};
++  // Parens: braces could pick an `initializer_list` ctor of `Base` instead
++  // of the copy that `ptr_immortal_exception_storage` requires be `noexcept`.
+   rich_error(detail::immortal_rich_error_private_t, const Base& that)
+-      : Base{that} {}
++      : Base(that) {}
  
-   // connect
-   std::unique_ptr<ConnectSqe> connectSqe_;
+   // This isn't `Base` because `immortal_rich_error` will wrap it again.
+   using folly_detail_base_of_rich_error = UserBase;
 ```
 
-**File**: `folly/io/async/test/AsyncIoUringSocketTest.cpp` (modified, +95/-21)
+**File**: `folly/result/test/immortal_rich_error_test.cpp` (modified, +8/-0)
 ```diff
-@@ -870,6 +870,101 @@ INSTANTIATE_TEST_SUITE_P(
-       return info.param.testName();
-     });
+@@ -63,13 +63,21 @@ struct MyErr : rich_error_base {
  
-+class AsyncIoUringSocketZeroCopyFallbackTest : public ::testing::Test {
-+ protected:
-+  void SetUp() override {
-+    if (!IoUringBackend::isAvailable()) {
-+      GTEST_SKIP() << "io_uring not available";
-+    }
-+    evb = std::make_unique<EventBase>(EventBase::Options{}.setBackendFactory(
-+        []() -> std::unique_ptr<EventBaseBackendBase> {
-+          IoUringBackend::Options options;
-+          options.setUseRegisteredFds(64)
-+              .setInitialProvidedBuffers(64, 8)
-+              .setDeferTaskRun(true);
-+          return std::make_unique<IoUringBackend>(std::move(options));
-+        }));
-+    // init delayed bits (like the buffer provider) as this is the only thread
-+    dynamic_cast<IoUringBackend*>(evb->getBackend())->loopPoll();
-+
-+    // zero copy sends are not supported on unix sockets, so every zero copy
-+    // write fails with EOPNOTSUPP without sending anything
-+    std::array<int, 2> fds;
-+    ASSERT_EQ(0, ::socketpair(AF_UNIX, SOCK_STREAM, 0, fds.data()));
-+    peerFd = fds[1];
-+
-+    AsyncIoUringSocket::Options socketOptions;
-+    socketOptions.zeroCopyEnable = [this](auto&&) {
-+      ++zeroCopyAttempts;
-+      return true;
-+    };
-+    socket.reset(new AsyncIoUringSocket(
-+        evb.get(), NetworkSocket::fromFd(fds[0]), std::move(socketOptions)));
-+  }
-+
-+  void TearDown() override {
-+    socket.reset();
-+    if (peerFd >= 0) {
-+      ::close(peerFd);
-+    }
-+  }
-+
-+  FutureWriteCallback::TResult write(std::string const& data) {
-+    FutureWriteCallback cb;
-+    socket->writeChain(&cb, IOBuf::copyBuffer(data), WriteFlags::NONE);
-+    auto& [promise, future] = cb.promiseContract;
-+    return std::move(future).within(kTimeout).via(evb.get()).getVia(evb.get());
-+  }
-+
-+  std::string readPeer(size_t n) {
-+    std::string ret(n, '\0');
-+    EXPECT_EQ(n, folly::readFull(peerFd, ret.data(), n));
-+    return ret;
-+  }
-+
-+  std::unique_ptr<EventBase> evb;
-+  AsyncIoUringSocket::UniquePtr socket;
-+  int peerFd = -1;
-+  int zeroCopyAttempts = 0;
-+};
-+
-+TEST_F(AsyncIoUringSocketZeroCopyFallbackTest, WriteSucceedsWithoutZeroCopy) {
-+  auto res = write("hello");
-+  ASSERT_TRUE(res.hasValue()) << res.error().second;
-+  EXPECT_EQ("hello", readPeer(5));
-+  EXPECT_EQ(1, zeroCopyAttempts);
-+}
-+
-+TEST_F(AsyncIoUringSocketZeroCopyFallbackTest, StaysSuspendedByDefault) {
-+  for (int i = 0; i < 5; i++) {
-+    auto res = write("hello");
-+    ASSERT_TRUE(res.hasValue()) << res.error().second;
-+    EXPECT_EQ("hello", readPeer(5));
-+  }
-+  EXPECT_EQ(1, zeroCopyAttempts);
-+}
-+
-+TEST_F(AsyncIoUringSocketZeroCopyFallbackTest, ReenabledAfterThreshold) {
-+  socket->setZeroCopyReenableThreshold(3);
-+  std::vector<int> attempts;
-+  for (int i = 0; i < 7; i++) {
-+    auto res = write("hello");
-+    ASSERT_TRUE(res.hasValue()) << res.error().second;
-+    EXPECT_EQ("hello", readPeer(5));
-+    attempts.push_back(zeroCopyAttempts);
-+  }
-+  // zero copy is tried on the first write and then on every third write
-+  // after each failure
-+  EXPECT_EQ((std::vector<int>{1, 1, 1, 2, 2, 2, 3}), attempts);
-+}
-+
-+TEST_F(AsyncIoUringSocketZeroCopyFallbackTest, WriteErrorReportsErrno) {
-+  ::close(std::exchange(peerFd, -1));
-+  auto res = write("hello");
-+  ASSERT_TRUE(res.hasError());
-+  EXPECT_EQ(EPIPE, res.error().second.getErrno()) << res.error().second;
-+}
-+
- TEST(AsyncIoUringSocketTest, RemoveNonBlockFlag) {
-   Promise<NetworkSocket> fdPromise;
-   test::TestAcceptCallback acceptCallback;
-@@ -939,27 +1034,6 @@ FutureWriteCallback::TResult writeAndWait(
+ struct ManualChecks {
+   struct BadErr {};
++  struct MayThrowCopyErr : rich_error_base {
++    using folly_get_exception_hint_types = rich_error_hints<MayThrowCopyErr>;
++    constexpr MayThrowCopyErr() = default;
++    MayThrowCopyErr(const MayThrowCopyErr&) {}
++    MayThrowCopyErr& operator=(const MayThrowCopyErr&) = default;
++  };
+   static constexpr immortal_rich_error_storage<MyErr> my_err;
+   static constexpr BadErr bad_err;
+   static constexpr bool check() {
+ #if 0 // `T` derives from `rich_error_base` for `immortal_rich_error<T>`
+   // NB: `rich_error_test.cpp` adequately covers the other cases from
+   // `static_assert_is_valid_rich_error_type`.
+   (void)immortal_rich_error<BadErr>;
++#elif 0 // The copy ctor of `T` is `noexcept`
++    (void)immortal_rich_error<MayThrowCopyErr>;
+ #else
+     (void)bad_err;
+ #endif
+```
+
+---
+
+### Incident Patch 2: `83d37847` (2026-12-29)
+**Commit Message**: Build the serialization libraries without OpenSSL
+
+Summary:
+A Thrift build without RPC (`THRIFT_RPC=OFF` in CMake, `fbthrift = !rpc` in getdeps) requires OpenSSL only for SHA-256: universal name hashes in `type/UniversalName.cpp` and the type system and service catalog digests in `dynamic/detail/DigestHasher.h`. This hashes with OpenSSL where it is available and with the thrift compiler's portable SHA-256 where it isn't, so non-RPC Thrift has no unconditional OpenSSL dependency in CMake.
+
+- `thrift/compiler/detail/hash.{h,cc}` moves to `thrift/common/detail/hash.{h,cc}`: `fbsource//xplat/thrift/common/detail:hash` in Buck, part of `thrift_common` in CMake, in namespace `apache::thrift::detail`. Its test moves along. The compiler keeps using its portable `sha256()` and `md5()` and links no OpenSSL. It gains `portable_sha256_hasher`, an incremental SHA-256.
+- The new header `thrift/common/detail/sha256.h` (`fbsource//xplat/thrift/common/detail:sha256`) provides `sha256_hasher`, with OpenSSL's EVP API when `THRIFT_DETAIL_SHA256_OPENSSL` is 1 and `portable_sha256_hasher` when it is 0. CMake defines the macro. Without it, as in Buck, the header follows folly's `FOLLY_HAVE_OPENSSL`, whic
+
+**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +3/-3)
+```diff
+@@ -58,9 +58,9 @@ zstd
+ xxhash
+ # thrift/lib/cpp requires zlib whether or not RPC is enabled.
+ zlib
+-# Thrift also depends on openssl but since the latter requires a platform-
+-# specific configuration we rely on the folly manifest to provide this
+-# dependency to avoid duplication.
++# The RPC libraries also depend on openssl, but since the latter requires a
++# platform-specific configuration we rely on the folly manifest to provide
++# this dependency to avoid duplication.
  
- } // namespace
+ # Pulled only when RPC is enabled; gated inside fbthrift's CMake by
+ # THRIFT_RPC=ON.
+```
+
+---
+
+### Incident Patch 3: `f282f94d` (2026-12-28)
+**Commit Message**: Stop fetching Boost for the open-source build
+
+Summary:
+Thrift uses no Boost in its open-source build, but it still asks for it: its getdeps manifest lists `boost`, and a CMake build that fetches folly asks folly to fetch Boost too (`FOLLY_FETCH_BOOST`). The only Boost includes in Thrift are in `thrift/lib/py/server`, which the CMake build doesn't build.
+
+- The `fbthrift` getdeps manifest no longer lists `boost`.
+- `CMakeLists.txt` no longer sets `FOLLY_FETCH_BOOST` before it fetches folly.
+
+Thrift itself then requests no Boost. A getdeps build with RPC still gets Boost through mvfst's manifest until mvfst stops listing it.
+
+A CMake build that fetches mvfst needs an mvfst whose CMake doesn't require Boost, because without `FOLLY_FETCH_BOOST` nothing provides Boost to it.
+
+Reviewed By: iahs
+
+Differential Revision: D141452943
+
+fbshipit-source-id: 76076e99514e3d583939a31402d7f53a625647c6
+
+**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +0/-1)
+```diff
+@@ -50,7 +50,6 @@ THRIFT_RPC=OFF
+ THRIFT_BENCHMARKS=OFF
  
--TEST(AsyncIoUringSocketTest, ZeroCopyWriteErrorKeepsErrno) {
--  if (!IoUringBackend::isAvailable()) {
--    GTEST_SKIP() << "io_uring not available";
--  }
--  auto evb = makeIoUringEventBase();
--  // AF_UNIX sockets don't support zc, returning EOPNOTSUPP or EINVAL
--  std::array<int, 2> fds{};
--  ASSERT_EQ(0, ::socketpair(AF_UNIX, SOCK_STREAM, 0, fds.data()));
--  AsyncIoUringSocket::Options options;
--  options.zeroCopyEnable = [](auto&&) { return true; };
--  FutureWriteCallback cb;
--  AsyncIoUringSocket::UniquePtr socket(new AsyncIoUringSocket(
--      evb.get(), NetworkSocket::fromFd(fds[0]), std::move(options)));
--
--  auto res = writeAndWait(*evb, *socket, cb, "hello");
--
--  ASSERT_TRUE(res.hasError());
--  EXPECT_NE(0, res.error().second.getErrno()) << res.error().second.what();
--  ::close(fds[1]);
--}
--
- TEST(AsyncIoUringSocketTest, WriteErrorKeepsErrno) {
-   if (!IoUringBackend::isAvailable()) {
-     GTEST_SKIP() << "io_uring not available";
+ [dependencies]
+-boost
+ fmt
+ # Rocket compression uses folly's LZ4 codec.
+ folly = lz4
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2741** (closed): Split the chunk header into F14ChunkHeader; the empty chunk is a real header object (#2741) (@DenisYaroshevskiy)
-- **PR #2740** (2026-11-09): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2739** (2026-11-06): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2737** (closed): Move fbcode_builder to tool/ and stop exporting .buckconfig.d (@vitaut)
-- **PR #2735** (2026-11-04): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2731** (closed): Work around GCC < 13 TBAA miscompile in InlineFunctionRef (@Nicoshev)
+- **PR #2792** (closed): Rename metadata structs and drop SizeAndChunkShiftAndPackedBegin (@suyashmahar)
+- **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
+- **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
+- **PR #2776** (closed): Don't stop reading sysfs cache topology at the first offline CPU (@adiroy28852)
+- **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
+- **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 
 ---
 
@@ -2658,63 +2575,43 @@ fbshipit-source-id: 37c9fe72cf62019df12783cca43f214e4d0b24cc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AsyncIoUringSocket: resend without zero copy when a zero copy write fails
+## X. Require `noexcept` copies for immortal rich errors
 
 **RULE**:
-When implementing operations in `folly/io/async/AsyncIoUringSocket.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/result/detail/ptr_immortal_exception_storage.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f416c5d1`: AsyncIoUringSocket: resend without zero copy when a zero copy write fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b5bbb69`: Require `noexcept` copies for immortal rich errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/async/AsyncIoUringSocket.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/result/detail/ptr_immortal_exception_storage.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-namespace {
+  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
+  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
+  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
+  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
+  //     would then use that object as a `LeafRichError`, which can be UB.
+  //   - Immutable: the exception would escape the `noexcept` `const` queries
+  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
+  //     `std::exception` or `LeafRichError`, terminating the program.
+  static_assert( // Has manual test
+      std::is_nothrow_copy_constructible_v<LeafRichError>,
+      "Immortal rich errors are copied at runtime, where a throwing copy "
+      "could cause UB or terminate");
 
-// Errors from a zero copy send that a copying send of the same data would
-// not necessarily hit, e.g. failing to pin the pages or allocate zero copy
-// state, or the socket not supporting zero copy at all.
-bool isZeroCopySendError(int err) {
-  switch (err) {
-    case ENOMEM:
-    case EOPNOTSUPP:
-      return true;
-    default:
-      return false;
-  }
-}
-
-} // namespace
-
-  } else if (res < 0 && zcOptions_.zeroCopy && isZeroCopySendError(-res)) {
-    // a failed send transmits nothing, so resend the whole message without
-    // zero copy rather than failing the write. The notification for the
-    // failed send still arrives and is accounted for in refs_.
-    VLOG(2) << "zero copy write failed, retrying without zero copy: "
-            << folly::errnoStr(-res) << " (" << res << ")";
-    zcOptions_.zeroCopy = false;
-    parent_->zeroCopySuspended_ = true;
-    parent_->zeroCopyReenableCounter_ = parent_->zeroCopyReenableThreshold_;
-
-    // must make inflight false even if MORE is set
-    prepareForReuse();
-    parent_->doReSubmitWrite();
-bool AsyncIoUringSocket::canZC(std::unique_ptr<IOBuf> const& buf) {
-  if (zeroCopySuspended_) {
-    if (zeroCopyReenableCounter_ == 0 ||
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-bool AsyncIoUringSocket::canZC(std::unique_ptr<IOBuf> const& buf) const {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f416c5d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b5bbb69` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

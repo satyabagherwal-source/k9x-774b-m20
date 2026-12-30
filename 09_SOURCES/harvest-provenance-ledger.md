@@ -22768,3 +22768,6 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `ab4c344e` | Multi-dimensional audit evidence | 2026-12-30T03:30:49.066Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7e2a19af` | Multi-dimensional audit evidence | 2026-12-30T03:30:52.025Z |
 | `learn-dom-d-93ba519e` | `project://gocd-gocd` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md` | 2026-12-30T03:31:42.316Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `267af3c8` | Multi-dimensional audit evidence | 2026-12-30T03:45:53.073Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `47d7add5` | Multi-dimensional audit evidence | 2026-12-30T03:46:04.006Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `eddce439` | Multi-dimensional audit evidence | 2026-12-30T03:46:05.793Z |

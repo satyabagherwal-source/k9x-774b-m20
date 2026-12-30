@@ -4,22 +4,22 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "2664a10b",
+  "source_version": "267af3c8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T03:42:04.750Z",
+  "timestamp": "2026-12-30T03:45:53.503Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `2664a10b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T03:42:04.750Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `267af3c8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T03:45:53.503Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meta/folly` (Commit: `2664a10b`)
+- **Target Repository**: `meta/folly` (Commit: `267af3c8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:42:02.135Z  
+> **Harvest Timestamp**: 2026-12-30T03:45:50.946Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30597 stars
+- **Stars / Engagement**: 30594 stars
 
 ---
 
@@ -2394,75 +2394,156 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2664a10b` (2026-12-27)
-**Commit Message**: Pin the Linux and macOS workflows to Rust 1.100
+### Incident Patch 1: `5b5bbb69` (2026-12-28)
+**Commit Message**: Require `noexcept` copies for immortal rich errors
 
-Summary: Raise the Rust pin for the two Mononoke getdeps workflows from 1.95 to 1.100. This is a toolchain-only prerequisite: `smallvec` 2.0.0 requires 1.100, but this change keeps Mononoke on `smallvec` v1. Keep the existing workflow triggers, dependency steps, build flags, integration workflow, and other projects unchanged.
+Summary:
+If copying an immortal rich error threw, Folly could return the wrong
+exception, return a pointer of the wrong type (undefined behavior), or
+terminate the program. Folly now rejects such error types at compile time.
 
-Differential Revision: D141232382
+An immortal rich error is a compile-time constant. When callers need an
+exception object, Folly copies the error into a wrapper derived from the
+user's error type `T`.
 
-fbshipit-source-id: 673619749c33fd37b2252ed09576a20141f69382
+- `to_exception_ptr()` and `folly::get_mutable_exception()` share one cached
+  runtime copy. If making that copy threw, Folly permanently cached the
+  thrown exception instead. `to_exception_ptr()` returned it as if it were
+  the original error. `get_mutable_exception()` could cast it to the error's
+  type, causing undefined behavior.
+- Read-only queries that need the runtime wrapper, such as
+  `get_exception<std::exception>`, share a separate copy. If making that copy
+  threw, the exception escaped a `noexcept` query and terminated the program.
 
-**File**: `tool/fbcode_builder/manifests/mononoke` (modified, +1/-1)
+The check is on `rich_error<T>`'s ordinary copy constructor, which is
+`noexcept` only if copying `T` is. Both runtime copies use a different
+`rich_error<T>` constructor that takes a private tag. It no
+
+**File**: `folly/result/detail/ptr_immortal_exception_storage.h` (modified, +13/-0)
 ```diff
-@@ -19,7 +19,7 @@ build_doc = true
- workspace_dir = eden/mononoke
+@@ -36,6 +36,19 @@ class ptr_immortal_exception_storage : immortal_exception_storage {
+       decltype(P)>>::folly_private_immortal_rich_error_base;
+   using LeafRichError = ::folly::rich_error<UserBase>;
  
- [github.actions]
--rust_version = 1.95
-+rust_version = 1.100
- build_type = MinSizeRel
++  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
++  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
++  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
++  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
++  //     would then use that object as a `LeafRichError`, which can be UB.
++  //   - Immutable: the exception would escape the `noexcept` `const` queries
++  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
++  //     `std::exception` or `LeafRichError`, terminating the program.
++  static_assert( // Has manual test
++      std::is_nothrow_copy_constructible_v<LeafRichError>,
++      "Immortal rich errors are copied at runtime, where a throwing copy "
++      "could cause UB or terminate");
++
+   LeafRichError* immutable_leaf_rich_error_singleton() const {
+     // Union trick: the empty destructor ensures `value` is never destroyed.
+     // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions)
+```
+
+**File**: `folly/result/rich_error.h` (modified, +3/-1)
+```diff
+@@ -73,8 +73,10 @@ class [[nodiscard]] rich_error final
+   explicit rich_error(T&& t, Ts&&... ts)
+       : Base{static_cast<T&&>(t), static_cast<Ts&&>(ts)...} {}
  
- [shipit.pathmap]
++  // Parens: braces could pick an `initializer_list` ctor of `Base` instead
++  // of the copy that `ptr_immortal_exception_storage` requires be `noexcept`.
+   rich_error(detail::immortal_rich_error_private_t, const Base& that)
+-      : Base{that} {}
++      : Base(that) {}
+ 
+   // This isn't `Base` because `immortal_rich_error` will wrap it again.
+   using folly_detail_base_of_rich_error = UserBase;
+```
+
+**File**: `folly/result/test/immortal_rich_error_test.cpp` (modified, +8/-0)
+```diff
+@@ -63,13 +63,21 @@ struct MyErr : rich_error_base {
+ 
+ struct ManualChecks {
+   struct BadErr {};
++  struct MayThrowCopyErr : rich_error_base {
++    using folly_get_exception_hint_types = rich_error_hints<MayThrowCopyErr>;
++    constexpr MayThrowCopyErr() = default;
++    MayThrowCopyErr(const MayThrowCopyErr&) {}
++    MayThrowCopyErr& operator=(const MayThrowCopyErr&) = default;
++  };
+   static constexpr immortal_rich_error_storage<MyErr> my_err;
+   static constexpr BadErr bad_err;
+   static constexpr bool check() {
+ #if 0 // `T` derives from `rich_error_base` for `immortal_rich_error<T>`
+   // NB: `rich_error_test.cpp` adequately covers the other cases from
+   // `static_assert_is_valid_rich_error_type`.
+   (void)immortal_rich_error<BadErr>;
++#elif 0 // The copy ctor of `T` is `noexcept`
++    (void)immortal_rich_error<MayThrowCopyErr>;
+ #else
+     (void)bad_err;
+ #endif
 ```
 
 ---
 
-### Incident Patch 2: `5be1994e` (2026-12-25)
-**Commit Message**: Cover random/test in the OSS CMake build
+### Incident Patch 2: `83d37847` (2026-12-29)
+**Commit Message**: Build the serialization libraries without OpenSSL
 
 Summary:
-The open-source CMake build lists tests explicitly and had no coverage for random/test. Register its pre-existing tests.
+A Thrift build without RPC (`THRIFT_RPC=OFF` in CMake, `fbthrift = !rpc` in getdeps) requires OpenSSL only for SHA-256: universal name hashes in `type/UniversalName.cpp` and the type system and service catalog digests in `dynamic/detail/DigestHasher.h`. This hashes with OpenSSL where it is available and with the thrift compiler's portable SHA-256 where it isn't, so non-RPC Thrift has no unconditional OpenSSL dependency in CMake.
 
-___
+- `thrift/compiler/detail/hash.{h,cc}` moves to `thrift/common/detail/hash.{h,cc}`: `fbsource//xplat/thrift/common/detail:hash` in Buck, part of `thrift_common` in CMake, in namespace `apache::thrift::detail`. Its test moves along. The compiler keeps using its portable `sha256()` and `md5()` and links no OpenSSL. It gains `portable_sha256_hasher`, an incremental SHA-256.
+- The new header `thrift/common/detail/sha256.h` (`fbsource//xplat/thrift/common/detail:sha256`) provides `sha256_hasher`, with OpenSSL's EVP API when `THRIFT_DETAIL_SHA256_OPENSSL` is 1 and `portable_sha256_hasher` when it is 0. CMake defines the macro. Without it, as in Buck, the header follows folly's `FOLLY_HAVE_OPENSSL`, whic
 
-landed-with-radar-review
-
-Differential Revision: D141125234
-
-fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
-
-**File**: `CMakeLists.txt` (modified, +22/-0)
+**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +3/-3)
 ```diff
-@@ -2105,6 +2105,28 @@ if (BUILD_TESTS OR BUILD_BENCHMARKS)
-     SOURCES
-     VarintTest.cpp
-     DIRECTORY
-+    random/test/
-+    TEST
-+    hash_test
-+    SOURCES
-+    hash_test.cpp
-+    TEST
-+    seed_seq_test
-+    SOURCES
-+    seed_seq_test.cpp
-+    TEST
-+    splitmix64_test
-+    SOURCES
-+    SplitMix64Test.cpp
-+    TEST
-+    uniform_real_distribution_test
-+    SOURCES
-+    UniformRealDistributionTest.cpp
-+    TEST
-+    xoshiro256pp_test
-+    SOURCES
-+    Xoshiro256ppTest.cpp
-+    DIRECTORY
-     test/function_benchmark/
-     BENCHMARK
-     function_benchmark
+@@ -58,9 +58,9 @@ zstd
+ xxhash
+ # thrift/lib/cpp requires zlib whether or not RPC is enabled.
+ zlib
+-# Thrift also depends on openssl but since the latter requires a platform-
+-# specific configuration we rely on the folly manifest to provide this
+-# dependency to avoid duplication.
++# The RPC libraries also depend on openssl, but since the latter requires a
++# platform-specific configuration we rely on the folly manifest to provide
++# this dependency to avoid duplication.
+ 
+ # Pulled only when RPC is enabled; gated inside fbthrift's CMake by
+ # THRIFT_RPC=ON.
+```
+
+---
+
+### Incident Patch 3: `f282f94d` (2026-12-28)
+**Commit Message**: Stop fetching Boost for the open-source build
+
+Summary:
+Thrift uses no Boost in its open-source build, but it still asks for it: its getdeps manifest lists `boost`, and a CMake build that fetches folly asks folly to fetch Boost too (`FOLLY_FETCH_BOOST`). The only Boost includes in Thrift are in `thrift/lib/py/server`, which the CMake build doesn't build.
+
+- The `fbthrift` getdeps manifest no longer lists `boost`.
+- `CMakeLists.txt` no longer sets `FOLLY_FETCH_BOOST` before it fetches folly.
+
+Thrift itself then requests no Boost. A getdeps build with RPC still gets Boost through mvfst's manifest until mvfst stops listing it.
+
+A CMake build that fetches mvfst needs an mvfst whose CMake doesn't require Boost, because without `FOLLY_FETCH_BOOST` nothing provides Boost to it.
+
+Reviewed By: iahs
+
+Differential Revision: D141452943
+
+fbshipit-source-id: 76076e99514e3d583939a31402d7f53a625647c6
+
+**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +0/-1)
+```diff
+@@ -50,7 +50,6 @@ THRIFT_RPC=OFF
+ THRIFT_BENCHMARKS=OFF
+ 
+ [dependencies]
+-boost
+ fmt
+ # Rocket compression uses folly's LZ4 codec.
+ folly = lz4
 ```
 
 #### Recent Merged Pull Requests:
@@ -2491,31 +2572,43 @@ fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin the Linux and macOS workflows to Rust 1.100
+## X. Require `noexcept` copies for immortal rich errors
 
 **RULE**:
-When implementing operations in `tool/fbcode_builder/manifests/mononoke`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/result/detail/ptr_immortal_exception_storage.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2664a10b`: Pin the Linux and macOS workflows to Rust 1.100. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b5bbb69`: Require `noexcept` copies for immortal rich errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/fbcode_builder/manifests/mononoke`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/result/detail/ptr_immortal_exception_storage.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-rust_version = 1.100
+  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
+  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
+  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
+  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
+  //     would then use that object as a `LeafRichError`, which can be UB.
+  //   - Immutable: the exception would escape the `noexcept` `const` queries
+  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
+  //     `std::exception` or `LeafRichError`, terminating the program.
+  static_assert( // Has manual test
+      std::is_nothrow_copy_constructible_v<LeafRichError>,
+      "Immortal rich errors are copied at runtime, where a throwing copy "
+      "could cause UB or terminate");
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-rust_version = 1.95
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2664a10b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b5bbb69` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

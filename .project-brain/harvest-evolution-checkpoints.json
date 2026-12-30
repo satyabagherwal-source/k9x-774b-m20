@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T03:31:55.837Z",
+  "last_updated": "2026-12-30T03:46:17.414Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -138,7 +138,7 @@
       "staged_for_review": 1
     },
     "facebook-folly-learnings.md": {
-      "processed_at": "2026-12-28T03:42:09.519Z",
+      "processed_at": "2026-12-30T03:46:08.680Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-30T00:27:55.354Z",
+      "processed_at": "2026-12-30T03:46:13.720Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1523,7 +1523,7 @@
       "staged_for_review": 0
     },
     "pixeltable-pixeltable-learnings.md": {
-      "processed_at": "2026-12-27T01:50:58.379Z",
+      "processed_at": "2026-12-30T03:46:10.682Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5513,7 +5513,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14751,
+  "total_dossiers_evaluated": 14754,
   "total_canonical_promoted": 1285,
-  "total_staged_for_review": 10956
+  "total_staged_for_review": 10959
 }

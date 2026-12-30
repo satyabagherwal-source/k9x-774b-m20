@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T03:31:52.618Z",
+  "updated_at": "2026-12-30T03:46:15.916Z",
   "stats": {
-    "total_discovered": 24475,
-    "approved_pending_harvest": 23283,
+    "total_discovered": 24481,
+    "approved_pending_harvest": 23289,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23247,
+      "COMMUNITY_AND_EXPERT": 23253,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 279,
       "ENGINEERING_BLOGS": 16,
@@ -530141,6 +530141,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-5D7CF12F868F": {
+      "id": "SRC-5D7CF12F868F",
+      "url": "https://github.com/pixeltable/pixeltable-cloud/pull/716",
+      "title": "https://github.com/pixeltable/pixeltable-cloud/pull/716",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:10.876Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-01C5FB81F9A9": {
+      "id": "SRC-01C5FB81F9A9",
+      "url": "https://cursor.com/agents/bc-10067afa-2c58-507c-a4b3-6f08882b0856?cursor_ref=pr_footer&cursor_cta=open_in_web",
+      "title": "https://cursor.com/agents/bc-10067afa-2c58-507c-a4b3-6f08882b0856?cursor_ref=pr_footer&cursor_cta=open_in_web",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:11.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-1CDF8F8245CE": {
+      "id": "SRC-1CDF8F8245CE",
+      "url": "https://cursor.com/background-agent?bcId=bc-10067afa-2c58-507c-a4b3-6f08882b0856&cursor_ref=pr_footer&cursor_cta=open_in_cursor",
+      "title": "https://cursor.com/background-agent?bcId=bc-10067afa-2c58-507c-a4b3-6f08882b0856&cursor_ref=pr_footer&cursor_cta=open_in_cursor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:11.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-F380DAC4DB14": {
+      "id": "SRC-F380DAC4DB14",
+      "url": "https://cursor.com/assets/images",
+      "title": "https://cursor.com/assets/images",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:11.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-9E3D448302D7": {
+      "id": "SRC-9E3D448302D7",
+      "url": "https://github.com/dathere/qsv/pull/5281",
+      "title": "https://github.com/dathere/qsv/pull/5281",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:15.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-8D11060F1F9E": {
+      "id": "SRC-8D11060F1F9E",
+      "url": "https://civic-data-ecosystem.github.io/",
+      "title": "https://civic-data-ecosystem.github.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T03:46:15.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

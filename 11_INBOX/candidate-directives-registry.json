@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T03:31:54.412Z",
+  "last_updated": "2026-12-30T03:46:16.424Z",
   "directives": [
     {
       "id": "CD-001",
@@ -205442,6 +205442,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-916DD8-merge-branch-staging-into-fix-seen-cache.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-EUCZ",
+      "directive_title": "Require `noexcept` copies for immortal rich errors",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EUCZ-require-noexcept-copies-for-immortal-rich-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-EWHS",
+      "directive_title": "TypeScript SDK: packaging, an npx pxt installer, and CI",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EWHS-typescript-sdk-packaging-an-npx-pxt-installer-and-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7099D1",
+      "directive_title": "Require `noexcept` copies for immortal rich errors",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "facebook-folly",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7099D1-require-noexcept-copies-for-immortal-ric.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-7EEFF8",
+      "directive_title": "TypeScript SDK: packaging, an npx pxt installer, and CI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7EEFF8-typescript-sdk-packaging-an-npx-pxt-inst.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-EZMV",
+      "directive_title": "foreach): quote arguments in the dry-run output",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EZMV-foreach-quote-arguments-in-the-dry-run-output.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
     }
   ]
 }

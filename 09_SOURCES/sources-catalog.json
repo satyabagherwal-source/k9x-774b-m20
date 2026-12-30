@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f619311f",
+    "sourceVersion": "eddce439",
     "license": "NOASSERTION",
-    "contentHash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
-    "lastHarvestedAt": "2026-12-30T01:31:00.935Z",
+    "contentHash": "21ea74b4ffaac5da24ea78d9696d095ac7de3c2f31d5f540df63dee80547db89",
+    "lastHarvestedAt": "2026-12-30T03:46:05.793Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "c5dff2ac",
+    "sourceVersion": "47d7add5",
     "license": "Apache-2.0",
-    "contentHash": "bccdefb93e350046c7045f529cb85d19e58fea93601263e2a988013a1a52aa82",
-    "lastHarvestedAt": "2026-12-27T01:50:50.481Z",
+    "contentHash": "a80a72fe81046760c8ba83265d9e27134ed91df89eaac4d7f5d849a0ea63ca34",
+    "lastHarvestedAt": "2026-12-30T03:46:04.006Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "2664a10b",
+    "sourceVersion": "267af3c8",
     "license": "Apache-2.0",
-    "contentHash": "c81021000617a024fa6a66273b006673ca247dc7dc7d5954baef1edad220fb74",
-    "lastHarvestedAt": "2026-12-28T03:42:04.274Z",
+    "contentHash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
+    "lastHarvestedAt": "2026-12-30T03:45:53.073Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

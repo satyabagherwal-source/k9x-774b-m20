@@ -4,22 +4,22 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "c5dff2ac",
+  "source_version": "47d7add5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T01:50:51.071Z",
+  "timestamp": "2026-12-30T03:46:04.441Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `c5dff2ac`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T01:50:51.071Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `47d7add5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T03:46:04.441Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pixeltable/pixeltable` (Commit: `c5dff2ac`)
+- **Target Repository**: `pixeltable/pixeltable` (Commit: `47d7add5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T01:50:48.161Z  
+> **Harvest Timestamp**: 2026-12-30T03:46:01.948Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Database and orchestration system for AI applications
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1679 stars
+- **Stars / Engagement**: 1685 stars
 
 ---
 
@@ -1164,11 +1164,13 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2151** (2026-12-25): **Ask external PR authors about their Pixeltable use case**
-  *Symptoms*: When `label-external-prs` labels a PR from an author without write access as `external`, it now also posts a comment asking the author how they use Pixeltable, or, if they don't use it, what motivated the PR. The comment also points to the contribution guidelines, including the section on AI-assisted contributions.  The goal is to make it easier to tell which community PRs come from Pixeltable users or people who plan to keep contributing, as opposed to agent-generated PRs from authors who don't use Pixeltable.  The workflow only acts on PRs that don't have the `external` label yet. It posts the comment before it adds the label, so each PR gets the comment once. If adding the label fails after the comment was posted, the next run comments again. Open PRs that already have the label don't get the comment.  ## Testing  I ran the workflow from this branch with `workflow_dispatch`: - [Run 51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703): #2150 was the only qualifying PR. It got the comment and the label, and no other PR did. - [Run 51440545602](https://github.com/pixeltable/pixeltable/actions/runs/51440545602): after the line-break fix and removing the label from #2150 by hand. It posted the comment as two paragraphs and re-added the label.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #2171** (2026-12-29): **Answer 400 for a malformed /rpc body**
+  *Symptoms*: `POST /rpc` on the proxy daemon answered 500 when the body was not a valid request. It now answers 400 with the reason.  | Body | Before | Now: 400 `malformed request: ...` | |---|---|---| | empty, not framed, or cut short | 500 | `truncated framed body` | | framed, with bytes left over | 500 | `trailing bytes ...` | | framed, but the head is not UTF-8 or not JSON | 500 | `body: Invalid JSON: ...` | | framed JSON without a required field | 500 | `class_name: Field required` |  The reason names the field and never repeats the value sent. The answer's `detail` is a `RequestError` as `to_dict()` writes it, so the Python client of a hosted database raises that error with the reason.  A well-formed request is unchanged: an operation that fails still answers 200 with the error in the body, and an unexpected error is still logged with its reference.  For the Python client, a 5xx to a `POST` means the operation may have run. A 400 says that it did not.  **Tests:** eight malformed bodies, which all get a 500 without the fix, each followed by a well-formed request that still gets a 200. 
 
-- **Issue #2147** (2026-12-23): **Scheduled tests failing: Together Juggernaut 503, CLIP top-5 retrieval, cv2 import recursion, 3.14 runner loss**
-  *Symptoms*: Scheduled `tests` run on `main` (59a5ca63) failed: https://github.com/pixeltable/pixeltable/actions/runs/51218399866  The agent did not open a fix PR because it could not verify a fix for any of the four causes below. Each needs a person with provider access or a reproduction.  ## 1. Together `Rundiffusion/Juggernaut-Lightning-Flux` returns 503 (standard+, notebooks+) - Failing: `tests/functions/test_together.py::TestTogether::test_image_generations` and `working-with-together.ipynb` - Error: `together.InternalServerError: Error code: 503 - {'error': {'message': 'Service unavailable', 'type': 'service_unavailable'}}`. Every request fails, including the notebook retry. - Failed in the scheduled runs on 12-19, 12-20, 12-21, 12-22 (`standard++`/`notebooks++`) and 12-23, so it does not clear on retry. Together may no longer serve this model serverless. - Category: provider/dependency change. Needs someone with a Together key to check `GET /v1/models` for the model's status and pick a replacement. The model also appears in `pixeltable/functions/together.py` (docstring example), `docs/release/howto/providers/working-with-together.ipynb` and the test.  ## 2. CLIP "parachute" top-5 retrieval fails in some `test_similarity` variants (resource-intensive) - Failing: `tests/test_index.py::TestIndex::test_similarity[clip_embed-local-False-False]` and `[clip_embed-proxy-False-True]`: `AssertionError: cosine failed when using index None` at `tests/test_index.py:145` (the `string='parachute'
+- **Issue #2165** (2026-12-29): **Accept plural "reviews" in Claude PR review trigger**
+  *Symptoms*: <!-- CURSOR_AGENT_PR_BODY_BEGIN --> Teammates naturally type `agent reviews`, which already passed `startsWith` in `claude-review.yml` but was rejected by `plan_claude_review.py` as a remark (the regex required singular `review`).  This change lets `review` take an optional plural `s`, so `claude reviews`, `agent reviews`, and `agents reviews` start a review the same way as the singular forms. Remarks without a separator still do not match (`agent reviews the diff`, `agent reviewers`, `agent reviewed`, `Claude review missed the null case`).  The workflow `if:` condition is unchanged: `startsWith(..., 'claude review')` already matches `'claude reviews'`.  Companion: [pixeltable-cloud#716](https://github.com/pixeltable/pixeltable-cloud/pull/716) <!-- CURSOR_AGENT_PR_BODY_END -->  <div><a href="https://cursor.com/agents/bc-10067afa-2c58-507c-a4b3-6f08882b0856?cursor_ref=pr_footer&cursor_cta=open_in_web"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cursor.com/assets/images/open-in-web-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://cursor.com/assets/images/open-in-web-light.png"><img alt="Open in Web" width="114" height="28" src="https://cursor.com/assets/images/open-in-web-dark.png"></picture></a>&nbsp;<a href="https://cursor.com/background-agent?bcId=bc-10067afa-2c58-507c-a4b3-6f08882b0856&cursor_ref=pr_footer&cursor_cta=open_in_cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cursor.com/assets/images
+  **Post-Mortem & Fix Analysis**:
+  > Closing as a duplicate of #2164.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1185,193 +1187,539 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5dff2ac` (2026-12-26)
-**Commit Message**: Honor an explicit file format, or infer it from the filename (#2084)
+### Incident Patch 1: `47d7add5` (2026-12-29)
+**Commit Message**: TypeScript SDK: packaging, an npx pxt installer, and CI (#2117)
 
-The file dispatcher searched the whole source string for `.csv`, `.xls`,
-`.json`, or a parquet suffix, and those substrings were checked before
-an explicit `source_format`. A JSON file named `data.json` inside a
-directory named `import.csv` matched `.csv` and was parsed as CSV. The
-CSV reader treats the JSON text as column names, and the insert fails
-with `Unknown column name`.
+This is item 8 of the TypeScript SDK's plan of record, packaging and
+distribution, after the prototype in #2020. Its commits on `main`: the
+installer, package and CI; `npx pxt install <package>` for optional
+packages; and publishing from `make release`, whose script is in the
+admin repository.
 
-An explicit `source_format` now selects its reader. When `source_format`
-is omitted or `None`, inference uses the extension of the file name: the
-last component of a local path, or of a URL path with the query and
-fragment removed (the same split the downloader uses). A directory name
-is not part of that extension. One trailing compression suffix (`.gz`,
-`.bz2`, `.xz`, `.zst`, or `.zip`) is removed before that extension is
-read, so `data.csv.gz` is still CSV; `pandas.read_csv` decompresses that
-name. `.jsonl` stays on the JSON reader, and Excel still accepts `.xls`,
-`.xlsx`, `.xlsm`, and `.xlsb`.
+## `npx pxt`: the Python CLI, with no Python on the user's part
 
-`test_insert_json_with_explicit_format` inserts that file with
-`source_format='json'` from `import/` and from `import.csv/`.
-`test_insert_json_
+The CLI stays in Python. The npm package gets a `pxt` command
+(`bin/pxt.js`, `src/installer.ts`): `npx pxt install` installs the CLI,
+and any other `npx pxt` command runs on it.
 
-**File**: `pixeltable/agent_guides/tables.md` (modified, +1/-0)
+- **Nothing else installs it.** Without a CLI, `npx pxt` says "Please
+install the Pixeltable CLI before running `npx pxt`. To do this, run
+`npx pxt install`." With one for another version, it says to run `npx
+pxt install` again.
+- **`npx pxt install`** prints four lines of its own, with micromamba
+and pip in quiet mode, and always installs a fresh copy. The CLI that
+was there comes back if any step fails. Its last step loads Pixeltable
+once: macOS checks each new binary as it is first loaded, which takes
+about 35 s, and the first command would otherwise spend that waiting for
+its daemon.
+
+
+**File**: `.github/workflows/pytest.yml` (modified, +33/-0)
 ```diff
-@@ -85,6 +85,7 @@ docs.delete(where=docs.id == 3)
- - `insert()` takes a list of dicts, one row as keyword arguments, a file path or URL, or a query.
- - To insert the rows of a `ResultSet` from `collect()`, pass `list(result_set)`.
- - For a file path or URL, `source_format=` is `'csv'`, `'excel'`, `'parquet'` or `'json'`.
-+- When `source_format=` is omitted or `None`, Pixeltable infers the format from the extension of the file name (the last component of a path or URL), after removing one trailing compression suffix (`.gz`, `.bz2`, `.xz`, `.zst`, or `.zip`). A directory name is not an extension.
- - For a file path or URL, `schema_overrides=` sets column types.
- - JSON imports recognize `.jsonl` from the filename, including when a URL has a query string or fragment.
- - `insert()` refuses a row with a key that is not a column name (`Unknown column name`); add the column first.
+@@ -11,6 +11,8 @@ name: tests
+ #   - Linting, type-checking, docstring validation, etc.
+ #   - A minimal installation of Pixeltable (--no-dev) with Python 3.11 and 3.15 on ubuntu-26.04.
+ #   - A minimal installation with all required dependencies pinned to their minimums (--resolution lowest-direct).
++#   - The TypeScript SDK in packages/typescript-sdk, on Node 22.19 and 24, against a minimal installation with the
++#     serve extra, as `npx pxt install` installs it, with Python 3.11.
+ #
+ # On PR updates, additionally:
+ #   - A minimal installation with Python 3.11 on macos-26 and windows-2025 runners.
+@@ -297,6 +299,37 @@ jobs:
+         run: |
+           pytest -v --strict-markers packages/opentelemetry-instrumentation-pixeltable/tests
+           pytest -v --strict-markers -m otel tests
++      - name: Install Node.js
++        if: ${{ matrix.test-category == 'typescript' }}
++        run: ./scripts/retry.sh 3 30 conda install -y -c conda-forge nodejs=${{ matrix.node-version }}
++      - name: Test the TypeScript SDK
++        # The SDK speaks the daemon's /rpc protocol with Python's own dict forms, so a change on the Python side can
++        # break it: a PROTOCOL_VERSION bump, a change to an Expr.as_dict() form or to table metadata, or a function
++        # signature that the generated wrappers cannot type. The build generates the wrappers, and the proxy tests
++        # (test/proxy.test.ts) import the built package.
++        if: ${{ matrix.test-category == 'typescript' }}
++        working-directory: packages/typescript-sdk
++        run: |
++          npm ci --ignore-scripts --no-audit --no-fund
++          npm run build
++          npm run typecheck
++          npm test
++      - name: Smoke-test the packed TypeScript SDK
++        if: ${{ matrix.test-category == 'typescript' }}
++        working-directory: packages/typescript-sdk
++        run: |
++          npm pack --pack-destination "$RUNNER_TEMP"
++          mkdir "$RUNNER_TEMP/smoke"
++          cp test/smoke/smoke.mjs "$RUNNER_TEMP/smoke"
++          cd "$RUNNER_TEMP/smoke"
++          echo '{"name": "smoke", "private": true, "type": "module"}' > package.json
++          npm install --no-audit --no-fund "$RUNNER_TEMP"/pixeltable-*.tgz
++          node smoke.mjs
++          # Bun and Deno on one leg only, from their official npm packages
++          if [[ '${{ matrix.node-version }}' == 24 ]]; then
++            npx --yes bun@1.4.5 smoke.mjs
++            npx --yes deno@2.9.6 run --allow-all smoke.mjs
++          fi
+       - name: Run the notebook tests
+         if: ${{ matrix.test-category == 'ipynb' }}
+         run: |
 ```
 
-**File**: `pixeltable/catalog/insertable_table_proxy.py` (modified, +4/-0)
+**File**: `.github/workflows/typescript-sdk-installer.yml` (added, +109/-0)
 ```diff
-@@ -296,6 +296,7 @@ def _insert_source(
-         return_rows: bool,
-     ) -> UpdateStatus:
-         """Send a media-free file/directory/URL source to the daemon."""
-+        from pixeltable.io.table_data_conduit import infer_source_format
-         from pixeltable.service.proxy_protocol import LocalFile, encode_dir_tree
- 
-         local = parse_local_file_path(source)
-@@ -311,6 +312,9 @@ def _insert_source(
-                 )
-         else:
-             wire_source = LocalFile(str(local))
-+            if source_format is None:
-+                # the daemon's copy of the file keeps only the last extension of its name ('.gz' for 'data.csv.gz')
-+                source_format = infer_source_format(source)
-         return self._dispatch(
-             'insert_source',
-             {
+@@ -0,0 +1,109 @@
++name: typescript-sdk-installer
++
++# The TypeScript SDK's `npx pxt install` installs the Pixeltable CLI that `npx pxt` runs: micromamba, then Python and
++# ffmpeg from conda-forge, then Pixeltable. This downloads hundreds of megabytes, so it runs only when the installer or
++# the package changes.
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.ref }}
++  cancel-in-progress: true
++
++on:
++  pull_request:
++    branches: [main]
++    paths:
++      - packages/typescript-sdk/bin/**
++      - packages/typescript-sdk/examples/films/**
++      - packages/typescript-sdk/package.json
++      - packages/typescript-sdk/src/installer.ts
++      - packages/typescript-sdk/src/register.ts
++      - packages/typescript-sdk/test/proxy/**
++      - pixeltable/catalog/model/schema.py
++      - pixeltable/catalog/model/typescript.py
++      - pixeltable/env.py
++      - pixeltable/func/function.py
++      - pixeltable/functions/huggingface.py
++      - pixeltable_cli/client/utils.py
++      - .github/workflows/typescript-sdk-installer.yml
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  install:
++    runs-on: ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-latest, macos-latest]
++    steps:
++      - uses: actions/checkout@v6
++        with:
++          fetch-depth: 0
++          fetch-tags: true
++          persist-credentials: false
++      - uses: actions/setup-python@v6
++        with:
++          python-version: '3.12'
++      # the wrapper generator imports Pixeltable; the environment that npx pxt install sets up is separate
++      - name: Install Pixeltable for the build
++        run: python -m pip install -e .
++      - uses: actions/setup-node@v7
++        with:
++          node-version: '24'
++      - name: Build and pack
++        working-directory: packages/typescript-sdk
++        run: npm ci --ignore-scripts --no-audit --no-fund && npm run build && npm pack --pack-destination "$RUNNER_TEMP"
++      - name: Install the packed package in a new project
++        run: |
++          mkdir "$RUNNER_TEMP/app"
++          cd "$RUNNER_TEMP/app"
++          echo '{"name": "app", "private": true, "type": "module"}' > package.json
++          npm install --no-audit --no-fund "$RUNNER_TEMP"/pixeltable-*.tgz
++      - name: npx pxt asks for npx pxt install, which installs the CLI
++        working-directory: ${{ runner.temp }}/app
++        env:
++          PXT_TS_PIN: -e ${{ github.workspace }}[serve]
++        run: |
++          if npx pxt --version 2> before.log; then
++            echo 'npx pxt ran before npx pxt install.'
++            exit 1
++          fi
++          grep 'Please install the Pixeltable CLI' before.log
++          npx pxt install
++          npx pxt --version
++      # without PXT_TS_PIN from here on: an installed CLI does not need it
++      - name: The environment has ffmpeg, and its first daemon start succeeds
++        working-directory: ${{ github.workspace }}/packages/typescript-sdk/test/proxy
++        env:
++          PIXELTABLE_HOME: ${{ runner.temp }}/pxthome
++        run: |
++          "$RUNNER_TEMP/app/node_modules/pixeltable/cli/env/bin/ffmpeg" -version | head -1
++          "$RUNNER_TEMP/app/node_modules/.bin/pxt" schema check app.tsx
++          "$RUNNER_TEMP/app/node_modules/.bin/pxt" daemon stop
++      - name: The films example asks for the packages it needs, and runs on a local proxy once they are installed
++        working-directory: ${{ github.workspace }}/packages/typescript-sdk/examples/films
++        # bash, rather than the default bash -e, for pipefail
++        shell: bash
++        env:
++          PIXELTABLE_HOME: ${{ runner.temp }}/pxthome
++          # PyPI's torch for Linux brings CUDA, gigabytes that this does not use
++          PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
++        run: |
++          # the example's file: dependency on the SDK, which the build step above built
++          npm install --no-audit --no-fund
++          pxt="$RUNNER_TEMP/app/node_modules/.bin/pxt"
++          "$pxt" localproxy start films
++          if "$pxt" schema update app.tsx pxt://local:films 2> "$RUNNER_TEMP/missing.log"; then
++            echo 'CLIP needed no package.'
++            exit 1
++          fi
++          grep 'run: `npx pxt install transformers`' "$RUNNER_TEMP/missing.log"
++          "$pxt" install transformers torch
++          "$pxt" localproxy stop films
++          "$pxt" localproxy start films
++          "$pxt" schema update app.tsx pxt://local:films
++          node --import pixeltable/register demo.ts pxt://local:films
++          "$pxt" localproxy delete films
++          "$pxt" daemon stop
 ```
 
-**File**: `pixeltable/io/table_data_conduit.py` (modified, +42/-6)
+**File**: `.gitignore` (modified, +5/-0)
 ```diff
-@@ -5,6 +5,8 @@
- import logging
- import os
- import sys
-+import urllib.parse
-+import urllib.request
- from dataclasses import dataclass, field, fields
- from pathlib import Path
- from typing import TYPE_CHECKING, Any, Iterable, Iterator, Literal, Sequence, cast
-@@ -43,6 +45,39 @@
-     from pixeltable.api import RowData, TableDataSource
+@@ -31,6 +31,11 @@ node_modules/
+ package-lock.json
+ !.github/scripts/ts-functions/package-lock.json
+ !.github/risk-assessment/package-lock.json
++!packages/typescript-sdk/package-lock.json
++# the Pixeltable CLI that `npx pxt install` installs, in a project that links this package
++packages/typescript-sdk/cli/
++# the repo's README, which the prepack script copies there for npm
++packages/typescript-sdk/README.md
+ docs/release/package.json
  
- 
-+def _source_name_suffix(source: str) -> str:
-+    """Return the lowercase extension of the file name in source, a local path or URL.
-+
-+    Directory names, URL queries, and URL fragments are ignored. One trailing compression suffix (.gz, .bz2, .xz,
-+    .zst, .zip) is stripped first, so 'data.csv.gz' yields '.csv'.
-+    """
-+    parsed = urllib.parse.urlparse(source)
-+    if len(parsed.scheme) > 1 and parsed.path:
-+        name_path = urllib.parse.unquote(urllib.request.url2pathname(parsed.path))
-+    else:
-+        name_path = source
-+    name = Path(name_path).name.lower()
-+    for compression in ('.gz', '.bz2', '.xz', '.zst', '.zip'):
-+        if name.endswith(compression):
-+            name = name[: -len(compression)]
-+            break
-+    return Path(name).suffix
-+
-+
-+def infer_source_format(source: str) -> Literal['csv', 'excel', 'parquet', 'json'] | None:
-+    """Return the format implied by the file name in source, a local path or URL, or None if it implies none."""
-+    suffix = _source_name_suffix(source)
-+    if suffix == '.csv':
-+        return 'csv'
-+    if suffix in ('.xls', '.xlsx', '.xlsm', '.xlsb'):
-+        return 'excel'
-+    if suffix in ('.json', '.jsonl'):
-+        return 'json'
-+    if suffix in ('.parquet', '.pq', '.parq'):
-+        return 'parquet'
-+    return None
-+
-+
- def _invalid_value_detail(e: TypeError, val: Any, col_type: ts.ColumnType) -> tuple[str, excs.GuideTopic | None]:
-     """Return the detail of the error for val, which col_type refuses with e, and the guide that explains it."""
-     msg = str(e)
-@@ -115,15 +150,16 @@ def create(
-             return PandasTableDataConduit.from_tds(tds)
-         if HFTableDataConduit.is_applicable(tds):
-             return HFTableDataConduit.from_tds(tds)
--        if tds.source_format == 'csv' or (isinstance(tds.source, str) and '.csv' in tds.source.lower()):
-+        file_format = tds.source_format
-+        if file_format is None and isinstance(tds.source, str):
-+            file_format = infer_source_format(tds.source)
-+        if file_format == 'csv':
-             return CSVTableDataConduit.from_tds(tds)
--        if tds.source_format == 'excel' or (isinstance(tds.source, str) and '.xls' in tds.source.lower()):
-+        if file_format == 'excel':
-             return ExcelTableDataConduit.from_tds(tds)
--        if tds.source_format == 'json' or (isinstance(tds.source, str) and '.json' in tds.source.lower()):
-+        if file_format == 'json':
-             return JsonTableDataConduit.from_tds(tds)
--        if tds.source_format == 'parquet' or (
--            isinstance(tds.source, str) and any(s in tds.source.lower() for s in ['.parquet', '.pq', '.parq'])
--        ):
-+        if file_format == 'parquet':
-             return ParquetTableDataConduit.from_tds(tds)
-         if tds.is_rowdata_structure(tds.source) or isinstance(tds.source, Iterator):
-             return RowDataTableDataConduit.from_tds(tds)
+ # Test sample app — lock file is regenerated fresh on each test run
 ```
 
-**File**: `tests/io/test_import.py` (modified, +31/-0)
+**File**: `packages/typescript-sdk/README.md` (removed, +0/-239)
 ```diff
-@@ -1,3 +1,4 @@
-+import gzip
- import json
- from pathlib import Path
+@@ -1,239 +0,0 @@
+-# @pixeltable/sdk (prototype)
+-
+-Define Pixeltable tables in TypeScript. As in Python, models extend a model base; a table is a class, each field is a
+-column, and a computed column is an expression over the fields above it:
+-
+-```ts
+-import * as pxt from '@pixeltable/sdk';
+-
+-export const TableModel = pxt.modelBase();
+-
+-export class Films extends TableModel('films') {
+-  title = pxt.string();
+-  budget = pxt.float().orNull();
+-  revenue = pxt.float().orNull();
+-  title_upper = this.title.upper();
+-  profit = this.revenue.sub(this.budget);
+-}
+-
+-type Film = pxt.Row<Films>; // { title: string; budget: number | null; ...; profit: number | null }
+-```
+-
+-The `pxt` CLI applies a TypeScript schema file the same way it applies a Python one:
+-
+-```bash
+-pxt schema diff app.tsx pxt://org:db
+-pxt schema update app.tsx pxt://org:db
+-```
+-
+-The CLI runs Node.js once to evaluate the file. `src/export.ts` prints each exported model as data: its columns in
+-order, with each computed value as a tree of names (`{"method": "upper", "on": {"col": "title"}}`). The CLI replays
+-that tree through the Python expression DSL, so types, function signatures and error messages are Python's own, and
+-then reconciles the tables as it does for a Python schema.
+-
+-The schema is the models the file exports. A file that exports its model base must export a class for each of the
+-base's tables, so that a table cannot drop out of the schema because its `export` went missing; to take a table out,
+-delete its class, and `pxt schema prune` then drops it.
+-
+-## Functions
+-
+-Every function in `pixeltable.functions` has a wrapper, generated from its Python signature. A function that Python
+-registers as a method or property of a column type is a method or property of that type's expressions
+-(`this.title.upper()`, `this.poster.width`), and every function is in its module's namespace in
+-`@pixeltable/sdk/functions` (`string.format()`, `openai.chatCompletions()`). The aggregates, such as `pxt.count()`, are
+-in `@pixeltable/sdk` as well.
+-
+-A call takes the parameters that Python requires positionally as arguments, and the others in an options object,
+-under their camelCase names:
+-
+-```ts
+-import { openai } from '@pixeltable/sdk/functions';
+-
+-export class Questions extends TableModel('questions') {
+-  prompt = pxt.string();
+-  opening = this.prompt.slice({ stop: 80 }); // string.slice(self, start=None, stop=None, step=None)
+-  answer = openai.chatCompletions([{ role: 'user', content: this.prompt }], { model: 'gpt-4o-mini' });
+-}
+-```
+-
+-Result types follow Python's. `answer` is Json, typed by the schema of the response (`openai.ChatCompletionsResult`),
+-and a result can be null where the function declares it so, or where an argument that can be null goes to a parameter
+-that cannot. A list or object that holds expressions, such as the messages above, is Python's `[...]` or `{...}` over
+-expressions.
+-
+-The build generates the wrappers, with `tool/generate_ts_functions.py`, into `src/generated/`, which git ignores. The
+-wrappers in `src/functions/*.manual.ts` are hand-written: `coalesce()`, whose result has the type of its arguments,
+-and `document.documentSplitter()`, whose output columns depend on its options.
+-
+-## Media, views and indexes
+-
+-A media column is `pxt.image()`, `video()`, `audio()` or `document()`. A view passes a `base`, a model or a filter
+-over one, and optionally an `iterator`; its class body refers to the base's columns and the iterator's outputs through
+-`this`. An `indexes()` method declares a model's indexes, the counterpart of `__indexes__`:
+-
+-```ts
+-import { huggingface, image } from '@pixeltable/sdk/functions';
+-
+-const clip = huggingface.clip.using({ modelId: 'openai/clip-vit-base-patch32' });
+-
+-export class Films extends TableModel('films') {
+-  title = pxt.string();
+-  year = pxt.int();
+-  poster = pxt.image().orNull();
+-  thumbnail = this.poster.resize([64, 64]);
+-
+-  indexes() {
+-    return [pxt.btreeIndex(this.year), pxt.embeddingIndex(this.poster, { embedding: clip })];
+-  }
+-}
+-
+-const films = Films.cols(); // films.year is the counterpart of Python's Films.year
+-
+-export class RecentFilms extends TableModel('recent_films', { base: Films.where(films.year.gte(1990)) }) {
+-  decade = this.year.floorDiv(10).mul(10);
+-}
+-
+-export class PosterTiles extends TableModel('poster_tiles', {
+-  base: Films,
+-  iterator: image.tileIterator(films.poster, [80, 80]),
+-}) {
+-  tile_width = this.tile.width;
+-}
+-```
+-
+-An embedding function is a generated function, such as `huggingface.clip`, with `.using()` binding its options ahead
+-of time, as in Python. A project's own UDF is one by path: `pxt.fn('udfs.my_embedding')`. The films example indexes
+-its titles and posters with CLIP, and searches them by a string, an image and a vector.
+-
+-## Reading and writing rows
+-
+-Programs read and write tables directly over the daemon's `/rpc` protocol, the one the Python client uses, so they
+-need no Python. As in Python
+```
+
+**File**: `packages/typescript-sdk/bin/pxt.js` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++#!/usr/bin/env node
++// `npx pxt`: the Pixeltable CLI, which `npx pxt install` installs
++import { main } from '../dist/installer.js';
++
++await main(process.argv.slice(2));
+```
+
+**File**: `packages/typescript-sdk/examples/films/app.tsx` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+-import * as pxt from '@pixeltable/sdk';
+-import { huggingface, image, string } from '@pixeltable/sdk/functions';
++import * as pxt from 'pixeltable';
++import { huggingface, image, string } from 'pixeltable/functions';
  
-@@ -134,6 +135,36 @@ def test_insert_json(self, db_root: DatabaseRoot, sample_file_server: SampleFile
-         t2.insert(jeopardy)
-         assert t2.count() == 20000
+ export const TableModel = pxt.modelBase();
  
-+    @pytest.mark.parametrize('directory', ['import', 'import.csv'])
-+    def test_insert_json_with_explicit_format(self, db_root: DatabaseRoot, tmp_path: Path, directory: str) -> None:
-+        source_dir = tmp_path / directory
-+        source_dir.mkdir()
-+        source = source_dir / 'data.json'
-+        source.write_text('[{"value": 1}, {"value": 2}]', encoding='utf-8')
+```
+
+**File**: `packages/typescript-sdk/examples/films/demo.ts` (modified, +4/-3)
+```diff
+@@ -1,12 +1,13 @@
+ // Reads and writes the films table from TypeScript, over the same /rpc protocol as the Python client.
+ // Run after `pxt schema update app.tsx <target>`:
+-//   node --import @pixeltable/sdk/register demo.ts pxt://org:db
++//   node --import pixeltable/register demo.ts pxt://org:db
++// On a local proxy, CLIP needs two more Python packages: `npx pxt install transformers torch`.
+ 
+ import { readFileSync } from 'node:fs';
+ import { fileURLToPath } from 'node:url';
+ 
+-import * as pxt from '@pixeltable/sdk';
+-import { huggingface } from '@pixeltable/sdk/functions';
++import * as pxt from 'pixeltable';
++import { huggingface } from 'pixeltable/functions';
+ 
+ import { CLIP_MODEL, Films, PosterTiles, RecentFilms, TableModel } from './app.tsx';
+ 
+```
+
+**File**: `packages/typescript-sdk/examples/films/package.json` (modified, +1/-1)
+```diff
+@@ -3,6 +3,6 @@
+   "private": true,
+   "type": "module",
+   "dependencies": {
+-    "@pixeltable/sdk": "file:../.."
++    "pixeltable": "file:../.."
+   }
+ }
+```
+
+---
+
+### Incident Patch 2: `f50303c1` (2026-12-29)
+**Commit Message**: Answer 400 for a malformed /rpc body (#2171)
+
+`POST /rpc` on the proxy daemon answered 500 when the body was not a
+valid request. It now answers 400 with the reason.
+
+| Body | Before | Now: 400 `malformed request: ...` |
+|---|---|---|
+| empty, not framed, or cut short | 500 | `truncated framed body` |
+| framed, with bytes left over | 500 | `trailing bytes ...` |
+| framed, but the head is not UTF-8 or not JSON | 500 | `body: Invalid
+JSON: ...` |
+| framed JSON without a required field | 500 | `class_name: Field
+required` |
+
+The reason names the field and never repeats the value sent. The
+answer's `detail` is a `RequestError` as `to_dict()` writes it, so the
+Python client of a hosted database raises that error with the reason.
+
+A well-formed request is unchanged: an operation that fails still
+answers 200 with the error in the body, and an unexpected error is still
+logged with its reference.
+
+For the Python client, a 5xx to a `POST` means the operation may have
+run. A 400 says that it did not.
+
+**Tests:** eight malformed bodies, which all get a 500 without the fix,
+each followed by a well-formed request that still gets a 200.
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL
+
+**File**: `pixeltable/service/proxy_daemon.py` (modified, +18/-5)
+```diff
+@@ -27,6 +27,7 @@
+ from typing import TYPE_CHECKING, Any, AsyncIterator
+ 
+ import httpx
++import pydantic
+ import sqlalchemy as sql
+ 
+ import pixeltable as pxt
+@@ -279,11 +280,23 @@ def _build_app(test_mode: bool = False) -> 'FastAPI':
+ 
+     @app.post('/rpc')
+     async def rpc(request: Request) -> Response:
+-        request_json, request_parts = decode_body(await request.body())
+-        # dispatch is synchronous and touches the database; keep it off the event loop
+-        body = await run_in_threadpool(
+-            proxy_dispatch.handle, request_json.decode(), request_parts, include_error_detail=test_mode
+-        )
++        def malformed(reason: str) -> HTTPException:
++            error = excs.RequestError(excs.ErrorCode.INVALID_DATA_FORMAT, f'malformed request: {reason}')
++            return HTTPException(status_code=400, detail=error.to_dict())
 +
-+        table = pxt.create_table(db_root.make_catalog_path('json_rows'), {'value': pxt.Int})
-+        table.insert(source, source_format='json')
-+        assert [row['value'] for row in table.order_by(table.value).collect()] == [1, 2]
++        try:
++            request_json, request_parts = decode_body(await request.body())
++        except ValueError as e:
++            raise malformed(str(e)) from e
++        try:
++            # dispatch is synchronous and touches the database; keep it off the event loop
++            body = await run_in_threadpool(
++                proxy_dispatch.handle, request_json, request_parts, include_error_detail=test_mode
++            )
++        except pydantic.ValidationError as e:
++            error = e.errors(include_url=False, include_context=False, include_input=False)[0]
++            field = '.'.join(str(part) for part in error['loc']) or 'body'
++            raise malformed(f'{field}: {error["msg"]}') from e
+ 
+         # async so that StreamingResponse iterates it on the event loop rather than in a threadpool
+         async def chunks() -> AsyncIterator[memoryview]:  # noqa: RUF029
+```
+
+**File**: `pixeltable/service/proxy_dispatch.py` (modified, +6/-3)
+```diff
+@@ -50,10 +50,13 @@
+     from pixeltable.catalog.update_status import UpdateStatus
+ 
+ 
+-def handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool = False) -> bytes:
+-    """Entry point for an incoming proxy request; always returns an encoded response body.
++def handle(request_json: str | bytes, request_parts: list[bytes], *, include_error_detail: bool = False) -> bytes:
++    """Entry point for an incoming proxy request; returns an encoded response body, also when the operation fails.
+ 
+     The response contains the console messages logged while handling the request.
 +
-+    @pytest.mark.parametrize('directory', ['import', 'import.csv'])
-+    def test_insert_json_inferred_from_filename(self, db_root: DatabaseRoot, tmp_path: Path, directory: str) -> None:
-+        source_dir = tmp_path / directory
-+        source_dir.mkdir()
-+        source = source_dir / 'data.json'
-+        source.write_text('[{"value": 1}, {"value": 2}]', encoding='utf-8')
++    Raises:
++        pydantic.ValidationError: request_json is not a ProxyRequest.
+     """
+     runtime = get_runtime()
+     assert runtime.console_messages is None
+@@ -64,7 +67,7 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
+         runtime.console_messages = None
+ 
+ 
+-def _handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool) -> bytes:
++def _handle(request_json: str | bytes, request_parts: list[bytes], *, include_error_detail: bool) -> bytes:
+     request = ProxyRequest.model_validate_json(request_json)
+     request._binary_parts = request_parts
+     path_label = request.path_key.get('tbl_key', request.path_key) if request.path_key else ''
+```
+
+**File**: `tests/test_proxy_daemon.py` (modified, +31/-0)
+```diff
+@@ -355,6 +355,37 @@ async def record(message: Message) -> None:
+         assert response.content == b'abcdefghij'
+         assert pieces == [b'abcd', b'efgh', b'ij', b'']
+ 
++    @pytest.mark.parametrize(
++        ('body', 'reason'),
++        [
++            (b'', 'truncated framed body'),
++            (b'{}', 'truncated framed body'),
++            (b'not a framed body', 'truncated framed body'),
++            (proxy_protocol.encode_body(b'{}', [b'part'])[:-1], 'truncated framed body'),
++            (proxy_protocol.encode_body(b'{}', []) + b'x', 'trailing bytes'),
++            (proxy_protocol.encode_body(b'\xff', []), 'body: Invalid JSON'),
++            (proxy_protocol.encode_body(b'not json', []), 'body: Invalid JSON'),
++            (proxy_protocol.encode_body(b'{"method": "m", "args": {}}', []), 'class_name: Field required'),
++        ],
++    )
++    def test_malformed_rpc_body_is_a_400(self, init_env: None, body: bytes, reason: str) -> None:
++        pytest.importorskip('fastapi')
++        from starlette.testclient import TestClient
 +
-+        table = pxt.create_table(db_root.make_catalog_path('json_inferred'), {'value': pxt.Int})
-+        table.insert(source)
-+        assert [row['value'] for row in table.order_by(table.value).collect()] == [1, 2]
++        client = TestClient(proxy_daemon._build_app(), raise_server_exceptions=False)
++        response = client.post('/rpc', content=body)
++        assert response.status_code == 400
++        # what a client of a hosted database raises, so that the reason reaches its user
++        error = excs.Error.from_dict(response.json()['detail'])
++        assert isinstance(error, excs.RequestError)
++        assert error.message.startswith(f'malformed request: {reason}')
 +
-+        # pandas.read_csv decompresses one trailing compression suffix; inference must still see .csv
-+        gz_path = source_dir / 'data.csv.gz'
-+        with gzip.open(gz_path, 'wt', encoding='utf-8') as fh:
-+            fh.write('value\n1\n2\n')
-+        gz_table = pxt.create_table(db_root.make_catalog_path('csv_gz'), {'value': pxt.Int})
-+        gz_table.insert(gz_path)
-+        assert [row['value'] for row in gz_table.order_by(gz_table.value).collect()] == [1, 2]
++        request = proxy_protocol.ProxyRequest(class_name='NoSuchClass', method='no_such_method', args={})
++        response = client.post('/rpc', content=proxy_protocol.encode_body(request.model_dump_json().encode(), []))
++        assert response.status_code == 200
++        head, _ = proxy_protocol.decode_body(response.content)
++        assert json.loads(head)['error'] is not None
 +
-     def test_insert_file_reader_options(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
-         """A file source's reader options (kwargs) and schema_overrides are honored, including for a table
-         with a media column."""
+     def test_main_address_args(self, monkeypatch: pytest.MonkeyPatch) -> None:
+         """The address a cloud pod names on the command line is what the daemon serves on."""
+         served: list[tuple[bool, str | None, int | None]] = []
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2171** (2026-12-29): Answer 400 for a malformed /rpc body (@pierrebrunelle)
+- **PR #2165** (closed): Accept plural "reviews" in Claude PR review trigger (@pierrebrunelle)
+- **PR #2164** (2026-12-29): Accept plural "reviews" in Claude PR review trigger (@pierrebrunelle)
+- **PR #2163** (closed): PXT-1734 (@mkornacker)
 - **PR #2151** (2026-12-25): Ask external PR authors about their Pixeltable use case (@sergey-mkhitaryan)
 - **PR #2145** (closed): README: making the What's included list more readable (@apreshill)
-- **PR #2143** (2026-12-23): Use a safetensors model in test_translation() and the translation() example (@sergey-mkhitaryan)
-- **PR #2142** (2026-12-21): Revise README formatting (@apreshill)
-- **PR #2138** (2026-12-18): README: numbered code links in What is Pixeltable, API wording (@mkornacker)
-- **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
 
 ---
 
@@ -1391,21 +1739,40 @@ name. `.jsonl` stays on the JSON reader, and Excel still accepts `.xls`,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Honor an explicit file format, or infer it from the filename
+## X. TypeScript SDK: packaging, an npx pxt installer, and CI
 
 **RULE**:
-When implementing operations in `pixeltable/agent_guides/tables.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pytest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5dff2ac`: Honor an explicit file format, or infer it from the filename. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47d7add5`: TypeScript SDK: packaging, an npx pxt installer, and CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/agent_guides/tables.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pytest.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- When `source_format=` is omitted or `None`, Pixeltable infers the format from the extension of the file name (the last component of a path or URL), after removing one trailing compression suffix (`.gz`, `.bz2`, `.xz`, `.zst`, or `.zip`). A directory name is not an extension.
+#   - The TypeScript SDK in packages/typescript-sdk, on Node 22.19 and 24, against a minimal installation with the
+#     serve extra, as `npx pxt install` installs it, with Python 3.11.
+      - name: Install Node.js
+        if: ${{ matrix.test-category == 'typescript' }}
+        run: ./scripts/retry.sh 3 30 conda install -y -c conda-forge nodejs=${{ matrix.node-version }}
+      - name: Test the TypeScript SDK
+        # The SDK speaks the daemon's /rpc protocol with Python's own dict forms, so a change on the Python side can
+        # break it: a PROTOCOL_VERSION bump, a change to an Expr.as_dict() form or to table metadata, or a function
+        # signature that the generated wrappers cannot type. The build generates the wrappers, and the proxy tests
+        # (test/proxy.test.ts) import the built package.
+        if: ${{ matrix.test-category == 'typescript' }}
+        working-directory: packages/typescript-sdk
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm run typecheck
+          npm test
+      - name: Smoke-test the packed TypeScript SDK
+        if: ${{ matrix.test-category == 'typescript' }}
+        working-directory: 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1415,7 +1782,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5dff2ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47d7add5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

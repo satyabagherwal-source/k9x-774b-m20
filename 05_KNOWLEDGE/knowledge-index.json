@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T03:31:55.423Z",
+  "last_updated": "2026-12-30T03:46:17.128Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42712,
+  "total_items": 42717,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "954adf1e95441edd8c37d09c64d82ae3aa8eff4d94aa4664ce55e7058c05c86d",
+      "content_hash": "112b80290fd3413bf282c648f68fe74b92b9e54064f1cc6c93335afc6ded2841",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:28:01.053Z"
+      "persisted_at": "2026-12-30T03:46:17.128Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -227680,9 +227680,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5dc7759d0762c1425df8104c3595c9f9607c4451ecb7e03f73a6cab2ba4dc5c",
+      "content_hash": "cf45cf708f5056ffd47c4c2bacd0eeef6ceecdf56cda04ff25f497315c6e0f07",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T00:28:00.586Z"
+      "persisted_at": "2026-12-30T03:46:16.790Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -234632,8 +234632,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "c5dff2ac",
-      "content_hash": "bccdefb93e350046c7045f529cb85d19e58fea93601263e2a988013a1a52aa82",
+      "source_version": "47d7add5",
+      "content_hash": "a80a72fe81046760c8ba83265d9e27134ed91df89eaac4d7f5d849a0ea63ca34",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -234786,6 +234786,11 @@
           "number": 16101,
           "title": "Honor an explicit file format, or infer it from the filename",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16547,
+          "title": "TypeScript SDK: packaging, an npx pxt installer, and CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234793,7 +234798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T01:50:49.937Z",
+      "verified_at": "2026-12-30T03:46:03.472Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234847,10 +234852,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "c5dff2ac",
-      "content_hash": "284a67e6cbd803528f0db561f19f1c582dfb6bebb2f036d37b065d051081f3e0",
+      "source_version": "47d7add5",
+      "content_hash": "7f6c878b0a8985c29c164ad8440bcc237f5a1b9d27d9fdb497744adec0c1d549",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T01:50:52.091Z"
+      "persisted_at": "2026-12-30T03:46:05.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -234859,10 +234864,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "c5dff2ac",
-      "content_hash": "4ff93f26f6f291722625d13a887da08ec4d79a13fc015c193ec48667e4059596",
+      "source_version": "47d7add5",
+      "content_hash": "54731cdbcc2953c6923768ba732caa290d90e2c3757da4735d7ed51706ac68a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:50:52.468Z"
+      "persisted_at": "2026-12-30T03:46:05.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -234920,9 +234925,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "4586ac8887dd3a33198a6a9e648906585529ca39df2e19e3ac0943d4b33f1d3a",
+      "content_hash": "d514cd13273c893875071ee78bfcda44341c4c0d02b5790bd885e8b37d00428b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T01:51:00.387Z"
+      "persisted_at": "2026-12-30T03:46:13.063Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -234932,9 +234937,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "90a748f0295591dd160b506d4aa956ba31645aeb0996d1085fb1304cca01d71d",
+      "content_hash": "4338b42df527f216f151130af3c5ed3bc14372d3e7e2b0654ac5378943fd4954",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:51:00.751Z"
+      "persisted_at": "2026-12-30T03:46:13.364Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -250352,8 +250357,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "2664a10b",
-      "content_hash": "c81021000617a024fa6a66273b006673ca247dc7dc7d5954baef1edad220fb74",
+      "source_version": "267af3c8",
+      "content_hash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -250476,6 +250481,11 @@
           "number": 16229,
           "title": "Pin the Linux and macOS workflows to Rust 1.100",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16546,
+          "title": "Require `noexcept` copies for immortal rich errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250483,7 +250493,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:42:03.684Z",
+      "verified_at": "2026-12-30T03:45:52.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250537,10 +250547,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "2664a10b",
-      "content_hash": "267d2596274024bb0da407bb90631e61084f7427a8b4aeebfd0845c213b335ad",
+      "source_version": "267af3c8",
+      "content_hash": "17561f9bfb84dbc9db1c74ad81c7c0faace41842689f21dc52c629b99e9bb47c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:42:05.661Z"
+      "persisted_at": "2026-12-30T03:45:54.232Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -250893,9 +250903,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "eae009599ca8a8d148952368116e5b3643a915cffcb4e4ee243e6c37afe75537",
+      "content_hash": "bcbc235785a02dbb8477c0acb21bfe5fa49a13bb1dbd75f9dd2171dc86c27353",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:42:11.762Z"
+      "persisted_at": "2026-12-30T03:46:10.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -271605,10 +271615,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "c5dff2ac",
-      "content_hash": "cfc12c535bccf376cbe22bd48113bb85d7a1707a8d35dae1ce54dde8463214ac",
+      "source_version": "47d7add5",
+      "content_hash": "29359eeb503e96812a872f3b58f66fd05e9fc223f579e17689624d5e7c45484a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T01:50:51.558Z"
+      "persisted_at": "2026-12-30T03:46:04.850Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -271618,9 +271628,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "63b08aa0bcf4e9f70981c382552278b593948ed69511bb3a18bc0c7acd560865",
+      "content_hash": "74cf3e32473f206f0e987f335038b5c5807dde2d4ccbbd25880532b570c159ee",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T01:50:59.966Z"
+      "persisted_at": "2026-12-30T03:46:12.733Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -281374,10 +281384,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-facebook-folly-content-information-intelligence-meta-folly-core-invariants.md",
       "title": "Content & Information Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "f416c5d1",
-      "content_hash": "ae3dcd1e56f6aab1de0fbb6dbf495091e3815d06504baa11da8c15870f30a647",
+      "source_version": "267af3c8",
+      "content_hash": "161dc4c63e05cfb695152bfb86234221bb52fc0b16e6b32aaf6c338652a6a23d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T15:00:36.066Z"
+      "persisted_at": "2026-12-30T03:45:53.882Z"
     },
     "learn-github-revenuecat-purchases-ios": {
       "learning_id": "learn-github-revenuecat-purchases-ios",
@@ -281616,9 +281626,9 @@
       "title": "Content & Information Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "1caaa302abb574d02a7862d81111b104a8f9a944f3e2bca2f4e1175b090d242d",
+      "content_hash": "6eb17b280278c3dea673650189876c5021118ab87c8830455cc051238287cfed",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T15:00:50.564Z"
+      "persisted_at": "2026-12-30T03:46:09.978Z"
     },
     "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-revenuecat-purchases-ios-learnings-core-invariants",
@@ -602627,6 +602637,70 @@
       "content_hash": "230d2495b60cd99044522312de3daf9027cf749a9658c1926c4fd16b4825a7bb",
       "domain_letter": "I",
       "persisted_at": "2026-12-30T03:30:59.425Z"
+    },
+    "rule-16546": {
+      "learning_id": "rule-16546",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16546,
+      "title": "Require `noexcept` copies for immortal rich errors",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "267af3c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:45:52.555Z"
+    },
+    "candidate_directive-require-noexcept-copies-for-immortal-rich-errors": {
+      "item_id": "candidate_directive-require-noexcept-copies-for-immortal-rich-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EUCZ-require-noexcept-copies-for-immortal-rich-errors.md",
+      "title": "Require `noexcept` copies for immortal rich errors",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b49db385a145d7c1ab958e3da85aef70c1aa716f261b1f5d0f4aed966b0b6de2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T03:46:09.588Z"
+    },
+    "rule-16547": {
+      "learning_id": "rule-16547",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16547,
+      "title": "TypeScript SDK: packaging, an npx pxt installer, and CI",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "47d7add5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:46:03.472Z"
+    },
+    "candidate_directive-typescript-sdk-packaging-an-npx-pxt-installer-and-ci": {
+      "item_id": "candidate_directive-typescript-sdk-packaging-an-npx-pxt-installer-and-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EWHS-typescript-sdk-packaging-an-npx-pxt-installer-and-ci.md",
+      "title": "TypeScript SDK: packaging, an npx pxt installer, and CI",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9125b92306e82111ed7f659f3d6d19c8596ff1b42ae86041591e026a68f30ff3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T03:46:12.353Z"
+    },
+    "candidate_directive-foreach-quote-arguments-in-the-dry-run-output": {
+      "item_id": "candidate_directive-foreach-quote-arguments-in-the-dry-run-output",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EZMV-foreach-quote-arguments-in-the-dry-run-output.md",
+      "title": "foreach): quote arguments in the dry-run output",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ed853f1f2165aed2fce0bc55887545536a43ebfc97dd09cd95b76400cc8b433",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T03:46:16.424Z"
     }
   },
   "ai-builder-brain": {
