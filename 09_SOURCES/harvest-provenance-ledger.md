@@ -22808,3 +22808,5 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `26cadcd5` | Multi-dimensional audit evidence | 2026-12-30T06:22:52.204Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `114a491b` | Multi-dimensional audit evidence | 2026-12-30T06:22:58.899Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4211da0f` | Multi-dimensional audit evidence | 2026-12-30T06:23:07.354Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-30T06:40:41.526Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `4385e0b9` | Multi-dimensional audit evidence | 2026-12-30T06:40:43.864Z |

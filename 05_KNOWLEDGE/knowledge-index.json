@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T06:23:16.140Z",
+  "last_updated": "2026-12-30T06:40:58.895Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42774,
+  "total_items": 42779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b57f9e2a07325467c9915e6a10269cbba08b6a981bae4a23d157f0699fad011",
+      "content_hash": "a83b4f097598f81e20c1f5d2686fe847eca5da99b0b655b75047fff8db64c8cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T00:42:23.530Z"
+      "persisted_at": "2026-12-30T06:40:58.350Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9fd945996f0a7b191c315c3533d5035d39cc31d711425632176d27a25a4d767",
+      "content_hash": "f4b90fcf07694a5b75557621b68857c5977bcc69382000a5879329d866fbc316",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:42:23.874Z"
+      "persisted_at": "2026-12-30T06:40:58.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -303357,7 +303357,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
+      "content_hash": "724813b5604d24a92cf82890b8aec5bd4cfe7ceb2850a95190fb5aa14f7090fe",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "promoted_rules": [],
@@ -303366,7 +303366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:37:02.402Z",
+      "verified_at": "2026-12-30T06:40:40.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303383,9 +303383,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "repository": "lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "a7b20793dfa9ab344c4a1b26e7514e2801e2638dae3c249ab3e21c9fe7aa5b0d",
+      "content_hash": "5cfc6ccf0b9c94c23f79e506ccbbe23529c1b4ec75cca3f5f23c27c99b849a58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T03:37:03.491Z"
+      "persisted_at": "2026-12-30T06:40:42.170Z"
     },
     "rule-8995": {
       "learning_id": "rule-8995",
@@ -303421,9 +303421,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "repository": "hf-lodestones-kromoss-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b39779a4c071a85d5be4841aa8e8c6254e071285876533e26664819a9731255",
+      "content_hash": "3715d70de5bbc506b24f9c79797cf6e8f95101b94c35b816781b4f6c5dd8316e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T03:37:14.912Z"
+      "persisted_at": "2026-12-30T06:40:56.232Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -325232,8 +325232,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "7baea73a",
-      "content_hash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
+      "source_version": "4385e0b9",
+      "content_hash": "4a4a5b3b5701a01d649041a1811a579cf702dfab88942f27a47cb9fb6dd25549",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -325361,6 +325361,11 @@
           "number": 16243,
           "title": "treat a folder stretch without a block as damage",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16572,
+          "title": "reject non-directory root entries and check block_at addition",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325368,7 +325373,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T06:34:57.934Z",
+      "verified_at": "2026-12-30T06:40:43.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325422,10 +325427,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "7baea73a",
-      "content_hash": "43435fb8675c1179c43d68ba63eb62659fa665427ea8b3a360d35c550c4d7a72",
+      "source_version": "4385e0b9",
+      "content_hash": "bb0d6580b1101d7b9590790c11677d6f2697fbd0e0015554e08e4a041e4f8a86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:35:00.007Z"
+      "persisted_at": "2026-12-30T06:40:46.143Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -325485,9 +325490,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "357c664bb5d85b89e08d38a1ef35fe09d1080ef4146de0497c86494dc389292a",
+      "content_hash": "7d9b25dcb0784f036cef23af00351be8c49ccaf6b0ceaeddfc493e8aac36ea52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:35:09.690Z"
+      "persisted_at": "2026-12-30T06:40:55.086Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -350026,10 +350031,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "7baea73a",
-      "content_hash": "885f122946bbcba930757dfb54a2ec39bd974e9678166a5858428eed8d4aa8ea",
+      "source_version": "4385e0b9",
+      "content_hash": "de6ff5b0fdcdb8caeee9e3a96c4a8296e2cfed009f3c1cc6c5b000fa6af3e87a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T06:34:59.462Z"
+      "persisted_at": "2026-12-30T06:40:45.018Z"
     },
     "rule-9921": {
       "learning_id": "rule-9921",
@@ -350077,9 +350082,9 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "96fb36055348f4710c48efe6aa371091aa8ae31a58f12b142e4696ca8fc24801",
+      "content_hash": "000e50e612b181c919def5d5c6fae8a3e6827943c01882b36e138b84d06e075b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T06:35:09.257Z"
+      "persisted_at": "2026-12-30T06:40:54.099Z"
     },
     "rule-9922": {
       "learning_id": "rule-9922",
@@ -584660,13 +584665,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UIAT-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NN31-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c98b63ca5d9ab7750563c1477af01ee2f71b50ee1b1dc25f9556736a33cfb125",
+      "content_hash": "ab7d9641d687d6c1279b7defced5686d315ca00185439c487226a6a2e930df5e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T00:42:23.142Z"
+      "persisted_at": "2026-12-30T06:40:57.757Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -603544,6 +603549,68 @@
       "content_hash": "e97f4bdb6f67ac5dc3a4f95b8f2c32a134ce974a9635bd82d618a9da17afeca4",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T06:23:15.350Z"
+    },
+    "rule-16572": {
+      "learning_id": "rule-16572",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16572,
+      "title": "reject non-directory root entries and check block_at addition",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "4385e0b9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T06:40:43.214Z"
+    },
+    "candidate_directive-reject-non-directory-root-entries-and-check-block_at-addition": {
+      "item_id": "candidate_directive-reject-non-directory-root-entries-and-check-block_at-addition",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NCRM-reject-non-directory-root-entries-and-check-block_at-addition.md",
+      "title": "reject non-directory root entries and check block_at addition",
+      "repository": "xevrion/hatchzip",
+      "source_version": "4385e0b9",
+      "content_hash": "71089a63c32d915b55303d9bedf5b985f4226e0104ec012e4c7423dcf783c9ae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T06:40:44.388Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xevrion-hatchzip": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xevrion-hatchzip",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-xevrion-hatchzip-adr-subsystem-boundary-modular-decoupling-in-xevrion-hatchzip.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in xevrion/hatchzip",
+      "repository": "xevrion/hatchzip",
+      "source_version": "4385e0b9",
+      "content_hash": "fe0a9cfa154a7c02e38775b4cc40c0a997c69a6f63a383bc061b5d9177038296",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T06:40:45.644Z"
+    },
+    "candidate_directive-udf-reject-non-directory-root-entries-and-check-block_at-addition": {
+      "item_id": "candidate_directive-udf-reject-non-directory-root-entries-and-check-block_at-addition",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NJRW-udf-reject-non-directory-root-entries-and-check-block_at-addition.md",
+      "title": "udf): reject non-directory root entries and check block_at addition",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8369cb0bace34e8d9659461766f90739de489e0de82623a766e2639c803a3277",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T06:40:53.470Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xevrion-hatchzip-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xevrion-hatchzip-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-xevrion-hatchzip-learnings-adr-subsystem-boundary-modular-decoupling-in-xevrion-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in xevrion-hatchzip-learnings",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6083d4043c23e6df1c8f6037136d846000e6f41fe996bb931c2d758c1c293cc0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T06:40:54.621Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:23:07.360Z",
-  "total_cycles_completed": 21352,
-  "total_learnings_persisted": 21352,
-  "total_rules_promoted": 17922,
+  "last_updated": "2026-12-30T06:40:43.873Z",
+  "total_cycles_completed": 21354,
+  "total_learnings_persisted": 21354,
+  "total_rules_promoted": 17923,
   "history": [
-    {
-      "timestamp": "2026-12-29T11:02:41.113Z",
-      "repository": "remarkjs/remark",
-      "learningId": "learn-github-remarkjs-remark",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T11:02:53.817Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T11:29:16.229Z",
       "repository": "siderolabs/talos",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T06:23:07.360Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:40:41.536Z",
+      "repository": "lodestones/Kromoss",
+      "learningId": "learn-huggingface-lodestones-kromoss",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:40:43.873Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

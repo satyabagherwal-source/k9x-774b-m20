@@ -22775,3 +22775,5 @@
 | `CYCLE-20261230-0DGN` | `2026-12-30T06:22:52.199Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`31439d0b...`) |
 | `CYCLE-20261230-0IMM` | `2026-12-30T06:22:58.894Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16570` | Yes (`aed8109d...`) |
 | `CYCLE-20261230-0P5H` | `2026-12-30T06:23:07.349Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16571` | Yes (`5907fc08...`) |
+| `CYCLE-20261230-NAJY` | `2026-12-30T06:40:41.518Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`724813b5...`) |
+| `CYCLE-20261230-NCCW` | `2026-12-30T06:40:43.856Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16572` | Yes (`4a4a5b3b...`) |

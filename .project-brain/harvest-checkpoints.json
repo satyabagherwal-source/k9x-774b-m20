@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T06:23:07.363Z",
+  "last_updated": "2026-12-30T06:40:43.878Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15621,14 +15621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-kromoss",
-      "content_hash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
-      "verified_at": "2026-12-22T03:37:03.000Z",
+      "content_hash": "724813b5604d24a92cf82890b8aec5bd4cfe7ceb2850a95190fb5aa14f7090fe",
+      "verified_at": "2026-12-30T06:40:41.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T03:37:03.000Z"
+      "last_updated": "2026-12-30T06:40:41.540Z"
     },
     "HemmingwayAI/Hemmingway-1": {
       "repository": "HemmingwayAI/Hemmingway-1",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
-      "verified_at": "2026-12-28T06:34:58.492Z",
+      "content_hash": "4a4a5b3b5701a01d649041a1811a579cf702dfab88942f27a47cb9fb6dd25549",
+      "verified_at": "2026-12-30T06:40:43.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T06:34:58.492Z"
+      "last_updated": "2026-12-30T06:40:43.877Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

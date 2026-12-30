@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
-    "lastHarvestedAt": "2026-12-22T03:37:02.986Z",
+    "contentHash": "724813b5604d24a92cf82890b8aec5bd4cfe7ceb2850a95190fb5aa14f7090fe",
+    "lastHarvestedAt": "2026-12-30T06:40:41.526Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "7baea73a",
+    "sourceVersion": "4385e0b9",
     "license": "Apache-2.0",
-    "contentHash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
-    "lastHarvestedAt": "2026-12-28T06:34:58.479Z",
+    "contentHash": "4a4a5b3b5701a01d649041a1811a579cf702dfab88942f27a47cb9fb6dd25549",
+    "lastHarvestedAt": "2026-12-30T06:40:43.864Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
