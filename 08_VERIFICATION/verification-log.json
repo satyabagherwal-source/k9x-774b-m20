@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-TNHW",
-    "timestamp": "2026-12-27T21:22:25.460Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-TPZ0",
-    "timestamp": "2026-12-27T21:22:28.668Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-TZUL",
     "timestamp": "2026-12-27T21:22:41.469Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7460,36 @@
     "repository": "juicedata/juicefs",
     "learningId": "learn-github-juicedata-juicefs",
     "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-F70Y",
+    "timestamp": "2026-12-30T07:58:22.546Z",
+    "repository": "InternScience/Sage-A1.5",
+    "learningId": "learn-huggingface-internscience-sage-a1-5",
+    "contentHash": "71a31db58815d8be7cdd71b2ad1074b07d792a3cab9c58c59db251f1ab286b2e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FDG8",
+    "timestamp": "2026-12-30T07:58:30.872Z",
+    "repository": "uzairansaruzi/hermex",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "46bd215a7bf51872296a215227e27d007584b659d4ecdb466b5e7bfde47778ed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

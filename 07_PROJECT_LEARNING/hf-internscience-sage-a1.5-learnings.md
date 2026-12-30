@@ -3,7 +3,7 @@
 > **Source Version**: `hf-internsci`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:59:31.988Z  
+> **Timestamp**: 2026-12-30T07:58:21.634Z  
 > **Learning ID**: `learn-huggingface-internscience-sage-a1-5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/InternScience/Sage-A1.5](https://huggingface.co/InternScience/Sage-A1.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:59:31.835Z  
+> **Harvest Timestamp**: 2026-12-30T07:58:21.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 21053 downloads | 384 likes
+- **Stars / Engagement**: 20731 downloads | 385 likes
 
 ---
 

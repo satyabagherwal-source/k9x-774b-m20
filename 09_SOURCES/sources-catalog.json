@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "9eceb328cdab3d764d8762bc328e47c6a371a9aa6e617bb643df463cf369d7a6",
-    "lastHarvestedAt": "2026-12-22T04:59:32.886Z",
+    "contentHash": "71a31db58815d8be7cdd71b2ad1074b07d792a3cab9c58c59db251f1ab286b2e",
+    "lastHarvestedAt": "2026-12-30T07:58:22.552Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {
@@ -14223,10 +14223,10 @@
     "repository": "uzairansaruzi/hermex",
     "platform": "github",
     "sourceUrl": "https://github.com/uzairansaruzi/hermex",
-    "sourceVersion": "952c807f",
+    "sourceVersion": "9769e954",
     "license": "MIT",
-    "contentHash": "9668efb5751d75946fb58a7f135d9dfbe79db9b7617e4cb990a89d57db5e67e5",
-    "lastHarvestedAt": "2026-12-23T07:42:29.312Z",
+    "contentHash": "46bd215a7bf51872296a215227e27d007584b659d4ecdb466b5e7bfde47778ed",
+    "lastHarvestedAt": "2026-12-30T07:58:30.877Z",
     "learningId": "learn-github-uzairansaruzi-hermex"
   },
   "minglink-dsh-infinite-gen-5": {

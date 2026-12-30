@@ -22826,3 +22826,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-30T07:45:00.506Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `9b5f0bdc` | Multi-dimensional audit evidence | 2026-12-30T07:45:04.327Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `77532970` | Multi-dimensional audit evidence | 2026-12-30T07:45:12.300Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-30T07:58:22.552Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `9769e954` | Multi-dimensional audit evidence | 2026-12-30T07:58:30.877Z |

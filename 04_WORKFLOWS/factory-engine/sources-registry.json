@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T07:45:16.865Z",
-    "lastVerified": "2026-12-30T07:45:16.865Z",
+    "lastChecked": "2026-12-30T07:58:35.097Z",
+    "lastVerified": "2026-12-30T07:58:35.097Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T06:55:26.475Z",
-    "lastVerified": "2026-12-30T06:55:26.475Z",
+    "lastChecked": "2026-12-30T07:58:34.045Z",
+    "lastVerified": "2026-12-30T07:58:34.045Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1294,8 +1294,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T00:12:31.475Z",
-    "lastVerified": "2026-12-30T00:12:31.475Z",
+    "lastChecked": "2026-12-30T07:58:28.794Z",
+    "lastVerified": "2026-12-30T07:58:28.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4755,9 +4755,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-28T22:08:12.505Z",
+    "lastChecked": "2026-12-30T07:58:31.545Z",
     "revisionIdentifier": "ea9e2423",
-    "lastVerified": "2026-12-28T22:08:12.505Z"
+    "lastVerified": "2026-12-30T07:58:31.545Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -6219,12 +6219,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rook-rook": {
-    "name": "rook/rook",
+    "name": "rook",
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T01:31:18.248Z",
-    "lastVerified": "2026-12-29T01:31:18.248Z",
+    "lastChecked": "2026-12-30T07:58:26.375Z",
+    "lastVerified": "2026-12-30T07:58:26.375Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
@@ -6233,7 +6233,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "70af4848"
   },
   "startrail-org-leann": {
     "name": "StarTrail-org/LEANN",
@@ -8841,9 +8842,9 @@
   "1password-typeshare": {
     "name": "typeshare",
     "officialUrl": "https://github.com/1Password/typeshare",
-    "lastChecked": "2026-12-28T07:51:43.768Z",
+    "lastChecked": "2026-12-30T07:58:18.762Z",
     "revisionIdentifier": "7d3189c9",
-    "lastVerified": "2026-12-28T07:51:43.768Z"
+    "lastVerified": "2026-12-30T07:58:18.762Z"
   },
   "istifano-seo-auditor": {
     "name": "seo-auditor",
@@ -12432,5 +12433,39 @@
     "lastChecked": "2026-12-30T07:45:01.616Z",
     "revisionIdentifier": "495b66b1",
     "lastVerified": "2026-12-30T07:45:01.616Z"
+  },
+  "hf-internscience-sage-a1.5": {
+    "name": "InternScience/Sage-A1.5",
+    "officialUrl": "https://huggingface.co/InternScience/Sage-A1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T07:58:21.476Z",
+    "lastVerified": "2026-12-30T07:58:21.476Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-internscience-sage-a1-5",
+    "contentHash": "71a31db58815d8be7cdd71b2ad1074b07d792a3cab9c58c59db251f1ab286b2e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "uzairansaruzi-hermex": {
+    "name": "uzairansaruzi/hermex",
+    "officialUrl": "https://github.com/uzairansaruzi/hermex",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T07:58:29.128Z",
+    "lastVerified": "2026-12-30T07:58:29.128Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "46bd215a7bf51872296a215227e27d007584b659d4ecdb466b5e7bfde47778ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

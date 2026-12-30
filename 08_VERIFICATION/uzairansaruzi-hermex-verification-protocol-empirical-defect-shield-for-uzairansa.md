@@ -4,22 +4,22 @@
 {
   "source_repository": "uzairansaruzi/hermex",
   "source_url": "https://github.com/uzairansaruzi/hermex",
-  "source_version": "952c807f",
+  "source_version": "9769e954",
   "license": "MIT",
-  "timestamp": "2026-12-23T07:42:29.672Z",
+  "timestamp": "2026-12-30T07:58:31.308Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-uzairansaruzi-hermex",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `952c807f`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T07:42:29.672Z`  
+> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `9769e954`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T07:58:31.308Z`  
 > **Learning ID**: `learn-github-uzairansaruzi-hermex`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `uzairansaruzi/hermex` (Commit: `952c807f`)
+- **Target Repository**: `uzairansaruzi/hermex` (Commit: `9769e954`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:42:27.853Z  
+> **Harvest Timestamp**: 2026-12-30T07:58:29.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Native iPhone app for your Hermes agent
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2324 stars
+- **Stars / Engagement**: 2366 stars
 
 ---
 
@@ -752,34 +752,14 @@ struct ComposerModelPickerSectionExpansionState {
     }
 }
 
-struct ModelPickerOverflowExpansionState {
-    private var expandedGroupIDs: Set<String> = []
-
-    func isExpanded(groupID: String) -> Bool {
-        expandedGroupIDs.contains(groupID)
-    }
-
-    func displayedModels(in group: ModelCatalogGroup) -> [ModelCatalogOption] {
-        isExpanded(groupID: group.id) ? group.allModels : group.models
-    }
-
-    mutating func setExpanded(_ isExpanded: Bool, groupID: String) {
-        if isExpanded {
-            expandedGroupIDs.insert(groupID)
-        } else {
-            expandedGroupIDs.remove(groupID)
-        }
-    }
-}
-
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Chat/MarkdownRenderer.swift`
 ```
 import Highlightr
+import JavaScriptCore
 import MarkdownUI
 import OSLog
-import Splash
 import SwiftUI
 import UIKit
 
@@ -800,11 +780,8 @@ struct MarkdownRenderer: View {
             StreamingMarkdownRenderer(content: content)
         } else if content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             Text(verbatim: " ")
-        } else if let fallbackReason = MarkdownContentRenderingPolicy.fallbackReason(for: content) {
-            PlainMarkdownFallbackView(
-                content: content,
-                reason: fallbackReason
-            )
+        } else if MarkdownContentRenderingPolicy.isTooLarge(content) {
+            PlainMarkdownFallbackView(content: content)
         } else {
             markdownContent
         }
@@ -859,6 +836,7 @@ struct StreamingMarkdownRenderer: View {
                 await Task.yield()
                 guard !Task.isCancelled else { return }
                 guard displayedContent != content else { return }
+                performanceSignposter.emitEvent("Streaming Text Shown", "bytes=\(content.utf8.count, privacy: .public)")
                 displayedContent = content
             }
     }
@@ -876,11 +854,8 @@ private struct StreamingMarkdownDisplayedContentView: View, Equatable {
     var body: some View {
         if content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             Text(verbatim: " ")
-        } else if let fallbackReason = MarkdownContentRenderingPolicy.fallbackReason(for: content) {
-            PlainMarkdownFallbackView(
-                content: content,
-                reason: fallbackReason
-            )
+        } else if MarkdownContentRenderingPolicy.isTooLarge(content) {
+            PlainMarkdownFallbackView(content: content)
         } else {
             streamingMarkdownContent
         }
@@ -978,11 +953,19 @@ private struct ChatMarkdownView: View {
                 isStreaming: isStreaming,
                 baseSize: ChatTypography(dynamicTypeSize: dynamicTypeSize).markdownBaseSize
             ))
-            .markdownTextStyle {
-                ForegroundColor(Color(.appText))
-                BackgroundColor(nil)
-            }
-            .markdownCodeSyntaxHighlighter(.plainText)
+            .markdownImageProvider(MarkdownWebImageProvider())
+            .markdownInlineImageProvider(MarkdownWebImageProvider())
+    }
+}
+
+struct MarkdownWebImageProvider: ImageProvider, InlineImageProvider {
+    func makeImage(url: URL?) -> some View { MarkdownWebImage(url: url) }
+
+    func image(with url: URL, label: String) async throws -> SwiftUI.Image {
+        guard let image = await MarkdownWebImage.load(url), let pixels = image.cgImage else {
+            throw URLError(.cannotDecodeContentData)
+        }
+        return SwiftUI.Image(pixels, scale: image.scale, label: SwiftUI.Text(label))
     }
 }
 
@@ -1015,12 +998,8 @@ private struct ChatCodeBlock: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(CodeDisplaySettings.wrapsLinesKey) private var wrapsCodeBlockLines = false
-    @AppStorage(AppHaptics.isEnabledKey) private var isHapticsEnabled = true
-    @Environment(\.chatDisclosureToggled) private var chatDisclosureToggled
     @State private var highlightedCode: NSAttributedString?
     @State private var showsAllDiffLines = false
-
-    private let logger = Logger.hermesMarkdownRendering
 
     var body: some View {
         let diff = MarkdownDiffFormatter.document(for: content, language: language, isStreaming: isStreaming)
@@ -1052,16 +1031,13 @@ private struct ChatCodeBlock: View {
                 .accessibilityLabel(wrapsCodeBlockLines ? "Disable code line wrapping" : "Enable code line wrapping")
 
                 ChatCopyButton(
-                    label: String(localized: "Copy code"),
+                    label: String(localized: "Copy Code"),
                     copiedLabel: String(localized: "Copied code"),
                     size: 36,
                     glyphSize: 18,
                     glyphWeight: .semibold
                 ) {
-                    UIPasteboard.general.string = content
-                    ChatHaptics.copied(isEnabled: isHapticsEnabled)
-                }
-                .fore
+                    UIPastebo
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanCardDetailState.swift`
@@ -1116,7 +1092,6 @@ final class KanbanCardDetailState {
     var commentDraft = ""
 
     private let client: any KanbanDataClient
-    private let onAPIError: (Error) -> Void
     private let onDetailLoaded: (KanbanCardDetailEnvelope) -> Void
     private let onCapabilityUnavailable: (KanbanWriteCapability) -> Void
     private var activeDetailLoadID: UUID?
@@ -1128,14 +1103,12 @@ final class KanbanCardDetailState {
         cardID: String,
         board: String,
         client: any KanbanDataClient,
-        onAPIError: @escaping (Error) -> Void = { _ in },
         onDetailLoaded: @escaping (KanbanCardDetailEnvelope) -> Void = { _ in },
         onCapabilityUnavailable: @escaping (KanbanWriteCapability) -> Void = { _ in }
     ) {
         self.cardID = cardID
         self.board = board
         self.client = client
-        self.onAPIError = onAPIError
         self.onDetailLoaded = onDetailLoaded
         self.onCapabilityUnavailable = onCapabilityUnavailable
     }
@@ -1199,17 +1172,16 @@ final class KanbanCardDetailState {
         } catch {
             guard activeMutationID == mutationID else { return }
             guard !Task.isCancelled, !error.isCancellation else { return }
-            forwardAuthentication(error)
             if KanbanEndpointCompatibility.isMissingCapability(error) {
                 onCapabilityUnavailable(.comments)
                 commentSubmission = .failed
                 pendingAttempt = nil
                 activeMutationID = nil
-            } else if isNotFound(error) {
+            } else if error.isNotFound {
                 pendingAttempt = nil
                 activeMutationID = nil
                 await reconcileMissingEntity(loadID: nil)
-            } else if isDefinitiveWriteFailure(error) {
+            } else if error.isDefinitiveWriteFailure {
                 commentFailureMessage = KanbanWriteRefusal.message(for: error)
                 commentSubmission = .failed
                 pendingAttempt = nil
@@ -1236,8 +1208,7 @@ final class KanbanCardDetailState {
             workerLogState = log.exists == false || (log.content ?? "").isEmpty ? .absent : .loaded(log)
         } catch {
             guard !Task.isCancelled, !error.isCancellation else { return }
-            forwardAuthentication(error)
-            if isNotFound(error) {
+            if error.isNotFound {
                 await reconcileMissingEntity(loadID: nil)
             }
             workerLogState = .failed
@@ -1261,8 +1232,7 @@ final class KanbanCardDetailState {
         } catch {
             guard activeDetailLoadID == loadID, activeMutationID == nil else { return }
             guard !Task.isCancelled, !error.isCancellation else { return }
-            forwardAuthentication(error)
-            if isNotFound(error) {
+            if error.isNotFound {
                 await reconcileMissingEntity(loadID: loadID)
             } else {
                 loadState = .failed
@@ -1295,8 +1265,7 @@ final class KanbanCardDetailState {
         } catch {
             guard activeMutationID == expectedMutationID else { return }
             guard !Task.isCancelled, !error.isCancellation else { return }
-            forwardAuthentication(error)
-            if isNotFound(error) {
+            if error.isNotFound {
                 pendingAttempt = nil
                 activeMutationID = nil
                 await reconcileMissingEntity(loadID: nil)
@@ -1320,18 +1289,31 @@ final class KanbanCardDetailState {
         } catch {
             guard activeDetailLoadID == expectedDetailLoadID else { return }
             guard !Task.isCancelled, !error.isCancellation else { return }
-            forwardAuthentication(error)
             loadState = .failed
         }
     }
 
-    private func isDefinitiveWriteFailure(_ error: Error) -> Bool {
-        guard let apiError = error as? APIError else { return error is KanbanWriteRefusal }
-        switch apiError {
-        case .unauthorized, .invalidServerURL:
-            return true
-        case let .http(statusCode, _):
-            return (400..<500).contains(statusCode)
+    private func normalized(_ value: String?) -> String {
+        value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+}
+
+private struct PendingCommentAttempt {
+    let body: String
+    let baselineIDs: Set<String>
+    let baselineMatchingBodyCount: Int
+
+    init(body: String, baseline: [KanbanComment]) {
+        self.body = body
+        baselineIDs = Set(baseline.compactMap(\.commentID))
+        baselineMatchingBodyCount = baseline.count { comment in
+            comment.body?.trimmingCharacters(in: .whitespacesAndNewlines) == body
+        }
+    }
+
+    func appears(in comments: [KanbanComment]) -> Bool {
+        let matching = comments.filter {
+            $0.body?.trimming
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanCardEditorState.swift`
@@ -1495,7 +1477,7 @@ final class KanbanCardEditorState: Identifiable {
     }
 
     var needsReadyUnassignedConfirmation: Bool {
-        !isEditing && status == "ready" && normalized(assignee) == nil
+        !isEditing && status == "ready" && assignee?.nonEmpty == nil
     }
 
     var needsRunningExitConfirmation: Bool {
@@ -1506,9 +1488,9 @@ final class KanbanCardEditorState: Identifiable {
     var hasChanges: Bool {
         if title != (baselineCard?.title ?? "") || body != (baselineCard?.body ?? "") ||
             priorityText != String(baselineCard?.priority ?? 0) || status != statusAtOpen ||
-            assignee != normalized(baselineCard?.assignee) || tenant != (baselineCard?.tenant ?? "") ||
+            assignee != baselineCard?.assignee?.nonEmpty || tenant != (baselineCard?.tenant ?? "") ||
             modelOverride?.favoriteKey != baselineCard.flatMap(Self.modelOverride)?.favoriteKey ||
-            thinking != normalized(baselineCard?.reasoningEffort) {
+            thinking != baselineCard?.reasoningEffort?.nonEmpty {
             return true
         }
         return !isEditing && (workspaceKind != defaultWorkspaceKind || !workspacePath.isEmpty || !skillsText.isEmpty ||
@@ -1621,7 +1603,7 @@ final class KanbanCardEditorState: Identifiable {
             complete(with: card, attemptID: attemptID)
         } catch {
             guard isCurrent(attemptID) else { return }
-            i
+            if Kanb
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanFeatureState.swift`
@@ -1678,6 +1660,28 @@ enum KanbanWriteCapability: String, CaseIterable, Hashable, Sendable {
     }
 }
 
+extension Error {
+    var isDefinitiveWriteFailure: Bool {
+        guard let apiError = self as? APIError else {
+            return self is KanbanRequestError || self is KanbanWriteRefusal
+        }
+        switch apiError {
+        case .unauthorized, .invalidServerURL:
+            return true
+        case let .http(statusCode, _):
+            return (400..<500).contains(statusCode) && statusCode != 408
+        case .network, .decoding:
+            return false
+        }
+    }
+
+    var isNotFound: Bool {
+        if case .rejected(404)? = self as? BotFailure { return true }
+        guard case let .http(statusCode, _)? = self as? APIError else { return false }
+        return statusCode == 404
+    }
+}
+
 enum KanbanEndpointCompatibility {
     static func isMissingCapability(_ error: Error) -> Bool {
         if case BotFailure.rejected(405) = error { return true }
@@ -1723,29 +1727,11 @@ enum KanbanDispatchPhase: Equatable, Sendable {
 struct KanbanDispatchState: Equatable, Sendable {
     let mode: KanbanDispatchMode
     let boardSlug: String
-    let phase: KanbanDispatchPhase
-    let result: KanbanDispatchResult?
-    let completedAt: Date?
     let boardActivityGeneration: Int
-    let canAcknowledgeUncertainOutcome: Bool
-
-    init(
-        mode: KanbanDispatchMode,
-        boardSlug: String,
-        phase: KanbanDispatchPhase,
-        result: KanbanDispatchResult?,
-        completedAt: Date?,
-        boardActivityGeneration: Int,
-        canAcknowledgeUncertainOutcome: Bool = false
-    ) {
-        self.mode = mode
-        self.boardSlug = boardSlug
-        self.phase = phase
-        self.result = result
-        self.completedAt = completedAt
-        self.boardActivityGeneration = boardActivityGeneration
-        self.canAcknowledgeUncertainOutcome = canAcknowledgeUncertainOutcome
-    }
+    var phase = KanbanDispatchPhase.submitting
+    var result: KanbanDispatchResult?
+    var completedAt: Date?
+    var canAcknowledgeUncertainOutcome = false
 }
 
 enum KanbanDispatchAccessibility {
@@ -1793,7 +1779,6 @@ enum KanbanDispatchAccessibility {
     private static func metric(_ label: String.LocalizationValue, _ count: Int?) -> String {
         "\(String(localized: label)): \(count.map(String.init) ?? String(localized: "Unknown"))"
     }
-
 }
 
 enum KanbanDispatchCopy {
@@ -1814,11 +1799,6 @@ enum KanbanDispatcherAvailability: Equatable, Sendable {
     case readOnly
     case refreshing
     case refreshFailed
-}
-
-private enum KanbanBoardCollectionExpectation {
-    case boardMutation(generation: Int)
-    case dispatch(generation: Int, board: String, mode: KanbanDispatchMode)
 }
 
 private enum KanbanBoardRefreshOutcome {
@@ -1853,9 +1833,19 @@ enum KanbanCardMutationKind: Equatable, Sendable {
 
     var offersRetry: Bool {
         switch self {
-        case .reclaim, .terminateRun: false
+        case .undoArchive, .reclaim, .terminateRun: false
         default: true
         }
+    }
+}
+
+struct KanbanPendingCardAction: Equatable {
+    let card: KanbanCard
+    let action: KanbanCardMutationKind
+    var needsNote = false
+
+    var isReclaim: Bool {
+        if case .reclaim = action { true } else { false }
     }
 }
 
@@ -1866,6 +1856,7 @@ struct KanbanCardMutationState: Equatable, Sendable {
 }
 
 struct KanbanArchiveUndo: Equatable, Sendable {
+    let id = UUID()
     let cardID: String
     let cardTitle: String
     let previousStatus: String
@@ -1956,27 +1947,17 @@ struct KanbanLiveUpdateTiming: Sendable {
 
     static let production = KanbanLiveUpdateTiming(
         coalescingDelay: .milliseconds(300),
-        reconnectDelays: [.seconds(1), .seconds(2), .seconds(5), .seconds(10), .seconds(30)],
-        pollingInterval: .seconds(30),
-        failuresBeforePolling: 3
-    )
-}
-
-enum KanbanBoardPreference {
-    static func key(for server: URL) -> String {
-        "kanban.selectedBoard
+        reconnectDelays: [.seconds(1), 
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/SessionList/SessionNavigationState.swift`
 ```
 import Foundation
 
-enum SessionNavigationDestination: Hashable, Identifiable {
+enum SessionNavigationDestination: Hashable {
     case session(SessionSummary)
     case newChat(PendingNewChatRoute)
     case utility(SessionListUtilityDestination)
-
-    var id: Self { self }
 
     var selectedSessionID: String? {
         guard case .session(let session) = self else { return nil }
@@ -1995,7 +1976,7 @@ struct SessionNavigationState: Equatable {
     private var deepLinkedSessionLoadID: String?
 
     init(lastSelectedSessionID: String? = nil) {
-        self.lastSelectedSessionID = Self.normalized(lastSelectedSessionID)
+        self.lastSelectedSessionID = lastSelectedSessionID?.nonEmpty
     }
 
     var selectedSessionID: String? {
@@ -2007,27 +1988,15 @@ struct SessionNavigationState: Equatable {
         return newChatSessionID == nil
     }
 
-    mutating func select(_ session: SessionSummary) {
+    mutating func select(_ selection: SessionNavigationDestination) {
         rootRevision += 1
         newChatSessionID = nil
-        destination = .session(session)
-        remember(session)
-    }
-
-    mutating func select(_ route: PendingNewChatRoute) {
-        rootRevision += 1
-        newChatSessionID = nil
-        destination = .newChat(route)
-    }
-
-    mutating func select(_ utility: SessionListUtilityDestination) {
-        rootRevision += 1
-        newChatSessionID = nil
-        destination = .utility(utility)
+        destination = selection
+        if case .session(let session) = selection { remember(session) }
     }
 
     mutating func remember(_ session: SessionSummary) {
-        guard let sessionID = Self.normalized(session.sessionId) else { return }
+        guard let sessionID = session.sessionId?.nonEmpty else { return }
         lastSelectedSessionID = sessionID
         if case .newChat = destination {
             newChatSessionID = sessionID
@@ -2047,7 +2016,7 @@ struct SessionNavigationState: Equatable {
 
     mutating func beginDeepLinkedSessionLoad(id: String?) -> String? {
         guard deepLinkedSessionLoadID == nil,
-              let sessionID = Self.normalized(id)
+              let sessionID = id?.nonEmpty
         else { return nil }
 
         deepLinkedSessionLoadID = sessionID
@@ -2055,7 +2024,7 @@ struct SessionNavigationState: Equatable {
     }
 
     mutating func finishDeepLinkedSessionLoad(id: String?) {
-        guard Self.normalized(id) == deepLinkedSessionLoadID else { return }
+        guard id?.nonEmpty == deepLinkedSessionLoadID else { return }
         deepLinkedSessionLoadID = nil
     }
 
@@ -2066,12 +2035,12 @@ struct SessionNavigationState: Equatable {
     ) {
         guard destination == nil,
               deepLinkedSessionLoadID == nil,
-              Self.normalized(pendingDeepLinkedSessionID) == nil,
+              pendingDeepLinkedSessionID?.nonEmpty == nil,
               let lastSelectedSessionID
         else { return }
 
         guard let session = sessions.first(where: {
-            Self.normalized($0.sessionId) == lastSelectedSessionID
+            $0.sessionId?.nonEmpty == lastSelectedSessionID
         }) else {
             if clearsMissingSelection {
                 self.lastSelectedSessionID = nil
@@ -2083,7 +2052,7 @@ struct SessionNavigationState: Equatable {
     }
 
     mutating func remove(sessionID: String?) {
-        guard let sessionID = Self.normalized(sessionID) else { return }
+        guard let sessionID = sessionID?.nonEmpty else { return }
 
         if selectedSessionID == sessionID {
             destination = nil
@@ -2093,12 +2062,6 @@ struct SessionNavigationState: Equatable {
         if lastSelectedSessionID == sessionID {
             lastSelectedSessionID = nil
         }
-    }
-
-    private static func normalized(_ sessionID: String?) -> String? {
-        guard let sessionID else { return nil }
-        let trimmed = sessionID.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
     }
 }
 
@@ -2173,11 +2136,11 @@ struct SessionUnreadStore {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2003** (2026-12-19): **A failed share import can delete attachments from other drafts**
-  *Symptoms*: **What the user gets:** Sharing files into a Hermes chat never removes attachments from their other drafts unless the share actually lands.  ## Problem  `ChatDraftStore.stageAttachment` evicts least-recently-used attachments from other drafts as soon as one file needs room in the 200 MB retained budget. It persists the trimmed drafts and deletes the evicted files at that point. `appendShare` stages files one at a time. If a later file is refused (for example because the rest of the budget is held by protected/leased copies), it throws and deletes only the copies it made for this import.  Result: the share reports that nothing was added, but an unrelated draft has already lost an attachment for good. Retrying or relaunching can't bring it back.  Example (from review on #2000): 160 MB of leased copies plus 20 MB in an inactive draft. Sharing three 20 MB PDFs into an empty Hermes draft: the first file fills the budget, the second evicts the inactive draft's copy, the third is refused. The import fails, and the inactive draft's attachment is gone.  This already happens at the old 50 MB message total with smaller batches. #2000 raises the total to 100 MB, which leaves more room for it.  ## Fix direction  Only evict for an import once the whole import has been admitted. Two options: work out the total eviction set before staging anything, or hold evictions as pending and commit them only when `appendShare` commits (and restore them if it rolls back).  ## Acceptance  - A share impor
+- **Issue #2114** (2026-12-30): **UI reporting old version**
+  *Symptoms*: ### Steps to reproduce  1. have backend server in v1.1.1 through Cloudflare 2. install hermex, connect via Cloudflare tunnel 3. upgrade Hermes to v1.1.2 4. hermex still show v1.1.1 in agent setting page  ### Expected behavior  It should show the true version on the agent setting page.  ### Actual behavior  Instead of it showing v1.1.2, it’s showing v1.1.1  ### Impact  Cosmetic  ### App version / commit  2.7 (1)  ### iOS version and device  iOS 27.3.1 on iPhone  ### Server kind and version  Hermes 1.1.1  ### How the phone reaches the server  HTTPS tunnel (e.g. Cloudflare Tunnel)  ### Screenshots or screen recordings  <img width="1206" height="978" alt="IMG_0175" src="https://github.com/user-attachments/assets/4629e5af-0455-459f-b990-c072b635c229" />  <img width="1206" height="1367" alt="IMG_0176" src="https://github.com/user-attachments/assets/5e535804-4774-4f0f-a679-b9f1adef1849" />
 
-- **Issue #1996** (2026-12-20): **Home: Bots | Sessions switch missing from the bottom bar on iOS 27.3**
-  *Symptoms*: ### Steps to reproduce  1. Use Hermex 2.5 (build 1) on an iPhone 16 Pro Max running iOS 27.3. 2. Connect to a Hermes server (Hermes 1.0.7) over Tailscale. 3. Open the server home, which lands on the Bots list. 4. Look at the bottom bar.  ### Expected behavior  The bottom bar shows the filter button, the `Bots | Sessions` segmented control in the middle, and the new-chat button — per the 2.5 design.  ### Actual behavior  Only the filter button (bottom-left) and the new-chat button (bottom-right) render; the middle `Bots | Sessions` control is missing. Tapping bottom-right opens the New chat menu (New chat / New Group Chat / New Bot), so it's just the new-chat menu, not an overflow containing the switcher. There's no visible way to reach the Sessions list from the Bots home.  ### Impact  Major degradation — the sessions list can't be reached from the home screen.  ### App version / commit  2.5 (build 1)  ### iOS version and device  iOS 27.3, iPhone 16 Pro Max. (2.5 was built/tested with Xcode 27.1 / iOS 27.1 SDK, so 27.3 is newer than the tested SDK.)  ### Server kind and version  Hermes 1.0.7 (`hermes dashboard`; `/api/health` reports 1.0.7). Plugins on the host: `hermex-push` 0.8.2 and `hermes-mobile-app-connector` 2.0.4 — both match Hermex 2.5's requirements.  ### How the phone reaches the server  Tailscale (`tailscale serve`). 
+- **Issue #2109** (2026-12-28): **bug(chat): folded turns leave blank space for each hidden step**
+  *Symptoms*: **What the user gets:** Folded turns close up fully, with no unexplained gap in the chat. **Why it matters:** Each hidden step leaves a little blank space, so a turn with many steps leaves a large gap. **Cost:** Small. Can be checked on a simulator.  ## Problem  When a finished turn is folded, each step it hides still takes up about 10 pt. This was measured during the December 2026 chat performance trace (Release build, iPhone 17e simulator). Confirm it on the latest master before fixing it.  ## Where to look  In `HermesMobile/Features/Chat/ChatTranscriptView.swift`, a hidden row draws nothing (`TranscriptRowContent.isVisible`), but it's still an entry in the transcript's `VStack(spacing: transcriptSpacing)` and carries modifiers such as `reportsReflowFrame`. The likely cause, not yet confirmed, is that the stack still adds its spacing around each hidden row.  ## Acceptance  - A folded turn takes the same space however many steps it hides. - Unfolding, folding and Find still land in the right place, and the reader's position doesn't jump. - Scrolling and opening a long chat don't get slower (`docs/agents/performance.md`). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2194,1149 +2157,571 @@ struct SessionUnreadStore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f1dd4a1` (2026-12-20)
-**Commit Message**: fix(bots): keep room drafts through shares, stale lists and moved replies (#2006)
+### Incident Patch 1: `51488eca` (2026-12-26)
+**Commit Message**: fix(chat): avoid an iOS 18 crash when a chat closes (#2097)
 
 ## Linked issue
 
-Fixes #1975
-
-Room drafts could still lose text or state in five edge cases left over
-from #1974: Share To text whose room closed before the reader took it, a
-stale room list stripping a parked reply and Retry, a moved reply
-address staying in the draft as plain text, a room list read that
-started before a create dropping the new room, and the caret going to
-the end after a room switch.
+None: found while testing the clean-up on iOS 18.
 
 ## What changed
 
-- **Share To:** if the room closes before its reader takes the shared
-text (for example when the room driver goes missing), the inbox keeps
-the text with that room's draft.
-- **Stale list:** a room list that reports a lower authority epoch or
-sequence than the room the inbox already has never replaces it. Parked
-drafts are checked against the newer room, so the reply and Retry
-survive. The host advances both numbers monotonically, and room IDs are
-never reused.
-- **Reread:** a room list read that a create, removal or another list
-overtook is read again before it replaces the rooms.
-- **Moved address:** the reader follows the `@handle` that Reply
-inserted through edits that leave it in
+On iOS 18, the app could crash with "pointer being freed was not
+allocated" when a chat goes away. `HermesReplySpeech`, which reads
+replies aloud, had the app's only `isolated deinit`. The Swift runtime
+in iOS 18 frees the wrong memory there if the object goes away outside a
+task while a task-local value is set
+([report](https://forums.swift.org/t/pointer-being-freed-was-not-allocated-unless-i-have-an-empty-deinit/84034),
+[fix in
+Swift](https://github.com/swiftlang/swift/commit/29245e4ef29d7cd039c31918993f7d25aae8382b)).
 
-**File**: `HermesMobile/Features/Bots/BotGroupRoom.swift` (modified, +3/-0)
-```diff
-@@ -53,6 +53,9 @@ struct BotGroupRoom: Hashable {
-         authority = value["authority_gateway_id"].text; epoch = value["authority_epoch"].integer
-         disbanded = value["disbanded_at"] != .null
-     }
-+    func isBehind(_ other: BotGroupRoom) -> Bool {
-+        (epoch ?? 0, latestSeq) < (other.epoch ?? 0, other.latestSeq)
-+    }
-     func isForeign(to authority: String?) -> Bool {
-         guard let authority, let owner = self.authority else { return false }
-         return owner != authority
-```
+It now has a plain `deinit` that hands its streams and its player to a
+main-actor task, which stops them.
 
-**File**: `HermesMobile/Features/Bots/BotInbox.swift` (modified, +28/-14)
-```diff
-@@ -178,6 +178,11 @@ import UIKit
-                     reader.acceptSharedText(oldValue.roomDraft)
-                     roomDrafts[reader.key] = reader.retire()
-                     selectedRoomReader = nil
-+                } else if let key = oldValue.room, !oldValue.roomDraft.isEmpty {
-+                    let room = rooms.first { $0.id == key.roomID }
-+                    var saved = roomDrafts[key] ?? BotRoomReader.SavedDraft(authority: room?.authority, epoch: room?.epoch)
-+                    saved.pendingShare += (saved.pendingShare.isEmpty ? "" : "\n\n") + oldValue.roomDraft
-+                    roomDrafts[key] = saved
-                 }
-             } else if selection.pick != oldValue.pick {
-                 selectedRoomReader?.initialSequence = nil
-@@ -186,6 +191,7 @@ import UIKit
-     }
-     @ObservationIgnored private(set) var selectedRoomReader: BotRoomReader?
-     private var roomDrafts: [BotRoomKey: BotRoomReader.SavedDraft] = [:]
-+    private var roomMutations = 0
-     var roomExpiryToast: String?
-     private(set) var seen: [String: Double] = [:]
-     private(set) var liveStatuses: [String: BotLiveStatus] = [:]
-@@ -682,16 +688,19 @@ import UIKit
-     func updateRoom(_ room: BotGroupRoom, connectionID: UUID) {
-         guard connection?.id == connectionID else { return }
-         if let index = rooms.firstIndex(where: { $0.id == room.id }) { rooms[index] = room }
--        else { rooms.insert(room, at: 0) }
-+        else { rooms.insert(room, at: 0); roomMutations += 1 }
-     }
-     func removeRoom(_ key: BotRoomKey) {
-         guard key.server == server, key.connectionID == connection?.id else { return }
-         if selection.room == key { selection.room = nil }
-         roomDrafts.removeValue(forKey: key)
-         rooms.removeAll { $0.id == key.roomID }
-+        roomMutations += 1
-     }
--    func reconcileRooms(_ values: [BotGroupRoom], connectionID: UUID, isComplete: Bool = true) {
-+    func reconcileRooms(_ listed: [BotGroupRoom], connectionID: UUID, isComplete: Bool = true) {
-         guard connection?.id == connectionID else { return }
-+        roomMutations += 1
-+        let values = listed.map { room in rooms.first { $0.id == room.id && room.isBehind($0) } ?? room }
-         if let key = selection.room, !values.contains(where: { $0.id == key.roomID }) { selection.room = nil }
-         if isComplete, !roomDrafts.isEmpty {
-             roomDrafts = roomDrafts.reduce(into: [:]) { kept, entry in
-@@ -799,19 +808,24 @@ import UIKit
-                 reconcileRooms([], connectionID: connectionID, isComplete: false); hasRoomList = true; return
-             }
-             var found: [BotGroupRoom] = []
--            var offset = 0
-             var isComplete = true
--            while true {
--                let page = try await client.call(.groupsList(offset: offset))
--                guard wire === client, !Task.isCancelled else { return }
--                guard let rows = page["rooms"].list else { throw BotFailure.unsupported }
--                let decoded = rows.compactMap(BotGroupRoom.init)
--                if decoded.count != rows.count { isComplete = false }
--                found += decoded.filter { !$0.disbanded }
--                guard page["next_offset"] != .null else { break }
--                guard let next = page["next_offset"].integer, next > offset else { throw BotFailure.unsupported }
--                offset = next
--            }
-+            var mutations: Int
-+            repeat {
-+                mutations = roomMutations
-+                found = []; isComplete = true
-+                var offset = 0
-+                while true {
-+                    let page = try await client.call(.groupsList(offset: offset))
-+                    guard wire === client, !Task.isCancelled else { return }
-+                    guard let rows = page["rooms"].list else { throw BotFailure.unsupported }
-+                    let decoded = rows.compactMap(BotGroupRoom.init)
-+                    if decoded.count != rows.count { isComplete = false }
-+                    found += decoded.filter { !$0.disbanded }
-+                    guard page["next_offset"] != .null else { break }
-+                    guard let next = page["next_offset"].integer, next > offset else { throw BotFailure.unsupported }
-+                    offset = next
-+                }
-+            } while mutations != roomMutations
-             var ids = Set<String>()
-             reconcileRooms(found.filter { ids.insert($0.id).inserted }, connectionID: connectionID, isComplete: isComplete)
-             hasRoomList = true
-```
-
-**File**: `HermesMobile/Features/Bots/BotRoomComposerView.swift` (modified, +6/-7)
-```diff
-@@ -160,14 +160,13 @@ struct BotRoomComposerView: View {
-     }
- 
-     private func cancelReply() {
--        let length = reader.draft.utf16.count
-         let range = selection.range
--        reader.cancelReply()
--        let removed = length - reader.draft.utf16.count
--        guard removed > 0 else { return }
--        let start = max(0, range.location - removed)
--        let end = max(start, range.upperBound - removed)
--        selection = selection.moved(to: NSRange(location: start, length: end - start))
-+        guard let removed = reader.cancelReply() else { return }
-+        func shifted(_ offset: Int) -> Int {
-+            offset <= removed.location ? offset : max(removed.location, offset - removed.length)
-+        }
-+        let start = shifted(range.location)
-+        selection = selection.moved(to: NSRange(location: start, length: shifted(range.upperBound) - start))
-     }
- 
-     private var actionButton: some View {
-```
-
-**File**: `HermesMobile/Features/Bots/BotRoomReader.swift` (modified, +81/-30)
-```diff
-@@ -26,10 +26,10 @@ import Observation
-     private(set) var foreignAuthority = false
-     var draft = "" {
-         didSet {
--            if let replyPrefix, !draft.hasPrefix(replyPrefix) { self.replyPrefix = nil }
-+            if let replyMention { self.replyMention = replyMention.following(oldValue, to: draft) }
-         }
-     }
--    @ObservationIgnored private var replyPrefix: String?
-+    @ObservationIgnored private var replyMention: ReplyMention?
-     @ObservationIgnored private var pendingShare = ""
-     @ObservationIgnored private var visibleEditors: [UUID] = []
-     @ObservationIgnored private var editorPosition: ComposerEditorPosition?
-@@ -48,12 +48,58 @@ import Observation
-         let name: String
-         let quote: String
-     }
--    struct SavedDraft {
-+    struct ReplyMention: Equatable {
-         let text: String
--        let reply: Reply?
--        let replyPrefix: String?
--        let pendingShare: String
--        let uncertainSend: Send?
-+        var offset: Int
-+
-+        func following(_ old: String, to new: String) -> ReplyMention? {
-+            let before = Array(old.utf16), after = Array(new.utf16)
-+            guard offset + text.utf16.count <= before.count,
-+                  let moved = placement(from: before, to: after, prefixFirst: true),
-+                  placement(from: before, to: after, prefixFirst: false) == moved else { return nil }
-+            return ReplyMention(text: text, offset: moved)
-+        }
-+
-+        private func placement(from before: [UInt16], to after: [UInt16], prefixFirst: Bool) -> Int? {
-+            let shortest = min(before.count, after.count)
-+            func commonPrefix(limit: Int) -> Int {
-+                var count = 0
-+                while count < limit, before[count] == after[count] { count += 1 }
-+                return count
-+            }
-+            func commonSuffix(limit: Int) -> Int {
-+                var count = 0
-+                while count < limit, before[before.count - 1 - count] == after[after.count - 1 - count] { count += 1 }
-+                return count
-+            }
-+            let head: Int, tail: Int
-+            if prefixFirst {
-+                head = commonPrefix(limit: shortest); tail = commonSuffix(limit: shortest - head)
-+            } else {
-+                tail = commonSuffix(limit: shortest); head = commonPrefix(limit: shortest - tail)
-+            }
-+            if before.count - tail <= offset { return offset + after.count - before.count }
-+            if head >= offset + text.utf16.count { return offset }
-+            return nil
-+        }
-+
-+        func removed(from draft: String) -> String {
-+            let utf16 = draft.utf16
-+            guard let start = utf16.index(utf16.startIndex, offsetBy: offset, limitedBy: utf16.endIndex),
-+                  let end = utf16.index(start, offsetBy: text.utf16.count, limitedBy: utf16.endIndex),
-+                  utf16[start..<end].elementsEqual(text.utf16) else { return draft }
-+            var draft = draft
-+            draft.removeSubrange(start..<end)
-+            return draft
-+        }
-+    }
-+    struct SavedDraft {
-+        var text = ""
-+        var reply: Reply?
-+        var replyMention: ReplyMention?
-+        var pendingShare = ""
-+        var uncertainSend: Send?
-+        var editorPosition: ComposerEditorPosition?
-         let authority: String?
-         let epoch: Int?
- 
-@@ -67,11 +113,10 @@ import Observation
-         }
- 
-         func textOnly(authority: String?, epoch: Int?) -> SavedDraft? {
--            var text = text
--            if let replyPrefix, text.hasPrefix(replyPrefix) { text.removeFirst(replyPrefix.count) }
-+            let text = replyMention?.removed(from: text) ?? text
-             guard text.contains(where: { !$0.isWhitespace }) || !pendingShare.isEmpty else { return nil }
--            return SavedDraft(text: text, reply: nil, replyPrefix: nil, pendingShare: pendingShare,
--                              uncertainSend: nil, authority: authority, epoch: epoch)
-+            return SavedDraft(text: text, pendingShare: pendingShare, editorPosition: editorPosition,
-+                              authority: authority, epoch: epoch)
-         }
-     }
-     struct Send: Equatable {
-@@ -132,9 +177,10 @@ import Observation
-         if let saved = saved?.kept(in: room) {
-             draft = saved.text
-             reply = saved.reply
--            replyPrefix = saved.replyPrefix
-+            replyMention = saved.replyMention
-             pendingShare = saved.pendingShare
-             uncertainSend = saved.uncertainSend
-+            editorPosition = saved.editorPosition
-             mergePendingShare()
-         }
-         if let recent = cache.recent.log(for: .init(key)) {
-@@ -174,8 +220,9 @@ import Observation
-         close()
-         guard !uncertainDisband,
-               reply != nil || uncertainSend != nil || draft.contains(where: { !$0.isWhitespace }) else { return nil }
--        let saved = SavedDraft(text: draft, reply: reply, replyPre
-```
-
-**File**: `HermesMobileTests/BotRoomTests.swift` (modified, +103/-3)
-```diff
-@@ -609,6 +609,35 @@ import XCTest
-         subject.close()
-     }
- 
-+    func testReplyAddressFollowsTextTypedBeforeItUntilAnEditTouchesIt() async throws {
-+        let wire = RoomWire(), subject = makeReader(wire)
-+        wire.members = [.object(["member_id": .string("chief"), "handle": .string("chief")])]
-+        await subject.open()
-+        defer { subject.close() }
-+        var answer = RoomFixture.event(1, kind: "message.member").fields!
-+        answer["payload"] = .object(["text": .string("Deploy is green."), "thread_id": .string("ops")])
-+        let event = try XCTUnwrap(BotRoomEvent(.object(answer)))
-+        subject.reply(to: event)
-+        subject.draft = "Hi @chief "
-+        subject.draft = "Hi @chief ship it"
-+        XCTAssertEqual(subject.cancelReply(), NSRange(location: 3, length: 7))
-+        XCTAssertEqual(subject.draft, "Hi ship it")
-+
-+        subject.draft = ""
-+        subject.reply(to: event)
-+        subject.draft = "@chiefs "
-+        subject.cancelReply()
-+        XCTAssertEqual(subject.draft, "@chiefs ")
-+
-+        subject.draft = ""
-+        subject.reply(to: event)
-+        subject.draft = "Hi @chief "
-+        subject.draft = "Hi @chief x@chief user"
-+        subject.draft = "Hi @chief user"
-+        subject.cancelReply()
-+        XCTAssertEqual(subject.draft, "Hi @chief user", "An edit that could have removed the address leaves the rest to the user")
-+    }
-+
-     func testReplyIsOfferedOnlyWhenItCanContinueAThreadOrAddressABot() async throws {
-         let wire = RoomWire(), subject = makeReader(wire)
-         wire.members = [.object(["member_id": .string("chief"), "handle": .string("chief")])]
-@@ -726,7 +755,7 @@ import XCTest
-         let original = try XCTUnwrap(BotGroupRoom(RoomFixture.room(latest: 0)))
-         let saved = BotRoomReader.SavedDraft(
-             text: "@guide Still mine", reply: .init(threadID: "discussion", name: "Guide", quote: "Question"),
--            replyPrefix: "@guide ", pendingShare: "Shared later",
-+            replyMention: .init(text: "@guide ", offset: 0), pendingShare: "Shared later",
-             uncertainSend: .init(text: "@guide Still mine", threadID: "discussion", room: original),
-             authority: "fixture-install", epoch: 1)
-         let reader = BotRoomReader(key: key(), connection: connection, room: original,
-@@ -761,9 +790,17 @@ import XCTest
-         inbox.selection.room = room
-         let first = try XCTUnwrap(inbox.roomReader(for: room))
-         first.draft = "For the next guide."
-+        let editor = UUID()
-+        _ = first.showEditor(editor)
-+        let caret = ComposerEditorPosition(draft: first.draft, selection: NSRange(location: 4, length: 0),
-+                                           focused: true, expanded: false, search: nil)
-+        first.remember(caret, editor: editor)
-         let another = try XCTUnwrap(inbox.roomKey(second))
-         inbox.selection.room = another
-         XCTAssertTrue(try XCTUnwrap(inbox.roomReader(for: another)).draft.isEmpty)
-+        inbox.selection.room = room
-+        XCTAssertEqual(try XCTUnwrap(inbox.roomReader(for: room)).showEditor(UUID()), caret)
-+        inbox.selection.room = another
-         inbox.selection.open(room: room, draft: "Use a larger map.")
-         let resumed = try XCTUnwrap(inbox.roomReader(for: room))
-         inbox.adoptRoomDraft(in: resumed)
-@@ -778,6 +815,67 @@ import XCTest
-         XCTAssertTrue(try XCTUnwrap(inbox.roomReader(for: room)).draft.isEmpty)
-     }
- 
-+    func testShareToTextWaitsWithTheRoomWhenItClosesBeforeItsReaderTakesIt() async throws {
-+        let store = BotConnectionStore(keychain: InMemoryKeychainStore())
-+        let room = key()
-+        try store.save(connection, server: room.server)
-+        let inbox = BotInbox(server: room.server, store: store, historyCache: BotHistoryCache(), makeWire: { _ in RoomWire() })
-+        await inbox.open()
-+        defer { inbox.close() }
-+        inbox.selection.open(room: room, draft: "Shared text")
-+        inbox.reconcileRooms([], connectionID: connection.id, isComplete: false)
-+        XCTAssertNil(inbox.selection.room)
-+        inbox.reconcileRooms([try XCTUnwrap(BotGroupRoom(RoomFixture.room(latest: 0)))], connectionID: connection.id)
-+        inbox.selection.room = room
-+        XCTAssertEqual(try XCTUnwrap(inbox.roomReader(for: room)).draft, "Shared text")
-+    }
-+
-+    func testAStaleRoomListKeepsAParkedReplyAndRetryFromANewerEpoch() async throws {
-+        let store = BotConnectionStore(keychain: InMemoryKeychainStore())
-+        let roomKey = key()
-+        try store.save(connection, server: roomKey.server)
-+        let room = RoomWire(); room.epoch = 2
-+        var clients = [RoomWire(), room]
-+        let inbox = BotInbox(server: roomKey.server, store: store, historyCache: BotHistoryCache(),
-+                             makeWire: { _ in clients.removeFirst() })
-+        await inbox.open()
-+        defer { inbox.close() }
-+        inbox.selection.room = roomKey
-+        let r
-```
-
-**File**: `docs/adr/0042-bot-room-transcript.md` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ Lives in: `HermesMobile/ContentView.swift`, `HermesMobile/Features/Bots/BotInbox
- 
- ## Keep unsent room replies while switching conversations
- 
--Leaving a room closes the reader. The inbox keeps the draft text, reply target, any address inserted by Reply, and any unconfirmed send in memory. A new reader resumes the text for the same server, connection and room. The reply target, inserted address and unconfirmed send resume only for the same authority epoch. When the authority moves, whether the inbox sees it, a reopened reader does, or an open room's live state does, only the text is kept, without the address Reply inserted. Each send records the authority epoch it was written under, so a late uncertain outcome from an earlier epoch is dropped too. A room that another Hermes manages keeps the text the same way, so it is there if the room becomes writable again. Room drafts are pruned only after a complete room list. A partial list or an unavailable room driver leaves them in place. Removing the room or changing the connection identity drops this state. The inbox shows a Draft or Outcome Uncertain label and keeps the text private. Text shared during an unconfirmed send waits separately in memory. Retry resubmits only the original text. Confirmation makes the shared text available in the next draft.
-+Leaving a room closes the reader. The inbox keeps the draft text, caret, focus, reply target, any address inserted by Reply, and any unconfirmed send in memory. A new reader resumes the text for the same server, connection and room, and the caret and focus while the text is unchanged. The reply target, inserted address and unconfirmed send resume only for the same authority epoch. When the authority moves, whether the inbox sees it, a reopened reader does, or an open room's live state does, only the text is kept, without the address Reply inserted. The reader follows that address by position through edits that leave it intact, so text typed before it does not turn it into the user's own. An edit that touches it, or that could have touched it because nearby text repeats it, hands it to the user. The host advances a room's authority epoch and sequence monotonically, so a room list that reports a lower epoch or sequence than the room the inbox already holds is stale for that room: the inbox keeps its newer room and judges saved drafts against it. A list read that a create or removal overtook is read again before it replaces the rooms. Each send records the authority epoch it was written under, so a late uncertain outcome from an earlier epoch is dropped too. A room that another Hermes manages keeps the text the same way, so it is there if the room becomes writable again. Room drafts are pruned only after a complete room list. A partial list or an unavailable room driver leaves them in place. Removing the room or changing the connection identity drops this state. The inbox shows a Draft or Outcome Uncertain label and keeps the text private. Text shared during an unconfirmed send waits separately in memory, and so does Share To text whose room closes before its reader takes it. Retry resubmits only the original text. Confirmation makes the shared text available in the next draft.
- 
- Closing a reader can interrupt a dispatched write. Capture the draft after closing so that a new reader can offer Retry with the original event and thread IDs. Opening the room only reads. An automatically inserted address by itself leaves Send disabled.
- 
-```
-
-**File**: `docs/agents/bots.md` (modified, +5/-3)
-```diff
-@@ -1719,7 +1719,8 @@ session over the list, a Bot Chat through `pendingBotDestination` on the Bots ta
- takes text only, since `groups.send` carries no files: its row is disabled for a share with files,
- and a text share is consumed as the room opens, its text handed over in memory
- (`BotInboxSelection.open(room:draft:)`). The reader consumes that handoff once and appends the text
--to any existing draft. Text that arrives during an unresolved send waits in memory until the draft
-+to any existing draft; if the room closes first (an unavailable room driver), the inbox keeps the text
-+with the room's draft. Text that arrives during an unresolved send waits in memory until the draft
- can be edited again. Rooms list from the inbox's room list, cached rows included; the sheet opens the inbox if it is idle and closes it on dismiss unless it handed a room to Bots; a Bot Chat pick closes it before the draft move, so the Bots tab opens its own inbox and dismissal can't close that one. The sheet lists what the extension skipped, since Bot Chat and rooms show no share notice. A share queued behind a room pick waits while that room stays open (`sharedRoom`), then turns to Sessions once the user leaves it. In compact layout this clears the Bots selection and parks the draft in the inbox. Cancel or swipe-down releases the share,
- which is offered again on the next foreground. A share stays reserved while the sheet is open, and the extension skips
- content already queued or reserved, so a reservation left by an earlier launch (the app quit or was
-@@ -2405,8 +2406,9 @@ is unresolved, and the reply chip cannot be cancelled. The room keeps one draft
- Pending log suppression matches the exact server event identity, not the thread,
- so earlier user messages in a continued thread remain visible.
- Pending commands are invalidated before a room closes or backgrounds. While the
--inbox is alive, leaving a room preserves its draft, reply and unconfirmed send in
--memory. Reopening the same room can resume them under the same connection and
-+inbox is alive, leaving a room preserves its draft, caret, reply and unconfirmed send in
-+memory. A room list older than the room the inbox holds (lower authority epoch or sequence) never
-+replaces it, and a list read overtaken by a create or removal is read again. Reopening the same room can resume them under the same connection and
- authority epoch. Only Retry can resubmit an unconfirmed send. Removing a room or
- changing the connection identity clears the corresponding drafts.
- 
-```
-
----
-
-### Incident Patch 2: `c48f8988` (2026-12-19)
-**Commit Message**: fix(drafts): evict other drafts' attachments only after a stage commits (#2004)
-
-## Linked issue
-
-Fixes #2003
-
-## What changed
-
-`ChatDraftStore.stageAttachment` evicted least-recently-used attachment
-copies from other drafts (persisting the removal and deleting the files)
-before the caller had kept the new file. If a share import was refused
-on a later file, or a composer stage was cancelled or failed, an
-unrelated draft lost its attachment for good, even though nothing was
-added.
-
-Eviction now waits for a commit:
-
-- `stageAttachment` only checks that eviction *could* free enough room,
-then saves the copy under its lease. The file is recorded as
-uncommitted.
-- Callers call `commitStagedAttachments(_:)` once they keep the copy:
-the composer adopts the file (Hermes stage or webui upload), an edited
-paste is saved, or a share import lands. Only then does the trim reclaim
-older copies.
-- Uncommitted copies still count toward admission, so concurrent stages
-can't over-admit. They never count toward the trim, so one stage's
-commit can't evict for another stage that later rolls back.
-- The trim applies its removal to the current drafts, so text edits
-during its write are kept. If attachme
-
-**File**: `HermesMobile/Features/Chat/ChatAttachmentCoordinator.swift` (modified, +20/-4)
-```diff
-@@ -85,7 +85,15 @@ final class ChatAttachmentCoordinator {
-     @discardableResult
-     func uploadAttachment(data: Data, filename: String, previewData: Data? = nil,
-                           isClipboardPaste: Bool = false) async -> PendingAttachment? {
--        if uploadsOnSend { return await stageForSend(data: data, filename: filename, isClipboardPaste: isClipboardPaste) }
-+        let attachment = uploadsOnSend
-+            ? await stageForSend(data: data, filename: filename, isClipboardPaste: isClipboardPaste)
-+            : await uploadForWebui(data: data, filename: filename, previewData: previewData, isClipboardPaste: isClipboardPaste)
-+        if let file = attachment?.draftFileName { await draftStore?.commitStagedAttachments([file]) }
-+        return attachment
-+    }
-+
-+    private func uploadForWebui(data: Data, filename: String, previewData: Data?,
-+                                isClipboardPaste: Bool) async -> PendingAttachment? {
-         guard data.count <= PendingAttachment.maximumUploadBytes else {
-             uploadAttachmentErrorMessage = PendingAttachment.uploadTooLargeMessage(filename: filename)
-             return nil
-@@ -113,7 +121,7 @@ final class ChatAttachmentCoordinator {
-             draftAttachmentID: stagingID,
-             reportsErrors: true,
-             isClipboardPaste: isClipboardPaste
--        ) else {
-+        ), !Task.isCancelled else {
-             attachmentLease?.filesByAttachmentID[stagingID] = nil
-             await deleteUnreferencedCopy(draftFileName)
-             return nil
-@@ -162,6 +170,14 @@ final class ChatAttachmentCoordinator {
-     }
- 
-     func replaceStagedPaste(_ attachment: PendingAttachment, with text: String) async -> String? {
-+        let refusal = await replaceStagedPasteCopy(attachment, with: text)
-+        if refusal == nil, let file = pendingAttachments.first(where: { $0.id == attachment.id })?.draftFileName {
-+            await draftStore?.commitStagedAttachments([file])
-+        }
-+        return refusal
-+    }
-+
-+    private func replaceStagedPasteCopy(_ attachment: PendingAttachment, with text: String) async -> String? {
-         let isCurrent = { (staged: PendingAttachment, file: String?) in staged.id == attachment.id && staged.draftFileName == file }
-         let notSaved = String(localized: "Your original text is unchanged. Try again shortly.")
-         let gone = String(localized: "This attachment is no longer in the message.")
-@@ -281,14 +297,14 @@ final class ChatAttachmentCoordinator {
-         defer { stagingBytes -= prepared.data.count }
-         guard let file = await saveDraftCopy(prepared.data, filename: prepared.name, attachmentID: stagingID,
-                                              maximumBytes: BotAttachmentUpload.maximumFileBytes) else { return nil }
-+        let thumbnail = prepared.image ? await Self.thumbnail(of: prepared.data) : nil
-         guard !Task.isCancelled else {
-             await deleteDraftCopy(named: file, attachmentID: stagingID)
-             return nil
-         }
-         let attachment = PendingAttachment(
-             id: stagingID, name: prepared.name, path: "", mime: prepared.mime, size: prepared.data.count,
--            isImage: prepared.image, thumbnailData: prepared.image ? await Self.thumbnail(of: prepared.data) : nil,
--            draftFileName: file, isClipboardPaste: isClipboardPaste
-+            isImage: prepared.image, thumbnailData: thumbnail, draftFileName: file, isClipboardPaste: isClipboardPaste
-         )
-         pendingAttachments.append(attachment)
-         refreshAttachmentSlots()
-```
-
-**File**: `HermesMobile/Persistence/ChatDraftStore.swift` (modified, +88/-48)
-```diff
-@@ -589,6 +589,7 @@ final class ChatDraftStore {
-     private let retainedByteLimit: Int
-     private var retentionLeases: [WeakDraftAttachmentLease] = []
-     private var retiringAttachmentFiles: Set<String> = []
-+    private var uncommittedStagedFiles: Set<String> = []
-     private var storageBusy = false
-     private var storageWaiters: [CheckedContinuation<Void, Never>] = []
- 
-@@ -791,9 +792,17 @@ final class ChatDraftStore {
-                 if draft.text == merged { draft.text = unsent }
-                 if origin != nil { draft.textOrigin = earlierOrigin }
-             }
--            if (try? await flush()) != nil { await deleteCopies() }
-+            if (try? await flush()) != nil {
-+                await deleteCopies()
-+            } else {
-+                uncommittedStagedFiles.subtract(records.compactMap(\.file))
-+            }
-             throw error
-         }
-+        if !records.isEmpty {
-+            await commitStagedAttachments(records.compactMap(\.file))
-+            withExtendedLifetime(lease) {}
-+        }
-     }
- 
-     func setTextOrigin(_ origin: ImportedTextOrigin?, for key: ChatDraftKey) {
-@@ -1057,66 +1066,96 @@ final class ChatDraftStore {
-         let inventory = try await attachmentStore.retainedFileBytes()
-         let required = inventory.values.reduce(0, +) + data.count - retainedByteLimit
-         if required > 0 {
--            let original = drafts
--            let protected = protectedAttachmentFiles
--            var recency: [String: Date] = [:]
--            var position: [String: Int] = [:]
--            for draft in drafts.values {
--                for (index, attachment) in draft.attachments.enumerated() {
--                    guard let file = attachment.file, !protected.contains(file) else { continue }
--                    recency[file] = max(recency[file] ?? .distantPast, draft.lastUsedAt ?? .distantPast)
--                    position[file] = min(position[file] ?? index, index)
--                }
--            }
--            let referenced = Set(drafts.values.flatMap { $0.attachments.compactMap(\.file) })
--            for file in inventory.keys where !referenced.contains(file) && !protected.contains(file) {
--                recency[file] = .distantPast
--                position[file] = -1
--            }
--            let ordered = recency.keys.sorted {
--                if recency[$0] != recency[$1] { return recency[$0]! < recency[$1]! }
--                if position[$0] != position[$1] { return position[$0]! < position[$1]! }
--                return $0 < $1
--            }
--            var selected: Set<String> = []
--            var reclaimed = 0
--            for file in ordered where reclaimed < required {
--                guard let bytes = inventory[file], bytes > 0 else { continue }
--                selected.insert(file)
--                reclaimed += bytes
-+            guard evictionCandidates(freeing: required, from: inventory).bytes >= required else {
-+                throw ChatDraftStorageError.unavailable
-             }
--            guard reclaimed >= required else { throw ChatDraftStorageError.unavailable }
--            var updated = drafts
--            for key in updated.keys {
--                updated[key]?.attachments.removeAll { $0.file.map(selected.contains) == true }
-+        }
-+        try Task.checkCancellation()
-+        let file = try await attachmentStore.save(data: data, suggestedFilename: filename)
-+        lease.files.insert(file)
-+        uncommittedStagedFiles.insert(file)
-+        didStage = true
-+        return file
-+    }
-+
-+    func commitStagedAttachments(_ files: some Sequence<String>) async {
-+        uncommittedStagedFiles.subtract(files)
-+        await trimRetainedAttachments()
-+    }
-+
-+    private func trimRetainedAttachments() async {
-+        await loadIfNeeded()
-+        await lockStorage()
-+        defer { unlockStorage() }
-+        guard isLoaded, let attachmentStore else { return }
-+        for _ in 0..<3 {
-+            guard let inventory = try? await attachmentStore.retainedFileBytes() else { return }
-+            let committed = inventory.filter { !uncommittedStagedFiles.contains($0.key) }
-+            let required = committed.values.reduce(0, +) - retainedByteLimit
-+            guard required > 0 else { return }
-+            let selected = evictionCandidates(freeing: required, from: committed).files
-+            guard !selected.isEmpty else { return }
-+            let references = drafts.mapValues(\.attachments)
-+            var trimmed = drafts
-+            for key in trimmed.keys {
-+                trimmed[key]?.attachments.removeAll { $0.file.map(selected.contains) == true }
-             }
-             do {
--                try await persistence.write(updated)
-+                try await persistence.write(trimmed)
-             } catch {
-                 try? await persistence.write(drafts)
--                throw error
-+                Self.logger.warning("Could not trim retained draft attachments: \(error.localizedDescripti
-```
-
-**File**: `HermesMobileTests/ChatAttachmentCoordinatorTests.swift` (modified, +1/-0)
-```diff
-@@ -625,6 +625,7 @@ final class ChatAttachmentCoordinatorTests: APIClientTestCase {
-         } catch {}
-         coordinator = nil
-         let staged = try await drafts.stageAttachment(data: Data([1]), filename: "inactive", lease: incoming)
-+        await drafts.commitStagedAttachments([staged])
-         let inventory = try await files.retainedFileBytes()
-         XCTAssertEqual(inventory, [staged: 1], "An inactive draft becomes eligible when its live owner is gone")
-     }
-```
-
-**File**: `HermesMobileTests/ChatDraftStoreTests.swift` (modified, +69/-41)
-```diff
-@@ -1086,6 +1086,7 @@ final class ChatDraftStoreTests: XCTestCase {
-         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 10)
-         let lease = store.makeAttachmentLease()
-         let staged = try await store.stageAttachment(data: Data(repeating: 3, count: 3), filename: "incoming", lease: lease)
-+        await store.commitStagedAttachments([staged])
-         let remaining = try await files.retainedFileBytes()
-         XCTAssertEqual(remaining, [newerFile: 4, staged: 3], "Only the oldest physical copy is needed")
-         let relaunched = try await ChatDraftFilePersistence(directoryURL: directory).load()
-@@ -1126,14 +1127,16 @@ final class ChatDraftStoreTests: XCTestCase {
-         ])
-         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 8)
-         let incoming = store.makeAttachmentLease()
--        _ = try await store.stageAttachment(data: Data(repeating: 1, count: 4), filename: "one", lease: incoming)
-+        let one = try await store.stageAttachment(data: Data(repeating: 1, count: 4), filename: "one", lease: incoming)
-+        await store.commitStagedAttachments([one])
-         let firstDeletes = await files.deleted
-         XCTAssertEqual(firstDeletes, ["middle"], "A shared file takes the newest reference's recency")
-         let protected = store.makeAttachmentLease(key: a)
-         await assertRetentionThrows(try await store.stageAttachment(data: Data([1]), filename: "refused", lease: incoming))
-         withExtendedLifetime(protected) {}
-         protected.key = nil
--        _ = try await store.stageAttachment(data: Data([1]), filename: "two", lease: incoming)
-+        let two = try await store.stageAttachment(data: Data([1]), filename: "two", lease: incoming)
-+        await store.commitStagedAttachments([two])
-         let final = await persistence.load()
-         XCTAssertEqual(final[a]?.attachments, [])
-         XCTAssertEqual(final[b]?.attachments, [])
-@@ -1161,7 +1164,8 @@ final class ChatDraftStoreTests: XCTestCase {
-         XCTAssertEqual(before?.lastUsedAt, Date(timeIntervalSince1970: 2))
-         XCTAssertEqual(after, before)
-         let lease = reopened.makeAttachmentLease()
--        _ = try await reopened.stageAttachment(data: Data([1]), filename: "new", lease: lease)
-+        let staged = try await reopened.stageAttachment(data: Data([1]), filename: "new", lease: lease)
-+        await reopened.commitStagedAttachments([staged])
-         let result = try await persistence.load()
-         XCTAssertEqual(result[a]?.attachments.map(\.file), ["a"])
-         XCTAssertEqual(result[b]?.attachments, [])
-@@ -1178,7 +1182,8 @@ final class ChatDraftStoreTests: XCTestCase {
-         let files = RetentionTestFiles(bytes: ["a": 4, "b": 4])
-         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 8)
-         let lease = store.makeAttachmentLease()
--        _ = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
-+        let staged = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
-+        await store.commitStagedAttachments([staged])
-         let deletes = await files.deleted
-         XCTAssertEqual(deletes, ["a"])
-         let result = try await persistence.load()
-@@ -1189,19 +1194,18 @@ final class ChatDraftStoreTests: XCTestCase {
-         XCTAssertEqual(object["version"] as? Int, 4)
-     }
- 
--    func testPersistenceFailureDoesNotDeleteOrStageAndPreservesOriginalDraft() async throws {
-+    func testTrimPersistenceFailureDeletesNothingAndPreservesOriginalDraft() async throws {
-         let key = ChatDraftKey(serverID: "a", context: .newChat)
-         let original = ChatDraft(text: "keep", attachments: [Self.sampleAttachment(file: "old")])
-         let persistence = RetentionTestPersistence(drafts: [key: original], failWrites: true)
-         let files = RetentionTestFiles(bytes: ["old": 4])
-         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 4)
-         let lease = store.makeAttachmentLease()
--        await assertRetentionThrows(try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease))
-+        let staged = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
-+        await store.commitStagedAttachments([staged])
-         let deletes = await files.deleted
--        let saves = await files.saveCount
-         let draft = await store.draft(for: key)
-         XCTAssertEqual(deletes, [])
--        XCTAssertEqual(saves, 0)
-         XCTAssertEqual(draft, original)
-     }
- 
-@@ -1215,6 +1219,7 @@ final class ChatDraftStoreTests: XCTestCase {
-         live.files.insert("live")
-         let incoming = store.makeAttachmentLease()
-         let staged = try await store.stageAttachment(data: Data([1, 2]), filename: "new", lease: incoming)
-+        await store.commitStagedAttachments([staged])
-         let 
-```
-
-**File**: `docs/agents/bots.md` (modified, +1/-1)
-```diff
-@@ -691,7 +691,7 @@ audio and common document formats retain their original bytes.
- These limits are Hermex's own: Hermes accepts 256 MB per `file.attach` file and 25 MB per
- `/api/chat/image-upload` image, with no count or total cap. The total stays at half of
- `ChatDraftStore`'s 200 MB retained budget so one message cannot evict every other draft's
--attachments; a failed share import can still evict them (#2003). The composer banner names
-+attachments, and eviction waits until the composer keeps a staged file or a share lands (#2003). The composer banner names
- each skipped file with its reason (#1972). Skips from one pick accumulate until the next
- pick, a send that includes attachments, or dismiss; a text-only send leaves the banner up
- because those files still weren't sent.
-```
-
-**File**: `docs/agents/multi-server-state-isolation.md` (modified, +13/-6)
-```diff
-@@ -129,17 +129,24 @@ to `CacheStore`. Two consequences:
- 
- Draft content and settings remain keyed by server and context. Their app-owned
- attachment copies share a 200 MB device-wide budget, measured from file lengths
--on disk rather than optional server upload sizes. New staging reclaims only the
--oldest inactive copies needed to fit. Unreferenced copies left by interrupted
--saves or cleanup are reclaimed first, excluding live reservations. There is no
-+on disk rather than optional server upload sizes. Staging only checks that the
-+oldest inactive copies could make room, then saves the new copy under its lease.
-+The caller calls `commitStagedAttachments(_:)` once it keeps the copy (the composer
-+adopts the file, an edited paste replaces its text, or a share import lands), and
-+only then are older copies reclaimed. Copies still awaiting commit count toward
-+admission but never toward that trim, so a refused, failed or cancelled stage never
-+costs another draft its attachment (#2003). Text edits during a trim are kept, and
-+a trim that loses a race with attachment changes retries. Unreferenced
-+copies left by interrupted saves or cleanup are reclaimed first, excluding live
-+reservations. There is no
- age expiry or cleanup UI.
- Optional `lastUsedAt` metadata in the version-4 draft document records genuine
- use; reading drafts for enumeration does not refresh it. Equal recency uses the
- persisted attachment order, then filename, for a stable eviction order.
- 
--`ChatDraftStore` serializes admission with persistence and cleanup. It writes
--removed references before deleting copies, rechecks live ownership after a
--suspending write, and remeasures after deletion. A shared copy takes its newest
-+`ChatDraftStore` serializes admission and trimming with persistence and cleanup.
-+Trimming writes removed references before deleting copies and rechecks live
-+ownership and edits after the suspending write. A shared copy takes its newest
- reference's recency and survives while any reference is protected. Composer and
- operation leases protect open windows, restores, uploads, queued and in-flight
- sends. A protected-only budget refuses new staging through the attachment error
-```
-
----
-
-### Incident Patch 3: `7bedb0ba` (2026-12-22)
-**Commit Message**: fix(chat): show response speed on Hermes chats (#2018)
-
-## Linked issue
-
-Fixes #2011
-
-## What changed
-
-The Response Speed setting did nothing on Hermes chats. Hermes sends the
-speed as `usage.avg_tps`, but Hermex ignored it.
-
-Now t/s shows while a reply streams and stays on the finished reply.
-Saved messages carry no speed, so Hermex keeps each one under the saved
-reply's row ID and puts it back whenever history is read or cached. If a
-long reply finishes in the background and its final event is gone, the
-speed comes from the reconnect snapshot.
-
-The number is the host's average over its last ten model calls, the same
-one Hermes Desktop shows. It isn't one reply's exact speed. Replies
-Hermex never followed show no speed. ADR 0184 has the details.
-
-| Before | After |
-| --- | --- |
-| ![Finished reply with no
-speed](https://github.com/user-attachments/assets/e585bdfc-a858-4630-add5-2e4c56095eb7)
-| ![Finished reply showing 39.5
-t/s](https://github.com/user-attachments/assets/4690039e-b8d6-4ccf-833d-457c6d79f2d2)
-|
+The crash was seen in tests only, never in the app itself.
 
 ## How it was tested
 
-- `scripts/test-sim` with `HermesChatTurnTests`,
-`HermesOfflineCacheTests`, `HermesTranscriptPagingTests`,
-`ChatViewModelSendTests`, `ChatStreamCoordin
+- iOS 18.6 on GitHub's `macos-15` runner, with a temporary probe that
+releases the object 200 times in that situation: an `isolated deinit`
+crashes with that message; the new code passes and stops every player.
+`ListenSynthesisTests`, `HermesChatAttachmentTests`,
+`HermesTranscriptPagingTests` and `APIClientTTSTests`, ten times each:
+1,
 
-**File**: `HermesMobile/Features/Chat/ChatViewModel.swift` (modified, +40/-31)
+**File**: `HermesMobile/Features/Chat/HermesReplySpeech.swift` (modified, +6/-2)
 ```diff
-@@ -386,6 +386,8 @@ final class ChatViewModel: ChatAudioPlaybackOwner {
-     @ObservationIgnored private var hermesCompaction: HermesCompaction?
-     @ObservationIgnored private var hermesCache: ModelContext?
-     @ObservationIgnored private var hermesCacheRoot: String?
-+    @ObservationIgnored private var hermesResponseSpeeds: [Int: Double] = [:]
-+    @ObservationIgnored private var hasReadCachedResponseSpeeds = false
-     var followLatch = ChatScrollPolicy.FollowLatch()
-     var expandedTurnKeys: Set<String> = []
-     @ObservationIgnored var hermesBotChatRoot: String?
-@@ -7566,6 +7568,22 @@ final class ChatViewModel: ChatAudioPlaybackOwner {
-         return max(0, offset - index)
+@@ -21,8 +21,12 @@ import AVFoundation
+         self.makePlayer = makePlayer
      }
  
-+    private func hermesKeepingResponseSpeeds(in transcript: HermesChatTranscript) -> HermesChatTranscript {
-+        if !hasReadCachedResponseSpeeds, let cache = hermesCacheScope() {
-+            hasReadCachedResponseSpeeds = true
-+            for scope in [cache.scope, cache.fallback].compactMap({ $0 }) {
-+                let cached = try? CacheStore.cachedHermesResponseSpeeds(serverURL: cache.server, scope: scope, in: cache.context)
-+                hermesResponseSpeeds.merge(cached ?? [:]) { known, _ in known }
-+            }
+-    isolated deinit {
+-        stop()
++    deinit {
++        playback?.cancel()
++        Task { @MainActor [streams, player] in
++            streams.forEach { $0.stream.stop() }
++            player?.stop()
 +        }
-+        guard !hermesResponseSpeeds.isEmpty else { return transcript }
-+        var kept = transcript
-+        for index in kept.messages.indices {
-+            if let speed = kept.messages[index].rowID.flatMap({ hermesResponseSpeeds[$0] }) { kept.messages[index].turnTps = speed }
+     }
+ 
+     func feed(_ text: String, messageID: String) {
+```
+
+**File**: `docs/adr/0082-hermes-chat-files-and-voice.md` (modified, +6/-0)
+```diff
+@@ -28,6 +28,12 @@ Automatic playback uses `.soloAmbient` so the Ring/Silent switch can silence it.
+ 
+ Lives in: `HermesMobile/Features/Chat/HermesChatTurnCoordinator.swift`, `HermesMobile/Features/Chat/HermesReplySpeech.swift`, `HermesMobile/Features/Chat/ChatViewModel.swift`
+ 
++## Release reply speech without an isolated deinit
++
++On iOS 18, an `isolated deinit` closes the app with "pointer being freed was not allocated" when the object goes away outside a task while a task-local value is set. The bug is in the Swift runtime that comes with iOS ([report](https://forums.swift.org/t/pointer-being-freed-was-not-allocated-unless-i-have-an-empty-deinit/84034), [fix](https://github.com/swiftlang/swift/commit/29245e4ef29d7cd039c31918993f7d25aae8382b)), so building with a newer Xcode doesn't help. `HermesReplySpeech` therefore has a plain `deinit` that hands its streams and its player to a main-actor task to stop them.
++
++Lives in: `HermesMobile/Features/Chat/HermesReplySpeech.swift`
++
+ ## Assemble a seekable WAV before playing a tapped Listen
+ 
+ The single-clip endpoint could lose everything after the first provider chunk when the host lacked ffmpeg ([#1072](https://github.com/uzairansaruzi/hermex/issues/1072)). The streaming endpoint supplies mono 16-bit PCM at the rate in its start frame. Frame boundaries can split a sample. `HermesSpeechStream` carries the odd byte forward and requires audio followed by `end` on a sample boundary. If the transport fails or the audio is malformed, Listen can render the full text on device before anything plays.
+```
+
+---
+
+### Incident Patch 2: `9769e954` (2026-12-30)
+**Commit Message**: fix(servers): clear everything a removed server left on the device (#2128)
+
+## Linked issue
+
+Part of #2056
+
+## What changed
+
+Removing a server left some of its data on the device: open folders in
+Files, the last Kanban Board, the "CLI and Messaging Sessions" switch,
+and a Live Activity with the chat's title that stayed on the Lock
+Screen. Replacing a webui server with Hermes also kept its cached
+messages, drafts and last chat, although the dialog says they are
+deleted.
+
+`AuthManager.removeServer` is now the one place that clears a server's
+state, so Settings, a webui sign-out, Move to Hermes and Replace all
+delete the same things. Only the exact server is cleared: `https://host`
+never matches `https://host:8443` or `https://host/hermes`.
+
+Two removals of one server could also overlap, for example Replace while
+Settings was still removing it, and the slower one could wipe the server
+just added. A second caller now waits for the first removal.
+
+Unchanged on purpose:
+
+- Signing out of a Hermes server keeps the server and its preferences.
+- Alarms an agent set stay (ADR 0185).
+- Servers removed before this change are not cleaned up.
+
+Known gap: a legacy webui request still in flight du
+
+**File**: `HermesMobile/Auth/AuthManager.swift` (modified, +23/-6)
+```diff
+@@ -45,7 +45,8 @@ final class AuthManager {
+     private(set) var lastErrorMessage: String?
+ 
+     private(set) var servers: [ServerAccount] = []
+-    @ObservationIgnored private(set) var removingServerIDs: Set<String> = []
++    @ObservationIgnored private var removals: [String: Task<Void, Never>] = [:]
++    var removingServerIDs: Set<String> { Set(removals.keys) }
+     var moveOffer: MoveToHermesOffer? {
+         didSet { if moveOffer != nil { askedAboutMoveThisLaunch = true } }
+     }
+@@ -60,6 +61,7 @@ final class AuthManager {
+     private let hermesConnections: HermesConnections
+     private let preferences: UserDefaults
+     var handBackScreenHolds: (URL) -> Void = { server in Task { await ScreenHolds.handBackAll(server: server) } }
++    var clearCache: (URL) -> Void = { _ in }
+     private let forgetPush: @MainActor (URL) async -> Void
+     private let limitsPublisher: ProviderLimitsPublisher
+ 
+@@ -221,7 +223,7 @@ final class AuthManager {
+             return .failed(serverAnswered: false)
+         }
+ 
+-        guard !serverRegistry.servers.contains(where: { $0.id == serverURL.absoluteString }) else {
++        guard !isSavedOrBeingRemoved(serverURL) else {
+             lastErrorMessage = String(localized: "This server is already configured.")
+             return .failed(serverAnswered: false)
+         }
+@@ -270,7 +272,7 @@ final class AuthManager {
+     func addHermesServer(_ connection: BotConnection, activating: Bool = true) -> Bool {
+         lastErrorMessage = nil
+         let server = (try? BotConnection.address(connection.address.absoluteString)) ?? connection.address
+-        guard !serverRegistry.servers.contains(where: { $0.id == server.absoluteString }) else {
++        guard !isSavedOrBeingRemoved(server) else {
+             lastErrorMessage = String(localized: "This server is already configured.")
+             return false
+         }
+@@ -394,8 +396,16 @@ final class AuthManager {
+ 
+     func removeServer(_ account: ServerAccount) async {
+         guard let serverURL = URL(string: account.urlString) else { return }
+-        removingServerIDs.insert(account.id)
+-        defer { removingServerIDs.remove(account.id) }
++        if let removal = removals[account.id] { return await removal.value }
++        let removal = Task {
++            await clearEverything(of: account, at: serverURL)
++            removals[account.id] = nil
 +        }
-+        return kept
++        removals[account.id] = removal
++        await removal.value
 +    }
 +
-     private static func hermesKeepingOwnRows(of shown: [ChatMessage], in rows: [ChatMessage]) -> [ChatMessage] {
-         var own: [(after: String?, row: ChatMessage)] = []
-         var previous: String?
-@@ -7858,41 +7876,24 @@ extension ChatViewModel: ChatStreamCoordinatorDelegate {
-            finalTokensPerSecond.isFinite,
-            finalTokensPerSecond > 0,
-            let currentStreamingAssistantID {
--            let currentAssistantIndex = messages.firstIndex(where: { $0.messageId == currentStreamingAssistantID })
--                ?? TranscriptTurnClassifier
--                    .currentTurnAssistantAnchorIDs(in: messages, messageOffset: messagesOffset)
--                    .last
--                    .flatMap { currentAssistantAnchorID in
--                        messages.indices.first { index in
--                            TranscriptTurnClassifier.anchorID(
--                                for: messages[index],
--                                at: index,
--                                messageOffset: messagesOffset
--                            ) == currentAssistantAnchorID
--                        }
--                    }
--            guard let index = currentAssistantIndex else {
--                return hasCompletedTranscript
--            }
--            let message = messages[index]
--            messages[index] = ChatMessage(
--                role: message.role,
--                content: message.content,
--                timestamp: message.timestamp,
--                messageId: message.messageId,
--                name: message.name,
--                toolCallId: message.toolCallId,
--                toolUseId: message.toolUseId,
--                toolCalls: message.toolCalls,
--                contentParts: message.contentParts,
--                reasoning: message.reasoning,
--                attachments: message.attachments,
--                turnTps: finalTokensPerSecond
--            )
-+            applyResponseSpeed(finalTokensPerSecond, toReply: currentStreamingAssistantID)
-         }
-         return hasCompletedTranscript
++    private func clearEverything(of account: ServerAccount, at serverURL: URL) async {
+         limitsPublisher.invalidate(server: serverURL)
+         dropStaleMoveSheets()
+         await ScreenHolds.handBackAll(server: serverURL)
+@@ -405,7 +415,6 @@ final class AuthManager {
+         try? await BotHistoryCache.shared.removeServer(serverURL, activeConnectionID: (try? BotConnectionStore(keychain: keychain).load(server: serverURL))?.id)
+         SessionUnreadStore().remove(for: serverURL)
+         HermesProfileNameCache.shared.remove(server: serverURL)
+-        await ChatDraftStore.shared.discardBotDrafts(server: serverURL)
+         await forgetPush(serverURL)
+         let isActive = state.server?.absoluteString == account.id
+ 
+@@ -422,6 +431,14 @@ final class AuthManager {
+         await BotRosterCache.shared.remove(server: serverURL)
+         BotWidgetPublisher.shared.remove(server: serverURL)
+         MoveToHermesJournal.discard(sources: movedSources, destinationID: account.id)
++        ServerPreferences.remove(for: serverURL, in: preferences)
++        clearCache(serverURL)
++        await ChatDraftStore.shared.discardDrafts(for: serverURL)
++        await AgentLiveActivityManager.shared.endActivities(of: serverURL)
++    }
++
++    private func isSavedOrBeingRemoved(_ server: URL) -> Bool {
++        removals[server.absoluteString] != nil || serverRegistry.servers.contains { $0.id == server.absoluteString }
      }
  
-+    private func applyResponseSpeed(_ tokensPerSecond: Double, toReply id: String) {
-+        let index = messages.firstIndex(where: { $0.messageId == id })
-+            ?? TranscriptTurnClassifier
-+                .currentTurnAssistantAnchorIDs(in: messages, messageOffset: messagesOffset)
-+                .last
-+                .flatMap { anchorID in
-+                    messages.indices.first {
-+                        TranscriptTurnClassifier.anchorID(for: messages[$0], at: $0, messageOffset: messagesOffset) == anchorID
-+                    }
-+                }
-+        if let index { messages[index].turnTps = tokensPerSecond }
-+    }
-+
-     func streamCoordinatorApplyApprovalUpdate(_ update: ApprovalPendingResponse) {
-         guard let sessionID else { return }
-         applyApprovalUpdate(update, sessionID: sessionID)
-@@ -7982,6 +7983,7 @@ extension ChatViewModel: HermesChatTurnDelegate {
-         }
-         hermesCachedWorkAnchorIDs = []
-         resetPendingStreamingContentBuffers()
-+        let transcript = hermesKeepingResponseSpeeds(in: transcript)
-         let next = Self.hermesKeepingOwnRows(of: messages, in: transcript.messages + transcript.live)
-             + (transcript.streamingReply.map { [$0] } ?? [])
-         if let streamingAssistantMessageID, let resumed = transcript.streamingReply?.messageId {
-@@ -8018,
+     func switchActiveServer(to account: ServerAccount) {
 ```
 
-**File**: `HermesMobile/Features/Chat/HermesChatTurnCoordinator.swift` (modified, +24/-6)
+**File**: `HermesMobile/Features/MoveToHermes/MoveToHermesModel.swift` (modified, +2/-11)
 ```diff
-@@ -23,6 +23,7 @@ struct HermesUnservedProfile: Equatable {
-     func hermesBotChatWasReplaced()
-     func hermesDidIdentify(root: String)
-     func hermesApplyUsage(_ usage: ContextWindowSnapshot)
-+    func hermesApplyResponseSpeed(_ tokensPerSecond: Double, savedRowID: Int?)
-     func hermesApplyPromptCache(warmUntil: Date?)
-     func hermesApplyModel(_ model: String)
-     func hermesConnectionDidChange(failure: String?, unserved: HermesUnservedProfile?, mayRetry: Bool)
-@@ -136,6 +137,7 @@ struct HermesLostTurn: Equatable {
+@@ -1,7 +1,6 @@
+ import ActivityKit
+ import Foundation
+ import Observation
+-import SwiftData
  
-     private(set) var activeStreamID: String?
-     private(set) var activeRunStartedAt: Date?
-+    private(set) var liveTokensPerSecond: Double?
-     private(set) var latestRunEnding: ChatRunEnding?
-     private(set) var successfulResponseCompletion: ChatStreamCoordinator.SuccessfulResponseCompletion?
-     @ObservationIgnored private(set) var completionArrivedLive = false
-@@ -1043,7 +1045,7 @@ struct HermesLostTurn: Equatable {
-         pendingBase = nil
-         latestRunEnding = nil; successfulResponseCompletion = nil
-         pendingEnding = nil; endSeenAt = nil; awaitingStart = false; stopRequested = false
--        savedTurn = nil; completedFailed = false; turnToolIDs = []
-+        savedTurn = nil; completedFailed = false; turnToolIDs = []; liveTokensPerSecond = nil
-         turnStartedAt = startedAt
-         activeRunStartedAt = Self.date(startedAt) ?? Date()
-         activeStreamID = "hermes:\(engine.storedKey ?? ""):\(startedAt.map { String($0) } ?? UUID().uuidString)"
-@@ -1088,6 +1090,10 @@ struct HermesLostTurn: Equatable {
-             successfulResponseCompletion = .init(streamID: streamID, needsTranscriptRefresh: false)
-             delegate?.streamCoordinatorApplyDone(DoneStreamEvent())
-         }
-+        if ending == .completed, let liveTokensPerSecond {
-+            delegate?.hermesApplyResponseSpeed(liveTokensPerSecond, savedRowID: savedTurn?.replyRowID)
-+        }
-+        liveTokensPerSecond = nil
-         activeStreamID = nil; activeRunStartedAt = nil
-         turnStartedAt = nil; pendingEnding = nil; endSeenAt = nil; awaitingStart = false; stopRequested = false
-         activity.turnDidEnd()
-@@ -1185,7 +1191,7 @@ struct HermesLostTurn: Equatable {
-             guard let title = payload["title"].text, !title.isEmpty else { return }
-             applyTitle(title)
-         case "session.usage":
--            if let usage = Self.contextWindow(payload["usage"]) { delegate?.hermesApplyUsage(usage) }
-+            applyUsage(payload["usage"])
-             applyPromptCache(payload)
-         case "session.info":
-             applyInfo(payload, live: live)
-@@ -1370,7 +1376,7 @@ struct HermesLostTurn: Equatable {
-         }
-         activity.turnDidComplete(payload)
-         completedFailed = ending == .failed
--        if let usage = Self.contextWindow(payload["usage"]) { delegate?.hermesApplyUsage(usage) }
-+        applyUsage(payload["usage"])
-         if savedTurn?.complete != true { savedTurn = SavedTurn(payload["persisted_turn"]) }
-         if ending == .cancelled {
-             if !isCanonical { queuedPrompts = [] }
-@@ -1421,8 +1427,12 @@ struct HermesLostTurn: Equatable {
-             }
-             let failed = HermesTurnOutcome(inflight: snapshot["inflight"]) != nil
-             completedFailed = false
--            finish(pendingEnding ?? (failed ? .failed : stopRequested ? .cancelled : .completed),
--                   seenAt: endTime(live: false))
-+            let ending = pendingEnding ?? (failed ? .failed : stopRequested ? .cancelled : .completed)
-+            finish(ending, seenAt: endTime(live: false))
-+            if ending == .completed, !failed, !running, historyFailure == nil, let newest = restored?.messages.last,
-+               newest.role == "assistant", let speed = Self.responseSpeed(snapshot["info"]["usage"]) {
-+                delegate?.hermesApplyResponseSpeed(speed, savedRowID: newest.rowID)
-+            }
-         }
-         let continuing = running && activeStreamID != nil
-         if restored != nil, !continuing || followedStart == nil || startedAt == nil { turnBase = nil }
-@@ -1864,6 +1874,15 @@ struct HermesLostTurn: Equatable {
-         )
+ enum MoveToHermesEntry: Equatable {
+     case start, resume, details, copyMissingAgain
+@@ -374,10 +373,10 @@ struct MoveToHermesQuestion: Identifiable, Equatable {
+         auth.servers.first { $0.kind == .webui && $0.id != sourceID && auth.moveRecord(forSource: $0.id) == nil }
      }
  
-+    private func applyUsage(_ usage: BotJSON) {
-+        if let context = Self.contextWindow(usage) { delegate?.hermesApplyUsage(context) }
-+        if activeStreamID != nil, let speed = Self.responseSpeed(usage), speed != liveTokensPerSecond { liveTokensPerSecond = speed }
-+    }
-+
-+    private static func responseSpeed(_ usage: BotJSON) -> Double? {
-+        usage["avg_tps"].number.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
-+    }
-+
-     private func applyPromptCache(_ frame: BotJSON) {
-         switch Self.promptCache(frame) {
-         case .warmUntil(let end): delegate?.hermesApplyPromptCache(warmUntil: end)
-@@ -1903,7 +1922,6 @@ extension HermesChatTurnCoordinator: ChatTurnCoordinating {
-         case .disconnected: return isNetworkAvailable() ? .reconnecting : .waitingForNetwork
-         }
-   
-```
-
-**File**: `HermesMobile/Models/ChatMessage.swift` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ struct ChatMessage: Decodable, Equatable, Identifiable {
-     let attachmentSource: String?
-     let displayKind: String?
-     let displayMetadata: [String: JSONValue]?
--    let turnTps: Double?
-+    var turnTps: Double?
-     let turnDuration: Double?
-     let rowID: Int?
-     let isCompacted: Bool
-```
-
-**File**: `HermesMobile/Persistence/CacheStore+Hermes.swift` (modified, +11/-0)
-```diff
-@@ -135,6 +135,17 @@ extension CacheStore {
-         try cachedHermesTranscript(serverURL: serverURL, scope: scope, in: context, limit: limit, now: now).messages
+-    func removeSource(modelContext: ModelContext) async {
++    func removeSource() async {
+         guard let source else { return }
+         done()
+-        await MoveToHermesRemoval.remove(source, auth: auth, modelContext: modelContext)
++        await auth.removeServer(source)
      }
  
-+    @MainActor
-+    static func cachedHermesResponseSpeeds(serverURL: URL, scope: String, in context: ModelContext) throws -> [Int: Double] {
-+        let serverURLString = serverURL.absoluteString
-+        let rows = try context.fetch(FetchDescriptor<CachedMessage>(predicate: #Predicate {
-+            $0.serverURLString == serverURLString && $0.sessionID == scope && $0.turnTps != nil
-+        }))
-+        return rows.reduce(into: [:]) { speeds, row in
-+            if let rowID = row.rowID { speeds[rowID] = row.turnTps }
-+        }
-+    }
-+
-     @MainActor
-     static func cachedHermesTranscript(
-         serverURL: URL,
-```
-
-**File**: `HermesMobileTests/HermesChatTurnTests.swift` (modified, +49/-0)
-```diff
-@@ -139,6 +139,55 @@ import SwiftUI
-         XCTAssertEqual(chat.model.messages.map(\.content), ["Earlier", "Hi", "From the desktop", "Sure."])
+     func copyMissingChatsAgain() {
+@@ -654,12 +653,4 @@ struct MoveToHermesNotice: Equatable {
+             : String(localized: "\(from) is a different host, so its notifications stop. \(to)’s own notifications aren’t affected.")
+         return [String(localized: "Old links and Shortcuts for chats that moved keep opening in \(to)."), notifications]
      }
- 
-+    func testTheHostsResponseSpeedShowsLiveAndStaysOnTheSavedReplies() async {
-+        let earlier = [userRow("Earlier", id: 1), assistantRow("Hi", id: 2)]
-+        let chat = await openChat(history: earlier)
-+        chat.receive(event(1, "message.start", ["turn_id": .string("t1")]))
-+        chat.receive(event(2, "message.delta", ["text": .string("Sure."), "turn_id": .string("t1")]))
-+        chat.receive(event(3, "session.usage", ["usage": .object(["avg_tps": .number(41.5)])]))
-+        XCTAssertEqual(chat.model.liveTokensPerSecond, 41.5, "a rate without context sizes still shows")
-+        chat.receive(event(4, "message.complete", ["text": .string("Sure."), "status": .string("complete"),
-+                                                    "usage": .object(["avg_tps": .number(50)]),
-+                                                    "persisted_turn": Self.savedTurn(prompt: 3, reply: 4)]))
-+        chat.receive(event(5, "session.info", ["running": .bool(false)]))
-+        XCTAssertEqual(chat.model.messages.last?.turnTps, 50, "the settled reply keeps the final rate")
-+
-+        chat.receive(event(6, "message.start", ["turn_id": .string("t2")]))
-+        XCTAssertNil(chat.model.liveTokensPerSecond, "the next reply doesn't start with the last one's rate")
-+        serveHistory(earlier + [userRow("Go", id: 3, at: 1_790_000_100), assistantRow("Sure.", id: 4, at: 1_790_000_101),
-+                                userRow("Next", id: 5, at: 1_790_000_102), assistantRow("Done.", id: 6, at: 1_790_000_103)])
-+        chat.receive(event(7, "message.complete", ["text": .string("Done."), "status": .string("complete"),
-+                                                    "usage": .object(["avg_tps": .number(30)]),
-+                                                    "persisted_turn": Self.savedTurn(prompt: 5, reply: 6)]))
-+        chat.receive(event(8, "session.info", ["running": .bool(false)]))
-+        await waitUntil("the saved turns replace the live rows") { chat.model.messages.last?.rowID == 6 }
-+        XCTAssertEqual(chat.model.messages.map(\.turnTps), [nil, nil, nil, 50, nil, 30],
-+                       "a follow-up that starts before the first turn's rows are read doesn't cost its rate")
-+    }
-+
-+    func testAFollowUpThatFinishedWhileAwayTakesItsSpeedFromTheSnapshot() async {
-+        let chat = await openChat(runtime: "tip", snapshot: canonicalSnapshot(), canonical: true)
-+        chat.receive(canonicalEvent(1, "session.info", ["running": .bool(true)], admission: "a1", generation: 1))
-+        chat.receive(canonicalEvent(2, "message.start", admission: "a1", generation: 1))
-+        chat.receive(canonicalEvent(3, "message.complete", ["text": .string("Sure."), "status": .string("complete"),
-+                                                             "usage": .object(["avg_tps": .number(50)]),
-+                                                             "persisted_turn": Self.savedTurn(prompt: 1, reply: 2)],
-+                                    admission: "a1", generation: 1))
-+        XCTAssertNotNil(chat.model.activeStreamID, "the host hasn't reported idle")
-+        chat.model.suspendStreamForBackground()
-+
-+        serveHistory([userRow("Go", id: 1, at: 1_790_000_001), assistantRow("Sure.", id: 2, at: 1_790_000_002),
-+                      userRow("Next", id: 3, at: 1_790_000_003), assistantRow("Done.", id: 4, at: 1_790_000_004)])
-+        var snapshot = canonicalSnapshot(generation: 2, epoch: "epoch-2").fields ?? [:]
-+        snapshot["info"] = .object(["profile_name": .string("default"), "usage": .object(["avg_tps": .number(37)])])
-+        chat.host.always("session.resume", .init(result: .object(snapshot)))
-+        await chat.model.reconnectStreamIfNeeded()
-+
-+        XCTAssertNil(chat.model.activeStreamID)
-+        XCTAssertEqual(chat.model.messages.map(\.content), ["Go", "Sure.", "Next", "Done."])
-+        XCTAssertEqual(chat.model.messages.map(\.turnTps), [nil, 50, nil, 37], "each reply keeps its own rate")
-+    }
-+
-     func testARelayedTurnTheHostNeverReportsRunningEndsAtItsCompletion() async {
-         let earlier = [userRow("Earlier", id: 1), assistantRow("Hi", id: 2)]
-         let chat = await openChat(history: earlier)
-```
-
-**File**: `HermesMobileTests/HermesOfflineCacheTests.swift` (modified, +19/-1)
-```diff
-@@ -366,6 +366,23 @@ import XCTest
-         XCTAssertFalse(wire.methods.contains("prompt.submit"))
-     }
- 
-+    func testCachedSpeedsReturnWhenAReopenedChatLoadsEarlierReplies() async throws {
-+        let context = try makeContext()
-+        let wire = HermesOfflineWire(rows: (3...102).map { row($0, $0.isMultiple(of: 2) ? "assistant" : "user", "Row \($0)") })
-+        wire.earlierRows = [row(1, "user", "Row 1"), row(2, "assistant", "Row 2")]
-+        let visit = makeChat(wire)
-+        await visit.model.loadMessages(modelContext: context)
-+        visit.model.hermesApplyResponseSpeed(42, savedRowID: 2)
-+        visit.model.hermesApplyResponseSpeed(50, savedRowID: 102)
-+        _ = await visit.model.loadOlderMessages()
-+
-+        let reopened = makeChat(wire)
-+        await reopened.model.loadMessages(modelContext: context)
-+        XCTAssertEqual(reopened.model.messages.last?.turnTps, 50)
-+        _ = await reopened.model.loadOlderMessages()
-+        XCTAssertEqual(reopened.model.messages.first { $0.rowID == 2 }?.turnTps, 42)
-+    }
-+
-     func testASessionShowsItsCachedTranscriptBeforeItsAppearanceCompletes() async throws {
-         let context = try makeContext()
-         let visit = makeChat(HermesOfflineWire(rows: [row(1, "user", "Hi"), row(2, "assistant", "Hello.")]))
-@@ -1228,6 +1245,7 @@ private actor HookedDrafts: ChatDraftPersisting {
-     var onRead: (() -> Void)?
-     var running = false
-     var rows: [BotJSON]
-+    var earlierRows: [BotJSON] = []
-     private(set) var methods: [String] = []
-     private(set) var prompts: [String] = []
-     var submitGate: Gate?
-@@ -1267,6 +1285,6 @@ private actor HookedDrafts: ChatDraftPersisting {
-         onRead?()
-         await messagesGate?.wait()
-         if let messagesFailure { throw messagesFailure }
--        return offset == 0 ? rows : []
-+        return offset == 0 ? rows : earlierRows
-     }
+-
+-    static func remove(_ account: ServerAccount, auth: AuthManager, modelContext: ModelContext) async {
+-        if let url = URL(string: account.urlString) {
+-            try? CacheStore.clearCache(for: url, in: modelContext)
+-            await ChatDraftStore.shared.discardDrafts(for: url)
+-        }
+-        await auth.removeServer(account)
+-    }
  }
 ```
 
-**File**: `docs/adr/0184-hermes-response-speed.md` (added, +17/-0)
+**File**: `HermesMobile/Features/MoveToHermes/MoveToHermesView.swift` (modified, +2/-6)
 ```diff
-@@ -0,0 +1,17 @@
-+# 0184. Response speed on Hermes chats
+@@ -1,10 +1,8 @@
+-import SwiftData
+ import SwiftUI
+ import UIKit
+ 
+ struct MoveToHermesSheet: View {
+     @Environment(\.dismiss) private var dismiss
+-    @Environment(\.modelContext) private var modelContext
+     @State private var model: MoveToHermesModel
+     @State private var isSigningIn = false
+     @State private var isConfirmingFinish = false
+@@ -107,8 +105,7 @@ struct MoveToHermesSheet: View {
+ 
+     private func removeSource() {
+         let model = model
+-        let modelContext = modelContext
+-        Task { await model.removeSource(modelContext: modelContext) }
++        Task { await model.removeSource() }
+         dismiss()
+     }
+ 
+@@ -760,7 +757,6 @@ private struct MoveToHermesNoticeScreen<Actions: View>: View {
+ struct MoveToHermesBanner: View {
+     let serverID: String
+     @Environment(AuthManager.self) private var auth
+-    @Environment(\.modelContext) private var modelContext
+     @State private var request: Request?
+     @State private var isConfirmingRemove = false
+     private let notices = MoveToHermesNotices.shared
+@@ -864,7 +860,7 @@ struct MoveToHermesBanner: View {
+ 
+     private func remove(_ notice: MoveToHermesNotice) {
+         guard let source = auth.servers.first(where: { $0.id == notice.sourceID }) else { return }
+-        Task { await MoveToHermesRemoval.remove(source, auth: auth, modelContext: modelContext) }
++        Task { await auth.removeServer(source) }
+     }
+ }
+ 
+```
+
+**File**: `HermesMobile/Features/SessionList/SessionRowView.swift` (modified, +10/-0)
+```diff
+@@ -584,6 +584,16 @@ enum SessionRowDisplaySettings {
+     }
+ }
+ 
++enum ServerPreferences {
++    static func remove(for server: URL, in defaults: UserDefaults) {
++        KanbanBoardPreference.save(nil, for: server, in: defaults)
++        SessionNavigationPersistence.save(nil, for: server, defaults: defaults)
++        defaults.removeObject(forKey: SessionRowDisplaySettings.showCliSessionsKey(for: server))
++        defaults.removeObject(forKey: SessionRowDisplaySettings.showClaudeCodeSessionsKey(for: server))
++        FileTreeExpansionStore.removeAll(server: server, in: defaults)
++    }
++}
 +
-+Area: chat
+ enum SessionSidebarDisclosureSettings {
+     static let profilesAreExpandedKey = "sessionSidebar.profilesAreExpanded"
+     static let projectsAreExpandedKey = "sessionSidebar.projectsAreExpanded"
+```
+
+**File**: `HermesMobile/Features/Settings/SettingsServerPage.swift` (modified, +1/-1)
+```diff
+@@ -309,7 +309,7 @@ struct SettingsServerPage: View {
+     private func remove() async {
+         let wasActive = isActive
+         isRemoving = true
+-        await MoveToHermesRemoval.remove(account, auth: authManager, modelContext: modelContext)
++        await authManager.removeServer(account)
+         if !wasActive {
+             isRemoving = false
+             dismiss()
+```
+
+**File**: `HermesMobile/Features/Workspace/FileBrowserViewModel.swift` (modified, +9/-1)
+```diff
+@@ -297,7 +297,15 @@ struct FileTreeExpansionStore {
+ 
+     init(scope: String, defaults: UserDefaults = .standard) {
+         self.defaults = defaults
+-        key = "fileTree.expanded|\(scope)"
++        key = Self.prefix + scope
++    }
 +
-+## Show the host's rolling rate
++    private static let prefix = "fileTree.expanded|"
 +
-+Hermes reports `avg_tps` inside the nested `usage` of `session.usage` and `message.complete`. It is output tokens over latency across the last ten model calls, so on a short turn it includes calls from earlier replies. It is not a rate for one reply. Hermex shows it as Response Speed because Hermes Desktop and the TUI show the same number, and Hermes sends nothing narrower. Timing the deltas on the phone would count tool runs and network stalls. The host leaves the field out when a provider reports no latency, and Hermex then shows no speed.
++    static func removeAll(server: URL, in defaults: UserDefaults) {
++        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("\(prefix)\(server.absoluteString)|") {
++            defaults.removeObject(forKey: key)
++        }
+     }
+ 
+     func load() -> Set<String>? {
+```
+
+**File**: `HermesMobile/HermesMobileApp.swift` (modified, +6/-2)
+```diff
+@@ -93,14 +93,18 @@ struct HermexCommands: Commands {
+ @main
+ struct HermesMobileApp: App {
+     @UIApplicationDelegateAdaptor(PushAppDelegate.self) private var pushDelegate
+-    @State private var authManager = AuthManager()
++    @State private var authManager: AuthManager
+     @AppStorage(AppTheme.storageKey) private var appTheme = AppTheme.system
+     private let cacheContainer: ModelContainer
+ 
+     init() {
+         LaunchSignpost.begin()
+         TemporaryFile.sweepLeftovers()
+-        cacheContainer = CacheContainer.open()
++        let container = CacheContainer.open()
++        cacheContainer = container
++        let auth = AuthManager()
++        auth.clearCache = { try? CacheStore.clearCache(for: $0, in: container.mainContext) }
++        _authManager = State(initialValue: auth)
+         CacheContainer.purgeOldHistoryAfterLaunch(in: cacheContainer)
+         _ = RatingPromptState.shared
+         ChatTranscriptDisplaySettings.migrateThinkingAndToolCards()
+```
+
+**File**: `HermesMobile/LiveActivities/AgentLiveActivityManager.swift` (modified, +19/-1)
+```diff
+@@ -67,6 +67,10 @@ extension AgentRunActivityAttributes {
+         return isHermesSession ? nil : AgentRunActivityPushTarget(server: server, sessionID: sessionID)
+     }
+ 
++    var owningServer: URL? {
++        server ?? bot.flatMap { HermesDeepLink.botDestination(from: $0.destinationURL)?.server }
++    }
 +
-+Checked at the `HERMES_AGENT_TESTED_SHA` pin (2e0157dd) in `tui_gateway/server.py` (`_get_usage`) and `gateway/session_usage.py`.
+     var isHermesSession: Bool { bot == nil && sessionID.hasPrefix(AgentRunTapTarget.hermesSessionPrefix) }
+ 
+     var hermesProfile: String? {
+@@ -280,7 +284,7 @@ final class AgentLiveActivityManager: AgentLiveActivityManaging {
+         rawResponseText = ""
+         currentAttributes = attributes
+         drivenPushSessionID = pushSessionID ?? bot?.pushSessionID
+-        drivenPushServer = server ?? bot.flatMap { HermesDeepLink.botDestination(from: $0.destinationURL)?.server }
++        drivenPushServer = attributes.owningServer
+         rememberPushKey()
+         let state = AgentRunActivityAttributes.ContentState.initial(
+             sessionID: normalizedSessionID,
+@@ -665,6 +669,14 @@ final class AgentLiveActivityManager: AgentLiveActivityManaging {
+         return true
+     }
+ 
++    func endActivities(of server: URL) async {
++        if currentAttributes?.owningServer == server { reset() }
++        pushKeys.forget(server: server)
++        for persisted in await activities() where persisted.attributes.owningServer == server {
++            await persisted.end(nil, dismissalPolicy: .immediate)
++        }
++    }
 +
-+## Keep the rate through history refreshes
+     func dismissFinishedActivity(from url: URL) async {
+         guard let requestedID = AgentRunTapTarget.activityID(from: url),
+               let tapped = await activities().first(where: {
+@@ -1231,6 +1243,12 @@ final class LiveActivityPushKeys {
+         record(nil, for: identity)
+     }
+ 
++    func forget(server: URL) {
++        let entries = entries
++        let kept = entries.filter { !$0.key.hasPrefix("\(server.absoluteString)\n") }
++        if kept.count != entries.count { store(kept) }
++    }
 +
-+Saved session rows carry no rate, and a finished turn is replaced by its saved rows moments later. Hermex keeps each rate under the saved reply's row ID, which `persisted_turn.final_assistant_row_id` names in `message.complete`, and puts it back on every history read, older page and cache write. The first history read of an open chat also takes every rate the cache holds, because an older page would otherwise overwrite its cached rows without them. A queued follow-up can start before the finished turn's rows are read, so the rate can't depend on pairing the live row with the saved one.
+     func prune(keeping identities: Set<Identity>) {
+         let entries = entries
+         let kept = Set(identities.map(\.storageKey))
+```
+
+---
+
+### Incident Patch 3: `94f755c0` (2026-12-30)
+**Commit Message**: fix(chat): show very long paragraphs and logs in replies (#2125)
+
+## Linked issue
+
+None. Found while looking into something else, and no issue was filed
+for it.
+
+## What changed
+
+A reply with one very tall block of text showed up blank: a paragraph of
+about 6,000 characters, a long log with no blank lines, 1,500 lines of
+code, or 2,000 characters at a large accessibility text size. The
+header, message buttons and composer were there, but the text wasn't,
+and scrolling didn't bring it back.
+
+Replies use a custom text renderer so you can select text in them. iOS
+draws such a block as one image, and it can't make an image taller than
+the graphics limit, so it drew nothing. On the iPhone 17 simulator,
+8,192 pixels draws and 8,193 doesn't (2,730 points at 3x).
+
+Blocks taller than 2,000 points now draw as ordinary text, which has no
+limit. Their letter positions are read from the text layout instead, so
+you can still select inside them. Shorter blocks keep the renderer,
+because reading the layout for every block made scrolling a
+60,000-character reply slower.
+
+The limit and the reason for both paths are in ADR 0052.
+
+## How it was tested
+
+Signed Debug build on an iPhone 17 simulator (iOS
+
+**File**: `HermesMobile/Features/Chat/ResponseTextSelection.swift` (modified, +16/-5)
+```diff
+@@ -288,15 +288,21 @@ private struct RegisteredResponseSelectionLeaf: ViewModifier {
+     let scope: ResponseSelectionScope
+     @State private var geometry = ResponseGlyphGeometry()
+     @State private var id = UUID()
++    @State private var isTooTallForRenderer = false
+ 
+     func body(content: Content) -> some View {
+         Group {
+-            if scope.collectsGlyphs {
++            if scope.collectsGlyphs, isTooTallForRenderer {
++                content.onPreferenceChange(Text.LayoutKey.self) { [geometry, text] layouts in
++                    geometry.measure(layouts.first?.layout, text: text)
++                }
++            } else if scope.collectsGlyphs {
+                 content.textRenderer(ResponseSelectionRenderer(geometry: geometry, text: text))
+             } else {
+                 content
+             }
+         }
++        .onGeometryChange(for: Bool.self) { $0.size.height > ResponseSelectionRenderer.maxHeight } action: { isTooTallForRenderer = $0 }
+         .background(ResponseSelectionMarker(scope: scope, id: id, text: text, separator: separator, tableColumn: tableColumn, geometry: geometry))
+         .preference(key: ResponseSelectionOrderKey.self, value: .leaf(id))
+     }
+@@ -351,29 +357,34 @@ struct ResponseSelectionGlyph {
+ final class ResponseGlyphGeometry: @unchecked Sendable {
+     private let lock = NSLock()
+     private var storage: [ResponseSelectionGlyph] = []
++    private var measured: Text.Layout?
+ 
+     var glyphs: [ResponseSelectionGlyph] {
+         lock.lock()
+         defer { lock.unlock() }
+         return storage
+     }
+ 
+-    func replace(_ glyphs: [ResponseSelectionGlyph]) {
++    func measure(_ layout: Text.Layout?, text: String) {
+         lock.lock()
+-        storage = glyphs
+-        lock.unlock()
++        defer { lock.unlock() }
++        guard layout != measured else { return }
++        measured = layout
++        storage = layout?.responseGlyphs(in: text) ?? []
+     }
+ }
+ 
+ struct ResponseSelectionImageAttribute: TextAttribute {}
+ 
+ private struct ResponseSelectionRenderer: TextRenderer {
++    static let maxHeight: CGFloat = 2_000
 +
-+The host replays at most 512 events, so a long reply that finishes in the background often arrives without its `message.complete`. The rate then comes from the attach snapshot's `info.usage` and goes to the newest saved reply. It is a session-wide rolling rate, so it belongs to the newest reply whichever turn Hermex was following. Replies Hermex never followed have no rate.
+     let geometry: ResponseGlyphGeometry
+     let text: String
+ 
+     func draw(layout: Text.Layout, in context: inout GraphicsContext) {
+         for line in layout { context.draw(line) }
+-        geometry.replace(layout.responseGlyphs(in: text))
++        geometry.measure(layout, text: text)
+     }
+ }
+ 
+```
+
+**File**: `HermesMobileTests/ResponseSelectionTests.swift` (modified, +33/-0)
+```diff
+@@ -149,6 +149,39 @@ final class ResponseSelectionTests: XCTestCase {
+         XCTAssertLessThan(tallest * 3, 8_000, "iOS leaves out a text view taller than about 8,000 pixels")
+     }
+ 
++    func testATallParagraphIsDrawnAndSelectable() async throws {
++        let text = Array(repeating: "A line of a long log", count: 600).joined(separator: "\n")
++        let controller = ResponseSelectionController()
++        controller.loadViewIfNeeded()
++        controller.host.rootView = AnyView(ScrollView { Text(verbatim: text).responseSelectableText(text) }
++            .scrollIndicators(.hidden)
++            .responseSelectionDocument(controller.scope))
++        let window = try showWindow(controller, height: 400)
++        window.backgroundColor = .systemBackground
++        defer { window.isHidden = true }
++        await render(window)
++        await render(window)
 +
-+Lives in: `HermesMobile/Features/Chat/HermesChatTurnCoordinator.swift`, `HermesMobile/Features/Chat/ChatViewModel.swift`
++        let leaf = try XCTUnwrap(controller.input.leaves.allObjects.first)
++        XCTAssertGreaterThan(leaf.bounds.height * window.traitCollection.displayScale, 16_384, "The sample must be taller than any texture")
++        XCTAssertTrue(try drawsAnything(window))
++        let line = controller.input.selectionRects(for: ResponseTextRange(NSRange(location: 0, length: 6)))
++        XCTAssertFalse(line.isEmpty)
++    }
++
++    private func drawsAnything(_ window: UIWindow) throws -> Bool {
++        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
++            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
++        }
++        let source = try XCTUnwrap(image.cgImage)
++        let area = CGRect(x: 0, y: 0, width: source.width, height: source.height)
++        var pixels = [UInt8](repeating: 0, count: source.width * source.height)
++        let context = CGContext(data: &pixels, width: source.width, height: source.height, bitsPerComponent: 8,
++                                bytesPerRow: source.width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
++        try XCTUnwrap(context).draw(source, in: area)
++        return pixels.contains { abs(Int($0) - Int(pixels[0])) > 64 }
++    }
++
+     private func selectionInput(
+         for markdown: String, width: CGFloat = 390, defaults: UserDefaults = .standard
+     ) async -> ResponseSelectionInput {
+```
+
+**File**: `docs/adr/0052-markdown-reply-rendering.md` (modified, +8/-0)
+```diff
+@@ -97,3 +97,11 @@ Drawing a reply so it can be selected costs far more than drawing it plainly, si
+ A finger resting on a still transcript (`.tracking`) doesn't count as scrolling, so a long press can select. Media loading follows `reach` alone and doesn't wait for the scroll to end.
+ 
+ Lives in: `HermesMobile/Features/Chat/ResponseTextSelection.swift`
++
++## Never draw a tall text block with a text renderer
++
++SwiftUI draws a `Text` that has a `TextRenderer` into one texture. Past the GPU's height limit the texture can't be made (`RBLayer: unable to create texture`) and the text is blank, while plain `Text` is drawn in tiles and has no limit. The limit is in pixels: on the iPhone 17 simulator 8,192 draws and 8,193 doesn't, which is 2,730 points at 3x and would be 4,096 at 2x. Metal documents 16,384 for the GPUs in current iPhones, so a device may draw more; that is not confirmed. A 6,000-character paragraph was enough, or a 2,000-character one at a large accessibility text size.
++
++A block over `ResponseSelectionRenderer.maxHeight` is therefore drawn plainly, and its glyph places come from `Text.LayoutKey` instead, so it can still be selected. Shorter blocks keep the renderer: `LayoutKey` holds an anchor that changes on every scrolled frame, and reading it for the hundreds of blocks in a 60,000-character reply raised a frame from 0.2 to 2 ms in a Debug build. For the same reason `ResponseGlyphGeometry.measure(_:text:)` skips a layout it already has.
++
++Lives in: `HermesMobile/Features/Chat/ResponseTextSelection.swift`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2019** (2026-12-22): docs(readme): refresh screenshots for Hermex 2.7 (@uzairansaruzi)
-- **PR #2018** (2026-12-22): fix(chat): show response speed on Hermes chats (@uzairansaruzi)
-- **PR #2017** (2026-12-22): fix(usage-reports): send a week's report again when it didn't arrive (@uzairansaruzi)
-- **PR #2015** (2026-12-22): chore(release): Hermex 2.7 changelog (@uzairansaruzi)
-- **PR #2013** (2026-12-22): chore(release): date Hermex 2.6 and bump to 2.7 (@uzairansaruzi)
-- **PR #2012** (2026-12-21): feat(push): show bot avatars in notifications (@uzairansaruzi)
+- **PR #2128** (2026-12-30): fix(servers): clear everything a removed server left on the device (@uzairansaruzi)
+- **PR #2127** (2026-12-30): fix(chat): draw formulas that have an equation number (@uzairansaruzi)
+- **PR #2126** (2026-12-30): fix(chat): paste documents copied in the Files app (@uzairansaruzi)
+- **PR #2125** (2026-12-30): fix(chat): show very long paragraphs and logs in replies (@uzairansaruzi)
+- **PR #2124** (2026-12-30): fix(home): keep the sidebar as you left it when you return to the app (@uzairansaruzi)
+- **PR #2123** (2026-12-30): fix(screen): let iPhone users paste text from the keyboard row (@moveingsun)
 
 ---
 
@@ -3356,33 +2741,37 @@ t/s](https://github.com/user-attachments/assets/4690039e-b8d6-4ccf-833d-457c6d79
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bots): keep room drafts through shares, stale lists and moved replies
+## X. chat): avoid an iOS 18 crash when a chat closes
 
 **RULE**:
-When implementing operations in `HermesMobile/Features/Bots/BotGroupRoom.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in uzairansaruzi/hermex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `HermesMobile/Features/Chat/HermesReplySpeech.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in uzairansaruzi/hermex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f1dd4a1`: bots): keep room drafts through shares, stale lists and moved replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `51488eca`: chat): avoid an iOS 18 crash when a chat closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `HermesMobile/Features/Bots/BotGroupRoom.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `HermesMobile/Features/Chat/HermesReplySpeech.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    func isBehind(_ other: BotGroupRoom) -> Bool {
-        (epoch ?? 0, latestSeq) < (other.epoch ?? 0, other.latestSeq)
-    }
+    deinit {
+        playback?.cancel()
+        Task { @MainActor [streams, player] in
+            streams.forEach { $0.stream.stop() }
+            player?.stop()
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    isolated deinit {
+        stop()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f1dd4a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `51488eca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

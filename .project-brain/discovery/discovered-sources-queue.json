@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T07:28:18.287Z",
+  "updated_at": "2026-12-30T07:58:37.809Z",
   "stats": {
-    "total_discovered": 24560,
-    "approved_pending_harvest": 23368,
+    "total_discovered": 24568,
+    "approved_pending_harvest": 23376,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23329,
+      "COMMUNITY_AND_EXPERT": 23337,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
@@ -532011,6 +532011,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
         "fileName": "erkamyaman-unslop-anything-learnings.md"
+      }
+    },
+    "SRC-ABCEA5B056A1": {
+      "id": "SRC-ABCEA5B056A1",
+      "url": "https://github.com/user-attachments/assets/4629e5af-0455-459f-b990-c072b635c229",
+      "title": "https://github.com/user-attachments/assets/4629e5af-0455-459f-b990-c072b635c229",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:36.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-5A33FE1D9F18": {
+      "id": "SRC-5A33FE1D9F18",
+      "url": "https://github.com/user-attachments/assets/5e535804-4774-4f0f-a679-b9f1adef1849",
+      "title": "https://github.com/user-attachments/assets/5e535804-4774-4f0f-a679-b9f1adef1849",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:36.620Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-C0027FC9CD89": {
+      "id": "SRC-C0027FC9CD89",
+      "url": "https://forums.swift.org/t/pointer-being-freed-was-not-allocated-unless-i-have-an-empty-deinit/84034",
+      "title": "https://forums.swift.org/t/pointer-being-freed-was-not-allocated-unless-i-have-an-empty-deinit/84034",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:36.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-6FB5D39C7743": {
+      "id": "SRC-6FB5D39C7743",
+      "url": "https://github.com/swiftlang/swift/commit/29245e4ef29d7cd039c31918993f7d25aae8382b",
+      "title": "https://github.com/swiftlang/swift/commit/29245e4ef29d7cd039c31918993f7d25aae8382b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:37.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-1C771461BE40": {
+      "id": "SRC-1C771461BE40",
+      "url": "https://github.com/uzairansaruzi/hermex/issues/1072",
+      "title": "https://github.com/uzairansaruzi/hermex/issues/1072",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:37.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-6243463A57A4": {
+      "id": "SRC-6243463A57A4",
+      "url": "https://host`/",
+      "title": "https://host`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:37.425Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-43D3DB68C02C": {
+      "id": "SRC-43D3DB68C02C",
+      "url": "https://host:8443`",
+      "title": "https://host:8443`",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:37.617Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-7D31565CD627": {
+      "id": "SRC-7D31565CD627",
+      "url": "https://host/hermes%60",
+      "title": "https://host/hermes%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:58:37.809Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
       }
     }
   }

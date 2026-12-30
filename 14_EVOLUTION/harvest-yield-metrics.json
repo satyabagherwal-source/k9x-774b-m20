@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T07:45:12.309Z",
-  "total_cycles_completed": 21370,
-  "total_learnings_persisted": 21370,
-  "total_rules_promoted": 17934,
+  "last_updated": "2026-12-30T07:58:30.884Z",
+  "total_cycles_completed": 21372,
+  "total_learnings_persisted": 21372,
+  "total_rules_promoted": 17935,
   "history": [
-    {
-      "timestamp": "2026-12-29T13:39:27.569Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T13:39:41.211Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T13:54:07.008Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T07:45:12.309Z",
       "repository": "juicedata/juicefs",
       "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T07:58:22.558Z",
+      "repository": "InternScience/Sage-A1.5",
+      "learningId": "learn-huggingface-internscience-sage-a1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T07:58:30.884Z",
+      "repository": "uzairansaruzi/hermex",
+      "learningId": "learn-github-uzairansaruzi-hermex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

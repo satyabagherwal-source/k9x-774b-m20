@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T07:45:22.661Z",
+  "last_updated": "2026-12-30T07:58:41.301Z",
   "total_records": 5032,
   "domains": {
     "A": {
@@ -26203,8 +26203,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0f7d13f36e0ff672acc0cf3933059cbeef124af195deeced14171fb550546a56",
-      "created_at": "2026-12-30T06:11:00.431Z"
+      "content_hash": "4fc1ee0b50745a8d5fcb50606bc7ca8a605ec611724d89adc2aa03d72808cd0d",
+      "created_at": "2026-12-30T07:58:41.301Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -31066,8 +31066,8 @@
       "title": "Research & Knowledge Intelligence: InternScience/Sage-A1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-research-knowledge-intelligence-internscience-sage-a1.md",
       "repository": "InternScience/Sage-A1.5",
-      "content_hash": "7ff2479c6f81f3cf00305697ec3c253a9b983abb3c44a0bf5ae41e9d06e6fc0c",
-      "created_at": "2026-12-22T04:59:33.265Z"
+      "content_hash": "5e5d1b31e7e7eafe71bc8a6c0e996e8682fb3be3157f7ca8daab4017b7e88746",
+      "created_at": "2026-12-30T07:58:22.971Z"
     },
     "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants",
@@ -31135,8 +31135,8 @@
       "title": "Research & Knowledge Intelligence: hf-internscience-sage-a1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-learnings-research-knowledge-intelligence-hf-internsc.md",
       "repository": "hf-internscience-sage-a1.5-learnings",
-      "content_hash": "83eff99b3c34526191df3bea8d0463cfb4c428cd792deccf73640671d339f5c1",
-      "created_at": "2026-12-22T04:59:50.966Z"
+      "content_hash": "5b5688ae300ed9a234d195ae89d55125cc2a7a47e637100db4d21bcd1b90e56b",
+      "created_at": "2026-12-30T07:58:35.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants",
@@ -64488,8 +64488,8 @@
       "title": "Content & Information Intelligence: uzairansaruzi/hermex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-content-information-intelligence-uzairansaruzi-hermex-core-.md",
       "repository": "uzairansaruzi/hermex",
-      "content_hash": "56b0aca04b6db1f39042c4813a979bdf2fb3da68b78535a77c96f2b7c8635fbb",
-      "created_at": "2026-12-23T07:42:30.086Z"
+      "content_hash": "9d3da23b33bf0b3487df970d53fae945324f0acd69c5afa18cb023b8099f9b51",
+      "created_at": "2026-12-30T07:58:31.733Z"
     },
     "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
@@ -64497,8 +64497,8 @@
       "title": "Content & Information Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-learnings-content-information-intelligence-uzairansaruzi-he.md",
       "repository": "uzairansaruzi-hermex-learnings",
-      "content_hash": "951738a09ce4b25e015c76f3cb6c7fe2666d2f23429660a521e12c35482849ea",
-      "created_at": "2026-12-23T07:42:42.482Z"
+      "content_hash": "8b89ba7602f9a15138cb54f360505d651a55afa19b577aafead4786986ef7dc1",
+      "created_at": "2026-12-30T07:58:38.811Z"
     },
     "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings": {
       "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
