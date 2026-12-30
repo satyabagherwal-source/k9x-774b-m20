@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T01:31:11.985Z",
+  "last_updated": "2026-12-30T01:46:03.973Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42664,
+  "total_items": 42672,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "a6620aa8",
-      "content_hash": "ac68d39330c3a8f691b025983a6932afe482b462335de7c022c750f0bb70034e",
+      "source_version": "f0d226a7",
+      "content_hash": "4349e1bc44579a1513e0bdbd7b7306522de54da821e5805a01c8a962de9ada83",
       "domain_letter": "B",
-      "persisted_at": "2026-12-27T08:51:59.108Z"
+      "persisted_at": "2026-12-30T01:45:49.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "a6620aa8",
-      "content_hash": "beeaaeee5954b79b4bfc3bf59197bd4bcce562a20f5c4ee68fe2f60699fd1e37",
+      "source_version": "f0d226a7",
+      "content_hash": "b9de0089c14a9cbed75f8451fa5e13ac9e18eca6caccd6ea72735563e0e72234",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T08:51:59.615Z"
+      "persisted_at": "2026-12-30T01:45:49.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b4a09e8edd6484d24a1e64f317509fc35661951b1d87ca348e9ca661486eefb",
+      "content_hash": "9bbb4abdeb4939cb616b5e11b97ecf6323a4050a3fd0670926f0e166fb0fdea4",
       "domain_letter": "B",
-      "persisted_at": "2026-12-27T08:56:44.318Z"
+      "persisted_at": "2026-12-30T01:46:03.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "b351f9b393116af1ff602c0c011e97d853527c12a9b3180377e92c96ae7967ba",
+      "content_hash": "be98619c381c50107a9d4e7015d4fad49507e136e29b7eb7111afb19e2c923e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T08:56:44.743Z"
+      "persisted_at": "2026-12-30T01:46:03.973Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215629,8 +215629,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "a6620aa8",
-      "content_hash": "e7159d1aa212099fe1c2c6d968ea0de50614ec241902de40c20e42f77a2a2d33",
+      "source_version": "f0d226a7",
+      "content_hash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -216073,6 +216073,11 @@
           "number": 15761,
           "title": "use longest prefix matching for hybrid subnet groups",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16532,
+          "title": "Document new backport-approval process",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216080,7 +216085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T08:51:57.709Z",
+      "verified_at": "2026-12-30T01:45:47.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232379,10 +232384,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0a0a2e69",
-      "content_hash": "0b0243ebb1ca205e2cff474e207b6c267da1175fe407edd5520a9e7d22ce4d84",
+      "source_version": "28b758e8",
+      "content_hash": "9b1d5f50195458a1787eba13a055185613bb78e9a7bc31b7a5af27fec8ad9566",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T15:39:03.318Z"
+      "persisted_at": "2026-12-30T01:45:51.454Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -232391,10 +232396,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0a0a2e69",
-      "content_hash": "bc5ef2e7f013505b7ff35e912169630561051d228590e60a3f37cc1de6a3e23d",
+      "source_version": "28b758e8",
+      "content_hash": "5f0950bd7e4b98d5292629e8cccd970619429a4299c0025060b88cbc2a562e6b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T15:39:03.636Z"
+      "persisted_at": "2026-12-30T01:45:51.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -232403,10 +232408,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0a0a2e69",
-      "content_hash": "6c35c3323e0be16433b1ca3927ccaaf7ab9be6e0fee77ccadf49ce1db592e621",
+      "source_version": "28b758e8",
+      "content_hash": "ea5cf102c9431026bd78f5615d0c24381ba605eac7e2adc74224b324fea42a99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:39:03.909Z"
+      "persisted_at": "2026-12-30T01:45:52.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -246727,8 +246732,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "653d9b9f",
-      "content_hash": "7e9551ba38aa7711f40a7a33fb98a426e27ed05d0cf510af809e4dae2e89b24b",
+      "source_version": "a83ce671",
+      "content_hash": "7d540b731c10dc88251b8eb128c8367a09a8adb09bf7cfab67c1da89cb1d900a",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -246881,6 +246886,11 @@
           "number": 16216,
           "title": "Switch Windows releases to Linux cross-compilation with Corgi",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16530,
+          "title": "Preserve prompt prefixes when tools change on Anthropic and OpenAI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246888,7 +246898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T01:46:11.315Z",
+      "verified_at": "2026-12-30T01:45:36.929Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246930,10 +246940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "653d9b9f",
-      "content_hash": "4df6bd0983c0bd136467bddabc9069b7ffbcff1114793befd2afcf574d558599",
+      "source_version": "a83ce671",
+      "content_hash": "e914e90134fb855be572b0bae0679acef9138a51e2f96430d66cab06bc022146",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T01:46:12.512Z"
+      "persisted_at": "2026-12-30T01:45:38.550Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -246942,10 +246952,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "653d9b9f",
-      "content_hash": "893aeebc02f67c3ba6e1cdbc1f3b61ce6351ee4cd3380dac5105136b7422d5a8",
+      "source_version": "a83ce671",
+      "content_hash": "41933c0a6aafac31314242228ff6d7e83d521bb8c963269a7b1bb537d874c353",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:46:13.087Z"
+      "persisted_at": "2026-12-30T01:45:39.144Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -246967,9 +246977,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "28b6f9cc4e7d00f4273141f1599b2973bf0cb1c2b89d87c6f215448f2f03bccc",
+      "content_hash": "78eb958ebedd8f16ffbb085552c25b2c814d73bed7be15341ad81b344434290e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T01:46:22.055Z"
+      "persisted_at": "2026-12-30T01:45:57.704Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -246979,9 +246989,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "50be6a4adc86044ba06f54c1f603ac35d7f23ba792ea0cc500d0485155d2ab39",
+      "content_hash": "84e516eaafb9be67d73b002ac855ac0e2d967ee64b60f34695451d065e0a3aa5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:46:22.608Z"
+      "persisted_at": "2026-12-30T01:45:58.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -300154,8 +300164,8 @@
       "slug": "tiangolo-fastapi",
       "platform": "github",
       "source_url": "https://github.com/tiangolo/fastapi",
-      "source_version": "2d6a8849",
-      "content_hash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
+      "source_version": "a9b888c8",
+      "content_hash": "c81d679f0af3cba00d20ed0d7dbd5622a1daadfc37407787a4d5048b37465ada",
       "dossier_path": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "promoted_rules": [
@@ -300178,6 +300188,11 @@
           "number": 15352,
           "title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16531,
+          "title": "🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -300185,7 +300200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:18:08.401Z",
+      "verified_at": "2026-12-30T01:45:41.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300213,10 +300228,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "repository": "fastapi/fastapi",
-      "source_version": "2d6a8849",
-      "content_hash": "567dcaef04dacb3882139932137951e2d8716f603c8141606b0ffdc898ba2c54",
+      "source_version": "a9b888c8",
+      "content_hash": "02aeee2598b2b5f4cb9fb0eafb28e407be476225ea2936d147c85897c6394f3f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:18:09.634Z"
+      "persisted_at": "2026-12-30T01:45:42.798Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi",
@@ -300225,10 +300240,10 @@
       "relative_path": "08_VERIFICATION/tiangolo-fastapi-verification-protocol-empirical-defect-shield-for-fastapi-fasta.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastapi/fastapi",
       "repository": "fastapi/fastapi",
-      "source_version": "2d6a8849",
-      "content_hash": "e265e646913508561c99e2cd5caf622795bbbccbcab9a16cc19f35a861280ef9",
+      "source_version": "a9b888c8",
+      "content_hash": "fd015fbdace37d962454686c53fbe6ebffd8d66c0d34ebc87977a5bd11b6ddc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:18:09.963Z"
+      "persisted_at": "2026-12-30T01:45:43.339Z"
     },
     "rule-8960": {
       "learning_id": "rule-8960",
@@ -300288,9 +300303,9 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8c836c80e97ed414763ce6e5b1ae1672246c15a718951861635a060ac1a6392",
+      "content_hash": "40ad14442fa91a575e81ee8ad8eb3beec6adaaea998899a637fdbdb143d446f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:18:24.013Z"
+      "persisted_at": "2026-12-30T01:46:01.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings",
@@ -300300,9 +300315,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tiangolo-fastapi-learnings",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e907811f20ba3c2ae2fffd203ae2a544d302b9300f7ae32472db6aff88287845",
+      "content_hash": "034a7dab1eccde220f79e8fd84d47a2911334a27bb12ec88f07391760f07e21d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:18:24.322Z"
+      "persisted_at": "2026-12-30T01:46:01.906Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-",
@@ -601923,6 +601938,108 @@
       "content_hash": "025ed700c3f4ae39f6635d737065b537411cf3b3960098e2de0edde6f30c9a60",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T01:31:10.991Z"
+    },
+    "rule-16530": {
+      "learning_id": "rule-16530",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16530,
+      "title": "Preserve prompt prefixes when tools change on Anthropic and OpenAI",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "a83ce671",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:45:36.929Z"
+    },
+    "candidate_directive-preserve-prompt-prefixes-when-tools-change-on-anthropic-and-openai": {
+      "item_id": "candidate_directive-preserve-prompt-prefixes-when-tools-change-on-anthropic-and-openai",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-49AG-preserve-prompt-prefixes-when-tools-change-on-anthropic-and-openai.md",
+      "title": "Preserve prompt prefixes when tools change on Anthropic and OpenAI",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed33783c1364e4115e11217a904bd44a671638fd87ddbea493b57892a91f0459",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T01:45:57.257Z"
+    },
+    "rule-16531": {
+      "learning_id": "rule-16531",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16531,
+      "title": "🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`",
+      "source_url": "https://github.com/tiangolo/fastapi",
+      "source_version": "a9b888c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:45:41.202Z"
+    },
+    "candidate_directive-fix-pep-695-dependency-aliases-wrapped-in-annotated": {
+      "item_id": "candidate_directive-fix-pep-695-dependency-aliases-wrapped-in-annotated",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4C5W-fix-pep-695-dependency-aliases-wrapped-in-annotated.md",
+      "title": "🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`",
+      "repository": "tiangolo-fastapi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd1df608490a01a302db32d0e9e17e325b955685669468c4dae321c1ec9e245f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T01:46:00.980Z"
+    },
+    "rule-16532": {
+      "learning_id": "rule-16532",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16532,
+      "title": "Document new backport-approval process",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f0d226a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:45:47.810Z"
+    },
+    "candidate_directive-document-new-backport-approval-process": {
+      "item_id": "candidate_directive-document-new-backport-approval-process",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42WS-document-new-backport-approval-process.md",
+      "title": "Document new backport-approval process",
+      "repository": "cilium/cilium",
+      "source_version": "f0d226a7",
+      "content_hash": "7f70f899993d38cc199dde54ba977d79ec2fb226fffe27aadde1576d73c9c3cd",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-30T01:45:48.989Z"
+    },
+    "candidate_directive-preserve-sync-state-across-consolidation-pauses": {
+      "item_id": "candidate_directive-preserve-sync-state-across-consolidation-pauses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-44FC-preserve-sync-state-across-consolidation-pauses.md",
+      "title": "preserve sync state across consolidation pauses",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "28b758e8",
+      "content_hash": "e54cd2dcc0f6e235f1635bd3ea1428393d2c267359d541665f36969bd80fe135",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:45:50.954Z"
+    },
+    "candidate_directive-docs-document-new-backport-approval-process": {
+      "item_id": "candidate_directive-docs-document-new-backport-approval-process",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DQA-docs-document-new-backport-approval-process.md",
+      "title": "docs: Document new backport-approval process",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33ca49c187ace878e2683693c15ef2dde08700948ae4d1901172f11c53812db0",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-30T01:46:03.010Z"
     }
   },
   "ai-builder-brain": {

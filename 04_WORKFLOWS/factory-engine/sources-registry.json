@@ -86,8 +86,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T01:31:04.856Z",
-    "lastVerified": "2026-12-30T01:31:04.856Z",
+    "lastChecked": "2026-12-30T01:45:55.400Z",
+    "lastVerified": "2026-12-30T01:45:55.400Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,9 +247,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T00:42:06.765Z",
+    "lastChecked": "2026-12-30T01:45:46.315Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T00:42:06.765Z"
+    "lastVerified": "2026-12-30T01:45:46.315Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1742,22 +1742,21 @@
     "lastVerified": "2026-12-29T11:46:52.242Z"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T18:09:11.522Z",
-    "lastVerified": "2026-12-29T18:09:11.522Z",
+    "lastChecked": "2026-12-30T01:45:46.236Z",
+    "lastVerified": "2026-12-30T01:45:46.236Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "e7159d1aa212099fe1c2c6d968ea0de50614ec241902de40c20e42f77a2a2d33",
+    "contentHash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a6620aa8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -3385,14 +3384,14 @@
     "officialUrl": "https://github.com/doobidoo/mcp-memory-service",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-28T15:39:00.569Z",
-    "lastVerified": "2026-12-28T15:39:00.569Z",
+    "lastChecked": "2026-12-30T01:45:48.108Z",
+    "lastVerified": "2026-12-30T01:45:48.108Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
+    "contentHash": "02730686913d6b28199173626a8e67b0e3183aa1a79600cb1393e891bee8e2b8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 22,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4801,9 +4800,9 @@
   "infracost-infracost": {
     "name": "infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-28T19:19:25.280Z",
+    "lastChecked": "2026-12-30T01:45:39.048Z",
     "revisionIdentifier": "5179e435",
-    "lastVerified": "2026-12-28T19:19:25.280Z"
+    "lastVerified": "2026-12-30T01:45:39.048Z"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -7885,12 +7884,12 @@
     "officialUrl": "https://github.com/zed-industries/zed",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T01:46:09.897Z",
-    "lastVerified": "2026-12-28T01:46:09.897Z",
+    "lastChecked": "2026-12-30T01:45:35.183Z",
+    "lastVerified": "2026-12-30T01:45:35.183Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "7e9551ba38aa7711f40a7a33fb98a426e27ed05d0cf510af809e4dae2e89b24b",
+    "contentHash": "7d540b731c10dc88251b8eb128c8367a09a8adb09bf7cfab67c1da89cb1d900a",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -11755,5 +11754,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tiangolo-fastapi": {
+    "name": "fastapi/fastapi",
+    "officialUrl": "https://github.com/tiangolo/fastapi",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-30T01:45:39.618Z",
+    "lastVerified": "2026-12-30T01:45:39.618Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fastapi-fastapi",
+    "contentHash": "c81d679f0af3cba00d20ed0d7dbd5622a1daadfc37407787a4d5048b37465ada",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-blur": {
+    "name": "react-native-blur",
+    "officialUrl": "https://github.com/margelo/react-native-blur",
+    "lastChecked": "2026-12-30T01:45:36.349Z",
+    "revisionIdentifier": "7edfaa0f",
+    "lastVerified": "2026-12-30T01:45:36.349Z"
   }
 }

@@ -22712,3 +22712,7 @@
 | `CYCLE-20261230-KXE1` | `2026-12-30T01:30:55.369Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16527` | Yes (`439fcb68...`) |
 | `CYCLE-20261230-KXVA` | `2026-12-30T01:30:55.990Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16528` | Yes (`46560006...`) |
 | `CYCLE-20261230-L1OG` | `2026-12-30T01:31:00.928Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16529` | Yes (`43fb7528...`) |
+| `CYCLE-20261230-3U1J` | `2026-12-30T01:45:37.495Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16530` | Yes (`7d540b73...`) |
+| `CYCLE-20261230-3XBR` | `2026-12-30T01:45:41.751Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16531` | Yes (`c81d679f...`) |
+| `CYCLE-20261230-42IC` | `2026-12-30T01:45:48.468Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16532` | Yes (`fbd74120...`) |
+| `CYCLE-20261230-4406` | `2026-12-30T01:45:50.406Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16533` | Yes (`02730686...`) |

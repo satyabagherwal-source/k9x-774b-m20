@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T01:31:12.268Z",
+  "last_updated": "2026-12-30T01:46:04.399Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -63,7 +63,7 @@
       "staged_for_review": 1
     },
     "zed-industries-zed-learnings.md": {
-      "processed_at": "2026-12-28T01:46:20.191Z",
+      "processed_at": "2026-12-30T01:45:55.745Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-27T08:56:41.032Z",
+      "processed_at": "2026-12-30T01:46:02.418Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1338,7 +1338,7 @@
       "staged_for_review": 1
     },
     "tiangolo-fastapi-learnings.md": {
-      "processed_at": "2026-12-21T23:18:21.620Z",
+      "processed_at": "2026-12-30T01:45:58.734Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5508,7 +5508,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14730,
+  "total_dossiers_evaluated": 14733,
   "total_canonical_promoted": 1283,
-  "total_staged_for_review": 10937
+  "total_staged_for_review": 10940
 }

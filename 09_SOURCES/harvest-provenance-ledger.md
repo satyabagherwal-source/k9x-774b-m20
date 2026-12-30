@@ -22745,3 +22745,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `29c75abf` | Multi-dimensional audit evidence | 2026-12-30T01:30:55.375Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `ce4ad9d2` | Multi-dimensional audit evidence | 2026-12-30T01:30:55.997Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f619311f` | Multi-dimensional audit evidence | 2026-12-30T01:31:00.935Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `a83ce671` | Multi-dimensional audit evidence | 2026-12-30T01:45:37.501Z |
+| `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `a9b888c8` | Multi-dimensional audit evidence | 2026-12-30T01:45:41.758Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f0d226a7` | Multi-dimensional audit evidence | 2026-12-30T01:45:48.474Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `28b758e8` | Multi-dimensional audit evidence | 2026-12-30T01:45:50.439Z |

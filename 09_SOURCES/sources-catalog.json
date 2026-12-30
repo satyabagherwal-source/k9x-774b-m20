@@ -1983,10 +1983,10 @@
     "repository": "fastapi/fastapi",
     "platform": "github",
     "sourceUrl": "https://github.com/tiangolo/fastapi",
-    "sourceVersion": "2d6a8849",
+    "sourceVersion": "a9b888c8",
     "license": "MIT",
-    "contentHash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
-    "lastHarvestedAt": "2026-12-21T23:18:08.895Z",
+    "contentHash": "c81d679f0af3cba00d20ed0d7dbd5622a1daadfc37407787a4d5048b37465ada",
+    "lastHarvestedAt": "2026-12-30T01:45:41.758Z",
     "learningId": "learn-github-fastapi-fastapi"
   },
   "pallets-flask": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "0a0a2e69",
+    "sourceVersion": "28b758e8",
     "license": "Apache-2.0",
-    "contentHash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
-    "lastHarvestedAt": "2026-12-28T15:39:02.561Z",
+    "contentHash": "02730686913d6b28199173626a8e67b0e3183aa1a79600cb1393e891bee8e2b8",
+    "lastHarvestedAt": "2026-12-30T01:45:50.439Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "a6620aa8",
+    "sourceVersion": "f0d226a7",
     "license": "Apache-2.0",
-    "contentHash": "e7159d1aa212099fe1c2c6d968ea0de50614ec241902de40c20e42f77a2a2d33",
-    "lastHarvestedAt": "2026-12-27T08:51:58.249Z",
+    "contentHash": "fbd74120595f2426fecaf43ed08c8dccda80fec5457afbac7b0edaffdad0d6d8",
+    "lastHarvestedAt": "2026-12-30T01:45:48.474Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "653d9b9f",
+    "sourceVersion": "a83ce671",
     "license": "NOASSERTION",
-    "contentHash": "7e9551ba38aa7711f40a7a33fb98a426e27ed05d0cf510af809e4dae2e89b24b",
-    "lastHarvestedAt": "2026-12-28T01:46:11.750Z",
+    "contentHash": "7d540b731c10dc88251b8eb128c8367a09a8adb09bf7cfab67c1da89cb1d900a",
+    "lastHarvestedAt": "2026-12-30T01:45:37.501Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

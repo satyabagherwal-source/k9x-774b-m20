@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `0a0a2e69`  
+> **Source Version**: `28b758e8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:39:00.576Z  
+> **Timestamp**: 2026-12-30T01:45:48.115Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:39:00.569Z  
+> **Harvest Timestamp**: 2026-12-30T01:45:48.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2243 stars
+- **Stars / Engagement**: 2246 stars
 
 ---
 
@@ -264,6 +264,8 @@ async function storeMemory(config, content, memoryType, tags) {
             apiKey: config.memoryService.http.apiKey,
         },
         allowSelfSignedCerts: config.memoryService.allowSelfSignedCerts === true,
+        writeStore: config.memoryService.writeStore,
+        readStores: config.memoryService.readStores,
     });
 
     try {
@@ -280,6 +282,7 @@ async function storeMemory(config, content, memoryType, tags) {
             metadata: {
                 source: 'auto-capture',
                 hook: 'PostToolUse',
+                write_origin: 'harvest',
                 captured_at: new Date().toISOString(),
             },
         });
@@ -354,10 +357,7 @@ async function main() {
         // Check user overrides
         const overrides = hasUserOverride(transcript.userMessage);
 
-        if (overrides.forceSkip) {
-            if (config.autoCapture.debugMode) {
-                console.log('[auto-capture] Skipped by user override (#skip)');
-        
+        if (overrides.fo
 ```
 
 ### Core Architecture Module: `claude-hooks/core/memory-retrieval.js`
@@ -400,11 +400,13 @@ async function loadConfig() {
 /**
  * Query memory service for relevant memories
  */
-async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts = false) {
+async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts = false, { writeStore, readStores } = {}) {
     return queryHttpMemories(endpoint, apiKey, query?.semanticQuery || '', {
         limit: query?.limit || 5,
         allowSelfSignedCerts,
         logPrefix: '[Memory Retrieval]',
+        writeStore,
+        readStores,
     });
 }
 
@@ -447,7 +449,8 @@ async function retrieveMemories(context) {
             endpoint,
             apiKey,
             memoryQuery,
-            config.memoryService?.allowSelfSignedCerts === true
+            config.memoryService?.allowSelfSignedCerts === true,
+            config.memoryService
         );
         
         if (memories.length > 0) {
@@ -1145,8 +1148,8 @@ main().catch(error => {
 /**
  * Claude Code Session End Auto-Harvest Hook
  *
- * Triggers POST /api/harvest on session end to extract learnings from the
- * session transcript. Opt-in, fail-safe, never blocks session end.
+ * POST /api/harvest for default or /api/harvest/scoped for other stores.
+ * Extracts learnings from the session transcript on opt-in.
  *
  * Issue #631. Depends on PR #710 (v10.37.0+) for the harvest endpoint.
  */
@@ -1155,6 +1158,7 @@ const fs = require('fs');
 const fsp = require('fs').promises;
 const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
+const { normalizeStores } = require('../utilities/memory-client');
 const os = require('os');
 const http = require('http');
 const https = require('https');
@@ -1224,24 +1228,45 @@ async function writeFirstRunFlag() {
     }
 }
 
-/**
- * POST to /api/harvest with a hard timeout. Never throws.
- * Returns an object: { ok, status, body, error }.
- */
-function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
+async function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
+    // A socket inactivity timeout restarts on every chunk and on the second request.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const request = async (pathname, body) => {
+        const result = await harvestRequest(endpoint, apiKey, pathname, body, controller.signal, options);
+        return controller.signal.aborted ? { ok: false, error: `timeout after ${timeoutMs}ms` } : result;
+    };
+    try {
+        const scoped = payload.store && payload.store !== 'default';
+        if (scoped) {
+            const support = await request('/api/harvest/capabilities', null);
+            if (!support.ok || support.body?.store !== true) {
+                return {
+                    ok: false,
+                    error: support.error || `server did not confirm harvest store support (HTTP ${support.status})`
+                };
+            }
+        }
+        return await request(scoped ? '/api/harvest/scoped' : '/api/harvest', payload);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function harvestRequest(endpoint, apiKey, pathname, payload, signal, options) {
     return new Promise((resolve) => {
         let url;
         try {
-            url = new URL('/api/harvest', endpoint);
+            url = new URL(pathname, endpoint);
         } catch (err) {
             return resolve({ ok: false, error: `Invalid endpoint: ${err.message}` });
         }
 
         const isHttps = url.protocol === 'https:';
         const requestModule = isHttps ? https : http;
-        const body = JSON.stringify(payload);
+        const body = payload === null ? null : JSON.stringify(payload);
 
-        const headers = {
+        const headers = body === null ? {} : {
             'Content-Type': 'application/json',
             'Content-Length': Buffer.byteLength(body)
         };
@@ -1253,9 +1278,9 @@ function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
             hostname: url.hostname,
             port: url.port || (isHttps ? 443 : 80),
             path: url.pathname,
-            method: 'POST',
+            method: body === null ? 'GET' : 'POST',
             headers,
-            timeout: timeoutMs
+            signal
         };
         if (isHttps && options.allowSelfSignedCerts === true) {
             requestOptions.rejectUnauthorized = false;
@@ -1280,12 +1305,8 @@ function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
         req.on('error', (err) => {
             resolve({ ok: false, error: err.message });
         });
-        req.on('timeout', () => {
-            req.destroy();
-            resolve({ ok: false, error: `timeout after ${timeoutMs}ms` });
-        });
 
-        req.write(body);
+        if (body !== null) req.write(body);
         req.end();
     });
 }
@@ -1324,6 +1345,9 @@ async function sessionEndHarvest(context) {
             // Opt-in: do nothing unless user turned it on.
             return;
         }
+
+        const { writeStore } = normalizeStores(config.memoryService);
+        if (writeStore === null) return;
 
         // Skip short sessions.
         const minMessages = Number.isFinite(cfg.minSessionMessages)
@@ -1368,6 +1392,7 @@ async function sessionEndHarvest(context) {
             || null;
 
         const payload = {
+            ...(writeStore !== 'default' ? { store: writeStore } : {}),
             sessions: Number.isFinite(cfg.sessions) ? cfg.sessions : 1,
             use_llm: !!cfg.useLlm,
             dry_run: dryRun,
@@ -1380,7 +1405,7 @@ async function sessionEndHarvest(context) {
 
         const timeoutMs = Number.isFinite(cfg.timeoutMs) ? cfg.timeoutMs : DEFAULT_TIMEOUT_MS;
 
-        console.log(`[Memory Hook] Harvest: POST ${endpoint}/api/harvest (project=${projectName}, dry_run=${dryRun})`);
+        console.log(`[Memory Hook] Harvest: requesting harvest (project=${projectName}, dry_run=${dryRun})`);
 
         const resp = await postHarvest(endpoint, apiKey, payload, timeoutMs, {
             allowSelfSignedCerts: cfg.allowSelfSignedCerts === true
@@ -1388,44 +1413,7 @@ async function sessionEndHarvest(context) {
 
         if (!resp.ok) {
             const detail = resp.error
-                || `HTTP ${resp.status}${resp.raw ? ' ' + String(resp.raw).slice(0, 200) : ''}`;
-            console.warn(`[Memory Hook] Harvest: request failed (non-fatal): ${detail}`);
-            return;
-        }
-
-        const { found, stored, dryRun: respDryRun } = summarizeResponse(resp);
-        console.log(`[Memory Hook] Session harvest: ${found} candidates found, ${stored} stored (dry_run=${respDryRun})`);
-
-        if (forcedDryRun) {
-            await writeFirstRunFlag();
-        }
-    } catch (error) {
-        // Absolute belt-and-braces: never let a harvest failure surface.
-        console.warn('[Memory Hook] Harvest: unexpected error (non-fatal):', error.message);
-    }
-}
-
-module.exports = sessionEndHarvest;
-
-// Also expose internals for testing.
-module.exports.sessionEndHarvest = sessionEndHarvest;
-module.exports._internal = {
-    loadConfig,
-    deriveProjectName,
-    firstRunFlagPath,
-    firstRunFlagExists,
-    writeFirstRunFlag,
-    postHarvest,
-    summarizeResponse,
-    DEFAULT_TIMEOUT_MS,
-    DEFAULT_MIN_MESSAGES
-};
-
-/**
- * Read JSON context from stdin (Claude Code provides this to hook processes).
- * Resolves to null if stdin is empty within 100ms (manual test / no pipe).
- */
-function 
+                || `HTTP ${resp.stat
 ```
 
 ### Core Architecture Module: `claude-hooks/core/session-end.js`
@@ -1698,7 +1686,7 @@ const { scoreMemoryRelevance, analyzeMemoryAgeDistribution, calculateAdaptiveGit
 const { formatMemoriesForContext } = require('../utilities/context-formatter');
 const { detectContextShift, extractCurrentContext, determineRefreshStrategy } = require('../utilities/context-shift-detector');
 const { analyzeGitContext, buildGitContextQuery } = require('../utilities/git-analyzer');
-const { MemoryClient } = require('../utilities/memory-client');
+const { MemoryClient, normalizeStores, readsOnlyDefaultStore } = require('../utilities/memory-client');
 const { getVersionInfo, formatVersionDisplay } = require('../utilities/version-checker');
 const { detectUserOverrides, logOverride } = require('../utilities/user-override-detector');
 const { collectInboxBlock } = require('../utilities/inbox');
@@ -1934,8 +1922,7 @@ function detectStorageBackendFallback(config) {
                         storageInfo = {
                             backend: 'chromadb',
                             type: 'remote',
-                            location: `${protocol}://${chromaHost}:${chromaPort}`,
-    
+                            location: `${protoc
 ```
 
 ### Core Architecture Module: `claude-hooks/core/topic-change.js`
@@ -2000,7 +1987,9 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
     const {
         limit = 5,
         excludeHashes = [],
-        allowSelfSignedCerts = false
+        allowSelfSignedCerts = false,
+        writeStore,
+        readStores
     } = options;
 
     const filteredMemories = await queryHttpMemories(endpoint, apiKey, query, {
@@ -2008,6 +1997,8 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
         excludeHashes,
         allowSelfSignedCerts,
         logPrefix: '[Topic Change Hook]',
+        writeStore,
+        readStores,
         // Up to three queries run in a row; 5s each keeps the old worst case.
         timeoutMs: 5000,
     });
@@ -2159,7 +2150,9 @@ async function onTopicChange(context) {
                 {
                     limit: 2,
                     excludeHashes: Array.from(conversationState.loadedMemoryHashes),
-                    allowSelfSignedCerts: config.memoryService?.allowSelfSignedCerts === true
+                    allowSelfSignedCerts: config.memoryService?.allowSelfSignedCerts === true,
+                    writeStore: config.memoryService?.writeStore,
+                    readStores: config.memoryService?.readStores
                 }
             );
             
@@ -2229,13 +2222,7 @@ async function onTopicChange(context) {
  * Initialize topic change tracking for a new session
  * @param {object} sessionContext - Session context information
  */
-function initializeTopicTracking(sessionContext) {
-    console.log('[Topic Change Hook] Initializing topic tracking for new session');
-    
-    conversationState = {
-        previousAnalysis: null,
-        loadedMemoryHashes: new Set(),
-        session
+function initializeTopicTracking(session
 ```
 
 ### Core Architecture Module: `claude-hooks/install_hooks.py`
@@ -2828,11 +2815,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2434** (2026-12-27): **[Bug]: ingest-document and ingest-directory do not split comma-separated --tags**
-  *Symptoms*: ### Bug Description  `memory ingest-document` and `memory ingest-directory` do not split comma-separated `--tags` values, even though `memory ingest-document --help` documents `--tags documentation,manual` (mirroring the earlier `--extensions pdf,md` fix in #2092).  ### Steps to Reproduce  1. Create a file `manual.md` containing `Installation guide for the memory CLI.` 2. Run `memory ingest-document manual.md --tags "documentation, manual"` (or `memory ingest-directory ./guides --tags "docs, manual"`). 3. Search stored memories by tag `manual` (e.g. `storage.search_by_tag(["manual"])`), or combine `--tags documentation,manual -t documentation`.  ### Expected Behavior  Comma-separated `--tags` values are split into separate tags, surrounding whitespace is stripped, empty entries are ignored, and repeated tags are deduplicated—matching the CLI `--help` example, `memory ingest-directory --extensions`, and the MCP/HTTP ingestion paths. Searching by tag `manual` returns the ingested memory.  ### Actual Behavior  - `--tags "documentation, manual"` stores `"documentation, manual"` in SQLite's `tags` column, so `search_by_tag(["manual"])` returns 0 memories because of the leading space. - `--tags documentation,manual -t documentation` does not deduplicate before storage and stores `"documentation,manual,documentation"` (duplicate `documentation`). - `--tags " , "` stores `" , "` instead of ignoring blank entries (so `ingest-document` does not fall back to `untagged`, and `ingest-dire
+- **Issue #2509** (2026-12-29): **[Bug]: PUT/DELETE /api/manage/tags/{tag} misses embedding_pending rows and disagrees with /api/manage/tags/stats**
+  *Symptoms*: ## Summary  `PUT /api/manage/tags/{old_tag}` (`rename_tag`) and `DELETE /api/manage/tags/{tag}` (`delete_tag`) miss memories with `embedding_pending = 1` on SQLite/Hybrid backends, causing them to disagree with `GET /api/manage/tags/stats` (which intentionally includes pending rows, as noted in `_refuse_used_tag`).  In `src/mcp_memory_service/web/api/manage.py`: - `_memories_with_tag(storage, tag)` calls `await storage.search_by_tag([tag])`. - In `src/mcp_memory_service/storage/mixins/retrieve.py`, `search_by_tag()` filters out `embedding_pending = 1` rows. - As a result, whenever a tag is present on an `embedding_pending = 1` memory:   1. `PUT /api/manage/tags/{old_tag}?new_tag=...&confirm_count=<stats_count>` fails with HTTP `400` (`Confirmation count mismatch`), even when `confirm_count` matches `GET /api/manage/tags/stats`.   2. `PUT /api/manage/tags/{old_tag}?new_tag=...` (without `confirm_count`) renames only the ready memories and leaves the old tag stuck on the `embedding_pending = 1` memory.   3. `DELETE /api/manage/tags/{tag}` returns `{"success": false, "affected_count": 0}` for a tag that only remains on `embedding_pending = 1` memories, so the tag cannot be removed even though `GET /api/manage/tags/stats` still lists it.  ## Local Reproduction (`main` @ `8e83d17`, `SqliteVecMemoryStorage` + FastAPI `TestClient`)  Store two memories with tag `"draft"`, then set `embedding_pending = 1` on one of them:  - `GET /api/manage/tags/stats` → `[{"tag": "draft", "count": 2}
 
-- **Issue #2427** (2026-12-26): **[Bug]: Hybrid search drops the best semantic match since 13.4.0 when its keyword score is left at 0.0**
-  *Symptoms*: ### Bug Description  In `mode="hybrid"`, memories that rank first by meaning can drop out of the results since 13.4.0. The cause is the direction #2228 left open: a vector-only hit keeps `keyword_score = 0.0`, while keyword hits now get their real semantic score.  On LoCoMo (2,541 memories, 1,311 questions), share of the expected evidence found in the first 10 results:  | Version | hybrid | semantic | | --- | --- | --- | | 13.3.0 | 0.7579 | 0.7400 | | 13.4.0 | 0.7188 | 0.7400 | | 14.1.0 | 0.7188 | 0.7400 |  Three hybrid runs each of 13.3.0 and 14.1.0 gave the same numbers. From 13.3.0 to 14.1.0, 158 questions lose evidence and 81 gain some. For 156 of those 158, plain semantic search on 14.1.0 still returns the lost evidence in its first 10.  ### Steps to Reproduce  1. Save the script below as `record.py`. It stores the dataset's own observations, one database per conversation, and asks every question through `retrieve_hybrid()`. 2. Run:  ```bash curl -LO https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json export MCP_MEMORY_USE_ONNX=1 for v in 13.3.0 14.1.0; do   uv run --no-project --python 3.12 --with "mcp-memory-service[sqlite]==$v" --with "tokenizers<1" python record.py locomo10.json $v.jsonl done uvx memora-checks 13.3.0.jsonl 14.1.0.jsonl --k 10 ```  The last command lists each question that lost evidence. `tokenizers<1` is only there because 13.3.0 breaks with tokenizers 1.x.  <details><summary>record.py</summary>  ```python """Ask MCP Memory
+- **Issue #2497** (2026-12-29): **[Bug]: Hybrid consolidation can leave sync stopped or resume a maintenance pause**
+  *Symptoms*: ### What goes wrong  Consolidation can leave hybrid sync in the wrong state in either direction. I found this while testing the proposed store-count trigger in #2472. That change will be limited to standalone SQLite. The underlying pause logic also runs during explicit incremental consolidation.  ### How to reproduce  Use a temporary SQLite primary, HybridMemoryStorage, the real BackgroundSyncService and a test secondary. Run each case with a fresh database.  1. Queue an upload and make the secondary take 11 seconds to store it. Start incremental consolidation while the upload is pending. Let the 10-second deadline expire during entry to the pause context. Store another memory and wait at least one sync interval. 2. In a separate run, pause sync for maintenance before starting consolidation. Check whether sync is still paused when consolidation exits.  In the local test of the proposed trigger, the first case stopped the worker after 10 seconds. The next store left two operations queued and the secondary still had only one attempt. In the second case, sync restarted and attempted an upload despite the explicit pause. These observations were made with the trigger enabled on the development branch. Ordinary stores on the base revision did not invoke that trigger.  ### Where to look  In [SyncPauseContext](https://github.com/doobidoo/mcp-memory-service/blob/0201be63be66fcb236302953b3de8e9ebceafff8/src/mcp_memory_service/consolidation/consolidator.py#L208-L239), cancellation durin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2849,650 +2836,912 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de1cf405` (2026-12-28)
-**Commit Message**: fix(logging): escape tracebacks before they reach the log (#2464)
+### Incident Patch 1: `5d7380b3` (2026-12-29)
+**Commit Message**: fix(hybrid): preserve sync state across consolidation pauses (#2525)
 
-GET /api/documents/search-content/{upload_id} raised an exception with the
-id in its message and logged the traceback as is, so a newline in the id
-started a log line of the caller's choice. An unknown id is no longer an
-error; the response keeps status 200 and "partial".
+Wait for a quiet point between sync cycles and release only the pause owned by each run. Retain unfinished uploads in the same worker, bound shutdown and account for in-flight uploads when the queue fills.
 
-83 other logger calls wrote a traceback unescaped, through format_exc(),
-exc_info=True or logger.exception(). All of them now pass it through
-_sanitize_log_value(), and a test rejects new ones anywhere in src/.
+Breaking-Change-Acknowledged: POST /sync/resume now reports is_paused=true if consolidation still owns a pause. Reporting false would incorrectly signal that uploads have resumed.
 
-AUTHORSHIP.md states what the log and path safeguards cover.
+Fixes #2497.
 
-**File**: `AUTHORSHIP.md` (modified, +8/-3)
+**File**: `changelog.d/2497.fixed.md` (added, +1/-0)
 ```diff
-@@ -45,9 +45,14 @@ merged:
-   log-injection check and a model-based security scan. The scan blocks on findings
-   and is skipped when no model is available. The gate is optional for outside
-   contributors.
--- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
--  via `_sanitize_log_value()` before logging; path inputs are validated and
--  confined to expected base directories.
-+- **Log-injection / ANSI-injection guard** - values that come from callers are
-+  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
-+  project's own logger calls. Tests check tracebacks across `src/`; values are checked
-+  only in the modules the guard test lists, against a list of variable names, so an
-+  unlisted module or new name can slip through.
-+- **File paths from callers** - the HTTP harvest endpoint accepts only directories
-+  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
-+  path and are therefore not offered over remote transports.
- - **Continuous integration** - GitHub Actions (`.github/workflows/`) run checks on
-   every pull request. The test suite is skipped when only documentation or the
-   website changes.
+@@ -0,0 +1 @@
++- Hybrid consolidation now respects maintenance pauses and keeps pending uploads when a pause times out. Overlapping runs release only their own pauses (#2497).
 ```
 
-**File**: `CLAUDE.md` (modified, +1/-1)
+**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +3/-3)
 ```diff
-@@ -156,7 +156,7 @@ Cyclomatic complexity stays at 8 or lower per function (Radon, in pre-commit, PR
+@@ -224,15 +224,15 @@ def __init__(self, storage, logger):
+     async def __aenter__(self):
+         if self.is_hybrid:
+             self.logger.info("Pausing hybrid backend sync during consolidation")
+-            await self.storage.pause_sync()
+-            self.sync_paused = True
++            result = await self.storage.pause_sync(owner=self)
++            self.sync_paused = result["success"]
+         return self
  
- ### Log injection guard
- 
--Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
-+Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. Never use `logger.exception()` or `exc_info=True`: they write the traceback unescaped. Pass `_sanitize_log_value(traceback.format_exc())` as an argument instead. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
- 
- ### Memory field access (cause of three production bugs)
- 
-```
-
-**File**: `changelog.d/2464.fixed.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+- **A caller could write its own line into the server log (#2464).**
-+  `GET /api/documents/search-content/{upload_id}` put the id into an exception and then
-+  logged the traceback unescaped, so a newline in the id started a new log line. An
-+  unknown id is no longer treated as an error; the response keeps status 200 and
-+  `partial`, with the error text "No memories found for this upload". The other logger
-+  calls that wrote a traceback unescaped are fixed as well, and a test now rejects new
-+  ones anywhere in `src/`. Logged tracebacks now take one line, with `\n` in place of
-+  the line breaks.
-```
-
-**File**: `src/mcp_memory_service/consolidation/belief_service.py` (modified, +6/-1)
-```diff
-@@ -11,6 +11,7 @@
- import logging
- import os
- import re
-+import traceback
- from datetime import datetime, timezone
- from typing import List, Optional
- 
-@@ -293,7 +294,11 @@ async def derive_beliefs(self) -> dict:
- 
-         except Exception as e:
-             stats["errors"].append(str(e))
--            logger.error("[belief] Derivation cycle failed: %s", _sanitize_log_value(str(e)), exc_info=True)
-+            logger.error(
-+                "[belief] Derivation cycle failed: %s\n%s",
-+                _sanitize_log_value(str(e)),
-+                _sanitize_log_value(traceback.format_exc()),
-+            )
- 
-         logger.info(
-             "[belief] Derivation complete: created=%d updated=%d promoted=%d superseded=%d",
-```
-
-**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +6/-1)
-```diff
-@@ -22,6 +22,7 @@
- import asyncio
- import logging
- import time
-+import traceback
- 
- from .base import ConsolidationConfig, ConsolidationReport, ConsolidationError
- from .decay import ExponentialDecayCalculator, RelevanceScore
-@@ -228,7 +229,11 @@ async def __aexit__(self, exc_type, exc_val, exc_tb):
+     async def __aexit__(self, exc_type, exc_val, exc_tb):
+         if self.sync_paused:
+             try:
                  self.logger.info("Resuming hybrid backend sync after consolidation")
-                 await self.storage.resume_sync()
+-                await self.storage.resume_sync()
++                await self.storage.resume_sync(owner=self)
              except Exception as e:
--                self.logger.error("Failed to resume sync: %s", _sanitize_log_value(e), exc_info=True)
-+                self.logger.error(
-+                    "Failed to resume sync: %s\n%s",
-+                    _sanitize_log_value(e),
-+                    _sanitize_log_value(traceback.format_exc()),
-+                )
- 
- 
- def check_horizon_requirements(
+                 self.logger.error(
+                     "Failed to resume sync: %s\n%s",
 ```
 
-**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +6/-1)
+**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +149/-131)
 ```diff
-@@ -10,6 +10,7 @@
+@@ -493,6 +493,9 @@ class BackgroundSyncService:
+     - Graceful degradation when cloud is unavailable
+     """
  
- import logging
- import os
-+import traceback
++    _SHUTDOWN_TIMEOUT = 5.0
++    _ENQUEUE_TIMEOUT = 5.0
++
+     def __init__(self,
+                  primary_storage: SqliteVecMemoryStorage,
+                  secondary_storage: MemoryStorage,
+@@ -520,7 +523,13 @@ def __init__(self,
+         # Sync queues and state
+         self.operation_queue = asyncio.Queue(maxsize=self.max_queue_size)
+         self.failed_operations = deque(maxlen=100)  # Keep track of failed operations
+-        self.is_running = False
++        self._started = False
++        self._cycle_lock = asyncio.Lock()
++        self._pause_owners: set[object] = set()
++        self._active_fallbacks = 0
++        self._fallbacks_idle = asyncio.Event()
++        self._wake = asyncio.Event()
++        self._pending: deque[SyncOperation] = deque()
+         self.sync_task = None
+         self.last_sync_time = 0
  
- from .base import is_protected_memory
- from ..storage.shared import partial_correction_partners
-@@ -232,7 +233,11 @@ async def detect_contradictions(storage, dry_run: bool = True, graph=None) -> di
+@@ -564,63 +573,99 @@ def __init__(self,
+             'limit_warnings': []
+         }
  
-     except Exception as e:
-         results["error"] = str(e)
--        logger.error(f"[contradiction] Error: {_sanitize_log_value(e)}", exc_info=True)
-+        logger.error(
-+            "[contradiction] Error: %s\n%s",
-+            _sanitize_log_value(e),
-+            _sanitize_log_value(traceback.format_exc()),
-+        )
+-    async def start(self):
++    @property
++    def is_running(self) -> bool:
++        """Whether the worker is active and allowed to sync."""
++        return self._started and not self._pause_owners
++
++    @property
++    def pending_count(self) -> int:
++        """Include uploads already taken off the queue by the worker."""
++        return self.operation_queue.qsize() + len(self._pending)
++
++    async def pause(self, owner: object) -> None:
++        """Acquire a pause between cycles, leaving no state if the wait is cancelled."""
++        async with self._cycle_lock:
++            # A producer may already be uploading outside the full queue.
++            while self._started and self._active_fallbacks:
++                self._fallbacks_idle.clear()
++                await self._fallbacks_idle.wait()
++            if not self._started:
++                raise RuntimeError("Background sync stopped while waiting to pause")
++            self._pause_owners.add(owner)
++
++    def resume(self, owner: object) -> bool:
++        """Release this owner's pause and return whether any other pause remains."""
++        self._pause_owners.discard(owner)
++        if self._pause_owners:
++            return True
++        self._wake.set()
++        return False
++
++    async def start(self) -> None:
+         """Start the background sync service."""
+-        if self.is_running:
++        if self.sync_task and not self.sync_task.done():
+             logger.warning("Background sync service is already running")
+             return
  
-     return results
+-        self.is_running = True
++        self._started = True
++        self._wake.clear()
+         self.sync_task = asyncio.create_task(self._sync_loop())
+         logger.info("Background sync service started with %ss interval", self.sync_interval)
  
+-    async def stop(self):
+-        """Stop the background sync service and process remaining operations."""
+-        if not self.is_running:
++    async def stop(self) -> None:
++        """Give the single worker a bounded interval to finish outstanding work."""
++        if not self.sync_task or self.sync_task.done():
+             return
+ 
+-        self.is_running = False
+-
+-        # Process remaining operations in queue
+-        remaining_operations = []
+-        while not self.operation_queue.empty():
+-            try:
+-                operation = self.operation_queue.get_nowait()
+-                remaining_operations.append(operation)
+-            except asyncio.QueueEmpty:
+-                break
+-
+-        if remaining_operations:
+-            logger.info("Processing %s remaining operations before shutdown", len(remaining_operations))
+-            await self._process_operations_batch(remaining_operations)
+-
+-        # Cancel the sync task
+-        if self.sync_task:
+-            self.sync_task.cancel()
+-            try:
++        self._started = False
++        self._fallbacks_idle.set()
++        self._wake.set()
++        try:
++            async with asyncio.timeout(self._SHUTDOWN_TIMEOUT):
+                 await self.sync_task
+-            except asyncio.CancelledError:
+-                pass  # Expected when task is cancelled during shutdown
+-
++        except TimeoutError:
++            logger.warning("Sync shutdown timed out, %s pending", self.pending_count)
+         logger.info("Background sync service stopped")
+ 
+-    async def enqueue_operation(self, operation: SyncOperation):
++    def _defer_if_paused(self, operation: SyncOperation) -> bool:
++        """Keep writes ordered when a paused worker cannot free queue space."""
++        if not self._pause_owners:
++            return False
++        if self.operation_queue.full():
++            # The normal full-queue fallback would upload during maintenance.
++            # Prefetch at most one batch, then wait for capacity as usual.
++            if len(self._pending) >= self.batch_size:
++                return False
++            self._pending.append(self.operation_queue.get_nowait())
++        self.operation_
 ```
 
-**File**: `src/mcp_memory_service/consolidation/health.py` (modified, +4/-3)
+**File**: `src/mcp_memory_service/web/api/sync.py` (modified, +1/-1)
 ```diff
-@@ -727,9 +727,10 @@ def record_error(self, component: str, error: Exception, context: Dict[str, Any]
+@@ -563,7 +563,7 @@ async def resume_sync(
+         return SyncPauseResponse(
+             success=result.get('success', True),
+             message=result.get('message', 'Sync resumed'),
+-            is_paused=False,
++            is_paused=result.get("is_paused", False),
+             timestamp=datetime.now(timezone.utc).isoformat()
          )
  
-         self.logger.error(
--            "Error in %s: %s",
--            _sanitize_log_value(component), _sanitize_log_value(error),
--            exc_info=True
-+            "Error in %s: %s\n%s",
-+            _sanitize_log_value(component),
-+            _sanitize_log_value(error),
-+            _sanitize_log_value(traceback.format_exc()),
-         )
- 
-     def _update_performance_metrics(self):
 ```
 
-**File**: `src/mcp_memory_service/mcp_server.py` (modified, +5/-1)
+**File**: `tests/test_hybrid_sync_pause.py` (added, +256/-0)
 ```diff
-@@ -19,6 +19,7 @@
- import logging
- import sys
- import time
-+import traceback
- from collections.abc import AsyncIterator
- from contextlib import asynccontextmanager
- from dataclasses import dataclass
-@@ -425,7 +426,10 @@ def _check_rate_limit(ctx: Context, tool_name: str) -> None:
-     try:
-         decision = _tool_rate_limiter.check(_rate_limit_caller_identity(ctx), tool_name)
-     except Exception:
--        logger.exception("MCP tool rate limiter failed; allowing request")
-+        logger.error(
-+            "MCP tool rate limiter failed; allowing request\n%s",
-+            _sanitize_log_value(traceback.format_exc()),
-+        )
-         return
-     if decision.allowed:
-         return
+@@ -0,0 +1,256 @@
++"""Real hybrid worker and consolidation pause regressions for #2497."""
++
++import asyncio
++import logging
++import time
++
++import pytest
++import pytest_asyncio
++
++from mcp_memory_service.consolidation.base import ConsolidationConfig
++from mcp_memory_service.consolidation.consolidator import (
++    DreamInspiredConsolidator,
++    SyncPauseContext,
++)
++from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.storage.hybrid import BackgroundSyncService, HybridMemoryStorage
++from mcp_memory_service.utils.hashing import generate_content_hash
++
++pytestmark = pytest.mark.asyncio
++logger = logging.getLogger(__name__)
++
++
++class Secondary:
++    """Block an upload until the test releases it, without sleeping for a deadline."""
++
++    def __init__(self):
++        self.started = asyncio.Event()
++        self.release = asyncio.Event()
++        self.uploaded = []
++        self.attempts = []
++
++    async def store(self, memory):
++        self.attempts.append(memory.content)
++        self.started.set()
++        await self.release.wait()
++        self.uploaded.append(memory.content)
++        return True, "stored"
++
++
++@pytest_asyncio.fixture
++async def hybrid(tmp_path):
++    storage = HybridMemoryStorage(sqlite_db_path=str(tmp_path / "primary.db"))
++    await storage.primary.initialize()
++    storage.secondary = Secondary()
++    worker = BackgroundSyncService(storage.primary, storage.secondary)
++    # Start with a known batch instead of racing the first worker tick.
++    worker.last_sync_time = worker.last_purge_time = time.time()
++    storage.sync_service = worker
++    try:
++        yield storage
++    finally:
++        storage.secondary.release.set()
++        await storage.close()
++
++
++async def queue(storage, content):
++    memory = Memory(content=content, content_hash=generate_content_hash(content))
++    success, message = await storage.store(memory, skip_semantic_dedup=True)
++    assert success, message
++
++
++async def wait_for_uploads(secondary, count):
++    async with asyncio.timeout(8):
++        while len(secondary.uploaded) < count:
++            await asyncio.sleep(0.01)
++
++
++@pytest.mark.parametrize("trigger", ["manual", "scheduled"])
++async def test_consolidation_preserves_maintenance_pause(hybrid, trigger):
++    await hybrid.sync_service.start()
++    assert (await hybrid.pause_sync())["success"]
++    consolidator = DreamInspiredConsolidator(hybrid, ConsolidationConfig())
++    report = await consolidator.consolidate("incremental", trigger=trigger)
++    assert not report.errors
++    assert hybrid._sync_paused
++    assert not hybrid.sync_service.is_running
++    assert (await hybrid.resume_sync())["success"]
++    assert hybrid.sync_service.is_running
++
++
++async def test_overlapping_pauses_can_exit_out_of_order(hybrid):
++    worker = hybrid.sync_service
++    await worker.start()
++    first = SyncPauseContext(hybrid, logger)
++    await first.__aenter__()
++    async with SyncPauseContext(hybrid, logger):
++        await first.__aexit__(None, None, None)
++        assert not worker.is_running
++        await hybrid.pause_sync()
++    assert not worker.is_running
++    await hybrid.resume_sync()
++    assert worker.is_running
++
++
++async def test_cancelled_entry_keeps_batch_and_next_upload(hybrid):
++    worker = hybrid.sync_service
++    secondary = hybrid.secondary
++    await queue(hybrid, "first")
++    await queue(hybrid, "second")
++    await worker.start()
++    await asyncio.wait_for(secondary.started.wait(), 2)
++    original = worker.sync_task
++    await queue(hybrid, "queued during upload")
++
++    with pytest.raises(TimeoutError):
++        async with asyncio.timeout(0.1):
++            async with SyncPauseContext(hybrid, logger):
++                pytest.fail("entered while an upload was still in progress")
++
++    assert worker.is_running and not hybrid._sync_paused
++    assert worker.sync_task is original and not original.done()
++    await queue(hybrid, "after timeout")
++    secondary.release.set()
++    await wait_for_uploads(secondary, 4)
++    assert secondary.uploaded == [
++        "first", "second", "queued during upload", "after timeout"
++    ]
++    assert secondary.attempts == secondary.uploaded
++
++
++async def test_shutdown_during_pause_preserves_unfinished_batch(hybrid, monkeypatch):
++    worker = hybrid.sync_service
++    secondary = hybrid.secondary
++    await queue(hybrid, "blocked")
++    await queue(hybrid, "in batch")
++    await worker.start()
++    await asyncio.wait_for(secondary.started.wait(), 2)
++    await queue(hybrid, "still queued")
++    monkeypatch.setattr(worker, "_SHUTDOWN_TIMEOUT", 0.1, raising=False)
++
++    async def consolidate():
++        async with SyncPauseContext(hybrid, logger):
++            pytest.fail("consolidation entered during shutdown")
++
++    pause = asyncio.create_task(consolidate())
++    await asyncio.sleep(0)
++    try:
++        await asyncio.wait_for(worker.stop(), 2)
++        assert worker.sync_task.done()
++        assert not worker.is_running
++     
 ```
 
 ---
 
-### Incident Patch 2: `4ad51bf1` (2026-12-28)
-**Commit Message**: fix(config): let 1, yes and on switch settings on like true (#2478)
+### Incident Patch 2: `0e248b80` (2026-12-29)
+**Commit Message**: fix(hooks): stamp write_origin=harvest and allow direct->harvest PUT replacement (#2490)
 
-* fix(config): let 1, yes and on switch settings on like true
+* fix(hooks): stamp write_origin=harvest and allow direct->harvest PUT replacement
 
-Part of the boolean settings compared with 'true' only, so =1 switched them off. They now use the same spellings as safe_get_bool_env. Empty and unknown values stay off.
+* fix(api): keep _build_memory_replacement complexity unchanged and add changelog fragment
 
-Breaking-Change-Acknowledged: switches set to 1, yes, on or enabled were off and are now on; this is the purpose of the change and the changelog names the settings to check
-
-* test(config): cover both on-store switches with the new spellings
-
-**File**: `changelog.d/2478.fixed.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+- **`1`, `yes` and `on` now work like `true` for settings that accepted `true` only (#2478).**
-+  `MCP_FORGETTING_ENABLED=1` or
-+  `MCP_SEMANTIC_DEDUP_ENABLED=1` turned the feature off, and `MCP_PEER_VERIFY_SSL=1` turned off
-+  certificate checks in the `DiscoveryClient` library class, which the server itself does not use.
-+  **Check your configuration if it sets one of these to `1`, `yes`, `on` or `enabled`: it was off
-+  and is on after the update.** That matters most for `MCP_CONSOLIDATION_ENABLED`,
-+  `MCP_FORGETTING_ENABLED`, `MCP_CONTRADICTION_DETECTION_ENABLED`,
-+  `MCP_CONSOLIDATION_AUTO_SUPERSEDE`, `MCP_MEMORY_INCLUDE_HOSTNAME` and `MCP_NLI_ON_STORE`.
-+  Empty and misspelled values keep their meaning.
-```
-
-**File**: `docs/mastery/configuration-guide.md` (modified, +3/-3)
-```diff
-@@ -422,7 +422,7 @@ Flags contradictions between a newly stored memory and semantically similar exis
- | `MCP_QUARANTINE_NLI_THRESHOLD` | `0.7` | NLI confidence, 0.0-1.0, at which a new memory contradicting a belief is quarantined. The default heuristic backend cannot reach 0.7, so use `MCP_NLI_BACKEND=cascade` or a lower value. |
- | `MCP_QUARANTINE_MAX_BELIEFS` | `20` | Maximum beliefs compared per store, 0-1000. |
- | `MCP_QUARANTINE_CONTRADICTION_THRESHOLD` | `3` | Quarantined contradictions after which a belief is re-evaluated; the quarantined memories do not lower its confidence, so it can stay active. |
--| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. Accepts only `true`. |
-+| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. |
- | `MCP_CONTRADICTION_SIM_MIN` | `0.4` | Lowest similarity of a pair considered by that detection. |
- | `MCP_CONTRADICTION_SIM_MAX` | `0.75` | Highest similarity of a pair considered by that detection. |
- | `MCP_CONTRADICTION_KNN_K` | `10` | Neighbours retrieved per memory during detection. |
-@@ -620,7 +620,7 @@ The `--sse`, `--streamable-http`, `--sse-host` and `--sse-port` options of `memo
- | `MCP_HYBRID_RRF_CONSENSUS_BOOST` | `0.1` | Extra score for results found by both searches, at least 0; used with `rrf`. |
- | `MCP_SEARCH_SUMMARIZE_ENABLED` | `false` | Permits sending search results to the configured LLM providers when a call asks for a summary. |
- | `MCP_MAX_RESPONSE_CHARS` | unset | Default character limit of search and list responses of the MCP tools when a call passes none; unset or `0` means no limit. Not applied by the REST API. |
--| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). Only `true` enables it; `1` or `yes` disable it. |
-+| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). |
- | `MCP_SEMANTIC_DEDUP_THRESHOLD` | `0.85` | Cosine similarity at which a memory counts as a duplicate. |
- | `MCP_SEMANTIC_DEDUP_TIME_WINDOW_HOURS` | `24` | How far back duplicates are looked for, in hours. |
- | `MCP_SEMANTIC_DEDUP_MODE` | `reject` | `reject` does not store the duplicate; `supersede` stores it and marks the older one superseded. |
-@@ -676,7 +676,7 @@ Delta sync between instances, and TLS settings of the discovery client library.
- | `MCP_SYNC_PEER_VERIFY_SSL` | `true` | `false` disables certificate verification, so credentials and memories can be intercepted. |
- | `MCP_SYNC_EVENTLOG` | unset | `on`, `true` or `1` records changes in the event log that delta sync reads. |
- | `MCP_SYNC_PUSH_ALLOWED_AGENTS` | unset | Comma-separated agent IDs accepted on new pushed events (events the hub already holds pass); unset accepts any. The sender declares the ID itself, so this is not authentication. |
--| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. Any value except `true` disables it, including `1` and `yes`, unless `MCP_PEER_SSL_CA_FILE` is set. |
-+| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. `false` disables it, and so does an empty or unknown value, unless `MCP_PEER_SSL_CA_FILE` is set. |
- | `MCP_PEER_SSL_CA_FILE` | unset | CA file for `DiscoveryClient`; not used by the running server. |
- 
- ## Rate and size limits
-```
-
-**File**: `src/mcp_memory_service/compat.py` (modified, +16/-2)
-```diff
-@@ -12,17 +12,31 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- 
--"""Logging sanitization helper.
-+"""Small helpers shared by every layer: log sanitizing and boolean settings.
- 
- Through v10 this module also hosted the deprecated tool-name compatibility
- layer (``DEPRECATED_TOOLS`` + transform helpers). V11 removed the legacy
--aliases (Issue #53, Phase 2), so only the log-injection guard remains.
-+aliases (Issue #53, Phase 2).
- 
- ``_sanitize_log_value`` is imported widely across the codebase to keep
- user-provided values from forging log lines (CodeQL py/log-injection,
- GHSA-84hp-mqvj-3p8h); it is intentionally kept in this stable location.
- """
- 
-+from typing import Optional
-+
-+TRUE_VALUES = ("true", "1", "yes", "on", "enabled")
-+
-+
-+def env_is_true(value: Optional[str]) -> bool:
-+    """Return whether an environment value switches a setting on.
-+
-+    Anything else is off, also empty or misspelled values and also for settings
-+    that are on by default. ``safe_get_bool_env`` differs there: it returns the
-+    default for those.
-+    """
-+    return (value or "").strip().lower() in TRUE_VALUES
-+
- 
- def _sanitize_log_value(value: object) -> str:
-     """Sanitize a user-provided value for safe inclusion in log messages."""
-```
-
-**File**: `src/mcp_memory_service/config/base.py` (modified, +2/-2)
-```diff
-@@ -31,7 +31,7 @@
- import time
- import logging
- 
--from ..compat import _sanitize_log_value
-+from ..compat import TRUE_VALUES, _sanitize_log_value
- 
- # Load environment variables from .env file if it exists
- # Search multiple locations to handle both development and installed scenarios
-@@ -217,7 +217,7 @@ def safe_get_bool_env(env_var: str, default: bool) -> bool:
- 
-     env_value_lower = env_value.lower().strip()
- 
--    if env_value_lower in ('true', '1', 'yes', 'on', 'enabled'):
-+    if env_value_lower in TRUE_VALUES:
-         return True
-     elif env_value_lower in ('false', '0', 'no', 'off', 'disabled'):
-         return False
-```
-
-**File**: `src/mcp_memory_service/config/consolidation.py` (modified, +9/-9)
-```diff
-@@ -3,15 +3,15 @@
- import logging
- 
- from .base import BASE_DIR, safe_get_int_env, safe_get_float_env, safe_get_bool_env, validate_and_create_path
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- logger = logging.getLogger(__name__)
- 
- # Dream-inspired consolidation configuration
--CONSOLIDATION_ENABLED = os.getenv('MCP_CONSOLIDATION_ENABLED', 'false').lower() == 'true'
-+CONSOLIDATION_ENABLED = env_is_true(os.getenv('MCP_CONSOLIDATION_ENABLED', 'false'))
- 
- # Machine identification configuration
--INCLUDE_HOSTNAME = os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false').lower() == 'true'
-+INCLUDE_HOSTNAME = env_is_true(os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false'))
- 
- # Consolidation archive location
- consolidation_archive_path = None
-@@ -35,7 +35,7 @@
- # Consolidation settings with environment variable overrides
- CONSOLIDATION_CONFIG = {
-     # Decay settings
--    'decay_enabled': os.getenv('MCP_DECAY_ENABLED', 'true').lower() == 'true',
-+    'decay_enabled': env_is_true(os.getenv('MCP_DECAY_ENABLED', 'true')),
-     'retention_periods': {
-         # Base ontology types (from Phase 0 Ontology Foundation): the values
-         # _calculate_memory_relevance looks up by memory_type. Without these
-@@ -54,31 +54,31 @@
-     },
-     
-     # Association settings
--    'associations_enabled': os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true').lower() == 'true',
-+    'associations_enabled': env_is_true(os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true')),
-     'min_similarity': safe_get_float_env('MCP_ASSOCIATION_MIN_SIMILARITY', 0.3),
-     'max_similarity': safe_get_float_env('MCP_ASSOCIATION_MAX_SIMILARITY', 0.7),
-     'max_pairs_per_run': safe_get_int_env('MCP_ASSOCIATION_MAX_PAIRS', 1000),
-     
-     # Clustering settings
--    'clustering_enabled': os.getenv('MCP_CLUSTERING_ENABLED', 'true').lower() == 'true',
-+    'clustering_enabled': env_is_true(os.getenv('MCP_CLUSTERING_ENABLED', 'true')),
-     'min_cluster_size': safe_get_int_env('MCP_CLUSTERING_MIN_SIZE', 5),
-     # 'auto' = dbscan when scikit-learn is installed, simple otherwise. Naming
-     # 'dbscan'/'hierarchical' without scikit-learn is a hard error, not a downgrade.
-     'clustering_algorithm': os.getenv('MCP_CLUSTERING_ALGORITHM', 'auto'),  # 'auto', 'dbscan', 'hierarchical', 'simple'
-     
-     # Compression settings
--    'compression_enabled': os.getenv('MCP_COMPRESSION_ENABLED', 'true').lower() == 'true',
-+    'compression_enabled': env_is_true(os.getenv('MCP_COMPRESSION_ENABLED', 'true')),
-     'max_summary_length': safe_get_int_env('MCP_COMPRESSION_MAX_LENGTH', 500),
-     
-     # Forgetting settings
--    'forgetting_enabled': os.getenv('MCP_FORGETTING_ENABLED', 'true').lower() == 'true',
-+    'forgetting_enabled': env_is_true(os.getenv('MCP_FORGETTING_ENABLED', 'true')),
-     'relevance_threshold': safe_get_float_env('MCP_FORGETTING_RELEVANCE_THRESHOLD', 0.1),
-     'forgetting_min_age_days': safe_get_int_env('MCP_FORGETTING_MIN_AGE_DAYS', 365),
-     'archive_location': CONSOLIDATION_ARCHIVE_PATH,
- 
-     # Incremental consolidation settings
-     'batch_size': safe_get_int_env('MCP_CONSOLIDATION_BATCH_SIZE', 500),
--    'incremental_mode': os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true').lower() == 'true',
-+    'incremental_mode': env_is_true(os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true')),
- 
-     # Run log settings
-     'run_log_keep': safe_get_int_env('MCP_CONSOLIDATION_RUN_LOG_KEEP', 50, min_value=1),
-```
-
-**File**: `src/mcp_memory_service/config/graph.py` (modified, +8/-10)
-```diff
-@@ -2,7 +2,7 @@
- import os
- import logging
- 
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- logger = logging.getLogger(__name__)
- 
-@@ -33,19 +33,19 @@
- # Associations are already stored in memory_graph (the structured store).
- # Set to false to avoid search-result pollution and wasted embedding computation.
- # Default: true for backward compatibility.
--CONSOLIDATION_STORE_ASSOCIATIONS = os.getenv(
--    'MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true'
--).lower() == 'true'
-+CONSOLIDATION_STORE_ASSOCIATIONS = env_is_true(
-+    os.getenv('MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true')
-+)
- logger.info("Consolidation store associations in memories table: %s", CONSOLIDATION_STORE_ASSOCIATIONS)
- 
- # Whether consolidation supersedes the older memory of a pair that relationship
- # inference labels "contradicts" in the top confidence band, which hides it
- # from default retrieval. Review-band edges never trigger supersession.
- # Default: false until a dedicated contradiction judge is selected and validated
- # (#1460). Keyword evidence alone must not hide memories.
--CONSOLIDATION_AUTO_SUPERSEDE = os.getenv(
--    'MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false'
--).lower() == 'true'
-+CONSOLIDATION_AUTO_SUPERSEDE = env_is_true(
-+    os.getenv('MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false')
-+)
- logger.info("Consolidation auto-supersede on contradicts edges: %s", CONSOLIDATION_AUTO_SUPERSEDE)
- 
- # Whether the RelationshipInferenceEngine assigns typed edges (fixes, causes,
-@@ -55,9 +55,7 @@
- # types, not from what the two memories say: hand-checked samples from three
- # stores found 0 of 139 typed edges correct. Set MCP_TYPED_EDGES_ENABLED=true
- # to keep typed labels (the #1457 gates still apply).
--TYPED_EDGES_ENABLED = os.getenv(
--    'MCP_TYPED_EDGES_ENABLED', 'false'
--).lower() == 'true'
-+TYPED_EDGES_ENABLED = env_is_true(os.getenv('MCP_TYPED_EDGES_ENABLED', 'false'))
- logger.info("Typed edge inference enabled: %s", TYPED_EDGES_ENABLED)
- 
- # =============================================================================
-```
-
-**File**: `src/mcp_memory_service/config/transport.py` (modified, +3/-2)
-```diff
-@@ -3,6 +3,7 @@
- import logging
- 
- from .base import safe_get_bool_env, safe_get_int_env
-+from ..compat import env_is_true
- 
- logger = logging.getLogger(__name__)
- 
-@@ -82,13 +83,13 @@ def reject_placeholder_api_key() -> None:
- SSL_KEY_FILE = os.getenv('MCP_SSL_KEY_FILE', None)
- 
- # mDNS Service Discovery Configuration
--MDNS_ENABLED = os.getenv('MCP_MDNS_ENABLED', 'true').lower() == 'true'
-+MDNS_ENABLED = env_is_true(os.getenv('MCP_MDNS_ENABLED', 'true'))
- MDNS_SERVICE_NAME = os.getenv('MCP_MDNS_SERVICE_NAME', 'MCP Memory Service')
- MDNS_SERVICE_TYPE = os.getenv('MCP_MDNS_SERVICE_TYPE', '_mcp-memory._tcp.local.')
- MDNS_DISCOVERY_TIMEOUT = safe_get_int_env('MCP_MDNS_DISCOVERY_TIMEOUT', 5, min_value=1, max_value=60)
- 
- # Peer Discovery TLS Configuration
--PEER_VERIFY_SSL = os.getenv('MCP_PEER_VERIFY_SSL', 'true').lower() == 'true'
-+PEER_VERIFY_SSL = env_is_true(os.getenv('MCP_PEER_VERIFY_SSL', 'true'))
- PEER_SSL_CA_FILE = os.getenv('MCP_PEER_SSL_CA_FILE', None)
- 
- # MCP Transport (SSE / Streamable HTTP) Timeout Configuration
-```
-
-**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +7/-3)
-```diff
-@@ -18,11 +18,15 @@
- logger = logging.getLogger(__name__)
- 
- 
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- # Configuration
--CONTRADICTION_ENABLED = os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false").lower() == "true"
--CONTRADICTION_ON_STORE = os.environ.get("MCP_CONTRADICTION_ON_STORE", "false").lower() == "true"
-+CONTRADICTION_ENABLED = env_is_true(
-+    os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false")
-+)
-+CONTRADICTION_ON_STORE = env_is_true(
-+    os.environ.get("MCP_CONTRADICTION_ON_STORE", "false")
-+)
- SIMILARITY_MIN = float(os.environ.get("MCP_CONTRADICTION_SIM_MIN", "0.4"))
- SIMILARITY_MAX = float(os.environ.get("MCP_CONTRADICTION_SIM_MAX", "0.75"))
- KNN_K = int(os.environ.get("MCP_CONTRADICTION_KNN_K", "10"))
-```
-
----
-
-### Incident Patch 3: `e9d2d344` (2026-12-28)
-**Commit Message**: fix(tools): report dropped content on in-place memory_update (#2431)
-
-* fix(tools): report dropped content on in-place memory_update
-
-* docs(changelog): add fragment for #2431
-
-* refactor(tools): move dropped-content handling out of handle_update_memory_metadata
-
-The handler is back at its inherited complexity of 24. Replies are unchanged.
-
-Claude-Session: https://claude.ai/code/session_01UMJ5dZe5hSnSEoqm9ELQhV
+* test: extract helpers to keep origin PUT test complexity under limit
 
 ---------
 
+Co-authored-by: doobidoo-merge-train[bot] <354003843+doobidoo-merge-train[bot]@users.noreply.github.com>
 Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2431.fixed.md` (added, +5/-0)
+**File**: `changelog.d/2490.fixed.md` (added, +1/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+- **`memory_update` reported success when it dropped new content (#2431, Tosd0).**
-+  Without `versioned=true`, `updates.content` is not applied, but the reply was still
-+  "Successfully updated memory metadata". Sending only new content now returns an error that
-+  names `versioned=true` and writes nothing. When other fields are sent along, they are
-+  updated and the reply says that the content was not changed.
+@@ -0,0 +1 @@
++- Automatic hook HTTP writers (`claude-hooks`, `codex`, `dsh`, and `opencode`) now stamp `metadata.write_origin = "harvest"`, and `PUT /api/memories/{hash}` re-labels a `direct` memory to `harvest` only during a content replacement that explicitly sends `write_origin: "harvest"` (metadata-only edits and non-direct origins remain unchanged). (#2483)
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +22/-4)
+**File**: `claude-hooks/core/auto-capture-hook.js` (modified, +1/-0)
 ```diff
-@@ -1972,6 +1972,24 @@ def _normalize_update_fields(updates: dict) -> None:
-         updates["metadata"] = without_origin(updates["metadata"])
+@@ -241,6 +241,7 @@ async function storeMemory(config, content, memoryType, tags) {
+             metadata: {
+                 source: 'auto-capture',
+                 hook: 'PostToolUse',
++                write_origin: 'harvest',
+                 captured_at: new Date().toISOString(),
+             },
+         });
+```
+
+**File**: `claude-hooks/core/auto-capture-hook.ps1` (modified, +1/-0)
+```diff
+@@ -317,6 +317,7 @@ function Send-Memory {
+         metadata = @{
+             source = "auto-capture"
+             hook = "PostToolUse"
++            write_origin = "harvest"
+             captured_at = (Get-Date).ToString("o")
+         }
+     } | ConvertTo-Json -Depth 3
+```
+
+**File**: `claude-hooks/core/session-end.js` (modified, +1/-0)
+```diff
+@@ -493,6 +493,7 @@ function buildSessionMetadata(projectContext, analysis, sessionId) {
+         ...(sessionId ? { session_id: sessionId } : {}),
+         generated_by: 'claude-code-session-end-hook',
+         generated_at: new Date().toISOString(),
++        write_origin: 'harvest',
+     };
+ }
+ 
+```
+
+**File**: `claude-hooks/tests/hook-write-origin-2483.test.js` (added, +191/-0)
+```diff
+@@ -0,0 +1,191 @@
++'use strict';
++
++/**
++ * Per-writer write_origin regression tests for #2483.
++ *
++ * Verifies every automatic Claude Code hook writer stamps
++ * `metadata.write_origin = "harvest"` on outgoing HTTP payloads so
++ * auto-captured content and session summaries never appear as `Origin: direct`.
++ *
++ * Run: node --test claude-hooks/tests/hook-write-origin-2483.test.js
++ */
++
++const { test } = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const os = require('node:os');
++const path = require('node:path');
++const http = require('node:http');
++const crypto = require('node:crypto');
++const { spawn } = require('node:child_process');
++
++const { _internal: sessionEnd } = require('../core/session-end');
++const { storeMemory: autoCaptureStoreMemory } = require('../core/auto-capture-hook');
++
++function contentHash(text) {
++    return crypto.createHash('sha256').update(String(text).trim().toLowerCase()).digest('hex');
++}
++
++function startCaptureServer(existing = []) {
++    const requests = [];
++    const server = http.createServer((req, res) => {
++        let raw = '';
++        req.on('data', (chunk) => { raw += chunk; });
++        req.on('end', () => {
++            const body = raw ? JSON.parse(raw) : null;
++            requests.push({ method: req.method, url: req.url, body });
++            res.setHeader('Content-Type', 'application/json');
++            if (req.url === '/api/health' || req.url === '/api/health/detailed') {
++                res.end(JSON.stringify({ status: 'ok', storage_backend: 'sqlite_vec' }));
++                return;
++            }
++            if (req.url === '/api/search/by-tag') {
++                res.end(JSON.stringify({ results: existing.map((m) => ({ memory: m })) }));
++                return;
++            }
++            if (req.method === 'POST' && req.url === '/api/memories') {
++                res.end(JSON.stringify({
++                    success: true,
++                    content_hash: contentHash(body.content),
++                    memory: { content_hash: contentHash(body.content), content: body.content, tags: body.tags, metadata: body.metadata },
++                }));
++                return;
++            }
++            if (req.method === 'PUT' && req.url.startsWith('/api/memories/')) {
++                const hash = req.url.split('?')[0].split('/').pop();
++                res.end(JSON.stringify({
++                    success: true,
++                    content_hash: hash,
++                    memory: { content_hash: hash, content: body.content, tags: body.tags, metadata: body.metadata },
++                }));
++                return;
++            }
++            res.statusCode = 404;
++            res.end(JSON.stringify({ detail: 'not found' }));
++        });
++    });
++
++    return new Promise((resolve) => {
++        server.listen(0, '127.0.0.1', () => {
++            const addr = server.address();
++            resolve({ server, requests, endpoint: `http://127.0.0.1:${addr.port}` });
++        });
++    });
++}
++
++test('session-end.js stamps write_origin=harvest on POST and PUT', async (t) => {
++    const sessionId = '00893aaf-19fa-41d2-8238-13269b9b3ca0';
++    const projectContext = { name: 'widget-repo', language: 'JavaScript', frameworks: [] };
++    const analysis = (len) => ({
++        topics: ['testing'],
++        decisions: ['decided to use sqlite_vec'],
++        insights: [],
++        codeChanges: [],
++        nextSteps: [],
++        sessionLength: len,
++        confidence: 0.4,
++    });
++
++    // POST path (no existing summary)
++    const s1 = await startCaptureServer([]);
++    t.after(() => s1.server.close());
++    await sessionEnd.storeSessionMemory(
++        s1.endpoint, '', 'First summary text', projectContext, analysis(10), false, { sessionId }
++    );
++    const postReq = s1.requests.find((r) => r.method === 'POST' && r.url === '/api/memories');
++    assert.ok(postReq, 'expected POST /api/memories');
++    assert.equal(postReq.body.metadata.write_origin, 'harvest');
++
++    // PUT path (resumed session with an older direct summary)
++    const oldHash = contentHash('First summary text');
++    const existing = [{
++        content_hash: oldHash,
++        content: 'First summary text',
++        tags: [`session:${sessionId}`, 'claude-code-session'],
++        metadata: {
++            session_id: sessionId,
++            session_analysis: { session_length: 10 },
++            write_origin: 'direct',
++        },
++    }];
++    const s2 = await startCaptureServer(existing);
++    t.after(() => s2.server.close());
++    await sessionEnd.storeSessionMemory(
++        s2.endpoint, '', 'Updated summary text', projectContext, analysis(25), false, { sessionId }
++    );
++    const putReq = s2.requests.find((r) => r.method === 'PUT' && r.url.split('?')[0] === `/api/memories/${oldHash}`);
++    assert.ok(putReq, 'expected PUT /api/memories/{hash}');
++    assert.equal(putReq.body.metadata.write_origin, 'harvest');
++
++    // Replacement
+```
+
+**File**: `codex/memory-hook.js` (modified, +2/-1)
+```diff
+@@ -406,6 +406,7 @@ async function capture(event, config, project, state, deadline, persist) {
+                 tags: [project, 'codex', 'auto-captured', detection.matchedPattern || 'explicit'],
+                 metadata: {
+                     session_id: event.session_id,
++                    write_origin: 'harvest',
+                     role: pair ? 'assistant_user_pair' : message.role,
+                     ...(pair ? {
+                         capture_mode: 'assistant_user_pair',
+@@ -438,7 +439,7 @@ async function capture(event, config, project, state, deadline, persist) {
+         const result = await storeMemory(config, {
+             content: `Session outcomes - ${project}\n\n${batch.map(item => `- ${truncateContent(item.text, 1000)}`).join('\n')}`,
+             memory_type: 'session', tags: [project, 'codex', 'session-consolidation'],
+-            metadata: { session_id: event.session_id }, conversation_id: event.session_id
++            metadata: { session_id: event.session_id, write_origin: 'harvest' }, conversation_id: event.session_id
+         }, deadline);
+         for (const item of batch) summarized.add(item.id);
+         state.summarized = [...summarized];
+```
+
+**File**: `codex/tests/memory-hook.test.js` (modified, +15/-0)
+```diff
+@@ -680,6 +680,21 @@ test('CLI errors are advisory, emit no JSON fragments or secrets, and exit succe
+     assert.doesNotMatch(stderr, /test-only/);
+ });
+ 
++test('auto-capture and session summary stamp write_origin=harvest (#2483)', async t => {
++    const f = await fixture(t);
++    await f.write([
++        message('user', 'Choose storage.'),
++        message('assistant', decision, 'final_answer'),
++    ]);
++    await runHook(f.event, { ...f.config, sessionSummary: true });
++
++    const writes = f.requests.filter(r => r.url === '/api/memories');
++    assert.ok(writes.length >= 2, 'expected both capture and session summary writes');
++    for (const write of writes) {
++        assert.equal(write.body.metadata.write_origin, 'harvest');
++    }
++});
++
+ test('store config defaults keep default-store behavior', () => {
+     const config = validateConfig({});
+     assert.equal(config.writeStore, 'default');
+```
+
+**File**: `dsh/memory-hooks/index.js` (modified, +1/-0)
+```diff
+@@ -379,6 +379,7 @@ export function apply(ctx, rawConfig) {
+         memory_type: detection.memoryType ?? 'note',
+         metadata: {
+           source: 'dsh',
++          write_origin: 'harvest',
+           project,
+           session: String(session.id),
+           turn,
+```
+
+---
+
+### Incident Patch 3: `336a2308` (2026-12-29)
+**Commit Message**: fix: respect configured stores, providers and request limits (#2517)
+
+Keep Harvest on its configured provider list. This includes the work from @turfin-logic in #2477 with additional tests and the review changes for #2475.
+
+Align document handling, callbacks, dashboard rendering and graph maintenance with the existing data formats.
+
+Breaking-Change-Acknowledged: Uploads over the configured request limit return 413 to bound resource use. Custom type-count providers must honor the requested store to keep counts scoped.
+
+**File**: `.env.example` (modified, +3/-2)
+```diff
+@@ -305,9 +305,10 @@ MCP_OAUTH_SQLITE_PATH=./data/oauth.db
+ # MCP_OAUTH_TRUST_PROXY_HEADER=X-Forwarded-For
+ 
+ # Request body-size caps (disk/memory exhaustion + buffer-overflow guard).
+-# Global cap applies to all routes except document ingestion (exempt); the
+-# OAuth cap is a tighter bound for /oauth/* endpoints.
++# OAuth and document uploads have their own caps. The upload limit includes
++# all files and the multipart form overhead in a single request.
+ # MCP_HTTP_MAX_BODY_BYTES=1048576         # Global cap, bytes (default 1 MiB)
++# MCP_DOCUMENT_UPLOAD_MAX_BODY_BYTES=67108864  # Upload or batch (default 64 MiB)
+ # MCP_OAUTH_MAX_BODY_BYTES=65536          # /oauth/* cap, bytes (default 64 KiB)
+ 
+ # Hybrid Backend Configuration (if using hybrid)
+```
+
+**File**: `changelog.d/2475.fixed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- Harvest now warns about missing provider settings. If you configure a provider
++  list, Harvest uses only those providers, even when a legacy Groq key is set
++  (#2475, thanks to @turfin-logic for #2477).
++- A single document upload or batch can now use up to 64 MiB per request,
++  including multipart overhead. Set `MCP_DOCUMENT_UPLOAD_MAX_BODY_BYTES`
++  to adjust this limit.
++- Consolidation selects source memories from the `default` store, where it
++  saves summaries and associations. Named stores are excluded from this step.
+```
+
+**File**: `docs/mastery/configuration-guide.md` (modified, +4/-3)
+```diff
+@@ -443,9 +443,9 @@ Provider selection (shared by harvest, NLI `cascade` and search summaries):
+ | `HARVEST_LLM_<NAME>_BASE_URL` | unset | OpenAI-compatible base URL of the provider. |
+ | `HARVEST_LLM_<NAME>_MODEL` | unset | Model name of the provider. |
+ | `HARVEST_LLM_<NAME>_API_KEY` | unset | API key of the provider; may stay unset for self-hosted endpoints. |
+-| `HARVEST_LLM_PROVIDER` | `groq` | Legacy single provider; only `groq` works. Used when `HARVEST_LLM_PROVIDERS` is unset, or has no usable entry while `GROQ_API_KEY` is set. |
++| `HARVEST_LLM_PROVIDER` | `groq` | Legacy single provider for the rewriter. Only `groq` works. When `HARVEST_LLM_PROVIDERS` is unset or empty, the classifier can use `GROQ_API_KEY` directly. |
+ | `HARVEST_LLM_MODEL` | `llama-3.3-70b-versatile` | Model of the legacy Groq provider. |
+-| `GROQ_API_KEY` | unset | Key of the legacy Groq provider. When it is set, content goes to Groq if `HARVEST_LLM_PROVIDERS` has no usable entry. |
++| `GROQ_API_KEY` | unset | Key of the legacy Groq provider. A nonempty `HARVEST_LLM_PROVIDERS` disables this fallback, even if all entries are incomplete. |
+ 
+ ## Machine Identification
+ 
+@@ -684,7 +684,8 @@ Delta sync between instances, and TLS settings of the discovery client library.
+ | --- | --- | --- |
+ | `MCP_RATE_LIMIT_PER_MINUTE` | unset | MCP tool calls per minute per caller and tool; unset or `0` means unlimited. REST routes are not limited. A caller is identified by its `X-Agent-ID` header, else by IP, so this is not abuse protection. |
+ | `MCP_RATE_LIMIT_<tool>` | unset | Limit for one tool, overriding the general limit. `memory server` and the `/mcp` endpoint use the full-profile name, such as `MCP_RATE_LIMIT_memory_store`; `mcp-memory-server` uses its own tool names, such as `MCP_RATE_LIMIT_store_memory`. |
+-| `MCP_HTTP_MAX_BODY_BYTES` | `1048576` | Maximum request body of the HTTP server in bytes, 4096 to 1 GiB; `/api/documents` routes are exempt. Not applied to the SSE and Streamable HTTP transports. |
++| `MCP_HTTP_MAX_BODY_BYTES` | `1048576` | Maximum request body of the HTTP server in bytes, 4096 to 1 GiB. OAuth and document uploads have separate limits. The SSE and Streamable HTTP transports do not use this limit. |
++| `MCP_DOCUMENT_UPLOAD_MAX_BODY_BYTES` | `67108864` | Maximum request body in bytes for POST requests to `/api/documents/upload` and `/api/documents/batch-upload`, 4096 to 1 GiB. The 64 MiB default covers the whole batch including multipart form overhead. Larger requests return HTTP 413. |
+ | `MCP_OAUTH_MAX_BODY_BYTES` | `65536` | Maximum body of `/oauth/` requests in bytes, from 1024 up to the general maximum. Unset or out of range gives 65536 even if the general maximum is lower. |
+ | `MCP_OAUTH_MAX_SCOPE_LEN` | `1024` | Maximum length of the OAuth `scope` parameter, 256-8192. |
+ | `MCP_OAUTH_MAX_STATE_LEN` | `4096` | Maximum length of `state`, 256-16384. |
+```
+
+**File**: `scripts/maintenance/update_graph_relationship_types.py` (modified, +58/-42)
+```diff
+@@ -29,6 +29,7 @@
+ """
+ 
+ import argparse
++import asyncio
+ import sqlite3
+ import sys
+ import json
+@@ -45,6 +46,7 @@
+ )
+ from mcp_memory_service.models.memory import Memory
+ from mcp_memory_service.config import SQLITE_VEC_PATH
++from mcp_memory_service.compat import _sanitize_log_value
+ 
+ # Configure logging
+ logging.basicConfig(
+@@ -53,6 +55,20 @@
+ logger = logging.getLogger(__name__)
  
  
-+# Shown when memory_update receives new content without versioned=true.
-+_CONTENT_NOT_CHANGED = (
-+    "content was not changed. To change it, set versioned=true and provide updates.content."
++def _stored_tags(raw: str | None) -> list[str]:
++    """Read comma-separated SQLite tags or a legacy JSON array."""
++    if not isinstance(raw, str):
++        return []
++    if raw.lstrip().startswith("["):
++        try:
++            tags = json.loads(raw)
++        except (ValueError, RecursionError):
++            return []
++    else:
++        tags = raw.split(",")
++    return [tag.strip() for tag in tags if isinstance(tag, str) and tag.strip()]
++
++
+ class RelationshipBatchUpdater:
+     """Batch updater for existing graph relationships."""
+ 
+@@ -131,22 +147,11 @@ def get_memories(self, hashes: List[str]) -> Dict[str, Memory]:
+         # Convert rows to Memory objects
+         memories = {}
+         for row in rows:
+-            # Parse tags safely
+-            tags = []
+-            if row["tags"]:
+-                try:
+-                    tags = json.loads(row["tags"])
+-                except:
+-                    try:
+-                        tags = eval(row["tags"])
+-                    except:
+-                        tags = []
+-
+             memory = Memory(
+                 content=row["content"],
+                 content_hash=row["content_hash"],
+                 memory_type=row["memory_type"] or "observation",
+-                tags=tags,
++                tags=_stored_tags(row["tags"]),
+                 created_at=row["created_at"],
+                 updated_at=row["updated_at"],
+             )
+@@ -183,7 +188,10 @@ def update_relationship_type(
+             return True
+         except Exception as e:
+             logger.error(
+-                f"Failed to update relationship {source_hash[:8]} -> {target_hash[:8]}: {e}"
++                "Failed to update relationship %s -> %s: %s",
++                _sanitize_log_value(source_hash[:8]),
++                _sanitize_log_value(target_hash[:8]),
++                _sanitize_log_value(e),
+             )
+             conn.rollback()
+             return False
+@@ -205,19 +213,19 @@ async def process_edges(
+ 
+         # Fetch all edges
+         edges = self.get_all_edges()
+-        logger.info(f"Found {len(edges)} edges to process")
++        logger.info("Found %d edges to process", len(edges))
+ 
+         # Collect all unique hashes
+         all_hashes = set()
+         for edge in edges:
+             all_hashes.add(edge[0])  # source_hash
+             all_hashes.add(edge[1])  # target_hash
+ 
+-        logger.info(f"Fetching {len(all_hashes)} unique memories...")
++        logger.info("Fetching %d unique memories...", len(all_hashes))
+ 
+         # Fetch all memories in one query
+         memory_map = self.get_memories(list(all_hashes))
+-        logger.info(f"Fetched {len(memory_map)} memories")
++        logger.info("Fetched %d memories", len(memory_map))
+ 
+         # Process edges
+         stats = {
+@@ -240,8 +248,9 @@ async def process_edges(
+ 
+             if not source_memory or not target_memory:
+                 logger.warning(
+-                    f"Skipping edge {i}/{len(edges)} - missing memory data: "
+-                    f"{source_hash[:8]} <-> {target_hash[:8]}"
++                    "Skipping edge %d/%d - missing memory data: %s <-> %s",
++                    i, len(edges), _sanitize_log_value(source_hash[:8]),
++                    _sanitize_log_value(target_hash[:8]),
+                 )
+                 stats["no_memories"] += 1
+                 stats["skipped"] += 1
+@@ -263,25 +272,35 @@ async def process_edges(
+                     target_tags=target_memory.tags,
+                 )
+             except Exception as e:
+-                logger.error(f"Failed to infer relationship {i}/{len(edges)}: {e}")
++                logger.error(
++                    "Failed to infer relationship %d/%d: %s",
++                    i, len(edges), _sanitize_log_value(e),
++                )
+                 stats["failed"] += 1
+                 continue
+ 
+             # Skip if no change
+             if inferred_rel == current_rel_type:
+                 logger.debug(
+-                    f"Skipping edge {i}/{len(edges)} - no change needed: "
+-                    f"{current_rel_type} -> {inferred_rel}"
++                    "Skipping edge %d/%d - no change needed: %s",
++                    i, len(edges), _sanitize_log_value(current_rel_type),
+                 )
+                 stats["skipped"] += 1
+                 continue
+ 
+             # Update edge
++            log_args = (
++                i, len(edges),
++                _sanitize_log_value(source_hash[:8]),
++                _sanitize_log_value(target_hash[:8]),
++                _sanitize_log_value(current_rel_type),
++                _
+```
+
+**File**: `src/mcp_memory_service/config/transport.py` (modified, +5/-3)
+```diff
+@@ -156,12 +156,14 @@ def reject_placeholder_api_key() -> None:
+             "public. Generate a real key (openssl rand -hex 32) and set MCP_API_KEY to it."
+         )
+ 
+-# Request body size limits (mitigate disk/memory exhaustion and buffer-overflow
+-# attempts). The global cap applies to every request except large-upload routes
+-# (document ingestion); the auth cap is a tighter bound for /oauth/* endpoints.
++# Document uploads have a separate cap that includes multipart form overhead.
+ HTTP_MAX_BODY_BYTES = safe_get_int_env(
+     'MCP_HTTP_MAX_BODY_BYTES', 1024 * 1024, min_value=4096, max_value=1024 * 1024 * 1024
+ )  # 1 MiB default
++DOCUMENT_UPLOAD_MAX_BODY_BYTES = safe_get_int_env(
++    "MCP_DOCUMENT_UPLOAD_MAX_BODY_BYTES", 64 * 1024 * 1024,
++    min_value=4096, max_value=1024 * 1024 * 1024,
 +)
-+
-+
-+def _drop_versioned_only_fields(updates: dict) -> tuple[dict, str]:
-+    """Return the fields an in-place update may write, and a note if new content was dropped.
-+
-+    content and reason apply to versioned updates only; strip them so they
-+    cannot advance updated_at or leak into custom metadata on this path.
-+    Tell the caller when new content was dropped: a plain success reads as
-+    "the correction was saved" while search keeps returning the old text.
-+    """
-+    note = f" Note: {_CONTENT_NOT_CHANGED}" if updates.get("content") else ""
-+    return {k: v for k, v in updates.items() if k not in ("content", "reason")}, note
-+
-+
- async def handle_update_memory_metadata(server, arguments: dict) -> List[types.TextContent]:
-     """Handle memory metadata update requests."""
-     try:
-@@ -2090,9 +2108,9 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-             else:
-                 return [types.TextContent(type="text", text=f"Failed versioned update: {message}")]
- 
--        # content and reason apply to versioned updates only; strip them so they
--        # cannot advance updated_at or leak into custom metadata on this path.
--        updates = {k: v for k, v in updates.items() if k not in ("content", "reason")}
-+        updates, note = _drop_versioned_only_fields(updates)
-+        if note and not updates:
-+            return [types.TextContent(type="text", text=f"Error: {_CONTENT_NOT_CHANGED}")]
- 
-         # Call the storage method
-         success, message = await storage.update_memory_metadata(
-@@ -2106,7 +2124,7 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-             logger.info("Successfully updated metadata for memory %s", _sanitize_log_value(content_hash))
-             return [types.TextContent(
-                 type="text",
--                text=f"Successfully updated memory metadata. {message}"
-+                text=f"Successfully updated memory metadata. {message}{note}"
-             )]
-         else:
-             logger.warning("Failed to update metadata for memory %s: %s", _sanitize_log_value(content_hash), _sanitize_log_value(message))
+ OAUTH_MAX_BODY_BYTES = safe_get_int_env(
+     'MCP_OAUTH_MAX_BODY_BYTES', 64 * 1024, min_value=1024, max_value=HTTP_MAX_BODY_BYTES
+ )  # 64 KiB default
 ```
 
-**File**: `tests/test_versioned_update.py` (modified, +79/-0)
+**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +14/-5)
 ```diff
-@@ -200,6 +200,85 @@ async def test_inplace_update_strips_versioned_only_fields():
-     assert received["priority"] == "urgent"
+@@ -98,9 +98,14 @@ async def get_all_memories(
+         offset: int = 0,
+         memory_type: Optional[str] = None,
+         tags: Optional[List[str]] = None,
++        store: Optional[str] = "default",
+     ) -> List[Memory]: pass
+     async def get_memories_by_time_range(
+-        self, start_time: float, end_time: float, include_embeddings: bool = False
++        self,
++        start_time: float,
++        end_time: float,
++        include_embeddings: bool = False,
++        store: Optional[str] = None,
+     ) -> List[Memory]:
+         pass
  
+@@ -843,9 +848,11 @@ async def _last_incremental_run_at(self) -> Optional[float]:
+     async def _get_memories_in_range(
+         self, start_time: float, end_time: float
+     ) -> List[Memory]:
+-        """Memories created in the range, with embeddings, without run logs (#2097)."""
++        """Select source memories in the same partition as the derived memories."""
++        # The writer creates summaries and associations in the default store.
++        # Memory objects from a global scan do not retain partition information.
+         memories = await self.storage.get_memories_by_time_range(
+-            start_time, end_time, include_embeddings=True,
++            start_time, end_time, include_embeddings=True, store="default",
+         )
+         return [m for m in memories if m.memory_type != RUN_LOG_TYPE]
  
-+async def _stored_memory(tmp_path, content):
-+    """Real sqlite-vec storage holding one memory, plus a server that returns it."""
-+    from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
+@@ -1169,7 +1176,9 @@ async def _get_existing_associations(self) -> set:
+         """Get existing memory associations to avoid duplicates."""
+         try:
+             # Look for existing association memories by tag instead of scanning all
+-            all_memories = await self.storage.search_by_tag(["association"])
++            all_memories = await self.storage.get_all_memories(
++                tags=["association"], store="default"
++            )
+             associations = set()
+ 
+             for memory in all_memories:
+@@ -1291,7 +1300,7 @@ async def _correction_pairs(self, associations: Sequence) -> set[frozenset[str]]
+         protected = set()
+         for start in range(0, len(hashes), 500):
+             edges = await self.storage.partial_references(
+-                set(hashes[start:start + 500]), store=None
++                set(hashes[start:start + 500]), store="default"
+             )
+             protected.update(
+                 frozenset((edge["source_hash"], edge["target_hash"])) for edge in edges
+```
+
+**File**: `src/mcp_memory_service/harvest/classifier.py` (modified, +14/-1)
+```diff
+@@ -15,7 +15,12 @@
+ 
+ from ..compat import _sanitize_log_value
+ from .models import HarvestCandidate
+-from .rewriter import build_openai_compatible_payload, load_llm_providers, is_usable_provider
++from .rewriter import (
++    build_openai_compatible_payload,
++    has_explicit_provider_chain,
++    is_usable_provider,
++    load_llm_providers,
++)
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -145,6 +150,14 @@ def _ensure_initialized(self):
+             logger.info("Harvest classifier: using provider chain [%s]", _sanitize_log_value(provider_names))
+             return True
+ 
++        if has_explicit_provider_chain():
++            logger.warning("HARVEST_LLM_PROVIDERS has no usable provider")
++            return False
 +
-+    storage = SqliteVecMemoryStorage(str(tmp_path / "test.db"))
-+    await storage.initialize()
-+    server = MagicMock()
-+    server._ensure_storage_initialized = AsyncMock(return_value=storage)
++        return self._init_legacy_groq()
 +
-+    memory = Memory(content=content, content_hash=generate_content_hash(content), tags=["old"])
-+    ok, msg = await storage.store(memory, skip_semantic_dedup=True)
-+    assert ok, f"Failed to store original: {msg}"
-+    return server, storage, await storage.get_by_hash(memory.content_hash)
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("extra", [{}, {"reason": "changed my mind"}])
-+async def test_content_without_versioned_is_an_error_not_a_success(tmp_path, extra):
-+    """Sending only new content without versioned=true must not report success.
-+
-+    The content is dropped on this path, so "Successfully updated" told the
-+    caller that a correction was saved while search kept returning the old text.
-+    """
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
-+
-+    server, storage, before = await _stored_memory(tmp_path, "The deploy window is 03:00 UTC.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": "The deploy window is 04:00 UTC.", **extra},
-+    })
-+
-+    assert result[0].text.startswith("Error:")
-+    assert "versioned=true" in result[0].text
-+    after = await storage.get_by_hash(before.content_hash)
-+    assert after.content == before.content
-+    assert after.updated_at == before.updated_at
-+
-+    await storage.close()
-+
-+
-+@pytest.mark.asyncio
-+async def test_inplace_update_says_when_content_was_not_applied(tmp_path):
-+    """The other fields are still updated, and the reply says the content was not."""
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
-+
-+    server, storage, before = await _stored_memory(tmp_path, "The runbook lives in the ops wiki.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": "The runbook lives in the team wiki.", "tags": ["new"]},
-+    })
-+
-+    assert "Successfully" in result[0].text
-+    assert "content was not changed" in result[0].text
-+    assert "versioned=true" in result[0].text
-+    after = await storage.get_by_hash(before.content_hash)
-+    assert after.tags == ["new"]
-+    assert after.content == before.content
-+
-+    await storage.close()
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("empty", [None, ""])
-+async def test_inplace_update_with_empty_content_reports_plain_success(tmp_path, empty):
-+    """Clients that fill every declared field with an empty value get no warning."""
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
-+
-+    server, storage, before = await _stored_memory(tmp_path, "Backups are kept for 30 days.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": empty, "tags": ["new"]},
-+    })
-+
-+    assert "Successfully" in result[0].text
-+    assert "content was not changed" not in result[0].text
-+
-+    await storage.close()
-+
-+
- @pytest.mark.asyncio
- async def test_versioned_update_metadata_overrides_inherited(tmp_path):
-     """updates["metadata"] wins over the inherited values on the versioned path.
++    def _init_legacy_groq(self) -> bool:
++        """Initialize the bridge only when no provider chain was requested."""
+         if not self._api_key:
+             logger.warning("No LLM providers configured and no GROQ_API_KEY — LLM classification unavailable")
+             return False
+```
+
+**File**: `src/mcp_memory_service/harvest/harvester.py` (modified, +1/-2)
+```diff
+@@ -133,8 +133,7 @@ def _get_rewriter(self):
+                 # endpoint (issue #178).
+                 if not rewriter.is_configured:
+                     logger.info(
+-                        "Harvest rewriter disabled: neither HARVEST_LLM_PROVIDERS "
+-                        "nor GROQ_API_KEY is configured"
++                        "Harvest rewriter disabled: no usable provider configured"
+                     )
+                     self._rewriter = None
+                 else:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2480** (2026-12-28): fix(consolidation): use the central memory when no concept matches (@socaseinpoint)
-- **PR #2479** (2026-12-28): chore(pr-gate): run long test suites in parallel (@doobidoo)
-- **PR #2478** (2026-12-28): fix(config): let 1, yes and on switch settings on like true (@doobidoo)
-- **PR #2476** (2026-12-28): chore: remove settings without effect and the Gemini scoring option (@doobidoo)
-- **PR #2471** (2026-12-28): fix(server): use MCP_HTTP_HOST in run_server.py (@doobidoo)
-- **PR #2470** (2026-12-28): fix(dashboard): describe three settings as they work (@doobidoo)
+- **PR #2528** (2026-12-29): docs(mcp): distinguish session and maintenance actions in the core tool list (@doobidoo)
+- **PR #2527** (2026-12-29): ci(sync): check delta-sync tombstone decisions against a TLA+ model (@doobidoo)
+- **PR #2526** (2026-12-29): docs: make SecondBrain Pro setup easier to find on iPhone and iPad (@doobidoo)
+- **PR #2525** (2026-12-29): fix(hybrid): preserve sync state across consolidation pauses (@doobidoo)
+- **PR #2524** (2026-12-29): feat(conflicts): dismiss a conflict that is not a contradiction (#2516) (@mbreitkreuz)
+- **PR #2523** (2026-12-29): fix(api): include embedding_pending rows in tag rename and delete (@guguguguxiang)
 
 ---
 
@@ -3512,37 +3761,28 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logging): escape tracebacks before they reach the log
+## X. hybrid): preserve sync state across consolidation pauses
 
 **RULE**:
-When implementing operations in `AUTHORSHIP.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2497.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de1cf405`: logging): escape tracebacks before they reach the log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d7380b3`: hybrid): preserve sync state across consolidation pauses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `AUTHORSHIP.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2497.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Log-injection / ANSI-injection guard** - values that come from callers are
-  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
-  project's own logger calls. Tests check tracebacks across `src/`; values are checked
-  only in the modules the guard test lists, against a list of variable names, so an
-  unlisted module or new name can slip through.
-- **File paths from callers** - the HTTP harvest endpoint accepts only directories
-  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
-  path and are therefore not offered over remote transports.
+- Hybrid consolidation now respects maintenance pauses and keeps pending uploads when a pause times out. Overlapping runs release only their own pauses (#2497).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
-  via `_sanitize_log_value()` before logging; path inputs are validated and
-  confined to expected base directories.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de1cf405` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d7380b3` are properly handled with clean fallback behavior.

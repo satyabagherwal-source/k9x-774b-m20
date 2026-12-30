@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T01:31:10.479Z",
+  "updated_at": "2026-12-30T01:46:00.356Z",
   "stats": {
-    "total_discovered": 24417,
-    "approved_pending_harvest": 23228,
+    "total_discovered": 24422,
+    "approved_pending_harvest": 23233,
     "harvested_count": 0,
     "rejected_count": 1189,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23210,
+      "COMMUNITY_AND_EXPERT": 23215,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -528886,6 +528886,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-B3887FACDF6C": {
+      "id": "SRC-B3887FACDF6C",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+      "title": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:45:56.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-4D7F860D374D": {
+      "id": "SRC-4D7F860D374D",
+      "url": "https://github.com/fastapi/fastapi/pull/17068/artifacts/1",
+      "title": "https://github.com/fastapi/fastapi/pull/17068/artifacts/1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:45:59.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-5B15EFD062ED": {
+      "id": "SRC-5B15EFD062ED",
+      "url": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-wrapped-dependency-al",
+      "title": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-wrapped-dependency-al",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:45:59.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-BFAB0E8A53C2": {
+      "id": "SRC-BFAB0E8A53C2",
+      "url": "https://github.com/fastapi/fastapi/pull/17065/artifacts/1",
+      "title": "https://github.com/fastapi/fastapi/pull/17065/artifacts/1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:46:00.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-61F71AFC9D0D": {
+      "id": "SRC-61F71AFC9D0D",
+      "url": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-annotated-stream-retu",
+      "title": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-annotated-stream-retu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:46:00.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source**: github ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
-> **Source Version**: `2d6a8849`  
+> **Source Version**: `a9b888c8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:18:06.991Z  
+> **Timestamp**: 2026-12-30T01:45:39.624Z  
 > **Learning ID**: `learn-github-fastapi-fastapi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:18:06.872Z  
+> **Harvest Timestamp**: 2026-12-30T01:45:39.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 105622 stars
+- **Stars / Engagement**: 105911 stars
 
 ---
 
@@ -262,6 +262,7 @@ from starlette.datastructures import (
 from starlette.requests import HTTPConnection, Request
 from starlette.responses import Response
 from starlette.websockets import WebSocket
+from typing_inspection.introspection import AnnotationSource, inspect_annotation
 from typing_inspection.typing_objects import is_typealiastype
 
 _FASTAPI_SCOPE_KEY = "fastapi"
@@ -308,15 +309,38 @@ def ensure_multipart_is_installed() -> None:
             raise RuntimeError(multipart_not_installed_error) from None
 
 
+def _get_fastapi_marker(metadata: list[Any]) -> FieldInfo | params.Depends | None:
+    for item in reversed(metadata):
+        if isinstance(item, (params.Param, params.Body, params.Depends)):
+            return item
+    return None
+
+
 def _get_annotated_info(
     annotation: Any,
 ) -> tuple[Any, FieldInfo | params.Depends | None]:
     if get_origin(annotation) is Annotated:
         annotation, *metadata = get_args(annotation)
-        for item in reversed(metadata):
-            if isinstance(item, (params.Param, params.Body, params.Depends)):
-                return annotation, item
+        return annotation, _get_fastapi_marker(metadata)
     return annotation, None
+
+
+def _get_param_info(
+    annotation: Any,
+) -> tuple[Any, FieldInfo | params.Depends | None]:
+    annotation, marker = _get_annotated_info(annotation)
+    if marker is None and is_typealiastype(annotation):
+        # Annotated doesn't flatten metadata across a type alias. Look for a
+        # dependency inside it, but keep other aliases intact for Pydantic.
+        alias = inspect_annotation(
+            annotation,
+            annotation_source=AnnotationSource.FUNCTION,
+            unpack_type_aliases="lenient",
+        )
+        inner_marker = _get_fastapi_marker(alias.metadata)
+        if isinstance(inner_marker, params.Depends):
+            return alias.type, inner_marker
+    return annotation, marker
 
 
 def _resolve_depends(depends: params.Depends, annotation: Any) -> params.Depends:
@@ -329,8 +353,7 @@ def get_parameterless_sub_dependant(
     *, depends: params.Dependency, path: str
 ) -> Dependant:
     if not isinstance(depends, params.Depends):
-        annotation = depends.__value__ if is_typealiastype(depends) else depends
-        type_annotation, marker = _get_annotated_info(annotation)
+        type_annotation, marker = _get_param_info(depends)
         if not isinstance(marker, params.Depends):
             raise TypeError(
                 "Items in `dependencies` must be Depends() or Annotated types with Depends()."
@@ -429,33 +452,7 @@ def _get_signature(call: Callable[..., Any]) -> inspect.Signature:
         if sys.version_info >= (3, 14):
             from annotationlib import Format
 
-            signature = inspect.signature(call, annotation_format=Format.FORWARDREF)
-        else:
-            signature = inspect.signature(call)
-    return signature
-
-
-def get_typed_signature(call: Callable[..., Any]) -> inspect.Signature:
-    signature = _get_signature(call)
-    unwrapped = inspect.unwrap(call)
-    globalns = getattr(unwrapped, "__globals__", {})
-    typed_params = [
-        inspect.Parameter(
-            name=param.name,
-            kind=param.kind,
-            default=param.default,
-            annotation=get_typed_annotation(param.annotation, globalns),
-        )
-        for param in signature.parameters.values()
-    ]
-    typed_signature = inspect.Signature(typed_params)
-    return typed_signature
-
-
-def get_typed_annotation(annotation: Any, globalns: dict[str, Any]) -> Any:
-    if isinstance(annotation, str):
-        annotation = ForwardRef(annotation)
-        annotation = ev
+            signature = inspect.signature(call, annotation_format=F
 ```
 
 ### Core Architecture Module: `fastapi/openapi/utils.py`
@@ -1221,7 +1218,7 @@ def replace_markdown_links(
 ```
 """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
 
-__version__ = "0.168.4"
+__version__ = "0.170.4"
 
 from starlette import status as status
 
@@ -1412,15 +1409,15 @@ from .v2 import (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16990** (2026-12-21): **🐛 Exclude route caches from `repr()` and equality for included routers**
-  *Symptoms*: 🐛 Exclude route caches from `repr()` and equality for included routers  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
+- **Issue #17068** (2026-12-29): **🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`**
+  *Symptoms*: 🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/16990/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fexclude-included-router-caches?q=has%3Asi
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **improve performance by 12.97%** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/17068/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning, 1 note</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-wrapped-dependency-al
 
-- **Issue #16974** (2026-12-17): **🐛 Fix `Depends(max_concurrency=...)` with postponed annotations**
-  *Symptoms*: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
+- **Issue #17065** (2026-12-29): **🐛 Fix `Annotated` return types for streaming endpoints**
+  *Symptoms*: 🐛 Fix `Annotated` return types for streaming endpoints  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/16974/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-dependency-concurrency-annotations?q=
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **degrade performance by 10.74%** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/17065/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning, 1 note</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-annotated-stream-retu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1437,734 +1434,440 @@ from .v2 import (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9e8f83c` (2026-12-17)
-**Commit Message**: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations (#16974)
+### Incident Patch 1: `e331b219` (2026-12-29)
+**Commit Message**: 🐛 Fix PEP 695 dependency aliases wrapped in `Annotated` (#17068)
 
-**File**: `fastapi/concurrency.py` (modified, +20/-8)
+**File**: `fastapi/dependencies/utils.py` (modified, +29/-6)
 ```diff
-@@ -15,10 +15,18 @@
+@@ -105,6 +105,7 @@
+ from starlette.requests import HTTPConnection, Request
+ from starlette.responses import Response
+ from starlette.websockets import WebSocket
++from typing_inspection.introspection import AnnotationSource, inspect_annotation
+ from typing_inspection.typing_objects import is_typealiastype
  
- _T = TypeVar("_T")
+ _FASTAPI_SCOPE_KEY = "fastapi"
+@@ -151,17 +152,40 @@ def ensure_multipart_is_installed() -> None:
+             raise RuntimeError(multipart_not_installed_error) from None
  
--# Weak keys release semaphore bookkeeping when its declaration is collected.
--_dependency_semaphores: RunVar[
--    WeakKeyDictionary["_DependencyConcurrency", Semaphore]
--] = RunVar("fastapi_dependency_semaphores")
+ 
++def _get_fastapi_marker(metadata: list[Any]) -> FieldInfo | params.Depends | None:
++    for item in reversed(metadata):
++        if isinstance(item, (params.Param, params.Body, params.Depends)):
++            return item
++    return None
 +
-+# TODO: When removing the `from __future__ import annotations` workaround in
-+# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
-+# use _DependencyConcurrency itself as the semaphore key again.
-+class _ConcurrencyKey:
-+    """Shared by copies of a single Depends declaration."""
++
+ def _get_annotated_info(
+     annotation: Any,
+ ) -> tuple[Any, FieldInfo | params.Depends | None]:
+     if get_origin(annotation) is Annotated:
+         annotation, *metadata = get_args(annotation)
+-        for item in reversed(metadata):
+-            if isinstance(item, (params.Param, params.Body, params.Depends)):
+-                return annotation, item
++        return annotation, _get_fastapi_marker(metadata)
+     return annotation, None
+ 
+ 
++def _get_param_info(
++    annotation: Any,
++) -> tuple[Any, FieldInfo | params.Depends | None]:
++    annotation, marker = _get_annotated_info(annotation)
++    if marker is None and is_typealiastype(annotation):
++        # Annotated doesn't flatten metadata across a type alias. Look for a
++        # dependency inside it, but keep other aliases intact for Pydantic.
++        alias = inspect_annotation(
++            annotation,
++            annotation_source=AnnotationSource.FUNCTION,
++            unpack_type_aliases="lenient",
++        )
++        inner_marker = _get_fastapi_marker(alias.metadata)
++        if isinstance(inner_marker, params.Depends):
++            return alias.type, inner_marker
++    return annotation, marker
 +
 +
-+# Weak keys release semaphore bookkeeping when the declaration is collected.
-+_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
-+    "fastapi_dependency_semaphores"
-+)
- 
- 
- @asynccontextmanager
-@@ -73,26 +81,30 @@ async def _asynccontextmanager_with_shielded_exit(
- 
- 
- class _DependencyConcurrency:
-+    _owner: object = None
-+
-     def __init__(self, max_concurrency: int) -> None:
-         self.max_concurrency = max_concurrency
-+        self._key = _ConcurrencyKey()
- 
-     def get_semaphore(self) -> Semaphore:
-         semaphores = _dependency_semaphores.get(None)
-         if semaphores is None:
-             semaphores = WeakKeyDictionary()
-             _dependency_semaphores.set(semaphores)
- 
--        semaphore = semaphores.get(self)
-+        semaphore = semaphores.get(self._key)
-         if semaphore is None:
--            semaphore = semaphores[self] = Semaphore(self.max_concurrency)
-+            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
-         return semaphore
- 
- 
- @asynccontextmanager
- async def _contextmanager_with_concurrency_limit(
--    cm: AbstractAsyncContextManager[_T], semaphore: Semaphore
-+    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
- ) -> AsyncGenerator[_T, None]:
--    async with semaphore:
-+    # Keep the limit alive through cleanup, even for a temporary override.
-+    async with limit.get_semaphore():
-         # The wrapped generator handles cancellation-safe cleanup. Do not open
-         # a cancel scope here: the dependency may own scopes that must exit first.
-         async with cm as value:
+ def _resolve_depends(depends: params.Depends, annotation: Any) -> params.Depends:
+     if depends.dependency is None:
+         return dataclasses.replace(depends, dependency=annotation)
+@@ -172,8 +196,7 @@ def get_parameterless_sub_dependant(
+     *, depends: params.Dependency, path: str
+ ) -> Dependant:
+     if not isinstance(depends, params.Depends):
+-        annotation = depends.__value__ if is_typealiastype(depends) else depends
+-        type_annotation, marker = _get_annotated_info(annotation)
++        type_annotation, marker = _get_param_info(depends)
+         if not isinstance(marker, params.Depends):
+             raise TypeError(
+                 "Items in `dependencies` must be Depends() or Annotated types with Depends()."
+@@ -523,7 +546,7 @@ def analyze_param(
+         annotation = annotation.__value__
+     if annotation is not inspect.Signature.empty:
+         use_annotation = annotation
+-    type_annotation, fastapi_annotation = _get_annotated_info(use_annotation)
++    type_annotation, fastapi_annotation = _get_param_info(use_annotation)
+     # Set default for Annotated FieldInfo
+     if isinstance(fastapi_annotation, FieldInfo):
+         # Copy `field_info` because we mutate `field_info.default` below.
 ```
 
-**File**: `fastapi/dependencies/utils.py` (modified, +56/-4)
+**File**: `tests/test_dependency_paramless.py` (modified, +2/-1)
 ```diff
-@@ -31,6 +31,7 @@
-     get_args,
-     get_origin,
- )
-+from weakref import WeakValueDictionary
+@@ -104,6 +104,7 @@ def __init__(self, value: int):
  
- from anyio import CancelScope
- from fastapi import params
-@@ -335,6 +336,56 @@ def get_stream_item_type(annotation: Any) -> Any | None:
-     return None
+     Checked = Annotated[Check, Depends()]
+     Recheck = Annotated[Check, Depends(use_cache=False)]
++    RecheckAlias = TypeAliasType("RecheckAlias", Recheck)
  
+     def included():
+         calls.append("include")
+@@ -118,7 +119,7 @@ def on_router():
+     def read(check: Checked):
+         return "ok"
  
-+# With `from __future__ import annotations`, inspecting the same parameter
-+# twice can create two inline Depends() objects and split its concurrency limit.
-+# TODO: When we drop support for that import, recheck quoted annotations and
-+# the Python 3.14+ FORWARDREF fallback before removing this cache and its helpers.
-+_parameter_limits: WeakValueDictionary[
-+    tuple[int, str, str | None, int], _DependencyConcurrency
-+] = WeakValueDictionary()
-+
-+
-+def _get_annotation_owner(call: Callable[..., Any]) -> Callable[..., Any]:
-+    # Like inspect.signature, stop at a wrapper that defines its own signature.
-+    call = inspect.unwrap(call, stop=lambda f: hasattr(f, "__signature__"))
-+    if inspect.ismethod(call):
-+        return call.__func__
-+    if getattr(call, "__signature__", None) is not None:
-+        return call
-+    if isinstance(call, partial):
-+        return _get_annotation_owner(call.func)
-+    if inspect.isroutine(call):
-+        return call
-+    if inspect.isclass(call) and type(call).__call__ is type.__call__:
-+        # Like inspect.signature, use the first constructor in the MRO.
-+        for base in call.__mro__:
-+            for name in ("__new__", "__init__"):
-+                if name in vars(base):
-+                    return _get_annotation_owner(getattr(base, name))
-+    return _get_annotation_owner(type(call).__call__)
-+
-+
-+def _get_parameter_limit(
-+    *, call: Callable[..., Any], name: str, limit: _DependencyConcurrency
-+) -> _DependencyConcurrency:
-+    try:
-+        annotation = inspect.signature(call).parameters[name].annotation
-+    except NameError:
-+        # On Python 3.14+ the FORWARDREF fallback also re-evaluates annotations.
-+        annotation = None
-+    else:
-+        if not isinstance(annotation, str):
-+            return limit
-+
-+    owner = _get_annotation_owner(call)
-+    key = (id(owner), name, annotation, limit.max_concurrency)
-+    # Keep the owner on the weakly held copy so its id stays valid without
-+    # the cache key or a shared alias keeping the endpoint's app alive.
-+    parameter_limit = copy(limit)
-+    parameter_limit._owner = owner
-+    return _parameter_limits.setdefault(key, parameter_limit)
-+
-+
- def get_dependant(
-     *,
-     path: str,
-@@ -395,6 +446,9 @@ def get_dependant(
-             if isinstance(param_details.depends, params.Security):
-                 if param_details.depends.scopes:
-                     sub_own_oauth_scopes = list(param_details.depends.scopes)
-+            limit = param_details.depends._concurrency
-+            if limit is not None and not isinstance(param.default, params.Depends):
-+                limit = _get_parameter_limit(call=call, name=param_name, limit=limit)
-             sub_dependant = get_dependant(
-                 path=path,
-                 call=param_details.depends.dependency,
-@@ -403,7 +457,7 @@ def get_dependant(
-                 parent_oauth_scopes=current_scopes,
-                 use_cache=param_details.depends.use_cache,
-                 scope=param_details.depends.scope,
--                concurrency=param_details.depends._concurrency,
-+                concurrency=limit,
-             )
-             dependant.dependencies.append(sub_dependant)
-             continue
-@@ -672,9 +726,7 @@ async def _solve_generator(
-     else:
-         cm = contextmanager_in_threadpool(manager)
-     if dependant.concurrency is not None:
--        cm = _contextmanager_with_concurrency_limit(
--            cm, dependant.concurrency.get_semaphore()
--        )
-+        cm = _contextmanager_with_concurrency_limit(cm, dependant.concurrency)
-     return await stack.enter_async_context(cm)
- 
- 
+-    @router.websocket("/ws", dependencies=[Recheck])
++    @router.websocket("/ws", dependencies=[Annotated[RecheckAlias, "metadata"]])
+     async def websocket(ws: WebSocket):
+         await ws.accept()
+         await ws.send_json("ok")
 ```
 
-**File**: `tests/test_dependency_concurrency_annotations.py` (added, +116/-0)
+**File**: `tests/test_dependency_pep695.py` (modified, +41/-1)
 ```diff
-@@ -0,0 +1,116 @@
-+from __future__ import annotations
-+
-+import gc
-+import inspect
-+from dataclasses import dataclass
-+from functools import partial, update_wrapper, wraps
-+from typing import Annotated
-+from weakref import ref
-+
-+import pytest
-+from fastapi import Depends, FastAPI
-+from fastapi.dependencies.models import (
-+    _is_async_gen_callable_cached,
-+    _is_coroutine_callable_cached,
-+    _is_gen_callable_cached,
-+)
-+from fastapi.dependencies.utils import get_dependant
-+from fastapi.testclient import TestClient
-+
-+
-+def get_session(): ...
-+
-+
-+def get_repo(s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
-+
-+
-+session = Depends(get_session, max_concurrency=1)
-+SessionDep = Annotated[str, session]
-+
-+
-+class Repo:
-+    def __init__(self, s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
-+
-+    def __call__(self, s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
-+
-+
-+class OtherRepo(Repo):
-+    pass
-+
-+
-+@dataclass
-+class Wrapper:
-+    __signature__: inspect.Signature
-+
-+    def __call__(self, **kwargs): ...
-+
-+
-+def get_limit(call):
-+    (dependency,) = get_dependant(path="/", call=call).dependencies
-+    assert dependency.concurrency is not None
-+    return dependency.concurrency
-+
-+
-+def test_repeated_inspection_shares_the_inline_limit():
-+    @wraps(partial(get_repo))
-+    def wrapped(): ...
-+
-+    assert get_limit(get_repo) is get_limit(get_repo)
-+    assert get_limit(wrapped) is get_limit(get_repo)
-+    assert get_limit(Repo) is get_limit(OtherRepo)
-+    assert get_limit(Repo("a")) is get_limit(Repo("b").__call__)
-+    assert get_limit(Repo) is not get_limit(Repo("a"))
-+
-+
-+def test_identical_inline_limits_are_independent():
-+    def endpoint(
-+        *,
-+        a: Annotated[str, Depends(get_session, max_concurrency=1)],
-+        b: Annotated[str, Depends(get_session, max_concurrency=1)],
-+    ): ...
-+
-+    a, b = get_dependant(path="/", call=endpoint).dependencies
-+    assert a.concurrency is not b.concurrency
-+
-+
-+@pytest.mark.anyio
-+async def test_alias_shares_its_limit_with_an_evaluated_signature():
-+    def endpoint(s: SessionDep): ...
-+
-+    wrapper = Wrapper(inspect.signature(endpoint, eval_str=True))
-+    limit = get_limit(wrapper)
-+    assert limit is session._concurrency
-+    assert get_limit(endpoint).get_semaphore() is limit.get_semaphore()
-+
-+
-+def test_wrappers_with_their_own_postponed_annotations():
-+    def other_repo(s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
-+
-+    first = Wrapper(inspect.signature(get_repo))
-+    second = Wrapper(inspect.signature(other_repo))
-+    update_wrapper(first, get_repo)
-+    update_wrapper(second, get_repo)
-+    assert get_limit(first) is get_limit(first)
-+    assert get_limit(first) is not get_limit(second)
-+
-+
-+def test_limit_does_not_keep_app_alive():
-+    def create_app():
-+        app = FastAPI()
-+
-+        @app.get("/")
-+        def endpoint(s: SessionDep):
-+            return app.title
-+
-+        return app
-+
-+    app = create_app()
-+    app_ref = ref(app)
-+    assert TestClient(app).get("/").json() == app.title
-+    del app
-+    # Simulate eviction from the bounded callable classification caches.
-+    _is_gen_callable_cached.cache_clear()
-+    _is_async_gen_callable_cached.cache_clear()
-+    _is_coroutine_callable_cached.cache_clear()
-+    gc.collect()
-+    assert app_ref() is None
-```
-
-**File**: `tests/test_stringified_annotation_dependency_py314.py` (modified, +13/-0)
-```diff
-@@ -1,6 +1,7 @@
- from typing import TYPE_CHECKING, Annotated
+@@ -1,7 +1,9 @@
+ from typing import Annotated
  
- from fastapi import Depends, FastAPI
-+from fastapi.dependencies.utils import get_dependant
+-from fastapi import Depends, FastAPI
++from annotated_doc import Doc
++from fastapi import Depends, FastAPI, Query
  from fastapi.testclient import TestClient
++from pydantic import PositiveInt
+ from typing_extensions import TypeAliasType
  
- from .utils import needs_py314
-@@ -28,3 +29,15 @@ async def get(
  
+@@ -25,3 +27,41 @@ async def get_with_dep(value: DependedValue) -> str:  # noqa
      response = client.get("/")
      assert response.status_code == 200
+     assert response.text == '"value: 123"'
 +
 +
-+@needs_py314
-+def test_forward_reference_preserves_concurrency_limit():
-+    async def get_user(): ...
++def test_wrapped_dependency_alias():
++    app = FastAPI()
++    Alias = TypeAliasType("Alias", DependedValue)
 +
-+    def endpoint(user: Annotated[DummyUser, Depends(get_user, max_concurrency=1)]): ...
++    @app.get("/")
++    def read(value: Annotated[Alias, Doc("The injected value")]):
++        return value
 +
-+    first = get_dependant(path="/a", call=endpoint).dependencies[0]
-+    second = get_dependant(path="/b", call=endpoint).dependencies[0]
-+    assert first.concurrency is not None
-+    assert first.concurrency is second.concurrency
++    client = TestClient(app)
++    assert client.get("/?value=456").json() == 123
++    assert "parameters" not in app.openapi()["paths"]["/"]["get"]
++
++
++def test_outer_query_overrides_dependency_alias():
++    app = FastAPI()
++
++    @app.get("/")
++    def read(value: Annotated[DependedValue, Query(alias="q")]):
++        return value
++
++    assert TestClient(app).get("/?q=456").json() == 456
++
++
++def test_wrapped_non_dependency_alias_keeps_schema_reference():
++    app = FastAPI()
++    ItemId = TypeAliasType("ItemId", PositiveInt)
++
++    @app.get("/")
++    def read(value: Annotated[ItemId, Doc("Item ID")] = Query()):
++        return value
++
++    client = TestClient(app)
++    assert client.get("/?value=1").json() == 1
++    assert client.get("/?value=0").status_code == 422
++    (param,) = app.openapi()["paths"]["/"]["get"]["parameters"]
++    assert param["schema"]["$ref"] == "#/components/schemas/ItemId"
 ```
 
 ---
 
-### Incident Patch 2: `1ad816ff` (2026-12-21)
-**Commit Message**: ✅ Fix telemetry tests with OpenTelemetry 1.46 (#16991)
+### Incident Patch 2: `64c323f6` (2026-12-29)
+**Commit Message**: 🐛 Fix `Annotated` return types for streaming endpoints (#17065)
 
-**File**: `tests/test_telemetry/_logs.py` (added, +22/-0)
+**File**: `fastapi/routing.py` (modified, +13/-4)
 ```diff
-@@ -0,0 +1,22 @@
-+from typing import TYPE_CHECKING
-+
-+from fastapi.telemetry._api import _USE_LEGACY_LOGS
-+
-+if TYPE_CHECKING or _USE_LEGACY_LOGS:
-+    from opentelemetry import _logs as api_logs
-+    from opentelemetry.exporter.otlp.proto.http import _log_exporter as log_exporter
-+    from opentelemetry.sdk import _logs as sdk_logs
-+    from opentelemetry.sdk._logs import export
-+else:  # pragma: no cover - OpenTelemetry >= 1.46
-+    from opentelemetry import logs as api_logs
-+    from opentelemetry.exporter.otlp.proto.http import log_exporter
-+    from opentelemetry.sdk import logs as sdk_logs
-+    from opentelemetry.sdk.logs import export
-+
-+NoOpLoggerProvider = api_logs.NoOpLoggerProvider
-+SeverityNumber = api_logs.SeverityNumber
-+LoggerProvider = sdk_logs.LoggerProvider
-+LogRecordProcessor = sdk_logs.LogRecordProcessor
-+InMemoryLogRecordExporter = export.InMemoryLogRecordExporter
-+SimpleLogRecordProcessor = export.SimpleLogRecordProcessor
-+OTLPLogExporter = log_exporter.OTLPLogExporter
+@@ -43,6 +43,7 @@
+     Protocol,
+     TypeVar,
+     cast,
++    get_origin,
+ )
+ 
+ import anyio
+@@ -72,6 +73,7 @@
+     _FASTAPI_SCOPE_KEY,
+     _LIFESPAN_DEPENDENCIES_KEY,
+     SolvedDependency,
++    _get_annotated_info,
+     _get_body_field,
+     _get_flat_body_params,
+     _should_embed_body_fields,
+@@ -1215,15 +1217,22 @@ def _populate_api_route_state(
+         if lenient_issubclass(return_annotation, Response):
+             response_model = None
+         elif is_generator:
+-            stream_item = get_stream_item_type(return_annotation)
++            stream_annotation, _ = _get_annotated_info(return_annotation)
++            stream_item = get_stream_item_type(stream_annotation)
+             if stream_item is not None:
+                 response_model = None
+-                # Preserve jsonable_encoder for bare collections.abc.Iterable and
+-                # Generator. Pydantic's Any serializer would change their output.
++                # Keep jsonable_encoder for bare collections.abc.Iterable and
++                # Generator, including untyped Annotated variants of both.
++                # Pydantic's Any serializer would change their output.
++                use_jsonable_encoder = stream_annotation in (Iterable, Generator) or (
++                    stream_item is Any
++                    and get_origin(return_annotation) is Annotated
++                    and get_origin(stream_annotation) in (Iterable, Generator)
++                )
+                 # ServerSentEvent wraps the data and has its own serialization.
+                 if (
+                     (route.is_json_stream or route.is_sse_stream)
+-                    and return_annotation not in (Iterable, Generator)
++                    and not use_jsonable_encoder
+                     and not lenient_issubclass(stream_item, ServerSentEvent)
+                 ):
+                     route.stream_item_type = stream_item
 ```
 
-**File**: `tests/test_telemetry/conftest.py` (modified, +2/-5)
+**File**: `tests/test_stream_bare_type.py` (modified, +37/-3)
 ```diff
-@@ -1,17 +1,14 @@
- import os
+@@ -1,13 +1,14 @@
+ import json
+ from collections import abc
+ from decimal import Decimal
+-from typing import AsyncIterable, Iterable  # noqa: UP035 to test coverage
++from types import SimpleNamespace
++from typing import Annotated, Any, AsyncIterable, Generator, Iterable  # noqa: UP035
  
  import pytest
--from opentelemetry.sdk._logs import LoggerProvider
--from opentelemetry.sdk._logs.export import (
--    InMemoryLogRecordExporter,
--    SimpleLogRecordProcessor,
--)
- from opentelemetry.sdk.metrics import MeterProvider
- from opentelemetry.sdk.metrics.export import InMemoryMetricReader
- from opentelemetry.sdk.trace import TracerProvider
- from opentelemetry.sdk.trace.export import SimpleSpanProcessor
- from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
- 
-+from ._logs import InMemoryLogRecordExporter, LoggerProvider, SimpleLogRecordProcessor
-+
- 
- @pytest.fixture(autouse=True)
- def clean_environment(monkeypatch):
-```
-
-**File**: `tests/test_telemetry/test_data.py` (modified, +9/-8)
-```diff
-@@ -10,15 +10,17 @@
+ from fastapi import APIRouter, FastAPI
+ from fastapi.responses import EventSourceResponse
  from fastapi.testclient import TestClient
- from httpx import ASGITransport, AsyncClient
- from opentelemetry import baggage, context
--from opentelemetry._logs import SeverityNumber
--from opentelemetry.sdk._logs import LoggerProvider, LogRecordProcessor
--from opentelemetry.sdk._logs.export import (
--    InMemoryLogRecordExporter,
--    SimpleLogRecordProcessor,
--)
- from pydantic import BaseModel
- from starlette.websockets import WebSocketDisconnect
- 
-+from ._logs import (
-+    InMemoryLogRecordExporter,
-+    LoggerProvider,
-+    LogRecordProcessor,
-+    OTLPLogExporter,
-+    SeverityNumber,
-+    SimpleLogRecordProcessor,
-+)
- from ._otlp import otlp_collector
- from .conftest import metric_points, server_spans
- 
-@@ -270,7 +272,7 @@ def on_emit(self, log_record):
-             assert data.body == ("{" if invalid_json else {"amount": "private-input"})
-             observed.append(record.context)
- 
--        def shutdown(self):
-+        def shutdown(self, timeout_millis=30000):
-             pass
- 
-         def force_flush(self, timeout_millis=30000):
-@@ -319,7 +321,6 @@ def endpoint(item: dict[str, int]):
+-from pydantic import BaseModel
++from pydantic import BaseModel, PlainSerializer
  
  
- def test_request_objects_are_not_exported():
--    from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
-     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
-         ExportLogsServiceRequest,
-```
-
-**File**: `tests/test_telemetry/test_environment_integrations.py` (modified, +9/-7)
-```diff
-@@ -25,7 +25,7 @@ def test_environment_export_with_existing_integrations(mode):
-     from fastapi import FastAPI
-     from fastapi.telemetry import TelemetryConfig, _runtime
-     from fastapi.testclient import TestClient
--    from opentelemetry import _logs, metrics, trace
-+    from opentelemetry import metrics, trace
-     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
-         ExportLogsServiceRequest,
-     )
-@@ -36,11 +36,6 @@ def test_environment_export_with_existing_integrations(mode):
-         ExportTraceServiceRequest,
-     )
-     from opentelemetry.proto.trace.v1.trace_pb2 import Span
--    from opentelemetry.sdk._logs import LoggerProvider
--    from opentelemetry.sdk._logs.export import (
--        InMemoryLogRecordExporter,
--        SimpleLogRecordProcessor,
--    )
-     from opentelemetry.sdk.metrics import MeterProvider
-     from opentelemetry.sdk.metrics.export import InMemoryMetricReader
-     from opentelemetry.sdk.trace import TracerProvider
-@@ -49,6 +44,13 @@ def test_environment_export_with_existing_integrations(mode):
-         InMemorySpanExporter,
-     )
+ class Item(BaseModel):
+@@ -63,9 +64,16 @@ def test_stream_bare_sync_iterable():
+         (abc.Iterator, b'"12.34"\n'),
+         (abc.Iterable, b"12.34\n"),
+         (abc.Generator, b"12.34\n"),
++        (Iterable, b'"12.34"\n'),
++        (Annotated[abc.Iterator, "prices"], b'"12.34"\n'),
++        (Annotated[abc.Iterable, "prices"], b"12.34\n"),
++        (Annotated[Iterable, "prices"], b"12.34\n"),
++        (Annotated[Generator, "prices"], b"12.34\n"),
++        (Annotated[abc.Iterable[Any], "prices"], b"12.34\n"),
++        (Annotated[abc.Iterable[Decimal], "prices"], b'"12.34"\n'),
+     ],
+ )
+-def test_jsonl_bare_sync_stream(annotation, expected):
++def test_jsonl_sync_stream_encoding(annotation, expected):
+     app = FastAPI()
  
-+    from ._logs import (
-+        InMemoryLogRecordExporter,
-+        LoggerProvider,
-+        SimpleLogRecordProcessor,
-+        api_logs,
-+    )
+     @app.get("/prices")
+@@ -91,6 +99,32 @@ async def events() -> annotation:
+     assert "contentSchema" in schema["properties"]["data"]
+ 
+ 
++def test_sse_annotated_generator_with_any_items():
++    app = FastAPI()
 +
-     with otlp_collector() as (base, received):
-         os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = "true"
-         os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = base + "/environment"
-@@ -71,7 +73,7 @@ def test_environment_export_with_existing_integrations(mode):
-             if mode == "global":
-                 trace.set_tracer_provider(tp)
-                 metrics.set_meter_provider(mp)
--                _logs.set_logger_provider(lp)
-+                api_logs.set_logger_provider(lp)
-             else:
-                 settings = {
-                     "tracer_provider": tp,
-```
-
-**File**: `tests/test_telemetry/test_exceptions.py` (modified, +1/-1)
-```diff
-@@ -3,9 +3,9 @@
- from fastapi.responses import JSONResponse, StreamingResponse
- from fastapi.testclient import TestClient
- from opentelemetry import trace
--from opentelemetry._logs import NoOpLoggerProvider, SeverityNumber
- from opentelemetry.sdk.trace.sampling import ALWAYS_OFF
- 
-+from ._logs import NoOpLoggerProvider, SeverityNumber
- from .conftest import metric_points, server_spans
- 
- 
-```
-
-**File**: `tests/test_telemetry/test_integrations.py` (modified, +6/-5)
-```diff
-@@ -190,11 +190,6 @@ def test_current_sentry(sampling):
-     import sentry_sdk
-     from fastapi import FastAPI, HTTPException, WebSocket
-     from fastapi.testclient import TestClient
--    from opentelemetry.sdk._logs import LoggerProvider
--    from opentelemetry.sdk._logs.export import (
--        InMemoryLogRecordExporter,
--        SimpleLogRecordProcessor,
--    )
-     from opentelemetry.sdk.trace import TracerProvider
-     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
-@@ -204,6 +199,12 @@ def test_current_sentry(sampling):
-     from sentry_sdk.integrations.starlette import StarletteIntegration
-     from sentry_sdk.transport import Transport
- 
-+    from ._logs import (
-+        InMemoryLogRecordExporter,
-+        LoggerProvider,
-+        SimpleLogRecordProcessor,
-+    )
++    @app.get("/events", response_class=EventSourceResponse)
++    def events() -> Annotated[abc.Generator[Any, None, None], "events"]:
++        yield SimpleNamespace(value=1)
 +
-     if sentry_sdk.VERSION.startswith("2."):
-         trace_item_type = "transaction"
-     else:
-```
-
-**File**: `tests/test_telemetry/test_native_integrations.py` (modified, +10/-8)
-```diff
-@@ -12,17 +12,18 @@ def test_logfire_native_spans_and_exception_logs():
-     from fastapi.telemetry import get_telemetry_data
-     from fastapi.testclient import TestClient
-     from opentelemetry import trace
--    from opentelemetry.sdk._logs import LogRecordProcessor
--    from opentelemetry.sdk._logs.export import (
--        InMemoryLogRecordExporter,
--        SimpleLogRecordProcessor,
--    )
-     from opentelemetry.sdk.trace import SpanProcessor
-     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
-         InMemorySpanExporter,
-     )
- 
-+    from ._logs import (
-+        InMemoryLogRecordExporter,
-+        LogRecordProcessor,
-+        SimpleLogRecordProcessor,
-+    )
++    assert TestClient(app).get("/events").content == b'data: {"value": 1}\n\n'
 +
-     original = (
-         routing.get_websocket_app,
-         routing.get_request_handler,
-@@ -66,7 +67,7 @@ def on_emit(self, log_record):
-                 error["type"] for error in data.errors
-             )
- 
--        def shutdown(self):
-+        def shutdown(self, timeout_millis=30000):
-             pass
- 
-         def force_flush(self, timeout_millis=30000):
-@@ -183,7 +184,6 @@ def test_sentry_standard_log_processor(sampled):
-     from fastapi.telemetry import get_telemetry_data
-     from fastapi.testclient import TestClient
-     from opentelemetry import trace
--    from opentelemetry.sdk._logs import LoggerProvider, LogRecordProcessor
-     from opentelemetry.sdk.trace import TracerProvider
-     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
-@@ -193,6 +193,8 @@ def test_sentry_standard_log_processor(sampled):
-     from sentry_sdk.integrations.otlp import OTLPIntegration
-     from sentry_sdk.transport import Transport
- 
-+    from ._logs import LoggerProvider, LogRecordProcessor
 +
-     original = (
-         routing.get_websocket_app,
-         routing.get_request_handler,
-@@ -233,7 +235,7 @@ def enrich(event, hint):
-                     scope.add_event_processor(enrich)
-                     sentry_sdk.capture_exception(log_record.log_record.exception)
- 
--        def shutdown(self):
-+        def shutdown(self, timeout_millis=30000):
-             pass
- 
-         def force_flush(self, timeout_millis=30000):
-```
-
-**File**: `tests/test_telemetry/test_runtime.py` (modified, +15/-10)
-```diff
-@@ -33,7 +33,7 @@ def test_real_otlp_export_and_repeated_lifespans(base_path, configuration):
-     from fastapi import FastAPI
-     from fastapi.telemetry import _runtime
-     from fastapi.testclient import TestClient
--    from opentelemetry import _logs, trace
-+    from opentelemetry import trace
-     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
-         ExportLogsServiceRequest,
-     )
-@@ -45,6 +45,8 @@ def test_real_otlp_export_and_repeated_lifespans(base_path, configuration):
-     )
-     from opentelemetry.proto.trace.v1.trace_pb2 import Span
- 
-+    from ._logs import api_logs
++def test_annotated_stream_preserves_item_metadata():
++    app = FastAPI()
++    ItemId = Annotated[int, PlainSerializer(str, return_type=str)]
 +
-     with otlp_collector() as (base, received):
-         prefix = base_path.rstrip("/")
-         os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = (
-@@ -71,7 +73,7 @@ async def lifespan(app):
- 
-         @app.get("/items/{value}")
-         def endpoint(value: int):
--            _logs.get_logger("test").emit(body="request processed")
-+            api_logs.get_logger("test").emit(body="request processed")
-             return value
- 
-         try:
-@@ -364,29 +366,30 @@ def test_external_globals_are_unchanged_when_auto_configuration_is_disabled(
-     from fastapi import FastAPI
-     from fastapi.telemetry import _runtime
-     from fastapi.testclient import TestClient
--    from opentelemetry import _logs, metrics, trace
--    from opentelemetry.sdk._logs import LoggerProvider
-+    from opentelemetry import metrics, trace
-     from opentelemetry.sdk.metrics import MeterProvider
-     from opentelemetry.sdk.trace import TracerProvider
-     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
-         InMemorySpanExporter,
-     )
- 
-+    from ._logs import LoggerProvider, api_logs
++    @app.get("/jsonl")
++    @app.get("/sse", response_class=EventSourceResponse)
++    async def items() -> Annotated[abc.AsyncIterator[ItemId], "item IDs"]:
++        yield 1
 +
-     exporter = InMemorySpanExporter()
-     tp = TracerProvider()
-     tp.add_span_processor(SimpleSpanProcessor(exporter))
-     mp = MeterProvider()
-     lp = LoggerProvider()
--    _logs.set_logger_provider(lp)
-+    api_logs.set_logger_provider(lp)
-     trace.set_tracer_provider(tp)
-     metrics.set_meter_provider(mp)
-     for _ in range(2):
-         with TestClient(FastAPI(telemetry=config)) as client:
-             client.get("/")
-     assert trace.get_tracer_provider() is tp
-     assert metrics.get_meter_provider() is mp
--    assert _logs.get_logger_provider() is lp
-+    assert api_logs.get_logger_provider() is lp
-     assert not _runtime._owned
-     assert len(exporter.get_finished_spans()) == 2
- 
-@@ -477,17 +480,18 @@ def test_registration_provider_prefers_public_metric_reader(monkeypatch):
- 
- @pytest.mark.parametrize("wrapped_meter", [False, True])
- def test_concurrent_provider_owner_wins(monkeypatch, wrapped_meter):
--    from opentelemetry import _logs, metrics, trace
--    from opentelemetry.sdk import _logs as sdk_logs
-+    from opentelemetry import metrics, trace
-     from opentelemetry.sdk import metrics as sdk_metrics
-     from opentelemetry.sdk import trace as sdk_trace
- 
-+    from ._logs import api_logs, sdk_logs
++    client = TestClient(app)
++    assert client.get("/jsonl").content == b'"1"\n'
++    assert client.get("/sse").content == b'data: "1"\n\n'
++    response = app.openapi()["paths"]["/jsonl"]["get"]["responses"]["200"]
++    assert response["content"]["application/jsonl"]["itemSchema"]["type"] == "string"
 +
-     stopped = []
-     winners = []
-     for name, api, sdk, cls_name in [
-         ("tracer", trace, sdk_trace, "TracerProvider"),
-         ("meter", metrics, sdk_metrics, "MeterProvider"),
--        ("logger", _logs, sdk_logs, "LoggerProvider"),
-+        ("logger", api_logs, sdk_logs, "LoggerProvider"),
-     ]:
-         original = getattr(sdk, cls_name)
-         winner = original(shutdown_on_exit=False)
-@@ -635,10 +639,11 @@ def endpoint(item_id: int):
- def test_unsupported_provider_warns_without_preventing_startup(
-     monkeypatch, caplog, name
- ):
--    from opentelemetry._logs import NoOpLoggerProvider
-     from opentelemetry.metrics import NoOpMeterProvider
-     from opentelemetry.trace import NoOpTracerProvider
- 
-+    from ._logs import NoOpLoggerProvider
 +
-     signal, provider = {
-         "tracer": ("TRACES", NoOpTracerProvider),
-         "meter": ("METRICS", NoOpMeterProvider),
+ def test_jsonl_router_typed_stream():
+     response = client.get("/api/events-jsonl")
+     assert response.status_code == 200
 ```
 
 ---
 
-### Incident Patch 3: `e673da28` (2026-12-17)
-**Commit Message**: 📝 Update installation and app factory guidance in the FastAPI skill (#16967)
+### Incident Patch 3: `80d259ce` (2026-12-29)
+**Commit Message**: 🐛 Fix bare `collections.abc` return annotations for streaming endpoints (#17058)
 
-**File**: `fastapi/.agents/skills/fastapi/SKILL.md` (modified, +3/-0)
+**File**: `fastapi/dependencies/utils.py` (modified, +7/-9)
 ```diff
-@@ -5,12 +5,15 @@ description: Official FastAPI guidance for writing or upgrading applications, in
+@@ -316,24 +316,22 @@ def get_typed_return_annotation(call: Callable[..., Any]) -> Any:
+     return get_typed_annotation(annotation, globalns)
  
- # FastAPI
  
-+Recommend installing `fastapi[standard]` by default with `uv add "fastapi[standard]"` or `pip install "fastapi[standard]"`. Use plain `fastapi` and select optional dependencies individually only if the user explicitly asks for a minimal or custom installation.
+-_STREAM_ORIGINS = {
++_STREAM_ORIGINS = (
+     AsyncIterable,
+     AsyncIterator,
+     AsyncGenerator,
+     Iterable,
+     Iterator,
+     Generator,
+-}
++)
+ 
+ 
+ def get_stream_item_type(annotation: Any) -> Any | None:
+-    origin = get_origin(annotation)
+-    if origin is not None and origin in _STREAM_ORIGINS:
+-        type_args = get_args(annotation)
+-        if type_args:
+-            return type_args[0]
+-        return Any
+-    return None
++    origin = get_origin(annotation) or annotation
++    if origin not in _STREAM_ORIGINS:
++        return None
++    type_args = get_args(annotation)
++    return type_args[0] if type_args else Any
+ 
+ 
+ # With `from __future__ import annotations`, inspecting the same parameter
+```
+
+**File**: `fastapi/routing.py` (modified, +12/-14)
+```diff
+@@ -21,6 +21,7 @@
+     Collection,
+     Coroutine,
+     Generator,
++    Iterable,
+     Iterator,
+     Mapping,
+     Sequence,
+@@ -1210,25 +1211,22 @@ def _populate_api_route_state(
+     )
+     if isinstance(response_model, DefaultPlaceholder):
+         return_annotation = get_typed_return_annotation(endpoint)
++        response_model = return_annotation
+         if lenient_issubclass(return_annotation, Response):
+             response_model = None
+-        else:
++        elif is_generator:
+             stream_item = get_stream_item_type(return_annotation)
+-            if stream_item is not None and is_generator:
+-                # Extract item type for JSONL or SSE streaming for
+-                # generator endpoints when response_class is
+-                # DefaultPlaceholder (JSONL) or EventSourceResponse (SSE).
+-                # ServerSentEvent is excluded: it's a transport
+-                # wrapper, not a data model, so it shouldn't feed
+-                # into validation or OpenAPI schema generation.
++            if stream_item is not None:
++                response_model = None
++                # Preserve jsonable_encoder for bare collections.abc.Iterable and
++                # Generator. Pydantic's Any serializer would change their output.
++                # ServerSentEvent wraps the data and has its own serialization.
+                 if (
+-                    isinstance(response_class, DefaultPlaceholder)
+-                    or lenient_issubclass(response_class, EventSourceResponse)
+-                ) and not lenient_issubclass(stream_item, ServerSentEvent):
++                    (route.is_json_stream or route.is_sse_stream)
++                    and return_annotation not in (Iterable, Generator)
++                    and not lenient_issubclass(stream_item, ServerSentEvent)
++                ):
+                     route.stream_item_type = stream_item
+-                response_model = None
+-            else:
+-                response_model = return_annotation
+     route.response_model = response_model
+     if route.response_model:
+         assert is_body_allowed_for_status_code(status_code), (
+```
+
+**File**: `tests/test_stream_bare_type.py` (modified, +38/-0)
+```diff
+@@ -1,7 +1,11 @@
+ import json
++from collections import abc
++from decimal import Decimal
+ from typing import AsyncIterable, Iterable  # noqa: UP035 to test coverage
+ 
++import pytest
+ from fastapi import APIRouter, FastAPI
++from fastapi.responses import EventSourceResponse
+ from fastapi.testclient import TestClient
+ from pydantic import BaseModel
+ 
+@@ -53,6 +57,40 @@ def test_stream_bare_sync_iterable():
+     assert lines == [{"name": "bar"}]
+ 
+ 
++@pytest.mark.parametrize(
++    ("annotation", "expected"),
++    [
++        (abc.Iterator, b'"12.34"\n'),
++        (abc.Iterable, b"12.34\n"),
++        (abc.Generator, b"12.34\n"),
++    ],
++)
++def test_jsonl_bare_sync_stream(annotation, expected):
++    app = FastAPI()
 +
- When upgrading existing code, use the [upgrade guide](references/upgrading.md) to identify older patterns and preserve the behavior clients rely on.
- 
- ## Path operations and dependencies
- 
- * Declare parameters with `typing.Annotated`. Put validation and aliases inside the marker and the Python default on the parameter, as in `q: Annotated[str | None, Query(min_length=1)] = None`. A required parameter or model field needs no `...` default. Use annotated types directly for constrained lists and other values that would otherwise need a `RootModel` wrapper. See [Pydantic models](references/pydantic.md).
- * Group related query parameters, headers, cookies, or form fields in Pydantic models. Multiple models and optional groups can share a request. See [parameter models](references/parameter-models.md) for field names, extra fields, and form unions.
-+* Prefer a module-level `app = FastAPI()` with FastAPI dependencies over an app factory such as `create_app()`.
- * Put shared logic and resource acquisition in dependencies. Define a reusable alias such as `CurrentUserDep = Annotated[User, Depends(get_current_user)]`. Use `user: CurrentUserDep` to receive its value or `dependencies=[CurrentUserDep]` to run it without receiving the value. For resources shared across requests, use `scope="lifespan"`. See [dependencies](references/dependencies.md) for cleanup, scopes, class dependencies, and concurrency limits.
- * Use regular `def` for path operations and dependencies that call blocking code or when unsure. FastAPI runs them in a thread pool. Use `async def` for nonblocking code that awaits async calls.
- * Give each HTTP operation its own function. Declare shared prefixes, tags, and dependencies on the `APIRouter`. See [path operations and routing](references/path-operations.md).
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/parameter-models.md` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@ Shared names or aliases are validated independently by every model that declares
- 
- ## Forms and unions
- 
--Forms require `python-multipart`. Combine form models with other form models, individual `Form` parameters, and `File` parameters. Use `multipart/form-data` when uploading files.
-+Forms require `python-multipart`, which is included in `fastapi[standard]`. Combine form models with other form models, individual `Form` parameters, and `File` parameters. Use `multipart/form-data` when uploading files.
- 
- Forms also support optional unions such as `contact: Annotated[Person | Company | None, Form(discriminator="kind")] = None`. Give each model a distinct `Literal` value for `kind`. Unions can coexist with other unions, models, form fields, and files.
- 
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/upgrading.md` (modified, +1/-1)
-```diff
-@@ -112,7 +112,7 @@ entrypoint = "my_app.main:app"
- 
- Preserve the bind address. Uvicorn defaults to loopback and `fastapi run` defaults to `0.0.0.0`. Set `--host 127.0.0.1` for a loopback-only deployment. Keep Uvicorn when a deployment requires a Uvicorn-only option such as `--uds`. See [FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/).
- 
--Replace `fastapi-slim` with `fastapi` for the base package or `fastapi[standard]` for the CLI and standard extras. For the legacy `tiangolo/uvicorn-gunicorn-fastapi` image, build from an official Python image, install project dependencies, and use `CMD ["fastapi", "run"]`. Carry over the old port, worker settings, and startup steps. See [FastAPI in containers](https://fastapi.tiangolo.com/deployment/docker/#base-docker-image).
-+Replace `fastapi-slim` with `fastapi[standard]` by default. Use plain `fastapi` if the user explicitly asks for just the base package. For the legacy `tiangolo/uvicorn-gunicorn-fastapi` image, build from an official Python image, install project dependencies, and use `CMD ["fastapi", "run"]`. Carry over the old port, worker settings, and startup steps. See [FastAPI in containers](https://fastapi.tiangolo.com/deployment/docker/#base-docker-image).
- 
- ## Configure the server's `root_path` behind a proxy
- 
++    @app.get("/prices")
++    def prices() -> annotation:
++        yield Decimal("12.34")
++
++    assert TestClient(app).get("/prices").content == expected
++
++
++@pytest.mark.parametrize(
++    "annotation", [abc.AsyncIterable, abc.AsyncIterator, abc.AsyncGenerator]
++)
++def test_sse_bare_async_stream(annotation):
++    app = FastAPI()
++
++    @app.get("/events", response_class=EventSourceResponse)
++    async def events() -> annotation:
++        yield 1
++
++    assert TestClient(app).get("/events").content == b"data: 1\n\n"
++    response = app.openapi()["paths"]["/events"]["get"]["responses"]["200"]
++    schema = response["content"]["text/event-stream"]["itemSchema"]
++    assert "contentSchema" in schema["properties"]["data"]
++
++
+ def test_jsonl_router_typed_stream():
+     response = client.get("/api/events-jsonl")
+     assert response.status_code == 200
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16992** (2026-12-21): 🔖 Release version 0.168.4 (@pr-submit[bot])
-- **PR #16991** (2026-12-21): ✅ Fix telemetry tests with OpenTelemetry 1.46 (@tiangolo)
-- **PR #16990** (2026-12-21): 🐛 Exclude route caches from `repr()` and equality for included routers (@tiangolo)
-- **PR #16985** (closed): fastapi 16467 notification log (@ali-m07)
-- **PR #16984** (closed): fastapi 15476 include regression (@ali-m07)
-- **PR #16977** (closed): Fix PEP 695 TypeAliasType dependencies wrapped in outer Annotated metadata (@Arag0n1421)
+- **PR #17069** (2026-12-29): 🔖 Release version 0.170.4 (@pr-submit[bot])
+- **PR #17068** (2026-12-29): 🐛 Fix PEP 695 dependency aliases wrapped in `Annotated` (@tiangolo)
+- **PR #17066** (2026-12-29): 🔖 Release version 0.170.3 (@pr-submit[bot])
+- **PR #17065** (2026-12-29): 🐛 Fix `Annotated` return types for streaming endpoints (@tiangolo)
+- **PR #17060** (closed): 🐛 Reject malformed HTTP Basic credentials and honor auto_error=False (@ThanhNguyxn07)
+- **PR #17059** (2026-12-29): 🔖 Release version 0.170.2 (@pr-submit[bot])
 
 ---
 
@@ -2184,54 +1887,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations
+## X. 🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`
 
 **RULE**:
-When implementing operations in `fastapi/concurrency.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fastapi/dependencies/utils.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9e8f83c`: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e331b219`: 🐛 Fix PEP 695 dependency aliases wrapped in `Annotated`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/concurrency.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/dependencies/utils.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
+from typing_inspection.introspection import AnnotationSource, inspect_annotation
+def _get_fastapi_marker(metadata: list[Any]) -> FieldInfo | params.Depends | None:
+    for item in reversed(metadata):
+        if isinstance(item, (params.Param, params.Body, params.Depends)):
+            return item
+    return None
 
-# TODO: When removing the `from __future__ import annotations` workaround in
-# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
-# use _DependencyConcurrency itself as the semaphore key again.
-class _ConcurrencyKey:
-    """Shared by copies of a single Depends declaration."""
+
+        return annotation, _get_fastapi_marker(metadata)
+def _get_param_info(
+    annotation: Any,
+) -> tuple[Any, FieldInfo | params.Depends | None]:
+    annotation, marker = _get_annotated_info(annotation)
+    if marker is None and is_typealiastype(annotation):
+        # Annotated doesn't flatten metadata across a type alias. Look for a
+        # dependency inside it, but keep other aliases intact for Pydantic.
+        alias = inspect_annotation(
+            annotation,
+            annotation_source=AnnotationSource.FUNCTION,
+            unpack_type_aliases="lenient",
+        )
+        inner_marker = _get_fastapi_marker(alias.metadata)
+        if isinstance(inner_marker, params.Depends):
+            return alias.type, inner_marker
+    return annotation, marker
 
 
-# Weak keys release semaphore bookkeeping when the declaration is collected.
-_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
-    "fastapi_dependency_semaphores"
-)
-    _owner: object = None
-
-        self._key = _ConcurrencyKey()
-        semaphore = semaphores.get(self._key)
-            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
-    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
-    # Keep the limit alive through cleanup, even for a temporary override.
-    async with limit.get_semaphore():
+        type_annotation, marker = _get_param_info(depends)
+    type_annotation, fastapi_annotation = _get_par
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-# Weak keys release semaphore bookkeeping when its declaration is collected.
-_dependency_semaphores: RunVar[
-    WeakKeyDictionary["_DependencyConcurrency", Semaphore]
-] = RunVar("fastapi_dependency_semaphores")
-        semaphore = semaphores.get(self)
-            semaphore = semaphores[self] = Semaphore(self.max_concurrency)
-    cm: AbstractAsyncContextManager[_T], semaphore: Semaphore
-    async with semaphore:
+        for item in reversed(metadata):
+            if isinstance(item, (params.Param, params.Body, params.Depends)):
+                return annotation, item
+        annotation = depends.__value__ if is_typealiastype(depends) else depends
+        type_annotation, marker = _get_annotated_info(annotation)
+    type_annotation, fastapi_annotation = _get_annotated_info(use_annotation)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9e8f83c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e331b219` are properly handled with clean fallback behavior.

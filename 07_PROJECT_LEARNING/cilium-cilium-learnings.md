@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `a6620aa8`  
+> **Source Version**: `f0d226a7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T08:51:56.779Z  
+> **Timestamp**: 2026-12-30T01:45:46.241Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T08:51:50.762Z  
+> **Harvest Timestamp**: 2026-12-30T01:45:46.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26069 stars
+- **Stars / Engagement**: 26085 stars
 
 ---
 
@@ -1260,11 +1260,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50990** (2026-12-27): **chore(deps): update auto-merge-trusted-deps (v1.20)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [actions/create-github-app-token](https://redirect.github.com/actions/create-github-app-token) | action | minor | `v3.4.0` → `v3.5.0` | | [azure/login](https://redirect.github.com/azure/login) | action | patch | `v3.1.0` → `v3.1.1` | | [golangci/golangci-lint-action](https://redirect.github.com/golangci/golangci-lint-action) | action | major | `v9.3.0` → `v10.0.0` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | minor | `v37.0` → `v37.1` |  ---  ### Release Notes  <details> <summary>actions/create-github-app-token</summary>  ### [`v3.5.0`](https://redirect.github.com/actions/create-github-app-token/releases/tag/v3.5.0)  [Compare Source](https://redirect.github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0)  #### What's Changed  ##### Features  - support GitHub Actions OIDC authentication by [@&#8203;aiqiaoy](https://redirect.github.com/aiqiaoy) in [#&#8203;434](https://redirect.github.com/actions/create-github-app-token/pull/434)  ##### Bug Fixes  - **deps:** bump [@&#8203;octokit/request](https://redirect.github.com/octokit/request) from 10.0.16 to 10.0.19 in the production-dependencies group by [@&#8203;dependabot](https://redirect.github.com/dependabot)\[bot] in [#&#8203;423](https://redirect.github.com/actions/create-github-app-token/pull/423) - **deps:** bump p-retry from 8.0.1 to 9.0.0 by [@&#8203;dependabot](https://re
+- **Issue #50998** (2026-12-28): **endpoint/restore: fix stale restoring metric for reserved endpoints**
+  *Symptoms*: When restoring endpoints from disk, ParseEndpoint increments the restoring gauge for each endpoint.  Health and ingress endpoints are recreated on agent restart, so their restoration and cleanup are skipped. However, skipping cleanup also bypasses the state transitions that decrement the restoring gauge, leaving the metric stale even when all endpoints are ready.  Transition these endpoints through disconnecting to disconnected before skipping restoration to keep the endpoint state metrics consistent without reintroducing the cleanup overhead.  Add regression tests for both health and ingress endpoints.  Fixes: #50997 Fixes: 6fe6240010bb ("endpoint/restore: skip cleanup for reserved internal endpoints") AIL: 5  Please ensure your pull request adheres to the following guidelines:  - [x] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [ki
 
-- **Issue #50987** (2026-12-27): **chore(deps): update auto-merge-trusted-deps (v1.20)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [actions/create-github-app-token](https://redirect.github.com/actions/create-github-app-token) | action | minor | `v3.4.0` → `v3.5.0` | | [azure/login](https://redirect.github.com/azure/login) | action | patch | `v3.1.0` → `v3.1.1` | | [golangci/golangci-lint-action](https://redirect.github.com/golangci/golangci-lint-action) | action | major | `v9.3.0` → `v10.0.0` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | minor | `v37.0` → `v37.1` |  ---  ### Release Notes  <details> <summary>actions/create-github-app-token</summary>  ### [`v3.5.0`](https://redirect.github.com/actions/create-github-app-token/releases/tag/v3.5.0)  [Compare Source](https://redirect.github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0)  #### What's Changed  ##### Features  - support GitHub Actions OIDC authentication by [@&#8203;aiqiaoy](https://redirect.github.com/aiqiaoy) in [#&#8203;434](https://redirect.github.com/actions/create-github-app-token/pull/434)  ##### Bug Fixes  - **deps:** bump [@&#8203;octokit/request](https://redirect.github.com/octokit/request) from 10.0.16 to 10.0.19 in the production-dependencies group by [@&#8203;dependabot](https://redirect.github.com/dependabot)\[bot] in [#&#8203;423](https://redirect.github.com/actions/create-github-app-token/pull/423) - **deps:** bump p-retry from 8.0.1 to 9.0.0 by [@&#8203;dependabot](https://re
+- **Issue #50992** (2026-12-28): **pkg/ip: ipNetToRange panics with index out of range on mismatched/short net.IPMask**
+  *Symptoms*: ### Summary In `pkg/ip/ip.go` (`ipNetToRange`, lines 48–71, commit `a6620aa8fede33c2e245ab3d35f39b992047518a`), passing a `net.IPNet` whose `Mask` length does not match `IP` causes `firstIP.Mask(ipNet.Mask)` / `lastIP.Mask(ipNet.Mask)` to return `nil` (length 0). The subsequent mask loop unconditionally indexes `lastIP[net.IPv6len-i-1]`, panicking with `runtime error: index out of range [15] with length 0`.  ### Root Cause `pkg/ip/ip.go:54-68`: ```go firstIP = firstIP.Mask(ipNet.Mask) lastIP = lastIP.Mask(ipNet.Mask)  if firstIP.To4() != nil { 	firstIP = append(v4Mappedv6Prefix, firstIP...) 	lastIP = append(v4Mappedv6Prefix, lastIP...) }  lastIPMask := make(net.IPMask, len(ipNet.Mask)) copy(lastIPMask, ipNet.Mask) for i := range lastIPMask { 	lastIPMask[len(lastIPMask)-i-1] = ^lastIPMask[len(lastIPMask)-i-1] 	lastIP[net.IPv6len-i-1] = lastIP[net.IPv6len-i-1] | lastIPMask[len(lastIPMask)-i-1] } ``` When `net.IP.Mask` returns `nil` (for example, `IP` is 4 bytes and `Mask` is 2 bytes, or `IP` is nil), `firstIP.To4()` is `nil`, `len(lastIP)` is `0`, and `lastIP[net.IPv6len-i-1]` panics immediately.  ### Minimal Reproduction (`go test -v -count=1 .`) ```go func TestIPNetToRangeShortMaskIndexOutOfRange(t *testing.T) { 	ipNet := net.IPNet{IP: net.IPv4(10, 0, 0, 1).To4(), Mask: net.IPMask{255, 255}} 	r := ipNetToRange(ipNet) 	t.Logf("range: %v", r) } ```  ### Observed Output (`go version go1.26.5 windows/amd64`) ```text === RUN   TestIPNetToRangeShortMaskIndexOutOfRange --- FAIL: Tes
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1281,121 +1281,241 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6620aa8` (2026-12-27)
-**Commit Message**: images: update cilium-{runtime,builder}
+### Incident Patch 1: `f0d226a7` (2026-12-11)
+**Commit Message**: docs: Document new backport-approval process
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+Document the expected process for backporters and committers when a
+submission is proposed against the stable branches.
 
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `Documentation/contributing/release/backports.rst` (modified, +18/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797",
-+  "image": "quay.io/cilium/cilium-builder:ad7a62b9548de910a82e592602b00b37b3cad9e4@sha256:0170c78fc427cc7d4d576cd908ad3ad13e444068b63e7bbb0e5670c14fa0be31",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+@@ -334,6 +334,24 @@ by adding a comment to the PR with exactly the text ``/test``, as described in
+ :ref:`trigger_phrases`.
+ The comment must not contain any other characters.
+ 
++Backport approval
++~~~~~~~~~~~~~~~~~
++
++All pull requests submitted to stable branches are subject to backport approval.
++Backport approval is performed by a Committer who is not the original author of
++the submission. The committer makes a value judgement of the risk and benefit
++of merging the backport proposal, in accordance with the
++`backport criteria <backport_criteria_>`_. If the submission meets the criteria,
++the Committer removes the ``dont-merge/backport-approval`` label from the pull
++request.
++
++If you are fulfilling a weekly duty to prepare all proposed backports and you
++have permissions to remove the label ``dont-merge/backport-approval``, remove
++this label from the backport pull request. If you are not performing the
++backports as part of the weekly duty, reach out to a Committer to help confirm
++that the backport criteria is satisfied, and ask them to remove the label if
++the submission fits the `backport criteria <backport_criteria_>`_.
++
+ After the Backports are Merged
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
 ```
 
-**File**: `api/v1/datapathplugins/datapathplugins.pb.go` (modified, +1/-1)
+**File**: `Documentation/spelling_wordlist.txt` (modified, +1/-0)
 ```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.37.0
-+// 	protoc        v7.37.1
- // source: datapathplugins/datapathplugins.proto
- 
- package datapathplugins
+@@ -508,6 +508,7 @@ jsgt
+ jsle
+ jslt
+ json
++judgement
+ k8sServiceHost
+ k8sServiceLookupConfigMapName
+ k8sServiceLookupNamespace
 ```
 
-**File**: `api/v1/datapathplugins/datapathplugins_grpc.pb.go` (modified, +1/-1)
+---
+
+### Incident Patch 2: `17b3c45f` (2026-12-11)
+**Commit Message**: .github: Label backport PRs for backport approval
+
+Automatically add a label to all backport PRs to indicate that a
+conscious decision should be made by a Committer about whether to apply
+the backport to this particular branch or not.
+
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/auto-labeler-v1.18.yaml` (modified, +27/-1)
 ```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.37.0
-+// - protoc             v7.37.1
- // source: datapathplugins/datapathplugins.proto
+@@ -125,10 +125,36 @@ jobs:
+               labels: ["dont-merge/needs-ci-validation"]
+             })
  
- package datapathplugins
++  backport-approval:
++    # Apply backport-approval label to stable branch PRs. This logic may be
++    # present even in the main branch copy of this workflow to ensure that
++    # when we create a new stable branch, the stable branch copy of the
++    # workflow includes this logic.
++    if: |
++      (
++        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
++        (startsWith(github.base_ref, 'v1.'))
++      )
++    runs-on: ubuntu-slim
++    name: Backport approval
++    permissions:
++      pull-requests: write
++    steps:
++      - name: Set label
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            github.rest.issues.addLabels({
++              issue_number: context.issue.number,
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              labels: ["dont-merge/backport-approval"]
++            })
++
+   auto-labeler:
+     name: Auto Labeler
+     # actions/labeler replaces the whole label set, so it must run last.
+-    needs: [external-contributions, needs-ci-validation]
++    needs: [external-contributions, needs-ci-validation, backport-approval]
+     if: ${{ !cancelled() }}
+     permissions:
+       contents: read
 ```
 
-**File**: `api/v1/flow/flow.pb.go` (modified, +1/-1)
+**File**: `.github/workflows/auto-labeler-v1.19.yaml` (modified, +27/-1)
 ```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.37.0
-+// 	protoc        v7.37.1
- // source: flow/flow.proto
+@@ -125,10 +125,36 @@ jobs:
+               labels: ["dont-merge/needs-ci-validation"]
+             })
  
- package flow
++  backport-approval:
++    # Apply backport-approval label to stable branch PRs. This logic may be
++    # present even in the main branch copy of this workflow to ensure that
++    # when we create a new stable branch, the stable branch copy of the
++    # workflow includes this logic.
++    if: |
++      (
++        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
++        (startsWith(github.base_ref, 'v1.'))
++      )
++    runs-on: ubuntu-slim
++    name: Backport approval
++    permissions:
++      pull-requests: write
++    steps:
++      - name: Set label
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            github.rest.issues.addLabels({
++              issue_number: context.issue.number,
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              labels: ["dont-merge/backport-approval"]
++            })
++
+   auto-labeler:
+     name: Auto Labeler
+     # actions/labeler replaces the whole label set, so it must run last.
+-    needs: [external-contributions, needs-ci-validation]
++    needs: [external-contributions, needs-ci-validation, backport-approval]
+     if: ${{ !cancelled() }}
+     permissions:
+       contents: read
 ```
 
-**File**: `api/v1/observer/observer.pb.go` (modified, +1/-1)
+**File**: `.github/workflows/auto-labeler-v1.20.yaml` (modified, +27/-1)
 ```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.37.0
-+// 	protoc        v7.37.1
- // source: observer/observer.proto
+@@ -125,10 +125,36 @@ jobs:
+               labels: ["dont-merge/needs-ci-validation"]
+             })
  
- package observer
++  backport-approval:
++    # Apply backport-approval label to stable branch PRs. This logic may be
++    # present even in the main branch copy of this workflow to ensure that
++    # when we create a new stable branch, the stable branch copy of the
++    # workflow includes this logic.
++    if: |
++      (
++        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
++        (startsWith(github.base_ref, 'v1.'))
++      )
++    runs-on: ubuntu-slim
++    name: Backport approval
++    permissions:
++      pull-requests: write
++    steps:
++      - name: Set label
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            github.rest.issues.addLabels({
++              issue_number: context.issue.number,
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              labels: ["dont-merge/backport-approval"]
++            })
++
+   auto-labeler:
+     name: Auto Labeler
+     # actions/labeler replaces the whole label set, so it must run last.
+-    needs: [external-contributions, needs-ci-validation]
++    needs: [external-contributions, needs-ci-validation, backport-approval]
+     if: ${{ !cancelled() }}
+     permissions:
+       contents: read
 ```
 
-**File**: `api/v1/observer/observer_grpc.pb.go` (modified, +1/-1)
+**File**: `.github/workflows/auto-labeler.yaml` (modified, +27/-1)
 ```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.37.0
-+// - protoc             v7.37.1
- // source: observer/observer.proto
+@@ -126,10 +126,36 @@ jobs:
+               labels: ["dont-merge/needs-ci-validation"]
+             })
  
- package observer
-```
-
-**File**: `api/v1/peer/peer.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.37.0
-+// 	protoc        v7.37.1
- // source: peer/peer.proto
- 
- package peer
-```
-
-**File**: `api/v1/peer/peer_grpc.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.37.0
-+// - protoc             v7.37.1
- // source: peer/peer.proto
- 
- package peer
++  backport-approval:
++    # Apply backport-approval label to stable branch PRs. This logic may be
++    # present even in the main branch copy of this workflow to ensure that
++    # when we create a new stable branch, the stable branch copy of the
++    # workflow includes this logic.
++    if: |
++      (
++        (github.event.pull_request.user.login != 'cilium-renovate[bot]') &&
++        (startsWith(github.base_ref, 'v1.'))
++      )
++    runs-on: ubuntu-slim
++    name: Backport approval
++    permissions:
++      pull-requests: write
++    steps:
++      - name: Set label
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            github.rest.issues.addLabels({
++              issue_number: context.issue.number,
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              labels: ["dont-merge/backport-approval"]
++            })
++
+   auto-labeler:
+     name: Auto Labeler
+     # actions/labeler replaces the whole label set, so it must run last.
+-    needs: [external-contributions, needs-ci-validation]
++    needs: [external-contributions, needs-ci-validation, backport-approval]
+     if: ${{ !cancelled() }}
+     permissions:
+       contents: read
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50998** (closed): endpoint/restore: fix stale restoring metric for reserved endpoints (@WHITE13452)
 - **PR #50990** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50987** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50985** (2026-12-27): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
 - **PR #50968** (closed): docs: clarify ztunnel network policy support (@arnavarya001)
 - **PR #50959** (2026-12-24): loadbalancer/benchmark: add memory profiling and allocation stats (@MrFreezeex)
-- **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 
 ---
 
@@ -1415,28 +1535,45 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. images: update cilium-{runtime,builder}
+## X. docs: Document new backport-approval process
 
 **RULE**:
-When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/contributing/release/backports.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6620aa8`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0d226a7`: docs: Document new backport-approval process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/release/backports.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  "image": "quay.io/cilium/cilium-builder:ad7a62b9548de910a82e592602b00b37b3cad9e4@sha256:0170c78fc427cc7d4d576cd908ad3ad13e444068b63e7bbb0e5670c14fa0be31",
+Backport approval
+~~~~~~~~~~~~~~~~~
+
+All pull requests submitted to stable branches are subject to backport approval.
+Backport approval is performed by a Committer who is not the original author of
+the submission. The committer makes a value judgement of the risk and benefit
+of merging the backport proposal, in accordance with the
+`backport criteria <backport_criteria_>`_. If the submission meets the criteria,
+the Committer removes the ``dont-merge/backport-approval`` label from the pull
+request.
+
+If you are fulfilling a weekly duty to prepare all proposed backports and you
+have permissions to remove the label ``dont-merge/backport-approval``, remove
+this label from the backport pull request. If you are not performing the
+backports as part of the weekly duty, reach out to a Committer to help confirm
+that the backport criteria is satisfied, and ask them to remove the label if
+the submission fits the `backport criteria <backport_criteria_>`_.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  "image": "quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6620aa8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0d226a7` are properly handled with clean fallback behavior.

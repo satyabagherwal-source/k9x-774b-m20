@@ -4,22 +4,22 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "653d9b9f",
+  "source_version": "a83ce671",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-28T01:46:12.147Z",
+  "timestamp": "2026-12-30T01:45:38.003Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `653d9b9f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-28T01:46:12.147Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `a83ce671`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T01:45:38.003Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zed-industries/zed` (Commit: `653d9b9f`)
+- **Target Repository**: `zed-industries/zed` (Commit: `a83ce671`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T01:46:09.897Z  
+> **Harvest Timestamp**: 2026-12-30T01:45:35.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 97717 stars
+- **Stars / Engagement**: 97839 stars
 
 ---
 
@@ -2345,87 +2345,567 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `653d9b9f` (2026-12-25)
-**Commit Message**: Switch Windows releases to Linux cross-compilation with Corgi (#68507)
+### Incident Patch 1: `a83ce671` (2026-12-29)
+**Commit Message**: Preserve prompt prefixes when tools change on Anthropic and OpenAI (#68588)
 
-This is the last step in moving Windows release compilation to Linux
-with [Corgi](https://github.com/zed-industries/corgi). The goal is to
-shorten release builds and reduce our dependence on dedicated Windows
-runners. **All 12 upgrade tests passed** across Nightly, Preview and
-Stable on x64 and ARM64. The remaining question is how the signed builds
-behave in everyday use.
+## Why changing one tool can invalidate an entire conversation
 
-## Try it on Windows
+Imagine an agent has been reading files for twenty turns. You connect an
+MCP server that provides `search_issues`. The next request needs to tell
+the model about that tool. Today we send the **current** tool list at
+the beginning of every request, so it looks as though `search_issues`
+was available from turn one. The first difference from the previous
+prompt comes *before* the twenty turns we would like the provider to
+reuse.
 
-cc @Veykril @reflectronic @Anthony-Eid @SomeoneToIgnore — could you try
-the cross-compiled Nightly for a few days and let us know how it
-compares with the native build?
+This PR lets callers tell the model when the tools changed. For
+providers that support it, the request looks like this (schematic, not
+JSON):
 
-[**Nightly 1.36.0, build
-3606**](https://github.com/zed-industries/zed/actions/runs/51593257252/attempts/2)
-produced all four installers from [the same
-commit](https://github.com/zed-industries/zed/commit/51241d4560e98778bbf56a645655652b45993e96).
-Please use these pinned links instead of build 3605. #68522 restored the
-13 missing keymaps that caused [the startup
-panic](https://github.com/zed-industries/zed/pull/68507#issuecomment-8020114621).
-We downloaded all four and verified their **Zed Industries Inc**
-Authenticode signatures and Microsoft timestamps
-
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-       ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
-       ZED_SENTRY_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
-     with:
--      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || (endsWith(github.ref_name, '-pre') && 'native' || 'native') }}
-+      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || (endsWith(github.ref_name, '-pre') && 'cross' || 'cross') }}
-   run_tests_mac:
-     if: (github.repository_owner == 'zed-industries' || github.repository_owner == 'zed-extensions')
-     runs-on: namespace-profile-mac-large
+```text
+Before                                After
+ tools: [read_file, search_issues]     tools: [read_file]
+ system: ...                           system: ...
+ user: ...                             user: ...
+ assistant: ...                        assistant: ...
+ ... nineteen more turns ...           ... nineteen more turns ...
+ user: Find the issue for this bug.    user: Find the issue for this bug.
+                                       add: search_issues
 ```
 
-**File**: `.github/workflows/release_nightly.yml` (modified, +2/-2)
+The entire old co
+
+**File**: `crates/agent/src/thread.rs` (modified, +2/-0)
 ```diff
-@@ -22,11 +22,11 @@ jobs:
-       ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
-       ZED_SENTRY_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
-     with:
--      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || 'native' }}
-+      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || 'cross' }}
-   shadow_windows:
-     needs:
-     - run_tests_linux
--    if: github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && 'native' == 'native' && vars.WINDOWS_CROSS_NIGHTLY == 'true' && vars.WINDOWS_FORCE_NATIVE != 'true'
-+    if: github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && 'cross' == 'native' && vars.WINDOWS_CROSS_NIGHTLY == 'true' && vars.WINDOWS_FORCE_NATIVE != 'true'
-     permissions:
-       contents: read
-       id-token: write
+@@ -5238,6 +5238,7 @@ fn user_message_byte_len(message: &LanguageModelRequestMessage) -> usize {
+             | MessageContent::ToolResult(_)
+             | MessageContent::ToolUse(_)
+             | MessageContent::Compaction(_)
++            | MessageContent::ToolSet(_)
+             | MessageContent::ReasoningEffort { .. } => 0,
+         })
+         .sum()
+@@ -5276,6 +5277,7 @@ fn truncate_user_message_to_byte_budget(
+             | MessageContent::ToolResult(_)
+             | MessageContent::ToolUse(_)
+             | MessageContent::Compaction(_)
++            | MessageContent::ToolSet(_)
+             | MessageContent::ReasoningEffort { .. } => {}
+         }
+     }
 ```
 
-**File**: `tooling/xtask/src/tasks/workflows/release/windows.rs` (modified, +3/-3)
+**File**: `crates/anthropic/src/anthropic.rs` (modified, +72/-15)
 ```diff
-@@ -9,9 +9,9 @@ use crate::tasks::workflows::{
-     vars,
+@@ -31,6 +31,7 @@ pub const COMPACTION_BETA_HEADER: &str = "compact-2026-01-12";
+ 
+ /// <https://platform.claude.com/docs/en/build-with-claude/effort-per-message>
+ pub const PER_MESSAGE_EFFORT_BETA_HEADER: &str = "mid-conversation-output-config-2026-07-01";
++const INLINE_TOOLS_BETA_HEADER: &str = "inline-tools-2026-09-15";
+ 
+ /// The smallest input-token trigger Anthropic accepts for compaction.
+ pub const MIN_COMPACTION_TRIGGER_TOKENS: u64 = 50_000;
+@@ -333,10 +334,6 @@ impl Model {
+         if binds_thinking_blocks_to_prefix(&entry.id) {
+             extra_beta_headers.push(THINKING_BINDING_CONTROLS_BETA_HEADER.to_string());
+         }
+-        if supports_per_message_effort(&entry.id) {
+-            extra_beta_headers.push(PER_MESSAGE_EFFORT_BETA_HEADER.to_string());
+-        }
+-
+         Self {
+             display_name: entry.display_name,
+             id: entry.id,
+@@ -356,13 +353,34 @@ impl Model {
+         }
+     }
+ 
+-    pub fn beta_headers(&self) -> Option<String> {
+-        let headers: Vec<&str> = self
++    /// Gateways may reject unrelated betas, so opt in only for updates actually sent.
++    pub fn beta_headers(&self, messages: &[Message]) -> Option<String> {
++        let mut headers: Vec<&str> = self
+             .extra_beta_headers
+             .iter()
+             .map(|h| h.trim())
+             .filter(|h| !h.is_empty())
+             .collect();
++        if messages
++            .iter()
++            .any(|message| message.output_config.is_some())
++            && !headers.contains(&PER_MESSAGE_EFFORT_BETA_HEADER)
++        {
++            headers.push(PER_MESSAGE_EFFORT_BETA_HEADER);
++        }
++        if messages
++            .iter()
++            .flat_map(|message| &message.content)
++            .any(|block| {
++                matches!(
++                    block,
++                    RequestContent::ToolAddition { .. } | RequestContent::ToolRemoval { .. }
++                )
++            })
++            && !headers.contains(&INLINE_TOOLS_BETA_HEADER)
++        {
++            headers.push(INLINE_TOOLS_BETA_HEADER);
++        }
+         if headers.is_empty() {
+             None
+         } else {
+@@ -884,6 +902,10 @@ pub enum Role {
+ #[derive(Debug, Serialize, Deserialize)]
+ #[serde(tag = "type")]
+ pub enum RequestContent {
++    #[serde(rename = "tool_addition")]
++    ToolAddition { tool: ToolDeclaration },
++    #[serde(rename = "tool_removal")]
++    ToolRemoval { tool: ToolDeclaration },
+     #[serde(rename = "text")]
+     Text {
+         text: String,
+@@ -933,6 +955,13 @@ pub enum RequestContent {
+     },
+ }
+ 
++#[derive(Debug, Serialize, Deserialize)]
++#[serde(tag = "type", rename_all = "snake_case")]
++pub enum ToolDeclaration {
++    ToolReference { name: String },
++    ToolDefinition { definition: Tool },
++}
++
+ #[derive(Debug, Serialize, Deserialize)]
+ #[serde(untagged)]
+ pub enum ToolResultContent {
+@@ -1193,7 +1222,14 @@ impl Request {
+     /// unsupported prefill, so completed conversations receive a final user
+     /// turn that requests compaction.
+     pub fn into_compact_request(mut self) -> Self {
+-        self.tool_choice = (!self.tools.is_empty()).then_some(ToolChoice::None);
++        let has_tools = !self.tools.is_empty()
++            || self.messages.iter().any(|message| {
++                message
++                    .content
++                    .iter()
++                    .any(|block| matches!(block, RequestContent::ToolAddition { .. }))
++            });
++        self.tool_choice = has_tools.then_some(ToolChoice::None);
+         if self
+             .messages
+             .last()
+@@ -2079,21 +2115,42 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn incremental_headers_follow_the_request_not_the_catalog() {
++        let model = Model::from_listed(listed_entry("claude-opus-5", compaction_capabilities()));
++        let ordinary = model.beta_headers(&[]).unwrap_or_default();
++        assert!(!ordinary.contains(INLINE_TOOLS_BETA_HEADER));
++        assert!(!ordinary.contains(PER_MESSAGE_EFFORT_BETA_HEADER));
++        let headers = model
++            .beta_headers(&[Message {
++                role: Role::System,
++                content: vec![RequestContent::ToolRemoval {
++                    tool: ToolDeclaration::ToolReference {
++                        name: "read".into(),
++                    },
++                }],
++                output_config: Some(OutputConfig {
++                    effort: Some(Effort::Low),
++                }),
++            }])
++            .expect("update headers");
++        assert!(headers.contains(INLINE_TOOLS_BETA_HEADER));
++        assert!(headers.contains(PER_MESSAGE_EFFORT_BETA_HEADER));
++    }
++
+     #[test]
+     fn from_listed_enables_fast_mode_and_compaction_for_supported_opus_models() {
+         for model_id in ["claude-opus-5-5", "claude-opus-5", "claude-opus-4-8"] {
+             let model = Model::from_listed(listed_entry(model_id, compaction_capabilities()));
+ 
+             assert!(model.supports_speed);
+             let beta_headers 
+```
+
+**File**: `crates/anthropic/src/completion.rs` (modified, +227/-51)
+```diff
+@@ -5,9 +5,10 @@ use futures::{Stream, StreamExt};
+ use language_model_core::{
+     CompactedContext, CompactionUpdate, LanguageModelCompletionError, LanguageModelCompletionEvent,
+     LanguageModelProviderId, LanguageModelProviderName, LanguageModelRequest,
+-    LanguageModelRequestToolInput, LanguageModelToolChoice, LanguageModelToolResultContent,
+-    LanguageModelToolUse, LanguageModelToolUseInput, LanguageModelVendor, MessageContent,
+-    ProviderCompactionState, Role, SharedString, StopReason, TokenUsage,
++    LanguageModelRequestTool, LanguageModelRequestToolInput, LanguageModelToolChoice,
++    LanguageModelToolResultContent, LanguageModelToolUse, LanguageModelToolUseInput,
++    LanguageModelVendor, MessageContent, ProviderCompactionState, Role, SharedString, StopReason,
++    TokenUsage, ToolSnapshot,
+     util::{fix_streamed_json, parse_tool_arguments},
  };
+ use std::pin::Pin;
+@@ -129,7 +130,9 @@ pub enum AnthropicPromptCacheMode {
  
--const NIGHTLY: &str = "native";
--const PREVIEW: &str = "native";
--const STABLE: &str = "native";
-+const NIGHTLY: &str = "cross";
-+const PREVIEW: &str = "cross";
-+const STABLE: &str = "cross";
+ fn set_cache_control(content: &mut RequestContent, cache_control: Option<CacheControl>) -> bool {
+     match content {
+-        RequestContent::RedactedThinking { .. } => false,
++        RequestContent::RedactedThinking { .. }
++        | RequestContent::ToolAddition { .. }
++        | RequestContent::ToolRemoval { .. } => false,
+         RequestContent::Text {
+             cache_control: target,
+             ..
+@@ -291,12 +294,110 @@ fn to_anthropic_content(
+             }))
+         }
+         MessageContent::Compaction(CompactedContext::ProviderState(_))
++        | MessageContent::ToolSet(_)
+         | MessageContent::ReasoningEffort { .. } => Ok(None),
+     }
+ }
  
- // The fleet controller and the Zed Release runner group must authorize this exact workflow revision.
- const BUILDER_REVISION: &str = "62e2c49adb55cf69fb547fa6d0851c02a85ee44c";
++fn request_tool(
++    tool: language_model_core::LanguageModelRequestTool,
++    defer_loading: bool,
++) -> Result<Tool> {
++    let LanguageModelRequestToolInput::Function {
++        input_schema,
++        use_input_streaming,
++    } = tool.input
++    else {
++        anyhow::bail!("Anthropic does not support custom tools")
++    };
++    Ok(Tool {
++        name: tool.name,
++        description: tool.description,
++        input_schema,
++        eager_input_streaming: use_input_streaming,
++        defer_loading,
++        cache_control: None,
++    })
++}
++
++fn inline_snapshots<'a>(request: &'a LanguageModelRequest, model: &str) -> Vec<ToolSnapshot<'a>> {
++    if !crate::supports_mid_conversation_system_messages(model) {
++        return Vec::new();
++    }
++    let snapshots = language_model_core::tool_snapshots(request);
++    if snapshots
++        .iter()
++        .flat_map(|snapshot| snapshot.tools)
++        .any(|tool| matches!(tool.input, LanguageModelRequestToolInput::Custom { .. }))
++    {
++        return Vec::new();
++    }
++    snapshots
++}
++
++/// The definitions in the cache prefix, before any inline updates.
++pub fn prefix_tools<'a>(
++    request: &'a LanguageModelRequest,
++    model: &str,
++) -> &'a [LanguageModelRequestTool] {
++    inline_snapshots(request, model)
++        .first()
++        .map_or(&request.tools, |initial| initial.tools)
++}
++
++fn inline_tools(
++    request: &mut LanguageModelRequest,
++    model: &str,
++) -> Result<HashMap<usize, Message>> {
++    use crate::ToolDeclaration::{ToolDefinition, ToolReference};
++    let snapshots = inline_snapshots(request, model);
++    let Some(initial) = snapshots.first() else {
++        return Ok(HashMap::default());
++    };
++
++    // A removed tool can be restored by reference until its definition changes.
++    let mut declared = initial.by_name.clone();
++    let mut updates = HashMap::default();
++    for [previous, snapshot] in snapshots.array_windows() {
++        let mut content = Vec::new();
++        for tool in previous.tools {
++            if !snapshot.by_name.contains_key(tool.name.as_str()) {
++                content.push(RequestContent::ToolRemoval {
++                    tool: ToolReference {
++                        name: tool.name.clone(),
++                    },
++                });
++            }
++        }
++        for tool in snapshot.additions_since(previous) {
++            let declaration = if declared.insert(&tool.name, tool) == Some(tool) {
++                ToolReference {
++                    name: tool.name.clone(),
++                }
++            } else {
++                ToolDefinition {
++                    definition: request_tool(tool.clone(), false)?,
++                }
++            };
++            content.push(RequestContent::ToolAddition { tool: declaration });
++        }
++        if !content.is_empty() {
++            updates.insert(
++                snapshot.before_message,
++                Message {
++                    role: crate::Role::System,
++                    content,
++                    output_config: None,
++                },
++            );
++        }
++    }
++    request.tools = initial.tools.to_vec();
++    Ok(updates)
++}
++
+ pub fn into_anthropic(
+-    request: LanguageModelRequest,
++    mut request: LanguageModelRequest,
+     model: String,
+     default_temperature: f32,
+     max_output_tokens: u64,
+@@ -359,10 +4
+```
+
+**File**: `crates/copilot_chat/src/model.rs` (modified, +1/-0)
+```diff
+@@ -919,6 +919,7 @@ fn into_copilot_chat(
+                         | MessageContent::ToolResult(_)
+                         | MessageContent::Image(_)
+                         | MessageContent::Compaction(_)
++                        | MessageContent::ToolSet(_)
+                         | MessageContent::ReasoningEffort { .. } => None,
+                     }) {
+                         buffer.push_str(string);
+```
+
+**File**: `crates/google_ai/src/completion.rs` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ pub fn into_google(
+                 MessageContent::Thinking { .. } => {}
+                 MessageContent::RedactedThinking(_)
+                 | MessageContent::Compaction(_)
++                | MessageContent::ToolSet(_)
+                 | MessageContent::ReasoningEffort { .. } => {}
+                 MessageContent::Image(image) => {
+                     mapped_parts.push(Part::InlineDataPart(InlineDataPart {
+```
+
+**File**: `crates/language_model/src/language_model.rs` (modified, +4/-0)
+```diff
+@@ -120,6 +120,8 @@ pub struct LanguageModel {
+     pub supports_ultrafast_mode: bool,
+     /// Whether instruction updates can retain their positions in conversation history.
+     pub supports_system_prompt_updates: bool,
++    pub supports_tool_updates: bool,
++    pub supports_incremental_reasoning_effort: bool,
+     /// The effort levels that can be used when thinking.
+     pub supported_effort_levels: Arc<[LanguageModelEffortLevel]>,
+     /// Whether this model supports provider-side automatic context
+@@ -218,6 +220,8 @@ impl LanguageModel {
+             supports_fast_mode: false,
+             supports_ultrafast_mode: false,
+             supports_system_prompt_updates: false,
++            supports_tool_updates: false,
++            supports_incremental_reasoning_effort: false,
+             supported_effort_levels: Arc::default(),
+             supports_server_side_compaction: false,
+             supports_explicit_compaction: false,
+```
+
+**File**: `crates/language_model_core/src/request.rs` (modified, +147/-4)
+```diff
+@@ -1,6 +1,6 @@
+ use std::sync::Arc;
+ 
+-use collections::HashSet;
++use collections::{HashMap, HashSet};
+ 
+ use serde::{Deserialize, Serialize};
+ 
+@@ -295,6 +295,9 @@ pub enum MessageContent {
+     Image(LanguageModelImage),
+     ToolUse(LanguageModelToolUse),
+     ToolResult(LanguageModelToolResult),
++    /// Complete definitions in effect for subsequent assistant messages.
++    /// Historical context only; `LanguageModelRequest::tools` governs the next reply.
++    ToolSet(Vec<LanguageModelRequestTool>),
+     Compaction(CompactedContext),
+     /// Captured reasoning selection at this system-message boundary.
+     ReasoningEffort {
+@@ -362,7 +365,7 @@ impl MessageContent {
+                 signature.is_none() && text.chars().all(|c| c.is_whitespace())
+             }
+             MessageContent::ToolResult(tool_result) => tool_result.is_content_empty(),
+-            MessageContent::ReasoningEffort { .. } => true,
++            MessageContent::ReasoningEffort { .. } | MessageContent::ToolSet(_) => true,
+             MessageContent::RedactedThinking(_)
+             | MessageContent::ToolUse(_)
+             | MessageContent::Image(_)
+@@ -417,6 +420,7 @@ impl LanguageModelRequestMessage {
+                 MessageContent::RedactedThinking(_)
+                 | MessageContent::ToolUse(_)
+                 | MessageContent::Image(_)
++                | MessageContent::ToolSet(_)
+                 | MessageContent::ReasoningEffort { .. }
+                 | MessageContent::Compaction(_) => {}
+             }
+@@ -429,7 +433,7 @@ impl LanguageModelRequestMessage {
+     }
+ }
+ 
+-#[derive(Debug, PartialEq, Hash, Clone, Serialize, Deserialize)]
++#[derive(Debug, PartialEq, Eq, Hash, Clone, Serialize, Deserialize)]
+ pub struct LanguageModelRequestTool {
+     pub name: String,
+     pub description: String,
+@@ -479,7 +483,7 @@ impl LanguageModelRequestTool {
+     }
+ }
+ 
+-#[derive(Debug, PartialEq, Hash, Clone, Serialize, Deserialize)]
++#[derive(Debug, PartialEq, Eq, Hash, Clone, Serialize, Deserialize)]
+ pub enum LanguageModelRequestToolInput {
+     Function {
+         input_schema: serde_json::Value,
+@@ -539,6 +543,7 @@ pub struct LanguageModelRequest {
+     pub prompt_id: Option<String>,
+     pub intent: Option<CompletionIntent>,
+     pub messages: Vec<LanguageModelRequestMessage>,
++    /// Complete set available for the next reply, independent of historical snapshots.
+     pub tools: Vec<LanguageModelRequestTool>,
+     pub tool_choice: Option<LanguageModelToolChoice>,
+     pub stop: Vec<String>,
+@@ -556,6 +561,90 @@ pub struct LanguageModelRequest {
+     pub max_output_tokens: Option<u64>,
+ }
+ 
++/// A complete set at a reply boundary, in declaration order.
++pub struct ToolSnapshot<'a> {
++    pub before_message: usize,
++    pub tools: &'a [LanguageModelRequestTool],
++    pub by_name: HashMap<&'a str, &'a LanguageModelRequestTool>,
++}
++
++impl<'a> ToolSnapshot<'a> {
++    /// Newly active or redefined tools, including tools returning after a gap.
++    pub fn additions_since(
++        &self,
++        previous: &Self,
++    ) -> impl Iterator<Item = &'a LanguageModelRequestTool> {
++        self.tools
++            .iter()
++            .filter(|tool| previous.by_name.get(tool.name.as_str()) != Some(tool))
++    }
++}
++
++/// The latest run of tool sets compatible with the live search catalog.
++///
++/// The index is the message before which the set takes effect (`messages.len()`
++/// for the next reply). A retry can leave several captures with no intervening
++/// answer. Only the last one before an answer matters, and a trailing capture
++/// never overrides the live set. Returns an empty list when no update is needed
++/// or the changes cannot be replayed.
++pub fn tool_snapshots(request: &LanguageModelRequest) -> Vec<ToolSnapshot<'_>> {
++    let non_eager =
++        |tool: &&LanguageModelRequestTool| tool.loading != LanguageModelToolLoading::Eager;
++    let mut snapshots = Vec::new();
++    let mut pending = None;
++    let mut after_user = false;
++    for (index, message) in request.messages.iter().enumerate() {
++        match message.role {
++            Role::System => {
++                for content in &message.content {
++                    if let MessageContent::ToolSet(tools) = content {
++                        pending = Some(tools.as_slice());
++                    }
++                }
++            }
++            Role::User => after_user = !message.contents_empty(),
++            Role::Assistant => {
++                if let Some(tools) = pending.take() {
++                    // Search results refer to deferred definitions by name. A catalog
++                    // change resets the prefix, but later eager changes can still replay.
++                    if tools
++                        .iter()
++                        .filter(non_eager)
++                        .eq(request.tools.iter().filter(non_eager))
++                    {
++                        snapshots.push((index, tools, after_user));
++                    } else {
++               
+```
+
+**File**: `crates/language_models/src/provider/anthropic.rs` (modified, +11/-4)
+```diff
+@@ -253,7 +253,7 @@ impl AnthropicLanguageModelProvider {
+             (state.api_key_state.key(&api_url), api_url, extra_headers)
+         });
+ 
+-        let beta_headers = config.beta_headers();
++        let beta_headers = config.beta_headers(&request.messages);
+ 
+         async move {
+             let Some(api_key) = api_key else {
+@@ -408,7 +408,7 @@ impl LanguageModelClient for AnthropicLanguageModelProvider {
+                 .thinking_types
+                 .as_ref()
+                 .filter(|_| request_id == config.id),
+-            anthropic::supports_per_message_effort(&config.id),
++            anthropic::supports_per_message_effort(request_id),
+             AnthropicPromptCacheMode::Automatic,
+             &PROVIDER_ID,
+         ) {
+@@ -453,7 +453,7 @@ impl LanguageModelClient for AnthropicLanguageModelProvider {
+                 .thinking_types
+                 .as_ref()
+                 .filter(|_| request_id == config.id),
+-            anthropic::supports_per_message_effort(&config.id),
++            anthropic::supports_per_message_effort(request_id),
+             AnthropicPromptCacheMode::Automatic,
+             &PROVIDER_ID,
+         );
+@@ -465,10 +465,10 @@ impl LanguageModelClient for AnthropicLanguageModelProvider {
+                 .clone();
+             (state.api_key_state.key(&api_url), api_url, extra_headers)
+         });
+-        let beta_headers = config.beta_headers();
+         request_limiter
+             .run(async move {
+                 let request = request?.into_count_tokens_request();
++                let beta_headers = config.beta_headers(&request.messages);
+                 let api_key = api_key.ok_or(LanguageModelCompletionError::NoApiKey {
+                     provider: PROVIDER_NAME,
+                 })?;
+@@ -1025,7 +1025,14 @@ mod tests {
+ 
+ fn language_model(model: &anthropic::Model) -> LanguageModel {
+     let supports_explicit_compaction = model.supports_compaction;
++    // A tool override can route this request to a different model after projection.
++    let system_updates = anthropic::supports_mid_conversation_system_messages(&model.id)
++        && anthropic::supports_mid_conversation_system_messages(model.request_id(true));
+     LanguageModel {
++        supports_system_prompt_updates: system_updates,
++        supports_tool_updates: system_updates && model.tool_override.is_none(),
++        supports_incremental_reasoning_effort: anthropic::supports_per_message_effort(&model.id)
++            && anthropic::supports_per_message_effort(model.request_id(true)),
+         supports_tools: true,
+         supports_images: model.supports_images,
+         supports_streaming_tools: true,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #68618** (closed): Add opt-in behavior to preserve editor position during Outline preview (@GhostCompileLabs)
+- **PR #68588** (2026-12-29): Preserve prompt prefixes when tools change on Anthropic and OpenAI (@nathansobo)
 - **PR #68559** (closed): rails: Add a visual designer for views and a Jbuilder editor (@lazaronixon)
 - **PR #68537** (closed): editor: Preserve line screen offset when opening excerpts with the keyboard (@ethanffu)
+- **PR #68533** (closed): extension_host: Fix resource leaks in the Wasm extension host (@qurakchin)
 - **PR #68530** (closed): git_ui: Add a show only matches mode to the Git Graph (@Matcraft94)
-- **PR #68529** (closed): git_ui: Show upstream ahead/behind on Git Graph branch labels (@Matcraft94)
-- **PR #68528** (closed): git_ui: Show uncommitted changes in the Git Graph (@Matcraft94)
-- **PR #68522** (2026-12-24): Include nested base keymaps in Corgi builds (@nathansobo)
 
 ---
 
@@ -2445,31 +2925,32 @@ Authenticode signatures and Microsoft timestamps
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Switch Windows releases to Linux cross-compilation with Corgi
+## X. Preserve prompt prefixes when tools change on Anthropic and OpenAI
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/agent/src/thread.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `653d9b9f`: Switch Windows releases to Linux cross-compilation with Corgi. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a83ce671`: Preserve prompt prefixes when tools change on Anthropic and OpenAI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/agent/src/thread.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || (endsWith(github.ref_name, '-pre') && 'cross' || 'cross') }}
+            | MessageContent::ToolSet(_)
+            | MessageContent::ToolSet(_)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || (endsWith(github.ref_name, '-pre') && 'native' || 'native') }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `653d9b9f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a83ce671` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

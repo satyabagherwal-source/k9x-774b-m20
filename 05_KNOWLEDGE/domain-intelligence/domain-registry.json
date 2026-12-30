@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T01:31:11.374Z",
+  "last_updated": "2026-12-30T01:46:03.507Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -10763,8 +10763,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "ac68d39330c3a8f691b025983a6932afe482b462335de7c022c750f0bb70034e",
-      "created_at": "2026-12-27T08:51:59.108Z"
+      "content_hash": "4349e1bc44579a1513e0bdbd7b7306522de54da821e5805a01c8a962de9ada83",
+      "created_at": "2026-12-30T01:45:49.481Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10781,8 +10781,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "0b4a09e8edd6484d24a1e64f317509fc35661951b1d87ca348e9ca661486eefb",
-      "created_at": "2026-12-27T08:56:44.318Z"
+      "content_hash": "9bbb4abdeb4939cb616b5e11b97ecf6323a4050a3fd0670926f0e166fb0fdea4",
+      "created_at": "2026-12-30T01:46:03.507Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15970,8 +15970,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "0b0243ebb1ca205e2cff474e207b6c267da1175fe407edd5520a9e7d22ce4d84",
-      "created_at": "2026-12-28T15:39:03.318Z"
+      "content_hash": "9b1d5f50195458a1787eba13a055185613bb78e9a7bc31b7a5af27fec8ad9566",
+      "created_at": "2026-12-30T01:45:51.454Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -19365,8 +19365,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "4df6bd0983c0bd136467bddabc9069b7ffbcff1114793befd2afcf574d558599",
-      "created_at": "2026-12-28T01:46:12.512Z"
+      "content_hash": "e914e90134fb855be572b0bae0679acef9138a51e2f96430d66cab06bc022146",
+      "created_at": "2026-12-30T01:45:38.550Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -19374,8 +19374,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "28b6f9cc4e7d00f4273141f1599b2973bf0cb1c2b89d87c6f215448f2f03bccc",
-      "created_at": "2026-12-28T01:46:22.055Z"
+      "content_hash": "78eb958ebedd8f16ffbb085552c25b2c814d73bed7be15341ad81b344434290e",
+      "created_at": "2026-12-30T01:45:57.704Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -30205,8 +30205,8 @@
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "repository": "fastapi/fastapi",
-      "content_hash": "567dcaef04dacb3882139932137951e2d8716f603c8141606b0ffdc898ba2c54",
-      "created_at": "2026-12-21T23:18:09.634Z"
+      "content_hash": "02aeee2598b2b5f4cb9fb0eafb28e407be476225ea2936d147c85897c6394f3f",
+      "created_at": "2026-12-30T01:45:42.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar",
@@ -30223,8 +30223,8 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-learnings-technical-construction-intelligence-tiangolo-fastapi-.md",
       "repository": "tiangolo-fastapi-learnings",
-      "content_hash": "d8c836c80e97ed414763ce6e5b1ae1672246c15a718951861635a060ac1a6392",
-      "created_at": "2026-12-21T23:18:24.013Z"
+      "content_hash": "40ad14442fa91a575e81ee8ad8eb3beec6adaaea998899a637fdbdb143d446f4",
+      "created_at": "2026-12-30T01:46:01.438Z"
     },
     "DOM-H-F963174B": {
       "record_id": "DOM-H-F963174B",
