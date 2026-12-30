@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T17:37:52.451Z",
+  "last_updated": "2026-12-30T17:57:39.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
-      "verified_at": "2026-12-26T12:08:23.147Z",
+      "content_hash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
+      "verified_at": "2026-12-30T17:57:39.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T12:08:23.147Z"
+      "last_updated": "2026-12-30T17:57:39.069Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
-      "verified_at": "2026-12-28T18:12:47.939Z",
+      "content_hash": "3e1a8189f6dca4d18a63b889da7162313623fb51f9617fcca52f01bacf1c242d",
+      "verified_at": "2026-12-30T17:57:31.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T18:12:47.939Z"
+      "last_updated": "2026-12-30T17:57:31.203Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -17226,14 +17226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "content_hash": "e55661dfd4fec45412ec6cf575359ca111ec9183259e30b6e671616bc6fac12c",
-      "verified_at": "2026-12-22T12:54:56.178Z",
+      "content_hash": "f1fee86645770e3cef432c2fa8c4adcf3a7a718ff2dbff2d16eef08798b2aa7d",
+      "verified_at": "2026-12-30T17:57:30.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:54:56.178Z"
+      "last_updated": "2026-12-30T17:57:30.599Z"
     },
     "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF": {
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",

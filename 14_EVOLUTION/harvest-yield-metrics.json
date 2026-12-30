@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T17:37:52.446Z",
-  "total_cycles_completed": 21456,
-  "total_learnings_persisted": 21456,
-  "total_rules_promoted": 18007,
+  "last_updated": "2026-12-30T17:57:39.066Z",
+  "total_cycles_completed": 21459,
+  "total_learnings_persisted": 21459,
+  "total_rules_promoted": 18008,
   "history": [
-    {
-      "timestamp": "2026-12-29T22:51:40.883Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T22:51:46.691Z",
-      "repository": "sweetpad-dev/sweetpad",
-      "learningId": "learn-github-sweetpad-dev-sweetpad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T22:51:50.567Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T23:05:47.957Z",
       "repository": "openbot-hub/openbot",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T17:37:52.446Z",
       "repository": "apache/incubator-pegasus",
       "learningId": "learn-github-apache-incubator-pegasus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:57:30.595Z",
+      "repository": "LiquidAI/LFM3-VL-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:57:31.199Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:57:39.066Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

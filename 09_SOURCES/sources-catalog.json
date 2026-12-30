@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "2cc23627",
+    "sourceVersion": "9f9683d3",
     "license": "NOASSERTION",
-    "contentHash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
-    "lastHarvestedAt": "2026-12-26T12:08:23.137Z",
+    "contentHash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
+    "lastHarvestedAt": "2026-12-30T17:57:39.057Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "3e7e6941",
+    "sourceVersion": "f1c52ba4",
     "license": "Apache-2.0",
-    "contentHash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
-    "lastHarvestedAt": "2026-12-28T18:12:47.930Z",
+    "contentHash": "3e1a8189f6dca4d18a63b889da7162313623fb51f9617fcca52f01bacf1c242d",
+    "lastHarvestedAt": "2026-12-30T17:57:31.010Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -11455,8 +11455,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceVersion": "hf-liquidai-lfm3-vl-2b",
     "license": "Open-Source",
-    "contentHash": "e55661dfd4fec45412ec6cf575359ca111ec9183259e30b6e671616bc6fac12c",
-    "lastHarvestedAt": "2026-12-22T12:54:56.168Z",
+    "contentHash": "f1fee86645770e3cef432c2fa8c4adcf3a7a718ff2dbff2d16eef08798b2aa7d",
+    "lastHarvestedAt": "2026-12-30T17:57:30.586Z",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b"
   },
   "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf": {

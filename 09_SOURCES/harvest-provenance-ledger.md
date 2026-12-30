@@ -22921,3 +22921,6 @@ Every entry in this ledger must capture:
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `54a3104d` | Multi-dimensional audit evidence | 2026-12-30T17:37:46.705Z |
 | `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `54cf831f` | Multi-dimensional audit evidence | 2026-12-30T17:37:52.437Z |
 | `learn-dom-k-4a851023` | `project://apache-incubator-pegasus` | `54cf831f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md` | 2026-12-30T17:38:47.043Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T17:57:30.586Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `f1c52ba4` | Multi-dimensional audit evidence | 2026-12-30T17:57:31.010Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `9f9683d3` | Multi-dimensional audit evidence | 2026-12-30T17:57:39.057Z |

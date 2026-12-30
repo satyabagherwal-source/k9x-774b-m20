@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T17:38:49.213Z",
+  "last_updated": "2026-12-30T17:57:52.007Z",
   "total_verified_learnings": 9453,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42969,
+  "total_items": 42974,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213899,8 +213899,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "2cc23627",
-      "content_hash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
+      "source_version": "9f9683d3",
+      "content_hash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -214008,6 +214008,11 @@
           "number": 16047,
           "title": "修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16654,
+          "title": "bump direct dependencies for security fixes and align same-major ranges",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214015,7 +214020,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T12:08:22.637Z",
+      "verified_at": "2026-12-30T17:57:38.381Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214057,10 +214062,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "2cc23627",
-      "content_hash": "bbe0c2173962459882a853adc49eaa3827fef3a3d8d12b7141d7fc1364945acf",
+      "source_version": "9f9683d3",
+      "content_hash": "6c30d55cfbb51e714962e4483eb123d82c34cff7ade38233d5023351be54bed9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:08:23.940Z"
+      "persisted_at": "2026-12-30T17:57:40.010Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -214069,10 +214074,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "2cc23627",
-      "content_hash": "b9db7999bcc3fad8f0655ab9b77c499104901022d8121a5f61837f68cf14361b",
+      "source_version": "9f9683d3",
+      "content_hash": "6aa850c2cfa01d7a181901b8d861c7e25861826268845d9f30cd2c9f6f258e72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:08:24.287Z"
+      "persisted_at": "2026-12-30T17:57:40.496Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -215037,9 +215042,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "e02e4f8b53371a7881e2139a156a026f38dd51213f520c78612b54abd3e15fbd",
+      "content_hash": "22609f2f97da2bbee2bc89f22fd55a6b980a80955068cb29fc891ba280416daa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:08:39.225Z"
+      "persisted_at": "2026-12-30T17:57:51.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -215049,9 +215054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e0717bd3d6000b9d1ed6b134f0c013540321d7f305311f17d6ea06f3e985a7b",
+      "content_hash": "677b8083474e697e6c1613c35c885ca51ee91647296c40ff1c7257bbe04b8f64",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:08:39.567Z"
+      "persisted_at": "2026-12-30T17:57:52.007Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -258724,8 +258729,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "3e7e6941",
-      "content_hash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
+      "source_version": "f1c52ba4",
+      "content_hash": "3e1a8189f6dca4d18a63b889da7162313623fb51f9617fcca52f01bacf1c242d",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -258835,7 +258840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T18:12:47.509Z",
+      "verified_at": "2026-12-30T17:57:30.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258877,10 +258882,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "e3f2634a",
-      "content_hash": "a7e5740a151851c92923ad328211d82fbc9893b6589038cb5b87c1260634e82f",
+      "source_version": "f1c52ba4",
+      "content_hash": "66203ba1193f84a939916e88dc0820875041394222412061ae106cfe4749d030",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:14:59.468Z"
+      "persisted_at": "2026-12-30T17:57:32.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -258889,10 +258894,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "3e7e6941",
-      "content_hash": "31f31e95d6999f6dec4ececd4aef14c54114f50bd5cf2037608b07a0b5d8c47a",
+      "source_version": "f1c52ba4",
+      "content_hash": "ff882f82ae52f2948dac94453de123df897229980a3f1d94ef0ad2b17e9e743e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:12:49.037Z"
+      "persisted_at": "2026-12-30T17:57:32.894Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -259253,9 +259258,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "211c3aba5ba94193a8e22b2c9ea238bb46aafb5a5a127b18b7d2ad874a12cd6a",
+      "content_hash": "b4c60618859feb4d94b0138f7f5ae782c5770e27e3ecd9327cc8074d0682bce4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:22:04.857Z"
+      "persisted_at": "2026-12-30T17:57:47.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -259265,9 +259270,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c83798d48c40dcc32f63136abfe3ec8c8d05189887ef608a0e587ba0dfe731c8",
+      "content_hash": "b3515db777c45990edb88868d54296e0aac5c7a12517012ffff227a35d4c2d65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:13:08.131Z"
+      "persisted_at": "2026-12-30T17:57:47.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -268732,9 +268737,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "repository": "LiquidAI/LFM3-VL-2B",
       "source_version": "hf-liquidai-lfm3-vl-2b",
-      "content_hash": "41ffa16b863b191410343e1f617f78de8a1195d6ddb9df241e1e4e6fe9dab731",
+      "content_hash": "959b0c3837a30dce929d90eaec03103b7cbc7c571e419a22e296d826eee1291a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T12:54:56.623Z"
+      "persisted_at": "2026-12-30T17:57:31.075Z"
     },
     "rule-8618": {
       "learning_id": "rule-8618",
@@ -268770,9 +268775,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "63ae1920fb3c15d48720c2cca4ebbf2c2fec0745a94f043f90ac3db87d7f5f02",
+      "content_hash": "124c6361406c2bfb91c3f45692c34286bd13ccd16b5ac539d7570afd395c36e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T12:55:19.467Z"
+      "persisted_at": "2026-12-30T17:57:48.662Z"
     },
     "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0": {
       "item_id": "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0",
@@ -606401,6 +606406,68 @@
       "content_hash": "a5642d1c96216c838c6c6db3d1a1dfdc7a43b4315a52ad6f65215900d811bc10",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T17:38:48.641Z"
+    },
+    "candidate_directive-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes": {
+      "item_id": "candidate_directive-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPMN-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes.md",
+      "title": "update the devenv 2.5 release post and list all 64 bug fixes",
+      "repository": "cachix/devenv",
+      "source_version": "f1c52ba4",
+      "content_hash": "e44f8bc1828363bfbba357cb88b3b4a89286202931b0a1c6990abf5e7a32042c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T17:57:31.778Z"
+    },
+    "rule-16654": {
+      "learning_id": "rule-16654",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16654,
+      "title": "bump direct dependencies for security fixes and align same-major ranges",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "9f9683d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T17:57:38.381Z"
+    },
+    "candidate_directive-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges": {
+      "item_id": "candidate_directive-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TVMP-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges.md",
+      "title": "bump direct dependencies for security fixes and align same-major ranges",
+      "repository": "NervJS/taro",
+      "source_version": "9f9683d3",
+      "content_hash": "e30e6ff1ba4adf903a27bb4c14da2edd8d4050fa7d13cfd320bb50a62ccf0538",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T17:57:39.554Z"
+    },
+    "candidate_directive-docs-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes": {
+      "item_id": "candidate_directive-docs-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U15B-docs-update-the-devenv-2-5-release-post-and-list-all-64-bug-fixes.md",
+      "title": "docs: update the devenv 2.5 release post and list all 64 bug fixes",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00b5aaa28b56b97ba449f4adef5aaeef044213a35782d2ece510caf9cb19e500",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T17:57:46.705Z"
+    },
+    "candidate_directive-deps-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges": {
+      "item_id": "candidate_directive-deps-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U4HI-deps-bump-direct-dependencies-for-security-fixes-and-align-same-major-ranges.md",
+      "title": "deps): bump direct dependencies for security fixes and align same-major ranges",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a31b5b4312c93299f1a85f5fdcd19be586601157f9c5d329540736c37bbd298",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T17:57:51.031Z"
     }
   },
   "ai-builder-brain": {

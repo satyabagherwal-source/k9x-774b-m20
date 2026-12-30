@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-JM35",
-    "timestamp": "2026-12-28T06:06:29.777Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "c6f9dc79eeff4aa31d3f77ae2ba6dc3f4123c2d74748420bd54001727196d87e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-24LV",
-    "timestamp": "2026-12-28T06:20:53.587Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-29K8",
-    "timestamp": "2026-12-28T06:21:00.008Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-    "contentHash": "1fa9be7aef5aa69e4bfde9578662076c4d74861d9503a39afaa7aafc4a238dca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-K757",
     "timestamp": "2026-12-28T06:34:56.683Z",
     "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -7490,6 +7445,51 @@
     "repository": "apache/incubator-pegasus",
     "learningId": "learn-github-apache-incubator-pegasus",
     "contentHash": "8d70454a0c61e36c814a8e72cd495ec16116c1a0c88b7419eb486454417b129a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TOPE",
+    "timestamp": "2026-12-30T17:57:30.578Z",
+    "repository": "LiquidAI/LFM3-VL-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+    "contentHash": "f1fee86645770e3cef432c2fa8c4adcf3a7a718ff2dbff2d16eef08798b2aa7d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TP16",
+    "timestamp": "2026-12-30T17:57:31.002Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "3e1a8189f6dca4d18a63b889da7162313623fb51f9617fcca52f01bacf1c242d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-TV8P",
+    "timestamp": "2026-12-30T17:57:39.049Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

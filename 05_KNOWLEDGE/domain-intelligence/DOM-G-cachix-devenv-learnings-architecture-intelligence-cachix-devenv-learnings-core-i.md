@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T10:22:04.229Z",
+  "timestamp": "2026-12-30T17:57:46.469Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T10:22:04.229Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T17:57:46.469Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix-devenv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `e3f2634a`  
+> **Source Version**: `f1c52ba4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T10:14:56.462Z  
+> **Timestamp**: 2026-12-30T17:57:29.700Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:12:35.996Z  
+> **Harvest Timestamp**: 2026-12-30T17:57:29.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7897 stars
+- **Stars / Engagement**: 7919 stars
 
 ---
 
@@ -68,7 +68,10 @@ The following architectural invariants have been empirically discovered and reco
 ### Core Architecture Module: `devenv-cache-core/src/db.rs`
 ```
 use crate::error::{CacheError, CacheResult};
-use libsqlite3_sys::{SQLITE_BUSY, SQLITE_IOERR_DELETE_NOENT, SQLITE_IOERR_SHMMAP, SQLITE_LOCKED};
+use libsqlite3_sys::{
+    SQLITE_BUSY, SQLITE_CORRUPT, SQLITE_IOERR_DELETE_NOENT, SQLITE_IOERR_SHMMAP, SQLITE_LOCKED,
+    SQLITE_NOTADB,
+};
 use sqlx::migrate::{MigrateError, Migrator};
 use sqlx::sqlite::{
     SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous,
@@ -82,7 +85,7 @@ use tracing::{debug, error, trace, warn};
 #[derive(Debug, Clone)]
 pub struct Database {
     pool: SqlitePool,
-    _path: PathBuf,
+    recovered_path: Option<PathBuf>,
 }
 
 impl Database {
@@ -109,9 +112,20 @@ impl Database {
         // shared-memory support the VFS doesn't always have (e.g. some
         // virtiofs/9p/network mounts). See
         // https://github.com/cachix/devenv/issues/2947.
+        let mut recovered_path = None;
         let pool = match open_pool(&path, SqliteJournalMode::Wal).await {
             Ok(pool) => pool,
             Err(e) if is_shmmap_error(&e) => fall_back_to_delete_mode(&path, &e).await?,
+            Err(e) if is_corruption_error(&e) => {
+                error!(
+                    error = %e,
+                    path = %path.display(),
+                    "Database file is corrupt on open. Attempting to recreate the database."
+                );
+                recovered_path = Some(path.clone());
+                remove_sqlite_files(&path);
+                open_pool_with_fallback(&path).await?
+            }
             Err(e) => return Err(CacheError::Database(e)),
         };
 
@@ -126,7 +140,10 @@ impl Database {
                     .run(&pool)
                     .await
                     .map_err(|e| CacheError::Database(e.into()))?;
-                return Ok(Self { pool, _path: path });
+                return Ok(Self {
+                    pool,
+                    recovered_path,
+                });
             }
 
             // A lock/busy error means another connection is using the file.
@@ -142,7 +159,10 @@ impl Database {
                     .run(&pool)
                     .await
                     .map_err(|e| CacheError::Database(e.into()))?;
-                return Ok(Self { pool, _path: path });
+                return Ok(Self {
+                    pool,
+                    recovered_path,
+                });
             }
 
             // Some other migration failure (corruption, a partially-applied
@@ -151,23 +171,121 @@ impl Database {
             // remains last-resort recovery if a process that already opened
             // the pool is still using the file.
             error!(error = %err, "Failed to migrate the database. Attempting to recreate the database.");
+            if migrate_error_sqlx(&err).is_some_and(is_corruption_error) {
+                recovered_path = Some(path.clone());
+            }
             pool.close().await;
             remove_sqlite_files(&path);
 
-            let new_pool = open_pool(&path, SqliteJournalMode::Wal)
-                .await
-                .map_err(CacheError::Database)?;
+            let new_pool = open_pool_with_fallback(&path).await?;
             if let Err(e) = migrator.run(&new_pool).await {
                 error!("Migration failed after recreating database: {}", e);
                 return Err(CacheError::Database(e.into()));
             }
             return Ok(Self {
                 pool: new_pool,
-                _path: path,
+                recovered_path,
             });
         }
 
-        Ok(Self { pool, _path: path })
+        Ok(Self {
+            pool,
+            recovered_path,
+        })
+    }
+
+    /// Recreate a corrupt database file under the init lock.
+    ///
+    /// Checks `PRAGMA integrity_check(1)` and migrations first so that if
+    /// another process already recreated a healthy database while we waited
+    /// for the lock, we reuse it instead of deleting it again.
+    pub async fn recreate_if_corrupt(path: PathBuf, migrator: &Migrator) -> CacheResult<Self> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+
+        let _init_lock = acquire_init_lock(&path).await?;
+
+        match open_pool_with_fallback(&path).await {
+            Ok(pool) => {
+                match sqlx::query_scalar::<_, String>("PRAGMA integrity_check(1)")
+                    .fetch_one(&pool)
+                    .await
+                {
+                    Ok(res) if res.eq_ignore_ascii_case("ok") => match migrator.run(&pool).await {
+                        Ok(()) => {
+                            return Ok(Self {
+                                pool,
+                                recovered_path: None,
+                            });
+                        }
+                        Err(err) if migrate_error_is_shmmap(&err) => {
+                            pool.close().await;
+                            let pool = fall_back_to_delete_mode(&path, &err).await?;
+                            migrator
+                                .run(&pool)
+                                .await
+                                .map_err(|e| CacheError::Database(e.into()))?;
+                            return Ok(Self {
+                                pool,
+                                recovered_path: None,
+                            });
+                        }
+                        Err(err) if migrate_error_sqlx(&err).is_some_and(is_corruption_error) => {
+                            pool.close().await;
+                        }
+                        Err(err) => {
+                            pool.close().await;
+                            return Err(CacheError::Database(err.into()));
+                        }
+                    },
+                    Ok(_) => {
+                        pool.close().await;
+                    }
+                    Err(e) if is_corruption_error(&e) => {
+                        pool.close().await;
+                    }
+                    Err(e) => {
+                        pool.close().await;
+                        return Err(CacheError::Database(e));
+                    }
+                }
+            }
+            Err(CacheError::Database(ref e)) if is_corruption_error(e) => {}
+            Err(e) => return Err(e),
+        }
+
+        remove_sqlite_files(&path);
+        let pool = open_pool_with_fallback(&path).await?;
+        if let Err(err) = migrator.run(&pool).await {
+            if migrate_error_is_shmmap(&err) {
+                pool.close().await;
+                let pool = fall_back_to_delete_mode(&path, &err).await?;
+                migrator
+                    .run(&pool)
+                    .await
+                    .map_err(|e| CacheError::Database(e.into()))?;
+                return Ok(Self {
+                    pool,
+                    recovered_path: Some(path),
+                });
+            }
+            error!(
+                "Migration failed after recreating corrupt database: {}",
+                err
+            );
+            return Err(CacheError::Database(err.into()));
+        }
+
+        Ok(Self {
+            pool,
+            recovered_path: Some(path),
+        })
+    }
+
+    /// Only the caller that actually replaced a corrupt file reports recovery.
+    pub fn recovered_path(&self) -> Option<&Path> {
+        self.recovered_path.as_deref()
     }
 
     /// Get a reference to the connection pool
@@ -206,144 +324,7 @@ async fn open_pool(
         .await
 }
 
-/// Log the fallback and reopen in DELETE mode. Shared by the connect-time and
-/// migrate-time failure sites, which hit the same class of error.
-async fn fall_back_to_delete_mode(
-    path: &Path,
-    error: impl std::fmt::Display,
-) -> CacheResult<SqlitePool> {
-    warn!(
-        %error,
-        path = %path.display(),
-        "got SQLITE_IOERR_SHMMAP, falling back to DELETE journal mode (reduced concurrency)"
-    );
-    remove_sqlite_files(path);
-    open_pool(path, SqliteJournalMode::Delete)
-        .await
-        .map_err(CacheError::Database)
-}
-
-/// Remove a SQLite database file and its associated WAL/SHM files.
-fn remove_sqlite_files(path: &Path) {
-    for suffix in ["", "-wal", "-shm"] {
-        let mut file = path.as_os_str().to_owned();
-        file.push(suffix);
-        let _ = std::fs::remove_file(Path::new(&file));
-    }
-}
-
-/// True if this is exactly `SQLITE_IOERR_SHMMAP` -- WAL mode failing to
-/// `mmap(MAP_SHARED)` its `-shm` coordination file. See
-/// https://github.com/cachix/devenv/issues/2947.
-fn is_shmmap_error(error: &sqlx::Error) -> bool {
-    sqlite_error_code(error) == Some(SQLITE_IOERR_SHMMAP)
-}
-
-fn sqlite_error_code(error: &sqlx::Error) -> Option<i32> {
-    match error {
-        sqlx::Error::Database(db_err) => db_err.code()?.parse().ok(),
-        _ => None,
-    }
-}
-
-/// SQLITE_BUSY / SQLITE_LOCKED, plus the I/O error SQLite emits when a
-/// concurrent creator deletes the journal/WAL file out from under us.
-fn is_busy_error(error: &sqlx::Error) -> bool {
-    match error {
-        sqlx::Error::PoolTimedOut => true,
-        // SQLx reports extended codes; the low byte identifies the primary
-        // error. All BUSY/LOCKED variants must avoid database recreation.
-        _ => sqlite_error_code(error).is_some_and(|code| {
-            matches!(code & 0xff, SQLITE_BUSY | SQLITE_LOCKED) || code == SQLITE_IOERR_DELETE_NOENT
-        }),
-    }
-}
-
-fn migrate_error_sqlx(err: &MigrateError) -> Option<&sqlx::Error> {
-    match err {
-        MigrateError::Execute(e) | MigrateError::ExecuteMigration(e, _) => Some(e),
-        _ => None,
-    }
-}
-
-fn migrate_error_is_shmmap(err: &MigrateError) -> bool {
-    migrate_error_sqlx(err).is_some_and(is_shmmap_error)
-}
-
-fn migrate_error_is_busy(err: &MigrateError) -> bool {
-    migrate_error_sqlx(err).is_some_and(is_busy_error)
-}
-
-/// Held for the duration of `Database::new`. Dropping it unblocks the next waiter.
-struct InitLock {
-    _release: std::sync::mpsc::Sender<()>,
-}
-
-fn init_lock_path(db_path: &Path) -> PathBuf {
-    let mut path = db_path.as_os_str().to_owned();
-    path.push(".init.lock");
-    PathBuf::from(path)
-}
-
-/// Acquire an exclusive flock on a sibling of the SQLite file.
-///
-/// Must not lock the `.db` itself: SQLite uses POSIX locks on that file.
-/// The lock is held on a dedicated OS thread so waiting does not stall
-/// the tokio runtime (a blocking flock on a worker thread deadlocks other
-/// tasks that already hold the lock and are awaiting I/O).
-async fn acquire_init_lock(db_path: &Path) -> CacheResult<InitLock> {
-    let lock_path = init_lock_path(db_path);
-    let (acquired_tx, acquired_rx) = tokio::sync::oneshot::channel();
-    let (release_tx, release_rx) = std::sync::mpsc::channel();
-
-    let _ = std::thread::spawn(move || {
-        let file = match OpenOptions::new()
-            .create(true)
-            .read(true)
-            .write(true)
-            .truncate(false)
-            .open(&lock_path)
-        {
-            Ok(file) => file,
-            Err(e) => {
-                let _ = acquired_tx.send(Err(e));
-                return;
-            }
-        };
-        let mut lock = fd_lock::RwLock::new(file);
-        let _guard = match lock.write() {
-            Ok(guard) => guard,
-            Err(e) => {
-                let _ = acquired_tx.send(Err(e));
-                return;
-            }
-        };
-        if acquired_tx.send(Ok(())).is_err() {
-            return;
-        }
-        let _ = release_rx.recv();
-        debug!(path = %lock_path.display(), "released cache init lock");
-    });
-
-    match acquired_rx.await {
-        Ok(Ok(())) => Ok(InitLock {
-            _release: release_tx,
-        }),
-        Ok(Err(e)) => Err(CacheError::initialization(format!(
-            "failed to lock {} for cache init: {e}",
-            db_path.display()
-        ))),
-        Err(_) => Err(CacheError::initialization(format!(
-            "cache init lock task ended for {}",
-            db_path.display()
-        ))),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    us
+async fn open_pool_with_fallback(path: &Path) -> CacheResult<SqlitePoo
 ```
 
 ### Core Architecture Module: `devenv-cache-core/src/error.rs`
@@ -714,7 +695,7 @@ pub mod file;
 pub mod time;
 
 // Re-export common types for convenience
-pub use db::Database;
+pub use db::{Database, is_corruption_error};
 pub use error::{CacheError, CacheResult};
 pub use file::{
     TrackedFile, compute_directory_content_hash, compute_file_hash, compute_source_file_hash,
@@ -1711,13 +1692,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3431** (2026-12-08): **Tests failing early on wait_for_port give no verbose reason why they failed**
-  *Symptoms*: **Describe the bug**   I debugged a silently failing test for quite a while until realizing (with some AI help) that it was stuck on a typo in the wait_for_port number and then failed with a timeout.  **To reproduce**  Create an enterTest with `wait_for_port` that waits on a port that never opens.  **Version**  devenv 2.0.6 (aarch64-darwin) 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for reporting this. devenv 2.1.0 added a diagnostic that shows the port number and timeout when `wait_for_port` fails. The report uses 2.0.6, which predates that change. [Fix in 2232bac](https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65)  I verified with devenv 2.4.1 on x86_64 Linux that `devenv test` exits with status 1 and prints `Error: Port 65534 did not become available within 1 seconds.` both in the default TUI and with `--no-tui`.  Closing as fixed. If the timeout is still silent on macOS after upgrading the CLI and running `devenv update`, please reply with the version and test output so we can take another look.
+- **Issue #3474** (2026-12-27): **'devenv container copy' passes a copy arg with whitespace to skopeo as two arguments**
+  *Symptoms*: **Describe the bug** I'm trying to deploy to Fly.io using devenv, and when I set the `defaultCopyArgs` of the processes container to the following, `devenv container copy processes` fails with "Error: exactly two arguments expected".  ```nix     defaultCopyArgs = [       "--dest-creds"       ''"x:$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''     ]; ```  Presumably the same error happens when you use the `--copy-args` flag of the CLI command (but I couldn't figure out how to specify "--dest-creds" as an argument of "--copy-args").  I wanted to use the `flyctl tokens create` command instead of `flyctl auth token` as it's deprecated.  > The 'fly auth token' command is deprecated. Use 'fly tokens create' instead.  However, `flyctl tokens create` returns a token that contains a space:  ```sh $ flyctl tokens create deploy -x 1m | cut -c-16 FlyV1 fm2_lJPECA ```  **To reproduce** Clone the devenv repo and make the following change:  ```diff diff --git a/examples/fly.io/devenv.nix b/examples/fly.io/devenv.nix index dc0bb645..f2d64367 100644 --- a/examples/fly.io/devenv.nix +++ b/examples/fly.io/devenv.nix @@ -20,7 +20,7 @@ in      registry = "docker://registry.fly.io/";      defaultCopyArgs = [        "--dest-creds" -      ''x:"$(${lib.getExe pkgs.flyctl} auth token)"'' +      ''x:"$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''      ];    };  } ```  Follow the deployment steps in the README - or I think you can even skip to the `devenv container copy process
 
-- **Issue #3430** (2026-12-08): **zsh auto-activation: devenv shell gets no terminal when the hook runs while stdio is redirected (e.g. Powerlevel10k instant prompt)**
-  *Symptoms*: **Describe the bug**  With zsh auto-activation (`eval "$(devenv hook zsh)"`) and [Powerlevel10k instant prompt](https://github.com/romkatv/powerlevel10k#instant-prompt) enabled, opening a new terminal tab whose working directory is already inside a devenv project gives a devenv shell that shows no command output. Typing still works and Enter moves to a new line, but `echo hello`, `git status` and so on print nothing. Exiting the devenv shell with Ctrl+D gives back a working parent shell. `cd`-ing into the project from an already open shell works fine.  I haven't experienced this incompatibility with any other tools, and since Powerlevel10k is fairly popular, I'm posting this as bug here (with a workaround for others experiencing the same problem), but I understand if you decide to close this because it's a unsupported use case.  **To reproduce**  Minimal, without Powerlevel10k. This `.zshrc` does what instant prompt does: it points stdio away from the terminal during startup and restores it in a precmd function at the first prompt.  ```zsh # /tmp/zdot/.zshrc exec {fd0}<&0 {fd1}>&1 {fd2}>&2 </dev/null >/tmp/startup-output.log 2>&1 restore_stdio() {   exec 0<&$fd0 1>&$fd1 2>&$fd2   precmd_functions=(${precmd_functions:#restore_stdio}) } precmd_functions+=(restore_stdio)  eval "$(devenv hook zsh)" ```  1. `cd` into a trusted devenv project. 2. Start a new shell there: `ZDOTDIR=/tmp/zdot zsh -i`. 3. Once the devenv shell is up, run `echo hello`. Nothing is printed. The output is 
+- **Issue #3442** (2026-12-30): **devenv 2.4.0: locked inputs bypass substituters and hit GitHub (fix #3312 unreleased)**
+  *Symptoms*:  **TLDR**   - Locked github: inputs are fetched from GitHub even when a configured substituter has them.  - The cause is builtins.fetchTree. https://github.com/cachix/devenv/pull/3312 fixes it on main with builtins.fetchFinalTree.  - The fix is not in 2.4.0 (24 Sep).  - Request: a release that includes #3312.  Here a longer test co-formulated and helped with reasoning about the root cause by claude:   **Describe the bug**   Locked github: inputs are fetched from GitHub even when their sources are already on a configured substituter. Built outputs do come from the substituter.   **Situation:**  - A NixOS machine serves its store with harmonia and acts as a shared substituter (http://cache-host:5000, priority 10).  - A scheduled CI job runs devenv test, so inputs and outputs are in that store.  - Many developers share one network and one public IP. Each cold shell entry downloads the input tarballs from GitHub. With more than 10 users this reaches    the GitHub rate limit.   **Evidence**   - I computed the store path of every locked input offline from its narHash: ``` hex=$(nix hash convert --hash-algo sha256 --to base16 "<narHash from devenv.lock>") nix-store --print-fixed-path --recursive sha256 "$hex" source ```  - nix path-info --store http://cache-host:5000 <path> succeeds for all 12 entries in devenv.lock. The sources are on the substituter.  - devenv still prints, for several of them: ``` Downloading https://github.com/<owner>/<repo>/archive/<rev>.tar.gz from github.com 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1734,449 +1713,157 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `563b0114` (2026-12-11)
-**Commit Message**: fix(postgres): honor pg_isready in the readiness probe
+### Incident Patch 1: `cc5940b5` (2026-12-30)
+**Commit Message**: docs: update the devenv 2.5 release post and list all 64 bug fixes
 
-Let Bash continue the AND-list after && so psql only runs after pg_isready succeeds. Exercise the actual probe in the localhost regression test.
-
-Fixes #3441.
-
-Assisted by Devin.
-
-Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
-**File**: `src/modules/services/postgres.nix` (modified, +1/-1)
+**File**: `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md` (modified, +196/-82)
 ```diff
-@@ -476,7 +476,7 @@ in
-         ready = {
-           exec = ''
-             if [[ -f "$PGDATA/.devenv_initialized" ]]; then
--              ${postgresPkg}/bin/pg_isready -d template1 && \\
-+              ${postgresPkg}/bin/pg_isready -d template1 &&
-               ${postgresPkg}/bin/psql -c "SELECT 1" template1 > /dev/null 2>&1
-             else
-               echo "Waiting for PostgreSQL initialization to complete..." 2>&1
-```
-
-**File**: `tests/postgres-localhost/.test.sh` (modified, +6/-0)
-```diff
-@@ -3,3 +3,9 @@ set -e
- wait_for_processes
- wait_for_port "$PGPORT"
- pg_isready -d template1
-+
-+probe_stderr="$(bash -c "$POSTGRES_READY_PROBE" 2>&1 >/dev/null)"
-+if [[ -n "$probe_stderr" ]]; then
-+  printf '%s\n' "$probe_stderr" >&2
-+  exit 1
-+fi
-```
-
-**File**: `tests/postgres-localhost/devenv.nix` (modified, +3/-0)
-```diff
-@@ -1,4 +1,7 @@
-+{ config, ... }:
- {
-+  env.POSTGRES_READY_PROBE = config.processes.postgres.ready.exec;
-+
-   services.postgres = {
-     enable = true;
-     listen_addresses = "localhost";
-```
-
----
-
-### Incident Patch 2: `e3f2634a` (2026-12-15)
-**Commit Message**: fix(postgres): detect incomplete initialization on restart
-
-Keep an in-progress marker beside PGDATA until setup finishes. Refuse
-to publish readiness for an interrupted cluster or replay user SQL.
-Explain how to preserve the cluster and start fresh or recover manually.
-
-Cover restart after interruption, a clean retry and legacy data directories.
-
-Refs #3440
-
-**File**: `src/modules/services/postgres.nix` (modified, +13/-3)
-```diff
-@@ -151,13 +151,23 @@ let
-     set -euo pipefail
-     export PATH=${postgresPkg}/bin:${pkgs.coreutils}/bin
+@@ -8,127 +8,241 @@ authors:
+     url: "https://github.com/domenkozar"
+ ---
  
-+    # initdb needs an empty directory. Keep the marker next to it until
-+    # the temporary server has stopped and all initialization has finished.
-+    initializing="$PGDATA.devenv-initializing"
-     POSTGRES_RUN_INITIAL_SCRIPT="false"
-     if [[ ! -d "$PGDATA" ]]; then
-+      mkdir -p "$(dirname "$PGDATA")"
-+      touch "$initializing"
-       initdb ${lib.concatStringsSep " " cfg.initdbArgs}
-       POSTGRES_RUN_INITIAL_SCRIPT="true"
-       echo
-       echo "PostgreSQL initdb process complete."
-       echo
-+    elif [[ -e "$initializing" ]]; then
-+      echo "PostgreSQL initialization did not finish in $PGDATA." >&2
-+      echo "Check that PostgreSQL has stopped and move $PGDATA aside to retry with a fresh database." >&2
-+      echo "To keep the data, finish initialization manually before removing $initializing." >&2
-+      exit 1
-     fi
+-Suppose you maintain a dozen services that use PostgreSQL. You can already put
+-the database setup in a shared `devenv.nix` and import it from each service.
+-But what happens when the shared environment needs another input, or imports
+-another directory through `devenv.yaml`?
++[devenv 2.5](https://github.com/cachix/devenv/releases/tag/v2.5.0) loads both
++`devenv.nix` and `devenv.yaml` when you import a directory from another repository
++([#2205](https://github.com/cachix/devenv/issues/2205)).
  
-     # Setup config
-@@ -194,15 +204,15 @@ let
-       trap - EXIT INT TERM
-       PGHOST="$OLDPGHOST"
-       unset OLDPGHOST
-+      mv "$initializing" "$PGDATA/.devenv_initialized"
-     else
-       echo
-       echo "PostgreSQL database directory appears to contain a database; Skipping initialization"
-       echo
-+      # Existing clusters may predate the initialization markers.
-+      touch "$PGDATA/.devenv_initialized"
-     fi
-     unset POSTGRES_RUN_INITIAL_SCRIPT
--
--    # Create a file marker to indicate PostgreSQL has completed initialization
--    touch "$PGDATA/.devenv_initialized"
-   '';
-   startScript = pkgs.writeShellScriptBin "start-postgres" ''
-     set -euo pipefail
-```
-
-**File**: `tests/postgres-setup-interrupt/.test.sh` (modified, +34/-19)
-```diff
-@@ -73,23 +73,38 @@ wait "$pid" || status=$?
- echo "SETUP_STATUS=$status"
- cat "$MOCK_LOG"
+-In devenv 2.5, importing a directory from another repository also loads its
+-`devenv.yaml`. The project that imports it pins the shared configuration and
+-its dependencies in one `devenv.lock`.
++This extends the [local imports introduced in 1.10](/blog/2025/10/07/devenv-110-monorepo-nix-support-with-devenvyaml-imports/#devenvyaml-imports)
++to remote inputs. You can now declare dependencies once in the shared
++environment. Each project pins them in its own `devenv.lock`.
  
--fail=0
--if grep -q 'pg_ctl .* stop' "$MOCK_LOG"; then
--  echo "STOP=yes"
--else
--  echo "STOP=no"
--  fail=1
--fi
--if [[ -f $PGDATA/postmaster.pid ]]; then
--  echo "PIDFILE=left"
--  fail=1
--else
--  echo "PIDFILE=gone"
--fi
--if [[ -f $PGDATA/.devenv_initialized ]]; then
--  echo "MARKER=present"
--  fail=1
--else
--  echo "MARKER=absent"
-+test "$status" -eq 130
-+grep -q 'pg_ctl .* stop' "$MOCK_LOG"
-+test ! -f "$PGDATA/postmaster.pid"
-+test ! -f "$PGDATA/.devenv_initialized"
+-## Share a backend environment
++This release also includes [64 bug fixes](#bug-fixes).
+ 
+-In a repository called `team`, put the PostgreSQL configuration in
+-`backend/devenv.nix`.
++## Importing a shared environment
+ 
+-```nix title="backend/devenv.nix"
+-{ ... }: {
+-  services.postgres.enable = true;
+-}
+-```
++To try it out, import the [Terraform example](https://github.com/cachix/devenv/tree/v2.5.0/examples/terraform)
++from the devenv repository.
+ 
+-Say you also want everyone to use the same Git diff algorithm. Keep that
+-setting in a separate module so other environments can use it too.
++```yaml title="devenv.yaml"
++inputs:
++  nixpkgs:
++    url: github:cachix/devenv-nixpkgs/rolling
++  shared:
++    url: github:cachix/devenv
++    flake: false
+ 
+-```nix title="backend/git/devenv.nix"
+-{ ... }: {
+-  git.config.diff.algorithm = "histogram";
+-}
++imports:
++  - shared/examples/terraform
+ ```
+ 
+-Import the Git module from the backend directory.
++The example pins Terraform in `devenv.nix`.
+ 
+-```yaml title="backend/devenv.yaml"
+-imports:
+-  - ./git
++```nix title="examples/terraform/devenv.nix"
++{ pkgs, ... }:
 +
-+# Restarting must preserve the partial cluster without replaying SQL or
-+# claiming readiness. Avoid sleeping on a second invocation of mock psql.
-+export MOCK_PSQL_SLEEP=0
-+cp "$MOCK_LOG" "$work/before-retry"
-+touch "$PGDATA/user-data"
-+if "$setup" >"$work/retry.log" 2>&1; then
-+  echo "Incomplete database was accepted on restart"
-+  exit 1
- fi
--exit "$fail"
-+grep -F "initialization did not finish in $PGDATA" "$work/retry.log"
-+cmp "$work/before-retry" "$MOCK_LOG"
-+test -f "$PGDATA/user-data"
-+test ! -f "$PGDATA/.devenv_initialized"
-+
-+# Moving the partial cluster aside allows a clean setup and a normal restart.
-+mv "$PGDATA" "$work/partial"
-+"$setup"
-+test -f "$PGDATA/.devenv_initialized"
-+test ! -f "$PGDATA/postmaster.pid"
-+cp "$MOCK_LOG" "$work/after-setup"
-+"$setup"
-+cmp "$work/after-setup" "$MOCK_LOG"
-+
-+# Older installations may already have a cluster without any marker.
-+export PGDATA=$work/legacy
-+mkdir "$PGDATA"
-+touch "$PGDATA/PG_VERSION"
-+"$setup"
-+test -f "$PGDATA/.devenv_initialized"
-+cmp "$work/after-setup" "$MOCK_LOG"
-```
-
-**File**: `tests/postgres-setup-interrupt/eval.nix` (modified, +5/-3)
-```diff
-@@ -1,14 +1,16 @@
- # Build setup-postgres with stand-in initdb/pg_ctl/psql so the interrupt
- # path can be tested without a real PostgreSQL server.
--{ pkgs ? import <nixpkgs> { }
--, postgresNix
 +{
-+  pkgs ? import <nixpkgs> { },
-+  postgresNix,
- }:
- let
-   lib = pkgs.lib;
-   mockInitdb = pkgs.writeShellScriptBin "initdb" ''
-     set -eu
-     mkdir -p "$PGDATA"
--    touch "$PGDATA/PG_VERSION"
-+    # Real initdb creates a writable config before setup copies over it.
-+    touch "$PGDATA/PG_VERSION" "$PGDATA/postgresql.conf"
-   '';
-   mockPgCtl = pkgs.writeShellScriptBin "pg_ctl" ''
-     set -eu
-```
-
----
-
-### Incident Patch 3: `516dc52f` (2026-12-15)
-**Commit Message**: Merge pull request #3444 from pcbeingused33/fix/postgres-setup-interrupt
-
-fix(postgres): stop the temporary server if setup is interrupted
-
-Fixes #3440
-
-**File**: `src/modules/services/postgres.nix` (modified, +14/-0)
-```diff
-@@ -173,11 +173,25 @@ let
-       OLDPGHOST="$PGHOST"
-       PGHOST=${q runtimeDir}
- 
-+      # pg_ctl daemonizes the temporary server. A signal during initial
-+      # database setup (process-compose gives up on the readiness probe)
-+      # would otherwise leave postmaster.pid behind.
-+      cleanup_temp_server() {
-+        local status=$?
-+        trap - EXIT INT TERM
-+        pg_ctl -D "$PGDATA" -m fast -w stop || true
-+        exit "$status"
-+      }
-+      trap cleanup_temp_server EXIT
-+      trap 'exit 130' INT
-+      trap 'exit 143' TERM
-+
-       pg_ctl -D "$PGDATA" -w start -o "-c unix_socket_directories=${runtimeDir} -c listen_addresses= -p ${toString allocatedPort}"
-       ${setupInitialDatabases}
- 
-       ${runInitialScript}
-       pg_ctl -D "$PGDATA" -m fast -w stop
-+      trap - EXIT INT TERM
-       PGHOST="$OLDPGHOST"
-       unset OLDPGHOST
-     else
-```
-
-**File**: `tests/postgres-setup-interrupt/.test-config.yml` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+# Builds the generated setup script with mocked pg_ctl. No devenv shell.
-+use_shell: false
-+use_tmp_dir: false
-+git_init: false
-```
-
-**File**: `tests/postgres-setup-interrupt/.test.sh` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+#!/usr/bin/env bash
-+# SIGINT during the initial-database setup must stop the temporary postmaster.
-+# process-compose sends that signal when the readiness probe gives up.
-+set -euo pipefail
-+
-+here=$(cd "$(dirname "$0")" && pwd)
-+root=$(cd "$here/../.." && pwd)
-+postgres_nix=$root/src/modules/services/postgres.nix
-+work=$(mktemp -d)
-+trap 'rm -rf "$work"' EXIT
-+
-+if [[ -n ${NIXPKGS:-} && -e ${NIXPKGS}/default.nix ]]; then
-+  nixpkgs=$NIXPKGS
-+elif [[ -e ${HOME}/.nix-defexpr/channels/nixpkgs/default.nix ]]; then
-+  nixpkgs=${HOME}/.nix-defexpr/channels/nixpkgs
-+else
-+  nixpkgs=$(nix eval --raw \
-+    --extra-experimental-features 'nix-command flakes' \
-+    --impure \
-+    --expr "(builtins.getFlake \"$root\").inputs.nixpkgs.outPath")
-+fi
-+export NIX_PATH="nixpkgs=$nixpkgs"
-+
-+out=$(nix-build "$here/eval.nix" \
-+  --arg postgresNix "$postgres_nix" \
-+  --no-out-link)
-+
-+start_bin=$(cat "$out")
-+setup=$(grep -o '/nix/store/[^ "]*/bin/setup-postgres' "$start_bin" | head -1)
-+if [[ ! -x ${setup:-} ]]; then
-+  echo "setup-postgres not found in $start_bin"
-+  exit 2
-+fi
-+
-+export MOCK_LOG=$work/mock.log
-+export MOCK_PSQL_SLEEP=60
-+export PGDATA=$work/pgdata
-+export PGHOST=$work/sock
-+mkdir -p "$PGHOST"
-+
-+set -m
-+"$setup" >"$work/setup.out" 2>"$work/setup.err" &
-+pid=$!
-+
-+deadline=$((SECONDS + 20))
-+ready=0
-+while [[ $SECONDS -lt $deadline ]]; do
-+  if grep -q 'pg_ctl .* start' "$MOCK_LOG" 2>/dev/null && grep -q 'psql ' "$MOCK_LOG" 2>/dev/null; then
-+    ready=1
-+    break
-+  fi
-+  if ! kill -0 "$pid" 2>/dev/null; then
-+    break
-+  fi
-+  sleep 0.1
-+done
-+
-+if [[ $ready -ne 1 ]]; then
-+  echo "setup never reached the temporary server"
-+  echo "--- mock ---"
-+  cat "$MOCK_LOG" 2>/dev/null || true
-+  echo "--- stderr ---"
-+  cat "$work/setup.err" || true
-+  exit 2
-+fi
-+
-+# shutdown.signal = 2 (SIGINT), the same signal process-compose uses.
-+kill -INT -- "-$pid" || true
-+set +m
-+status=0
-+wait "$pid" || status=$?
-+
-+echo "SETUP_STATUS=$status"
-+cat "$MOCK_LOG"
-+
-+fail=0
-+if grep -q 'pg_ctl .* stop' "$MOCK_LOG"; then
-+  echo "STOP=yes"
-+else
-+  echo "STOP=no"
-+  fail=1
-+fi
-+if [[ -f $PGDATA/postmaster.pid ]]; then
-+  echo "PIDFILE=left"
-+  fail=1
-+else
-+  echo "PIDFILE=gone"
-+fi
-+if [[ -f $PGDATA/.devenv_initialized ]]; then
-+  echo "MARKER=present"
-+  fail=1
-+else
-+  echo "MARKER=absent"
-+fi
-+exit "$fail"
-```
-
-**File**: `tests/postgres-setup-interrupt/eval.nix` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+# Build setup-postgres with stand-in initdb/pg_ctl/psql so the interrupt
-+# path can be tested without a real PostgreSQL server.
-+{ pkgs ? import <nixpkgs> { }
-+, postgresNix
-+}:
-+let
-+  lib = pkgs.lib;
-+  mockInitdb = pkgs.writeShellScriptBin "initdb" ''
-+    set -eu
-+    mkdir -p "$PGDATA"
-+    touch "$PGDATA/PG_VERSION"
-+  '';
-+  mockPgCtl = pkgs.writeShellScriptBin "pg_ctl" ''
-+    set -eu
-+    data=""
-+    mode=""
-+    prev=""
-+    for arg in "$@"; do
-+      if [ "$prev" = "-D" ]; then
-+        data=$arg
-+      fi
-+      case "$arg" in
-+        start|stop) mode=$arg ;;
-+      esac
-+      prev=$arg
-+    done
-+    printf 'pg_ctl %s\n' "$*" >> "''${MOCK_LOG:?}"
-+    if [ "$mode" = start ]; then
-+      printf '99999\n' > "$data/postmaster.pid"
-+    elif [ "$mode" = stop ]; then
-+      rm -f "$data/postmaster.pid"
-+    fi
-+  '';
-+  mockPsql = pkgs.writeShellScriptBin "psql" ''
-+    set -eu
-+    printf 'psql %s\n' "$*" >> "''${MOCK_LOG:?}"
-+    # Stay inside the window between pg_ctl start and pg_ctl stop.
-+    sleep "''${MOCK_PSQL_SLEEP:-60}"
-+  '';
-+  fakePostgres = pkgs.symlinkJoin {
-+    name = "fake-postgres";
-+    paths = [
-+      mockInitdb
-+      mockPgCtl
-+      mockPsql
-+    ];
++  languages.terraform = {
++    enable = true;
++    version = "1.8.4";
 +  };
-+  eval = lib.evalModules {
-+    specialArgs = { inherit pkgs; };
-+    modules = [
-+      ({ ... }: {
-+        options.changelogs = lib.mkOption {
-+          type = lib.types.listOf lib.types.anything;
-+          default = [ ];
-+        };
-+        options.packages = lib.mkOption {
-+          type = lib.types.listOf lib.types.package;
-+          default = [ ];
-+        };
-+        options.env = lib.mkOption {
-+          type = lib.types.lazyAttrsOf lib.types.anything;
-+          default = { };
-+        };
-+        options.processes = lib.mkOption {
-+          type = lib.types.lazyAttrsOf lib.types.anything;
-+          default = { };
-+        };
-+        options.assertions = lib.mkOption {
-+          type = lib.types.listOf lib.types.unspecified;
-+          default = [ ];
-+        };
-+      })
-+      {
-+        env.DEVENV_RUNTIME = "/tmp/devenv-runtime";
-+        env.DEVENV_STATE = "/tmp/devenv-state";
-+        services.postgres.enable = true;
-+        services.postgres.package = fakePostgres;
-+        services.postgres.createDatabase = false;
-+        services.postgres.initialDatabases = [
-+          { name = "appdb"; }
-+        ];
-+      }
-+      postgresNix
-+    ];
-+  };
-+in
-+pkgs.writeText "start-postgres-exec" eval.config.processes.postgres.exec
++}
+ ```
+ 
+-Now add the shared repository to the service's `devenv.yaml`. Replace
+-`my-org/team` with your repository, or use `url: path:../team` to try this
+-with two local checkouts side by side.
++Selecting a specific version requires the `nixpkgs-terraform` input.
++devenv now picks it up from the same directory.
+ 
+-```yaml title="devenv.yaml"
++```yaml title="examples/terraform/devenv.yaml"
+ inputs:
+-  nixpkgs:
+-    url: github:cachix/devenv-nixpkgs/rolling
+-  team:
+-    url: github:my-org/team
+-    flake: false
+-imports:
+-  - team/backend
++  nixpkgs-terraform:
++    url: github:stackbuilders/nixpkgs-terraform
+ ```
+ 
+-From the service directory, run `devenv shell -- git config --get diff.algorithm`.
+-It prints `histogram`. Run `devenv up postgres` to start the database.
+-The service only imports `team/backend`. The nested `./git` path resolves
+-inside the shared repository.
++Run `devenv shell -- terraform --version` in your project to check the version.
+ 
+-## Roll out a change one service at a time
++devenv follows nested imports and resolves relative paths, including
++`path:` inputs, from the directory containing the imported `devenv.yaml`.
+ 
+-When the team changes the shared environment, each service keeps using the
+-revision in its own lock file. Try the change in one service first.
++## Updating shared environments
+ 
+ ```sh
+-devenv update team
++devenv update shared
+ git diff -- devenv.lock
+-devenv test
+ ```
+ 
+-If the new revision adds an input, the same update locks it. If both projects
+-declare `nixpkgs`, the service's declaration wins. You can upgrade the shared
+-configuration without adopting a second package set. See the
+-[guide to composing environments](/composing-using-imports/#sharing-configuration-from-another-repository)
+-for details.
++`devenv update shared` now reads the new revision's `devenv.yaml` and locks
++any inputs it adds or changes in the same run. If an import fails, your
++existing lock file stays intact.
++
++Your project's input declarations take precedence. If both environments
++declare `nixpkgs`, devenv reuses your project's pin.
+ 
+-## Git settings for the project
++See [composing environments](/composing-using-imports/#sharing-configuration-from-another-repository)
++for details.
+ 
+-The [Git integration](/git/) applies settings inside the environment without
+-editing anyone's Git configuration files. You can also use `git.attributes`
+-to select a merge driver for specific files.
++## Git configuration
+ 
+-If two branches add entries at the top of `CHANGELOG.md`, enable
+-[changelog-merge](/integrations/changelog-merge/) to keep both entries when
+-you merge locally.
++You can now configure Git in `devenv.nix` with [`git.config` and `git.attributes`](/git/).
+ 
+ ```nix title="dev
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3447** (2026-12-15): fix(postgres): honor pg_isready in the readiness probe (@Manoj7ar)
-- **PR #3444** (2026-12-15): fix(postgres): stop the temporary server if setup is interrupted (@pcbeingused33)
-- **PR #3443** (2026-12-10): Show the Discord member count in the docs navbar (@domenkozar)
-- **PR #3438** (2026-12-10): deps: bump SecretSpec to 0.22.0 (@domenkozar)
-- **PR #3437** (2026-12-09): docs(intellij): link the Python venv using `files` (@itsabdelrahman)
-- **PR #3436** (2026-12-09): fix(gc): skip project initialization during garbage collection (@domenkozar)
+- **PR #3480** (2026-12-28): chore(deps): bump rustls from 0.23.41 to 0.23.49 (@dependabot[bot])
+- **PR #3479** (2026-12-28): Release 2.5.0 (@domenkozar)
+- **PR #3477** (2026-12-27): fix(containers): quote args array in copyScript (@pcbeingused33)
+- **PR #3476** (2026-12-27): fix(eval-cache): recreate corrupt sqlite cache and warn user (@pcbeingused33)
+- **PR #3475** (2026-12-27): fix(nix-backend): use BTreeMap for deterministic BuildEnvironment scripts (@pcbeingused33)
+- **PR #3471** (2026-12-27): fix(hook): skip unnecessary devenv launches at Fish prompts (@repparw)
 
 ---
 
@@ -2196,31 +1883,89 @@ Fixes #3440
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): honor pg_isready in the readiness probe
+## X. docs: update the devenv 2.5 release post and list all 64 bug fixes
 
 **RULE**:
-When implementing operations in `src/modules/services/postgres.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `563b0114`: postgres): honor pg_isready in the readiness probe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5940b5`: docs: update the devenv 2.5 release post and list all 64 bug fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/modules/services/postgres.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              ${postgresPkg}/bin/pg_isready -d template1 &&
+[devenv 2.5](https://github.com/cachix/devenv/releases/tag/v2.5.0) loads both
+`devenv.nix` and `devenv.yaml` when you import a directory from another repository
+([#2205](https://github.com/cachix/devenv/issues/2205)).
+This extends the [local imports introduced in 1.10](/blog/2025/10/07/devenv-110-monorepo-nix-support-with-devenvyaml-imports/#devenvyaml-imports)
+to remote inputs. You can now declare dependencies once in the shared
+environment. Each project pins them in its own `devenv.lock`.
+This release also includes [64 bug fixes](#bug-fixes).
+## Importing a shared environment
+To try it out, import the [Terraform example](https://github.com/cachix/devenv/tree/v2.5.0/examples/terraform)
+from the devenv repository.
+```yaml title="devenv.yaml"
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  shared:
+    url: github:cachix/devenv
+    flake: false
+imports:
+  - shared/examples/terraform
+The example pins Terraform in `devenv.nix`.
+```nix title="examples/terraform/devenv.nix"
+{ pkgs, ... }:
+
+{
+  languages.terraform = {
+    enable = true;
+    version = "1.8.4";
+  };
+}
+Selecting a specific version requires the `nixpkgs-terraform` input.
+devenv now picks it up from the same
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-              ${postgresPkg}/bin/pg_isready -d template1 && \\
+Suppose you maintain a dozen services that use PostgreSQL. You can already put
+the database setup in a shared `devenv.nix` and import it from each service.
+But what happens when the shared environment needs another input, or imports
+another directory through `devenv.yaml`?
+In devenv 2.5, importing a directory from another repository also loads its
+`devenv.yaml`. The project that imports it pins the shared configuration and
+its dependencies in one `devenv.lock`.
+## Share a backend environment
+In a repository called `team`, put the PostgreSQL configuration in
+`backend/devenv.nix`.
+```nix title="backend/devenv.nix"
+{ ... }: {
+  services.postgres.enable = true;
+}
+```
+Say you also want everyone to use the same Git diff algorithm. Keep that
+setting in a separate module so other environments can use it too.
+```nix title="backend/git/devenv.nix"
+{ ... }: {
+  git.config.diff.algorithm = "histogram";
+}
+Import the Git module from the backend directory.
+```yaml title="backend/devenv.yaml"
+imports:
+  - ./git
+Now add the shared repository to the service's `devenv.yaml`. Replace
+`my-org/team` with your repository, or use `url: path:../team` to try this
+with two local checkouts side by side.
+```ya
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `563b0114` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5940b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

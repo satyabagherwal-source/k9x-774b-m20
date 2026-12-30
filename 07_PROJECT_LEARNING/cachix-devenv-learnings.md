@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `3e7e6941`  
+> **Source Version**: `f1c52ba4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T18:12:46.018Z  
+> **Timestamp**: 2026-12-30T17:57:29.700Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T18:12:45.895Z  
+> **Harvest Timestamp**: 2026-12-30T17:57:29.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7918 stars
+- **Stars / Engagement**: 7919 stars
 
 ---
 
@@ -1667,10 +1667,8 @@ mod tests {
 - **Issue #3474** (2026-12-27): **'devenv container copy' passes a copy arg with whitespace to skopeo as two arguments**
   *Symptoms*: **Describe the bug** I'm trying to deploy to Fly.io using devenv, and when I set the `defaultCopyArgs` of the processes container to the following, `devenv container copy processes` fails with "Error: exactly two arguments expected".  ```nix     defaultCopyArgs = [       "--dest-creds"       ''"x:$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''     ]; ```  Presumably the same error happens when you use the `--copy-args` flag of the CLI command (but I couldn't figure out how to specify "--dest-creds" as an argument of "--copy-args").  I wanted to use the `flyctl tokens create` command instead of `flyctl auth token` as it's deprecated.  > The 'fly auth token' command is deprecated. Use 'fly tokens create' instead.  However, `flyctl tokens create` returns a token that contains a space:  ```sh $ flyctl tokens create deploy -x 1m | cut -c-16 FlyV1 fm2_lJPECA ```  **To reproduce** Clone the devenv repo and make the following change:  ```diff diff --git a/examples/fly.io/devenv.nix b/examples/fly.io/devenv.nix index dc0bb645..f2d64367 100644 --- a/examples/fly.io/devenv.nix +++ b/examples/fly.io/devenv.nix @@ -20,7 +20,7 @@ in      registry = "docker://registry.fly.io/";      defaultCopyArgs = [        "--dest-creds" -      ''x:"$(${lib.getExe pkgs.flyctl} auth token)"'' +      ''x:"$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''      ];    };  } ```  Follow the deployment steps in the README - or I think you can even skip to the `devenv container copy process
 
-- **Issue #3431** (2026-12-08): **Tests failing early on wait_for_port give no verbose reason why they failed**
-  *Symptoms*: **Describe the bug**   I debugged a silently failing test for quite a while until realizing (with some AI help) that it was stuck on a typo in the wait_for_port number and then failed with a timeout.  **To reproduce**  Create an enterTest with `wait_for_port` that waits on a port that never opens.  **Version**  devenv 2.0.6 (aarch64-darwin) 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for reporting this. devenv 2.1.0 added a diagnostic that shows the port number and timeout when `wait_for_port` fails. The report uses 2.0.6, which predates that change. [Fix in 2232bac](https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65)  I verified with devenv 2.4.1 on x86_64 Linux that `devenv test` exits with status 1 and prints `Error: Port 65534 did not become available within 1 seconds.` both in the default TUI and with `--no-tui`.  Closing as fixed. If the timeout is still silent on macOS after upgrading the CLI and running `devenv update`, please reply with the version and test output so we can take another look.
+- **Issue #3442** (2026-12-30): **devenv 2.4.0: locked inputs bypass substituters and hit GitHub (fix #3312 unreleased)**
+  *Symptoms*:  **TLDR**   - Locked github: inputs are fetched from GitHub even when a configured substituter has them.  - The cause is builtins.fetchTree. https://github.com/cachix/devenv/pull/3312 fixes it on main with builtins.fetchFinalTree.  - The fix is not in 2.4.0 (24 Sep).  - Request: a release that includes #3312.  Here a longer test co-formulated and helped with reasoning about the root cause by claude:   **Describe the bug**   Locked github: inputs are fetched from GitHub even when their sources are already on a configured substituter. Built outputs do come from the substituter.   **Situation:**  - A NixOS machine serves its store with harmonia and acts as a shared substituter (http://cache-host:5000, priority 10).  - A scheduled CI job runs devenv test, so inputs and outputs are in that store.  - Many developers share one network and one public IP. Each cold shell entry downloads the input tarballs from GitHub. With more than 10 users this reaches    the GitHub rate limit.   **Evidence**   - I computed the store path of every locked input offline from its narHash: ``` hex=$(nix hash convert --hash-algo sha256 --to base16 "<narHash from devenv.lock>") nix-store --print-fixed-path --recursive sha256 "$hex" source ```  - nix path-info --store http://cache-host:5000 <path> succeeds for all 12 entries in devenv.lock. The sources are on the substituter.  - devenv still prints, for several of them: ``` Downloading https://github.com/<owner>/<repo>/archive/<rev>.tar.gz from github.com 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1687,607 +1685,157 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc1c3a99` (2026-12-27)
-**Commit Message**: fix(test): distinguish an unprobed restart from a crash loop
+### Incident Patch 1: `cc5940b5` (2026-12-30)
+**Commit Message**: docs: update the devenv 2.5 release post and list all 64 bug fixes
 
-A short test could finish between spawn and the next failed exit. Give a replacement without a readiness check up to one second to stay running, sharing the deadline across retries so a crash loop cannot block teardown. A clean exit or explicit readiness still resolves the failure immediately.
-
-Refs #3168
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md` (modified, +196/-82)
 ```diff
-@@ -69,7 +69,7 @@
- - `devenv test` with the native process manager now reports a process dependency on `start.enable = false` before starting services, instead of waiting indefinitely for the disabled process ([#3215](https://github.com/cachix/devenv/issues/3215)).
- - Fixed auto-activation starting the devenv shell at the project root when you `cd` into a subdirectory. The shell now starts in the directory you entered, like `devenv shell` run from that directory ([#3041](https://github.com/cachix/devenv/issues/3041)).
- - `devenv shell` no longer hangs when the file watcher cannot start, for example when the inotify instance limit (`fs.inotify.max_user_instances`) is reached. The shell now starts without hot reload ([#3281](https://github.com/cachix/devenv/issues/3281)).
--- `devenv test` now fails if a native process is still failing when the test ends. A successful restart counts as recovery even without a readiness probe ([#3168](https://github.com/cachix/devenv/issues/3168)).
-+- `devenv test` now fails if a native process keeps crashing even when the test script succeeds. A worker without a readiness probe or watchdog must stay running for one second after a failed attempt to count as recovered ([#3168](https://github.com/cachix/devenv/issues/3168)).
- - `devenv test` now honours `strict_ports: true` and fails on a port conflict, as `devenv up` does, instead of silently moving the service to the next free port ([#3163](https://github.com/cachix/devenv/issues/3163)).
- - `enterShell` now runs from the project root when `devenv shell` starts in a subdirectory, before the shell moves to that subdirectory. Previously it ran in the subdirectory, so commands with relative paths, such as the JavaScript package install, looked in the wrong place.
- - Fixed auto-activation waiting for the next prompt when you `cd` from one devenv project directly into another, so you had to press Enter before the second project's shell started. It now starts right away ([#3129](https://github.com/cachix/devenv/issues/3129)).
-```
-
-**File**: `devenv-processes/src/manager.rs` (modified, +2/-2)
-```diff
-@@ -1713,7 +1713,7 @@ impl ProcessRunner {
-             phase: initial_phase(config),
-             restart_count: 0,
-             exit_status: None,
--            unresolved_failure: false,
-+            failure: crate::supervisor_state::FailureState::None,
-         };
-         let (status_tx, status_rx) = tokio::sync::watch::channel(initial_status);
+@@ -8,127 +8,241 @@ authors:
+     url: "https://github.com/domenkozar"
+ ---
  
-@@ -2070,7 +2070,7 @@ impl ProcessRunner {
-                     phase: initial_phase(&handle.resources.config),
-                     restart_count: 0,
-                     exit_status: None,
--                    unresolved_failure: false,
-+                    failure: crate::supervisor_state::FailureState::None,
-                 });
-             let (cmd_tx, cmd_rx) = mpsc::channel(8);
-             handle.supervisor_task = crate::supervisor::spawn_supervisor(
-```
-
-**File**: `devenv-processes/src/supervisor.rs` (modified, +2/-2)
-```diff
-@@ -21,7 +21,7 @@ use crate::config::{ListenKind, ProcessConfig, SupervisionMode};
- use crate::manager::ProcessResources;
- use crate::process_guardian::ProcessScopeRegistry;
- use crate::supervisor_state::{
--    Action, Event, ExitStatus, JobStatus, SupervisorPhase, SupervisorState,
-+    Action, Event, ExitStatus, FailureState, JobStatus, SupervisorPhase, SupervisorState,
- };
+-Suppose you maintain a dozen services that use PostgreSQL. You can already put
+-the database setup in a shared `devenv.nix` and import it from each service.
+-But what happens when the shared environment needs another input, or imports
+-another directory through `devenv.yaml`?
++[devenv 2.5](https://github.com/cachix/devenv/releases/tag/v2.5.0) loads both
++`devenv.nix` and `devenv.yaml` when you import a directory from another repository
++([#2205](https://github.com/cachix/devenv/issues/2205)).
  
- /// Lifecycle requests serialized with automatic policy in the supervisor loop.
-@@ -604,7 +604,7 @@ impl SupervisorRuntime {
-         // Scope cleanup can outlive a short test. Make the outcome observable
-         // now, without publishing a terminal phase before cleanup completes.
-         self.status_tx.send_modify(|status| {
--            status.unresolved_failure = exit_status == ExitStatus::Failure;
-+            status.failure = FailureState::from_exit(exit_status);
-         });
-         self.activity
-             .exited(matches!(exit_status, ExitStatus::Success));
-```
-
-**File**: `devenv-processes/src/supervisor_state.rs` (modified, +37/-17)
-```diff
-@@ -74,15 +74,32 @@ impl RestartTrigger {
-     }
- }
+-In devenv 2.5, importing a directory from another repository also loads its
+-`devenv.yaml`. The project that imports it pins the shared configuration and
+-its dependencies in one `devenv.lock`.
++This extends the [local imports introduced in 1.10](/blog/2025/10/07/devenv-110-monorepo-nix-support-with-devenvyaml-imports/#devenvyaml-imports)
++to remote inputs. You can now declare dependencies once in the shared
++environment. Each project pins them in its own `devenv.lock`.
  
-+/// Recovery from a failed exit, independent of the displayed process phase.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum FailureState {
-+    None,
-+    Unresolved,
-+    /// The replacement has started, but has no readiness signal.
-+    UnprobedRetry(Instant),
+-## Share a backend environment
++This release also includes [64 bug fixes](#bug-fixes).
+ 
+-In a repository called `team`, put the PostgreSQL configuration in
+-`backend/devenv.nix`.
++## Importing a shared environment
+ 
+-```nix title="backend/devenv.nix"
+-{ ... }: {
+-  services.postgres.enable = true;
+-}
+-```
++To try it out, import the [Terraform example](https://github.com/cachix/devenv/tree/v2.5.0/examples/terraform)
++from the devenv repository.
+ 
+-Say you also want everyone to use the same Git diff algorithm. Keep that
+-setting in a separate module so other environments can use it too.
++```yaml title="devenv.yaml"
++inputs:
++  nixpkgs:
++    url: github:cachix/devenv-nixpkgs/rolling
++  shared:
++    url: github:cachix/devenv
++    flake: false
+ 
+-```nix title="backend/git/devenv.nix"
+-{ ... }: {
+-  git.config.diff.algorithm = "histogram";
+-}
++imports:
++  - shared/examples/terraform
+ ```
+ 
+-Import the Git module from the backend directory.
++The example pins Terraform in `devenv.nix`.
+ 
+-```yaml title="backend/devenv.yaml"
+-imports:
+-  - ./git
++```nix title="examples/terraform/devenv.nix"
++{ pkgs, ... }:
++
++{
++  languages.terraform = {
++    enable = true;
++    version = "1.8.4";
++  };
 +}
+ ```
+ 
+-Now add the shared repository to the service's `devenv.yaml`. Replace
+-`my-org/team` with your repository, or use `url: path:../team` to try this
+-with two local checkouts side by side.
++Selecting a specific version requires the `nixpkgs-terraform` input.
++devenv now picks it up from the same directory.
+ 
+-```yaml title="devenv.yaml"
++```yaml title="examples/terraform/devenv.yaml"
+ inputs:
+-  nixpkgs:
+-    url: github:cachix/devenv-nixpkgs/rolling
+-  team:
+-    url: github:my-org/team
+-    flake: false
+-imports:
+-  - team/backend
++  nixpkgs-terraform:
++    url: github:stackbuilders/nixpkgs-terraform
+ ```
+ 
+-From the service directory, run `devenv shell -- git config --get diff.algorithm`.
+-It prints `histogram`. Run `devenv up postgres` to start the database.
+-The service only imports `team/backend`. The nested `./git` path resolves
+-inside the shared repository.
++Run `devenv shell -- terraform --version` in your project to check the version.
+ 
+-## Roll out a change one service at a time
++devenv follows nested imports and resolves relative paths, including
++`path:` inputs, from the directory containing the imported `devenv.yaml`.
+ 
+-When the team changes the shared environment, each service keeps using the
+-revision in its own lock file. Try the change in one service first.
++## Updating shared environments
+ 
+ ```sh
+-devenv update team
++devenv update shared
+ git diff -- devenv.lock
+-devenv test
+ ```
+ 
+-If the new revision adds an input, the same update locks it. If both projects
+-declare `nixpkgs`, the service's declaration wins. You can upgrade the shared
+-configuration without adopting a second package set. See the
+-[guide to composing environments](/composing-using-imports/#sharing-configuration-from-another-repository)
+-for details.
++`devenv update shared` now reads the new revision's `devenv.yaml` and locks
++any inputs it adds or changes in the same run. If an import fails, your
++existing lock file stays intact.
 +
-+impl FailureState {
-+    pub fn from_exit(status: ExitStatus) -> Self {
-+        match status {
-+            ExitStatus::Success => Self::None,
-+            ExitStatus::Failure => Self::Unresolved,
-+        }
-+    }
-+}
-+
- /// Snapshot of supervisor state for external observation.
- #[derive(Clone, Debug)]
- pub struct JobStatus {
-     pub phase: SupervisorPhase,
-     pub restart_count: usize,
-     /// Exit result for the most recently settled child, if one has exited.
-     pub exit_status: Option<ExitStatus>,
--    /// A failed child has not yet been followed by readiness or a clean exit.
--    pub unresolved_failure: bool,
-+    pub failure: FailureState,
- }
++Your project's input declarations take precedence. If both environments
++declare `nixpkgs`, devenv reuses your project's pin.
  
- impl JobStatus {
-@@ -109,7 +126,7 @@ pub struct SupervisorState {
-     startup_deadline: Option<Instant>,
-     phase: SupervisorPhase,
-     last_exit_status: Option<ExitStatus>,
--    unresolved_failure: bool,
-+    failure: FailureState,
+-## Git settings for the project
++See [composing environments](/composing-using-imports/#sharing-configuration-from-another-repository)
++for details.
  
-     watchdog_timeout: Option<Duration>,
-     watchdog_require_ready: bool,
-@@ -159,7 +176,7 @@ impl SupervisorState {
-             startup_deadline: startup_timeout.map(|d: Duration| now + d),
-             phase: SupervisorPhase::Starting,
-             last_exit_status: None,
--            unresolved_failure: false,
-+            failure: FailureState::None,
-             watchdog_timeout,
-             watchdog_require_ready,
-             ready_on_restart: !config.has_readiness_probe() && config.watchdog.is_none(),
-@@ -199,7 +216,7 @@ impl SupervisorState {
-                     self.watchdog_deadline = Some(now + timeout);
-                 }
-                 self.phase = SupervisorPhase::Ready;
--                self.unresolved_failure = false;
-+                self.failure = FailureState::None;
-                 Action::None
-             }
-             Event::WatchdogPing => {
-@@ -209,7 +226,7 @@ impl SupervisorState {
-                     if !self.watchdog_require_ready {
-                         self.watchdog_armed = true;
-                         self.phase = SupervisorPhase::Ready;
--                        self.unresolved_failure = false;
-+                        self.failure = FailureState::None;
-                     }
-                 }
-                 Action::None
-@@ -227,7 +244,7 @@ impl SupervisorState {
-             }
-             Event::ProcessExit { status } => {
-                 self.last_exit_status = Some(status);
--                self.unresolved_failure = status == ExitStatus::Failure;
-+                self.failure = FailureState::from_exit(status);
-                 let should_restart = match self.restart_policy {
-                     RestartPolicy::Never => false,
-                     RestartPolicy::Always => true,
-@@ -247,7 +264,7 @@ impl SupervisorState {
-     /// Reset after an explicit restart, including its restart budget.
-     pub fn reset_for_explicit_restart(&mut self, now: Instant) {
-         self.restart_timestamps.clear();
--        self.unresolved_failure = false;
-+        self.failure = FailureState::None;
-         self.restart_count = 0;
-         self.watchdog_armed = false;
-         self.watchdog_deadline = None;
-@@ -266,10 +283,13 @@ impl SupervisorState {
-         self.last_exit_status = None;
-         self.startup_deadline = self.startup_timeout.map(|d| now + d);
-         self.arm_initial_watchdog(now);
--        // A replacement without a probe or watchdog has no later readiness
--        // signal. As on first launch, starting it is sufficient.
-+        // The manager treats an unprobed child as ready on launch. Keep the
-+        // retry timestamp so a test can distinguish recovery from a crash loop.
-         if self.ready_on_restart {
--            let _ = self.on_event(Event::Ready, now);
-+            self.phase = SupervisorPhase::Ready;
-+            if self.failure != FailureState::None {
-+                self.failure = FailureState::UnprobedRetry(now);
-+            }
-         }
-     }
+-The [Git integration](/git/) applies settings inside the environment without
+-editing anyone's Git configuration files. You can also use `git.attributes`
+-to select a merge driver for specific files.
++## Git configuration
  
-@@ -306,7 +326,7 @@ impl SupervisorState {
-             phase: self.phase,
-             restart_count: self.restart_count,
-             exit_status: self.last_exit_status,
--            unresolved_failure: self.unresolved_failure,
-+            failure: self.failure,
-         }
-     }
+-If two branches add entries at the top of `CHANGELOG.md`, enable
+-[changelog-merge](/integrations/changelog-merge/) to keep both entries when
+-you merge locally.
++You can now configure Git in `devenv.nix` with [`git.config` and `git.attributes`](/git/).
  
-@@ -1322,7 +1342,7 @@ mod tests {
-     }
- 
-     #[test]
--    fn automatic_restart_without_a_probe_recovers_on_start() {
-+    fn unprobed_retry_keeps_the_failure_until_recovery_is_confirmed() {
-         let now = Instant::now();
-         let mut state = SupervisorState::new(&config_default(), now);
-         assert_eq!(
-@@ -1334,12 +1354,12 @@ mod tests {
-             ),
-             Action::Restart
-         );
--        assert!(state.status().unresolved_failure);
-+        assert_eq!(state.status()
-```
-
-**File**: `devenv-tasks/src/tasks.rs` (modified, +26/-8)
-```diff
-@@ -309,23 +309,41 @@ impl Tasks {
-     /// Check for failed children still being cleaned up or restarted. After
-     /// teardown these jobs look like normal stops, so sample them before down.
-     pub async fn has_unresolved_process_failure(&self) -> bool {
-+        use devenv_processes::supervisor_state::FailureState;
-+
-+        // Only a failed worker without a readiness signal needs a stability
-+        // check. Share one bounded wait across all recent retries.
-+        const STABLE_FOR: std::time::Duration = std::time::Duration::from_secs(1);
-+        let mut statuses = Vec::new();
-+        let mut deadline = Instant::now();
-         let scheduled: HashSet<_> = self.tasks_order.iter().copied().collect();
-         for index in &self.tasks_order {
-             let task = self.graph[*index].read().await;
-             if task.task.r#type != TaskType::Process || self.is_soft_failure(index, &scheduled) {
-                 continue;
-             }
-             let name = crate::types::process_name(&task.task.name);
--            if self
--                .process_runner
--                .job_state(name)
--                .await
--                .is_some_and(|s| s.unresolved_failure)
--            {
--                return true;
-+            if let Some(rx) = self.process_runner.subscribe_status(name).await {
-+                match rx.borrow().failure {
-+                    FailureState::Unresolved => return true,
-+                    FailureState::UnprobedRetry(start) => {
-+                        deadline = deadline.max(Instant::from_std(start) + STABLE_FOR);
-+                    }
-+                    FailureState::None => {}
-+                }
-+                statuses.push(rx);
-             }
-         }
--        false
-+        if deadline > Instant::now() {
-+            tokio::time::sleep_until(deadline).await;
-+        }
-+        // A further failure can start another retry during the wait. Do not
-+        // extend the deadline indefinitely for a repeatedly crashing worker.
-+        statuses.iter().any(|rx| match rx.borrow().failure {
-+            FailureState::None => false,
-+            FailureState::Unresolved => true,
-+            FailureState::UnprobedRetry(start) => start.elapsed() < STABLE_FOR,
-+        })
-     }
- 
-     /// Get the current task completion status
-```
-
-**File**: `tests/test-process-exit/.test.sh` (modified, +12/-2)
-```diff
-@@ -7,6 +7,16 @@ if [ -f outcome ]; then
-   if [ "$phase" = no-probe ]; then phase=ready; fi
-   touch release-worker
-   for _ in {1..100}; do
-+    # Finish as soon as the unprobed replacement starts. A retry that
-+    # immediately fails again must not turn a crash loop into a passing test.
-+    if [[ "$phase" = crash-loop ]]; then
-+      if [ -f retried ]; then
-+        touch script-passed
-+        exit 0
-+      fi
-+      sleep 0.05
-+      continue
-+    fi
-     # Don't mistake the first worker's ready state for a successful restart.
-     if [[ "$phase" != ready || -f retried ]] &&
-       devenv processes list | grep -Eq "^worker[[:space:]]+$phase"; then
-@@ -19,7 +29,7 @@ if [ -f outcome ]; then
-   exit 1
- fi
- 
--for phase in exited gave_up starting ready no-probe; do
-+for phase in exited gave_up starting ready no-probe crash-loop; do
-   rm -f release-worker script-passed retried worker-ready worker-started
-   echo "$phase" > outcome
-   status=0
-@@ -28,7 +38,7 @@ for phase in exited gave_up starting ready no-probe; do
-   test -f script-passed
-   case "$phase" in
-     exited|ready|no-probe) test "$status" = 0 ;;
--    gave_up|starting)
-+    gave_up|starting|crash-loop)
-       test "$status" != 0
-       grep -q 'A process failed during devenv test' test.log
-       ;;
-```
-
-**File**: `tests/test-process-exit/devenv.nix` (modified, +8/-1)
-```diff
-@@ -7,6 +7,7 @@
-       if [ -f worker-started ]; then
-         case "$(cat outcome)" in
-           gave_up) exit 23 ;;
-+          crash-loop) touch retried; sleep 0.25; exit 23 ;;
-           ready) touch worker-ready ;;
-         esac
-         touch retried
-@@ -19,7 +20,13 @@
-       exit 23
-     '';
-     ready =
--      if builtins.pathExists ./outcome && builtins.readFile ./outcome == "no-probe\n" then
-+      if
-+        builtins.pathExists ./outcome
-+        && builtins.elem (builtins.readFile ./outcome) [
-+          "no-probe\n"
-+          "crash-loop\n"
-+        ]
-+      then
-         null
-       else
-         { exec = "test -f worker-ready"; };
-```
-
----
-
-### Incident Patch 2: `fefa081a` (2026-12-27)
-**Commit Message**: Merge pull request #3475 from pcbeingused33/fix/deterministic-build-environment
-
-Reuse shell scripts when the build environment is unchanged.
-
-Fixes #3470
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@
- ### Bug Fixes
- 
- - Restored pure evaluation by default and with `--no-impure`. Projects that need `builtins.getEnv`, `builtins.currentSystem` or `builtins.currentTime` can set `impure: true` in `devenv.yaml` ([#3457](https://github.com/cachix/devenv/issues/3457)).
-+- Fixed `devenv shell -- <command>` creating a new `.devenv/shell-<hash>.sh` file on every run when the environment has not changed ([#3470](https://github.com/cachix/devenv/issues/3470)).
- - Fixed concurrent projects claiming the same port while a service waits for its startup dependencies in `devenv up`, `devenv test`, or `devenv tasks run`.
- - Updated bundled Nix to 2.36.1, which fixes downloads that could stall and errors when a binary cache is missing store paths.
- - SecretSpec `as_path` files now stay available while detached processes run under external managers such as
-```
-
-**File**: `devenv-nix-backend/src/build_environment.rs` (modified, +42/-4)
-```diff
-@@ -4,15 +4,15 @@
- //! bypassing the expensive FFI call to get_dev_environment.
- 
- use serde::Deserialize;
--use std::collections::HashMap;
-+use std::collections::BTreeMap;
- use std::path::Path;
- 
- /// A captured build environment from a Nix shell derivation.
- #[derive(Debug, Deserialize)]
- pub struct BuildEnvironment {
--    pub variables: HashMap<String, Variable>,
-+    pub variables: BTreeMap<String, Variable>,
-     #[serde(rename = "bashFunctions", default)]
--    pub bash_functions: HashMap<String, String>,
-+    pub bash_functions: BTreeMap<String, String>,
- }
- 
- /// A bash variable with its type and value.
-@@ -29,7 +29,7 @@ pub enum Variable {
-         value: Vec<String>,
-     },
-     Associative {
--        value: HashMap<String, String>,
-+        value: BTreeMap<String, String>,
-     },
-     #[serde(other)]
-     Unknown,
-@@ -238,4 +238,42 @@ mod tests {
-         assert!(!bash.contains("HOME="));
-         assert!(bash.contains("PATH="));
-     }
-+
-+    #[test]
-+    fn test_to_bash_deterministic() {
-+        let mut vars = Vec::new();
-+        for i in 0..20 {
-+            vars.push(format!(
-+                r#""VAR_{i:02}": {{"type": "exported", "value": "val_{i}"}}"#
-+            ));
-+        }
-+        let mut assoc_entries = Vec::new();
-+        for i in 0..20 {
-+            assoc_entries.push(format!(r#""key_{i:02}": "v_{i}""#));
-+        }
-+        vars.push(format!(
-+            r#""ASSOC": {{"type": "associative", "value": {{{}}}}}"#,
-+            assoc_entries.join(", ")
-+        ));
-+
-+        let mut funcs = Vec::new();
-+        for i in 0..20 {
-+            funcs.push(format!(r#""fn_{i:02}": "echo {i}\n""#));
-+        }
-+
-+        let json = format!(
-+            r#"{{"variables": {{{}}}, "bashFunctions": {{{}}}}}"#,
-+            vars.join(", "),
-+            funcs.join(", ")
-+        );
-+
-+        let first = BuildEnvironment::from_json(&json)
-+            .expect("parse failed")
-+            .to_bash();
-+        let second = BuildEnvironment::from_json(&json)
-+            .expect("parse failed")
-+            .to_bash();
-+
-+        assert_eq!(first, second);
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `eec3258b` (2026-12-25)
-**Commit Message**: fix(hook): skip unnecessary devenv launches at Fish prompts
-
-Check physical ancestors for a project file on every prompt. Fall back to the CLI when a trust entry could supply an out-of-tree project, so new markers and bindings work without a directory change.
-
-Refs #3367
-
-Assisted-by: Codex (GPT-6.3 Astra)
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -4,6 +4,7 @@
- 
- ### Improvements
- 
-+- Fish prompts now skip starting devenv when there is no local project or possible out-of-tree binding ([#3367](https://github.com/cachix/devenv/issues/3367)).
- - Updated the bundled SecretSpec CLI and library to 0.22.0.
- - Made cache directory traversal more resilient when directories are renamed during a scan.
- - Machines now accept existing NixOS, nix-darwin, and Home Manager configurations from flake inputs.
-```
-
-**File**: `devenv/hooks/hook.fish` (modified, +34/-3)
-```diff
-@@ -3,9 +3,8 @@
- 
- # The project dir we last auto-activated. Lets you `exit` a devenv shell back to
- # the parent shell without it immediately re-spawning; cleared once you cd
--# elsewhere. `devenv hook-should-activate` is cheap (static binary), so apart
--# from this guard the hook runs it every prompt — no result caching, so
--# `devenv allow`/`revoke` take effect on the next prompt without a re-`cd`.
-+# elsewhere. Recheck project markers and trust on every prompt so changes
-+# take effect without a re-`cd`.
- set -q _DEVENV_HOOK_ACTIVATED; or set -g _DEVENV_HOOK_ACTIVATED ""
- # Last directory reported as untrusted, so the "not allowed" hint is shown once
- # per entry rather than on every prompt.
-@@ -106,6 +105,33 @@ function _devenv_hook --on-event fish_prompt
-     end
- end
- 
-+# Rust still decides trust, including out-of-tree projects from allow --from.
-+function _devenv_hook_may_activate
-+    set -l dir (builtin pwd -P)
-+    test (count $dir) -eq 1; or return 0
-+    while true
-+        test -e "$dir/devenv.nix"; and return 0
-+        test "$dir" = /; and break
-+        set dir (builtin path dirname "$dir"); or return 0
-+    end
-+
-+    set -l home "$DEVENV_HOME"
-+    if test -z "$home"
-+        if string match -q '/*' -- "$XDG_DATA_HOME"
-+            set home "$XDG_DATA_HOME/devenv"
-+        else
-+            test -n "$HOME"; or return 0
-+            set home "$HOME/.local/share/devenv"
-+        end
-+    end
-+    test -e "$home/allowed"; or return 1
-+    # A JSON entry with a source can activate without a local marker.
-+    # Defer to the CLI on escaped keys, unusual files or read errors.
-+    test -f "$home/allowed"; and test -r "$home/allowed"; or return 0
-+    string match -rq '"from"|\x5c' <"$home/allowed"
-+    test $status -ne 1
-+end
-+
- # One activation check for $PWD; `_devenv_hook` repeats it after following the
- # user out of a devenv shell.
- function _devenv_hook_check
-@@ -115,6 +141,11 @@ function _devenv_hook_check
-     end
-     set -g _DEVENV_HOOK_ACTIVATED ""
- 
-+    if not _devenv_hook_may_activate
-+        set -g _DEVENV_HOOK_UNTRUSTED ""
-+        return
-+    end
-+
-     # Suppress stderr when re-checking the same untrusted PWD (hint already shown).
-     set -l project_dir
-     if test "$_DEVENV_HOOK_UNTRUSTED" = "$PWD"
-```
-
-**File**: `devenv/src/commands/hook.rs` (modified, +4/-5)
-```diff
-@@ -27,9 +27,9 @@ const HOOK_NU: &str = include_str!(concat!(env!("OUT_DIR"), "/hook.nu"));
- 
- /// The hook script template for `shell`.
- ///
--/// The hook runs `devenv hook-should-activate` on every prompt — cheap with the
--/// static binary — so there's no per-directory activation cache to invalidate;
--/// `devenv allow`/`revoke` take effect on the next prompt automatically.
-+/// Hooks recheck activation on each prompt so `devenv allow` and `devenv revoke`
-+/// take effect without a directory change. Fish skips the CLI when it can
-+/// rule out both a local project and an out-of-tree binding.
- fn hook_template(shell: &HookShell) -> &'static str {
-     match shell {
-         HookShell::Bash => HOOK_BASH,
-@@ -455,8 +455,7 @@ mod tests {
- 
-     #[test]
-     fn test_hook_script_runs_should_activate() {
--        // The hook calls `hook-should-activate` every prompt; there's no trust-DB
--        // path baked into the script anymore (no caching to invalidate).
-+        // The CLI makes the final activation decision for every shell.
-         for shell in [
-             HookShell::Bash,
-             HookShell::Zsh,
-```
-
-**File**: `devenv/tests/hook_outer_shell_survives.rs` (modified, +43/-0)
-```diff
-@@ -35,6 +35,7 @@ fn have(shell: &str) -> bool {
- fn fake_project() -> tempfile::TempDir {
-     let tmp = tempfile::tempdir().unwrap();
-     fs::create_dir_all(tmp.path().join(".devenv")).unwrap();
-+    fs::write(tmp.path().join("devenv.nix"), "{}").unwrap();
-     tmp
- }
- 
-@@ -486,6 +487,46 @@ esac
-     }
- }
- 
-+#[test]
-+fn fish_skips_empty_directories_but_rechecks_markers_and_bindings() {
-+    if !have("fish") {
-+        return;
-+    }
-+    let tmp = tempfile::tempdir().unwrap();
-+    let child = tmp.path().join("child");
-+    fs::create_dir(&child).unwrap();
-+    let (shim, calls) = devenv_shim();
-+    let script = format!(
-+        r#"set -e DEVENV_ROOT; set -e _DEVENV_HOOK_DIR
-+set -gx DEVENV_HOME {root:?}
-+{bin} hook fish | source
-+{path}
-+builtin cd {child:?}
-+emit fish_prompt
-+emit fish_prompt
-+test -e {calls:?}; and exit 1
-+touch ../devenv.nix
-+emit fish_prompt
-+test -e {calls:?}; or exit 2
-+rm ../devenv.nix {calls:?}
-+echo '{{"path":"/elsewhere"}}' >../allowed
-+emit fish_prompt
-+test -e {calls:?}; and exit 3
-+echo '{{"path":"/elsewhere","from":"github:example/demo"}}' >../allowed
-+emit fish_prompt"#,
-+        root = tmp.path(),
-+        bin = devenv_bin(),
-+        path = fish_path_override(shim.path()),
-+    );
-+    let out = run("fish", &script);
-+    assert!(
-+        out.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+    assert_eq!(fs::read_to_string(calls).unwrap(), "hook-should-activate\n");
-+}
-+
- #[test]
- fn fish_activation_skips_if_already_active() {
-     // `_devenv_hook_activate` is the final guard before spawning. It must
-@@ -794,6 +835,8 @@ fn activates_sibling_without_waiting_for_the_next_prompt() {
-         let project_b = parent.path().join("project-b");
-         fs::create_dir_all(project_a.join(".devenv")).unwrap();
-         fs::create_dir_all(project_b.join(".devenv")).unwrap();
-+        fs::write(project_a.join("devenv.nix"), "{}").unwrap();
-+        fs::write(project_b.join("devenv.nix"), "{}").unwrap();
-         let hook_dir = tempfile::tempdir().unwrap();
-         let hook = generated_hook(shell, &[], hook_dir.path());
-         let (shim_dir, calls) = sibling_activation_shim(&project_a, &project_b);
+ ```nix title="dev
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3480** (2026-12-28): chore(deps): bump rustls from 0.23.41 to 0.23.49 (@dependabot[bot])
+- **PR #3479** (2026-12-28): Release 2.5.0 (@domenkozar)
 - **PR #3477** (2026-12-27): fix(containers): quote args array in copyScript (@pcbeingused33)
 - **PR #3476** (2026-12-27): fix(eval-cache): recreate corrupt sqlite cache and warn user (@pcbeingused33)
 - **PR #3475** (2026-12-27): fix(nix-backend): use BTreeMap for deterministic BuildEnvironment scripts (@pcbeingused33)
 - **PR #3471** (2026-12-27): fix(hook): skip unnecessary devenv launches at Fish prompts (@repparw)
-- **PR #3467** (2026-12-27): fix(nix): enforce project purity on each evaluator (@domenkozar)
-- **PR #3463** (2026-12-25): fix(git-hooks): recognize hooks registered by prek in Git config (@domenkozar)
 
 ---
 
@@ -2307,28 +1855,86 @@ Assisted-by: Codex (GPT-6.3 Astra)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): distinguish an unprobed restart from a crash loop
+## X. docs: update the devenv 2.5 release post and list all 64 bug fixes
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc1c3a99`: test): distinguish an unprobed restart from a crash loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5940b5`: docs: update the devenv 2.5 release post and list all 64 bug fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/content/docs/blog/2026/12/28/devenv-25-sharing-environments-across-repositories.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `devenv test` now fails if a native process keeps crashing even when the test script succeeds. A worker without a readiness probe or watchdog must stay running for one second after a failed attempt to count as recovered ([#3168](https://github.com/cachix/devenv/issues/3168)).
+[devenv 2.5](https://github.com/cachix/devenv/releases/tag/v2.5.0) loads both
+`devenv.nix` and `devenv.yaml` when you import a directory from another repository
+([#2205](https://github.com/cachix/devenv/issues/2205)).
+This extends the [local imports introduced in 1.10](/blog/2025/10/07/devenv-110-monorepo-nix-support-with-devenvyaml-imports/#devenvyaml-imports)
+to remote inputs. You can now declare dependencies once in the shared
+environment. Each project pins them in its own `devenv.lock`.
+This release also includes [64 bug fixes](#bug-fixes).
+## Importing a shared environment
+To try it out, import the [Terraform example](https://github.com/cachix/devenv/tree/v2.5.0/examples/terraform)
+from the devenv repository.
+```yaml title="devenv.yaml"
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  shared:
+    url: github:cachix/devenv
+    flake: false
+imports:
+  - shared/examples/terraform
+The example pins Terraform in `devenv.nix`.
+```nix title="examples/terraform/devenv.nix"
+{ pkgs, ... }:
+
+{
+  languages.terraform = {
+    enable = true;
+    version = "1.8.4";
+  };
+}
+Selecting a specific version requires the `nixpkgs-terraform` input.
+devenv now picks it up from the same
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- `devenv test` now fails if a native process is still failing when the test ends. A successful restart counts as recovery even without a readiness probe ([#3168](https://github.com/cachix/devenv/issues/3168)).
+Suppose you maintain a dozen services that use PostgreSQL. You can already put
+the database setup in a shared `devenv.nix` and import it from each service.
+But what happens when the shared environment needs another input, or imports
+another directory through `devenv.yaml`?
+In devenv 2.5, importing a directory from another repository also loads its
+`devenv.yaml`. The project that imports it pins the shared configuration and
+its dependencies in one `devenv.lock`.
+## Share a backend environment
+In a repository called `team`, put the PostgreSQL configuration in
+`backend/devenv.nix`.
+```nix title="backend/devenv.nix"
+{ ... }: {
+  services.postgres.enable = true;
+}
+```
+Say you also want everyone to use the same Git diff algorithm. Keep that
+setting in a separate module so other environments can use it too.
+```nix title="backend/git/devenv.nix"
+{ ... }: {
+  git.config.diff.algorithm = "histogram";
+}
+Import the Git module from the backend directory.
+```yaml title="backend/devenv.yaml"
+imports:
+  - ./git
+Now add the shared repository to the service's `devenv.yaml`. Replace
+`my-org/team` with your repository, or use `url: path:../team` to try this
+with two local checkouts side by side.
+```ya
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc1c3a99` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5940b5` are properly handled with clean fallback behavior.

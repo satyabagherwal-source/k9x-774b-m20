@@ -22888,3 +22888,6 @@
 | `CYCLE-20261230-4B7S` | `2026-12-30T17:37:46.696Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16652` | Yes (`a28bdfa6...`) |
 | `CYCLE-20261230-4FN1` | `2026-12-30T17:37:52.429Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16653` | Yes (`8d70454a...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T17:38:47.043Z` | `apache-incubator-pegasus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-4A851023` [Domain K] | Yes (`eae554b9...`) |
+| `CYCLE-20261230-TOPE` | `2026-12-30T17:57:30.578Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`f1fee866...`) |
+| `CYCLE-20261230-TP16` | `2026-12-30T17:57:31.002Z` | `cachix/devenv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cachix-devenv-learnings.md` | Yes (`3e1a8189...`) |
+| `CYCLE-20261230-TV8P` | `2026-12-30T17:57:39.049Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16654` | Yes (`44e148d5...`) |
