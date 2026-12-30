@@ -22884,3 +22884,7 @@
 | `CYCLE-20261230-74R9` | `2026-12-30T17:11:58.677Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`909c1e91...`) |
 | `CYCLE-20261230-7HMA` | `2026-12-30T17:12:15.346Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16650` | Yes (`fd14dbb8...`) |
 | `CYCLE-20261230-7IHM` | `2026-12-30T17:12:16.474Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16651` | Yes (`8f47edc2...`) |
+| `CYCLE-20261230-448J` | `2026-12-30T17:37:37.651Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`2d36367a...`) |
+| `CYCLE-20261230-4B7S` | `2026-12-30T17:37:46.696Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16652` | Yes (`a28bdfa6...`) |
+| `CYCLE-20261230-4FN1` | `2026-12-30T17:37:52.429Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16653` | Yes (`8d70454a...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T17:38:47.043Z` | `apache-incubator-pegasus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-4A851023` [Domain K] | Yes (`eae554b9...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T17:12:16.496Z",
+  "last_updated": "2026-12-30T17:37:52.451Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
-      "verified_at": "2026-12-26T11:36:25.874Z",
+      "content_hash": "a28bdfa6bc06b3a962a2050706506ce294796b7954e1f9b6c1a711812e9dbd7a",
+      "verified_at": "2026-12-30T17:37:46.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T11:36:25.874Z"
+      "last_updated": "2026-12-30T17:37:46.718Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -8706,14 +8706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-incubator-pegasus",
-      "content_hash": "cca1bbd10131f795a9b604a751edb54cd159b18b3ec029ef69a7f14f2990224c",
-      "verified_at": "2026-12-29T04:34:21.983Z",
+      "content_hash": "8d70454a0c61e36c814a8e72cd495ec16116c1a0c88b7419eb486454417b129a",
+      "verified_at": "2026-12-30T17:37:52.450Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T04:34:21.983Z"
+      "last_updated": "2026-12-30T17:37:52.450Z"
     },
     "benoitvallon/react-native-nw-react-calculator": {
       "repository": "benoitvallon/react-native-nw-react-calculator",
@@ -17196,14 +17196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "content_hash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
-      "verified_at": "2026-12-22T12:24:07.749Z",
+      "content_hash": "2d36367a6dc264852dc7172d8bfff190673ab7f5b722fd7c9ec477783e42279b",
+      "verified_at": "2026-12-30T17:37:37.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:24:07.749Z"
+      "last_updated": "2026-12-30T17:37:37.673Z"
     },
     "fabio-rovai/open-ontologies": {
       "repository": "fabio-rovai/open-ontologies",

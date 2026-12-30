@@ -70,8 +70,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T16:05:28.867Z",
-    "lastVerified": "2026-12-30T16:05:28.867Z",
+    "lastChecked": "2026-12-30T17:37:48.992Z",
+    "lastVerified": "2026-12-30T17:37:48.992Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T17:12:21.387Z",
-    "lastVerified": "2026-12-30T17:12:21.387Z",
+    "lastChecked": "2026-12-30T17:37:57.136Z",
+    "lastVerified": "2026-12-30T17:37:57.136Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -820,8 +820,8 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T06:22:56.360Z",
-    "lastVerified": "2026-12-30T06:22:56.360Z",
+    "lastChecked": "2026-12-30T17:37:43.439Z",
+    "lastVerified": "2026-12-30T17:37:43.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -872,14 +872,14 @@
     "officialUrl": "https://github.com/mattermost/mattermost",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-26T11:36:24.128Z",
-    "lastVerified": "2026-12-26T11:36:24.128Z",
+    "lastChecked": "2026-12-30T17:37:43.733Z",
+    "lastVerified": "2026-12-30T17:37:43.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
+    "contentHash": "a28bdfa6bc06b3a962a2050706506ce294796b7954e1f9b6c1a711812e9dbd7a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -904,9 +904,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-29T07:43:11.119Z",
+    "lastChecked": "2026-12-30T17:37:41.261Z",
     "revisionIdentifier": "d543d21a",
-    "lastVerified": "2026-12-29T07:43:11.119Z"
+    "lastVerified": "2026-12-30T17:37:41.261Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1421,9 +1421,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-28T17:35:57.957Z",
+    "lastChecked": "2026-12-30T17:37:33.475Z",
     "revisionIdentifier": "a03c82b8",
-    "lastVerified": "2026-12-28T17:35:57.957Z"
+    "lastVerified": "2026-12-30T17:37:33.475Z"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -6211,12 +6211,12 @@
     "officialUrl": "https://github.com/apache/incubator-pegasus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-29T04:34:14.013Z",
-    "lastVerified": "2026-12-29T04:34:14.013Z",
+    "lastChecked": "2026-12-30T17:37:49.876Z",
+    "lastVerified": "2026-12-30T17:37:49.876Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-incubator-pegasus",
-    "contentHash": "cca1bbd10131f795a9b604a751edb54cd159b18b3ec029ef69a7f14f2990224c",
+    "contentHash": "8d70454a0c61e36c814a8e72cd495ec16116c1a0c88b7419eb486454417b129a",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -13088,5 +13088,12 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-omni-2b": {
+    "name": "LFM3-Omni-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+    "lastChecked": "2026-12-30T17:37:35.955Z",
+    "revisionIdentifier": "hf-liquidai-",
+    "lastVerified": "2026-12-30T17:37:35.955Z"
   }
 }

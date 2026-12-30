@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T17:12:29.958Z",
+  "last_updated": "2026-12-30T17:38:49.213Z",
   "total_verified_learnings": 9453,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42962,
+  "total_items": 42969,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212918,8 +212918,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "9af3ac39",
-      "content_hash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
+      "source_version": "54a3104d",
+      "content_hash": "a28bdfa6bc06b3a962a2050706506ce294796b7954e1f9b6c1a711812e9dbd7a",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -213032,6 +213032,11 @@
           "number": 16046,
           "title": "wait for pending resize observations in SizeWatcher.getObservations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16652,
+          "title": "Split channel bookmarks into bar and overflow before paint on order change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213039,7 +213044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T11:36:25.334Z",
+      "verified_at": "2026-12-30T17:37:45.984Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213105,10 +213110,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "9af3ac39",
-      "content_hash": "3d93e676a6e7b023968e4c355e6eeef317d6d4c6d88f1dcbffa9f4adccd0258a",
+      "source_version": "54a3104d",
+      "content_hash": "6dd73f3a6f4d479b79458ceb038e99a6f32f281375bd9ed569bec70cc1fccbfd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:36:26.986Z"
+      "persisted_at": "2026-12-30T17:37:48.398Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213619,9 +213624,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "da204eb8bee85088e641bb4fc6e1e282e4dc772983c6debf6e541ccc08765c52",
+      "content_hash": "a259fc27c199292ef78d4397723e6e0d77dd4a61a7468cce290a05112cd79e35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:36:37.019Z"
+      "persisted_at": "2026-12-30T17:38:01.553Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -264425,7 +264430,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
+      "content_hash": "2d36367a6dc264852dc7172d8bfff190673ab7f5b722fd7c9ec477783e42279b",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -264434,7 +264439,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T12:24:07.190Z",
+      "verified_at": "2026-12-30T17:37:37.032Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264451,9 +264456,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "2f32b428aa5ed47e0086eea4d2ee17f4e6e8d483c45a6a98aa52cf434e20be42",
+      "content_hash": "1374e53825f5eaf7064c1b45865d8185ac9dc387baade7952661a39dcd36c8a0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T12:24:08.312Z"
+      "persisted_at": "2026-12-30T17:37:38.226Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -264680,9 +264685,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "8399e81dea7bdf3a35aa8b37a2c9faf982bc33f484d0d02cabdaef51d52f1aa3",
+      "content_hash": "356e71b47a26a6edd472e213250f29fcf26f1b2468dc7507530307ecc5f36e37",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T12:24:26.009Z"
+      "persisted_at": "2026-12-30T17:37:58.092Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -317342,10 +317347,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "9af3ac39",
-      "content_hash": "9f1d2bfa1e5995df11b461d89bfdf09542ed76b2e1d30fecb935facf7a7721ef",
+      "source_version": "54a3104d",
+      "content_hash": "e417344afa0d46077dc43eb7519b95fc077ca12662a8ed7b7263d0d8e69e4c7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T11:36:26.688Z"
+      "persisted_at": "2026-12-30T17:37:47.865Z"
     },
     "candidate_directive-filesystem-order-overlapping-opfs-file-accesses": {
       "item_id": "candidate_directive-filesystem-order-overlapping-opfs-file-accesses",
@@ -317403,9 +317408,9 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd98abc9601008529385ae4b57cc7d2de489f9210bd0ef2262d74515f6555122",
+      "content_hash": "93cce6249fa5d46b9ab47da771159eac369c252ca75a55d8db8c0f18297cec19",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T11:36:36.648Z"
+      "persisted_at": "2026-12-30T17:38:01.029Z"
     },
     "rule-9211": {
       "learning_id": "rule-9211",
@@ -375088,8 +375093,8 @@
       "slug": "apache-incubator-pegasus",
       "platform": "github",
       "source_url": "https://github.com/apache/incubator-pegasus",
-      "source_version": "5820e06a",
-      "content_hash": "cca1bbd10131f795a9b604a751edb54cd159b18b3ec029ef69a7f14f2990224c",
+      "source_version": "54cf831f",
+      "content_hash": "8d70454a0c61e36c814a8e72cd495ec16116c1a0c88b7419eb486454417b129a",
       "dossier_path": "07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
       "promoted_rules": [
@@ -375112,6 +375117,11 @@
           "number": 16371,
           "title": "build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16653,
+          "title": "tolerate dropped apps and bound throttle test keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -375119,7 +375129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T04:34:21.479Z",
+      "verified_at": "2026-12-30T17:37:51.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -375173,10 +375183,10 @@
       "relative_path": "08_VERIFICATION/apache-incubator-pegasus-verification-protocol-empirical-defect-shield-for-apach.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/incubator-pegasus",
       "repository": "apache/incubator-pegasus",
-      "source_version": "5820e06a",
-      "content_hash": "49cc43a17a39f43cb4c21968cba6b9ba10161f4d17b7287c9a2660d5a1d1c094",
+      "source_version": "54cf831f",
+      "content_hash": "dc816fe5f8f1355a927418a0b4aa07d9fb0ca5b0a968fb86f5d21e248e14b59e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:34:23.078Z"
+      "persisted_at": "2026-12-30T17:37:54.150Z"
     },
     "domain_intelligence-deployment-operations-intelligence-apache-incubator-pegasus-learnings-core-invar": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-apache-incubator-pegasus-learnings-core-invar",
@@ -375198,9 +375208,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-incubator-pegasus-learnings",
       "repository": "apache-incubator-pegasus-learnings",
       "source_version": "HEAD",
-      "content_hash": "635a1c062dff0281a297579bd5a58cb3b12178443296093f573cd337c5f732f6",
+      "content_hash": "322f37378ddc2e270cc1d81e32fc107e8502bbd0167afe1148dfa3a748d33467",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:34:28.102Z"
+      "persisted_at": "2026-12-30T17:38:49.213Z"
     },
     "rule-10511": {
       "learning_id": "rule-10511",
@@ -606303,6 +606313,94 @@
       "content_hash": "f0392252b1208aa03f27a33479ea27f85a0db7c3e21f7233bd12e5b7e16e694d",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T17:12:24.795Z"
+    },
+    "rule-16652": {
+      "learning_id": "rule-16652",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16652,
+      "title": "Split channel bookmarks into bar and overflow before paint on order change",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "54a3104d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T17:37:45.984Z"
+    },
+    "candidate_directive-split-channel-bookmarks-into-bar-and-overflow-before-paint-on-order-change": {
+      "item_id": "candidate_directive-split-channel-bookmarks-into-bar-and-overflow-before-paint-on-order-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4LTB-split-channel-bookmarks-into-bar-and-overflow-before-paint-on-order-change.md",
+      "title": "Split channel bookmarks into bar and overflow before paint on order change",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81e341a48103a2c912deb3441cbc6e0069f0c2ac723bf60a5df7ca75caed045d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T17:38:00.432Z"
+    },
+    "rule-16653": {
+      "learning_id": "rule-16653",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16653,
+      "title": "tolerate dropped apps and bound throttle test keys",
+      "source_url": "https://github.com/apache/incubator-pegasus",
+      "source_version": "54cf831f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T17:37:51.811Z"
+    },
+    "candidate_directive-tolerate-dropped-apps-and-bound-throttle-test-keys": {
+      "item_id": "candidate_directive-tolerate-dropped-apps-and-bound-throttle-test-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4G27-tolerate-dropped-apps-and-bound-throttle-test-keys.md",
+      "title": "tolerate dropped apps and bound throttle test keys",
+      "repository": "apache/incubator-pegasus",
+      "source_version": "54cf831f",
+      "content_hash": "fe57329b2baed14c1eb01fb7c5fd5074896b9aa0098a37b25a8c15fd79c476a5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T17:37:52.977Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-incubator-pegasus-quality-verification-intelligence-apache-incubator-pega.md",
+      "title": "Quality & Verification Intelligence: apache/incubator-pegasus Core Invariants",
+      "repository": "apache/incubator-pegasus",
+      "source_version": "54cf831f",
+      "content_hash": "981712851065e05d0be031aac69532d004ac3819f65c2970125bfc4eea3ba7fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T17:37:53.558Z"
+    },
+    "candidate_directive-test-tolerate-dropped-apps-and-bound-throttle-test-keys": {
+      "item_id": "candidate_directive-test-tolerate-dropped-apps-and-bound-throttle-test-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5MIJ-test-tolerate-dropped-apps-and-bound-throttle-test-keys.md",
+      "title": "test): tolerate dropped apps and bound throttle test keys",
+      "repository": "apache-incubator-pegasus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9aa1e0c7746ccd0b40dbfeafd0b543eb47f49b8c4b11e07ae63cd22a42323d17",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T17:38:47.995Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-incubator-pegasus-learnings-quality-verification-intelligence-apache-incu.md",
+      "title": "Quality & Verification Intelligence: apache-incubator-pegasus-learnings Core Invariants",
+      "repository": "apache-incubator-pegasus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5642d1c96216c838c6c6db3d1a1dfdc7a43b4315a52ad6f65215900d811bc10",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T17:38:48.641Z"
     }
   },
   "ai-builder-brain": {

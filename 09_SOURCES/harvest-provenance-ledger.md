@@ -22917,3 +22917,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T17:11:58.683Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8e47f2de` | Multi-dimensional audit evidence | 2026-12-30T17:12:15.353Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb345cbc` | Multi-dimensional audit evidence | 2026-12-30T17:12:16.482Z |
+| `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T17:37:37.659Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `54a3104d` | Multi-dimensional audit evidence | 2026-12-30T17:37:46.705Z |
+| `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `54cf831f` | Multi-dimensional audit evidence | 2026-12-30T17:37:52.437Z |
+| `learn-dom-k-4a851023` | `project://apache-incubator-pegasus` | `54cf831f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md` | 2026-12-30T17:38:47.043Z |

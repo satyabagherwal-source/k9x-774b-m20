@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-3VNA",
-    "timestamp": "2026-12-28T05:54:15.670Z",
-    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "b4f0d2ab14f4477425efdb89265a5fdada42f1bef56070e6e0e6b13cb13d3920",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-40DX",
-    "timestamp": "2026-12-28T05:54:21.813Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-49D4",
-    "timestamp": "2026-12-28T05:54:33.448Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-JM35",
     "timestamp": "2026-12-28T06:06:29.777Z",
     "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "8f47edc24ca2df9ad345c5ba05af0322472345402df0c9f5110de087fe5b2f72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-448J",
+    "timestamp": "2026-12-30T17:37:37.651Z",
+    "repository": "LiquidAI/LFM3-Omni-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
+    "contentHash": "2d36367a6dc264852dc7172d8bfff190673ab7f5b722fd7c9ec477783e42279b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-4B7S",
+    "timestamp": "2026-12-30T17:37:46.696Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "a28bdfa6bc06b3a962a2050706506ce294796b7954e1f9b6c1a711812e9dbd7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-4FN1",
+    "timestamp": "2026-12-30T17:37:52.429Z",
+    "repository": "apache/incubator-pegasus",
+    "learningId": "learn-github-apache-incubator-pegasus",
+    "contentHash": "8d70454a0c61e36c814a8e72cd495ec16116c1a0c88b7419eb486454417b129a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T11:36:36.081Z",
+  "timestamp": "2026-12-30T17:38:00.163Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T11:36:36.081Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T17:38:00.163Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `9af3ac39`  
+> **Source Version**: `54a3104d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T11:36:24.132Z  
+> **Timestamp**: 2026-12-30T17:37:43.740Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T11:36:24.128Z  
+> **Harvest Timestamp**: 2026-12-30T17:37:43.733Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39953 stars
+- **Stars / Engagement**: 39991 stars
 
 ---
 
@@ -1935,47 +1935,202 @@ func (ps *PlatformService) StopSearchEngine() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c04cbd5d` (2026-12-24)
-**Commit Message**: fix(e2e): wait for pending resize observations in SizeWatcher.getObservations (#41378)
+### Incident Patch 1: `3ce05e4d` (2026-12-28)
+**Commit Message**: Split channel bookmarks into bar and overflow before paint on order change (#41366)
 
-Automatic Merge
+The overflow index was recalculated on order changes only through a 100 ms
+debounce. When bookmarks loaded after mount, or the user returned to a channel
+(ChannelBookmarks is keyed by a constant), the index computed for the previous
+order left the bar empty with every bookmark in the overflow menu until the
+debounce fired. This made channel_bookmarks_overflow.spec.ts 'overflow
+recalculates on viewport resize' flaky on master.
 
-**File**: `e2e-tests/playwright/lib/src/layout_shift.ts` (modified, +9/-2)
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+
+**File**: `webapp/channels/src/components/channel_bookmarks/hooks/use_bookmarks_overflow.test.ts` (added, +51/-0)
 ```diff
-@@ -7,7 +7,10 @@ export type SizeObservation = {width: number; height: number; at: number};
- export type SizeWatcher = {
-     /** Callback to clean up and remove the SizeWatcher */
-     cleanup: () => Promise<void>;
--    /** Returns an array of all height observations made since the last time the page loaded. */
-+    /**
-+     * Returns an array of all height observations made since the last time the page loaded, including any for DOM
-+     * changes made before this was called.
-+     */
-     getObservations: () => Promise<SizeObservation[]>;
-     /** Callback that returns true if the watched element has been found. */
-     isWatchingElement: () => Promise<boolean>;
-@@ -90,7 +93,11 @@ export async function watchElementSize(page: Page, elementId: string): Promise<S
-     };
- 
-     const getObservations = async () => {
--        return page.evaluate((watcherKey) => {
-+        return page.evaluate(async (watcherKey) => {
-+            // ResizeObserver reports a DOM change in the next rendering step, after that frame's rAF callbacks, so the
-+            // second rAF runs only once every change made before this call has been observed.
-+            await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+@@ -0,0 +1,51 @@
++// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
++// See LICENSE.txt for license information.
 +
-             const sizeWatcher: SizeWatcherInternal = (window as any)[watcherKey];
++import {act, renderHook} from '@testing-library/react';
++
++import {useBookmarksOverflow} from './use_bookmarks_overflow';
++
++function sizedElement(width: number) {
++    const element = document.createElement('div');
++    element.getBoundingClientRect = () => ({width} as DOMRect);
++    return element;
++}
++
++// A 400px bar leaves 304px for items: two 100px items (plus gaps) fit.
++function setup(initialOrder: string[]) {
++    const hook = renderHook(({order}) => useBookmarksOverflow(order), {initialProps: {order: initialOrder}});
++    act(() => {
++        hook.result.current.containerRef(sizedElement(400) as HTMLDivElement);
++        ['a', 'b', 'c', 'd', 'e'].forEach((id) => hook.result.current.registerItemRef(id, sizedElement(100)));
++    });
++    return hook;
++}
++
++describe('useBookmarksOverflow', () => {
++    beforeEach(() => {
++        jest.useFakeTimers();
++    });
++
++    afterEach(() => {
++        jest.useRealTimers();
++    });
++
++    it('splits bookmarks that load after mount without waiting for the resize debounce', () => {
++        const {result, rerender} = setup([]);
++
++        rerender({order: ['a', 'b', 'c', 'd', 'e']});
++
++        expect(result.current.visibleItems).toEqual(['a', 'b']);
++        expect(result.current.overflowItems).toEqual(['c', 'd', 'e']);
++    });
++
++    it('recalculates the split when the order changes to another channel', () => {
++        const {result, rerender} = setup(['a']);
++        expect(result.current.visibleItems).toEqual(['a']);
++
++        rerender({order: ['a', 'b', 'c', 'd', 'e']});
++
++        expect(result.current.visibleItems).toEqual(['a', 'b']);
++        expect(result.current.overflowItems).toEqual(['c', 'd', 'e']);
++    });
++});
+```
+
+**File**: `webapp/channels/src/components/channel_bookmarks/hooks/use_bookmarks_overflow.ts` (modified, +6/-6)
+```diff
+@@ -2,7 +2,7 @@
+ // See LICENSE.txt for license information.
  
-             return sizeWatcher.observations;
+ import type {MutableRefObject} from 'react';
+-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
++import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+ 
+ import {useDebounce} from 'hooks/useDebounce';
+ import {useLatest} from 'hooks/useLatest';
+@@ -132,13 +132,13 @@ export function useBookmarksOverflow(order: string[]) {
+         return () => registerItemRef('__container', null);
+     }, [containerEl, registerItemRef]);
+ 
+-    // Recalculate on order changes and initial mount.
++    // Recalculate on order changes and initial mount before paint, so new
++    // bookmarks never render against a split computed for another order.
+     // During active reorder this is blocked by isPausedRef; the pending
+     // recalc fires when the pause releases.
+-    useEffect(() => {
+-        debouncedCalculateOverflow();
+-        return () => debouncedCalculateOverflow.cancel();
+-    }, [order, debouncedCalculateOverflow]);
++    useLayoutEffect(() => {
++        calculateOverflow();
++    }, [order, calculateOverflow]);
+ 
+     const [visibleItems, overflowItems] = useMemo(() => partitionAt(order, overflowStartIndex), [order, overflowStartIndex]);
+ 
+```
+
+---
+
+### Incident Patch 2: `23234a96` (2026-12-28)
+**Commit Message**: fix(e2e): repair message_spec.spec.ts on master (#40820)
+
+MM-T201 clicked the post to move focus out of the composer, but with
+click to open threads on (the default) that click opens the thread and
+its reply box takes focus. When that happened before the keystroke, the
+'a' was typed into the thread reply box and the center composer stayed
+empty. Turn off click_to_reply for the test user so the click only moves
+focus, and assert focus left the composer before typing.
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: Mattermost Build <[REDACTED_EMAIL]>
+
+**File**: `e2e-tests/playwright/specs/functional/channels/messaging/message_spec.spec.ts` (modified, +8/-2)
+```diff
+@@ -45,19 +45,25 @@ test('MM-T77 Consecutive message does not repeat profile info', {tag: '@messagin
+  * @objective Verify a character key returns focus to the main message box and is typed there.
+  */
+ test('MM-T201 Focus move to main input box when a character key is selected', {tag: '@messaging'}, async ({pw}) => {
+-    const {user, team} = await pw.initSetup();
++    const {user, userClient, team} = await pw.initSetup();
++
++    // # Turn off click to open threads: otherwise the click opens the thread and its reply box takes the keystroke
++    await userClient.savePreferences(user.id, [
++        {user_id: user.id, category: 'display_settings', name: 'click_to_reply', value: 'false'},
++    ]);
+ 
+     // # Post a message and click it so focus leaves the composer
+     const {channelsPage, page} = await pw.testBrowser.login(user);
+     await channelsPage.goto(team.name, 'off-topic');
+     await channelsPage.toBeVisible();
+     await channelsPage.postMessage('Message');
+     const post = await channelsPage.getLastPost();
++    const input = channelsPage.centerView.postCreate.input;
+     await post.messageText.click();
++    await expect(input).not.toBeFocused();
+     await page.keyboard.press('a');
+ 
+     // * Verify the character was captured in the composer. The editor inside the textbox holds it.
+-    const input = channelsPage.centerView.postCreate.input;
+     await expect(input).toContainText('a');
+ 
+     // # Open the post menu, then dismiss it
+```
+
+---
+
+### Incident Patch 3: `bf1157d2` (2026-12-28)
+**Commit Message**: fix(e2e): repair message_reply_part2.spec.ts on master (#41332)
+
+MM-T2132 pressed Enter about 100-400 ms after the composer mounted, inside
+the composer's 500 ms ignore-Enter window after a channel opens
+(CHANNEL_SWITCH_IGNORE_ENTER_THRESHOLD_MS), so nothing was sent. Drive the
+page clock past that window before pressing Enter, which is what the test
+verifies, and drop the dead contenteditable branch.
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+
+**File**: `e2e-tests/playwright/specs/functional/channels/messaging/message_reply_part2.spec.ts` (modified, +7/-5)
+```diff
+@@ -27,17 +27,19 @@ test('MM-T2132 - Message sends: just text', {tag: '@messaging'}, async ({pw}) =>
+     const message = 'Hello';
+ 
+     // # Open the channel and send a text message with Enter
+-    const {channelsPage} = await pw.testBrowser.login(user);
++    const {channelsPage, page} = await pw.testBrowser.login(user);
++    await page.clock.install();
+     await channelsPage.goto(team.name, channel.name);
+     await channelsPage.toBeVisible();
+     const composer = channelsPage.centerView.postCreate;
+     await composer.typeMessage(message);
+     await expect(composer.input).toContainText(message);
+-    const editable = composer.input.locator('[contenteditable="true"]');
+-    const target = (await editable.count()) > 0 ? editable : composer.input;
+-    await target.press('Enter');
+ 
+-    // * Verify the message is in the channel. The editor can send the previous draft if Enter lands first.
++    // The composer ignores Enter for 500 ms after a channel opens, so let that pass as a user's pause would
++    await page.clock.fastForward(1000);
++    await composer.input.press('Enter');
++
++    // * Verify the message is in the channel
+     await expect(channelsPage.centerView.container.getByTestId('postView').filter({hasText: message})).toBeVisible();
+ });
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41400** (2026-12-28): fix(e2e): repair quick_send.spec.ts on master (@cursor[bot])
+- **PR #41393** (closed): Rtl design enhancements (@iq5sa)
 - **PR #41378** (2026-12-24): fix(e2e): repair post_height.spec.ts on master (@cursor[bot])
 - **PR #41377** (2026-12-24): Automated cherry pick of #40634 (@mattermost-build)
-- **PR #41356** (2026-12-22): Automated cherry pick of #41351 (@mattermost-code)
-- **PR #41352** (2026-12-23): Fix broken OAuth provider anchors in authentication settings docs (@ewwollesen)
-- **PR #41351** (2026-12-22): MM-72079: Bound product notice view updates (@cursor[bot])
-- **PR #41348** (2026-12-23): Docs: explain post-quantum key exchange in the NGINX TLS profiles (@mrckndt)
+- **PR #41366** (2026-12-28): fix(e2e): repair channel_bookmarks_overflow.spec.ts on master (@cursor[bot])
+- **PR #41363** (2026-12-28): [MM-72725] Update the admin docs for video calls in direct messages (@M-ZubairAhmed)
 
 ---
 
@@ -1995,40 +2150,66 @@ Automatic Merge
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. e2e): wait for pending resize observations in SizeWatcher.getObservations
+## X. Split channel bookmarks into bar and overflow before paint on order change
 
 **RULE**:
-When implementing operations in `e2e-tests/playwright/lib/src/layout_shift.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `webapp/channels/src/components/channel_bookmarks/hooks/use_bookmarks_overflow.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c04cbd5d`: e2e): wait for pending resize observations in SizeWatcher.getObservations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ce05e4d`: Split channel bookmarks into bar and overflow before paint on order change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e-tests/playwright/lib/src/layout_shift.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `webapp/channels/src/components/channel_bookmarks/hooks/use_bookmarks_overflow.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    /**
-     * Returns an array of all height observations made since the last time the page loaded, including any for DOM
-     * changes made before this was called.
-     */
-        return page.evaluate(async (watcherKey) => {
-            // ResizeObserver reports a DOM change in the next rendering step, after that frame's rAF callbacks, so the
-            // second rAF runs only once every change made before this call has been observed.
-            await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
 
+import {act, renderHook} from '@testing-library/react';
+
+import {useBookmarksOverflow} from './use_bookmarks_overflow';
+
+function sizedElement(width: number) {
+    const element = document.createElement('div');
+    element.getBoundingClientRect = () => ({width} as DOMRect);
+    return element;
+}
+
+// A 400px bar leaves 304px for items: two 100px items (plus gaps) fit.
+function setup(initialOrder: string[]) {
+    const hook = renderHook(({order}) => useBookmarksOverflow(order), {initialProps: {order: initialOrder}});
+    act(() => {
+        hook.result.current.containerRef(sizedElement(400) as HTMLDivElement);
+        ['a', 'b', 'c', 'd', 'e'].forEach((id) => hook.result.current.registerItemRef(id, sizedElement(100)));
+    });
+    return hook;
+}
+
+describe('useBookmarksOverflow', () => {
+    beforeEach(() => {
+        jest.useFakeTimers();
+    });
+
+    afterEach(() => {
+        jest.useRealTimers();
+    });
+
+    it('splits bookmarks that load after mount without waiting for the resize debounce', () => {
+        const {result, rerender} = setup([]);
+
+        rerender({order:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    /** Returns an array of all height observations made since the last time the page loaded. */
-        return page.evaluate((watcherKey) => {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c04cbd5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ce05e4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

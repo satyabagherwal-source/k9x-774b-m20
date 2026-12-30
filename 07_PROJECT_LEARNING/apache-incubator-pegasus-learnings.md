@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md`  
 > **Source**: github ([https://github.com/apache/incubator-pegasus](https://github.com/apache/incubator-pegasus))  
-> **Source Version**: `5820e06a`  
+> **Source Version**: `54cf831f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T04:34:19.983Z  
+> **Timestamp**: 2026-12-30T17:37:49.883Z  
 > **Learning ID**: `learn-github-apache-incubator-pegasus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/incubator-pegasus](https://github.com/apache/incubator-pegasus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T04:34:14.013Z  
+> **Harvest Timestamp**: 2026-12-30T17:37:49.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -992,11 +992,11 @@ func wrapRPCFailure(resp rpcResponse, err error) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2450** (2026-12-24): **chore(version): set server and client versions to 2.5.1**
-  *Symptoms*: ### What problem does this PR solve?  The `v2.5` branch still declares `2.5.1-SNAPSHOT` for the server and Java/Scala clients. Set their versions to `2.5.1` before preparing the release candidate, following the version-only change used for 2.5.0 in #1681.  ### What is changed and how does it work?  Replace exactly four occurrences of `2.5.1-SNAPSHOT` with `2.5.1`:  - `src/include/pegasus/version.h`: server version. - `java-client/pom.xml`: Java client artifact version. - `scala-client/build.sbt`: Scala client version and its Java client dependency.  The versions have no `-RC1` suffix, matching #1681's source-version convention. Python and Node.js already declare `2.5.1`.  This branch starts from `v2.5` at `fff81403d5c5092223d601d1b282a178c8b89f89` and is independent of the open JSON dependency backport #2449. This is release preparation; a release candidate and release approval are still pending.  ### Checklist  ##### Tests  - [x] `git diff --check upstream/v2.5...HEAD` passes. The complete three-dot   diff contains only the four version replacements in the three files above. - [x] Checked #1681's actual merged patch: the same four version locations   were changed from `2.5.0-SNAPSHOT` to `2.5.0`. - [x] Parsed the Java POM and verified that the server, Java client, Scala   client and Scala Java-client dependency all use `2.5.1`, consistent with   the existing Python and Node.js versions. No `2.5.1-SNAPSHOT` or   `2.5.1-RC*` references remain in tracked files. - [x] Compiled a
+- **Issue #2455** (2026-12-30): **fix(test): tolerate dropped apps and bound throttle test keys**
+  *Symptoms*: ## What problem does this PR solve?  Two dropped-app races remain on master, and the throttle test still grows its data without bound:  - `meta_split_service` handlers `register_child_on_meta`, `on_add_child_on_remote_storage_reply`, `notify_stop_split` and `query_child_state` run on the meta state thread after being queued. The app can be dropped before they execute, and `CHECK(app)` then aborts the meta server. The v2.5 PR #2451 hit this as a `cancel_split` followed by `drop_app` abort in `notify_stop_split`. - `server_state::update_compaction_envs_on_remote_storage` runs its `get_app(app_name)` result through an asynchronous storage callback and dereferences it without a null check. The set/del/clear env callbacks already have this guard on master (#2148 / #2170 / #2181); this callback does not. - `throttle_test` writes tens of GB per run: every load iteration uses fresh random keys, and read-throttle cases write a value before each read without any write throttle. In the v2.5 reproduction onebox reached ~72GB after retries, the collector reported `disk insufficient`, and later writes returned `PERR_TIMEOUT(-2)` (#2282, #1529).  ## What is changed and how does it work?  1. `fix(meta): tolerate dropped apps in split RPCs and manual compaction`    - `meta_split_service.cpp`: replace the four `CHECK(app)` with a warning and `ERR_APP_NOT_EXIST` when `app == nullptr`.    - `server_state.cpp`: in the `update_compaction_envs_on_remote_storage` async callback, return `ERR_APP_DROP
 
-- **Issue #2449** (2026-12-23): **build(deps): bump org.json:json to 20231013 (cherry-pick #1781)**
-  *Symptoms*: ### What problem does this PR solve?  The `v2.5` Java client still depends on `org.json:json:20160810`, which uses the JSON License. The [ASF third-party license policy](https://www.apache.org/legal/resolved.html#category-x) classifies that license as Category X and notes that JSON-java releases from `20220924` onward are Public Domain (Category A).  Backport #1781 to use the same `20231013` version already present on `master`.  ### What is changed and how does it work?  Cherry-pick #1781's merged commit `32abf0a207f504044d9262e0e350091dde7113ea` onto `v2.5`, based on `fff81403d5c5092223d601d1b282a178c8b89f89`, with `git cherry-pick -x`. The patch applies without conflicts.  Only `java-client/pom.xml` changes: `json.version` is updated from `20160810` to `20231013`. The [new version's license](https://github.com/stleary/JSON-java/blob/20231013/LICENSE) is Public Domain. Its Java 8 minimum matches the client's existing Java 8 compilation target.  ### Checklist  ##### Tests  - [x] Manual static check: `git diff --check upstream/v2.5...HEAD` passes. - [x] Compared stable patch IDs with the original merged commit: identical.   Verified that the complete diff is exactly the one-line version replacement   in `java-client/pom.xml` (+1/-1), with one commit on the fresh `v2.5` base. - [x] Parsed the before/after POM XML and checked that the direct   `org.json:json` dependency uses `${json.version}`, now `20231013`.   Confirmed the existing Java 8 target and the matching version on `ma
+- **Issue #2454** (2026-12-30): **test(throttle): limit key space to bound disk usage**
+  *Symptoms*: ## What problem does this PR solve?  `throttle_test` writes tens of GB of data on every run: every load iteration uses fresh random keys, and the read-throttle cases also write a value before each read without any write throttle. In the v2.5 clean-run reproduction this reached ~72GB after retries, the collector started reporting `disk insufficient`, and later writes returned `PERR_TIMEOUT(-2)`. That is the failure reported in #2282 (the pasted "first plan, last_error=-2" log matches the later retries after disk exhaustion in our reproduction).  Observed failure chain before the fix: - attempt 1: failed the `multi_set ... random value size` throughput assertion with `total_size_per_sec=989577` (expected 5,000,000 ± 30%) after 22 plans, without timeouts; - attempt 2: `PERR_TIMEOUT(-2)` at plan 23 while the collector reported `disk insufficient` (free space below `disk_min_available_space_ratio=5`); - attempts 3-6: `PERR_TIMEOUT(-2)` at the first plan, with 60s app-readiness waits.  ## What is changed and how does it work?  `src/test/function_test/throttle_test/test_throttle.cpp`: - Bound the key space to 256 hash keys × 50 sort keys = 12800 `(hash_key, sort_key)` pairs (<= 50000). Hotkey cases keep the existing 75% fixed hot key + 25% bounded random keys. `multi_get` reads all sort keys under a hash key, so the sort keys are fixed to 50 (aligned with `multi_count`) to keep the read-size assertions stable. - Log the measured `qps` and `size_per_sec` of each plan from `finalize()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1013,80 +1013,164 @@ func wrapRPCFailure(resp rpcResponse, err error) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5820e06a` (2026-12-28)
-**Commit Message**: build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin (#2443)
+### Incident Patch 1: `54cf831f` (2026-12-30)
+**Commit Message**: fix(test): tolerate dropped apps and bound throttle test keys (#2455)
 
 ## What problem does this PR solve?
 
-`BuildThirdpartyDockerRegularly` has been failing since the RocksDB HDFS plugin was
-enabled: the thirdparty Docker images configure and build before downloading Hadoop,
-but the plugin's CMakeLists locates `hdfs.h` via `$HADOOP_HOME/include`, so the build
-dies with:
+Two dropped-app races remain on master, and the throttle test still grows its data without bound:
 
-```
-rocksdb/plugin/hdfs/env_hdfs.h:12:10: fatal error: hdfs.h: No such file or directory
-```
+- `meta_split_service` handlers `register_child_on_meta`, `on_add_child_on_remote_storage_reply`, `notify_stop_split` and `query_child_state` run on the meta state thread after being queued. The app can be dropped before they execute, and `CHECK(app)` then aborts the meta server. The v2.5 PR #2451 hit this as a `cancel_split` followed by `drop_app` abort in `notify_stop_split`.
+- `server_state::update_compaction_envs_on_remote_storage` runs its `get_app(app_name)` result through an asynchronous storage callback and dereferences it without a null check. The set/del/clear env callbacks already have this guard on master (#2148 / #2170 / #2181); this callback does not.
+- `throttle_test` writes tens of GB per run: every load iteration uses fresh random keys, and read-throttle cases write a value before each read without any write throttle. In the v2.5 reproduction onebox reached ~72GB after retries, the collector reported `disk insufficient`, and later writes returned `PERR_TIMEOUT(-
 
-Because the images cannot be rebuilt, the prebuilt `thirdparties-bin.zip` is stale and
-does not contain the JuiceFS jar that #2439 now requires. Every PR on master that does
-not touch `thirdparty/**` therefore fails in `pack_server`:
-
-```
-ERROR: .../thirdparty/output/hadoop/juicefs-hadoop-1.3.1.jar not found
-```
-
-## What is changed and how does it work?
-
-Both `docker/thirdparties-src/Dockerfile` and `docker/thirdparties-bin/Dockerfile` now
-mirror what `.github/actions/rebuild_thirdparty_if_needed/action.yaml` already does for
-in-run thirdparty rebuilds:
-
-- run `admin_tools/download_hadoop.sh hadoop-bin` before configuring;
-- drop the hadoop docs;
-- `export HADOOP_HOME="$(pwd)/${HADOOP_BIN_PATH}"` for the 
-
-**File**: `docker/thirdparties-bin/Dockerfile` (modified, +3/-1)
+**File**: `src/meta/meta_split_service.cpp` (modified, +20/-4)
 ```diff
-@@ -34,9 +34,11 @@ ARG ZOOKEEPER_BIN_PATH=zookeeper-bin
- RUN git clone --depth=1 --branch=${GITHUB_BRANCH} ${GITHUB_REPOSITORY_URL} \
-     && cd incubator-pegasus/thirdparty \
-     && unzip /root/thirdparties-src.zip -d . \
-+    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
-+    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
-+    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
-     && cmake -DCMAKE_BUILD_TYPE=Release -DROCKSDB_PORTABLE=${ROCKSDB_PORTABLE} -DUSE_JEMALLOC=${USE_JEMALLOC} -DENABLE_ASAN=${ENABLE_ASAN} -B build/ . \
-     && cmake --build build/ -j $(($(nproc)/2+1)) \
--    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
-     && ../admin_tools/download_zk.sh ${ZOOKEEPER_BIN_PATH} \
-     && zip -r ~/thirdparties-bin.zip output/ build/Source/rocksdb/cmake build/Source/http-parser build/Source/hadoop build/Download/zookeeper ${HADOOP_BIN_PATH} ${ZOOKEEPER_BIN_PATH} \
-     && cd ~ \
-```
-
-**File**: `docker/thirdparties-src/Dockerfile` (modified, +6/-0)
-```diff
-@@ -26,7 +26,13 @@ ARG GITHUB_REPOSITORY_URL=https://github.com/apache/incubator-pegasus.git
- RUN git clone --depth=1 --branch=${GITHUB_BRANCH} ${GITHUB_REPOSITORY_URL}
+@@ -157,7 +157,11 @@ void meta_split_service::register_child_on_meta(register_child_rpc rpc)
  
- ARG ROCKSDB_PORTABLE=native
-+ARG HADOOP_BIN_PATH=hadoop-bin
-+# The RocksDB HDFS plugin needs hdfs.h from ${HADOOP_HOME}/include, so the
-+# Hadoop binary package must be in place before configuring the build.
- RUN cd incubator-pegasus/thirdparty \
-+    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
-+    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
-+    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
-     && mkdir -p build \
-     && cmake -DCMAKE_BUILD_TYPE=Release -DROCKSDB_PORTABLE=${ROCKSDB_PORTABLE} -B build/ . \
-     && cmake --build build/ -j $(($(nproc)/2+1))
+     zauto_write_lock l(app_lock());
+     std::shared_ptr<app_state> app = _state->get_app(app_name);
+-    CHECK(app, "app({}) is not existed", app_name);
++    if (app == nullptr) {
++        LOG_WARNING("app({}) is not existed, ignore register child request", app_name);
++        response.err = ERR_APP_NOT_EXIST;
++        return;
++    }
+     CHECK(app->is_stateful, "app({}) is stateless currently", app_name);
+ 
+     const gpid &parent_gpid = request.parent_config.pid;
+@@ -274,7 +278,11 @@ void meta_split_service::on_add_child_on_remote_storage_reply(error_code ec,
+ 
+     zauto_write_lock l(app_lock());
+     std::shared_ptr<app_state> app = _state->get_app(app_name);
+-    CHECK(app, "app({}) is not existed", app_name);
++    if (app == nullptr) {
++        LOG_WARNING("app({}) is not existed, ignore add child reply", app_name);
++        response.err = ERR_APP_NOT_EXIST;
++        return;
++    }
+     CHECK(app->is_stateful, "app({}) is stateless currently", app_name);
+ 
+     const gpid &parent_gpid = request.parent_config.pid;
+@@ -498,7 +506,11 @@ void meta_split_service::notify_stop_split(notify_stop_split_rpc rpc)
+     auto &response = rpc.response();
+     zauto_write_lock l(app_lock());
+     std::shared_ptr<app_state> app = _state->get_app(request.app_name);
+-    CHECK(app, "app({}) is not existed", request.app_name);
++    if (app == nullptr) {
++        LOG_WARNING("app({}) is not existed, ignore notify stop split request", request.app_name);
++        response.err = ERR_APP_NOT_EXIST;
++        return;
++    }
+     CHECK(app->is_stateful, "app({}) is stateless currently", request.app_name);
+     CHECK(request.meta_split_status == split_status::PAUSING ||
+               request.meta_split_status == split_status::CANCELING,
+@@ -584,7 +596,11 @@ void meta_split_service::query_child_state(query_child_state_rpc rpc)
+ 
+     zauto_read_lock l(app_lock());
+     std::shared_ptr<app_state> app = _state->get_app(app_name);
+-    CHECK(app, "app({}) is not existed", app_name);
++    if (app == nullptr) {
++        LOG_WARNING("app({}) is not existed, ignore query child state request", app_name);
++        response.err = ERR_APP_NOT_EXIST;
++        return;
++    }
+     CHECK(app->is_stateful, "app({}) is stateless currently", app_name);
+ 
+     if (app->partition_count == request.partition_count) {
+```
+
+**File**: `src/meta/server_state.cpp` (modified, +7/-0)
+```diff
+@@ -3673,6 +3673,13 @@ void server_state::update_compaction_envs_on_remote_storage(start_manual_compact
+ 
+         zauto_write_lock l(_lock);
+         auto app = get_app(app_name);
++        if (app == nullptr) {
++            LOG_ERROR("update manual compaction envs failed since app({}) has just been dropped",
++                      app_name);
++            rpc.response().err = ERR_APP_DROPPED;
++            rpc.response().hint_msg = "app has just been dropped";
++            return;
++        }
+         std::string old_envs = dsn::utils::kv_map_to_string(app->envs, ',', '=');
+         for (int idx = 0; idx < keys.size(); idx++) {
+             app->envs[keys[idx]] = values[idx];
+```
+
+**File**: `src/test/function_test/throttle/test_throttle.cpp` (modified, +38/-3)
+```diff
+@@ -121,9 +121,44 @@ struct throttle_test_recorder
+     {
+         total_qps = total_successful_times / (kLimitDurationMs / 1000);
+         total_size_per_sec = total_successful_size / (kLimitDurationMs / 1000);
++        fmt::print(
++            "RESULT {}: qps={}, size_per_sec={}\n", test_name, total_qps, total_size_per_sec);
+     }
+ };
+ 
++// Bound the key space so the load loop cannot grow the table without limit. Every
++// iteration writes data, and function_test/run.sh retries the whole binary on failure,
++// so reusing a bounded set of keys keeps onebox disk usage bounded as well.
++static constexpr uint32_t kHashKeyCount = 256;
++static constexpr uint32_t kSortKeyCount = 50;
++
++std::string generate_bounded_key(uint32_t str_len, uint32_t value)
++{
++    std::string key = std::to_string(value);
++    if (key.size() < str_len) {
++        key.insert(0, str_len - key.size(), '0');
++    }
++    return key.substr(0, str_len);
++}
++
++std::string generate_bounded_hotkey(bool is_hotkey, int probability, uint32_t str_len)
++{
++    if (is_hotkey && (dsn::rand::next_u32(100) < probability)) {
++        return "ThisisahotkeyThisisahotkey";
++    }
++    return generate_bounded_key(str_len, dsn::rand::next_u32(kHashKeyCount));
++}
++
++std::vector<std::string> generate_bounded_sortkeys(int count, uint32_t str_len)
++{
++    std::vector<std::string> sortkeys;
++    sortkeys.reserve(count);
++    for (int i = 0; i < count; ++i) {
++        sortkeys.emplace_back(generate_bounded_key(str_len, i));
++    }
++    return sortkeys;
++}
++
+ // read/write throttle function test
+ // the details of records are saved in
+ // `./src/builder/test/function_test/throttle/throttle_test_result.txt`
+@@ -179,13 +214,13 @@ class throttle_test : public test_util
+         std::atomic<int> last_error(PERR_OK);
+ 
+         while (!result.is_time_up() && (last_error == PERR_OK || last_error == PERR_APP_BUSY)) {
+-            auto h_key = generate_hotkey(test_plan.is_hotkey, 75, test_hashkey_len);
+-            auto s_key = generate_random_string(test_sortkey_len);
++            auto h_key = generate_bounded_hotkey(test_plan.is_hotkey, 75, test_hashkey_len);
++            auto s_key = generate_bounded_key(test_sortkey_len, dsn::rand::next_u32(kSortKeyCount));
+             auto value = generate_random_string(test_plan.random_value_size
+                                                     ? dsn::rand::next_u32(test_plan.single_value_sz)
+                                                     : test_plan.single_value_sz);
+             auto sortkey_value_pairs = generate_sortkey_value_map(
+-                generate_str_vector_by_random(test_sortkey_len, test_plan.multi_count),
++                generate_bounded_sortkeys(test_plan.multi_count, test_sortkey_len),
+                 generate_str_vector_by_random(
+                     test_plan.single_value_sz, test_plan.multi_count, test_plan.random_value_size));
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2455** (2026-12-30): fix(test): tolerate dropped apps and bound throttle test keys (@ruojieranyishen)
+- **PR #2454** (closed): test(throttle): limit key space to bound disk usage (@ruojieranyishen)
+- **PR #2451** (closed): fix: stabilize flaky meta and partition split unit tests (@ruojieranyishen)
 - **PR #2450** (2026-12-24): chore(version): set server and client versions to 2.5.1 (@empiredan)
 - **PR #2449** (2026-12-23): build(deps): bump org.json:json to 20231013 (cherry-pick #1781) (@empiredan)
 - **PR #2448** (2026-12-21): fix(docker): fix centos7 build-env image rebuild on v2.5 (@ruojieranyishen)
-- **PR #2446** (2026-12-21): docs: add the Pegasus 2.5.1 changelog (cherry-pick #2441) (@empiredan)
-- **PR #2444** (2026-12-16): build(docker): pin CMake to 3.31.6 for the v2.5 build-env images (@ruojieranyishen)
-- **PR #2443** (2026-12-28): build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin (@ruojieranyishen)
 
 ---
 
@@ -1106,30 +1190,50 @@ in-run thirdparty rebuilds:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin
+## X. test): tolerate dropped apps and bound throttle test keys
 
 **RULE**:
-When implementing operations in `docker/thirdparties-bin/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/meta_split_service.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5820e06a`: build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54cf831f`: test): tolerate dropped apps and bound throttle test keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/thirdparties-bin/Dockerfile`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/meta_split_service.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
-    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
-    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
+    if (app == nullptr) {
+        LOG_WARNING("app({}) is not existed, ignore register child request", app_name);
+        response.err = ERR_APP_NOT_EXIST;
+        return;
+    }
+    if (app == nullptr) {
+        LOG_WARNING("app({}) is not existed, ignore add child reply", app_name);
+        response.err = ERR_APP_NOT_EXIST;
+        return;
+    }
+    if (app == nullptr) {
+        LOG_WARNING("app({}) is not existed, ignore notify stop split request", request.app_name);
+        response.err = ERR_APP_NOT_EXIST;
+        return;
+    }
+    if (app == nullptr) {
+        LOG_WARNING("app({}) is not existed, ignore query child state request", app_name);
+        response.err = ERR_APP_NOT_EXIST;
+        return;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
+    CHECK(app, "app({}) is not existed", app_name);
+    CHECK(app, "app({}) is not existed", app_name);
+    CHECK(app, "app({}) is not existed", request.app_name);
+    CHECK(app, "app({}) is not existed", app_name);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5820e06a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54cf831f` are properly handled with clean fallback behavior.

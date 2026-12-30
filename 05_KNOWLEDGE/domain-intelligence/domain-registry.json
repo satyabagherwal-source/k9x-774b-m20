@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T17:12:29.106Z",
-  "total_records": 5054,
+  "last_updated": "2026-12-30T17:38:48.641Z",
+  "total_records": 5057,
   "domains": {
     "A": {
       "total": 64,
@@ -4585,7 +4585,7 @@
       ]
     },
     "K": {
-      "total": 432,
+      "total": 435,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5018,7 +5018,10 @@
         "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants",
         "DOM-K-5C002975",
         "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants",
+        "DOM-K-4A851023",
+        "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari"
       ]
     },
     "L": {
@@ -22961,8 +22964,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-research-knowledge-intelligence-liquidai-lfm3-omni-2b-c.md",
       "repository": "LiquidAI/LFM3-Omni-2B",
-      "content_hash": "2f32b428aa5ed47e0086eea4d2ee17f4e6e8d483c45a6a98aa52cf434e20be42",
-      "created_at": "2026-12-22T12:24:08.312Z"
+      "content_hash": "1374e53825f5eaf7064c1b45865d8185ac9dc387baade7952661a39dcd36c8a0",
+      "created_at": "2026-12-30T17:37:38.226Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants",
@@ -23030,8 +23033,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-learnings-research-knowledge-intelligence-hf-liquidai-l.md",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
-      "content_hash": "8399e81dea7bdf3a35aa8b37a2c9faf982bc33f484d0d02cabdaef51d52f1aa3",
-      "created_at": "2026-12-22T12:24:26.009Z"
+      "content_hash": "356e71b47a26a6edd472e213250f29fcf26f1b2468dc7507530307ecc5f36e37",
+      "created_at": "2026-12-30T17:37:58.092Z"
     },
     "DOM-D-7DB1294C": {
       "record_id": "DOM-D-7DB1294C",
@@ -33973,8 +33976,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "9f1d2bfa1e5995df11b461d89bfdf09542ed76b2e1d30fecb935facf7a7721ef",
-      "created_at": "2026-12-26T11:36:26.688Z"
+      "content_hash": "e417344afa0d46077dc43eb7519b95fc077ca12662a8ed7b7263d0d8e69e4c7e",
+      "created_at": "2026-12-30T17:37:47.865Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -34000,8 +34003,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "bd98abc9601008529385ae4b57cc7d2de489f9210bd0ef2262d74515f6555122",
-      "created_at": "2026-12-26T11:36:36.648Z"
+      "content_hash": "93cce6249fa5d46b9ab47da771159eac369c252ca75a55d8db8c0f18297cec19",
+      "created_at": "2026-12-30T17:38:01.029Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",
@@ -92294,6 +92297,66 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T16:47:03.412Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: apache/incubator-pegasus Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-incubator-pegasus-quality-verification-intelligence-apache-incubator-pega.md",
+      "repository": "apache/incubator-pegasus",
+      "content_hash": "981712851065e05d0be031aac69532d004ac3819f65c2970125bfc4eea3ba7fa",
+      "created_at": "2026-12-30T17:37:53.558Z"
+    },
+    "DOM-K-4A851023": {
+      "record_id": "DOM-K-4A851023",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test): tolerate dropped apps and bound throttle test keys",
+      "content": "When implementing operations in `src/meta/meta_split_service.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "eae554b9848b4887dbe8c72b2b258f048b0ec1ef47b7390f4b24c05bd524e3b9",
+      "summary": "Prevents defects observed in production commit `54cf831f`: test): tolerate dropped apps and bound throttle test keys. Unvalidated execution  -> When implementing operations in `src/meta/meta_split_service.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "provenance": {
+        "source_uri": "project://apache-incubator-pegasus/apache-incubator-pegasus-learnings.md",
+        "source_version": "54cf831f",
+        "observed_at": "2026-12-30T17:37:49.883Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-incubator-pegasus)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-incubator-pegasus"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T17:38:46.919Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: apache-incubator-pegasus-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-incubator-pegasus-learnings-quality-verification-intelligence-apache-incu.md",
+      "repository": "apache-incubator-pegasus-learnings",
+      "content_hash": "a5642d1c96216c838c6c6db3d1a1dfdc7a43b4315a52ad6f65215900d811bc10",
+      "created_at": "2026-12-30T17:38:48.641Z"
     }
   }
 }

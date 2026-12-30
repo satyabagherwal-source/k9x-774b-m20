@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T17:12:16.491Z",
-  "total_cycles_completed": 21453,
-  "total_learnings_persisted": 21453,
-  "total_rules_promoted": 18005,
+  "last_updated": "2026-12-30T17:37:52.446Z",
+  "total_cycles_completed": 21456,
+  "total_learnings_persisted": 21456,
+  "total_rules_promoted": 18007,
   "history": [
-    {
-      "timestamp": "2026-12-29T22:05:33.897Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T22:05:35.511Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T22:18:14.930Z",
-      "repository": "giancarloerra/SocratiCode",
-      "learningId": "learn-github-giancarloerra-socraticode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T22:51:40.883Z",
       "repository": "zenbu-labs/terminal-browser",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T17:12:16.491Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:37:37.669Z",
+      "repository": "LiquidAI/LFM3-Omni-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:37:46.714Z",
+      "repository": "mattermost/mattermost",
+      "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:37:52.446Z",
+      "repository": "apache/incubator-pegasus",
+      "learningId": "learn-github-apache-incubator-pegasus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
