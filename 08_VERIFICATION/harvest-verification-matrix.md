@@ -22783,3 +22783,10 @@
 | `CYCLE-20261230-P8NG` | `2026-12-30T07:10:11.980Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`7b2e1cdb...`) |
 | `CYCLE-20261230-PENW` | `2026-12-30T07:10:19.772Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md` | Yes (`38e44735...`) |
 | `CYCLE-20261230-PIH6` | `2026-12-30T07:10:24.714Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`5470c9ec...`) |
+| `CYCLE-20261230-BXDE` | `2026-12-30T07:27:50.450Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`87cafe0b...`) |
+| `CYCLE-20261230-BZ5P` | `2026-12-30T07:27:52.765Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16575` | Yes (`2c2eebbd...`) |
+| `CYCLE-20261230-C3I8` | `2026-12-30T07:27:58.400Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16576` | Yes (`92fab838...`) |
+| `CYCLE-20261230-C5IQ` | `2026-12-30T07:28:01.010Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16577` | Yes (`e066c2b5...`) |
+| `CYCLE-20261230-C7TL` | `2026-12-30T07:28:03.993Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16578` | Yes (`d20608fc...`) |
+| `CYCLE-20261230-C962` | `2026-12-30T07:28:05.738Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16579` | Yes (`1f09d951...`) |
+| `CYCLE-20261230-CAZF` | `2026-12-30T07:28:08.091Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16580` | Yes (`ad8e82e9...`) |

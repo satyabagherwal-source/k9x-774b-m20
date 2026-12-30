@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T07:10:36.910Z",
+  "updated_at": "2026-12-30T07:28:18.287Z",
   "stats": {
-    "total_discovered": 24555,
-    "approved_pending_harvest": 23363,
+    "total_discovered": 24560,
+    "approved_pending_harvest": 23368,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23324,
+      "COMMUNITY_AND_EXPERT": 23329,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
@@ -531901,6 +531901,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
         "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-28FF23CF7EFA": {
+      "id": "SRC-28FF23CF7EFA",
+      "url": "https://a.com/login",
+      "title": "https://a.com/login",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:28:17.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+        "fileName": "erkamyaman-unslop-anything-learnings.md"
+      }
+    },
+    "SRC-D719C107F88E": {
+      "id": "SRC-D719C107F88E",
+      "url": "https://a.com/oauth",
+      "title": "https://a.com/oauth",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:28:17.454Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+        "fileName": "erkamyaman-unslop-anything-learnings.md"
+      }
+    },
+    "SRC-6CE057EC5635": {
+      "id": "SRC-6CE057EC5635",
+      "url": "https://a.com/x",
+      "title": "https://a.com/x",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:28:17.739Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+        "fileName": "erkamyaman-unslop-anything-learnings.md"
+      }
+    },
+    "SRC-01515FFF2549": {
+      "id": "SRC-01515FFF2549",
+      "url": "https://a.com/",
+      "title": "https://a.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:28:18.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+        "fileName": "erkamyaman-unslop-anything-learnings.md"
+      }
+    },
+    "SRC-EEC2D2516BBB": {
+      "id": "SRC-EEC2D2516BBB",
+      "url": "https://a.com/docs",
+      "title": "https://a.com/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:28:18.287Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+        "fileName": "erkamyaman-unslop-anything-learnings.md"
       }
     }
   }

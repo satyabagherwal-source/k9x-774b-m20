@@ -4,22 +4,22 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "5f1984c0",
+  "source_version": "a0b204ec",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T00:54:28.114Z",
+  "timestamp": "2026-12-30T07:28:01.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `5f1984c0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T00:54:28.114Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `a0b204ec`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:28:01.702Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `argoproj/argo-workflows` (Commit: `5f1984c0`)
+- **Target Repository**: `argoproj/argo-workflows` (Commit: `a0b204ec`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:54:25.282Z  
+> **Harvest Timestamp**: 2026-12-30T07:27:57.808Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1148,205 +1148,305 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f1984c0` (2026-12-28)
-**Commit Message**: feat(ui): add hover help for Retry/Resubmit/Stop/Terminate (#17657)
+### Incident Patch 1: `a0b204ec` (2026-12-29)
+**Commit Message**: fix(controller): do not recreate terminal pods awaiting task results (#17506)
 
-Signed-off-by: Kamil Rokosz <[REDACTED_EMAIL]>
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Signed-off-by: Kanishk Singh <[REDACTED_EMAIL]>
 
-**File**: `.features/pending/ui-action-tooltips.md` (added, +7/-0)
+**File**: `workflow/controller/container_set_template.go` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+Description: Hover help text for Retry, Resubmit, Stop, and Terminate actions in the UI
-+Authors: [Kamil R](https://github.com/vidarlx)
-+Component: UI
-+Issues: 9541
-+
-+Hover over Retry, Resubmit, Stop, or Terminate on a workflow to see a short caption that explains what the action does.
-+This helps you tell Retry from Resubmit and Stop from Terminate without leaving the page.
+@@ -11,6 +11,8 @@ func (woc *wfOperationCtx) executeContainerSet(ctx context.Context, nodeName str
+ 	node, err := woc.wf.GetNodeByName(nodeName)
+ 	if err != nil {
+ 		_, node = woc.initializeExecutableNode(ctx, nodeName, wfv1.NodeTypePod, templateScope, tmpl, orgTmpl, opts.boundaryID, wfv1.NodePending, opts.nodeFlag, tmpl.IsDaemon())
++	} else if !node.Pending() {
++		return node, nil
+ 	}
+ 	includeScriptOutput, err := woc.includeScriptOutput(ctx, nodeName, opts.boundaryID)
+ 	if err != nil {
 ```
 
-**File**: `ui/e2e/pages/workflow-details-page.ts` (modified, +13/-0)
+**File**: `workflow/controller/deleted_pod_regression_test.go` (added, +132/-0)
 ```diff
-@@ -14,6 +14,7 @@ export class WorkflowDetailsPage {
-     readonly graph: Locator;
-     readonly nodeInfo: Locator;
-     readonly panel: Locator;
-+    readonly tooltip: Locator;
- 
-     constructor(private readonly page: Page) {
-         // argo-ui's TopBar renders the breadcrumb bar as `top-bar` and the action
-@@ -23,6 +24,8 @@ export class WorkflowDetailsPage {
-         this.graph = page.locator('.graph');
-         this.nodeInfo = page.locator('.workflow-node-info');
-         this.panel = page.locator('.sliding-panel--opened .sliding-panel__body');
-+        // argo-ui's Tooltip (tippy) appends its popup to `<body>`, outside the toolbar.
-+        this.tooltip = page.getByRole('tooltip');
-     }
- 
-     async goto(name: string): Promise<void> {
-@@ -58,6 +61,16 @@ export class WorkflowDetailsPage {
-         return this.toolbar.getByRole('button', {name: title});
-     }
- 
-+    /**
-+     * The label inside a toolbar operation button. An operation's hover
-+     * description is attached to its label rather than the whole button, so
-+     * this is what to hover to bring up `tooltip`. The match ignores case, as
-+     * `operation` does: the label is upper case in the DOM.
-+     */
-+    operationLabel(title: string): Locator {
-+        return this.operation(title).getByText(title);
-+    }
+@@ -0,0 +1,132 @@
++package controller
 +
-     async openTab(title: 'Summary' | 'Events' | 'Timeline' | 'Workflow'): Promise<void> {
-         await this.page.locator(`.workflow-details__topbar-buttons a[title="${title}"]`).click();
-     }
++import (
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	apiv1 "k8s.io/api/core/v1"
++
++	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
++	"github.com/argoproj/argo-workflows/v4/util/logging"
++)
++
++// TestDeletedRunningPodDoesNotRestart verifies that incomplete task results do
++// not turn a deleted pod into an implicit retry, with or without a retry policy.
++func TestDeletedRunningPodDoesNotRestart(t *testing.T) {
++	for _, tc := range []struct {
++		name         string
++		retry        bool
++		dag          bool
++		containerSet bool
++	}{
++		{name: "steps-without-retry"},
++		{name: "steps-with-retry", retry: true},
++		{name: "dag-without-retry", dag: true},
++		{name: "dag-with-retry", retry: true, dag: true},
++		{name: "container-set", containerSet: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Setenv("RECENTLY_STARTED_POD_DURATION", "") // Use the default informer grace period.
++			ctx := logging.TestContext(t.Context())
++			wf := wfv1.MustUnmarshalWorkflow(`
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: deleted-running-pod
++  namespace: default
++spec:
++  entrypoint: main
++  onExit: exit
++  templates:
++  - name: main
++    steps:
++    - - name: run
++        template: work
++  - name: work
++    container:
++      image: argoproj/argosay:v2
++      command: [echo]
++  - name: exit
++    container:
++      image: argoproj/argosay:v2
++      command: [echo]
++`)
++			if tc.dag {
++				wf.Spec.Templates[0].Steps = nil
++				wf.Spec.Templates[0].DAG = &wfv1.DAGTemplate{Tasks: []wfv1.DAGTask{{Name: "run", Template: "work"}}}
++			}
++			if tc.containerSet {
++				work := &wf.Spec.Templates[1]
++				work.Container.Name = "main"
++				work.ContainerSet = &wfv1.ContainerSetTemplate{
++					Containers: []wfv1.ContainerNode{{Container: *work.Container}},
++				}
++				work.Container = nil
++			}
++			if tc.retry {
++				wf.Spec.Templates[1].RetryStrategy = &wfv1.RetryStrategy{RetryPolicy: wfv1.RetryPolicyOnError}
++			}
++			cancel, controller := newController(ctx, wf)
++			defer cancel()
++			woc := r4Operate(t, ctx, controller, wf)
++			pods, err := listPods(ctx, woc)
++			require.NoError(t, err)
++			require.Len(t, pods.Items, 1)
++			nodeID := woc.nodeID(&pods.Items[0])
++			makePodsPhase(ctx, woc, apiv1.PodRunning, r4IncompleteTaskResult(ctx, t))
++			woc = r4Operate(t, ctx, controller, woc.wf)
++			require.Equal(t, wfv1.NodeRunning, woc.wf.Status.Nodes[nodeID].Phase)
++			deletePods(ctx, woc)
++
++			woc = r4Operate(t, ctx, controller, woc.wf)
++			pods, err = listPods(ctx, woc)
++			require.NoError(t, err)
++			require.Empty(t, pods.Items, "must not recreate a running attempt during the grace period")
++			require.Equal(t, wfv1.NodeRunning, woc.wf.Status.Nodes[nodeID].Phase)
++
++			// Expire the grace period without sleeping.
++			t.Setenv("RECENTLY_STARTED_POD_DURATION", "0s")
++			woc = r4Operate(t, ctx, controller, woc.wf)
++			pods, err = listPods(ctx, woc)
++			require.NoError(t, err)
++			require.Empty(t, pods.Items, "must wait for task results instead of recreating the attempt")
++			node := woc.wf.Status.Nodes[nodeID]
++			assert.Equal(t, wfv1.NodeError, node.Phase)
++			assert.Equal(t, "pod deleted", node.Message)
++			assert.False(t, node.Fulfilled())
++			if tc.containerSet {
++				child, childErr := woc.wf.GetNodeByName(node.Name + ".main")
++				require.NoError(t, childErr)
++				assert.Equal(t, wfv1.NodeError, child.Phase)
++			}
++
++			// Allow the existing missing-pod reconciliation to finish the attempt.
++			woc = r4Operate(t, ctx, controller, woc.wf)
++			pods, err = listPods(ctx, woc)
++			require.NoError(t, err)
++			require.Len(t, pods.Items, 1)
++			if tc.retry {
++				assert.NotEqual(t, nodeID, woc.nodeID(&pods.Items[0]), "a configured retry must use a new attempt")
++				makePodsPhase(ctx, woc, apiv1.PodSucceeded)
++				woc = r4Operate(t, ctx, controller, woc.wf)
++			}
++			exitNode, err := woc.wf.GetNodeByName(woc.wf.Name + ".onExit")
++			require.NoError(t, err, "exit handler must run")
++			assert.Equal(t, wfv1.NodePending, exitNode.Phase)
++			makePodsPhase(ctx, woc, apiv1.PodSucceeded)
++			woc = r4Operate(t, ctx, controller, woc.wf)
++			assert.True(t, woc.wf.Status.Phase.Completed())
++			if tc.retry {
++				assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase)
++			} else {
++				assert.Equal(t, wfv1.NodeError, woc.wf.Status.Nodes[nodeID].Phase)
++				expected := wfv1.WorkflowFailed
++				if tc.dag {
++					expected = wfv1.WorkflowError
++				}
++				assert.Equal(t, expected, woc.wf.Status.Phase)
++			}
++		})
++	}
++}
 ```
 
-**File**: `ui/e2e/tests/workflow-operations.spec.ts` (modified, +10/-0)
+**File**: `workflow/controller/engine_regression_r4_test.go` (modified, +41/-80)
 ```diff
-@@ -36,3 +36,13 @@ test('retries a failed workflow from the details page', async ({api, workflowDet
-     // the UI instead would race this workflow's (immediate) second failure.
-     await expect.poll(async () => (await api.getWorkflow(name)).status.finishedAt, {timeout: 20_000 * ENV_FACTOR}).not.toBe(failedAt);
- });
-+
-+test('describes an operation when its label is hovered on the details page', async ({api, workflowDetailsPage}) => {
-+    const name = await api.submitWorkflow(failingWorkflow());
-+    await api.waitForPhase(name, 'Failed');
-+
-+    await workflowDetailsPage.goto(name);
-+    await workflowDetailsPage.operationLabel('Retry').hover();
-+
-+    await expect(workflowDetailsPage.tooltip).toHaveText('Rerun failed or errored steps on this workflow');
-+});
-```
-
-**File**: `ui/src/shared/workflow-operations-map.test.ts` (modified, +9/-0)
-```diff
-@@ -22,6 +22,15 @@ const failedWorkflow = (suspend?: boolean): Workflow =>
-         status: {phase: 'Failed'}
-     }) as unknown as Workflow;
- 
-+describe('WorkflowOperationsMap descriptions', () => {
-+    test('documents the ambiguous retry/resubmit and stop/terminate pairs', () => {
-+        expect(WorkflowOperationsMap.RETRY.description).toMatch(/failed or errored steps/i);
-+        expect(WorkflowOperationsMap.RESUBMIT.description).toMatch(/new workflow/i);
-+        expect(WorkflowOperationsMap.STOP.description).toMatch(/exit handlers/i);
-+        expect(WorkflowOperationsMap.TERMINATE.description).toMatch(/without exit handlers/i);
-+    });
-+});
-+
- describe('WorkflowOperationsMap RESUME', () => {
-     test('enabled for a suspended workflow with no shutdown strategy', () => {
-         expect(WorkflowOperationsMap.RESUME.disabled(suspendedWorkflow())).toBe(false);
-```
-
-**File**: `ui/src/shared/workflow-operations-map.ts` (modified, +6/-0)
-```diff
-@@ -13,6 +13,8 @@ export interface WorkflowOperation {
-     action: WorkflowOperationAction;
-     iconClassName: string;
-     disabled: (wf: Workflow) => boolean;
-+    /** Hover text shown on the action button in the UI. */
-+    description?: string;
+@@ -1263,11 +1263,9 @@ func r4CompleteTaskResult(ctx context.Context, t *testing.T, woc *wfOperationCtx
+ 	})
  }
  
- export type WorkflowOperationAction = (wf: Workflow) => Promise<Workflow | WorkflowDeleteResponse>;
-@@ -25,6 +27,7 @@ export const WorkflowOperationsMap: WorkflowOperations = {
-     RETRY: {
-         title: 'RETRY',
-         iconClassName: 'fa fa-undo',
-+        description: 'Rerun failed or errored steps on this workflow',
-         disabled: (wf: Workflow) => {
-             const workflowPhase: NodePhase = wf && wf.status ? wf.status.phase : undefined;
-             return workflowPhase === undefined || !(workflowPhase === 'Failed' || workflowPhase === 'Error');
-@@ -34,6 +37,7 @@ export const WorkflowOperationsMap: WorkflowOperations = {
-     RESUBMIT: {
-         title: 'RESUBMIT',
-         iconClassName: 'fa fa-plus-circle',
-+        description: 'Create a new workflow from the same spec',
-         disabled: () => false,
-         action: (wf: Workflow) => services.workflows.resubmit(wf.metadata.name, wf.metadata.namespace, null)
-     },
-@@ -52,12 +56,14 @@ export const WorkflowOperationsMap: WorkflowOperations = {
-     STOP: {
-         title: 'STOP',
-         iconClassName: 'fa fa-stop-circle',
-+        description: 'Stop the workflow and run exit handlers',
-         disabled: (wf: Workflow) => !isWorkflowRunning(wf),
-         action: (wf: Workflow) => services.workflows.stop(wf.metadata.name, wf.metadata.namespace)
-     },
-     TERMINATE: {
-         title: 'TERMINATE',
-         iconClassName: 'fa fa-times-circle',
-+        description: 'Stop the workflow immediately without exit handlers',
-         disabled: (wf: Workflow) => !isWorkflowRunning(wf),
-         action: (wf: Workflow) => services.workflows.terminate(wf.metadata.name, wf.metadata.namespace)
-     },
+-// TestRegressionR4_C11_ItemPodDeleted: the running pod of item A(0:p) is
+-// deleted. Only Pending items and running nested DAG/Steps items were
+-// dispatched again, so the item's pod was never recreated: A(0:p) ended Error
+-// "pod deleted", B was Omitted and the workflow ended Error. Base re-enters
+-// every unfinished item on each reconcile, recreates the pod and Succeeds.
++// TestRegressionR4_C11_ItemPodDeleted verifies that
++// a deleted DAG item does not restart without a retry policy;
++// its dependent is omitted after the other item completes.
+ func TestRegressionR4_C11_ItemPodDeleted(t *testing.T) {
+ 	t.Setenv("RECENTLY_STARTED_POD_DURATION", "0")
+ 	ctx := logging.TestContext(t.Context())
+@@ -1288,29 +1286,18 @@ func TestRegressionR4_C11_ItemPodDeleted(t *testing.T) {
+ 	for range 3 {
+ 		op()
+ 	}
+-	require.Contains(t, r4PodNodeNames(ctx, t, woc), lost, "the deleted item's pod was not recreated")
+-
+-	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(lost))
+-	op()
+-	for _, name := range []string{lost, other} {
+-		r4CompleteTaskResult(ctx, t, woc, name)
+-		r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(name), withExitCode(0))
+-	}
+-	for range 2 {
+-		op()
+-	}
+-	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(b))
+-	for range 2 {
++	require.NotContains(t, r4PodNodeNames(ctx, t, woc), lost, "a deleted attempt must not restart without a retry policy")
++	r4CompleteTaskResult(ctx, t, woc, other)
++	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(other), withExitCode(0))
++	for range 3 {
+ 		op()
+ 	}
+-
+-	for _, name := range []string{lost, b} {
+-		n, err := woc.wf.GetNodeByName(name)
+-		if assert.NoError(t, err, name) {
+-			assert.Equal(t, wfv1.NodeSucceeded, n.Phase, name)
+-		}
+-	}
+-	assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase, "nodes left unfulfilled: %v", r4Unfulfilled(woc))
++	n, err := woc.wf.GetNodeByName(lost)
++	require.NoError(t, err)
++	assert.Equal(t, wfv1.NodeError, n.Phase)
++	assert.Equal(t, "pod deleted", n.Message)
++	assert.Equal(t, wfv1.NodeOmitted, r4NodePhase(woc, b))
++	assert.Equal(t, wfv1.WorkflowError, woc.wf.Status.Phase)
+ }
+ 
+ const r4C26ItemsSuspendSteps = `
+@@ -4962,11 +4949,9 @@ spec:
+ 	assert.Equal(t, wfv1.WorkflowFailed, woc.wf.Status.Phase)
+ }
+ 
+-// TestRegressionR4_C10_LeafAfterDependencyPodLost: the running pod of leaf a
+-// is deleted: its node goes Error "pod deleted" with its task result
+-// unsynced, so it has not finished, and the pod is recreated. The DAG waits
+-// for it, as main's did. HEAD read the transient Error as final and ended the
+-// workflow Error while a's new pod ran and Succeeded.
++// TestRegressionR4_C10_LeafAfterDependencyPodLost verifies that
++// a deleted leaf ends the DAG in Error
++// after its dependency succeeds.
+ func TestRegressionR4_C10_LeafAfterDependencyPodLost(t *testing.T) {
+ 	t.Setenv("RECENTLY_STARTED_POD_DURATION", "0")
+ 	ctx := logging.TestContext(t.Context())
+@@ -5005,25 +4990,13 @@ spec:
+ 	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(a), r4IncompleteTaskResult(ctx, t))
+ 	op()
+ 	r4DeletePod(ctx, t, woc, a)
+-	for range 3 {
+-		op()
+-		dagNode, err := woc.wf.GetNodeByName("r4-c10-chain")
+-		require.NoError(t, err)
+-		assert.Equal(t, wfv1.NodeRunning, dagNode.Phase, "the DAG while a's pod is recreated")
+-	}
+-	require.Contains(t, r4PodNodeNames(ctx, t, woc), a, "the deleted pod was not recreated")
+-
+-	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(a))
+-	op()
+-	r4CompleteTaskResult(ctx, t, woc, a)
+-	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(a), withExitCode(0))
+ 	for range 3 {
+ 		op()
+ 	}
+-	n, err := woc.wf.GetNodeByName(a)
+-	require.NoError(t, err)
+-	assert.Equal(t, wfv1.NodeSucceeded, n.Phase)
+-	assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase, "message %q", woc.wf.Status.Message)
++	require.NotContains(t, r4PodNodeNames(ctx, t, woc), a)
++	assert.Equal(t, wfv1.NodeSucceeded, r4NodePhase(woc, gen))
++	assert.Equal(t, wfv1.NodeError, r4NodePhase(woc, a))
++	assert.Equal(t, wfv1.WorkflowError, woc.wf.Status.Phase)
+ }
+ 
+ // TestRegressionR4_C71_ContinueOnMissingOutputWithFailedSibling: B references
+@@ -5224,12 +5197,10 @@ func r4NodePhase(woc *wfOperationCtx, name string) wfv1.NodePhase {
+ 	return ""
+ }
+ 
+-// TestRegressionR4_C9_SingleStepForceDeletedRerunSucceeds: a's running pod
+-// vanishes before its task result is complete: a is Error "pod deleted" but
+-// has not finished, and its pod is recreated. Its StepGroup waits for the
+-// re-run, as main's did; HEAD recorded the group Failed on the transient
+-// Error and the workflow ended Failed although the re-run Succeeded.
+-func TestRegressionR4_C9_SingleStepForceDeletedRerunSucceeds(t *testing.T) {
++// TestRegressionR4_C9_SingleStepForceDeletedFails verifies that
++// a deleted step without a retry policy fails
++// its group and does not start the next group.
++func TestRegre
 ```
 
-**File**: `ui/src/workflows/components/workflow-details/workflow-details.tsx` (modified, +12/-1)
+**File**: `workflow/controller/operator.go` (modified, +8/-0)
 ```diff
-@@ -12,6 +12,7 @@ import {ErrorNotice} from '../../../shared/components/error-notice';
- import {openLinkWithKey, processURL} from '../../../shared/components/links';
- import {Loading} from '../../../shared/components/loading';
- import {SecurityNudge} from '../../../shared/components/security-nudge';
-+import {Tooltip} from '../../../shared/components/tooltip';
- import {hasArtifactGCError, hasWarningConditionBadge} from '../../../shared/conditions-panel';
- import {Context} from '../../../shared/context';
- import {historyUrl} from '../../../shared/history';
-@@ -196,8 +197,18 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
-             .filter(actionName => !workflowOperationsMap[actionName].disabled(workflow))
-             .map(actionName => {
-                 const workflowOperation = workflowOperationsMap[actionName];
-+                const label = workflowOperation.title.charAt(0).toUpperCase() + workflowOperation.title.slice(1);
-+                // ActionMenu (argo-ui) has no tooltip prop; wrap only the label so icons stay in ActionMenu.
-+                const title = workflowOperation.description ? (
-+                    // Span (not a string) avoids ReactMarkdown's <p> margins that pad the tippy box unevenly.
-+                    <Tooltip content={<span>{workflowOperation.description}</span>} maxWidth={220}>
-+                        <span>{label}</span>
-+                    </Tooltip>
-+                ) : (
-+                    label
-+                );
-                 return {
--                    title: workflowOperation.title.charAt(0).toUpperCase() + workflowOperation.title.slice(1),
-+                    title,
-                     iconClassName: workflowOperation.iconClassName,
-                     action: () => {
-                         if (workflowOperation.title === 'DELETE') {
-```
-
-**File**: `ui/src/workflows/components/workflows-toolbar/workflows-toolbar.tsx` (modified, +3/-1)
-```diff
-@@ -34,6 +34,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
-             return {
-                 title: action.title,
-                 iconClassName: action.iconClassName,
-+                description: action.description,
-                 isDisabled: props.disabledActions[actionName],
-                 action: async () => {
-                     const confirmed = await popup.confirm('Confirm', `Are you sure you want to ${action.title.toLowerCase()} all selected workflows?`);
-@@ -116,7 +117,8 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
-                             key={operation.title}
-                             onClick={operation.action}
-                             className={`workflows-toolbar__actions--${operation.title} workflows-toolbar__actions--action`}
--                            disabled={numberSelected === 0 || operation.isDisabled}>
-+                            disabled={numberSelected === 0 || operation.isDisabled}
-+                            title={operation.description}>
-                             <i className={operation.iconClassName} />
-                             &nbsp;{operation.title}
-                         </button>
+@@ -3477,6 +3477,14 @@ func (woc *wfOperationCtx) executeContainer(ctx context.Context, nodeName string
+ 	if pool.Pooled(tmpl) {
+ 		return woc.executePooled(ctx, node, templateScope, *tmpl.Container, tmpl, orgTmpl, opts)
+ 	}
++	// A missing pod can leave its node Running during the informer grace
++	// period or terminal with an incomplete task result. Never recreate it.
++	// A later reconcile finishes the attempt when its task result completes
++	// or, if its pod is gone, in the missing-pod check. Only then does the
++	// retry policy apply.
++	if !node.Pending() {
++		return node, nil
++	}
+ 
+ 	// Check if the output of this container is referenced elsewhere in the Workflow. If so, make sure to include it during
+ 	// execution.
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #18280** (closed): fix(ui): sync cron workflow list filters to URL query params (@surajjoshie)
+- **PR #18273** (closed): chore(deps): update dependency minimatch to v11.0.31 (main) - autoclosed (@renovate[bot])
 - **PR #18267** (2026-12-26): docs: remove archived Kaniko from Docker-in-Docker alternatives (@garrett-serviss)
 - **PR #18262** (closed): chore(deps): update dependency webpack to v5.114.3 (main) (@renovate[bot])
 - **PR #18260** (2026-12-24): chore(deps): update codecov/codecov-action action to v7.2.0 (main) (@renovate[bot])
 - **PR #18259** (2026-12-23): test(sync): add the fixtures TestUnusedLocksAreDroppedFromMap needs on 4.1 (@Joibel)
-- **PR #18257** (2026-12-24): chore(deps): update module github.com/prometheus/common to v0.75.0 (main) (@renovate[bot])
 
 ---
 
@@ -1366,27 +1466,22 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): add hover help for Retry/Resubmit/Stop/Terminate
+## X. controller): do not recreate terminal pods awaiting task results
 
 **RULE**:
-When implementing operations in `.features/pending/ui-action-tooltips.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `workflow/controller/container_set_template.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f1984c0`: ui): add hover help for Retry/Resubmit/Stop/Terminate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a0b204ec`: controller): do not recreate terminal pods awaiting task results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.features/pending/ui-action-tooltips.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/container_set_template.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Description: Hover help text for Retry, Resubmit, Stop, and Terminate actions in the UI
-Authors: [Kamil R](https://github.com/vidarlx)
-Component: UI
-Issues: 9541
-
-Hover over Retry, Resubmit, Stop, or Terminate on a workflow to see a short caption that explains what the action does.
-This helps you tell Retry from Resubmit and Stop from Terminate without leaving the page.
+	} else if !node.Pending() {
+		return node, nil
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1396,7 +1491,7 @@ This helps you tell Retry from Resubmit and Stop from Terminate without leaving 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f1984c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a0b204ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

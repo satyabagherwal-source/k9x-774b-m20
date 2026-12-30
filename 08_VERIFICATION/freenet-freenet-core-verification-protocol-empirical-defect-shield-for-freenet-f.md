@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "7a1453fe",
+  "source_version": "9b259641",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-29T23:46:53.836Z",
+  "timestamp": "2026-12-30T07:28:04.563Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `7a1453fe`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-29T23:46:53.836Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9b259641`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T07:28:04.563Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `7a1453fe`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `9b259641`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:46:51.291Z  
+> **Harvest Timestamp**: 2026-12-30T07:28:01.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3352 stars
+- **Stars / Engagement**: 3364 stars
 
 ---
 
@@ -1748,11 +1748,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7022** (2026-12-29): **ci: show the regressions Criterion finds in the benchmark report**
-  *Symptoms*: ## Problem  The benchmark report could say "Regressions: 0" when Criterion had just printed "Performance has regressed". For a benchmark with a throughput, Criterion prints the change as a block with its own `time:` line. `scripts/parse_bench_output.py` took that line for the next benchmark and stopped reading. In Performance Benchmarks run 52527622546 on main it missed a +36.7% change this way.  The parser also crashed on the Unicode minus that Criterion prints for improvements. The workflows read the crash's exit code 1 as "regression detected", so a crash could post a regression comment on a PR.  ## Solution  - **Parser:** it reads the whole change block, accepts the Unicode minus, keeps the number in the throughput, and writes the documented `change_type` values to the JSON. Benchmarks that Criterion drops are listed, and those without a baseline count as "new" instead of "no change". - **`benchmarks.yml`:** the PR comment is posted only when the parser found a regression, not when it crashed. A crash now shows its error in the job log. - **`benchmarks-extended.yml`:** it no longer comments on PRs. Its micro-benchmarks run on shared runners, and nightly run 52431976840, which compared a commit with itself, reported 39 of 59 benchmarks as regressed. The step summary and artifacts still show the results. - **`ci.yml`** runs the new parser tests, and `ci-guide.md` matches the new behavior.  **What to expect:** now that regressions are visible, `benchmarks.yml` will comment o
+- **Issue #7034** (2026-12-30): **ci: do not call a GitHub rate limit a broken updater**
+  *Symptoms*: ## Problem  The installer end-to-end test fails on unrelated PRs when GitHub rate-limits the runner. `freenet update` looks up release assets with one request to `api.github.com` without a token. Hosted runners share that quota (60 requests per hour per IP address), so the request can be refused through no fault of the PR. The test then reports that the supervisor "did not update", and a rerun was the only way past it. This happened on #7018, #7020 and #7026.  ## Solution  A refused update is now reported as `NOT VERIFIED`, with a warning and a line in the final summary, instead of as a broken updater. This covers the three crash steps (runit, OpenRC, hand-run loop) and the two manual `freenet update` steps.  It stays a failure when:  - the log has no refusal, or only one from before the step began; - the supervisor did not restart the node; - the refused update did not leave the old release intact.  After a refused update the run installs the latest release with `install.sh`, because later steps need it. It does not wait: GitHub's window can last an hour, and the job limits are 30 to 60 minutes.  Trade-off: a job whose updates were refused is green with warnings, so an updater fault that appears only in such a run would be missed there. The release canary still goes red.  ## Testing  - New `scripts/install-e2e-linux_test.sh`, run and linted in `ci.yml`. It covers each case above and pins the refusal text and exit code to the Rust source. Five deliberate breakages of the new 
 
-- **Issue #7021** (2026-12-29): **fix(installer): treat 'curl | doas sh' like 'curl | sudo sh'**
-  *Symptoms*: ## Problem  Three cases where `install.sh`, run as root for another user, gave wrong advice or lost an answer:  1. **`curl | doas sh`** (Alpine ships doas, not sudo). The script looked only at `SUDO_USER`, so the user who ran doas counted as a root login. The closing hints named `/root/.local/bin/freenet`, which that user cannot run, and other advice said `sudo`. 2. **`curl | sudo sh` into root's home.** The script asked the telemetry question, then could not save the answer, because the user who ran sudo cannot run root's binary. 3. **A symlinked install directory, or one with a trailing slash.** The closing hints compared the path in a stopped system service's unit with the install path as strings, so they advised `sudo rm`, which leaves the unit behind, instead of `uninstall`.  ## Solution  - Take the user from `DOAS_USER` when `SUDO_USER` is unset, in the same order as the binary does, and say `doas` in what is printed. Commands that run as that user go through `su`, because the usual `doas.conf` does not let root run a command as another user without a password. - Skip the telemetry question when the user cannot run the installed binary. The re-run that the installer advises asks it. - Compare the two paths with `-ef` too, as the advice on an existing service already does.  Two side effects:  - `curl | doas sh` can now set up a system service, as sudo does, when the user can run the binary and write to its directory. Before, it refused. - On a machine with doas and no su
+- **Issue #7033** (2026-12-30): **build: sync main to 1.0.2 after release**
+  *Symptoms*: Syncs main's version files to the published release **v1.0.2** (freenet 1.0.2, fdev 0.3.346).  release.yml ships the soaked commit plus a version bump on `release/v1.0.2`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 1.0.2 after release`). It changes only version strings and the lockfile entries that go with them. It adds no code, tests or behavior.  - **Version bumps are consistent.** `freenet` goes from 1.0.1 to 1.0.2 in `crates/core/Cargo.toml`, `Cargo.lock` and `apps/freenet-ping/Cargo.lock`. `fdev` goes from 0.3.345 to 0.3.346 in `crates/fdev/Cargo.toml` and `Cargo.lock`. The `fdev` dependency on `freenet` and both binstall `pkg-url` entries also move to 1.0.2. - **Nothing was missed.** A search of the base tree for other `1.0.1` references in `Cargo.toml` and `Cargo.lock` files found only the lines this PR updates. - **Commit format is fine.** The `build:` prefix is valid conventional-commit form and the subject is under 72 characters. - **No tests or docs are needed.** There is no `fix:` regression-test r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1769,920 +1771,316 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a1453fe` (2026-12-29)
-**Commit Message**: ci: show the regressions Criterion finds in the benchmark report (#7022)
+### Incident Patch 1: `e6656f2d` (2026-12-30)
+**Commit Message**: test(quic): fail a test for lack of progress, not for being slow (#7027)
 
-**File**: `.github/workflows/benchmarks-extended.yml` (modified, +7/-42)
+**File**: `crates/core/src/transport/quic/tests.rs` (modified, +175/-19)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-     runs-on: ubuntu-latest
-     timeout-minutes: 60  # Extended benchmarks take longer
-     # Job will fail on severe regressions (>25%) for nightly/main builds
--    # PRs only get informational comments, not failures
-+    # PRs only get the step summary, not failures
- 
-     env:
-       CARGO_TARGET_DIR: ${{ github.workspace }}/target
-@@ -164,23 +164,16 @@ jobs:
-           PARSE_EXIT=$?
-           set -e
- 
--          if [ $PARSE_EXIT -eq 0 ]; then
--            echo "regression_detected=false" >> $GITHUB_OUTPUT
--            echo "severe_regression=false" >> $GITHUB_OUTPUT
--          elif [ $PARSE_EXIT -eq 1 ]; then
--            echo "regression_detected=true" >> $GITHUB_OUTPUT
--            echo "severe_regression=false" >> $GITHUB_OUTPUT
--          elif [ $PARSE_EXIT -eq 2 ]; then
--            echo "regression_detected=true" >> $GITHUB_OUTPUT
-+          if [ $PARSE_EXIT -eq 2 ]; then
-             echo "severe_regression=true" >> $GITHUB_OUTPUT
-           else
--            echo "regression_detected=false" >> $GITHUB_OUTPUT
-             echo "severe_regression=false" >> $GITHUB_OUTPUT
-           fi
- 
-           # Append parsed results
-           echo "" >> $GITHUB_STEP_SUMMARY
-           cat bench_summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || {
-+            cat parsed_output.txt  # the parser's error, for the job log
-             echo "⚠️ Failed to parse results" >> $GITHUB_STEP_SUMMARY
-             echo '```' >> $GITHUB_STEP_SUMMARY
-             # Strip ANSI escape codes for clean markdown output
-@@ -212,37 +205,6 @@ jobs:
-           path: target/criterion
-           key: criterion-extended-main-${{ runner.os }}-${{ github.sha }}
- 
--      # Post PR comment if regressions detected
--      - name: Comment on PR
--        if: github.event_name == 'pull_request' && steps.parse_results.outputs.regression_detected == 'true'
--        uses: actions/github-script@v9
--        with:
--          script: |
--            const fs = require('fs');
--
--            let body;
--            try {
--              body = fs.readFileSync('bench_pr_comment.md', 'utf8');
--            } catch (error) {
--              body = `## ⚠️ Extended Benchmark Regressions Detected
--
--            Some extended benchmarks show performance regressions.
--
--            **Note**: Extended benchmarks include high-latency and packet-loss scenarios
--            which have higher variance than standard CI benchmarks.
--
--            [View full results](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`;
--            }
--
--            body += `\n\n[View full benchmark summary](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`;
--
--            github.rest.issues.createComment({
--              issue_number: context.issue.number,
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              body: body
--            });
--
-       # Upload results as artifacts
-       - name: Upload Benchmark Results
-         uses: actions/upload-artifact@v7
-@@ -257,7 +219,10 @@ jobs:
-           retention-days: 90  # Keep extended results longer
- 
-       # Fail nightly/main builds on severe throughput regressions (>25%)
--      # PRs only get informational comments, not failures
-+      # PRs only get the step summary, not failures. No benchmark in this suite
-+      # counts as a throughput benchmark while the groups in #5932 are disabled,
-+      # so this cannot fire yet. Two runs of the same code can differ by more
-+      # than 25% on shared runners: revisit the threshold before enabling them.
-       - name: Fail on Severe Regressions
-         if: steps.parse_results.outputs.severe_regression == 'true' && github.event_name != 'pull_request'
-         run: |
-```
-
-**File**: `.github/workflows/benchmarks.yml` (modified, +8/-6)
-```diff
-@@ -167,18 +167,20 @@ jobs:
-           python3 --version
- 
-           # Run parser script
--          if python3 scripts/parse_bench_output.py bench_output.txt > parsed_output.txt 2>&1; then
--            echo "regression_detected=false" >> $GITHUB_OUTPUT
--            PARSE_EXIT=0
--          else
--            # Script exits with 1 if regressions found
-+          python3 scripts/parse_bench_output.py bench_output.txt > parsed_output.txt 2>&1 || true
-+
-+          # The script writes this file only if it found regressions. Its exit
-+          # code does not tell: 1 means regressions, but also a crash.
-+          if [ -f bench_pr_comment.md ]; then
-             echo "regression_detected=true" >> $GITHUB_OUTPUT
--            PARSE_EXIT=$?
-+          else
-+            echo "regression_detected=false" >> $GITHUB_OUTPUT
-           fi
- 
-           # Append parsed results to summary
-           echo "" >> $GITHUB_STEP_SUMMARY
-           cat bench_summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || {
-+            cat parsed_output.txt  # the parser's error, for the job log
-             echo "⚠️ Failed to parse benchmark results" >> $GITHUB_STEP_SUMMARY
-             echo '```' >> $GITHUB_STEP_SUMMARY
-             # Strip ANSI escape codes for clean markdown output
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +5/-0)
-```diff
-@@ -498,6 +498,11 @@ jobs:
-       - name: Self-test apt_update.sh
-         run: bash scripts/ci_apt_update_test.sh
- 
-+      # The benchmark workflows do not run when only the parser changes, and
-+      # they stay green when it misreads Criterion's output.
-+      - name: Self-test parse_bench_output.py
-+        run: python3 scripts/parse_bench_output_test.py
-+
-       # install.sh now sets up a supervised service by default (issue #4073) so
-       # new nodes auto-update. The system-vs-user + lingering decision is the
-       # load-bearing new logic; these smoke tests pin it without needing real
-```
-
-**File**: `docs/architecture/transport/benchmarking/ci-guide.md` (modified, +10/-3)
-```diff
-@@ -99,17 +99,24 @@ Structured JSON output for programmatic analysis:
-   "summary": {
-     "total": 42,
-     "regressions": 3,
-+    "severe_regressions": 0,
-     "improvements": 2,
--    "no_change": 37
--  }
-+    "no_change": 37,
-+    "new": 0,
-+    "dropped": 1,
-+    "severe_regression_threshold": 25.0
-+  },
-+  "dropped": ["transport/connection/establish"]
- }
- ```
- 
-+`dropped` lists benchmarks that Criterion ran but gave no result for, because a sample took zero time per iteration.
-+
- ### 2. `bench_summary.md`
- Markdown summary with tables of regressions and improvements
- 
- ### 3. `bench_pr_comment.md`
--PR comment text (posted automatically if regressions detected)
-+PR comment text, written only if there are regressions. `benchmarks.yml` posts it on the PR; it is informational, and noise on shared runners can trigger it. `benchmarks-extended.yml` does not post one, because its micro-benchmarks show regressions on nearly every run: read its step summary instead.
- 
- ## When Reviewing PRs with Benchmark Warnings
- 
-```
-
-**File**: `scripts/parse_bench_output.py` (modified, +79/-33)
-```diff
-@@ -32,6 +32,14 @@ def strip_ansi_codes(text: str) -> str:
-     return ANSI_ESCAPE_PATTERN.sub('', text)
- 
- 
-+def normalize_minus(text: str) -> str:
-+    """Replace the Unicode minus (U+2212) that Criterion prints with '-'.
-+
-+    float() rejects U+2212.
-+    """
-+    return text.replace('\u2212', '-')
-+
-+
- class ChangeType(Enum):
-     REGRESSION = "regression"
-     IMPROVEMENT = "improvement"
-@@ -65,7 +73,7 @@ def parse_change_percent(change_str: Optional[str]) -> Optional[float]:
-     if not change_str:
-         return None
-     try:
--        # Remove % and +/- signs, parse as float
-+        # Remove % and +, keep a minus sign, parse as float
-         cleaned = change_str.strip().replace('%', '').replace('+', '')
-         return float(cleaned)
-     except ValueError:
-@@ -148,40 +156,57 @@ def parse_criterion_output(output: str) -> List[BenchmarkResult]:
-                 i += 1
-                 continue
- 
--            # Look ahead for change information
-+            # Look ahead for throughput, change and verdict. Without a throughput,
-+            # Criterion prints the change on one line:
-+            #         time:   [2.0816 ns 2.0923 ns 2.1078 ns]
-+            #         change: [-69.201% -68.830% -68.457%] (p = 0.00 < 0.01)
-+            #         Performance has improved.
-+            # With one, it prints a block that has its own time: and thrpt: lines:
-+            #         time:   [2.8548 ms 3.0126 ms 3.1396 ms]
-+            #         thrpt:  [4.9768 MiB/s 5.1865 MiB/s 5.4732 MiB/s]
-+            #  change:
-+            #         time:   [+27.754% +36.724% +46.891%] (p = 0.00 < 0.05)
-+            #         thrpt:  [-31.922% -26.860% -21.724%]
-+            #         Performance has regressed.
-             change_percent = None
--            change_type = ChangeType.NO_CHANGE
-+            change_type = ChangeType.NEW_BENCHMARK  # until a change line shows a baseline
-             confidence = None
-             throughput = None
-+            in_change_block = False
- 
--            # Check next few lines for change, throughput, and status
--            for j in range(i + 1, min(i + 6, len(lines))):
--                next_line = lines[j]
-+            for next_line in lines[i + 1:]:
-+                if next_line.startswith('Benchmarking '):
-+                    break
-+                if next_line.strip() == 'change:':
-+                    in_change_block = True
-+                    continue
-+                # Outside a change block, a time: line is the next benchmark's
-+                if 'time:' in next_line and not in_change_block:
-+                    break
- 
--                # Throughput line: "thrpt:  [1.2345 GiB/s 1.3456 GiB/s 1.4567 GiB/s]"
-                 thrpt_match = re.search(r'thrpt:\s+\[(.+?)\]', next_line)
--                if thrpt_match:
--                    thrpt_values = thrpt_match.group(1).strip().split()
--                    throughput = thrpt_values[1] if len(thrpt_values) > 1 else thrpt_values[0]
-+                if thrpt_match and not in_change_block:
-+                    # [low, unit, estimate, unit, high, unit]
-+                    throughput = ' '.join(thrpt_match.group(1).split()[2:4])
- 
--                # Change line: "change: [-1.23% +2.34% +5.67%] (p = 0.02 < 0.05)"
--                change_match = re.search(r'change:\s+\[(.+?)\]\s*(\(p\s*=\s*.+?\))?', next_line)
-+                label = 'time' if in_change_block else 'change'
-+                change_match = re.search(label + r':\s+\[(.+?)\]\s*(\(p\s*=\s*.+?\))?', next_line)
-                 if change_match:
--                    change_values = change_match.group(1).strip().split()
--                    change_percent = change_values[1] if len(change_values) > 1 else change_values[0]
-+                    # [low, estimate, high]
-+                    change_percent = change_match.group(1).split()[1]
-+                    change_type = ChangeType.NO_CHANGE  # unless the verdict says otherwise
-                     if change_match.group(2):
-                         confidence = change_match.group(2).strip('()')
- 
--                # Status lines
-+                # The verdict is the last line we need
-                 if 'Performance has regressed' in next_line:
-                     change_type = ChangeType.REGRESSION
--                elif 'Performance has improved' in next_line:
-+                    break
-+                if 'Performance has improved' in next_line:
-                     change_type = ChangeType.IMPROVEMENT
--                elif 'No change in performance detected' in next_line:
--                    change_type = ChangeType.NO_CHANGE
--
--                # Stop if we hit the next benchmark (new time: line)
--                if 'time:' in next_line and next_line != line:
-+                    break
-+                if ('No change in performance detected' in next_line
-+                        or 'Change within noise threshold' in next_line):
-                     break
- 
-             results.append(BenchmarkResult(
-@@ -198,12 +223
-```
-
-**File**: `scripts/parse_bench_output_test.py` (added, +195/-0)
-```diff
-@@ -0,0 +1,195 @@
-+#!/usr/bin/env python3
-+"""Tests for parse_bench_output.py.
-+
-+The Criterion output below is copied from CI runs of freenet-core.
-+
-+Run: python3 scripts/parse_bench_output_test.py
-+"""
-+
-+import json
-+import subprocess
-+import sys
-+import tempfile
-+import unittest
-+from pathlib import Path
-+
-+SCRIPT = Path(__file__).resolve().parent / "parse_bench_output.py"
-+
-+# Performance Benchmarks run 52527622546. Benchmarks with a throughput print
-+# the change as a block, and Criterion drops the last benchmark.
-+TRANSPORT_CI = """\
-+Benchmarking slow_start/cold_start/16kb_transfer
-+Benchmarking slow_start/cold_start/16kb_transfer: Warming up for 3.0000 s
-+Benchmarking slow_start/cold_start/16kb_transfer: Collecting 10 samples in estimated 5.0182 s (12k iterations)
-+Benchmarking slow_start/cold_start/16kb_transfer: Analyzing
-+slow_start/cold_start/16kb_transfer
-+                        time:   [2.8548 ms 3.0126 ms 3.1396 ms]
-+                        thrpt:  [4.9768 MiB/s 5.1865 MiB/s 5.4732 MiB/s]
-+                 change:
-+                        time:   [+27.754% +36.724% +46.891%] (p = 0.00 < 0.05)
-+                        thrpt:  [−31.922% −26.860% −21.724%]
-+                        Performance has regressed.
-+
-+Benchmarking slow_start/warm_connection/16kb_warm
-+Benchmarking slow_start/warm_connection/16kb_warm: Warming up for 3.0000 s
-+Benchmarking slow_start/warm_connection/16kb_warm: Collecting 10 samples in estimated 5.0205 s (9900 iterations)
-+Benchmarking slow_start/warm_connection/16kb_warm: Analyzing
-+slow_start/warm_connection/16kb_warm
-+                        time:   [3.3309 ms 3.4743 ms 3.5920 ms]
-+                        thrpt:  [4.3499 MiB/s 4.4973 MiB/s 4.6909 MiB/s]
-+                 change:
-+                        time:   [+19.862% +27.676% +35.688%] (p = 0.00 < 0.05)
-+                        thrpt:  [−26.301% −21.677% −16.571%]
-+                        Change within noise threshold.
-+
-+Benchmarking transport/connection/establish
-+Benchmarking transport/connection/establish: Warming up for 3.0000 s
-+Benchmarking transport/connection/establish: Collecting 10 samples in estimated 5.0096 s (17k iterations)
-+Benchmarking transport/connection/establish: Analyzing
-+Criterion.rs ERROR: At least one measurement of benchmark transport/connection/establish took zero time per iteration. This should not be possible. If using iter_custom, please verify that your routine is correctly measured.
-+
-+"""
-+
-+# Extended Performance Benchmarks run 52431976840: a block with a regression.
-+THROUGHPUT_REGRESSED = """\
-+Benchmarking allocation/packet_data/box/64
-+Benchmarking allocation/packet_data/box/64: Warming up for 500.00 ms
-+Benchmarking allocation/packet_data/box/64: Collecting 100 samples in estimated 3.0000 s (302M iterations)
-+Benchmarking allocation/packet_data/box/64: Analyzing
-+allocation/packet_data/box/64
-+                        time:   [9.8429 ns 9.8575 ns 9.8749 ns]
-+                        thrpt:  [101.27 Melem/s 101.45 Melem/s 101.60 Melem/s]
-+                 change:
-+                        time:   [+63.801% +65.071% +66.915%] (p = 0.00 < 0.01)
-+                        thrpt:  [−40.089% −39.420% −38.950%]
-+                        Performance has regressed.
-+Found 22 outliers among 100 measurements (22.00%)
-+  6 (6.00%) high mild
-+  16 (16.00%) high severe
-+"""
-+
-+# The same run: no throughput, so the change is on one line. Criterion writes
-+# negative numbers with U+2212, not an ASCII hyphen.
-+ONE_LINE_IMPROVED = """\
-+Benchmarking level0/crypto/nonce/counter
-+Benchmarking level0/crypto/nonce/counter: Warming up for 500.00 ms
-+Benchmarking level0/crypto/nonce/counter: Collecting 100 samples in estimated 3.0000 s (1.4B iterations)
-+Benchmarking level0/crypto/nonce/counter: Analyzing
-+level0/crypto/nonce/counter
-+                        time:   [2.0816 ns 2.0923 ns 2.1078 ns]
-+                        change: [−69.201% −68.830% −68.457%] (p = 0.00 < 0.01)
-+                        Performance has improved.
-+Found 7 outliers among 100 measurements (7.00%)
-+  2 (2.00%) low mild
-+  2 (2.00%) high mild
-+  3 (3.00%) high severe
-+"""
-+
-+
-+class ParseBenchOutputTest(unittest.TestCase):
-+    def run_parser(self, bench_output):
-+        """Run the script as the workflows do; return (exit code, json, summary, comment)."""
-+        with tempfile.TemporaryDirectory() as tmp:
-+            tmp = Path(tmp)
-+            (tmp / "bench_output.txt").write_text(bench_output, encoding="utf-8")
-+            proc = subprocess.run(
-+                [sys.executable, str(SCRIPT), "bench_output.txt"],
-+                cwd=tmp, capture_output=True, text=True,
-+            )
-+            self.assertNotIn("Traceback", proc.stderr)
-+            self.assertTrue((tmp / "bench_summary.md").exists(), proc.stderr)
-+            comment = tmp / "bench_pr_comment.md"
-+            return (
-+                proc.returncode,
-+                json.loads((tmp / "bench_results.json").read_text(encoding="utf-8")),
-+            
-```
-
----
-
-### Incident Patch 2: `4034fdc6` (2026-12-29)
-**Commit Message**: fix(installer): treat 'curl | doas sh' like 'curl | sudo sh' (#7021)
-
-**File**: `scripts/install.sh` (modified, +84/-43)
-```diff
-@@ -760,6 +760,32 @@ is_root() {
-     [ "$(id -u 2>/dev/null)" = "0" ]
+@@ -276,41 +276,198 @@ fn idle_workers() -> Option<Vec<u64>> {
+     counts.iter().all(|count| count % 2 == 1).then_some(counts)
  }
  
-+# How this run became root, if it did: "sudo" or "doas" (see note_doas_user).
-+root_via=sudo
+-/// How long a QUIC test may run, in real time, before it is failed.
++/// How long, in real time, a QUIC test's main future may go without being
++/// polled before the test is failed ([`bounded`]).
+ const WATCHDOG: Duration = Duration::from_secs(120);
+ 
++/// How long a QUIC test may run in all, in real time, however busy its main
++/// future is. Only a test that loops without finishing should get here: it is
++/// far above what the slowest one needs on a machine with many times more work
++/// than cores. It serves plain `cargo test`: in CI, nextest ends any test
++/// sooner (`slow-timeout` in `.config/nextest.toml`), without this message.
++const WATCHDOG_TOTAL: Duration = Duration::from_secs(20 * 60);
 +
-+# `curl ... | doas sh` (Alpine ships doas, not sudo) sets DOAS_USER instead of
-+# SUDO_USER. Treat it as `curl ... | sudo sh`: from here on SUDO_USER is the user who
-+# became root, and what the comments below say of sudo holds for doas too. The binary
-+# also looks at SUDO_USER first, then DOAS_USER.
-+note_doas_user() {
-+    if is_root && [ -z "${SUDO_USER:-}" ] && [ "${DOAS_USER:-root}" != "root" ]; then
-+        SUDO_USER=$DOAS_USER
-+        root_via=doas
-+    fi
+ /// Run an async test on its own thread and current-thread runtime, failing
+-/// it if it has not finished within [`WATCHDOG`]. A quinn driver that spins
+-/// (a poller that says writable while every send is refused) never yields,
+-/// so a test on the test's own runtime would hang `cargo test` forever
++/// it if its main future is not polled for [`WATCHDOG`]. A quinn driver that
++/// spins (a poller that says writable while every send is refused) never
++/// yields, so a test on the test's own runtime would hang `cargo test` forever
+ /// instead of failing; the spinning thread is left behind and dies with the
+ /// test process.
++///
++/// The limit is on time without progress, not on the whole run, because a
++/// busy machine makes an honest test arbitrarily slow. The runtime has one
++/// thread, so a task that never yields stops the main future's polls, while
++/// [`drive`] yields to the runtime many times per step of the virtual clock and
++/// so keeps them coming at any speed. A test that spins but does yield is
++/// polled all the while; [`WATCHDOG_TOTAL`] ends that one.
+ pub(in crate::transport::quic) fn bounded<F, Fut>(test: F)
+ where
+     F: FnOnce() -> Fut + Send + 'static,
+     Fut: std::future::Future<Output = ()>,
+ {
++    bounded_within(WATCHDOG, WATCHDOG_TOTAL, test)
 +}
 +
-+# As root, run the command "$@" as the user who ran sudo, with that user's HOME.
-+# After doas use su, as doas.conf need not let root run commands as another user. -s:
-+# that user's own shell may be fish, say.
-+as_sudo_user() {
-+    if [ "$root_via" = "doas" ]; then
-+        # shellcheck disable=SC2016  # expanded by the shell that su starts
-+        su -s /bin/sh -c '"$@"' -- "$SUDO_USER" sh "$@"
-+    else
-+        sudo -H -u "$SUDO_USER" -- "$@"
-+    fi
-+}
-+
- # True if sudo can run WITHOUT an interactive password prompt.
- sudo_noninteractive_ok() {
-     has_cmd sudo && sudo -n true 2>/dev/null
-@@ -807,7 +833,7 @@ sudo_user_has_unit() {
- # root's home, where that user cannot run it.
- sudo_user_lacks() {
-     is_root && [ "${SUDO_USER:-root}" != "root" ] &&
--        ! sudo -u "$SUDO_USER" sh -c "test $1 \"\$1\"" sh "$2" 2>/dev/null
-+        ! as_sudo_user test "$1" "$2" 2>/dev/null
- }
- 
- # Echo the `User=` value of the existing system unit (empty if none/unset).
-@@ -826,6 +852,14 @@ existing_system_unit_binary() {
-         | head -n1 | awk '{print $1}'
- }
- 
-+# True if the binary $1 that a unit runs is the installed binary $2. -ef: the unit
-+# holds a resolved path, $2 may go through a symlink or `//`. A shell without -ef just
-+# compares the strings.
-+is_same_binary() {
-+    # shellcheck disable=SC3013
-+    [ "$1" = "$2" ] || [ "$1" -ef "$2" ] 2>/dev/null
-+}
-+
- # Decide whether it is safe to refresh an existing system unit. The binary
- # derives the service `User=` (and home/log/ExecStart paths) from the user the
- # refresh runs as, so refreshing as a DIFFERENT user would silently re-point
-@@ -1084,7 +1118,7 @@ warn_unsupervised() {
-     fi
-     echo "To set up auto-updating supervision later, run ONE of these."
-     echo "A system service (best on servers):"
--    printf '  sudo %s service install --system\n' "$(shell_word "$bin")"
-+    printf '  %s %s service install --system\n' "$(root_cmd)" "$(shell_word "$bin")"
-     echo "A user service (enables lingering):"
-     printf '  %s service install\n' "$(shell_word "$bin")"
-     echo ""
-@@ -1098,7 +1132,7 @@ explain_rerun_without_root() {
-     else
-         echo "To set up auto-updating supervision later, re-run the installer as"
-         # printf, not echo: dash's echo expands the backslash in DOMAIN\name.
--        printf "'%s' WITHOUT sudo:\n" "$SUDO_USER"
-+        printf "'%s' WITHOUT %s:\n" "$SUDO_USER" "$root_via"
-     fi
-     echo "  curl -fsSL https://freenet.org/install.sh | sh"
-     echo ""
-@@ -1112,9 +1146,9 @@ explain_sudo_user_unit() {
-     # shellcheck disable=SC2034
-     loop_hint_shown=1
-     echo ""
--    warn "'$SUDO_USER' already has a Freenet user service. This run used sudo, so it left"
-+    warn "'$SUDO_USER' already has a Freenet user service. This run used $root_via, so it left"
-     warn "that service as it is, and set up no other. To make it run this version,"
--    warn "re-run the installer as '$SUDO_USER' WITHOUT sudo:"
-+    warn "re-run the installer as '$SUDO_USER' WITHOUT $root_via:"
-     warn "  curl -fsSL https://freenet.org/install.sh | sh"
-     echo ""
- }
-@@ -1132,16 +1166,16 @@ explain_other_system_unit() {
-     warn "a package, your package manager updates it."
-     if [ "$2" = "1" ]; then
-         warn "It still runs the version it was started with. To restart it:"
--        warn "  sudo systemctl restart freenet"
-+        warn "  $(root_cmd) systemctl restart freenet"
-     else
-         warn "It is not running. To start it:"
--        warn "  sudo systemctl start freenet"
-+        warn "  $(root_cmd) systemctl start freenet"
-     fi
-     # No `service install --system` command here: it would skip the checks in the
-     # system) branch of setup_service. A re-run goes through them.
-     warn "To run the version from this installer as the service instead, first stop and"
-     warn "remove that one (uninstall its package, if it has one). Then log in as the"
--    warn "user the node should run as, and re-run the installer without sudo:"
-+    warn "user the node should run as, and re-run the installer without $(root_cmd):"
-     warn "  curl -fsSL https://freenet.org/install.sh | sh"
-     warn "The new service may not use the old one's data and identity."
- }
-@@ -1166,12 +1200,9 @@ explain_system_service() {
-         service_verb=start
-         info "Your existing Freenet system service was no
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +126/-8)
-```diff
-@@ -41,8 +41,8 @@ check_eq() {
-     fi
- }
- 
--# This may itself run under sudo; the tests that need the variable set it.
--unset SUDO_USER
-+# This may itself run under sudo or doas; the tests that need these set them.
-+unset SUDO_USER DOAS_USER
- 
- # Scratch space of this run alone: two runs at once must not share a path.
- TEST_TMP=$(mktemp -d) || exit 2
-@@ -2019,9 +2019,6 @@ calls=$(SUDO_USER=alice run_setup_scenario '
-     has_cmd() { case "$1" in sudo|xdg-open) return 0 ;; *) return 1 ;; esac; }
-     sudo() {
-         printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
--        if [ "$1" = "-u" ] && [ "$3" = "sh" ]; then
--            return 0
--        fi
-         if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
-             shift 3
-         fi
-@@ -2089,9 +2086,6 @@ calls=$(SUDO_USER=alice FAKE_OLD_BIN=1 run_setup_scenario '
-     has_cmd() { case "$1" in sudo|xdg-open) return 0 ;; *) return 1 ;; esac; }
-     sudo() {
-         printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
--        if [ "$1" = "-u" ] && [ "$3" = "sh" ]; then
--            return 0
--        fi
-         if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
-             shift 3
-         fi
-@@ -2114,6 +2108,34 @@ case "$calls" in
-         ;;
- esac
- 
-+# 12c. The same two after `curl | doas sh`: as the doas user, through su, without sudo
-+for old_bin in "" 1; do
-+    # shellcheck disable=SC2016
-+    calls=$(DOAS_USER=alice FAKE_OLD_BIN="$old_bin" run_setup_scenario '
-+        is_root() { return 0; }
-+        has_system_unit() { return 1; }
-+        has_user_unit() { return 1; }
-+        has_cmd() { [ "$1" = xdg-open ]; }
-+        sudo() { echo "SUDO:$*" >> "$SVC_LOG"; return 127; }
-+        su() {
-+            [ "$1 $2 $3 $4 $5 $6 $7" = "-s /bin/sh -c \"\$@\" -- alice sh" ] || return 1
-+            shift 7
-+            echo "SU:$*" >> "$SVC_LOG"
-+            # No opt-out marker in the home of the doas user.
-+            [ "$1" != sh ] || return 1
-+            "$@"
-+        }
-+        note_doas_user
-+    ' 0 0 | grep -v '^SU:test\|^SU:sh -c')
-+    if [ -n "$old_bin" ]; then
-+        old_calls=$(printf '\nSU:%s service url-handler register\nBIN:service url-handler register' "$FAKE_SVC_BIN")
-+    else
-+        old_calls=""
-+    fi
-+    expected=$(printf 'BIN:service install --system\nSU:%s service url-handler register --respect-opt-out\nBIN:service url-handler register --respect-opt-out%s\nBIN:service start --system' "$FAKE_SVC_BIN" "$old_calls")
-+    check_eq "setup_service: doas install registers url-handler as the doas user (old binary: ${old_bin:-0})" "$expected" "$calls"
-+done
-+
- # 13. Fresh non-root sudo install failure falls back to user service and starts it
- # shellcheck disable=SC2016
- calls=$(FAKE_INSTALL_SYS_FAIL=1 run_setup_scenario '
-@@ -2176,6 +2198,7 @@ run_tel_scenario() {
-     tty_ok=$3
-     env_val=$4
-     already_prompted=${5:-0}
-+    stubs=${6:-:}
-     log_file=$(mktemp)
-     (
-         FREENET_INSTALL_SH_LIB=1
-@@ -2200,6 +2223,7 @@ run_tel_scenario() {
-             printf '#!/bin/sh\nif [ "$2" = "--check-prompted" ]; then exit 1; fi\necho "$*" >> "%s"\n' "$log_file" > "$fake_bin"
-         fi
-         chmod +x "$fake_bin"
-+        eval "$stubs"
-         printf '%s' "$input" | configure_telemetry "$fake_bin" "$src" "$tty_ok" >/dev/null
-         rm -f "$fake_bin"
-     )
-@@ -2217,6 +2241,28 @@ check_eq "configure_telemetry: already prompted skips re-prompt" "" "$(run_tel_s
- " "stdin" "1" "" "1")"
- check_eq "configure_telemetry: env true enables without prompt" "set-telemetry-preference --enabled=true" "$(run_tel_scenario "" "" "0" "true")"
- check_eq "configure_telemetry: env false disables without prompt" "set-telemetry-preference --enabled=false" "$(run_tel_scenario "" "" "0" "false")"
-+# `curl | sudo sh` (or doas): the answer is the user's, so it is saved as that user.
-+# If that user cannot run the binary, it could not be saved: ask nothing, because
-+# the run that the installer advises instead asks.
-+# shellcheck disable=SC2016
++/// [`bounded`] with its two limits: `stall` without a poll of the main future,
++/// and `total` for the whole run.
++fn bounded_within<F, Fut>(stall: Duration, total: Duration, test: F)
++where
++    F: FnOnce() -> Fut + Send + 'static,
++    Fut: std::future::Future<Output = ()>,
 +{
-+    check_eq "configure_telemetry (sudo sh): saves the answer as the sudo user" "set-telemetry-preference --enabled=true" "$(run_tel_scenario "y
-+" "stdin" "1" "" "" 'SUDO_USER=alice; is_root() { return 0; }
-+        sudo() { while [ "$1" != alice ]; do shift; done; shift; [ "$1" != -- ] || shift; "$@"; }')"
-+    check_eq "configure_telemetry (sudo sh, user cannot run the binary): does not ask" "" "$(run_tel_scenario "y
-+" "stdin" "1" "" "" 'SUDO_USER=alice; is_root() { return 0; }
-+        sudo() { case "$*" in *"test -x"*) ;; *) echo "sudo $*" >> "$log_file" ;; esac; return 1; }')"
-+    # doas may not let root run a command as another user; su always does. The `--`
-+    # stops su from reading the command's options as its own.
-+    check_eq "configure_telemetry (doas sh): saves the answer as the doas user, with su" \
-+        '-s /bin/sh -c "$@" -- alice sh BIN set-telemetry-preference --enabled=true' \
-+        "$(run_tel_scenario "y
-+" "stdin" "1" "" "" 'DOAS_USER=alice; is_root() { return 0; }; note_doas_user
-+        su() { case "$*" 
++    use std::sync::atomic::{AtomicU64, Ordering};
++    use std::sync::mpsc::RecvTimeoutError;
++
++    // Time is counted in waits of `step`, each at least that long, rather than
++    // read from a clock: neither limit can fire early, and a pause of the whole
++    // process counts as one step.
++    const STALL_STEPS: u32 = 20;
++    let step = stall / STALL_STEPS;
++
+     let (done, finished) = std::sync::mpsc::channel();
++    let polls = Arc::new(AtomicU64::new(0));
++    let counter = polls.clone();
+     std::thread::spawn(move || {
+         let runtime = tokio::runtime::Builder::new_current_thread()
+             .enable_all()
+             .build()
+             .expect("test runtime");
+-        let outcome =
+-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| runtime.block_on(test())));
++        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++            let mut test = Box::pin(test());
++            // Counted here and not by a task of the watchdog's own, which would
++            // change the order the test's tasks run in.
++            runtime.block_on(std::future::poll_fn(move |cx| {
++                counter.fetch_add(1, Ordering::Relaxed);
++                test.as_mut().poll(cx)
++            }))
++        }));
+         // The receiver is gone only if the watchdog already failed the test.
+         done.send(outcome).ok();
+     });
+-    match finished.recv_timeout(WATCHDOG) {
+-        Ok(Ok(())) => {}
+-        Ok(Err(panic)) => std::panic::resume_unwind(panic),
+-        Err(_) => panic!(
+-            "the test did not finish within {WATCHDOG:?}; a QUIC driver is probably \
+-             spinning without yielding"
+-        ),
++
++    let (mut seen, mut quiet, mut waited) = (0, 0, Duration::ZERO);
++    loop {
++        match finished.recv_timeout(step) {
++            Ok(Ok(())) => return,
++            Ok(Err(panic)) => std::panic::resume_unwind(panic),
++            Err(RecvTimeoutError::Disconnected) => {
++                panic!("the test's thread ended without reporting an outcome")
++            }
++            Err(RecvTimeoutError::Timeout) => {}
++        }
++        waited += step;
++        let now = polls.load(Ordering::Relaxed);
++        quiet = if now == seen { quiet + 1 } else { 0 };
++        seen = now;
++        assert!(
++            quiet < STALL_STEPS,
++            "the test's main future was not polled for {stall:?} ({seen} polls in all, \
++             {waited:?} into the test): a QUIC driver or the test is spinning without \
++             yielding, or the test waits for
 ```
 
 ---
 
-### Incident Patch 3: `43ee824b` (2026-12-29)
-**Commit Message**: fix(uninstall): keep the data of a node that is still running (#7020)
+### Incident Patch 2: `f75fff03` (2026-12-30)
+**Commit Message**: build: sync main to 1.0.2 after release (#7033)
 
-**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +280/-1)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1,7 +1,9 @@
- use anyhow::{Context, Result};
- use directories::ProjectDirs;
- use freenet::tracing::tracer::get_log_dir;
-+use std::fs::TryLockError;
- use std::path::{Path, PathBuf};
-+use std::time::{Duration, Instant};
+@@ -1937,7 +1937,7 @@ dependencies = [
  
- #[cfg(unix)]
- use super::wrapper::log_wrapper_event;
-@@ -1376,7 +1378,22 @@ pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
-     // user's XDG dirs via the manually-constructed paths. Otherwise use
-     // ProjectDirs, which resolves from the current user.
-     if let Some(home) = home_override {
--        for (label, dir) in linux_system_purge_dirs(home) {
-+        let dirs = linux_system_purge_dirs(home);
-+        // Not "run this again": the service that led to this home is removed by
-+        // now, so the same command would purge another user's directories.
-+        let listed: Vec<_> = dirs.iter().map(|(_, d)| d.display().to_string()).collect();
-+        let after_stopping = format!(
-+            "delete these directories yourself: {}. Do not run this purge again: with the \
-+             service gone, it would look in another user's directories. To remove the \
-+             program, run `freenet uninstall --keep-data`.",
-+            listed.join(", ")
-+        );
-+        ensure_no_node_uses(
-+            dirs.iter().map(|(_, dir)| dir),
-+            &after_stopping,
-+            DATABASE_CLOSE_WAIT,
-+        )?;
-+        for (label, dir) in dirs {
-             remove_if_exists(label, &dir)?;
-         }
-     } else {
-@@ -1387,6 +1404,71 @@ pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
-     Ok(())
- }
+ [[package]]
+ name = "fdev"
+-version = "0.3.345"
++version = "0.3.346"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
  
-+/// How long a node that is shutting down gets to close its database.
-+const DATABASE_CLOSE_WAIT: Duration = if cfg!(test) {
-+    Duration::ZERO
-+} else {
-+    Duration::from_secs(5)
-+};
-+
-+/// Fail if a node still has its database open in one of `data_dirs` after
-+/// `wait`. `after_stopping` tells the user what to do once it is stopped.
-+///
-+/// This does not see a node that keeps its data elsewhere (`--data-dir`) but its
-+/// config, logs or cache in the directories being purged.
-+fn ensure_no_node_uses<'a>(
-+    data_dirs: impl Iterator<Item = &'a PathBuf>,
-+    after_stopping: &str,
-+    wait: Duration,
-+) -> Result<()> {
-+    let deadline = Instant::now() + wait;
-+    for dir in data_dirs {
-+        // A network node's database, and that of `freenet local`.
-+        let db_dir = dir.join("db");
-+        for database in [db_dir.join("db"), db_dir.join("local").join("db")] {
-+            while database_is_open(&database).with_context(|| {
-+                format!(
-+                    "Freenet's data was not removed. Could not check whether a node is using {}. \
-+                     If one is, stop it, then {after_stopping}",
-+                    database.display()
-+                )
-+            })? {
-+                anyhow::ensure!(
-+                    Instant::now() < deadline,
-+                    "Freenet's data was not removed. A running Freenet node is using {}. \
-+                     Stop it, then {after_stopping}",
-+                    dir.display()
-+                );
-+                std::thread::sleep(Duration::from_millis(200));
-+            }
-+        }
-+    }
-+    Ok(())
-+}
-+
-+/// Whether a process has the redb database at `path` open.
-+///
-+/// redb locks the file while it is open, and the system releases the lock when
-+/// the process ends, however it ends. This asks for the lock directly: opening
-+/// the database with redb can panic if it is damaged, and on Windows waits for as
-+/// long as a node with redb older than 4.3 runs.
-+fn database_is_open(path: &Path) -> std::io::Result<bool> {
-+    use std::io::ErrorKind;
-+    let file = match std::fs::File::open(path) {
-+        Ok(file) => file,
-+        Err(e) if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) => {
-+            return Ok(false);
-+        }
-+        Err(e) => return Err(e),
-+    };
-+    match file.try_lock_shared() {
-+        Err(TryLockError::WouldBlock) => Ok(true),
-+        // An error is a file system without locks, where a purge goes ahead as it
-+        // did before this check.
-+        Ok(()) | Err(TryLockError::Error(_)) => Ok(false),
-+    }
-+}
-+
- /// Home directory whose XDG dirs a Linux purge must target, or `None` to purge
- /// the invoking user's own `ProjectDirs`. In system mode the service user's
- /// home from the unit wins, then the `SUDO_USER` fallback. Known gap, unchanged
-@@ -1551,7 +1633,15 @@ impl DataLeaves {
- /// empty `...\Freenet\` parent. By collecting parents, deduping, and visiting
- /// them deepest-first, we tidy up without ever attempting to remove a parent
- /// that still holds a sibling app's data.
-+///
-+/// Nothing is removed if a node has a database open in the data directory.
- pub(super) fn purge_leaves_and_collapse(leaves: &DataLeaves) -> Result<()> {
-+    ensure_no_node_uses(
-+        leaves.data_local.iter().chain(&leaves.data_roaming),
-+        "run this again.",
-+        DATA
+ [[package]]
+ name = "freenet"
+-version = "1.0.1"
++version = "1.0.2"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `scripts/test-uninstall-sh.sh` (modified, +108/-3)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -48,10 +48,13 @@ assert_present() {
-     fi
- }
+@@ -1704,7 +1704,7 @@ dependencies = [
  
--# The real systemctl would talk to the systemd of whoever runs this suite.
-+# The real systemctl would talk to the systemd of whoever runs this suite, and
-+# stop their own Freenet. This one has no service loaded, for every case below.
- stubs=$(mktemp -d)
--printf '#!/bin/sh\nexit 0\n' >"$stubs/systemctl"
-+# shellcheck disable=SC2016  # expanded by the stub
-+printf '#!/bin/sh\n[ "$2" != status ]\n' >"$stubs/systemctl"
- chmod +x "$stubs/systemctl"
-+PATH="$stubs:$PATH"
- 
- run_case() {
-     # $1: test name, rest: args passed to uninstall.sh
-@@ -71,7 +74,7 @@ run_case() {
-     # Plant a sibling file so we can verify shared XDG parents survive.
-     echo "other app" > "$home/.local/share/other-app.txt"
- 
--    PATH="$stubs:$PATH" HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" "$@" </dev/null \
-+    HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" "$@" </dev/null \
-         >"$home/out.log" 2>&1
-     status=$?
- 
-@@ -117,6 +120,108 @@ fi
- finish_case
- cleanup_case
- 
-+# ── Case 1b: --purge keeps the data of a running node ──────────────────────
-+#
-+# A node holds a lock on its database: db/db, or db/local/db for `freenet local`.
-+
-+if [ "$(uname -s)" = "Linux" ] && command -v flock >/dev/null 2>&1; then
-+    for db in db/db db/local/db; do
-+        case_name="--purge keeps the data of a running node ($db)"
-+        case_fails_before=$fails
-+        home=$(mktemp -d)
-+        data="$home/.local/share/freenet"
-+        mkdir -p "$data/db/local" "$home/.config/freenet"
-+        touch "$data/$db"
-+        (flock -x 9 && touch "$home/locked" && exec sleep 60) 9<"$data/$db" &
-+        node=$!
-+        while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
-+        for running in yes no; do
-+            if [ "$running" = no ]; then
-+                kill "$node"
-+                wait "$node" 2>/dev/null
-+            fi
-+            HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 \
-+                sh "$UNINSTALL" --purge --yes </dev/null >"$home/out.log" 2>&1
-+            st=$?
-+            if [ "$running" = yes ]; then
-+                [ "$st" -ne 0 ] || fail "$case_name" "exited 0 while the node ran"
-+                grep -q "The data was not removed" "$home/out.log" ||
-+                    fail "$case_name" "output: $(cat "$home/out.log")"
-+                assert_present "$case_name" "$data/$db"
-+                assert_present "$case_name" "$home/.config/freenet"
-+            else
-+                [ "$st" -eq 0 ] || fail "$case_name" "exited $st after the node stopped"
-+                assert_absent "$case_name" "$data"
-+            fi
-+        done
-+        if [ "$fails" -eq "$case_fails_before" ]; then
-+            pass "$case_name"
-+        fi
-+        rm -rf "$home"
-+    done
-+
-+    # $1: test name, $2: exit status, $3: "kept" or "gone", $4: PATH prefix. Uses $home.
-+    lock_case() {
-+        case_fails_before=$fails
-+        PATH="${4:-}$PATH" HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" \
-+            FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" --purge --yes </dev/null >"$home/out.log" 2>&1
-+        st=$?
-+        [ "$st" -eq "$2" ] || fail "$1" "exit $st, output: $(cat "$home/out.log")"
-+        if [ "$3" = kept ]; then
-+            assert_present "$1" "$home/.local/share/freenet/db/db"
-+        else
-+            assert_absent "$1" "$home/.local/share/freenet"
-+        fi
-+        if [ "$fails" -eq "$case_fails_before" ]; then pass "$1"; fi
-+        rm -rf "$home"
-+    }
-+    lock_home() {
-+        home=$(mktemp -d)
-+        mkdir -p "$home/.local/share/freenet/db"
-+        touch "$home/.local/share/freenet/db/db"
-+    }
-+
-+    lock_home
-+    (flock -x 9 && touch "$home/locked" && exec sleep 2) 9<"$home/.local/share/freenet/db/db" &
-+    node=$!
-+    while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
-+    lock_case "--purge waits for a node that is shutting down" 0 gone
-+
-+    lock_home
-+    mkdir -p "$home/shims" "$home/.config/systemd/user"
-+    touch "$home/.config/systemd/user/freenet.service"
-+    (flock -x 9 && touch "$home/locked" && exec sleep 60) 9<"$home/.local/share/freenet/db/db" &
-+    node=$!
-+    while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
-+    # shellcheck disable=SC2016  # expanded by the stub
-+    printf '#!/bin/sh\n[ "$2" != stop ] || kill %s\n' "$node" >"$home/shims/systemctl"
-+    chmod +x "$home/shims/systemctl"
-+    lock_case "--purge stops the service before it looks for a running node" 0 gone "$home/shims:"
-+    kill "$node" 2>/dev/null
-+
-+    lock_home
-+    mkdir "$home/shims"
-+    printf '#!/bin/sh\necho "flock: : No locks available" >&2\nexit 1\n' >"$home/shims/flock"
-+    chmod +x "$home/shims/flock"
-+    lock_case "--purge goe
+ [[package]]
+ name = "freenet"
+-version = "1.0.1"
++version = "1.0.2"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `scripts/uninstall.sh` (modified, +31/-0)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -229,6 +229,35 @@ stop_user_service() {
-     fi
- }
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "1.0.1"
++version = "1.0.2"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.345"
++version = "0.3.346"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v1.0.1/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v1.0.2/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
-+# --- Linux helpers ---------------------------------------------------------
-+
-+# Fail if a node still has its database open after a few seconds: it holds a lock
-+# on the file while it runs. Without `flock` (util-linux, BusyBox) this cannot tell.
-+linux_ensure_stopped() {
-+    command -v flock >/dev/null 2>&1 || return 0
-+    le_wait=5
-+    # A network node's database, and that of `freenet local`.
-+    for le_db in "${HOME}/.local/share/freenet/db/db" "${HOME}/.local/share/freenet/db/local/db"; do
-+        [ -e "$le_db" ] || continue
-+        [ -r "$le_db" ] ||
-+            error "The data was not removed. Could not check whether a node is using ${le_db}.
-+If one is, stop it. Then run this again with --purge, as a user who may read that file."
-+        while :; do
-+            le_status=0
-+            le_error=$(flock -s -n "$le_db" true 2>&1) || le_status=$?
-+            # 1 is "locked", unless flock itself prints an error: BusyBox does that and
-+            # exits 1 on a file system without locks.
-+            [ "$le_status" -eq 1 ] || break
-+            case "$le_error" in *"flock: "*) break ;; esac
-+            [ "$le_wait" -gt 0 ] ||
-+                error "The data was not removed. A running Freenet node is using ${HOME}/.local/share/freenet.
-+Stop it, then run this again with --purge."
-+            sleep 1
-+            le_wait=$((le_wait - 1))
-+        done
-+    done
-+}
-+
- # --- macOS helpers ---------------------------------------------------------
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v1.0.1/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v1.0.2/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
+ 
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "1.0.1", features = ["testing"] }
++freenet = { path = "../core", version = "1.0.2", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 3: `de33bd43` (2026-12-30)
+**Commit Message**: docs(playwright): say the shell suite needs three browsers, not one (#7032)
+
+**File**: `.github/workflows/playwright-shell.yml` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ name: Shell Playwright E2E
+ # (#3842, #3849, #3852, #3854) shipped to production through that gap. This job
+ # boots a node (via the #[freenet_test] harness in
+ # crates/core/tests/playwright_shell.rs), publishes a fixture webapp, and drives
+-# the injected JS against headless Chromium with Playwright.
++# the injected JS in headless Chromium, Firefox and WebKit with Playwright.
  #
- # Freenet.app opened from Finder is not a launchd job of ours, so unloading the
-@@ -680,6 +709,8 @@ if should_purge; then
-         # And root's: sudo keeps $HOME on a Mac, so a node started with it uses
-         # this user's directories.
-         mac_ensure_stopped "$(id -u) 0" "The data was not removed."
-+    else
-+        linux_ensure_stopped
-     fi
-     info "Removing data, config, cache, and logs..."
-     if [ "$OS" = "linux" ]; then
+ # NOT a required check (yet): it is path-filtered to the server JS + the test
+ # harness, so it does not run on every PR. A path-filtered workflow does not
+```
+
+**File**: `crates/core/tests/playwright/README.md` (modified, +3/-3)
+```diff
+@@ -3,8 +3,8 @@
+ Browser smoke tests for the Freenet gateway **shell + sandboxed iframe
+ postMessage contract** (freenet/freenet-core#3856).
+ 
+-These exercise, against a real headless Chromium, the JavaScript the node
+-injects into the shell page and the sandboxed iframe — `SHELL_BRIDGE_JS`,
++These exercise, in real headless Chromium, Firefox and WebKit, the JavaScript
++the node injects into the shell page and the sandboxed iframe — `SHELL_BRIDGE_JS`,
+ `WEBSOCKET_SHIM_JS`, `NAVIGATION_INTERCEPTOR_JS` in
+ `crates/core/src/server/path_handlers.rs` — and the CSP headers it serves
+ (`SHELL_PAGE_CSP`, `sandbox_csp_for_origin` in
+@@ -55,7 +55,7 @@ deterministic per fdev version. See `crates/website-contract/README.md` for the
+ ```bash
+ # one-time, from this directory:
+ npm ci
+-npx playwright install --with-deps chromium
++npx playwright install --with-deps chromium firefox webkit
+ 
+ # from the workspace root:
+ cargo build --bin fdev
+```
+
+**File**: `crates/core/tests/playwright/tests/dashboard-connection.spec.ts` (modified, +3/-2)
+```diff
+@@ -204,8 +204,9 @@ test.describe("dashboard when the node stops answering", () => {
+     });
+     // Three downloads of a minute each, with 5 s before each one. Skip all but
+     // the end of the third: at 1 s of page time per poll, a busy machine needs
+-    // all of the 20 s for the rest. Each step ends just after a download does,
+-    // because Firefox sees that it failed only once the clock stops running.
++    // all of the 20 s for the rest. The first two steps each end just after a
++    // download does, because Firefox sees that it failed only once the clock
++    // stops running. The last ends about 13 s before the third download does.
+     for (const ms of [66_000, 66_000, 50_000]) {
+       await page.clock.runFor(ms);
+       await expect(page.locator("#connection-banner")).toBeEmpty();
+```
+
+**File**: `crates/core/tests/playwright/tests/shell.spec.ts` (modified, +2/-2)
+```diff
+@@ -9,8 +9,8 @@ import {
+ // Smoke tests for the Freenet gateway shell + sandboxed iframe postMessage
+ // contract (freenet/freenet-core#3856).
+ //
+-// These exercise, against a real headless Chromium, the JavaScript the node
+-// injects into the shell page and the sandboxed iframe
++// These exercise, in real headless Chromium, Firefox and WebKit, the JavaScript
++// the node injects into the shell page and the sandboxed iframe
+ // (crates/core/src/server/path_handlers.rs: SHELL_BRIDGE_JS,
+ // WEBSOCKET_SHIM_JS, NAVIGATION_INTERCEPTOR_JS) and the CSP headers it serves
+ // (crates/core/src/server/client_api.rs: SHELL_PAGE_CSP, sandbox_csp_for_origin).
+```
+
+**File**: `crates/core/tests/playwright/tests/websocket-shim.spec.ts` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ import { join } from "node:path";
+ // `memory.buffer` would detach ALL of WASM memory and crash the app), it copies
+ // the view out once in-process via `.slice()` and transfers that copy's buffer.
+ //
+-// These tests load the real shim JS in a headless Chromium, stub
++// These tests load the real shim JS in each headless browser, stub
+ // `window.parent.postMessage` (top-level page, so `window.parent === window`)
+ // to capture the exact transfer list the shim passes, and assert the transfer
+ // semantics per payload type. The stub deliberately does NOT forward to the
+```
+
+**File**: `crates/core/tests/playwright_shell.rs` (modified, +2/-2)
+```diff
+@@ -9,8 +9,8 @@
+ //! only guarded by a Rust-level substring assertion on the emitted JS, and
+ //! each review note said "this should really be a browser test". This harness
+ //! closes that gap: it boots a real node, publishes a fixture webapp, and runs
+-//! the injected shell/iframe JavaScript against a headless Chromium via
+-//! Playwright.
++//! the injected shell/iframe JavaScript in headless Chromium, Firefox and
++//! WebKit via Playwright.
+ //!
+ //! ## Architecture
+ //!
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7022** (2026-12-29): ci: show the regressions Criterion finds in the benchmark report (@sanity)
-- **PR #7021** (2026-12-29): fix(installer): treat 'curl | doas sh' like 'curl | sudo sh' (@sanity)
-- **PR #7020** (2026-12-29): fix(uninstall): keep the data of a node that is still running (@sanity)
-- **PR #7019** (2026-12-29): ci: give macOS Service Unit 60 minutes so a cold run can finish (@sanity)
-- **PR #7018** (2026-12-29): fix(installer): stop advising commands the sudo user can't run (@sanity)
-- **PR #7017** (2026-12-29): fix(installer): see the sudo user's own service after 'curl | sudo sh' (@sanity)
+- **PR #7034** (2026-12-30): ci: do not call a GitHub rate limit a broken updater (@sanity)
+- **PR #7033** (2026-12-30): build: sync main to 1.0.2 after release (@sanity)
+- **PR #7032** (2026-12-30): docs(playwright): say the shell suite needs three browsers, not one (@sanity)
+- **PR #7031** (2026-12-30): ci: keep the Rust cache key the same on every runner image (@sanity)
+- **PR #7028** (2026-12-30): fix(broadcast): keep small updates to a large busy contract small (@sanity)
+- **PR #7027** (2026-12-30): test(quic): fail a test for lack of progress, not for being slow (@sanity)
 
 ---
 
@@ -2702,63 +2100,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: show the regressions Criterion finds in the benchmark report
+## X. test(quic): fail a test for lack of progress, not for being slow
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmarks-extended.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/transport/quic/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a1453fe`: ci: show the regressions Criterion finds in the benchmark report. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6656f2d`: test(quic): fail a test for lack of progress, not for being slow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks-extended.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/transport/quic/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # PRs only get the step summary, not failures
-          if [ $PARSE_EXIT -eq 2 ]; then
-            cat parsed_output.txt  # the parser's error, for the job log
-      # PRs only get the step summary, not failures. No benchmark in this suite
-      # counts as a throughput benchmark while the groups in #5932 are disabled,
-      # so this cannot fire yet. Two runs of the same code can differ by more
-      # than 25% on shared runners: revisit the threshold before enabling them.
+/// How long, in real time, a QUIC test's main future may go without being
+/// polled before the test is failed ([`bounded`]).
+/// How long a QUIC test may run in all, in real time, however busy its main
+/// future is. Only a test that loops without finishing should get here: it is
+/// far above what the slowest one needs on a machine with many times more work
+/// than cores. It serves plain `cargo test`: in CI, nextest ends any test
+/// sooner (`slow-timeout` in `.config/nextest.toml`), without this message.
+const WATCHDOG_TOTAL: Duration = Duration::from_secs(20 * 60);
+
+/// it if its main future is not polled for [`WATCHDOG`]. A quinn driver that
+/// spins (a poller that says writable while every send is refused) never
+/// yields, so a test on the test's own runtime would hang `cargo test` forever
+///
+/// The limit is on time without progress, not on the whole run, because a
+/// busy machine makes an honest test arbitrarily slow. The runtime has one
+/// thread, so a task that never yields stops the main future's polls, while
+/// [`drive`] yields to the runtime many times per step of the virtual clock and
+/// so keeps them coming at any speed. A test that spins but does yield is
+/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    # PRs only get informational comments, not failures
-          if [ $PARSE_EXIT -eq 0 ]; then
-            echo "regression_detected=false" >> $GITHUB_OUTPUT
-            echo "severe_regression=false" >> $GITHUB_OUTPUT
-          elif [ $PARSE_EXIT -eq 1 ]; then
-            echo "regression_detected=true" >> $GITHUB_OUTPUT
-            echo "severe_regression=false" >> $GITHUB_OUTPUT
-          elif [ $PARSE_EXIT -eq 2 ]; then
-            echo "regression_detected=true" >> $GITHUB_OUTPUT
-            echo "regression_detected=false" >> $GITHUB_OUTPUT
-      # Post PR comment if regressions detected
-      - name: Comment on PR
-        if: github.event_name == 'pull_request' && steps.parse_results.outputs.regression_detected == 'true'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const fs = require('fs');
-
-            let body;
-            try {
-              body = fs.readFileSync('bench_pr_comment.md', 'utf8');
-            } catch (error) {
-              body = `## ⚠️ Extended Benchmark Regressions Detected
-
-            Some extended benchmarks show performance regressions.
-
-            **Note**: Extended benchmarks include high-latency and packe
+/// How long a QUIC test may run, in real time, before it is failed.
+/// it if it has not finished within [`WATCHDOG`]. A quinn driver that spins
+/// (a poller that says writable while every send is refused) never yields,
+/// so a test on the test's own runtime would hang `cargo test` forever
+        let outcome =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| runtime.block_on(test())));
+    match finished.recv_timeout(WATCHDOG) {
+        Ok(Ok(())) => {}
+        Ok(Err(panic)) => std::panic::resume_unwind(panic),
+        Err(_) => panic!(
+            "the test did not finish within {WATCHDOG:?}; a QUIC driver is probably \
+             spinning without yielding"
+        ),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a1453fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6656f2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

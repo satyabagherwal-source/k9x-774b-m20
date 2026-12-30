@@ -4,22 +4,22 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "7cd56fca",
+  "source_version": "bc69cc9a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T21:33:34.441Z",
+  "timestamp": "2026-12-30T07:28:06.512Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `7cd56fca`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T21:33:34.441Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `bc69cc9a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:28:06.512Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `slatedb/slatedb` (Commit: `7cd56fca`)
+- **Target Repository**: `slatedb/slatedb` (Commit: `bc69cc9a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:33:31.268Z  
+> **Harvest Timestamp**: 2026-12-30T07:28:02.908Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3947 stars
+- **Stars / Engagement**: 3949 stars
 
 ---
 
@@ -1103,11 +1103,18 @@ impl CompactorStateWriter {
         )
         .await?;
         let stored_compactions =
-            match StoredCompactions::try_load(compactions_store.clone()).await? {
-                Some(compactions) => compactions,
-                None => {
-                    info!("creating new compactions file [compactor_epoch=0]");
-                    StoredCompactions::create(compactions_store.clone(), 0).await?
+            if let Some(stored) = StoredCompactions::try_load(compactions_store.clone()).await? {
+                stored
+            } else {
+                info!("creating new compactions file [compactor_epoch=0]");
+                match StoredCompactions::create(compactions_store.clone(), 0).await {
+                    Ok(stored) => stored,
+                    Err(err) if err.is_sequenced_write_conflict() => {
+                        // A retried create can land behind the GC boundary after
+                        // an Admin submission. Fence the latest version instead.
+                        StoredCompactions::load(compactions_store).await?
+                    }
+                    Err(err) => return Err(err),
                 }
             };
         let fenceable_compactions = FenceableCompactions::init_with_epoch(
@@ -1140,18 +1147,7 @@ impl CompactorStateWriter {
     pub(crate) async fn load_compactions(&mut self) -> Result<(), SlateDBError> {
         self.compactions.refresh().await?;
         self.state
-            .merge_remote_compactions(self.compactions.prepare_dirty()?);
-        Ok(())
-    }
-
-    /// Refreshes compactions first, then manifests, to preserve a consistent ordering.
-    ///
-    /// ## Returns
-    /// - `Ok(())` after state is refreshed, or `SlateDBError` on failure.
-    pub(crate) async fn refresh(&mut self) -> Result<(), SlateDBError> {
-        self.load_compactions().await?;
-        self.load_manifest().await?;
-  
+            .merge_remote_compact
 ```
 
 ### Core Architecture Module: `slatedb/src/db_state.rs`
@@ -2361,185 +2357,326 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5871fdf` (2026-12-28)
-**Commit Message**: fix: prevent stale compaction workers from reopening finished compactions (#2431)
+### Incident Patch 1: `bc69cc9a` (2026-12-30)
+**Commit Message**: Fix panic when WalFileIterator::next is called after an error (#2445)
 
-**File**: `slatedb/src/compaction_worker.rs` (modified, +183/-11)
+**File**: `slatedb/src/wal/slatedb/sst_iterator.rs` (modified, +94/-8)
 ```diff
-@@ -547,8 +547,7 @@ impl CompactionWorkerHandler {
-                     Self::stop_compaction_job(&self.executor, &mut self.job_progress, id);
-                     continue;
-                 };
--                if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str())
--                {
-+                if !existing.is_running_on(&self.worker_id) {
-                     info!(
-                         "heartbeat: lost ownership [worker_id={}, compaction_id={}]; stopping execution",
-                         self.worker_id,
-@@ -592,10 +591,15 @@ impl CompactionWorkerHandler {
-         }
+@@ -68,6 +68,9 @@ pub(crate) struct WalSstIterator {
+     fetch_tasks: VecDeque<FetchTask>,
+     table_store: Arc<WalTableStore>,
+     options: WalSstIteratorOptions,
++    /// The first error from `next`. Each later call returns it again, because the
++    /// iterator would otherwise skip the rows of the failed fetch.
++    invalidated_error: Option<SlateDBError>,
+ }
+ 
+ impl WalSstIterator {
+@@ -86,6 +89,7 @@ impl WalSstIterator {
+             fetch_tasks: VecDeque::new(),
+             table_store,
+             options,
++            invalidated_error: None,
+         })
      }
  
--    /// Writes `Compacted` (with the produced output recorded on the job's
--    /// subcompaction) for a successfully executed job. Only writes if the worker
--    /// still owns the entry; otherwise it has been reclaimed and the produced
--    /// SSTs become orphans (collected by GC).
-+    /// Records the output SSTs on the compaction and marks it `Compacted`
-+    /// only if the job is still `Running` on this worker.
-+    ///
-+    /// Rechecks both status and ownership after each write conflict. A
-+    /// `Completed` or `Failed` job may still carry this worker's ID, and
-+    /// marking it `Compacted` again would reopen it.
-+    ///
-+    /// If the entry is missing or the claim is stale, skips the write and
-+    /// leaves any unreferenced output SSTs for GC.
-     async fn write_compacted(
-         &mut self,
-         compaction_id: Ulid,
-@@ -612,7 +616,7 @@ impl CompactionWorkerHandler {
-                 );
-                 return Ok(());
-             };
--            if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str()) {
-+            if !existing.is_running_on(&self.worker_id) {
-                 info!(
-                     "lost ownership before completion; dropping [id={}, status={:?}, owner={:?}]",
-                     compaction_id,
-@@ -674,13 +678,12 @@ impl CompactionWorkerHandler {
-                 );
-                 return Ok(());
-             };
--            let compaction_owner = existing.worker().map(|w| w.worker_id.as_str());
--            if compaction_owner != Some(worker_id) {
-+            if !existing.is_running_on(worker_id) {
-                 info!(
--                    "compaction is not owned by this worker, no claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
-+                    "no running claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
-                     worker_id,
-                     compaction_id,
--                    compaction_owner
-+                    existing.worker().map(|w| &w.worker_id)
-                 );
-                 return Ok(());
-             }
-@@ -848,6 +851,7 @@ mod tests {
+@@ -96,8 +100,20 @@ impl WalSstIterator {
+         self.do_spawn_fetches(false)
      }
  
-     struct WorkerFixture {
-+        object_store: Arc<dyn ObjectStore>,
-         compactions_store: Arc<CompactionsStore>,
-         executor: Arc<NoopExecutor>,
-         handler: CompactionWorkerHandler,
-@@ -919,6 +923,7 @@ mod tests {
-                 .expect("compactions file seeded above");
- 
-             Self {
-+                object_store,
-                 compactions_store,
-                 executor,
-                 handler,
-@@ -932,6 +937,10 @@ mod tests {
-         async fn seed_scheduled_compaction(&self, id: Ulid, sources: Vec<SourceId>) {
-             let spec = CompactionSpec::new(sources, 0);
-             let compaction = Compaction::new(id, spec).with_status(CompactionStatus::Scheduled);
-+            self.store_compaction(compaction).await;
+-    /// Returns the next WAL row in ascending sequence order.
++    /// Returns the next WAL row in ascending sequence order. After an error, each
++    /// later call returns the same error.
+     pub(crate) async fn next(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
++        if let Some(error) = &self.invalidated_error {
++            return Err(error.clone());
 +        }
++        let result = self.next_inner().await;
++        if let Err(error) = &result {
++            self.invalidated_error = Some(error.clone());
++        }
++        result
++    }
 +
-+        async fn store_compaction(&self, compaction: Compaction) {
-             let mut stored = StoredCompactions::try_load(self.compactions_store.clone())
-                 .await
-                 .unwrap()
-@@ -1110,6 +1119,169 @@ mod tests {
-         assert!(fx.handler.job_progress.contains_key(&next_id));
++    async fn next_inner(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
+         loop {
+             if let Some(iter) = &mut self.block_iter {
+                 if let Some(row) = iter.next().await? {
+@@ -189,15 +205,14 @@ impl WalSstIterator {
+                 self.do_spawn_fetches(true);
+             }
+ 
+-            let fetched_blocks = match self.fetch_tasks.front_mut() {
+-                Some(FetchTask::InFlight { join_handle, .. }) => Some(
+-                    join_handle
+-                        .await
+-                        .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??,
+-                ),
++            // Await a mutable reference so cancellation leaves the task in the queue.
++            let fetch_result = match self.fetch_tasks.front_mut() {
++                Some(FetchTask::InFlight { join_handle, .. }) => Some(join_handle.await),
+                 _ => None,
+             };
+-            if let Some(blocks) = fetched_blocks {
++            if let Some(result) = fetch_result {
++                // Remove the finished task before returning its error. A `JoinHandle`
++                // panics if it is polled again after it completes.
+                 let buffer_guard = match self.fetch_tasks.pop_front().expect("task must exist") {
+                     FetchTask::InFlight {
+                         _fetch_guard: fetch_guard,
+@@ -209,6 +224,8 @@ impl WalSstIterator {
+                     }
+                     FetchTask::Finished { .. } => unreachable!("task state changed unexpectedly"),
+                 };
++                let blocks = result
++                    .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??;
+                 self.fetch_tasks.push_front(FetchTask::Finished {
+                     blocks,
+                     _buffer_guard: buffer_guard,
+@@ -254,6 +271,7 @@ fn block_fetch_join_error(error: JoinError, wal_id: u64) -> SlateDBError {
+ 
+ #[cfg(test)]
+ mod tests {
++    use futures::FutureExt;
+     use object_store::memory::InMemory;
+     use object_store::path::Path;
+     use object_store::ObjectStore;
+@@ -414,4 +432,72 @@ mod tests {
+         drop(iter);
+         assert!(buffer_limiter.allocate(buffer_usage, false).is_some());
+     }
++
++    #[tokio::test]
++    async fn repeats_error_after_failed_fetch() {
++        let store = test_store();
++        let rows = test_rows();
++        let table = write_test_wal(&store, 1, &rows).await;
++        let options = WalSstIteratorOptions::default();
++        let fetch_limiter = options.fetch_limiter.clone();
++        let mut iter = WalSstIterator::new(table, Arc::clone(&store), options)
++            .await
++            .unwrap();
++        store.delete_sst(1.into()).await.unwrap();
++
++        let first = iter.next().await.unwrap_err();
++        assert!(first.has_object_store_not_found());
++        assert!(iter.fetch_tasks.is_empty());
++        assert!(fetch_limiter.allocate(1, false).is_some());
++
++        // Restore the file. The iterator must not skip the failed blocks and continue.
++        write_test_wal(&store, 1, &rows).await;
++        for _ in 0..2 {
++            let next = iter.next().await.unwrap_err();
++            assert_eq!(next.to_string(), first.to_string());
++            assert!(next.has_object_store_not_found());
++        }
++    }
++
++    #[tokio::test]
++    async fn repeats_error_after_panicked_fetch_task() {
++        let store = test_store();
++        let table = write_test_wal(&store, 1, &test_rows()).await;
++        let mut iter = WalSstIterator::new(table, store, WalSstIteratorOptions::default())
++            .await
++            .unwrap();
++        let (fetch_guard, buffer_guard) = iter.allocate_fetch_resources(1, true).unwrap();
++        iter.fetch_tasks.push
+```
+
+**File**: `slatedb/src/wal_reader.rs` (modified, +51/-1)
+```diff
+@@ -245,7 +245,7 @@ mod tests {
+     use crate::config::{FlushOptions, FlushType, PutOptions, WriteOptions};
+     use crate::test_utils::StringConcatMergeOperator;
+     use crate::types::ValueDeletable;
+-    use crate::Db;
++    use crate::{Db, WriteBatch};
+     use object_store::memory::InMemory;
+     use object_store::ObjectStoreExt;
+ 
+@@ -522,6 +522,56 @@ mod tests {
+         assert!(has_not_found_object_store_source(&err));
      }
  
 +    #[tokio::test]
-+    async fn test_worker_ignores_finished_jobs_with_stale_worker_id() {
-+        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
-+            let mut fx = WorkerFixture::new("worker-A").await;
-+            let id = Ulid::from_parts(1, 0);
-+            let spec = CompactionSpec::new(vec![SourceId::SstView(fx.l0_view.id)], 0);
-+            // Older coordinators kept the worker ID after the job finished.
-+            let job = Compaction::new(id, spec)
-+                .with_status(status)
-+                .with_worker(Some(WorkerSpec::new(fx.worker_id.clone(), 1)));
-+            fx.store_compaction(job).await;
-+            let store = &fx.compactions_store;
-+            let before = store.read_latest_compactions().await.unwrap();
-+            let saved = before.compactions.get(&id).unwrap();
-+            assert_eq!(saved.worker().unwrap().worker_id, fx.worker_id);
-+
-+            fx.handler.job_progress.insert(id, None);
-+            fx.handler.heartbeat_owned_jobs().await.unwrap();
-+            assert_eq!(fx.executor.stopped_jobs(), vec![id]);
-+            assert!(fx.handler.job_pr
-```
-
-**File**: `slatedb/src/compactor_state.rs` (modified, +24/-2)
-```diff
-@@ -474,8 +474,7 @@ pub struct Compaction {
-     status: CompactionStatus,
-     /// The output of compaction. Only valid in Compacted state
-     output_ssts: Vec<SsTableHandle>,
--    /// The worker that has claimed this compaction. `None` means the
--    /// compaction is unclaimed (only valid when `status == Submitted`).
-+    /// The worker that claimed this compaction. The coordinator clears it on completion or failure.
-     worker: Option<WorkerSpec>,
-     ctx: Option<CompactionContext>,
- }
-@@ -694,6 +693,9 @@ impl Compaction {
-     /// Sets the current status of this compaction.
-     pub(crate) fn set_status(&mut self, status: CompactionStatus) {
-         self.status = status;
-+        if status.finished() {
-+            self.set_worker(None);
++    async fn test_iterator_repeats_error_after_failed_block_read() {
++        let main_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let path = "/test_wal_reader_failed_block_read";
++        let db = Db::open(path, main_store.clone()).await.unwrap();
++        // Exceed the 128 KiB cached footer, so that `next` must read from the object store.
++        let mut batch = WriteBatch::new();
++        for i in 0..64u32 {
++            batch.put(i.to_be_bytes(), vec![b'v'; 4096]);
 +        }
-         if status == CompactionStatus::Failed {
-             self.clear_ctx();
-         }
-@@ -704,6 +706,11 @@ impl Compaction {
-         self.worker = worker;
-     }
- 
-+    pub(crate) fn is_running_on(&self, worker_id: &str) -> bool {
-+        self.status() == CompactionStatus::Running
-+            && self.worker().is_some_and(|w| w.worker_id == worker_id)
++        db.write(batch).await.unwrap();
++        db.flush_with_options(FlushOptions {
++            flush_type: FlushType::Wal,
++        })
++        .await
++        .unwrap();
++
++        let wal_reader = WalReader::new(path, main_store.clone());
++        let wal_file = wal_reader.list(..).await.unwrap().pop().unwrap();
++        let location = wal_file.metadata().await.unwrap().metadata.location;
++        let mut iter = wal_file.iterator().await.unwrap();
++
++        // Delete the file as the garbage collector does.
++        let data = main_store
++            .get(&location)
++            .await
++            .unwrap()
++            .bytes()
++            .await
++            .unwrap();
++        main_store.delete(&location).await.unwrap();
++        let first = iter.next().await.unwrap_err();
++        assert_eq!(first.kind(), crate::ErrorKind::Data);
++        assert!(has_not_found_object_store_source(&first));
++
++        // Restore the file, as if the read error was transient.
++        main_store.put(&location, data.into()).await.unwrap();
++        let second = iter.next().await.unwrap_err();
++        assert_eq!(second.kind(), first.kind());
++        assert_eq!(second.to_string(), first.to_string());
++
++        // A new iterator recovers.
++        let mut iter = wal_file.iterator().await.unwrap();
++        let mut rows = 0;
++        while iter.next().await.unwrap().is_some() {
++            rows += 1;
++        }
++        assert_eq!(rows, 64);
 +    }
 +
-     /// Returns the worker that has claimed this compaction, if any.
-     pub fn worker(&self) -> Option<&WorkerSpec> {
-         self.worker.as_ref()
-@@ -1417,6 +1424,21 @@ mod tests {
-         .with_ctx(Some(CompactionContext::new(subcompactions, Some(0))))
+     #[tokio::test]
+     async fn test_iterator_returns_tombstones() {
+         let main_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+```
+
+---
+
+### Incident Patch 2: `00da3d95` (2026-12-29)
+**Commit Message**: Fix compactor startup when the first .compactions write conflicts (#2376)
+
+**File**: `slatedb/src/compactions_store.rs` (modified, +0/-1)
+```diff
+@@ -76,7 +76,6 @@ impl StoredCompactions {
+     /// Load the current compactions state from the supplied compactions store. If successful,
+     /// this method returns a [`Result`] with an instance of [`StoredCompactions`].
+     /// If no compactions could be found, the error [`LatestTransactionalObjectVersionMissing`] is returned.
+-    #[cfg(test)]
+     pub(crate) async fn load(store: Arc<CompactionsStore>) -> Result<Self, SlateDBError> {
+         Self::try_load(store)
+             .await?
+```
+
+**File**: `slatedb/src/compactor_state_protocols.rs` (modified, +77/-5)
+```diff
+@@ -195,11 +195,18 @@ impl CompactorStateWriter {
+         )
+         .await?;
+         let stored_compactions =
+-            match StoredCompactions::try_load(compactions_store.clone()).await? {
+-                Some(compactions) => compactions,
+-                None => {
+-                    info!("creating new compactions file [compactor_epoch=0]");
+-                    StoredCompactions::create(compactions_store.clone(), 0).await?
++            if let Some(stored) = StoredCompactions::try_load(compactions_store.clone()).await? {
++                stored
++            } else {
++                info!("creating new compactions file [compactor_epoch=0]");
++                match StoredCompactions::create(compactions_store.clone(), 0).await {
++                    Ok(stored) => stored,
++                    Err(err) if err.is_sequenced_write_conflict() => {
++                        // A retried create can land behind the GC boundary after
++                        // an Admin submission. Fence the latest version instead.
++                        StoredCompactions::load(compactions_store).await?
++                    }
++                    Err(err) => return Err(err),
+                 }
+             };
+         let fenceable_compactions = FenceableCompactions::init_with_epoch(
+@@ -420,6 +427,71 @@ mod tests {
+         assert!(matches!(compactions_result, Err(SlateDBError::Fenced)));
      }
  
-+    #[test]
-+    fn test_terminal_status_clears_worker() {
-+        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
-+            let id = Ulid::from_parts(1, 0);
-+            let spec = CompactionSpec::new(vec![SstView(id)], 0);
-+            let mut job = Compaction::new(id, spec)
-+                .with_status(CompactionStatus::Compacted)
-+                .with_worker(Some(WorkerSpec::new("worker-A".to_string(), 1)));
++    #[rstest::rstest]
++    #[case::already_exists(false)]
++    #[case::behind_gc_boundary(true)]
++    #[tokio::test]
++    async fn test_compactor_startup_survives_lost_create_response(#[case] gc_first_version: bool) {
++        let path = Path::from(ROOT);
++        let inner = Arc::new(InMemory::new());
++        let manifest_store = Arc::new(ManifestStore::new(&path, inner.clone()));
++        let system_clock = Arc::new(DefaultSystemClock::new());
++        StoredManifest::create_new_db(
++            manifest_store.clone(),
++            ManifestCore::new(),
++            system_clock.clone(),
++        )
++        .await
++        .unwrap();
 +
-+            job.set_status(status);
++        // Hold the compactor's create after it has observed an empty store.
++        let gated = Arc::new(GatedObjectStore::new(inner.clone()));
++        let compactions_store = Arc::new(CompactionsStore::new(&path, gated.clone()));
++        gated.put_opts_gate.close();
++        let startup = tokio::spawn(async move {
++            CompactorStateWriter::new(
++                manifest_store,
++                compactions_store,
++                system_clock,
++                &CompactorOptions::default(),
++                Arc::new(DbRand::new(7)),
++                None,
++            )
++            .await
++        });
++        tokio::time::timeout(
++            Duration::from_secs(5),
++            gated.put_opts_gate.wait_for_arrivals(1),
++        )
++        .await
++        .expect("compactor did not attempt to create the first compactions file");
 +
-+            assert!(job.worker().is_none());
++        // Model the successful first PUT whose response was lost. Admin writes
++        // version 2 before the blocked PUT retries version 1.
++        let store = Arc::new(CompactionsStore::new(&path, inner.clone()));
++        StoredCompactions::create(store.clone(), 0).await.unwrap();
++        let admin = AdminBuilder::new(ROOT, inner).build();
++        let submitted = admin
++            .submit_compaction(CompactionSpec::new(vec![], 0))
++            .await
++            .unwrap();
++        if gc_first_version {
++            store.advance_boundary(1).await.unwrap();
++            store.delete_compactions(1).await.unwrap();
 +        }
++        gated.put_opts_gate.release();
++
++        let writer = startup.await.unwrap().unwrap();
++        let latest = store.read_latest_compactions().await.unwrap();
++        assert_eq!(writer.manifest.local_epoch(), 1);
++        assert_eq!(
++            latest.compactions.compactor_epoch,
++            writer.manifest.local_epoch()
++        );
++        assert_eq!(latest.compactions.get(&submitted.id()), Some(&submitted));
++        assert_eq!(writer.state.compactions().value, latest.compactions);
 +    }
 +
      #[test]
-     #[should_panic(expected = "completed subcompactions must remain complete")]
-     fn test_subcompaction_completion_cannot_revert() {
+     fn test_compactor_state_to_view() {
+         let mut manifest = Manifest::initial(ManifestCore::new());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2445** (2026-12-30): Fix panic when WalFileIterator::next is called after an error (@Lushenwar)
+- **PR #2443** (2026-12-30): Simplify DbCache layers and API (@nomiero)
 - **PR #2441** (2026-12-28): Retry body errors for GETs without a range (@dzakat)
 - **PR #2436** (2026-12-27): Clarify that clone projections filter inherited SST views only (@mdelriolanse)
 - **PR #2431** (2026-12-28): fix: prevent stale compaction workers from reopening finished compactions (@hev)
 - **PR #2429** (2026-12-23): Fix swapped error log arguments in compaction validation (@criccomini)
-- **PR #2428** (2026-12-23): Fix links from website RFCs to source files on GitHub (@criccomini)
-- **PR #2427** (2026-12-23): Expose writer epochs in WAL reader batches (@criccomini)
 
 ---
 
@@ -2559,64 +2696,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent stale compaction workers from reopening finished compactions
+## X. panic when WalFileIterator::next is called after an error
 
 **RULE**:
-When implementing operations in `slatedb/src/compaction_worker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/wal/slatedb/sst_iterator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5871fdf`: prevent stale compaction workers from reopening finished compactions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc69cc9a`: panic when WalFileIterator::next is called after an error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/compaction_worker.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/wal/slatedb/sst_iterator.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                if !existing.is_running_on(&self.worker_id) {
-    /// Records the output SSTs on the compaction and marks it `Compacted`
-    /// only if the job is still `Running` on this worker.
-    ///
-    /// Rechecks both status and ownership after each write conflict. A
-    /// `Completed` or `Failed` job may still carry this worker's ID, and
-    /// marking it `Compacted` again would reopen it.
-    ///
-    /// If the entry is missing or the claim is stale, skips the write and
-    /// leaves any unreferenced output SSTs for GC.
-            if !existing.is_running_on(&self.worker_id) {
-            if !existing.is_running_on(worker_id) {
-                    "no running claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
-                    existing.worker().map(|w| &w.worker_id)
-        object_store: Arc<dyn ObjectStore>,
-                object_store,
-            self.store_compaction(compaction).await;
+    /// The first error from `next`. Each later call returns it again, because the
+    /// iterator would otherwise skip the rows of the failed fetch.
+    invalidated_error: Option<SlateDBError>,
+            invalidated_error: None,
+    /// Returns the next WAL row in ascending sequence order. After an error, each
+    /// later call returns the same error.
+        if let Some(error) = &self.invalidated_error {
+            return Err(error.clone());
         }
+        let result = self.next_inner().await;
+        if let Err(error) = &result {
+            self.invalidated_error = Some(error.clone());
+        }
+        result
+    }
 
-        async fn store_compaction(&self, compaction: Compaction) {
-    #[tokio::test]
-    async fn test_worker_ignores_finished_jobs_with_stale_worker_id() {
-        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
-            let m
+    async fn next_inner(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
+            // Await a mutable reference so cancellation leaves the task in the queue.
+            let fetch_result = match self.fetch_tasks.front_mut() {
+                Some(FetchTask::InFlight { join_handle, .. }) => Some(join_handle.await),
+            if let Some(result) = fetch_result {
+                // Remove the finished task before returning its error. A `JoinHandle`
+                // panics if it is polled again after it completes.
+                let blocks = result
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str())
-                {
-    /// Writes `Compacted` (with the produced output recorded on the job's
-    /// subcompaction) for a successfully executed job. Only writes if the worker
-    /// still owns the entry; otherwise it has been reclaimed and the produced
-    /// SSTs become orphans (collected by GC).
-            if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str()) {
-            let compaction_owner = existing.worker().map(|w| w.worker_id.as_str());
-            if compaction_owner != Some(worker_id) {
-                    "compaction is not owned by this worker, no claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
-                    compaction_owner
+    /// Returns the next WAL row in ascending sequence order.
+            let fetched_blocks = match self.fetch_tasks.front_mut() {
+                Some(FetchTask::InFlight { join_handle, .. }) => Some(
+                    join_handle
+                        .await
+                        .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??,
+                ),
+            if let Some(blocks) = fetched_blocks {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5871fdf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc69cc9a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -22816,3 +22816,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-30T07:10:11.985Z |
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `2fc556ba` | Multi-dimensional audit evidence | 2026-12-30T07:10:19.777Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7e2a19af` | Multi-dimensional audit evidence | 2026-12-30T07:10:24.720Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-30T07:27:50.457Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `857710f3` | Multi-dimensional audit evidence | 2026-12-30T07:27:52.772Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `dbb3a331` | Multi-dimensional audit evidence | 2026-12-30T07:27:58.412Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `a0b204ec` | Multi-dimensional audit evidence | 2026-12-30T07:28:01.024Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9b259641` | Multi-dimensional audit evidence | 2026-12-30T07:28:04.001Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `bc69cc9a` | Multi-dimensional audit evidence | 2026-12-30T07:28:05.795Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a6e1cd8a` | Multi-dimensional audit evidence | 2026-12-30T07:28:08.102Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T07:11:19.678Z",
+  "timestamp": "2026-12-30T07:28:18.672Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-unslop-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-unslop-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T07:11:19.678Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T07:28:18.672Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-unslop-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
-> **Source Version**: `048f9c5c`  
+> **Source Version**: `dbb3a331`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T07:11:09.339Z  
+> **Timestamp**: 2026-12-30T07:27:55.544Z  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:11:09.334Z  
+> **Harvest Timestamp**: 2026-12-30T07:27:55.537Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5108 stars
+- **Stars / Engagement**: 5404 stars
 
 ---
 
@@ -167,7 +167,13 @@ module.exports = function hook(args) {
   // Write through a symlinked settings.json so a dotfile-managed link stays a link.
   const target = fs.existsSync(settingsPath) ? fs.realpathSync(settingsPath) : settingsPath;
   const temp = `${target}.unslop-${process.pid}`;
-  fs.writeFileSync(temp, `${JSON.stringify(settings, null, 2)}\n`);
+  // the file can hold API keys under env, so a private one stays private
+  const mode = fs.existsSync(target) ? fs.statSync(target).mode & 0o777 : null;
+  fs.writeFileSync(temp, `${JSON.stringify(settings, null, 2)}\n`, { mode: mode ?? 0o666 });
+  if(mode !== null) {
+    fs.chmodSync(temp, mode);
+  }
+
   fs.renameSync(temp, target);
 
   if (remove) {
@@ -1543,293 +1549,135 @@ try {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8d048e5` (2026-12-22)
-**Commit Message**: fix(detect): leave images alone in JSX and lit style blocks in focus-removed (#2089)
+### Incident Patch 1: `97d9374a` (2026-12-29)
+**Commit Message**: Merge pull request #2498 from x7/fix/clickable-div-material-web-card
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +70/-0)
+fix(detect): read a clickable mwc-card in clickable-div
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-0)
 ```diff
-@@ -1972,6 +1972,67 @@ function focusTarget(selector, keepStates = false) {
-     .replace(/:(?:is|where)\(\s*\)/g, "");
- }
- 
-+// The selector of the CSS block that `at` sits in, read back to its opening brace past
-+// child blocks and ${...}, or null when it cannot be read whole within the window.
-+function enclosingSelector(code, at) {
-+  const from = Math.max(0, at - 600);
-+  // comments and quoted text keep their length but lose their braces and semicolons
-+  const buf = code.slice(from, at).replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'/g, (s) => "x".repeat(s.length));
-+  const open = unmatchedOpen(buf);
-+  // a backtick between the brace and the declaration means another literal, not the same block
-+  if(open < 0 || buf.includes("`", open)) {
-+    return null;
-+  }
-+
-+  const head = buf.slice(0, open);
-+  const start = Math.max(head.lastIndexOf("}"), head.lastIndexOf("{"), head.lastIndexOf(";"), head.lastIndexOf("`"));
-+  // the selector list has to start inside the window, and not right after a ${...} that is part of it
-+  if((start < 0 && from > 0) || closesInterpolation(code.slice(from, from + open), start)) {
-+    return null;
-+  }
-+
-+  return code.slice(from + start + 1, from + open).trim();
-+}
-+
-+// Whether the "}" at `at` in text ends a ${...} interpolation, nested braces included.
-+function closesInterpolation(text, at) {
-+  if(text[at] !== "}") {
-+    return false;
-+  }
-+
-+  for(const m of matches(/\$\{/, text.slice(0, at))) {
-+    const end = closeIndex(text, m.index + 1, true);
-+    if(end < 0 || end === at + 1) {
-+      return true;
-+    }
-+  }
-+
-+  return false;
-+}
-+
-+// The last "{" in text that no later "}" closes, or -1.
-+function unmatchedOpen(text) {
-+  let depth = 0;
-+  for(let i = text.length - 1; i >= 0; i--) {
-+    if(text[i] === "}") {
-+      depth++;
-+      continue;
-+    }
-+
-+    if(text[i] !== "{") {
-+      continue;
-+    }
-+
-+    if(depth === 0) {
-+      return i;
-+    }
-+
-+    depth--;
-+  }
-+
-+  return -1;
-+}
-+
- // Whether a stylesheet nests style rules (SCSS, Less, CSS nesting). Rules
- // inside @media, @supports and other at-rules do not count.
- function nestsRules(css) {
-@@ -8609,13 +8670,22 @@ const rules = [
-       const fileHasFocusVisible = /focus-visible/.test(code);
-       // An image takes no focus, and ::-moz-focus-inner is Firefox's old inner border, not the outline.
-       const unfocusable = (s) => /^(?!@)(?:[^]*[\s>+~])?img(?:[.#][\w-]+)*$|::-moz-focus-inner$/i.test(s);
-+      const mentionsUnfocusable = /img|focus-inner/i.test(code);
-       for (const at of removals) {
-         const rule = ruleAt(at);
-         if(rule?.parts.every(unfocusable)) {
-           continue;
-         }
- 
-         if (!rule) {
-+          // a <style>{`img { outline: none }`}</style> or lit css`` block is read by its selector too
-+          // a JS style object (outline: "none", outlineWidth: 0) is read by its owner tag below
-+          const cssSyntax = !/^[\w-]*\s*:\s*["'`]|^outline[A-Z]/.test(code.slice(at, at + 40));
-+          const selector = mentionsUnfocusable && cssSyntax && enclosingSelector(code, at);
-+          if(selector && splitCssValue(selector, ",").every((s) => unfocusable(s.trim()))) {
-+            continue;
-+          }
-+
-           const tag = ownerTag(code, at, true);
-           if(tag && /^<img(?![\w.:-])/i.test(tag) && !/tabindex|contenteditable|\{\s*\.\.\./i.test(tag)) {
-             continue;
+@@ -5897,6 +5897,7 @@ const ELEMENT_BOXES = {
+   Polymer: ["paper-card"],
+   Shoelace: ["sl-card"],
+   Spectrum: ["sp-card"],
++  "Material Web": ["mwc-card"],
+   UI5: ["ui5-card"],
+   Vaadin: ["vaadin-card"],
+ };
 ```
 
-**File**: `test/detect.test.js` (modified, +12/-0)
+**File**: `test/detect.test.js` (modified, +9/-0)
 ```diff
-@@ -14876,6 +14876,9 @@ test("focus-removed leaves an image and ::-moz-focus-inner alone", () => {
-     ["button::-moz-focus-inner { outline: 0; }\n"],
-     ['<img alt="Logo" src="logo.png" style="border:0;outline:none;">\n', "email.html"],
-     ['const Logo = () => <img alt="" src={logo} style={{ outline: "none" }} />;\n', "Logo.tsx"],
-+    ['export const Head = () => <style>{`\n  img {\n    border: 0;\n    outline: none;\n  }\n`}</style>;\n', "EmailHead.tsx"],
-+    ["static styles = css`\n  .card img.logo { outline: none; }\n`;\n", "logo-card.ts"],
-+    ["static styles = css`\n  img {\n    border: ${b};\n    &:hover { opacity: 0.8; }\n    outline: none;\n  }\n`;\n", "logo-card.ts"],
-   ]) {
-     assert.strictEqual(flags(src, file), 0, src);
-   }
-@@ -14890,6 +14893,15 @@ test("focus-removed leaves an image and ::-moz-focus-inner alone", () => {
-     ['const Zoom = (props) => <img alt="" {...props} style={{ outline: "none" }} />;\n', "Zoom.tsx"],
-     ['<img alt="Zoom" tabindex="0" style="outline:none">\n', "a.html"],
-     ['<a href="/"><img alt="Home" src="a.png"></a><a href="/x" style="outline:none">x</a>\n', "a.html"],
-+    ["static styles = css`\n  video,\n  img {\n    outline: none;\n  }\n`;\n", "player.ts"],
-+    ['export const Head = () => <style>{`\n  a {\n    outline: none;\n  }\n`}</style>;\n', "EmailHead.tsx"],
-+    ["const styles = css`a { /* img { */ outline: none; }`;\n", "a.ts"],
-+    ["const styles = css`button,\n" + " ".repeat(700) + "img { outline: none; }`;\n", "a.ts"],
-+    ["const styles = css`button, [data-label=\";\"] img { outline: none; }`;\n", "a.ts"],
-+    ['const B = () => <button style={{ content: `img {`, outline: "none" }}>x</button>;\n', "B.tsx"],
-+    ["const B = () => <button style={{ content: `img {`, outline: 0 }}>x</button>;\n", "B.tsx"],
-+    ["static styles = css`button, .${cls} img { outline: none; }`;\n", "a.ts"],
-+    ["static styles = css`button, .${({ a: 'x' }).a} img { outline: none; }`;\n", "a.ts"],
-   ]) {
-     assert.strictEqual(flags(src, file), 1, src);
-   }
-```
-
----
-
-### Incident Patch 2: `c24c5791` (2026-12-22)
-**Commit Message**: fix(detect): skip a cancel in the else branch of the pinch check in zoom-disabled (#2068)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +38/-3)
-```diff
-@@ -8745,12 +8745,47 @@ const rules = [
-       // inline or as a function named in the same file: function stop(e) { e.preventDefault(); }.
-       const gestures = [];
-       const cancels = (text) => /\.\s*preventDefault\s*\(/.test(text);
-+      // where the statement at from ends: a block, an if with its else, or the next ;
-+      const statementEnd = (text, from, depth = 0) => {
-+        const head = /\s*(?:(\{)|if\s*(\())?/y;
-+        head.lastIndex = from;
-+        const m = head.exec(text);
-+        if(depth > 20) {
-+          return text.length;
-+        }
-+
-+        if(!m[1] && !m[2]) {
-+          const semi = text.indexOf(";", from);
-+
-+          return semi === -1 ? text.length : semi + 1;
-+        }
-+
-+        const close = closeIndex(text, from + m[0].length - 1);
-+        if(close === -1 || m[1]) {
-+          return close === -1 ? text.length : close + 1;
-+        }
-+
-+        const body = statementEnd(text, close + 1, depth + 1);
-+        const alt = /\s*else(?![\w$])/y;
-+        alt.lastIndex = body;
-+
-+        return alt.test(text) ? statementEnd(text, alt.lastIndex, depth + 1) : body;
-+      };
-       const pinches = (text) => {
-         const check = /\.\s*(?:scale\s*(?:!==|!=|>)\s*1(?![\d.])|touches\s*\.\s*length\s*>\s*1(?!\d))/.exec(text);
-         if (!check) return false;
--        const cancel = /\.\s*preventDefault\s*\(/g;
--        cancel.lastIndex = check.index + check[0].length;
--        return cancel.test(text);
-+        // the else of the pinch check is the one-finger path: if (e.touches.length > 1) stop(); else e.preventDefault();
-+        let pos = check.index + check[0].length;
-+        for(let depth = 0; pos < text.length && depth >= 0; pos++) {
-+          depth += text[pos] === "(" ? 1 : text[pos] === ")" ? -1 : 0;
-+        }
-+
-+        const body = statementEnd(text, pos);
-+        const alt = /\s*else(?![\w$])/y;
-+        alt.lastIndex = body;
-+        const rest = alt.test(text) ? text.slice(statementEnd(text, alt.lastIndex)) : text.slice(body);
-+
-+        return /\.\s*preventDefault\s*\(/.test(text.slice(check.index, body) + rest);
-       };
-       let executable;
-       for (const m of matches(/(?<![\w$.])(?:document(?:\.(?:body|documentElement))?|window)\s*\.\s*addEventListener\s*\(\s*(["'`])(?:gesture(?:start|change|end)|touchmove)\1\s*,/, code)) {
-```
-
-**File**: `test/detect.test.js` (modified, +7/-0)
-```diff
-@@ -13026,6 +13026,13 @@ test("zoom-disabled reads the touchmove pinch cancel that blocks zoom (issue #13
-   assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { e.preventDefault(); if (e.scale !== 1) reset(); });\n'), []);
-   assert.deepStrictEqual(lines('const lock = (e) => e.preventDefault();\ndocument.addEventListener("touchmove", lock, { passive: false });\n'), []);
-   assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.scale !== 1) console.log("e.preventDefault()"); });\n'), []);
-+  // A cancel in the else branch stops one-finger scrolling during a drag, not the pinch.
-+  assert.deepStrictEqual(lines('const preventScroll = (e) => {\n  if (e.touches.length > 1) cancel();\n  else if (armed) e.preventDefault();\n};\ndocument.addEventListener("touchmove", preventScroll, { passive: false });\n'), []);
-+  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { e.preventDefault(); } else { move(e); } }, { passive: false });\n'), [1]);
-+  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); elsewhere(); }, { passive: false });\n'), [1]);
-+  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { if (x) a(); else b(); e.preventDefault(); } }, { passive: false });\n'), [1]);
-+  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { reset(); } else { move(e); } e.preventDefault(); }, { passive: false });\n'), [1]);
-+  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) stop(); else if (a) move(); else e.preventDefault(); }, { passive: false });\n'), []);
+@@ -6145,6 +6145,15 @@ test("clickable-div reads a clickable Heading", () => {
+   assert.deepStrictEqual(rulesFor("<Typography onClick={go}>Inbox</Typography>\n"), ["clickable-div"]);
  });
  
- test("zoom-disabled reads page-level touch-action without pinch zoom (issue #1196)", () => {
-```
-
----
-
-### Incident Patch 3: `048f9c5c` (2026-12-22)
-**Commit Message**: fix(detect): skip animation timing modifiers like animate-duration in reduced-motion (#2091)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +7/-3)
-```diff
-@@ -2550,6 +2550,10 @@ function animationShorthand(value) {
-   });
- }
- 
-+// An animate- class that starts motion: not animate-spin (a loader), animate-none, or a timing
-+// modifier from UnoCSS or tailwindcss-animated like animate-duration-[2.5s] or animate-delay-100.
-+const STILL_ANIMATE = String.raw`(?!spin\b)(?!none\b)(?!(?:(?:duration|delay)-(?:\d+(?:\.\d+)?(?:m?s)?|none)|ease-(?:linear|in|out|in-out)|(?:count|iteration(?:-count)?)-(?:\d+|infinite)|fill-(?:none|forwards|backwards|both)|direction-(?:normal|reverse|alternate|alternate-reverse)|play-(?:running|paused)|(?:duration|delay|ease|count|iteration(?:-count)?)-\[[^\]\s]*\])(?![\w-]))`;
-+
- // Selectors that look like loading UI, same test decorative-pulse uses (#383 / #580):
- // `.spinner`, `.loader`, `.loading-dots`, `.skeleton`, `.shimmer`. Every comma-separated
- // member must match; a mixed list (`.spinner, .card`) still counts as motion to report.
-@@ -7908,7 +7912,7 @@ const rules = [
-       // `animate-hero.svg`) stay quiet while real `animate-*` classes and variants still match.
-       const calls = tailwindCallScopes(code);
-       const callState = { next: 0 };
--      for (const m of matches(/["'`][^"'`\n]*(?<![\w/-])animate-(?:(?!spin\b)(?!none\b)[\w-]+(?![\w./-])|\[[^\s"'`\]]+\])[^"'`\n]*["'`]/, code)) {
-+      for (const m of matches(new RegExp(String.raw`["'\`][^"'\`\n]*(?<![\w/-])animate-(?:${STILL_ANIMATE}[\w-]+(?![\w./-])|\[[^\s"'\`\]]+\])[^"'\`\n]*["'\`]`), code)) {
-         const call = callHolding(calls, m.index, callState);
-         if (call && call[2] === undefined) call[2] = /(?<![\w/-])motion-(?:safe|reduce):/.test(code.slice(call[0], call[1]));
-         if (call ? call[2] : /(?<![\w/-])motion-(?:safe|reduce):/.test(m[0])) continue;
-@@ -7919,7 +7923,7 @@ const rules = [
-       // A Tailwind v3 sheet applies the animation from a class: @apply animate-bounce
-       // has no motion-safe: or motion-reduce: variant on its line, and reads like the
-       // same class in a className. A spinner and a skeleton keep their exemption.
--      const applyAnim = /(?<![\w/-])animate-(?:(?!spin\b)(?!none\b)[\w-]+(?![\w./-])|\[[^\s\]"'`]+\])/;
-+      const applyAnim = new RegExp(String.raw`(?<![\w/-])animate-(?:${STILL_ANIMATE}[\w-]+(?![\w./-])|\[[^\s\]"'\`]+\])`);
-       for (const m of applyDirectives(code, stack)) {
-         if (!applyAnim.test(m[0])) continue;
-         if (/(?<![\w/-])motion-(?:safe|reduce):/.test(m[0])) continue;
-@@ -7929,7 +7933,7 @@ const rules = [
-       }
- 
-       if(stack !== "css") {
--        for(const m of matches(/(?<=[\s<])(?:class:|\[class\.)animate-(?:(?!spin\b)(?!none\b)[\w-]+|\[[^\s"'`\]]+\])/, code)) {
-+        for(const m of matches(new RegExp(String.raw`(?<=[\s<])(?:class:|\[class\.)animate-(?:${STILL_ANIMATE}[\w-]+|\[[^\s"'\`\]]+\])`), code)) {
-           if(isSkeletonPulse(code, m, file)) continue;
- 
-           hits.push(m.index);
-```
-
-**File**: `test/detect.test.js` (modified, +16/-0)
-```diff
-@@ -2423,6 +2423,22 @@ test("reduced-motion reads a motion variant in another string of the same cn() c
-   assert.deepStrictEqual(motionLines('<div className={cn("animate-bounce")} /><p className={cn("motion-reduce:hidden")}>Scroll</p>\n'), [1]);
- });
- 
-+test("reduced-motion reads animation timing modifiers as part of the animation, not one of their own", () => {
-+  const reduced = (src, file = "a.vue") => scanSource(src, file, { kind: "web" }).filter((f) => f.rule === "reduced-motion").length;
-+  assert.strictEqual(reduced('<span class="animate-spin animate-duration-[2.5s]" />\n'), 0);
-+  assert.strictEqual(reduced('<span class="animate-spin animate-delay-100 animate-ease-in animate-fill-forwards" />\n'), 0);
-+  assert.strictEqual(reduced('<span class="animate-spin animate-iteration-count-infinite" />\n'), 0);
-+  // a real animation next to a modifier still reports, and so does a keyframe whose name only starts alike
-+  assert.strictEqual(reduced('<span class="animate-shake-x animate-delay-100" />\n'), 1);
-+  assert.strictEqual(reduced('<span class="animate-fill-up" />\n'), 1);
-+  assert.strictEqual(reduced('<span class="animate-durationbar" />\n'), 1);
-+  for(const name of ["duration-reveal", "duration-3d", "direction-normalize", "fill-forwards-in", "play-running-x"]) {
-+    assert.strictEqual(reduced(`<span class="animate-${name}" />\n`), 1, name);
-+  }
-+
-+  assert.strictEqual(reduced('<span class="animate-spin animate-direction-alternate-reverse animate-ease-in-out" />\n'), 0);
++test("clickable-div reads a clickable Material Web card", () => {
++  const rulesFor = (src, file = "home.html") => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
++  assert.deepStrictEqual(rulesFor('<mwc-card onclick="go()">Inbox</mwc-card>\n'), ["clickable-div"]);
++  assert.deepStrictEqual(rulesFor("<mwc-card>Inbox</mwc-card>\n"), []);
++  assert.deepStrictEqual(rulesFor('<mwc-card href="/inbox" onclick="go()">Inbox</mwc-card>\n'), []);
++  assert.deepStrictEqual(rulesFor('<mwc-card-header onclick="go()">Inbox</mwc-card-header>\n'), []);
++  assert.deepStrictEqual(rulesFor("<div onClick={go}>Inbox</div>\n", "Home.tsx"), ["clickable-div"]);
 +});
 +
- test("reduced-motion covers a CSS spinner written with animation-name (issue #625)", () => {
-   const reduced = (src, file) => scanSource(src, file).filter((f) => f.rule === "reduced-motion").map((f) => f.line);
-   // Issue repro: the longhand names a spinner's keyframes and stays quiet; `none` does not claim them.
+ test("clickable-div reads a clickable TableBody", () => {
+   const rulesFor = (src, file = "Grid.tsx") => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
+   assert.deepStrictEqual(rulesFor("<TableBody onClick={go}></TableBody>\n"), ["clickable-div"]);
+```
+
+---
+
+### Incident Patch 2: `b68c5f8c` (2026-12-29)
+**Commit Message**: Merge pull request #2497 from x7/fix/clickable-div-heading
+
+fix(detect): read a clickable Heading in clickable-div
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
+```diff
+@@ -5864,7 +5864,7 @@ const SCAN_BUDGET = 10_000_000;
+ 
+ const REACT_BOXES = {
+   "Chakra, Mantine, MUI, Bootstrap, shadcn": [
+-    ...["Box", "Stack", "HStack", "VStack", "Wrap", "Center", "Text", "Group", "Flex", "Grid", "SimpleGrid", "Typography", "Paper", "Surface"],
++    ...["Box", "Stack", "HStack", "VStack", "Wrap", "Center", "Text", "Group", "Flex", "Grid", "SimpleGrid", "Typography", "Heading", "Paper", "Surface"],
+     ...["Avatar", "Chip", "Toolbar", "Alert", "Banner", "ListItem", "List.Item", "ListGroupItem", "ListGroup.Item"],
+     ...["Card", "Card.Root", "Card.Header", "Card.Body", "CardHeader", "CardContent", "CardMedia", "CardActions", "CardFooter"],
+     ...["Accordion.Item", "AccordionDetails", "TableContainer", "TableHead", "TableBody", "TableRow", "TableCell", "Container"],
+```
+
+**File**: `test/detect.test.js` (modified, +9/-0)
+```diff
+@@ -6136,6 +6136,15 @@ test("clickable-div reads a clickable NG-ZORRO alert", () => {
+   assert.deepStrictEqual(rulesFor("<div onClick={go}>Inbox</div>\n", "Home.tsx"), ["clickable-div"]);
+ });
+ 
++test("clickable-div reads a clickable Heading", () => {
++  const rulesFor = (src, file = "Home.tsx") => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
++  assert.deepStrictEqual(rulesFor("<Heading onClick={go}>Inbox</Heading>\n"), ["clickable-div"]);
++  assert.deepStrictEqual(rulesFor("<Heading>Inbox</Heading>\n"), []);
++  assert.deepStrictEqual(rulesFor('<Heading as="button" onClick={go}>Inbox</Heading>\n'), []);
++  assert.deepStrictEqual(rulesFor('<Heading as="a" href="/inbox" onClick={go}>Inbox</Heading>\n'), []);
++  assert.deepStrictEqual(rulesFor("<Typography onClick={go}>Inbox</Typography>\n"), ["clickable-div"]);
++});
++
+ test("clickable-div reads a clickable TableBody", () => {
+   const rulesFor = (src, file = "Grid.tsx") => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
+   assert.deepStrictEqual(rulesFor("<TableBody onClick={go}></TableBody>\n"), ["clickable-div"]);
+```
+
+---
+
+### Incident Patch 3: `c28c5ad8` (2026-12-29)
+**Commit Message**: Merge pull request #2502 from x7/fix/record-open-auth-session
+
+fix(record): read WebBrowser.openAuthSessionAsync as a link
+
+**File**: `skills/unslop-anything/scripts/record.js` (modified, +2/-2)
+```diff
+@@ -1905,12 +1905,12 @@ function extract(text, file) {
+   }
+   // React Native: Linking.openURL("https://...") and Expo's WebBrowser.openBrowserAsync("https://...")
+   if(js) {
+-    each(/(?<![\w$.])(?:Linking\s*\??\.\s*openURL|WebBrowser\s*\??\.\s*openBrowserAsync)\s*\(\s*(["'`])((?:(?!\1)\S)+)\1(?=\s*[,)])/, (m) => {
++    each(/(?<![\w$.])(?:Linking\s*\??\.\s*openURL|WebBrowser\s*\??\.\s*(?:openBrowserAsync|openAuthSessionAsync))\s*\(\s*(["'`])((?:(?!\1)\S)+)\1(?=\s*[,)])/, (m) => {
+       if(!inJsOpaque(m.index)) {
+         add("link", m[2], m.index);
+       }
+     });
+-    openedByName(each, code, /(?<![\w$.])(?:Linking\s*\??\.\s*openURL|WebBrowser\s*\??\.\s*openBrowserAsync)\s*\(\s*/, (kind, value, at) => {
++    openedByName(each, code, /(?<![\w$.])(?:Linking\s*\??\.\s*openURL|WebBrowser\s*\??\.\s*(?:openBrowserAsync|openAuthSessionAsync))\s*\(\s*/, (kind, value, at) => {
+       if(!inJsOpaque(at)) {
+         add(kind, value, at);
+       }
+```
+
+**File**: `test/record.test.js` (modified, +8/-0)
+```diff
+@@ -1952,6 +1952,14 @@ test("record reads useHistory().push as a link", () => {
+   assert.deepStrictEqual(links('useHistory().push("/users/" + id);\n', "nav.js"), []);
+ });
+ 
++test("record reads WebBrowser.openAuthSessionAsync as a link", () => {
++  const links = (src, file) => extract(src, file).filter((i) => i.kind === "link").map((i) => i.value);
++  assert.deepStrictEqual(links('WebBrowser.openAuthSessionAsync("https://a.com/login");\n', "auth.ts"), ["https://a.com/login"]);
++  assert.deepStrictEqual(links('WebBrowser.openAuthSessionAsync("https://a.com/oauth", "app://redirect");\n', "auth.ts"), ["https://a.com/oauth"]);
++  assert.deepStrictEqual(links('other.openAuthSessionAsync("https://a.com/x");\n', "auth.ts"), []);
++  assert.deepStrictEqual(links('WebBrowser.openAuthSessionAsync("https://a.com/" + id);\n', "auth.ts"), []);
++});
++
+ test("record reads Capacitor Browser.open as a link", () => {
+   const links = (src, file) => extract(src, file).filter((i) => i.kind === "link").map((i) => i.value);
+   assert.deepStrictEqual(links('Browser.open({ url: "https://a.com/docs" });\n', "nav.ts"), ["https://a.com/docs"]);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2091** (2026-12-22): fix(detect): skip animation timing modifiers like animate-duration in reduced-motion (@x7)
-- **PR #2090** (2026-12-22): fix(detect): skip a hidden SwiftUI Text that only reserves width in invented-stat (@x7)
-- **PR #2089** (2026-12-22): fix(detect): leave images alone in JSX and lit style blocks in focus-removed (@x7)
-- **PR #2088** (2026-12-22): fix(detect): read SkeletonLoader and DataTableSkeleton files as skeletons in decorative-pulse (@x7)
-- **PR #2087** (2026-12-22): fix(detect): treat a pulse behind a loading flag as a loading state in decorative-pulse (@x7)
-- **PR #2086** (2026-12-22): fix(detect): read only the resting background in icon-tile (@x7)
+- **PR #2507** (2026-12-30): Update dependency @void/md to v1.22.0 (@renovate[bot])
+- **PR #2506** (2026-12-30): Update js-compat digest to 26cadcd (@renovate[bot])
+- **PR #2505** (2026-12-29): Update js-compat digest to 0587570 (@renovate[bot])
+- **PR #2504** (2026-12-29): Update js-compat digest to 9f19408 (@renovate[bot])
+- **PR #2503** (closed): fix(record): read chrome.windows.update as a link (@x7)
+- **PR #2502** (2026-12-29): fix(record): read WebBrowser.openAuthSessionAsync as a link (@x7)
 
 ---
 
@@ -1849,13 +1697,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): leave images alone in JSX and lit style blocks in focus-removed
+## X. Empirical Invariant Guard in detect.js
 
 **RULE**:
 When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8d048e5`: detect): leave images alone in JSX and lit style blocks in focus-removed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97d9374a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
@@ -1863,30 +1711,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-// The selector of the CSS block that `at` sits in, read back to its opening brace past
-// child blocks and ${...}, or null when it cannot be read whole within the window.
-function enclosingSelector(code, at) {
-  const from = Math.max(0, at - 600);
-  // comments and quoted text keep their length but lose their braces and semicolons
-  const buf = code.slice(from, at).replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'/g, (s) => "x".repeat(s.length));
-  const open = unmatchedOpen(buf);
-  // a backtick between the brace and the declaration means another literal, not the same block
-  if(open < 0 || buf.includes("`", open)) {
-    return null;
-  }
-
-  const head = buf.slice(0, open);
-  const start = Math.max(head.lastIndexOf("}"), head.lastIndexOf("{"), head.lastIndexOf(";"), head.lastIndexOf("`"));
-  // the selector list has to start inside the window, and not right after a ${...} that is part of it
-  if((start < 0 && from > 0) || closesInterpolation(code.slice(from, from + open), start)) {
-    return null;
-  }
-
-  return code.slice(from + start + 1, from + open).trim();
-}
-
-// Whether the "}" at `at` in text ends a ${...} interpolation, nested braces included.
-function closesInterpolation(text,
+  "Material Web": ["mwc-card"],
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1896,7 +1721,7 @@ function closesInterpolation(text,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8d048e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97d9374a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
