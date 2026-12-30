@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T05:23:58.746Z",
-  "total_cycles_completed": 21342,
-  "total_learnings_persisted": 21342,
-  "total_rules_promoted": 17916,
+  "last_updated": "2026-12-30T05:38:13.178Z",
+  "total_cycles_completed": 21344,
+  "total_learnings_persisted": 21344,
+  "total_rules_promoted": 17917,
   "history": [
-    {
-      "timestamp": "2026-12-29T09:21:26.265Z",
-      "repository": "cheeriojs/dom-serializer",
-      "learningId": "learn-github-cheeriojs-dom-serializer",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T09:21:29.000Z",
-      "repository": "Louis-CFM/coucou",
-      "learningId": "learn-github-louis-cfm-coucou",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T09:21:36.232Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T05:23:58.746Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:38:03.695Z",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:38:13.178Z",
+      "repository": "Kianuni/Erosion-CN",
+      "learningId": "learn-github-kianuni-erosion-cn",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -22797,3 +22797,5 @@ Every entry in this ledger must capture:
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `a98e62bf` | Multi-dimensional audit evidence | 2026-12-30T05:23:44.195Z |
 | `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `1db4eccd` | Multi-dimensional audit evidence | 2026-12-30T05:23:48.937Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `45a9e85d` | Multi-dimensional audit evidence | 2026-12-30T05:23:58.739Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-30T05:38:03.686Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `171834ba` | Multi-dimensional audit evidence | 2026-12-30T05:38:13.171Z |

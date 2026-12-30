@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T05:24:08.202Z",
-  "total_records": 5027,
+  "last_updated": "2026-12-30T05:38:25.347Z",
+  "total_records": 5029,
   "domains": {
     "A": {
       "total": 62,
@@ -2761,7 +2761,7 @@
       ]
     },
     "H": {
-      "total": 1373,
+      "total": 1375,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4135,7 +4135,9 @@
         "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant",
-        "DOM-H-44356B54"
+        "DOM-H-44356B54",
+        "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants"
       ]
     },
     "I": {
@@ -30791,8 +30793,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-research-knowledge-intelligence-m.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "content_hash": "2a7e32d8ac73fae5386608fac63d2123d4f0f10d054d9f2bfc35ff2dfb47cef5",
-      "created_at": "2026-12-22T02:40:37.951Z"
+      "content_hash": "753a1a9f3b9308be1d5752a08fbdee0094e4ea15527f9b9bf3860c21d49387da",
+      "created_at": "2026-12-30T05:38:04.146Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -30809,8 +30811,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings-research-knowledge-inte.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
-      "content_hash": "38dd7f5486584e4896281782f8a46993b24339d826919439b9dd3ab67e486a2d",
-      "created_at": "2026-12-22T02:40:52.444Z"
+      "content_hash": "c5aae604599e3e9a81a432dd0e987ddbd7b597d2db2da7fc90a4317506038883",
+      "created_at": "2026-12-30T05:38:17.841Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar",
@@ -86123,8 +86125,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "712d78dbd66ee6165707364912ce6313a786508100707b8842b84a28459b502a",
-      "created_at": "2026-12-30T02:00:25.964Z"
+      "content_hash": "2140e1f5ab06bbf12c861deb8d8514e68a6beeb9dfae4ad2147ad66b369328c7",
+      "created_at": "2026-12-30T05:38:25.347Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -91767,6 +91769,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T04:43:13.430Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Kianuni/Erosion-CN Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kianuni-erosion-cn-technical-construction-intelligence-kianuni-erosion-cn-core-i.md",
+      "repository": "Kianuni/Erosion-CN",
+      "content_hash": "0a15d707687db6a35bb08aeb85a24227f2d21bafe70e561bae3ec55206d3e381",
+      "created_at": "2026-12-30T05:38:13.962Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kianuni-erosion-cn-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kianuni-erosion-cn-learnings-technical-construction-intelligence-kianuni-erosion.md",
+      "repository": "kianuni-erosion-cn-learnings",
+      "content_hash": "4b19bba7dc233c95ef6af4a88053c546328b16e8856d3e5ca43249f0396533e7",
+      "created_at": "2026-12-30T05:38:23.098Z"
     }
   }
 }

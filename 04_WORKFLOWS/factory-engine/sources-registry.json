@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T04:42:31.752Z",
-    "lastVerified": "2026-12-30T04:42:31.752Z",
+    "lastChecked": "2026-12-30T05:38:15.155Z",
+    "lastVerified": "2026-12-30T05:38:15.155Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T05:24:03.007Z",
-    "lastVerified": "2026-12-30T05:24:03.007Z",
+    "lastChecked": "2026-12-30T05:38:17.144Z",
+    "lastVerified": "2026-12-30T05:38:17.144Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -547,9 +547,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-29T22:05:24.175Z",
+    "lastChecked": "2026-12-30T05:38:09.866Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-29T22:05:24.175Z"
+    "lastVerified": "2026-12-30T05:38:09.866Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -4197,9 +4197,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-28T19:50:36.470Z",
+    "lastChecked": "2026-12-30T05:38:12.269Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-28T19:50:36.470Z"
+    "lastVerified": "2026-12-30T05:38:12.269Z"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -5663,9 +5663,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-28T22:54:30.348Z",
+    "lastChecked": "2026-12-30T05:38:07.459Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-28T22:54:30.348Z"
+    "lastVerified": "2026-12-30T05:38:07.459Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -8476,12 +8476,12 @@
     "lastVerified": "2026-12-28T05:22:06.356Z"
   },
   "yyjeqhc-webcodex": {
-    "name": "yyjeqhc/webcodex",
+    "name": "webcodex",
     "officialUrl": "https://github.com/yyjeqhc/webcodex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T05:36:42.288Z",
-    "lastVerified": "2026-12-28T05:36:42.288Z",
+    "lastChecked": "2026-12-30T05:37:59.805Z",
+    "lastVerified": "2026-12-30T05:37:59.805Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yyjeqhc-webcodex",
@@ -8490,7 +8490,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e881bd2b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -12149,6 +12150,40 @@
     "contentHash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b-nvfp4": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T05:38:02.588Z",
+    "lastVerified": "2026-12-30T05:38:02.588Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+    "contentHash": "9e76ef7f998af08eab8c55b8691796ab280e1b9695030c2893833ea8ca817804",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kianuni-erosion-cn": {
+    "name": "Kianuni/Erosion-CN",
+    "officialUrl": "https://github.com/Kianuni/Erosion-CN",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T05:38:11.132Z",
+    "lastVerified": "2026-12-30T05:38:11.132Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "dff41bd46b71df3156fab3ae3be41059e8ed13e4afcff0ed77aeddea56c5bc0a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
