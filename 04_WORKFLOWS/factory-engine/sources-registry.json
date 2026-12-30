@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T02:18:06.298Z",
-    "lastVerified": "2026-12-30T02:18:06.298Z",
+    "lastChecked": "2026-12-30T02:42:40.576Z",
+    "lastVerified": "2026-12-30T02:42:40.576Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -157,12 +157,12 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T01:30:58.913Z",
-    "lastVerified": "2026-12-30T01:30:58.913Z",
+    "lastChecked": "2026-12-30T02:42:37.046Z",
+    "lastVerified": "2026-12-30T02:42:37.046Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -171,7 +171,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f619311f"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1982,9 +1983,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-29T19:05:49.107Z",
+    "lastChecked": "2026-12-30T02:42:32.090Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-29T19:05:49.107Z"
+    "lastVerified": "2026-12-30T02:42:32.090Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase/oceanbase",
@@ -3558,9 +3559,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-28T16:34:14.829Z",
+    "lastChecked": "2026-12-30T02:42:34.732Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-28T16:34:14.829Z"
+    "lastVerified": "2026-12-30T02:42:34.732Z"
   },
   "vi-websocat": {
     "name": "vi/websocat",
@@ -4968,14 +4969,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T20:03:02.536Z",
-    "lastVerified": "2026-12-28T20:03:02.536Z",
+    "lastChecked": "2026-12-30T02:42:34.646Z",
+    "lastVerified": "2026-12-30T02:42:34.646Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "contentHash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8029,14 +8030,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T02:33:15.039Z",
-    "lastVerified": "2026-12-28T02:33:15.039Z",
+    "lastChecked": "2026-12-30T02:42:27.877Z",
+    "lastVerified": "2026-12-30T02:42:27.877Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11838,5 +11839,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "expressjs-express": {
+    "name": "expressjs/express",
+    "officialUrl": "https://github.com/expressjs/express",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-30T02:42:29.278Z",
+    "lastVerified": "2026-12-30T02:42:29.278Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-expressjs-express",
+    "contentHash": "e34ef1c5df5f2601636a7b8fa486ad236971d52553b488cd0dd6e229531d0649",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "krishhgg-insomnia": {
+    "name": "Insomnia",
+    "officialUrl": "https://github.com/krishhgg/Insomnia",
+    "lastChecked": "2026-12-30T02:42:26.746Z",
+    "revisionIdentifier": "3f474ff2",
+    "lastVerified": "2026-12-30T02:42:26.746Z"
   }
 }

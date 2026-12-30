@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T02:18:13.154Z",
-  "total_records": 5020,
+  "last_updated": "2026-12-30T02:43:34.057Z",
+  "total_records": 5023,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1598,
+      "total": 1599,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1752,7 +1752,8 @@
         "DOM-D-F0734C3B",
         "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants",
         "DOM-D-7275D8DB",
-        "DOM-D-DDBA0475"
+        "DOM-D-DDBA0475",
+        "DOM-D-14611EA3"
       ]
     },
     "E": {
@@ -4560,7 +4561,7 @@
       ]
     },
     "K": {
-      "total": 425,
+      "total": 427,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4986,7 +4987,9 @@
         "DOM-K-FA393667",
         "DOM-K-E1E13A5C",
         "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants"
       ]
     },
     "L": {
@@ -19668,8 +19671,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "b574996a6d86e9ad74ce0d99eab11600cae81f750341064ea33c245539cf9607",
-      "created_at": "2026-12-28T02:33:18.713Z"
+      "content_hash": "81112abb84014ca2aa69bd428383a57f002c8fcfc6e263d20241635e4f2c9105",
+      "created_at": "2026-12-30T02:42:30.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19728,8 +19731,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "114a519a6ef81fb4642e87e677d141d092438ff9ca8253f985ea6da36c068d93",
-      "created_at": "2026-12-28T02:33:28.953Z"
+      "content_hash": "7548df9c1f0aa23e7ad29dc6b802043bd242434c5ec49ce06a916f41a1f5ad1b",
+      "created_at": "2026-12-30T02:43:25.414Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -72324,8 +72327,8 @@
       "title": "Design Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-design-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "46527bbce6a7ad230163ae60b18c4ab0d7746645b1000873586b413158760b23",
-      "created_at": "2026-12-27T06:53:55.876Z"
+      "content_hash": "b5e31bb4f0b10ef6f9c09e2b17d1f7232bd5b97ec082044156e3b2bcd9d0219a",
+      "created_at": "2026-12-30T02:42:37.223Z"
     },
     "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
@@ -72333,8 +72336,8 @@
       "title": "Design Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-learnings-design-intelligence-meshery-meshery-learnings-core-inv.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "c8453406155dcfbcbb422209c12eb502c0116c73fba006ffffe7c1b830e38aa7",
-      "created_at": "2026-12-27T06:54:03.919Z"
+      "content_hash": "008c8f9679be7a974fab2527726f75954aed28e4993141a414d108b6608d0d39",
+      "created_at": "2026-12-30T02:43:34.057Z"
     },
     "DOM-D-06669E68": {
       "record_id": "DOM-D-06669E68",
@@ -91598,6 +91601,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T00:00:12.990Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: expressjs/express Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-expressjs-express-quality-verification-intelligence-expressjs-express-core-invar.md",
+      "repository": "expressjs/express",
+      "content_hash": "9cff0a329f320d44adbb14051840423fedb996a07dc879a2c8fcdf68b5f0cf69",
+      "created_at": "2026-12-30T02:42:33.146Z"
+    },
+    "DOM-D-14611EA3": {
+      "record_id": "DOM-D-14611EA3",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): oven-sh/bun",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  \n> **Source Version**: `1aef192f`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **",
+      "content_hash": "6dedbcb7fd11f260d8570d739ae5eaf2b844549a180f4147d47ec1b9f8b6a5b0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h",
+      "provenance": {
+        "source_uri": "project://oven-sh-bun/oven-sh-bun-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T02:42:40.833Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oven-sh-bun)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of oven-sh-bun"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T02:43:23.559Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: expressjs-express-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-expressjs-express-learnings-quality-verification-intelligence-expressjs-express-.md",
+      "repository": "expressjs-express-learnings",
+      "content_hash": "4846d86e4d13ee64a5275154a875e39b388c68fffd0ac03e19e0ee0ff921d2c7",
+      "created_at": "2026-12-30T02:43:31.198Z"
     }
   }
 }

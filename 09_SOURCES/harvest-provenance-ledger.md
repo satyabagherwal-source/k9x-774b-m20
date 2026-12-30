@@ -22755,3 +22755,7 @@ Every entry in this ledger must capture:
 | `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `cacaf30e` | Multi-dimensional audit evidence | 2026-12-30T02:17:57.299Z |
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `cebb315f` | Multi-dimensional audit evidence | 2026-12-30T02:18:01.209Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `fd778146` | Multi-dimensional audit evidence | 2026-12-30T02:18:02.288Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `1aef192f` | Multi-dimensional audit evidence | 2026-12-30T02:42:29.514Z |
+| `learn-github-expressjs-express` | `https://github.com/expressjs/express` | `2b406871` | Multi-dimensional audit evidence | 2026-12-30T02:42:32.097Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `c28577fa` | Multi-dimensional audit evidence | 2026-12-30T02:42:35.912Z |
+| `learn-dom-d-14611ea3` | `project://oven-sh-bun` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | 2026-12-30T02:43:23.659Z |

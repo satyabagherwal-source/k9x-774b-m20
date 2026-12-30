@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T02:18:13.488Z",
-  "total_verified_learnings": 9450,
+  "last_updated": "2026-12-30T02:43:34.537Z",
+  "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42685,
+  "total_items": 42694,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "d987d1c8a531891207845634c87a66f64bb8e792656168d7b76325fe39413465",
+      "content_hash": "95419cb449f7c4d7cdc29648a45c96ea4f53474be2df6f3d1c5d08c8f9d8ec4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:03:19.832Z"
+      "persisted_at": "2026-12-30T02:43:34.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -248051,8 +248051,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "43ab102b",
-      "content_hash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
+      "source_version": "1aef192f",
+      "content_hash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -248197,7 +248197,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T02:33:16.930Z",
+      "verified_at": "2026-12-30T02:42:28.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248213,10 +248213,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "43ab102b",
-      "content_hash": "b574996a6d86e9ad74ce0d99eab11600cae81f750341064ea33c245539cf9607",
+      "source_version": "1aef192f",
+      "content_hash": "81112abb84014ca2aa69bd428383a57f002c8fcfc6e263d20241635e4f2c9105",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:33:18.713Z"
+      "persisted_at": "2026-12-30T02:42:30.158Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -248225,10 +248225,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "43ab102b",
-      "content_hash": "58fd31db11816b8dea539a52c0caf352bf89e2c5cbb6bf3f4cfa4ac2f8d456b5",
+      "source_version": "1aef192f",
+      "content_hash": "f38adb454722f5cee05dd5df28f581d66fdf8f70d09c57a12479947ec811b793",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:33:19.154Z"
+      "persisted_at": "2026-12-30T02:42:30.621Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -248293,9 +248293,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "114a519a6ef81fb4642e87e677d141d092438ff9ca8253f985ea6da36c068d93",
+      "content_hash": "7548df9c1f0aa23e7ad29dc6b802043bd242434c5ec49ce06a916f41a1f5ad1b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:33:28.953Z"
+      "persisted_at": "2026-12-30T02:43:25.414Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -248305,9 +248305,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2cc29b0d617a6016c1d5331c2330f31fda3ba6b162df709ccb384513ea8ca8c",
+      "content_hash": "92dfffcb5c4d2455658e1f9ace72b6422a74bf8e4c8c4dc039d476faf3342eab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:33:29.398Z"
+      "persisted_at": "2026-12-30T02:43:25.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -254198,8 +254198,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "37244ccb",
-      "content_hash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
+      "source_version": "c28577fa",
+      "content_hash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -254424,7 +254424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T20:03:03.772Z",
+      "verified_at": "2026-12-30T02:42:35.360Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254478,10 +254478,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "37244ccb",
-      "content_hash": "c4cf8466d86aaa2d5861223469f9f6088137557906efdd281ab6c8415f72dad9",
+      "source_version": "c28577fa",
+      "content_hash": "9a002e6d023cc810c7efd3c35c0bab517d278aefc7100244e951da929d6a86ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:03:05.563Z"
+      "persisted_at": "2026-12-30T02:42:37.668Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -504707,10 +504707,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-design-intelligence-meshery-meshery-core-invariants.md",
       "title": "Design Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "343efd96",
-      "content_hash": "46527bbce6a7ad230163ae60b18c4ab0d7746645b1000873586b413158760b23",
+      "source_version": "c28577fa",
+      "content_hash": "b5e31bb4f0b10ef6f9c09e2b17d1f7232bd5b97ec082044156e3b2bcd9d0219a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-27T06:53:55.876Z"
+      "persisted_at": "2026-12-30T02:42:37.223Z"
     },
     "rule-13896": {
       "learning_id": "rule-13896",
@@ -504746,9 +504746,9 @@
       "title": "Design Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8453406155dcfbcbb422209c12eb502c0116c73fba006ffffe7c1b830e38aa7",
+      "content_hash": "008c8f9679be7a974fab2527726f75954aed28e4993141a414d108b6608d0d39",
       "domain_letter": "F",
-      "persisted_at": "2026-12-27T06:54:03.919Z"
+      "persisted_at": "2026-12-30T02:43:34.057Z"
     },
     "rule-13897": {
       "learning_id": "rule-13897",
@@ -602238,6 +602238,137 @@
       "content_hash": "509577c842d89f03ddb00fc18d508551320b3b0cf390c4b80f14db67d1eabe4f",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T02:18:12.767Z"
+    },
+    "learn-github-expressjs-express": {
+      "learning_id": "learn-github-expressjs-express",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "expressjs/express",
+      "repository": "expressjs/express",
+      "slug": "expressjs-express",
+      "platform": "github",
+      "source_url": "https://github.com/expressjs/express",
+      "source_version": "2b406871",
+      "content_hash": "e34ef1c5df5f2601636a7b8fa486ad236971d52553b488cd0dd6e229531d0649",
+      "dossier_path": "07_PROJECT_LEARNING/expressjs-express-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/expressjs-express-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16540,
+          "title": "fix input validation, escaping and error handling",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-30T02:42:31.547Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16540": {
+      "learning_id": "rule-16540",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16540,
+      "title": "fix input validation, escaping and error handling",
+      "source_url": "https://github.com/expressjs/express",
+      "source_version": "2b406871",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:42:31.547Z"
+    },
+    "candidate_directive-fix-input-validation-escaping-and-error-handling": {
+      "item_id": "candidate_directive-fix-input-validation-escaping-and-error-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5171-fix-input-validation-escaping-and-error-handling.md",
+      "title": "fix input validation, escaping and error handling",
+      "repository": "expressjs/express",
+      "source_version": "2b406871",
+      "content_hash": "0227ed6b1a0eb5784fc7e0f64478b0f6ccb426465a991375870cbaca3ff1e3d5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:42:32.655Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-expressjs-express-quality-verification-intelligence-expressjs-express-core-invar.md",
+      "title": "Quality & Verification Intelligence: expressjs/express Core Invariants",
+      "repository": "expressjs/express",
+      "source_version": "2b406871",
+      "content_hash": "9cff0a329f320d44adbb14051840423fedb996a07dc879a2c8fcdf68b5f0cf69",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:42:33.146Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-expressjs-express": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expressjs-express",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/expressjs-express-verification-protocol-empirical-defect-shield-for-expressjs-ex.md",
+      "title": "Verification Protocol: Empirical Defect Shield for expressjs/express",
+      "repository": "expressjs/express",
+      "source_version": "2b406871",
+      "content_hash": "6ad0a24e40815f414c6acc158dab860ee66a3df34afe2a49918a43db2ef51b85",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:42:33.727Z"
+    },
+    "candidate_directive-mesheryctl-add-offline-design-analyze-command-for-rbac-security-checks": {
+      "item_id": "candidate_directive-mesheryctl-add-offline-design-analyze-command-for-rbac-security-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6C63-mesheryctl-add-offline-design-analyze-command-for-rbac-security-checks.md",
+      "title": "[mesheryctl] Add offline design analyze command for RBAC security checks",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e6bd3f4599b300ad0698b19c7cd20f68964f0f310ac00138228c65275dd6600",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T02:43:33.531Z"
+    },
+    "candidate_directive-examples-fix-input-validation-escaping-and-error-handling": {
+      "item_id": "candidate_directive-examples-fix-input-validation-escaping-and-error-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-69YL-examples-fix-input-validation-escaping-and-error-handling.md",
+      "title": "examples: fix input validation, escaping and error handling",
+      "repository": "expressjs-express-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1f84573ec6f52c62be9a086cb91d69b6744ab63ac2755dfa4c40add55cbe436",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:43:30.670Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-expressjs-express-learnings-quality-verification-intelligence-expressjs-express-.md",
+      "title": "Quality & Verification Intelligence: expressjs-express-learnings Core Invariants",
+      "repository": "expressjs-express-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4846d86e4d13ee64a5275154a875e39b388c68fffd0ac03e19e0ee0ff921d2c7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:43:31.198Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-expressjs-express-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expressjs-express-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/expressjs-express-learnings-verification-protocol-empirical-defect-shield-for-ex.md",
+      "title": "Verification Protocol: Empirical Defect Shield for expressjs-express-learnings",
+      "repository": "expressjs-express-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3792214a9865e7c899484e269861298c076dc5a03f3c712640fca211c287913d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T02:43:31.679Z"
     }
   },
   "ai-builder-brain": {

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T02:18:12.267Z",
+  "updated_at": "2026-12-30T02:43:32.824Z",
   "stats": {
-    "total_discovered": 24429,
-    "approved_pending_harvest": 23239,
+    "total_discovered": 24436,
+    "approved_pending_harvest": 23245,
     "harvested_count": 0,
-    "rejected_count": 1190,
+    "rejected_count": 1191,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23222,
-      "OFFICIAL_DOCUMENTATION": 701,
-      "STANDARDS_AND_SPECIFICATIONS": 278,
+      "COMMUNITY_AND_EXPERT": 23227,
+      "OFFICIAL_DOCUMENTATION": 702,
+      "STANDARDS_AND_SPECIFICATIONS": 279,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 188,
       "LEGAL_AND_REGULATORY": 6,
@@ -529143,6 +529143,153 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
         "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-F12F3D8CB55A": {
+      "id": "SRC-F12F3D8CB55A",
+      "url": "https://github.com/expressjs/express",
+      "title": "https://github.com/expressjs/express",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:28.234Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-2E62A2867C14": {
+      "id": "SRC-2E62A2867C14",
+      "url": "https://datatracker.ietf.org/doc/rfc10008",
+      "title": "https://datatracker.ietf.org/doc/rfc10008",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:28.700Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-DA10664FFD72": {
+      "id": "SRC-DA10664FFD72",
+      "url": "http://localhost:3000/search",
+      "title": "http://localhost:3000/search",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T02:43:28.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-779CE0B0FA42": {
+      "id": "SRC-779CE0B0FA42",
+      "url": "https://expressjs.com/en/security",
+      "title": "https://expressjs.com/en/security",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:29.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-E0D1BAAB1BF2": {
+      "id": "SRC-E0D1BAAB1BF2",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+      "title": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:29.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-38ADA6442EA1": {
+      "id": "SRC-38ADA6442EA1",
+      "url": "https://www.rfc-editor.org/rfc/rfc10008",
+      "title": "IETF RFC 10008",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:29.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expressjs-express-learnings.md",
+        "fileName": "expressjs-express-learnings.md"
+      }
+    },
+    "SRC-464711B0E28A": {
+      "id": "SRC-464711B0E28A",
+      "url": "https://docs.meshery.io/reference/mesheryctl/design/analyze%60",
+      "title": "https://docs.meshery.io/reference/mesheryctl/design/analyze%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T02:43:32.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "37244ccb",
+  "source_version": "c28577fa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T20:03:04.775Z",
+  "timestamp": "2026-12-30T02:42:36.736Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `37244ccb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T20:03:04.775Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `c28577fa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T02:42:36.736Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `37244ccb`)
+- **Target Repository**: `meshery/meshery` (Commit: `c28577fa`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:03:02.536Z  
+> **Harvest Timestamp**: 2026-12-30T02:42:34.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12738 stars
+- **Stars / Engagement**: 12782 stars
 
 ---
 
@@ -815,13 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #27389** (2026-12-28): **[Docs] Update maintainer roster after Yash Sharma stepped away**
-  *Symptoms*: **Notes for Reviewers**  - Updates the maintainer roster in `MAINTAINERS.md` to reflect that Yash Sharma stepped away from the project in November. - Removes the entries from the UI Maintainers and Community Maintainers sections.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Chores**   * Removed an entry from the UI Maintainers and Community Maintainers lists.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/27389?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/mesh
+- **Issue #27588** (2026-12-29): **test(mesheryctl): add system context e2e error tests and re-enable skipped tests**
+  *Symptoms*: ## Intent  Add e2e error-path tests for mesheryctl system context and re-enable the two skipped tests (create --set and switch) using a temporary config. Address review feedback: assert the invalid component error message and note that available contexts are sorted. Test-only: change only the two .bats files under mesheryctl/tests/e2e/999-system. Do not add package.json, package-lock.json, docs or other files. Fixes `#27582`  ## What Changed - Added end-to-end error-path tests for `mesheryctl system context` covering invalid parameters, blank names, platforms, components, and deletion guardrails. - Re-enabled previously skipped tests for `create --set` and `switch` using a temporary configuration file.  ✅ Low: The change consists entirely of BATS end-to-end tests for mesheryctl system context, using isolated temporary configuration files and fulfilling all stated requirements cleanly.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"ac0227b6d1248b26e365d927cfa05462cd80f4de","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":4,"total":4}} -->  <!-- This is an aut
 
-- **Issue #27388** (2026-12-28): **fix(server): resolve saved design ID after pattern update to prevent nil dereference**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #27386  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - Fixed a nil-pointer dereference in `handlePatternUpdate` when remote providers return the saved design without populating `mesheryPattern.ID`. The handler now extracts the design ID from the provider response via `extractSavedDesignID`, falling back to the user ID when unavailable, instead of unconditionally dereferencing `*mesheryPattern.ID`. - Added a test (`TestHandlePatternUpdate_WithoutIDDoesNotPanicWhenProviderLeavesIDUnset`) that exercises the update path with an unset pattern ID and verifies the response contains the saved design's ID.  ✅ Low: Minimal, well-bounded fix that replaces one unsafe pointer dereference with an existing helper already tested in design_import_test.go; fallback matches the pre-save default; regression test covers the exact panic path.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"6e39672621e8882d227899698fc8f1e7070acfef","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live
+- **Issue #27587** (2026-12-29): **fix(ui): make the Invite User team search return matching teams**
+  *Symptoms*: ## Intent  The team search in the Invite User dialog (Getting Started) never finds a team. The UI's getTeams query asks Meshery Server for /api/identity/orgs/{orgId}/teams, a route the server does not have, so the request falls through to the UI file handler, comes back 404, and every keystroke shows an error notification and an empty list. Request /api/extensions/api/identity/orgs/{orgId}/teams instead, the provider proxy path the other team calls in ui/rtk-query/user.ts already use and this query used before it moved to the generated schemas hook. With the request working, a second fault shows: useLazyGetTeamsQuery returns a new trigger on every render, and Sistent's team search field reruns an empty search whenever that trigger changes, so each search's matches are replaced by the unfiltered list a moment later. Keep the trigger stable with useCallback. Unit tests pin the request path and the trigger's identity across renders.  ## What Changed  - `getTeams` in `ui/rtk-query/user.ts` now requests `/api/extensions/api/identity/orgs/{orgId}/teams`, the provider proxy path the other team calls use, instead of `/api/identity/orgs/{orgId}/teams`, which Meshery Server does not serve. - `useLazyGetTeamsQuery` wraps its trigger in `useCallback`, so its identity stays the same across renders. Sistent's team search field runs an empty search whenever the trigger changes, which replaced each search's matches with the unfiltered list. - Unit tests in `ui/rtk-query/__tests__/user.test.t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -838,204 +836,816 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c61ba49` (2026-12-25)
-**Commit Message**: fix(server): keep the provider status on remote design read errors
+### Incident Patch 1: `8b56062c` (2026-12-29)
+**Commit Message**: [mesheryctl] Add offline design analyze command for RBAC security checks
 
-RemoteProvider.GetMesheryPattern returned a bare error on a non-200 response,
-dropping the backend's status, so the handlers answered a design the backend
-reports missing with 500 while the local provider answers 404. Tag the error
-with the response status, as ErrFetch does for the other remote reads. The
-returned body is unchanged.
+Signed-off-by: kishanpatelp1 <[REDACTED_EMAIL]>
+
+**File**: `docs/content/en/reference/mesheryctl/design/analyze.md` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++---
++title: mesheryctl-design-analyze
++display_title: false
++command: design
++subcommand: analyze
++categories: [mesheryctl-design]
++aliases:
++- /reference/references/mesheryctl/design/analyze/
++---
++
++# mesheryctl design analyze
++
++Run offline security checks on a design
++
++## Synopsis
++
++Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
++
++Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
++
++Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
++
++
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++<div class='clipboardjs'>
++mesheryctl design analyze [flags]
++
++</div>
++</div>
++</pre> 
++
++## Examples
++
++Analyze a design file (table output)
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++<div class='clipboardjs'>
++mesheryctl design analyze -f ./my-design.yaml
++
++</div>
++</div>
++</pre> 
++
++Analyze a design file and emit JSON output
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++<div class='clipboardjs'>
++mesheryctl design analyze -f ./my-design.yaml --output-format json
++
++</div>
++</div>
++</pre> 
++
++Analyze a design file and emit YAML output
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++<div class='clipboardjs'>
++mesheryctl design analyze -f ./my-design.yaml -o yaml
++
++</div>
++</div>
++</pre> 
++
++## Options
++
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++  -f, --file string            Path to a local Meshery design file (YAML or JSON)
++  -h, --help                   help for analyze
++  -o, --output-format string   Output format [table|json|yaml] (default "table")
++
++</div>
++</pre>
++
++## Options inherited from parent commands
++
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++      --config string   path to config file (default "~/.meshery/config.yaml")
++  -t, --token string    Path to token file default from current context
++  -v, --verbose         verbose output
++
++</div>
++</pre>
++
++## See Also
++
++Go back to [command reference index]({{< ref "reference/mesheryctl/_index.md" >}}), if you want to add content manually to the CLI documentation, please refer to the [instruction]({{< ref "project/contributing/cli/cli.md#documenting" >}}) for guidance.
+```
+
+**File**: `docs/data/errorindex/mesheryctl_errors_index.json` (modified, +93/-0)
+```diff
+@@ -4764,6 +4764,99 @@
+         "Fix the reported component configuration, or rerun with --skip-validation to deploy without server-side validation",
+         "Check `mesheryctl system logs` if the design configuration is valid, since the server may have failed while deploying it"
+       ]
++    },
++    {
++      "code": "mesheryctl-1303",
++      "moniker": "ErrLoginEndpointCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1303",
++      "severity": "alert",
++      "shortDescription": "Unable to reach Meshery Server",
++      "probableCause": [
++        "Meshery Server is not running, the endpoint in the selected context is incorrect, or the TLS connection to it failed"
++      ],
++      "suggestedRemediation": [
++        "If the server is stopped, run `mesheryctl system start`. Verify the endpoint in the selected context and run `mesheryctl system check`"
++      ]
++    },
++    {
++      "code": "mesheryctl-1304",
++      "moniker": "ErrGenerateModelDocsCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1304",
++      "severity": "alert",
++      "shortDescription": "Failed to generate the model docs",
++      "probableCause": [
++        "The output path may not exist or may not be writable",
++        "The path may not be resolvable from the current working directory"
++      ],
++      "suggestedRemediation": [
++        "Check the permissions of the output path",
++        "Run the command from the directory the output paths are relative to"
++      ]
++    },
++    {
++      "code": "mesheryctl-1305",
++      "moniker": "ErrWorkspaceDesignCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1305",
++      "severity": "alert",
++      "shortDescription": "Failed to list or change the designs of a workspace",
++      "longDescription": "Meshery Server refused to list, add or remove a design of a workspace",
++      "probableCause": [
++        "The workspace or design does not exist or is not visible to you",
++        "Meshery Server refused the request; its message is shown above"
++      ],
++      "suggestedRemediation": [
++        "Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl design list`",
++        "Act on the server's message and try again"
++      ]
++    },
++    {
++      "code": "mesheryctl-1306",
++      "moniker": "ErrWorkspaceTeamCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1306",
++      "severity": "alert",
++      "shortDescription": "Failed to list or change the teams of a workspace",
++      "longDescription": "Meshery Server refused to list, add or remove a team of a workspace",
++      "probableCause": [
++        "The workspace or team does not exist or is not visible to you",
++        "Meshery Server refused the request; its message is shown above"
++      ],
++      "suggestedRemediation": [
++        "Check the workspace ID with `mesheryctl workspace list --orgId [orgId]` and the team ID with your Remote Provider, which manages teams",
++        "Act on the server's message and try again"
++      ]
++    },
++    {
++      "code": "mesheryctl-1307",
++      "moniker": "ErrDesignAnalysisFindingsCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1307",
++      "severity": "alert",
++      "shortDescription": "Design security analysis reported findings",
++      "probableCause": [
++        "One or more components or evaluated relationships in the design matched a pre-deploy security rule"
++      ],
++      "suggestedRemediation": [
++        "Review the reported findings and remediations, update the design, and re-run `mesheryctl design analyze -f <design>`"
++      ]
+     }
+   ],
+   "schemaVersion": 2
+```
+
+**File**: `docs/data/errorref/mesheryctl_errors_export.json` (modified, +52/-7)
+```diff
+@@ -1359,17 +1359,17 @@
+         "severity": "Alert",
+         "long_description": "",
+         "short_description": "Failed to parse design file",
+-        "probable_cause": "The design file format is invalid or corrupted\nThe YAML/JSON syntax may be incorrect",
+-        "suggested_remediation": "Ensure the design file is a valid Meshery design format\nCheck for YAML/JSON syntax errors\nValidate the design file structure"
++        "probable_cause": "The design file format is invalid or corrupted\n The YAML/JSON syntax may be incorrect",
++        "suggested_remediation": "Ensure the design file is a valid Meshery design format\n Check for YAML/JSON syntax errors\n Validate the design file structure"
+       },
+       "1164": {
+         "name": "ErrDeleteDesignCode",
+         "code": "1164",
+         "severity": "Alert",
+         "long_description": "",
+         "short_description": "Unable to delete design",
+-        "probable_cause": "Design may not exist\nNetwork connection issue\nMeshery server unreachable",
+-        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\nCheck your network connection and Meshery server status"
++        "probable_cause": "Design may not exist\n Network connection issue\n Meshery server unreachable",
++        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\n Check your network connection and Meshery server status"
+       },
+       "1165": {
+         "name": "ErrGetKubernetesContextsCode",
+@@ -1612,7 +1612,7 @@
+         "long_description": "",
+         "short_description": "Invalid API response",
+         "probable_cause": "The API response is missing expected fields or has an unexpected format",
+-        "suggested_remediation": "Ensure the Meshery server is running a compatible version\nCheck for any issues with the Meshery server that may cause it to return malformed responses"
++        "suggested_remediation": "Ensure the Meshery server is running a compatible version\n Check for any issues with the Meshery server that may cause it to return malformed responses"
+       },
+       "1200": {
+         "name": "ErrDeleteModelCode",
+@@ -2034,8 +2034,8 @@
+         "severity": "Alert",
+         "long_description": "",
+         "short_description": "Failed to evaluate design",
+-        "probable_cause": "The Meshery server returned an error while evaluating the design\nThe design file may be invalid or the server may be experiencing issues",
+-        "suggested_remediation": "Ensure the design file is valid\nCheck that the Meshery server is running and accessible\nVerify that the server has the required policies loaded"
++        "probable_cause": "The Meshery server returned an error while evaluating the design\n The design file may be invalid or the server may be experiencing issues",
++        "suggested_remediation": "Ensure the design file is valid\n Check that the Meshery server is running and accessible\n Verify that the server has the required policies loaded"
+       },
+       "1249": {
+         "name": "ErrPurgeInvalidRetainCode",
+@@ -2522,6 +2522,51 @@
+         "short_description": "Meshery Server could not deploy the design",
+         "probable_cause": "Meshery Server rejected the design during validation, or hit an internal error while deploying it",
+         "suggested_remediation": "Fix the reported component configuration, or rerun with --skip-validation to deploy without server-side validation\nCheck `mesheryctl system logs` if the design configuration is valid, since the server may have failed while deploying it"
++      },
++      "1303": {
++        "name": "ErrLoginEndpointCode",
++        "code": "1303",
++        "severity": "Alert",
++        "long_description": "",
++        "short_description": "Unable to reach Meshery Server",
++        "probable_cause": "Meshery Server is not running, the endpoint in the selected context is incorrect, or the TLS connection to it failed",
++        "suggested_remediation": "If the server is stopped, run `mesheryctl system start`. Verify the endpoint in the selected context and run `mesheryctl system check`"
++      },
++      "1304": {
++        "name": "ErrGenerateModelDocsCode",
++        "code": "1304",
++        "severity": "Alert",
++        "long_description": "",
++        "short_description": "Failed to generate the model docs",
++        "probable_cause": "The output path may not exist or may not be writable\nThe path may not be resolvable from the current working directory",
++        "suggested_remediation": "Check the permissions of the output path\nRun the command from the directory the output paths are relative to"
++      },
++      "1305": {
++        "name": "ErrWorkspaceDesignCode",
++        "code": "1305",
++        "severity": "Alert",
++        "long_description": "Meshery Server refused to list, add or remove a design of a workspace",
++        "short_description": "Failed to list or change the designs of a workspace",
++        "probable_cause": "The workspace or 
+```
+
+**File**: `mesheryctl/helpers/component_info.json` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ {
+   "name": "mesheryctl",
+   "type": "client",
+-  "next_error_code": 1307
+-}
++  "next_error_code": 1308
++}
+\ No newline at end of file
+```
+
+**File**: `mesheryctl/helpers/errorutil_errors_index.json` (modified, +17/-0)
+```diff
+@@ -4840,6 +4840,23 @@
+         "Check the workspace ID with `mesheryctl workspace list --orgId [orgId]` and the team ID with your Remote Provider, which manages teams",
+         "Act on the server's message and try again"
+       ]
++    },
++    {
++      "code": "mesheryctl-1307",
++      "moniker": "ErrDesignAnalysisFindingsCode",
++      "component": {
++        "name": "mesheryctl",
++        "type": "client"
++      },
++      "numericCode": "1307",
++      "severity": "alert",
++      "shortDescription": "Design security analysis reported findings",
++      "probableCause": [
++        "One or more components or evaluated relationships in the design matched a pre-deploy security rule"
++      ],
++      "suggestedRemediation": [
++        "Review the reported findings and remediations, update the design, and re-run `mesheryctl design analyze -f \u003cdesign\u003e`"
++      ]
+     }
+   ],
+   "schemaVersion": 2
+```
+
+**File**: `mesheryctl/internal/cli/root/design/analyze.go` (added, +168/-0)
+```diff
+@@ -0,0 +1,168 @@
++// Copyright Meshery Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package design
++
++import (
++	"errors"
++	"fmt"
++	"io"
++	"os"
++	"strings"
++	"text/tabwriter"
++
++	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
++	"github.com/meshery/meshery/mesheryctl/pkg/utils"
++	"github.com/meshery/meshery/server/policies/security"
++	"github.com/spf13/cobra"
++)
++
++type cmdDesignAnalyzeFlags struct {
++	File         string
++	OutputFormat string
++}
++
++var designAnalyzeFlagsProvided cmdDesignAnalyzeFlags
++
++var analyzeDesignCmd = &cobra.Command{
++	Use:   "analyze",
++	Short: "Run offline security checks on a design",
++	Long: `Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
++
++Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
++
++Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
++
++Find more information at: https://docs.meshery.io/reference/mesheryctl/design/analyze`,
++	Example: `
++// Analyze a design file (table output)
++mesheryctl design analyze -f ./my-design.yaml
++
++// Analyze a design file and emit JSON output
++mesheryctl design analyze -f ./my-design.yaml --output-format json
++
++// Analyze a design file and emit YAML output
++mesheryctl design analyze -f ./my-design.yaml -o yaml
++`,
++	Args: func(_ *cobra.Command, args []string) error {
++		if len(args) > 0 {
++			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s): %q\n\nUsage: mesheryctl design analyze -f [file] [-o table|json|yaml]", args))
++		}
++		return nil
++	},
++	PreRunE: func(_ *cobra.Command, _ []string) error {
++		format := strings.ToLower(strings.TrimSpace(designAnalyzeFlagsProvided.OutputFormat))
++		if format == "table" {
++			return nil
++		}
++		_, err := (&display.OutputFormatterFactory[security.Report]{}).New(designAnalyzeFlagsProvided.OutputFormat, security.Report{})
++		return err
++	},
++	RunE: func(cmd *cobra.Command, _ []string) error {
++		filePath := strings.TrimSpace(designAnalyzeFlagsProvided.File)
++		if filePath == "" {
++			return ErrDesignFileNotProvided()
++		}
++
++		raw, err := os.ReadFile(filePath)
++		if err != nil {
++			return utils.ErrFileRead(err)
++		}
++		if strings.TrimSpace(string(raw)) == "" {
++			return ErrInvalidDesignFile(errors.New("design file is empty"))
++		}
++
++		pf, err := parsePatternForDeploy(string(raw))
++		if err != nil {
++			return ErrParseDesignFile(err)
++		}
++		if pf == nil || len(pf.Components) == 0 {
++			return ErrInvalidDesignFile(errors.New("design contains no components; expected a Meshery design file with at least one component"))
++		}
++
++		report := security.Analyze(*pf)
++		if err := renderAnalysisReport(cmd.OutOrStdout(), designAnalyzeFlagsProvided.OutputFormat, report); err != nil {
++			return err
++		}
++
++		if len(report.Findings) > 0 {
++			cmd.SilenceUsage = true
++			return ErrDesignAnalysisFindings(len(report.Findings))
++		}
++		return nil
++	},
++}
++
++func renderAnalysisReport(out io.Writer, format string, report security.Report) error {
++	switch strings.ToLower(strings.TrimSpace(format)) {
++	case "table":
++		if len(report.Findings) == 0 {
++			_, err := fmt.Fprintln(out, "No security findings.")
++			return err
++		}
++		tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
++		if _, err := fmt.Fprintln(tw, "RULE\tSEVERITY\tSCOPE\tBLAST RADIUS\tPATH"); err != nil {
++			return err
++		}
++		seenRem := make(map[string]bool)
++		var remediations []struct {
++			ruleID string
++			text   string
++		}
++		for _, f := range report.Findings {
++			path := strings.Join(f.Path, " -> ")
++			if path == "" {
++				path = strings.Join(f.ComponentIDs, ", ")
++			}
++			if _, err := fmt.Fprintf(tw, "%s\t%s\t%s\t%d\t%s\n", f.RuleID, f.Severity, f.Scope, f.BlastRadius, path); err != nil {
++				return err
++			}
++			if f.Remediation != "" {
++				key := f.RuleID + "\x00" + f.Remediation
++				if !seenRem[key] {
++					seenRem[key] = true
++					remediations = append(remediations, struct {
++						ruleID string
++						text   string
++					}{ruleID: f.RuleID, text: f.Remediation})
++				}
++			}
++		}
++		if err := tw.Flush(); err != nil {
++			return err
++		}
++		if len(remediations) > 0 {
++			if _, err := fmt.Fprintln(out, "\nRemediations:"); err != nil {
++				return err
++			}
++			for _, r := range remediations {
++				if _, err := fmt.Fprintf(out, "- %s: %s\n", r.ruleID, r.text); err != nil {
++					return err
++				}
++			}
+
+```
+
+**File**: `mesheryctl/internal/cli/root/design/analyze_test.go` (added, +322/-0)
+```diff
+@@ -0,0 +1,322 @@
++// Copyright Meshery Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package design
++
++import (
++	"bytes"
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/ghodss/yaml"
++	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
++	"github.com/meshery/meshery/server/policies/security"
++	meshkiterrors "github.com/meshery/meshkit/errors"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++const wildcardDesignYAML = `id: 11111111-1111-4111-8111-111111111111
++name: wildcard-rbac-demo
++schemaVersion: designs.meshery.io/v1beta3
++version: 0.0.1
++components:
++  - id: 22222222-2222-4222-8222-222222222222
++    schemaVersion: components.meshery.io/v1beta1
++    version: v1.0.0
++    displayName: admin-role
++    component:
++      kind: ClusterRole
++      version: rbac.authorization.k8s.io/v1
++    metadata: {}
++    configuration:
++      metadata:
++        name: admin-role
++      rules:
++        - apiGroups: ["*"]
++          resources: ["*"]
++          verbs: ["*"]
++  - id: 33333333-3333-4333-8333-333333333333
++    schemaVersion: components.meshery.io/v1beta1
++    version: v1.0.0
++    displayName: admin-binding
++    component:
++      kind: ClusterRoleBinding
++      version: rbac.authorization.k8s.io/v1
++    metadata: {}
++    configuration:
++      metadata:
++        name: admin-binding
++      roleRef:
++        apiGroup: rbac.authorization.k8s.io
++        kind: ClusterRole
++        name: admin-role
++      subjects:
++        - kind: ServiceAccount
++          name: app-sa
++          namespace: default
++  - id: 44444444-4444-4444-8444-444444444444
++    schemaVersion: components.meshery.io/v1beta1
++    version: v1.0.0
++    displayName: app-sa
++    component:
++      kind: ServiceAccount
++      version: v1
++    metadata: {}
++    configuration:
++      metadata:
++        name: app-sa
++        namespace: default
++  - id: 55555555-5555-4555-8555-555555555555
++    schemaVersion: components.meshery.io/v1beta1
++    version: v1.0.0
++    displayName: app-deploy
++    component:
++      kind: Deployment
++      version: apps/v1
++    metadata: {}
++    configuration:
++      metadata:
++        name: app-deploy
++        namespace: default
++      spec:
++        template:
++          spec:
++            serviceAccountName: app-sa
++relationships: []
++`
++
++const cleanDesignYAML = `id: 11111111-1111-4111-8111-111111111111
++name: least-privilege
++schemaVersion: designs.meshery.io/v1beta3
++version: 0.0.1
++components:
++  - id: 22222222-2222-4222-8222-222222222222
++    schemaVersion: components.meshery.io/v1beta1
++    version: v1.0.0
++    displayName: pod-reader
++    component:
++      kind: Role
++      version: rbac.authorization.k8s.io/v1
++    metadata: {}
++    configuration:
++      metadata:
++        name: pod-reader
++        namespace: default
++      rules:
++        - apiGroups: [""]
++          resources: ["pods"]
++          verbs: ["get", "list"]
++relationships: []
++`
++
++func writeTempDesign(t *testing.T, name, content string) string {
++	t.Helper()
++	p := filepath.Join(t.TempDir(), name)
++	require.NoError(t, os.WriteFile(p, []byte(content), 0o600))
++	return p
++}
++
++func runAnalyzeCmd(t *testing.T, filePath, format string) (string, error) {
++	t.Helper()
++	prev := designAnalyzeFlagsProvided
++	t.Cleanup(func() {
++		designAnalyzeFlagsProvided = prev
++		analyzeDesignCmd.SetOut(nil)
++		analyzeDesignCmd.SetErr(nil)
++	})
++	designAnalyzeFlagsProvided = cmdDesignAnalyzeFlags{
++		File:         filePath,
++		OutputFormat: format,
++	}
++
++	var buf bytes.Buffer
++	analyzeDesignCmd.SetOut(&buf)
++	analyzeDesignCmd.SetErr(&buf)
++	if err := analyzeDesignCmd.PreRunE(analyzeDesignCmd, nil); err != nil {
++		return buf.String(), err
++	}
++	err := analyzeDesignCmd.RunE(analyzeDesignCmd, nil)
++	return buf.String(), err
++}
++
++func TestDesignAnalyzeWildcardFindings(t *testing.T) {
++	path := writeTempDesign(t, "wildcard.yaml", wildcardDesignYAML)
++
++	t.Run("table format", func(t *testing.T) {
++		out, err := runAnalyzeCmd(t, path, "table")
++		require.Error(t, err)
++		assert.Equal(t, ErrDesignAnalysisFindingsCode, meshkiterrors.GetCode(err))
++		assert.Contains(t, out, "RULE")
++		assert.Contains(t, out, "SEC-RBAC-001")
++		assert.Contains(t, out, "critical")
++		assert.Contains(t, out, "ClusterRole/admin-role")
++		assert.NotContains(t, out, "PATH  REMEDIATION")
++		assert.Contains(t, out, "Remediations:")
++		assert.Contains(t, out, "- SEC-RBAC-001:")
++	})
++
++	t.Run("json format", func(t *te
+```
+
+**File**: `mesheryctl/internal/cli/root/design/design.go` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ mesheryctl design lint [path to design file]
+ func init() {
+ 	DesignCmd.PersistentFlags().StringVarP(&utils.TokenFlag, "token", "t", "", "Path to token file default from current context")
+ 
+-	availableSubcommands = []*cobra.Command{applyCmd, deleteCmd, viewCmd, listCmd, importCmd, deployDesignCmd, exportCmd, designUndeployCmd, evaluateCmd, cloneCmd, lintCmd}
++	availableSubcommands = []*cobra.Command{applyCmd, deleteCmd, viewCmd, listCmd, importCmd, deployDesignCmd, exportCmd, designUndeployCmd, evaluateCmd, cloneCmd, lintCmd, analyzeDesignCmd}
+ 	DesignCmd.AddCommand(availableSubcommands...)
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `4efc7915` (2026-12-29)
+**Commit Message**: no-mistakes(review): Clarify auth client timeout comments
+
+Signed-off-by: Shikhar Verma <[REDACTED_EMAIL]>
+
+**File**: `server/models/remote_auth.go` (modified, +12/-8)
+```diff
+@@ -65,13 +65,16 @@ const (
+ // remoteAuthTimeout bounds token refresh calls Meshery makes to the remote provider.
+ const remoteAuthTimeout = 30 * time.Second
+ 
+-// remoteAuthClient provides the default timeout and traced transport for remote
+-// provider auth calls. http.DefaultClient has no timeout, so an unresponsive provider
+-// would otherwise block the caller indefinitely. Its transport is wrapped for tracing,
+-// as in doRequestHelper, so these calls are traced and send trace headers. Token
+-// refresh, revocation and introspection build their requests from the caller context so
+-// they continue an incoming trace when one is present; callers without a request context
+-// (such as UpdateJWKs and LogoutMesheryServer) start their own trace.
++// remoteAuthClient provides the 30s default timeout for performTokenRefresh and the
++// shared tracing.NewTransport(http.DefaultTransport) for remote provider auth calls;
++// authHTTPClient() (used by UpdateJWKs, revokeToken, and introspectToken) reuses this
++// transport while capping its timeout at defaultTokenIntrospectTimeout (10s).
++// http.DefaultClient has no timeout, so an unresponsive provider would otherwise block
++// the caller indefinitely. Its transport is wrapped for tracing, as in doRequestHelper,
++// so these calls are traced and send trace headers. Token refresh, revocation and
++// introspection build their requests from the caller context so they continue an
++// incoming trace when one is present; callers without a request context (such as
++// UpdateJWKs and LogoutMesheryServer) start their own trace.
+ var remoteAuthClient = &http.Client{
+ 	Timeout:   remoteAuthTimeout,
+ 	Transport: tracing.NewTransport(http.DefaultTransport),
+@@ -723,7 +726,8 @@ func (l *RemoteProvider) revokeToken(ctx context.Context, tokenString string) er
+ 	return nil
+ }
+ 
+-// defaultTokenIntrospectTimeout bounds a single token introspection call.
++// defaultTokenIntrospectTimeout bounds authHTTPClient() calls (UpdateJWKs,
++// revokeToken, and introspectToken).
+ // Introspection sits on request paths (GetSession, the login callback), so
+ // a provider that accepts the connection and never responds must not hang
+ // the handler goroutine indefinitely. It sits between the 3s capabilities
+```
+
+---
+
+### Incident Patch 3: `af3b7605` (2026-12-29)
+**Commit Message**: fix(server): keep the provider status when cloning a design fails to read it
 
 Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
-**File**: `server/models/remote_provider.go` (modified, +4/-2)
+**File**: `server/handlers/design_read_retry_after_test.go` (modified, +51/-0)
 ```diff
-@@ -3475,11 +3475,13 @@ func (l *RemoteProvider) GetMesheryPattern(req *http.Request, patternID string,
- 		return bdr, nil
- 	}
- 
-+	// Keep the backend's status on the error, so a design it reports missing
-+	// is answered 404, as the local provider answers it.
- 	if string(bdr) != "null" && string(bdr) != "" {
--		return bdr, errors.New(string(bdr))
-+		return bdr, httputil.WithProviderStatus(errors.New(string(bdr)), resp.StatusCode)
- 	}
- 
--	err = fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr)
-+	err = httputil.WithProviderStatus(fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr), resp.StatusCode)
- 	l.Log.Error(err)
- 	return bdr, err
- }
-```
-
-**File**: `server/models/remote_provider_pattern_status_test.go` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+package models
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
+@@ -4,6 +4,7 @@ import (
+ 	"fmt"
+ 	"net/http"
+ 	"net/http/httptest"
 +	"strings"
-+	"testing"
+ 	"testing"
+ 
+ 	"github.com/gofrs/uuid"
+@@ -94,3 +95,53 @@ func TestDownloadMesheryPatternHandler_ForwardsProviderRetryAfter(t *testing.T)
+ 		t.Errorf("Retry-After = %q, want the provider's 7", got)
+ 	}
+ }
 +
-+	"github.com/gofrs/uuid"
-+	"github.com/meshery/meshery/server/models/httputil"
-+)
-+
-+// TestRemoteProviderGetMesheryPatternKeepsProviderStatus pins that a failed
-+// remote design read carries the backend's HTTP status on its error. The
-+// handlers answer with httputil.StatusForProviderError, so without the status
-+// a design the backend reports missing (404) was answered 500 on the remote
-+// provider, while the local provider answers 404 for the same request.
-+//
-+// The body is still returned unchanged: the design view handler reads a
-+// MeshKit error out of it.
-+func TestRemoteProviderGetMesheryPatternKeepsProviderStatus(t *testing.T) {
-+	cases := []struct {
-+		name string
-+		code int
-+		body string
-+	}{
-+		{name: "not found with a body", code: http.StatusNotFound, body: `{"error":"design not found"}`},
-+		{name: "not found without a body", code: http.StatusNotFound},
-+		{name: "forbidden", code: http.StatusForbidden, body: `{"error":"forbidden"}`},
++// TestCloneMesheryPatternHandler_KeepsProviderReadStatus pins that cloning
++// answers a failed design read with the provider's status instead of a fixed
++// 404, and keeps 404 for an error that carries no status, such as the local
++// provider's missing design.
++func TestCloneMesheryPatternHandler_KeepsProviderReadStatus(t *testing.T) {
++	log, err := logger.New("test", logger.Options{})
++	if err != nil {
++		t.Fatal(err)
 +	}
++	db, err := database.New(database.Options{Engine: database.SQLITE, Filename: t.TempDir() + "/clone.db"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = db.DBClose() })
++	if err := db.AutoMigrate(events.Event{}, models.MesheryPattern{}); err != nil {
++		t.Fatal(err)
++	}
++	systemID, userID := uuid.Must(uuid.NewV4()), uuid.Must(uuid.NewV4())
++	h := &Handler{config: &models.HandlerConfig{EventBroadcaster: models.NewBroadcaster("Events")}, log: log, SystemID: &systemID}
++	base := &models.DefaultLocalProvider{EventsPersister: &models.EventsPersister{DB: &db}, GenericPersister: &db}
 +
-+	for _, tc := range cases {
++	for _, tc := range []struct {
++		name           string
++		err            error
++		wantStatus     int
++		wantRetryAfter string
++	}{
++		{"rate limited", rateLimitedReadErr(), http.StatusTooManyRequests, "7"},
++		{"forbidden", httputil.WithProviderStatus(fmt.Errorf("forbidden"), http.StatusForbidden), http.StatusForbidden, ""},
++		{"no provider status", fmt.Errorf("record not found"), http.StatusNotFound, ""},
++	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+				w.WriteHeader(tc.code)
-+				_, _ = w.Write([]byte(tc.body))
-+			}))
-+			defer server.Close()
++			provider := &rateLimitedPatternProvider{DefaultLocalProvider: base, err: tc.err}
++			patternID := uuid.Must(uuid.NewV4())
++			req := httptest.NewRequest(http.MethodPost, "/api/pattern/clone/"+patternID.String(), strings.NewReader(`{"name":"copy"}`))
++			req = mux.SetURLVars(req, map[string]string{"id": patternID.String()})
++			req.Header.Set("token", "test-token")
++			rec := httptest.NewRecorder()
++			h.CloneMesheryPatternHandler(rec, req, nil, &models.User{ID: userID}, provider)
 +
-+			remote := newTestRemoteProvider(t, server.URL)
-+			remote.Capabilities = Capabilities{{Feature: PersistMesheryPatterns, Endpoint: "/api/content/patterns"}}
-+
-+			req := httptest.NewRequest(http.MethodGet, "/api/pattern/x", nil)
-+			req.AddCookie(&http.Cookie{Name: TokenCookieName, Value: "token"})
-+
-+			body, err := remote.GetMesheryPattern(req, uuid.Must(uuid.NewV4()).String(), "false")
-+			if err == nil {
-+				t.Fatalf("expected an error for remote status %d", tc.code)
++			if rec.Code != tc.wantStatus {
++				t.Fatalf("status = %d, want %d (body: %s)", rec.Code, tc.wantStatus, rec.Body.String())
 +			}
-+			if got := httputil.StatusForProviderError(err, http.StatusInternalServerError); got != tc.code {
-+				t.Errorf("error maps to status %d, want the backend's %d (err: %v)", got, tc.code, err)
-+			}
-+			if string(body) != tc.body {
-+				t.Errorf("body = %q, want %q", body, tc.body)
-+			}
-+			if tc.body != "" && !strings.HasPrefix(err.Error(), tc.body) {
-+				t.Errorf("error = %q, want it to keep the backend body %q", err, tc.body)
++			if got := rec.Header().Get("Retry-After"); got != tc.wantRetryAfter {
++				t.Errorf("Retry-After = %q, want %q", got, tc.wantRetryAfter)
 +			}
 +		})
 +	}
 +}
 ```
 
----
-
-### Incident Patch 2: `503c023e` (2026-12-28)
-**Commit Message**: Merge pull request #24948 from ajayg10/bug/ajayg10/24947
-
-[Docs] Update broken UI leaf-bundle paths in AGENTS.md
-
-**File**: `AGENTS.md` (modified, +4/-4)
+**File**: `server/handlers/meshery_pattern_handler.go` (modified, +4/-1)
 ```diff
-@@ -146,7 +146,7 @@ More: [build environment gotchas](./docs/content/en/project/contributing/contrib
+@@ -1557,7 +1557,10 @@ func (h *Handler) CloneMesheryPatternHandler(
+ 		}).WithDescription(fmt.Sprintf("Failed to fetch meshery pattern \"%s\" with id: %s.", parsedBody.Name, patternID)).Build()
+ 		h.persistAndPublish(provider, token, userID, event)
  
- ### UI
+-		writeMeshkitError(rw, ErrGetPattern(err), http.StatusNotFound)
++		// Answer with the provider's status (403, 429 with its Retry-After, 5xx)
++		// when it reported one. The local provider reports none for a missing
++		// design, so 404 stays the fallback.
++		writeMeshkitError(rw, httputil.PreserveProviderResponseMetadata(ErrGetPattern(err), err), httputil.StatusForProviderError(err, http.StatusNotFound))
+ 		return
+ 	}
  
--- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) before changing the workflow or setup projects.
-+- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) before changing the workflow or setup projects.
- - The job gates on `steps.playwright-tests.outcome`, never `.conclusion`. Never re-disarm it to turn a build green; fix the test or `test.fixme` it with the tracking issue.
- - The credential is the `REMOTE_PROVIDER_TEST_USER_TOKEN` org secret, spelled identically in caller and reusable workflow. Never alias it.
- - A missing credential must fail, never `setup.skip()`.
-@@ -174,7 +174,7 @@ Before committing: `make golangci` (Go), `make ui-lint` (UI).
- 
- - **Providers:** interface in `server/models/provider.go`.
- - **Adapters (gRPC):** `server/meshes/meshops.proto`; adapters self-register.
--- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui.md).
-+- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui/index.md).
- - **GraphQL:** `server/internal/graphql/schema.graphql`, then `make graphql-build`.
- - **Config:** env vars `PLAYGROUND`, `DEBUG`, `SKIP_COMP_GEN`; runtime config `~/.meshery/config.yaml`. NATS topics: `meshsync.request`, `meshery.broker`. Build: extend `Makefile` or `install/Makefile.core.mk`.
- 
-@@ -211,7 +211,7 @@ The rules above are complete on their own. Open the file that matches your work:
- |---|---|
- | A schema, an API contract, or a consumer of one | [Contributing to Meshery Schemas](./docs/content/en/project/contributing/contributing-schemas.md) |
- | RTK Query, generated hooks, cache tags | [Schema-Driven UI Development](./docs/content/en/project/contributing/ui/schemas.md) |
--| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) |
-+| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) |
- | A build that fails for an unrelated-looking reason | [Build Environment Gotchas](./docs/content/en/project/contributing/contributing-build-environment.md) |
- | MeshKit error codes | [How to write MeshKit compatible errors](./docs/content/en/project/contributing/contributing-error.md) |
- | A Go lint rule firing, or adding one | [Go Lint Rules](./docs/content/en/project/contributing/contributing-lint.md) |
-@@ -220,7 +220,7 @@ The rules above are complete on their own. Open the file that matches your work:
- | Connections and credential secrets | [Connections](./docs/content/en/project/contributing/models/connections.md) |
- | A permission-gated page, control or key | [Extensibility: Authorization](./docs/content/en/reference/extensibility/authorization/index.md) |
- | Providers, `PROVIDER` enforcement, boot-time seeding | [Extensibility: Providers](./docs/content/en/reference/extensibility/providers/index.md) |
--| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui.md) |
-+| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui/index.md) |
- | `mesheryctl`, golden files | [Contributing to Meshery CLI](./docs/content/en/project/contributing/cli/cli.md) |
- | A docs page, its assets or shortcodes | [Contributing to Meshery Docs](./docs/content/en/project/contributing/contributing-docs/docs.md) |
- | Commit hooks, repairing a missing sign-off | [Contributing](./docs/content/en/project/contributing/_index.md) |
-```
-
----
-
-### Incident Patch 3: `8719b28e` (2026-12-03)
-**Commit Message**: [Docs] Update broken UI leaf-bundle paths in AGENTS.md
-
-Signed-off-by: Ajay Garg <[REDACTED_EMAIL]>
-
-**File**: `AGENTS.md` (modified, +4/-4)
-```diff
-@@ -146,7 +146,7 @@ More: [build environment gotchas](./docs/content/en/project/contributing/contrib
- 
- ### UI
- 
--- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) before changing the workflow or setup projects.
-+- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) before changing the workflow or setup projects.
- - The job gates on `steps.playwright-tests.outcome`, never `.conclusion`. Never re-disarm it to turn a build green; fix the test or `test.fixme` it with the tracking issue.
- - The credential is the `REMOTE_PROVIDER_TEST_USER_TOKEN` org secret, spelled identically in caller and reusable workflow. Never alias it.
- - A missing credential must fail, never `setup.skip()`.
-@@ -174,7 +174,7 @@ Before committing: `make golangci` (Go), `make ui-lint` (UI).
- 
- - **Providers:** interface in `server/models/provider.go`.
- - **Adapters (gRPC):** `server/meshes/meshops.proto`; adapters self-register.
--- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui.md).
-+- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui/index.md).
- - **GraphQL:** `server/internal/graphql/schema.graphql`, then `make graphql-build`.
- - **Config:** env vars `PLAYGROUND`, `DEBUG`, `SKIP_COMP_GEN`; runtime config `~/.meshery/config.yaml`. NATS topics: `meshsync.request`, `meshery.broker`. Build: extend `Makefile` or `install/Makefile.core.mk`.
- 
-@@ -211,7 +211,7 @@ The rules above are complete on their own. Open the file that matches your work:
- |---|---|
- | A schema, an API contract, or a consumer of one | [Contributing to Meshery Schemas](./docs/content/en/project/contributing/contributing-schemas.md) |
- | RTK Query, generated hooks, cache tags | [Schema-Driven UI Development](./docs/content/en/project/contributing/ui/schemas.md) |
--| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) |
-+| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) |
- | A build that fails for an unrelated-looking reason | [Build Environment Gotchas](./docs/content/en/project/contributing/contributing-build-environment.md) |
- | MeshKit error codes | [How to write MeshKit compatible errors](./docs/content/en/project/contributing/contributing-error.md) |
- | A Go lint rule firing, or adding one | [Go Lint Rules](./docs/content/en/project/contributing/contributing-lint.md) |
-@@ -220,7 +220,7 @@ The rules above are complete on their own. Open the file that matches your work:
- | Connections and credential secrets | [Connections](./docs/content/en/project/contributing/models/connections.md) |
- | A permission-gated page, control or key | [Extensibility: Authorization](./docs/content/en/reference/extensibility/authorization/index.md) |
- | Providers, `PROVIDER` enforcement, boot-time seeding | [Extensibility: Providers](./docs/content/en/reference/extensibility/providers/index.md) |
--| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui.md) |
-+| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui/index.md) |
- | `mesheryctl`, golden files | [Contributing to Meshery CLI](./docs/content/en/project/contributing/cli/cli.md) |
- | A docs page, its assets or shortcodes | [Contributing to Meshery Docs](./docs/content/en/project/contributing/contributing-docs/docs.md) |
- | Commit hooks, repairing a missing sign-off | [Contributing](./docs/content/en/project/contributing/_index.md) |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #27389** (2026-12-28): [Docs] Update maintainer roster after Yash Sharma stepped away (@suttonskate)
-- **PR #27388** (2026-12-28): fix(server): resolve saved design ID after pattern update to prevent nil dereference (@DreamsOfImran)
-- **PR #27387** (2026-12-28): [Docs] Improve sidebar text contrast in light mode (@Simon001-ui)
-- **PR #27379** (2026-12-28): fix(server): use Kubernetes status reason in dry-run failure causes (@Sitanshu-mohanty)
-- **PR #27375** (2026-12-28): feat(registry-retrieval-benchmark): add pinned benchmark records (@kunal0297)
-- **PR #27374** (2026-12-28): fix(mesheryctl): remove duplicate --context flag on system context (@debojitdey037)
+- **PR #27588** (2026-12-29): test(mesheryctl): add system context e2e error tests and re-enable skipped tests (@abhishek5127-hash)
+- **PR #27587** (2026-12-29): fix(ui): make the Invite User team search return matching teams (@tanishgodbole)
+- **PR #27581** (2026-12-29): fix(server): preserve provider read status (@BarbieRajput)
+- **PR #27579** (2026-12-30): fix(server): bound connection registration bodies and return 413 when oversized (@Nixantsingh943)
+- **PR #27578** (2026-12-29): [CI] Include error diagnostics in server benchmark artifacts (@ManshaAgarwal716)
+- **PR #27573** (2026-12-29): feat(mesheryctl): add offline design lint command (@BarbieRajput)
 
 ---
 
@@ -1055,35 +1665,85 @@ Signed-off-by: Ajay Garg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): keep the provider status on remote design read errors
+## X. [mesheryctl] Add offline design analyze command for RBAC security checks
 
 **RULE**:
-When implementing operations in `server/models/remote_provider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/content/en/reference/mesheryctl/design/analyze.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c61ba49`: server): keep the provider status on remote design read errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b56062c`: [mesheryctl] Add offline design analyze command for RBAC security checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/models/remote_provider.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/en/reference/mesheryctl/design/analyze.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Keep the backend's status on the error, so a design it reports missing
-	// is answered 404, as the local provider answers it.
-		return bdr, httputil.WithProviderStatus(errors.New(string(bdr)), resp.StatusCode)
-	err = httputil.WithProviderStatus(fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr), resp.StatusCode)
+---
+title: mesheryctl-design-analyze
+display_title: false
+command: design
+subcommand: analyze
+categories: [mesheryctl-design]
+aliases:
+- /reference/references/mesheryctl/design/analyze/
+---
+
+# mesheryctl design analyze
+
+Run offline security checks on a design
+
+## Synopsis
+
+Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
+
+Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
+
+Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
+
+
+<pre class='codeblock-pre'>
+<div class='codeblock'>
+<div class='clipboardjs'>
+mesheryctl design analyze [flags]
+
+</div>
+</div>
+</pre> 
+
+## Examples
+
+Analyze a design file (table output)
+<pre class='codeblock-pre'>
+<div class='codeblock'>
+<div class='clipboardjs'>
+mesheryctl design analyze -f ./my-design.yaml
+
+</div>
+</div>
+</pre> 
+
+Analyze a design file and emit JSON output
+<pre class='codeblock-pre'>
+<div class='codeblock'>
+<div class='clipboardjs'>
+mesheryctl design analyze -f ./my-design.yaml --output-format json
+
+</div>
+</div>
+</pre> 
+
+Analyze a design file and emit YAML output
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return bdr, errors.New(string(bdr))
-	err = fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c61ba49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b56062c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

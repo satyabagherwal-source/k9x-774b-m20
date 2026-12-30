@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T00:00:13.071Z",
+  "updated_at": "2026-12-30T02:43:23.652Z",
   "statistics": {
-    "total_nodes": 1299,
+    "total_nodes": 1300,
     "total_edges": 449,
     "domain_distribution": {
-      "D": 609,
+      "D": 610,
       "M": 1,
       "H": 352,
       "J": 44,
@@ -28955,6 +28955,28 @@
       ],
       "created_at": "2026-12-30T00:00:13.071Z",
       "updated_at": "2026-12-30T00:00:13.071Z"
+    },
+    "DOM-D-14611EA3": {
+      "id": "DOM-D-14611EA3",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): oven-sh/bun",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://oven-sh-bun/oven-sh-bun-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T02:42:40.833Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oven-sh-bun)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-30T02:43:23.652Z",
+      "updated_at": "2026-12-30T02:43:23.652Z"
     }
   },
   "edges": [

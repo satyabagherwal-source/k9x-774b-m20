@@ -2013,10 +2013,10 @@
     "repository": "expressjs/express",
     "platform": "github",
     "sourceUrl": "https://github.com/expressjs/express",
-    "sourceVersion": "43fca52d",
+    "sourceVersion": "2b406871",
     "license": "MIT",
-    "contentHash": "02889aecd6f09370970161d1e2768203bb3c978e0ca54846727940d8c9dac5a5",
-    "lastHarvestedAt": "2026-11-04T09:33:03.972Z",
+    "contentHash": "e34ef1c5df5f2601636a7b8fa486ad236971d52553b488cd0dd6e229531d0649",
+    "lastHarvestedAt": "2026-12-30T02:42:32.097Z",
     "learningId": "learn-github-expressjs-express"
   },
   "unjs-nitro": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "37244ccb",
+    "sourceVersion": "c28577fa",
     "license": "Apache-2.0",
-    "contentHash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
-    "lastHarvestedAt": "2026-12-28T20:03:04.349Z",
+    "contentHash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
+    "lastHarvestedAt": "2026-12-30T02:42:35.912Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "43ab102b",
+    "sourceVersion": "1aef192f",
     "license": "NOASSERTION",
-    "contentHash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
-    "lastHarvestedAt": "2026-12-28T02:33:17.600Z",
+    "contentHash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
+    "lastHarvestedAt": "2026-12-30T02:42:29.514Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

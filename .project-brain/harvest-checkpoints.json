@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T02:18:02.300Z",
+  "last_updated": "2026-12-30T02:42:36.147Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3156,14 +3156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expressjs-express",
-      "content_hash": "02889aecd6f09370970161d1e2768203bb3c978e0ca54846727940d8c9dac5a5",
-      "verified_at": "2026-11-04T09:33:03.983Z",
+      "content_hash": "e34ef1c5df5f2601636a7b8fa486ad236971d52553b488cd0dd6e229531d0649",
+      "verified_at": "2026-12-30T02:42:32.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-04T09:33:03.983Z"
+      "last_updated": "2026-12-30T02:42:32.110Z"
     },
     "nitrojs/nitro": {
       "repository": "nitrojs/nitro",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
-      "verified_at": "2026-12-28T20:03:04.358Z",
+      "content_hash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
+      "verified_at": "2026-12-30T02:42:36.146Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T20:03:04.358Z"
+      "last_updated": "2026-12-30T02:42:36.146Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
-      "verified_at": "2026-12-28T02:33:17.613Z",
+      "content_hash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
+      "verified_at": "2026-12-30T02:42:29.536Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T02:33:17.613Z"
+      "last_updated": "2026-12-30T02:42:29.536Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",

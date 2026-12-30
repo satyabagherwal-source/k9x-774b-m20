@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T02:18:02.296Z",
-  "total_cycles_completed": 21303,
-  "total_learnings_persisted": 21303,
-  "total_rules_promoted": 17886,
+  "last_updated": "2026-12-30T02:42:36.142Z",
+  "total_cycles_completed": 21306,
+  "total_learnings_persisted": 21306,
+  "total_rules_promoted": 17887,
   "history": [
-    {
-      "timestamp": "2026-12-29T04:34:21.980Z",
-      "repository": "apache/incubator-pegasus",
-      "learningId": "learn-github-apache-incubator-pegasus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T04:51:31.014Z",
-      "repository": "scrapy/scrapy",
-      "learningId": "learn-github-scrapy-scrapy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T04:51:35.715Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T04:51:40.253Z",
       "repository": "StarTrail-org/LEANN",
@@ -1403,6 +1382,27 @@
       "repository": "crossplane/crossplane",
       "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T02:42:29.528Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T02:42:32.106Z",
+      "repository": "expressjs/express",
+      "learningId": "learn-github-expressjs-express",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T02:42:36.142Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

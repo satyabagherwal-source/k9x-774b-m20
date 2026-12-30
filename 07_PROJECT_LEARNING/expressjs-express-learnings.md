@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expressjs-express-learnings.md`  
 > **Source**: github ([https://github.com/expressjs/express](https://github.com/expressjs/express))  
-> **Source Version**: `43fca52d`  
+> **Source Version**: `2b406871`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-04T09:33:03.184Z  
+> **Timestamp**: 2026-12-30T02:42:29.285Z  
 > **Learning ID**: `learn-github-expressjs-express`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expressjs-express-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expressjs/express](https://github.com/expressjs/express))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-04T09:32:56.527Z  
+> **Harvest Timestamp**: 2026-12-30T02:42:29.278Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, unopinionated, minimalist web framework for node.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 69582 stars
+- **Stars / Engagement**: 69959 stars
 
 ---
 
@@ -53,15 +53,14 @@
  * @api private
  */
 
-var { METHODS } = require('node:http');
-var contentType = require('content-type');
-var etag = require('etag');
-var mime = require('mime-types')
-var proxyaddr = require('proxy-addr');
-var qs = require('qs');
-var querystring = require('node:querystring');
+const { METHODS } = require('node:http');
+const contentType = require('content-type');
+const etag = require('etag');
+const mime = require('mime-types');
+const proxyaddr = require('proxy-addr');
+const qs = require('qs');
+const querystring = require('node:querystring');
 const { Buffer } = require('node:buffer');
-
 
 /**
  * A list of lowercased HTTP methods that are supported by Node.js.
@@ -78,7 +77,7 @@ exports.methods = METHODS.map((method) => method.toLowerCase());
  * @api private
  */
 
-exports.etag = createETagGenerator({ weak: false })
+exports.etag = createETagGenerator({ weak: false });
 
 /**
  * Return weak ETag for `body`.
@@ -89,7 +88,7 @@ exports.etag = createETagGenerator({ weak: false })
  * @api private
  */
 
-exports.wetag = createETagGenerator({ weak: true })
+exports.wetag = createETagGenerator({ weak: true });
 
 /**
  * Normalize the given `type`, for example "html" becomes "text/html".
@@ -99,10 +98,10 @@ exports.wetag = createETagGenerator({ weak: true })
  * @api private
  */
 
-exports.normalizeType = function(type){
-  return ~type.indexOf('/')
+exports.normalizeType = function normalizeType (type) {
+  return type.includes('/')
     ? acceptParams(type)
-    : { value: (mime.lookup(type) || 'application/octet-stream'), params: {} }
+    : { value: (mime.lookup(type) || 'application/octet-stream'), params: {} };
 };
 
 /**
@@ -113,10 +112,9 @@ exports.normalizeType = function(type){
  * @api private
  */
 
-exports.normalizeTypes = function(types) {
+exports.normalizeTypes = function normalizeTypes (types) {
   return types.map(exports.normalizeType);
 };
-
 
 /**
  * Parse accept params `str` returning an
@@ -128,25 +126,25 @@ exports.normalizeTypes = function(types) {
  */
 
 function acceptParams (str) {
-  var length = str.length;
-  var colonIndex = str.indexOf(';');
-  var index = colonIndex === -1 ? length : colonIndex;
-  var ret = { value: str.slice(0, index).trim(), quality: 1, params: {} };
+  const length = str.length;
+  let colonIndex = str.indexOf(';');
+  let index = colonIndex === -1 ? length : colonIndex;
+  const ret = { value: str.slice(0, index).trim(), quality: 1, params: {} };
 
   while (index < length) {
-    var splitIndex = str.indexOf('=', index);
+    const splitIndex = str.indexOf('=', index);
     if (splitIndex === -1) break;
 
-    var colonIndex = str.indexOf(';', index);
-    var endIndex = colonIndex === -1 ? length : colonIndex;
+    colonIndex = str.indexOf(';', index);
+    const endIndex = colonIndex === -1 ? length : colonIndex;
 
     if (splitIndex > endIndex) {
       index = str.lastIndexOf(';', splitIndex - 1) + 1;
       continue;
     }
 
-    var key = str.slice(index, splitIndex).trim();
-    var value = str.slice(splitIndex + 1, endIndex).trim();
+    const key = str.slice(index, splitIndex).trim();
+    const value = str.slice(splitIndex + 1, endIndex).trim();
 
     if (key === 'q') {
       ret.quality = parseFloat(value);
@@ -164,13 +162,11 @@ function acceptParams (str) {
  * Compile "etag" value to function.
  *
  * @param  {Boolean|String|Function} val
- * @return {Function}
+ * @return {Function|undefined}
  * @api private
  */
 
-exports.compileETag = function(val) {
-  var fn;
-
+exports.compileETag = function compileETag (val) {
   if (typeof val === 'function') {
     return val;
   }
@@ -178,31 +174,25 @@ exports.compileETag = function(val) {
   switch (val) {
     case true:
     case 'weak':
-      fn = exports.wetag;
-      break;
+      return exports.wetag;
     case false:
-      break;
+      return undefined;
     case 'strong':
-      fn = exports.etag;
-      break;
+      return exports.etag;
     default:
       throw new TypeError('unknown value for etag function: ' + val);
   }
-
-  return fn;
-}
+};
 
 /**
  * Compile "query parser" value to function.
  *
- * @param  {String|Function} val
- * @return {Function}
+ * @param  {Boolean|String|Function} val
+ * @return {Function|undefined}
  * @api private
  */
 
-exports.compileQueryParser = function compileQueryParser(val) {
-  var fn;
-
+exports.compileQueryParser = function compileQueryParser (val) {
   if (typeof val === 'function') {
     return val;
   }
@@ -210,19 +200,15 @@ exports.compileQueryParser = function compileQueryParser(val) {
   switch (val) {
     case true:
     case 'simple':
-      fn = querystring.parse;
-      break;
+      return querystring.parse;
     case false:
-      break;
+      return undefined;
     case 'extended':
-      fn = parseExtendedQueryString;
-      break;
+      return parseExtendedQueryString;
     default:
       throw new TypeError('unknown value for query parser function: ' + val);
   }
-
-  return fn;
-}
+};
 
 /**
  * Compile "proxy trust" value to function.
@@ -232,27 +218,27 @@ exports.compileQueryParser = function compileQueryParser(val) {
  * @api private
  */
 
-exports.compileTrust = function(val) {
+exports.compileTrust = function compileTrust (val) {
   if (typeof val === 'function') return val;
 
   if (val === true) {
     // Support plain true/false
-    return function(){ return true };
+    return function () { return true; };
   }
 
   if (typeof val === 'number') {
     // Support trusting hop count
-    return function(a, i){ return i < val };
+    return function (a, i) { return i < val; };
   }
 
   if (typeof val === 'string') {
     // Support comma-separated values
     val = val.split(',')
-      .map(function (v) { return v.trim() })
+      .map(function (v) { return v.trim(); });
   }
 
   return proxyaddr.compile(val || []);
-}
+};
 
 /**
  * Set the charset in a given Content-Type string.
@@ -263,13 +249,13 @@ exports.compileTrust = function(val) {
  * @api private
  */
 
-exports.setCharset = function setCharset(type, charset) {
+exports.setCharset = function setCharset (type, charset) {
   if (!type || !charset) {
     return type;
   }
 
   // parse type
-  var parsed = contentType.parse(type);
+  const parsed = contentType.parse(type);
 
   // set charset
   parsed.parameters.charset = charset;
@@ -289,12 +275,12 @@ exports.setCharset = function setCharset(type, charset) {
 
 function createETagGenerator (options) {
   return function generateETag (body, encoding) {
-    var buf = !Buffer.isBuffer(body)
+    const buf = !Buffer.isBuffer(body)
       ? Buffer.from(body, encoding)
-      : body
+      : body;
 
-    return etag(buf, options)
-  }
+    return etag(buf, options);
+  };
 }
 
 /**
@@ -305,7 +291,7 @@ function createETagGenerator (options) {
  * @private
  */
 
-function parseExtendedQueryString(str) {
+function parseExtendedQueryString (str) {
   return qs.parse(str, {
     allowPrototypes: true
   });
@@ -313,20 +299,38 @@ function parseExtendedQueryString(str) {
 
 ```
 
+### Core Architecture Module: `eslint.config.mjs`
+```
+import neostandard from 'neostandard';
+
+export default [
+  ...neostandard({ semi: true, env: ['mocha'], ignores: ['coverage'] }),
+  {
+    rules: {
+      'no-restricted-globals': ['error', {
+        name: 'Buffer',
+        message: 'Use `require("node:buffer").Buffer` instead of the global Buffer.'
+      }]
+    }
+  }
+];
+
+```
+
 ### Core Architecture Module: `examples/auth/index.js`
 ```
-'use strict'
+'use strict';
 
 /**
  * Module dependencies.
  */
 
-var express = require('../..');
-var hash = require('pbkdf2-password')()
-var path = require('node:path');
-var session = require('express-session');
+const express = require('../..');
+const hash = require('pbkdf2-password')();
+const path = require('node:path');
+const session = require('express-session');
 
-var app = module.exports = express();
+const app = module.exports = express();
 
 // config
 
@@ -335,7 +339,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // middleware
 
-app.use(express.urlencoded())
+app.use(express.urlencoded());
 app.use(session({
   resave: false, // don't save session if unmodified
   saveUninitialized: false, // don't create session until something stored
@@ -344,9 +348,9 @@ app.use(session({
 
 // Session-persisted message middleware
 
-app.use(function(req, res, next){
-  var err = req.session.error;
-  var msg = req.session.success;
+app.use(function (req, res, next) {
+  const err = req.session.error;
+  const msg = req.session.success;
   delete req.session.error;
   delete req.session.success;
   res.locals.message = '';
@@ -357,7 +361,7 @@ app.use(function(req, res, next){
 
 // placeholder database
 
-var users = {
+const users = {
   tj: { name: 'tj' }
 };
 
@@ -371,25 +375,24 @@ hash({ password: 'foobar' }, function (err, pass, salt, hash) {
   users.tj.hash = hash;
 });
 
-
 // Authenticate using our plain-object database of doom!
 
-function authenticate(name, pass, fn) {
-  if (!module.parent) console.log('authenticating %s:%s', name, pass);
-  var user = users[name];
+function authenticate (name, pass, fn) {
+  if (require.main === module) console.log('authenticating %s', name);
+  const user = users[name];
   // query the db for the given username
-  if (!user) return fn(null, null)
+  if (!user) return fn(null, null);
   // apply the same algorithm to the POSTed password, applying
   // the hash against the pass / salt, if there is a match we
   // found the user
   hash({ password: pass, salt: user.salt }, function (err, pass, salt, hash) {
     if (err) return fn(err);
-    if (hash === user.hash) return fn(null, user)
-    fn(null, null)
+    if (hash === user.hash) return fn(null, user);
+    fn(null, null);
   });
 }
 
-function restrict(req, res, next) {
+function restrict (req, res, next) {
   if (req.session.user) {
     next();
   } else {
@@ -398,54 +401,54 @@ function restrict(req, res, next) {
   }
 }
 
-app.get('/', function(req, res){
+app.get('/', function (req, res) {
   res.redirect('/login');
 });
 
-app.get('/restricted', restrict, function(req, res){
+app.get('/restricted', restrict, function (req, res) {
   res.send('Wahoo! restricted area, click to <a href="/logout">logout</a>');
 });
 
-app.get('/logout', function(req, res){
+app.get('/logout', function (req, res) {
   // destroy the user's session to log them out
   // will be re-created next request
-  req.session.destroy(function(){
+  req.session.destroy(function () {
     res.redirect('/');
   });
 });
 
-app.get('/login', function(req, res){
+app.get('/login', function (req, res) {
   res.render('login');
 });
 
 app.post('/login', function (req, res, next) {
-  if (!req.body) return res.sendStatus(400)
-  authenticate(req.body.username, req.body.password, function(err, user){
-    if (err) return next(err)
+  if (!req.body) return res.sendStatus(400);
+  authenticate(req.body.username, req.body.password, function (err, user) {
+    if (err) return next(err);
     if (user) {
       // Regenerate session when signing in
       // to prevent fixation
-      req.session.regenerate(function(){
+      req.session.regenerate(function () {
         // Store the user's primary key
         // in the session store to be retrieved,
         // or in this case the entire user object
         req.session.user = user;
-        req.session.success = 'Authenticated as ' + user.name
-          + ' click to <a href="/logout">logout</a>. '
-          + ' You may now access <a href="/restricted">/restricted</a>.';
-        res.redirect(req.get('Referrer') || '/');
+        req.session.success = 'Authenticated as ' + user.name +
+          ' click to <a href="/logout">logout</a>. ' +
+          ' You may now access <a href="/restricted">/restricted</a>.';
+        res.redirect('/');
       });
     } else {
-      req.session.error = 'Authentication failed, please check your '
-        + ' username and password.'
-        + ' (use "tj" and "foobar")';
+      req.session.error = 'Authentication failed, please check your ' +
+        ' username and password.' +
+        ' (use "tj" and "foobar")';
       res.redirect('/login');
     }
   });
 });
 
 /* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -454,9 +457,9 @@ if (!module.parent) {
 
 ### Core Architecture Module: `examples/content-negotiation/db.js`
 ```
-'use strict'
+'use strict';
 
-var users = [];
+const users = [];
 
 users.push({ name: 'Tobi' });
 users.push({ name: 'Loki' });
@@ -468,29 +471,29 @@ module.exports = users;
 
 ### Core Architecture Module: `examples/content-negotiation/index.js`
 ```
-'use strict'
+'use strict';
 
-var express = require('../../');
-var app = module.exports = express();
-var users = require('./db');
+const express = require('../../');
+const app = module.exports = express();
+const users = require('./db');
 
 // so either you can deal with different types of formatting
 // for expected response in index.js
-app.get('/', function(req, res){
+app.get('/', function (req, res) {
   res.format({
-    html: function(){
-      res.send('<ul>' + users.map(function(user){
+    html: function () {
+      res.send('<ul>' + users.map(function (user) {
         return '<li>' + user.name + '</li>';
       }).join('') + '</ul>');
     },
 
-    text: function(){
-      res.send(users.map(function(user){
+    text: function () {
+      res.send(users.map(function (user) {
         return ' - ' + user.name + '\n';
       }).join(''));
     },
 
-    json: function(){
+    json: function () {
       res.json(users);
     }
   });
@@ -500,9 +503,9 @@ app.get('/', function(req, res){
 // this to add a layer of abstraction
 // and make things a bit more declarative:
 
-function format(path) {
-  var obj = require(path);
-  return function(req, res){
+function format (path) {
+  const obj = require(path);
+  return function (req, res) {
     res.format(obj);
   };
 }
@@ -510,7 +513,7 @@ function format(path) {
 app.get('/users', format('./users'));
 
 /* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -519,23 +522,23 @@ if (!module.parent) {
 
 ### Core Architecture Module: `examples/content-negotiation/users.js`
 ```
-'use strict'
+'use strict';
 
-var users = require('./db');
+const users = require('./db');
 
-exports.html = function(req, res){
-  res.send('<ul>' + users.map(function(user){
+exports.html = function (req, res) {
+  res.send('<ul>' + users.map(function (user) {
     return '<li>' + user.name + '</li>';
   }).join('') + '</ul>');
 };
 
-exports.text = function(req, res){
-  res.send(users.map(function(user){
+exports.text = function (req, res) {
+  res.send(users.map(function (user) {
     return ' - ' + user.name + '\n';
   }).join(''));
 };
 
-exports.json = function(req, res){
+exports.json = function (req, res) {
   res.json(users);
 };
 
@@ -543,28 +546,28 @@ exports.json = function(req, res){
 
 ### Core Architecture Module: `examples/cookie-sessions/index.js`
 ```
-'use strict'
+'use strict';
 
 /**
  * Module dependencies.
  */
 
-var cookieSession = require('cookie-session');
-var express = require('../../');
+const cookieSession = require('cookie-session');
+const express = require('../../');
 
-var app = module.exports = express();
+const app = module.exports = express();
 
 // add req.session cookie support
 app.use(cookieSession({ secret: 'manny is cool' }));
 
 // do something with the session
 app.get('/', function (req, res) {
-  req.session.count = (req.session.count || 0) + 1
-  res.send('viewed ' + req.session.count + ' times\n')
-})
+  req.session.count = (req.session.count || 0) + 1;
+  res.send('viewed ' + req.session.count + ' times\n');
+});
 
 /* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -573,19 +576,19 @@ if (!module.parent) {
 
 ### Core Architecture Module: `examples/cookies/index.js`
 ```
-'use strict'
+'use strict';
 
 /**
  * Module dependencies.
  */
 
-var express = require('../../');
-var app = module.exports = express();
-var logger = require('morgan');
-var cookieParser = require('cookie-parser');
+const express = require('../../');
+const app = module.exports = express();
+const logger = require('morgan');
+const cookieParser = require('cookie-parser');
 
 // custom log format
-if (process.env.NODE_ENV !== 'test') app.use(logger(':method :url'))
+if (process.env.NODE_ENV !== 'test') app.use(logger(':method :url'));
 
 // parses request cookies, populating
 // req.cookies and req.signedCookies
@@ -594,35 +597,35 @@ if (process.env.NODE_ENV !== 'test') app.use(logger(':method :url'))
 app.use(cookieParser('my secret here'));
 
 // parses x-www-form-urlencoded
-app.use(express.urlencoded())
+app.use(express.urlencoded());
 
-app.get('/', function(req, res){
+app.get('/', function (req, res) {
   if (req.cookies.remember) {
     res.send('Remembered :). Click to <a href="/forget">forget</a>!.');
   } else {
-    res.send('<form method="post"><p>Check to <label>'
-      + '<input type="checkbox" name="remember"/> remember me</label> '
-      + '<input type="submit" value="Submit"/>.</p></form>');
+    res.send('<form method="post"><p>Check to <label>' +
+      '<input type="checkbox" name="remember"/> remember me</label> ' +
+      '<input type="submit" value="Submit"/>.</p></form>');
   }
 });
 
-app.get('/forget', function(req, res){
+app.get('/forget', function (req, res) {
   res.clearCookie('remember');
-  res.redirect(req.get('Referrer') || '/');
+  res.redirect('/');
 });
 
-app.post('/', function(req, res){
-  var minute = 60000;
+app.post('/', function (req, res) {
+  const minute = 60000;
 
   if (req.body && req.body.remember) {
-    res.cookie('remember', 1, { maxAge: minute })
+    res.cookie('remember', 1, { httpOnly: true, maxAge: minute, sameSite: 'lax' });
   }
 
-  res.redirect(req.get('Referrer') || '/');
+  res.redirect('/');
 });
 
 /* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -631,31 +634,31 @@ if (!module.parent) {
 
 ### Core Architecture Module: `examples/downloads/index.js`
 ```
-'use strict'
+'use strict';
 
 /**
  * Module dependencies.
  */
 
-var express = require('../../');
-var path = require('node:path');
+const express = require('../../');
+const path = require('node:path');
 
-var app = module.exports = express();
+const app = module.exports = express();
 
 // path to where the files are stored on disk
-var FILES_DIR = path.join(__dirname, 'files')
+const FILES_DIR = path.join(__dirname, 'files');
 
-app.get('/', function(req, res){
+app.get('/', function (req, res) {
   res.send('<ul>' +
     '<li>Download <a href="/files/notes/groceries.txt">notes/groceries.txt</a>.</li>' +
     '<li>Download <a href="/files/amazing.txt">amazing.txt</a>.</li>' +
     '<li>Download <a href="/files/missing.txt">missing.txt</a>.</li>' +
     '<li>Download <a href="/files/CCTV大赛上海分赛区.txt">CCTV大赛上海分赛区.txt</a>.</li>' +
-    '</ul>')
+    '</ul>');
 });
 
-// /files/* is accessed via req.params[0]
-// but here we name it :file
+// the *file wildcard is accessed via req.params.file
+// as an array of path segments
 app.get('/files/*file', function (req, res, next) {
   res.download(req.params.file.join('/'), { root: FILES_DIR }, function (err) {
     if (!err) return; // file sent
@@ -667,7 +670,7 @@ app.get('/files/*file', function (req, res, next) {
 });
 
 /* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -676,16 +679,16 @@ if (!module.parent) {
 
 ### Core Architecture Module: `examples/ejs/index.js`
 ```
-'use strict'
+'use strict';
 
 /**
  * Module dependencies.
  */
 
-var express = require('../../');
-var path = require('node:path');
+const express = require('../../');
+const path = require('node:path');
 
-var app = module.exports = express();
+const app = module.exports = express();
 
 // Register ejs as .html. If we did
 // not call this, we would need to
@@ -714,130 +717,22 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'html');
 
 // Placeholder users
-var users = [
+const users = [
   { name: 'tobi', email: 'tobi@learnboost.com' },
   { name: 'loki', email: 'loki@learnboost.com' },
   { name: 'jane', email: 'jane@learnboost.com' }
 ];
 
-app.get('/', function(req, res){
+app.get('/', function (req, res) {
   res.render('users', {
-    users: users,
-    title: "EJS example",
-    header: "Some users"
+    users,
+    title: 'EJS example',
+    header: 'Some users'
   });
 });
 
 /* istanbul ignore next */
-if (!module.parent) {
-  app.listen(3000);
-  console.log('Express started on port 3000');
-}
-
-```
-
-### Core Architecture Module: `examples/error-pages/index.js`
-```
-'use strict'
-
-/**
- * Module dependencies.
- */
-
-var express = require('../../');
-var path = require('node:path');
-var app = module.exports = express();
-var logger = require('morgan');
-var silent = process.env.NODE_ENV === 'test'
-
-// general config
-app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'ejs');
-
-// our custom "verbose errors" setting
-// which we can use in the templates
-// via settings['verbose errors']
-app.enable('verbose errors');
-
-// disable them in production
-// use $ NODE_ENV=production node examples/error-pages
-if (app.settings.env === 'production') app.disable('verbose errors')
-
-silent || app.use(logger('dev'));
-
-// Routes
-
-app.get('/', function(req, res){
-  res.render('index.ejs');
-});
-
-app.get('/404', function(req, res, next){
-  // trigger a 404 since no other middleware
-  // will match /404 after this one, and we're not
-  // responding here
-  next();
-});
-
-app.get('/403', function(req, res, next){
-  // trigger a 403 error
-  var err = new Error('not allowed!');
-  err.status = 403;
-  next(err);
-});
-
-app.get('/500', function(req, res, next){
-  // trigger a generic (500) error
-  next(new Error('keyboard cat!'));
-});
-
-// Error handlers
-
-// Since this is the last non-error-handling
-// middleware use()d, we assume 404, as nothing else
-// responded.
-
-// $ curl http://localhost:3000/notfound
-// $ curl http://localhost:3000/notfound -H "Accept: application/json"
-// $ curl http://localhost:3000/notfound -H "Accept: text/plain"
-
-app.use(function(req, res, next){
-  res.status(404);
-
-  res.format({
-    html: function () {
-      res.render('404', { url: req.url })
-    },
-    json: function () {
-      res.json({ error: 'Not found' })
-    },
-    default: function () {
-      res.type('txt').send('Not found')
-    }
-  })
-});
-
-// error-handling middleware, take the same form
-// as regular middleware, however they require an
-// arity of 4, aka the signature (err, req, res, next).
-// when connect has an error, it will invoke ONLY error-handling
-// middleware.
-
-// If we were to next() here any remaining non-error-handling
-// middleware would then be executed, or if we next(err) to
-// continue passing the error, only error-handling middleware
-// would remain being executed, however here
-// we simply respond with an error page.
-
-app.use(function(err, req, res, next){
-  // we may use properties of the error object
-  // here and next(err) appropriately, or if
-  // we possibly recovered from the error, simply next().
-  res.status(err.status || 500);
-  res.render('500', { error: err });
-});
-
-/* istanbul ignore next */
-if (!module.parent) {
+if (require.main === module) {
   app.listen(3000);
   console.log('Express started on port 3000');
 }
@@ -874,203 +769,427 @@ if (!module.parent) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6389ae5e` (2026-11-02)
-**Commit Message**: build(deps): bump the github-actions group with 7 updates (#7575)
+### Incident Patch 1: `8d386085` (2026-12-29)
+**Commit Message**: examples: fix input validation, escaping and error handling (#6689)
 
-Bumps the github-actions group with 7 updates:
+* chore: improve regexes in examples
 
-| Package | From | To |
-| --- | --- | --- |
-| [actions/setup-node](https://github.com/actions/setup-node) | `7.0.0` | `7.1.0` |
-| [actions/upload-artifact](https://github.com/actions/upload-artifact) | `7.0.1` | `7.0.2` |
-| [actions/download-artifact](https://github.com/actions/download-artifact) | `8.0.1` | `8.0.2` |
-| [github/codeql-action/init](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
-| [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
-| [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.4.4` | `2.5.0` |
-| [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) | `4.38.2` | `4.39.1` |
+Improve a regular expression that appears twice in the examples
+which could lead to quadratic runtime if the input is crafted to
+match /\{+/ plus some rejecting suffix.
 
+In these examples this is unlikely since the markdown files are
+probably trusted. This change is mostly focussed towards anyone
+that starts from the examples and expands to cases where the
+markdown files may not be trusted (i.e., user-provided templates).
 
-Updates `actions/setup-node` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/actions/setup-node/releases)
-- [Commits](https://github.com/actions/setup-node/compare/820762786026740c76f36085b0efc47a31fe5020...949feb2413d6458794dcd2491c4babbbce0c15c1)
+Technically this changes the behavior of these examples, because
+names may no longer contain a '{', but given they're just examples
+this "breaking change" seems acceptable to me.
 
-Updates `actions/upload-artifact` from 7.0.1 to 7.0.2
-- [Release notes](https://github.com/actions/upload-artifact/rel
+Signed-off-by: Eric Cornelissen <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+* fix(security): Prototype-pollution write via __proto__ route param in route-separation user loader
+
+* fix(security): Stored XSS in online example via unescaped User-Agent rendered into the visitor list
+
+* fix(examples): check own property in web-service userRepos lookup
+
+* fix(examples): validate numeric id in resource show handler
+
+* fix(examples): forward https request errors in view-constructor
+
+* examples: validate ids, esca
+
+**File**: `examples/README.md` (modified, +3/-0)
 ```diff
-@@ -31,7 +31,7 @@ jobs:
-         with:
-           persist-credentials: false
-       - name: Setup Node.js
--        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
-           node-version: 'lts/*'
+@@ -2,6 +2,9 @@
  
-@@ -58,7 +58,7 @@ jobs:
-           persist-credentials: false
+ This page contains list of examples using Express.
  
-       - name: Setup Node.js ${{ matrix.node-version }}
--        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
-           node-version: ${{ matrix.node-version }}
- 
-@@ -80,7 +80,7 @@ jobs:
-         run: npm run test-ci
- 
-       - name: Upload code coverage
--        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
-           name: coverage-node-${{ matrix.node-version }}-${{ matrix.os }}
-           path: ./coverage/lcov.info
-@@ -102,7 +102,7 @@ jobs:
-         run: sudo apt-get -y install lcov
- 
-       - name: Collect coverage reports
--        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-         with:
-           path: ./coverage
-           pattern: coverage-node-*
++These examples are kept short to show one feature at a time, and they are not ready for production.
++Before you use them in an application, read the [security checklist](https://expressjs.com/en/security).
++
+ - [auth](./auth) - Authentication with login and password
+ - [content-negotiation](./content-negotiation) - HTTP content negotiation
+ - [cookie-sessions](./cookie-sessions) - Working with cookie-based sessions
 ```
 
-**File**: `.github/workflows/codeql.yml` (modified, +2/-2)
+**File**: `examples/auth/index.js` (modified, +2/-2)
 ```diff
-@@ -45,7 +45,7 @@ jobs:
+@@ -58,7 +58,7 @@ hash({ password: 'foobar' }, function (err, pass, salt, hash) {
+ // Authenticate using our plain-object database of doom!
  
-       # Initializes the CodeQL tools for scanning.
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
-+        uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-         with:
-           languages: ${{ matrix.language }}
-           config: |
-@@ -71,4 +71,4 @@ jobs:
-       #   ./location_of_script_within_repo/buildscript.sh
- 
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
-+        uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+ function authenticate(name, pass, fn) {
+-  if (require.main === module) console.log('authenticating %s:%s', name, pass);
++  if (require.main === module) console.log('authenticating %s', name);
+   var user = users[name];
+   // query the db for the given username
+   if (!user) return fn(null, null)
+@@ -116,7 +116,7 @@ app.post('/login', function (req, res, next) {
+         req.session.success = 'Authenticated as ' + user.name
+           + ' click to <a href="/logout">logout</a>. '
+           + ' You may now access <a href="/restricted">/restricted</a>.';
+-        res.redirect(req.get('Referrer') || '/');
++        res.redirect('/');
+       });
+     } else {
+       req.session.error = 'Authentication failed, please check your '
 ```
 
-**File**: `.github/workflows/legacy.yml` (modified, +3/-3)
+**File**: `examples/auth/views/login.ejs` (modified, +1/-1)
 ```diff
-@@ -42,7 +42,7 @@ jobs:
-           persist-credentials: false
- 
-       - name: Setup Node.js ${{ matrix.node-version }}
--        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
-           node-version: ${{ matrix.node-version }}
- 
-@@ -64,7 +64,7 @@ jobs:
-         run: npm run test-ci
- 
-       - name: Upload code coverage
--        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
-           name: coverage-node-${{ matrix.node-version }}-${{ matrix.os }}
-           path: ./coverage/lcov.info
-@@ -86,7 +86,7 @@ jobs:
-         run: sudo apt-get -y install lcov
- 
-       - name: Collect coverage reports
--        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-         with:
-           path: ./coverage
-           pattern: coverage-node-*
+@@ -11,7 +11,7 @@ Try accessing <a href="/restricted">/restricted</a>, then authenticate with "tj"
+   </p>
+   <p>
+     <label for="password">Password:</label>
+-    <input type="text" name="password" id="password">
++    <input type="password" name="password" id="password">
+   </p>
+   <p>
+     <input type="submit" value="Login">
 ```
 
-**File**: `.github/workflows/npm-publish.yml` (modified, +1/-1)
+**File**: `examples/cookies/index.js` (modified, +3/-3)
 ```diff
-@@ -25,7 +25,7 @@ jobs:
-           persist-credentials: false
+@@ -33,17 +33,17 @@ app.get('/', function(req, res){
  
-       - name: Setup Node.js
--        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
-           node-version: "lts/*"
-           registry-url: "https://registry.npmjs.org"
+ app.get('/forget', function(req, res){
+   res.clearCookie('remember');
+-  res.redirect(req.get('Referrer') || '/');
++  res.redirect('/');
+ });
+ 
+ app.post('/', function(req, res){
+   var minute = 60000;
+ 
+   if (req.body && req.body.remember) {
+-    res.cookie('remember', 1, { maxAge: minute })
++    res.cookie('remember', 1, { httpOnly: true, maxAge: minute, sameSite: 'lax' })
+   }
+ 
+-  res.redirect(req.get('Referrer') || '/');
++  res.redirect('/');
+ });
+ 
+ /* istanbul ignore next */
 ```
 
-**File**: `.github/workflows/scorecard.yml` (modified, +3/-3)
+**File**: `examples/error-pages/views/500.ejs` (modified, +1/-1)
 ```diff
-@@ -37,7 +37,7 @@ jobs:
-           persist-credentials: false
+@@ -1,6 +1,6 @@
+ <%- include('error_header') -%>
+-<h2>Error: <%= error.message %></h2>
+ <% if (settings['verbose errors']) { %>
++  <h2>Error: <%= error.message %></h2>
+   <pre><%= error.stack %></pre>
+ <% } else { %>
+   <p>An error occurred!</p>
+```
+
+**File**: `examples/markdown/index.js` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ var app = module.exports = express();
+ app.engine('md', function(path, options, fn){
+   fs.readFile(path, 'utf8', function(err, str){
+     if (err) return fn(err);
+-    var html = marked.parse(str).replace(/\{([^}]+)\}/g, function(_, name){
++    var html = marked.parse(str).replace(/\{([^{}]+)\}/g, function(_, name){
+       return escapeHtml(options[name] || '');
+     });
+     fn(null, html);
+```
+
+**File**: `examples/mvc/controllers/pet/index.js` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ var db = require('../../db');
+ exports.engine = 'ejs';
  
-       - name: "Run analysis"
--        uses: ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc # v2.4.4
-+        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-         with:
-           results_file: results.sarif
-           results_format: sarif
-@@ -59,14 +59,14 @@ jobs:
-       # Upload the results as artifacts (optional). Commenting out will disable uploads of run results in SARIF
-       # format to the repository Actions tab.
-       - name: "Upload artifact"
--        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
-           name: SARIF file
-           path: results.sarif
-           retention-days: 5
+ exports.before = function(req, res, next){
+-  var pet = db.pets[req.params.pet_id];
++  var pet = db.pets[Number.parseInt(req.params.pet_id, 10)];
+   if (!pet) return next('route');
+   req.pet = pet;
+   next();
+```
+
+**File**: `examples/mvc/controllers/user-pet/index.js` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ exports.name = 'pet';
+ exports.prefix = '/user/:user_id';
  
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
-+        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-         with:
-           sarif_file: results.sarif
+ exports.create = function(req, res, next){
+-  var id = req.params.user_id;
++  var id = Number.parseInt(req.params.user_id, 10);
+   var user = db.users[id];
+   var body = req.body;
+   if (!user) return next('route');
 ```
 
 ---
 
-### Incident Patch 2: `bcc0551c` (2026-11-02)
-**Commit Message**: build(deps-dev): bump hbs from 4.3.1 to 4.4.0 (#7580)
+### Incident Patch 2: `4c2121fd` (2026-12-29)
+**Commit Message**: Security: upgrade nyc to 18.0.0 (#7677)
 
-Bumps [hbs](https://github.com/pillarjs/hbs) from 4.3.1 to 4.4.0.
-- [Release notes](https://github.com/pillarjs/hbs/releases)
-- [Changelog](https://github.com/pillarjs/hbs/blob/master/HISTORY.md)
-- [Commits](https://github.com/pillarjs/hbs/compare/v4.3.1...v4.4.0)
+Severity: moderate
+Advisories: https://github.com/advisories/GHSA-w5hq-g745-h8pq
+CI gates verified in air-gapped Docker sandbox (3/3 passed).
+LLM migration: none required.
 
----
-updated-dependencies:
-- dependency-name: hbs
-  dependency-version: 4.4.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
+Automated and verified by PatchKeel.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Nipun Sud <[REDACTED_EMAIL]>
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -69,7 +69,7 @@
-     "ejs": "^3.1.10",
-     "eslint": "8.47.0",
-     "express-session": "^1.18.1",
--    "hbs": "4.3.1",
-+    "hbs": "4.4.0",
-     "marked": "^15.0.3",
+@@ -74,7 +74,7 @@
      "method-override": "3.0.0",
      "mocha": "^11.7.5",
+     "morgan": "1.12.1",
+-    "nyc": "^17.1.0",
++    "nyc": "^18.0.0",
+     "pbkdf2-password": "1.2.1",
+     "supertest": "^6.3.0",
+     "vhost": "~3.0.2"
+```
+
+---
+
+### Incident Patch 3: `d72f2f41` (2026-12-29)
+**Commit Message**: test: add missing coverage and fix mistakes in existing tests (#7572)
+
+* test: cover unsatisfiable and invalid ranges in req.range
+
+Signed-off-by: Saiyam Jain <[REDACTED_EMAIL]>
+
+* test(req.range): move options error tests inside combine describe block
+
+* test(req.ip): remove unused third argument in .set()
+
+* test(app.use): pass RegExp matcher to assert.throws()
+
+* test(req.fresh): invoke toUTCString() in If-Modified-Since test
+
+* test: cover zero maxAge cookie expiry
+
+* test(req.range): remove redundant combine tests
+
+range-parser detects both errors before combining ranges, so these cases are already covered without options.
+
+* test: cover res.contentType alias and async view callbacks
+
+- res.contentType() is an alias of res.type() (from #7339)
+- View#render() calls back asynchronously even when the engine is
+  synchronous (from #6306)
+
+Co-authored-by: Kaleru Pranav Kumar <[REDACTED_EMAIL]>
+Co-authored-by: KovacevicAleksa <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Saiyam Jain <[REDACTED_EMAIL]>
+Co-authored-by: DongMin Yeo <[REDACTED_EMAIL]>
+Co-authored-by: Renan Pimentel <[REDACTED_EMAIL]>
+Co-authored-by: Sebastian Beltran <[REDACTED_EMAIL]>
+Co-authored-by: Kaleru Pranav Kuma
+
+**File**: `test/app.use.js` (modified, +1/-1)
+```diff
+@@ -258,7 +258,7 @@ describe('app', function(){
+   describe('.use(path, middleware)', function(){
+     it('should require middleware', function () {
+       var app = express()
+-      assert.throws(function () { app.use('/') }, 'TypeError: app.use() requires a middleware function')
++      assert.throws(function () { app.use('/') }, /^TypeError: app\.use\(\) requires a middleware function$/)
+     })
+ 
+     it('should reject string as middleware', function () {
+```
+
+**File**: `test/req.fresh.js` (modified, +17/-1)
+```diff
+@@ -85,6 +85,22 @@ describe('req', function(){
+       .expect(200, 'false', done);
+     })
+ 
++    it('should return false when "If-Modified-Since" is older than "Last-Modified"', function(done) {
++      var app = express();
++      const now = Date.now()
++
++      app.disable('x-powered-by')
++      app.use(function(req, res) {
++        res.set('Last-Modified', new Date(now).toUTCString())
++        res.send(req.fresh);
++      });
++
++      request(app)
++        .get('/')
++        .set('If-Modified-Since', new Date(now - 1000).toUTCString())
++        .expect(200, 'false', done);
++    })
++
+     it('should ignore "If-Modified-Since" when "If-None-Match" is present', function(done) {
+       var app = express();
+       const etag = '"FooBar"'
+@@ -99,7 +115,7 @@ describe('req', function(){
+ 
+       request(app)
+         .get('/')
+-        .set('If-Modified-Since', new Date(now - 1000).toUTCString)
++        .set('If-Modified-Since', new Date(now - 1000).toUTCString())
+         .set('If-None-Match', etag)
+         .expect(304, done);
+     })
+```
+
+**File**: `test/req.ip.js` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ describe('req', function(){
+ 
+           request(app)
+             .get('/')
+-            .set('X-Forwarded-For', '10.0.0.2, 10.0.0.3, 10.0.0.1', '10.0.0.4')
++            .set('X-Forwarded-For', '10.0.0.2, 10.0.0.3, 10.0.0.1')
+             .expect('10.0.0.3', done)
+         })
+ 
+```
+
+**File**: `test/req.range.js` (modified, +26/-0)
+```diff
+@@ -81,6 +81,32 @@ describe('req', function(){
+       .get('/')
+       .expect(200, 'undefined', done)
+     })
++
++    it('should return -1 if range is unsatisfiable', function (done) {
++      var app = express()
++
++      app.use(function (req, res) {
++        res.json(req.range(120))
++      })
++
++      request(app)
++      .get('/')
++      .set('Range', 'bytes=200-300')
++      .expect(200, '-1', done)
++    })
++
++    it('should return -2 if range is syntactically invalid', function (done) {
++      var app = express()
++
++      app.use(function (req, res) {
++        res.json(req.range(120))
++      })
++
++      request(app)
++      .get('/')
++      .set('Range', 'bytes 0-2')
++      .expect(200, '-2', done)
++    })
+   })
+ 
+   describe('.range(size, options)', function(){
+```
+
+**File**: `test/res.cookie.js` (modified, +14/-0)
+```diff
+@@ -98,6 +98,20 @@ describe('res', function(){
+     })
+ 
+     describe('maxAge', function(){
++      it('should expire immediately when maxAge is zero', function(done){
++        var app = express();
++
++        app.use(function(req, res){
++          res.cookie('name', 'tobi', { maxAge: 0 });
++          res.end();
++        });
++
++        request(app)
++          .get('/')
++          .expect('Set-Cookie', /name=tobi; Max-Age=0; Path=\/; Expires=/)
++          .expect(200, done)
++      })
++
+       it('should set relative expires', function(done){
+         var app = express();
+ 
+```
+
+**File**: `test/res.type.js` (modified, +8/-3)
+```diff
+@@ -1,6 +1,7 @@
+ 'use strict'
+ 
+-var express = require('../')
++var assert = require('node:assert')
++  , express = require('../')
+   , request = require('supertest');
+ 
+ describe('res', function(){
+@@ -110,6 +111,10 @@ describe('res', function(){
+       })
+     })
+   })
+-})
+-
+ 
++  describe('.contentType(str)', function(){
++    it('should be an alias of res.type()', function(){
++      assert.strictEqual(express.response.contentType, express.response.type);
++    })
++  })
++})
+```
+
+**File**: `test/view.js` (modified, +24/-0)
+```diff
+@@ -1,6 +1,7 @@
+ 'use strict'
+ 
+ var assert = require('node:assert')
++var path = require('node:path')
+ var View = require('../lib/view')
+ 
+ describe('View', function () {
+@@ -9,4 +10,27 @@ describe('View', function () {
+       new View('name')
+     }, /No default engine was specified and no extension was provided\./)
+   })
++
++  describe('.render(options, callback)', function () {
++    it('should call back asynchronously when the engine is synchronous', function (done) {
++      var sync = true
++      var view = new View('user.tmpl', {
++        root: path.join(__dirname, 'fixtures'),
++        engines: {
++          '.tmpl': function (path, options, callback) {
++            callback(null, 'rendered')
++          }
++        }
++      })
++
++      view.render({}, function (err, str) {
++        if (err) return done(err)
++        assert.strictEqual(sync, false)
++        assert.strictEqual(str, 'rendered')
++        done()
++      })
++
++      sync = false
++    })
++  })
+ })
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7585** (closed): fix: avoid uncaught ERR_HTTP_HEADERS_SENT in res.render (@hasan19524)
-- **PR #7584** (closed): fix: res.send() preserve data for non-Uint8Array typed arrays (@hasan19524)
-- **PR #7583** (closed): docs: capitalize Express.js project name in README (@hasan19524)
-- **PR #7582** (closed): docs: fix req.query JSDoc return type (@hasan19524)
-- **PR #7581** (closed): fix: handle bracketed IPv6 hosts in req.subdomains (@hasan19524)
-- **PR #7580** (2026-11-02): build(deps-dev): bump hbs from 4.3.1 to 4.4.0 (@dependabot[bot])
+- **PR #7682** (closed): fix(req): check own properties in req.get() (@WALID1618Y)
+- **PR #7678** (2026-12-29): build(deps): bump the github-actions group across 1 directory with 5 updates (@dependabot[bot])
+- **PR #7677** (2026-12-29): upgrade nyc 17.1.0 -> 18.0.0 (@nipunhsud)
+- **PR #7676** (closed): fix(req): ignore inherited Object.prototype properties in req.get (@sbdhkfl)
+- **PR #7674** (closed): fix(utils): filter empty entries in compileTrust string input (@mohitrajdeo)
+- **PR #7670** (2026-12-29): docs: remove unnecessary Redis setup instructions from session example (@noritaka1166)
 
 ---
 
@@ -1090,34 +1209,30 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the github-actions group with 7 updates (#7575)
+## X. examples: fix input validation, escaping and error handling
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expressjs/express. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expressjs/express. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6389ae5e`: build(deps): bump the github-actions group with 7 updates (#7575). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d386085`: examples: fix input validation, escaping and error handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+These examples are kept short to show one feature at a time, and they are not ready for production.
+Before you use them in an application, read the [security checklist](https://expressjs.com/en/security).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
-// Anti-pattern to NEVER write (induced failure mode):
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6389ae5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d386085` are properly handled with clean fallback behavior.

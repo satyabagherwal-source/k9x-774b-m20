@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T02:33:28.206Z",
+  "timestamp": "2026-12-30T02:43:25.122Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oven-sh-bun-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oven-sh-bun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T02:33:28.206Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T02:43:25.122Z`  
 > **Learning ID**: `LEARN-EVO-oven-sh-bun-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
-> **Source Version**: `43ab102b`  
+> **Source Version**: `1aef192f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T02:33:15.047Z  
+> **Timestamp**: 2026-12-30T02:42:28.082Z  
 > **Learning ID**: `learn-github-oven-sh-bun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:33:15.039Z  
+> **Harvest Timestamp**: 2026-12-30T02:42:27.877Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97598 stars
+- **Stars / Engagement**: 97654 stars
 
 ---
 
@@ -1023,974 +1023,500 @@ ode:module.register\ is a silent no-op**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43ab102b` (2026-12-27)
-**Commit Message**: Rewrite WebCrypto in Rust (#51610)
+### Incident Patch 1: `1aef192f` (2026-12-30)
+**Commit Message**: Fix slowdowns and an ignored import type since atoms are shared by threads (#51863)
+
+<!-- claude-projects-attribution: {"github_login":"sosukesuzuki"} -->
 
 ### What does this PR do?
 
-Moves `crypto.subtle` and `CryptoKey` from WebKit's C++ to Rust, for
-memory safety and speed. BoringSSL still does the cryptography.
+Fixes what got slower or wrong when #51583 made the atom table the
+process's. It upgrades WebKit to 862c6c58de1b, which adds
+oven-sh/WebKit#1273.
 
-The new `bun_webcrypto` crate forbids `unsafe`. Keys are immutable and
-zeroed on drop. Ciphers work in place. `DeferredPromise`, `IDLAttribute`
-and the WebIDL converters left unused are deleted.
+- **Latin-1 property names are 8-bit on every thread.** After one thread
+had used a 16-bit string as a key, `JSON.stringify()` of objects with
+that key was 7 times slower on all of them. The fix is in WebKit. Here
+`URLSearchParams` and `FormData` keep such names as 8-bit strings, and
+`serialize()` narrows such a string without making an atom (it now
+always writes it as Latin-1). It also throws for a Latin-1 string of
+2^30 - 1 characters or more, in place of returning bytes that
+`deserialize()` rejects.
+- **A name that Rust drops can become immortal.** The port of
+`StringImpl::deref()` never noticed contention, so Workers that all ran
+`new Response("Hello world")` kept writing one count.
+- **An import's `type` attribute is no longer ignored when it is a
+16-bit string**, in statements, `import()` and `require()`.
+- **`postMessage()` no longer hashes a string**
 
-| Linux x64, two CPUs | Speedup |
-|---|--:|
-| AES-GCM, 1 MB | 1.5–4.6× |
-| AES-GCM, 1000 × 256 B | 1.8–2.1× |
-| HMAC `importKey` | 2.0–2.2× |
-| RSA `sign` | 1.0× |
-
-RSA JWK export and rejections are up to 5% slower.
-
-Behavior is kept, quirks included. Known exceptions (the first two used
-to depend on GC timing):
-
-- Under `bun test --isolate`, a pending `unwrapKey` never calls a
-finished file's getters.
-- An unreferenced `ShadowRealm`'s pending promise always settles.
-- Heap statistics count key material.
-
-The port keeps WebKit's copyright notices (BSD; LGPL for X25519 and the
-bindings). Conflicts with oven-sh/bun#45123.
-
-### How did you verify your code works?
-
-- `scripts/webcrypto-fuzz` compares outputs, errors, property reads and
-promise timing between two builds. No difference from main in 30 
-
-**File**: `.claude/skills/implementing-jsc-classes-cpp/SKILL.md` (modified, +1/-1)
+**File**: `scripts/build/deps/webkit.sha256` (modified, +58/-58)
 ```diff
-@@ -17,7 +17,7 @@ For publicly accessible Constructor and Prototype, create 3 classes:
+@@ -1,58 +1,58 @@
+-cc7c4f9a4ecc758c71cbb561534078bc0f4c0642b9fee6325a99c9512e9f21e2  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-aot-sources.tar.gz
+-1a50c7734c531f06339d2532bcdc81fe96a47ce48965f571402f9dd97f7f30c9  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-amd64-debug.tar.gz
+-d110802ad075d908321b446235dafd10742300c602d032a2f11f6a39ee7f576c  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-amd64-lto.tar.gz
+-d4879a607d2d03731245ecf07d3a9c0323a87e28e8a68e195891716059b4777f  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-amd64.tar.gz
+-e7048dd8a5a3b51fd4e332da1f3f9a3cec615d1a8147d7bec1d55509a620851c  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-arm64-debug.tar.gz
+-9c1e73ef9c4a4e4be5aa70e9dac6ccf5e5825b81da27fe06cdfd6cf13b1da0d9  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-arm64-lto.tar.gz
+-12ab085b25f4e5e4cd5e926c13c22e91c7818bc78b36d242f17cf3519a39324f  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-freebsd-arm64.tar.gz
+-be267ccf8740f224f5460552038e572706c5ae556637d8858bafd1643b4b2c95  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-android-debug.tar.gz
+-7c14bd5a370be0ca92ab1ef15b109f8e3ea18e48fff0275b336fa6975c427ab3  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-android-lto.tar.gz
+-890de458f578828d1a46bb77a7c9952d1c8f814faced35a2893f2c79e841246d  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-android.tar.gz
+-618079b2cd16fb82d3e1daf621c3eb8eb8140dee68d798a6b6ec37bec4589875  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-asan.tar.gz
+-979bca8f08a68ebd0a81ac26f6d5e3cd55658433556d7909e059d7c2696391cc  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-assertions-coverage.tar.gz
+-7f19ad3ca0be03013f73516aae0053d650dcd0b09931a9f75ffec00c8b510ca5  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-assertions.tar.gz
+-673c9ac5ecf38277ff43ed39afb4c453b19d71a4edbe2d729d7934b0da340805  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-coverage.tar.gz
+-c2464d8c4a07decfe8cde874a481634f34a6ee8be1b7ca744e38370d6e6b4a97  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-debug-asan.tar.gz
+-a1316508415d7a6d1c5536f8150d944a27e4b557dee1e240c43d7d0a3a6ca73f  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-debug.tar.gz
+-67d1271822acab1d2024f626369a6ce6ffb834826aef8ac6de913860a8de5940  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-hardened.tar.gz
+-77c2b95ee2441d3287e472f248332bdbb04d9f37d48e0b42ca236721dd6a8ed5  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-lto-hardened-hardened-malloc.tar.gz
+-db30d954aaf06f591619aa57ffa94af9e9be51a8db258d83be656548aa2e3848  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-lto-hardened-no-webassembly-hardened-malloc.tar.gz
+-f45d99a82ace097e2266a5ff7a87a3cbb31db3aa9410bec9a569b3fbc7d2170f  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-lto-hardened-no-webassembly.tar.gz
+-d446c1675a1541dc8bb93b9332f7ebf2281232e2ca68299b643f735e7125b15b  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-lto-hardened.tar.gz
+-e2f4d7cb317b0972e5c45e00ea7aadd3230aefa5bec3d5773ca01c5cf44b646a  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-lto.tar.gz
+-449c955b9f09bb60647a08724cf9309577cce26d347cede45d43d509d91e1aff  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-musl-debug.tar.gz
+-745c7acd83ec6dfbd49701ecbd60c5e80c0c689bc8586e82a8bc96b9e0316bda  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-musl-lto.tar.gz
+-b03a5bc56ec960fa4294c050349854416788aa2c3bba277aeaea4ad5bc333b36  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64-musl.tar.gz
+-1d5b7bef950173a5eb47e4bb051b6a8c27e1d4178ad5776bb9fd246698db475b  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-amd64.tar.gz
+-f5365ff24056d52b222722d36d21d32d682033eb09277fd41d19785138e30ac6  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-arm64-android-debug.tar.gz
+-65e69a30f9271b6e806d2b304787565af231cfc4d7c9e8ab497c8cb0b59a726e  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-arm64-android-lto.tar.gz
+-832dba5cd50992980743687c77b8fa83a337466ebea975a18aacd7be823caaef  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-arm64-android.tar.gz
+-e0703e2bd2bc582dabc5479cad290c0bb0fb04fa409ebc07288f4fa53ecd67e0  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-arm64-asan.tar.gz
+-ff1fb03e7030b4ab0a7577b8271950baeec722488e35d90f6c5ae6a35416cc70  autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac/bun-webkit-linux-arm64-assertions-coverage.tar.gz
+-66b3d24dced783f3d4eaba84669ce10febb733bd28bec6229f6336
+```
+
+**File**: `scripts/build/deps/webkit.ts` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+  * After changing it, run `bun run pin-webkit`: webkit.sha256 pins the sha256
+  * of this version's tarballs, and a build refuses one that is not in there.
+  */
+-export const WEBKIT_VERSION = "autobuild-868f90a05182b474054ccd2e50bf3ecd817992ac";
++export const WEBKIT_VERSION = "autobuild-862c6c58de1b43ebc778193f712bb3ca22456f46";
  
- No public constructor? Only Prototype and class needed.
- 
--A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` and `JSDOMConstructorNotConstructable` instead (see `src/jsc/bindings/webcrypto/JSCryptoKey.{h,cpp}`).
-+A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` instead (see `src/jsc/bindings/webcore/JSWasmStreamingCompiler.{h,cpp}`).
- 
- ## Iso Subspaces
+ /**
+  * The commit that the tarballs of a preview are built from. Its tag, `autobuild-preview-pr-<N>-<sha8>`, only has the
+```
+
+**File**: `src/bun_alloc/lib.rs` (modified, +62/-56)
+```diff
+@@ -608,9 +608,6 @@ impl WTFStringImplStruct {
+     pub(crate) const S_HASH_FLAG_8BIT_BUFFER: u32 = 1 << 2;
+     pub(crate) const S_HASH_FLAG_STRING_KIND_IS_ATOM: u32 = 1 << 4;
+     pub(crate) const S_HASH_FLAG_STRING_KIND_IS_SYMBOL: u32 = 1 << 5;
+-    /// `s_hashMaskStringKind`: both flags are clear in a string that is in neither the atom table nor the symbol registry.
+-    const S_HASH_MASK_STRING_KIND: u32 =
+-        Self::S_HASH_FLAG_STRING_KIND_IS_ATOM | Self::S_HASH_FLAG_STRING_KIND_IS_SYMBOL;
+     /// The bottom bit in the ref count indicates a static (immortal) string.
+     pub(crate) const S_REF_COUNT_FLAG_IS_STATIC_STRING: u32 = 0x1;
+     /// This allows us to ref / deref without disturbing the static string flag.
+@@ -677,38 +674,27 @@ impl WTFStringImplStruct {
+                 || old & Self::S_REF_COUNT_FLAG_IS_STATIC_STRING != 0
+         );
+     }
+-    /// Inline port of `WTF::StringImpl::deref()`, with a subtract where that has a compare-exchange:
+-    /// this does not notice contention, so it never makes a name immortal.
++    /// Inline port of `WTF::StringImpl::deref()`, for a reference that is not the last one.
+     ///
+-    /// At most one `lock xadd`; only the last-ref branch crosses FFI
+-    /// to `StringImpl::destroy`. `Release` matches WebKit's `m_state.exchangeSub<MemoryOrder::Release>(s_refCountIncrementBits)`, which `hasOneRef()` and `~StringImpl()` acquire.
++    /// The write is a compare-exchange and not a subtract because its failure tells that another thread is at the same count. WTF makes a name that threads keep meeting at immortal, and it has to see the meetings for that.
++    /// `Release` matches WebKit's compare-exchange, which `hasOneRef()` and `~StringImpl()` acquire.
+     #[inline]
+     pub fn deref(&self) {
+-        // One load: the count and the kind of the string are in the same word.
+         let state = self.m_state.load(Ordering::Relaxed);
+         let count = Self::ref_count_half(state);
+         if count & Self::S_REF_COUNT_FLAG_IS_STATIC_STRING != 0 {
+             return;
+         }
+-        // The only reference to a string that is neither an atom nor a symbol is not subtracted: the string is in no table, and only
+-        // a thread that holds a reference can put it into one, so nobody else can reach it any more.
+-        // The atom table and the symbol registry hold their strings without a reference, and `tryRef()` takes one on any thread until
+-        // the count is zero. So an atom or a symbol is counted down atomically, as in `StringImpl::derefSlowCase()`.
+-        let is_atom_or_symbol = (state as u32 & Self::S_HASH_MASK_STRING_KIND) != 0;
+-        if count != Self::S_REF_COUNT_INCREMENT || is_atom_or_symbol {
+-            let old = Self::ref_count_half(
+-                self.m_state
+-                    .fetch_sub(Self::S_REF_COUNT_INCREMENT_BITS, Ordering::Release),
+-            );
+-            debug_assert!(old > 0); // hasAtLeastOneRef
+-            if old != Self::S_REF_COUNT_INCREMENT {
+-                return;
+-            }
++        debug_assert!(count > 0); // hasAtLeastOneRef
++        let less = state.wrapping_sub(Self::S_REF_COUNT_INCREMENT_BITS);
++        if count == Self::S_REF_COUNT_INCREMENT
++            || (self.m_state)
++                .compare_exchange(state, less, Ordering::Release, Ordering::Relaxed)
++                .is_err()
++        {
++            // SAFETY: the caller's reference is still counted, and this gives it up. `self` is not touched again after this call.
++            unsafe { Bun__WTFStringImpl__derefSlowCase(self) };
+         }
+-        // Last reference dropped — hand the impl to C++ for
+-        // destruction (handles substring/symbol/external buffer ownership).
+-        // SAFETY: no thread holds a reference or can get one: the count is zero, or it is one and no table has the string. `self` is not touched again after this call.
+-        unsafe { Bun__WTFStringImpl__destroy(self) };
+     }
+     /// Borrow `len` raw bytes from `m_ptr`. The `latin1` arm of the `repr(C)`
+     /// union is a valid byte pointer regardless of encoding (both arms share
+@@ -781,10 +767,10 @@ unsafe extern "C" {
+     // `m_state`, which is interior-mutable, so writes through
+     // a `&`-derived pointer are sound. The type encodes the only validity
+     // precondition, so `safe fn` discharges the link-time proof.
+-    // `ref`/`deref` are inlined in Rust above; only the cold last-ref
+-    // `destroy` path crosses FFI. `*const` + `unsafe`: it frees the
++    // `ref`/`deref` are inlined in Rust above; only the last reference and a
++    // contended count cross FFI. `*const` + `unsafe`: it can free the
+     // allocation backing the pointer.
+-    pub fn Bun__WTFStringImpl__destroy(this: *const WTFStringImplStruct);
++    fn Bun__WTFStringImpl__derefSlowCase(this: *const WTFStringImplStruct);
+     safe fn WTFStringImpl__isThreadIsolated(this: &WTFStringImplStruct) -> bool;
+     safe fn WTFStringImpl__isThreadShareable(this: &WTFStringImplS
+```
+
+**File**: `src/bun_core/string/code_units.rs` (modified, +4/-1)
+```diff
+@@ -426,7 +426,10 @@ impl<'a> EncodedSlice<'a> {
+     pub fn is_latin1(self) -> bool {
+         match self.code_units() {
+             CodeUnits::U8(_) => true,
+-            CodeUnits::U16(units) => units.iter().fold(0, |all, unit| all | unit) < 0x100,
++            // In chunks, so that a long text is not read to its end once it is known not to be.
++            CodeUnits::U16(units) => {
++                (units.chunks(256)).all(|it| it.iter().fold(0, |all, unit| all | unit) < 0x100)
++            }
+         }
+     }
  
 ```
 
-**File**: `.vscode/c_cpp_properties.json` (modified, +0/-3)
+**File**: `src/bun_core/string/mod.rs` (modified, +2/-2)
 ```diff
-@@ -10,7 +10,6 @@
-         "${workspaceFolder}/src/jsc/bindings/",
-         "${workspaceFolder}/src/jsc/bindings/webcore/",
-         "${workspaceFolder}/src/jsc/bindings/sqlite/",
--        "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-         "${workspaceFolder}/src/jsc/modules/",
-         "${workspaceFolder}/src/js/builtins/",
-         "${workspaceFolder}/vendor/boringssl/include/",
-@@ -64,7 +63,6 @@
-         "${workspaceFolder}/src/jsc/bindings/",
-         "${workspaceFolder}/src/jsc/bindings/webcore/",
-         "${workspaceFolder}/src/jsc/bindings/sqlite/",
--        "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-         "${workspaceFolder}/src/jsc/modules/",
-         "${workspaceFolder}/src/js/builtins/",
-         "${workspaceFolder}/src/js/out",
-@@ -85,7 +83,6 @@
-           "${workspaceFolder}/src/jsc/bindings/*",
-           "${workspaceFolder}/src/runtime/napi/*",
-           "${workspaceFolder}/src/jsc/bindings/sqlite/",
--          "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-           "${workspaceFolder}/src/jsc/bindings/webcore/",
-           "${workspaceFolder}/src/js/builtins/*",
-           "${workspaceFolder}/src/js/out/*",
+@@ -551,7 +551,7 @@ impl String {
+         debug_assert!(copy.is_thread_isolated());
+         copy
+     }
+-    /// For a WTF-backed impl that several threads/VMs will hold: copies an atom/symbol/substring, and pre-hashes; hand it out with `clone()`. A holder's property key makes it an atom in place, at any moment. Copy an addon's external string first.
++    /// For a WTF-backed impl that several threads/VMs will hold: copies an atom/symbol/substring; hand it out with `clone()`. A holder's property key makes it an atom in place, at any moment. Copy an addon's external string first.
+     pub fn make_thread_shareable(&mut self) {
+         if self.tag == Tag::WTFStringImpl {
+             BunString__makeThreadShareable(self)
+@@ -568,7 +568,7 @@ impl String {
+     pub(crate) fn is_thread_isolated(&self) -> bool {
+         self.tag != Tag::WTFStringImpl || self.as_wtf().is_thread_isolated()
+     }
+-    /// What [`make_thread_shareable`] yields: pre-hashed, and no symbol or substring. It can be an atom: a holder's property key makes it one.
++    /// What [`make_thread_shareable`] yields: no symbol or substring. It can be an atom: a holder's property key makes it one.
+     #[inline]
+     pub(crate) fn is_thread_shareable(&self) -> bool {
+         self.tag != Tag::WTFStringImpl || self.as_wtf().is_thread_shareable()
 ```
 
-**File**: `CLAUDE.md` (modified, +2/-1)
+**File**: `src/bun_core/string/wtf.rs` (modified, +17/-0)
 ```diff
-@@ -136,7 +136,8 @@ The Rust side is a Cargo workspace of ~200 crates rooted at `Cargo.toml`. The ke
- - `src/runtime/api/` - Bun-specific JS-visible APIs (`BunObject.rs`, `JSBundler.rs`, `Glob`, `Archive`, …)
- - `src/runtime/server/` - `Bun.serve` HTTP/WebSocket server
- - `src/runtime/node/` - Node.js compatibility layer (fs, path, process, Buffer, …)
--- `src/runtime/crypto/` - WebCrypto + `node:crypto` (`EVP.rs`, `HMAC.rs`, `CryptoHasher.rs`, …)
-+- `src/webcrypto/` - the keys and algorithms of WebCrypto, without JavaScript; `crypto.subtle` is `src/jsc/webcore/subtle_crypto.rs`, and `scripts/webcrypto-fuzz` compares two builds
-+- `src/runtime/crypto/` - `node:crypto` and the hashers of `Bun` (`EVP.rs`, `HMAC.rs`, `CryptoHasher.rs`, …)
- - `src/runtime/webcore/` - Web API implementations (`fetch.rs`, `streams.rs`, `Blob.rs`, `Response.rs`, `Request.rs`, `WebSocket.rs`, …)
- - `src/event_loop/` - Event loop and task management
- - `src/iocp/` - The completion port that a Windows event loop waits on (sockets, pipes, processes, timers)
-```
-
-**File**: `Cargo.lock` (modified, +13/-0)
-```diff
-@@ -289,6 +289,7 @@ dependencies = [
-  "bun_alloc",
-  "bun_boringssl_sys",
-  "bun_core",
-+ "bun_opaque",
- ]
+@@ -31,6 +31,7 @@ unsafe extern "C" {
+     /// SAFETY: as above.
+     fn WTFStringImpl__tryCreateUninitialized16(length: usize) -> Option<WTFString>;
+     safe fn WTFStringImpl__costDuringGC(this: &WTFStringImplStruct) -> usize;
++    safe fn WTFStringImpl__ownsCharacters(this: &WTFStringImplStruct) -> bool;
+     safe fn WTFStringImpl__toWellFormed(this: WTFString) -> WTFString;
+ }
  
- [[package]]
-@@ -1135,6 +1136,7 @@ dependencies = [
-  "bun_url",
-  "bun_uws",
-  "bun_watcher",
-+ "bun_webcrypto",
-  "bun_wyhash",
-  "bun_yarr",
-  "libc",
-@@ -2270,6 +2272,17 @@ dependencies = [
-  "thiserror",
- ]
- 
-+[[package]]
-+name = "bun_webcrypto"
-+version = "0.0.0"
-+dependencies = [
-+ "bitflags",
-+ "bun_base64",
-+ "bun_boringssl",
-+ "bun_core",
-+ "thiserror",
-+]
+@@ -251,6 +252,22 @@ impl WTFString {
+         }
+         WTFStringImpl__toWellFormed(self)
+     }
 +
- [[package]]
- name = "bun_webp"
- version = "0.0.0"
-```
-
-**File**: `Cargo.toml` (modified, +2/-0)
-```diff
-@@ -60,6 +60,7 @@ members = [
-   "src/crash_handler",
-   "src/cron",
-   "src/csrf",
-+  "src/webcrypto",
-   "src/css_jsc",
-   "src/dns",
-   "src/dns/client",
-@@ -450,6 +451,7 @@ bun_clap_macros = { path = "src/clap_macros" }
- bun_crash_handler = { path = "src/crash_handler" }
- bun_cron = { path = "src/cron" }
- bun_csrf = { path = "src/csrf" }
-+bun_webcrypto = { path = "src/webcrypto" }
- bun_css_jsc = { path = "src/css_jsc" }
- bun_dns = { path = "src/dns" }
- bun_dns_client = { path = "src/dns/client" }
-```
-
-**File**: `hawk.toml` (modified, +0/-16)
-```diff
-@@ -333,22 +333,6 @@ kind = "enum_variant"
- level = "expect"
- reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
++    /// For a string that is kept and can be used as a property name many times. A 16-bit one with a Latin-1 text cannot
++    /// become the atom, so each use would look that up: it gives way to an 8-bit copy.
++    #[inline]
++    pub fn into_name(self) -> Self {
++        // To release a string that does not own its characters can run the finalizer of an addon.
++        if self.is_8bit() || !WTFStringImpl__ownsCharacters(&self) {
++            return self;
++        }
++        let text = EncodedSlice::utf16(self.utf16_slice());
++        if !text.is_latin1() {
++            return self;
++        }
++        let fill = |to: BorrowedCursor<'_, u8>| bun_highway::copy_u16_to_u8(self.utf16_slice(), to);
++        Self::try_latin1_with(text.len, fill).unwrap_or(self)
++    }
+ }
  
--[[override]]
--lint = "hawk::dead_public"
--crate = "bun_jsc"
--item = "js_error_code::DOMExceptionCode::ExistingExceptionError"
--kind = "enum_variant"
--level = "expect"
--reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
--
--[[override]]
--lint = "hawk::dead_public"
--crate = "bun_jsc"
--item = "js_error_code::DOMExceptionCode::InvalidThisError"
--kind = "enum_variant"
--level = "expect"
--reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
--
- [[override]]
- lint = "hawk::dead_public"
- crate = "bun_jsc"
+ fn append_widened(to: BorrowedCursor<'_, u16>, latin1: &[u8]) {
 ```
 
-**File**: `mordant.toml` (modified, +4/-3)
+**File**: `src/js/internal-for-testing.ts` (modified, +1/-0)
 ```diff
-@@ -72,7 +72,7 @@ reentry-points = [
-     # Runs queued work.
-     "JSC__JSGlobalObject__drainMicrotasks", "JSC__VM__drainMicrotasks",
-     "JSC__JSGlobalObject__handleRejectedPromises", "Bun__performTask",
--    "Bun__EventLoopTaskNoContext__performTask", "Bun__runDeferredWork", "Bun__ensureDebugger",
-+    "Bun__runDeferredWork", "Bun__ensureDebugger",
-     "Bun__startJSDebuggerThread",
-     # Emits an event.
-     "Bun__handleUncaughtException", "Bun__handleUnhandledRejection", "Bun__emitHandledPromiseEvent",
-@@ -186,6 +186,7 @@ promise-handled-fns = ["JSPromise::set_handled", "AnyPromise::set_handled"]
- settle-fns = [
-     "JSPromise::resolve", "JSPromise::reject", "JSPromise::settle", "js_promise::Strong::resolve", "js_promise::Strong::reject*",
-     "js_promise::Strong::settle", "AnyPromise::resolve", "AnyPromise::reject*",
-+    "JSPromise::resolve_for_running_script", "JSPromise::reject_for_running_script",
- ]
- # Lints this repo has decided not to act on. Everything else in the pack is
- # on; add a lint here only with a reason.
-@@ -264,7 +265,7 @@ shutdown-fails = [
-     "JSPromise::resolve", "JSPromise::reject*", "JSPromise::settle*", "AnyPromise::resolve",
-     "AnyPromise::reject*", "JSGlobalObject::handle_rejected_promises",
-     "assert_no_exception_except_termination", "Stopped::throw", "JsHeap::check_termination",
--    "Process__dispatchOnBeforeExit",
-+    "Process__dispatchOnBeforeExit", "JSPromise::resolve_for_running_script",
- ]
- # Ask whether the VM is stopping.
- shutdown-tested-by = [
-@@ -284,7 +285,7 @@ wrapper-opened-by = [
- # Hand their arguments to script or to an addon.
- wrapper-hidden-from = [
-     "JSValue::call", "JSValue::call_for_running_script", "JSValue::call_next_tick*", "JSValue::put",
--    "napi_value::create", "JSGlobalObject::queue_microtask*",
-+    "napi_value::create", "JSGlobalObject::queue_microtask*", "JSPromise::resolve_for_running_script",
-     "JSGlobalObject::create_aggregate_error", "JSPromise::resolve", "AnyPromise::resolve",
-     "!VirtualMachine::uncaught_exception", "!VirtualMachine::run_error_handler",
-     "!VirtualMachine::print_error*", "!JSGlobalObject::throw_value", "!JSPromise::reject*",
+@@ -1017,6 +1017,7 @@ export const BunString_makeThreadShareableRefCountDelta: () => number = $newCppF
+ /** Makes a new string thread-shareable, then makes it an atom as a property key does. `was..` is the string before the key, `is..` after it; `..InPlace` is whether that step kept the same string. */
+ export const BunString_makeThreadShareableThenAtomize: () => {
+   sharedInPlace: boolean;
++  wasHashed: boolean;
+   wasAtom: boolean;
+   wasThreadShareable: boolean;
+   atomizedInPlace: boolean;
 ```
 
-**File**: `scripts/build/flags.ts` (modified, +0/-1)
+**File**: `src/jsc/JSString.rs` (modified, +0/-9)
 ```diff
-@@ -1954,7 +1954,6 @@ export function bunIncludes(cfg: Config): string[] {
-     join(cwd, "packages/bun-usockets/src"),
-     join(cwd, "src/jsc/bindings"),
-     join(cwd, "src/jsc/bindings/webcore"),
--    join(cwd, "src/jsc/bindings/webcrypto"),
-     join(cwd, "src/jsc/bindings/node/crypto"),
-     join(cwd, "src/jsc/bindings/node/http"),
-     join(cwd, "src/jsc/bindings/sqlite"),
+@@ -408,10 +408,6 @@ unsafe extern "C" {
+         value: JsLocal<'_>,
+         global: &JSGlobalObject,
+     ) -> Option<WTFString>;
+-    safe fn JSC__Identifier__latin1AtomFor(
+-        heap: &JsHeap<'_>,
+-        string: &WTFStringImplStruct,
+-    ) -> Option<WTFString>;
+ }
+ 
+ impl<'a> JsLocal<'a, JSString> {
+@@ -686,11 +682,6 @@ impl<'a> JsHeap<'a> {
+             _ => WTFString::try_copy(text).map(PreparedString::ToCreate),
+         }
+     }
+-
+-    /// The atom for a 16-bit string that could be an 8-bit one.
+-    pub fn latin1_atom_for(&self, string: &WTFStringImplStruct) -> Option<WTFString> {
+-        JSC__Identifier__latin1AtomFor(self, string)
+-    }
+ }
+ 
+ type StringCell = Cell<Option<WTFString>>;
 ```
 
 ---
 
-### Incident Patch 2: `3d5d90a9` (2026-12-27)
-**Commit Message**: Bun.diff: Faster chars() and words() (#51738)
+### Incident Patch 2: `900bce29` (2026-12-29)
+**Commit Message**: Fix lost writes, hangs and wrong output in the runtime and tools (#51662)
 
 ### What does this PR do?
 
-Makes `Bun.diff.chars()` about 25× faster and `words()` about 6× faster
-on 256 KB with 50 edits, and faster on most other inputs, with the same
-output.
+Assorted bug fixes in the runtime, bundler, package manager, formatter
+and linter.
 
-- Both numbered every token before searching. They now search the text
-directly, as `lines()` does (`lines.rs` becomes `follow.rs`), and fall
-back to numbering when there are many edits.
-- The search looks ahead for tokens that cannot match, so it gives up
-before reaching a rewritten part.
-- The fallback is faster: ASCII words are split 64 at a time, short
-words are cached, and unchanged tokens are skipped in blocks.
-- Long values are JS substrings (new `flat_substring` in `bindgen.rs`).
-Short ones are copied, so they don't keep the input alive. The schema's
-result type becomes `b.jsArray`, as for `arrays()`; published types are
-unchanged.
+### How did you verify your code works?
 
-`bench/snippets/diff.mjs`, release, Linux x64:
+Added tests.
 
-| Input | `chars` | `words` |
-|---|---|---|
-| 256 KB, 50 edits | 3.47 → **0.14 ms** | 3.88 → **0.66 ms** |
-| Same, UTF-16 | 2.98 → **0.21 ms** | 4.42 → **1.25 ms** |
-| Same, emoji | 5.94 → **0.93 ms** | 4.55 → **1.26 ms** |
-| 4 MB, 3,000 edits | 161 → **107 ms** | 94 → **54 m
+---
+_Generated by [Claude Code](https://claude.ai/code)_
 
-**File**: `bench/snippets/diff.mjs` (modified, +35/-0)
+---------
+
+Co-authored-by: Jarred Sumner <[REDACTED_EMAIL]>
+
+**File**: `docs/runtime/networking/fetch.mdx` (modified, +2/-2)
 ```diff
-@@ -41,6 +41,41 @@ for (const [name, [a, b]] of Object.entries(texts)) {
-   );
- }
+@@ -503,7 +503,7 @@ bun --fetch-preconnect https://bun.com ./my-script.ts
  
-+let seed = 1;
-+const random = below => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) >>> 8) % below;
-+const vocabulary = "the quick brown fox jumps over a lazy dog and then it runs back into those woods.".split(" ");
-+const word = () => vocabulary[random(vocabulary.length)];
-+const prose = Array.from({ length: 55_000 }, word);
-+const revised = prose.map((it, i) => (i % 1100 === 550 ? word() : it));
-+
-+for (const [name, fox] of Object.entries({ "Latin-1": "fox", "UTF-16": "狐", "surrogate pairs": "🦊" })) {
-+  const [a, b] = [prose, revised].map(words => words.join(" ").replaceAll("fox", fox));
-+  compare(
-+    `chars, 256 KB, 50 edits, ${name}`,
-+    () => Bun.diff.chars(a, b),
-+    () => jsdiff.diffChars(a, b),
-+  );
-+  compare(
-+    `words, 256 KB, 50 edits, ${name}`,
-+    () => Bun.diff.words(a, b),
-+    () => jsdiff.diffWordsWithSpace(a, b),
-+  );
-+}
-+
-+// Too many edits to search the texts themselves, and too slow with `diff`.
-+if (typeof Bun !== "undefined") {
-+  const words = Array.from({ length: 900_000 }, word);
-+  const [a, b] = ["'", '"'].map(quote => words.map((it, i) => (i % 300 ? it : quote + "🦊")).join(" "));
-+  bench("Bun.diff chars, 4 MB, 3,000 edits", () => Bun.diff.chars(a, b));
-+  bench("Bun.diff words, 4 MB, 3,000 edits", () => Bun.diff.words(a, b));
-+
-+  // Without a look ahead, the search gets almost to the end before it gives up.
-+  const han = first => String.fromCharCode(first + random(3000));
-+  const before = Array.from({ length: 20_000 }, () => han(0x4e00)).join("");
-+  const after = Array.from(before, (it, i) => (i % 160 && i < 19_400 ? it : han(0x7000))).join("");
-+  bench("Bun.diff chars, 40 KB, 120 edits and a new end", () => Bun.diff.chars(before, after));
-+}
-+
- const [a, b] = texts["1,000 lines, 25 edits"];
- const patch = jsdiff.createPatch("file", a, b);
- const [oldLine, newLine] = ["const total = price * count + tax;", "const sum = price * amount + tax - rebate;"];
+ Bun automatically reuses connections to the same host. This is called **connection pooling**, and it can significantly reduce the time spent establishing connections.
+ 
+-An idle connection is reused for about 5 minutes. If the response has a `Keep-Alive: timeout=N` header, Bun stops reusing the connection 2 seconds before the server's timeout runs out, or halfway through it when `N` is less than 4. `timeout=0` means the connection isn't pooled. A request that reaches the server just as it closes an idle connection fails with `ECONNRESET`, and Bun only retries idempotent methods (`GET`, `HEAD`, `PUT`, `DELETE`, ...), never a `POST`. If your server closes idle connections early and doesn't send that header, set a shorter `keepAlive.idleTimeout` on a fetch session.
++An idle connection is reused for 5 minutes, including time that the computer sleeps. If the response has a `Keep-Alive: timeout=N` header, Bun stops reusing the connection 2 seconds before the server's timeout runs out, or halfway through it when `N` is less than 4. `timeout=0` means the connection isn't pooled. A request that reaches the server just as it closes an idle connection fails with `ECONNRESET`, and Bun only retries idempotent methods (`GET`, `HEAD`, `PUT`, `DELETE`, ...), never a `POST`. If your server closes idle connections early and doesn't send that header, set a shorter `keepAlive.idleTimeout` on a fetch session.
+ 
+ Each process has one pool of idle connections for plain HTTP, one for HTTPS, and one for each custom `tls` configuration. A pool holds up to 64 connections, including connections through a proxy and HTTP/2 sessions. When it's full, Bun closes the connection that has been idle the longest. `BUN_CONFIG_MAX_HTTP_REQUESTS` limits simultaneous requests and doesn't change the pool size.
+ 
+@@ -533,7 +533,7 @@ An option given on the request takes precedence over the session's, `proxy: fals
+ 
+ The constructor throws for a `proxy` or a `tls.checkServerIdentity` that it cannot use, such as `proxy: 8080`, a `proxy` object without a `url`, or a `checkServerIdentity` that is not a function. For `proxy`, only `undefined`, `null` and `""` mean no option. On a request, `fetch` ignores such a `proxy` (`true` throws), and the request keeps the proxy of its session or of the environment.
+ 
+-A connection that has been idle for `idleTimeout` seconds (rounded up to a whole second) is never reused. A server's `Keep-Alive: timeout=N` header can only shorten that. Bun checks socket timers every 4 seconds, so the connection itself can stay open up to 4 seconds longer. If you don't set `idleTimeout`, only that timer enforces the 5 minute default.
++A connection that has been idle for `idleTimeout` seconds (rounded up to a whole second) is never reused. A server's `Keep-Alive: timeout=N` header can only shorten that. Bun checks socket timers every 4 seconds, so the connection itself can stay open up to 4 seconds longer. Time asleep counts as idle, and the timers fall behind by it.
+ 
+ Without `maxIdleSockets` a session has no limit of its own. The idle connections of all sessions and of plain `fetch` share one bounded pool per kind. When that pool is full, Bun closes the longest-idle connection in it, whichever session it belongs to. A `maxIdleSockets` above the size of the pool has no effect.
+ 
 ```
 
-**File**: `src/jsc/bindgen.rs` (modified, +19/-0)
+**File**: `docs/runtime/s3.mdx` (modified, +2/-0)
 ```diff
-@@ -998,6 +998,25 @@ impl<'a> JsLocal<'a, JSString> {
-         cell.view(heap.global_object()).map_err(Error::pending)
+@@ -179,6 +179,8 @@ for (let i = 0; i < 10; i++) {
+ await writer.end();
+ ```
+ 
++If the upload fails, the pending `flush()` and `end()` calls reject. If none is pending, the next one rejects. The error is reported once: a later `end()` returns 0.
++
+ ---
+ 
+ ## Presigning URLs
+```
+
+**File**: `docs/runtime/sql.mdx` (modified, +1/-1)
+```diff
+@@ -1597,7 +1597,7 @@ const { count } = await query; // 2
+ - Both streams apply backpressure, so memory use stays flat however large the table is.
+ - `COPY` takes no `${value}` parameters. `sql("name")` identifiers work.
+ - Call `writable()` or `readable()` before the query starts. Both start it.
+-- The connection runs nothing else until the `COPY` ends, so always close or abort the `WritableStream`.
++- The connection runs nothing else until the `COPY` ends, so always close or abort the `WritableStream`. On a pool with `max` above 1, the `COPY` waits for an idle connection, and other queries use the other connections.
+ - Bun aborts a stream that is still open when its transaction, savepoint or reservation ends. Nothing of the `COPY` is stored, and `sql.begin` rolls back and rejects with the error of the `COPY`. Await `writer.close()` or `pipeTo()`, or read the stream to its end, before the callback returns or you call `release()`.
+ - `query.cancel()`, `reader.cancel()` and leaving a `for await` loop end the `COPY`.
+ - For Node.js streams, wrap them with `Readable.fromWeb()` and `Writable.fromWeb()`.
+```
+
+**File**: `mordant-baseline/tested_then_indexed/src.shell_parser.parse.rs.toml` (modified, +1/-1)
+```diff
+@@ -1,2 +1,2 @@
+ [bun_shell_parser]
+-"tested_then_indexed:src/shell_parser/parse.rs" = 4
++"tested_then_indexed:src/shell_parser/parse.rs" = 3
+```
+
+**File**: `patches/boringssl/pem-byte-order-mark.patch` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++Skip a UTF-8 byte order mark where a PEM read starts, as OpenSSL does
++(sanitize_line in crypto/pem/pem_lib.c).
++
++Some Windows tools write one. BoringSSL does not take the line for a BEGIN line
++then, and passes over the whole block.
++
++--- a/crypto/pem/pem_lib.cc
+++++ b/crypto/pem/pem_lib.cc
++@@ -571,13 +571,18 @@
++   char buf[256];  // 254 characters + newline + \0.
++   buf[254] = '\0';
++   // Invariant: buf[254] < ' '. It may get overwritten by '\n' or '\0' only.
++-  for (;;) {
+++  for (bool first_line = true;; first_line = false) {
++     int i = BIO_gets(bp, buf, 254);
++     if (i <= 0) {
++       OPENSSL_PUT_ERROR(PEM, PEM_R_NO_START_LINE);
++       return 0;
++     }
++ 
+++    if (first_line && strncmp(buf, "\xef\xbb\xbf", 3) == 0) {
+++      i -= 3;
+++      OPENSSL_memmove(buf, buf + 3, i + 1);
+++    }
+++
++     while ((i >= 0) && (buf[i] <= ' ')) {
++       i--;
++     }
+```
+
+**File**: `patches/boringssl/prefer-issuer-in-date.patch` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++Prefer an issuer that is in date, as OpenSSL's X509_STORE_CTX_get1_issuer does.
++
++Without X509_V_FLAG_IGNORE_EXPIRED_TRUST_ANCHORS BoringSSL takes the first
++match, so the chain that it completes for a lone leaf can hold an expired
++intermediate although the store has its renewal too. Verification of a peer has
++the flag, and does not change.
++
++--- a/crypto/x509/x509_lu.cc
+++++ b/crypto/x509/x509_lu.cc
++@@ -735,8 +735,8 @@
++   return impl->lazy_cert_sets.Push(UpRef(FromOpaque(set))) ? 1 : 0;
++ }
++ 
++-int X509_STORE_CTX_get1_issuer(X509 **out_issuer, X509_STORE_CTX *ctx,
++-                               const X509 *x) {
+++static int get1_first_issuer(X509 **out_issuer, X509_STORE_CTX *ctx,
+++                             const X509 *x) {
++   X509_OBJECT obj;
++   X509_NAME *xn = X509_get_issuer_name(x);
++   if (!X509_STORE_CTX_get_by_subject(ctx, X509_LU_X509, xn, &obj)) {
++@@ -780,6 +780,22 @@
++   return 0;
++ }
++ 
+++int X509_STORE_CTX_get1_issuer(X509 **out_issuer, X509_STORE_CTX *ctx,
+++                               const X509 *x) {
+++  if (!(ctx->param->flags & X509_V_FLAG_IGNORE_EXPIRED_TRUST_ANCHORS)) {
+++    // Prefer an issuer that is in date. `param` is not shared with the store.
+++    ctx->param->flags |= X509_V_FLAG_IGNORE_EXPIRED_TRUST_ANCHORS;
+++    int found = get1_first_issuer(out_issuer, ctx, x);
+++    X509_VERIFY_PARAM_clear_flags(ctx->param,
+++                                  X509_V_FLAG_IGNORE_EXPIRED_TRUST_ANCHORS);
+++    ctx->ignored_anchor_error = 0;
+++    if (found) {
+++      return 1;
+++    }
+++  }
+++  return get1_first_issuer(out_issuer, ctx, x);
+++}
+++
++ int X509_STORE_set_flags(X509_STORE *ctx, unsigned long flags) {
++   auto *impl = FromOpaque(ctx);
++   return X509_VERIFY_PARAM_set_flags(impl->param.get(), flags);
+```
+
+**File**: `scripts/build/deps/boringssl.ts` (modified, +2/-0)
+```diff
+@@ -43,6 +43,8 @@ export const boringssl: Dependency = {
+     "patches/boringssl/credentials-inherit-sigalgs.patch",
+     "patches/boringssl/record-buffer-allocator.patch",
+     "patches/boringssl/psk-cipher-aliases.patch",
++    "patches/boringssl/pem-byte-order-mark.patch",
++    "patches/boringssl/prefer-issuer-in-date.patch",
+   ],
+ 
+   build: cfg => {
+```
+
+**File**: `src/aot/lower/switch/loops_by_case.rs` (modified, +8/-10)
+```diff
+@@ -99,22 +99,15 @@ impl FunctionLowering<'_, '_, '_, '_, '_> {
+         Some(comparisons)
      }
  
-+    /// The characters `start..end` of a string of either width, shared with it. Panics for a rope.
-+    #[inline]
-+    pub fn flat_substring(self, heap: &JsHeap<'a>, start: usize, end: usize) -> Self {
-+        let characters = self.cell().flat_characters();
-+        let length = characters.expect("the string is no rope").len;
-+        assert!(start <= end && end <= length);
-+        if end - start == length {
-+            return self;
-+        }
-+        // SAFETY: the string is no rope, and the range is in it and not all of it.
-+        JsLocal::from_raw(unsafe {
-+            self.cell().substring_of_resolved(
-+                heap.global_object(),
-+                start as u32,
-+                (end - start) as u32,
-+            )
-+        })
-+    }
-+
-     /// How many of the first characters were written to `characters`: all that fit. Nothing is resolved.
-     #[inline]
-     pub fn first_characters(self, characters: &mut [u16]) -> usize {
-```
-
-**File**: `src/runtime/api/DiffObject.bind.ts` (modified, +5/-2)
-```diff
-@@ -49,7 +49,10 @@ export const ApplyOptions = b.dictionary(
-   { reportedAs: "options", nonObjectAsEmpty: true, allowArray: true },
- );
- 
--export const Change = b.dictionary({ value: b.string, added: b.bool, removed: b.bool, count: b.usize });
-+export const Change = b.dictionary(
-+  { value: b.string.local, added: b.bool, removed: b.bool, count: b.usize },
-+  { toJS: true },
-+);
- export const ArrayChange = b.dictionary(
-   { value: b.jsArray, added: b.bool, removed: b.bool, count: b.usize },
-   { toJS: true },
-@@ -89,7 +92,7 @@ const texts = { oldText: b.string, newText: b.string } as const;
- const throws = { capability: "heap", throws: true } as const;
- const text = {
-   args: { ...texts, options: TextOptions.default({}) },
--  returns: b.array(Change).optional,
-+  returns: b.jsArray.optional,
-   ...throws,
- } as const;
- 
-```
-
-**File**: `src/runtime/api/DiffObject.rs` (modified, +68/-24)
-```diff
-@@ -5,7 +5,7 @@ use bun_core::String;
- use bun_core::strings::{CodeUnits, copy_u16_into_u8};
- use bun_jsc::bindgen::{self, JsHeap, JsLocal, JsScope};
- use bun_jsc::{
--    ErrorCode, JSArray, JSArrayIterator, JSGlobalObject, JSMap, JSValue, JsResult,
-+    ErrorCode, JSArray, JSArrayIterator, JSGlobalObject, JSMap, JSString, JSValue, JsResult,
-     MarkedArgumentBuffer,
- };
- use bun_text_diff::patch;
-@@ -161,11 +161,11 @@ struct Run {
- 
- /// `kept_at_end` counts the tokens from the end of the last edit to `new_length`.
- fn runs(
--    edits: impl Iterator<Item = Edit>,
-+    edits: impl ExactSizeIterator<Item = Edit>,
-     new_length: usize,
-     kept_at_end: impl FnOnce(usize) -> usize,
- ) -> Vec<Run> {
--    let mut runs = Vec::new();
-+    let mut runs = Vec::with_capacity(3 * edits.len() + 1);
-     let mut push = |kind, range: Range<usize>, count| {
-         if count > 0 {
-             runs.push(Run { kind, range, count });
-@@ -262,45 +262,89 @@ fn text_runs(split: Split, old: &String, new: &String, compare: Compare) -> Opti
-     Some(runs(edits.into_iter(), new.length(), kept_at_end))
- }
- 
--#[inline(always)]
--fn changes<'s>(
-+/// A text that the values of changes are parts of.
-+struct Source<'a, 's> {
-+    text: &'s String,
-+    whole: Option<JsLocal<'a, JSString>>,
-+}
-+
-+impl<'a> Source<'a, '_> {
-+    /// Parts of fewer units are copied, so that they do not keep the text alive.
-+    const SHARED_FROM: usize = 13;
-+
-+    #[inline]
-+    fn part(
-+        &mut self,
-+        heap: &JsHeap<'a>,
-+        range: Range<usize>,
-+    ) -> bindgen::Result<'a, JsLocal<'a, JSString>> {
-+        if range.len() == self.text.length() {
-+            return heap.create_string(self.text.clone());
-+        }
-+        match (range.len(), units(self.text)) {
-+            (..Self::SHARED_FROM, CodeUnits::U8(text)) => {
-+                heap.try_create_latin1_string(&text[range])
-+            }
-+            (2..Self::SHARED_FROM, CodeUnits::U16(text)) => {
-+                heap.create_string(String::clone_utf16(&text[range]))
-+            }
-+            // One cell, or a cached one for one character. A part of a `String` is an allocation more.
-+            _ => {
-+                let whole = match self.whole {
-+                    Some(whole) => whole,
-+                    None => *self.whole.insert(heap.create_string(self.text.clone())?),
-+                };
-+                Ok(whole.flat_substring(heap, range.start, range.end))
-+            }
-+        }
-+    }
-+}
-+
-+fn changes<'a>(
-+    heap: &JsHeap<'a>,
-     split: Split,
--    texts: Texts<'s>,
-+    texts: &Texts<'_>,
-     compare: Compare,
--) -> Option<impl Iterator<Item = Change> + use<'s>> {
-+) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-     let [old, new] = texts.get();
--    let runs = text_runs(split, old, new, compare);
--    let change = move |Run { kind, range, count }| Change {
--        value: texts.get()[usize::from(kind != Kind::Removed)].shared_substring(range),
--        added: kind == Kind::Added,
--        removed: kind == Kind::Removed,
--        count,
-+    let Some(runs) = text_runs(split, old, new, compare) else {
-+        return Ok(None);
-     };
--    Some(runs?.into_iter().map(change))
-+    let mut sources = [old, new].map(|text| Source { text, whole: None });
-+    let changes = heap.create_array(runs, |heap, Run { kind, range, count }| {
-+        let change = Change {
-+            value: sources[usize::from(kind != Kind::Removed)].part(heap, range)?,
-+            added: kind == Kind::Added,
-+            removed: kind == Kind::Removed,
-+            count,
-+        };
-+        change.into_js(heap)
-+    })?;
-+    Ok(Some(changes))
- }
- 
--pub(crate) fn lines<'a, 's>(
-+pub(crate) fn lines<'a>(
-     heap: &JsHeap<'a>,
--    old: &'s String,
--    new: &'s String,
-+    old: &String,
-+    new: &String,
-     options: &LinesOptions,
--) -> bindgen::Result<'a, Option<impl Iterator<Item = Change> + use<'s>>> {
-+) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-     let compare = compare_lines!(heap, options);
-     let texts = Texts::new(heap, [old, new], options.strip_trailing_cr)?;
--    Ok(changes(Split::Lines, texts, compare))
-+    changes(heap, Split::Lines, &texts, compare)
- }
- 
- macro_rules! split_by {
-     ($($name:ident: $split:expr;)*) => {$(
--        pub(crate) fn $name<'a, 's>(
-+        pub(crate) fn $name<'a>(
-             heap: &JsHeap<'a>,
--            old: &'s String,
--            new: &'s String,
-+            old: &String,
-+            new: &String,
-             options: &TextOptions,
--        ) -> bindgen::Result<'a, Option<impl Iterator<Item = Change> + use<'s>>> {
-+        ) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-             let ignore = Ignore { case: options.ignore_case, whitespace: false };
-             let max_edits = max_edits!(heap, options, "intlSegmenter": options.intl_segmenter);
--            Ok(changes($split, Texts::new(heap, [old, new], false)?, Compare { ignore, max_edits }))
-+            changes(heap, $spli
-```
-
-**File**: `src/text_diff/bit_rows.rs` (modified, +6/-6)
-```diff
-@@ -119,17 +119,17 @@ impl Row {
- #[inline]
- fn next_word(bits: u64, mask: u64, carry: &mut bool) -> u64 {
-     let either = bits | mask;
--    let sum;
--    (sum, *carry) = (either ^ bits).carrying_add(!bits, *carry);
--    !sum & either
-+    let difference;
-+    (difference, *carry) = bits.borrowing_sub(either ^ bits, *carry);
-+    difference & either
- }
- 
--/// `carry` is 0 or 1. Moved in and out by sums, it stays in the flag of the processor from word to word.
-+/// `carry` is 0 or all 1s. Moved in and out by subtractions, it stays in the flag of the processor from word to word.
- #[inline]
- fn next_words<const N: usize>(bits: [u64; N], mask: &[u64; N], carry: &mut u64) -> [u64; N] {
--    let mut flag = carry.overflowing_add(u64::MAX).1;
-+    let mut flag = 0u64.overflowing_sub(*carry).1;
-     let next = core::array::from_fn(|word| next_word(bits[word], mask[word], &mut flag));
--    *carry = 0u64.carrying_add(0, flag).0;
-+    *carry = 0u64.borrowing_sub(0, flag).0;
-     next
- }
- 
-```
-
-**File**: `src/text_diff/follow.rs` (added, +776/-0)
-```diff
-@@ -0,0 +1,776 @@
-+//! The script of [`tokens`](crate::tokens) for texts with few changed tokens, without a number for each token.
-+//!
-+//! The rounds of `tokens::search` run on the texts themselves: a run of equal tokens is compared as one piece, and the
-+//! tokens in it are only counted.
-+
-+use core::ops::Range;
-+
-+use bun_core::slice_as_bytes;
-+use bun_core::strings::{CodeUnits, index_of};
-+
-+use crate::Hunk;
-+use crate::tokens::{
-+    LONG_LINE, Split, Unit, as_slice, as_slices, common_prefix, edits_within, for_each_line_end,
-+    is_same,
-+};
-+
-+// Measured, in steps of the search. Times change little with them.
-+const ROUND_COST: usize = 20;
-+const COMPARE_COST: usize = 4;
-+const RUN_COST: usize = 16;
-+const LINE_ID_COST: usize = 8;
-+/// Of a word or a code point.
-+const SHORT_ID_COST: usize = 2;
-+const TABLE_COST: usize = 64;
-+const UNITS_PER_STEP: usize = 64;
-+
-+const MIN_TOKENS: usize = 256;
-+const MIN_TOKENS_PER_SURPLUS: usize = 4;
-+
-+/// One of the two texts of [`follow`]. Its tokens count from the end of the common head.
-+pub(crate) trait Text {
-+    /// Each diagonal reads another place of the texts, so with every so many more of them a step costs one more.
-+    const CACHED_DIAGONALS: usize = 512;
-+
-+    /// Not if the texts have few tokens, or one has far more: numbering them is faster.
-+    fn is_worth_following(n: usize, m: usize) -> bool {
-+        n.min(m) >= (MIN_TOKENS_PER_SURPLUS * n.abs_diff(m)).max(MIN_TOKENS)
-+    }
-+    /// The tokens before the common tail.
-+    fn count(&self) -> usize;
-+    /// What it takes to number them instead.
-+    fn cost_of_ids(&self) -> usize;
-+    /// `None` if [`least_rounds`] is not to be asked.
-+    fn sampled(&self) -> Option<Sampled<'_>> {
-+        None
-+    }
-+    /// Finds the starts of all of them.
-+    fn find_all(&mut self) {}
-+    /// How many tokens are equal from `x` and from `y` of `other` on.
-+    fn equal(&mut self, other: &mut Self, x: usize, y: usize, work: &mut usize) -> usize;
-+    /// [`Side::advance`] along `self`.
-+    fn advance(&mut self, across: &mut Self, side: Side<'_>, work: &mut usize) -> usize;
-+    /// After [`Followed::Found`]: where the tokens at the ends of each hunk start. `None` if each token is one unit.
-+    fn starts(self) -> Option<Vec<u32>>;
-+    /// After [`Followed::GaveUp`]: the same for each token up to the first of the common tail.
-+    fn all_starts(self) -> Option<Vec<u32>>;
-+}
-+
-+/// The diagonals on one side of the goal, from the outside in. A point is a token of one text, and adding `shift` to
-+/// the first gives the token of the other.
-+pub(crate) struct Side<'a> {
-+    before: &'a [u32],
-+    now: &'a mut [u32],
-+    shift: isize,
-+}
-+
-+impl<'a> Side<'a> {
-+    fn new(before: &'a [u32], now: &'a mut [u32], shift: usize) -> Self {
-+        let shift = shift as isize;
-+        Self { before, now, shift }
-+    }
-+
-+    /// One round. Returns how far one more edit gets on the goal, or 0 if this side has no diagonal yet.
-+    #[inline(always)]
-+    fn advance(self, mut equal: impl FnMut(usize, usize) -> usize) -> usize {
-+        let (mut towards, mut shift) = (0, self.shift);
-+        for (&away, point) in self.before.iter().zip(self.now) {
-+            let mut at = towards.max(away);
-+            at += equal(at as usize, (at as isize + shift) as usize) as u32;
-+            *point = at;
-+            towards = at + 1;
-+            shift -= 1;
-+        }
-+        towards as usize
-+    }
-+}
-+
-+/// A text in which each unit is a token.
-+pub(crate) struct Units<'a> {
-+    /// From the end of the common head.
-+    text: CodeUnits<'a>,
-+    count: usize,
-+}
-+
-+impl<'a> Units<'a> {
-+    pub(crate) fn new<T: Unit>(text: &'a [T], changed: Range<usize>) -> Self {
-+        Self {
-+            text: T::units(&text[changed.start..]),
-+            count: changed.len(),
-+        }
-+    }
-+}
-+
-+#[inline(always)]
-+fn equal_units<A: Unit, B: Unit>(a: &[A], b: &[B], x: usize, y: usize, work: &mut usize) -> usize {
-+    #[cold]
-+    #[inline(never)]
-+    fn run<A: Unit, B: Unit>(a: &[A], b: &[B], work: &mut usize) -> usize {
-+        let same = common_prefix(a, b);
-+        *work += COMPARE_COST + same / UNITS_PER_STEP;
-+        same
-+    }
-+    let is_equal = |x: usize, y: usize| match (a.get(x), b.get(y)) {
-+        (Some(&one), Some(&other)) => one.into() == other.into(),
-+        _ => false,
-+    };
-+    if !is_equal(x, y) {
-+        return 0;
-+    }
-+    // Most matches are by chance.
-+    if !is_equal(x + 1, y + 1) {
-+        return 1;
-+    }
-+    run(&a[x..], &b[y..], work)
-+}
-+
-+impl Text for Units<'_> {
-+    fn count(&self) -> usize {
-+        self.count
-+    }
-+
-+    fn cost_of_ids(&self) -> usize {
-+        SHORT_ID_COST * self.count
-+    }
-+
-+    fn sampled(&self) -> Option<Sampled<'_>> {
-+        Some(Sampled {
-+            text: self.text,
-+            count: self.count,
-+            offsets: None,
-+        })
-+    }
-+
-+    fn equal(&mut self, other: &mut Self, x: usize, y: usize, work: &mut usize) -> usize 
-```
-
-**File**: `src/text_diff/lib.rs` (modified, +70/-20)
-```diff
-@@ -23,7 +23,7 @@
- 
- mod bit_rows;
- mod bits;
--mod lines;
-+mod follow;
- #[cfg(test)]
- #[path = "../parsers/native_test_shims.rs"]
- mod native_test_shims;
-@@ -35,10 +35,10 @@ use std::borrow::Cow;
- use std::collections::BTreeMap;
- 
- use bits::{Bits, Level, Pass, STRIP};
--use bun_core::bytes_at;
- use bun_core::strings::{
-     count_char, index_of, index_of_char_usize as index_of_char, last_index_of_char,
- };
-+use bun_core::{bytes_at, slice_as_bytes};
- use bun_wyhash::hash as hash_bytes;
- 
- /// `a[a_lo..a_hi]` was replaced by `b[b_lo..b_hi]`. Either range may be empty
-@@ -150,6 +150,23 @@ fn index_of_by_start(hay: &[u8], needle: &[u8]) -> Option<usize> {
- impl Elem for u32 {
-     const ANCHORED: bool = true;
-     #[inline]
-+    fn common_prefix(a: &[u32], b: &[u32]) -> usize {
-+        // Most runs are shorter, and end before a comparison of blocks pays off.
-+        const SHORT_RUN: usize = 8;
-+        #[inline(never)]
-+        fn by_blocks(a: &[u32], b: &[u32]) -> usize {
-+            u8::common_prefix(slice_as_bytes(a), slice_as_bytes(b)) / size_of::<u32>()
-+        }
-+        let (n, mut same) = (a.len().min(b.len()).min(SHORT_RUN), 0);
-+        while same < n && a[same] == b[same] {
-+            same += 1;
-+        }
-+        match same {
-+            SHORT_RUN => by_blocks(a, b),
-+            same => same,
-+        }
-+    }
-+    #[inline]
-     fn id(self) -> usize {
-         self as usize
-     }
-@@ -1395,6 +1412,9 @@ fn half_match_around<T: Elem>(
-     (best.0.len() * 2 >= long.len()).then_some(best)
- }
- 
-+/// As many marks as are compared at once.
-+const UNCHANGED: [bool; 16] = [false; 16];
-+
- /// Collects maximal runs of changed elements into hunks. `changed_a` and
- /// `changed_b` must have the same number of unchanged elements.
- fn hunks_from_changed<T: Elem>(
-@@ -1408,8 +1428,14 @@ fn hunks_from_changed<T: Elem>(
-     let (mut i, mut j) = (0usize, 0usize);
-     while i < n || j < m {
-         if i < n && j < m && !changed_a[i] && !changed_b[j] {
--            i += 1;
--            j += 1;
-+            while changed_a[i..].starts_with(&UNCHANGED) && changed_b[j..].starts_with(&UNCHANGED) {
-+                i += UNCHANGED.len();
-+                j += UNCHANGED.len();
-+            }
-+            while i < n && j < m && !changed_a[i] && !changed_b[j] {
-+                i += 1;
-+                j += 1;
-+            }
-             continue;
-         }
-         let (a_lo, b_lo) = (i, j);
-@@ -1698,8 +1724,8 @@ fn diff_shared_tokens(
-     }
-     let mut changed = vec![false; na + nb];
-     let (changed_a, changed_b) = changed.split_at_mut(na);
--    let ra = without_unshared(ta, changed_a, &occurs, 1);
--    let rb = without_unshared(tb, changed_b, &occurs, 0);
-+    let ra = without_unshared(ta, changed_a, &occurs, Input::B);
-+    let rb = without_unshared(tb, changed_b, &occurs, Input::A);
-     drop(occurs);
- 
-     // A token that survives does so on both sides.
-@@ -1710,10 +1736,17 @@ fn diff_shared_tokens(
-         // The tokens that are not marked yet are the ones that were searched, in order.
-         for (changed, rchanged) in [(&mut *changed_a, rchanged_a), (&mut *changed_b, rchanged_b)] {
-             let mut at = 0;
--            for c in changed {
--                let survived = !*c;
--                *c |= rchanged.get(at) == Some(&true);
--                at += usize::from(survived);
-+            for block in changed.chunks_mut(UNCHANGED.len()) {
-+                if *block == UNCHANGED {
-+                    block.copy_from_slice(&rchanged[at..at + UNCHANGED.len()]);
-+                    at += UNCHANGED.len();
-+                } else if *block != [true; UNCHANGED.len()] {
-+                    for c in block {
-+                        let survived = !*c;
-+                        *c |= rchanged.get(at) == Some(&true);
-+                        at += usize::from(survived);
+-    fn is_stored_in(&self, variable: SymbolId, statement: StmtId) -> bool {
+-        let hir = self.file.hir;
+-        let (start, end) = (hir[statement].start, hir[statement].loc.end);
+-        let stores = self.file.bound.stores_to(variable);
+-        stores
+-            .iter()
+-            .any(|store| (start..end).contains(&hir[store.target].pos))
+-    }
+-
+     /// The variable whose cases an innermost loop over elements tells apart, and a comparison with each constant.
+     fn find_cases_of_loop(&mut self, statement: StmtId) -> Option<Vec<Comparison>> {
+         let (hir, bound) = (self.file.hir, self.file.bound);
+         let mut pending = Vec::new();
+         push_children(hir, TreeNode::Stmt(statement), &mut pending);
+         let mut comparisons = Vec::new();
+         let mut declared = Vec::new();
++        // Not by their places: a loop that the React Compiler has written has no range.
++        let mut stored = Vec::new();
+         let mut accesses_element = false;
+         while let Some(node) = pending.pop() {
+             match node {
+@@ -130,6 +123,9 @@ impl FunctionLowering<'_, '_, '_, '_, '_> {
+                     | ExprKind::TaggedTemplate(_)
+                     | ExprKind::Regex { .. }
+                     | ExprKind::ImportCall { .. } => return None,
++                    ExprKind::Ident(_) if bound.is_store_target(expression) => {
++                        stored.push(expression);
 +                    }
-+                }
+                     ExprKind::Index { index, .. } => {
+                         accesses_element |=
+                             !matches!(hir[index].kind, ExprKind::Number(_) | ExprKind::String(_));
+@@ -165,7 +161,9 @@ impl FunctionLowering<'_, '_, '_, '_, '_> {
              }
          }
-     }
-@@ -1723,26 +1756,43 @@ fn diff_shared_tokens(
-     hunks
- }
- 
-+#[derive(Clone, Copy)]
-+enum Input {
-+    A,
-+    B,
-+}
-+
- /// `tokens` without those that do not occur on side `other`, which are marked in `changed`.
-+#[inline(never)]
- fn without_unshared<'a>(
-     tokens: &'a [u32],
-     changed: &mut [bool],
-     occurs: &[[bool; 2]],
--    other: usize,
-+    other: Input,
- ) -> Cow<'a, [u32]> {
--    let mut kept = 0;
-+    let other = other as usize;
-+    if occurs.iter().all(|it| it[other] || !it[1 - other]) {
-+        return Cow::Borrowed(tokens);
-+    }
-     for (&t, changed) in tokens.iter().zip(&mut *changed) {
-         *changed = !occurs[t as usize][other];
--        kept += usize::from(!*changed);
--    }
--    if kept == tokens.len() {
--        return Cow::Borrowed(tokens);
-     }
-+    const BLOCK: usize = UNCHANGED.len();
-+    // A sum as wide as a mark fills the lanes of a vector.
-+    let count = |part: &[bool]| usize::from(part.iter().map(|&it| u8::from(!it)).sum::<u8>());
-+    let kept = changed.chunks(1 << 7).map(count).sum();
-     let (mut rest, mut len
-```
-
-**File**: `src/text_diff/lines.rs` (removed, +0/-276)
-```diff
-@@ -1,276 +0,0 @@
--//! The script of [`tokens`](crate::tokens) for texts with few changed lines, without a number for each line.
--//!
--//! The rounds of `tokens::search` run on the texts themselves: a run of equal lines is compared as one piece, and the
--//! lines in it are only counted.
--
--use core::ops::Range;
--
--use bun_core::strings::CodeUnits;
--
--use crate::Hunk;
--use crate::tokens::{LONG_LINE, Split, Unit, as_slice, as_slices, for_each_line_end, is_same};
--
--const UNKNOWN: u32 = u32::MAX;
--
--pub(crate) struct Lines<'a> {
--    text: CodeUnits<'a>,
--    /// The units and the lines between the common head and the common tail.
--    units: usize,
--    count: usize,
--    /// By line after the common head. The last is `UNKNOWN`. Lines past the end of the text are empty.
--    starts: Vec<u32>,
--}
--
--impl<'a> Lines<'a> {
--    pub(crate) fn new<T: Unit>(text: &'a [T], changed: Range<usize>) -> Self {
--        // Finding long lines is as fast as counting them.
--        let (mut starts, mut at) = (Vec::with_capacity(16), changed.start);
--        starts.push(at as u32);
--        while at < changed.end && at - changed.start >= LONG_LINE * (starts.len() - 1) {
--            at = Split::Lines.end(text, at);
--            starts.push(at as u32);
--        }
--        let count = starts.len() - 1 + Split::Lines.count(&text[at..changed.end]);
--        // With room for the first lines of the tail.
--        starts.resize(count + 4, UNKNOWN);
--        Self {
--            text: T::units(text),
--            units: changed.len(),
--            count,
--            starts,
--        }
--    }
--
--    fn set_start(&mut self, line: usize, start: usize) {
--        if self.starts.len() < line + 2 {
--            self.starts.resize(2 * line + 2, UNKNOWN);
--        }
--        self.starts[line] = start as u32;
--    }
--
--    /// The start of `line` is known. After this, so is its end.
--    #[inline]
--    fn get(&mut self, line: usize) -> Range<usize> {
--        let (text, start) = (self.text, self.starts[line] as usize);
--        if self.starts[line + 1] == UNKNOWN {
--            self.set_start(line + 1, as_slice!(text => Split::Lines.end(text, start)));
--        }
--        start..self.starts[line + 1] as usize
--    }
--
--    /// Finds the starts of all lines before the common tail.
--    fn find_all(&mut self) {
--        let starts = self.starts[..=self.count].iter();
--        let known = starts.take_while(|&&start| start != UNKNOWN).count();
--        let from = self.starts[known - 1] as usize;
--        let to = self.starts[0] as usize + self.units;
--        let (text, mut rest) = (self.text, self.starts[known..].iter_mut());
--        let found = |end| {
--            if let Some(start) = rest.next() {
--                *start = (from + end) as u32;
--            }
--        };
--        as_slice!(text => for_each_line_end(&text[from..to], found));
--        self.starts[self.count] = to as u32;
--    }
--
--    /// The start of the first line, and the end of each line before the common tail.
--    pub(crate) fn offsets(mut self) -> Vec<u32> {
--        self.find_all();
--        self.starts.truncate(self.count + 1);
--        self.starts
--    }
--
--    /// Those that were not needed are `UNKNOWN`.
--    pub(crate) fn starts(self) -> Vec<u32> {
--        self.starts
--    }
--}
--
--// Measured, in steps of the search. Times change little with them.
--const ROUND_COST: usize = 20;
--const COMPARE_COST: usize = 4;
--const RUN_COST: usize = 16;
--const ID_COST: usize = 8;
--const TABLE_COST: usize = 64;
--const UNITS_PER_STEP: usize = 64;
--
--/// How many lines are equal from `x` and `y` on. After this, the ends of the first lines that differ are known.
--#[inline(never)]
--fn equal_lines(
--    a: &mut Lines<'_>,
--    b: &mut Lines<'_>,
--    x: usize,
--    y: usize,
--    work: &mut usize,
--) -> usize {
--    let (in_a, in_b) = (a.get(x), b.get(y));
--    if in_a.len() != in_b.len() {
--        return 0;
--    }
--    *work += COMPARE_COST + in_a.len() / UNITS_PER_STEP;
--    let (text_a, text_b, from_a, from_b) = (a.text, b.text, in_a.end, in_b.end);
--    let (same, run) = as_slices!(text_a, text_b => {
--        if !is_same(&text_a[in_a], &text_b[in_b]) {
--            return 0;
--        }
--        let same = Split::Lines.common_head(&text_a[from_a..], &text_b[from_b..]);
--        (same, 1 + Split::Lines.count(&text_a[from_a..from_a + same]))
--    });
--    a.set_start(x + run, from_a + same);
--    b.set_start(y + run, from_b + same);
--    let compared = same + a.get(x + run).len().min(b.get(y + run).len());
--    *work += RUN_COST + compared / UNITS_PER_STEP;
--    run
--}
--
--/// One round on one side of the goal, from the outside in. A point is a line of `along`, and adding `shift` gives the
--/// line of `across`. Returns how far one more edit gets on the goal, or 0 if this side has no diagonal yet.
--#[inline(always)]
--fn side(
--    along: &mut Lines<'_>,
--    across: &mut Lines<'_>,
--    before: &[u32],
--    now: &mut [u32],
--    mut shift: isize,
--    work: &mut usize,
--) -> usize {
-
+         for variable in variables {
+-            if declared.contains(&variable) || self.is_stored_in(variable, statement) {
++            let stores = bound.stores_to(variable);
++            let find = |it| stores.binary_search_by_key(it, |store| store.target);
++            if declared.contains(&variable) || stored.iter().any(|it| find(it).is_ok()) {
+                 continue;
+             }
+             let mut cases: Vec<Comparison> = Vec::new();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #51863** (2026-12-30): Fix slowdowns and an ignored import type since atoms are shared by threads (@sosukesuzuki)
+- **PR #51862** (closed): [DO NOT MERGE] ci: Reproduce a verify-baseline hang on Windows (@sosukesuzuki)
+- **PR #51860** (2026-12-29): crypto: Align JWK wrapping and unwrapping with the spec (@sosukesuzuki)
+- **PR #51821** (closed): docs: mention --dts in bundler 'Why bundle?' note (@k1yr5)
 - **PR #51800** (2026-12-26): Pin the WebKit preview of oven-sh/WebKit#1257, and fix a mordant finding (@sosukesuzuki)
 - **PR #51799** (2026-12-27): malloc: Make large buffers and Workers faster on macOS (@Jarred-Sumner)
-- **PR #51738** (2026-12-27): Bun.diff: Faster chars() and words() (@Jarred-Sumner)
-- **PR #51618** (2026-12-23): node:vm: Fix regressions in import() and error stacks (@sosukesuzuki)
-- **PR #51616** (2026-12-23): Bun.CryptoHasher: Faster hashing of small inputs (@alii)
-- **PR #51610** (2026-12-27): Rewrite WebCrypto in Rust (@sosukesuzuki)
 
 ---
 
@@ -2004,37 +1530,6 @@ unchanged.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Rewrite WebCrypto in Rust
-
-**RULE**:
-When implementing operations in `.claude/skills/implementing-jsc-classes-cpp/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `43ab102b`: Rewrite WebCrypto in Rust. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/implementing-jsc-classes-cpp/SKILL.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` instead (see `src/jsc/bindings/webcore/JSWasmStreamingCompiler.{h,cpp}`).
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` and `JSDOMConstructorNotConstructable` instead (see `src/jsc/bindings/webcrypto/JSCryptoKey.{h,cpp}`).
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43ab102b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
